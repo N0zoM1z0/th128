@@ -638,7 +638,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414F90,0x00414F9F,reviewed,high,drop-obj5cc-set-f5dc-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414FA0,0x00414FB2,reviewed,high,drop-zero-354c-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414FC0,0x00414FE1,reviewed,high,em-item-find-by-id-boundary,Verified exact VC10 /GL linked-pe extent
-0x00414FF0,0x0041526B,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 36 bytes past 0x00415247; state applies to the proposed extent. start padding; refs callx7; descent body 0x00414FF0..0x0041526B (636 bytes) ends with table; then padding-then-start 0x00415270; tables 0x00415248+20 0x0041525C+16
+0x00414FF0,0x0041526B,reviewed,high,enemy-spawn-boundary,target-exact
 0x00415270,0x004152D0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00415270..0x004152D0 (97 bytes) ends with ret; then padding-then-start 0x004152E0; WEAK: no call, jump, pointer or vtable reference found"
 0x004152E0,0x00415302,reviewed,high,em-enemy-mgr-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00415310,0x00415474,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00415310..0x00415474 (357 bytes) ends with ret; then padding-then-start 0x00415480

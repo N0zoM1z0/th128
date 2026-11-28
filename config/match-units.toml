@@ -25695,3 +25695,35 @@ linkages = [
   { offset = 2384, type = "DIR32", local = true, target = 0x0041D67B },
   { offset = 2388, type = "DIR32", local = true, target = 0x0041D9A1 },
 ]
+
+[units.enemy-spawn]
+artifact_kind = "linked-pe"
+source = "src/EnemySpawn.cpp"
+inputs = ["src/EnemySpawn.hpp"]
+support_sources = ["probes/enemy-spawn-context.cpp"]
+output_dir = "build/match-linked/EnemySpawn"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemySpawnProbe@8"
+functions = ["EnemyManager::SpawnEnemy"]
+symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z"
+target_address = 0x00414FF0
+size = 636
+data_spans = [
+  { offset = 620, size = 16 },
+]
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_EspEnemyManager@th128@@3PAUEspEnemyManager@1@A", target = 0x004B8948 },
+  { offset = 21, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 39, type = "REL32", symbol = "??0EspEnemy@th128@@QAE@PBD@Z", target = 0x00415A70 },
+  { offset = 144, type = "DIR32", symbol = "?g_EspDifficulty@th128@@3HA", target = 0x004B4D0C },
+  { offset = 184, type = "DIR32", symbol = "?g_EspGameSpeed@th128@@3MA", target = 0x004B6F58 },
+  { offset = 234, type = "DIR32", symbol = "__real@40000000", target = 0x004A682C },
+  { offset = 401, type = "REL32", symbol = "?UpdatePos@EspVec3@th128@@QAEXXZ", target = 0x00416160 },
+  { offset = 465, type = "DIR32", local = true, target = 0x0041525C },
+  { offset = 472, type = "DIR32", local = true, target = 0x00415248 },
+  { offset = 600, type = "DIR32", local = true, target = 0x004151CC },
+  { offset = 604, type = "DIR32", local = true, target = 0x004151D4 },
+  { offset = 608, type = "DIR32", local = true, target = 0x004151EC },
+  { offset = 612, type = "DIR32", local = true, target = 0x004151E0 },
+  { offset = 616, type = "DIR32", local = true, target = 0x004151F6 },
+]

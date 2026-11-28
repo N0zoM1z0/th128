@@ -425,6 +425,7 @@ DropObj5CC::SetVec3,0x00414F70,function
 DropObj5CC::SetF5DC,0x00414F90,function
 DropZero354C::DropZero354C,0x00414FA0,function
 EmItemMgrMini::FindById,0x00414FC0,function
+EnemyManager::SpawnEnemy,0x00414FF0,function
 EmEnemyMgr::EmEnemyMgr,0x004152E0,function
 EmSub1098B::EmSub1098B,0x00415480,function
 EmRet0_415610,0x00415610,function

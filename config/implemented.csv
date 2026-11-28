@@ -712,6 +712,7 @@ EndVmMini::SetFlag2
 EndVmMini::SetMode0D
 EndVmMini::SetPos464
 Enemy::GetFloatVar
+EnemyManager::SpawnEnemy
 EnemyMgrMini::GetField65DDC
 EnemyMgrMini::SetFlag6B1FCBit2
 EnemyMgrMini::Trigger6B200

@@ -417,6 +417,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414F90,DropObj5CC::SetF5DC,16,exact,100.00,drop-obj5cc-set-f5dc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414FA0,DropZero354C::DropZero354C,19,exact,100.00,drop-zero-354c-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414FC0,EmItemMgrMini::FindById,34,exact,100.00,em-item-find-by-id,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x00414FF0,EnemyManager::SpawnEnemy,636,exact,100.00,enemy-spawn,linked-pe-exact
 0x004152E0,EmEnemyMgr::EmEnemyMgr,35,exact,100.00,em-enemy-mgr-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415480,EmSub1098B::EmSub1098B,38,exact,100.00,em-sub1098b-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415610,EmRet0_415610,3,exact,100.00,em-ret0-415610,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
