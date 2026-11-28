@@ -3650,3 +3650,65 @@ Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
   `linked_image.map_publics(map_path)` (returning dicts with `'symbol'` and
   `'address'`). `scripts/record-source.py` requires `--boundary target-exact`
   and must be run *before* `compare-linked-function.py`.
+
+## VC10 LTCG isolated-TU findings (2026-11-28, claude-opus-5.5, OpusWave01..07)
+
+Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
+`link 10.00.30319.01`, `/O2 /Ob1 /Oy- /GL`) on 19 exact functions in
+`src/OpusWave01.cpp`..`src/OpusWave07.cpp`. Unresolved externals are
+anchored by `ltcg_link.cold_link`, so callees and globals with standard ABIs
+can stay declared-only.
+
+- **Declare globals extern-only.** A global defined in the probe but never
+  assigned lets LTCG prove it aliases nothing, merging loads across stores
+  (`0x00420020` shrank 36B). Extern-only (anchored) globals behave like the
+  original. When a loop stores through a pointer read from a global struct,
+  also escape the struct's address in the probe (`g_escape = &g_struct`), or
+  VC10 turns the loop into `rep stos` (`0x004518E0`).
+- **Constant-divisor `idiv` vs reciprocal multiply.** VC10 uses magic
+  multiplies when the dividend is a register local and `idiv` (sharing
+  quotient/remainder) when it is re-read from memory. `0x00420020` needs a
+  local struct pointer with every term written as `stats->value / 100 ...`.
+- **Probe arguments are constant-propagated into callees.** If every probe
+  call passes the same value (`slot = 0xD2`, interrupt `1`, popup value `0`),
+  LTCG specialises the callee and the caller loses the argument setup. Add one
+  probe call with a runtime value (`0x00445010`, `0x00425080`).
+- **Real callee sources fix private conventions.** `src/AsciiInf.cpp` +
+  `src/ZunTimer.cpp` give `CreateTextF` its EDI receiver/ESI result slot;
+  `src/AnmManager.cpp` + `src/AnmDraw.cpp` + `src/AnmInterp.cpp` give
+  `GetVmById` (EDX receiver) and `StopVmById` (interrupt in EBX) once the probe
+  also calls `GetVmById` on a non-global receiver and `StopVmById` with a
+  runtime interrupt. A probe-local copy of the exact `MenuCursor::Move` body
+  reproduces its convention for callers without the shared context.
+- **Callee register choice follows the callee's needs.** A stub that keeps its
+  parameter across a call receives it in ESI; to get EDI, make the stub pass
+  another pointer to a helper whose own parameter lands in ESI
+  (`0x0041E9B0`'s bullet-cancel callee).
+- **Do not take a function's address when it loops over a `double` vararg.**
+  Address-taken + `CreateTextF(..., (double)x)` in a loop makes VC10 emit
+  `and esp, -64` in the function; calling it directly keeps the `ebp` frame
+  and still leaves the stack parameter (`0x0044DBB0` frontier).
+- **Branch layout and NaN semantics.** `if (!(a > b) && !(c < d)) return 1;
+  return 0;` reproduces `0x0041F370`'s `test ah, 5 / jnp` out-of-line failure
+  blocks; plain `if (a > b) return 0;` inverts the layout. Wall checks use
+  `x < -192.0f` but `x >= 192.0f` (`0x0040B3D0`/`0x0040B440`).
+- **Shared tails decide shrink-wrapping.** Ending both stage paths with one
+  `frameCounter++; return 1;` moves `push edi` before the branch as in
+  `0x00441310`; separate returns save EDI too late.
+- **`atan2` with an early return.** `double angle = atan2(dy, dx); return
+  (float)angle;` after an `if (dy == 0.0f && dx == 0.0f) return PI/2;` gives
+  the target's `and esp, -8` frame (`0x0043C330`, `0x0043C3A0`, the latter
+  `__fastcall` with the point in ECX). The same body without the early return
+  (31B heading helpers) stays unaligned: open.
+- **Misc.** A 0x7C4-byte constructor that memsets itself after member
+  construction needs separately named `MenuCursor` members, not an array, to
+  keep the per-object store order (`0x00410FA0`). The ternary
+  `x = c ? a + 17 : g;` creates the target's shared store (`0x004415A0`
+  scheduling still open). Packed replay/score structs with `__int64` or
+  `double` at 4-byte offsets need `#pragma pack(4)`.
+
+Open frontiers with notes: `0x004518E0` (argument EAX vs ECX), `0x004408E0`
+(fild hoisted above a store), `0x00410EA0` (ESI/EDI roles), `0x00438360`
+(inlined cursor-clamp leaves), `0x00427260`/`0x00427300` and other
+`PopupNotifications::Show` callers (kind passed in EAX and on the stack),
+`0x00425240`, `0x0044DBB0` (loop IV allocation).
