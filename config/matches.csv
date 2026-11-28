@@ -307,6 +307,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412390,EffRet0_412390,3,exact,100.00,eff-ret0-412390,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00412420,EndVmMini::OnMeshUpdate,16,exact,100.00,end-vm-on-mesh-update,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412680,EndMesh::SyncVerts,124,exact,100.00,end-mesh-sync-verts,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x00412700,VertexStrip::CopyPairsToVms,131,exact,100.00,ow1-copy-strip-pairs,linked-pe cold replay exact match (131B)
 0x00412790,EndMesh::HideAll,38,exact,100.00,end-mesh-hide-all,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004127C0,EndMesh::ShowAll,38,exact,100.00,end-mesh-show-all,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004127F0,EndMesh::SetBlendMode,56,exact,100.00,end-mesh-set-blend-mode,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
@@ -423,6 +424,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414FA0,DropZero354C::DropZero354C,19,exact,100.00,drop-zero-354c-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414FC0,EmItemMgrMini::FindById,34,exact,100.00,em-item-find-by-id,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00414FF0,EnemyManager::SpawnEnemy,636,exact,100.00,enemy-spawn,linked-pe-exact
+0x00415270,EnemyManager::UnlinkEnemy,97,exact,100.00,ow1-unlink-enemy,linked-pe cold replay exact match (97B)
 0x004152E0,EmEnemyMgr::EmEnemyMgr,35,exact,100.00,em-enemy-mgr-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415480,EmSub1098B::EmSub1098B,38,exact,100.00,em-sub1098b-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415610,EmRet0_415610,3,exact,100.00,em-ret0-415610,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -872,6 +874,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444CB0,TaNoOp444CB0,1,exact,100.00,TaNoOp444CB0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,TaRouteStageToIndex,73,exact,100.00,TaRouteStageToIndex,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D10,TaGetTitleSize,6,exact,100.00,TaGetTitleSize,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00444D20,ModeOwner::SetMode,91,exact,100.00,ow1-set-mode,linked-pe cold replay exact match (91B)
 0x00444D80,TaTitleMgrExact::SetSubStateAndResetTimer,82,exact,100.00,TaTitleMgrExact_SetSubStateAndResetTimer,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004450E0,TaMother::Get528,12,exact,100.00,TaMother_Get528,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004450F0,TaScoreMgrExact::IsClearFlag,12,exact,100.00,TaScoreMgrExact_IsClearFlag,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

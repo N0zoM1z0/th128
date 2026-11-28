@@ -315,6 +315,7 @@ EffMotion34::CopyTo,0x00412300,function
 EffRet0_412390,0x00412390,function
 EndVmMini::OnMeshUpdate,0x00412420,function
 EndMesh::SyncVerts,0x00412680,function
+VertexStrip::CopyPairsToVms,0x00412700,function
 EndMesh::HideAll,0x00412790,function
 EndMesh::ShowAll,0x004127C0,function
 EndMesh::SetBlendMode,0x004127F0,function
@@ -431,6 +432,7 @@ DropObj5CC::SetF5DC,0x00414F90,function
 DropZero354C::DropZero354C,0x00414FA0,function
 EmItemMgrMini::FindById,0x00414FC0,function
 EnemyManager::SpawnEnemy,0x00414FF0,function
+EnemyManager::UnlinkEnemy,0x00415270,function
 EmEnemyMgr::EmEnemyMgr,0x004152E0,function
 EmSub1098B::EmSub1098B,0x00415480,function
 EmRet0_415610,0x00415610,function
@@ -893,6 +895,7 @@ TaStaffMgr::DestroyPtr,0x004446B0,function
 TaNoOp444CB0,0x00444CB0,function
 TaRouteStageToIndex,0x00444CC0,function
 TaGetTitleSize,0x00444D10,function
+ModeOwner::SetMode,0x00444D20,function
 TaTitleMgrExact::SetSubStateAndResetTimer,0x00444D80,function
 TaMother::Get528,0x004450E0,function
 TaScoreMgrExact::IsClearFlag,0x004450F0,function

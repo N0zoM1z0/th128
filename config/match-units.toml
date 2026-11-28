@@ -25968,3 +25968,49 @@ size = 165
 linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_Mc1Stats@th128@@3PAUMc1Stats4B8934@1@A", target = 0x004B8934 },
 ]
+
+[units.ow1-unlink-enemy]
+artifact_kind = "linked-pe"
+source = "src/OpusWave01.cpp"
+inputs = ["src/OpusWave01.hpp"]
+support_sources = ["probes/opus-wave01-context.cpp"]
+output_dir = "build/match-linked/OpusWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave01Probe@12"
+functions = ["EnemyManager::UnlinkEnemy"]
+symbol = "?Ow1UnlinkEnemy@th128@@YAXPAUOw1Enemy@1@@Z"
+target_address = 0x00415270
+size = 97
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_Ow1EnemyManager@th128@@3PAUOw1EnemyManager@1@A", target = 0x004B8948 },
+]
+
+[units.ow1-copy-strip-pairs]
+artifact_kind = "linked-pe"
+source = "src/OpusWave01.cpp"
+inputs = ["src/OpusWave01.hpp"]
+support_sources = ["probes/opus-wave01-context.cpp"]
+output_dir = "build/match-linked/OpusWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave01Probe@12"
+functions = ["VertexStrip::CopyPairsToVms"]
+symbol = "?Ow1CopyStripPairs@th128@@YAXPAUOw1Strip@1@@Z"
+target_address = 0x00412700
+size = 131
+linkages = []
+
+[units.ow1-set-mode]
+artifact_kind = "linked-pe"
+source = "src/OpusWave01.cpp"
+inputs = ["src/OpusWave01.hpp"]
+support_sources = ["probes/opus-wave01-context.cpp"]
+output_dir = "build/match-linked/OpusWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave01Probe@12"
+functions = ["ModeOwner::SetMode"]
+symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z"
+target_address = 0x00444D20
+size = 91
+linkages = [
+  { offset = 58, type = "DIR32", symbol = "?g_Ow1GameSpeed@th128@@3MA", target = 0x004B6F58 },
+]

@@ -483,7 +483,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412430,0x00412541,reviewed,high,bdesc-exact,start after-terminator; refs callx4; descent body 0x00412430..0x00412541 (274 bytes) ends with ret; then padding-then-start 0x00412550
 0x00412550,0x0041267E,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00412550..0x0041267E (303 bytes) ends with ret; then padding-then-start 0x00412680
 0x00412680,0x004126FB,reviewed,high,end-mesh-sync-verts-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412700,0x00412782,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00412700..0x00412782 (131 bytes) ends with ret; then padding-then-start 0x00412790
+0x00412700,0x00412782,reviewed,high,ow1-copy-strip-pairs-boundary,target-exact
 0x00412790,0x004127B5,reviewed,high,end-mesh-hide-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x004127C0,0x004127E5,reviewed,high,end-mesh-show-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x004127F0,0x00412827,reviewed,high,end-mesh-set-blend-mode-boundary,Verified exact VC10 /GL linked-pe extent
@@ -639,7 +639,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414FA0,0x00414FB2,reviewed,high,drop-zero-354c-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414FC0,0x00414FE1,reviewed,high,em-item-find-by-id-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414FF0,0x0041526B,reviewed,high,enemy-spawn-boundary,target-exact
-0x00415270,0x004152D0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00415270..0x004152D0 (97 bytes) ends with ret; then padding-then-start 0x004152E0; WEAK: no call, jump, pointer or vtable reference found"
+0x00415270,0x004152D0,reviewed,high,ow1-unlink-enemy-boundary,target-exact
 0x004152E0,0x00415302,reviewed,high,em-enemy-mgr-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00415310,0x00415474,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00415310..0x00415474 (357 bytes) ends with ret; then padding-then-start 0x00415480
 0x00415480,0x004154A5,reviewed,high,em-sub1098b-ctor-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1493,7 +1493,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444CB0,0x00444CB0,reviewed,high,TaNoOp444CB0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,0x00444D08,reviewed,high,TaRouteStageToIndex-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D10,0x00444D15,reviewed,high,TaGetTitleSize-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
-0x00444D20,0x00444D7A,reviewed,high,bdesc-exact,start padding; refs callx27; descent body 0x00444D20..0x00444D7A (91 bytes) ends with ret; then padding-then-start 0x00444D80
+0x00444D20,0x00444D7A,reviewed,high,ow1-set-mode-boundary,target-exact
 0x00444D80,0x00444DD1,reviewed,high,TaTitleMgrExact_SetSubStateAndResetTimer-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444DE0,0x00444E06,reviewed,high,bdesc-exact,start padding; refs callx8; descent body 0x00444DE0..0x00444E06 (39 bytes) ends with ret; then padding-then-start 0x00444E10
 0x00444E10,0x00444E2F,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x00444E10..0x00444E2F (32 bytes) ends with ret; then adjacent-start 0x00444E30

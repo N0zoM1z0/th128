@@ -719,6 +719,7 @@ EndVmMini::SetPos464
 Enemy::GetFloatVar
 Enemy::SetTimeInterrupt
 EnemyManager::SpawnEnemy
+EnemyManager::UnlinkEnemy
 EnemyMgrMini::GetField65DDC
 EnemyMgrMini::SetFlag6B1FCBit2
 EnemyMgrMini::Trigger6B200
@@ -1084,6 +1085,7 @@ Menu::ZeroState
 MenuCursor::Move
 MenuCursor::Pop
 MenuCursor::Push
+ModeOwner::SetMode
 MpwRegisterSupervisorChains
 MpwSupervisor::LoadConfig
 MultiplyFloatPtr
@@ -1390,6 +1392,7 @@ UpdatePostPresentReplay
 UpdatePostPresentTiming
 Util::DecryptString
 Vec2LengthSq
+VertexStrip::CopyPairsToVms
 WaveDebugLog
 WfSoundManager::StopStreamingBgm
 WindowProc
