@@ -289,6 +289,8 @@ BuildAnmVmViewCorners
 BuildAnmVmViewCornersMode0
 BuildAnmVmViewCornersMode1
 BuildAnmVmViewCornersMode23
+Bullet::AccelStep
+Bullet::AccelStepEx
 Bullet::ReflectLeftWall
 Bullet::ReflectRightWall
 Bullet::StartCancel
@@ -976,6 +978,9 @@ InvertTextImageAlpha
 IsWindowMinimized
 ItemManager::OnTickGate
 ItemManager::~ItemManager
+Laser::TickFade
+LaserA::MoveStep
+LaserB::MoveStep
 LaserBeamInf::Slot00
 LaserCurveInf::Slot00
 LaserDataInf::Slot00
@@ -1467,6 +1472,7 @@ ZcaReplaySlot::ZcaReplaySlot
 ZcaResetEnemySub
 ZunTimer::Add
 ZunTimer::Increment
+ZunTimer::Rewind
 ZunTimer::SetCurrent
 ZunTimer::SetCurrent(ZunTimer)
 ZunTimer::SetCurrentF

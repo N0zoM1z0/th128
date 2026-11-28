@@ -167,6 +167,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,linked-pe cold replay exact match (317B)
+0x0040ACD0,Bullet::AccelStepEx,273,exact,100.00,ow18-bullet-accel-step-ex,linked-pe cold replay exact match (273B)
 0x0040B3D0,Bullet::ReflectLeftWall,108,exact,100.00,ow7-bullet-reflect-left,linked-pe cold replay exact match (108B)
 0x0040B440,Bullet::ReflectRightWall,108,exact,100.00,ow7-bullet-reflect-right,linked-pe cold replay exact match (108B)
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)
@@ -709,10 +711,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0042A820,LmLaserMgr::CancelAll,47,exact,100.00,LmLaserMgr_CancelAll,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A850,LmLaserMgr::CheckAll30,56,exact,100.00,LmLaserMgr_CheckAll30,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042ABD0,ZcaGetBulletParam32,54,exact,100.00,zca-get-bullet-param32,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
+0x0042BA20,LaserA::MoveStep,231,exact,100.00,ow18-laser-move-step-a,linked-pe cold replay exact match (231B)
 0x0042C170,LmRet0_42C170,3,exact,100.00,LmRet0_42C170,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042DB90,LmRet0_42DB90,3,exact,100.00,LmRet0_42DB90,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x004312A0,LaserB::MoveStep,231,exact,100.00,ow18-laser-move-step-b,linked-pe cold replay exact match (231B)
+0x00431390,Laser::TickFade,57,exact,100.00,ow18-laser-tick-fade,linked-pe cold replay exact match (57B)
 0x00432010,LmLaserLine::GetSubPlus234,18,exact,100.00,LmLaserLine_GetSubPlus234,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A70,LmRet0_432A70,3,exact,100.00,LmRet0_432A70,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A80,LmRet0_S5,5,exact,100.00,LmRet0_S5,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
@@ -721,6 +726,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00432AB0,LmLaserNode::SetByte7CIfZero,18,exact,100.00,LmLaserNode_SetByte7CIfZero,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432AD0,LmRet0_S2,5,exact,100.00,LmRet0_S2,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432AE0,LmNoOp432AE0,1,exact,100.00,LmNoOp432AE0,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432B10,ZunTimer::Rewind,25,exact,100.00,ow18-timer-rewind,linked-pe cold replay exact match (25B)
 0x00432B30,LmNoOp432B30,1,exact,100.00,LmNoOp432B30,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432B40,Angle::operator-,33,exact,100.00,ow15-angle-sub,linked-pe cold replay exact match (33B)
 0x00432B70,Angle::Angle,23,exact,100.00,ow15-angle-ctor,linked-pe cold replay exact match (23B)

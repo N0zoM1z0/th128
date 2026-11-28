@@ -170,6 +170,8 @@ BulletManager::Reset,0x004082C0,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
+Bullet::AccelStep,0x0040AB90,function
+Bullet::AccelStepEx,0x0040ACD0,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
 Bullet::WrapAround,0x0040B6B0,function
@@ -727,11 +729,14 @@ LmLaserMgr::CancelInCircle,0x0042A7C0,function
 LmLaserMgr::CancelAll,0x0042A820,function
 LmLaserMgr::CheckAll30,0x0042A850,function
 ZcaGetBulletParam32,0x0042ABD0,function
+LaserA::MoveStep,0x0042BA20,function
 LmRet0_42C170,0x0042C170,function
 LmRet0_42DB90,0x0042DB90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
 LmCopyCurveNode,0x0042F730,function
 LmLaserCurve::Cleanup,0x0042F790,function
+LaserB::MoveStep,0x004312A0,function
+Laser::TickFade,0x00431390,function
 LmLaserLine::GetSubPlus234,0x00432010,function
 LmRet0_432A70,0x00432A70,function
 LmRet0_S5,0x00432A80,function
@@ -740,6 +745,7 @@ LmRet0_S4,0x00432AA0,function
 LmLaserNode::SetByte7CIfZero,0x00432AB0,function
 LmRet0_S2,0x00432AD0,function
 LmNoOp432AE0,0x00432AE0,function
+ZunTimer::Rewind,0x00432B10,function
 LmNoOp432B30,0x00432B30,function
 Angle::operator-,0x00432B40,function
 Angle::Angle,0x00432B70,function
