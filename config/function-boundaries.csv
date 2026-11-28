@@ -825,7 +825,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00424A60,0x00424B75,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00424A60..0x00424B75 (278 bytes) ends with ret; then padding-then-start 0x00424B80
 0x00424B80,0x00424FAF,reviewed,high,popup-show-boundary,"Complete 1072-byte target extent, neighbors, incoming and interior references reviewed; all 56 address fields declared; no unrelated external interior entries. Includes owned switch tables and physical alignment bytes."
 0x00424FB0,0x0042507D,reviewed,high,bdesc-exact,start after-table; refs callx1; descent body 0x00424FB0..0x0042507D (206 bytes) ends with ret; then padding-then-start 0x00425080
-0x00425080,0x004250FD,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00425080..0x004250FD (126 bytes) ends with ret; then padding-then-start 0x00425100
+0x00425080,0x004250FD,reviewed,high,ow6-gui-end-bonus-boundary,target-exact
 0x00425100,0x00425130,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425100..0x00425130 (49 bytes) ends with ret; then padding-then-start 0x00425140; WEAK: no call, jump, pointer or vtable reference found"
 0x00425140,0x0042523D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00425140..0x0042523D (254 bytes) ends with ret; then padding-then-start 0x00425240
 0x00425240,0x004252FB,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00425240..0x004252FB (188 bytes) ends with ret; then padding-then-start 0x00425300
@@ -1503,8 +1503,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444E80,0x00444EFB,reviewed,high,bdesc-exact,start padding; refs callx24; descent body 0x00444E80..0x00444EFB (124 bytes) ends with jmp; then padding-then-start 0x00444F00; 1 filler hole(s)
 0x00444F00,0x00444F70,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00444F00..0x00444F70 (113 bytes) ends with ret; then padding-then-start 0x00444F80; 1 filler hole(s)
 0x00444F80,0x00444F94,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00444F80..0x00444F94 (21 bytes) ends with ret; then padding-then-start 0x00444FA0; WEAK: no call, jump, pointer or vtable reference found"
-0x00444FA0,0x00445002,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00444FA0..0x00445002 (99 bytes) ends with ret; then padding-then-start 0x00445010; 1 filler hole(s)
-0x00445010,0x00445072,reviewed,high,bdesc-exact,start padding; refs callx8; descent body 0x00445010..0x00445072 (99 bytes) ends with ret; then padding-then-start 0x00445080; 1 filler hole(s)
+0x00444FA0,0x00445002,reviewed,high,ow6-title-set-child-visible-boundary,target-exact
+0x00445010,0x00445072,reviewed,high,ow6-title-clear-child-visible-boundary,target-exact
 0x00445080,0x00445099,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00445080..0x00445099 (26 bytes) ends with ret; then padding-then-start 0x004450A0; WEAK: no call, jump, pointer or vtable reference found"
 0x004450A0,0x004450D2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004450A0..0x004450D2 (51 bytes) ends with ret; then padding-then-start 0x004450E0; WEAK: no call, jump, pointer or vtable reference found"
 0x004450E0,0x004450EB,reviewed,high,TaMother_Get528-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

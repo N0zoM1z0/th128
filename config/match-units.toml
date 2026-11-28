@@ -26162,3 +26162,56 @@ linkages = [
   { offset = 135, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
   { offset = 147, type = "DIR32", symbol = "?g_Ow5MenuOwner@th128@@3PAUOw5MenuOwner@1@A", target = 0x004B893C },
 ]
+
+[units.ow6-title-set-child-visible]
+artifact_kind = "linked-pe"
+source = "src/OpusWave06.cpp"
+inputs = ["src/OpusWave06.hpp"]
+support_sources = ["probes/opus-wave06-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave06"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave06Probe@16"
+functions = ["TitleMenu::SetChildVisible"]
+symbol = "?SetChildVisible@Ow6TitleMenu@th128@@QAEXH@Z"
+target_address = 0x00444FA0
+size = 99
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 17, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+]
+
+[units.ow6-title-clear-child-visible]
+artifact_kind = "linked-pe"
+source = "src/OpusWave06.cpp"
+inputs = ["src/OpusWave06.hpp"]
+support_sources = ["probes/opus-wave06-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave06"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave06Probe@16"
+functions = ["TitleMenu::ClearChildVisible"]
+symbol = "?ClearChildVisible@Ow6TitleMenu@th128@@QAEXHH@Z"
+target_address = 0x00445010
+size = 99
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 18, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+]
+
+[units.ow6-gui-end-bonus]
+artifact_kind = "linked-pe"
+source = "src/OpusWave06.cpp"
+inputs = ["src/OpusWave06.hpp"]
+support_sources = ["probes/opus-wave06-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave06"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave06Probe@16"
+functions = ["Gui::EndBonus"]
+symbol = "?Ow6GuiEndBonus@th128@@YAXXZ"
+target_address = 0x00425080
+size = 126
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_Ow6Gui@th128@@3PAUOw6Gui@1@A", target = 0x004B8950 },
+  { offset = 21, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 33, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 91, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]

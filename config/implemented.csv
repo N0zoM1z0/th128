@@ -885,6 +885,7 @@ GtSet1CMul1000
 GtSoundSlot::StopAndSaveStatus
 GtStopAllSoundBuffers
 GtTimestampObj::Save
+Gui::EndBonus
 Gui::SetBossTimer
 Help::SetFlagBit1
 Help::SetFlagBit3
@@ -1393,6 +1394,8 @@ ThreadInf::StartSuspended
 ThreadInf::Stop
 ThreadInf::ThreadInf
 ThreadInf::~ThreadInf
+TitleMenu::ClearChildVisible
+TitleMenu::SetChildVisible
 UpdateAnmVmEffect10
 UpdateInputSlot
 UpdatePostPresentReplay

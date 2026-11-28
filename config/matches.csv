@@ -529,6 +529,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004225F0,CbkGui::Draw,138,exact,100.00,cbk-gui-draw,compare-linked-function.py --unit cbk-gui-draw
 0x00422D60,GdGuiObj::CalcHook,7,exact,100.00,gd-gui-calc-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
+0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
 0x00425340,th128::Oc1HideGuiAnms,615,exact,100.00,oc1-hide-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x004255B0,th128::Oc1ShowGuiAnms,615,exact,100.00,oc1-show-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x00425820,th128::ZcGuiUpdateMeterAnms,372,exact,100.00,zc-gui-update-meter-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
@@ -883,6 +884,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00444D10,TaGetTitleSize,6,exact,100.00,TaGetTitleSize,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D20,ModeOwner::SetMode,91,exact,100.00,ow1-set-mode,linked-pe cold replay exact match (91B)
 0x00444D80,TaTitleMgrExact::SetSubStateAndResetTimer,82,exact,100.00,TaTitleMgrExact_SetSubStateAndResetTimer,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00444FA0,TitleMenu::SetChildVisible,99,exact,100.00,ow6-title-set-child-visible,linked-pe cold replay exact match (99B)
+0x00445010,TitleMenu::ClearChildVisible,99,exact,100.00,ow6-title-clear-child-visible,linked-pe cold replay exact match (99B)
 0x004450E0,TaMother::Get528,12,exact,100.00,TaMother_Get528,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004450F0,TaScoreMgrExact::IsClearFlag,12,exact,100.00,TaScoreMgrExact_IsClearFlag,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445100,TaScoreMgrExact::AreAll6Cleared,64,exact,100.00,TaScoreMgrExact_AreAll6Cleared,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
