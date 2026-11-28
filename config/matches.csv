@@ -294,6 +294,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00411D60,EffNoOp411D60,1,exact,100.00,eff-noop-411d60,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D70,EffCursorMini::ResetMenu,34,exact,100.00,eff-cursor-reset-menu,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411DA0,EffEnemyMgrMini::DisableBoth,30,exact,100.00,eff-enemy-mgr-disable-both,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00411DE0,Menu::ZeroState,26,exact,100.00,tw1-zero-8-dwords,linked-pe-exact
 0x00411E20,EffZero24Global::EffZero24Global,37,exact,100.00,eff-zero-24-global-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411E50,CbeInit411e50,245,exact,100.00,cbe-init-411e50,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00411F50,SgwItemMgr::~SgwItemMgr,193,exact,100.00,sgw_item_mgr_dtor,build/match-linked/StageGameWave/sgw_item_mgr_dtor.json
@@ -439,6 +440,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041D140,th128::ZcEnemy::GetIntVarPtr,379,exact,100.00,zc-enemy-get-int-var-ptr,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0041D2C0,Enemy::GetFloatVar,2392,exact,100.00,enemy-get-float-var,build/match-linked/EnemyGetFloatVar
 0x0041DC20,th128::ZcEnemy::GetFloatVarPtr,525,exact,100.00,zc-enemy-get-float-var-ptr,Exact VC10 /GL linked-PE match via compare-linked-function.py.
+0x0041DE30,Enemy::SetTimeInterrupt,30,exact,100.00,tw1-set-interrupt,linked-pe-exact
 0x0041DE50,ZcaDropOwner::SetDrop,56,exact,100.00,zca-set-enemy-drop,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0041DE90,EmSlotsObj::SetSlotF0C,11,exact,100.00,em-slots-set-f0c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -519,6 +521,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00421090,GdGuiObj::DestroyGlobal,28,exact,100.00,gd-gui-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004225F0,CbkGui::Draw,138,exact,100.00,cbk-gui-draw,compare-linked-function.py --unit cbk-gui-draw
 0x00422D60,GdGuiObj::CalcHook,7,exact,100.00,gd-gui-calc-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
 0x00425340,th128::Oc1HideGuiAnms,615,exact,100.00,oc1-hide-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x004255B0,th128::Oc1ShowGuiAnms,615,exact,100.00,oc1-show-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x00425820,th128::ZcGuiUpdateMeterAnms,372,exact,100.00,zc-gui-update-meter-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
@@ -580,6 +583,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004275B0,GtGlobalsObj::Inc68Clamp9,17,exact,100.00,gt-globals-inc68-clamp9,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004275D0,GtGlobalsObj::Get58,4,exact,100.00,gt-globals-get58,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004275E0,GtGlobalsObj::Set0C1AndClear10,15,exact,100.00,gt-globals-set0c1-clr10,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x004275F0,Help::SetFlagBit3,23,exact,100.00,tw1-set-bit3,linked-pe-exact
+0x00427610,Help::SetFlagBit1,19,exact,100.00,tw1-set-bit1-a,linked-pe-exact
 0x00427630,GtGlobalsObj::SetFlag0,25,exact,100.00,gt-globals-set-flag0,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427650,GtGlobalsObj::GetFlag1,12,exact,100.00,gt-globals-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427660,GtGlobalsObj::Get1C,4,exact,100.00,gt-globals-get1c,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
@@ -769,6 +774,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043A320,SpPlayer::GetPosEF0,11,exact,100.00,SpPlayer_GetPosEF0,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A330,SpPlayer::GetPosEFC,11,exact,100.00,SpPlayer_GetPosEFC,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A340,SpPlayer::ResetAllOptFlags,54,exact,100.00,SpPlayer_ResetAllOptFlags,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043A380,Player::SetFlagBit1,19,exact,100.00,tw1-set-bit1-b,linked-pe-exact
 0x0043A520,SpFlag10::SpFlag10,7,exact,100.00,SpFlag10_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A530,SpFlagC8::SpFlagC8,10,exact,100.00,SpFlagC8_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A540,SpFlag5C::SpFlag5C,7,exact,100.00,SpFlag5C_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -810,6 +816,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00441000,EbaCreateReplayA,196,exact,100.00,eba-create-replay-a,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x00442070,ItemManager::OnTickGate,26,exact,100.00,tw1-item-mgr-tick-gate,linked-pe-exact
 0x00442210,th128::Zc3ReplayStageInit,326,exact,100.00,zc3-replay-stage-init,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00442360,PrReplayMgr::GetTagStr,25,exact,100.00,PrReplayMgr_GetTagStr,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442380,PrStageEntry24::ResetZero,19,exact,100.00,PrStageEntry24_ResetZero,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1113,6 +1120,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E3C0,AnmInterpHelpers::Color3Set,18,exact,100.00,anm-interp-color3-set,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E3E0,AnmInterp<AnmColor3>::SetVel1,18,exact,100.00,anm-interp-color3-set-vel1,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E400,AnmInterp<AnmColor3>::SetVel2,18,exact,100.00,anm-interp-color3-set-vel2,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0045E430,AnmVm::UnpackRgbBytes,20,exact,100.00,tw1-unpack-rgb-bytes,linked-pe-exact
 0x0045E450,AnmInterp<AnmColor3>::SetStart,17,exact,100.00,anm-interp-color3-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 17-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E470,AnmInterp<AnmColor3>::SetGoal,18,exact,100.00,anm-interp-color3-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E490,AnmInterp<AnmColor3>::ResetTimer,52,exact,100.00,anm-interp-color3-reset-timer,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 52-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1129,8 +1137,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E770,AnmDrawLeaf::ApplyState,416,exact,100.00,anm-renderer-apply-vm-state,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 416-byte primary-TU PDB contribution; all 21 reviewed fields and physical tails replay with zero byte differences.
 0x0045EF60,FlushAnmSpriteBatch,213,exact,100.00,anm-manager-flush-sprite-batch,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 213-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045F040,AnmDrawLeaf::AppendSprite,138,exact,100.00,anm-sprite-append,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 138-byte primary-TU PDB contribution; all 0 reviewed fields and physical tails replay with zero byte differences.
+0x0045F0D0,AnmManager::AllocQuad,25,exact,100.00,tw1-anm-alloc-quad,linked-pe-exact
 0x00461370,th128::Zc10BuildRibbonU,248,exact,100.00,zc10-build-ribbon-u,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461470,th128::Zc10BuildRibbonV,248,exact,100.00,zc10-build-ribbon-v,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
+0x00461570,AnmVm::FillVertexColors,34,exact,100.00,tw1-fill-vertex-colors,linked-pe-exact
 0x00461760,AdcwAnmManager::DrawTriangleStrip2D,335,exact,100.00,adcw_draw_triangle_strip_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_strip_2d.json
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3

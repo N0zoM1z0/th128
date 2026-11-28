@@ -97,6 +97,7 @@ AnmInterpHelpers::UpdateAnmVmArray
 AnmInterpHelpers::Vec2Scale
 AnmInterpHelpers::Vec2Set
 AnmInterpHelpers::Vec2Sub
+AnmManager::AllocQuad
 AnmManager::AreAllAnmsLoaded
 AnmManager::CleanupVm
 AnmManager::DrawFilledCircle
@@ -167,6 +168,7 @@ AnmTextureEntry::UploadTextureRegion
 AnmViewportTan
 AnmVm::AnmVm
 AnmVm::Draw
+AnmVm::FillVertexColors
 AnmVm::RegisterUiVmAtHead
 AnmVm::RegisterUiVmAtTail
 AnmVm::RegisterWorldVmAtHead
@@ -183,6 +185,7 @@ AnmVm::SetSecondaryColorTransition
 AnmVm::SetSecondaryEffectState
 AnmVm::SetSecondaryScaleTransition
 AnmVm::StartEffect10
+AnmVm::UnpackRgbBytes
 AnmVm::Update
 AnmVmEffect10Vertex::SetPolar
 AnmVmEffect10Vertex::SetPolarForUpdate
@@ -714,6 +717,7 @@ EndVmMini::SetFlag2
 EndVmMini::SetMode0D
 EndVmMini::SetPos464
 Enemy::GetFloatVar
+Enemy::SetTimeInterrupt
 EnemyManager::SpawnEnemy
 EnemyMgrMini::GetField65DDC
 EnemyMgrMini::SetFlag6B1FCBit2
@@ -877,6 +881,8 @@ GtSoundSlot::StopAndSaveStatus
 GtStopAllSoundBuffers
 GtTimestampObj::Save
 Gui::SetBossTimer
+Help::SetFlagBit1
+Help::SetFlagBit3
 HelpInf::Create
 HelpInf::CreateVm
 HelpInf::Destroy
@@ -928,6 +934,7 @@ InterpolateScale
 InterpolateVector
 InvertTextImageAlpha
 IsWindowMinimized
+ItemManager::OnTickGate
 ItemManager::~ItemManager
 LaserBeamInf::Slot00
 LaserCurveInf::Slot00
@@ -1073,6 +1080,7 @@ LwbTitleBootWait
 MapJoyButtonBit
 MapJoyButtonByte
 McwSoundTest::~McwSoundTest
+Menu::ZeroState
 MenuCursor::Move
 MenuCursor::Pop
 MenuCursor::Push
@@ -1114,6 +1122,7 @@ PbwArchive::FindEntry
 PbwArchive::GetEntrySize
 PbwGetTime64
 PbwLzssReplaceNode
+Player::SetFlagBit1
 PlayerMini::GetPosPtr
 PlayerMini::SetFloat87B0
 PollKeyboardState
@@ -1378,6 +1387,7 @@ UpdateAnmVmEffect10
 UpdateInputSlot
 UpdatePostPresentReplay
 UpdatePostPresentTiming
+Util::DecryptString
 Vec2LengthSq
 WaveDebugLog
 WfSoundManager::StopStreamingBgm

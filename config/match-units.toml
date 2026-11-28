@@ -25806,3 +25806,149 @@ symbol = "?Sw1InitReplayHeader@th128@@YAXPAUSw1ReplayHeader@1@@Z"
 target_address = 0x004425C0
 size = 46
 linkages = []
+
+[units.tw1-decrypt-string]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Util::DecryptString"]
+symbol = "?Tw1DecryptString@th128@@YAPADPBD@Z"
+target_address = 0x00424A30
+size = 41
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_Tw1DecryptBuf@th128@@3PADA", target = 0x004DB980 },
+  { offset = 35, type = "DIR32", symbol = "?g_Tw1DecryptBuf@th128@@3PADA", target = 0x004DB980 },
+]
+
+[units.tw1-fill-vertex-colors]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["AnmVm::FillVertexColors"]
+symbol = "?Tw1FillVertexColors@th128@@YAHPAUTw1Vertex28@1@PAUTw1Vm3F0@1@H@Z"
+target_address = 0x00461570
+size = 34
+linkages = []
+
+[units.tw1-set-interrupt]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Enemy::SetTimeInterrupt"]
+symbol = "?Tw1SetInterrupt@th128@@YAXPAUTw1Enemy@1@HHH@Z"
+target_address = 0x0041DE30
+size = 30
+linkages = []
+
+[units.tw1-zero-8-dwords]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Menu::ZeroState"]
+symbol = "?Tw1Zero8Dwords@th128@@YAXPAH@Z"
+target_address = 0x00411DE0
+size = 26
+linkages = []
+
+[units.tw1-item-mgr-tick-gate]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["ItemManager::OnTickGate"]
+symbol = "?Tw1ItemMgrTickGate@th128@@YAHXZ"
+target_address = 0x00442070
+size = 26
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Tw1GameState@th128@@3PAUTw1GameState@1@A", target = 0x004B8954 },
+  { offset = 22, type = "REL32", symbol = "?Tw1ItemMgrTick@th128@@YAHXZ", target = 0x004414E0 },
+]
+
+[units.tw1-anm-alloc-quad]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["AnmManager::AllocQuad"]
+symbol = "?Tw1AnmAllocQuad@th128@@YAPAXPAUTw1AnmMgr@1@@Z"
+target_address = 0x0045F0D0
+size = 25
+linkages = []
+
+[units.tw1-set-bit3]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Help::SetFlagBit3"]
+symbol = "?Tw1SetBit3@th128@@YAXPAUTw1Flags90@1@H@Z"
+target_address = 0x004275F0
+size = 23
+linkages = []
+
+[units.tw1-unpack-rgb-bytes]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["AnmVm::UnpackRgbBytes"]
+symbol = "?Tw1UnpackRgbBytes@th128@@YAXPBEPAUTw1Vec3i@1@@Z"
+target_address = 0x0045E430
+size = 20
+linkages = []
+
+[units.tw1-set-bit1-a]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Help::SetFlagBit1"]
+symbol = "?Tw1SetBit1A@th128@@YAXPAUTw1Flags90@1@H@Z"
+target_address = 0x00427610
+size = 19
+linkages = []
+
+[units.tw1-set-bit1-b]
+artifact_kind = "linked-pe"
+source = "src/TinyWave01.cpp"
+inputs = ["src/TinyWave01.hpp"]
+support_sources = ["probes/tiny-wave01-context.cpp"]
+output_dir = "build/match-linked/TinyWave01"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyWave01Probe@16"
+functions = ["Player::SetFlagBit1"]
+symbol = "?Tw1SetBit1B@th128@@YAXPAUTw1Flags438EC@1@H@Z"
+target_address = 0x0043A380
+size = 19
+linkages = []

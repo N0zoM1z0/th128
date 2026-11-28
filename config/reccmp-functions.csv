@@ -302,6 +302,7 @@ EffCursorMini::GetValue,0x00411D50,function
 EffNoOp411D60,0x00411D60,function
 EffCursorMini::ResetMenu,0x00411D70,function
 EffEnemyMgrMini::DisableBoth,0x00411DA0,function
+Menu::ZeroState,0x00411DE0,function
 EffZero24Global::EffZero24Global,0x00411E20,function
 CbeInit411e50,0x00411E50,function
 SgwItemMgr::~SgwItemMgr,0x00411F50,function
@@ -447,6 +448,7 @@ EmEnemyMgr::DamageInCircle2,0x00417EF0,function
 th128::ZcEnemy::GetIntVarPtr,0x0041D140,function
 Enemy::GetFloatVar,0x0041D2C0,function
 th128::ZcEnemy::GetFloatVarPtr,0x0041DC20,function
+Enemy::SetTimeInterrupt,0x0041DE30,function
 ZcaDropOwner::SetDrop,0x0041DE50,function
 EmSlotsObj::SetSlotF0C,0x0041DE90,function
 EmNoOp41E450,0x0041E450,function
@@ -527,6 +529,7 @@ GdGuiObj::DestroySelf,0x00421070,function
 GdGuiObj::DestroyGlobal,0x00421090,function
 CbkGui::Draw,0x004225F0,function
 GdGuiObj::CalcHook,0x00422D60,function
+Util::DecryptString,0x00424A30,function
 PopupNotifications::Show,0x00424B80,function
 th128::Oc1HideGuiAnms,0x00425340,function
 th128::Oc1ShowGuiAnms,0x004255B0,function
@@ -589,6 +592,8 @@ GtReplayMgr::DisableBoth,0x00427580,function
 GtGlobalsObj::Inc68Clamp9,0x004275B0,function
 GtGlobalsObj::Get58,0x004275D0,function
 GtGlobalsObj::Set0C1AndClear10,0x004275E0,function
+Help::SetFlagBit3,0x004275F0,function
+Help::SetFlagBit1,0x00427610,function
 GtGlobalsObj::SetFlag0,0x00427630,function
 GtGlobalsObj::GetFlag1,0x00427650,function
 GtGlobalsObj::Get1C,0x00427660,function
@@ -790,6 +795,7 @@ SpPlayer::GetPosED8,0x0043A310,function
 SpPlayer::GetPosEF0,0x0043A320,function
 SpPlayer::GetPosEFC,0x0043A330,function
 SpPlayer::ResetAllOptFlags,0x0043A340,function
+Player::SetFlagBit1,0x0043A380,function
 SpFlag10::SpFlag10,0x0043A520,function
 SpFlagC8::SpFlagC8,0x0043A530,function
 SpFlag5C::SpFlag5C,0x0043A540,function
@@ -831,6 +837,7 @@ RibReplayMgr::Initialize,0x00440990,function
 EbaCreateReplayA,0x00441000,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function
 PrReplayMgr::GetFastForwardStepB,0x00442030,function
+ItemManager::OnTickGate,0x00442070,function
 th128::Zc3ReplayStageInit,0x00442210,function
 PrReplayMgr::GetTagStr,0x00442360,function
 PrStageEntry24::ResetZero,0x00442380,function
@@ -1154,6 +1161,7 @@ AnmInterp<AnmColor3>::SetDuration,0x0045E3B0,function
 AnmInterpHelpers::Color3Set,0x0045E3C0,function
 AnmInterp<AnmColor3>::SetVel1,0x0045E3E0,function
 AnmInterp<AnmColor3>::SetVel2,0x0045E400,function
+AnmVm::UnpackRgbBytes,0x0045E430,function
 AnmInterp<AnmColor3>::SetStart,0x0045E450,function
 AnmInterp<AnmColor3>::SetGoal,0x0045E470,function
 AnmInterp<AnmColor3>::ResetTimer,0x0045E490,function
@@ -1173,6 +1181,7 @@ AnmDrawLeaf::SubmitSprite,0x0045E920,function
 AnmDrawLeaf::ResetBuffers,0x0045EF20,function
 FlushAnmSpriteBatch,0x0045EF60,function
 AnmDrawLeaf::AppendSprite,0x0045F040,function
+AnmManager::AllocQuad,0x0045F0D0,function
 BuildAnmVmViewCornersMode0,0x0045F110,function
 AnmDrawLeaf::PixelAlignedSprite,0x0045F5D0,function
 BuildAnmVmViewCornersMode23,0x0045F610,function
@@ -1182,6 +1191,7 @@ AnmDrawLeaf::RotatedSprite,0x0045FD40,function
 AnmDrawLeaf::AlternateRotatedSprite,0x0045FD70,function
 th128::Zc10BuildRibbonU,0x00461370,function
 th128::Zc10BuildRibbonV,0x00461470,function
+AnmVm::FillVertexColors,0x00461570,function
 AdcwAnmManager::DrawTriangleStrip2D,0x00461760,function
 AdcwAnmManager::DrawTriangleFan2D,0x004618B0,function
 DrawAnmVmVertices,0x00461A00,function
