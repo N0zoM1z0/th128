@@ -285,6 +285,7 @@ EffClear0B::Clear,0x00410CA0,function
 EffAdd4B4D60,0x00410CB0,function
 ZunTimer::operator>,0x00410CD0,function
 EffGet04::Get,0x00410CF0,function
+Rng::SignedAngle,0x00410D00,function
 EffNoOp410D70,0x00410D70,function
 AnmHelpers::IsVmAlive,0x00410DA0,function
 EffPtrArray::FreeAll,0x00410DC0,function
@@ -871,6 +872,7 @@ PrInputFlags::IsFlag50ACSet,0x0043E520,function
 PrInputFlags::Get11C0,0x0043E540,function
 PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
+Spinner::Randomize,0x00440640,function
 PrPlayerExact::ClearTargetId,0x00440720,function
 PrBulletHit::AddField18,0x004407C0,function
 PrAngleDiffB,0x004407F0,function
@@ -1142,6 +1144,7 @@ SfwScreenEffect::OnCalcShakeA,0x00457010,function
 ScreenEffect::OnDeleted,0x00457270,function
 ScreenEffect::Start,0x00457360,function
 LwbSimpleChainOwner::~LwbSimpleChainOwner,0x004574F0,function
+Rng::Below,0x004575A0,function
 th128::SaNoOp4575C0,0x004575C0,function
 th128::SaInitSoundThread,0x004575D0,function
 th128::SaRequestSoundStop,0x00457620,function

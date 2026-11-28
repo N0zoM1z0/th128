@@ -1234,6 +1234,7 @@ ResetViewTransitionTimer
 ResolveAnmVmId
 RestoreSupervisorSurfaces
 RibReplayMgr::Initialize
+Rng::Below
 Rng::GetAngle
 Rng::GetFloat
 Rng::GetFloatScaled
@@ -1241,6 +1242,7 @@ Rng::GetFloatSigned
 Rng::GetFloatSignedScaled
 Rng::GetU16
 Rng::GetU32
+Rng::SignedAngle
 RswScoreFile::LoadAndParse
 RswScoreFile::RswScoreFile
 RunAdaptiveFrame
@@ -1336,6 +1338,7 @@ SpSupervisor::UnlockCritSec
 SpSyncStageInfoPtr
 SpVm428::GetSub428Field04
 SpWriteWord
+Spinner::Randomize
 SptInf::Slot00
 SptInf::Slot01
 SptInf::Slot02

@@ -277,6 +277,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410CB0,EffAdd4B4D60,22,exact,100.00,eff-add-4b4d60,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410CD0,ZunTimer::operator>,18,exact,100.00,zun-timer-greater,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00410CF0,EffGet04::Get,4,exact,100.00,eff-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410D00,Rng::SignedAngle,66,exact,100.00,ow16-rand-angle,linked-pe cold replay exact match (66B)
 0x00410D70,EffNoOp410D70,1,exact,100.00,eff-noop-410d70,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410DA0,AnmHelpers::IsVmAlive,30,exact,100.00,ow13-is-vm-alive,linked-pe cold replay exact match (30B)
 0x00410DC0,EffPtrArray::FreeAll,83,exact,100.00,eff-ptr-array-free-all,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -850,6 +851,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E540,PrInputFlags::Get11C0,7,exact,100.00,PrInputFlags_Get11C0,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E550,PrEnemyMgr::Get6B218,12,exact,100.00,PrEnemyMgr_Get6B218,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E560,PrComputeBoxBounds,47,exact,100.00,PrComputeBoxBounds,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x00440640,Spinner::Randomize,71,exact,100.00,ow16-randomize-spin,linked-pe cold replay exact match (71B)
 0x00440720,PrPlayerExact::ClearTargetId,52,exact,100.00,PrPlayerExact_ClearTargetId,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407C0,PrBulletHit::AddField18,16,exact,100.00,PrBulletHit_AddField18,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407F0,PrAngleDiffB,99,exact,100.00,PrAngleDiffB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1106,6 +1108,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00457270,ScreenEffect::OnDeleted,27,exact,100.00,ow12-screen-effect-deleted,linked-pe cold replay exact match (27B)
 0x00457360,ScreenEffect::Start,400,exact,100.00,ow10-screen-effect-start,linked-pe cold replay exact match (400B)
 0x004574F0,LwbSimpleChainOwner::~LwbSimpleChainOwner,166,exact,100.00,lwb-simple-chain-dtor,compare-linked-function.py --unit lwb-simple-chain-dtor
+0x004575A0,Rng::Below,19,exact,100.00,ow16-rand-below,linked-pe cold replay exact match (19B)
 0x004575C0,th128::SaNoOp4575C0,1,exact,100.00,SaNoOp4575C0,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
 0x004575D0,th128::SaInitSoundThread,69,exact,100.00,SaInitSoundThread,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
 0x00457620,th128::SaRequestSoundStop,13,exact,100.00,SaRequestSoundStop,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe

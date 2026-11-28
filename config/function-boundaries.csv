@@ -417,7 +417,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410CB0,0x00410CC5,reviewed,high,eff-add-4b4d60-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410CD0,0x00410CE1,reviewed,high,zun-timer-greater-boundary,Complete 18-byte body from PUSH EBP to RET 4 between CC padding; no interior references.
 0x00410CF0,0x00410CF3,reviewed,high,eff-get-04-boundary,Verified exact VC10 /GL linked-pe extent
-0x00410D00,0x00410D41,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00410D00..0x00410D41 (66 bytes) ends with ret; then padding-then-start 0x00410D50
+0x00410D00,0x00410D41,reviewed,high,ow16-rand-angle-boundary,target-exact
 0x00410D50,0x00410D6F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00410D50..0x00410D6F (32 bytes) ends with ret; then adjacent-start 0x00410D70; WEAK: no call, jump, pointer or vtable reference found"
 0x00410D70,0x00410D70,reviewed,high,eff-noop-410d70-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410D80,0x00410D9F,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00410D80..0x00410D9F (32 bytes) ends with ret; then adjacent-start 0x00410DA0
@@ -1372,7 +1372,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004404B0,0x0044057D,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x004404B0..0x0044057D (206 bytes) ends with ret; then padding-then-start 0x00440580
 0x00440580,0x004405E6,reviewed,high,bdesc-exact,start padding; refs datax2; descent body 0x00440580..0x004405E6 (103 bytes) ends with ret; then padding-then-start 0x004405F0
 0x004405F0,0x00440633,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs datax1; descent body 0x004405F0..0x00440633 (68 bytes) ends with ret; then padding-then-start 0x00440640
-0x00440640,0x00440686,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00440640..0x00440686 (71 bytes) ends with ret; then padding-then-start 0x00440690
+0x00440640,0x00440686,reviewed,high,ow16-randomize-spin-boundary,target-exact
 0x00440690,0x0044071C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00440690..0x0044071C (141 bytes) ends with ret; then padding-then-start 0x00440720
 0x00440720,0x00440753,reviewed,high,PrPlayerExact_ClearTargetId-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440760,0x0044078E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440760..0x0044078E (47 bytes) ends with ret; then padding-then-start 0x00440790; WEAK: no call, jump, pointer or vtable reference found"
@@ -1788,7 +1788,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457320,0x0045735A,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00457320..0x0045735A (59 bytes) ends with ret; then padding-then-start 0x00457360; WEAK: no call, jump, pointer or vtable reference found"
 0x00457360,0x004574EF,reviewed,high,ow10-screen-effect-start-boundary,target-exact
 0x004574F0,0x00457595,reviewed,high,lwb-simple-chain-dtor-boundary,0x004574F0..0x00457595
-0x004575A0,0x004575B2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004575A0..0x004575B2 (19 bytes) ends with ret; then padding-then-start 0x004575C0; WEAK: no call, jump, pointer or vtable reference found"
+0x004575A0,0x004575B2,reviewed,high,ow16-rand-below-boundary,target-exact
 0x004575C0,0x004575C0,reviewed,high,SaNoOp4575C0-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
 0x004575D0,0x00457614,reviewed,high,SaInitSoundThread-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
 0x00457620,0x0045762C,reviewed,high,SaRequestSoundStop-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
