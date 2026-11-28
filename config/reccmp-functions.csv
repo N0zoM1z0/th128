@@ -329,8 +329,10 @@ VertexStrip::CopyPairsToVms,0x00412700,function
 EndMesh::HideAll,0x00412790,function
 EndMesh::ShowAll,0x004127C0,function
 EndMesh::SetBlendMode,0x004127F0,function
+AnmVmEffects::StartRingRed,0x00412830,function
 AnmVmEffectNoop412B30,0x00412B30,function
 AnmVmEffectNoop412B40,0x00412B40,function
+AnmVmEffects::StartRingGreen,0x00412B50,function
 StartAnmVmEffect06,0x00412C80,function
 AnmVmEffectNoop412DF0,0x00412DF0,function
 AnmVmEffectNoop412E00,0x00412E00,function

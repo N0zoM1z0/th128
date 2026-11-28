@@ -209,6 +209,8 @@ AnmVmEffectNoop412B30
 AnmVmEffectNoop412B40
 AnmVmEffectNoop412DF0
 AnmVmEffectNoop412E00
+AnmVmEffects::StartRingGreen
+AnmVmEffects::StartRingRed
 AnmVmSetScale
 AnmVmSetScale2
 AnmVmSetScaleX
