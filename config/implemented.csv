@@ -256,6 +256,14 @@ AsciiZero34::Zero
 AsciiZero44A::Zero
 AsciiZero44B::Zero
 BgScript::JumpToLabel
+Bgm::FadeOut
+Bgm::Pause
+Bgm::PlayAndMarkHeard
+Bgm::PlayFile
+Bgm::PlayHeard
+Bgm::Restart
+Bgm::SetVolume
+Bgm::Unpause
 BgmStreamView::HasField10
 BgmStreamView::SetFadeOut
 BombInfMini::IsActive
@@ -887,6 +895,7 @@ GtSet1CMul1000
 GtSoundSlot::StopAndSaveStatus
 GtStopAllSoundBuffers
 GtTimestampObj::Save
+Gui::AddBomb
 Gui::EndBonus
 Gui::SetBossTimer
 Help::SetFlagBit1

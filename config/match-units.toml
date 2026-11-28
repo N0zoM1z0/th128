@@ -26288,3 +26288,192 @@ linkages = [
   { offset = 81, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A66F0 },
   { offset = 92, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
 ]
+
+[units.ow8-play-bgm-file]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::PlayFile"]
+symbol = "?Ow8PlayBgmFile@th128@@YGHHPBD@Z"
+target_address = 0x00434880
+size = 114
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 53, type = "REL32", symbol = "_strrchr", target = 0x00473400 },
+  { offset = 83, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 88, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 104, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.ow8-play-bgm-mark-heard]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::PlayAndMarkHeard"]
+symbol = "?Ow8PlayBgmAndMarkHeard@th128@@YGHHPBD@Z"
+target_address = 0x00434970
+size = 123
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 53, type = "REL32", symbol = "_strrchr", target = 0x00473400 },
+  { offset = 59, type = "DIR32", symbol = "?g_Ow8ScoreFile@th128@@3PAUOw8ScoreFile@1@A", target = 0x004B8A88 },
+  { offset = 87, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 100, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 113, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.ow8-bgm-set-volume]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::SetVolume"]
+symbol = "?Ow8BgmSetVolume@th128@@YAXPAUSoundManager@@@Z"
+target_address = 0x0044F540
+size = 17
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "??_C@_06EAGAPDIF@SetVol?$AA@", target = 0x004A46D0 },
+  { offset = 11, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+]
+
+[units.ow8-bgm-unpause]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::Unpause"]
+symbol = "?Ow8BgmUnpause@th128@@YAXXZ"
+target_address = 0x00439EB0
+size = 22
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "??_C@_07OGJCKFMD@UnPause?$AA@", target = 0x004A3754 },
+  { offset = 11, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 16, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+]
+
+[units.ow8-bgm-pause]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::Pause"]
+symbol = "?Ow8BgmPause@th128@@YAXXZ"
+target_address = 0x00439F30
+size = 22
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "??_C@_05PEDNBBBD@Pause?$AA@", target = 0x004A374C },
+  { offset = 11, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 16, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+]
+
+[units.ow8-bgm-restart]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::Restart"]
+symbol = "?Ow8BgmRestart@th128@@YAHXZ"
+target_address = 0x004349F0
+size = 44
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_Ow8SoundFlags@th128@@3IA", target = 0x004D3068 },
+  { offset = 11, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A2FAC },
+  { offset = 16, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 25, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 36, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+]
+
+[units.ow8-bgm-play-heard]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::PlayHeard"]
+symbol = "?Ow8BgmPlayHeard@th128@@YGHHH@Z"
+target_address = 0x00434900
+size = 77
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_Ow8SoundFlags@th128@@3IA", target = 0x004D3068 },
+  { offset = 18, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A2FAC },
+  { offset = 23, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 28, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 39, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A2FAC },
+  { offset = 44, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 49, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 55, type = "DIR32", symbol = "?g_Ow8ScoreFile@th128@@3PAUOw8ScoreFile@1@A", target = 0x004B8A88 },
+]
+
+[units.ow8-bgm-fade-out]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Bgm::FadeOut"]
+symbol = "?Ow8BgmFadeOut@th128@@YGHM@Z"
+target_address = 0x00434A20
+size = 80
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_Ow8TimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 51, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 59, type = "DIR32", symbol = "??_C@_00CNPNBAHC@?$AA@", target = 0x004A28BD },
+  { offset = 64, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 69, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+]
+
+[units.ow8-add-bomb]
+artifact_kind = "linked-pe"
+source = "src/OpusWave08.cpp"
+inputs = ["src/OpusWave08.hpp"]
+support_sources = ["probes/opus-wave08-context.cpp", "src/SoundManager.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave08"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave08Probe@12"
+functions = ["Gui::AddBomb"]
+symbol = "?Ow8AddBomb@th128@@YAXXZ"
+target_address = 0x004270C0
+size = 64
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Ow8Game@th128@@3UOw8GameGlobals@1@A", target = 0x004B4CC0, addend = 68 },
+  { offset = 7, type = "DIR32", symbol = "?g_Ow8Game@th128@@3UOw8GameGlobals@1@A", target = 0x004B4CC0, addend = 68 },
+  { offset = 18, type = "DIR32", symbol = "?g_Ow8Game@th128@@3UOw8GameGlobals@1@A", target = 0x004B4CC0, addend = 68 },
+  { offset = 34, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 39, type = "DIR32", symbol = "?g_Ow8Game@th128@@3UOw8GameGlobals@1@A", target = 0x004B4CC0, addend = 72 },
+  { offset = 45, type = "DIR32", symbol = "?g_Ow8Game@th128@@3UOw8GameGlobals@1@A", target = 0x004B4CC0, addend = 68 },
+  { offset = 51, type = "DIR32", symbol = "?g_Ow8Gui@th128@@3PAUOw8MeterOwner@1@A", target = 0x004B8950 },
+  { offset = 59, type = "REL32", symbol = "?Ow8UpdateMeterB@th128@@YGXPAUOw8MeterOwner@1@HH@Z", target = 0x0041FD50 },
+]

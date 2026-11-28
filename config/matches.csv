@@ -581,6 +581,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00426EE0,GtGameThread::ClearAnmIfNotFlag2,43,exact,100.00,gt-game-thread-clear-anm,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426F90,GtCopyToPathBuf,65,exact,100.00,gt-copy-to-path-buf,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427070,GtAddGrazeOrPoints,72,exact,100.00,gt-add-graze-or-points,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x004270C0,Gui::AddBomb,64,exact,100.00,ow8-add-bomb,linked-pe cold replay exact match (64B)
 0x00427150,GtDecrementBomb,57,exact,100.00,gt-decrement-bomb,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427190,GtGlobalsObj::Set44AndUpdateGui,37,exact,100.00,gt-globals-set44-update-gui,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004271C0,Gauge::GetRank,151,exact,100.00,ow2-gauge-get-rank,linked-pe cold replay exact match (151B)
@@ -729,6 +730,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00434270,WriteSupervisorScreenshot,352,exact,100.00,supervisor-write-screenshot,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 352-byte primary-TU PDB contribution and all 34 reviewed absolute/relative fields reproduce with zero byte differences. The real capture/writer/FileSystem bodies remain in the linked context.
 0x004343D0,CaptureSupervisorScreenshot,520,exact,100.00,supervisor-capture-screenshot,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 520-byte primary-TU PDB contribution and all 39 reviewed absolute/relative fields reproduce with zero byte differences. The real capture/writer/FileSystem bodies remain in the linked context.
 0x004345E0,MpwSupervisor::LoadConfig,671,exact,100.00,mpw_load_config,build/match-linked/MotherPauseWave/mpw_load_config.json
+0x00434880,Bgm::PlayFile,114,exact,100.00,ow8-play-bgm-file,linked-pe cold replay exact match (114B)
+0x00434900,Bgm::PlayHeard,77,exact,100.00,ow8-bgm-play-heard,linked-pe cold replay exact match (77B)
+0x00434970,Bgm::PlayAndMarkHeard,123,exact,100.00,ow8-play-bgm-mark-heard,linked-pe cold replay exact match (123B)
+0x004349F0,Bgm::Restart,44,exact,100.00,ow8-bgm-restart,linked-pe cold replay exact match (44B)
+0x00434A20,Bgm::FadeOut,80,exact,100.00,ow8-bgm-fade-out,linked-pe cold replay exact match (80B)
 0x00434A70,AnmFogState::Enable,54,exact,100.00,anm-fog-enable,"Cold pinned VC10 RTM /GL /Ob1 /Oy- replay; complete 54-byte primary-TU PDB contribution, g_AnmManager DIR32 at +12 and real FlushSpriteBatch REL32 at +17; zero differences."
 0x00434AB0,AnmFogState::Disable,54,exact,100.00,anm-fog-disable,"Cold pinned VC10 RTM /GL /Ob1 /Oy- replay; complete 54-byte primary-TU PDB contribution, g_AnmManager DIR32 at +12 and real FlushSpriteBatch REL32 at +17; zero differences."
 0x00434BC0,CbgCheckReplayVersion,233,exact,100.00,cbg-check-replay-ver,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
@@ -774,8 +780,10 @@ address,name,size,status,match_percent,unit,evidence
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00439E90,SpArrayD4::Push90,20,exact,100.00,SpArrayD4_Push90,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x00439EB0,Bgm::Unpause,22,exact,100.00,ow8-bgm-unpause,linked-pe cold replay exact match (22B)
 0x00439ED0,SpSoundSlot::Resume,32,exact,100.00,SpSoundSlot_Resume,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439EF0,SpResumeAllSoundBuffers,50,exact,100.00,SpResumeAllSoundBuffers,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x00439F30,Bgm::Pause,22,exact,100.00,ow8-bgm-pause,linked-pe cold replay exact match (22B)
 0x00439F50,SpCaptureMgr::AllocSlot,102,exact,100.00,SpCaptureMgr_AllocSlot,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439FC0,SpVm428::GetSub428Field04,10,exact,100.00,SpVm428_GetSub428Field04,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A070,SpGameThread::Get14,9,exact,100.00,SpGameThread_Get14,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -914,6 +922,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044F420,TaObjD4::ZeroD4,11,exact,100.00,TaObjD4_ZeroD4,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F430,CblScoreTable::GetStageValue,156,exact,100.00,cbl-score-table-get-stage-value,compare-linked-function.py --unit cbl-score-table-get-stage-value
 0x0044F4D0,TaRouteStageToIndexSwitch,104,exact,100.00,TaRouteStageToIndexSwitch,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x0044F540,Bgm::SetVolume,17,exact,100.00,ow8-bgm-set-volume,linked-pe cold replay exact match (17B)
 0x0044F560,TaClearFlag4B4D50Bit4,8,exact,100.00,TaClearFlag4B4D50Bit4,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F570,TaObj04::GetPlus7,6,exact,100.00,TaObj04_GetPlus7,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F580,TaAnmMgr::GetSlot4E90C0,8,exact,100.00,TaAnmMgr_GetSlot4E90C0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

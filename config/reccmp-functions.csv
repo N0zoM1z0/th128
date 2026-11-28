@@ -590,6 +590,7 @@ GtGameThread::DrawHook,0x00426ED0,function
 GtGameThread::ClearAnmIfNotFlag2,0x00426EE0,function
 GtCopyToPathBuf,0x00426F90,function
 GtAddGrazeOrPoints,0x00427070,function
+Gui::AddBomb,0x004270C0,function
 GtDecrementBomb,0x00427150,function
 GtGlobalsObj::Set44AndUpdateGui,0x00427190,function
 Gauge::GetRank,0x004271C0,function
@@ -749,6 +750,11 @@ MpwRegisterSupervisorChains,0x00433F80,function
 WriteSupervisorScreenshot,0x00434270,function
 CaptureSupervisorScreenshot,0x004343D0,function
 MpwSupervisor::LoadConfig,0x004345E0,function
+Bgm::PlayFile,0x00434880,function
+Bgm::PlayHeard,0x00434900,function
+Bgm::PlayAndMarkHeard,0x00434970,function
+Bgm::Restart,0x004349F0,function
+Bgm::FadeOut,0x00434A20,function
 AnmFogState::Enable,0x00434A70,function
 AnmFogState::Disable,0x00434AB0,function
 CbgCheckReplayVersion,0x00434BC0,function
@@ -795,8 +801,10 @@ SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
 SpArrayD4::Push90,0x00439E90,function
+Bgm::Unpause,0x00439EB0,function
 SpSoundSlot::Resume,0x00439ED0,function
 SpResumeAllSoundBuffers,0x00439EF0,function
+Bgm::Pause,0x00439F30,function
 SpCaptureMgr::AllocSlot,0x00439F50,function
 SpVm428::GetSub428Field04,0x00439FC0,function
 SpGameThread::Get14,0x0043A070,function
@@ -935,6 +943,7 @@ TaObj04::IsPos0,0x0044F400,function
 TaObjD4::ZeroD4,0x0044F420,function
 CblScoreTable::GetStageValue,0x0044F430,function
 TaRouteStageToIndexSwitch,0x0044F4D0,function
+Bgm::SetVolume,0x0044F540,function
 TaClearFlag4B4D50Bit4,0x0044F560,function
 TaObj04::GetPlus7,0x0044F570,function
 TaAnmMgr::GetSlot4E90C0,0x0044F580,function
