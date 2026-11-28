@@ -216,7 +216,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407E60,0x00407E62,reviewed,high,bullet-ret0-407e60-boundary,target-exact
 0x00407E70,0x00407E81,reviewed,high,zun-timer-equal-boundary,Complete 18-byte body from PUSH EBP to RET 4 between CC padding; no interior references.
 0x00407E90,0x00407EA9,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00407E90..0x00407EA9 (26 bytes) ends with ret; then padding-then-start 0x00407EB0; WEAK: no call, jump, pointer or vtable reference found"
-0x00407EB0,0x00407EBF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00407EB0..0x00407EBF (16 bytes) ends with ret; then adjacent-start 0x00407EC0; WEAK: no call, jump, pointer or vtable reference found"
+0x00407EB0,0x00407EBF,reviewed,high,ow13-stop-vm-interrupt1-boundary,target-exact
 0x00407EC0,0x00407FA3,reviewed,high,bdesc-exact,start after-terminator; refs callx39; descent body 0x00407EC0..0x00407FA3 (228 bytes) ends with ret; then padding-then-start 0x00407FB0
 0x00407FB0,0x00408054,reviewed,high,bullet-item-reset-timers-boundary,target-exact
 0x00408060,0x00408080,reviewed,high,bullet-sub380-reset-boundary,target-exact
@@ -421,7 +421,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410D50,0x00410D6F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00410D50..0x00410D6F (32 bytes) ends with ret; then adjacent-start 0x00410D70; WEAK: no call, jump, pointer or vtable reference found"
 0x00410D70,0x00410D70,reviewed,high,eff-noop-410d70-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410D80,0x00410D9F,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00410D80..0x00410D9F (32 bytes) ends with ret; then adjacent-start 0x00410DA0
-0x00410DA0,0x00410DBD,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x00410DA0..0x00410DBD (30 bytes) ends with ret; then padding-then-start 0x00410DC0; WEAK: no call, jump, pointer or vtable reference found"
+0x00410DA0,0x00410DBD,reviewed,high,ow13-is-vm-alive-boundary,target-exact
 0x00410DC0,0x00410E12,reviewed,high,eff-ptr-array-free-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410E20,0x00410E4F,reviewed,high,eff-item-mgr-reset-pool-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410E50,0x00410E53,reviewed,high,eff-get-08-boundary,Verified exact VC10 /GL linked-pe extent
@@ -538,10 +538,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413A20,0x004140BF,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 75 bytes past 0x00414074; state applies to the proposed extent. start after-terminator; refs callx2; descent body 0x00413A20..0x004140BF (1696 bytes) ends with table; then adjacent-start 0x004140C0; tables 0x00414078+72; 1 filler hole(s)
 0x004140C0,0x00414111,reviewed,high,bnew-referenced,found by after-table-aligned; start after-table; refs immx1; descent body 0x004140C0..0x00414111 (82 bytes) ends with ret; then padding-then-start 0x00414120
 0x00414120,0x0041416B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414120..0x0041416B (76 bytes) ends with ret; then padding-then-start 0x00414170; WEAK: no call, jump, pointer or vtable reference found"
-0x00414170,0x00414195,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00414170..0x00414195 (38 bytes) ends with ret; then padding-then-start 0x004141A0
+0x00414170,0x00414195,reviewed,high,ow13-ascii-stop-pause-vm-boundary,target-exact
 0x004141A0,0x004141B9,reviewed,high,ecl-get-key-hold-frames-boundary,Verified exact VC10 /GL linked-pe extent
-0x004141C0,0x004141CF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004141C0..0x004141CF (16 bytes) ends with ret; then adjacent-start 0x004141D0; WEAK: no call, jump, pointer or vtable reference found"
-0x004141D0,0x004141DF,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x004141D0..0x004141DF (16 bytes) ends with ret; then adjacent-start 0x004141E0; WEAK: no call, jump, pointer or vtable reference found"
+0x004141C0,0x004141CF,reviewed,high,ow13-stop-vm-interrupt2-boundary,target-exact
+0x004141D0,0x004141DF,reviewed,high,ow13-stop-vm-interrupt3-boundary,target-exact
 0x004141E0,0x004141EE,reviewed,high,ecl-test-input-mask-boundary,Verified exact VC10 /GL linked-pe extent
 0x004141F0,0x004141F6,reviewed,high,ecl-get-84-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414200,0x00414207,reviewed,high,ecl-is-zero-0-boundary,Verified exact VC10 /GL linked-pe extent
@@ -603,7 +603,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414B00,0x00414B05,reviewed,high,drop-off-5004-get-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414B10,0x00414B16,reviewed,high,drop-deref-outer-get-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414B20,0x00414B25,reviewed,high,drop-off-11c8-get-boundary,Verified exact VC10 /GL linked-pe extent
-0x00414B30,0x00414B4C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00414B30..0x00414B4C (29 bytes) ends with ret; then padding-then-start 0x00414B50; WEAK: no call, jump, pointer or vtable reference found"
+0x00414B30,0x00414B4C,reviewed,high,ow13-resolve-vm-12a8-boundary,target-exact
 0x00414B50,0x00414B72,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00414B50..0x00414B72 (35 bytes) ends with ret; then padding-then-start 0x00414B80
 0x00414B80,0x00414C12,reviewed,high,zc13-reset-boss-struct-boundary,0x00414B80..0x00414C12 (147 bytes)
 0x00414C20,0x00414C24,reviewed,high,drop-flag30-clear-bit0-boundary,Verified exact VC10 /GL linked-pe extent
@@ -842,7 +842,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425A10,0x00425A35,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00425A10..0x00425A35 (38 bytes) ends with ret; then padding-then-start 0x00425A40; WEAK: no call, jump, pointer or vtable reference found"
 0x00425A40,0x00425A4F,reviewed,high,gd-replay-sub-bit0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425A50,0x00425A5C,reviewed,high,gd-stage-get-flag4-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425A60,0x00425A6F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00425A60..0x00425A6F (16 bytes) ends with ret; then adjacent-start 0x00425A70; WEAK: no call, jump, pointer or vtable reference found"
+0x00425A60,0x00425A6F,reviewed,high,ow13-stop-vm-interrupt8-boundary,target-exact
 0x00425A70,0x00425A7A,reviewed,high,gd-call-473090-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425A80,0x00425A8E,reviewed,high,gd-test-input-210-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425A90,0x00425AA9,reviewed,high,gd-get-hold-18c-boundary,Verified exact VC10 /GL linked-pe extent
@@ -870,7 +870,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425C10,0x00425C3C,reviewed,high,gd-vm-set-state3-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425C40,0x00425C60,reviewed,high,gd-vm-set-state-plus7-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425C70,0x00425C81,reviewed,high,gd-4b8924-get-flag3-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425C90,0x00425CA8,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00425C90..0x00425CA8 (25 bytes) ends with ret; then padding-then-start 0x00425CB0; WEAK: no call, jump, pointer or vtable reference found"
+0x00425C90,0x00425CA8,reviewed,high,ow13-gui-stop-primary-label-boundary,target-exact
 0x00425CB0,0x00425CD2,reviewed,high,gt-gui-is-banner-active-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425CE0,0x00425CF6,reviewed,high,gt-4b8940-enable-both-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425D00,0x00425D11,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425D00..0x00425D11 (18 bytes) ends with ret; then padding-then-start 0x00425D20; WEAK: no call, jump, pointer or vtable reference found"
@@ -1255,7 +1255,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00439E30,0x00439E40,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00439E30..0x00439E40 (17 bytes) ends with ret; then padding-then-start 0x00439E50; WEAK: no call, jump, pointer or vtable reference found"
 0x00439E50,0x00439E5F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00439E50..0x00439E5F (16 bytes) ends with ret; then adjacent-start 0x00439E60; WEAK: no call, jump, pointer or vtable reference found"
 0x00439E60,0x00439E71,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00439E60..0x00439E71 (18 bytes) ends with ret; then padding-then-start 0x00439E80; WEAK: no call, jump, pointer or vtable reference found"
-0x00439E80,0x00439E8F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00439E80..0x00439E8F (16 bytes) ends with ret; then adjacent-start 0x00439E90; WEAK: no call, jump, pointer or vtable reference found"
+0x00439E80,0x00439E8F,reviewed,high,ow13-stop-vm-interrupt6-boundary,target-exact
 0x00439E90,0x00439EA3,reviewed,high,SpArrayD4_Push90-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439EB0,0x00439EC5,reviewed,high,ow8-bgm-unpause-boundary,target-exact
 0x00439ED0,0x00439EEF,reviewed,high,SpSoundSlot_Resume-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -1277,7 +1277,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043A330,0x0043A33A,reviewed,high,SpPlayer_GetPosEFC-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A340,0x0043A375,reviewed,high,SpPlayer_ResetAllOptFlags-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A380,0x0043A392,reviewed,high,tw1-set-bit1-b-boundary,target-exact
-0x0043A3A0,0x0043A3BF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043A3A0..0x0043A3BF (32 bytes) ends with ret; then adjacent-start 0x0043A3C0; WEAK: no call, jump, pointer or vtable reference found"
+0x0043A3A0,0x0043A3BF,reviewed,high,ow13-is-vm-alive-6c-boundary,target-exact
 0x0043A3C0,0x0043A3F0,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0043A3C0..0x0043A3F0 (49 bytes) ends with ret; then padding-then-start 0x0043A400; WEAK: no call, jump, pointer or vtable reference found"
 0x0043A400,0x0043A51B,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0043A400..0x0043A51B (284 bytes) ends with ret; then padding-then-start 0x0043A520
 0x0043A520,0x0043A526,reviewed,high,SpFlag10_ctor-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe

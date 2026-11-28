@@ -38,9 +38,12 @@ AnmHelpers::FindChildVmByIdPtr
 AnmHelpers::FindChildVmFromVm
 AnmHelpers::GetVmPosById
 AnmHelpers::HideVmTreeByIdPtr
+AnmHelpers::IsVmAlive
+AnmHelpers::IsVmAlive6C
 AnmHelpers::MarkVmTreeForDeleteById
 AnmHelpers::NextVmId
 AnmHelpers::NormalizeTextureFormat
+AnmHelpers::ResolveVm12A8
 AnmHelpers::SetChildVisibleByScript
 AnmHelpers::SetInterruptAndUpdateByIdPtr
 AnmHelpers::SetVisibleBitByIdPtr
@@ -59,6 +62,11 @@ AnmHelpers::SetVmRotZ2
 AnmHelpers::SetVmRotZById
 AnmHelpers::ShowVmTreeByIdPtr
 AnmHelpers::StopVmByIdPtr
+AnmHelpers::StopVmInterrupt1
+AnmHelpers::StopVmInterrupt2
+AnmHelpers::StopVmInterrupt3
+AnmHelpers::StopVmInterrupt6
+AnmHelpers::StopVmInterrupt8
 AnmInterp<AnmColor3>::EvalProgress
 AnmInterp<AnmColor3>::GetDuration
 AnmInterp<AnmColor3>::ResetTimer
@@ -233,6 +241,7 @@ AsciiInf::SetColor
 AsciiInf::SetFontId
 AsciiInf::SetLayer
 AsciiInf::SetScale
+AsciiInf::StopPauseVm
 AsciiInfCore::DrawIntNow
 AsciiInfCore::DrawLayer2
 AsciiInfCore::OnDraw2
@@ -900,6 +909,7 @@ Gui::AddBomb
 Gui::AddIceGauge
 Gui::EndBonus
 Gui::SetBossTimer
+Gui::StopPrimaryLabel
 Help::SetFlagBit1
 Help::SetFlagBit3
 HelpInf::Create

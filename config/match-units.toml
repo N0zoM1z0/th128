@@ -26718,3 +26718,168 @@ linkages = [
   { offset = 10, type = "REL32", symbol = "??1LwbSimpleChainOwner@th128@@QAE@XZ", target = 0x004574F0 },
   { offset = 16, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.ow13-stop-vm-interrupt1]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::StopVmInterrupt1"]
+symbol = "?Ow13StopInterrupt1@th128@@YGXPAUAnmId@@@Z"
+target_address = 0x00407EB0
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-stop-vm-interrupt2]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::StopVmInterrupt2"]
+symbol = "?Ow13StopInterrupt2@th128@@YGXPAUAnmId@@@Z"
+target_address = 0x004141C0
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-stop-vm-interrupt3]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::StopVmInterrupt3"]
+symbol = "?Ow13StopInterrupt3@th128@@YGXPAUAnmId@@@Z"
+target_address = 0x004141D0
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-stop-vm-interrupt8]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::StopVmInterrupt8"]
+symbol = "?Ow13StopInterrupt8@th128@@YGXPAUAnmId@@@Z"
+target_address = 0x00425A60
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-stop-vm-interrupt6]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::StopVmInterrupt6"]
+symbol = "?Ow13StopInterrupt6@th128@@YGXPAUAnmId@@@Z"
+target_address = 0x00439E80
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-gui-stop-primary-label]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["Gui::StopPrimaryLabel"]
+symbol = "?Ow13StopGuiPrimaryLabel@th128@@YAXXZ"
+target_address = 0x00425C90
+size = 25
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Ow13Gui@th128@@3PAUOw13Gui@1@A", target = 0x004B8950 },
+  { offset = 19, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-ascii-stop-pause-vm]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AsciiInf::StopPauseVm"]
+symbol = "?Ow13StopAsciiPauseVm@th128@@YAXXZ"
+target_address = 0x00414170
+size = 38
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_Ow13AsciiInf@th128@@3PAUOw13AsciiInf@1@A", target = 0x004B8920 },
+  { offset = 21, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+]
+
+[units.ow13-is-vm-alive-6c]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::IsVmAlive6C"]
+symbol = "?Ow13IsVmAlive6C@th128@@YAHPAUOw13IdAt6C@1@@Z"
+target_address = 0x0043A3A0
+size = 32
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 11, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+]
+
+[units.ow13-is-vm-alive]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::IsVmAlive"]
+symbol = "?Ow13IsVmAlive@th128@@YAHPAUAnmId@@@Z"
+target_address = 0x00410DA0
+size = 30
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 10, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+]
+
+[units.ow13-resolve-vm-12a8]
+artifact_kind = "linked-pe"
+source = "src/OpusWave13.cpp"
+inputs = ["src/OpusWave13.hpp"]
+support_sources = ["probes/opus-wave13-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/OpusWave13"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave13Probe@16"
+functions = ["AnmHelpers::ResolveVm12A8"]
+symbol = "?Ow13ResolveVm12A8@th128@@YAXPAUOw13IdAt12A8@1@@Z"
+target_address = 0x00414B30
+size = 29
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 14, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+]

@@ -157,6 +157,7 @@ BulletRet0C,0x00407E40,function
 BulletRet0D,0x00407E50,function
 BulletRet0E,0x00407E60,function
 ZunTimer::operator==,0x00407E70,function
+AnmHelpers::StopVmInterrupt1,0x00407EB0,function
 BulletItemMini::ResetTimersAndClearFlag0,0x00407FB0,function
 BulletSub380::Reset,0x00408060,function
 BulletManagerMini::GetAnm,0x00408090,function
@@ -284,6 +285,7 @@ EffAdd4B4D60,0x00410CB0,function
 ZunTimer::operator>,0x00410CD0,function
 EffGet04::Get,0x00410CF0,function
 EffNoOp410D70,0x00410D70,function
+AnmHelpers::IsVmAlive,0x00410DA0,function
 EffPtrArray::FreeAll,0x00410DC0,function
 EffItemMgrMini::ResetPool,0x00410E20,function
 EffGet08::Get,0x00410E50,function
@@ -355,7 +357,10 @@ EndMgr::Create,0x004135B0,function
 EndMgr::DestroySelf,0x00413610,function
 EclRet1_4136D0,0x004136D0,function
 EclRet1_413720,0x00413720,function
+AsciiInf::StopPauseVm,0x00414170,function
 EclGetKeyHoldFrames,0x004141A0,function
+AnmHelpers::StopVmInterrupt2,0x004141C0,function
+AnmHelpers::StopVmInterrupt3,0x004141D0,function
 EclTestInputMask,0x004141E0,function
 EclGet84::Get,0x004141F0,function
 EclIsZ0::IsZero,0x00414200,function
@@ -405,6 +410,7 @@ DropOff3E3C::Get,0x00414AF0,function
 DropOff5004::Get,0x00414B00,function
 DropDerefOuter::Get,0x00414B10,function
 DropOff11C8::Get,0x00414B20,function
+AnmHelpers::ResolveVm12A8,0x00414B30,function
 th128::Zc13BossStruct::Zc13BossStruct,0x00414B80,function
 DropFlag30::ClearBit0,0x00414C20,function
 DropEclFile::Load,0x00414C30,function
@@ -554,6 +560,7 @@ GdStageOwner::Set6C,0x004259E0,function
 GdStageOwner::SetStageIdx,0x004259F0,function
 GdReplayMgr::GetSubByte0ABit0,0x00425A40,function
 GdStageOwner::GetFlag4,0x00425A50,function
+AnmHelpers::StopVmInterrupt8,0x00425A60,function
 GdCall473090,0x00425A70,function
 GdTestInput210,0x00425A80,function
 GdGetHold18C,0x00425A90,function
@@ -580,6 +587,7 @@ GdGet04::Get,0x00425C00,function
 GdVmState::SetState3,0x00425C10,function
 GdVmState::SetStatePlus7,0x00425C40,function
 Gd4B8924::GetFlag3,0x00425C70,function
+Gui::StopPrimaryLabel,0x00425C90,function
 GtGuiMini::IsBannerActive,0x00425CB0,function
 GtPairChainA::EnableBoth,0x00425CE0,function
 GtLaserNode::Unlink,0x00425D40,function
@@ -803,6 +811,7 @@ SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
 PauseMenu::Resume,0x004371B0,function
+AnmHelpers::StopVmInterrupt6,0x00439E80,function
 SpArrayD4::Push90,0x00439E90,function
 Bgm::Unpause,0x00439EB0,function
 SpSoundSlot::Resume,0x00439ED0,function
@@ -818,6 +827,7 @@ SpPlayer::GetPosEF0,0x0043A320,function
 SpPlayer::GetPosEFC,0x0043A330,function
 SpPlayer::ResetAllOptFlags,0x0043A340,function
 Player::SetFlagBit1,0x0043A380,function
+AnmHelpers::IsVmAlive6C,0x0043A3A0,function
 SpFlag10::SpFlag10,0x0043A520,function
 SpFlagC8::SpFlagC8,0x0043A530,function
 SpFlag5C::SpFlag5C,0x0043A540,function

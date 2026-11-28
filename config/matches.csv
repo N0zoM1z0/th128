@@ -154,6 +154,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407E50,BulletRet0D,3,exact,100.00,bullet-ret0-407e50,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407E60,BulletRet0E,3,exact,100.00,bullet-ret0-407e60,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407E70,ZunTimer::operator==,18,exact,100.00,zun-timer-equal,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
+0x00407EB0,AnmHelpers::StopVmInterrupt1,16,exact,100.00,ow13-stop-vm-interrupt1,linked-pe cold replay exact match (16B)
 0x00407FB0,BulletItemMini::ResetTimersAndClearFlag0,165,exact,100.00,bullet-item-reset-timers,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408060,BulletSub380::Reset,33,exact,100.00,bullet-sub380-reset,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408090,BulletManagerMini::GetAnm,12,exact,100.00,bullet-mgr-get-anm,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -276,6 +277,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410CD0,ZunTimer::operator>,18,exact,100.00,zun-timer-greater,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00410CF0,EffGet04::Get,4,exact,100.00,eff-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410D70,EffNoOp410D70,1,exact,100.00,eff-noop-410d70,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410DA0,AnmHelpers::IsVmAlive,30,exact,100.00,ow13-is-vm-alive,linked-pe cold replay exact match (30B)
 0x00410DC0,EffPtrArray::FreeAll,83,exact,100.00,eff-ptr-array-free-all,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E20,EffItemMgrMini::ResetPool,48,exact,100.00,eff-item-mgr-reset-pool,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E50,EffGet08::Get,4,exact,100.00,eff-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -347,7 +349,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00413610,EndMgr::DestroySelf,21,exact,100.00,end-mgr-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004136D0,EclRet1_4136D0,6,exact,100.00,ecl-ret1-4136d0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x00413720,EclRet1_413720,6,exact,100.00,ecl-ret1-413720,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
+0x00414170,AsciiInf::StopPauseVm,38,exact,100.00,ow13-ascii-stop-pause-vm,linked-pe cold replay exact match (38B)
 0x004141A0,EclGetKeyHoldFrames,26,exact,100.00,ecl-get-key-hold-frames,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
+0x004141C0,AnmHelpers::StopVmInterrupt2,16,exact,100.00,ow13-stop-vm-interrupt2,linked-pe cold replay exact match (16B)
+0x004141D0,AnmHelpers::StopVmInterrupt3,16,exact,100.00,ow13-stop-vm-interrupt3,linked-pe cold replay exact match (16B)
 0x004141E0,EclTestInputMask,15,exact,100.00,ecl-test-input-mask,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004141F0,EclGet84::Get,7,exact,100.00,ecl-get-84,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x00414200,EclIsZ0::IsZero,8,exact,100.00,ecl-is-zero-0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
@@ -397,6 +402,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414B00,DropOff5004::Get,6,exact,100.00,drop-off-5004-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414B10,DropDerefOuter::Get,7,exact,100.00,drop-deref-outer-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414B20,DropOff11C8::Get,6,exact,100.00,drop-off-11c8-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
+0x00414B30,AnmHelpers::ResolveVm12A8,29,exact,100.00,ow13-resolve-vm-12a8,linked-pe cold replay exact match (29B)
 0x00414B80,th128::Zc13BossStruct::Zc13BossStruct,147,exact,100.00,zc13-reset-boss-struct,Exact VC10 LTCG match via ZeroCallMedium13Probe@60
 0x00414C20,DropFlag30::ClearBit0,5,exact,100.00,drop-flag30-clear-bit0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414C30,DropEclFile::Load,98,exact,100.00,drop-ecl-file-load,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
@@ -545,6 +551,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004259F0,GdStageOwner::SetStageIdx,23,exact,100.00,gd-stage-set-idx,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425A40,GdReplayMgr::GetSubByte0ABit0,16,exact,100.00,gd-replay-sub-bit0,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425A50,GdStageOwner::GetFlag4,13,exact,100.00,gd-stage-get-flag4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00425A60,AnmHelpers::StopVmInterrupt8,16,exact,100.00,ow13-stop-vm-interrupt8,linked-pe cold replay exact match (16B)
 0x00425A70,GdCall473090,11,exact,100.00,gd-call-473090,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425A80,GdTestInput210,15,exact,100.00,gd-test-input-210,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425A90,GdGetHold18C,26,exact,100.00,gd-get-hold-18c,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
@@ -571,6 +578,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425C10,GdVmState::SetState3,45,exact,100.00,gd-vm-set-state3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425C40,GdVmState::SetStatePlus7,33,exact,100.00,gd-vm-set-state-plus7,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425C70,Gd4B8924::GetFlag3,18,exact,100.00,gd-4b8924-get-flag3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00425C90,Gui::StopPrimaryLabel,25,exact,100.00,ow13-gui-stop-primary-label,linked-pe cold replay exact match (25B)
 0x00425CB0,GtGuiMini::IsBannerActive,35,exact,100.00,gt-gui-is-banner-active,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00425CE0,GtPairChainA::EnableBoth,23,exact,100.00,gt-4b8940-enable-both,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00425D40,GtLaserNode::Unlink,23,exact,100.00,gt-laser-node-unlink,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
@@ -782,6 +790,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
+0x00439E80,AnmHelpers::StopVmInterrupt6,16,exact,100.00,ow13-stop-vm-interrupt6,linked-pe cold replay exact match (16B)
 0x00439E90,SpArrayD4::Push90,20,exact,100.00,SpArrayD4_Push90,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439EB0,Bgm::Unpause,22,exact,100.00,ow8-bgm-unpause,linked-pe cold replay exact match (22B)
 0x00439ED0,SpSoundSlot::Resume,32,exact,100.00,SpSoundSlot_Resume,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -797,6 +806,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043A330,SpPlayer::GetPosEFC,11,exact,100.00,SpPlayer_GetPosEFC,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A340,SpPlayer::ResetAllOptFlags,54,exact,100.00,SpPlayer_ResetAllOptFlags,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A380,Player::SetFlagBit1,19,exact,100.00,tw1-set-bit1-b,linked-pe-exact
+0x0043A3A0,AnmHelpers::IsVmAlive6C,32,exact,100.00,ow13-is-vm-alive-6c,linked-pe cold replay exact match (32B)
 0x0043A520,SpFlag10::SpFlag10,7,exact,100.00,SpFlag10_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A530,SpFlagC8::SpFlagC8,10,exact,100.00,SpFlagC8_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A540,SpFlag5C::SpFlag5C,7,exact,100.00,SpFlag5C_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
