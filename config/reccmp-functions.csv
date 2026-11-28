@@ -166,6 +166,7 @@ BulletGetTypeField00,0x004080B0,function
 BulletGetTypeField104,0x004080C0,function
 BulletGetTypeField108,0x004080D0,function
 BulletTimerMini::ClearFlag0,0x004081B0,function
+BulletManager::Reset,0x004082C0,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
@@ -308,7 +309,9 @@ EffCursorMini::GetValue,0x00411D50,function
 EffNoOp411D60,0x00411D60,function
 EffCursorMini::ResetMenu,0x00411D70,function
 EffEnemyMgrMini::DisableBoth,0x00411DA0,function
+AnmManager::ReleaseLoadedAnm,0x00411DC0,function
 Menu::ZeroState,0x00411DE0,function
+AnmManager::ReleaseOwnerAnm,0x00411E00,function
 EffZero24Global::EffZero24Global,0x00411E20,function
 CbeInit411e50,0x00411E50,function
 SgwItemMgr::~SgwItemMgr,0x00411F50,function
@@ -640,6 +643,7 @@ GtNoOp4277B0,0x004277B0,function
 GlwConfig::ResetDefaults,0x004277C0,function
 IlResetGlobals,0x00427850,function
 HelpInf::CreateVm,0x00427880,function
+HelpMenu::StopVm,0x004278B0,function
 IlHelpMgr::IlHelpMgr,0x00427910,function
 HelpInf::LoadResourcesWorker,0x00427960,function
 HelpInf::LoadPageWorker,0x004279C0,function
@@ -930,8 +934,11 @@ TaRouteStageToIndex,0x00444CC0,function
 TaGetTitleSize,0x00444D10,function
 ModeOwner::SetMode,0x00444D20,function
 TaTitleMgrExact::SetSubStateAndResetTimer,0x00444D80,function
+TitleMenu::StopAndClearVm,0x00444E10,function
+TitleMenu::StopVm,0x00444E70,function
 TitleMenu::SetChildVisible,0x00444FA0,function
 TitleMenu::ClearChildVisible,0x00445010,function
+TitleMenu::IsVmAlive,0x00445080,function
 TaMother::Get528,0x004450E0,function
 TaScoreMgrExact::IsClearFlag,0x004450F0,function
 TaScoreMgrExact::AreAll6Cleared,0x00445100,function

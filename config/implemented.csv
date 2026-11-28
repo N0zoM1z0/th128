@@ -146,6 +146,8 @@ AnmManager::OnTickWorldCallback
 AnmManager::PreloadAnm
 AnmManager::ProcessPendingAnms
 AnmManager::ReleaseAnm
+AnmManager::ReleaseLoadedAnm
+AnmManager::ReleaseOwnerAnm
 AnmManager::SetInterruptAndUpdate
 AnmManager::StopVmById
 AnmManager::UpdateUiVms
@@ -300,6 +302,7 @@ BulletGetTypeField00
 BulletGetTypeField104
 BulletGetTypeField108
 BulletItemMini::ResetTimersAndClearFlag0
+BulletManager::Reset
 BulletManagerMini::GetAnm
 BulletNoOp1
 BulletNoOp2
@@ -922,6 +925,7 @@ HelpInf::LoadResourcesWorker
 HelpInf::OnDraw
 HelpInf::OnTick
 HelpInf::Update
+HelpMenu::StopVm
 Il4B8934::AddField84
 IlAddPowerClamped
 IlClamp4B4D30Min
@@ -1428,7 +1432,10 @@ ThreadInf::Stop
 ThreadInf::ThreadInf
 ThreadInf::~ThreadInf
 TitleMenu::ClearChildVisible
+TitleMenu::IsVmAlive
 TitleMenu::SetChildVisible
+TitleMenu::StopAndClearVm
+TitleMenu::StopVm
 UpdateAnmVmEffect10
 UpdateInputSlot
 UpdatePostPresentReplay

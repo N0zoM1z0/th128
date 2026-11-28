@@ -163,6 +163,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004080C0,BulletGetTypeField104,13,exact,100.00,bullet-get-type-field104,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004080D0,BulletGetTypeField108,13,exact,100.00,bullet-get-type-field108,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004081B0,BulletTimerMini::ClearFlag0,7,exact,100.00,bullet-timer-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004082C0,BulletManager::Reset,62,exact,100.00,ow14-reset-bullet-manager,linked-pe cold replay exact match (62B)
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -300,7 +301,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00411D60,EffNoOp411D60,1,exact,100.00,eff-noop-411d60,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D70,EffCursorMini::ResetMenu,34,exact,100.00,eff-cursor-reset-menu,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411DA0,EffEnemyMgrMini::DisableBoth,30,exact,100.00,eff-enemy-mgr-disable-both,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00411DC0,AnmManager::ReleaseLoadedAnm,21,exact,100.00,ow14-release-loaded-anm,linked-pe cold replay exact match (21B)
 0x00411DE0,Menu::ZeroState,26,exact,100.00,tw1-zero-8-dwords,linked-pe-exact
+0x00411E00,AnmManager::ReleaseOwnerAnm,17,exact,100.00,ow14-release-owner-anm,linked-pe cold replay exact match (17B)
 0x00411E20,EffZero24Global::EffZero24Global,37,exact,100.00,eff-zero-24-global-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411E50,CbeInit411e50,245,exact,100.00,cbe-init-411e50,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00411F50,SgwItemMgr::~SgwItemMgr,193,exact,100.00,sgw_item_mgr_dtor,build/match-linked/StageGameWave/sgw_item_mgr_dtor.json
@@ -631,6 +634,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004277C0,GlwConfig::ResetDefaults,119,exact,100.00,glw_config_reset_defaults,build/match-linked/GuiLaserWave/glw_config_reset_defaults.json
 0x00427850,IlResetGlobals,41,exact,100.00,IlResetGlobals,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00427880,HelpInf::CreateVm,35,exact,100.00,help-create-vm,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 35-byte public primary-TU PDB contribution and all 1 reviewed fields; zero byte differences.
+0x004278B0,HelpMenu::StopVm,21,exact,100.00,ow14-stop-help-vm,linked-pe cold replay exact match (21B)
 0x00427910,IlHelpMgr::IlHelpMgr,65,exact,100.00,IlHelpMgr_ctor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004279C0,HelpInf::LoadPageWorker,68,exact,100.00,help-load-page-worker,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 68-byte public primary-TU PDB contribution and all 5 reviewed fields; zero byte differences.
 0x00427B20,LwbHelpInf::Shutdown,222,exact,100.00,lwb-help-inf-shutdown,compare-linked-function.py --unit lwb-help-inf-shutdown
@@ -909,8 +913,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00444D10,TaGetTitleSize,6,exact,100.00,TaGetTitleSize,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D20,ModeOwner::SetMode,91,exact,100.00,ow1-set-mode,linked-pe cold replay exact match (91B)
 0x00444D80,TaTitleMgrExact::SetSubStateAndResetTimer,82,exact,100.00,TaTitleMgrExact_SetSubStateAndResetTimer,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00444E10,TitleMenu::StopAndClearVm,32,exact,100.00,ow14-stop-clear-title-vm,linked-pe cold replay exact match (32B)
+0x00444E70,TitleMenu::StopVm,14,exact,100.00,ow14-stop-title-vm,linked-pe cold replay exact match (14B)
 0x00444FA0,TitleMenu::SetChildVisible,99,exact,100.00,ow6-title-set-child-visible,linked-pe cold replay exact match (99B)
 0x00445010,TitleMenu::ClearChildVisible,99,exact,100.00,ow6-title-clear-child-visible,linked-pe cold replay exact match (99B)
+0x00445080,TitleMenu::IsVmAlive,26,exact,100.00,ow14-is-title-vm-alive,linked-pe cold replay exact match (26B)
 0x004450E0,TaMother::Get528,12,exact,100.00,TaMother_Get528,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004450F0,TaScoreMgrExact::IsClearFlag,12,exact,100.00,TaScoreMgrExact_IsClearFlag,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445100,TaScoreMgrExact::AreAll6Cleared,64,exact,100.00,TaScoreMgrExact_AreAll6Cleared,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
