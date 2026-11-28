@@ -3605,3 +3605,48 @@ Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
 - **`fsincos` filtering:** Always scan candidate waves with Capstone for
   `fsincos` before authoring code; per natural-C++ policy, skip the ~22
   functions containing original inline-asm `fsincos`.
+
+## VC10 LTCG large-function & batch findings (2026-11-28)
+
+Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
+`link 10.00.30319.01`, `/O2 /Oy- /GL` and `/Ob1`) across `EnemyGetFloatVar`
+(`3b1f79a`), `EnemySpawn` (`4ffed7a`), `CleanWaveA` (`66c1fba`), `SmallWave01`
+(`9f3c1f6`), `TinyWave01` (`c9b8ddc`), and near-exact frontiers (`EnemyCtor`,
+`BulletShootOne`, `LaserRunEx`, `LaserCurveHitbox`, `SurfaceBlit`,
+`AsciiDrawString`):
+
+- **Escaping global pointers to prevent over-CSE:** Assigning `g_Global = arg;`
+  in the probe entry point tells VC10 LTCG that `g_Global` may alias fields of
+  `this`, preventing hoisting/CSE across `this->id = g_Global->nextId;` (fixed
+  the -6B reload diff in `Enemy::Enemy` `0x00415A70`).
+- **Nested sub-structs for base-pointer caching:** Grouping fields `+0x11C8..+0x5177`
+  into `struct EctEnemyData data;` with member constructors causes VC10 to emit
+  `lea edi, [esi+0x11c8]` once and reuse `edi` across 13 timer ctors and
+  `memset(&data, 0, 0x3fb0)`, eliminating all `ebx`/`edi` swaps.
+- **Flushing deferred `add esp, 0xc` before a call:** Declaring a helper as
+  `__thiscall` (member) instead of `__cdecl` forces VC10 to emit `add esp, 0xc`
+  before the call instead of deferring stack cleanup across it.
+- **Pure integer leaf callees preserve `st(0)` and scratch regs:** Removing
+  `Sleep(1)` from integer-only probe stubs (`FindSub`, `PlaySe`, `FromAngleLen`,
+  `SetScript`) lets VC10 keep `0.0` in `st(0)` and `0` in `edx` across the call.
+- **Keeping `operator new` external:** Do not define global `operator new(size_t)`
+  in LTCG probes; let `ltcg_link.cold_link` resolve `??2@YAPAXI@Z` as an external
+  anchor so `push size; call ??2@YAPAXI@Z; add esp, 4` is preserved.
+- **`data_spans` vs PE `DIR32` jump-table relocations:** In `config/match-units.toml`,
+  `data_spans` must cover only trailing non-relocated data (such as a switch
+  byte-index table, e.g., `EnemyManager::SpawnEnemy` `offset = 620, size = 16`).
+  Never include the preceding `DIR32` jump-table pointers in `data_spans`, or
+  `compare-linked-function.py` rejects with `declared data span overlaps a PE base relocation`.
+- **Unrolling 5x circular-buffer search (`BulletManager::ShootOne`):** Placing
+  `if (count >= 2000) return 1;` *outside* `for (count = 0; count < 2000; count++) { if (b->state == 0) break; ... }`
+  causes VC10 `/O2` to emit the exact 5x-unrolled search loop.
+- **Batch throughput with shared `output_dir`:** Packing 10–25 small/medium
+  functions into one TU with `/Ob1` and a shared `output_dir` compiles the whole
+  batch in a single ~20s Wine run; `build-match-unit.py --unit <first>` followed
+  by `compare-linked-function.py --unit <u_i>` verifies every unit without
+  redundant Wine builds.
+- **Python inspection API note:** `scripts/linked_image.py` exposes
+  `linked_image.PEImage(path).read_address(va, size)` and
+  `linked_image.map_publics(map_path)` (returning dicts with `'symbol'` and
+  `'address'`). `scripts/record-source.py` requires `--boundary target-exact`
+  and must be run *before* `compare-linked-function.py`.
