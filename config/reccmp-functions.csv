@@ -725,6 +725,9 @@ IlLaserMgr::IlLaserMgr,0x00429E70,function
 CbeInit429ea0,0x00429EA0,function
 LwaLaserMgr::~LwaLaserMgr,0x00429FB0,function
 IlLaserMgr::DrawHook,0x0042A3E0,function
+LaserThreeVm::LaserThreeVm,0x0042A500,function
+LaserOneVm::LaserOneVm,0x0042A5A0,function
+LaserTwoVm::LaserTwoVm,0x0042A5E0,function
 LmLaserMgr::CancelInBoxA,0x0042A620,function
 LmLaserMgr::CancelInBoxB,0x0042A6A0,function
 LfbCancelAllLasers,0x0042A740,function
@@ -833,6 +836,8 @@ SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
 PauseMenu::Resume,0x004371B0,function
+PauseMenu::LeaveTo15,0x004382D0,function
+PauseMenu::LeaveTo1C,0x004391E0,function
 AnmHelpers::StopVmInterrupt6,0x00439E80,function
 SpArrayD4::Push90,0x00439E90,function
 Bgm::Unpause,0x00439EB0,function

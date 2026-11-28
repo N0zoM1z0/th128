@@ -707,6 +707,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00429EA0,CbeInit429ea0,257,exact,100.00,cbe-init-429ea0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00429FB0,LwaLaserMgr::~LwaLaserMgr,238,exact,100.00,lwa-laser-mgr-dtor,compare-linked-function.py --unit lwa-laser-mgr-dtor
 0x0042A3E0,IlLaserMgr::DrawHook,22,exact,100.00,IlLaserMgr_DrawHook,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
+0x0042A500,LaserThreeVm::LaserThreeVm,73,exact,100.00,ow20-laser-three-vm-ctor,linked-pe cold replay exact match (73B)
+0x0042A5A0,LaserOneVm::LaserOneVm,51,exact,100.00,ow20-laser-one-vm-ctor,linked-pe cold replay exact match (51B)
+0x0042A5E0,LaserTwoVm::LaserTwoVm,62,exact,100.00,ow20-laser-two-vm-ctor,linked-pe cold replay exact match (62B)
 0x0042A620,LmLaserMgr::CancelInBoxA,128,exact,100.00,LmLaserMgr_CancelInBoxA,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A6A0,LmLaserMgr::CancelInBoxB,146,exact,100.00,LmLaserMgr_CancelInBoxB,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A740,LfbCancelAllLasers,121,exact,100.00,lfb_cancel_all_lasers,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -812,6 +815,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
+0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)
+0x004391E0,PauseMenu::LeaveTo1C,129,exact,100.00,ow21-pause-leave-1c,linked-pe cold replay exact match (129B)
 0x00439E80,AnmHelpers::StopVmInterrupt6,16,exact,100.00,ow13-stop-vm-interrupt6,linked-pe cold replay exact match (16B)
 0x00439E90,SpArrayD4::Push90,20,exact,100.00,SpArrayD4_Push90,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439EB0,Bgm::Unpause,22,exact,100.00,ow8-bgm-unpause,linked-pe cold replay exact match (22B)

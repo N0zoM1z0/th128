@@ -1014,6 +1014,9 @@ LaserDataInf::Unlink
 LaserInfiniteInf::Slot00
 LaserInfiniteInf::Slot01
 LaserLineInf::Slot00
+LaserOneVm::LaserOneVm
+LaserThreeVm::LaserThreeVm
+LaserTwoVm::LaserTwoVm
 LcwChain::RunCalcChain
 LfaEclVm::Reset
 LfbCancelAllLasers
@@ -1142,6 +1145,8 @@ NormalizeAngle
 NormalizeAngleDiff
 NormalizeAnmCoordinates
 Owner::RegisterDraw
+PauseMenu::LeaveTo15
+PauseMenu::LeaveTo1C
 PauseMenu::Resume
 Pbg::Archive::Close
 Pbg::Archive::Open

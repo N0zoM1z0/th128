@@ -1038,10 +1038,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042A370,0x0042A3D2,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x0042A370..0x0042A3D2 (99 bytes) ends with ret; then padding-then-start 0x0042A3E0
 0x0042A3E0,0x0042A3F5,reviewed,high,IlLaserMgr_DrawHook-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x0042A400,0x0042A4F3,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 18 bytes past 0x0042A4E1; state applies to the proposed extent. start padding; refs callx4; descent body 0x0042A400..0x0042A4F3 (244 bytes) ends with table; then padding-then-start 0x0042A500; tables 0x0042A4E4+16; 1 filler hole(s)
-0x0042A500,0x0042A548,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x0042A500..0x0042A548 (73 bytes) ends with ret; then padding-then-start 0x0042A550
+0x0042A500,0x0042A548,reviewed,high,ow20-laser-three-vm-ctor-boundary,target-exact
 0x0042A550,0x0042A598,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0042A550..0x0042A598 (73 bytes) ends with ret; then padding-then-start 0x0042A5A0
-0x0042A5A0,0x0042A5D2,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0042A5A0..0x0042A5D2 (51 bytes) ends with ret; then padding-then-start 0x0042A5E0
-0x0042A5E0,0x0042A61D,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0042A5E0..0x0042A61D (62 bytes) ends with ret; then padding-then-start 0x0042A620
+0x0042A5A0,0x0042A5D2,reviewed,high,ow20-laser-one-vm-ctor-boundary,target-exact
+0x0042A5E0,0x0042A61D,reviewed,high,ow20-laser-two-vm-ctor-boundary,target-exact
 0x0042A620,0x0042A69F,reviewed,high,LmLaserMgr_CancelInBoxA-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A6A0,0x0042A731,reviewed,high,LmLaserMgr_CancelInBoxB-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A740,0x0042A7B8,reviewed,high,lfb_cancel_all_lasers-boundary,Direct target extent
@@ -1246,10 +1246,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00437230,0x00438023,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 69 bytes past 0x00437FDE; state applies to the proposed extent. start padding; refs callx1; descent body 0x00437230..0x00438023 (3572 bytes) ends with table; then padding-then-start 0x00438030; tables 0x00437FE0+48 0x00438010+20; 3 filler hole(s)
 0x00438030,0x00438165,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00438030..0x00438165 (310 bytes) ends with ret; then padding-then-start 0x00438170
 0x00438170,0x004382C1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00438170..0x004382C1 (338 bytes) ends with ret; then padding-then-start 0x004382D0
-0x004382D0,0x00438350,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x004382D0..0x00438350 (129 bytes) ends with ret; then padding-then-start 0x00438360
+0x004382D0,0x00438350,reviewed,high,ow21-pause-leave-15-boundary,target-exact
 0x00438360,0x004384DB,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00438360..0x004384DB (380 bytes) ends with ret; then padding-then-start 0x004384E0; 1 filler hole(s)
 0x004384E0,0x004391DB,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 74 bytes past 0x00439191; state applies to the proposed extent. start padding; refs callx1; descent body 0x004384E0..0x004391DB (3324 bytes) ends with table; then padding-then-start 0x004391E0; tables 0x00439194+36 0x004391B8+16 0x004391C8+20; 2 filler hole(s)
-0x004391E0,0x00439260,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004391E0..0x00439260 (129 bytes) ends with ret; then padding-then-start 0x00439270; WEAK: no call, jump, pointer or vtable reference found"
+0x004391E0,0x00439260,reviewed,high,ow21-pause-leave-1c-boundary,target-exact
 0x00439270,0x00439E0F,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 31 bytes past 0x00439DF0; state applies to the proposed extent. start padding; refs callx1; descent body 0x00439270..0x00439E0F (2976 bytes) ends with table; then adjacent-start 0x00439E10; tables 0x00439DF4+28; 2 filler hole(s)
 0x00439E10,0x00439E20,reviewed,medium,bdesc-exact-weak,"start after-table; refs none; descent body 0x00439E10..0x00439E20 (17 bytes) ends with ret; then padding-then-start 0x00439E30; WEAK: no call, jump, pointer or vtable reference found"
 0x00439E30,0x00439E40,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00439E30..0x00439E40 (17 bytes) ends with ret; then padding-then-start 0x00439E50; WEAK: no call, jump, pointer or vtable reference found"
