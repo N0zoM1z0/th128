@@ -7,6 +7,7 @@ AddScore
 AddTextColor4444
 AllocateAnmVm
 AmcAnmManager::AmcAnmManager
+AngleMath::Difference
 AnmDrawLeaf::AlternateRotatedSprite
 AnmDrawLeaf::AppendSprite
 AnmDrawLeaf::ApplyState
@@ -1088,6 +1089,7 @@ Menu::ZeroState
 MenuCursor::Move
 MenuCursor::Pop
 MenuCursor::Push
+MenuOwner::MenuOwner
 ModeOwner::SetMode
 MpwRegisterSupervisorChains
 MpwSupervisor::LoadConfig
@@ -1188,6 +1190,7 @@ RecreateAnmRenderTargets
 ReleaseAnmRenderTargets
 RenderAnmSpriteText
 ReplayHeader::Init
+ReplayManager::DrawSlowRate
 ReplayManager::PlaybackFrame
 ResetScalarTransitionTimer
 ResetTransitionTimer

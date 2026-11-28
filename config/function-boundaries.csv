@@ -431,7 +431,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410E90,0x00410E9B,reviewed,high,eff-gui-get-sub-b4-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410EA0,0x00410F7D,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x00410EA0..0x00410F7D (222 bytes) ends with ret; then padding-then-start 0x00410F80; 1 filler hole(s)
 0x00410F80,0x00410F9E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410F80..0x00410F9E (31 bytes) ends with ret; then padding-then-start 0x00410FA0
-0x00410FA0,0x0041103A,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs callx1; descent body 0x00410FA0..0x0041103A (155 bytes) ends with ret; then padding-then-start 0x00411040
+0x00410FA0,0x0041103A,reviewed,high,ow5-menu-owner-ctor-boundary,target-exact
 0x00411040,0x004110F3,reviewed,high,cbd-reg-411040-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00411100,0x004112B4,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00411100..0x004112B4 (437 bytes) ends with ret; then padding-then-start 0x004112C0
 0x004112C0,0x004112C7,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004112C0..0x004112C7 (8 bytes) ends with ret; then padding-then-start 0x004112D0
@@ -710,7 +710,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041EE40,0x0041EE6B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EE40..0x0041EE6B (44 bytes) ends with ret; then padding-then-start 0x0041EE70; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EE70,0x0041EE7F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041EE70..0x0041EE7F (16 bytes) ends with ret; then adjacent-start 0x0041EE80; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EE80,0x0041EE8F,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0041EE80..0x0041EE8F (16 bytes) ends with ret; then adjacent-start 0x0041EE90; WEAK: no call, jump, pointer or vtable reference found"
-0x0041EE90,0x0041EEF2,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x0041EE90..0x0041EEF2 (99 bytes) ends with ret; then padding-then-start 0x0041EF00
+0x0041EE90,0x0041EEF2,reviewed,high,ow5-angle-diff-boundary,target-exact
 0x0041EF00,0x0041EF33,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF00..0x0041EF33 (52 bytes) ends with ret; then padding-then-start 0x0041EF40; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EF40,0x0041EF5F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF40..0x0041EF5F (32 bytes) ends with ret; then adjacent-start 0x0041EF60; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EF60,0x0041EF65,reviewed,high,em-get-4d33cc-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1395,7 +1395,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004411D0,0x00441300,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004411D0..0x00441300 (305 bytes) ends with ret; then padding-then-start 0x00441310
 0x00441310,0x0044149A,reviewed,high,ow4-replay-playback-frame-boundary,target-exact
 0x004414A0,0x004414D4,reviewed,high,PrReplayMgr_GetFastForwardStepA-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x004414E0,0x0044159D,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004414E0..0x0044159D (190 bytes) ends with ret; then padding-then-start 0x004415A0
+0x004414E0,0x0044159D,reviewed,high,ow5-replay-draw-slow-rate-boundary,target-exact
 0x004415A0,0x0044161D,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004415A0..0x0044161D (126 bytes) ends with ret; then padding-then-start 0x00441620
 0x00441620,0x00441E10,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00441620..0x00441E10 (2033 bytes) ends with ret; then padding-then-start 0x00441E20; 1 filler hole(s)
 0x00441E20,0x0044200D,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00441E20..0x0044200D (494 bytes) ends with ret; then padding-then-start 0x00442010

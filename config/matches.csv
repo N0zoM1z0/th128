@@ -280,6 +280,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410E70,EffGuiMini::GetFieldC0,12,exact,100.00,eff-gui-get-field-c0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E80,EffGuiMini::GetSubB4Field08,15,exact,100.00,eff-gui-get-sub-b4-field-08,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E90,EffGuiMini::GetSubB4,12,exact,100.00,eff-gui-get-sub-b4,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410FA0,MenuOwner::MenuOwner,155,exact,100.00,ow5-menu-owner-ctor,linked-pe cold replay exact match (155B)
 0x00411040,CbdReg411040,180,exact,100.00,cbd-reg-411040,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00411BD0,EffGet0A::Get,3,exact,100.00,eff-get-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411BE0,EffInputStateMini::UpdateRepeatMasks,137,exact,100.00,eff-input-update-repeat-masks,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -453,6 +454,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EDE0,EmInterp2D::ResetTimer,52,exact,100.00,em-interp2d-reset-timer,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE20,EmInterp2D::GetDuration,4,exact,100.00,em-interp2d-get-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE30,EmInterp2D::ClearDuration,8,exact,100.00,em-interp2d-clear-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,linked-pe cold replay exact match (99B)
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFB0,EmShort41E::Get,8,exact,100.00,em-short-41e-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFD0,EmGet4B4D30,6,exact,100.00,em-get-4b4d30,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -822,6 +824,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00441000,EbaCreateReplayA,196,exact,100.00,eba-create-replay-a,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00441310,ReplayManager::PlaybackFrame,395,exact,100.00,ow4-replay-playback-frame,linked-pe cold replay exact match (395B)
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x004414E0,ReplayManager::DrawSlowRate,190,exact,100.00,ow5-replay-draw-slow-rate,linked-pe cold replay exact match (190B)
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,ItemManager::OnTickGate,26,exact,100.00,tw1-item-mgr-tick-gate,linked-pe-exact
 0x00442210,th128::Zc3ReplayStageInit,326,exact,100.00,zc3-replay-stage-init,Exact VC10 /GL linked-PE match via compare-linked-function.py.

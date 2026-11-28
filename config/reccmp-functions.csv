@@ -288,6 +288,7 @@ EffTable8C::Get,0x00410E60,function
 EffGuiMini::GetFieldC0,0x00410E70,function
 EffGuiMini::GetSubB4Field08,0x00410E80,function
 EffGuiMini::GetSubB4,0x00410E90,function
+MenuOwner::MenuOwner,0x00410FA0,function
 CbdReg411040,0x00411040,function
 EffGet0A::Get,0x00411BD0,function
 EffInputStateMini::UpdateRepeatMasks,0x00411BE0,function
@@ -461,6 +462,7 @@ EmInterp2D::SetDuration,0x0041EDD0,function
 EmInterp2D::ResetTimer,0x0041EDE0,function
 EmInterp2D::GetDuration,0x0041EE20,function
 EmInterp2D::ClearDuration,0x0041EE30,function
+AngleMath::Difference,0x0041EE90,function
 EmGet4D33CC,0x0041EF60,function
 EmShort41E::Get,0x0041EFB0,function
 EmGet4B4D30,0x0041EFD0,function
@@ -843,6 +845,7 @@ RibReplayMgr::Initialize,0x00440990,function
 EbaCreateReplayA,0x00441000,function
 ReplayManager::PlaybackFrame,0x00441310,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function
+ReplayManager::DrawSlowRate,0x004414E0,function
 PrReplayMgr::GetFastForwardStepB,0x00442030,function
 ItemManager::OnTickGate,0x00442070,function
 th128::Zc3ReplayStageInit,0x00442210,function
