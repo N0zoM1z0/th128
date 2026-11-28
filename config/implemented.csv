@@ -1323,6 +1323,7 @@ StageVec3::LengthSq
 StageVec3::operator*
 StageVec3::operator/
 StartAnmVmEffect06
+Stats::DecodeEncodedPair
 Stub46C240
 Stub46C270
 SupervisorFrame::HandleScreenshot

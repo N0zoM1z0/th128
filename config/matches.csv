@@ -513,6 +513,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041FFE0,GdEnemyFlags::IsFlag0Or4OrPos506C,27,exact,100.00,gd-enemy-flag04-pos,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00420000,GdEnemyMgrMini::GetFlag0,12,exact,100.00,gd-enemy-mgr-flag0,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00420010,Gd4B8934::GetField94,12,exact,100.00,gd-4b8934-get-94,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00420020,Stats::DecodeEncodedPair,165,exact,100.00,mc1-decode-encoded-pair,linked-pe cold replay exact match (165B)
 0x004200D0,GdTable66C::GetEntry,11,exact,100.00,gd-table-66c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00420BF0,CsbGuiSubObj::Destroy,94,exact,100.00,csb_gui_sub_obj_destroy,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

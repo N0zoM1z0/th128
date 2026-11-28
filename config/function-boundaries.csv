@@ -796,7 +796,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041FFE0,0x0041FFFA,reviewed,high,gd-enemy-flag04-pos-boundary,Verified exact VC10 /GL linked-pe extent
 0x00420000,0x0042000B,reviewed,high,gd-enemy-mgr-flag0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00420010,0x0042001B,reviewed,high,gd-4b8934-get-94-boundary,Verified exact VC10 /GL linked-pe extent
-0x00420020,0x004200C4,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00420020..0x004200C4 (165 bytes) ends with ret; then padding-then-start 0x004200D0
+0x00420020,0x004200C4,reviewed,high,mc1-decode-encoded-pair-boundary,target-exact
 0x004200D0,0x004200DA,reviewed,high,gd-table-66c-get-boundary,Verified exact VC10 /GL linked-pe extent
 0x004200E0,0x00420197,reviewed,high,cbg-gui-ctor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004201A0,0x00420218,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004201A0..0x00420218 (121 bytes) ends with ret; then padding-then-start 0x00420220

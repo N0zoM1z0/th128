@@ -521,6 +521,7 @@ GdEnemyFlags::IsNotFlag0,0x0041FFD0,function
 GdEnemyFlags::IsFlag0Or4OrPos506C,0x0041FFE0,function
 GdEnemyMgrMini::GetFlag0,0x00420000,function
 Gd4B8934::GetField94,0x00420010,function
+Stats::DecodeEncodedPair,0x00420020,function
 GdTable66C::GetEntry,0x004200D0,function
 CbgGuiObj::CbgGuiObj,0x004200E0,function
 CsbGuiSubObj::Destroy,0x00420BF0,function
