@@ -163,7 +163,9 @@ address,name,size,status,match_percent,unit,evidence
 0x004080C0,BulletGetTypeField104,13,exact,100.00,bullet-get-type-field104,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004080D0,BulletGetTypeField108,13,exact,100.00,bullet-get-type-field108,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004081B0,BulletTimerMini::ClearFlag0,7,exact,100.00,bullet-timer-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004081C0,BulletManager::Initialize,247,exact,100.00,ow22-bullet-manager-init,linked-pe cold replay exact match (247B)
 0x004082C0,BulletManager::Reset,62,exact,100.00,ow14-reset-bullet-manager,linked-pe cold replay exact match (62B)
+0x00408300,AnmSlots::PreloadBullet,46,exact,100.00,ow22-preload-bullet-anm,linked-pe cold replay exact match (46B)
 0x00408330,AnmSlots::ReleaseBullet,53,exact,100.00,ow19-release-bullet-anm,linked-pe cold replay exact match (53B)
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -542,6 +544,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00420020,Stats::DecodeEncodedPair,165,exact,100.00,mc1-decode-encoded-pair,linked-pe cold replay exact match (165B)
 0x004200D0,GdTable66C::GetEntry,11,exact,100.00,gd-table-66c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
+0x00420350,AnmSlots::PreloadFront,46,exact,100.00,ow22-preload-front-anm,linked-pe cold replay exact match (46B)
 0x00420380,AnmSlots::ReleaseFront,53,exact,100.00,ow19-release-front-anm,linked-pe cold replay exact match (53B)
 0x00420BF0,CsbGuiSubObj::Destroy,94,exact,100.00,csb_gui_sub_obj_destroy,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00420FD0,EbaCreateGui,146,exact,100.00,eba-create-gui,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA

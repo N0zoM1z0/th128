@@ -229,9 +229,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00408120,0x00408169,reviewed,high,bdesc-exact,start padding; refs immx2; descent body 0x00408120..0x00408169 (74 bytes) ends with ret; then padding-then-start 0x00408170
 0x00408170,0x004081AE,reviewed,high,bdesc-exact,start padding; refs immx3; descent body 0x00408170..0x004081AE (63 bytes) ends with ret; then padding-then-start 0x004081B0
 0x004081B0,0x004081B6,reviewed,high,bullet-timer-clear-flag0-boundary,target-exact
-0x004081C0,0x004082B6,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004081C0..0x004082B6 (247 bytes) ends with ret; then padding-then-start 0x004082C0
+0x004081C0,0x004082B6,reviewed,high,ow22-bullet-manager-init-boundary,target-exact
 0x004082C0,0x004082FD,reviewed,high,ow14-reset-bullet-manager-boundary,target-exact
-0x00408300,0x0040832D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00408300..0x0040832D (46 bytes) ends with ret; then padding-then-start 0x00408330; WEAK: no call, jump, pointer or vtable reference found"
+0x00408300,0x0040832D,reviewed,high,ow22-preload-bullet-anm-boundary,target-exact
 0x00408330,0x00408364,reviewed,high,ow19-release-bullet-anm-boundary,target-exact
 0x00408370,0x0040844B,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00408370..0x0040844B (220 bytes) ends with ret; then padding-then-start 0x00408450
 0x00408450,0x00408514,reviewed,high,eba-create-bullet-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
@@ -801,7 +801,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004200E0,0x00420197,reviewed,high,cbg-gui-ctor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004201A0,0x00420218,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004201A0..0x00420218 (121 bytes) ends with ret; then padding-then-start 0x00420220
 0x00420220,0x0042034C,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00420220..0x0042034C (301 bytes) ends with ret; then padding-then-start 0x00420350
-0x00420350,0x0042037D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00420350..0x0042037D (46 bytes) ends with ret; then padding-then-start 0x00420380; WEAK: no call, jump, pointer or vtable reference found"
+0x00420350,0x0042037D,reviewed,high,ow22-preload-front-anm-boundary,target-exact
 0x00420380,0x004203B4,reviewed,high,ow19-release-front-anm-boundary,target-exact
 0x004203C0,0x00420A6B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x004203C0..0x00420A6B (1708 bytes) ends with ret; then padding-then-start 0x00420A70; 3 filler hole(s)
 0x00420A70,0x00420BEC,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00420A70..0x00420BEC (381 bytes) ends with ret; then padding-then-start 0x00420BF0

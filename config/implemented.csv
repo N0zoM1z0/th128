@@ -169,6 +169,8 @@ AnmResource::Release
 AnmResource::SetSprite
 AnmResource::SpawnChildVm
 AnmResource::SpawnChildVmAtPosition
+AnmSlots::PreloadBullet
+AnmSlots::PreloadFront
 AnmSlots::ReleaseBullet
 AnmSlots::ReleaseFront
 AnmSlots::ReleaseSlot1
@@ -315,6 +317,7 @@ BulletGetTypeField00
 BulletGetTypeField104
 BulletGetTypeField108
 BulletItemMini::ResetTimersAndClearFlag0
+BulletManager::Initialize
 BulletManager::Reset
 BulletManagerMini::GetAnm
 BulletNoOp1
