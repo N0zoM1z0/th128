@@ -665,7 +665,7 @@ A Capstone sweep across all 2,214 confirmed authored game functions (`0x00401000
 Verified against TH128 (`resources/th128.exe`, VC10 RTM `16.00.30319.01`, link `10.00.30319.01`) across +201 newly accepted exact functions (`102 -> 303` exact, `6,620 -> 17,121` exact bytes):
 
 - **`struct AnmId` by-value solves the `GetVmById` (`0x00467420`) / `ResolveAnmVmId` (`0x00467780`) LTCG stack-arg mystery.** In the tested ANM contexts, VC10 `/GL` promotes scalar and pointer parameters (`this`, `AnmId *`, `ZunVec3 *`) into registers while the by-value `AnmId` (`struct AnmId { unsigned int id; };`) stays on the stack. Declaring `AnmVm *AnmManager::GetVmById(AnmId id)` naturally keeps `this` in `EDX` and `id` on the stack (`push eax; call 0x467420`) with zero unused-`ECX` workaround, reproducing both the 89-byte `GetVmById` body and 30+ `AnmHelpers` / `ResolveAnmVmId` callers exactly.
-- **`/Ob1` (inline only `__inline`/in-class) is required for ANM `/GL` units.** Under default `/O2` (`/Ob2`), VC10 `/GL` aggressively inlines out-of-line `.cpp` helpers (`GetVmById`, `EaseTransition`, `DrawAnmVmWithManager`, `Supervisor::EnterCriticalSection`/`LeaveCriticalSection`), inflating callers by 24–70 bytes. Adding `/Ob1` (`/TP /O2 /Ob1 /Oy- /Gy /MT /Isrc /GL`) keeps out-of-line `.cpp` calls intact while still inlining header-defined `inline` methods (`ZunTimer::Initialize`, `ResolveVmIdPtrInline`). Note: `Pbg::File` (`~File` inlining `Close`) still uses `/O2` without `/Ob1`, confirming per-TU/per-project inline settings differ between Pbg and ANM.
+- **`/Ob1` (inline only `__inline`/in-class) is required for ANM `/GL` units.** Under default `/O2` (`/Ob2`), VC10 `/GL` aggressively inlines out-of-line `.cpp` helpers (`GetVmById`, `EaseTransition`, `DrawAnmVmWithManager`, `Supervisor::EnterCriticalSection`/`LeaveCriticalSection`), inflating callers by 24–70 bytes. Adding `/Ob1` (`/TP /O2 /Ob1 /Oy- /Gy /MT /Isrc /GL`) keeps out-of-line `.cpp` calls intact while still inlining header-defined `inline` methods (`ZunTimer::Initialize`, `ResolveVmIdPtrInline`). Note: `Pbg::File` (`~File` inlining `Close`) still uses `/O2` without `/Ob1`, confirming per-TU/per-project inline settings differ between Pbg and ANM. **Correction (2026-11-28):** this is an ANM-engine rule, not a whole-game rule. Several gameplay owners contain LTCG cross-module inlines of exact out-of-line helpers (`Chain::CreateAndRegister*` in `0x0041F800`/`0x00436470`/`0x004081C0`, `AnmManager::ReleaseAnm` in `0x00420380`/`0x00432EE0`, `ScreenEffect::Start` in `0x00406450`, `ThreadInf::Start` in `0x00433110`); those reproduce only with the caller TU at default `/Ob2` **and** the callee's support module also compiled `/Ob2` (a `/Ob1` callee module is never inlined). Keep other support modules at their exact profile with `support_profiles`.
 - **Interprocedural stack-alignment (`and esp, -8`) hoisting under `/GL`.** When a function has an 8-byte aligned local (`double`, `LARGE_INTEGER`) or calls a callee that does (`AnmVm::Update`), VC10 `/GL` hoists `and esp, -8` out of non-escaping callees into their callers. Taking the function's address in the probe (matching real `Chain` callback registration) restores `and esp, -8` inside the function (`SupervisorTime::GetElapsedSeconds` `0x00455160`, 266B exact; `UpdateWorldVms`/`UpdateUiVms` `0x00466AF0`/`0x00466BE0`).
 - **Singleton `this` constant propagation unlocks IV strength reduction.** Calling `SoundManager` methods on `&g_SoundManager` lets `/GL` constant-propagate `this`, emitting the exact pointer+index induction variable (`cmp ecx, &queuedIds[12]`) and matching all 17 `SoundManager` functions (`0x00458410..0x0045921F`).
 - **Nested signed range check vs unsigned range fold.** `if (x < 60 && x >= 0)` folds to `(unsigned)x <= 59` (`cmp/ja`, 5B). Writing `if (arr[slot] < 60) { int c = arr[slot]; if (c >= 0) { ... } }` preserves the separate `cmp ecx, 0x3c; jge; test ecx, ecx; js` (9B) observed in `SoundManager::PlaySfx` / `PlaySfxWithPan`.
@@ -3737,8 +3737,33 @@ can stay declared-only.
   Free functions whose target receives the object in EAX and an int in ECX
   want the int declared first (`0x00444E70`, `0x00445080`, `0x004278B0`).
 
-Open frontiers with notes: `0x004518E0` (argument EAX vs ECX), `0x004408E0`
-(fild hoisted above a store), `0x00410EA0` (ESI/EDI roles), `0x00438360`
-(inlined cursor-clamp leaves), `0x00427260`/`0x00427300` and other
-`PopupNotifications::Show` callers (kind passed in EAX and on the stack),
-`0x00425240`, `0x0044DBB0` (loop IV allocation).
+- **`/Ob2` gameplay TUs (OpusWave19/22).** With the caller and callee modules
+  both at `/Ob2`, `Chain::CreateAndRegister*`, `AnmManager::ReleaseAnm` and
+  `ThreadInf::Start` inline exactly as in the target. The inlined
+  `CreateAndRegisterDrawImmediate` only matched after `src/Chain.cpp` stored
+  `callback` before `onRegistration`/`onDeletion`; that order also keeps all 93
+  Chain-dependent exact units (replayed). `AnmManager::PreloadAnm` keeps its
+  ECX slot / EBX name convention only when `src/AnmLoading.cpp` (its
+  `LoadAnm` callee) is also a support source; otherwise the slot moves to EAX.
+- **Effect callback tables.** Slots in the AnmVm effect table (`0x004B1E9C`)
+  are `__fastcall (AnmVm *, const float *)`; `0x00412830`/`0x00412B50` matched
+  first try with a 4-byte colour union and an inline `SetTimer(1)`.
+
+Open frontiers from the OpusWave batches (none is exact; source exists where a
+file is named):
+
+| Target | Size | Where | Remaining difference |
+| --- | ---: | --- | --- |
+| `0x004518E0` | 66B | notes only | LTCG passes the colour in ECX (free, `__stdcall` or dead-`this` member); target receives EAX. Needs an address-escaped text-image global or the loop becomes `rep stos`. |
+| `0x004408E0` | 110B | notes only | `fild [+0xED8]` hoisted above the second pair store; struct vs field copy unchanged. |
+| `0x004415A0` | 126B | `src/OpusWave02.cpp` (`Ow2StampReplayStage`) | score load vs frame-stats pointer load order; the ternary store is already required. |
+| `0x00410EA0` | 222B | untracked `src/OpusWave03.cpp` | ESI/EDI roles in the ANM group-marking loop and one hoisted load. |
+| `0x00438360` | 380B | untracked `src/OpusWave03.cpp` | inlined cursor `Set(0)` keeps three leaves (imm 0 / `xor eax,eax` store / count-1) where VC10 merges the zero leaves. Same blocker in `0x00443690` (378B) and the out-of-line setter `0x00411CE0` (33B, ECX value, EDX cursor). |
+| `0x00427260`, `0x00427300`, `0x00424A60`, `0x00426FE0` | 152/150/278/76B | notes only | `PopupNotifications::Show` gets kind in EAX **and** on the stack with an EDI receiver; neither the real source nor stubs reproduce it, and the callers carry an unexplained 4-byte frame slot. |
+| `0x0044DBB0` | 844B | `src/OpusWave05.cpp` (`Ow5DrawHighScoreMenu`) | loop IV allocation (EBX = rank incremented in both branches, exit test on alpha > 0x5F). Never take its address in the probe (looped `double` vararg ⇒ `and esp,-64`). Siblings `0x0044E4D0`/`0x0044D250` untouched. |
+| `0x00425240` | 188B | notes only | target computes `index+0x8A` before `GetVmById` and reuses EDI as the second loop temp. |
+| heading helpers `0x0041F780`, `0x00432DF0`, `0x0043E440`, `0x004408C0`, `0x0041F7A0`, `0x0043E210`, `0x0041EF00`, `0x00440860` (31–52B); `0x00440690` (141B) | | notes only | target has `and esp,-8` + 8-byte frame; every `atan2f`/`double` form tried stays unaligned (only early-return shapes such as `0x0043C330` align). |
+| `0x00412270` | 129B | notes only | `add esp,4` after `operator new` lands one slot late; sibling `0x004123A0` has the same shape. |
+| `0x00433110` | 245B | untracked `src/OpusWave23.cpp` | `/Ob2` inlines `CreateAndRegister*` and `ThreadInf::Start`; 248 vs 245B, the zero lives in ECX instead of EDI. |
+| `0x00401AD0` | 2296B | untracked `src/AsciiDrawString.cpp` | three `fld st(1); fmul [scaleY]` vs `fld [scaleY]; fmul st(2)`; operand order and casts do not change it. |
+| `0x00415A70` | 1091B | untracked `src/EnemyCtor.cpp` | one `push 0x34` scheduling window; reordering the float stores does not move it. |

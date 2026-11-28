@@ -33,6 +33,7 @@ compiler or Capstone.
 | Callers and strings of a function | `scripts/repo-python scripts/function-context.py ADDR...` (needs `ghidra.py architecture`) |
 | Capture original title screen | `scripts/capture-title-screen.sh [OUTPUT.png]` |
 | Public checks | `python3 scripts/ci.py` (`--full` adds the synthetic Oracle suites) |
+| Batch iteration helpers (build/diff, unit stanza pre-check, banking, backlog grouping) | see [scripts/wip/README.md](../scripts/wip/README.md) |
 
 Use the selected unit's full profile and support profiles when compiling;
 the probe example is a game-code `/GL` profile, not a replacement for every
