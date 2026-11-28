@@ -26552,3 +26552,55 @@ linkages = [
   { offset = 200, type = "DIR32", symbol = "__real@4078000000000000", target = 0x004A6628 },
   { offset = 225, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
 ]
+
+[units.ow10-screen-effect-start]
+artifact_kind = "linked-pe"
+source = "src/OpusWave10.cpp"
+inputs = ["src/OpusWave10.hpp"]
+support_sources = ["probes/opus-wave10-context.cpp", "src/Chain.cpp", "src/ThreadInf.cpp"]
+output_dir = "build/match-linked/OpusWave10"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave10Probe@16"
+functions = ["ScreenEffect::Start"]
+symbol = "?Start@Ow10ScreenEffect@th128@@QAEXHHHHHH@Z"
+target_address = 0x00457360
+size = 400
+linkages = [
+  { offset = 19, type = "DIR32", local = true, target = 0x004574CC },
+  { offset = 25, type = "DIR32", symbol = "?Ow10FadeCalc@th128@@YIHPAX@Z", target = 0x004567D0 },
+  { offset = 33, type = "DIR32", symbol = "?Ow10ShakeACalc@th128@@YIHPAX@Z", target = 0x00457010 },
+  { offset = 44, type = "DIR32", symbol = "?Ow10FlashCalc@th128@@YIHPAX@Z", target = 0x00456CB0 },
+  { offset = 59, type = "DIR32", symbol = "?Ow10FadeCalc@th128@@YIHPAX@Z", target = 0x004567D0 },
+  { offset = 69, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 75, type = "DIR32", symbol = "?Ow10FadeDrawA@th128@@YIHPAX@Z", target = 0x00456D40 },
+  { offset = 85, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 99, type = "DIR32", symbol = "?Ow10FlashCalc@th128@@YIHPAX@Z", target = 0x00456CB0 },
+  { offset = 109, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 115, type = "DIR32", symbol = "?Ow10FadeDrawB@th128@@YIHPAX@Z", target = 0x00456C20 },
+  { offset = 125, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 139, type = "DIR32", symbol = "?Ow10RectCalc@th128@@YIHPAX@Z", target = 0x00456EF0 },
+  { offset = 149, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 155, type = "DIR32", symbol = "?Ow10RectDraw@th128@@YIHPAX@Z", target = 0x00456FC0 },
+  { offset = 165, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 176, type = "DIR32", symbol = "?Ow10GradientCalc@th128@@YIHPAX@Z", target = 0x00456D90 },
+  { offset = 186, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 192, type = "DIR32", symbol = "?Ow10GradientDrawA@th128@@YIHPAX@Z", target = 0x00456E60 },
+  { offset = 202, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 213, type = "DIR32", symbol = "?Ow10GradientCalc@th128@@YIHPAX@Z", target = 0x00456D90 },
+  { offset = 223, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 229, type = "DIR32", symbol = "?Ow10GradientDrawB@th128@@YIHPAX@Z", target = 0x00456EA0 },
+  { offset = 239, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 250, type = "DIR32", symbol = "?Ow10ShakeBCalc@th128@@YIHPAX@Z", target = 0x00457110 },
+  { offset = 260, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 276, type = "DIR32", symbol = "?Ow10EffectDeleted@th128@@YIHPAX@Z", target = 0x00457270 },
+  { offset = 308, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 364, type = "DIR32", local = true, target = 0x00457377 },
+  { offset = 368, type = "DIR32", local = true, target = 0x0045737F },
+  { offset = 372, type = "DIR32", local = true, target = 0x0045738A },
+  { offset = 376, type = "DIR32", local = true, target = 0x00457392 },
+  { offset = 380, type = "DIR32", local = true, target = 0x004573E9 },
+  { offset = 384, type = "DIR32", local = true, target = 0x004573C1 },
+  { offset = 388, type = "DIR32", local = true, target = 0x0045740E },
+  { offset = 392, type = "DIR32", local = true, target = 0x00457433 },
+  { offset = 396, type = "DIR32", local = true, target = 0x00457458 },
+]

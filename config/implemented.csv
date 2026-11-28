@@ -1227,6 +1227,7 @@ RswScoreFile::RswScoreFile
 RunAdaptiveFrame
 RunTimedFrame
 RunVsyncFrame
+ScreenEffect::Start
 SetChainElemCallback46C3A0
 SetGlobalMatrix4x4
 SetThreadFlagBit2
