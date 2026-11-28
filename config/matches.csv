@@ -719,6 +719,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00432AD0,LmRet0_S2,5,exact,100.00,LmRet0_S2,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432AE0,LmNoOp432AE0,1,exact,100.00,LmNoOp432AE0,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432B30,LmNoOp432B30,1,exact,100.00,LmNoOp432B30,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432B40,Angle::operator-,33,exact,100.00,ow15-angle-sub,linked-pe cold replay exact match (33B)
+0x00432B70,Angle::Angle,23,exact,100.00,ow15-angle-ctor,linked-pe cold replay exact match (23B)
+0x00432B90,Angle::operator/,31,exact,100.00,ow15-angle-div-float,linked-pe cold replay exact match (31B)
+0x00432BB0,Angle::operator+=,31,exact,100.00,ow15-angle-add-assign,linked-pe cold replay exact match (31B)
 0x00432BD0,LmGetFloat88,8,exact,100.00,LmGetFloat88,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432C40,ZunTimer::SetCurrentF,64,exact,100.00,zun-timer-set-current-f,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; reviewed game-speed and _ftol2_sse fields replay with zero byte differences.
 0x00432C80,LmTimer::SetFloat,64,exact,100.00,LmTimer_SetFloat,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
@@ -825,6 +829,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043E140,PrIncGrazeClamped,19,exact,100.00,PrIncGrazeClamped,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E160,Angle::operator+,31,exact,100.00,ow15-angle-add-float,linked-pe cold replay exact match (31B)
 0x0043E180,PrAngleDiffA,99,exact,100.00,PrAngleDiffA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E260,PrGet4B4CC8Div4B4D38,13,exact,100.00,PrGet4B4CC8Div4B4D38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E270,PrVec3::DistSq2DA,32,exact,100.00,PrVec3_DistSq2DA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

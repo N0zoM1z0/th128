@@ -1105,10 +1105,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00432AF0,0x00432B04,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432AF0..0x00432B04 (21 bytes) ends with ret; then padding-then-start 0x00432B10; WEAK: no call, jump, pointer or vtable reference found"
 0x00432B10,0x00432B28,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432B10..0x00432B28 (25 bytes) ends with ret; then padding-then-start 0x00432B30; WEAK: no call, jump, pointer or vtable reference found"
 0x00432B30,0x00432B30,reviewed,high,LmNoOp432B30-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
-0x00432B40,0x00432B60,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00432B40..0x00432B60 (33 bytes) ends with ret; then padding-then-start 0x00432B70; WEAK: no call, jump, pointer or vtable reference found"
-0x00432B70,0x00432B86,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432B70..0x00432B86 (23 bytes) ends with ret; then padding-then-start 0x00432B90; WEAK: no call, jump, pointer or vtable reference found"
-0x00432B90,0x00432BAE,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432B90..0x00432BAE (31 bytes) ends with ret; then padding-then-start 0x00432BB0; WEAK: no call, jump, pointer or vtable reference found"
-0x00432BB0,0x00432BCE,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432BB0..0x00432BCE (31 bytes) ends with ret; then padding-then-start 0x00432BD0; WEAK: no call, jump, pointer or vtable reference found"
+0x00432B40,0x00432B60,reviewed,high,ow15-angle-sub-boundary,target-exact
+0x00432B70,0x00432B86,reviewed,high,ow15-angle-ctor-boundary,target-exact
+0x00432B90,0x00432BAE,reviewed,high,ow15-angle-div-float-boundary,target-exact
+0x00432BB0,0x00432BCE,reviewed,high,ow15-angle-add-assign-boundary,target-exact
 0x00432BD0,0x00432BD7,reviewed,high,LmGetFloat88-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432BE0,0x00432C07,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432BE0..0x00432C07 (40 bytes) ends with ret; then padding-then-start 0x00432C10; WEAK: no call, jump, pointer or vtable reference found"
 0x00432C10,0x00432C3E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432C10..0x00432C3E (47 bytes) ends with ret; then padding-then-start 0x00432C40; WEAK: no call, jump, pointer or vtable reference found"
@@ -1319,7 +1319,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043DF90,0x0043E088,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0043DF90..0x0043E088 (249 bytes) ends with ret; then padding-then-start 0x0043E090; 1 filler hole(s)
 0x0043E090,0x0043E132,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0043E090..0x0043E132 (163 bytes) ends with ret; then padding-then-start 0x0043E140
 0x0043E140,0x0043E152,reviewed,high,PrIncGrazeClamped-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x0043E160,0x0043E17E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043E160..0x0043E17E (31 bytes) ends with ret; then padding-then-start 0x0043E180; WEAK: no call, jump, pointer or vtable reference found"
+0x0043E160,0x0043E17E,reviewed,high,ow15-angle-add-float-boundary,target-exact
 0x0043E180,0x0043E1E2,reviewed,high,PrAngleDiffA-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E1F0,0x0043E209,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043E1F0..0x0043E209 (26 bytes) ends with ret; then padding-then-start 0x0043E210; WEAK: no call, jump, pointer or vtable reference found"
 0x0043E210,0x0043E232,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043E210..0x0043E232 (35 bytes) ends with ret; then padding-then-start 0x0043E240; WEAK: no call, jump, pointer or vtable reference found"

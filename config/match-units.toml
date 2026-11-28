@@ -27001,3 +27001,84 @@ size = 21
 linkages = [
   { offset = 15, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
 ]
+
+[units.ow15-angle-ctor]
+artifact_kind = "linked-pe"
+source = "src/OpusWave15.cpp"
+inputs = ["src/OpusWave15.hpp"]
+support_sources = ["probes/opus-wave15-context.cpp"]
+output_dir = "build/match-linked/OpusWave15"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave15Probe@16"
+functions = ["Angle::Angle"]
+symbol = "??0Ow15Angle@th128@@QAE@M@Z"
+target_address = 0x00432B70
+size = 23
+linkages = [
+  { offset = 11, type = "REL32", symbol = "?NormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
+]
+
+[units.ow15-angle-add-float]
+artifact_kind = "linked-pe"
+source = "src/OpusWave15.cpp"
+inputs = ["src/OpusWave15.hpp"]
+support_sources = ["probes/opus-wave15-context.cpp"]
+output_dir = "build/match-linked/OpusWave15"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave15Probe@16"
+functions = ["Angle::operator+"]
+symbol = "??HOw15Angle@th128@@QBE?AU01@M@Z"
+target_address = 0x0043E160
+size = 31
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?NormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
+]
+
+[units.ow15-angle-div-float]
+artifact_kind = "linked-pe"
+source = "src/OpusWave15.cpp"
+inputs = ["src/OpusWave15.hpp"]
+support_sources = ["probes/opus-wave15-context.cpp"]
+output_dir = "build/match-linked/OpusWave15"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave15Probe@16"
+functions = ["Angle::operator/"]
+symbol = "??KOw15Angle@th128@@QBE?AU01@M@Z"
+target_address = 0x00432B90
+size = 31
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?NormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
+]
+
+[units.ow15-angle-add-assign]
+artifact_kind = "linked-pe"
+source = "src/OpusWave15.cpp"
+inputs = ["src/OpusWave15.hpp"]
+support_sources = ["probes/opus-wave15-context.cpp"]
+output_dir = "build/match-linked/OpusWave15"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave15Probe@16"
+functions = ["Angle::operator+="]
+symbol = "??YOw15Angle@th128@@QAEAAU01@ABU01@@Z"
+target_address = 0x00432BB0
+size = 31
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?NormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
+]
+
+[units.ow15-angle-sub]
+artifact_kind = "linked-pe"
+source = "src/OpusWave15.cpp"
+inputs = ["src/OpusWave15.hpp"]
+support_sources = ["probes/opus-wave15-context.cpp"]
+output_dir = "build/match-linked/OpusWave15"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave15Probe@16"
+functions = ["Angle::operator-"]
+symbol = "??GOw15Angle@th128@@QBE?AU01@ABU01@@Z"
+target_address = 0x00432B40
+size = 33
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?Ow15ShortestAngleDifference@th128@@YGMMM@Z", target = 0x00432CC0 },
+  { offset = 24, type = "REL32", symbol = "?NormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
+]

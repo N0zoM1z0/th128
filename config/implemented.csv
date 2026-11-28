@@ -7,6 +7,11 @@ AddScore
 AddTextColor4444
 AllocateAnmVm
 AmcAnmManager::AmcAnmManager
+Angle::Angle
+Angle::operator+
+Angle::operator+=
+Angle::operator-
+Angle::operator/
 AngleMath::Difference
 AnmDrawLeaf::AlternateRotatedSprite
 AnmDrawLeaf::AppendSprite

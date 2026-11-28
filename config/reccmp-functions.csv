@@ -738,6 +738,10 @@ LmLaserNode::SetByte7CIfZero,0x00432AB0,function
 LmRet0_S2,0x00432AD0,function
 LmNoOp432AE0,0x00432AE0,function
 LmNoOp432B30,0x00432B30,function
+Angle::operator-,0x00432B40,function
+Angle::Angle,0x00432B70,function
+Angle::operator/,0x00432B90,function
+Angle::operator+=,0x00432BB0,function
 LmGetFloat88,0x00432BD0,function
 ZunTimer::SetCurrentF,0x00432C40,function
 LmTimer::SetFloat,0x00432C80,function
@@ -846,6 +850,7 @@ CbbStageLoader::Load,0x0043C280,function
 Player::AngleToPoint,0x0043C330,function
 Player::AngleFromPoint,0x0043C3A0,function
 PrIncGrazeClamped,0x0043E140,function
+Angle::operator+,0x0043E160,function
 PrAngleDiffA,0x0043E180,function
 PrGet4B4CC8Div4B4D38,0x0043E260,function
 PrVec3::DistSq2DA,0x0043E270,function
