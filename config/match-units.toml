@@ -26604,3 +26604,100 @@ linkages = [
   { offset = 392, type = "DIR32", local = true, target = 0x00457433 },
   { offset = 396, type = "DIR32", local = true, target = 0x00457458 },
 ]
+
+[units.ow11-fade-calc]
+artifact_kind = "linked-pe"
+source = "src/OpusWave11.cpp"
+inputs = ["src/OpusWave11.hpp"]
+support_sources = ["probes/opus-wave11-context.cpp", "src/ScreenFadeWave.cpp"]
+output_dir = "build/match-linked/OpusWave11"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "OpusWave11Probe@8"
+functions = ["ScreenEffect::OnCalcFade"]
+symbol = "?Ow11FadeCalc@th128@@YIHPAX@Z"
+target_address = 0x004567D0
+size = 98
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_SfwPaused@th128@@3HA", target = 0x004D2AD4 },
+  { offset = 42, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x004A67B0 },
+  { offset = 56, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 84, type = "REL32", symbol = "?Increment@SfwTimer@th128@@QAEXXZ", target = 0x00402AC0 },
+]
+
+[units.ow11-fade-draw-playfield]
+artifact_kind = "linked-pe"
+source = "src/OpusWave11.cpp"
+inputs = ["src/OpusWave11.hpp"]
+support_sources = ["probes/opus-wave11-context.cpp", "src/ScreenFadeWave.cpp"]
+output_dir = "build/match-linked/OpusWave11"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "OpusWave11Probe@8"
+functions = ["ScreenEffect::OnDrawFadePlayfield"]
+symbol = "?Ow11FadeDrawPlayfield@th128@@YIHPAX@Z"
+target_address = 0x00456D40
+size = 72
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
+  { offset = 21, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
+  { offset = 36, type = "DIR32", symbol = "__real@44000000", target = 0x004A6770 },
+  { offset = 49, type = "DIR32", symbol = "__real@43e80000", target = 0x004A6798 },
+  { offset = 57, type = "REL32", symbol = "?SfwDrawSolidRect@th128@@YAXPBUSfwRectF@1@K@Z", target = 0x00456840 },
+]
+
+[units.ow11-rect-draw-playfield]
+artifact_kind = "linked-pe"
+source = "src/OpusWave11.cpp"
+inputs = ["src/OpusWave11.hpp"]
+support_sources = ["probes/opus-wave11-context.cpp", "src/ScreenFadeWave.cpp"]
+output_dir = "build/match-linked/OpusWave11"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "OpusWave11Probe@8"
+functions = ["ScreenEffect::OnDrawRectPlayfield"]
+symbol = "?Ow11RectDrawPlayfield@th128@@YIHPAX@Z"
+target_address = 0x00456FC0
+size = 80
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
+  { offset = 21, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
+  { offset = 39, type = "DIR32", symbol = "__real@44000000", target = 0x004A6770 },
+  { offset = 52, type = "DIR32", symbol = "__real@43e80000", target = 0x004A6798 },
+  { offset = 65, type = "REL32", symbol = "?SfwDrawSolidRect@th128@@YAXPBUSfwRectF@1@K@Z", target = 0x00456840 },
+]
+
+[units.ow11-fade-draw-screen]
+artifact_kind = "linked-pe"
+source = "src/OpusWave11.cpp"
+inputs = ["src/OpusWave11.hpp"]
+support_sources = ["probes/opus-wave11-context.cpp", "src/ScreenFadeWave.cpp"]
+output_dir = "build/match-linked/OpusWave11"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "OpusWave11Probe@8"
+functions = ["ScreenEffect::OnDrawFadeScreen"]
+symbol = "?Ow11FadeDrawScreen@th128@@YIHPAX@Z"
+target_address = 0x00456E60
+size = 62
+linkages = [
+  { offset = 23, type = "DIR32", symbol = "__real@44200000", target = 0x004A67A4 },
+  { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x004A67A0 },
+  { offset = 47, type = "REL32", symbol = "?SfwDrawSolidRect@th128@@YAXPBUSfwRectF@1@K@Z", target = 0x00456840 },
+]
+
+[units.ow11-fade-draw-inner]
+artifact_kind = "linked-pe"
+source = "src/OpusWave11.cpp"
+inputs = ["src/OpusWave11.hpp"]
+support_sources = ["probes/opus-wave11-context.cpp", "src/ScreenFadeWave.cpp"]
+output_dir = "build/match-linked/OpusWave11"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "OpusWave11Probe@8"
+functions = ["ScreenEffect::OnDrawFadeInner"]
+symbol = "?Ow11FadeDrawInner@th128@@YIHPAX@Z"
+target_address = 0x00456EA0
+size = 72
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@42000000", target = 0x004A6618 },
+  { offset = 21, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
+  { offset = 36, type = "DIR32", symbol = "__real@43d00000", target = 0x004A679C },
+  { offset = 49, type = "DIR32", symbol = "__real@43e80000", target = 0x004A6798 },
+  { offset = 57, type = "REL32", symbol = "?SfwDrawSolidRect@th128@@YAXPBUSfwRectF@1@K@Z", target = 0x00456840 },
+]

@@ -1105,12 +1105,17 @@ LsObj0C::Zero0C,0x00456680,function
 LsObj0C::GetAddr0C,0x00456690,function
 LsFade44::LsFade44,0x004566A0,function
 LsClearAndPresentTwice,0x004566C0,function
+ScreenEffect::OnCalcFade,0x004567D0,function
 SfwDrawSolidRect,0x00456840,function
 SfwDrawGradientRect,0x00456A30,function
 SfwScreenEffect::OnDrawFade,0x00456C20,function
 LfbScreenFade::OnCalc,0x00456CB0,function
+ScreenEffect::OnDrawFadePlayfield,0x00456D40,function
 th128::Zc2Fade::OnCalc,0x00456D90,function
+ScreenEffect::OnDrawFadeScreen,0x00456E60,function
+ScreenEffect::OnDrawFadeInner,0x00456EA0,function
 SfwScreenEffect::OnCalcFlash,0x00456EF0,function
+ScreenEffect::OnDrawRectPlayfield,0x00456FC0,function
 SfwScreenEffect::OnCalcShakeA,0x00457010,function
 ScreenEffect::Start,0x00457360,function
 LwbSimpleChainOwner::~LwbSimpleChainOwner,0x004574F0,function
