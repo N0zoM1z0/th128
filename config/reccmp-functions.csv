@@ -76,6 +76,8 @@ StageFlag80::ClearBit0,0x00403490,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
 CbfLoadStd,0x00405130,function
+Stage::UpdateBgObjects,0x00405260,function
+BgScript::JumpToLabel,0x004061E0,function
 StageBgStateMini::SetVecPair,0x00406260,function
 StageBgStateMini::SetFlag2910,0x004062B0,function
 StageBgStateMini::StartFadeOut60,0x00406560,function
@@ -166,6 +168,7 @@ BulletTimerMini::ClearFlag0,0x004081B0,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
+Bullet::StartCancel,0x0040BFC0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
 CardScalarInterp::SetStart,0x0040CE50,function

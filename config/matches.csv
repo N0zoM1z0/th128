@@ -75,6 +75,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00403970,StageBgMini::Destroy,21,exact,100.00,stage-bg-destroy,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403990,EbaCreateStage,155,exact,100.00,eba-create-stage,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00405130,CbfLoadStd,299,exact,100.00,cbf-load-std,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchF
+0x00405260,Stage::UpdateBgObjects,154,exact,100.00,cwa-stage-update-bg,linked-pe-exact
+0x004061E0,BgScript::JumpToLabel,118,exact,100.00,cwa-bg-jump-to-label,linked-pe-exact
 0x00406260,StageBgStateMini::SetVecPair,65,exact,100.00,stage-bg-set-vec-pair,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004062B0,StageBgStateMini::SetFlag2910,11,exact,100.00,stage-bg-set-flag-2910,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406560,StageBgStateMini::StartFadeOut60,103,exact,100.00,stage-bg-start-fade-out-60,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -163,6 +165,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
 0x0040CCB0,ZcaGetBulletParam16,56,exact,100.00,zca-get-bullet-param16,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0040CE50,CardScalarInterp::SetStart,5,exact,100.00,card-scalar-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CE60,CardScalarInterp::SetEnd,6,exact,100.00,card-scalar-set-end,exact VC10 /GL linked-PE match via replay-exact-units.py

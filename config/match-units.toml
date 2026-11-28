@@ -25727,3 +25727,52 @@ linkages = [
   { offset = 612, type = "DIR32", local = true, target = 0x004151E0 },
   { offset = 616, type = "DIR32", local = true, target = 0x004151F6 },
 ]
+
+[units.cwa-bullet-start-cancel]
+artifact_kind = "linked-pe"
+source = "src/CleanWaveA.cpp"
+inputs = ["src/CleanWaveA.hpp"]
+support_sources = ["probes/clean-wave-a-context.cpp"]
+output_dir = "build/match-linked/CleanWaveA"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CleanWaveAProbe@16"
+functions = ["Bullet::StartCancel"]
+symbol = "?CwaBulletStartCancel@th128@@YAHPAUCwaBullet@1@@Z"
+target_address = 0x0040BFC0
+size = 116
+linkages = [
+  { offset = 78, type = "DIR32", symbol = "?g_CwaGameSpeed@th128@@3MA", target = 0x004B6F58 },
+]
+
+[units.cwa-stage-update-bg]
+artifact_kind = "linked-pe"
+source = "src/CleanWaveA.cpp"
+inputs = ["src/CleanWaveA.hpp"]
+support_sources = ["probes/clean-wave-a-context.cpp"]
+output_dir = "build/match-linked/CleanWaveA"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CleanWaveAProbe@16"
+functions = ["Stage::UpdateBgObjects"]
+symbol = "?CwaStageUpdateBg@th128@@YAHPAUCwaStage@1@@Z"
+target_address = 0x00405260
+size = 154
+linkages = [
+  { offset = 83, type = "REL32", symbol = "?Update@CwaAnmVm@th128@@QAEXXZ", target = 0x00459D90 },
+]
+
+[units.cwa-bg-jump-to-label]
+artifact_kind = "linked-pe"
+source = "src/CleanWaveA.cpp"
+inputs = ["src/CleanWaveA.hpp"]
+support_sources = ["probes/clean-wave-a-context.cpp"]
+output_dir = "build/match-linked/CleanWaveA"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CleanWaveAProbe@16"
+functions = ["BgScript::JumpToLabel"]
+symbol = "?CwaBgJumpToLabel@th128@@YAXH@Z"
+target_address = 0x004061E0
+size = 118
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_CwaBgMgr@th128@@3PAUCwaBgMgr@1@A", target = 0x004B8928 },
+  { offset = 93, type = "DIR32", symbol = "?g_CwaGameSpeed@th128@@3MA", target = 0x004B6F58 },
+]

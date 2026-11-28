@@ -251,6 +251,7 @@ AsciiZero24B::Zero
 AsciiZero34::Zero
 AsciiZero44A::Zero
 AsciiZero44B::Zero
+BgScript::JumpToLabel
 BgmStreamView::HasField10
 BgmStreamView::SetFadeOut
 BombInfMini::IsActive
@@ -258,6 +259,7 @@ BuildAnmVmViewCorners
 BuildAnmVmViewCornersMode0
 BuildAnmVmViewCornersMode1
 BuildAnmVmViewCornersMode23
+Bullet::StartCancel
 BulletAngle::Add
 BulletAngle::Sub
 BulletAnmManagerMini::ResetColorMod
@@ -1280,6 +1282,7 @@ SptInf::`scalar deleting destructor'
 SptResourceInf::FindSub
 SptResourceInf::Load
 SptResourceInf::LoadIncludes
+Stage::UpdateBgObjects
 StageAnmVmMini::ClearFlag0
 StageAnmVmMini::HasField424
 StageBgMini::Cleanup
