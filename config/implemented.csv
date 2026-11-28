@@ -169,6 +169,10 @@ AnmResource::Release
 AnmResource::SetSprite
 AnmResource::SpawnChildVm
 AnmResource::SpawnChildVmAtPosition
+AnmSlots::ReleaseBullet
+AnmSlots::ReleaseFront
+AnmSlots::ReleaseSlot1
+AnmSlots::ReleaseStage
 AnmSpriteViewport::Set2DView
 AnmTextVmView::DrawCenteredText
 AnmTextVmView::DrawTextAt
@@ -1137,6 +1141,7 @@ MultiplyFloatPtr
 NormalizeAngle
 NormalizeAngleDiff
 NormalizeAnmCoordinates
+Owner::RegisterDraw
 PauseMenu::Resume
 Pbg::Archive::Close
 Pbg::Archive::Open
@@ -1446,6 +1451,7 @@ ThreadInf::StartSuspended
 ThreadInf::Stop
 ThreadInf::ThreadInf
 ThreadInf::~ThreadInf
+TimedPair::Register
 TitleMenu::ClearChildVisible
 TitleMenu::IsVmAlive
 TitleMenu::SetChildVisible

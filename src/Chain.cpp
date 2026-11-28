@@ -329,9 +329,9 @@ ChainElem *Chain::CreateAndRegisterDrawImmediate(ChainCallback fn, void *arg, in
 {
     ChainElem *elem = new ChainElem();
     elem->flags |= 3u;
+    elem->callback = fn;
     elem->onRegistration = 0;
     elem->onDeletion = 0;
-    elem->callback = fn;
     elem->arg = arg;
     RegisterDraw(elem, priority);
     return elem;

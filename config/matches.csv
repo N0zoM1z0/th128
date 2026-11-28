@@ -164,6 +164,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004080D0,BulletGetTypeField108,13,exact,100.00,bullet-get-type-field108,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004081B0,BulletTimerMini::ClearFlag0,7,exact,100.00,bullet-timer-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004082C0,BulletManager::Reset,62,exact,100.00,ow14-reset-bullet-manager,linked-pe cold replay exact match (62B)
+0x00408330,AnmSlots::ReleaseBullet,53,exact,100.00,ow19-release-bullet-anm,linked-pe cold replay exact match (53B)
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -516,6 +517,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F730,GmNoOp41F730,1,exact,100.00,gm-noop-41f730,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F740,GmGet08::Get,4,exact,100.00,gm-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F7E0,GmFpsCounter::GmFpsCounter,28,exact,100.00,gm-fps-counter-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F800,Owner::RegisterDraw,86,exact,100.00,ow19-owner-register-draw,linked-pe cold replay exact match (86B)
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0041F8C0,CbeCreate41f8c0,137,exact,100.00,cbe-create-41f8c0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x0041F990,UpdatePostPresentTiming,256,exact,100.00,post-present-timing-update,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary TU; complete 256-byte PDB owner and all 8 reviewed address fields replayed by compare-linked-function.py; current cold receipt; .analysis/post-present-timing-final-canonical.json.
@@ -540,6 +542,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00420020,Stats::DecodeEncodedPair,165,exact,100.00,mc1-decode-encoded-pair,linked-pe cold replay exact match (165B)
 0x004200D0,GdTable66C::GetEntry,11,exact,100.00,gd-table-66c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
+0x00420380,AnmSlots::ReleaseFront,53,exact,100.00,ow19-release-front-anm,linked-pe cold replay exact match (53B)
 0x00420BF0,CsbGuiSubObj::Destroy,94,exact,100.00,csb_gui_sub_obj_destroy,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00420FD0,EbaCreateGui,146,exact,100.00,eba-create-gui,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00421070,GdGuiObj::DestroySelf,18,exact,100.00,gd-gui-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
@@ -742,6 +745,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00432DE0,LmNoOp432DE0,1,exact,100.00,LmNoOp432DE0,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E10,LmIsNZ4::IsNonZero4,9,exact,100.00,LmIsNZ4_IsNonZero4,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E40,LmMother::LmMother,58,exact,100.00,LmMother_ctor,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432EE0,AnmSlots::ReleaseStage,99,exact,100.00,ow19-release-stage-anms,linked-pe cold replay exact match (99B)
 0x004333F0,LmMother::Create,117,exact,100.00,LmMother_Create,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433470,LmMother::DestroySelf,18,exact,100.00,LmMother_DestroySelf,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433490,LmMother::DestroyGlobal,28,exact,100.00,LmMother_DestroyGlobal,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
@@ -801,6 +805,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004362B0,th128::Zc9InsertScoreEntry,318,exact,100.00,zc9-insert-score-entry,Exact VC10 LTCG match via ZeroCallMedium9Probe@48
 0x004363F0,SpHelpMgr::Get128,12,exact,100.00,SpHelpMgr_Get128,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436400,CbbReplayMenu::CbbReplayMenu,104,exact,100.00,cbb-replay-menu-ctor,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
+0x00436470,TimedPair::Register,270,exact,100.00,ow19-timed-pair-register,linked-pe cold replay exact match (270B)
 0x00436580,SpRet0_436580,3,exact,100.00,SpRet0_436580,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436590,SpRet0_436590,3,exact,100.00,SpRet0_436590,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004365A0,SpPauseMgr::PauseBothChains,35,exact,100.00,SpPauseMgr_PauseBothChains,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -933,6 +938,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444FA0,TitleMenu::SetChildVisible,99,exact,100.00,ow6-title-set-child-visible,linked-pe cold replay exact match (99B)
 0x00445010,TitleMenu::ClearChildVisible,99,exact,100.00,ow6-title-clear-child-visible,linked-pe cold replay exact match (99B)
 0x00445080,TitleMenu::IsVmAlive,26,exact,100.00,ow14-is-title-vm-alive,linked-pe cold replay exact match (26B)
+0x004450A0,AnmSlots::ReleaseSlot1,51,exact,100.00,ow19-release-slot1-anm,linked-pe cold replay exact match (51B)
 0x004450E0,TaMother::Get528,12,exact,100.00,TaMother_Get528,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004450F0,TaScoreMgrExact::IsClearFlag,12,exact,100.00,TaScoreMgrExact_IsClearFlag,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445100,TaScoreMgrExact::AreAll6Cleared,64,exact,100.00,TaScoreMgrExact_AreAll6Cleared,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

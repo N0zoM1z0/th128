@@ -167,6 +167,7 @@ BulletGetTypeField104,0x004080C0,function
 BulletGetTypeField108,0x004080D0,function
 BulletTimerMini::ClearFlag0,0x004081B0,function
 BulletManager::Reset,0x004082C0,function
+AnmSlots::ReleaseBullet,0x00408330,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
@@ -524,6 +525,7 @@ Gm4B8954::GetFlag1,0x0041F720,function
 GmNoOp41F730,0x0041F730,function
 GmGet08::Get,0x0041F740,function
 GmFpsCounter::GmFpsCounter,0x0041F7E0,function
+Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function
 CbeCreate41f8c0,0x0041F8C0,function
 UpdatePostPresentTiming,0x0041F990,function
@@ -548,6 +550,7 @@ Gd4B8934::GetField94,0x00420010,function
 Stats::DecodeEncodedPair,0x00420020,function
 GdTable66C::GetEntry,0x004200D0,function
 CbgGuiObj::CbgGuiObj,0x004200E0,function
+AnmSlots::ReleaseFront,0x00420380,function
 CsbGuiSubObj::Destroy,0x00420BF0,function
 EbaCreateGui,0x00420FD0,function
 GdGuiObj::DestroySelf,0x00421070,function
@@ -762,6 +765,7 @@ LmNoOp432DE0,0x00432DE0,function
 LmIsNZ4::IsNonZero4,0x00432E10,function
 ZunVec3::SetPolarXY,0x00432E20,function
 LmMother::LmMother,0x00432E40,function
+AnmSlots::ReleaseStage,0x00432EE0,function
 LmMother::Create,0x004333F0,function
 LmMother::DestroySelf,0x00433470,function
 LmMother::DestroyGlobal,0x00433490,function
@@ -822,6 +826,7 @@ SpFpsCounter::GetSlowdownPct,0x00436280,function
 th128::Zc9InsertScoreEntry,0x004362B0,function
 SpHelpMgr::Get128,0x004363F0,function
 CbbReplayMenu::CbbReplayMenu,0x00436400,function
+TimedPair::Register,0x00436470,function
 SpRet0_436580,0x00436580,function
 SpRet0_436590,0x00436590,function
 SpPauseMgr::PauseBothChains,0x004365A0,function
@@ -954,6 +959,7 @@ TitleMenu::StopVm,0x00444E70,function
 TitleMenu::SetChildVisible,0x00444FA0,function
 TitleMenu::ClearChildVisible,0x00445010,function
 TitleMenu::IsVmAlive,0x00445080,function
+AnmSlots::ReleaseSlot1,0x004450A0,function
 TaMother::Get528,0x004450E0,function
 TaScoreMgrExact::IsClearFlag,0x004450F0,function
 TaScoreMgrExact::AreAll6Cleared,0x00445100,function
