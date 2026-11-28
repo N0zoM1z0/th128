@@ -841,6 +841,7 @@ PrVec3::DistSq2DB,0x004408A0,function
 PrFpsCounter::Get34,0x00440950,function
 RibReplayMgr::Initialize,0x00440990,function
 EbaCreateReplayA,0x00441000,function
+ReplayManager::PlaybackFrame,0x00441310,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function
 PrReplayMgr::GetFastForwardStepB,0x00442030,function
 ItemManager::OnTickGate,0x00442070,function

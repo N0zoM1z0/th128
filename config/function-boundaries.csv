@@ -1393,7 +1393,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004410F0,0x004411A0,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x004410F0..0x004411A0 (177 bytes) ends with ret; then padding-then-start 0x004411B0
 0x004411B0,0x004411C2,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x004411B0..0x004411C2 (19 bytes) ends with ret; then padding-then-start 0x004411D0
 0x004411D0,0x00441300,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004411D0..0x00441300 (305 bytes) ends with ret; then padding-then-start 0x00441310
-0x00441310,0x0044149A,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00441310..0x0044149A (395 bytes) ends with ret; then padding-then-start 0x004414A0
+0x00441310,0x0044149A,reviewed,high,ow4-replay-playback-frame-boundary,target-exact
 0x004414A0,0x004414D4,reviewed,high,PrReplayMgr_GetFastForwardStepA-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004414E0,0x0044159D,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004414E0..0x0044159D (190 bytes) ends with ret; then padding-then-start 0x004415A0
 0x004415A0,0x0044161D,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004415A0..0x0044161D (126 bytes) ends with ret; then padding-then-start 0x00441620

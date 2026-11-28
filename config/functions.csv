@@ -1393,7 +1393,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004410F0,177,0x004411A0,FUN_004410f0,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
 0x004411B0,19,0x004411C2,FUN_004411b0,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
 0x004411D0,305,0x00441300,FUN_004411d0,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
-0x00441310,395,0x0044149A,FUN_00441310,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
+0x00441310,395,0x0044149A,FUN_00441310,ReplayManager::PlaybackFrame,ReplayManager,exact,100.00,custom,int Ow4ReplayManager::PlaybackFrame(),false,src/OpusWave04.cpp,"Direct hash-attested target extent, neighbor and reference review. linked-pe cold replay exact match (395B)",,Feed next recorded input triple and slow-rate byte into the global input state (receiver in ESI) Canonical unit ow4-replay-playback-frame.
 0x004414A0,53,0x004414D4,FUN_004414a0,PrReplayMgr::GetFastForwardStepA,PlayerReplayHelpers,exact,100.00,thiscall,int PrReplayMgr::GetFastForwardStepA(),false,src/PlayerReplayHelpers.cpp,"Direct hash-attested target extent, neighbor and reference review. Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe",,Player/Replay/Score helper batch Canonical unit PrReplayMgr_GetFastForwardStepA.
 0x004414E0,190,0x0044159D,FUN_004414e0,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
 0x004415A0,126,0x0044161D,FUN_004415a0,,,unclassified,0.00,,,false,,Ghidra 12.1.4 auto-analysis candidate; boundary reviewed from target bytes,,
