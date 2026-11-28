@@ -170,6 +170,7 @@ BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
+Bullet::WrapAround,0x0040B6B0,function
 Bullet::StartCancel,0x0040BFC0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
@@ -485,6 +486,7 @@ GmCopyVec3::CopyFrom,0x0041F0C0,function
 GmMoveObj::Get08,0x0041F350,function
 GmNoOp41F360,0x0041F360,function
 Geometry::RectsOverlap,0x0041F370,function
+Gui::AddIceGauge,0x0041F410,function
 GmPosToUv,0x0041F470,function
 GmVec2LenSq,0x0041F4E0,function
 GmSet3F4::Set,0x0041F500,function
@@ -800,6 +802,7 @@ SpRet0_436590,0x00436590,function
 SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
+PauseMenu::Resume,0x004371B0,function
 SpArrayD4::Push90,0x00439E90,function
 Bgm::Unpause,0x00439EB0,function
 SpSoundSlot::Resume,0x00439ED0,function

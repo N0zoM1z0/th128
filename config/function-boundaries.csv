@@ -261,7 +261,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040B4B0,0x0040B4EC,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040B4B0..0x0040B4EC (61 bytes) ends with ret; then padding-then-start 0x0040B4F0; WEAK: no call, jump, pointer or vtable reference found"
 0x0040B4F0,0x0040B540,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B4F0..0x0040B540 (81 bytes) ends with ret; then padding-then-start 0x0040B550
 0x0040B550,0x0040B6AA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B550..0x0040B6AA (347 bytes) ends with ret; then padding-then-start 0x0040B6B0
-0x0040B6B0,0x0040B7B7,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B6B0..0x0040B7B7 (264 bytes) ends with ret; then padding-then-start 0x0040B7C0
+0x0040B6B0,0x0040B7B7,reviewed,high,ow9-bullet-wrap-around-boundary,target-exact
 0x0040B7C0,0x0040B7C2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040B7C0..0x0040B7C2 (3 bytes) ends with ret; then padding-then-start 0x0040B7D0; WEAK: no call, jump, pointer or vtable reference found"
 0x0040B7D0,0x0040B968,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B7D0..0x0040B968 (409 bytes) ends with ret; then padding-then-start 0x0040B970
 0x0040B970,0x0040BA3D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B970..0x0040BA3D (206 bytes) ends with ret; then padding-then-start 0x0040BA40
@@ -738,7 +738,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F350,0x0041F353,reviewed,high,gm-move-get08-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F360,0x0041F360,reviewed,high,gm-noop-41f360-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F370,0x0041F405,reviewed,high,ow2-rects-overlap-boundary,target-exact
-0x0041F410,0x0041F46F,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0041F410..0x0041F46F (96 bytes) ends with ret; then adjacent-start 0x0041F470
+0x0041F410,0x0041F46F,reviewed,high,ow9-add-ice-gauge-boundary,target-exact
 0x0041F470,0x0041F4A0,reviewed,high,gm-pos-to-uv-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F4B0,0x0041F4D9,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041F4B0..0x0041F4D9 (42 bytes) ends with ret; then padding-then-start 0x0041F4E0; WEAK: no call, jump, pointer or vtable reference found"
 0x0041F4E0,0x0041F4FA,reviewed,high,gm-vec2-len-sq-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1242,7 +1242,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00436EB0,0x00436EB6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00436EB0..0x00436EB6 (7 bytes) ends with ret; then padding-then-start 0x00436EC0
 0x00436EC0,0x00437047,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00436EC0..0x00437047 (392 bytes) ends with ret; then padding-then-start 0x00437050
 0x00437050,0x004371A5,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00437050..0x004371A5 (342 bytes) ends with ret; then padding-then-start 0x004371B0
-0x004371B0,0x00437223,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004371B0..0x00437223 (116 bytes) ends with ret; then padding-then-start 0x00437230
+0x004371B0,0x00437223,reviewed,high,ow9-pause-menu-resume-boundary,target-exact
 0x00437230,0x00438023,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 69 bytes past 0x00437FDE; state applies to the proposed extent. start padding; refs callx1; descent body 0x00437230..0x00438023 (3572 bytes) ends with table; then padding-then-start 0x00438030; tables 0x00437FE0+48 0x00438010+20; 3 filler hole(s)
 0x00438030,0x00438165,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00438030..0x00438165 (310 bytes) ends with ret; then padding-then-start 0x00438170
 0x00438170,0x004382C1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00438170..0x004382C1 (338 bytes) ends with ret; then padding-then-start 0x004382D0

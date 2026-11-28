@@ -274,6 +274,7 @@ BuildAnmVmViewCornersMode23
 Bullet::ReflectLeftWall
 Bullet::ReflectRightWall
 Bullet::StartCancel
+Bullet::WrapAround
 BulletAngle::Add
 BulletAngle::Sub
 BulletAnmManagerMini::ResetColorMod
@@ -896,6 +897,7 @@ GtSoundSlot::StopAndSaveStatus
 GtStopAllSoundBuffers
 GtTimestampObj::Save
 Gui::AddBomb
+Gui::AddIceGauge
 Gui::EndBonus
 Gui::SetBossTimer
 Help::SetFlagBit1
@@ -1109,6 +1111,7 @@ MultiplyFloatPtr
 NormalizeAngle
 NormalizeAngleDiff
 NormalizeAnmCoordinates
+PauseMenu::Resume
 Pbg::Archive::Close
 Pbg::Archive::Open
 Pbg::Archive::ReadEntry
