@@ -263,6 +263,8 @@ BuildAnmVmViewCorners
 BuildAnmVmViewCornersMode0
 BuildAnmVmViewCornersMode1
 BuildAnmVmViewCornersMode23
+Bullet::ReflectLeftWall
+Bullet::ReflectRightWall
 Bullet::StartCancel
 BulletAngle::Add
 BulletAngle::Sub
@@ -1130,6 +1132,8 @@ PbwArchive::FindEntry
 PbwArchive::GetEntrySize
 PbwGetTime64
 PbwLzssReplaceNode
+Player::AngleFromPoint
+Player::AngleToPoint
 Player::SetFlagBit1
 PlayerMini::GetPosPtr
 PlayerMini::SetFloat87B0

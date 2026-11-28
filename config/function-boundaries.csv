@@ -256,8 +256,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040AE90,0x0040B040,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040AE90..0x0040B040 (433 bytes) ends with ret; then padding-then-start 0x0040B050
 0x0040B050,0x0040B1FA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B050..0x0040B1FA (427 bytes) ends with ret; then padding-then-start 0x0040B200
 0x0040B200,0x0040B3C4,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B200..0x0040B3C4 (453 bytes) ends with ret; then padding-then-start 0x0040B3D0
-0x0040B3D0,0x0040B43B,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B3D0..0x0040B43B (108 bytes) ends with ret; then padding-then-start 0x0040B440
-0x0040B440,0x0040B4AB,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B440..0x0040B4AB (108 bytes) ends with ret; then padding-then-start 0x0040B4B0
+0x0040B3D0,0x0040B43B,reviewed,high,ow7-bullet-reflect-left-boundary,target-exact
+0x0040B440,0x0040B4AB,reviewed,high,ow7-bullet-reflect-right-boundary,target-exact
 0x0040B4B0,0x0040B4EC,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040B4B0..0x0040B4EC (61 bytes) ends with ret; then padding-then-start 0x0040B4F0; WEAK: no call, jump, pointer or vtable reference found"
 0x0040B4F0,0x0040B540,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B4F0..0x0040B540 (81 bytes) ends with ret; then padding-then-start 0x0040B550
 0x0040B550,0x0040B6AA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B550..0x0040B6AA (347 bytes) ends with ret; then padding-then-start 0x0040B6B0
@@ -1300,8 +1300,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043C260,0x0043C266,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x0043C260..0x0043C266 (7 bytes) ends with ret; then padding-then-start 0x0043C270
 0x0043C270,0x0043C279,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x0043C270..0x0043C279 (10 bytes) ends with ret; then padding-then-start 0x0043C280
 0x0043C280,0x0043C321,reviewed,high,cbb-stage-load-boundary,"Direct hash-attested target extent, neighbor and reference review."
-0x0043C330,0x0043C396,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043C330..0x0043C396 (103 bytes) ends with ret; then padding-then-start 0x0043C3A0; WEAK: no call, jump, pointer or vtable reference found"
-0x0043C3A0,0x0043C40B,reviewed,high,bdesc-exact,start padding; refs callx16; descent body 0x0043C3A0..0x0043C40B (108 bytes) ends with ret; then padding-then-start 0x0043C410
+0x0043C330,0x0043C396,reviewed,high,ow7-player-angle-to-point-boundary,target-exact
+0x0043C3A0,0x0043C40B,reviewed,high,ow7-angle-point-to-player-boundary,target-exact
 0x0043C410,0x0043C56D,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0043C410..0x0043C56D (350 bytes) ends with ret; then padding-then-start 0x0043C570
 0x0043C570,0x0043C657,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0043C570..0x0043C657 (232 bytes) ends with ret; then padding-then-start 0x0043C660
 0x0043C660,0x0043C8E3,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0043C660..0x0043C8E3 (644 bytes) ends with ret; then padding-then-start 0x0043C8F0

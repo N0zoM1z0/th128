@@ -165,6 +165,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040B3D0,Bullet::ReflectLeftWall,108,exact,100.00,ow7-bullet-reflect-left,linked-pe cold replay exact match (108B)
+0x0040B440,Bullet::ReflectRightWall,108,exact,100.00,ow7-bullet-reflect-right,linked-pe cold replay exact match (108B)
 0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
 0x0040CCB0,ZcaGetBulletParam16,56,exact,100.00,zca-get-bullet-param16,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0040CE50,CardScalarInterp::SetStart,5,exact,100.00,card-scalar-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -795,6 +797,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0043AF60,SpPlayer::DestroyGlobal,28,exact,100.00,SpPlayer_DestroyGlobal,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043B620,SpPlayer::SetFlag1AndZeroF64,22,exact,100.00,SpPlayer_SetFlag1AndZeroF64,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043C280,CbbStageLoader::Load,162,exact,100.00,cbb-stage-load,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
+0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
+0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043E140,PrIncGrazeClamped,19,exact,100.00,PrIncGrazeClamped,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E180,PrAngleDiffA,99,exact,100.00,PrAngleDiffA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E260,PrGet4B4CC8Div4B4D38,13,exact,100.00,PrGet4B4CC8Div4B4D38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

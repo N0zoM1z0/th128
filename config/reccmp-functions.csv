@@ -168,6 +168,8 @@ BulletTimerMini::ClearFlag0,0x004081B0,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
+Bullet::ReflectLeftWall,0x0040B3D0,function
+Bullet::ReflectRightWall,0x0040B440,function
 Bullet::StartCancel,0x0040BFC0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
@@ -816,6 +818,8 @@ SpPlayer::DestroySelf,0x0043AF40,function
 SpPlayer::DestroyGlobal,0x0043AF60,function
 SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
 CbbStageLoader::Load,0x0043C280,function
+Player::AngleToPoint,0x0043C330,function
+Player::AngleFromPoint,0x0043C3A0,function
 PrIncGrazeClamped,0x0043E140,function
 PrAngleDiffA,0x0043E180,function
 PrGet4B4CC8Div4B4D38,0x0043E260,function
