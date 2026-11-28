@@ -1781,7 +1781,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00456FC0,0x0045700F,reviewed,high,ow11-rect-draw-playfield-boundary,target-exact
 0x00457010,0x00457105,reviewed,high,screen-fade-wave-on-calc-shake-a-boundary,0x00457010:246
 0x00457110,0x0045726F,reviewed,high,bdesc-exact,start padding; refs immx2; descent body 0x00457110..0x0045726F (352 bytes) ends with ret; then adjacent-start 0x00457270
-0x00457270,0x0045728A,reviewed,high,bdesc-exact,start after-terminator; refs immx5; descent body 0x00457270..0x0045728A (27 bytes) ends with ret; then padding-then-start 0x00457290
+0x00457270,0x0045728A,reviewed,high,ow12-screen-effect-deleted-boundary,target-exact
 0x00457290,0x004572A2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00457290..0x004572A2 (19 bytes) ends with ret; then padding-then-start 0x004572B0; WEAK: no call, jump, pointer or vtable reference found"
 0x004572B0,0x004572FE,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004572B0..0x004572FE (79 bytes) ends with ret; then padding-then-start 0x00457300
 0x00457300,0x00457312,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00457300..0x00457312 (19 bytes) ends with ret; then padding-then-start 0x00457320; WEAK: no call, jump, pointer or vtable reference found"

@@ -1117,6 +1117,7 @@ ScreenEffect::OnDrawFadeInner,0x00456EA0,function
 SfwScreenEffect::OnCalcFlash,0x00456EF0,function
 ScreenEffect::OnDrawRectPlayfield,0x00456FC0,function
 SfwScreenEffect::OnCalcShakeA,0x00457010,function
+ScreenEffect::OnDeleted,0x00457270,function
 ScreenEffect::Start,0x00457360,function
 LwbSimpleChainOwner::~LwbSimpleChainOwner,0x004574F0,function
 th128::SaNoOp4575C0,0x004575C0,function
