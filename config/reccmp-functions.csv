@@ -413,6 +413,7 @@ Drop4B8A80::GetF78,0x00414D90,function
 DropObj17C::Get,0x00414DA0,function
 DropGuiMini::HasActiveObj,0x00414DE0,function
 DropGuiMini::GetActiveObjField17C,0x00414DF0,function
+Gui::SetBossTimer,0x00414E10,function
 Drop4B8934::IsFlag0And6,0x00414E50,function
 Drop4B8934::SetFlag4,0x00414E70,function
 Drop4B8934::GetFlag4,0x00414EA0,function
@@ -850,6 +851,7 @@ PrGet4D33CC,0x00442550,function
 PrZero4D2AE4,0x00442560,function
 PrGet4D2AE0,0x00442570,function
 PrBuf90::PrBuf90,0x00442580,function
+ReplayHeader::Init,0x004425C0,function
 PrReplayChunk::UnlinkNode,0x004426C0,function
 PrReplayChunk::DeleteSelf,0x00442700,function
 PrReplayList::FreeStageChunks,0x00442740,function

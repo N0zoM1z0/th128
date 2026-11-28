@@ -621,7 +621,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414DB0,0x00414DDB,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00414DB0..0x00414DDB (44 bytes) ends with ret; then padding-then-start 0x00414DE0
 0x00414DE0,0x00414DEB,reviewed,high,drop-gui-has-active-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414DF0,0x00414E01,reviewed,high,drop-gui-get-active-17c-boundary,Verified exact VC10 /GL linked-pe extent
-0x00414E10,0x00414E40,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414E10..0x00414E40 (49 bytes) ends with ret; then padding-then-start 0x00414E50; WEAK: no call, jump, pointer or vtable reference found"
+0x00414E10,0x00414E40,reviewed,high,sw1-set-boss-timer-boundary,target-exact
 0x00414E50,0x00414E68,reviewed,high,drop-4b8934-is-flag0-and-6-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414E70,0x00414E79,reviewed,high,drop-4b8934-set-flag4-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414E80,0x00414E93,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00414E80..0x00414E93 (20 bytes) ends with ret; then padding-then-start 0x00414EA0; WEAK: no call, jump, pointer or vtable reference found"
@@ -1427,7 +1427,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442570,0x00442576,reviewed,high,PrGet4D2AE0-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442580,0x00442592,reviewed,high,PrBuf90_ctor-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004425A0,0x004425B9,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425A0..0x004425B9 (26 bytes) ends with ret; then padding-then-start 0x004425C0; WEAK: no call, jump, pointer or vtable reference found"
-0x004425C0,0x004425ED,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425C0..0x004425ED (46 bytes) ends with ret; then padding-then-start 0x004425F0; WEAK: no call, jump, pointer or vtable reference found"
+0x004425C0,0x004425ED,reviewed,high,sw1-init-replay-header-boundary,target-exact
 0x004425F0,0x0044262E,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425F0..0x0044262E (63 bytes) ends with ret; then padding-then-start 0x00442630; WEAK: no call, jump, pointer or vtable reference found"
 0x00442630,0x004426B8,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00442630..0x004426B8 (137 bytes) ends with ret; then padding-then-start 0x004426C0
 0x004426C0,0x004426F6,reviewed,high,PrReplayChunk_UnlinkNode-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
