@@ -446,6 +446,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041DE50,ZcaDropOwner::SetDrop,56,exact,100.00,zca-set-enemy-drop,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0041DE90,EmSlotsObj::SetSlotF0C,11,exact,100.00,em-slots-set-f0c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041E9B0,Enemy::CancelNearbyBullets,134,exact,100.00,ow2-enemy-cancel-nearby-bullets,linked-pe cold replay exact match (134B)
 0x0041ED70,EmInterp2D::SetStart,11,exact,100.00,em-interp2d-set-start,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041ED80,EmInterp2D::SetEnd,12,exact,100.00,em-interp2d-set-end,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EDD0,EmInterp2D::SetDuration,4,exact,100.00,em-interp2d-set-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -471,6 +472,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F0C0,GmCopyVec3::CopyFrom,17,exact,100.00,gm-copy-vec3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F350,GmMoveObj::Get08,4,exact,100.00,gm-move-get08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F360,GmNoOp41F360,1,exact,100.00,gm-noop-41f360,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F370,Geometry::RectsOverlap,150,exact,100.00,ow2-rects-overlap,linked-pe cold replay exact match (150B)
 0x0041F470,GmPosToUv,49,exact,100.00,gm-pos-to-uv,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F4E0,GmVec2LenSq,27,exact,100.00,gm-vec2-len-sq,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F500,GmSet3F4::Set,7,exact,100.00,gm-set-3f4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
@@ -576,6 +578,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00427070,GtAddGrazeOrPoints,72,exact,100.00,gt-add-graze-or-points,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427150,GtDecrementBomb,57,exact,100.00,gt-decrement-bomb,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427190,GtGlobalsObj::Set44AndUpdateGui,37,exact,100.00,gt-globals-set44-update-gui,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x004271C0,Gauge::GetRank,151,exact,100.00,ow2-gauge-get-rank,linked-pe cold replay exact match (151B)
 0x004273A0,ZcaAdvanceStage,120,exact,100.00,zca-advance-stage,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x004274A0,GtTimestampObj::Save,32,exact,100.00,gt-timestamp-save,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004274C0,GtAnmClear::Clear,32,exact,100.00,gt-anm-clear,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp

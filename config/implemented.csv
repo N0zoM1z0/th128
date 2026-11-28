@@ -716,6 +716,7 @@ EndVmMini::OnMeshUpdate
 EndVmMini::SetFlag2
 EndVmMini::SetMode0D
 EndVmMini::SetPos464
+Enemy::CancelNearbyBullets
 Enemy::GetFloatVar
 Enemy::SetTimeInterrupt
 EnemyManager::SpawnEnemy
@@ -745,6 +746,7 @@ FreezeInfMini::CheckEnd
 FreezeInfMini::IsTimerGe60
 GameErrorContext::Fatal
 GameErrorContext::Log
+Gauge::GetRank
 GcwEnemyFlagMgr::Cleanup
 Gd4B8924::GetFlag3
 Gd4B8934::GetField94
@@ -790,6 +792,7 @@ GdTestInput210
 GdTestInput21C
 GdVmState::SetState3
 GdVmState::SetStatePlus7
+Geometry::RectsOverlap
 GetAnmVmDrawPosition
 GetElapsedSeconds
 GetGameManagerField4

@@ -26014,3 +26014,54 @@ size = 91
 linkages = [
   { offset = 58, type = "DIR32", symbol = "?g_Ow1GameSpeed@th128@@3MA", target = 0x004B6F58 },
 ]
+
+[units.ow2-rects-overlap]
+artifact_kind = "linked-pe"
+source = "src/OpusWave02.cpp"
+inputs = ["src/OpusWave02.hpp"]
+support_sources = ["probes/opus-wave02-context.cpp"]
+output_dir = "build/match-linked/OpusWave02"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave02Probe@8"
+functions = ["Geometry::RectsOverlap"]
+symbol = "?Ow2RectsOverlap@th128@@YGHMMMMMMMM@Z"
+target_address = 0x0041F370
+size = 150
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+]
+
+[units.ow2-gauge-get-rank]
+artifact_kind = "linked-pe"
+source = "src/OpusWave02.cpp"
+inputs = ["src/OpusWave02.hpp"]
+support_sources = ["probes/opus-wave02-context.cpp"]
+output_dir = "build/match-linked/OpusWave02"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave02Probe@8"
+functions = ["Gauge::GetRank"]
+symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ"
+target_address = 0x004271C0
+size = 151
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_Ow2RankMode@th128@@3HA", target = 0x004B4D0C },
+  { offset = 23, type = "DIR32", symbol = "?g_Ow2RankThresholds@th128@@3QAY0P@$$CBHA", target = 0x004A28C0, addend = 4 },
+]
+
+[units.ow2-enemy-cancel-nearby-bullets]
+artifact_kind = "linked-pe"
+source = "src/OpusWave02.cpp"
+inputs = ["src/OpusWave02.hpp"]
+support_sources = ["probes/opus-wave02-context.cpp"]
+output_dir = "build/match-linked/OpusWave02"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave02Probe@8"
+functions = ["Enemy::CancelNearbyBullets"]
+symbol = "?CancelNearbyBullets@Ow2Enemy@th128@@QAEHXZ"
+target_address = 0x0041E9B0
+size = 134
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_Ow2BulletManager@th128@@3PAUOw2BulletManager@1@A", target = 0x004B8930 },
+  { offset = 82, type = "DIR32", symbol = "__real@46100000", target = 0x004A6820 },
+  { offset = 94, type = "REL32", symbol = "?Ow2CancelBullet@th128@@YAXPAUOw2Bullet@1@@Z", target = 0x0040A990 },
+]

@@ -454,6 +454,7 @@ Enemy::SetTimeInterrupt,0x0041DE30,function
 ZcaDropOwner::SetDrop,0x0041DE50,function
 EmSlotsObj::SetSlotF0C,0x0041DE90,function
 EmNoOp41E450,0x0041E450,function
+Enemy::CancelNearbyBullets,0x0041E9B0,function
 EmInterp2D::SetStart,0x0041ED70,function
 EmInterp2D::SetEnd,0x0041ED80,function
 EmInterp2D::SetDuration,0x0041EDD0,function
@@ -479,6 +480,7 @@ GmMoveObj::ClearFlags01,0x0041F0B0,function
 GmCopyVec3::CopyFrom,0x0041F0C0,function
 GmMoveObj::Get08,0x0041F350,function
 GmNoOp41F360,0x0041F360,function
+Geometry::RectsOverlap,0x0041F370,function
 GmPosToUv,0x0041F470,function
 GmVec2LenSq,0x0041F4E0,function
 GmSet3F4::Set,0x0041F500,function
@@ -585,6 +587,7 @@ GtCopyToPathBuf,0x00426F90,function
 GtAddGrazeOrPoints,0x00427070,function
 GtDecrementBomb,0x00427150,function
 GtGlobalsObj::Set44AndUpdateGui,0x00427190,function
+Gauge::GetRank,0x004271C0,function
 ZcaAdvanceStage,0x004273A0,function
 GtTimestampObj::Save,0x004274A0,function
 GtAnmClear::Clear,0x004274C0,function
