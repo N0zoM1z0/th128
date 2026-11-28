@@ -3707,6 +3707,36 @@ can stay declared-only.
   scheduling still open). Packed replay/score structs with `__int64` or
   `double` at 4-byte offsets need `#pragma pack(4)`.
 
+- **Extend an exact context instead of rebuilding it.** Copy the existing
+  exact unit's probe body verbatim into the new probe, keep its support
+  sources/profile, then add the new functions. Dropping part of the old probe
+  (e.g. `ScreenFadeWave`'s gradient/rng calls) changed `SfwDrawSolidRect`'s
+  private EDI/EBX convention; with the whole body all five screen-effect
+  callbacks (`0x004567D0`..`0x00456EA0`) matched (OpusWave11). Same for
+  `ZunTimer` (OpusWave18), `LifecycleWaveB` (OpusWave12) and `Rng` (OpusWave16).
+- **Prefer the real callee's source over stubs** when the callee is exact
+  somewhere: `SoundManager.cpp` (with its `/O2` support profile) for
+  `PlaySfx`/`EnqueueBgmCommand`, `Chain.cpp` + `ThreadInf.cpp` for
+  `CreateAndRegister*Immediate` (EBX priority, `this` dropped),
+  `BulletHelpers.cpp` so LTCG knows `IsOutOfBounds` preserves ECX/EDX,
+  `OneCallBatch1.cpp` for `Oc1ShowGuiAnms` (EDI). Still give the probe one call
+  with a non-global receiver so `this` is not dropped (`EnqueueBgmCommand`).
+- **Vector updates.** `ZunVec3::operator+=` reproduces the laser steps
+  (`0x0042BA20`/`0x004312A0`); bullet `0x0040AB90` needs a D3DXVec3Add-style
+  `Add(out, a, b)` with separate pointers (all three components `fld a; fadd
+  b`, members reloaded afterwards). Inline by-reference helpers (`vel.Angle()`)
+  prevent store-to-load forwarding the same way.
+- **Switch block order follows source case order** even with tail-merged
+  cases; `0x00457360` needed case 5 written before case 4. A local
+  `ZunTimer *t = &timer` fixed one store slot in its timer reset.
+- **Misc.** `(float)GetU32()` in a longer expression is not rounded (matches
+  the exact `Rng::GetFloatSigned`). `if (g == 0) t = s; else if (g > 1.0f)
+  t = s; else t = s / g;` gives `0x00434A20`'s `fld1; fcomp` layout. Three
+  identical stores of `0 / -1` into a global struct need an escaped struct
+  global to be re-read after `PlaySfx` (`0x004270C0`, `0x0041F410`).
+  Free functions whose target receives the object in EAX and an int in ECX
+  want the int declared first (`0x00444E70`, `0x00445080`, `0x004278B0`).
+
 Open frontiers with notes: `0x004518E0` (argument EAX vs ECX), `0x004408E0`
 (fild hoisted above a store), `0x00410EA0` (ESI/EDI roles), `0x00438360`
 (inlined cursor-clamp leaves), `0x00427260`/`0x00427300` and other
