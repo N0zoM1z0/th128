@@ -3894,3 +3894,68 @@ boundary/reference review: `.analysis/ascii-aligned-text-review.txt`
 (no external interior references; four callers). The canonical comparison
 covers all bytes and four address fields (cookie, vsprintf, CreateText,
 security-check call). Original class names remain hypotheses.
+
+## Stage timer setter and static coordinate result (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+`SetStageValueTimer` at `0x00407980` is a complete 95B canonical cold match
+in [StageValueHelpers.cpp](../src/StageValueHelpers.cpp), unit
+`stage-value-set-timer`. It captures the stage owner pointer at `0x004B8A80`
+and initializes/sets its ZunTimer at +0x438D8. Both DIR32 fields (owner
+pointer and game-speed pointer) are reviewed. The boundary remains medium
+confidence because Ghidra found no incoming references. Private target
+review: `.analysis/leaf-state-review.txt`.
+
+The same file's `GetStageScreenPoint` candidate at `0x00426F40` has the
+complete 69B instruction shape, including the compiler-generated local
+static initialization guard. Its x calculation is `(position.x + 128.0) +
+192.0`, y is `position.y + 16.0`, and z is copied. The constants were read
+through attested Ghidra (`.analysis/stage-value-constants.txt`). This owner
+is **not exact**: the local point and its guard have no public MAP binding.
+`mkunit.py`'s nearest-public fallback incorrectly proposed `__ftol2_sse`
+plus unrelated large addends for these data addresses. That proposal was
+retained privately as `.analysis/pending/StageValueHelpers-with-unresolved-static.toml`
+and was not banked. Do not accept guessed linkage identities merely because
+substituting target address fields yields the same instructions. A reviewed
+way to authenticate these private data owners is still needed.
+
+## Progress helpers need a separate easing TU (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: four complete
+progress owners match exactly in
+[TransitionProgress.cpp](../src/TransitionProgress.cpp), with real
+`TransitionSteps.cpp` easing support in a separate TU. Units
+`transition-progress-vec3`, `transition-progress-vec2`,
+`transition-progress-float`, `transition-progress-fog` cover 44/44/44/50B at
+`0x00406C70`, `0x0041EE40`, `0x0040CEF0`, `0x00406CA0`. All four canonical
+cold complete-owner/REL32 comparisons passed. Only the fog helper has a
+caller in Ghidra; the other three retain medium boundary confidence.
+Private target review: `.analysis/transition-progress-review.txt`.
+
+Putting these bodies beside the easing definition in `TransitionSteps.cpp`
+left an unused extra 4-byte stack slot (`sub esp,8` instead of `push ecx`),
+producing 46/52B owners. Splitting the actual sources while retaining `/GL`
+naturally gives the target frame; this is a source-visibility observation,
+not proof of the original TU partition. A separate result variable and
+unsigned mode subtraction did not fix the same-TU frame. The derived
+partial view reuses the existing transition layout without changing shared
+headers or the integer Step context.
+
+The correct body directly returns the conditional expression. Assigning it
+back to `progress` has the right size but routes its false branch past the
+final `fstp`/`fld`, one byte wrong per owner; the complete pre-check rejected
+that version. Return-expression spelling plus the separate TU reproduces
+both the frame and the common final float conversion.
+
+The existing `TransitionSteps` source/header/probe were restored byte for
+byte; the original 335B integer Step passed its strict comparator with its
+still-valid canonical receipt (`.analysis/restored-transition-step-int.result.json`).
+The new progress source has its own canonical context; no full cold replay
+was required.
+
+Additional non-exact Step experiments are retained privately. Field-by-field
+vector operators did not fix the target x87 operand order; float `1.0f` and
+`2.0f` suffixes did not remove the qword temporary. Reassociating the end
+Hermite weight to `(3.0 - 2.0*t)*t*t` reached a 332B float owner but retained
+53 normalized instruction differences and shortened the vector owners.
+The original Step candidates remain unchanged and non-exact.

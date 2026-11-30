@@ -27764,3 +27764,84 @@ linkages = [
   { offset = 61, type = "REL32", symbol = "?CreateText@AsciiInf@@QAE?AUAsciiTextId@@PBUZunVec3@@PBD@Z", target = 0x004015F0 },
   { offset = 100, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.stage-value-set-timer]
+artifact_kind = "linked-pe"
+source = "src/StageValueHelpers.cpp"
+inputs = ["src/StageValueHelpers.hpp"]
+support_sources = ["probes/stage-value-helpers-context.cpp"]
+output_dir = "build/match-linked/StageValueHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "StageValueHelpersProbe@12"
+functions = ["th128::SetStageValueTimer"]
+symbol = "?SetStageValueTimer@th128@@YGXH@Z"
+target_address = 0x00407980
+size = 95
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_StageValueOwner@th128@@3PAUStageValueOwner@1@A", target = 0x004B8A80 },
+  { offset = 59, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]
+
+[units.transition-progress-vec3]
+artifact_kind = "linked-pe"
+source = "src/TransitionProgress.cpp"
+inputs = ["src/TransitionProgress.hpp"]
+support_sources = ["probes/transition-progress-context.cpp", "src/ZunTimer.cpp", "src/OpusWave18.cpp", "src/TransitionSteps.cpp"]
+output_dir = "build/match-linked/TransitionProgress"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TransitionProgressProbe@16"
+functions = ["TransitionProgress<IbVec3>::EvalProgress"]
+symbol = "?EvalProgress@?$TransitionProgress@UIbVec3@th128@@@th128@@QAEMXZ"
+target_address = 0x00406C70
+size = 44
+linkages = [
+  { offset = 30, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
+]
+
+[units.transition-progress-vec2]
+artifact_kind = "linked-pe"
+source = "src/TransitionProgress.cpp"
+inputs = ["src/TransitionProgress.hpp"]
+support_sources = ["probes/transition-progress-context.cpp", "src/ZunTimer.cpp", "src/OpusWave18.cpp", "src/TransitionSteps.cpp"]
+output_dir = "build/match-linked/TransitionProgress"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TransitionProgressProbe@16"
+functions = ["TransitionProgress<IbVec2>::EvalProgress"]
+symbol = "?EvalProgress@?$TransitionProgress@UIbVec2@th128@@@th128@@QAEMXZ"
+target_address = 0x0041EE40
+size = 44
+linkages = [
+  { offset = 30, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
+]
+
+[units.transition-progress-float]
+artifact_kind = "linked-pe"
+source = "src/TransitionProgress.cpp"
+inputs = ["src/TransitionProgress.hpp"]
+support_sources = ["probes/transition-progress-context.cpp", "src/ZunTimer.cpp", "src/OpusWave18.cpp", "src/TransitionSteps.cpp"]
+output_dir = "build/match-linked/TransitionProgress"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TransitionProgressProbe@16"
+functions = ["TransitionProgress<float>::EvalProgress"]
+symbol = "?EvalProgress@?$TransitionProgress@M@th128@@QAEMXZ"
+target_address = 0x0040CEF0
+size = 44
+linkages = [
+  { offset = 30, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
+]
+
+[units.transition-progress-fog]
+artifact_kind = "linked-pe"
+source = "src/TransitionProgress.cpp"
+inputs = ["src/TransitionProgress.hpp"]
+support_sources = ["probes/transition-progress-context.cpp", "src/ZunTimer.cpp", "src/OpusWave18.cpp", "src/TransitionSteps.cpp"]
+output_dir = "build/match-linked/TransitionProgress"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TransitionProgressProbe@16"
+functions = ["TransitionProgress<StageFog>::EvalProgress"]
+symbol = "?EvalProgress@?$TransitionProgress@UStageFog@@@th128@@QAEMXZ"
+target_address = 0x00406CA0
+size = 50
+linkages = [
+  { offset = 36, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
+]

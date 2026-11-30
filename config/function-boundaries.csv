@@ -124,8 +124,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00406C10,0x00406C16,reviewed,high,stage-interp-fog-set-duration-boundary,target-exact
 0x00406C20,0x00406C59,reviewed,high,stage-interp-fog-reset-timer-boundary,target-exact
 0x00406C60,0x00406C66,reviewed,high,stage-interp-fog-get-duration-boundary,target-exact
-0x00406C70,0x00406C9B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00406C70..0x00406C9B (44 bytes) ends with ret; then padding-then-start 0x00406CA0; WEAK: no call, jump, pointer or vtable reference found"
-0x00406CA0,0x00406CD1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00406CA0..0x00406CD1 (50 bytes) ends with ret; then padding-then-start 0x00406CE0
+0x00406C70,0x00406C9B,reviewed,medium,transition-progress-vec3-boundary,"Attested .analysis/transition-progress-review.txt: complete contiguous owner, return followed by padding, no external interior references; no incoming references found."
+0x00406CA0,0x00406CD1,reviewed,high,transition-progress-fog-boundary,target-exact
 0x00406CE0,0x00406CEA,reviewed,high,stage-interp-fog-clear-duration-boundary,target-exact
 0x00406CF0,0x00406D2C,reviewed,high,stage-fog-sub-boundary,target-exact
 0x00406D30,0x00406D72,reviewed,high,stage-fog-mul-boundary,target-exact
@@ -202,7 +202,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407950,0x00407950,reviewed,high,bullet-noop-407950-boundary,target-exact
 0x00407960,0x0040796E,reviewed,high,bomb-is-active-boundary,target-exact
 0x00407970,0x0040797F,reviewed,high,player-set-float-87b0-boundary,target-exact
-0x00407980,0x004079DE,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00407980..0x004079DE (95 bytes) ends with ret; then padding-then-start 0x004079E0; WEAK: no call, jump, pointer or vtable reference found"
+0x00407980,0x004079DE,reviewed,medium,stage-value-set-timer-boundary,"Attested .analysis/leaf-state-review.txt: complete contiguous owner, return followed by padding, no external interior references; no incoming references found."
 0x004079E0,0x004079E6,reviewed,high,bullet-field-5a34-get-boundary,target-exact
 0x004079F0,0x00407A26,reviewed,high,freeze-check-end-boundary,target-exact
 0x00407A30,0x00407A36,reviewed,high,enemy-mgr-get-field-65ddc-boundary,target-exact
@@ -285,7 +285,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040CE90,0x0040CE93,reviewed,high,card-scalar-set-duration-boundary,target-exact
 0x0040CEA0,0x0040CED3,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x0040CEA0..0x0040CED3 (52 bytes) ends with ret; then padding-then-start 0x0040CEE0
 0x0040CEE0,0x0040CEE3,reviewed,high,card-scalar-get-duration-boundary,target-exact
-0x0040CEF0,0x0040CF1B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0040CEF0..0x0040CF1B (44 bytes) ends with ret; then padding-then-start 0x0040CF20; WEAK: no call, jump, pointer or vtable reference found"
+0x0040CEF0,0x0040CF1B,reviewed,medium,transition-progress-float-boundary,"Attested .analysis/transition-progress-review.txt: complete contiguous owner, return followed by padding, no external interior references; no incoming references found."
 0x0040CF20,0x0040CF3A,reviewed,high,card-vec2-length-sq-boundary,target-exact
 0x0040CF40,0x0040CF59,reviewed,high,card-vec2-dot-boundary,target-exact
 0x0040CF60,0x0040CF79,reviewed,high,card-vec2-cross-boundary,target-exact
@@ -707,7 +707,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041EDE0,0x0041EE13,reviewed,high,em-interp2d-reset-timer-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041EE20,0x0041EE23,reviewed,high,em-interp2d-get-duration-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041EE30,0x0041EE37,reviewed,high,em-interp2d-clear-duration-boundary,Verified exact VC10 /GL linked-pe extent
-0x0041EE40,0x0041EE6B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EE40..0x0041EE6B (44 bytes) ends with ret; then padding-then-start 0x0041EE70; WEAK: no call, jump, pointer or vtable reference found"
+0x0041EE40,0x0041EE6B,reviewed,medium,transition-progress-vec2-boundary,"Attested .analysis/transition-progress-review.txt: complete contiguous owner, return followed by padding, no external interior references; no incoming references found."
 0x0041EE70,0x0041EE7F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041EE70..0x0041EE7F (16 bytes) ends with ret; then adjacent-start 0x0041EE80; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EE80,0x0041EE8F,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0041EE80..0x0041EE8F (16 bytes) ends with ret; then adjacent-start 0x0041EE90; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EE90,0x0041EEF2,reviewed,high,ow5-angle-diff-boundary,target-exact

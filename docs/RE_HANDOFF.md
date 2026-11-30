@@ -1,7 +1,8 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: formatted aligned text at `0x00401900` (108B).
+Latest added exact scopes: formatted aligned text, stage timer setter and
+four separately compiled transition progress helpers. Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -12,6 +13,16 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/TransitionProgress.cpp`: four helpers (44/44/44/50B) passed canonical
+  cold comparisons. Separate real easing support removes an extra stack slot;
+  directly returning the conditional expression preserves the final float
+  conversion on both paths. The existing integer Step context was restored
+  and its valid-receipt strict comparison passed without a cold rebuild.
+- `src/StageValueHelpers.cpp`: 95B timer setter at `0x00407980` passed canonical
+  cold comparison. The 69B local-static coordinate helper in the same file
+  remains a frontier: its private point/guard have no public MAP bindings.
+  Do not bank the diagnostic nearest-public-symbol proposal for its fields.
 
 - `src/AsciiAlignedText.cpp`: `0x00401900` (108B), full canonical cold
   comparison passed. Formats with vsprintf, creates text, and unconditionally
@@ -52,6 +63,8 @@ scripts/repo-python scripts/replay-exact-units.py --source src/StageFogOperators
 scripts/repo-python scripts/replay-exact-units.py --source src/EclArgDecode.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit transition-step-int
 scripts/repo-python scripts/replay-exact-units.py --source src/AsciiAlignedText.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/TransitionProgress.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/StageValueHelpers.cpp
 ```
 
 ## Next useful work

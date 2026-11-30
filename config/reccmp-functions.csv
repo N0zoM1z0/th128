@@ -89,6 +89,8 @@ StageInterp<StageFog>::SetEnd,0x00406BF0,function
 StageInterp<StageFog>::SetDuration,0x00406C10,function
 StageInterp<StageFog>::ResetTimer,0x00406C20,function
 StageInterp<StageFog>::GetDuration,0x00406C60,function
+TransitionProgress<IbVec3>::EvalProgress,0x00406C70,function
+TransitionProgress<StageFog>::EvalProgress,0x00406CA0,function
 StageInterp<StageFog>::ClearDuration,0x00406CE0,function
 StageFog::operator-,0x00406CF0,function
 StageFog::operator*,0x00406D30,function
@@ -152,6 +154,7 @@ BulletGetModeIndex,0x00407940,function
 BulletNoOp4,0x00407950,function
 BombInfMini::IsActive,0x00407960,function
 PlayerMini::SetFloat87B0,0x00407970,function
+th128::SetStageValueTimer,0x00407980,function
 BulletField5A34::Get,0x004079E0,function
 FreezeInfMini::CheckEnd,0x004079F0,function
 EnemyMgrMini::GetField65DDC,0x00407A30,function
@@ -193,6 +196,7 @@ CardScalarInterp::SetVel1,0x0040CE80,function
 CardScalarInterp::SetDuration,0x0040CE90,function
 ResetScalarTransitionTimer,0x0040CEA0,function
 CardScalarInterp::GetDuration,0x0040CEE0,function
+TransitionProgress<float>::EvalProgress,0x0040CEF0,function
 CardVec2::LengthSq,0x0040CF20,function
 CardVec2::Dot,0x0040CF40,function
 CardVec2::Cross,0x0040CF60,function
@@ -491,6 +495,7 @@ EmInterp2D::SetDuration,0x0041EDD0,function
 EmInterp2D::ResetTimer,0x0041EDE0,function
 EmInterp2D::GetDuration,0x0041EE20,function
 EmInterp2D::ClearDuration,0x0041EE30,function
+TransitionProgress<IbVec2>::EvalProgress,0x0041EE40,function
 AngleMath::Difference,0x0041EE90,function
 EmGet4D33CC,0x0041EF60,function
 EmShort41E::Get,0x0041EFB0,function

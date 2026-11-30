@@ -1473,6 +1473,10 @@ TitleMenu::IsVmAlive
 TitleMenu::SetChildVisible
 TitleMenu::StopAndClearVm
 TitleMenu::StopVm
+TransitionProgress<IbVec2>::EvalProgress
+TransitionProgress<IbVec3>::EvalProgress
+TransitionProgress<StageFog>::EvalProgress
+TransitionProgress<float>::EvalProgress
 TransitionStep<int>::Step
 UpdateAnmVmEffect10
 UpdateInputSlot
@@ -1543,6 +1547,7 @@ th128::SaShutdownSoundThreads
 th128::SaSinF
 th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
+th128::SetStageValueTimer
 th128::Tc1UpdateDigitSprites
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV

@@ -87,6 +87,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00406C10,StageInterp<StageFog>::SetDuration,7,exact,100.00,stage-interp-fog-set-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406C20,StageInterp<StageFog>::ResetTimer,58,exact,100.00,stage-interp-fog-reset-timer,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406C60,StageInterp<StageFog>::GetDuration,7,exact,100.00,stage-interp-fog-get-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00406C70,TransitionProgress<IbVec3>::EvalProgress,44,exact,100.00,transition-progress-vec3,linked-pe cold replay exact match (44B)
+0x00406CA0,TransitionProgress<StageFog>::EvalProgress,50,exact,100.00,transition-progress-fog,linked-pe cold replay exact match (50B)
 0x00406CE0,StageInterp<StageFog>::ClearDuration,11,exact,100.00,stage-interp-fog-clear-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406CF0,StageFog::operator-,61,exact,100.00,stage-fog-sub,linked-pe cold replay exact match (61B)
 0x00406D30,StageFog::operator*,67,exact,100.00,stage-fog-mul,linked-pe cold replay exact match (67B)
@@ -149,6 +151,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407950,BulletNoOp4,1,exact,100.00,bullet-noop-407950,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407960,BombInfMini::IsActive,15,exact,100.00,bomb-is-active,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407970,PlayerMini::SetFloat87B0,16,exact,100.00,player-set-float-87b0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00407980,th128::SetStageValueTimer,95,exact,100.00,stage-value-set-timer,linked-pe cold replay exact match (95B)
 0x004079E0,BulletField5A34::Get,7,exact,100.00,bullet-field-5a34-get,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004079F0,FreezeInfMini::CheckEnd,55,exact,100.00,freeze-check-end,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407A30,EnemyMgrMini::GetField65DDC,7,exact,100.00,enemy-mgr-get-field-65ddc,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -189,6 +192,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040CE90,CardScalarInterp::SetDuration,4,exact,100.00,card-scalar-set-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CEA0,ResetScalarTransitionTimer,52,exact,100.00,anm-vm-scalar-transition-reset,Cold pinned VC10 /GL /Ob1 /Oy- linked primary-source function; PDB and MAP owner agree; offset 31 DIR32 g_TimeScale replayed to 0x004B6F58; zero byte differences across all 52 bytes.
 0x0040CEE0,CardScalarInterp::GetDuration,4,exact,100.00,card-scalar-get-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040CEF0,TransitionProgress<float>::EvalProgress,44,exact,100.00,transition-progress-float,linked-pe cold replay exact match (44B)
 0x0040CF20,CardVec2::LengthSq,27,exact,100.00,card-vec2-length-sq,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CF60,CardVec2::Cross,26,exact,100.00,card-vec2-cross,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CFA0,CardVec2::IsOutOfBoundsPad,96,exact,100.00,card-vec2-out-of-bounds-pad,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -483,6 +487,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EDE0,EmInterp2D::ResetTimer,52,exact,100.00,em-interp2d-reset-timer,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE20,EmInterp2D::GetDuration,4,exact,100.00,em-interp2d-get-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE30,EmInterp2D::ClearDuration,8,exact,100.00,em-interp2d-clear-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041EE40,TransitionProgress<IbVec2>::EvalProgress,44,exact,100.00,transition-progress-vec2,linked-pe cold replay exact match (44B)
 0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,linked-pe cold replay exact match (99B)
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFB0,EmShort41E::Get,8,exact,100.00,em-short-41e-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
