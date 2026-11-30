@@ -16,6 +16,26 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/TitleShutdown.cpp`: new `title-shutdown` frontier at `0x00445450`,
+  complete 609B target. RTTI names the class TitleInf; the single virtual
+  slot is the existing exact 6B size getter. Real ThreadInf and VM/replay
+  types recover the full shutdown operations, but direct VM interruption
+  gives 730B because the final ThreadInf Stop also expands. Calling the
+  shared interrupt method gives 468B; an inline helper remains outlined at
+  448B. The recipe records 37 target fields without exact credit. See the
+  final knowledge-base section. Only this new context is cold-built;
+  shared inputs remain unchanged. Canonical cold replay reproduced 730B
+  and rejected the complete extent before field replay.
+
+  Next inspect `.analysis/title-construction-review.txt` (attested review of
+  `0x004451B0` and `0x004456C0`) to recover a real construction/caller context
+  before further isolated variants. The former is the existing exact 201B
+  constructor with older partial member views; the latter is still an
+  unclassified 106B creation owner that starts ThreadInf with boot-wait
+  callback `0x00445280`. Full game shutdown is already available in
+  `.analysis/game-shutdown-span.txt` (all 1233B, rather than the truncated
+  ordinary review). Both are useful next inputs for Mother scene exit.
+
 - `src/MotherExit.cpp`: new `mother-exit-scenes` frontier at `0x00433ED0`,
   166B vs 168B. Six owners are destroyed in target order. Explicit pointer
   destruction removes the extra pointer moves, but the target saves EBX

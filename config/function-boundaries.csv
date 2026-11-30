@@ -1516,7 +1516,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004451B0,0x00445278,reviewed,high,TaTitleMgrExact_ctor-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445280,0x00445326,reviewed,high,lwb-title-boot-wait-boundary,0x00445280..0x00445326
 0x00445330,0x00445445,reviewed,high,cbe-init-445330-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
-0x00445450,0x004456B0,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00445450..0x004456B0 (609 bytes) ends with ret; then padding-then-start 0x004456C0; 2 filler hole(s)
+0x00445450,0x004456B0,reviewed,high,title-shutdown-boundary,"Complete 609B physical span; 9 alignment bytes included, three reviewed calls including unindexed DestroySelf, no interior references, following INT3."
 0x004456C0,0x00445729,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004456C0..0x00445729 (106 bytes) ends with ret; then padding-then-start 0x00445730
 0x00445730,0x0044574B,reviewed,high,TaTitleMgrExact_DestroyGlobal-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445750,0x00445761,reviewed,high,TaTitleMgrExact_DestroySelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

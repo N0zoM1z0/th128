@@ -4683,7 +4683,9 @@ The complete title destructor is `0x00445450..0x004456B0` (609B), with
 no external interior references and following INT3. Ghidra indexes incoming
 calls at `0x00433F01` and `0x0044573C`; the existing exact
 `TaTitleMgrExact_DestroySelf` unit additionally binds its call at
-`0x00445752` to this owner. The analyzer caller list is incomplete. Ghidra's
+`0x00445751` to this owner (its REL32 field begins at +2). The attested
+18B span `.analysis/title-destroy-self-review.txt` confirms this third call;
+the analyzer caller list is incomplete. Ghidra's
 600 body bytes omit three alignment bytes before the replay loop and six
 before the child-VM loop; acceptance must cover all 609 physical bytes.
 It installs the title vtable, stops ThreadInf at +0x5BD0, unlinks chain
@@ -4701,3 +4703,61 @@ instruction listing at 250 instructions; the attested explicit-span query
 `.analysis/game-shutdown-span.txt` decodes all 1233 bytes without changing
 the analyzer database. Use that full span for further source work. Neither
 scene-destructor observation is a compiler match.
+
+## TitleInf shutdown source and inlining frontier (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL /EHsc`:
+[TitleShutdown.cpp](../src/TitleShutdown.cpp) expresses the complete 609B
+title shutdown described above, using the real ThreadInf, AnmManager,
+AnmVm and replay types. Its virtual size getter returns `sizeof(TitleInf)`;
+it does not introduce a dummy vtable slot or a manual vtable store. The
+known unlink keeps the observed opaque ECX-chain/EDX-entry interface, as in
+the exact Mother shutdown. Shared source and headers are unchanged.
+
+The initial call to the real `StopVmById` remained out of line, giving
+468B/116 instructions against the target's 609B/165 instructions. Expanding
+the observed VM query/callback/child traversal in the destructor gives
+730B/202 instructions: VC10 also expands the final ThreadInf Stop, retains
+the member address in EBX, and spills the replay counter. Target keeps that
+Stop out of line, saves the member address in the EH stack slot, and uses
+EBX for the replay count. Replacing explicit replay destruction/deallocation
+with ordinary `delete` leaves the 730B shape unchanged. An ordinary inline
+interrupt helper is outlined instead (448B/114 instructions). Private logs:
+`.analysis/title-shutdown-{first,direct-interrupt,delete-replays,inline-helper}.log`.
+
+Using ThreadInf's independently exact, non-EHsc owner profile also leaves
+730B (200 instructions), adding an EH-state reset absent from the target;
+this is not a solution. That bounded result is retained in
+`.analysis/title-shutdown-thread-owner-profile.log`. The frontier retains
+the exact Mother context's ThreadInf profile instead. No forced inlining,
+register hints, artificial stack slots or compiler-profile sweep was used.
+
+Canonical frontier `title-shutdown` covers all 609 target bytes, including
+the nine alignment bytes, and records all 37 reviewed external fields.
+Its +6 selector uses the owner-qualified MAP static
+`__ehhandler$??1TitleInf@th128@@QAE@XZ` for target `0x004995CE`; handler code
+is separate and uncredited. These field declarations are target observations,
+not passed replay evidence. The existing 6B getter gains no duplicate credit.
+The unresolved decision is natural source/TU context that expands the VM
+logic while retaining the real out-of-line ThreadInf Stop. Inspect the real
+title constructor and creation caller before adding more isolated source
+variants; the older exact constructor uses partial menu/thread views.
+
+Canonical cold build `build-match-unit.py --unit title-shutdown` reproduces
+one complete 730B PDB contribution. `compare-linked-function.py --unit
+title-shutdown` rejects its extent before field replay; see
+`.analysis/title-shutdown-canonical-{build,compare}.log`. The 37 fields have
+not passed canonical replay. Only this new context was rebuilt; no exact
+ledger row changed. Tracking validates 1599 source mappings and the unchanged
+1502 exact functions / 115622 codegen bytes.
+
+The follow-up attested review `.analysis/title-construction-review.txt`
+confirms that `0x004456C0` is a 106B creation owner: allocate 0x5BEC, call the
+201B constructor at `0x004451B0`, clear `0x004D59E8`, and start the embedded
+ThreadInf with the already exact boot-wait callback `0x00445280` and the new
+title object as argument. It does not return early for null allocation before
+thread access. The constructor has four nontrivial menu blocks at +0x28,
++0x100, +0x1D8 and +0x5944, a timer at +0x2B4 and ThreadInf at +0x5BD0,
+then zeroes the full object and sets flag 2/global owner. These operations
+are useful next context evidence; the original member type names remain
+unknown. The old exact constructor itself gains no new credit.
