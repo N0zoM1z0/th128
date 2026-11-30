@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scopes: the complete 33B dialogue script/timer wrapper at
-`0x004231C0` and 32B squared-distance helper at `0x00425B40`.
-Both passed canonical cold comparison; absent incoming references keep their
-boundary confidence at medium. The 38B rounded-value getter is a 44B frontier.
-The 1750B overlay remains a 1741B frontier; its 10B callback is exact.
+Latest exact scope: the complete 49B/55B GUI VM actions at
+`0x00425100`/`0x00425300`. Both cold comparisons accept all six address fields
+using real ANM implementations and the natural AnmId return API.
+Absent incoming references keep their boundary confidence at medium.
+The 38B getter and 1750B overlay remain frontiers (44B and 1741B).
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +17,25 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiVmActions.cpp`: exact `gui-row-vm-create` (49B) and
+  `gui-player-vm-replace` (55B), three fields each. Real CreateVm, DeleteVmByIdPtr,
+  manager, script and VM bodies recover the member-return temporaries and
+  private ECX / EAX-EDI interfaces on the first candidate. Partial GUI/player
+  views do not claim allocation sizes or original class spelling.
+  Evidence: `.analysis/gui-vm-actions-canonical-replay.log` and per-owner JSONs.
+  Only this new seven-TU family was cold-built; no shared input changed.
+  After edits replay `--source src/GuiVmActions.cpp` with the Wine lock.
+
+  The factory remains 363B/364B in this context; caller acceptance is not
+  factory credit. Its registration result/private interfaces remain different.
+  The real delete helper stays 70B with zero normalized differences.
+
+  Next useful source scope: `.analysis/gui-vm-actions-neighbors-review.txt`
+  contains complete 206B stage-bonus and 254B/188B dialogue-VM actions at
+  0x00424FB0/0x00425140/0x00425240. All have script-executor callers. Preserve
+  the natural CreateVm AnmId return; the latter two traverse child VMs by
+  script index and write float +0x440. Review those actual types before edits.
 
 - `src/GuiValueHelpers.cpp`: exact `gui-point-distance-squared` (32B, no
   address fields), plus `gui-rounded-value` frontier (44B versus 38B, one
@@ -35,11 +54,8 @@ carry no exact credit.
   After edits replay `--unit gui-point-distance-squared`, then compare
   `--unit gui-rounded-value` explicitly, using the Wine lock for the build.
 
-  Next useful source scope: the target-reviewed 49B/55B VM actions at
-  0x00425100/0x00425300 in `.analysis/gui-small-remaining-review.txt`.
-  Reuse the real AnmResource::CreateVm AnmId return and ANM delete interfaces;
-  the second action reads the player at 0x004B8A80, resource +0x10. Do not
-  confuse this global with Mother/ASCII state or add an explicit output ABI.
+  The 49B/55B VM actions are now exact above. They use player 0x004B8A80,
+  resource +0x10; this is distinct from Mother/ASCII state.
 
 - `src/GuiDialogTick.cpp`: exact `gui-dialog-tick` (33B, two REL32 fields).
   A nonzero ExecuteScript result returns 1; otherwise the embedded timer at

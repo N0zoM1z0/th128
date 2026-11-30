@@ -593,6 +593,8 @@ th128::GuiDialogScriptState::Tick,0x004231C0,function
 Util::DecryptString,0x00424A30,function
 PopupNotifications::Show,0x00424B80,function
 Gui::EndBonus,0x00425080,function
+th128::GuiVmActionState::CreateRowVm,0x00425100,function
+th128::GuiVmActionState::ReplacePlayerVm,0x00425300,function
 th128::Oc1HideGuiAnms,0x00425340,function
 th128::Oc1ShowGuiAnms,0x004255B0,function
 th128::ZcGuiUpdateMeterAnms,0x00425820,function

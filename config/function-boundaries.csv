@@ -826,10 +826,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00424B80,0x00424FAF,reviewed,high,popup-show-boundary,"Complete 1072-byte target extent, neighbors, incoming and interior references reviewed; all 56 address fields declared; no unrelated external interior entries. Includes owned switch tables and physical alignment bytes."
 0x00424FB0,0x0042507D,reviewed,high,bdesc-exact,start after-table; refs callx1; descent body 0x00424FB0..0x0042507D (206 bytes) ends with ret; then padding-then-start 0x00425080
 0x00425080,0x004250FD,reviewed,high,ow6-gui-end-bonus-boundary,target-exact
-0x00425100,0x00425130,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425100..0x00425130 (49 bytes) ends with ret; then padding-then-start 0x00425140; WEAK: no call, jump, pointer or vtable reference found"
+0x00425100,0x00425130,reviewed,medium,gui-row-vm-create-boundary,"Complete contiguous 49B owner, following padding, one real CreateVm call, no incoming or interior refs."
 0x00425140,0x0042523D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00425140..0x0042523D (254 bytes) ends with ret; then padding-then-start 0x00425240
 0x00425240,0x004252FB,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00425240..0x004252FB (188 bytes) ends with ret; then padding-then-start 0x00425300
-0x00425300,0x00425336,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425300..0x00425336 (55 bytes) ends with ret; then padding-then-start 0x00425340; WEAK: no call, jump, pointer or vtable reference found"
+0x00425300,0x00425336,reviewed,medium,gui-player-vm-replace-boundary,"Complete contiguous 55B owner, following padding, two real call identities, no incoming or interior refs."
 0x00425340,0x004255A6,reviewed,high,oc1-hide-gui-anms-boundary,0x00425340:615
 0x004255B0,0x00425816,reviewed,high,oc1-show-gui-anms-boundary,0x004255b0:615
 0x00425820,0x00425993,reviewed,high,zc-gui-update-meter-anms-boundary,target-exact

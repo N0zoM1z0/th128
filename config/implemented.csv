@@ -1550,6 +1550,8 @@ th128::GuiStageState::ClearRowState
 th128::GuiStageState::Create
 th128::GuiStageState::Initialize
 th128::GuiStageState::~GuiStageState
+th128::GuiVmActionState::CreateRowVm
+th128::GuiVmActionState::ReplacePlayerVm
 th128::GuiVmStorage::~GuiVmStorage
 th128::Ib1PollInputMain
 th128::Ib1PollInputRaw

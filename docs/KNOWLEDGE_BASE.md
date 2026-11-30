@@ -5590,3 +5590,60 @@ context. Do not invent one or vary compiler profiles to force acceptance.
 After source edits, cold-replay `gui-point-distance-squared` with the Wine
 lock and explicitly compare `gui-rounded-value`. The dialogue-wrapper family
 has no dependency on this new source and needs no replay for these edits.
+
+## GUI VM actions: natural AnmId-return interfaces (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, `src/GuiVmActions.cpp` implements the complete
+49B row-VM creation at `0x00425100` and 55B player-VM replacement at
+`0x00425300`. Target observations and complete listings are in
+`.analysis/gui-small-remaining-review.txt`. Both have no incoming/interior
+references; preserve medium boundary confidence and do not claim their
+original class/source spelling. The source uses partial GUI/player views,
+not allocation-size models.
+
+The first method returns without creating a VM when pending scene is 8 or
+game flags have bit 0x20 set. Otherwise it uses GUI +0x5904's resource to
+create script 0 at null position, initial state 23, flags 0, and discards the
+returned AnmId. The second deletes GUI +0x5A30's old ID, then uses player
+`0x004B8A80` resource +0x10 to create script `26 + 3*index` with those same
+position/state/flags, storing the AnmId returned by value. The first method's
+ECX receiver and the second's EAX GUI / EDI index / ESI ID pointer arise
+naturally. No explicit output-parameter ABI or register hint was added.
+
+The first candidate passes a complete diagnostic comparison for both owners
+and all six address fields in `.analysis/gui-vm-actions-mkunit.log`. The
+context includes real AnmResource, ANM manager/helpers, VM script and VM
+implementations. Its runtime factory caller preserves the generic CreateVm
+API; it does not specialize all positions to null or all flags to zero. The
+only distinct support profile is the established AnmVm.cpp `/O2 /Oy- /GL`
+profile without an added /Ob1. No compiler-profile search was performed.
+
+The real DeleteVmByIdPtr remains 70B with zero normalized differences in this
+context. CreateVm itself remains 363B against its complete 364B target; the
+registration result/callee interfaces still differ. Diagnostic evidence:
+`.analysis/gui-vm-actions-real-callees.log`. Matching these two callers does
+not establish an exact factory body. Shared source/headers are unchanged;
+only this new seven-TU family needs cold comparison for the new actions.
+
+
+Both canonical cold comparisons now pass complete primary-TU PDB extents
+and all three fields per owner with zero differences:
+`.analysis/gui-vm-actions-canonical-gui-row-vm-create.json`,
+`.analysis/gui-vm-actions-canonical-gui-player-vm-replace.json`,
+`.analysis/gui-vm-actions-canonical-replay.log`. New credit is two functions,
+104B. The flags declaration reuses the existing g_GuiStageFlags symbol without
+including the unrelated full GUI ownership header. Shared executable inputs
+are unchanged, so no older GUI or ANM family needed cold replay. After action
+source/header edits, use
+`flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiVmActions.cpp`.
+
+Fresh complete target review of the adjacent 206B/254B/188B owners is in
+`.analysis/gui-vm-actions-neighbors-review.txt`. Their direct callers are the
+script executor at 0x004231F0. The first creates script 0x52, stores its ID at
+GUI +0x58CC, reads the stage bonus table at 0x004B7220, adds bonus/10 to score
+with a 999999999 cap, sets flag 0x100 and resets timer +0x5A08. The other two
+own dialogue +0x68, find child scripts offset by 0x8A and 0x96, and write the
+float at VM +0x440. These are target observations for the next source scope,
+not additional exact credit. Keep their complete post-return child-found
+paths and their real ANM interfaces.

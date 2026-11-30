@@ -579,6 +579,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004231C0,th128::GuiDialogScriptState::Tick,33,exact,100.00,gui-dialog-tick,Cold pinned VC10 RTM linked-PE comparison; complete 33B primary PDB contribution and both REL32 fields replayed with zero differences. Evidence: .analysis/gui-dialog-tick-canonical.result.json.
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
 0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
+0x00425100,th128::GuiVmActionState::CreateRowVm,49,exact,100.00,gui-row-vm-create,Cold pinned VC10 RTM linked-PE comparison with real ANM implementations; complete 49B primary PDB contribution and all three address fields replayed with zero differences. Evidence: .analysis/gui-vm-actions-canonical-gui-row-vm-create.json.
+0x00425300,th128::GuiVmActionState::ReplacePlayerVm,55,exact,100.00,gui-player-vm-replace,Cold pinned VC10 RTM linked-PE comparison with real CreateVm/DeleteVmByIdPtr; complete 55B primary PDB contribution and all three address fields replayed with zero differences. Evidence: .analysis/gui-vm-actions-canonical-gui-player-vm-replace.json.
 0x00425340,th128::Oc1HideGuiAnms,615,exact,100.00,oc1-hide-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x004255B0,th128::Oc1ShowGuiAnms,615,exact,100.00,oc1-show-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
 0x00425820,th128::ZcGuiUpdateMeterAnms,372,exact,100.00,zc-gui-update-meter-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
