@@ -5200,3 +5200,62 @@ loop alignment and complete 301B span must remain part of any future
 comparison. Next inspect the format string bytes at `0x004A27A0` and the
 existing ZunTimer::SetCurrent implementation before writing this source;
 use the attested review above, not adjacent-game layouts.
+
+## GUI resource source: complete 301B timer-store frontier (2026-11-30)
+
+For Japanese TH128 v1.00a and pinned VC10 RTM `/O2 /Oy- /GL`,
+`src/GuiResources.cpp` now implements the complete resource initializer
+at `0x00420220`: slot-27 preload, saved-table reuse, path capture/concatenation,
+OpenPath failure handling, lazy timer reset, index sentinels and score snapshot.
+Its full primary PDB contribution is 301B/88 instructions, including the
+normal loop alignment. It remains non-exact. The canonical frontier records
+all sixteen target fields, but rejects their exhaustive offsets: the candidate
+score relocation is at +266, while the target's is at +272. The previous-timer
+store moves after the current-timer store and score load. No byte credit.
+Evidence: `.analysis/gui-resources-canonical-gui-resource-initialize.json`,
+`.analysis/gui-resources-canonical-field-observations.json`.
+
+The header now names the first row word as `AnmResource *resource`, adds the
+observed score snapshot at +0x58FC and the two -1 fields at +0x5A24/+0x5A2C.
+Original field names and complete stage-info/global data ownership remain
+unproved. Score reads use the existing Ow2GameGlobals view at +4; its header
+is unchanged. This is a partial view, not new global-allocation exact credit.
+
+Attested string bytes prove the skipped-load trace is `%s load Skip\n`:
+`.analysis/gui-resource-path-strings.txt`. The adjacent literal names FrontInf;
+that supports a class-name hypothesis without proving its original C++ type.
+The empty trace at `0x00425BD0` is one complete RET, with one caller that
+pushes format/path and removes eight stack bytes. Review:
+`.analysis/gui-dialog-trace-owner.txt`. The ordinary ellipsis-only empty
+`GuiDialogTrace(...)` retains those pushes and preserves EDX naturally.
+Canonical cold `gui-dialog-trace` passes its whole 1B contribution, with no
+fields and zero differences:
+`.analysis/gui-resources-canonical-gui-dialog-trace.json`. This replaces the
+older no-argument GdNoOp view once and adds no exact count or bytes.
+
+The initial source used SetCurrent(0), loaded the path after clearing the
+shared character buffer, and had eight normalized instruction differences.
+Capturing the path first recovers the target read order; using the established
+Initialize/currentF/current/previous reset pattern leaves three differences.
+The maintained source keeps that simple form. Further bounded experiments
+failed and should not be repeated without new evidence:
+
+- Swapping the explicit current/previous assignments leaves three differences.
+- SetCurrentF(0), nested inline reset and a by-value inline setter leave four.
+- An aggregate score-owner view does not fix the store scheduling; it is kept
+  for source coherence, with the base +4 binding reviewed separately.
+- Combining creation and resources into one diagnostic TU using the existing
+  construction profile does not improve the nested-reset candidate.
+
+Logs and source snapshots stay private under `.analysis/gui-resources-*`,
+including `first`, `reset`, `ordered`, `float-current`, `score-owner`,
+`nested-reset`, `value-inline` and `unified`. Small later experiments reused
+unchanged support objects and produced no receipt; canonical acceptance still
+used a complete cold family build. No profile search, register hints or
+barriers were added.
+
+The five pre-existing exact lifecycle/stage consumers passed their two scoped
+cold families after the header/type changes:
+`.analysis/gui-resources-old-consumers-replay.log`. The complete destructor
+contribution remains 788B against 749B; its current strict extent rejection is
+`.analysis/gui-resources-shutdown-compare.log`. No destructor credit.
