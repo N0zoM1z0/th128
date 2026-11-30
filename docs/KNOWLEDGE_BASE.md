@@ -3865,3 +3865,11 @@ scripts/repo-python scripts/wip/wip.py TransitionSteps src/TransitionSteps.cpp \
   'Step@?$TransitionStep@M:0x0040CCF0:332' \
   'Step@?$TransitionStep@H:0x0045D6C0:335'
 ```
+
+A separate float-only expression experiment (`.analysis/transitionsteps-float-double.cpp`,
+`build/wip/TransitionFloatDouble/`) promoted each Hermite member operand to
+`double` after the float weight cast. It left the float Step at 336B with
+54 normalized instruction differences, identical to the baseline shape;
+the integer Step stayed at 335B with only its six address fields differing.
+These casts do not resolve the qword temporary or x87 scheduling. The
+canonical source was not changed by this experiment.

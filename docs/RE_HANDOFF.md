@@ -1,6 +1,8 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
+Latest code checkpoint: `09b06b0` (pushed to origin/main). No build or analyzer
+job from this session remains running.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -53,7 +55,8 @@ The transition candidates are now a concrete frontier: Vec3 has the target
 783B size, Vec2 has 607B but a larger frame, and float is 336B vs 332B.
 Continue their source-shape investigation with the `TransitionSteps` command
 at the end of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). A private scalar-double
-expression experiment is retained under `.analysis/transitionsteps-float-double.cpp`.
+expression experiment is retained under `.analysis/transitionsteps-float-double.cpp`;
+its casts left the 336B code shape unchanged, so do not repeat that approach.
 The 607B sibling at `0x0041EB00` still needs a distinct source type identity.
 
 For another context, re-run `scripts/repo-python scripts/wip/ctx.py`.
