@@ -5,7 +5,9 @@ Latest exact scope: the complete 188B dialogue child-VM value setter at
 `0x00425240`, including both post-return paths and all four address fields.
 The 49B/55B GUI VM actions are also exact. Stage bonus and effect creation
 remain complete frontiers (206B with field/scheduling differences; 253/254B).
-Totals are in PROGRESS.md.
+Dialogue construction is now a complete 888B/171B frontier with the 0x1B0
+layout recovered; neither constructor nor factory is exact. Totals are in
+PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -16,6 +18,23 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiDialogConstruction.cpp`: complete `gui-dialog-construct` (888B,
+  30 target fields) and `gui-dialog-start` (171B, nine fields) frontiers.
+  The object is 0x1B0, with three ZunTimers and the real MenuCursor at +0x78.
+  Named AnmId returns recover 888B/270 instructions; 22 normalized scheduling
+  differences remain. The factory is 169B/55 instructions, missing the target's
+  8B frame allocation (candidate 4B). No exact credit for either.
+  Evidence: `.analysis/gui-dialog-construction-canonical-{construct,start}.log`;
+  full target/failed-source evidence is in the last knowledge section.
+
+  Only the new eight-TU family was cold-built. Shared sources are unchanged.
+  After edits build `--unit gui-dialog-construct` with the Wine lock, then
+  explicitly compare both new units. GuiStageCleanup.cpp/header, MenuCursor.hpp
+  and real ANM support edits now additionally require this consumer.
+  Do not repeat the ordinary-delete or progress-setter experiments, add frame
+  padding, or change compiler profiles to force the last bytes. The new full
+  layout can guide the script parser at 0x004231F0; parser credit remains zero.
 
 - `src/GuiScriptEvents.cpp`: exact `gui-dialog-effect-value` (188B, four
   fields), plus complete `gui-stage-bonus` (206B) and

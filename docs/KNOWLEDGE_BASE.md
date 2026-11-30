@@ -5711,3 +5711,83 @@ lock and compare both frontiers explicitly. GuiVmActions.cpp/header changes
 now require both that original family and this consumer; GuiStageCleanup.hpp
 changes require this family in addition to its earlier GUI consumers. No
 full-repository cold replay is justified by these additions.
+
+## Dialogue construction: 0x1B0 layout and complete frontiers (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM, the dialogue constructor
+at `0x00422D90` owns 888B through `0x00423107`; its factory at `0x00423110`
+owns 171B through `0x004231BA`. Both are complete frontiers in
+`src/GuiDialogConstruction.cpp`, with all 30 and nine target address fields.
+Neither grants exact credit. Complete target evidence:
+`.analysis/gui-dialog-constructor-full-span.txt`,
+`.analysis/gui-dialog-construction-review.txt`,
+`.analysis/gui-dialog-start-caller.txt` and
+`.analysis/gui-dialog-constructor-constants.txt`.
+
+The allocation is 0x1B0 bytes. Three real ZunTimers occupy +4, +0x18 and +0x2C;
+MenuCursor occupies +0x78..+0x14F. Its existing default constructor explains
+all five stores before the body-wide memset, including count 999 at +0x80.
+No dummy stores are needed. The script pointer is +0x154, position triples
+are +0x158/+0x164/+0x170, flags +0x180, and the final position is +0x1A0.
+Other field names remain provisional. The target then creates scripts 0..3
+with null position/state 23/flags 0, stores the returned AnmIds at
++0x54/+0x58/+0x5C/+0x60, performs twelve distinct real VM lookups, writes
+bytes +0x4D0/+0x4D1 to 21 and sets VM flag 0x10. The first three positions
+are (8,0,0); +0x19C is 192 and the last position is (320,0,320).
+
+The constructor calls two no-argument/plain-RET cleanup routines at
+0x0040C9F0 and 0x004174F0. Their complete reviewed spans are retained in
+`.analysis/gui-dialog-constructor-callees.txt`; declarations stay opaque,
+without substitute implementations. Between them the constructor caches each
+laser node's next pointer and calls vtable +0x1C with (0,0) unless state +0x0C
+is 1. The existing LaserMotherHelpers view supplies those observed fields.
+
+The factory's real ECL caller pushes one index and ignores EAX; incoming ECX
+is unused. A free stdcall source is sufficient. It destroys the old dialogue,
+allocates the full object, obtains the script from table[index].scriptOffset
+at entry +4 (8B stride), records the new pointer/index, and updates progress
+0x004B4D1C while clearing 0x004B4D24 only on change. Table bounds, original
+class spelling and the original destroy-versus-deleting-destructor spelling
+remain unproved. The factory includes C++ EH; its manifest names the exact
+owner-qualified static handler, target 0x0049987B, using `eh_static = true`.
+It does not bind that field to a nearby unrelated public symbol.
+
+The fixed primary profile is the established GUI construction profile
+`/TP /MT /O2 /Gy /GF /Oi /DNDEBUG /Isrc /GL /Ob1 /Oy- /EHsc`.
+The eight-TU context uses real GuiStageCleanup, AnmResource, AnmManager,
+AnmHelpers, AnmVmScript and AnmVm bodies, retaining their existing profiles.
+The probe keeps generic runtime CreateVm arguments; it does not specialize
+all VM creation to this constructor's constants. Shared inputs are unchanged.
+
+The first valid candidate was 902B. Named AnmId results recover the target's
+reused incoming stack slot and reduce it to 888B/270 instructions. A local
+inline timer-reset helper leaves 22 normalized instruction differences,
+principally store/call scheduling. The factory is 169B/55 instructions versus
+171B/55: its frame uses PUSH ECX instead of SUB ESP,8. All other normalized
+instructions agree, but a short owner is still rejected. Diagnostic logs:
+`.analysis/gui-dialog-construction-{complete-type,named-results,reset-helper}.log`.
+
+An inline VM-creation helper left the same 888B/26-difference candidate.
+A progress aggregate setter, by value or const reference, left the factory
+at 169B. Ordinary delete with a real ten-ID destructor instead produced a
+178B factory and separate 83B destructor, unlike the existing 94B destroy
+owner. Those experiments are preserved privately and retired; the maintained
+source uses the simpler flat progress declarations and existing real Destroy
+API. Do not insert unused frame storage, force registers/inlining or vary
+profiles to bridge the missing bytes.
+
+Only this new eight-TU family needs a cold build. After edits:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-construct
+scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-construct
+scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-start
+```
+
+Canonical evidence is `.analysis/gui-dialog-construction-canonical-build.log`
+and `.analysis/gui-dialog-construction-canonical-{construct,start}.log`.
+Existing exact GUI/ANM contexts were not rebuilt for unchanged support sources.
+Future GuiStageCleanup.cpp/header or MenuCursor.hpp changes also require this
+new consumer. Its complete source and layout provide a starting point for
+script execution at 0x004231F0; they do not establish an exact script parser
+or a native runnable product.
