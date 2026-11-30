@@ -4665,3 +4665,39 @@ The canonical cold build reproduced the 166B complete PDB contribution;
 comparison against the full 168B target rejected the extent before field
 replay (`.analysis/mother-exit-canonical-compare.log`). The field selectors
 remain target observations, not passed replay evidence. No exact credit.
+
+## TitleInf identity and complete scene-destructor spans (2026-11-30)
+
+TH128 Japanese v1.00a: the title vtable at `0x004A46CC` has one slot,
+pointing to the already exact 6B `TaGetTitleSize` owner at `0x00444D10`.
+That owner returns `0x5BEC`. The preceding complete-object locator at
+`0x004ACF88` points to type descriptor `0x004B7524`, whose target name is
+`.?AVTitleInf@@`. This establishes the original class name and virtual role
+of the existing getter; it adds no exact credit and does not change its
+canonical source identity. Private attested evidence:
+`.analysis/title-vtable-bytes.txt`, `.analysis/title-slot-zero-review.txt`,
+`.analysis/title-rtti-col-bytes.txt`, `.analysis/title-type-descriptor.txt`.
+The source-level getter name and complete inheritance layout remain unknown.
+
+The complete title destructor is `0x00445450..0x004456B0` (609B), with
+no external interior references and following INT3. Ghidra indexes incoming
+calls at `0x00433F01` and `0x0044573C`; the existing exact
+`TaTitleMgrExact_DestroySelf` unit additionally binds its call at
+`0x00445752` to this owner. The analyzer caller list is incomplete. Ghidra's
+600 body bytes omit three alignment bytes before the replay loop and six
+before the child-VM loop; acceptance must cover all 609 physical bytes.
+It installs the title vtable, stops ThreadInf at +0x5BD0, unlinks chain
+entries +0x0C/+0x10, releases ANM slots 24/25, destroys 100 replay pointers
+at +0x5A34, and sends interrupt 1 to the selected VM (+0x620) and its children
+when it has no previous child link. Finally it frees/clears +0x5BC4, clears
+global `0x004B8A9C`, and implicitly destroys ThreadInf. Its EH handler address
+is `0x004995CE`. The resulting partial layout ends at +0x5BEC, agreeing with
+the virtual size getter. Evidence: `.analysis/scene-destructors-review.txt`.
+
+The game destructor at `0x00426430..0x00426900` owns all 1233 contiguous
+bytes, including its final RET-4. It has two incoming calls, no external
+interior references and following INT3. The ordinary review truncated its
+instruction listing at 250 instructions; the attested explicit-span query
+`.analysis/game-shutdown-span.txt` decodes all 1233 bytes without changing
+the analyzer database. Use that full span for further source work. Neither
+scene-destructor observation is a compiler match.
