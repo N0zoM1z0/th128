@@ -18,13 +18,19 @@ carry no exact credit.
   compiling its real body alongside these operators instead gives ECX and
   owners two bytes short. Original TU partition remains unknown. Do not link
   this isolated diagnostic TU together with `StageInterp.cpp` in a product.
-- Four ECL argument decoders, +200 authored exact bytes, in
+- `1ecdf22`: four ECL argument decoders, +200 authored exact bytes, in
   `src/EclArgDecode.{cpp,hpp}` and `probes/ecl-arg-decode-context.cpp`.
   All four canonical cold complete-owner and relocation comparisons passed.
   Real `EclVmHelpers.cpp` support keeps its existing `/O2 /Oy- /GL` profile.
   Float decoders require a conditional return expression: an if/assignment
   version wrongly skipped the common float round-trip on its false path,
   despite a zero normalized diagnostic diff.
+- Integer transition step `0x0045D6C0`, +335 authored exact bytes, in
+  `src/TransitionSteps.cpp`; canonical cold full-owner/field comparison passed.
+  Capturing duration in an inline timer setter and delaying the integer cast
+  until after the full sum gives the target code naturally. Vec3/Vec2/float
+  instantiations in that file remain non-exact; see the final knowledge-base
+  section for their measured differences and the bounded diagnostic command.
 - The constructor and two VM-view decoder owners have no incoming references
   in Ghidra; their reviewed boundaries retain medium confidence.
 
@@ -38,27 +44,31 @@ Rebuild only when these contexts change:
 ```bash
 scripts/repo-python scripts/replay-exact-units.py --source src/StageFogOperators.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/EclArgDecode.cpp
+scripts/repo-python scripts/replay-exact-units.py --unit transition-step-int
 ```
 
 ## Next useful work
 
-```bash
-scripts/repo-python scripts/wip/ctx.py
-scripts/wip/casm.sh 0x004065D0 0x0045DB20 0x0041EB00 0x0045D6C0 0x0040CCF0
-```
+The transition candidates are now a concrete frontier: Vec3 has the target
+783B size, Vec2 has 607B but a larger frame, and float is 336B vs 332B.
+Continue their source-shape investigation with the `TransitionSteps` command
+at the end of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). A private scalar-double
+expression experiment is retained under `.analysis/transitionsteps-float-double.cpp`.
+The 607B sibling at `0x0041EB00` still needs a distinct source type identity.
 
-Those five timer/ANM targets total 2,664B and use `AnmVmScript.cpp` plus
-`ZunTimer.cpp`; extend a real exact callee context and preserve its whole
-probe. The 735B StageFog interpolator at `0x004068F0` is another candidate
-for the opaque-packer finding, but its timer/private-call conventions and
-source shape still need verification. ANM rectangle targets `0x004620E0`
-and `0x004626B0` contain `fsincos`; do not force them with inline assembly.
+For another context, re-run `scripts/repo-python scripts/wip/ctx.py`.
+The 735B StageFog interpolator at `0x004068F0` is a candidate for the
+opaque-packer finding, but its timer/private-call conventions and source
+shape still need verification. ANM rectangle targets `0x004620E0` and
+`0x004626B0` contain `fsincos`; do not force them with inline assembly.
+`JumpToSub` is still non-exact (28B size matches but six instruction
+shape differences); its bounded negative result is in the knowledge base.
 
 Use [scripts/wip/README.md](../scripts/wip/README.md) for the short
 analyze/edit/build/compare/bank loop. Only strict canonical comparisons may
 enter `matches.csv`. The knowledge-base frontier table preserves previous
-near matches, including the 18,784B enemy dispatcher, 13,604B ANM dispatcher
-and 7,453B ECL dispatcher work that remains non-exact.
+near matches. The 18,784B enemy dispatcher, 13,604B ANM dispatcher and
+7,453B ECL dispatcher remain non-exact.
 
 ## Preserved work
 

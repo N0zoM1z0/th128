@@ -3817,3 +3817,51 @@ the final `fstp`/`fld` float round-trip (one raw byte wrong per float owner).
 `return mask ? GetFloatVar(value) : value;` naturally routes both paths through
 that conversion, matching the complete bytes. `mkunit.py` rejected the first
 version; only the corrected complete strict comparison can grant exact credit.
+
+`EclVm::JumpToSub` (`0x004708A0`, 28B) remains non-exact. A bounded
+`wip.py EclJumpToSub src/EclVmHelpers.cpp probes/ecl-vm-helpers-context.cpp
+EclVmHelpersProbe@44` build with the normal WIP `/Ob1` profile reached 28B,
+but name argument placement and active-context reloads differ (six normalized
+instruction differences). Real `FindSub` visibility lets the compiler combine
+loads differently; a matching size alone is insufficient. Private evidence:
+`.analysis/ecl-jump-sub-review.txt`, `build/wip/EclJumpToSub/`.
+
+## Transition template: capture duration before timer initialization (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+`TransitionStep<int>::Step` at `0x0045D6C0` is a complete 335B match in
+[src/TransitionSteps.cpp](../src/TransitionSteps.cpp). Use the real
+`ZunTimer.cpp` plus the whole OpusWave18 timer probe/context; the easing
+body is copied from the existing exact `AnmVmScript.cpp` implementation,
+not a partial probe stub. Canonical unit: `transition-step-int`.
+Private boundary/reference review: `.analysis/transition-steps-review.txt`.
+
+An inline setter taking `duration` **by value** before `Initialize()` is
+needed: the target retains the original duration in ECX and then updates
+current/previous/currentF through the timer pointer. Directly initializing
+and repeatedly reading the member reloads duration and changes store order.
+For the integer interpolator, cast only after the full eased sum; storing
+`(end - start) * eased` in an integer local truncates too early. The scalar
+Hermite branch applies float casts to its weights, multiplies by the member
+values, accumulates the complete expression and converts once at the end.
+Keeping that expression in the Step body avoids an out-of-line helper under
+`/Ob1`. No compiler-profile change or forced-inline directive was needed.
+
+The same file keeps **non-exact** Vec3/Vec2/float candidates. The measured
+baseline sizes are 783/607/336B against 783/607/332B. Vec3 still has x87 operand
+order and save/restore scheduling differences; Vec2 also has a 0x2C vs 0x28
+frame; float has a qword temporary and x87 stack/scheduling differences.
+None receives exact credit. The 607B sibling `0x0041EB00` has the same target
+shape as the scale interpolation owner but its source type identity is open.
+The existing exact `InterpBatch1` unit and all shared inputs remain unchanged.
+
+Reproduce the bounded baseline with:
+
+```bash
+scripts/repo-python scripts/wip/wip.py TransitionSteps src/TransitionSteps.cpp \
+  probes/transition-steps-context.cpp,src/ZunTimer.cpp,src/OpusWave18.cpp \
+  TransitionStepsProbe@16 'Step@?$TransitionStep@UIbVec3:0x004065D0:783' \
+  'Step@?$TransitionStep@UIbVec2:0x0045DB20:607' \
+  'Step@?$TransitionStep@M:0x0040CCF0:332' \
+  'Step@?$TransitionStep@H:0x0045D6C0:335'
+```

@@ -1850,7 +1850,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045D360,0x0045D3C4,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0045D360..0x0045D3C4 (101 bytes) ends with ret; then padding-then-start 0x0045D3D0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
 0x0045D3D0,0x0045D6A0,reviewed,high,ib1-interp-int3-step-boundary,0x0045D3D0..0x0045D6A0
 0x0045D6B0,0x0045D6B3,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045D6B0..0x0045D6B3 (4 bytes) ends with ret; then padding-then-start 0x0045D6C0; WEAK: no call, jump, pointer or vtable reference found"
-0x0045D6C0,0x0045D80E,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0045D6C0..0x0045D80E (335 bytes) ends with ret; then padding-then-start 0x0045D810
+0x0045D6C0,0x0045D80E,reviewed,high,transition-step-int-boundary,target-exact
 0x0045D810,0x0045DA64,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0045D810..0x0045DA64 (597 bytes) ends with ret; then padding-then-start 0x0045DA70
 0x0045DA70,0x0045DA73,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045DA70..0x0045DA73 (4 bytes) ends with ret; then padding-then-start 0x0045DA80; WEAK: no call, jump, pointer or vtable reference found"
 0x0045DA80,0x0045DA84,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045DA80..0x0045DA84 (5 bytes) ends with ret; then padding-then-start 0x0045DA90; WEAK: no call, jump, pointer or vtable reference found"

@@ -981,7 +981,6 @@ InitializeSupervisorRenderState
 InitializeTextFonts
 InitializeTextImage
 InterpolateAngle
-InterpolateInteger
 InterpolateLinearScalar
 InterpolateScale
 InterpolateVector
@@ -1473,6 +1472,7 @@ TitleMenu::IsVmAlive
 TitleMenu::SetChildVisible
 TitleMenu::StopAndClearVm
 TitleMenu::StopVm
+TransitionStep<int>::Step
 UpdateAnmVmEffect10
 UpdateInputSlot
 UpdatePostPresentReplay

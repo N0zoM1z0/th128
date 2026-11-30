@@ -27724,3 +27724,24 @@ size = 57
 linkages = [
   { offset = 43, type = "REL32", symbol = "?GetFloatVar@EclContext@@QAEMM@Z", target = 0x004700A0 },
 ]
+
+[units.transition-step-int]
+artifact_kind = "linked-pe"
+source = "src/TransitionSteps.cpp"
+inputs = ["src/TransitionSteps.hpp"]
+support_sources = ["probes/transition-steps-context.cpp", "src/ZunTimer.cpp", "src/OpusWave18.cpp"]
+output_dir = "build/match-linked/TransitionSteps"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TransitionStepsProbe@16"
+functions = ["TransitionStep<int>::Step"]
+symbol = "?Step@?$TransitionStep@H@th128@@QAEHXZ"
+target_address = 0x0045D6C0
+size = 335
+linkages = [
+  { offset = 21, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+  { offset = 70, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 196, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A6668 },
+  { offset = 276, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 296, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
+  { offset = 326, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+]
