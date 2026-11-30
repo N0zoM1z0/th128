@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: Mother Draw (160B) and both callback entries
-(10B each) in `src/MotherCallbacks.cpp`. Canonical cold comparison passed
-all three complete owners and all seven fields with real shared support.
+Latest added exact scope: the 478B Mother shutdown at `0x00433210` in
+`src/MotherShutdown.cpp`. Canonical cold comparison passed its complete
+owner and all 43 fields, including the qualified EH-handler address.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,13 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/MotherShutdown.cpp`: exact `mother-shutdown`. Real ThreadInf and VM
+  extra-data ownership reproduce EH and implicit member destruction. Known
+  unlink stays behind its observed ECX-chain/EDX-entry interface; exposing
+  either implementation let LTCG swap those inputs. Only the new canonical
+  context was cold-built. See the final knowledge-base section for evidence
+  and the rejected nearest-public EH binding.
 
 - `src/MotherCallbacks.cpp`: exact Draw at `0x00433510`, calc entry at
   `0x004335B0`, draw entry at `0x004335C0`. Real AnmVmScript binding and a
@@ -168,16 +175,15 @@ scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFacto
 scripts/repo-python scripts/replay-exact-units.py --unit scene-flash-30
 scripts/repo-python scripts/replay-exact-units.py --unit mother-startup
 scripts/repo-python scripts/replay-exact-units.py --source src/MotherCallbacks.cpp
+scripts/repo-python scripts/replay-exact-units.py --unit mother-shutdown
 ```
 
 ## Next useful work
 
-Continue Mother shutdown at `0x00433210` (478B). Its target review and score
-persistence call are recorded in the last knowledge-base section. The
-existing EhBatchB candidate needs its placeholder thread view reconciled with
-real ThreadInf member destruction/EH ownership. The `0x00443040` call writes
-`scoreth128.dat` before the score state is deleted; its observed interface
-returns an integer with no arguments. Inspect that call's full physical span
+Mother shutdown is now exact in its own natural context; the older EhBatchB
+placeholder view is preserved. The `0x00443040` call writes `scoreth128.dat`
+before the score state is deleted; its observed interface returns an integer
+with no arguments. Inspect that call's full physical span
 with `scripts/repo-python scripts/ghidra.py query .analysis/score-save-span.txt review_span 0x00443040 0x00443386`
 if working on the score-save owner itself. Knowledge grants no exact credit.
 

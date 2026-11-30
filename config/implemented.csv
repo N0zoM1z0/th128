@@ -1547,6 +1547,7 @@ th128::IbInterp<IbInt3>::Step
 th128::LdCreateProcessAndWait
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
+th128::MotherLifecycle::~MotherLifecycle
 th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10ShakeBCalc

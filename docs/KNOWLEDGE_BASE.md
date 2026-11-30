@@ -4591,3 +4591,41 @@ physical span before accepting that larger owner. Existing EhBatchB.cpp has
 an unaccepted loading-manager destructor candidate, but its placeholder
 thread view needs reconciliation with the real ThreadInf. No shared source
 or ledger changed for these findings.
+
+## Mother shutdown: real ThreadInf and an observed unlink boundary (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL /EHsc`:
+[MotherShutdown.cpp](../src/MotherShutdown.cpp) exactly reconstructs the
+complete 478B owner at `0x00433210`. Canonical cold unit `mother-shutdown`
+passed the complete PDB contribution and all 43 fields, including the
+owner-qualified EH-handler address at +6, with zero differences. Evidence:
+`.analysis/pending/mother-shutdown.result.json`, `.analysis/mother-shutdown-bank.log`.
+The earlier target review and score-persistence findings above remain valid.
+
+The source uses a real ThreadInf member at +0x10 and a VM extra-data owner
+whose pointer lies at outer +0x4DC. Explicit initial Stop plus implicit member
+destruction generates the final real ThreadInf vtable store/Stop and the EH
+state naturally. The VM pointer is cleared even when already null. The score
+state frees its two buffers after saving, while shared text destruction uses
+its observed one-stack-pointer/RET-4 interface. These partial views do not
+establish all original allocation sizes or owning class identities.
+
+The first build already gave 478B/126 instructions; only four normalized
+differences remained at the two unlink calls. Both the Chain method body and
+the real CleanBatchC unlink body let LTCG exchange ECX/EDX in this context.
+The attested 125B target at `0x004686D0` instead reads chain from ECX and
+entry from EDX (`.analysis/mother-unlink-review.txt`). Retaining its known
+fastcall declaration as an out-of-line interface, with the real Supervisor
+lock operations inline, gives zero normalized differences. No forced function
+escape, fabricated clobber, manual vtable store or compiler-profile search was
+used. This accepted context does not settle the unlink routine's original TU
+partition or compilation kind. Logs:
+`.analysis/mother-shutdown-{first,real-unlink,opaque-unlink}.log`.
+
+The mkunit diagnostic proposed an unrelated nearest-public CreateVm binding
+for +6. That unreviewed proposal is retained in
+`.analysis/mother-shutdown-mkunit-unreviewed.toml`; it was not banked.
+The real MAP static `__ehhandler$??1MotherLifecycle@th128@@QAE@XZ` supplies the
+Oracle's existing narrow `eh_static` binding to target `0x00499486`. The
+separate handler code gains no credit. Only this new canonical context needed
+cold comparison; shared source and headers were unchanged.
