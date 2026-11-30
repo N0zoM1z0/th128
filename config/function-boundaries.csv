@@ -1457,7 +1457,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443690,0x00443809,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs jmpx1; descent body 0x00443690..0x00443809 (378 bytes) ends with ret; then padding-then-start 0x00443810
 0x00443810,0x004438EB,reviewed,high,aligned-sound-test-draw-boundary,target-exact
 0x004438F0,0x004438F6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004438F0..0x004438F6 (7 bytes) ends with jmp; then padding-then-start 0x00443900
-0x00443900,0x00443909,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00443900..0x00443909 (10 bytes) ends with ret; then padding-then-start 0x00443910
+0x00443900,0x00443909,reviewed,high,aligned-sound-test-draw-hook-boundary,target-exact
 0x00443910,0x00443910,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443910..0x00443910 (1 bytes) ends with ret; then padding-then-start 0x00443920; WEAK: no call, jump, pointer or vtable reference found"
 0x00443920,0x00443957,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443920..0x00443957 (56 bytes) ends with ret; then padding-then-start 0x00443960; WEAK: no call, jump, pointer or vtable reference found"
 0x00443960,0x00443966,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443960..0x00443966 (7 bytes) ends with ret; then padding-then-start 0x00443970; WEAK: no call, jump, pointer or vtable reference found"
@@ -1489,7 +1489,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004446D0,0x00444A78,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004446D0..0x00444A78 (937 bytes) ends with ret; then padding-then-start 0x00444A80
 0x00444A80,0x00444C83,reviewed,high,aligned-script-test-draw-boundary,target-exact
 0x00444C90,0x00444C94,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444C90..0x00444C94 (5 bytes) ends with jmp; then padding-then-start 0x00444CA0
-0x00444CA0,0x00444CA9,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00444CA0..0x00444CA9 (10 bytes) ends with ret; then padding-then-start 0x00444CB0
+0x00444CA0,0x00444CA9,reviewed,high,aligned-script-test-draw-hook-boundary,target-exact
 0x00444CB0,0x00444CB0,reviewed,high,TaNoOp444CB0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,0x00444D08,reviewed,high,TaRouteStageToIndex-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D10,0x00444D15,reviewed,high,TaGetTitleSize-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

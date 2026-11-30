@@ -87,3 +87,12 @@ int __stdcall GmFpsCounterDraw(GmFpsCounter *counter) {
     }
     return 1;
 }
+
+namespace th128 {
+int __fastcall AlignedScriptTest::DrawHook(void *owner) {
+    return ((AlignedScriptTest *)owner)->Draw();
+}
+int __fastcall AlignedSoundTest::DrawHook(void *owner) {
+    return ((AlignedSoundTest *)owner)->Draw();
+}
+}

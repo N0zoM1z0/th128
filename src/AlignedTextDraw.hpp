@@ -23,6 +23,7 @@ struct AlignedScriptTest {
     unsigned char unknown2CC[0x2D8 - 0x2CC];
     AlignedEclNames *ecl;
     int Draw();
+    static int __fastcall DrawHook(void *owner);
 };
 struct AlignedSoundTest {
     unsigned char unknown00[0x30];
@@ -31,6 +32,7 @@ struct AlignedSoundTest {
     unsigned char unknown38[0x10C - 0x38];
     int soundIndex;
     int Draw();
+    static int __fastcall DrawHook(void *owner);
 };
 extern int g_AlignedFpsMode;
 }

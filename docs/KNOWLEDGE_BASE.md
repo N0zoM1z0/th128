@@ -4027,3 +4027,26 @@ Target strings are the actual debug text (`Spt Test`, `Sound Test`,
 `Loading %s`, `File %s`, `Ecl %s`, `Quit`), not Ghidra names or neighboring
 source guesses. The class/view names and original TU partition remain
 hypotheses despite exact function codegen.
+
+The draw registration sites also reference 10B entries at `0x00443900`
+(sound, reference `0x004434C3`) and `0x00444CA0` (script, reference
+`0x004442D3`). Natural static `__fastcall (void *)` wrappers forwarding to
+Draw reproduce `push ebx; mov ebx,ecx; call Draw; pop ebx; ret`. The probe
+passes their addresses to the real Chain API declaration, matching the
+observed callback role rather than adding register clobbers. Units
+`aligned-sound-test-draw-hook` and `aligned-script-test-draw-hook` passed
+canonical complete-owner/REL32 comparisons. The original authored-static
+wrapper versus compiler-emitted entry-adapter distinction remains unproved;
+the existing medium origin confidence was not promoted. Private review:
+`.analysis/aligned-text-hooks-review.txt`.
+
+The two wrappers share the existing AlignedTextDraw output context. After
+its one cold rebuild, the three existing Draw owners were all strictly
+compared again against that same artifact family, without another build.
+Results: `.analysis/pending/aligned-*-draw.after-hooks.result.json`.
+
+Semantic naming correction for future work: the old exact `CsbFogMgr`
+destructor name at `0x0041F860` denotes the FPS counter's partial view, not
+evidence of game fog behavior. It unregisters drawElem and clears
+`0x004B894C`, the same global set by the 0x8C-byte GmFpsCounter constructor.
+Its source name was left unchanged to avoid touching unrelated exact inputs.

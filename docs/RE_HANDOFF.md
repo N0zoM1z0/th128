@@ -2,7 +2,8 @@
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
 Latest added exact scope: debug script/sound menus and FPS drawing in
-`src/AlignedTextDraw.cpp` (+951B); all three canonical cold comparisons passed.
+`src/AlignedTextDraw.cpp` (+971B including two callback entries); all five
+canonical comparisons passed. No build/analyzer job from this session remains running.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -19,7 +20,10 @@ carry no exact credit.
   sound-test Draw (220B, `0x00443810`), FPS Draw (215B, `0x0041FA90`).
   Reuse the whole formatted-text probe and the real AsciiAlignedText/AsciiInf/
   ZunTimer support. Sound uses a source switch; FPS needs distinct positive,
-  null and hidden-mode return paths. See the final knowledge-base section.
+  null and hidden-mode return paths. Its two 10B draw entries are now exact
+  too (`0x00443900`, `0x00444CA0`), using natural callbacks forwarded to Draw.
+  One cold rebuild verified the new entries and re-compared the three existing
+  Draw bodies in the same family. See the final knowledge-base section.
 
 - `src/TransitionProgress.cpp`: four helpers (44/44/44/50B) passed canonical
   cold comparisons. Separate real easing support removes an extra stack slot;
