@@ -658,6 +658,7 @@ th128::GuiRewardState::AddLife,0x00426FE0,function
 th128::GuiRewardState::AddLifePieces,0x00427030,function
 GtAddGrazeOrPoints,0x00427070,function
 Gui::AddBomb,0x004270C0,function
+th128::AddTwoBombPieces,0x00427100,function
 GtDecrementBomb,0x00427150,function
 GtGlobalsObj::Set44AndUpdateGui,0x00427190,function
 Gauge::GetRank,0x004271C0,function

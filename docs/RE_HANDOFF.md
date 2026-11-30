@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 35B screen-coordinate return at 0x00426F10
-and 61B life-piece reward at 0x00427030, with all three/five address fields.
-Dialogue construction is a complete 888B/171B frontier with the 0x1B0 layout
-recovered; AddLife is a complete 76B frontier (candidate 72B). None of those
-three frontiers gains exact credit. Totals are in PROGRESS.md.
+Latest exact scope: the complete 79B two-bomb-piece grant at 0x00427100,
+including all ten address fields. The 35B screen-coordinate and 61B life-piece
+owners remain exact. Score-display update is a full 278B frontier (273B
+candidate); dialogue construction and AddLife also remain nonexact.
+Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -16,6 +16,19 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiBombPieces.cpp`: exact `gui-add-two-bomb-pieces` at 0x00427100
+  (79B, ten fields), first natural candidate. It clears fragments at bomb
+  count >=9, otherwise adds two, clears fragments at >=5 before AddBomb and
+  refreshes the global meter. Overshoot is discarded. The caller overwrites
+  EAX immediately; original unspecialized prototype/name remain unproved.
+  Evidence: `.analysis/gui-bomb-pieces-canonical.result.json`.
+
+  Only the new four-TU family was cold-built, with real OpusWave08.cpp and
+  SoundManager.cpp. Shared inputs did not change. After edits replay
+  `--unit gui-add-two-bomb-pieces` with the Wine lock. Those two shared support
+  sources/headers now additionally require this consumer. AddBomb emits 63/64B
+  here and gains no new credit; its prior 64B canonical context is unchanged.
 
 - `src/GuiScoreDisplay.cpp`: complete `gui-score-display-update` frontier
   at 0x00424A60, target 278B and nineteen fields. Candidate is 273B/68

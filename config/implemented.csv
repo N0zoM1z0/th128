@@ -1517,6 +1517,7 @@ std::basic_string<char>::_Inside
 std::basic_string<char>::erase
 std::basic_string<char>::max_size
 std::char_traits<char>::copy
+th128::AddTwoBombPieces
 th128::AlignedScriptTest::Draw
 th128::AlignedScriptTest::DrawHook
 th128::AlignedSoundTest::Draw

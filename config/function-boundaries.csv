@@ -897,7 +897,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00427030,0x0042706C,reviewed,medium,gui-life-pieces-boundary,"Complete 61B span 0x00427030..0x0042706C; padding both sides, no incoming or interior refs; delimited attested span. Preserve medium confidence."
 0x00427070,0x004270B7,reviewed,high,gt-add-graze-or-points-boundary,Verified exact VC10 /GL linked-pe extent
 0x004270C0,0x004270FF,reviewed,high,ow8-add-bomb-boundary,target-exact
-0x00427100,0x0042714E,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00427100..0x0042714E (79 bytes) ends with ret; then padding-then-start 0x00427150
+0x00427100,0x0042714E,reviewed,high,gui-add-two-bomb-pieces-boundary,"Complete 79B span 0x00427100..0x0042714E; preceding separately owned 64B AddBomb ends at 0x004270FF, following one padding byte; direct call 0x00428E7C and no interior refs."
 0x00427150,0x00427188,reviewed,high,gt-decrement-bomb-boundary,Verified exact VC10 /GL linked-pe extent
 0x00427190,0x004271B4,reviewed,high,gt-globals-set44-update-gui-boundary,Verified exact VC10 /GL linked-pe extent
 0x004271C0,0x00427256,reviewed,high,ow2-gauge-get-rank-boundary,target-exact

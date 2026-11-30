@@ -5949,3 +5949,46 @@ The affected replay is recorded in
 unchanged, so its four older CardInf/text families need no cold replay for
 these additions. Exact totals remain unchanged; the new source mapping is
 reported separately by generated progress.
+
+## Two-bomb-piece grant: complete 79B exact (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, `src/GuiBombPieces.cpp` reproduces all 79B at
+0x00427100..0x0042714E. Canonical cold evidence:
+`.analysis/gui-bomb-pieces-canonical.result.json`; all ten address fields
+and the complete primary-TU PDB owner pass with zero differences. New credit
+is one function / 79B. Target review is `.analysis/gui-life-loss-review.txt`.
+The old evidence filename does not describe its behavior: it grants two bomb
+pieces and does not remove a life.
+
+If bomb count at game +0x44 is >=9, it clears pieces at +0x48 and returns.
+Otherwise it adds exactly two pieces, resets pieces to zero at >=5, invokes
+the real Ow8AddBomb and refreshes the global GUI meter through the existing
+three-argument stdcall interface. It discards excess pieces. No incoming
+register or stack argument is read by the target. The reviewed caller at
+0x00428E7C overwrites EAX immediately after returning, consistent with the
+void source interface; original unspecialized source prototype/name remain
+unproved. The bounded caller window is `.analysis/gui-bomb-pieces-caller.txt`.
+
+The first natural source already matches all nineteen target instructions
+and all ten fields in `.analysis/gui-bomb-pieces-first.log` and
+`.analysis/gui-bomb-pieces-mkunit.log`. The new four-TU family includes the
+real OpusWave08.cpp and SoundManager.cpp, retaining SoundManager's established
+profile without /Ob1. The meter remains an existing target-reviewed opaque
+declaration; no substitute body or ABI hint was added.
+
+Ow8AddBomb itself emits 63B/19 instructions versus 64B/17 in this new context,
+with a retained ESI value and a different final meter-call sequence. Matching
+the 79B caller is not additional callee credit. Its earlier canonical 64B
+context is unchanged and was not rebuilt. No shared executable input changed,
+so only the new family needed cold comparison. Future OpusWave08.cpp/header
+or SoundManager.cpp changes additionally require this new consumer:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-add-two-bomb-pieces
+```
+
+The preceding exact AddBomb owner ends at 0x004270FF without a padding gap;
+the new 79B owner ends at 0x0042714E, followed by one padding byte and the
+existing bomb-decrement helper at 0x00427150. Its single direct caller and
+absence of interior references support the reviewed high-confidence extent.
