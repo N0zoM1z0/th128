@@ -17,6 +17,26 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/GuiScoreDisplay.cpp`: complete `gui-score-display-update` frontier
+  at 0x00424A60, target 278B and nineteen fields. Candidate is 273B/68
+  instructions versus 278B/71. Separate threshold early returns recover the
+  target branch shape; score register allocation and the private Show call
+  still differ. The owned OR/TEST/Show(3,0) path is retained naturally.
+  No exact credit. Evidence: `.analysis/gui-score-display-canonical-compare.log`.
+
+  The existing game-state header now names observed high-score, rank, metadata,
+  threshold-index and flags fields. Lives/pieces retain +0x3C/+0x40. Only the
+  existing reward family and new ten-TU display family are affected. Replay
+  of `gui-life-pieces` is in `.analysis/gui-score-display-affected-replay.log`;
+  compare `gui-life-add` separately after that build. Future reward source/header
+  edits now require both families. No shared GUI or notification source changed.
+
+  Named AnmId returns reduce Show's frame from 0x34 to the target's 0x10,
+  but neither those temporaries, real constant-argument callers nor parameter
+  reuse recover its private interface. Those bounded experiments are restored
+  and recorded in the last knowledge section. Keep the generic probe and
+  original Show source until further target/source evidence changes the decision.
+
 - `src/GuiScreenPosition.cpp`: exact `gui-game-position-to-screen` (35B,
   three double-constant fields). A natural ZunVec3 value return recovers the
   hidden EAX result and ECX source on the first candidate. Keep the separate
@@ -40,8 +60,9 @@ carry no exact credit.
   this additional consumer. The coordinate family is separate: replay only
   `--unit gui-game-position-to-screen` after its own edits.
 
-  The adjacent unimplemented 278B owner at 0x00424A60 advances displayed score
-  and checks reward thresholds; it calls AddLife. Full target review:
+  The adjacent 278B owner at 0x00424A60 is now implemented as the complete
+  score-display frontier above. It advances displayed score and checks reward
+  thresholds before calling AddLife. Full target review:
   `.analysis/gui-dialog-string-review.txt`. Do not confuse it with string
   processing or omit its owned notification path after the OR/TEST bit 4.
   The 69B local-static coordinate frontier remains unbound; do not repeat

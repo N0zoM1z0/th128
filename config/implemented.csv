@@ -1598,6 +1598,7 @@ th128::TitleInf::Create
 th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
 th128::UpdateBgmFade
+th128::UpdateGuiScoreDisplay
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV
 th128::Zc10KillEnemiesInBox

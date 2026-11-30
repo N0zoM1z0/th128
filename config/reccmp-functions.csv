@@ -593,6 +593,7 @@ th128::GuiDialogObject::GuiDialogObject,0x00422D90,function
 th128::StartGuiDialog,0x00423110,function
 th128::GuiDialogScriptState::Tick,0x004231C0,function
 Util::DecryptString,0x00424A30,function
+th128::UpdateGuiScoreDisplay,0x00424A60,function
 PopupNotifications::Show,0x00424B80,function
 th128::AwardGuiStageBonus,0x00424FB0,function
 Gui::EndBonus,0x00425080,function

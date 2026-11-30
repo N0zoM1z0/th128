@@ -5865,3 +5865,87 @@ Its complete span includes the notification path following OR/TEST bit 4;
 do not omit owned instructions because a path appears unreachable. Keep
 this separate from the 6204B dialogue script parser and the existing 1072B
 notification frontier.
+
+## Score-display catch-up: complete 278B frontier (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, `src/GuiScoreDisplay.cpp` now implements the
+complete target at 0x00424A60..0x00424B75. Its canonical frontier declares
+all nineteen address fields, including both Show and AddLife calls. The
+maintained candidate is 273B/68 instructions against 278B/71; no exact
+credit. Target evidence: `.analysis/gui-dialog-string-review.txt`.
+Canonical evidence: `.analysis/gui-score-display-canonical-build.log` and
+`.analysis/gui-score-display-canonical-compare.log`.
+
+The GUI view has displayed score at +0x58FC, a signed step at +0x5900 and
+flags at +0x5A04. The step starts from signed (score-displayed)/32, caps at
+0x8D55E and substitutes one only for zero. It keeps the larger old step,
+caps that at the remaining delta, advances displayed score and clears the
+step upon reaching score. There is no extra lower clamp. It then updates
+the high-score value and copies the observed game fields +0x68 to +0x6C.
+Flag 0x10 suppresses reward checks. Rank 4 selects the table at 0x004B1E50;
+other ranks select 0x004B1D4C. Crossing a threshold calls AddLife and increments
+the +0x7C index once per invocation. Table bounds and original class names
+remain unproved; declarations make no array-length claim.
+
+The existing GuiRewardState view is extended with these observed game fields;
+lives +0x3C and pieces +0x40 retain their offsets. Only its existing nine-TU
+reward family and the new ten-TU score-display consumer are affected. The
+61B `gui-life-pieces` exact unit is cold-replayed after this shared header
+change; `gui-life-add` is compared separately and stays frontier. No shared
+GUI ownership header or notification source is changed.
+
+The first natural boolean-ternary condition produced 269B and materialized
+the threshold comparison with SETGE/TEST. Separate early-return tests recover
+the target's two comparison paths and common exit, yielding 273B. The
+remaining differences include score in EDI rather than EBX, the corresponding
+save/restore, and the real notification call's receiver/kind interface.
+A named score snapshot alone did not change register allocation. Logs and
+source: `.analysis/gui-score-display-first-full.log`,
+`.analysis/gui-score-display-score-early-return.log` and
+`.analysis/gui-score-display-first.cpp`.
+
+The source retains the physically owned Show(3,0) path after setting flag 4
+and testing it again. VC10 itself keeps the OR/TEST/call path, without a
+volatile declaration or optimization barrier. Do not delete those owned
+instructions based on source-level constant reasoning. Calling an exact
+fragment or matching a private callee entry does not prove the enclosing
+score-display body.
+
+A bounded notification experiment used named AnmId return values at all
+thirteen CreateVm sites. That naturally reduced Show's frame from 0x34 to
+the target's 0x10 and produced 1060B versus 1072B, but retained a bounds check
+and a stack receiver instead of target EDI with duplicated register/stack
+kind. Adding the real CardInfActions Finish caller plus observed constant
+notification calls did not recover that interface. Reusing kind as the digit
+loop counter left the same result. AddLife stayed 72/76B and this score
+function stayed 273/278B. The shared notification source and generic probe
+are restored; snapshots/logs stay private under
+`.analysis/gui-notification-{named-results,named-constant,parameter-counter}.cpp`
+and `.analysis/gui-score-display-{named-notification,constant-callers-reanchored,parameter-counter}.log`.
+Do not repeat those source shapes without new evidence; no profile was varied
+and no register, frame-padding or fake-callee workaround was added.
+
+Fresh attested notification evidence separates its 1032B code/alignment span
+from the 40B owned dispatch table:
+`.analysis/gui-notification-code-span.txt` and
+`.analysis/gui-notification-owned-table.txt`. The initial whole-span decode
+stopped at table address 0x00424F88; its partial file is not evidence of a
+completed 1072B instruction decode. The corrected code query and bounded byte
+read both completed successfully. These observations confer no Show credit.
+
+After score-display edits, build and compare only its frontier. After
+GuiScoreRewards.cpp/header edits, additionally replay the reward family:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit gui-score-display-update
+scripts/repo-python scripts/compare-linked-function.py --unit gui-score-display-update
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-life-pieces
+scripts/repo-python scripts/compare-linked-function.py --unit gui-life-add
+```
+
+The affected replay is recorded in
+`.analysis/gui-score-display-affected-replay.log`. Notification source is
+unchanged, so its four older CardInf/text families need no cold replay for
+these additions. Exact totals remain unchanged; the new source mapping is
+reported separately by generated progress.
