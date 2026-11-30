@@ -1524,6 +1524,7 @@ th128::AlignedSoundTest::DrawHook
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::AsciiNumberText::CreateCommaNumber
+th128::AwardGuiStageBonus
 th128::Bz2LzssAddString
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
@@ -1541,6 +1542,8 @@ th128::GetGuiRoundedValue
 th128::GuiDialogScriptState::Tick
 th128::GuiDialogState::Destroy
 th128::GuiDialogTrace
+th128::GuiDialogVmState::CreateEffect
+th128::GuiDialogVmState::SetEffectValue
 th128::GuiDrawCallback
 th128::GuiOverlayCallback
 th128::GuiPoint2D::DistanceSquared

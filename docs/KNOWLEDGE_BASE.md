@@ -5647,3 +5647,67 @@ own dialogue +0x68, find child scripts offset by 0x8A and 0x96, and write the
 float at VM +0x440. These are target observations for the next source scope,
 not additional exact credit. Keep their complete post-return child-found
 paths and their real ANM interfaces.
+
+
+## Dialogue child-VM values: complete 188B exact, two full frontiers (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, `src/GuiScriptEvents.cpp` reproduces the complete
+188B setter at `0x00425240..0x004252FB`. Canonical cold evidence:
+`.analysis/gui-dialog-effect-value-canonical.result.json` and
+`.analysis/gui-script-events-canonical-replay.log`. All four fields and both
+post-return child-found paths pass with zero differences. New credit is one
+function / 188B. Its original class spelling remains unproved; the dialogue
++0x68 view is partial. Target caller/boundary evidence for all three new
+methods is `.analysis/gui-vm-actions-neighbors-review.txt`.
+
+The setter resolves the root ID twice, clearing it if lookup fails, and finds
+child scripts index+138 and index+150. It writes the incoming float to each
+child's floatVariables[0] at +0x440. The loop includes the parent sentinel,
+compares the signed short script index at +0x41E and handles script -1 by
+excluding the root. Source preserves the target's unchecked failed lookup;
+it adds no new null path. The private EAX receiver and RET 8 arise naturally.
+
+The initial split `FindChild(Resolve(id), script)` form was 189B. An inline
+child-by-ID helper, which captures the script argument before resolving the
+VM, recovers the target load/save order and all 188B. Logs/snapshots:
+`.analysis/gui-script-events-first.*`,
+`.analysis/gui-script-events-combined-flat.*`. This is the same logical API
+as the maintained AnmHelpers child-by-ID helper; shared sources were not
+changed. No register hints, forced inlining or fake callee was introduced.
+
+The stage-bonus source creates script 82, records the label ID and table value,
+adds bonus/10 to score with a 999999999 cap, sets flag 0x100 and resets the real
++0x5A08 timer lazily. Its complete candidate is 206B/48 instructions, but the
+label/bonus stores move around global reads. Five scheduling differences
+remain; `gui-stage-bonus` records all eight target fields, including the
+DIR32 pointer immediate to game speed at +165, and rejects the exhaustive
+field offsets. Flat score/stage declarations and explicit scalar ID copying
+left the same result, so the established aggregate view is retained.
+Evidence: `.analysis/gui-script-events-canonical-gui-stage-bonus.log` and
+`.analysis/gui-script-events-bonus-first-full.log`. No bonus exact credit.
+
+Creation deletes the old +0x68 ID, builds (x,y,0), creates script index+156
+through the real AnmId-returning factory and initializes the two child values.
+The candidate remains 253B against the complete 254B target. The target saves
+EBX at entry and keeps a 16B frame; the candidate delays the save to the first
+child loop and uses 12B. The full post-return paths and seven target fields
+remain in `gui-dialog-effect-create`; canonical comparison rejects its extent
+in `.analysis/gui-script-events-canonical-gui-dialog-effect-create.log`.
+Do not fill the frame or code with unused padding.
+
+A shared inline value-setter abstraction was not inlined by VC10: creation
+became 97B and the setter 29B, with extra calls. A normal three-float vector
+constructor left 253B. These failed experiments stay under
+`.analysis/gui-script-events-{shared-setter,position-ctor,scalar-id}.*`.
+The isolated constructor experiment reused support objects without a receipt;
+only the final complete cold family supports exact credit. Keep the simpler
+source and investigate actual ownership/caller semantics before repeating
+these source shapes or changing profiles.
+
+Only the new eight-TU event family was cold-built; existing VM/GUI/ANM inputs
+are unchanged. After edits, replay `gui-dialog-effect-value` with the Wine
+lock and compare both frontiers explicitly. GuiVmActions.cpp/header changes
+now require both that original family and this consumer; GuiStageCleanup.hpp
+changes require this family in addition to its earlier GUI consumers. No
+full-repository cold replay is justified by these additions.

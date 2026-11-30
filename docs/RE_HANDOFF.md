@@ -1,11 +1,10 @@
 # TH128 reconstruction handoff
 
-Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 49B/55B GUI VM actions at
-`0x00425100`/`0x00425300`. Both cold comparisons accept all six address fields
-using real ANM implementations and the natural AnmId return API.
-Absent incoming references keep their boundary confidence at medium.
-The 38B getter and 1750B overlay remain frontiers (44B and 1741B).
+Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
+Latest exact scope: the complete 188B dialogue child-VM value setter at
+`0x00425240`, including both post-return paths and all four address fields.
+The 49B/55B GUI VM actions are also exact. Stage bonus and effect creation
+remain complete frontiers (206B with field/scheduling differences; 253/254B).
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -18,6 +17,30 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/GuiScriptEvents.cpp`: exact `gui-dialog-effect-value` (188B, four
+  fields), plus complete `gui-stage-bonus` (206B) and
+  `gui-dialog-effect-create` (254B) frontiers. Passing source resolves ID +0x68
+  through an inline child-by-ID lookup; it captures each script index before
+  GetVmById, visits scripts index+138/index+150, and writes float variable 0.
+  Both post-return found-child paths belong to the exact 188B owner.
+  Evidence: `.analysis/gui-dialog-effect-value-canonical.result.json`.
+
+  The bonus candidate has 206B/48 instructions but five scheduling differences
+  and a strict field-offset rejection; all eight target fields, including the
+  timer game-speed pointer immediate, are recorded. Effect creation has 253B
+  versus 254B, a 12B frame versus 16B and a delayed EBX save/restore. Its seven
+  target fields and post-return paths are retained. No credit for either.
+  Flat score/stage views and scalar ID assignment did not improve bonus;
+  a shared setter introduced calls, and a vector constructor left 253B.
+  Keep the simple source; do not force inlining or insert frame padding.
+
+  Only the new eight-TU family was cold-built. Shared inputs are unchanged.
+  After source edits cold-replay `--unit gui-dialog-effect-value` with the Wine
+  lock, then explicitly compare `gui-stage-bonus` and `gui-dialog-effect-create`.
+  This new family consumes GuiVmActions.cpp and GuiStageCleanup.hpp: changes
+  to those inputs now additionally require this family. The stage-bonus table
+  declaration does not establish its original bounds or definition.
+
 - `src/GuiVmActions.cpp`: exact `gui-row-vm-create` (49B) and
   `gui-player-vm-replace` (55B), three fields each. Real CreateVm, DeleteVmByIdPtr,
   manager, script and VM bodies recover the member-return temporaries and
@@ -25,17 +48,16 @@ carry no exact credit.
   views do not claim allocation sizes or original class spelling.
   Evidence: `.analysis/gui-vm-actions-canonical-replay.log` and per-owner JSONs.
   Only this new seven-TU family was cold-built; no shared input changed.
-  After edits replay `--source src/GuiVmActions.cpp` with the Wine lock.
+  After edits replay GuiVmActions.cpp and its new GuiScriptEvents.cpp consumer
+  with the Wine lock (three exact owners across two families).
 
   The factory remains 363B/364B in this context; caller acceptance is not
   factory credit. Its registration result/private interfaces remain different.
   The real delete helper stays 70B with zero normalized differences.
 
-  Next useful source scope: `.analysis/gui-vm-actions-neighbors-review.txt`
-  contains complete 206B stage-bonus and 254B/188B dialogue-VM actions at
-  0x00424FB0/0x00425140/0x00425240. All have script-executor callers. Preserve
-  the natural CreateVm AnmId return; the latter two traverse child VMs by
-  script index and write float +0x440. Review those actual types before edits.
+  The adjacent bonus/dialogue actions from
+  `.analysis/gui-vm-actions-neighbors-review.txt` are now implemented above.
+  Preserve the natural CreateVm AnmId return and the script child lookup.
 
 - `src/GuiValueHelpers.cpp`: exact `gui-point-distance-squared` (32B, no
   address fields), plus `gui-rounded-value` frontier (44B versus 38B, one
@@ -92,8 +114,8 @@ carry no exact credit.
 
   After changing only the overlay, replay its four real-source families:
   `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiOverlay.cpp --source src/GuiDrawing.cpp --source src/GuiConstruction.cpp --source src/GuiResources.cpp`.
-  A shared GuiStageCleanup.hpp edit additionally requires GuiLifecycle.cpp
-  and GuiStageCleanup.cpp. Then compare the affected frontiers explicitly.
+  A shared GuiStageCleanup.hpp edit additionally requires GuiLifecycle.cpp,
+  GuiStageCleanup.cpp and GuiScriptEvents.cpp. Then compare the affected frontiers explicitly.
   Packed-alpha reference, named timer-ID pointer and whole-color-value
   variants all left 1741B; keep the simple source. Original color operations
   and alias knowledge remain a source question; do not add barriers or hints.
@@ -181,7 +203,7 @@ carry no exact credit.
   scoped cold comparison. The construction context now includes the real
   resource source and runtime callers. For changes only to GuiResources.cpp,
   rebuild its family plus GuiConstruction, GuiDrawing and GuiOverlay; header
-  changes additionally affect GuiLifecycle/GuiStageCleanup.
+  changes additionally affect GuiLifecycle/GuiStageCleanup/GuiScriptEvents.
 
   Next useful command for this frontier:
   `scripts/repo-python scripts/compare-linked-function.py --unit gui-resource-initialize`.
