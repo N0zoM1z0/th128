@@ -1554,6 +1554,7 @@ th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
 th128::SetStageValueTimer
 th128::ShowNumericPopup
+th128::StageFogStep::Step
 th128::Tc1UpdateDigitSprites
 th128::TimedBulletMove::MoveAndResetTimer
 th128::Zc10BuildRibbonU

@@ -84,6 +84,7 @@ StageBgStateMini::SetFlag2910,0x004062B0,function
 StageBgStateMini::StartFadeOut60,0x00406560,function
 InterpolateVector,0x004065D0,function
 StageInterp<StageVec3>::GetDuration,0x004068E0,function
+th128::StageFogStep::Step,0x004068F0,function
 StageInterp<StageFog>::SetStart,0x00406BE0,function
 StageInterp<StageFog>::SetEnd,0x00406BF0,function
 StageInterp<StageFog>::SetDuration,0x00406C10,function

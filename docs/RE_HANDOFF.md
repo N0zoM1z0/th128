@@ -17,6 +17,13 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/StageFogStep.cpp`: new complete 735B frontier at `0x004068F0`.
+  Its 0xD4 frame, 254 instructions and 16 linkage fields are recovered;
+  eight normalized instruction differences remain at two x87 addition sites.
+  Inline real fog operators, an outer result object and repeated double
+  Hermite expressions reproduce the main structure. No exact credit.
+  See the final knowledge-base section for measured failed variants.
+
 - `src/MotionPopupHelpers.cpp`: `bullet-move-reset-timer` is exact at
   `0x0040B970` (206B), including both game-speed DIR32 fields. The real
   ZunVec3 add-assignment and inline timer initialization reproduce x87 order
@@ -91,6 +98,22 @@ scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelper
 ```
 
 ## Next useful work
+
+The StageFog Step candidate now isolates two remaining issues: in mode 7
+the target loads end.f0 before copying start; in mode 17's velocity update
+the target loads end.f0 before velocity.f0. Keep natural C++; do not use
+volatile/register hints to force those loads. Its complete canonical frontier
+is `stage-fog-step`, separate from the existing exact StageInterp and fog
+operator contexts.
+
+After editing that candidate, rebuild and compare only its frontier:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit stage-fog-step
+scripts/repo-python scripts/compare-linked-function.py --unit stage-fog-step
+```
+
+The current strict result is an expected mismatch, not an accepted unit.
 
 `numeric-popup-show` has the target digit loop, field accesses and private
 position-pointer convention, but the target outlines its negative sentinel

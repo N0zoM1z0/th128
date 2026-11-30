@@ -4097,3 +4097,68 @@ accepted scope after a source change:
 ```bash
 scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
 ```
+
+## StageFog Step: full 735B owner, two remaining addition sites (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[StageFogStep.cpp](../src/StageFogStep.cpp) now reconstructs the complete
+735B owner at `0x004068F0`, with the target 0xD4 stack frame, 254 instructions
+and all 16 reviewed relocation/call identities. It remains **non-exact**:
+eight normalized instruction differences are isolated to two addition sites.
+Canonical frontier: `stage-fog-step`. Private attested target/boundary review:
+`.analysis/stage-fog-step-review.txt` (one caller, no interior references).
+Attested data read `.analysis/stage-fog-step-constant.txt` confirms the
+qword at `0x004A6668` is 3.0 (`0000000000000840`).
+
+In mode 7 the target loads end.f0 before the 28B start copy, then adds the
+copy's f0; the candidate first copies start and loads that copy's f0. In
+mode 17's final velocity update the target loads end.f0 before velocity.f0;
+the candidate commutes those loads. The remaining scalar coefficients,
+copies, returns and all call positions agree. Source spelling, complete size
+and normalized similarity grant no exact credit.
+
+The useful source findings are specific to this TH128 compiler context:
+
+- Ordinary out-of-line fog definitions in a separate TU produced 577B;
+  making them visible in the same TU without `inline` produced 579B. `/Ob1`
+  requires inline definitions for the mode-7/17 expansions. The new
+  [StageFogInline.hpp](../src/StageFogInline.hpp) supplies their real bodies
+  while retaining the opaque PackRgba declaration. This isolated context
+  duplicates the existing operators; original source partition is unproved.
+- A function-scope result object preserves the target copy/return paths and
+  0xD4 frame. Branch-local results with direct return expressions gave a
+  0xD0 frame and interleaved qword coefficient spills, despite a 735B extent.
+- A float `t - 1` temporary inserted a float round-trip and produced 751B.
+  A named double temporary avoided that round-trip but its reuse in w0 gave
+  731B. Repeating `(t - 1.0) * (t - 1.0) * (2.0 * t + 1.0)` produces the
+  exact target coefficient sequence. `(2*t+1) * ((t-1)*(t-1))` instead moves
+  the square computation earlier, retaining four extra instruction differences.
+- Swapping all addition operands worsened the mode-17 component loads;
+  replacing the explicit start copy with a temporary constructor expression
+  left the same eight differences. No volatile, register hints or inline
+  assembly were used.
+
+Measured logs and source snapshots are under `.analysis/stage-fog-step-*`;
+the eight-difference diagnostic is `.analysis/stage-fog-step-repeated-tm1.log`.
+The canonical cold comparison in `.analysis/stage-fog-step-canonical.result.json`
+verified the full PDB owner and all 16 fields, then rejected 16 raw byte
+differences at offsets 157..171 and 360/363. Its result remains `mismatch`.
+Existing shared sources and their accepted contexts were unchanged. A direct
+TH11 source read supplied only an alternative expression-grouping hypothesis;
+the measurements above come entirely from TH128 target bytes and VC10 builds.
+
+For the earlier numeric popup frontier, a bool-switch spelling produced
+225B rather than 210B and changed register allocation. Private diagnostic:
+`.analysis/numeric-popup-switch.log`. The maintained MotionPopupHelpers
+source and its exact 206B movement context were not changed.
+
+A bounded transfer experiment for Vec3/Vec2 remains private under
+`.analysis/VectorTransitionSteps.{cpp,hpp}` with the probe beside it.
+Calling the separate progress method shortened the owners to 775/599B;
+keeping the progress division/mode guard and easing call in Step restores
+783/607B and 292/233 instructions, matching the target sizes/counts. It
+does not solve their operand ordering: 74/33 normalized differences remain,
+and Vec2 still has a 0x2C rather than 0x28 frame. Diagnostic logs:
+`.analysis/vector-transition-steps-{result,inline-progress}.log`. This is
+not an improvement to the maintained vector candidates; their sources,
+the exact integer Step and its consumers were left untouched.
