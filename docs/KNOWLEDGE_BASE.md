@@ -4050,3 +4050,50 @@ destructor name at `0x0041F860` denotes the FPS counter's partial view, not
 evidence of game fog behavior. It unregisters drawElem and clears
 `0x004B894C`, the same global set by the 0x8C-byte GmFpsCounter constructor.
 Its source name was left unchanged to avoid touching unrelated exact inputs.
+
+## Timed bullet movement and numeric popup frontier (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+`TimedBulletMove::MoveAndResetTimer` at `0x0040B970` is exact for its complete
+206B owner in [MotionPopupHelpers.cpp](../src/MotionPopupHelpers.cpp).
+Canonical unit `bullet-move-reset-timer` passed its cold complete-owner
+comparison, including both DIR32 game-speed fields at offsets 46/168.
+Private evidence: `.analysis/motion-popup-helpers-review.txt` and
+`.analysis/pending/bullet-move-reset-timer.result.json`.
+
+The target compares timer.current at +0xFE8 with duration at +0x1018. On
+expiry it clears flag bits 0/3 at +0xA20 and returns 1. Otherwise it adds
+movement at +0x100C scaled by `g_TimeScale` to position at +0x9D8, resets
+the ZunTimer at +0xFE4, and returns 0. A local ZunVec3 delta followed by
+the existing real `operator+=` reproduces the target x87 operand order.
+The natural same-context method uses the target's private EAX receiver.
+There is one external caller and no external interior reference.
+
+The same source maintains the non-exact `numeric-popup-show` frontier at
+`0x00444010`, whose full target owner is 210B. The manager pointer is
+`0x004B8A90`, cursor is +0x14, and ten 0x40-byte entries start at +0x500.
+The function stores decimal digits least-significant first, stores one zero
+digit for zero, and uses sentinel 10 for negative values. It sets the style,
+resets the timer, copies the position and advances the cursor. The target
+receives position in EDI and two integers on the stack, returning with ret 8.
+The manager DIR32 field is at offset 10; the timer's game-speed address
+field is at offset 158. Both identities were read from the attested target.
+
+The positive-first source produces 206B with 76 instructions, matching the
+arithmetic and field-access sequence but keeping the negative block inline.
+The target puts that block after the main return and jumps back to the shared
+count=1 assignment. A negative-first if/else and explicit reachable labels
+both produced 215B, with an extra jump and loop alignment. A guarded do/while
+kept the positive-first 206B result. These experiments are retained under
+`.analysis/motion-popup-helpers-{negative-first,positive-first,outlined-sentinel}.cpp`.
+The canonical strict frontier comparison rejects its PDB contribution size;
+no bytes were cropped and no exact row was added.
+
+Both owners use the small probe in `probes/motion-popup-helpers-context.cpp`.
+Only the new canonical context was cold-built, serialized through the existing
+single-CPU Wine lock. No shared executable input changed. To rebuild the
+accepted scope after a source change:
+
+```bash
+scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
+```

@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: debug script/sound menus and FPS drawing in
-`src/AlignedTextDraw.cpp` (+971B including two callback entries); all five
-canonical comparisons passed. No build/analyzer job from this session remains running.
+Latest added exact scope: timed bullet movement/reset (206B) in
+`src/MotionPopupHelpers.cpp`, after debug script/sound menus and FPS drawing
+(971B including two callback entries). All six canonical comparisons passed.
+No build/analyzer job from this session remains running.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +16,15 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/MotionPopupHelpers.cpp`: `bullet-move-reset-timer` is exact at
+  `0x0040B970` (206B), including both game-speed DIR32 fields. The real
+  ZunVec3 add-assignment and inline timer initialization reproduce x87 order
+  and the private EAX receiver naturally. Only this new context was cold-built.
+  `numeric-popup-show` at `0x00444010` remains a source-present frontier:
+  206B candidate vs 210B target; strict comparison rejects the complete extent.
+  Negative-first and explicit-label variants were worse (215B). See the final
+  knowledge-base section before trying the same source shapes again.
 
 - `src/AlignedTextDraw.cpp`: exact script-test Draw (516B, `0x00444A80`),
   sound-test Draw (220B, `0x00443810`), FPS Draw (215B, `0x0041FA90`).
@@ -77,9 +87,17 @@ scripts/repo-python scripts/replay-exact-units.py --source src/AsciiAlignedText.
 scripts/repo-python scripts/replay-exact-units.py --source src/TransitionProgress.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/StageValueHelpers.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/AlignedTextDraw.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
 ```
 
 ## Next useful work
+
+`numeric-popup-show` has the target digit loop, field accesses and private
+position-pointer convention, but the target outlines its negative sentinel
+after the main return and branches back to count=1. The current positive-first
+source keeps it inline; explicit C++ labels did not persuade VC10 to outline it.
+Its frontier recipe shares the exact movement context. Do not crop the owner
+or count a normalized diagnostic diff as acceptance.
 
 The transition candidates are now a concrete frontier: Vec3 has the target
 783B size, Vec2 has 607B but a larger frame, and float is 336B vs 332B.

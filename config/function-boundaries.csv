@@ -264,7 +264,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040B6B0,0x0040B7B7,reviewed,high,ow9-bullet-wrap-around-boundary,target-exact
 0x0040B7C0,0x0040B7C2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040B7C0..0x0040B7C2 (3 bytes) ends with ret; then padding-then-start 0x0040B7D0; WEAK: no call, jump, pointer or vtable reference found"
 0x0040B7D0,0x0040B968,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B7D0..0x0040B968 (409 bytes) ends with ret; then padding-then-start 0x0040B970
-0x0040B970,0x0040BA3D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B970..0x0040BA3D (206 bytes) ends with ret; then padding-then-start 0x0040BA40
+0x0040B970,0x0040BA3D,reviewed,high,bullet-move-reset-timer-boundary,target-exact
 0x0040BA40,0x0040BE4D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040BA40..0x0040BE4D (1038 bytes) ends with ret; then padding-then-start 0x0040BE50
 0x0040BE50,0x0040BFBD,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0040BE50..0x0040BFBD (366 bytes) ends with ret; then padding-then-start 0x0040BFC0
 0x0040BFC0,0x0040C033,reviewed,high,cwa-bullet-start-cancel-boundary,target-exact
@@ -1470,7 +1470,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443CB0,0x00443FEA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443CB0..0x00443FEA (827 bytes) ends with ret; then padding-then-start 0x00443FF0
 0x00443FF0,0x00443FF6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00443FF0..0x00443FF6 (7 bytes) ends with jmp; then padding-then-start 0x00444000
 0x00444000,0x00444006,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444000..0x00444006 (7 bytes) ends with ret; then padding-then-start 0x00444010
-0x00444010,0x004440E1,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x00444010..0x004440E1 (210 bytes) ends with jmp; then padding-then-start 0x004440F0
+0x00444010,0x004440E1,reviewed,high,numeric-popup-show-boundary,"Attested complete 210B owner, following padding and multiple external callers; no external interior references. Private review .analysis/motion-popup-helpers-review.txt."
 0x004440F0,0x00444103,reviewed,high,TaAnmVm_SetFloat60Flag3-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444110,0x0044411F,reviewed,high,TaAnmVm_SetFloat468-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444120,0x0044412F,reviewed,high,TaAnmVm_SetFloat464-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
