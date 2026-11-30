@@ -1218,7 +1218,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004360D0,0x004360DF,reviewed,high,SpAnmMgr_ResetField88-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004360E0,0x004360EF,reviewed,high,SpAnmMgr_ResetField94-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004360F0,0x004360F0,reviewed,high,bdesc-exact,start after-terminator; refs callx2; descent body 0x004360F0..0x004360F0 (1 bytes) ends with ret; then padding-then-start 0x00436100
-0x00436100,0x004361F2,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00436100..0x004361F2 (243 bytes) ends with jmp; then padding-then-start 0x00436200
+0x00436100,0x004361F2,reviewed,high,bgm-fade-dispatch-boundary,"Attested complete 243B owner including final SetVolume tail jump; following padding, one direct caller and no external interior references. Private review .analysis/bgm-fade-dispatch-review.txt."
 0x00436200,0x00436203,reviewed,high,SpObj10_GetField10-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436210,0x00436238,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00436210..0x00436238 (41 bytes) ends with ret; then padding-then-start 0x00436240; WEAK: no call, jump, pointer or vtable reference found"
 0x00436240,0x0043624B,reviewed,high,SpGuiMgr_Get5A1C-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe

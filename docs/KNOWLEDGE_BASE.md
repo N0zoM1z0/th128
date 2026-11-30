@@ -4301,3 +4301,43 @@ extent before field replay (`.analysis/joystick-merge-real-input-owners.result.j
 All 32 target field selectors agree with the attested main/tail instruction
 dumps. The linked result remains a failure; no row was added to matches.csv.
 Existing Input/DebugLog/Supervisor sources and accepted contexts were unchanged.
+
+## BGM fade dispatch: four real methods, constant-register frontier (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL`:
+[BgmFadeDispatch.cpp](../src/BgmFadeDispatch.cpp) is a maintained 226B
+frontier for the complete 243B owner at `0x00436100`, including its final
+tail jump to SetVolume. Unit `bgm-fade-dispatch` records all eight target
+fields. Attested review: `.analysis/bgm-fade-dispatch-review.txt` (one caller,
+no external interior references). It has no exact credit.
+
+The sound pointer at `0x004DAE94` is checked once, then the function dispatches
+mode 1 (fade out/stop), 2 (fade in), 4 (fade high), 3 (fade low) in that order.
+Remaining/total/mode are at +0x14/+0x18/+0x1C. Mode 1 stops buffer zero on
+expiry; the other modes only clear the mode. Volume formulas are the existing
+CSoundView methods' 5000/-5000/1000/-1000 ramps. The pointer is reloaded after
+each phase that can call out. A switch or a pointer cached across all phases
+would discard that observed flow.
+
+The maintained source calls those real methods directly. Their out-of-line
+bodies expand under the same default `/O2` profile as the accepted sound
+context, while SetVolume remains a call. No shared sound source changed.
+The inspected SetVolume contribution still has 122B and the target's private
+EAX receiver/ECX volume inputs; the dispatch mismatch is not explained by
+an obvious callee-register mismatch.
+
+Target code loads/decrements/stores each counter and uses literal zero
+mode-reset stores. VC10 instead lifts zero and minus-one into saved registers,
+uses an in-memory counter add, and shrinks the combined owner to 226B/79
+instructions versus 243B/79. Manually expanded natural C++ produced the same
+226B shape. Positive-branch code with captured remaining counts changed the
+decrements but still promoted zero, producing 224B. Reusing the whole real
+CSoundManager probe left the method-call version at 226B. These failed
+variants are retained under `.analysis/bgm-fade-dispatch-*`; the maintained
+probe is the smaller one. No barriers, register hints or padding were added.
+The canonical cold build reproduced 226B and the linked comparator rejected
+the complete PDB extent before field replay
+(`.analysis/bgm-fade-dispatch-canonical.result.json`). All eight target field
+selectors, including the final REL32 tail transfer, agree with the attested
+instruction dump. They have not passed a matching-owner replay. Only this
+new context was cold-built; the existing exact sound family was not replayed.

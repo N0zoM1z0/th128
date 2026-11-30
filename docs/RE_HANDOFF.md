@@ -16,6 +16,13 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/BgmFadeDispatch.cpp`: new `bgm-fade-dispatch` frontier at `0x00436100`,
+  226B vs the complete 243B target. Calls the real four CSoundView fade methods
+  in mode order 1/2/4/3, using their original `/O2 /Oy- /GL` context. Target
+  counters use load/dec/store and literal zero mode resets; the candidate
+  promotes zero/minus-one into saved registers. Larger real caller context
+  and explicit counter captures did not solve this difference.
+
 - `src/JoystickMerge.cpp`: new non-exact 812B input-owner frontier at
   `0x004689E0`. Uses SDK packet types and the tracked InputState/JOYCAPSA/
   Supervisor layouts. The target's positive-Y test accounts for POP EDI;
@@ -119,6 +126,13 @@ scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 ```
 
 ## Next useful work
+
+For BGM fade dispatch, the small real-method caller is the maintained source.
+Expanded logic and the whole CSoundManager probe did not improve its codegen.
+The original shared sound sources are unchanged; do not rebuild their existing
+exact family for this new frontier. After editing it, use
+`flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit bgm-fade-dispatch`
+and `scripts/repo-python scripts/compare-linked-function.py --unit bgm-fade-dispatch`.
 
 For joystick merge, keep `/GL` in the owner and the real normal DebugLog.cpp
 boundary. Do not repeat the empty-LTCG-logger or same-TU normal diagnostic:

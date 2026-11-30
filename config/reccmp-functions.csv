@@ -845,6 +845,7 @@ SpAnmMgr::ResetByte8C,0x004360B0,function
 SpAnmMgr::ResetByte8D,0x004360C0,function
 SpAnmMgr::ResetField88,0x004360D0,function
 SpAnmMgr::ResetField94,0x004360E0,function
+th128::UpdateBgmFade,0x00436100,function
 SpObj10::GetField10,0x00436200,function
 SpGuiMgr::Get5A1C,0x00436240,function
 SpFpsCounter::GetSlowdownPct,0x00436280,function

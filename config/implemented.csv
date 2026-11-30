@@ -1561,6 +1561,7 @@ th128::ShowNumericPopup
 th128::StageFogStep::Step
 th128::Tc1UpdateDigitSprites
 th128::TimedBulletMove::MoveAndResetTimer
+th128::UpdateBgmFade
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV
 th128::Zc10KillEnemiesInBox

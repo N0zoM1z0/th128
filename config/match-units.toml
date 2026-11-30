@@ -28185,3 +28185,27 @@ linkages = [
   { offset = 724, type = "DIR32", symbol = "?g_JoystickThresholdX@th128@@3FA", target = 0x004D3046 },
   { offset = 804, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.bgm-fade-dispatch]
+frontier = true # 226B candidate versus 243B target; zero/decrement register promotion differs
+artifact_kind = "linked-pe"
+source = "src/BgmFadeDispatch.cpp"
+inputs = ["src/BgmFadeDispatch.hpp"]
+support_sources = ["probes/bgm-fade-dispatch-context.cpp", "src/CSoundManager.cpp"]
+output_dir = "build/match-linked/BgmFadeDispatch"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BgmFadeDispatchProbe@0"
+functions = ["th128::UpdateBgmFade"]
+symbol = "?UpdateBgmFade@th128@@YAXXZ"
+target_address = 0x00436100
+size = 243
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_BgmFadeView@th128@@3PAUCSoundView@@A", target = 0x004DAE94 },
+  { offset = 75, type = "REL32", symbol = "?SetVolume@CSoundView@@QAEJH@Z", target = 0x0046D290 },
+  { offset = 81, type = "DIR32", symbol = "?g_BgmFadeView@th128@@3PAUCSoundView@@A", target = 0x004DAE94 },
+  { offset = 128, type = "REL32", symbol = "?SetVolume@CSoundView@@QAEJH@Z", target = 0x0046D290 },
+  { offset = 134, type = "DIR32", symbol = "?g_BgmFadeView@th128@@3PAUCSoundView@@A", target = 0x004DAE94 },
+  { offset = 185, type = "REL32", symbol = "?SetVolume@CSoundView@@QAEJH@Z", target = 0x0046D290 },
+  { offset = 191, type = "DIR32", symbol = "?g_BgmFadeView@th128@@3PAUCSoundView@@A", target = 0x004DAE94 },
+  { offset = 239, type = "REL32", symbol = "?SetVolume@CSoundView@@QAEJH@Z", target = 0x0046D290 },
+]
