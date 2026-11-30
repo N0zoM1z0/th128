@@ -776,7 +776,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F950,0x0041F962,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041F950..0x0041F962 (19 bytes) ends with ret; then padding-then-start 0x0041F970; WEAK: no call, jump, pointer or vtable reference found"
 0x0041F970,0x0041F98C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041F970..0x0041F98C (29 bytes) ends with ret; then padding-then-start 0x0041F990; WEAK: no call, jump, pointer or vtable reference found"
 0x0041F990,0x0041FA8F,reviewed,high,post-present-timing-update-boundary,"Complete 256-byte contiguous owner; reviewed entry, neighbors and all interior references; no external interior references or owned tables; all 8 reviewed fields declared."
-0x0041FA90,0x0041FB66,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x0041FA90..0x0041FB66 (215 bytes) ends with ret; then padding-then-start 0x0041FB70
+0x0041FA90,0x0041FB66,reviewed,high,aligned-fps-counter-draw-boundary,target-exact
 0x0041FB70,0x0041FB76,reviewed,high,gm-fps-draw-hook-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041FB80,0x0041FB86,reviewed,high,gm-get-558-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041FB90,0x0041FB90,reviewed,high,gm-noop-41fb90-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1455,7 +1455,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443650,0x00443661,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443650..0x00443661 (18 bytes) ends with ret; then padding-then-start 0x00443670; WEAK: no call, jump, pointer or vtable reference found"
 0x00443670,0x00443681,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443670..0x00443681 (18 bytes) ends with ret; then padding-then-start 0x00443690; WEAK: no call, jump, pointer or vtable reference found"
 0x00443690,0x00443809,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs jmpx1; descent body 0x00443690..0x00443809 (378 bytes) ends with ret; then padding-then-start 0x00443810
-0x00443810,0x004438EB,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443810..0x004438EB (220 bytes) ends with ret; then padding-then-start 0x004438F0
+0x00443810,0x004438EB,reviewed,high,aligned-sound-test-draw-boundary,target-exact
 0x004438F0,0x004438F6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004438F0..0x004438F6 (7 bytes) ends with jmp; then padding-then-start 0x00443900
 0x00443900,0x00443909,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00443900..0x00443909 (10 bytes) ends with ret; then padding-then-start 0x00443910
 0x00443910,0x00443910,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443910..0x00443910 (1 bytes) ends with ret; then padding-then-start 0x00443920; WEAK: no call, jump, pointer or vtable reference found"
@@ -1487,7 +1487,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444690,0x004446A1,reviewed,high,TaStaffMgr_DestroySelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,0x004446C1,reviewed,high,TaStaffMgr_DestroyPtr-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446D0,0x00444A78,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004446D0..0x00444A78 (937 bytes) ends with ret; then padding-then-start 0x00444A80
-0x00444A80,0x00444C83,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00444A80..0x00444C83 (516 bytes) ends with ret; then padding-then-start 0x00444C90
+0x00444A80,0x00444C83,reviewed,high,aligned-script-test-draw-boundary,target-exact
 0x00444C90,0x00444C94,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444C90..0x00444C94 (5 bytes) ends with jmp; then padding-then-start 0x00444CA0
 0x00444CA0,0x00444CA9,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00444CA0..0x00444CA9 (10 bytes) ends with ret; then padding-then-start 0x00444CB0
 0x00444CB0,0x00444CB0,reviewed,high,TaNoOp444CB0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

@@ -1,9 +1,8 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scopes: formatted aligned text, stage timer setter and
-four separately compiled transition progress helpers. Code checkpoint `e64cdff`
-is pushed to origin/main. No build/analyzer job from this session remains running.
+Latest added exact scope: debug script/sound menus and FPS drawing in
+`src/AlignedTextDraw.cpp` (+951B); all three canonical cold comparisons passed.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +14,12 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/AlignedTextDraw.cpp`: exact script-test Draw (516B, `0x00444A80`),
+  sound-test Draw (220B, `0x00443810`), FPS Draw (215B, `0x0041FA90`).
+  Reuse the whole formatted-text probe and the real AsciiAlignedText/AsciiInf/
+  ZunTimer support. Sound uses a source switch; FPS needs distinct positive,
+  null and hidden-mode return paths. See the final knowledge-base section.
 
 - `src/TransitionProgress.cpp`: four helpers (44/44/44/50B) passed canonical
   cold comparisons. Separate real easing support removes an extra stack slot;
@@ -67,6 +72,7 @@ scripts/repo-python scripts/replay-exact-units.py --unit transition-step-int
 scripts/repo-python scripts/replay-exact-units.py --source src/AsciiAlignedText.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/TransitionProgress.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/StageValueHelpers.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/AlignedTextDraw.cpp
 ```
 
 ## Next useful work

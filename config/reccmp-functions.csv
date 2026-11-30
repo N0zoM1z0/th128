@@ -545,6 +545,7 @@ Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function
 CbeCreate41f8c0,0x0041F8C0,function
 UpdatePostPresentTiming,0x0041F990,function
+GmFpsCounterDraw,0x0041FA90,function
 GmFpsCounter::DrawHook,0x0041FB70,function
 GmGet558::Get,0x0041FB80,function
 GmNoOp41FB90,0x0041FB90,function
@@ -957,6 +958,7 @@ CbbScoreMgr::CbbScoreMgr,0x004433A0,function
 CbdReg443430,0x00443430,function
 EbcScoreMgr::~EbcScoreMgr,0x004434F0,function
 CsdCreateScoreMgr,0x00443600,function
+th128::AlignedSoundTest::Draw,0x00443810,function
 McwSoundTest::~McwSoundTest,0x00443A60,function
 TaAnmVm::SetFloat60Flag3,0x004440F0,function
 TaAnmVm::SetFloat468,0x00444110,function
@@ -971,6 +973,7 @@ TaBuf8C::DeleteSelf,0x004444E0,function
 TaStaffMgr::Create,0x00444640,function
 TaStaffMgr::DestroySelf,0x00444690,function
 TaStaffMgr::DestroyPtr,0x004446B0,function
+th128::AlignedScriptTest::Draw,0x00444A80,function
 TaNoOp444CB0,0x00444CB0,function
 TaRouteStageToIndex,0x00444CC0,function
 TaGetTitleSize,0x00444D10,function

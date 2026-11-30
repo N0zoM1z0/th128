@@ -847,6 +847,7 @@ Gm4B8954::GetFlag1
 GmCopyVec3::CopyFrom
 GmFpsCounter::DrawHook
 GmFpsCounter::GmFpsCounter
+GmFpsCounterDraw
 GmGet08::Get
 GmGet558::Get
 GmGuiMini::ClearRow5914
@@ -1521,6 +1522,8 @@ std::basic_string<char>::_Inside
 std::basic_string<char>::erase
 std::basic_string<char>::max_size
 std::char_traits<char>::copy
+th128::AlignedScriptTest::Draw
+th128::AlignedSoundTest::Draw
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::Bz2LzssAddString

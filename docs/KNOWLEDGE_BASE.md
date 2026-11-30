@@ -3992,3 +3992,38 @@ rejected the full extent (`0x70` vs `0x6B`), recorded in
 `.analysis/pbg-memfile-existing-context.result.json`. No profile was changed
 and no /GL owner was converted. This is a source/control-flow frontier,
 not a reason to repeat compiler-profile variants. No Seek exact row was added.
+
+## Aligned debug menus and FPS rendering (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+`AlignedScriptTest::Draw` (516B at `0x00444A80`),
+`AlignedSoundTest::Draw` (220B at `0x00443810`), and
+`GmFpsCounterDraw` (215B at `0x0041FA90`) match canonically in
+[AlignedTextDraw.cpp](../src/AlignedTextDraw.cpp). Units:
+`aligned-script-test-draw`, `aligned-sound-test-draw`,
+`aligned-fps-counter-draw`. All complete-owner/field cold comparisons passed.
+Private target evidence: `.analysis/aligned-text-callers-review.txt` and
+`.analysis/aligned-text-caller-data.txt`.
+
+Reusing the whole AsciiAlignedText probe and real `AsciiAlignedText.cpp`,
+`AsciiInf.cpp`, `ZunTimer.cpp` support gives the menu bodies' private EBX
+receiver, the formatted callee's ESI receiver/EDI result slot, and the FPS
+function's standard stack argument naturally. No shared source changed.
+The script-test body matched on its first build, including both float-to-int
+conversions and all states. Sound-test state 1 needs a source `switch`:
+an `if (state == 1)` reused EAX=1 for the test/return and produced 224B;
+the switch gives the target's load/decrement and 220B extent.
+
+The FPS code preserves float counter+0x34, hides itself in modes 15/4,
+uses red below double 30.0 and yellow below float 40.0f, then prints
+`%2.1ffps` at (588,470,0) with a double 0.05 adjustment. It restores white
+only after drawing. A common final return produced 188B by sharing exit
+blocks. An explicit null early return produced 209B with an inverted branch
+and a `lea` constant return. Keeping the positive drawing branch with its
+own return, followed by the null-path return, naturally reproduces all three
+target exit blocks and the complete 215B owner.
+
+Target strings are the actual debug text (`Spt Test`, `Sound Test`,
+`Loading %s`, `File %s`, `Ecl %s`, `Quit`), not Ghidra names or neighboring
+source guesses. The class/view names and original TU partition remain
+hypotheses despite exact function codegen.

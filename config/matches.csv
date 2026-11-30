@@ -537,6 +537,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0041F8C0,CbeCreate41f8c0,137,exact,100.00,cbe-create-41f8c0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x0041F990,UpdatePostPresentTiming,256,exact,100.00,post-present-timing-update,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary TU; complete 256-byte PDB owner and all 8 reviewed address fields replayed by compare-linked-function.py; current cold receipt; .analysis/post-present-timing-final-canonical.json.
+0x0041FA90,GmFpsCounterDraw,215,exact,100.00,aligned-fps-counter-draw,linked-pe cold replay exact match (215B)
 0x0041FB70,GmFpsCounter::DrawHook,7,exact,100.00,gm-fps-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FB80,GmGet558::Get,7,exact,100.00,gm-get-558,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FB90,GmNoOp41FB90,1,exact,100.00,gm-noop-41fb90,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
@@ -936,6 +937,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00443430,CbdReg443430,180,exact,100.00,cbd-reg-443430,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x004434F0,EbcScoreMgr::~EbcScoreMgr,259,exact,100.00,ebc-score-mgr-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchC
 0x00443600,CsdCreateScoreMgr,68,exact,100.00,clean-small-wave-d-create-score-mgr,linked-pe cold replay exact match (68B)
+0x00443810,th128::AlignedSoundTest::Draw,220,exact,100.00,aligned-sound-test-draw,linked-pe cold replay exact match (220B)
 0x00443A60,McwSoundTest::~McwSoundTest,209,exact,100.00,mcw_sound_test_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004440F0,TaAnmVm::SetFloat60Flag3,20,exact,100.00,TaAnmVm_SetFloat60Flag3,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444110,TaAnmVm::SetFloat468,16,exact,100.00,TaAnmVm_SetFloat468,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
@@ -950,6 +952,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444640,TaStaffMgr::Create,68,exact,100.00,TaStaffMgr_Create,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,TaStaffMgr::DestroySelf,18,exact,100.00,TaStaffMgr_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,TaStaffMgr::DestroyPtr,18,exact,100.00,TaStaffMgr_DestroyPtr,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00444A80,th128::AlignedScriptTest::Draw,516,exact,100.00,aligned-script-test-draw,linked-pe cold replay exact match (516B)
 0x00444CB0,TaNoOp444CB0,1,exact,100.00,TaNoOp444CB0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,TaRouteStageToIndex,73,exact,100.00,TaRouteStageToIndex,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D10,TaGetTitleSize,6,exact,100.00,TaGetTitleSize,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
