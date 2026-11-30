@@ -564,12 +564,13 @@ address,name,size,status,match_percent,unit,evidence
 0x00420020,Stats::DecodeEncodedPair,165,exact,100.00,mc1-decode-encoded-pair,linked-pe cold replay exact match (165B)
 0x004200D0,GdTable66C::GetEntry,11,exact,100.00,gd-table-66c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
+0x004201A0,th128::GuiStageState::Initialize,121,exact,100.00,gui-initialize,Cold pinned VC10 RTM linked-PE comparison; complete 121B primary PDB contribution and all twelve fields replayed with zero differences. Evidence: .analysis/gui-construction-final-gui-initialize.json.
 0x00420350,AnmSlots::PreloadFront,46,exact,100.00,ow22-preload-front-anm,linked-pe cold replay exact match (46B)
 0x00420380,AnmSlots::ReleaseFront,53,exact,100.00,ow19-release-front-anm,linked-pe cold replay exact match (53B)
 0x00420A70,th128::GuiStageState::ClearDialogue,381,exact,100.00,gui-clear-dialogue,linked-pe cold replay exact match (381B)
 0x00420BF0,th128::GuiDialogState::Destroy,94,exact,100.00,gui-dialog-destroy,linked-pe cold replay exact match (94B)
 0x00420C50,th128::GuiStageState::CleanupForStageChange,136,exact,100.00,gui-stage-cleanup,linked-pe cold replay exact match (136B)
-0x00420FD0,EbaCreateGui,146,exact,100.00,eba-create-gui,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x00420FD0,th128::GuiStageState::Create,146,exact,100.00,gui-create,Cold pinned VC10 RTM linked-PE comparison; complete 146B primary PDB contribution and all seven fields including the owner-qualified EH handler replayed with zero differences. Evidence: .analysis/gui-construction-final-gui-create.json.
 0x00421070,GdGuiObj::DestroySelf,18,exact,100.00,gd-gui-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00421090,GdGuiObj::DestroyGlobal,28,exact,100.00,gd-gui-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x004225F0,CbkGui::Draw,138,exact,100.00,cbk-gui-draw,compare-linked-function.py --unit cbk-gui-draw

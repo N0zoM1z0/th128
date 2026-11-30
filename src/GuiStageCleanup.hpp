@@ -32,7 +32,8 @@ struct GuiRowState {
 };
 
 struct GuiStageState {
-    unsigned char unknown000[8];
+    unsigned int ownerFlags;
+    unsigned char unknown004[4];
     ChainElem *calcElem;
     ChainElem *drawElem;
     GuiVmStorage worldVms[8];
@@ -48,18 +49,24 @@ struct GuiStageState {
     AnmId id58C4;
     unsigned char unknown58C8[8];
     AnmId id58D0;
-    unsigned char unknown58D4[0x20];
+    unsigned char unknown58D4[0x0C];
+    ZunTimer timer58E0;
     ChainElem *chain58F4;
     unsigned char unknown58F8[0x0C];
     GuiRowState rows[3];
     unsigned char unknown5A00[4];
     unsigned int flags;
-    unsigned char unknown5A08[0x14];
+    ZunTimer timer5A08;
     GuiDialogState *dialog;
     void *dialogTable;
     unsigned char unknown5A24[0x10];
     AnmResource *resource;
+    unsigned int unknown5A38;
+    int field5A3C;
 
+    GuiStageState();
+    static GuiStageState *Create();
+    int Initialize();
     static void CleanupForStageChange();
     void ClearRowState(int index);
     void ClearDialogue();

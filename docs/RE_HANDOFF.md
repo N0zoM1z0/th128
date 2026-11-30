@@ -1,10 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: GUI dialogue clear, 381B at `0x00420A70`, in
-`src/GuiLifecycle.cpp`. Canonical cold comparison passed the complete owner
-and all ten fields. The 15B row setter and 34B VM destructor callback now
-use the coherent GUI ownership view, replacing their old records once.
+Latest added exact scope: GUI Initialize, 121B at `0x004201A0`, in
+`src/GuiConstruction.cpp`. Canonical cold comparison passed the complete
+owner and all twelve fields. The 146B creation factory now uses the real
+ESI-receiver initialization and replaces its old view without duplicate credit.
+Both existing changed-header contexts passed all five scoped exact comparisons.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -16,6 +17,28 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiConstruction.cpp`: exact `gui-initialize` (121B, twelve fields)
+  and `gui-create` (146B, seven fields). Net new credit is 121B. Real ANM
+  loading and runtime preload/Chain callers preserve the private interface;
+  an all-constant context specialized arguments, and an opaque LoadAnm body
+  chose EAX instead of ECX. Keep the established support profiles and real
+  implementations. The original no-argument initialization declaration was
+  rejected after callee review; do not restore it. Full evidence and failed
+  contexts are in the final GUI knowledge sections.
+
+  Construction proves size 0x5A40, owner flags +0 and timers at +0x58E0/
+  +0x5A08. The new constructor remains 186B versus 184B with the current
+  storage view wrapping AnmVm construction. Its 12B wrapper is not the original
+  116B callback. Do not replace the old Cbg constructor exact record yet.
+
+  Next implement the complete 301B resource initializer at `0x00420220`.
+  It has two callers; +0x5904 stores an ANM resource pointer, while the
+  existing row field's `state` name/type is provisional. Next useful command:
+  `cat .analysis/gui-init-registration-review.txt`. Then inspect the format
+  bytes at `0x004A27A0` and the real ZunTimer::SetCurrent body before editing.
+  Only replay this family after changing its source:
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiConstruction.cpp`.
 
 - `src/GuiLifecycle.cpp`: exact `gui-clear-dialogue` (381B). Three 0x54-byte
   row records plus the real indexed setter recover the final store order;
@@ -34,11 +57,11 @@ carry no exact credit.
   Keep the entire owned tail. No destructor credit.
 
   Avoid repeating the retired separate VM TU, bit-field, pointer-loop or
-  `throw()` experiments; all results are in the knowledge base. Next inspect
-  the real GUI creation/failure callers (`0x00420FD0`, `0x00411100`) and scalar
-  cleanup state handling, using `.analysis/gui-dialog-destruction-review.txt`
-  and `.analysis/gui-eh-function-info.txt`. Next useful diagnostic command:
-  `scripts/repo-python scripts/wip/wip.py GuiLifecycle src/GuiLifecycle.cpp probes/gui-lifecycle-context.cpp GuiLifecycleProbe@20 --nobuild --full --limit 260 '??1GuiStageState:0x00420CE0:749'`.
+  `throw()` experiments. The real creation factory and its failure cleanup
+  are now modeled and still leave 788B. The real VM owning type and scalar cleanup states
+  remain the useful destructor questions; keep the complete post-return tail.
+  The new layout's scoped canonical comparison still rejects 788B against
+  749B in `.analysis/gui-shutdown-after-construction-layout.json`.
 
 - `src/GuiStageCleanup.cpp`: exact stage cleanup (136B), dialog destroy
   (94B) and row setter (15B). The family now includes the real lifecycle

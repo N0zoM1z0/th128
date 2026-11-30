@@ -592,7 +592,6 @@ DswStreamingSound::DswStreamingSound
 DswWaveFile::ReopenTrack
 EaseTransition
 EbaCreateBulletMgr
-EbaCreateGui
 EbaCreateLaserMgr
 EbaCreatePlayer
 EbaCreateReplayA
@@ -1542,6 +1541,8 @@ th128::GuiDialogState::Destroy
 th128::GuiStageState::CleanupForStageChange
 th128::GuiStageState::ClearDialogue
 th128::GuiStageState::ClearRowState
+th128::GuiStageState::Create
+th128::GuiStageState::Initialize
 th128::GuiStageState::~GuiStageState
 th128::GuiVmStorage::~GuiVmStorage
 th128::Ib1PollInputMain

@@ -5119,7 +5119,7 @@ The 146B factory at `0x00420FD0` allocates, constructs, calls Initialize
 and destroys/deallocates on failure. The 121B Initialize at `0x004201A0`
 reads its GUI receiver from ESI. It is a real member operation, not a
 no-argument global function: the factory's ESI stays live across the call.
-An initial no-argument declaration produced a diagnostic byte match but
+An initial no-argument declaration passed the byte comparator but
 was retired after the callee review; that result is not accepted ABI
 evidence (`.analysis/gui-create-rejected-noarg.result.json`). The maintained
 source now calls `gui->Initialize()` and provides its real body.
@@ -5144,3 +5144,59 @@ with additional scalar EH states and the same wrapper/destructor. Logs:
 `.analysis/gui-construction-real-init.log`. Keep the real AnmVm.cpp support
 in the GL context. The existing standalone normal-COFF 116B exact owner
 is unchanged; these observations do not settle original TU ownership.
+
+The runtime call context first gave 121B with one remaining EAX-versus-ECX
+slot argument. Adding the existing real AnmLoading implementation and the
+already established PreloadAnm support profile recovered the private ECX-slot/
+EBX-filename interface. The caller then agrees completely; the 124B preload
+callee also has zero diagnostic normalized differences, without new credit
+for that support owner. Logs: `.analysis/gui-construction-runtime.log` and
+`.analysis/gui-construction-loading.log`. No new compiler profile was invented.
+
+Canonical cold comparison now passes `gui-initialize`: the complete 121B
+primary PDB contribution and all twelve fields, with zero differences.
+`gui-create` passes the complete 146B and seven fields, including the exact
+owner-qualified static EH handler. Evidence:
+`.analysis/gui-construction-final-cold-build.log` and
+`.analysis/gui-construction-final-gui-{initialize,create}.json`. The latter
+replaces `eba-create-gui` once; the old placeholder sources stay unchanged
+for their other units. Net new exact credit is 121B. The old 184B Cbg
+constructor record remains; the new 186B owning view does not replace it.
+
+Both existing changed-header contexts were cold-built. All five exact
+GUI consumers passed complete comparisons in
+`.analysis/gui-construction-consumers-replay.log`. The existing 749B shutdown
+frontier still fails the full extent check, as recorded in
+`.analysis/gui-shutdown-after-construction-layout.json`; no destructor credit.
+Only the new construction family and those two affected families were
+cold-built. Source and profile inputs of other established units are unchanged.
+
+## GUI dialog resources: next complete 301B owner (2026-11-30)
+
+The Japanese v1.00a resource initializer at `0x00420220` owns the complete
+301B through `0x0042034C`, with padding next and no interior references.
+It takes one stack object pointer and returns with RET 4. Its two callers
+are GUI Initialize and game start at `0x00425E60`. The full target review is
+`.analysis/gui-init-registration-review.txt`; no source or exact credit is
+claimed for this owner yet.
+
+It loads ANM slot 27 using the current stage-info pointer at `0x004B8A98`,
+whose filename is at +0x18, and stores the result at GUI +0x5904. Thus the
+first word of the current GuiRowState view is a resource pointer; `state`
+is still a provisional name/type, not evidence for an integer state machine.
+Failure logs the existing corrupt-data string and returns -1.
+
+If `0x004D2E20` holds a saved table, it transfers that pointer into GUI
++0x5A20, calls `0x00425BD0` with two cdecl stack arguments (a format string
+and stage-info +0x14), and clears the saved pointer. The old no-argument
+GdNoOp view alone does not describe this call. Otherwise it clears the
+shared path buffer at `0x004DB878`, concatenates stage-info +0x14,
+and calls the existing `FileSystem::OpenPath` interface with null size and
+isExternal=0. A null load shares the failure path.
+
+Success sets timer +0x58E0 to zero, writes -1 at +0x5A24/+0x5A2C, copies
+the score at `0x004B4CC4` into +0x58FC, and returns zero. The normal target
+loop alignment and complete 301B span must remain part of any future
+comparison. Next inspect the format string bytes at `0x004A27A0` and the
+existing ZunTimer::SetCurrent implementation before writing this source;
+use the attested review above, not adjacent-game layouts.

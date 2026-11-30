@@ -573,13 +573,14 @@ Gd4B8934::GetField94,0x00420010,function
 Stats::DecodeEncodedPair,0x00420020,function
 GdTable66C::GetEntry,0x004200D0,function
 CbgGuiObj::CbgGuiObj,0x004200E0,function
+th128::GuiStageState::Initialize,0x004201A0,function
 AnmSlots::PreloadFront,0x00420350,function
 AnmSlots::ReleaseFront,0x00420380,function
 th128::GuiStageState::ClearDialogue,0x00420A70,function
 th128::GuiDialogState::Destroy,0x00420BF0,function
 th128::GuiStageState::CleanupForStageChange,0x00420C50,function
 th128::GuiStageState::~GuiStageState,0x00420CE0,function
-EbaCreateGui,0x00420FD0,function
+th128::GuiStageState::Create,0x00420FD0,function
 GdGuiObj::DestroySelf,0x00421070,function
 GdGuiObj::DestroyGlobal,0x00421090,function
 CbkGui::Draw,0x004225F0,function
