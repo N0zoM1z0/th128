@@ -113,7 +113,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004062B0,0x004062BA,reviewed,high,stage-bg-set-flag-2910-boundary,target-exact
 0x004062C0,0x00406345,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004062C0..0x00406345 (134 bytes) ends with ret; then padding-then-start 0x00406350; WEAK: no call, jump, pointer or vtable reference found"
 0x00406350,0x00406440,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00406350..0x00406440 (241 bytes) ends with ret; then padding-then-start 0x00406450; 1 filler hole(s)
-0x00406450,0x0040655F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00406450..0x0040655F (272 bytes) ends with ret; then adjacent-start 0x00406560
+0x00406450,0x0040655F,reviewed,high,scene-flash-30-boundary,target-exact
 0x00406560,0x004065C6,reviewed,high,stage-bg-start-fade-out-60-boundary,target-exact
 0x004065D0,0x004068DE,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x004065D0..0x004068DE (783 bytes) ends with ret; then padding-then-start 0x004068E0
 0x004068E0,0x004068E3,reviewed,high,stage-interp-vec3-get-duration-boundary,target-exact

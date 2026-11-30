@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: screen-effect Create (79B) and ResetTimer (59B)
-in `src/ScreenEffectFactory.cpp`. Both canonical cold comparisons passed.
-ResetTimer has no incoming references and retains medium boundary confidence.
+Latest added exact scope: the 272B scene-flash owner at `0x00406450` in
+`src/SceneFlash.cpp`. Canonical cold comparison passed the complete owner
+and all 11 linkage fields, using real inlined factory/Start/timer support.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,12 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/SceneFlash.cpp`: exact `scene-flash-30`. Creates the real type-2,
+  30-frame effect and updates the captured owner's timer/flags. The real
+  SetCurrent body inlines with the target store order; manually expanded
+  timer stores left three normalized differences. No shared executable
+  input changed, so only this new context needed a cold comparison.
 
 - `src/BgmTrackLookup.cpp`: `bgm-track-lookup` at `0x00457C40` is a 205B
   frontier against the complete 223B target. Real SmwSoundMgr/SmwTrackInfo
@@ -146,6 +152,7 @@ scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelper
 scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit screen-shake-b-calc
 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp
+scripts/repo-python scripts/replay-exact-units.py --unit scene-flash-30
 ```
 
 ## Next useful work

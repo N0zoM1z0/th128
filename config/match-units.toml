@@ -28294,3 +28294,30 @@ linkages = [
   { offset = 193, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
   { offset = 213, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.scene-flash-30]
+artifact_kind = "linked-pe"
+source = "src/SceneFlash.cpp"
+inputs = ["src/SceneFlash.hpp"]
+support_sources = ["probes/scene-flash-context.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/SceneFlash"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneFlashProbe@16"
+functions = ["th128::StartSceneFlash30"]
+symbol = "?StartSceneFlash30@th128@@YAXXZ"
+target_address = 0x00406450
+size = 272
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SceneFlashOwner@th128@@3PAUSceneFlashOwner@1@A", target = 0x004B8924 },
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 39, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 51, type = "DIR32", symbol = "?Ow10FlashCalc@th128@@YIHPAX@Z", target = 0x00456CB0 },
+  { offset = 61, type = "REL32", symbol = "?CreateAndRegisterCalcImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x00468770 },
+  { offset = 67, type = "DIR32", symbol = "?Ow10FadeDrawA@th128@@YIHPAX@Z", target = 0x00456D40 },
+  { offset = 80, type = "REL32", symbol = "?CreateAndRegisterDrawImmediate@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x004687D0 },
+  { offset = 93, type = "DIR32", symbol = "?Ow10EffectDeleted@th128@@YIHPAX@Z", target = 0x00457270 },
+  { offset = 128, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 220, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 232, type = "DIR32", symbol = "__real@41f00000", target = 0x004A66F8 },
+]

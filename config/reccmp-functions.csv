@@ -81,6 +81,7 @@ Stage::UpdateBgObjects,0x00405260,function
 BgScript::JumpToLabel,0x004061E0,function
 StageBgStateMini::SetVecPair,0x00406260,function
 StageBgStateMini::SetFlag2910,0x004062B0,function
+th128::StartSceneFlash30,0x00406450,function
 StageBgStateMini::StartFadeOut60,0x00406560,function
 InterpolateVector,0x004065D0,function
 StageInterp<StageVec3>::GetDuration,0x004068E0,function

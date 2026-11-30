@@ -4448,3 +4448,36 @@ isolated comparison body must not be linked together with its older definition
 in SoundMgrWave.cpp in a product. The canonical cold build reproduced 205B;
 the strict comparator rejected its complete PDB extent before field replay
 (`.analysis/bgm-track-lookup-canonical-compare.log`). No exact credit.
+
+## Real timer setter inlining fixes scene-flash store scheduling (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL`:
+[SceneFlash.cpp](../src/SceneFlash.cpp) exactly reconstructs the complete
+272B owner at `0x00406450`. Canonical cold unit `scene-flash-30` passed the
+full PDB contribution and all 11 fields with zero differences. Attested target
+review: `.analysis/registration-wave-review.txt`; acceptance:
+`.analysis/pending/scene-flash-30.result.json`, `.analysis/scene-flash-bank.log`.
+It has one caller, no external interior references and an adjacent function
+starting immediately after the final RET.
+
+The function captures `0x004B8924` before allocation, creates a type-2 screen
+effect for 30 frames with zero parameters and draw priority 11, sets the
+captured owner's timer at +0x37FC to 30, and ORs its +0x37F8 flags with 2.
+The data owner's original class identity remains unresolved; SceneFlashOwner
+is an observed partial view. Timer/flag updates still run when allocation
+returns null. The target constant at `0x004A66F8` is float 30 (`0000f041`),
+verified by `.analysis/scene-flash-constant.txt`.
+
+Use the real ScreenEffectFactory.cpp, OpusWave10.cpp and ZunTimer.cpp bodies
+as default `/O2 /GL` support here: factory, Start and SetCurrent inline into
+this caller. Chain/ThreadInf retain this context's existing `/Ob1` boundary,
+so both immediate registration calls remain out of line. These are separate
+comparison contexts; no accepted callee profile or source was changed.
+
+An expanded inline timer initialization/store sequence already reproduced
+272B/68 instructions, but the final flags OR moved before the timer stores
+and three normalized differences remained. Calling the real
+`owner->timer.SetCurrent(30)` gives the target current/currentF/previous/flags
+store order naturally. Logs: `.analysis/scene-flash-{first,real-timer}.log`.
+Only the new canonical context was cold-built; existing exact units did not
+consume any changed executable input. No shared header changed.

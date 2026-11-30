@@ -1563,6 +1563,7 @@ th128::SaStreamObj::`scalar deleting destructor'
 th128::SetStageValueTimer
 th128::ShowNumericPopup
 th128::StageFogStep::Step
+th128::StartSceneFlash30
 th128::Tc1UpdateDigitSprites
 th128::TimedBulletMove::MoveAndResetTimer
 th128::UpdateBgmFade
