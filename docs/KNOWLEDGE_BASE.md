@@ -5042,3 +5042,64 @@ lifecycle context. Evidence: `.analysis/gui-lifecycle-replay-*.json`. The two
 new canonical contexts preserve their existing per-source compiler profiles.
 No other shared implementation or older helper source changed. Original
 class/field names and the full GUI allocation size remain unknown.
+
+## GUI destructor: four confirmed unwind groups, complete 788B frontier (2026-11-30)
+
+The target EH handler at `0x00499500` selects FuncInfo `0x004AE064`, with
+magic `0x19930522`, state count four and unwind map `0x004AE044`. Attested
+bytes are retained in `.analysis/gui-eh-handler-{bytes,full}.txt` and
+`.analysis/gui-eh-function-info.txt`. The actions are:
+
+| State | Previous | Action | GUI member cleanup |
+| --- | --- | --- | --- |
+| 0 | -1 | 0x004994B0 | array +0x10, eight VMs |
+| 1 | 0 | 0x004994C9 | array +0x2750, eight VMs |
+| 2 | 1 | 0x004994E4 | inline VM +0x4E90 |
+| 3 | 2 | 0x004994F2 | inline VM +0x5378 |
+
+Every group uses the same 34B callback `0x00403090`; the array iterator is
+`0x00472ECD` with stride 0x4E8. This confirms four real ownership groups
+without inventing distinct callback types. GuiStageState now has these real
+AnmVm storage members; their ordinary implicit destruction produces the
+EH state, scalar frees and two vector-iterator calls naturally. The embedded
+array names remain provisional.
+
+The complete 749B target at `0x00420CE0` includes three alignment bytes and
+ends at `0x00420FCC`. The new `gui-shutdown` frontier retains all 45 reviewed
+fields, including the owner-qualified static
+`__ehhandler$??1GuiStageState@th128@@QAE@XZ` for +6 -> `0x00499500`.
+The handler's separate code and metadata are not credited. Its canonical
+context, already cold-built for GUI clear, emits one complete 788B PDB owner;
+comparison rejects that extent before field replay
+(`.analysis/gui-shutdown-owner-compare.log`). No GUI destructor credit.
+
+The first 78 instructions agree after field normalization. The remaining
+candidate promotes deletion mask 0x20000000 into EDI across the VM/resource
+loops and outlines a positive child path after the main return. Target uses
+a local EDX mask and immediate resource-mask stores. Candidate also retains
+EH-state updates 2/1 before scalar destruction that the target omits. Its
+physical post-return tail belongs to the complete 788B contribution and must
+not be cropped. The 381B clear owner and 34B callback being exact do not make
+this caller exact.
+
+Bounded failed source contexts are retained privately:
+
+- `.analysis/gui-lifecycle-owner-context.log`: separate non-EHsc VM-release
+  TU, using the callback's already accepted profile, leaves 788B; that extra
+  TU was removed.
+- `.analysis/gui-lifecycle-real-api.log`: bit-fields and the real lookup/
+  resource APIs leave the same body. Bit-field declarations were reverted.
+- `.analysis/gui-lifecycle-pointer-loop.log`: explicit pointer/countdown
+  iteration stays 788B and adds an instruction; the index loop was restored.
+- `.analysis/gui-lifecycle-buffer-contract.log`: standard `throw()` on the
+  CRT-buffer destructor has no effect and was removed. The target unwind
+  map does not establish that original source contract.
+- `.analysis/gui-lifecycle-delete-api.log`: using the real DeleteVmById
+  operation instead of its expanded body keeps the same result. The shorter
+  real API composition is retained.
+
+Do not repeat those variants or infer a different target from the near match.
+The next useful investigation is the destructor's real creation/failure-call
+context and the two scalar cleanup states, using the attested target and EH
+map above. Source reconstruction, target metadata and byte acceptance remain
+separate here.
