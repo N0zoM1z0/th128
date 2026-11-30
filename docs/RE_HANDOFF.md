@@ -16,6 +16,14 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/MotherExit.cpp`: new `mother-exit-scenes` frontier at `0x00433ED0`,
+  166B vs 168B. Six owners are destroyed in target order. Explicit pointer
+  destruction removes the extra pointer moves, but the target saves EBX
+  at entry and has a separate PUSH/POP ECX slot. Candidate saves EBX only
+  around ending cleanup. Complete canonical extent comparison rejects it.
+  ReplayWave1.cpp/hpp are now tracked, unchanged context inputs; their
+  owners have no new exact credit. See the last knowledge-base section.
+
 - `src/MotherShutdown.cpp`: exact `mother-shutdown`. Real ThreadInf and VM
   extra-data ownership reproduce EH and implicit member destruction. Known
   unlink stays behind its observed ECX-chain/EDX-entry interface; exposing
@@ -179,6 +187,13 @@ scripts/repo-python scripts/replay-exact-units.py --unit mother-shutdown
 ```
 
 ## Next useful work
+
+For `mother-exit-scenes`, inspect the actual game/title destructor contexts
+before changing source or compiler settings. Missing callee alignment is a
+hypothesis for the extra stack slot, not a reason to insert padding. Build
+only this frontier after edits with
+`flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit mother-exit-scenes`,
+then run `scripts/repo-python scripts/compare-linked-function.py --unit mother-exit-scenes`.
 
 Mother shutdown is now exact in its own natural context; the older EhBatchB
 placeholder view is preserved. The `0x00443040` call writes `scoreth128.dat`

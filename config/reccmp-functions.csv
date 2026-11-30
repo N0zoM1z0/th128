@@ -808,6 +808,7 @@ LmNoOp433620,0x00433620,function
 LfcPauseDrawTargetA,0x00433850,function
 LfcPauseDrawTargetB,0x004338F0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
+th128::ExitMotherScenes,0x00433ED0,function
 MpwRegisterSupervisorChains,0x00433F80,function
 WriteSupervisorScreenshot,0x00434270,function
 CaptureSupervisorScreenshot,0x004343D0,function

@@ -4629,3 +4629,39 @@ The real MAP static `__ehhandler$??1MotherLifecycle@th128@@QAE@XZ` supplies the
 Oracle's existing narrow `eh_static` binding to target `0x00499486`. The
 separate handler code gains no credit. Only this new canonical context needed
 cold comparison; shared source and headers were unchanged.
+
+## Mother scene exit: destruction order and remaining stack slot (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[MotherExit.cpp](../src/MotherExit.cpp) maintains the complete scene-exit
+candidate at `0x00433ED0` (168B target). Attested review:
+`.analysis/mother-exit-review.txt`, three call sites from two callers,
+no external interior references, following INT3. It consumes no incoming
+argument and clears `0x004D59E8`, then destroys game `0x004B8954`, title
+`0x004B8A9C`, Mother `0x004B8A64`, ending `0x004B8944`, replay `0x004B8A84`
+and help `0x004B8A58`, in that order. Global clearing is left to the owners;
+this caller performs the destruction/deallocation pairs and help Shutdown.
+
+The first natural delete-expression version gave 168B/55 instructions but
+extra pointer moves and different EBX save/restore placement. Explicit
+cached-pointer destruction/deallocation removes the pointer-move differences,
+giving 166B/53 instructions. Target saves EBX at entry and has an additional
+PUSH ECX/POP ECX stack slot; candidate saves EBX only around the ending owner.
+Logs: `.analysis/mother-exit-{first,explicit-destruction}.log`. Equal extent
+in the first version was not an exact match. No stack padding, register hint
+or compiler-profile search was introduced.
+
+The context retains the real Mother shutdown inputs/profiles and real
+ending/replay/help bodies, with dynamic owner calls to retain their interfaces.
+Game/title destruction uses their observed stack-pointer interfaces; their
+full bodies are not reconstructed in this context. Callee stack alignment is
+a possible explanation for the remaining slot/save placement, not an established
+finding. Canonical frontier `mother-exit-scenes` records all 19 reviewed target
+fields. Existing shared sources were unchanged. Previously untracked
+ReplayWave1.cpp/hpp are retained as reproducible context inputs; no owner from
+that support file gains exact credit, and its older probe remains untracked.
+
+The canonical cold build reproduced the 166B complete PDB contribution;
+comparison against the full 168B target rejected the extent before field
+replay (`.analysis/mother-exit-canonical-compare.log`). The field selectors
+remain target observations, not passed replay evidence. No exact credit.
