@@ -5103,3 +5103,44 @@ The next useful investigation is the destructor's real creation/failure-call
 context and the two scalar cleanup states, using the attested target and EH
 map above. Source reconstruction, target metadata and byte acceptance remain
 separate here.
+
+## GUI creation: complete allocation and real receiver contract (2026-11-30)
+
+The original Japanese TH128 v1.00a GUI constructor at `0x004200E0`
+proves a complete allocation size of 0x5A40 and two more embedded ZunTimers,
+at +0x58E0 and +0x5A08. Their +0x10 flag words are cleared during ordinary
+member construction before the complete-object memset. The owner flag is
+at +0. These refine the earlier incomplete layout; original field names
+remain provisional. Complete constructor/factory target review is in
+`.analysis/gui-creation-context-review.txt`. Both owners are contiguous,
+with no incoming interior references and padding after their returns.
+
+The 146B factory at `0x00420FD0` allocates, constructs, calls Initialize
+and destroys/deallocates on failure. The 121B Initialize at `0x004201A0`
+reads its GUI receiver from ESI. It is a real member operation, not a
+no-argument global function: the factory's ESI stays live across the call.
+An initial no-argument declaration produced a diagnostic byte match but
+was retired after the callee review; that result is not accepted ABI
+evidence (`.analysis/gui-create-rejected-noarg.result.json`). The maintained
+source now calls `gui->Initialize()` and provides its real body.
+
+Initialize loads front.anm in slot 5 into +0x5A34, reports failure through
+the real GameErrorContext, initializes dialog resources and registers three
+real Chain callbacks. Priorities are 0x1C, 0x32 and 0x2E; resulting entries
+are stored at +8, +0xC and +0x58F4. Full attested evidence:
+`.analysis/gui-init-registration-review.txt`. An initial all-constant call
+context specialized PreloadAnm's arguments and the calc callback, yielding
+102B. The revised probe supplies ordinary runtime preload and registration
+calls; it does not force address escapes or supply fake callee bodies.
+
+The full real AnmVm construction context leaves the GUI constructor at
+186B against 184B and the destructor at 788B against 749B. The owning
+GuiVmStorage view currently adds a 12B constructor wrapper; that wrapper
+must not be bound or credited as the target's 116B AnmVm constructor.
+The bounded normal-support experiment instead gives a 192B GUI constructor
+with additional scalar EH states and the same wrapper/destructor. Logs:
+`.analysis/gui-construction-first.log`,
+`.analysis/gui-construction-normal-vm-compare.log`,
+`.analysis/gui-construction-real-init.log`. Keep the real AnmVm.cpp support
+in the GL context. The existing standalone normal-COFF 116B exact owner
+is unchanged; these observations do not settle original TU ownership.
