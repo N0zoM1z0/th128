@@ -28321,3 +28321,28 @@ linkages = [
   { offset = 220, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 232, type = "DIR32", symbol = "__real@41f00000", target = 0x004A66F8 },
 ]
+
+[units.mother-startup]
+artifact_kind = "linked-pe"
+source = "src/OpusWave23.cpp"
+inputs = ["src/OpusWave23.hpp"]
+support_sources = ["probes/mother-startup-context.cpp", "src/Chain.cpp", "src/ThreadInf.cpp"]
+output_dir = "build/match-linked/MotherStartup"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MotherStartupProbe@12"
+functions = ["th128::Ow23MotherInit"]
+symbol = "?Ow23MotherInit@th128@@YGHPAUOw23Mother@1@@Z"
+target_address = 0x00433110
+size = 245
+linkages = [
+  { offset = 9, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 72, type = "DIR32", symbol = "?Ow23MotherCalc@th128@@YIHPAX@Z", target = 0x004335B0 },
+  { offset = 89, type = "REL32", symbol = "?RegisterCalc@Chain@@QAEHPAUChainElem@@H@Z", target = 0x004681D0 },
+  { offset = 102, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 163, type = "DIR32", symbol = "?Ow23MotherDraw@th128@@YIHPAX@Z", target = 0x004335C0 },
+  { offset = 177, type = "REL32", symbol = "?RegisterDraw@Chain@@QAEHPAUChainElem@@H@Z", target = 0x00468270 },
+  { offset = 191, type = "REL32", symbol = "?Stop@ThreadInf@@QAEXXZ", target = 0x0046ACF0 },
+  { offset = 202, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YGIPAX@Z", target = 0x00432F50 },
+  { offset = 211, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YGIPAX@Z", target = 0x00432F50 },
+  { offset = 226, type = "REL32", symbol = "__beginthreadex", target = 0x0047435E },
+]

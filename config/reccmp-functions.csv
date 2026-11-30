@@ -792,6 +792,7 @@ LmIsNZ4::IsNonZero4,0x00432E10,function
 ZunVec3::SetPolarXY,0x00432E20,function
 LmMother::LmMother,0x00432E40,function
 AnmSlots::ReleaseStage,0x00432EE0,function
+th128::Ow23MotherInit,0x00433110,function
 LmMother::Create,0x004333F0,function
 LmMother::DestroySelf,0x00433470,function
 LmMother::DestroyGlobal,0x00433490,function

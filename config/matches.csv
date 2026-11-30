@@ -771,6 +771,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00432E10,LmIsNZ4::IsNonZero4,9,exact,100.00,LmIsNZ4_IsNonZero4,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E40,LmMother::LmMother,58,exact,100.00,LmMother_ctor,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432EE0,AnmSlots::ReleaseStage,99,exact,100.00,ow19-release-stage-anms,linked-pe cold replay exact match (99B)
+0x00433110,th128::Ow23MotherInit,245,exact,100.00,mother-startup,linked-pe cold replay exact match (245B)
 0x004333F0,LmMother::Create,117,exact,100.00,LmMother_Create,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433470,LmMother::DestroySelf,18,exact,100.00,LmMother_DestroySelf,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433490,LmMother::DestroyGlobal,28,exact,100.00,LmMother_DestroyGlobal,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe

@@ -3764,7 +3764,6 @@ file is named):
 | `0x00425240` | 188B | notes only | target computes `index+0x8A` before `GetVmById` and reuses EDI as the second loop temp. |
 | heading helpers `0x0041F780`, `0x00432DF0`, `0x0043E440`, `0x004408C0`, `0x0041F7A0`, `0x0043E210`, `0x0041EF00`, `0x00440860` (31–52B); `0x00440690` (141B) | | notes only | target has `and esp,-8` + 8-byte frame; every `atan2f`/`double` form tried stays unaligned (only early-return shapes such as `0x0043C330` align). |
 | `0x00412270` | 129B | notes only | `add esp,4` after `operator new` lands one slot late; sibling `0x004123A0` has the same shape. |
-| `0x00433110` | 245B | untracked `src/OpusWave23.cpp` | `/Ob2` inlines `CreateAndRegister*` and `ThreadInf::Start`; 248 vs 245B, the zero lives in ECX instead of EDI. |
 | `0x00401AD0` | 2296B | untracked `src/AsciiDrawString.cpp` | three `fld st(1); fmul [scaleY]` vs `fld [scaleY]; fmul st(2)`; operand order and casts do not change it. |
 | `0x00415A70` | 1091B | untracked `src/EnemyCtor.cpp` | one `push 0x34` scheduling window; reordering the float stores does not move it. |
 
@@ -4481,3 +4480,34 @@ and three normalized differences remained. Calling the real
 store order naturally. Logs: `.analysis/scene-flash-{first,real-timer}.log`.
 Only the new canonical context was cold-built; existing exact units did not
 consume any changed executable input. No shared header changed.
+
+## Mother startup: a small real context resolves the saved zero (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL`:
+[OpusWave23.cpp](../src/OpusWave23.cpp) now exactly reconstructs the complete
+245B startup owner at `0x00433110`. Canonical cold unit `mother-startup`
+passed its complete PDB contribution and all ten fields with zero differences.
+Attested target review: `.analysis/registration-wave-review.txt`; acceptance:
+`.analysis/pending/mother-startup.result.json`, `.analysis/mother-startup-bank.log`.
+One constructor caller, no external interior references and following INT3
+support high boundary confidence.
+
+The natural source was already present and is unchanged: register non-immediate
+calc/draw callbacks at priorities 3/60, assign the entries at owner +8/+0xC,
+and start the embedded ThreadInf at +0x10 with the owner argument. The target
+calls RegisterCalc `0x004681D0`, RegisterDraw `0x00468270`, Stop `0x0046ACF0`
+and beginthreadex `0x0047435E`; callback identities are `0x004335B0`,
+`0x004335C0`, `0x00432F50`. Real Chain.cpp and ThreadInf.cpp inline their
+small wrappers while retaining those calls.
+
+The older, larger OpusWave23 context gave 248B and kept zero in ECX instead
+of the target's saved EDI. The maintained
+[mother-startup-context.cpp](../probes/mother-startup-context.cpp) needs only
+real Chain/ThreadInf support and ordinary startup calls, including a runtime
+thread entry. That linked context gives the target EDI lifetime naturally,
+with 245B/84 instructions and zero normalized differences on the first build
+(`.analysis/mother-startup-small-context.log`). It contains no forced function
+escape, dummy clobber or fake callee body. This establishes the accepted
+context, not the original TU partition or which removed input caused the
+older allocation. The older untracked opus-wave23 probe remains preserved.
+Only the new canonical context was cold-built; shared sources were unchanged.

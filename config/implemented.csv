@@ -1549,6 +1549,7 @@ th128::MergeJoystickInput
 th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10ShakeBCalc
+th128::Ow23MotherInit
 th128::SaClearD3DTexture
 th128::SaHitTestQuad
 th128::SaInitSoundThread

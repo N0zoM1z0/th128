@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: the 272B scene-flash owner at `0x00406450` in
-`src/SceneFlash.cpp`. Canonical cold comparison passed the complete owner
-and all 11 linkage fields, using real inlined factory/Start/timer support.
+Latest added exact scope: the 245B Mother startup at `0x00433110` in
+`src/OpusWave23.cpp`. Canonical cold comparison passed its complete owner
+and all ten fields with real Chain/ThreadInf support in a small context.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,12 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/OpusWave23.cpp`: exact `mother-startup`. Existing natural source was
+  unchanged; the small real Chain/ThreadInf context gives the saved EDI zero
+  and complete 245B target. The older large context was 248B. The new probe
+  uses ordinary calls with no forced address escape or fake callee. No shared
+  executable input changed; only the new context needed cold comparison.
 
 - `src/SceneFlash.cpp`: exact `scene-flash-30`. Creates the real type-2,
   30-frame effect and updates the captured owner's timer/flags. The real
@@ -153,6 +159,7 @@ scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit screen-shake-b-calc
 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit scene-flash-30
+scripts/repo-python scripts/replay-exact-units.py --unit mother-startup
 ```
 
 ## Next useful work
@@ -236,7 +243,8 @@ near matches. The 18,784B enemy dispatcher, 13,604B ANM dispatcher and
 
 The pre-existing modified `src/EclVmRun.cpp`, `src/EclVmRun.hpp` and
 `probes/ecl-vm-run-context.cpp` remain untouched. Many older untracked TUs
-and probes also remain in place, including `OpusWave03` and `OpusWave23`.
+and probes also remain in place, including `OpusWave03` and the older
+`opus-wave23-context.cpp` (the OpusWave23 source is now tracked and exact).
 Inspect `git status --short --branch` before continuing; never discard them.
 Private target, Wine prefix, analyzer project, `.analysis/` evidence and
 `build/` outputs remain local. Do not run `git clean -fdx`.
