@@ -9999,20 +9999,6 @@ linkages = [
   { offset = 12, type = "REL32", symbol = "_free", target = 0x0047290C },
 ]
 
-[units.ascii-vm-free-extra-thiscall]
-artifact_kind = "linked-pe"
-source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
-output_dir = "build/match-linked/AsciiInfCore"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AsciiInfCoreProbe@84"
-functions = ["AsciiAnmVmCore::FreeExtraThiscall"]
-symbol = "?FreeExtraThiscall@AsciiAnmVmCore@@QAEXXZ"
-target_address = 0x00403090
-size = 34
-linkages = [
-  { offset = 15, type = "REL32", symbol = "_free", target = 0x0047290C },
-]
 
 [units.ascii-ret0-self]
 artifact_kind = "linked-pe"
@@ -15169,18 +15155,6 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_GmGui@@3PAUGmGuiMini@@A", target = 0x004B8950 },
 ]
 
-[units.gm-gui-clear-row5914]
-artifact_kind = "linked-pe"
-source = "src/GuiMathHelpers.cpp"
-support_sources = ["probes/gui-math-helpers-context.cpp"]
-output_dir = "build/match-linked/GuiMathHelpers"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GuiMathHelpersProbe@72"
-functions = ["GmGuiMini::ClearRow5914"]
-symbol = "?ClearRow5914@GmGuiMini@@QAEXH@Z"
-target_address = 0x0041FC20
-size = 15
-linkages = []
 
 [units.gm-gui-set-flag3-clear]
 artifact_kind = "linked-pe"
@@ -28594,11 +28568,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GuiStageCleanup.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-stage-cleanup-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
-support_profiles = { "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiLifecycle.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GuiStageCleanup"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GuiStageCleanupProbe@12"
+entry = "GuiLifecycleProbe@20"
 functions = ["th128::GuiDialogState::Destroy"]
 symbol = "?Destroy@GuiDialogState@th128@@QAEPAU12@XZ"
 target_address = 0x00420BF0
@@ -28621,11 +28595,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GuiStageCleanup.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-stage-cleanup-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
-support_profiles = { "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiLifecycle.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GuiStageCleanup"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GuiStageCleanupProbe@12"
+entry = "GuiLifecycleProbe@20"
 functions = ["th128::GuiStageState::CleanupForStageChange"]
 symbol = "?CleanupForStageChange@GuiStageState@th128@@SAXXZ"
 target_address = 0x00420C50
@@ -28638,4 +28612,124 @@ linkages = [
   { offset = 64, type = "REL32", symbol = "?Release@AnmResource@@QAEXXZ", target = 0x00465F60 },
   { offset = 76, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
   { offset = 114, type = "REL32", symbol = "_free", target = 0x0047290C },
+]
+
+[units.gui-clear-dialogue]
+artifact_kind = "linked-pe"
+source = "src/GuiLifecycle.cpp"
+inputs = ["src/GuiStageCleanup.hpp"]
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiLifecycle"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "GuiLifecycleProbe@20"
+functions = ["th128::GuiStageState::ClearDialogue"]
+symbol = "?ClearDialogue@GuiStageState@th128@@QAEXXZ"
+target_address = 0x00420A70
+size = 381
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?Destroy@GuiDialogState@th128@@QAEPAU12@XZ", target = 0x00420BF0 },
+  { offset = 31, type = "DIR32", symbol = "?g_GuiStageFlags@th128@@3IA", target = 0x004B4D50 },
+  { offset = 50, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 71, type = "DIR32", symbol = "?g_SavedGuiDialogTable@th128@@3PAXA", target = 0x004D2E20 },
+  { offset = 78, type = "DIR32", symbol = "?g_SavedGuiDialogTable@th128@@3PAXA", target = 0x004D2E20 },
+  { offset = 100, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 111, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 122, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 215, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 243, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+]
+
+[units.gui-clear-row-state]
+artifact_kind = "linked-pe"
+source = "src/GuiStageCleanup.cpp"
+inputs = ["src/GuiStageCleanup.hpp"]
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiLifecycle.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiStageCleanup"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GuiLifecycleProbe@20"
+functions = ["th128::GuiStageState::ClearRowState"]
+symbol = "?ClearRowState@GuiStageState@th128@@QAEXH@Z"
+target_address = 0x0041FC20
+size = 15
+linkages = []
+
+[units.gui-vm-storage-dtor]
+artifact_kind = "linked-pe"
+source = "src/GuiLifecycle.cpp"
+inputs = ["src/GuiStageCleanup.hpp"]
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiLifecycle"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "GuiLifecycleProbe@20"
+functions = ["th128::GuiVmStorage::~GuiVmStorage"]
+symbol = "??1GuiVmStorage@th128@@QAE@XZ"
+target_address = 0x00403090
+size = 34
+linkages = [
+  { offset = 15, type = "REL32", symbol = "_free", target = 0x0047290C },
+]
+
+[units.gui-shutdown]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GuiLifecycle.cpp"
+inputs = ["src/GuiStageCleanup.hpp"]
+support_sources = ["probes/gui-lifecycle-context.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiLifecycle"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "GuiLifecycleProbe@20"
+functions = ["th128::GuiStageState::~GuiStageState"]
+symbol = "??1GuiStageState@th128@@QAE@XZ"
+target_address = 0x00420CE0
+size = 749
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$??1GuiStageState@th128@@QAE@XZ", target = 0x00499500, eh_static = true },
+  { offset = 21, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 48, type = "REL32", symbol = "?ClearDialogue@GuiStageState@th128@@QAEXXZ", target = 0x00420A70 },
+  { offset = 57, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 63, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 73, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 84, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 90, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 96, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 105, type = "REL32", symbol = "?CbcChainCut@@YIXPAUCbcChain@@PAUCbcChainElem@@@Z", target = 0x004686D0 },
+  { offset = 111, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 122, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 130, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 142, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 152, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 163, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 169, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 175, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 184, type = "REL32", symbol = "?CbcChainCut@@YIXPAUCbcChain@@PAUCbcChainElem@@@Z", target = 0x004686D0 },
+  { offset = 190, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 201, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 209, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 224, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 234, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 245, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 251, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 257, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 266, type = "REL32", symbol = "?CbcChainCut@@YIXPAUCbcChain@@PAUCbcChainElem@@@Z", target = 0x004686D0 },
+  { offset = 272, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 283, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 291, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 312, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 326, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 350, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 383, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 477, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 584, type = "REL32", symbol = "?Release@AnmResource@@QAEXXZ", target = 0x00465F60 },
+  { offset = 596, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 626, type = "DIR32", symbol = "?g_GuiStageState@th128@@3PAUGuiStageState@1@A", target = 0x004B8950 },
+  { offset = 636, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 661, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 669, type = "DIR32", symbol = "??1GuiVmStorage@th128@@QAE@XZ", target = 0x00403090 },
+  { offset = 697, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x00472ECD },
+  { offset = 702, type = "DIR32", symbol = "??1GuiVmStorage@th128@@QAE@XZ", target = 0x00403090 },
+  { offset = 725, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x00472ECD },
 ]

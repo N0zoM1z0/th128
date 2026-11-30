@@ -4998,3 +4998,47 @@ to the already recovered SptResourceInf definition in EclResource.hpp.
 Evidence: `.analysis/game-gui-enemy-cleanup-review.txt`. Future source should
 use that real type's ownership rather than manually installing a vtable.
 No exact credit is claimed for this owner or the larger game shutdown.
+
+## GUI clear: indexed row records preserve the target store order (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL /EHsc`:
+[GuiLifecycle.cpp](../src/GuiLifecycle.cpp) exactly reconstructs the complete
+381B GUI clear owner at `0x00420A70`. Canonical cold unit `gui-clear-dialogue`
+passed its complete primary-TU PDB contribution and all ten fields with zero
+differences. Evidence: `.analysis/gui-lifecycle-bank.log`,
+`.analysis/pending/gui-clear-dialogue.result.json`.
+
+The first source already gave 381B/104 instructions, but VC10 moved the
+flags OR/POP EDI before the three row-state clears. Repeated OR statements
+and three bit-fields gave the same unwanted order. The already exact indexed
+row setter at `0x0041FC20` provided a stronger source model: stride 0x54,
+current field +0x10 from each record, and matching timer fields at +0x50.
+The working records start at GUI +0x5904, so their current fields are
++0x5914/+0x5968/+0x59BC and timer fields +0x5954/+0x59A8/+0x59FC.
+The three records end at +0x5A00, before the flags at +0x5A04.
+
+The source now calls the real indexed operation for rows 0/1/2, then updates
+flags and clears the timers. That operation lives in the existing non-EHsc
+GuiStageCleanup TU and expands into the exact three stores in the caller.
+This gives the target order without a barrier, volatile field, register hint
+or forced stack slot. It does not establish the original TU partition.
+Logs: `.analysis/gui-lifecycle-first.log`,
+`.analysis/gui-lifecycle-row-records.log`. Full target flow and its one
+caller remain in `.analysis/gui-dialog-clear-review.txt`.
+
+The full 15B indexed setter is also cold-exact under the coherent GuiStageState
+view (`gui-clear-row-state`), replacing `gm-gui-clear-row5914` without new
+credit. The new VM storage destructor is the complete 34B registered callback
+at `0x00403090`; it frees/clears real AnmVm.extraData at +0x4AC and is exact
+under `gui-vm-storage-dtor`. It replaces `ascii-vm-free-extra-thiscall` without
+duplicate credit. Evidence: `.analysis/gui-rows-bank.log`,
+`.analysis/pending/gui-clear-row-state.result.json`,
+`.analysis/gui-vm-storage-replayed.result.json`.
+
+The changed GUI source/header have two previously exact consumers. Both
+`gui-dialog-destroy` (94B, eleven fields) and `gui-stage-cleanup` (136B, seven
+fields) passed their complete scoped cold comparisons in the extended real
+lifecycle context. Evidence: `.analysis/gui-lifecycle-replay-*.json`. The two
+new canonical contexts preserve their existing per-source compiler profiles.
+No other shared implementation or older helper source changed. Original
+class/field names and the full GUI allocation size remain unknown.

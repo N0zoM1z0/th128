@@ -225,7 +225,6 @@ AnmVmSetUvScroll
 AsciiAlignedText::CreateAlignedTextF
 AsciiAnmResMini::GetSprite
 AsciiAnmVmCore::FreeExtraInternal
-AsciiAnmVmCore::FreeExtraThiscall
 AsciiAnmVmMini::BindSprite
 AsciiAnmVmMini::GetSprite
 AsciiAnmVmMini::SetByte3F3
@@ -849,7 +848,6 @@ GmFpsCounter::GmFpsCounter
 GmFpsCounterDraw
 GmGet08::Get
 GmGet558::Get
-GmGuiMini::ClearRow5914
 GmGuiMini::GetField5904
 GmGuiMini::GetFlag3
 GmGuiMini::SetFlag3AndClear5A3C
@@ -1542,6 +1540,10 @@ th128::EnsurePauseVm
 th128::ExitMotherScenes
 th128::GuiDialogState::Destroy
 th128::GuiStageState::CleanupForStageChange
+th128::GuiStageState::ClearDialogue
+th128::GuiStageState::ClearRowState
+th128::GuiStageState::~GuiStageState
+th128::GuiVmStorage::~GuiVmStorage
 th128::Ib1PollInputMain
 th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot

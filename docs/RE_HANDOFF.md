@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: GUI stage cleanup, 136B at `0x00420C50`, in
-`src/GuiStageCleanup.cpp`. The same canonical cold context replaces the 94B
-GUI dialog-destroy owner with real AnmHelpers calls. Both complete owners
-and all seven/eleven fields passed with zero differences.
+Latest added exact scope: GUI dialogue clear, 381B at `0x00420A70`, in
+`src/GuiLifecycle.cpp`. Canonical cold comparison passed the complete owner
+and all ten fields. The 15B row setter and 34B VM destructor callback now
+use the coherent GUI ownership view, replacing their old records once.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,24 +17,33 @@ carry no exact credit.
 
 ## Latest work
 
-- `src/GuiStageCleanup.cpp`: exact `gui-stage-cleanup` and
-  `gui-dialog-destroy`. Net new credit is 136B; the existing 94B dialog owner
-  is replaced without duplication. The new ordinary context uses real
-  AnmHelpers/AnmManager/AnmResource bodies; shared inputs are unchanged.
-  Only this family needed a cold build. See the final knowledge sections.
+- `src/GuiLifecycle.cpp`: exact `gui-clear-dialogue` (381B). Three 0x54-byte
+  row records plus the real indexed setter recover the final store order;
+  direct stores, repeated ORs and bit-fields hoisted the OR too early.
+  `gui-clear-row-state` (15B) and `gui-vm-storage-dtor` (34B) replace older
+  views without new credit. Both changed-header consumers, GUI dialog destroy
+  and stage cleanup, passed scoped cold replay. Only two affected contexts
+  were cold-built. See the final knowledge sections for evidence.
 
-  Next recover GUI clear at `0x00420A70` (381B), the first dependency of
-  the 749B GUI destructor at `0x00420CE0`. Complete target evidence is in
-  `.analysis/gui-dialog-clear-review.txt` and
-  `.analysis/gui-dialog-destruction-review.txt`. `GcwGui::Reset` in
-  GuiCoreWave.cpp supplies an existing unaccepted semantic candidate;
-  compose it with the newly accepted dialog owner and real ANM helpers.
-  Next useful command: `sed -n '227,272p' src/GuiCoreWave.cpp`.
-  The 749B target includes three alignment bytes and four member-destruction
-  groups; do not omit its two arrays of eight VMs. Enemy destruction at
-  `0x00415660` also has complete evidence in
-  `.analysis/game-gui-enemy-cleanup-review.txt` (384B including eight padding
-  bytes); its registry matches the existing SptResourceInf layout.
+- `gui-shutdown`: complete 749B target, current 788B PDB contribution.
+  The recipe records 45 target fields; canonical comparison rejects its
+  extent before replaying them. Four target unwind groups are confirmed:
+  two arrays of eight VMs and two inline VMs, all using callback `0x00403090`.
+  The new real members generate these cleanups; register allocation,
+  post-return child-path placement and scalar EH-state updates remain wrong.
+  Keep the entire owned tail. No destructor credit.
+
+  Avoid repeating the retired separate VM TU, bit-field, pointer-loop or
+  `throw()` experiments; all results are in the knowledge base. Next inspect
+  the real GUI creation/failure callers (`0x00420FD0`, `0x00411100`) and scalar
+  cleanup state handling, using `.analysis/gui-dialog-destruction-review.txt`
+  and `.analysis/gui-eh-function-info.txt`. Next useful diagnostic command:
+  `scripts/repo-python scripts/wip/wip.py GuiLifecycle src/GuiLifecycle.cpp probes/gui-lifecycle-context.cpp GuiLifecycleProbe@20 --nobuild --full --limit 260 '??1GuiStageState:0x00420CE0:749'`.
+
+- `src/GuiStageCleanup.cpp`: exact stage cleanup (136B), dialog destroy
+  (94B) and row setter (15B). The family now includes the real lifecycle
+  callers and keeps its primary non-EHsc profile. All three complete owners
+  and fields passed cold comparison after the row/member layout change.
 
 - `src/PauseVmCreation.cpp`: exact `pause-vm-create-if-missing`, 79B.
   Real MotherAsciiState/AnmResource/AnmId types give the incoming x slot reuse

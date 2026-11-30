@@ -19,6 +19,10 @@ GuiDialogState *GuiDialogState::Destroy() {
     return this;
 }
 
+void GuiStageState::ClearRowState(int index) {
+    rows[index].current = 0;
+}
+
 void GuiStageState::CleanupForStageChange() {
     GuiStageState *gui = g_GuiStageState;
     if (gui->dialog != NULL) {
@@ -27,7 +31,7 @@ void GuiStageState::CleanupForStageChange() {
     }
     if ((g_GuiStageFlags & 9u) == 0) {
         g_AnmManager->ReleaseAnm(27);
-        gui->dialogState = 0;
+        gui->rows[0].state = 0;
         if (gui->dialogTable != NULL) {
             free(gui->dialogTable);
             gui->dialogTable = NULL;

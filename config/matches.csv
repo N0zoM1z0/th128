@@ -52,7 +52,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00403050,AsciiNoOp403050,1,exact,100.00,ascii-noop-403050,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403060,AsciiFreePtr,8,exact,100.00,ascii-free-ptr,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403070,AsciiAnmVmCore::FreeExtraInternal,30,exact,100.00,ascii-vm-free-extra-internal,exact VC10 /GL linked-PE match via replay-exact-units.py
-0x00403090,AsciiAnmVmCore::FreeExtraThiscall,34,exact,100.00,ascii-vm-free-extra-thiscall,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00403090,th128::GuiVmStorage::~GuiVmStorage,34,exact,100.00,gui-vm-storage-dtor,Cold linked-PE complete 34B owner and free-call field replay with zero differences.
 0x004030C0,AsciiRet0::Self,3,exact,100.00,ascii-ret0-self,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004030D0,AsciiFlag40A::Clear,5,exact,100.00,ascii-flag-40a-clear,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004030E0,AsciiNoOp4030E0,1,exact,100.00,ascii-noop-4030e0,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -548,7 +548,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041FB90,GmNoOp41FB90,1,exact,100.00,gm-noop-41fb90,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FBB0,CscGuiSubObj::~CscGuiSubObj,83,exact,100.00,csc_gui_sub_obj_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0041FC10,GmGuiMini::GetField5904,12,exact,100.00,gm-gui-get-5904,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
-0x0041FC20,GmGuiMini::ClearRow5914,15,exact,100.00,gm-gui-clear-row5914,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041FC20,th128::GuiStageState::ClearRowState,15,exact,100.00,gui-clear-row-state,linked-pe cold replay exact match (15B)
 0x0041FC30,GmGuiMini::SetFlag3AndClear5A3C,23,exact,100.00,gm-gui-set-flag3-clear,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FC50,GmGuiMini::GetFlag3,13,exact,100.00,gm-gui-get-flag3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FC60,GmGuiMini::SetFlag4,13,exact,100.00,gm-gui-set-flag4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
@@ -566,6 +566,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00420350,AnmSlots::PreloadFront,46,exact,100.00,ow22-preload-front-anm,linked-pe cold replay exact match (46B)
 0x00420380,AnmSlots::ReleaseFront,53,exact,100.00,ow19-release-front-anm,linked-pe cold replay exact match (53B)
+0x00420A70,th128::GuiStageState::ClearDialogue,381,exact,100.00,gui-clear-dialogue,linked-pe cold replay exact match (381B)
 0x00420BF0,th128::GuiDialogState::Destroy,94,exact,100.00,gui-dialog-destroy,linked-pe cold replay exact match (94B)
 0x00420C50,th128::GuiStageState::CleanupForStageChange,136,exact,100.00,gui-stage-cleanup,linked-pe cold replay exact match (136B)
 0x00420FD0,EbaCreateGui,146,exact,100.00,eba-create-gui,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
