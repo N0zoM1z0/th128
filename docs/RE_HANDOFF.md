@@ -1,10 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: timed bullet movement/reset (206B) in
-`src/MotionPopupHelpers.cpp`, after debug script/sound menus and FPS drawing
-(971B including two callback entries). All six canonical comparisons passed.
-No build/analyzer job from this session remains running.
+Latest added exact scope: the two BossDead/BossEscape VM-bank restart
+owners in `src/EclVmRestart.cpp` (202B each). Both canonical cold comparisons
+passed; their unreferenced boundaries retain medium confidence.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -16,6 +15,13 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/EclVmRestart.cpp`: exact `ecl-bank-restart-boss-dead` at `0x0041E460`
+  and `ecl-bank-restart-boss-escape` at `0x0041E530`. Each walks eight VM
+  slots at +0x5C, resets the +0x1434 timer, frees asynchronous contexts/nodes,
+  calls the real Reset, then binds its target string. Real LowFpuWaveA and
+  EclVmHelpers support retain their established profiles. No shared input
+  changed; one cold build compared both complete owners and all fields.
 
 - `src/StageFogStep.cpp`: new complete 735B frontier at `0x004068F0`.
   Its 0xD4 frame, 254 instructions and 16 linkage fields are recovered;
@@ -95,6 +101,7 @@ scripts/repo-python scripts/replay-exact-units.py --source src/TransitionProgres
 scripts/repo-python scripts/replay-exact-units.py --source src/StageValueHelpers.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/AlignedTextDraw.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 ```
 
 ## Next useful work

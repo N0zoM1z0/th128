@@ -481,6 +481,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0041E190,EclArgEnemyView::DecodeInt,49,exact,100.00,ecl-enemy-decode-int,linked-pe cold replay exact match (49B)
 0x0041E1D0,EclArgEnemyView::DecodeFloat,57,exact,100.00,ecl-enemy-decode-float,linked-pe cold replay exact match (57B)
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041E460,th128::EnemyVmBank::RestartBossDead,202,exact,100.00,ecl-bank-restart-boss-dead,linked-pe cold replay exact match (202B)
+0x0041E530,th128::EnemyVmBank::RestartBossEscape,202,exact,100.00,ecl-bank-restart-boss-escape,linked-pe cold replay exact match (202B)
 0x0041E9B0,Enemy::CancelNearbyBullets,134,exact,100.00,ow2-enemy-cancel-nearby-bullets,linked-pe cold replay exact match (134B)
 0x0041ED70,EmInterp2D::SetStart,11,exact,100.00,em-interp2d-set-start,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041ED80,EmInterp2D::SetEnd,12,exact,100.00,em-interp2d-set-end,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

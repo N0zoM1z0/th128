@@ -1534,6 +1534,8 @@ th128::CiPollJoystickRaw
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunStack::Push
+th128::EnemyVmBank::RestartBossDead
+th128::EnemyVmBank::RestartBossEscape
 th128::Ib1PollInputMain
 th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot

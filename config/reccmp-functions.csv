@@ -490,6 +490,8 @@ EmSlotsObj::SetSlotF0C,0x0041DE90,function
 EclArgEnemyView::DecodeInt,0x0041E190,function
 EclArgEnemyView::DecodeFloat,0x0041E1D0,function
 EmNoOp41E450,0x0041E450,function
+th128::EnemyVmBank::RestartBossDead,0x0041E460,function
+th128::EnemyVmBank::RestartBossEscape,0x0041E530,function
 Enemy::CancelNearbyBullets,0x0041E9B0,function
 EmInterp2D::SetStart,0x0041ED70,function
 EmInterp2D::SetEnd,0x0041ED80,function

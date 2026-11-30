@@ -4162,3 +4162,42 @@ and Vec2 still has a 0x2C rather than 0x28 frame. Diagnostic logs:
 `.analysis/vector-transition-steps-{result,inline-progress}.log`. This is
 not an improvement to the maintained vector candidates; their sources,
 the exact integer Step and its consumers were left untouched.
+
+A further natural addition-body variant returned the six-argument StageFog
+constructor instead of assigning result fields. Under the same profile that
+prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
+Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
+inline operators and their canonical frontier were unchanged.
+
+## BossDead and BossEscape restart eight VM slots (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: both complete 202B
+owners at `0x0041E460` and `0x0041E530` are exact in
+[EclVmRestart.cpp](../src/EclVmRestart.cpp). Units
+`ecl-bank-restart-boss-dead` and `ecl-bank-restart-boss-escape` passed canonical
+cold complete-owner comparisons, including all six fields per owner. The
+first natural source build already matched the target instruction sequences.
+Target review: `.analysis/ecl-vm-restart-review.txt`; canonical results:
+`.analysis/pending/ecl-bank-restart-boss-{dead,escape}.result.json`.
+
+Both functions iterate eight VM pointers starting at receiver+0x5C. For each
+non-null slot they reset the timer at VM+0x1434, release every asynchronous
+context and its list node via two delete calls, invoke `LfaEclVm::Reset`, and
+set the active frame's sub/time to FindSub's result and 0.0f. The sub names
+are the actual NUL-terminated `BossDead` and `BossEscape` strings at
+`0x004A26C0`/`0x004A26CC`, verified by attested data reads in
+`.analysis/ecl-vm-restart-strings.txt`.
+
+The new partial VM view derives from the existing real LfaEclVm layout and
+adds the target timer offset. Reset comes from unchanged `LowFpuWaveA.cpp`
+with its existing `/GF /Oi /DNDEBUG /Ob1 /Oy- /GL` support profile. FindSub
+comes from unchanged `EclVmHelpers.cpp` with its existing `/O2 /Oy- /GL`
+profile. The probe reuses the whole EclVmHelpers context, preserving its
+real call graph and the target's private EAX receiver naturally. No new
+clobber stubs, compiler flags or shared source edits were needed.
+
+Ghidra found no incoming references for either restart owner. Their complete
+boundaries are delimited and compared, but retain medium confidence; these
+exact bodies do not prove that a game path reaches them. `EnemyVmBank` and
+`RestartTimerVm` are partial source-view names, not recovered original types.
+Only the new canonical context was cold-built; no full replay was run.

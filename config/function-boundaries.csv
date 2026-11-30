@@ -690,8 +690,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041E210,0x0041E288,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0041E210..0x0041E288 (121 bytes) ends with ret; then padding-then-start 0x0041E290
 0x0041E290,0x0041E44E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0041E290..0x0041E44E (447 bytes) ends with ret; then padding-then-start 0x0041E450; 1 filler hole(s)
 0x0041E450,0x0041E450,reviewed,high,em-noop-41e450-boundary,Verified exact VC10 /GL linked-pe extent
-0x0041E460,0x0041E529,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041E460..0x0041E529 (202 bytes) ends with ret; then padding-then-start 0x0041E530; WEAK: no call, jump, pointer or vtable reference found"
-0x0041E530,0x0041E5F9,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041E530..0x0041E5F9 (202 bytes) ends with ret; then padding-then-start 0x0041E600; WEAK: no call, jump, pointer or vtable reference found"
+0x0041E460,0x0041E529,reviewed,medium,ecl-bank-restart-boss-dead-boundary,"Attested complete 202B owner, following padding and no external interior references. No incoming references found in Ghidra; boundary remains medium confidence. Private review .analysis/ecl-vm-restart-review.txt."
+0x0041E530,0x0041E5F9,reviewed,medium,ecl-bank-restart-boss-escape-boundary,"Attested complete 202B owner, following padding and no external interior references. No incoming references found in Ghidra; boundary remains medium confidence. Private review .analysis/ecl-vm-restart-review.txt."
 0x0041E600,0x0041E720,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041E600..0x0041E720 (289 bytes) ends with ret; then padding-then-start 0x0041E730; WEAK: no call, jump, pointer or vtable reference found"
 0x0041E730,0x0041E854,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0041E730..0x0041E854 (293 bytes) ends with ret; then padding-then-start 0x0041E860
 0x0041E860,0x0041E9AD,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0041E860..0x0041E9AD (334 bytes) ends with ret; then padding-then-start 0x0041E9B0
