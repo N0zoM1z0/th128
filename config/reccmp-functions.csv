@@ -589,6 +589,7 @@ th128::DrawGuiOverlay,0x00422680,function
 GdGuiObj::CalcHook,0x00422D60,function
 th128::GuiDrawCallback,0x00422D70,function
 th128::GuiOverlayCallback,0x00422D80,function
+th128::GuiDialogScriptState::Tick,0x004231C0,function
 Util::DecryptString,0x00424A30,function
 PopupNotifications::Show,0x00424B80,function
 Gui::EndBonus,0x00425080,function

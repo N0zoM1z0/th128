@@ -1,11 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the 10B GUI overlay callback at `0x00422D80`, generated
-with the complete real overlay source and its actual text/ANM callees.
-All nine affected existing exact consumers passed scoped cold replay.
-The overlay body remains a complete 1741B-vs-1750B frontier with 86 fields.
-The 270B comma formatter was also replaced by its real-API exact source once.
+Latest exact scope: the complete 33B dialogue script/timer wrapper at
+`0x004231C0`; both real call identities pass canonical cold comparison.
+Its missing incoming references keep boundary confidence at medium.
+The 1750B overlay remains a 1741B frontier; its 10B callback is exact.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +16,22 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiDialogTick.cpp`: exact `gui-dialog-tick` (33B, two REL32 fields).
+  A nonzero ExecuteScript result returns 1; otherwise the embedded timer at
+  +4 advances through the real ZunTimer::Increment and the wrapper returns 0.
+  ExecuteScript's ECX/plain-RET interface is target-reviewed and stays opaque;
+  no substitute parser body was added. Original type/spelling and the absent
+  wrapper references remain unproved. The explicit span has padding on both
+  sides and no interior refs; keep medium boundary confidence.
+  Only the new three-TU context was cold-built. Shared inputs did not change.
+  Evidence: `.analysis/gui-dialog-tick-canonical.result.json`.
+  After edits, replay only `--unit gui-dialog-tick` with the Wine lock.
+
+  The parser at 0x004231F0 has a direct call from GUI Calc at 0x00421CAA.
+  Do not assume that caller uses this out-of-line wrapper. Ghidra's sparse
+  parser body has 6011 addresses; the inventory's 6204B owner also includes
+  physical tails/tables. The wrapper does not prove parser reconstruction.
 
 - `src/GuiOverlay.cpp`: exact `gui-overlay-callback` (10B, one REL32).
   The real 1750B overlay source supplies the private EBX body interface
@@ -43,11 +58,10 @@ carry no exact credit.
   variants all left 1741B; keep the simple source. Original color operations
   and alias knowledge remain a source question; do not add barriers or hints.
 
-  Fresh bounded review of five nearby helpers is in
-  `.analysis/gui-small-remaining-review.txt`. The 33B candidate at 0x004231C0
-  has no Ghidra function or xrefs, so review its explicit physical extent
-  before giving it source/boundary credit:
-  `scripts/repo-python scripts/ghidra.py query .analysis/gui-small-4231c0-span.txt review_span 0x004231C0 0x004231E0`.
+  Fresh bounded reviews are in `.analysis/gui-small-remaining-review.txt`,
+  `.analysis/gui-small-4231c0-span.txt` and
+  `.analysis/gui-small-425a10-span.txt`. The 33B wrapper is now exact above;
+  the remaining getter and squared-distance candidates are the next scope.
 
 - `src/AsciiNumber.cpp`: exact `ascii-number-with-commas` (270B, twelve
   fields). The cold context uses real AsciiInf.cpp; a natural member UDT

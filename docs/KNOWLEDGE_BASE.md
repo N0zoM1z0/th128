@@ -5509,3 +5509,39 @@ frontiers. Shared GuiStageCleanup.hpp edits additionally require GuiLifecycle
 and GuiStageCleanup; AsciiNumber.cpp edits require its own family plus the
 four GUI families. This source dependency scope replaces the earlier narrower
 commands. No full-repository cold replay is needed for these changes.
+
+
+## Dialogue script/timer wrapper: complete 33B exact (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, `src/GuiDialogTick.cpp` reproduces all 33B at
+`0x004231C0..0x004231E0`. The cold primary-TU PDB comparison accepts both
+REL32 fields: +6 to the real script executor at `0x004231F0`, +25 to the real
+ZunTimer::Increment at `0x00402AC0`. No ordinary bytes differ. Evidence:
+`.analysis/gui-dialog-tick-canonical.result.json` and
+`.analysis/gui-dialog-tick-canonical-replay.log`. New credit is one function,
+33B. The first natural candidate already had the complete target code shape.
+
+The wrapper returns 1 for any nonzero script result. For zero, it increments
+the timer embedded at +4 and returns 0. The source uses a partial dialogue
+view and the maintained timer implementation. Its private incoming EAX,
+executor ECX and timer ESI interfaces arise naturally. No register hints,
+fake return/callee, or shared-header modification was needed. The executor
+is an opaque member declaration only; its ECX receiver and observed plain-RET
+integer-return paths are reviewed in `.analysis/gui-dialog-script-abi-review.txt`.
+This does not grant exact credit to the executor or establish its original
+class name/source spelling.
+
+Ghidra has no function at the wrapper and no incoming references were found.
+The explicit `.analysis/gui-small-4231c0-span.txt` decodes all 33B, both returns,
+padding on both sides and zero interior references. Boundary confidence stays
+medium, independent of the successful compiler comparison. The original
+reason for retaining this unreferenced wrapper remains unknown.
+
+The executor has a direct target caller at GUI Calc `0x00421CAA`; do not route
+that call through the wrapper without evidence. Its sparse Ghidra body contains
+6011 addresses and ends at `0x00424978`, whereas the inventory owns 6204B
+through `0x00424A2B`, including the switch tables. Do not use the sparse body
+as its eventual exact comparison extent. Only the new three-TU wrapper family
+was cold-built; unchanged timer consumers needed no replay. After a source
+edit use `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-dialog-tick`.

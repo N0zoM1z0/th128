@@ -28937,3 +28937,20 @@ linkages = [
   { offset = 1676, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
   { offset = 1684, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
 ]
+
+[units.gui-dialog-tick]
+artifact_kind = "linked-pe"
+source = "src/GuiDialogTick.cpp"
+inputs = ["src/GuiDialogTick.hpp"]
+support_sources = ["probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/GuiDialogTick"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GuiDialogTickProbe@8"
+functions = ["th128::GuiDialogScriptState::Tick"]
+symbol = "?Tick@GuiDialogScriptState@th128@@QAEHXZ"
+target_address = 0x004231C0
+size = 33
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?ExecuteScript@GuiDialogScriptState@th128@@QAEHXZ", target = 0x004231F0 },
+  { offset = 25, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+]

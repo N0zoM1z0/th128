@@ -1537,6 +1537,7 @@ th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
+th128::GuiDialogScriptState::Tick
 th128::GuiDialogState::Destroy
 th128::GuiDialogTrace
 th128::GuiDrawCallback

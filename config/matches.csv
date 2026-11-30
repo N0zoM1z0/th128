@@ -576,6 +576,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00422D60,GdGuiObj::CalcHook,7,exact,100.00,gd-gui-calc-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00422D70,th128::GuiDrawCallback,10,exact,100.00,gui-draw-callback,Cold pinned VC10 RTM linked-PE comparison with maintained AnmVm::Draw; complete 10B primary PDB contribution and its single REL32 call field replayed with zero differences. Evidence: .analysis/gui-drawing-canonical-gui-draw-callback.json.
 0x00422D80,th128::GuiOverlayCallback,10,exact,100.00,gui-overlay-callback,"Cold pinned VC10 RTM linked-PE comparison with real overlay, text queue and ANM callees; complete 10B primary PDB contribution and its REL32 call field replayed with zero differences. All nine affected existing exact consumers passed. Evidence: .analysis/gui-overlay-replayed-gui-overlay-callback.json and .analysis/gui-overlay-affected-replay.log."
+0x004231C0,th128::GuiDialogScriptState::Tick,33,exact,100.00,gui-dialog-tick,Cold pinned VC10 RTM linked-PE comparison; complete 33B primary PDB contribution and both REL32 fields replayed with zero differences. Evidence: .analysis/gui-dialog-tick-canonical.result.json.
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
 0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
 0x00425340,th128::Oc1HideGuiAnms,615,exact,100.00,oc1-hide-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)
