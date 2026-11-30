@@ -639,6 +639,7 @@ GtDecrementBomb,0x00427150,function
 GtGlobalsObj::Set44AndUpdateGui,0x00427190,function
 Gauge::GetRank,0x004271C0,function
 ZcaAdvanceStage,0x004273A0,function
+th128::LfbPlayTimeObj::AccumulatePlayTime,0x00427420,function
 GtTimestampObj::Save,0x004274A0,function
 GtAnmClear::Clear,0x004274C0,function
 GtGlobalsObj::Inc60And64,0x004274E0,function

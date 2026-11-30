@@ -1,5 +1,7 @@
 #include "LowFpuWaveB.hpp"
 
+double __cdecl GetElapsedSeconds();
+
 #include <string.h>
 
 namespace th128 {
@@ -133,11 +135,11 @@ void LfbPlayTimeObj::AccumulatePlayTime() {
     if (g_LfbSceneState == -1 || g_LfbSceneState == 3) {
         return;
     }
-    double dt = LfbGetElapsedSeconds() - this->lastTime88;
-    if (dt > 0.0) {
-        g_LfbScoreMgr->playTimeMs += (__int64)(dt * 1000.0);
+    double dt = GetElapsedSeconds() - this->lastTime88;
+    if (dt >= 0.0) {
+        g_LfbScoreMgr->playTimeMs += (__int64)(dt * 100.0);
     }
-    this->lastTime88 = LfbGetElapsedSeconds();
+    this->lastTime88 = GetElapsedSeconds();
 }
 
 } // namespace th128

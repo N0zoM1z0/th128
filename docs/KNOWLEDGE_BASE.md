@@ -4819,3 +4819,77 @@ rejects the extent before field replay:
 shutdown credit is claimed. Tracking validates 1600 mappings, 1503 exact
 functions / 115728 codegen bytes, with authored exact totals 1468 / 114333B.
 Only creation's 106B is net new credit.
+
+## Game shutdown head: play-time units and the remaining aligned frame (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM: the 119B owner at `0x00427420`
+accumulates play time in hundredths of a second, not milliseconds. The target
+multiplier at `0x004A6590` is the double `100.0` (attested bytes
+`0000000000005940`). Its floating comparison admits a zero delta: after
+comparing zero against delta, TEST AH,0x41/JP skips negative and unordered
+values but keeps zero and positive values. The old source used `1000.0` and
+`dt > 0.0`; [LowFpuWaveB.cpp](../src/LowFpuWaveB.cpp) now uses `100.0` and
+`dt >= 0.0`. The legacy field name `playTimeMs` remains for now, but its
+observed units are hundredths. The existing score display independently
+uses `/100` for seconds; its implementation was not changed.
+
+Complete target evidence: `.analysis/game-shutdown-head-callees.txt` (119B,
+five calls, no interior references, following INT3),
+`.analysis/game-play-time-factor.txt`. The owner consumes this in EDI and
+reads its timestamp at +0x88; game shutdown supplies the object rooted at
+`0x004B4CC0`. Replay state +0x74 or scene -1/3 returns before reading the
+clock. A negative/unordered delta still refreshes the timestamp; an accepted
+delta is converted to signed 64-bit hundredths and added at score +0x33B0.
+The conversion call is the archive-classified `__ftol2` entry at `0x0048FAF6`,
+not the separate `__ftol2_sse` entry at `0x0048FAC0`.
+
+The new ordinary two-call probe gives 106B versus the complete 119B target.
+After correcting the comparison, the instruction differences are the target's
+PUSH EBP/MOV EBP,ESP/AND ESP,-8/PUSH ECX prologue and the corresponding
+frame teardown at each return. Target has no physical holes or owned table
+to crop. The first diagnostic also exposed the old TEST AH,5 condition:
+`.analysis/game-play-time-first.log`. Link-normalized diagnostics alone would
+also hide a wrong floating literal binding, so the multiplier was read and
+reviewed independently before changing source.
+
+The accumulator now calls the known global `GetElapsedSeconds` interface.
+Adding its real, already exact SupervisorTime implementation with its
+established profile still gives 106B and does not restore the aligned frame
+(`.analysis/game-play-time-real-clock.log`). This rejects that specific
+missing-callee-body hypothesis; it does not prove why the target keeps the
+frame. The new context contains no synthetic getter, clobber or forced
+address escape, and no alignment hint was added. Canonical frontier
+`game-play-time-accumulate` retains the full 119B target and eight reviewed
+fields without exact credit.
+
+The shared-source change was cold-replayed through its two existing contexts:
+`LowFpuWaveB` (laser-base constructor, cancel-all-lasers, screen fade) and
+`OpusWave20` (one/two/three-VM laser constructors). All six complete owners
+and their fields remain exact. Evidence:
+`.analysis/game-play-time-{lowfpu,opus20}-replay-build.log` and
+`.analysis/game-play-time-replay-*.json`. Existing context sources were not
+modified. No broad replay was needed.
+
+The other head callee, `0x00414210`, is a complete 79B stdcall owner with
+two float arguments and RET 8. It captures ASCII owner `0x004B8920`, constructs
+position `(x,y,0)`, and creates resource script 22/state 23/flags 0 only when
+the pause VM at +0x1C89C is absent. Resource is +0x1C894. Six direct calls
+from four analyzer callers and no interior references are reviewed in
+`.analysis/game-shutdown-head-callees.txt`. Reuse the real MotherAsciiState,
+AnmId and AnmResource types when writing this helper; its result slot reuses
+the incoming first-argument stack slot in the target. No source or exact
+credit is claimed for that owner yet.
+
+For the larger 1233B shutdown, provisional decompilation is retained in
+`.analysis/game-shutdown-decompile.c` and the target-call/source ledger map
+in `.analysis/game-shutdown-callee-map.tsv`. Ghidra's extraout-ECX parameters
+are not valid ABI declarations. The complete attested instruction span is
+still `.analysis/game-shutdown-span.txt`; cross-check each private callee
+before composing the existing destructor implementations.
+
+The canonical cold GamePlayTime build reproduces one complete 106B PDB
+contribution; `compare-linked-function.py --unit game-play-time-accumulate`
+rejects the declared 119B extent before replaying fields. Evidence:
+`.analysis/game-play-time-canonical-{build,compare}.log`. Tracking validates
+1601 mappings with the unchanged 1503 exact functions / 115728 codegen bytes.
+The source correction, not this frontier's comparison, is the advance here.

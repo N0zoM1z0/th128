@@ -17,6 +17,23 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/LowFpuWaveB.cpp`: fixes play-time accumulation at `0x00427420` to
+  hundredths (`100.0`) and a nonnegative delta (`>= 0.0`). Complete target
+  review and constant bytes prove both corrections. New frontier
+  `game-play-time-accumulate` gives 106B versus the aligned 119B target;
+  canonical comparison rejects the extent before its eight field bindings.
+  The real exact clock body does not recover this frame. All six existing
+  exact consumers across LowFpuWaveB/OpusWave20 passed scoped cold replay.
+  No new exact credit for this owner. See the final knowledge-base section.
+
+  Next write the 79B pause-VM helper at `0x00414210` using MotherAsciiState,
+  AnmId and real AnmResource. Target takes two floats, constructs `(x,y,0)`
+  and creates script 22/state 23/flags 0 only if the pause VM is missing.
+  Its complete evidence is `.analysis/game-shutdown-head-callees.txt`;
+  next useful command:
+  `rg -n -A 75 '^address: 0x00414210' .analysis/game-shutdown-head-callees.txt`.
+  This is another missing callee of the larger game shutdown.
+
 - `src/TitleConstruction.cpp`: exact `title-create` and `title-constructor`.
   Net new credit is 106B; the existing 201B constructor owner is replaced,
   not duplicated. TitleInf now embeds the observed menu/timer/thread members

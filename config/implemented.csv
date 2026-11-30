@@ -1545,6 +1545,7 @@ th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
 th128::LdCreateProcessAndWait
+th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
 th128::MotherLifecycle::~MotherLifecycle
