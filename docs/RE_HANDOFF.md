@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: the 352B timed screen-shake callback at `0x00457110`
-in `src/ScreenShakeB.cpp`. Its canonical cold comparison passed the complete
-owner and all 14 fields. Two callback address references support its boundary.
+Latest added exact scope: screen-effect Create (79B) and ResetTimer (59B)
+in `src/ScreenEffectFactory.cpp`. Both canonical cold comparisons passed.
+ResetTimer has no incoming references and retains medium boundary confidence.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,13 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/ScreenEffectFactory.cpp`: exact Create at `0x004572B0` and ResetTimer
+  at `0x00457320`, including all four linkage fields. Ordinary allocation,
+  implicit timer construction, memset and real Start give the 79B factory;
+  inline Initialize/reset gives the 59B timer owner. The shared layout now
+  names flags +0 and state +0x2C. All 11 existing exact consumers passed
+  scoped cold replay across OpusWave10/19/22 and ScreenShakeB contexts.
 
 - `src/ScreenShakeB.cpp`: exact `screen-shake-b-calc` (352B). Decay uses
   unsigned addition before float conversion, while phase comparisons remain
@@ -131,6 +138,7 @@ scripts/repo-python scripts/replay-exact-units.py --source src/AlignedTextDraw.c
 scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit screen-shake-b-calc
+scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp
 ```
 
 ## Next useful work

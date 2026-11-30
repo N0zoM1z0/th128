@@ -1273,12 +1273,14 @@ RswScoreFile::RswScoreFile
 RunAdaptiveFrame
 RunTimedFrame
 RunVsyncFrame
+ScreenEffect::Create
 ScreenEffect::OnCalcFade
 ScreenEffect::OnDeleted
 ScreenEffect::OnDrawFadeInner
 ScreenEffect::OnDrawFadePlayfield
 ScreenEffect::OnDrawFadeScreen
 ScreenEffect::OnDrawRectPlayfield
+ScreenEffect::ResetTimer
 ScreenEffect::Start
 SetChainElemCallback46C3A0
 SetGlobalMatrix4x4

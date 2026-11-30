@@ -4379,3 +4379,40 @@ blocks timer/RNG updates and returns 1. Existing source names `g_SfwPaused`
 and `g_SfwStage` remain identity hypotheses, not established game semantics.
 The callback's timer is the real owner field at +0x30. No fabricated helper
 body, ABI adjustment or register hint is needed.
+
+## Screen-effect allocation and embedded timer reset (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[ScreenEffectFactory.cpp](../src/ScreenEffectFactory.cpp) recovers allocation
+at `0x004572B0` (79B) and timer reset at `0x00457320` (59B). The shared
+[owner layout](../src/OpusWave10.hpp) remains 0x44 bytes; formerly opaque
+fields are flags at +0 and the state word at +0x2C.
+
+The factory uses ordinary `new Ow10ScreenEffect`, then `memset` of the whole
+object, ORs flags with 2, and calls the real Start with six logical inputs.
+The implicit timer constructor naturally emits the pre-memset AND clearing
+bit 0 at +0x40. LTCG passes draw priority in EDI and the other five factory
+inputs on the stack; Start receives the owner in ESI. The three target calls
+are operator new `0x0047296C`, memset `0x0047BB30`, Start `0x00457360`.
+Keeping the existing complete Start probe and real Chain/ThreadInf support
+reproduces this without special ABIs or helper stubs. Both diagnostic builds
+retain the full 79B/35-instruction owner with zero normalized differences.
+
+Reset writes 1 to +0x2C, calls the real inline timer Initialize, then resets
+currentF/current/previous to 0/0/-1. Its contribution is 59B/16 instructions,
+with one DIR32 to game speed `0x004B6F58` and a natural private EAX receiver.
+Its padded target span has no incoming references, so boundary confidence
+remains medium despite the complete byte comparison. The factory has five
+incoming calls and high boundary confidence. Attested evidence:
+`.analysis/screen-effect-create-review.txt` and
+`.analysis/screen-effect-create-tail.txt`; diagnostic evidence:
+`.analysis/screen-effect-factory-{first,reset}.log`.
+
+Canonical cold comparison passed both complete owners and all four linkage
+fields: `.analysis/pending/screen-effect-{create,reset-timer}.result.json`.
+The layout edit required the 11 existing exact consumers in four contexts
+(OpusWave10/19/22 and ScreenShakeB), all of which passed scoped cold replay
+in `.analysis/screen-effect-factory-consumers.log`. Their sources, probes
+and profiles were unchanged. Rebuild this new pair with
+`scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp`.
+Keep replay scoped to this pair when only ScreenEffectFactory.cpp changes.

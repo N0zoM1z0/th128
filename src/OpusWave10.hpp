@@ -21,7 +21,8 @@ int __fastcall Ow10EffectDeleted(void *arg);   // 0x00457270
 
 // ---- 0x00457360: start a screen effect ----
 struct Ow10ScreenEffect {
-    unsigned char pad00[8];
+    unsigned int flags;
+    unsigned char pad04[4];
     ChainElem *calcElem;   // +0x08
     ChainElem *drawElem;   // +0x0C
     int type;              // +0x10
@@ -31,10 +32,13 @@ struct Ow10ScreenEffect {
     int param20;           // +0x20
     int param24;           // +0x24
     int param28;           // +0x28
-    unsigned char pad2C[4];
+    int state2C;
     ZunTimer timer;        // +0x30
 
     void Start(int type, int duration, int param20, int param24, int param28, int drawPriority);
+    void ResetTimer();
 };
+
+Ow10ScreenEffect *__stdcall Ow10CreateScreenEffect(int type, int duration, int param20, int param24, int param28, int drawPriority);
 
 } // namespace th128

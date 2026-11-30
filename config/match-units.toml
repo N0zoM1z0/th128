@@ -28239,3 +28239,37 @@ linkages = [
   { offset = 298, type = "DIR32", symbol = "?g_SfwShakeY@th128@@3MA", target = 0x004D3388 },
   { offset = 316, type = "DIR32", symbol = "?g_SfwShakeY@th128@@3MA", target = 0x004D3388 },
 ]
+
+[units.screen-effect-create]
+artifact_kind = "linked-pe"
+source = "src/ScreenEffectFactory.cpp"
+inputs = ["src/OpusWave10.hpp"]
+support_sources = ["probes/screen-effect-factory-context.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/ThreadInf.cpp"]
+output_dir = "build/match-linked/ScreenEffectFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ScreenEffectFactoryProbe@16"
+functions = ["ScreenEffect::Create"]
+symbol = "?Ow10CreateScreenEffect@th128@@YGPAUOw10ScreenEffect@1@HHHHHH@Z"
+target_address = 0x004572B0
+size = 79
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 30, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 61, type = "REL32", symbol = "?Start@Ow10ScreenEffect@th128@@QAEXHHHHHH@Z", target = 0x00457360 },
+]
+
+[units.screen-effect-reset-timer]
+artifact_kind = "linked-pe"
+source = "src/ScreenEffectFactory.cpp"
+inputs = ["src/OpusWave10.hpp"]
+support_sources = ["probes/screen-effect-factory-context.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/ThreadInf.cpp"]
+output_dir = "build/match-linked/ScreenEffectFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ScreenEffectFactoryProbe@16"
+functions = ["ScreenEffect::ResetTimer"]
+symbol = "?ResetTimer@Ow10ScreenEffect@th128@@QAEXXZ"
+target_address = 0x00457320
+size = 59
+linkages = [
+  { offset = 38, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]
