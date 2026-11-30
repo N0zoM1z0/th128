@@ -28596,3 +28596,20 @@ linkages = [
   { offset = 86, type = "REL32", symbol = "?GetElapsedSeconds@@YANXZ", target = 0x00455160 },
   { offset = 104, type = "REL32", symbol = "?GetElapsedSeconds@@YANXZ", target = 0x00455160 },
 ]
+
+[units.pause-vm-create-if-missing]
+artifact_kind = "linked-pe"
+source = "src/PauseVmCreation.cpp"
+inputs = ["src/PauseVmCreation.hpp"]
+support_sources = ["probes/pause-vm-creation-context.cpp", "src/MotherCallbacks.cpp", "src/CleanBatchC.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/AnmVmScript.cpp"]
+output_dir = "build/match-linked/PauseVmCreation"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PauseVmCreationProbe@40"
+functions = ["th128::EnsurePauseVm"]
+symbol = "?EnsurePauseVm@th128@@YGXMM@Z"
+target_address = 0x00414210
+size = 79
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_MotherAsciiState@th128@@3PAUMotherAsciiState@1@A", target = 0x004B8920 },
+  { offset = 59, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+]

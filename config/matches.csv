@@ -378,6 +378,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004141E0,EclTestInputMask,15,exact,100.00,ecl-test-input-mask,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004141F0,EclGet84::Get,7,exact,100.00,ecl-get-84,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x00414200,EclIsZ0::IsZero,8,exact,100.00,ecl-is-zero-0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
+0x00414210,th128::EnsurePauseVm,79,exact,100.00,pause-vm-create-if-missing,linked-pe cold replay exact match (79B)
 0x00414260,EclNoOp414260,1,exact,100.00,ecl-noop-414260,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x00414270,EclGet68::Get,4,exact,100.00,ecl-get-68,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004142A0,EclSet4B8930Field60,18,exact,100.00,ecl-set-4b8930-field60,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp

@@ -387,6 +387,7 @@ AnmHelpers::StopVmInterrupt3,0x004141D0,function
 EclTestInputMask,0x004141E0,function
 EclGet84::Get,0x004141F0,function
 EclIsZ0::IsZero,0x00414200,function
+th128::EnsurePauseVm,0x00414210,function
 EclNoOp414260,0x00414260,function
 EclGet68::Get,0x00414270,function
 EclSet4B8930Field60,0x004142A0,function

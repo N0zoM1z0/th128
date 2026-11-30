@@ -4893,3 +4893,32 @@ rejects the declared 119B extent before replaying fields. Evidence:
 `.analysis/game-play-time-canonical-{build,compare}.log`. Tracking validates
 1601 mappings with the unchanged 1503 exact functions / 115728 codegen bytes.
 The source correction, not this frontier's comparison, is the advance here.
+
+
+## Pause VM creation: real result value and incoming-slot reuse (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[PauseVmCreation.cpp](../src/PauseVmCreation.cpp) exactly reconstructs the
+complete 79B owner at `0x00414210`. Canonical cold unit
+`pause-vm-create-if-missing` passed the complete primary-TU PDB contribution
+and both reviewed fields, with zero differences. Evidence:
+`.analysis/pending/pause-vm-create-if-missing.result.json`,
+`.analysis/pause-vm-creation-bank.log`. The first natural source candidate
+already gave 79B/27 instructions with zero normalized differences
+(`.analysis/pause-vm-creation-first.log`).
+
+The function takes two float arguments and returns with RET 8. It builds
+`(x,y,0)`, captures the real MotherAsciiState view, and creates resource script
+22/state 23/flags 0 only if the pause VM ID is zero. The new AnmId local is
+returned by value from the real AnmResource API, then stored in the captured
+owner. VC10 naturally reuses the dead incoming x slot for the hidden result;
+there is no source alias between float x and the ID and no forced stack slot.
+The two fields bind ASCII global `0x004B8920` and CreateVm `0x004670B0`.
+This caller's acceptance gives no exact credit to the still-frontier callee.
+
+The context extends the real MotherCallbacks family, including its runtime
+CreateVm caller and AnmVmScript body, preserving the observed private calling
+convention. Shared sources/headers are unchanged; only this new family needed
+a cold build. Complete target flow and its six direct references from four
+analyzer callers are in `.analysis/game-shutdown-head-callees.txt`; no
+external interior reference or physical hole is omitted.

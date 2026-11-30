@@ -545,7 +545,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004141E0,0x004141EE,reviewed,high,ecl-test-input-mask-boundary,Verified exact VC10 /GL linked-pe extent
 0x004141F0,0x004141F6,reviewed,high,ecl-get-84-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414200,0x00414207,reviewed,high,ecl-is-zero-0-boundary,Verified exact VC10 /GL linked-pe extent
-0x00414210,0x0041425E,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x00414210..0x0041425E (79 bytes) ends with ret; then padding-then-start 0x00414260
+0x00414210,0x0041425E,reviewed,high,pause-vm-create-if-missing-boundary,target-exact
 0x00414260,0x00414260,reviewed,high,ecl-noop-414260-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414270,0x00414273,reviewed,high,ecl-get-68-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414280,0x00414298,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414280..0x00414298 (25 bytes) ends with ret; then padding-then-start 0x004142A0; WEAK: no call, jump, pointer or vtable reference found"
