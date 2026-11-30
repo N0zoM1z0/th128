@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: the two BossDead/BossEscape VM-bank restart
-owners in `src/EclVmRestart.cpp` (202B each). Both canonical cold comparisons
-passed; their unreferenced boundaries retain medium confidence.
+Latest added exact scope: the 352B timed screen-shake callback at `0x00457110`
+in `src/ScreenShakeB.cpp`. Its canonical cold comparison passed the complete
+owner and all 14 fields. Two callback address references support its boundary.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,13 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/ScreenShakeB.cpp`: exact `screen-shake-b-calc` (352B). Decay uses
+  unsigned addition before float conversion, while phase comparisons remain
+  signed. Real Chain callback registration preserves ECX; a direct-only
+  probe instead let LTCG choose a private argument register. Existing Rng
+  and ZunTimer support and their profiles are unchanged. See the final
+  knowledge-base section for measured failures and target field evidence.
 
 - `src/BgmFadeDispatch.cpp`: new `bgm-fade-dispatch` frontier at `0x00436100`,
   226B vs the complete 243B target. Calls the real four CSoundView fade methods
@@ -123,6 +130,7 @@ scripts/repo-python scripts/replay-exact-units.py --source src/StageValueHelpers
 scripts/repo-python scripts/replay-exact-units.py --source src/AlignedTextDraw.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/MotionPopupHelpers.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
+scripts/repo-python scripts/replay-exact-units.py --unit screen-shake-b-calc
 ```
 
 ## Next useful work

@@ -1149,6 +1149,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00456EF0,SfwScreenEffect::OnCalcFlash,203,exact,100.00,screen-fade-wave-on-calc-flash,linked-pe cold replay exact match (203B)
 0x00456FC0,ScreenEffect::OnDrawRectPlayfield,80,exact,100.00,ow11-rect-draw-playfield,linked-pe cold replay exact match (80B)
 0x00457010,SfwScreenEffect::OnCalcShakeA,246,exact,100.00,screen-fade-wave-on-calc-shake-a,linked-pe cold replay exact match (246B)
+0x00457110,th128::Ow10ShakeBCalc,352,exact,100.00,screen-shake-b-calc,linked-pe cold replay exact match (352B)
 0x00457270,ScreenEffect::OnDeleted,27,exact,100.00,ow12-screen-effect-deleted,linked-pe cold replay exact match (27B)
 0x00457360,ScreenEffect::Start,400,exact,100.00,ow10-screen-effect-start,linked-pe cold replay exact match (400B)
 0x004574F0,LwbSimpleChainOwner::~LwbSimpleChainOwner,166,exact,100.00,lwb-simple-chain-dtor,compare-linked-function.py --unit lwb-simple-chain-dtor

@@ -4341,3 +4341,41 @@ the complete PDB extent before field replay
 selectors, including the final REL32 tail transfer, agree with the attested
 instruction dump. They have not passed a matching-owner replay. Only this
 new context was cold-built; the existing exact sound family was not replayed.
+
+## Timed screen shake: unsigned decay arithmetic and callback ownership (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[ScreenShakeB.cpp](../src/ScreenShakeB.cpp) exactly reconstructs the complete
+352B owner at `0x00457110`. Canonical unit `screen-shake-b-calc` passed its
+cold linked comparison, including all 14 DIR32/REL32 fields and call identities.
+The PDB section contribution is exactly 352B; difference count is zero.
+Evidence: `.analysis/screen-shake-b-review.txt`,
+`.analysis/pending/screen-shake-b-calc.result.json` and
+`.analysis/screen-shake-b-bank.log`. No shared executable input changed.
+
+Two address references (`0x00407BD9`, `0x00457459`) identify this as a callback;
+there are no external interior references. The existing exact ScreenEffect
+Start owner registers this callback for type 8, priority 15. Expressing real
+Chain registration in the probe preserves the target's incoming ECX; a
+sole direct caller lets LTCG choose EDI and produces 339B. The probe retains
+real Rng and ZunTimer support with their established profiles.
+
+The owner compares its three timing phases using signed integer sums. Its
+decay numerator instead adds the three parameters as unsigned integers before
+converting to float; the divisor is unsigned too. Converting only after a
+signed sum yields a 348B owner: VC10 reuses the comparison sum and emits an
+extra TEST instead of the target's separate ADD/sign-correction path. An
+ordinary inline comparison helper still gives 348B. Unsigned addition before
+conversion reproduces all 352B/131 instructions naturally. Attested constant
+`0x004A6660` is float 2^32 (`0000804f`), used by both unsigned conversions;
+see `.analysis/screen-shake-b-constant.txt`. Diagnostic logs are
+`.analysis/screen-shake-b-{first,registered,value-compare,unsigned-sum}.log`.
+
+The +0x1C integer scales the amplitude; +0x20/+0x24/+0x28 control attack,
+hold and decay. Two independent GetU32 calls on Rng `0x004D2AE0` select
+zero/positive/negative offsets for X `0x004D3384` and Y `0x004D3388`.
+Nonzero `0x004D2AD4` returns chain result 7; the object guard at `0x004B8954`
+blocks timer/RNG updates and returns 1. Existing source names `g_SfwPaused`
+and `g_SfwStage` remain identity hypotheses, not established game semantics.
+The callback's timer is the real owner field at +0x30. No fabricated helper
+body, ABI adjustment or register hint is needed.
