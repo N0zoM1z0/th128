@@ -2,7 +2,9 @@
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
 Latest added exact scopes: formatted aligned text, stage timer setter and
-four separately compiled transition progress helpers. Totals are in PROGRESS.md.
+four separately compiled transition progress helpers. Code checkpoint `e64cdff`
+is pushed to origin/main. No build/analyzer job from this session remains running.
+Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -76,6 +78,12 @@ at the end of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). A private scalar-double
 expression experiment is retained under `.analysis/transitionsteps-float-double.cpp`;
 its casts left the 336B code shape unchanged, so do not repeat that approach.
 The 607B sibling at `0x0041EB00` still needs a distinct source type identity.
+
+`Pbg::MemFile::Seek` is a concrete 112B-vs-107B frontier in the complete
+real class TU. Its original source is restored; explicit shared failure labels
+made it worse (119B). The existing normal-COFF frontier also rejects 112B,
+so do not vary its compiler profile. A new small probe and the final knowledge-base
+section retain the exact command and target vtable evidence.
 
 For another context, re-run `scripts/repo-python scripts/wip/ctx.py`.
 The 735B StageFog interpolator at `0x004068F0` is a candidate for the

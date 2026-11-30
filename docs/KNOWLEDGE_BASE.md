@@ -3959,3 +3959,36 @@ vector operators did not fix the target x87 operand order; float `1.0f` and
 Hermite weight to `(3.0 - 2.0*t)*t*t` reached a 332B float owner but retained
 53 normalized instruction differences and shortened the vector owners.
 The original Step candidates remain unchanged and non-exact.
+
+## MemFile Seek: preserve the real virtual context (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM: `Pbg::MemFile::Seek` at `0x00450FE0`
+remains non-exact. Attested review `.analysis/leaf-state-review.txt` finds
+two vtable data references at `0x004A4934` and `0x004A497C`, no external
+interior references, and the complete 107B owner.
+
+An isolated Seek-only TU with only direct probe calls lets LTCG change the
+virtual method to a private register convention and remove its standard
+frame. That is not the target ABI. Use the complete real
+`src/PbgMemFile.cpp`, including its destructor/vtable-producing context:
+
+```bash
+scripts/repo-python scripts/wip/wip.py PbgMemFileSeek src/PbgMemFile.cpp \
+  probes/pbg-memfile-seek-context.cpp PbgMemFileSeekProbe@12 \
+  'Seek@MemFile:0x00450FE0:107'
+```
+
+The unmodified source gives 112B with the correct __thiscall/ret-8 ABI:
+ESI is saved too late and FILE_BEGIN owns a second failure return. Routing
+failures through an explicit shared label, either after the switch or in
+the FILE_CURRENT case, instead gave 119B and duplicated the positive path.
+Both experiments were retained under `.analysis/pbg-memfile-shared-failure-*.cpp`
+and the original source was restored byte for byte.
+
+This source also has seven existing normal-COFF exact units and a maintained
+`pbg-memfile-seek` frontier with the same original normal profile. A bounded
+build/strict comparison of that existing frontier also returned 112B and
+rejected the full extent (`0x70` vs `0x6B`), recorded in
+`.analysis/pbg-memfile-existing-context.result.json`. No profile was changed
+and no /GL owner was converted. This is a source/control-flow frontier,
+not a reason to repeat compiler-profile variants. No Seek exact row was added.
