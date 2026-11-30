@@ -3873,3 +3873,24 @@ A separate float-only expression experiment (`.analysis/transitionsteps-float-do
 the integer Step stayed at 335B with only its six address fields differing.
 These casts do not resolve the qword temporary or x87 scheduling. The
 canonical source was not changed by this experiment.
+
+## Formatted text with last-entry alignment (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+108B owner `0x00401900` is represented by
+[src/AsciiAlignedText.cpp](../src/AsciiAlignedText.cpp), canonical unit
+`ascii-create-aligned-text-format`. The independent partial derived view
+reuses the existing AsciiInf layout without changing shared headers.
+The whole AsciiInf probe plus real `AsciiInf.cpp` and `ZunTimer.cpp` support
+naturally reproduces the ESI receiver and EDI result slot.
+
+The function formats into a 256-byte local with `vsprintf`, calls
+`CreateText`, then sets `entries[textCount - 1].alignmentX = 1` before
+returning the ID. Target displacement `0x9AC` is
+`0x9E4 - 0x164 + 0x12C`: entry-array base minus one stride plus alignmentX.
+The update is unconditional, including when CreateText hits its capacity;
+do not add a success/null guard absent from the target. Private complete
+boundary/reference review: `.analysis/ascii-aligned-text-review.txt`
+(no external interior references; four callers). The canonical comparison
+covers all bytes and four address fields (cookie, vsprintf, CreateText,
+security-check call). Original class names remain hypotheses.

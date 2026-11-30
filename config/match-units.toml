@@ -27745,3 +27745,22 @@ linkages = [
   { offset = 296, type = "REL32", symbol = "?TransitionEase@th128@@YGMIM@Z", target = 0x0046B190 },
   { offset = 326, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
+
+[units.ascii-create-aligned-text-format]
+artifact_kind = "linked-pe"
+source = "src/AsciiAlignedText.cpp"
+inputs = ["src/AsciiAlignedText.hpp"]
+support_sources = ["probes/ascii-aligned-text-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/AsciiAlignedText"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiAlignedTextProbe@20"
+functions = ["AsciiAlignedText::CreateAlignedTextF"]
+symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ"
+target_address = 0x00401900
+size = 108
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 35, type = "REL32", symbol = "_vsprintf", target = 0x00472A7B },
+  { offset = 61, type = "REL32", symbol = "?CreateText@AsciiInf@@QAE?AUAsciiTextId@@PBUZunVec3@@PBD@Z", target = 0x004015F0 },
+  { offset = 100, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]

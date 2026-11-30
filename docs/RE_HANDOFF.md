@@ -1,8 +1,7 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest code checkpoint: `09b06b0` (pushed to origin/main). No build or analyzer
-job from this session remains running.
+Latest added exact scope: formatted aligned text at `0x00401900` (108B).
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -13,6 +12,11 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/AsciiAlignedText.cpp`: `0x00401900` (108B), full canonical cold
+  comparison passed. Formats with vsprintf, creates text, and unconditionally
+  sets the last entry's alignmentX. Real AsciiInf/ZunTimer support; shared
+  sources unchanged. Unit: `ascii-create-aligned-text-format`.
 
 - `7457276`: four StageFog operators/constructor, +240 authored exact bytes.
   New primary `src/StageFogOperators.cpp`, existing StageInterp probe unchanged.
@@ -47,6 +51,7 @@ Rebuild only when these contexts change:
 scripts/repo-python scripts/replay-exact-units.py --source src/StageFogOperators.cpp
 scripts/repo-python scripts/replay-exact-units.py --source src/EclArgDecode.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit transition-step-int
+scripts/repo-python scripts/replay-exact-units.py --source src/AsciiAlignedText.cpp
 ```
 
 ## Next useful work
