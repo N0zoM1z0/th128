@@ -47,9 +47,12 @@ struct GuiStageState {
     AnmId label5898;
     int values[10];
     AnmId id58C4;
-    unsigned char unknown58C8[8];
+    unsigned int unknown58C8;
+    AnmId id58CC;
     AnmId id58D0;
-    unsigned char unknown58D4[0x0C];
+    AnmId id58D4;
+    int field58D8;
+    unsigned int unknown58DC;
     ZunTimer timer58E0;
     ChainElem *chain58F4;
     unsigned int unknown58F8;

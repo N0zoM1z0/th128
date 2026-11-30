@@ -5355,8 +5355,8 @@ The explicit span review `.analysis/gui-overlay-draw-span.txt` decodes all
 1750 bytes without that truncation. The body carries the GUI in EBX, uses a
 0x20-byte local frame, and ends by restoring the ASCII state and returning 1.
 Its sole caller, callback `0x00422D80..0x00422D89`, has the same 10B ECX-to-EBX
-bridge shape as the newly exact draw callback. Neither overlay owner has
-source/exact credit yet. Review: `.analysis/gui-overlay-draw-review.txt`.
+bridge shape as the newly exact draw callback. At that initial review neither overlay owner had
+source/exact credit; the later implementation is recorded below. Review: `.analysis/gui-overlay-draw-review.txt`.
 
 This body formats/enqueues ASCII text rather than calling the VM renderer
 directly. Its complete callee set is:
@@ -5425,3 +5425,87 @@ are unchanged. Rebuild after a formatter edit with
 The overlay review also corrects an earlier interpretation: VM +0x3F3 is
 color alpha, not font. AsciiInf receives it at color +0x1C84F; its independent
 font field is +0x1C854. Preserve those distinct fields in the overlay source.
+
+## GUI overlay: real 1750B source frontier and callback context (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM `/GL /Ob1 /Oy-`,
+`src/GuiOverlay.cpp` now implements the complete overlay owner at
+`0x00422680..0x00422D55`. Its candidate owns 1741B/420 instructions against
+1750B/423; it has no exact credit. Canonical `gui-overlay-draw` records all
+86 target address fields. These cover all six real callees, global state,
+float constants and format literals. Do not truncate the owner to accept a
+prefix or extend the candidate into padding. Full boundary/target evidence:
+`.analysis/gui-overlay-draw-span.txt`, `.analysis/gui-overlay-format-review.txt`,
+`.analysis/gui-overlay-constants.txt`, `.analysis/gui-overlay-extra-data.txt`.
+The private decompilation is a hypothesis only.
+
+The source reuses AsciiInf/AsciiNumberText, AnmManager::GetVmById,
+AnmHelpers::DeleteVmByIdPtr and Mc1DecodeEncodedPair. The stats instance at
+`0x004B8934` already has the maintained CardInf layout: +0x94 is its completed
+frame count and +0xA8 its encoded duration. No stats or ASCII shared header
+was changed. GUI +0x58CC and +0x58D4 are VM IDs; +0x58D8 gates the latter
+block. The shared GUI header splits only those unknown ranges, retaining
+all following offsets and size. Its existing exact consumers require replay.
+
+The completed-frame display divides by 60, caps the integer seconds at 999,
+and prints `(frames % 60) * 100 / 60` as the fractional part. Its decoded
+comparison uses the real checksum decoder. VM +0x3F3 supplies color alpha.
+The last Boss display instead reads the already-separated GUI words +0x5A24
+and +0x5A28 directly; it does not divide them again. The real VM at +0x4E90
+supplies that display's color and X scale. The source includes the observed
+second bonus-ID lookup and its unconditional alpha read; it does not invent
+an additional null-handling path.
+
+Known differences include the initial alpha/position register preparation,
+the lifetime of the timer-ID pointer, vector-assignment scheduling and Boss
+argument registers. The candidate also removes the world-VM alpha write
+before the following whole-color assignment; the target retains it. Returning
+a reference to the packed alpha byte, explicitly capturing the timer-ID
+pointer, and assigning a complete AsciiColor value all left the same
+1741B/420-instruction candidate. Keep the simple field form and real APIs.
+Snapshots/logs: `.analysis/gui-overlay-{first,alpha,timer-id,color-value}.*`.
+No profile search, artificial clobber or fake callee was used.
+
+The corresponding `0x00422D80` callback is 10B, with its sole REL32 field at
++4 naming the actual overlay owner. The real body generates its EBX save,
+ECX-to-EBX transfer and call naturally. The original explicit callback versus
+compiler-generated adapter spelling remains unproved. A diagnostic complete
+field comparison passed in `.analysis/gui-overlay-mkunit.log`; the canonical
+cold comparison now also passes in
+`.analysis/gui-overlay-replayed-gui-overlay-callback.json`.
+The unrelated older untracked Ght probe uses Sleep/volatile sink stand-ins;
+it is not part of this context and confers no exact credit.
+
+The expanded context also leaves the old Draw at 137B/138B and the resource
+initializer at 301B with its same three scheduling differences:
+`.analysis/gui-overlay-support-frontiers.log`. Do not repeat those prior
+source variants on the assumption that the overlay solved their contexts.
+
+
+The canonical callback comparison accepts all 10B of the primary PDB
+contribution and its REL32 at +4 with zero differences. The nine affected
+existing owners also pass complete extent/field comparison in
+`.analysis/gui-overlay-affected-replay.log`. Only six relevant families were
+cold-built: the new overlay, three expanded registration contexts and two
+shared-GUI-header consumers. Stats and ASCII implementations/headers remain
+unchanged. The existing formatter family therefore required no further cold
+replay in this batch. The new credit is one function / 10B.
+
+Four affected frontiers were compared separately. Overlay (1741/1750), Draw
+(137/138) and shutdown (788/749) reject their complete primary PDB extents;
+resource initialization retains its 301B extent but rejects the exhaustive
+field offsets. Current results are in
+`.analysis/gui-overlay-canonical-{gui-overlay-draw,gui-draw,gui-resource-initialize,gui-shutdown}.json`
+and `.analysis/gui-overlay-canonical-owner-sizes.txt`. These remain failures,
+not partial exact scores. The overlay nevertheless recovers the 0x20 frame,
+two vector slots and the member result temporaries through ordinary C++.
+The last Boss format is confirmed as `%.2d` at `0x004A2258` by the attested
+`.analysis/gui-overlay-boss-format.txt`; do not bind a guessed duplicate pool
+address.
+
+After an overlay-source change, replay GuiOverlay.cpp, GuiDrawing.cpp,
+GuiConstruction.cpp and GuiResources.cpp, then compare their affected
+frontiers. Shared GuiStageCleanup.hpp edits additionally require GuiLifecycle
+and GuiStageCleanup; AsciiNumber.cpp edits require its own family plus the
+four GUI families. This source dependency scope replaces the earlier narrower
+commands. No full-repository cold replay is needed for these changes.

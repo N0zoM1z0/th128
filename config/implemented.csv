@@ -1529,6 +1529,7 @@ th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
 th128::DrawGui
+th128::DrawGuiOverlay
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunStack::Push
@@ -1539,6 +1540,7 @@ th128::ExitMotherScenes
 th128::GuiDialogState::Destroy
 th128::GuiDialogTrace
 th128::GuiDrawCallback
+th128::GuiOverlayCallback
 th128::GuiStageState::CleanupForStageChange
 th128::GuiStageState::ClearDialogue
 th128::GuiStageState::ClearRowState

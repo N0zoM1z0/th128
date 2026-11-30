@@ -813,10 +813,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00421090,0x004210AB,reviewed,high,gd-gui-destroy-global-boundary,Verified exact VC10 /GL linked-pe extent
 0x004210B0,0x004225ED,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004210B0..0x004225ED (5438 bytes) ends with ret; then padding-then-start 0x004225F0; 10 filler hole(s)
 0x004225F0,0x00422679,reviewed,high,gui-draw-boundary,"Complete contiguous 138B owner, one callback caller, no interior references, six-byte loop alignment and following padding retained."
-0x00422680,0x00422D55,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00422680..0x00422D55 (1750 bytes) ends with ret; then padding-then-start 0x00422D60
+0x00422680,0x00422D55,reviewed,high,gui-overlay-draw-boundary,"Complete contiguous 1750B owner through the final RET; following padding; one callback caller, no external interior references; 86 target fields."
 0x00422D60,0x00422D66,reviewed,high,gd-gui-calc-hook-boundary,Verified exact VC10 /GL linked-pe extent
 0x00422D70,0x00422D79,reviewed,high,gui-draw-callback-boundary,"Complete contiguous 10B callback, one registration data reference, no direct callers or interior references, following padding."
-0x00422D80,0x00422D89,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00422D80..0x00422D89 (10 bytes) ends with ret; then padding-then-start 0x00422D90
+0x00422D80,0x00422D89,reviewed,high,gui-overlay-callback-boundary,Complete 10B address-registered callback; one REL32 to the complete 1750B overlay owner; no interior references.
 0x00422D90,0x00423107,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00422D90..0x00423107 (888 bytes) ends with ret; then padding-then-start 0x00423110
 0x00423110,0x004231BA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00423110..0x004231BA (171 bytes) ends with ret; then padding-then-start 0x004231C0
 0x004231C0,0x004231E0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004231C0..0x004231E0 (33 bytes) ends with ret; then padding-then-start 0x004231F0; WEAK: no call, jump, pointer or vtable reference found"

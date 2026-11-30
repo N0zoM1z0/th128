@@ -1,10 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the 270B comma-number formatter at `0x004017F0`,
-now using the real AsciiInf::CreateText implementation and member result ABI.
-It replaces the legacy formatter record once; exact totals are unchanged.
-The next source is the complete 1750B GUI overlay and its 10B callback.
+Latest exact scope: the 10B GUI overlay callback at `0x00422D80`, generated
+with the complete real overlay source and its actual text/ANM callees.
+All nine affected existing exact consumers passed scoped cold replay.
+The overlay body remains a complete 1741B-vs-1750B frontier with 86 fields.
+The 270B comma formatter was also replaced by its real-API exact source once.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +18,37 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/GuiOverlay.cpp`: exact `gui-overlay-callback` (10B, one REL32).
+  The real 1750B overlay source supplies the private EBX body interface
+  naturally. The body remains 1741B/420 instructions versus 1750B/423;
+  canonical `gui-overlay-draw` rejects its complete extent before 86 fields.
+  No body credit. The source restores the text state, uses real queue/VM/
+  duration APIs and copies color alpha, not font. Full observations, failed
+  natural variants and private evidence are in the last knowledge section.
+
+  Only six affected families were cold-built: the new overlay family,
+  three expanded registration families and the two shared-header consumers.
+  All ten units passed (new callback plus nine existing). Four affected
+  frontiers were compared separately: overlay 1741/1750, draw 137/138,
+  resource initialization 301B with its existing field-offset failure,
+  shutdown 788/749. None gained exact credit. Evidence:
+  `.analysis/gui-overlay-affected-replay.log` and
+  `.analysis/gui-overlay-canonical-owner-sizes.txt`.
+
+  After changing only the overlay, replay its four real-source families:
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiOverlay.cpp --source src/GuiDrawing.cpp --source src/GuiConstruction.cpp --source src/GuiResources.cpp`.
+  A shared GuiStageCleanup.hpp edit additionally requires GuiLifecycle.cpp
+  and GuiStageCleanup.cpp. Then compare the affected frontiers explicitly.
+  Packed-alpha reference, named timer-ID pointer and whole-color-value
+  variants all left 1741B; keep the simple source. Original color operations
+  and alias knowledge remain a source question; do not add barriers or hints.
+
+  Fresh bounded review of five nearby helpers is in
+  `.analysis/gui-small-remaining-review.txt`. The 33B candidate at 0x004231C0
+  has no Ghidra function or xrefs, so review its explicit physical extent
+  before giving it source/boundary credit:
+  `scripts/repo-python scripts/ghidra.py query .analysis/gui-small-4231c0-span.txt review_span 0x004231C0 0x004231E0`.
+
 - `src/AsciiNumber.cpp`: exact `ascii-number-with-commas` (270B, twelve
   fields). The cold context uses real AsciiInf.cpp; a natural member UDT
   return recovers result ESI, value ECX and stack position with RET 4.
@@ -25,10 +57,11 @@ carry no exact credit.
   remain unchanged. Explicit-output and free-value-return candidates were
   280B and 276B; keep the natural member-return form. Evidence and commands
   are in the final knowledge section. Shared ASCII inputs did not change.
-  Replay only this family after edits:
-  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit ascii-number-with-commas`.
+  The new overlay now makes four GUI families real consumers of this source.
+  After a formatter edit replay AsciiNumber.cpp plus GuiOverlay.cpp,
+  GuiDrawing.cpp, GuiConstruction.cpp and GuiResources.cpp.
 
-  The next overlay source must copy VM color **alpha** at +0x3F3 into
+  The overlay source copies VM color **alpha** at +0x3F3 into
   AsciiInf color alpha at +0x1C84F. The previous knowledge note incorrectly
   called this a font byte. Real font is at +0x1C854. The attested full span,
   constants and formatter review are under `.analysis/gui-overlay-*`.
@@ -54,16 +87,16 @@ carry no exact credit.
   consumers passed their scoped cold replay. No shared source/header changed,
   so the other five stage/lifecycle units were not rebuilt.
 
-  After changing only this source, replay its callback and the two registered
+  After changing only this source, replay its callback and the three real-source
   consumer families with:
-  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiDrawing.cpp --source src/GuiConstruction.cpp --source src/GuiResources.cpp`.
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiDrawing.cpp --source src/GuiConstruction.cpp --source src/GuiResources.cpp --source src/GuiOverlay.cpp`.
   Then compare `gui-draw` and `gui-resource-initialize` explicitly; both remain
   expected frontier failures. The next source question is the real renderer/
   caller context for the final manager/VM argument preparation. The paired
   1750B overlay draw and its 10B callback have fresh target evidence in
   `.analysis/gui-overlay-draw-review.txt` and the complete untruncated
-  `.analysis/gui-overlay-draw-span.txt`; read the complete span before writing
-  that source. Its callback at `0x00422D80` has no exact credit yet. The
+  `.analysis/gui-overlay-draw-span.txt`; use the complete span when changing
+  that source. Its callback at `0x00422D80` is now exact. The
   ordinary review is truncated; the explicit span decodes all 1750 bytes.
   Its six callees and initial unknown GUI fields are listed in the final
   knowledge section. It formats/enqueues ASCII text and returns 1.
@@ -93,8 +126,8 @@ carry no exact credit.
   Five stage/lifecycle owners and the two construction owners all passed
   scoped cold comparison. The construction context now includes the real
   resource source and runtime callers. For changes only to GuiResources.cpp,
-  rebuild its family plus GuiConstruction; header changes additionally affect
-  GuiLifecycle/GuiStageCleanup. No other shared implementation changed.
+  rebuild its family plus GuiConstruction, GuiDrawing and GuiOverlay; header
+  changes additionally affect GuiLifecycle/GuiStageCleanup.
 
   Next useful command for this frontier:
   `scripts/repo-python scripts/compare-linked-function.py --unit gui-resource-initialize`.
