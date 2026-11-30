@@ -1165,6 +1165,7 @@ GetElapsedSeconds,0x00455160,function
 CreateGameWindow,0x00455320,function
 InitializeSupervisorRenderState,0x00455A70,function
 LsDisableImeDll,0x00455DA0,function
+th128::CheckStartupShortcut,0x00455DD0,function
 LsShowCursorWrap,0x00455F40,function
 WswResolveShortcut,0x00456050,function
 th128::Zc2ConfigDialogProc,0x00456190,function

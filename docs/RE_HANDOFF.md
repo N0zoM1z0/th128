@@ -16,6 +16,13 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/StartupShortcut.cpp`: source-present frontier `startup-shortcut-check`
+  at `0x00455DD0`, 353B vs the complete 355B target. Corrects the old candidate's
+  title-dependent flag update: clear 0x40 for any non-null startup title,
+  otherwise set it. The unwanted aligned ESP frame remains; adding the real
+  timing caller did not remove it. Real Win32SysWave/FileSystem support and
+  their profiles are unchanged. See the final knowledge-base section.
+
 - `src/EclVmRestart.cpp`: exact `ecl-bank-restart-boss-dead` at `0x0041E460`
   and `ecl-bank-restart-boss-escape` at `0x0041E530`. Each walks eight VM
   slots at +0x5C, resets the +0x1434 timer, frees asynchronous contexts/nodes,
@@ -105,6 +112,16 @@ scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 ```
 
 ## Next useful work
+
+Startup shortcut detection is a concrete source/context frontier, not a compiler
+flag search. The normal diagnostic has no eight-byte alignment; `/GL` adds it.
+The real WinMain caller is itself aligned, but modeling its subsequent
+GetElapsedSeconds call did not change the candidate. The private timing probe
+and both measured logs are retained. A more complete caller/source explanation
+is needed before further alignment experiments.
+After a source change, build only `startup-shortcut-check` with
+`flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit startup-shortcut-check`,
+then run `scripts/repo-python scripts/compare-linked-function.py --unit startup-shortcut-check`.
 
 The StageFog Step candidate now isolates two remaining issues: in mode 7
 the target loads end.f0 before copying start; in mode 17's velocity update

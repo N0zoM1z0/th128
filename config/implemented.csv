@@ -1530,6 +1530,7 @@ th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::Bz2LzssAddString
 th128::Cb1InputState::Update
+th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr

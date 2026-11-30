@@ -1751,7 +1751,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00455560,0x00455A63,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00455560..0x00455A63 (1284 bytes) ends with ret; then padding-then-start 0x00455A70
 0x00455A70,0x00455D91,reviewed,high,supervisor-initialize-render-state-boundary,"Complete 802-byte contiguous owner; five direct callers, no interior references or owned tables; all 37 absolute fields declared. Initial PUSH ECX reserves a local float slot with no live incoming argument."
 0x00455DA0,0x00455DC3,reviewed,high,LsDisableImeDll-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x00455DD0,0x00455F32,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00455DD0..0x00455F32 (355 bytes) ends with ret; then padding-then-start 0x00455F40
+0x00455DD0,0x00455F32,reviewed,high,startup-shortcut-check-boundary,"Attested complete 355B owner and following padding, one WinMain caller and no external interior references. Private reviews .analysis/startup-shortcut-review.txt and .analysis/startup-shortcut-caller-review.txt."
 0x00455F40,0x00455F47,reviewed,high,LsShowCursorWrap-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00455F50,0x0045604F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00455F50..0x0045604F (256 bytes) ends with ret; then adjacent-start 0x00456050
 0x00456050,0x00456181,reviewed,high,wsw_resolve_shortcut-boundary,Direct target extent

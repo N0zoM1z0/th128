@@ -4201,3 +4201,53 @@ boundaries are delimited and compared, but retain medium confidence; these
 exact bodies do not prove that a game path reaches them. `EnemyVmBank` and
 `RestartTimerVm` are partial source-view names, not recovered original types.
 Only the new canonical context was cold-built; no full replay was run.
+
+## Startup shortcut detection: correct flag flow, unresolved aligned frame (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[StartupShortcut.cpp](../src/StartupShortcut.cpp) is a non-exact 353B candidate
+for the complete 355B owner at `0x00455DD0`. Unit `startup-shortcut-check`
+is a maintained frontier, with all 18 target field bindings recorded. Its
+extra `and esp,-8` makes locals ESP-relative and reverses the two path-buffer
+placements. The target uses an ordinary EBP frame. No exact credit is claimed.
+Attested target/caller review: `.analysis/startup-shortcut-review.txt` and
+`.analysis/startup-shortcut-caller-review.txt`.
+
+The target initializes STARTUPINFOA, reads module path and console title into
+261-byte buffers, then queries startup info. If lpTitle is non-null it clears
+global flag 0x40, regardless of the file/extension checks; if lpTitle is null
+it sets that bit. For a valid title it resolves `.lnk` names in a do/while
+loop or copies the title, then sets `0x004D3998` when the result differs from
+the module path. Its final result is 0 for a nonzero `0x004DB7E8`, otherwise
+-1. The `.lnk` bytes at `0x004A51C0` were read through attested Ghidra in
+`.analysis/startup-shortcut-string.txt`.
+
+The older `WswCheckShortcutLaunch` candidate had a different flag flow: it
+cleared 0x40 only in its changed-path return, set it on other non-null-title
+paths, and left it unchanged for null. Its file-exists helper was also a probe
+stub. The new isolated owner uses the real `FileSystem::FileExists` and real
+`WswResolveShortcut`, with their established support profiles. Their sources
+and accepted contexts were not edited. The old candidate is not an exact unit.
+
+The first linked context produces 353B/113 instructions vs target 355B/111
+(`.analysis/startup-shortcut-first-full.log`). A normal-COFF diagnostic, used
+only to distinguish local lowering from LTCG effects, gives 363B with an
+ordinary 0x258 EBP frame (`.analysis/startup-shortcut-normal-diagnostic.asm`).
+The maintained owner retains `/GL`; no compiler profile was varied.
+
+The actual WinMain at `0x004539D0` has an aligned 0x112C frame, calls this
+owner at `0x00453AA2`, and later initializes frame timestamps with
+GetElapsedSeconds at `0x00453C74`/`0x00453C8B`. A bounded probe reproducing
+that check-before-timing call relationship, using real SupervisorTime.cpp
+with its original profile, still gives the same 353B candidate and keeps
+alignment inside both callees. That disproves the simple sibling-timing-call
+explanation; it does not recover WinMain. Private probe/log:
+`.analysis/startup-shortcut-timing-probe.cpp` and
+`.analysis/startup-shortcut-timing-caller.log`. The maintained frontier uses
+the smaller original probe without timing support.
+The canonical cold build reproduced 353B; its strict comparison rejected
+the complete PDB extent before field replay, recorded in
+`.analysis/startup-shortcut-canonical.result.json`. The 18 target selectors
+agree with the attested instruction dump; this is not a successful linkage
+replay against a matching candidate. No shared input changed, so no existing
+exact family needed a cold rebuild.
