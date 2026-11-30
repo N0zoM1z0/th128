@@ -800,7 +800,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004200D0,0x004200DA,reviewed,high,gd-table-66c-get-boundary,Verified exact VC10 /GL linked-pe extent
 0x004200E0,0x00420197,reviewed,high,cbg-gui-ctor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004201A0,0x00420218,reviewed,high,gui-initialize-boundary,"Complete contiguous 121B owner, single factory caller, no interior references and following padding."
-0x00420220,0x0042034C,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00420220..0x0042034C (301 bytes) ends with ret; then padding-then-start 0x00420350
+0x00420220,0x0042034C,reviewed,high,gui-resource-initialize-boundary,"Complete contiguous 301B owner, two reviewed callers, no interior references, following padding; loop alignment retained."
 0x00420350,0x0042037D,reviewed,high,ow22-preload-front-anm-boundary,target-exact
 0x00420380,0x004203B4,reviewed,high,ow19-release-front-anm-boundary,target-exact
 0x004203C0,0x00420A6B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x004203C0..0x00420A6B (1708 bytes) ends with ret; then padding-then-start 0x00420A70; 3 filler hole(s)
@@ -863,7 +863,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425BA0,0x00425BA5,reviewed,high,gd-get-4b4d08-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425BB0,0x00425BB5,reviewed,high,gd-get-4b4cfc-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425BC0,0x00425BC5,reviewed,high,gd-get-4b4d00-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425BD0,0x00425BD0,reviewed,high,gd-noop-425bd0-boundary,Verified exact VC10 /GL linked-pe extent
+0x00425BD0,0x00425BD0,reviewed,high,gui-dialog-trace-boundary,"Complete one-byte RET owner, one reviewed caller with two stack arguments, no interior references and following padding."
 0x00425BE0,0x00425BE2,reviewed,high,gd-set-0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425BF0,0x00425BF5,reviewed,high,gd-get-4b4cc0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425C00,0x00425C03,reviewed,high,gd-get-04-boundary,Verified exact VC10 /GL linked-pe extent

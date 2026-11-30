@@ -12,7 +12,6 @@ GuiStageState::GuiStageState() {
     g_GuiStageState = this;
 }
 
-int __stdcall InitializeGuiResources(GuiStageState *gui);
 int __fastcall GuiCalcCallback(void *gui);
 int __fastcall GuiDrawCallback(void *gui);
 int __fastcall GuiOverlayCallback(void *gui);

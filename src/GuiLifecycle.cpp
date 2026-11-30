@@ -83,7 +83,7 @@ GuiStageState::~GuiStageState() {
     AnmManager *manager = g_AnmManager;
     manager->MarkResourceVmsForDelete(resource);
     manager->ReleaseAnm(27);
-    rows[0].state = 0;
+    rows[0].resource = NULL;
     g_GuiStageState = NULL;
 }
 

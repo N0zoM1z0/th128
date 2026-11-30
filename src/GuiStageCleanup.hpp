@@ -24,7 +24,7 @@ struct GuiVmStorage {
 };
 
 struct GuiRowState {
-    int state;
+    AnmResource *resource;
     unsigned char unknown004[0x0C];
     int current;
     unsigned char unknown014[0x3C];
@@ -52,14 +52,19 @@ struct GuiStageState {
     unsigned char unknown58D4[0x0C];
     ZunTimer timer58E0;
     ChainElem *chain58F4;
-    unsigned char unknown58F8[0x0C];
+    unsigned int unknown58F8;
+    int scoreSnapshot;
+    unsigned int unknown5900;
     GuiRowState rows[3];
     unsigned char unknown5A00[4];
     unsigned int flags;
     ZunTimer timer5A08;
     GuiDialogState *dialog;
     void *dialogTable;
-    unsigned char unknown5A24[0x10];
+    int field5A24;
+    unsigned int unknown5A28;
+    int field5A2C;
+    unsigned int unknown5A30;
     AnmResource *resource;
     unsigned int unknown5A38;
     int field5A3C;
@@ -76,5 +81,6 @@ struct GuiStageState {
 extern GuiStageState *g_GuiStageState;
 extern unsigned int g_GuiStageFlags;
 extern void *g_SavedGuiDialogTable;
+int __stdcall InitializeGuiResources(GuiStageState *gui);
 
 } // namespace th128

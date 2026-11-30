@@ -816,7 +816,6 @@ GdGuiFlags::GetFlag4
 GdGuiObj::CalcHook
 GdGuiObj::DestroyGlobal
 GdGuiObj::DestroySelf
-GdNoOp425BD0
 GdOff40::Get
 GdOff464::Get
 GdPair::Diff
@@ -1538,6 +1537,7 @@ th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
 th128::GuiDialogState::Destroy
+th128::GuiDialogTrace
 th128::GuiStageState::CleanupForStageChange
 th128::GuiStageState::ClearDialogue
 th128::GuiStageState::ClearRowState
@@ -1549,6 +1549,7 @@ th128::Ib1PollInputMain
 th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
+th128::InitializeGuiResources
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::MergeJoystickInput

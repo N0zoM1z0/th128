@@ -574,6 +574,7 @@ Stats::DecodeEncodedPair,0x00420020,function
 GdTable66C::GetEntry,0x004200D0,function
 CbgGuiObj::CbgGuiObj,0x004200E0,function
 th128::GuiStageState::Initialize,0x004201A0,function
+th128::InitializeGuiResources,0x00420220,function
 AnmSlots::PreloadFront,0x00420350,function
 AnmSlots::ReleaseFront,0x00420380,function
 th128::GuiStageState::ClearDialogue,0x00420A70,function
@@ -619,7 +620,7 @@ GdGet4B4D04,0x00425B90,function
 GdGet4B4D08,0x00425BA0,function
 GdGet4B4CFC,0x00425BB0,function
 GdGet4B4D00,0x00425BC0,function
-GdNoOp425BD0,0x00425BD0,function
+th128::GuiDialogTrace,0x00425BD0,function
 GdSet0::Set,0x00425BE0,function
 GdGet4B4CC0,0x00425BF0,function
 GdGet04::Get,0x00425C00,function

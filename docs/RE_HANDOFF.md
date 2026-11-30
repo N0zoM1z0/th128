@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: GUI Initialize, 121B at `0x004201A0`, in
-`src/GuiConstruction.cpp`. Canonical cold comparison passed the complete
-owner and all twelve fields. The 146B creation factory now uses the real
-ESI-receiver initialization and replaces its old view without duplicate credit.
-Both existing changed-header contexts passed all five scoped exact comparisons.
+Latest source scope: GUI resource initialization, complete 301B/88 instructions
+at `0x00420220`, in `src/GuiResources.cpp`. Its final timer-store scheduling
+and score-field offset remain frontier. The 1B release trace now uses the
+correct ellipsis-only caller model and replaces the older view once.
+All seven existing GUI exact consumers passed scoped cold comparisons.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +17,37 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiResources.cpp`: new `gui-resource-initialize` frontier (301B),
+  with all sixteen target fields recorded. The strict comparator rejects
+  the score-field offset: candidate +266 versus target +272. The whole
+  primary PDB contribution is 301B/88 instructions; three normalized
+  scheduling differences remain at the final timer reset. No exact credit.
+  Keep the simple inline reset and existing aggregate score view. Assignment
+  swaps, float setters, nested/by-value helpers and a combined creation TU
+  did not solve this; private logs and failed snapshots are in the final
+  knowledge section. Do not repeat those variants without new evidence.
+
+  `gui-dialog-trace` is the complete exact 1B release logger at `0x00425BD0`.
+  Its sole caller pushes format/path; the empty ellipsis-only source keeps
+  those pushes naturally and replaces the old no-argument GdNoOp view once.
+  The format bytes are confirmed as `%s load Skip\n`. The header now names
+  +0x5904 as a resource pointer, +0x58FC as a score snapshot and two -1 fields.
+
+  Five stage/lifecycle owners and the two construction owners all passed
+  scoped cold comparison. The construction context now includes the real
+  resource source and runtime callers. For changes only to GuiResources.cpp,
+  rebuild its family plus GuiConstruction; header changes additionally affect
+  GuiLifecycle/GuiStageCleanup. No other shared implementation changed.
+
+  Next useful command for this frontier:
+  `scripts/repo-python scripts/compare-linked-function.py --unit gui-resource-initialize`.
+  Its current field-offset rejection is expected. Continue with the real
+  draw body/callback at `0x004225F0`/`0x00422D70` using
+  `cat .analysis/gui-draw-callback-review.txt`: the real callee is
+  AnmVm::Draw(manager), not the legacy manager-side DrawVm view. Recover
+  its private EAX-VM interface from the real AnmDraw.cpp body. The old 138B
+  draw owner is already exact; the 10B callback has no credit yet.
 
 - `src/GuiConstruction.cpp`: exact `gui-initialize` (121B, twelve fields)
   and `gui-create` (146B, seven fields). Net new credit is 121B. Real ANM
@@ -32,12 +63,10 @@ carry no exact credit.
   storage view wrapping AnmVm construction. Its 12B wrapper is not the original
   116B callback. Do not replace the old Cbg constructor exact record yet.
 
-  Next implement the complete 301B resource initializer at `0x00420220`.
-  It has two callers; +0x5904 stores an ANM resource pointer, while the
-  existing row field's `state` name/type is provisional. Next useful command:
-  `cat .analysis/gui-init-registration-review.txt`. Then inspect the format
-  bytes at `0x004A27A0` and the real ZunTimer::SetCurrent body before editing.
-  Only replay this family after changing its source:
+  The resource initializer is now implemented as the frontier above. The
+  expanded real-source context passed both complete construction owners and
+  all their fields in `.analysis/gui-resources-construction-consumers-replay.log`.
+  Replay this family when its real resource dependency changes:
   `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiConstruction.cpp`.
 
 - `src/GuiLifecycle.cpp`: exact `gui-clear-dialogue` (381B). Three 0x54-byte

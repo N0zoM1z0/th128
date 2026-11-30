@@ -31,7 +31,7 @@ void GuiStageState::CleanupForStageChange() {
     }
     if ((g_GuiStageFlags & 9u) == 0) {
         g_AnmManager->ReleaseAnm(27);
-        gui->rows[0].state = 0;
+        gui->rows[0].resource = NULL;
         if (gui->dialogTable != NULL) {
             free(gui->dialogTable);
             gui->dialogTable = NULL;

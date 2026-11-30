@@ -608,7 +608,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425BA0,GdGet4B4D08,6,exact,100.00,gd-get-4b4d08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425BB0,GdGet4B4CFC,6,exact,100.00,gd-get-4b4cfc,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425BC0,GdGet4B4D00,6,exact,100.00,gd-get-4b4d00,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
-0x00425BD0,GdNoOp425BD0,1,exact,100.00,gd-noop-425bd0,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00425BD0,th128::GuiDialogTrace,1,exact,100.00,gui-dialog-trace,"Cold pinned VC10 RTM linked-PE comparison; complete one-byte primary PDB contribution, no fields and zero differences. Evidence: .analysis/gui-resources-canonical-gui-dialog-trace.json."
 0x00425BE0,GdSet0::Set,3,exact,100.00,gd-set-0,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425BF0,GdGet4B4CC0,6,exact,100.00,gd-get-4b4cc0,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425C00,GdGet04::Get,4,exact,100.00,gd-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp

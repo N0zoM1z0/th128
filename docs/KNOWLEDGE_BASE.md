@@ -5250,7 +5250,7 @@ failed and should not be repeated without new evidence:
 Logs and source snapshots stay private under `.analysis/gui-resources-*`,
 including `first`, `reset`, `ordered`, `float-current`, `score-owner`,
 `nested-reset`, `value-inline` and `unified`. Small later experiments reused
-unchanged support objects and produced no receipt; canonical acceptance still
+unchanged support objects and produced no receipt; canonical checks still
 used a complete cold family build. No profile search, register hints or
 barriers were added.
 
@@ -5259,3 +5259,35 @@ cold families after the header/type changes:
 `.analysis/gui-resources-old-consumers-replay.log`. The complete destructor
 contribution remains 788B against 749B; its current strict extent rejection is
 `.analysis/gui-resources-shutdown-compare.log`. No destructor credit.
+
+The two established construction owners also passed complete cold comparison
+after replacing the resource dependency anchor with its real implementation
+and runtime resource callers: `.analysis/gui-resources-construction-consumers-replay.log`.
+Together with the earlier five, all seven existing GUI exact consumers passed.
+Only the new resource family and the three affected existing families were
+cold-built. The resource source now resets inline, so the unused ZunTimer.cpp
+support was removed from these new contexts; its shared source is unchanged.
+The canonical candidate still has exactly 301B/88 instructions and three
+normalized scheduling differences (`.analysis/gui-resources-canonical-normalized.log`).
+
+## GUI draw callback: use the real VM draw interface next (2026-11-30)
+
+The Japanese v1.00a GUI draw body at `0x004225F0` owns 138B and receives
+its GUI in EBX. It draws eight VMs at +0x10 and eight at +0x2750 with stride
+0x4E8; it conditionally draws +0x5378 if enemy-manager +0x5C names a boss
+whose +0x50AC bits 5 and 0 are both clear. It returns 1. The sole caller is
+the complete 10B callback at `0x00422D70`, which preserves EBX, copies ECX
+into it, calls the body, restores EBX and returns. The callback is registered
+by GUI Initialize; it has no direct call references or interior references.
+Full attested evidence: `.analysis/gui-draw-callback-review.txt`.
+
+The actual draw calls go to `0x00461B00`: `AnmVm::Draw(AnmManager *)`,
+with VM in EAX and manager on the stack. The old CbkAnmMgr::DrawVm(void *)
+view does not express that API. Reuse the maintained AnmVm layout and real
+AnmDraw.cpp implementation to recover this private interface naturally;
+do not add a custom-register declaration or fake rendering callee. The
+138B legacy owner is already exact, so replace it only after a full new
+comparison and do not duplicate credit. The 10B callback is still non-exact.
+The same query found no Ghidra function at `0x00422D60`; this does not revoke
+its existing 7B exact owner. Review its explicit physical span if changing
+that owner; Ghidra boundaries remain provisional.
