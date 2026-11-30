@@ -602,6 +602,7 @@ GdGet4B4D50Bit2,0x004259C0,function
 GdSet4B4D50Bit2,0x004259D0,function
 GdStageOwner::Set6C,0x004259E0,function
 GdStageOwner::SetStageIdx,0x004259F0,function
+th128::GetGuiRoundedValue,0x00425A10,function
 GdReplayMgr::GetSubByte0ABit0,0x00425A40,function
 GdStageOwner::GetFlag4,0x00425A50,function
 AnmHelpers::StopVmInterrupt8,0x00425A60,function
@@ -617,6 +618,7 @@ GdGetB0::Get,0x00425B00,function
 GdGetA4::Get,0x00425B10,function
 GdGet4B4D2C,0x00425B20,function
 GdOff464::Get,0x00425B30,function
+th128::GuiPoint2D::DistanceSquared,0x00425B40,function
 GdStageOwner::GetFlag3,0x00425B60,function
 GdGet4D33CC,0x00425B70,function
 GdStageOwner::GetFlag5,0x00425B80,function

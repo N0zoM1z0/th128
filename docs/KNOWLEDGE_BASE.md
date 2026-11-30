@@ -5545,3 +5545,48 @@ through `0x00424A2B`, including the switch tables. Do not use the sparse body
 as its eventual exact comparison extent. Only the new three-TU wrapper family
 was cold-built; unchanged timer consumers needed no replay. After a source
 edit use `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-dialog-tick`.
+
+
+## GUI value helpers: 32B exact distance, 38B quantization frontier (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, the first natural GuiPoint2D::DistanceSquared
+expression in `src/GuiValueHelpers.cpp` matches all 32B at
+`0x00425B40..0x00425B5F`. Canonical cold evidence:
+`.analysis/gui-point-distance-squared-canonical.result.json` and
+`.analysis/gui-value-helpers-canonical-replay.log`. Its complete primary PDB
+contribution has no address fields and zero byte differences. It computes
+`(x-other.x)^2 + (y-other.y)^2` and rounds the float result through its local
+store/reload before returning ST0. This ECX/other EAX arise naturally from the
+ordinary member and runtime pointer caller.
+
+The two-coordinate source view does not establish the original type identity.
+The attested `.analysis/gui-small-remaining-review.txt` covers all 32B and
+shows no incoming/interior references. The next helper starts directly at
+`0x00425B60`; it is not owned padding or part of this math function. Keep
+medium boundary confidence separate from exact codegen. Only the new two-TU
+family was cold-built; shared source/headers are unchanged. New exact credit
+is one function / 32B.
+
+The same family implements the complete 38B getter at `0x00425A10..35` as
+`value - value % 10`, where value is signed state +0x1C divided by 100.
+This truncates to a multiple of ten toward zero, including negative inputs;
+its game-specific meaning remains unproved. Attested physical span, padding,
+no incoming/interior references and the single DIR32 field at +7 are in
+`.analysis/gui-small-425a10-span.txt`. The binding is g_RibGameState +0x1C
+at `0x004B4CDC`; no guessed field/address alias was added.
+
+The complete canonical getter contribution is 44B against 38B. The target
+uses signed IDIV with divisor 10 in ESI, while VC10 expands the direct
+remainder expression into reciprocal multiplication and a scaled quotient.
+An explicit div() candidate instead produced 51B and an extra CRT call.
+Sources/logs: `.analysis/gui-value-helpers-div-call.cpp`,
+`.analysis/gui-value-helpers-first.log`, `.analysis/gui-value-helpers-modulo.log`.
+`gui-rounded-value` remains frontier; its canonical comparator rejects the
+complete extent in `.analysis/gui-rounded-value-canonical-compare.log`.
+There are no known callers to establish a different divisor specialization
+context. Do not invent one or vary compiler profiles to force acceptance.
+
+After source edits, cold-replay `gui-point-distance-squared` with the Wine
+lock and explicitly compare `gui-rounded-value`. The dialogue-wrapper family
+has no dependency on this new source and needs no replay for these edits.

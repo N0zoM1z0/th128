@@ -839,7 +839,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004259D0,0x004259D7,reviewed,high,gd-set-4b4d50-bit2-boundary,Verified exact VC10 /GL linked-pe extent
 0x004259E0,0x004259E3,reviewed,high,gd-stage-set-6c-boundary,Verified exact VC10 /GL linked-pe extent
 0x004259F0,0x00425A06,reviewed,high,gd-stage-set-idx-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425A10,0x00425A35,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00425A10..0x00425A35 (38 bytes) ends with ret; then padding-then-start 0x00425A40; WEAK: no call, jump, pointer or vtable reference found"
+0x00425A10,0x00425A35,reviewed,medium,gui-rounded-value-boundary,"Complete 38B physical span, padding on both sides and no incoming/interior refs; sole DIR32 field at +7 binds state +0x1C."
 0x00425A40,0x00425A4F,reviewed,high,gd-replay-sub-bit0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425A50,0x00425A5C,reviewed,high,gd-stage-get-flag4-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425A60,0x00425A6F,reviewed,high,ow13-stop-vm-interrupt8-boundary,target-exact
@@ -855,7 +855,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425B10,0x00425B16,reviewed,high,gd-get-a4-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425B20,0x00425B25,reviewed,high,gd-get-4b4d2c-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425B30,0x00425B35,reviewed,high,gd-off-464-get-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425B40,0x00425B5F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425B40..0x00425B5F (32 bytes) ends with ret; then adjacent-start 0x00425B60; WEAK: no call, jump, pointer or vtable reference found"
+0x00425B40,0x00425B5F,reviewed,medium,gui-point-distance-squared-boundary,Complete contiguous 32B owner through RET at 0x00425B5F; next helper starts immediately at 0x00425B60; no incoming or interior refs.
 0x00425B60,0x00425B6C,reviewed,high,gd-stage-get-flag3-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425B70,0x00425B75,reviewed,high,gd-get-4d33cc-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425B80,0x00425B8C,reviewed,high,gd-stage-get-flag5-boundary,Verified exact VC10 /GL linked-pe extent

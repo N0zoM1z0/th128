@@ -603,6 +603,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425B10,GdGetA4::Get,7,exact,100.00,gd-get-a4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425B20,GdGet4B4D2C,6,exact,100.00,gd-get-4b4d2c,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425B30,GdOff464::Get,6,exact,100.00,gd-off-464-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00425B40,th128::GuiPoint2D::DistanceSquared,32,exact,100.00,gui-point-distance-squared,"Cold pinned VC10 RTM linked-PE comparison; complete 32B primary PDB contribution, zero address fields and zero byte differences. Evidence: .analysis/gui-point-distance-squared-canonical.result.json."
 0x00425B60,GdStageOwner::GetFlag3,13,exact,100.00,gd-stage-get-flag3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425B70,GdGet4D33CC,6,exact,100.00,gd-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00425B80,GdStageOwner::GetFlag5,13,exact,100.00,gd-stage-get-flag5,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp

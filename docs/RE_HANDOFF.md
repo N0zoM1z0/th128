@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 33B dialogue script/timer wrapper at
-`0x004231C0`; both real call identities pass canonical cold comparison.
-Its missing incoming references keep boundary confidence at medium.
+Latest exact scopes: the complete 33B dialogue script/timer wrapper at
+`0x004231C0` and 32B squared-distance helper at `0x00425B40`.
+Both passed canonical cold comparison; absent incoming references keep their
+boundary confidence at medium. The 38B rounded-value getter is a 44B frontier.
 The 1750B overlay remains a 1741B frontier; its 10B callback is exact.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
@@ -16,6 +17,29 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiValueHelpers.cpp`: exact `gui-point-distance-squared` (32B, no
+  address fields), plus `gui-rounded-value` frontier (44B versus 38B, one
+  target DIR32 at +7). The point method's first expression already matches
+  every byte, including the final float store/reload. Its source is a partial
+  two-coordinate view; original type identity remains unproved.
+
+  The getter computes `value - value % 10` after state +0x1C / 100. Target
+  uses signed IDIV 10; the direct expression uses reciprocal multiplication.
+  Calling div() instead produced 51B and an extra CRT call. Both failures are
+  retained; do not invent a constant divisor argument or change profiles to
+  force the target shape. Only the new two-TU context needed cold replay;
+  no shared inputs changed. Evidence:
+  `.analysis/gui-point-distance-squared-canonical.result.json` and
+  `.analysis/gui-rounded-value-canonical-compare.log`.
+  After edits replay `--unit gui-point-distance-squared`, then compare
+  `--unit gui-rounded-value` explicitly, using the Wine lock for the build.
+
+  Next useful source scope: the target-reviewed 49B/55B VM actions at
+  0x00425100/0x00425300 in `.analysis/gui-small-remaining-review.txt`.
+  Reuse the real AnmResource::CreateVm AnmId return and ANM delete interfaces;
+  the second action reads the player at 0x004B8A80, resource +0x10. Do not
+  confuse this global with Mother/ASCII state or add an explicit output ABI.
 
 - `src/GuiDialogTick.cpp`: exact `gui-dialog-tick` (33B, two REL32 fields).
   A nonzero ExecuteScript result returns 1; otherwise the embedded timer at
