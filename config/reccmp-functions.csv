@@ -1006,10 +1006,11 @@ TaScoreMgrExact::AreAll6Cleared,0x00445100,function
 TaScoreMgrExact::GetTable660,0x00445140,function
 TaScoreMgrExact::SetAllClearFlags,0x00445160,function
 TaHelpMgr::SetFloat12C,0x00445190,function
-TaTitleMgrExact::TaTitleMgrExact,0x004451B0,function
+th128::TitleInf::TitleInf,0x004451B0,function
 LwbTitleBootWait,0x00445280,function
 CbeInit445330,0x00445330,function
 th128::TitleInf::~TitleInf,0x00445450,function
+th128::TitleInf::Create,0x004456C0,function
 TaTitleMgrExact::DestroyGlobal,0x00445730,function
 TaTitleMgrExact::DestroySelf,0x00445750,function
 Tb1UpdateOptionsVolume,0x00447BA0,function

@@ -19144,24 +19144,6 @@ linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_TaHelpMgr@@3PAUTaHelpMgr@@A", target = 0x004B8A58 },
 ]
 
-[units.TaTitleMgrExact_ctor]
-artifact_kind = "linked-pe"
-source = "src/TitleArchiveHelpers.cpp"
-support_sources = ["probes/title-archive-helpers-context.cpp"]
-output_dir = "build/match-linked/TitleArchiveHelpers"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "TitleArchiveHelpersProbe@92"
-functions = ["TaTitleMgrExact::TaTitleMgrExact"]
-symbol = "??0TaTitleMgrExact@@QAE@XZ"
-target_address = 0x004451b0
-size = 201
-linkages = [
-  { offset = 2, type = "DIR32", symbol = "??_7TaTitleMgrExact@@6B@", target = 0x004A46CC },
-  { offset = 152, type = "DIR32", symbol = "?g_TaSub10Vtbl@TaSub10@@2PAXA", target = 0x004A6050 },
-  { offset = 181, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
-  { offset = 194, type = "DIR32", symbol = "?g_TaTitleMgr@@3PAUTaTitleMgrExact@@A", target = 0x004B8A9C },
-]
-
 [units.TaTitleMgrExact_DestroyGlobal]
 artifact_kind = "linked-pe"
 source = "src/TitleArchiveHelpers.cpp"
@@ -28545,4 +28527,47 @@ linkages = [
   { offset = 570, type = "DIR32", symbol = "?g_TitleInf@th128@@3PAVTitleInf@1@A", target = 0x004B8A9C },
   { offset = 580, type = "DIR32", symbol = "??_7ThreadInf@@6B@", target = 0x004A6050 },
   { offset = 585, type = "REL32", symbol = "?Stop@ThreadInf@@QAEXXZ", target = 0x0046ACF0 },
+]
+
+[units.title-constructor]
+artifact_kind = "linked-pe"
+source = "src/TitleConstruction.cpp"
+inputs = ["src/TitleShutdown.hpp"]
+support_sources = ["probes/title-construction-context.cpp", "src/TitleShutdown.cpp", "src/MotherShutdown.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/ReplayWave1.cpp"]
+support_profiles = { "src/TitleShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/MotherShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ReplayWave1.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/TitleConstruction"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleConstructionProbe@32"
+functions = ["th128::TitleInf::TitleInf"]
+symbol = "??0TitleInf@th128@@QAE@XZ"
+target_address = 0x004451B0
+size = 201
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "??_7TitleInf@th128@@6B@", target = 0x004A46CC },
+  { offset = 152, type = "DIR32", symbol = "??_7ThreadInf@@6B@", target = 0x004A6050 },
+  { offset = 181, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 194, type = "DIR32", symbol = "?g_TitleInf@th128@@3PAVTitleInf@1@A", target = 0x004B8A9C },
+]
+
+[units.title-create]
+artifact_kind = "linked-pe"
+source = "src/TitleConstruction.cpp"
+inputs = ["src/TitleShutdown.hpp"]
+support_sources = ["probes/title-construction-context.cpp", "src/TitleShutdown.cpp", "src/MotherShutdown.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/ReplayWave1.cpp"]
+support_profiles = { "src/TitleShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/MotherShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ReplayWave1.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/TitleConstruction"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleConstructionProbe@32"
+functions = ["th128::TitleInf::Create"]
+symbol = "?Create@TitleInf@th128@@SAPAV12@XZ"
+target_address = 0x004456C0
+size = 106
+linkages = [
+  { offset = 8, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 22, type = "REL32", symbol = "??0TitleInf@th128@@QAE@XZ", target = 0x004451B0 },
+  { offset = 40, type = "DIR32", symbol = "?g_MotherExitMode@th128@@3HA", target = 0x004D59E8 },
+  { offset = 49, type = "REL32", symbol = "?Stop@ThreadInf@@QAEXXZ", target = 0x0046ACF0 },
+  { offset = 61, type = "DIR32", symbol = "?LwbTitleBootWait@th128@@YAHXZ", target = 0x00445280 },
+  { offset = 72, type = "DIR32", symbol = "?LwbTitleBootWait@th128@@YAHXZ", target = 0x00445280 },
+  { offset = 91, type = "REL32", symbol = "__beginthreadex", target = 0x0047435E },
 ]

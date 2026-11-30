@@ -4761,3 +4761,61 @@ thread access. The constructor has four nontrivial menu blocks at +0x28,
 then zeroes the full object and sets flag 2/global owner. These operations
 are useful next context evidence; the original member type names remain
 unknown. The old exact constructor itself gains no new credit.
+
+## TitleInf construction and creation with real members (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL`:
+[TitleConstruction.cpp](../src/TitleConstruction.cpp) exactly reconstructs
+creation at `0x004456C0` (106B) and the constructor at `0x004451B0` (201B).
+Canonical cold units `title-create` and `title-constructor` passed their
+complete primary-TU PDB contributions and all seven/four fields respectively,
+with zero differences. Evidence: `.analysis/title-construction-bank.log`,
+`.analysis/pending/title-{create,constructor}.result.json`; attested target
+review `.analysis/title-construction-review.txt`.
+
+The real TitleInf layout now embeds the existing TaMenuBlock views at +0x28,
++0x100, +0x1D8 and +0x5944, ZunTimer at +0x2B4, and ThreadInf at +0x5BD0.
+The constructor uses implicit member construction, the observed whole-object
+memset, flag 2 and the global-owner assignment. The real ThreadInf supplies
+its own vtable store and four initial field clears; there is no placeholder
+thread vtable address or dummy virtual function in this class. The accepted
+201B constructor replaces `TaTitleMgrExact_ctor` in the canonical recipe and
+ledgers; it is not counted twice. Older TitleArchiveHelpers views remain
+unchanged for their other exact owners. The existing 6B getter remains
+credited once under its existing canonical identity.
+
+Creation uses ordinary `new TitleInf`, resets the Mother scene flag, starts
+the embedded real thread with the boot-wait address and the title pointer,
+and returns the new object. It retains the target's thread access after the
+allocation-null branch; no early failure return was added. The ThreadInf
+Start implementation naturally expands here while its Stop stays out of line.
+The support profiles are preserved from the existing Mother/Title shutdown
+context, with ReplayWave1 retaining its own non-EHsc profile. This acceptance
+does not establish the original TU partition.
+
+Ghidra has no function object for the already exact 167B boot-wait owner at
+`0x00445280`. An explicit attested span decodes all 167 bytes, both plain RET
+paths and the two data references from creation, with no interior references:
+`.analysis/title-boot-callback-span.txt`. The source keeps the existing
+no-argument cdecl function and explicitly converts its address to the SDK
+ThreadStartRoutine type only for the observed registration. It adds no
+adapter or new callback body, and does not change the callback's prototype.
+The original source-level callback declaration is not established by this
+address registration.
+
+The richer real construction/caller context does not solve title shutdown:
+its complete diagnostic support contribution is still 730B versus 609B.
+Evidence: `.analysis/title-construction-first.log`. This rules out simply
+adding this caller as the missing inlining context; do not repeat the earlier
+isolated helper or ThreadInf-profile variants. Existing menu, timer, ThreadInf,
+ANM and replay sources/headers are unchanged. Only the new construction family
+and the existing `title-shutdown` consumer of the expanded header need scoped
+cold comparison.
+
+The affected `title-shutdown` context was also cold-replayed after the layout
+expansion. Its complete PDB owner remains 730B and the strict comparator
+rejects the extent before field replay:
+`.analysis/title-shutdown-construction-members-{build,compare}.log`. No new
+shutdown credit is claimed. Tracking validates 1600 mappings, 1503 exact
+functions / 115728 codegen bytes, with authored exact totals 1468 / 114333B.
+Only creation's 106B is net new credit.

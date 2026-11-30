@@ -981,9 +981,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00445140,TaScoreMgrExact::GetTable660,29,exact,100.00,TaScoreMgrExact_GetTable660,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445160,TaScoreMgrExact::SetAllClearFlags,35,exact,100.00,TaScoreMgrExact_SetAllClearFlags,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445190,TaHelpMgr::SetFloat12C,21,exact,100.00,TaHelpMgr_SetFloat12C,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
-0x004451B0,TaTitleMgrExact::TaTitleMgrExact,201,exact,100.00,TaTitleMgrExact_ctor,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x004451B0,th128::TitleInf::TitleInf,201,exact,100.00,title-constructor,linked-pe cold replay exact match (201B)
 0x00445280,LwbTitleBootWait,167,exact,100.00,lwb-title-boot-wait,compare-linked-function.py --unit lwb-title-boot-wait
 0x00445330,CbeInit445330,278,exact,100.00,cbe-init-445330,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
+0x004456C0,th128::TitleInf::Create,106,exact,100.00,title-create,linked-pe cold replay exact match (106B)
 0x00445730,TaTitleMgrExact::DestroyGlobal,28,exact,100.00,TaTitleMgrExact_DestroyGlobal,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445750,TaTitleMgrExact::DestroySelf,18,exact,100.00,TaTitleMgrExact_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00447BA0,Tb1UpdateOptionsVolume,3712,exact,100.00,tb1-update-options-volume,linked-pe VC10 /GL exact 3712B

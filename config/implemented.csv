@@ -1460,7 +1460,6 @@ TaStripDirSlash
 TaTitleMgrExact::DestroyGlobal
 TaTitleMgrExact::DestroySelf
 TaTitleMgrExact::SetSubStateAndResetTimer
-TaTitleMgrExact::TaTitleMgrExact
 TaVtbl850A::SetVtblA
 TaVtbl850B::SetVtblB
 Tb1UpdateOptionsVolume
@@ -1572,6 +1571,8 @@ th128::StageFogStep::Step
 th128::StartSceneFlash30
 th128::Tc1UpdateDigitSprites
 th128::TimedBulletMove::MoveAndResetTimer
+th128::TitleInf::Create
+th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
 th128::UpdateBgmFade
 th128::Zc10BuildRibbonU

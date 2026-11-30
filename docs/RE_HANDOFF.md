@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: the 478B Mother shutdown at `0x00433210` in
-`src/MotherShutdown.cpp`. Canonical cold comparison passed its complete
-owner and all 43 fields, including the qualified EH-handler address.
+Latest added exact scope: TitleInf creation, 106B at `0x004456C0`, in
+`src/TitleConstruction.cpp`. The same canonical cold context also replaces
+the older 201B constructor match with real menu, ZunTimer and ThreadInf members.
+Both complete owners and all seven/four fields passed with zero differences.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -16,25 +17,28 @@ carry no exact credit.
 
 ## Latest work
 
-- `src/TitleShutdown.cpp`: new `title-shutdown` frontier at `0x00445450`,
-  complete 609B target. RTTI names the class TitleInf; the single virtual
-  slot is the existing exact 6B size getter. Real ThreadInf and VM/replay
-  types recover the full shutdown operations, but direct VM interruption
-  gives 730B because the final ThreadInf Stop also expands. Calling the
-  shared interrupt method gives 468B; an inline helper remains outlined at
-  448B. The recipe records 37 target fields without exact credit. See the
-  final knowledge-base section. Only this new context is cold-built;
-  shared inputs remain unchanged. Canonical cold replay reproduced 730B
-  and rejected the complete extent before field replay.
+- `src/TitleConstruction.cpp`: exact `title-create` and `title-constructor`.
+  Net new credit is 106B; the existing 201B constructor owner is replaced,
+  not duplicated. TitleInf now embeds the observed menu/timer/thread members
+  and uses a real virtual size getter. Existing shared implementations are
+  unchanged. The expanded header's only existing consumer is `title-shutdown`.
+  See the final knowledge-base section for canonical evidence and the
+  original callback's plain-RET/address-registration finding.
 
-  Next inspect `.analysis/title-construction-review.txt` (attested review of
-  `0x004451B0` and `0x004456C0`) to recover a real construction/caller context
-  before further isolated variants. The former is the existing exact 201B
-  constructor with older partial member views; the latter is still an
-  unclassified 106B creation owner that starts ThreadInf with boot-wait
-  callback `0x00445280`. Full game shutdown is already available in
-  `.analysis/game-shutdown-span.txt` (all 1233B, rather than the truncated
-  ordinary review). Both are useful next inputs for Mother scene exit.
+- `src/TitleShutdown.cpp`: `title-shutdown` remains a complete 609B target
+  frontier, with a 730B candidate and 37 unpassed target fields. The expanded
+  header was cold-replayed in its existing context: the PDB owner is still
+  730B and the comparator rejects the extent before field replay. The new
+  real construction/caller context also leaves the destructor at 730B.
+  Keep the current source; do not repeat the isolated helper/profile variants.
+
+  Next inspect game shutdown at `0x00426430`, the remaining missing owner
+  in the Mother scene-exit context. Its complete 1233B target is in
+  `.analysis/game-shutdown-span.txt`; provisional decompilation is in
+  `.analysis/game-shutdown-decompile.c`. The next useful command is
+  `sed -n '1,220p' .analysis/game-shutdown-decompile.c`; cross-check private
+  callee arguments against the attested instructions, not Ghidra's extraout
+  ECX pseudo-parameters.
 
 - `src/MotherExit.cpp`: new `mother-exit-scenes` frontier at `0x00433ED0`,
   166B vs 168B. Six owners are destroyed in target order. Explicit pointer
