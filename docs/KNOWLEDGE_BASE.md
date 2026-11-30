@@ -5791,3 +5791,77 @@ Future GuiStageCleanup.cpp/header or MenuCursor.hpp changes also require this
 new consumer. Its complete source and layout provide a starting point for
 script execution at 0x004231F0; they do not establish an exact script parser
 or a native runnable product.
+
+## Screen coordinates and life-piece rewards (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM
+`/O2 /Ob1 /Oy- /Gy /MT /GL`, two new complete owners pass canonical cold
+comparison: `GuiGamePosition::ToScreen` at 0x00426F10 (35B, three DIR32s)
+and `GuiRewardState::AddLifePieces` at 0x00427030 (61B, five fields).
+Evidence: `.analysis/gui-screen-position-canonical.result.json` and
+`.analysis/gui-score-rewards-canonical-pieces.result.json`.
+New credit is two functions / 96B. Original class spelling remains unproved.
+
+The 35B method returns a ZunVec3 by value: x is `(x + 128.0) + 192.0`,
+y is `y + 16.0`, and z is copied. Natural C++ UDT return gives source ECX,
+hidden result EAX and plain RET, with all ten target instructions on the
+first candidate. Keep both double additions and the final float conversion;
+do not replace them with one float constant. Constants are independently
+attested in `.analysis/stage-value-constants.txt`; the full owner and its
+0x0043ED43 reference are in `.analysis/gui-reward-neighbors-span.txt`.
+This is distinct from the 69B local-static result at 0x00426F40. That older
+candidate's private result/guard identities remain unbound; no duplicate
+credit or Oracle exception is introduced here.
+
+The 61B member resets pieces to zero and returns when lives >=9. Otherwise
+it adds the incoming signed amount, resets pieces and calls AddLife when
+pieces >=5, then refreshes the global life meter. It discards overshoot
+rather than subtracting five. The member receiver EAX, amount ECX and
+plain RET arise naturally from real C++ bodies. Partial game state rooted
+at 0x004B4CC0 places lives at +0x3C and pieces at +0x40; the final meter call
+reads the global state, not necessarily the receiver. No allocation-size
+claim is made. The 61B span has padding on both sides and no known incoming
+or interior references, so boundary and origin confidence remain medium.
+
+The same new source implements the complete 76B AddLife target at 0x00426FE0.
+It increments lives, caps at eight, otherwise plays SFX 18 and shows
+notification kind 4/value 0, and always refreshes the meter. It has two
+reviewed direct callers. The maintained candidate is 72B and stays frontier,
+with all seven target fields; canonical comparison rejects its full extent.
+The real notification body has a different private interface: target
+receiver EDI plus kind EAX and two stack slots, candidate receiver on the
+stack plus kind EAX. Do not misdeclare Show or add a fake forwarding body.
+Exactness of the 61B caller is not AddLife/Show exactness.
+
+The initial reward probe called Show only on the global GUI pointer; LTCG
+specialized away that receiver and AddLife was 66B. A generic runtime GUI
+receiver preserves the real API and gives 72B. Logs:
+`.analysis/gui-score-rewards-first-full.log`,
+`.analysis/gui-score-rewards-generic-gui-full.log`. SoundManager.cpp keeps
+its established profile without /Ob1. Real notification, SoundManager,
+ANM resource/manager/helpers/script and VM bodies supply the linked context;
+no substitute callees or compiler-profile search are used.
+
+Only the new two-TU coordinate and nine-TU reward families were cold-built.
+Shared source/headers are unchanged. After edits:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-game-position-to-screen
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-life-pieces
+scripts/repo-python scripts/compare-linked-function.py --unit gui-life-add
+```
+
+PopupNotifications.cpp, SoundManager.cpp or the real ANM support changes now
+additionally require the reward family. The coordinate family depends only
+on its new source/header and unchanged ZunMath.hpp. The shared linked images
+remain non-runnable diagnostic artifacts.
+
+The adjacent 278B owner at 0x00424A60 is score-display catch-up and reward
+threshold checking, not a string helper. Target review is
+`.analysis/gui-dialog-string-review.txt`. It advances GUI +0x58FC using the
+persisted +0x5900 step, updates high-score state and checks one of two score
+threshold tables before calling AddLife. It remains unmapped/unimplemented.
+Its complete span includes the notification path following OR/TEST bit 4;
+do not omit owned instructions because a path appears unreachable. Keep
+this separate from the 6204B dialogue script parser and the existing 1072B
+notification frontier.

@@ -632,7 +632,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00426EA0,GtAnmClear::ClearRet1,35,exact,100.00,gt-anm-clear-ret1,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426ED0,GtGameThread::DrawHook,7,exact,100.00,gt-game-thread-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426EE0,GtGameThread::ClearAnmIfNotFlag2,43,exact,100.00,gt-game-thread-clear-anm,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x00426F10,th128::GuiGamePosition::ToScreen,35,exact,100.00,gui-game-position-to-screen,"Cold pinned VC10 RTM linked-PE comparison; complete 35B primary PDB contribution and all three constant DIR32 fields, zero differences. Evidence: .analysis/gui-screen-position-canonical.result.json."
 0x00426F90,GtCopyToPathBuf,65,exact,100.00,gt-copy-to-path-buf,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x00427030,th128::GuiRewardState::AddLifePieces,61,exact,100.00,gui-life-pieces,"Cold pinned VC10 RTM linked-PE comparison; complete 61B primary PDB contribution and all five fields, zero differences. Evidence: .analysis/gui-score-rewards-canonical-pieces.result.json."
 0x00427070,GtAddGrazeOrPoints,72,exact,100.00,gt-add-graze-or-points,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004270C0,Gui::AddBomb,64,exact,100.00,ow8-add-bomb,linked-pe cold replay exact match (64B)
 0x00427150,GtDecrementBomb,57,exact,100.00,gt-decrement-bomb,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp

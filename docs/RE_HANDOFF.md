@@ -1,13 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 188B dialogue child-VM value setter at
-`0x00425240`, including both post-return paths and all four address fields.
-The 49B/55B GUI VM actions are also exact. Stage bonus and effect creation
-remain complete frontiers (206B with field/scheduling differences; 253/254B).
-Dialogue construction is now a complete 888B/171B frontier with the 0x1B0
-layout recovered; neither constructor nor factory is exact. Totals are in
-PROGRESS.md.
+Latest exact scope: the complete 35B screen-coordinate return at 0x00426F10
+and 61B life-piece reward at 0x00427030, with all three/five address fields.
+Dialogue construction is a complete 888B/171B frontier with the 0x1B0 layout
+recovered; AddLife is a complete 76B frontier (candidate 72B). None of those
+three frontiers gains exact credit. Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
 Use the existing single-CPU/nice wrappers and one Wine build at a time.
@@ -18,6 +16,36 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiScreenPosition.cpp`: exact `gui-game-position-to-screen` (35B,
+  three double-constant fields). A natural ZunVec3 value return recovers the
+  hidden EAX result and ECX source on the first candidate. Keep the separate
+  double additions x+128.0+192.0, y+16.0 and final float stores. Evidence:
+  `.analysis/gui-screen-position-canonical.result.json`. Only its new two-TU
+  family was cold-built; no shared source/header changed.
+
+- `src/GuiScoreRewards.cpp`: exact `gui-life-pieces` (61B, five fields),
+  with complete `gui-life-add` (76B) frontier. Partial game state has lives
+  +0x3C, pieces +0x40; fragments reset at >=5 before AddLife, discarding excess.
+  The 61B owner has no known incoming refs: preserve medium confidence.
+  Evidence: `.analysis/gui-score-rewards-canonical-pieces.result.json`.
+  AddLife remains 72/76B because real Show's private receiver/kind interface
+  differs; caller exactness is not callee credit. No ABI declarations were
+  fabricated to recover it.
+
+  Only its new nine-TU family was cold-built, using real SoundManager,
+  notifications and ANM bodies. After source/header edits replay
+  `--unit gui-life-pieces` with the Wine lock, then compare `gui-life-add`.
+  PopupNotifications.cpp, SoundManager.cpp and the real ANM support now have
+  this additional consumer. The coordinate family is separate: replay only
+  `--unit gui-game-position-to-screen` after its own edits.
+
+  The adjacent unimplemented 278B owner at 0x00424A60 advances displayed score
+  and checks reward thresholds; it calls AddLife. Full target review:
+  `.analysis/gui-dialog-string-review.txt`. Do not confuse it with string
+  processing or omit its owned notification path after the OR/TEST bit 4.
+  The 69B local-static coordinate frontier remains unbound; do not repeat
+  guessed static-owner bindings. Details are in the last knowledge section.
 
 - `src/GuiDialogConstruction.cpp`: complete `gui-dialog-construct` (888B,
   30 target fields) and `gui-dialog-start` (171B, nine fields) frontiers.

@@ -890,11 +890,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x00426EA0,0x00426EC2,reviewed,high,gt-anm-clear-ret1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00426ED0,0x00426ED6,reviewed,high,gt-game-thread-draw-hook-boundary,Verified exact VC10 /GL linked-pe extent
 0x00426EE0,0x00426F0A,reviewed,high,gt-game-thread-clear-anm-boundary,Verified exact VC10 /GL linked-pe extent
-0x00426F10,0x00426F32,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00426F10..0x00426F32 (35 bytes) ends with ret; then padding-then-start 0x00426F40
+0x00426F10,0x00426F32,reviewed,high,gui-game-position-to-screen-boundary,Complete 35B span 0x00426F10..0x00426F32; padding on both sides; direct call at 0x0043ED43; no interior refs in attested neighboring span.
 0x00426F40,0x00426F84,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00426F40..0x00426F84 (69 bytes) ends with ret; then padding-then-start 0x00426F90
 0x00426F90,0x00426FD0,reviewed,high,gt-copy-to-path-buf-boundary,Verified exact VC10 /GL linked-pe extent
-0x00426FE0,0x0042702B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00426FE0..0x0042702B (76 bytes) ends with ret; then padding-then-start 0x00427030
-0x00427030,0x0042706C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00427030..0x0042706C (61 bytes) ends with ret; then padding-then-start 0x00427070; WEAK: no call, jump, pointer or vtable reference found"
+0x00426FE0,0x0042702B,reviewed,high,gui-life-add-boundary,"Complete 76B span 0x00426FE0..0x0042702B; two direct callers, padding both sides and no interior refs in full target review."
+0x00427030,0x0042706C,reviewed,medium,gui-life-pieces-boundary,"Complete 61B span 0x00427030..0x0042706C; padding both sides, no incoming or interior refs; delimited attested span. Preserve medium confidence."
 0x00427070,0x004270B7,reviewed,high,gt-add-graze-or-points-boundary,Verified exact VC10 /GL linked-pe extent
 0x004270C0,0x004270FF,reviewed,high,ow8-add-bomb-boundary,target-exact
 0x00427100,0x0042714E,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00427100..0x0042714E (79 bytes) ends with ret; then padding-then-start 0x00427150

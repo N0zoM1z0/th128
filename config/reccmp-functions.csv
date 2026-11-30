@@ -651,7 +651,10 @@ GtGameThread::DestroyGlobal,0x00426980,function
 GtAnmClear::ClearRet1,0x00426EA0,function
 GtGameThread::DrawHook,0x00426ED0,function
 GtGameThread::ClearAnmIfNotFlag2,0x00426EE0,function
+th128::GuiGamePosition::ToScreen,0x00426F10,function
 GtCopyToPathBuf,0x00426F90,function
+th128::GuiRewardState::AddLife,0x00426FE0,function
+th128::GuiRewardState::AddLifePieces,0x00427030,function
 GtAddGrazeOrPoints,0x00427070,function
 Gui::AddBomb,0x004270C0,function
 GtDecrementBomb,0x00427150,function

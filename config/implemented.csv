@@ -1546,8 +1546,11 @@ th128::GuiDialogTrace
 th128::GuiDialogVmState::CreateEffect
 th128::GuiDialogVmState::SetEffectValue
 th128::GuiDrawCallback
+th128::GuiGamePosition::ToScreen
 th128::GuiOverlayCallback
 th128::GuiPoint2D::DistanceSquared
+th128::GuiRewardState::AddLife
+th128::GuiRewardState::AddLifePieces
 th128::GuiStageState::CleanupForStageChange
 th128::GuiStageState::ClearDialogue
 th128::GuiStageState::ClearRowState

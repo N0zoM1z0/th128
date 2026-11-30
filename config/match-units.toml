@@ -29165,3 +29165,66 @@ linkages = [
   { offset = 139, type = "DIR32", symbol = "?g_GuiDialogProgress@th128@@3HA", target = 0x004B4D1C },
   { offset = 147, type = "DIR32", symbol = "?g_GuiDialogProgressCounter@th128@@3HA", target = 0x004B4D24 },
 ]
+
+[units.gui-game-position-to-screen]
+artifact_kind = "linked-pe"
+source = "src/GuiScreenPosition.cpp"
+inputs = ["src/GuiScreenPosition.hpp"]
+support_sources = ["probes/gui-screen-position-context.cpp"]
+output_dir = "build/match-linked/GuiScreenPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GuiScreenPositionProbe@4"
+functions = ["th128::GuiGamePosition::ToScreen"]
+symbol = "?ToScreen@GuiGamePosition@th128@@QBE?AUZunVec3@@XZ"
+target_address = 0x00426F10
+size = 35
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 21, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+]
+
+[units.gui-life-pieces]
+artifact_kind = "linked-pe"
+source = "src/GuiScoreRewards.cpp"
+inputs = ["src/GuiScoreRewards.hpp"]
+support_sources = ["probes/gui-score-rewards-context.cpp", "src/SoundManager.cpp", "src/PopupNotifications.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiScoreRewards"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GuiScoreRewardsProbe@40"
+functions = ["th128::GuiRewardState::AddLifePieces"]
+symbol = "?AddLifePieces@GuiRewardState@th128@@QAEXH@Z"
+target_address = 0x00427030
+size = 61
+linkages = [
+  { offset = 31, type = "REL32", symbol = "?AddLife@GuiRewardState@th128@@QAEXXZ", target = 0x00426FE0 },
+  { offset = 37, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 64 },
+  { offset = 42, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 60 },
+  { offset = 48, type = "DIR32", symbol = "?g_PopupNotifications@@3PAUPopupNotifications@@A", target = 0x004B8950 },
+  { offset = 56, type = "REL32", symbol = "?CbdUpdateMeterA@@YGXPAUCbdMeterOwner@@HH@Z", target = 0x0041FC80 },
+]
+
+[units.gui-life-add]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GuiScoreRewards.cpp"
+inputs = ["src/GuiScoreRewards.hpp"]
+support_sources = ["probes/gui-score-rewards-context.cpp", "src/SoundManager.cpp", "src/PopupNotifications.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GuiScoreRewards"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GuiScoreRewardsProbe@40"
+functions = ["th128::GuiRewardState::AddLife"]
+symbol = "?AddLife@GuiRewardState@th128@@QAEXXZ"
+target_address = 0x00426FE0
+size = 76
+linkages = [
+  { offset = 25, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 31, type = "DIR32", symbol = "?g_PopupNotifications@@3PAUPopupNotifications@@A", target = 0x004B8950 },
+  { offset = 45, type = "REL32", symbol = "?Show@PopupNotifications@@QAEXHH@Z", target = 0x00424B80 },
+  { offset = 50, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 64 },
+  { offset = 56, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 60 },
+  { offset = 62, type = "DIR32", symbol = "?g_PopupNotifications@@3PAUPopupNotifications@@A", target = 0x004B8950 },
+  { offset = 70, type = "REL32", symbol = "?CbdUpdateMeterA@@YGXPAUCbdMeterOwner@@HH@Z", target = 0x0041FC80 },
+]
