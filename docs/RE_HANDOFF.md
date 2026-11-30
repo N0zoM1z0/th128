@@ -16,6 +16,13 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/BgmTrackLookup.cpp`: `bgm-track-lookup` at `0x00457C40` is a 205B
+  frontier against the complete 223B target. Real SmwSoundMgr/SmwTrackInfo
+  layouts recover slash/backslash selection and the record scan. The target
+  has two cookie epilogues; VC10 selects zero/index arithmetically and merges
+  the epilogues. Both if orientations and a switch give the same result.
+  The canonical comparator rejects the complete extent; no exact credit.
+
 - `src/ScreenEffectFactory.cpp`: exact Create at `0x004572B0` and ResetTimer
   at `0x00457320`, including all four linkage fields. Ordinary allocation,
   implicit timer construction, memset and real Start give the 79B factory;

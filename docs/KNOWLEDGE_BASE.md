@@ -4416,3 +4416,35 @@ in `.analysis/screen-effect-factory-consumers.log`. Their sources, probes
 and profiles were unchanged. Rebuild this new pair with
 `scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp`.
 Keep replay scoped to this pair when only ScreenEffectFactory.cpp changes.
+
+## BGM track lookup: basename flow recovered, cookie epilogues remain (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[BgmTrackLookup.cpp](../src/BgmTrackLookup.cpp) is a 205B frontier for the
+complete 223B owner at `0x00457C40`. It reuses the real SmwSoundMgr and
+SmwTrackInfo declarations from SoundMgrWave.hpp. The target has three callers,
+no external interior references and a following INT3; attested review is
+`.analysis/registration-wave-review.txt`.
+
+Path processing first chooses the last slash; it searches for a backslash
+only when no slash exists. A bare path is copied unchanged into a 128-byte
+stack buffer. The +0x1984 table has 0x34-byte records and a zero first name
+byte terminates the search. Both a missing entry and entry zero return zero.
+The compiler naturally passes path in ECX and manager on the stack, despite
+the ordinary member declaration. No ABI hints or escaped function pointers
+are needed. Its first 69 instructions agree in normalized diagnostics.
+
+The remaining target flow tests the selected name byte and has distinct
+zero/index returns, each with a security-cookie epilogue. VC10 instead emits
+MOVSX/NEG/SBB/AND and a single epilogue, shrinking the owner by 18B. Reversing
+the final if and expressing the sentinel dispatch as a switch both retain
+the same 205B/83-instruction result; target is 223B/91 instructions. Logs:
+`.analysis/bgm-track-lookup-{first,positive-first,switch}.log`. The maintained
+body uses the positive return test. Canonical frontier `bgm-track-lookup`
+records all five target fields, including both cookie calls; these selectors
+agree with the attested dump but cannot grant credit without a matching owner.
+Existing SoundMgrWave.cpp and its accepted contexts were unchanged. This
+isolated comparison body must not be linked together with its older definition
+in SoundMgrWave.cpp in a product. The canonical cold build reproduced 205B;
+the strict comparator rejected its complete PDB extent before field replay
+(`.analysis/bgm-track-lookup-canonical-compare.log`). No exact credit.

@@ -1203,6 +1203,7 @@ th128::SaShutdownSoundThreads,0x00457630,function
 th128::SaStartSfxThread,0x00457AA0,function
 SmwSoundMgr::Shutdown,0x00457AD0,function
 CcwFindRiffChunk,0x00457BF0,function
+SmwSoundMgr::FindTrackIndex,0x00457C40,function
 th128::SaLoadBgmTable,0x00457D50,function
 WfSoundManager::StopStreamingBgm,0x00458210,function
 th128::Zc9SoundResetAndVolume,0x004582B0,function

@@ -1800,7 +1800,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457AA0,0x00457AC6,reviewed,high,SaStartSfxThread-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
 0x00457AD0,0x00457BE2,reviewed,high,smw-sound-mgr-shutdown-boundary,0x00457AD0..0x00457BE3
 0x00457BF0,0x00457C39,reviewed,high,ccw_find_riff_chunk-boundary,confirmed
-0x00457C40,0x00457D1E,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00457C40..0x00457D1E (223 bytes) ends with ret; then padding-then-start 0x00457D20
+0x00457C40,0x00457D1E,reviewed,high,bgm-track-lookup-boundary,"Complete attested 223B owner, three incoming calls, no external interior references, followed by INT3."
 0x00457D20,0x00457D44,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00457D20..0x00457D44 (37 bytes) ends with ret; then padding-then-start 0x00457D50; WEAK: no call, jump, pointer or vtable reference found"
 0x00457D50,0x00457D74,reviewed,high,SaLoadBgmTable-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
 0x00457D80,0x00457E61,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00457D80..0x00457E61 (226 bytes) ends with ret; then padding-then-start 0x00457E70
