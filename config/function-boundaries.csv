@@ -127,9 +127,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00406C70,0x00406C9B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00406C70..0x00406C9B (44 bytes) ends with ret; then padding-then-start 0x00406CA0; WEAK: no call, jump, pointer or vtable reference found"
 0x00406CA0,0x00406CD1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00406CA0..0x00406CD1 (50 bytes) ends with ret; then padding-then-start 0x00406CE0
 0x00406CE0,0x00406CEA,reviewed,high,stage-interp-fog-clear-duration-boundary,target-exact
-0x00406CF0,0x00406D2C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00406CF0..0x00406D2C (61 bytes) ends with ret; then padding-then-start 0x00406D30
-0x00406D30,0x00406D72,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00406D30..0x00406D72 (67 bytes) ends with ret; then padding-then-start 0x00406D80
-0x00406D80,0x00406DBC,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00406D80..0x00406DBC (61 bytes) ends with ret; then padding-then-start 0x00406DC0
+0x00406CF0,0x00406D2C,reviewed,high,stage-fog-sub-boundary,target-exact
+0x00406D30,0x00406D72,reviewed,high,stage-fog-mul-boundary,target-exact
+0x00406D80,0x00406DBC,reviewed,high,stage-fog-add-boundary,target-exact
 0x00406DC0,0x00406DE1,reviewed,high,stage-vec3-mul-scalar-boundary,target-exact
 0x00406DF0,0x00406E0E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00406DF0..0x00406E0E (31 bytes) ends with ret; then padding-then-start 0x00406E10; WEAK: no call, jump, pointer or vtable reference found"
 0x00406E10,0x00406E26,reviewed,high,stage-normalize-angle-into-boundary,target-exact
@@ -138,7 +138,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00406E60,0x00406E71,reviewed,high,stage-interp-vec3-set-vel1-boundary,target-exact
 0x00406E80,0x00406E91,reviewed,high,stage-interp-vec3-set-vel0-boundary,target-exact
 0x00406EA0,0x00406F31,reviewed,high,stage-fog-pack-rgba-boundary,target-exact
-0x00406F40,0x00406F72,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00406F40..0x00406F72 (51 bytes) ends with ret; then padding-then-start 0x00406F80; WEAK: no call, jump, pointer or vtable reference found"
+0x00406F40,0x00406F72,reviewed,medium,stage-fog-ctor-boundary,"Attested review .analysis/stage-fog-review.txt: contiguous 51B owner ending ret 24, padding follows, no external interior references; no incoming references found."
 0x00406F80,0x00406FB3,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00406F80..0x00406FB3 (52 bytes) ends with ret; then padding-then-start 0x00406FC0
 0x00406FC0,0x00406FD1,reviewed,high,stage-interp-vec3-set-end-boundary,target-exact
 0x00406FE0,0x00406FF0,reviewed,high,stage-interp-vec3-set-start-boundary,target-exact

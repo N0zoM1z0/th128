@@ -3767,3 +3767,27 @@ file is named):
 | `0x00433110` | 245B | untracked `src/OpusWave23.cpp` | `/Ob2` inlines `CreateAndRegister*` and `ThreadInf::Start`; 248 vs 245B, the zero lives in ECX instead of EDI. |
 | `0x00401AD0` | 2296B | untracked `src/AsciiDrawString.cpp` | three `fld st(1); fmul [scaleY]` vs `fld [scaleY]; fmul st(2)`; operand order and casts do not change it. |
 | `0x00415A70` | 1091B | untracked `src/EnemyCtor.cpp` | one `push 0x34` scheduling window; reordering the float stores does not move it. |
+
+## StageFog operations require an opaque PackRgba boundary (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM, `/O2 /Ob1 /Oy- /GL`: the four
+complete owners at `0x00406CF0` (61B), `0x00406D30` (67B),
+`0x00406D80` (61B), and `0x00406F40` (51B) match exactly in
+[src/StageFogOperators.cpp](../src/StageFogOperators.cpp), with
+`PackRgba` declared only and the existing StageInterp probe unchanged.
+Canonical units: `stage-fog-sub`, `stage-fog-mul`, `stage-fog-add`,
+`stage-fog-ctor`; cold construction and strict complete-owner/REL32 replay
+passed for all four. Private evidence: `.analysis/stage-fog-review.txt`
+and `.analysis/pending/stage-fog-*.result.json`.
+
+Compiling the same bodies alongside the real `PackRgba` body in
+`StageInterp.cpp` produced 59/65/59/49B: LTCG knows that the packer
+preserves ECX, so it keeps the result pointer there. Keeping the packer
+external naturally gives the target's ESI result pointer and ECX call
+receiver, including the target scheduling. This is a reproducible source
+visibility finding, not proof of the original TU or LTCG partition.
+The existing StageInterp context and all its exact consumers are unchanged;
+the isolated operators duplicate the candidate definitions for this diagnostic
+context and are not to be linked together with StageInterp.cpp as a product.
+The constructor has no incoming references in Ghidra; its boundary retains
+medium confidence despite its complete exact match.

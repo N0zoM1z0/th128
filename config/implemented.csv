@@ -1379,6 +1379,10 @@ StageBgStateMini::StartFadeOut60
 StageFlag7C::GetBit0
 StageFlag80::ClearBit0
 StageFog::PackRgba
+StageFog::StageFog
+StageFog::operator*
+StageFog::operator+
+StageFog::operator-
 StageInterp<StageFog>::ClearDuration
 StageInterp<StageFog>::GetDuration
 StageInterp<StageFog>::ResetTimer

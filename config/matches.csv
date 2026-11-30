@@ -87,12 +87,16 @@ address,name,size,status,match_percent,unit,evidence
 0x00406C20,StageInterp<StageFog>::ResetTimer,58,exact,100.00,stage-interp-fog-reset-timer,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406C60,StageInterp<StageFog>::GetDuration,7,exact,100.00,stage-interp-fog-get-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406CE0,StageInterp<StageFog>::ClearDuration,11,exact,100.00,stage-interp-fog-clear-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00406CF0,StageFog::operator-,61,exact,100.00,stage-fog-sub,linked-pe cold replay exact match (61B)
+0x00406D30,StageFog::operator*,67,exact,100.00,stage-fog-mul,linked-pe cold replay exact match (67B)
+0x00406D80,StageFog::operator+,61,exact,100.00,stage-fog-add,linked-pe cold replay exact match (61B)
 0x00406DC0,StageVec3::operator*,34,exact,100.00,stage-vec3-mul-scalar,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E10,StageNormalizeAngleInto,23,exact,100.00,stage-normalize-angle-into,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E30,StageAnmVmMini::ClearFlag0,8,exact,100.00,stage-anm-vm-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E60,StageInterp<StageVec3>::SetVel1,18,exact,100.00,stage-interp-vec3-set-vel1,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E80,StageInterp<StageVec3>::SetVel0,18,exact,100.00,stage-interp-vec3-set-vel0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406EA0,StageFog::PackRgba,146,exact,100.00,stage-fog-pack-rgba,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00406F40,StageFog::StageFog,51,exact,100.00,stage-fog-ctor,linked-pe cold replay exact match (51B)
 0x00406F80,ResetTransitionTimer,52,exact,100.00,anm-vm-transition-reset,Cold pinned VC10 /GL /Ob1 /Oy- linked primary-source function; PDB and MAP owner agree; offset 31 DIR32 g_TimeScale replayed to 0x004B6F58; zero byte differences across all 52 bytes.
 0x00406FC0,StageInterp<StageVec3>::SetEnd,18,exact,100.00,stage-interp-vec3-set-end,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406FE0,StageInterp<StageVec3>::SetStart,17,exact,100.00,stage-interp-vec3-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
