@@ -172,6 +172,15 @@ scripts/repo-python scripts/replay-exact-units.py --source src/MotherCallbacks.c
 
 ## Next useful work
 
+Continue Mother shutdown at `0x00433210` (478B). Its target review and score
+persistence call are recorded in the last knowledge-base section. The
+existing EhBatchB candidate needs its placeholder thread view reconciled with
+real ThreadInf member destruction/EH ownership. The `0x00443040` call writes
+`scoreth128.dat` before the score state is deleted; its observed interface
+returns an integer with no arguments. Inspect that call's full physical span
+with `scripts/repo-python scripts/ghidra.py query .analysis/score-save-span.txt review_span 0x00443040 0x00443386`
+if working on the score-save owner itself. Knowledge grants no exact credit.
+
 For BGM fade dispatch, the small real-method caller is the maintained source.
 Expanded logic and the whole CSoundManager probe did not improve its codegen.
 The original shared sound sources are unchanged; do not rebuild their existing

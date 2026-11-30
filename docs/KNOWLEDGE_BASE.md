@@ -4558,3 +4558,36 @@ were unchanged; only this new canonical family requires cold comparison.
 Canonical cold comparison passed all three complete PDB contributions and
 all seven fields: `.analysis/pending/mother-{draw-update,calc-callback,draw-callback}.result.json`
 and `.analysis/mother-callbacks-bank.log`. Total accepted scope is 180B.
+
+## Mother shutdown calls score persistence before freeing its state (2026-11-30)
+
+TH128 Japanese v1.00a target observations, no new exact claim:
+`0x00433210` is a complete 478B EH-bearing shutdown owner with two reviewed
+callers and no external interior references. It stops the +0x10 thread,
+cuts both chain entries, releases stage ANMs and slot 1, clears `0x004B8A64`,
+deletes the shared text owner, releases slot 0, calls `0x00443040`, then
+frees/deletes the state at `0x004B8A88`. Finally it frees owner +0x4DC and
+resets the +0x10 vtable to `0x004A6050` before another Stop. Evidence:
+`.analysis/mother-callbacks-review.txt`. The final thread sequence is
+consistent with the real ThreadInf member destructor after explicit Stop;
+that membership/EH reconstruction still needs a compiled natural source.
+
+The `0x00443040` call is score persistence, so its existing opaque helper
+name must not be interpreted as a plain cleanup. It stages data in a 2MiB
+allocation, calls `0x00450560` and `0x00469B20` (AL=0xAC), restores working
+directories, uses FileSystem::OpenWriteStream and WriteFile, and frees its
+temporary buffers. The filename at `0x004A3BA4` is `scoreth128.dat`; the nearby
+literal identifies `score.cpp:53 ScoreInfo` under src/game. Its early path returns
+-1 and its final path returns 0 with a plain RET: an ordinary no-argument
+integer-returning interface fits the observed calls. The shutdown caller
+ignores that result. These are target observations, not proof of either
+transform algorithm or original C++ name.
+
+Private evidence: `.analysis/mother-shutdown-callee-review.txt` (the 839B
+physical span contains a seven-byte gap in Ghidra's ranges and its printed
+instruction list truncates at 250), plus the filename and complete return
+tail bytes in `.analysis/mother-save-score-bytes.txt`. Review the complete
+physical span before accepting that larger owner. Existing EhBatchB.cpp has
+an unaccepted loading-manager destructor candidate, but its placeholder
+thread view needs reconciliation with the real ThreadInf. No shared source
+or ledger changed for these findings.
