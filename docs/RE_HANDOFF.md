@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the 10B GUI draw callback at `0x00422D70`, using the real
-VM draw implementation in its cold context. The old 138B GUI draw claim used
-a synthetic renderer and is withdrawn; its real 137B candidate is frontier.
-The two expanded registration contexts passed all three exact consumers.
+Latest exact scope: the 270B comma-number formatter at `0x004017F0`,
+now using the real AsciiInf::CreateText implementation and member result ABI.
+It replaces the legacy formatter record once; exact totals are unchanged.
+The next source is the complete 1750B GUI overlay and its 10B callback.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -16,6 +16,22 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/AsciiNumber.cpp`: exact `ascii-number-with-commas` (270B, twelve
+  fields). The cold context uses real AsciiInf.cpp; a natural member UDT
+  return recovers result ESI, value ECX and stack position with RET 4.
+  The old cbf-format-comma record is replaced, not duplicated: its probe
+  CbfSetText used a synthetic body and incorrect output API. Old files/results
+  remain unchanged. Explicit-output and free-value-return candidates were
+  280B and 276B; keep the natural member-return form. Evidence and commands
+  are in the final knowledge section. Shared ASCII inputs did not change.
+  Replay only this family after edits:
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit ascii-number-with-commas`.
+
+  The next overlay source must copy VM color **alpha** at +0x3F3 into
+  AsciiInf color alpha at +0x1C84F. The previous knowledge note incorrectly
+  called this a font byte. Real font is at +0x1C854. The attested full span,
+  constants and formatter review are under `.analysis/gui-overlay-*`.
 
 - `src/GuiDrawing.cpp`: exact `gui-draw-callback` (10B, one call field).
   Real AnmVm::Draw and the owned VM arrays recover the registered ECX entry

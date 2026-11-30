@@ -6,7 +6,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004015E0,AsciiInfCore::OnDraw2,14,exact,100.00,ascii-on-draw2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004015F0,AsciiInf::CreateText,407,exact,100.00,ascii-create-text,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 407-byte primary PDB contribution and all 1 address fields replayed with zero differences; .analysis/card-callbacks-ascii-results.json."
 0x00401790,AsciiInf::CreateTextF,85,exact,100.00,ascii-create-text-format,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 85-byte primary PDB contribution and all 4 address fields replayed with zero differences; .analysis/card-callbacks-ascii-results.json."
-0x004017F0,CbfFormatCommaNumber,270,exact,100.00,cbf-format-comma,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchF
+0x004017F0,th128::AsciiNumberText::CreateCommaNumber,270,exact,100.00,ascii-number-with-commas,"Cold pinned VC10 RTM linked-PE comparison; complete 270B primary PDB contribution and all twelve fields, including the real CreateText call, replayed with zero differences. Evidence: .analysis/pending/ascii-number-with-commas.result.json."
 0x00401900,AsciiAlignedText::CreateAlignedTextF,108,exact,100.00,ascii-create-aligned-text-format,linked-pe cold replay exact match (108B)
 0x004023D0,AsciiMeasureStringWidth,440,exact,100.00,ascii-measure-string-width,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402600,AsciiInfCore::DrawLayer2,14,exact,100.00,ascii-draw-layer2,exact VC10 /GL linked-PE match via replay-exact-units.py

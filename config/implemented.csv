@@ -485,7 +485,6 @@ CbeInit40e820
 CbeInit411e50
 CbeInit429ea0
 CbeInit445330
-CbfFormatCommaNumber
 CbfLoadStd
 CbgCheckReplayVersion
 CbgGuiObj::CbgGuiObj
@@ -1524,6 +1523,7 @@ th128::AlignedSoundTest::Draw
 th128::AlignedSoundTest::DrawHook
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
+th128::AsciiNumberText::CreateCommaNumber
 th128::Bz2LzssAddString
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut

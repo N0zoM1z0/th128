@@ -6,7 +6,7 @@ EbcMainMgr::~EbcMainMgr,0x004012A0,function
 AsciiInfCore::OnDraw2,0x004015E0,function
 AsciiInf::CreateText,0x004015F0,function
 AsciiInf::CreateTextF,0x00401790,function
-CbfFormatCommaNumber,0x004017F0,function
+th128::AsciiNumberText::CreateCommaNumber,0x004017F0,function
 AsciiAlignedText::CreateAlignedTextF,0x00401900,function
 AsciiMeasureStringWidth,0x004023D0,function
 AsciiInfCore::DrawLayer2,0x00402600,function

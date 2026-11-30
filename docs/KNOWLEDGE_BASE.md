@@ -5364,14 +5364,14 @@ directly. Its complete callee set is:
 | Target | Current maintained interface | Current ledger state |
 | --- | --- | --- |
 | 0x00401790 | AsciiInf::CreateTextF | exact |
-| 0x004017F0 | CbfFormatCommaNumber | legacy exact; inspect its actual context before reuse |
+| 0x004017F0 | th128::AsciiNumberText::CreateCommaNumber | exact with real API; see following section |
 | 0x00420020 | Stats::DecodeEncodedPair | exact |
 | 0x00467420 | AnmManager::GetVmById | exact |
 | 0x004679B0 | AnmHelpers::DeleteVmByIdPtr | exact |
 | 0x0048FAC0 | __ftol2_sse | classified CRT exclusion |
 
 The opening blocks look up VM IDs at GUI +0x58CC and +0x58D4, copy their
-font byte at VM +0x3F3 into the ASCII state, and format values using GUI
+color alpha byte at VM +0x3F3 into ASCII color alpha +0x1C84F, and format values using GUI
 +0x5A38 and the state associated with `0x004B8934`. +0x58D8 gates the second
 block. Those GUI words currently lie in unknown header ranges; inspect all
 uses before naming or typing them. Reuse the maintained ASCII state and
@@ -5389,3 +5389,39 @@ external one-stack-pointer interface; it does not establish the complete
 `GuiDialogHelpers` supplies no fake GdGuiCalc body: its existing natural
 opaque declaration and 7B credit remain. Any future modern GUI-owner view
 should replace that record once, after full comparison, without extra credit.
+
+
+## Comma-number formatter: real text queue and member result are exact (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM `/GL /Ob1 /Oy-`,
+`src/AsciiNumber.cpp` reproduces the complete 270B owner at `0x004017F0`.
+The canonical cold comparison passes all twelve fields, including sprintf,
+security-cookie checks, formats, the global ASCII pointer and the real
+AsciiInf::CreateText call. Evidence: `.analysis/ascii-number-bank.log` and
+`.analysis/pending/ascii-number-with-commas.result.json`. The one caller is
+GUI overlay draw, with three call sites and no interior references;
+`.analysis/gui-overlay-format-review.txt` records the complete boundary.
+
+A member UDT return naturally supplies result ESI, value ECX and the
+position pointer on the stack (RET 4), then reuses the caller's result area
+for CreateText. The view derives from the existing AsciiInf layout without
+adding state. All observed formatter callers use the global ASCII instance;
+the real-source context preserves that usage and its global load naturally.
+The original class name/source spelling remains unproved. No register hints,
+profile search or artificial work are involved.
+
+The legacy cbf-format-comma record is replaced once: its CbfSetText probe
+uses volatile sink arithmetic instead of the actual text queue and declares
+an explicit output interface. Its source and historical results are retained.
+Replacing this same 270B owner leaves totals unchanged. An explicit-output
+candidate was 280B, while a free function returning the POD ID was 276B
+and returned in EAX. Those failed source snapshots/logs are under
+`.analysis/ascii-number-{explicit-output,free-value}.*`; the final member
+comparison is `.analysis/ascii-number-member.log`. Do not reuse the fake API.
+
+Only the new three-TU formatter family was cold-built; shared AsciiInf inputs
+are unchanged. Rebuild after a formatter edit with
+`flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit ascii-number-with-commas`.
+The overlay review also corrects an earlier interpretation: VM +0x3F3 is
+color alpha, not font. AsciiInf receives it at color +0x1C84F; its independent
+font field is +0x1C854. Preserve those distinct fields in the overlay source.

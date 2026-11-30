@@ -14,7 +14,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004015E0,0x004015ED,reviewed,high,ascii-on-draw2-boundary,target-exact
 0x004015F0,0x00401786,reviewed,high,ascii-create-text-boundary,"Complete 407-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 1 address fields declared."
 0x00401790,0x004017E4,reviewed,high,ascii-create-text-format-boundary,"Complete 85-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 4 address fields declared."
-0x004017F0,0x004018FD,reviewed,high,cbf-format-comma-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
+0x004017F0,0x004018FD,reviewed,high,ascii-number-with-commas-boundary,"Complete contiguous 270B owner, three calls in one overlay caller, no interior references and following padding."
 0x00401900,0x0040196B,reviewed,high,ascii-create-aligned-text-format-boundary,target-exact
 0x00401970,0x00401AC3,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00401970..0x00401AC3 (340 bytes) ends with ret; then padding-then-start 0x00401AD0
 0x00401AD0,0x004023C7,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 92 bytes past 0x0040236B; state applies to the proposed extent. start padding; refs callx2; descent body 0x00401AD0..0x004023C7 (2296 bytes) ends with table; then padding-then-start 0x004023D0; tables 0x0040236C+44 0x00402398+48
