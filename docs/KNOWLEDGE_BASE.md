@@ -3791,3 +3791,29 @@ the isolated operators duplicate the candidate definitions for this diagnostic
 context and are not to be linked together with StageInterp.cpp as a product.
 The constructor has no incoming references in Ghidra; its boundary retains
 medium confidence despite its complete exact match.
+
+## ECL literal/variable argument decoding (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: the four
+complete argument helpers `0x00414430` (43B), `0x00414460` (51B),
+`0x0041E190` (49B), and `0x0041E1D0` (57B) are represented by
+[src/EclArgDecode.cpp](../src/EclArgDecode.cpp). The VM view reads the
+active context at +4; the enemy view first reads the VM pointer at +0x3F7C.
+The current instruction's unsigned 16-bit mask at +8 selects the
+`GetIntVar`/`GetFloatVar` resolver or the literal value.
+
+Keep the real `EclVmHelpers.cpp` at its existing `/O2 /Oy- /GL` support
+profile and reuse the whole existing EclVmHelpers probe. Natural integer
+members give ECX receiver/EAX literal/stack index; float members give
+EAX receiver/two stack arguments, matching the target private conventions.
+The two VM-view owners have no incoming references in Ghidra; preserve
+medium boundary confidence. Private target review:
+`.analysis/ecl-arg-decode-review.txt` (no external interior references).
+
+**A normalized diagnostic diff of zero is insufficient even for internal
+branches.** Initially `if (mask) value = GetFloatVar(value); return value;`
+gave the right owner sizes and all instructions, but its false branch skipped
+the final `fstp`/`fld` float round-trip (one raw byte wrong per float owner).
+`return mask ? GetFloatVar(value) : value;` naturally routes both paths through
+that conversion, matching the complete bytes. `mkunit.py` rejected the first
+version; only the corrected complete strict comparison can grant exact credit.

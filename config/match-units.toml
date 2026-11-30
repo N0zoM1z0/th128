@@ -27656,3 +27656,71 @@ size = 51
 linkages = [
   { offset = 41, type = "REL32", symbol = "?PackRgba@StageFog@@QAEXXZ", target = 0x00406EA0 },
 ]
+
+[units.ecl-vm-decode-int]
+artifact_kind = "linked-pe"
+source = "src/EclArgDecode.cpp"
+inputs = ["src/EclArgDecode.hpp"]
+support_sources = ["probes/ecl-arg-decode-context.cpp", "src/EclVmHelpers.cpp"]
+support_profiles = { "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclArgDecode"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclArgDecodeProbe@44"
+functions = ["EclArgVmView::DecodeInt"]
+symbol = "?DecodeInt@EclArgVmView@th128@@QAEHHH@Z"
+target_address = 0x00414430
+size = 43
+linkages = [
+  { offset = 35, type = "REL32", symbol = "?GetIntVar@EclContext@@QAEHH@Z", target = 0x00470030 },
+]
+
+[units.ecl-vm-decode-float]
+artifact_kind = "linked-pe"
+source = "src/EclArgDecode.cpp"
+inputs = ["src/EclArgDecode.hpp"]
+support_sources = ["probes/ecl-arg-decode-context.cpp", "src/EclVmHelpers.cpp"]
+support_profiles = { "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclArgDecode"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclArgDecodeProbe@44"
+functions = ["EclArgVmView::DecodeFloat"]
+symbol = "?DecodeFloat@EclArgVmView@th128@@QAEMHM@Z"
+target_address = 0x00414460
+size = 51
+linkages = [
+  { offset = 37, type = "REL32", symbol = "?GetFloatVar@EclContext@@QAEMM@Z", target = 0x004700A0 },
+]
+
+[units.ecl-enemy-decode-int]
+artifact_kind = "linked-pe"
+source = "src/EclArgDecode.cpp"
+inputs = ["src/EclArgDecode.hpp"]
+support_sources = ["probes/ecl-arg-decode-context.cpp", "src/EclVmHelpers.cpp"]
+support_profiles = { "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclArgDecode"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclArgDecodeProbe@44"
+functions = ["EclArgEnemyView::DecodeInt"]
+symbol = "?DecodeInt@EclArgEnemyView@th128@@QAEHHH@Z"
+target_address = 0x0041E190
+size = 49
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?GetIntVar@EclContext@@QAEHH@Z", target = 0x00470030 },
+]
+
+[units.ecl-enemy-decode-float]
+artifact_kind = "linked-pe"
+source = "src/EclArgDecode.cpp"
+inputs = ["src/EclArgDecode.hpp"]
+support_sources = ["probes/ecl-arg-decode-context.cpp", "src/EclVmHelpers.cpp"]
+support_profiles = { "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclArgDecode"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclArgDecodeProbe@44"
+functions = ["EclArgEnemyView::DecodeFloat"]
+symbol = "?DecodeFloat@EclArgEnemyView@th128@@QAEMHM@Z"
+target_address = 0x0041E1D0
+size = 57
+linkages = [
+  { offset = 43, type = "REL32", symbol = "?GetFloatVar@EclContext@@QAEMM@Z", target = 0x004700A0 },
+]

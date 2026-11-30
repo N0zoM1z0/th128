@@ -604,6 +604,10 @@ EbcMainMgr::~EbcMainMgr
 EbcScoreMgr::~EbcScoreMgr
 EbfAnmMgr::~EbfAnmMgr
 EbfPlayer::~EbfPlayer
+EclArgEnemyView::DecodeFloat
+EclArgEnemyView::DecodeInt
+EclArgVmView::DecodeFloat
+EclArgVmView::DecodeInt
 EclArr0C::Get
 EclClear1000A::Clear
 EclClear1000B::Clear

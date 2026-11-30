@@ -386,6 +386,8 @@ EclClear1000A::Clear,0x004142C0,function
 EclClear1000B::Clear,0x004142D0,function
 ZcaResetEnemySub,0x004142E0,function
 SptInf::Slot00,0x00414360,function
+EclArgVmView::DecodeInt,0x00414430,function
+EclArgVmView::DecodeFloat,0x00414460,function
 SptInf::Slot01,0x004144A0,function
 SptInf::Slot02,0x004144B0,function
 SptInf::Slot03,0x004144C0,function
@@ -478,6 +480,8 @@ th128::ZcEnemy::GetFloatVarPtr,0x0041DC20,function
 Enemy::SetTimeInterrupt,0x0041DE30,function
 ZcaDropOwner::SetDrop,0x0041DE50,function
 EmSlotsObj::SetSlotF0C,0x0041DE90,function
+EclArgEnemyView::DecodeInt,0x0041E190,function
+EclArgEnemyView::DecodeFloat,0x0041E1D0,function
 EmNoOp41E450,0x0041E450,function
 Enemy::CancelNearbyBullets,0x0041E9B0,function
 EmInterp2D::SetStart,0x0041ED70,function

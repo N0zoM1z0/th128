@@ -558,8 +558,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414380,0x004143B6,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00414380..0x004143B6 (55 bytes) ends with ret; then padding-then-start 0x004143C0; WEAK: no call, jump, pointer or vtable reference found"
 0x004143C0,0x004143C7,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004143C0..0x004143C7 (8 bytes) ends with jmp; then padding-then-start 0x004143D0; WEAK: no call, jump, pointer or vtable reference found"
 0x004143D0,0x0041442B,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004143D0..0x0041442B (92 bytes) ends with ret; then padding-then-start 0x00414430; WEAK: no call, jump, pointer or vtable reference found"
-0x00414430,0x0041445A,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414430..0x0041445A (43 bytes) ends with ret; then padding-then-start 0x00414460; WEAK: no call, jump, pointer or vtable reference found"
-0x00414460,0x00414492,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414460..0x00414492 (51 bytes) ends with ret; then padding-then-start 0x004144A0; WEAK: no call, jump, pointer or vtable reference found"
+0x00414430,0x0041445A,reviewed,medium,ecl-vm-decode-int-boundary,"Attested .analysis/ecl-arg-decode-review.txt: complete contiguous owner, ret followed by padding, no external interior references; no incoming references found."
+0x00414460,0x00414492,reviewed,medium,ecl-vm-decode-float-boundary,"Attested .analysis/ecl-arg-decode-review.txt: complete contiguous owner, ret followed by padding, no external interior references; no incoming references found."
 0x004144A0,0x004144A4,reviewed,high,spt-slot01-boundary,Complete body between padding; referenced from the SptInf vtable.
 0x004144B0,0x004144B4,reviewed,high,spt-slot02-boundary,Complete body between padding; referenced from the SptInf vtable.
 0x004144C0,0x004144C4,reviewed,high,spt-slot03-boundary,Complete body between padding; referenced from the SptInf vtable.
@@ -685,8 +685,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041E0D0,0x0041E10C,reviewed,high,bdesc-exact,start after-terminator; refs callx10; descent body 0x0041E0D0..0x0041E10C (61 bytes) ends with ret; then padding-then-start 0x0041E110
 0x0041E110,0x0041E11D,reviewed,high,bdesc-exact,start padding; refs callx80; descent body 0x0041E110..0x0041E11D (14 bytes) ends with jmp; then padding-then-start 0x0041E120
 0x0041E120,0x0041E181,reviewed,high,bdesc-exact,start padding; refs callx17; descent body 0x0041E120..0x0041E181 (98 bytes) ends with ret; then padding-then-start 0x0041E190
-0x0041E190,0x0041E1C0,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0041E190..0x0041E1C0 (49 bytes) ends with ret; then padding-then-start 0x0041E1D0
-0x0041E1D0,0x0041E208,reviewed,high,bdesc-exact,start padding; refs callx13; descent body 0x0041E1D0..0x0041E208 (57 bytes) ends with ret; then padding-then-start 0x0041E210
+0x0041E190,0x0041E1C0,reviewed,high,ecl-enemy-decode-int-boundary,target-exact
+0x0041E1D0,0x0041E208,reviewed,high,ecl-enemy-decode-float-boundary,target-exact
 0x0041E210,0x0041E288,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0041E210..0x0041E288 (121 bytes) ends with ret; then padding-then-start 0x0041E290
 0x0041E290,0x0041E44E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0041E290..0x0041E44E (447 bytes) ends with ret; then padding-then-start 0x0041E450; 1 filler hole(s)
 0x0041E450,0x0041E450,reviewed,high,em-noop-41e450-boundary,Verified exact VC10 /GL linked-pe extent
