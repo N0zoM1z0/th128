@@ -797,6 +797,9 @@ LmMother::Create,0x004333F0,function
 LmMother::DestroySelf,0x00433470,function
 LmMother::DestroyGlobal,0x00433490,function
 CbcPauseObj::Close,0x004334B0,function
+th128::MotherDrawState::Draw,0x00433510,function
+th128::Ow23MotherCalc,0x004335B0,function
+th128::Ow23MotherDraw,0x004335C0,function
 LmPauseAllChains,0x004335D0,function
 LmObj558::Set558,0x00433600,function
 LmObj558::GetFlag200Bit4,0x00433610,function

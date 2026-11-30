@@ -4511,3 +4511,50 @@ escape, dummy clobber or fake callee body. This establishes the accepted
 context, not the original TU partition or which removed input caused the
 older allocation. The older untracked opus-wave23 probe remains preserved.
 Only the new canonical context was cold-built; shared sources were unchanged.
+
+## Mother draw: real binding, dynamic API inputs and named AnmId values (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[MotherCallbacks.cpp](../src/MotherCallbacks.cpp) reconstructs Draw at
+`0x00433510` (160B), plus the calc/draw entries at `0x004335B0` and
+`0x004335C0` (10B each). Complete target review is
+`.analysis/mother-callbacks-review.txt`. Draw has one callback caller; both
+entries are referenced by the exact startup owner. There are no external
+interior references. Whether the original entries were explicit source
+adapters or generated LTCG entries remains unproved; ordinary fastcall
+adapters reproduce them naturally.
+
+At state +0x520 == 1, Draw creates script 0 with initial state 23, null
+position and flags 0, stores its AnmId at +0x518 and advances that state.
+At +0x524 == 1 it ensures the text owner's cached VM at +0x1C89C exists,
+using the +0x1C894 resource, script 22, initial state 23 and position
+(480,392,0), then advances the second state. Frame count +0x528 always
+increments; the result is 1. The shared text pointer is `0x004B8920`.
+Attested constants `0x004A67A0` and `0x004A6AC8` contain floats 480/392
+(`.analysis/mother-draw-constants.txt`). Partial views do not establish the
+complete original owning classes.
+
+The measured steps explain the required real context:
+
+- AnmResource/AnmManager without AnmVmScript produced 182B with an extra
+  cookie, resource/position in EDI/EBX and deleted constant API inputs.
+- Adding the real BindVmAtPosition and registration definitions from
+  AnmVmScript.cpp removed the cookie and recovered ECX/EAX inputs, but left
+  148B: every caller still fixed initialState and flags.
+- An ordinary direct CreateVm call with runtime position/script/state/flags
+  retains the complete target argument list. This gives 156B, with separate
+  return temporaries and reads through returned EAX pointers.
+- Named AnmId locals plus the inline ensure-if-missing helper give the target
+  shared result slot, slot address in EDI and direct stack result reads:
+  160B/49 instructions, zero normalized differences. Both 10B adapters already
+  matched with real Close/Draw bodies in the first successful build.
+
+Logs: `.analysis/mother-callbacks-{complete-id,real-bind,runtime-create,named-id}.log`.
+The API remains a natural AnmId return by value; no manual output-pointer ABI,
+clobber stub, volatile access or compiler flag change was introduced. CreateVm
+itself remains a separate codegen frontier. Existing shared source and headers
+were unchanged; only this new canonical family requires cold comparison.
+
+Canonical cold comparison passed all three complete PDB contributions and
+all seven fields: `.analysis/pending/mother-{draw-update,calc-callback,draw-callback}.result.json`
+and `.analysis/mother-callbacks-bank.log`. Total accepted scope is 180B.

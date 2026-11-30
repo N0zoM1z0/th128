@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: the 245B Mother startup at `0x00433110` in
-`src/OpusWave23.cpp`. Canonical cold comparison passed its complete owner
-and all ten fields with real Chain/ThreadInf support in a small context.
+Latest added exact scope: Mother Draw (160B) and both callback entries
+(10B each) in `src/MotherCallbacks.cpp`. Canonical cold comparison passed
+all three complete owners and all seven fields with real shared support.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +15,13 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/MotherCallbacks.cpp`: exact Draw at `0x00433510`, calc entry at
+  `0x004335B0`, draw entry at `0x004335C0`. Real AnmVmScript binding and a
+  runtime CreateVm caller preserve the observed API; named AnmId locals and
+  an inline ensure-if-missing helper recover the stack slots/result reads.
+  Existing shared source and headers are unchanged. Only this new family
+  was cold-built. See the last knowledge-base section for failed contexts.
 
 - `src/OpusWave23.cpp`: exact `mother-startup`. Existing natural source was
   unchanged; the small real Chain/ThreadInf context gives the saved EDI zero
@@ -160,6 +167,7 @@ scripts/repo-python scripts/replay-exact-units.py --unit screen-shake-b-calc
 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp
 scripts/repo-python scripts/replay-exact-units.py --unit scene-flash-30
 scripts/repo-python scripts/replay-exact-units.py --unit mother-startup
+scripts/repo-python scripts/replay-exact-units.py --source src/MotherCallbacks.cpp
 ```
 
 ## Next useful work

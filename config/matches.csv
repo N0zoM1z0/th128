@@ -776,6 +776,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00433470,LmMother::DestroySelf,18,exact,100.00,LmMother_DestroySelf,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433490,LmMother::DestroyGlobal,28,exact,100.00,LmMother_DestroyGlobal,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x004334B0,CbcPauseObj::Close,95,exact,100.00,cbc-close-pause,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchCProbe (0 diffs)
+0x00433510,th128::MotherDrawState::Draw,160,exact,100.00,mother-draw-update,linked-pe cold replay exact match (160B)
+0x004335B0,th128::Ow23MotherCalc,10,exact,100.00,mother-calc-callback,linked-pe cold replay exact match (10B)
+0x004335C0,th128::Ow23MotherDraw,10,exact,100.00,mother-draw-callback,linked-pe cold replay exact match (10B)
 0x004335D0,LmPauseAllChains,41,exact,100.00,LmPauseAllChains,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433600,LmObj558::Set558,7,exact,100.00,LmObj558_Set558,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433610,LmObj558::GetFlag200Bit4,13,exact,100.00,LmObj558_GetFlag200Bit4,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe

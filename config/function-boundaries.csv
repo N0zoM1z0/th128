@@ -1132,9 +1132,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00433470,0x00433481,reviewed,high,LmMother_DestroySelf-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00433490,0x004334AB,reviewed,high,LmMother_DestroyGlobal-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x004334B0,0x0043350E,reviewed,high,cbc-close-pause-boundary,"Direct hash-attested target extent, neighbor and reference review."
-0x00433510,0x004335AF,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00433510..0x004335AF (160 bytes) ends with ret; then adjacent-start 0x004335B0
-0x004335B0,0x004335B9,reviewed,high,bdesc-exact,start after-terminator; refs immx1; descent body 0x004335B0..0x004335B9 (10 bytes) ends with ret; then padding-then-start 0x004335C0
-0x004335C0,0x004335C9,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x004335C0..0x004335C9 (10 bytes) ends with ret; then padding-then-start 0x004335D0
+0x00433510,0x004335AF,reviewed,high,mother-draw-update-boundary,target-exact
+0x004335B0,0x004335B9,reviewed,high,mother-calc-callback-boundary,target-exact
+0x004335C0,0x004335C9,reviewed,high,mother-draw-callback-boundary,target-exact
 0x004335D0,0x004335F8,reviewed,high,LmPauseAllChains-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00433600,0x00433606,reviewed,high,LmObj558_Set558-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00433610,0x0043361C,reviewed,high,LmObj558_GetFlag200Bit4-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
