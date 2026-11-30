@@ -23120,28 +23120,6 @@ linkages = [
   { offset = 167, type = "REL32", symbol = "?Reset@CbkThreadBase@th128@@QAEXXZ", target = 0x0046ACF0 },
 ]
 
-[units.cbk-gui-draw]
-artifact_kind = "linked-pe"
-source = "src/CleanBatchK.cpp"
-inputs = ["src/CleanBatchK.hpp"]
-support_sources = ["probes/clean-batch-k-context.cpp"]
-output_dir = "build/match-linked/CleanBatchK"
-profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
-entry = "CleanBatchKProbe@8"
-functions = ["CbkGui::Draw"]
-symbol = "?Draw@CbkGui@th128@@QAEHXZ"
-target_address = 0x004225F0
-size = 138
-linkages = [
-  { offset = 17, type = "DIR32", symbol = "?g_CbkAnmMgr@th128@@3PAUCbkAnmMgr@1@A", target = 0x004D2E50 },
-  { offset = 25, type = "REL32", symbol = "?DrawVm@CbkAnmMgr@th128@@QAEXPAX@Z", target = 0x00461B00 },
-  { offset = 51, type = "DIR32", symbol = "?g_CbkAnmMgr@th128@@3PAUCbkAnmMgr@1@A", target = 0x004D2E50 },
-  { offset = 59, type = "REL32", symbol = "?DrawVm@CbkAnmMgr@th128@@QAEXPAX@Z", target = 0x00461B00 },
-  { offset = 73, type = "DIR32", symbol = "?g_CbkEnemyMgr@th128@@3PAUCbkEnemyMgr@1@A", target = 0x004B8948 },
-  { offset = 116, type = "DIR32", symbol = "?g_CbkAnmMgr@th128@@3PAUCbkAnmMgr@1@A", target = 0x004D2E50 },
-  { offset = 128, type = "REL32", symbol = "?DrawVm@CbkAnmMgr@th128@@QAEXPAX@Z", target = 0x00461B00 },
-]
-
 [units.cbl-swap-key]
 artifact_kind = "linked-pe"
 source = "src/CleanBatchL.cpp"
@@ -28703,11 +28681,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GuiConstruction.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-resources-context.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiResources.cpp"]
-support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiResources.cpp", "src/GuiDrawing.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiDrawing.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
 output_dir = "build/match-linked/GuiConstruction"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"]
-entry = "GuiResourcesProbe@28"
+entry = "GuiDrawingProbe@36"
 functions = ["th128::GuiStageState::Create"]
 symbol = "?Create@GuiStageState@th128@@SAPAU12@XZ"
 target_address = 0x00420FD0
@@ -28726,11 +28704,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GuiConstruction.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-resources-context.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiResources.cpp"]
-support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiResources.cpp", "src/GuiDrawing.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiDrawing.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
 output_dir = "build/match-linked/GuiConstruction"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"]
-entry = "GuiResourcesProbe@28"
+entry = "GuiDrawingProbe@36"
 functions = ["th128::GuiStageState::Initialize"]
 symbol = "?Initialize@GuiStageState@th128@@QAEHXZ"
 target_address = 0x004201A0
@@ -28754,11 +28732,11 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GuiResources.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-resources-context.cpp", "src/GuiConstruction.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp"]
-support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiConstruction.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiDrawing.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiDrawing.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
 output_dir = "build/match-linked/GuiResources"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GuiResourcesProbe@28"
+entry = "GuiDrawingProbe@36"
 functions = ["th128::GuiDialogTrace"]
 symbol = "?GuiDialogTrace@th128@@YAXZZ"
 target_address = 0x00425BD0
@@ -28770,11 +28748,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/GuiResources.cpp"
 inputs = ["src/GuiStageCleanup.hpp"]
-support_sources = ["probes/gui-resources-context.cpp", "src/GuiConstruction.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp"]
-support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiConstruction.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/GuiDrawing.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GuiDrawing.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
 output_dir = "build/match-linked/GuiResources"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GuiResourcesProbe@28"
+entry = "GuiDrawingProbe@36"
 functions = ["th128::InitializeGuiResources"]
 symbol = "?InitializeGuiResources@th128@@YGHPAUGuiStageState@1@@Z"
 target_address = 0x00420220
@@ -28796,4 +28774,45 @@ linkages = [
   { offset = 174, type = "REL32", symbol = "?OpenPath@FileSystem@@YGPAEPBDPAHH@Z", target = 0x00469C40 },
   { offset = 239, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 272, type = "DIR32", symbol = "?g_Ow2Game@th128@@3UOw2GameGlobals@1@A", target = 0x004B4CC0, addend = 4 },
+]
+
+[units.gui-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/GuiDrawing.cpp"
+inputs = ["src/GuiDrawing.hpp"]
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiConstruction.cpp", "src/GuiResources.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+output_dir = "build/match-linked/GuiDrawing"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "GuiDrawingProbe@36"
+functions = ["th128::GuiDrawCallback"]
+symbol = "?GuiDrawCallback@th128@@YIHPAX@Z"
+target_address = 0x00422D70
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawGui@th128@@YGHPAUGuiStageState@1@@Z", target = 0x004225F0 },
+]
+
+[units.gui-draw]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GuiDrawing.cpp"
+inputs = ["src/GuiDrawing.hpp"]
+support_sources = ["probes/gui-drawing-context.cpp", "src/GuiConstruction.cpp", "src/GuiResources.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+output_dir = "build/match-linked/GuiDrawing"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "GuiDrawingProbe@36"
+functions = ["th128::DrawGui"]
+symbol = "?DrawGui@th128@@YGHPAUGuiStageState@1@@Z"
+target_address = 0x004225F0
+size = 138
+linkages = [
+  { offset = 17, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 25, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+  { offset = 51, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 59, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+  { offset = 73, type = "DIR32", symbol = "?g_EgfEnemyManager@th128@@3PAUEgfEnemyManager@1@A", target = 0x004B8948 },
+  { offset = 116, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 128, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
 ]

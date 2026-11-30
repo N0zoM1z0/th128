@@ -573,8 +573,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00420FD0,th128::GuiStageState::Create,146,exact,100.00,gui-create,Cold pinned VC10 RTM linked-PE comparison; complete 146B primary PDB contribution and all seven fields including the owner-qualified EH handler replayed with zero differences. Evidence: .analysis/gui-construction-final-gui-create.json.
 0x00421070,GdGuiObj::DestroySelf,18,exact,100.00,gd-gui-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00421090,GdGuiObj::DestroyGlobal,28,exact,100.00,gd-gui-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
-0x004225F0,CbkGui::Draw,138,exact,100.00,cbk-gui-draw,compare-linked-function.py --unit cbk-gui-draw
 0x00422D60,GdGuiObj::CalcHook,7,exact,100.00,gd-gui-calc-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
+0x00422D70,th128::GuiDrawCallback,10,exact,100.00,gui-draw-callback,Cold pinned VC10 RTM linked-PE comparison with maintained AnmVm::Draw; complete 10B primary PDB contribution and its single REL32 call field replayed with zero differences. Evidence: .analysis/gui-drawing-canonical-gui-draw-callback.json.
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
 0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
 0x00425340,th128::Oc1HideGuiAnms,615,exact,100.00,oc1-hide-gui-anms,exact linked VC10 /GL match in OneCallBatch1 (615B)

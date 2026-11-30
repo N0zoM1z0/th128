@@ -5286,8 +5286,62 @@ with VM in EAX and manager on the stack. The old CbkAnmMgr::DrawVm(void *)
 view does not express that API. Reuse the maintained AnmVm layout and real
 AnmDraw.cpp implementation to recover this private interface naturally;
 do not add a custom-register declaration or fake rendering callee. The
-138B legacy owner is already exact, so replace it only after a full new
-comparison and do not duplicate credit. The 10B callback is still non-exact.
+138B legacy owner was listed exact at this review; the real-renderer audit
+below withdraws that claim. The 10B callback now has its own complete natural
+comparison. Neither observation grants exact credit for the draw body.
 The same query found no Ghidra function at `0x00422D60`; this does not revoke
 its existing 7B exact owner. Review its explicit physical span if changing
 that owner; Ghidra boundaries remain provisional.
+
+## GUI draw: exact 10B callback, synthetic 138B claim withdrawn (2026-11-30)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM `/GL /Ob1 /Oy-`,
+`src/GuiDrawing.cpp` now uses the real owned AnmVm objects and maintained
+AnmVm::Draw(manager) implementation. The registered ECX callback at
+`0x00422D70` passes a complete cold primary-TU PDB comparison: all 10B and
+its one REL32 field at +4, targeting `0x004225F0`, agree with zero differences.
+Canonical evidence: `.analysis/gui-drawing-canonical-build.log` and
+`.analysis/gui-drawing-canonical-gui-draw-callback.json`. Its EBX save/restore
+and private draw-body call arise naturally; the original explicit-wrapper
+versus compiler-emitted-adapter source form remains provisional.
+
+The real draw body remains 137B against the complete 138B target, with 44
+instructions each. Only the final scalar VM's argument preparation differs:
+target loads manager into ECX, forms the VM in EAX, then pushes ECX; candidate
+loads manager into EAX, pushes it, then forms the VM in EAX. The shorter
+absolute EAX load accounts for the missing byte. Unit `gui-draw` is frontier
+and records all seven target fields. The canonical comparator rejects the
+complete extent before field replay; no draw-body credit. Evidence:
+`.analysis/gui-drawing-canonical-gui-draw.json`,
+`.analysis/gui-drawing-canonical-normalized.log`. Do not extend the 137B
+contribution into its following padding.
+
+The previous `cbk-gui-draw` claim depended on a synthetic renderer in
+`probes/clean-batch-k-context.cpp:57`: four GetTickCount calls and volatile
+sink arithmetic stand in for DrawVm. That artificial callee is not valid
+natural-source evidence under the current rules. Its 138B claim is withdrawn
+from the current matches ledger and replaced by the real-source frontier.
+The old source/probe and historical results remain unchanged; Git records
+the withdrawal. This is a focused audit of the three DrawVm calls in this
+owner, not certification of unrelated legacy contexts. The new callback adds
+10B; removing the old 138B claim gives a net change of -128 exact bytes and
+no net change in exact function count.
+
+The final probe models the body through its sole registered callback caller,
+as observed in the target. A runtime vm/manager draw call preserves the real
+renderer API without artificial callee work. Named VM captures, captures of
+both arguments, an inline manager-first forwarding helper and the removal
+of extra direct body calls all leave 137B. Logs/source snapshots:
+`.analysis/gui-drawing-{first,vm-local,manager-first,registered-caller,draw-arguments}.*`.
+The simple direct member calls are retained. No source/profile roulette,
+register hints or dummy clobbers were added.
+
+Both existing registration contexts now include the real callback and renderer.
+All three exact consumers (GUI Initialize, creation factory and release trace)
+passed scoped cold comparison:
+`.analysis/gui-drawing-registration-consumers-replay.log`. The resource
+initializer still rejects its full field-offset set in
+`.analysis/gui-drawing-resource-frontier-compare.log`. Only the new drawing
+family and those two affected families were cold-built. Existing shared
+implementations and headers are unchanged, so the other five stage/lifecycle
+units needed no replay in this batch.

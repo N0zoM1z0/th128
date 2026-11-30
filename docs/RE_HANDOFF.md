@@ -1,11 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest source scope: GUI resource initialization, complete 301B/88 instructions
-at `0x00420220`, in `src/GuiResources.cpp`. Its final timer-store scheduling
-and score-field offset remain frontier. The 1B release trace now uses the
-correct ellipsis-only caller model and replaces the older view once.
-All seven existing GUI exact consumers passed scoped cold comparisons.
+Latest exact scope: the 10B GUI draw callback at `0x00422D70`, using the real
+VM draw implementation in its cold context. The old 138B GUI draw claim used
+a synthetic renderer and is withdrawn; its real 137B candidate is frontier.
+The two expanded registration contexts passed all three exact consumers.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +16,38 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiDrawing.cpp`: exact `gui-draw-callback` (10B, one call field).
+  Real AnmVm::Draw and the owned VM arrays recover the registered ECX entry
+  and EBX body call naturally. `gui-draw` at `0x004225F0` remains 137B against
+  138B; the final scalar draw loads/pushes manager via EAX instead of ECX
+  around the VM LEA. The full extent comparison fails before seven observed
+  fields. Keep the whole owned extent; do not add padding.
+
+  The old `cbk-gui-draw` exact claim is withdrawn: its probe renderer uses
+  four GetTickCount calls and volatile sink arithmetic. Old source/results
+  are preserved, but this is not valid natural-source evidence. Adding the
+  real 10B callback while removing 138B gives -128 exact bytes and no net
+  function-count change. Both source forms, known failures and evidence are
+  in the final GUI draw knowledge section.
+
+  Named argument captures, a manager-first inline forwarder and alternate
+  probe call sites did not recover the missing byte. Keep the direct real
+  VM API and the registered-only body caller. The renderer and drawing
+  callback are now in both existing registration contexts; all three exact
+  consumers passed their scoped cold replay. No shared source/header changed,
+  so the other five stage/lifecycle units were not rebuilt.
+
+  After changing only this source, replay its callback and the two registered
+  consumer families with:
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --source src/GuiDrawing.cpp --source src/GuiConstruction.cpp --source src/GuiResources.cpp`.
+  Then compare `gui-draw` and `gui-resource-initialize` explicitly; both remain
+  expected frontier failures. The next source question is the real renderer/
+  caller context for the final manager/VM argument preparation. The paired
+  1750B overlay draw and its 10B callback have fresh target evidence in
+  `.analysis/gui-overlay-draw-review.txt` and the complete untruncated
+  `.analysis/gui-overlay-draw-span.txt`; read the complete span before writing
+  that source. Its callback at `0x00422D80` has no exact credit yet.
 
 - `src/GuiResources.cpp`: new `gui-resource-initialize` frontier (301B),
   with all sixteen target fields recorded. The strict comparator rejects
@@ -42,12 +73,10 @@ carry no exact credit.
 
   Next useful command for this frontier:
   `scripts/repo-python scripts/compare-linked-function.py --unit gui-resource-initialize`.
-  Its current field-offset rejection is expected. Continue with the real
-  draw body/callback at `0x004225F0`/`0x00422D70` using
-  `cat .analysis/gui-draw-callback-review.txt`: the real callee is
-  AnmVm::Draw(manager), not the legacy manager-side DrawVm view. Recover
-  its private EAX-VM interface from the real AnmDraw.cpp body. The old 138B
-  draw owner is already exact; the 10B callback has no credit yet.
+  Its current field-offset rejection is expected. The real draw source and
+  callback are now the exact/frontier pair above; the old synthetic 138B
+  draw claim has been withdrawn. The resource family now includes that real
+  callback/renderer and retains its complete extent and field-offset frontier.
 
 - `src/GuiConstruction.cpp`: exact `gui-initialize` (121B, twelve fields)
   and `gui-create` (146B, seven fields). Net new credit is 121B. Real ANM
