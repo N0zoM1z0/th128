@@ -4251,3 +4251,53 @@ the complete PDB extent before field replay, recorded in
 agree with the attested instruction dump; this is not a successful linkage
 replay against a matching candidate. No shared input changed, so no existing
 exact family needed a cold rebuild.
+
+## Joystick merge: real input owners, positive Y and logger boundary (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+[JoystickMerge.cpp](../src/JoystickMerge.cpp) reconstructs both input paths
+of the 812B owner at `0x004689E0`, but remains a maintained non-exact frontier
+(`joystick-merge-input`). Private attested review:
+`.analysis/joystick-merge-review.txt` and `.analysis/joystick-merge-tail.txt`.
+There are three input-poll callers and no external interior references.
+
+The DirectInput tail tests positive Y, not X. At `0x00468CD8` POP EDI advances
+ESP by four bytes, so the later `[esp+0x40]` at `0x00468CE7` is the earlier
+state.y slot. Both older CleanCoreWave/InputBatch2 candidates incorrectly
+used X for that final direction. The new owner uses the real SDK JOYINFOEX
+and DIJOYSTATE2, including its 0x110-byte state buffer and button bytes at
++0x30. No alignment attributes or replacement clobber stubs were added.
+
+The binding words belong to the existing `g_InputStates[0].padButtons`
+array at InputState+0x234, rooted at `0x004DAFF8`. The initializer span
+`0x00499A40..0x00499B0C` writes nine words and repeats the defaults at 0x248
+strides (`.analysis/joystick-bindings-initializer-span.txt`). Xrefs to
+`0x004DB236`/`0x004DB238` also confirm fields beyond the first five used by
+this function (`.analysis/joystick-bindings-xrefs.txt`). The new source
+therefore reuses tracked Input.hpp, JOYCAPSA and Supervisor declarations;
+it does not extend the earlier five-word partial view with guessed padding.
+Indices 0/1/2/3/4 map to masks 1/2/0x200/8/0x100 respectively.
+
+Two source-visibility observations remain unresolved. With the real empty
+CoreMath logger visible through LTCG, VC10 removes its call and produces a
+770B owner; retaining CoreMath's established profile leaves that unchanged.
+The real normal-COFF DebugLog.cpp boundary, already used by exact FileSystem
+callers of `0x0046C320`, retains the call but saves HRESULT in EDI across it.
+The target's one-byte RET logger preserves the Acquire result in EAX and
+the caller compares EAX after logging. The four other logger callers are
+file operations; they do not establish a different logger prototype. No
+passthrough return value or invented ABI was introduced.
+
+The all-LTCG probe also owns the eight-byte stack alignment instead of the
+callee. A same-TU normal-COFF diagnostic with the real empty logger still
+removes the call and gives 770B, so merely changing the owner's compilation
+kind does not explain the target. The maintained owner retains `/GL` and
+uses the established normal logger boundary. Logs and snapshots:
+`.analysis/joystick-merge-{first,core-profile,normal-logger,normal-diagnostic}*`.
+These are observations, not an exact claim or proof of original TU ownership.
+The initial normal-logger candidate was 787B. Reusing the real input owners
+gives a 785B canonical contribution, still rejected against the full 812B
+extent before field replay (`.analysis/joystick-merge-real-input-owners.result.json`).
+All 32 target field selectors agree with the attested main/tail instruction
+dumps. The linked result remains a failure; no row was added to matches.csv.
+Existing Input/DebugLog/Supervisor sources and accepted contexts were unchanged.

@@ -1542,6 +1542,7 @@ th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
 th128::LdCreateProcessAndWait
+th128::MergeJoystickInput
 th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::SaClearD3DTexture

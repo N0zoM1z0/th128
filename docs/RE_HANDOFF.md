@@ -16,6 +16,13 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/JoystickMerge.cpp`: new non-exact 812B input-owner frontier at
+  `0x004689E0`. Uses SDK packet types and the tracked InputState/JOYCAPSA/
+  Supervisor layouts. The target's positive-Y test accounts for POP EDI;
+  older candidates incorrectly used X. Native initialization confirms nine
+  binding words at InputState+0x234. Logger EAX preservation, aligned-frame
+  ownership and remaining register allocation still need explanation.
+
 - `src/StartupShortcut.cpp`: source-present frontier `startup-shortcut-check`
   at `0x00455DD0`, 353B vs the complete 355B target. Corrects the old candidate's
   title-dependent flag update: clear 0x40 for any non-null startup title,
@@ -112,6 +119,13 @@ scripts/repo-python scripts/replay-exact-units.py --source src/EclVmRestart.cpp
 ```
 
 ## Next useful work
+
+For joystick merge, keep `/GL` in the owner and the real normal DebugLog.cpp
+boundary. Do not repeat the empty-LTCG-logger or same-TU normal diagnostic:
+both remove the target call. The known input object has nine bindings, not
+an isolated five-word global. Target observations and failed commands are
+in the final knowledge-base section. After a source edit, build only
+`joystick-merge-input` with the Wine lock, then run its linked comparator.
 
 Startup shortcut detection is a concrete source/context frontier, not a compiler
 flag search. The normal diagnostic has no eight-byte alignment; `/GL` adds it.

@@ -2123,7 +2123,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004688F0,0x00468975,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004688F0..0x00468975 (134 bytes) ends with ret; then padding-then-start 0x00468980
 0x00468980,0x004689A8,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00468980..0x004689A8 (41 bytes) ends with ret; then padding-then-start 0x004689B0; WEAK: no call, jump, pointer or vtable reference found"
 0x004689B0,0x004689D4,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004689B0..0x004689D4 (37 bytes) ends with ret; then padding-then-start 0x004689E0; WEAK: no call, jump, pointer or vtable reference found"
-0x004689E0,0x00468D0B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x004689E0..0x00468D0B (812 bytes) ends with ret; then padding-then-start 0x00468D10
+0x004689E0,0x00468D0B,reviewed,high,joystick-merge-input-boundary,"Attested complete 812B owner, following padding, three input-poll callers and no external interior references. Private review .analysis/joystick-merge-review.txt plus .analysis/joystick-merge-tail.txt."
 0x00468D10,0x00468E1A,reviewed,high,CiPollJoystickRaw-boundary,Exact VC10 LTCG match via CoreInputCollisionProbe
 0x00468E20,0x004691ED,reviewed,high,ib1-poll-input-main-boundary,0x00468E20..0x004691ED
 0x004691F0,0x0046920A,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004691F0..0x0046920A (27 bytes) ends with ret; then padding-then-start 0x00469210; WEAK: no call, jump, pointer or vtable reference found"

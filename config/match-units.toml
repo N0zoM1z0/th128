@@ -28136,3 +28136,52 @@ linkages = [
   { offset = 327, type = "DIR32", symbol = "?g_WswGlobal4db7e8@th128@@3HA", target = 0x004DB7E8 },
   { offset = 347, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.joystick-merge-input]
+frontier = true # SDK types and normal logger boundary; target aligned frame and EAX preservation remain unmatched
+artifact_kind = "linked-pe"
+source = "src/JoystickMerge.cpp"
+inputs = ["src/JoystickMerge.hpp"]
+support_sources = ["probes/joystick-merge-context.cpp", "src/DebugLog.cpp"]
+normal_support_sources = ["src/DebugLog.cpp"]
+output_dir = "build/match-linked/JoystickMerge"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "JoystickMergeProbe@8"
+functions = ["th128::MergeJoystickInput"]
+symbol = "?MergeJoystickInput@th128@@YIII@Z"
+target_address = 0x004689E0
+size = 812
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 28, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 57, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 89, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0049A290 },
+  { offset = 112, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 122, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 564 },
+  { offset = 155, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 566 },
+  { offset = 184, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 572 },
+  { offset = 217, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 570 },
+  { offset = 246, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 568 },
+  { offset = 278, type = "DIR32", symbol = "?g_JoyCaps@@3UtagJOYCAPSA@@A", target = 0x004D2AE8, addend = 40 },
+  { offset = 284, type = "DIR32", symbol = "?g_JoyCaps@@3UtagJOYCAPSA@@A", target = 0x004D2AE8, addend = 36 },
+  { offset = 322, type = "DIR32", symbol = "?g_JoyCaps@@3UtagJOYCAPSA@@A", target = 0x004D2AE8, addend = 44 },
+  { offset = 334, type = "DIR32", symbol = "?g_JoyCaps@@3UtagJOYCAPSA@@A", target = 0x004D2AE8, addend = 48 },
+  { offset = 391, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 400, type = "DIR32", symbol = "?g_JoystickDevice@th128@@3PAUJoystickDevice@1@A", target = 0x004D2E8C },
+  { offset = 417, type = "DIR32", symbol = "?g_JoystickDevice@th128@@3PAUJoystickDevice@1@A", target = 0x004D2E8C },
+  { offset = 449, type = "DIR32", symbol = "?g_JoystickDevice@th128@@3PAUJoystickDevice@1@A", target = 0x004D2E8C },
+  { offset = 463, type = "DIR32", symbol = "??_C@_0BN@KAGFBIKB@error?5?3?5DIERR_INPUTLOST?5?$CFd?$AN?6?$AA@", target = 0x004A5ED8 },
+  { offset = 468, type = "REL32", symbol = "?DebugPrint@@YAXPBDZZ", target = 0x0046C320 },
+  { offset = 510, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 531, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 536, type = "DIR32", symbol = "?g_JoystickDevice@th128@@3PAUJoystickDevice@1@A", target = 0x004D2E8C },
+  { offset = 570, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 564 },
+  { offset = 594, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 566 },
+  { offset = 618, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 572 },
+  { offset = 646, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 570 },
+  { offset = 672, type = "DIR32", symbol = "?g_InputStates@@3PAUInputState@@A", target = 0x004DAFF8, addend = 568 },
+  { offset = 702, type = "DIR32", symbol = "?g_JoystickThresholdX@th128@@3FA", target = 0x004D3046 },
+  { offset = 709, type = "DIR32", symbol = "?g_JoystickThresholdY@th128@@3FA", target = 0x004D3048 },
+  { offset = 724, type = "DIR32", symbol = "?g_JoystickThresholdX@th128@@3FA", target = 0x004D3046 },
+  { offset = 804, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]

@@ -1447,6 +1447,7 @@ Chain::CreateAndRegisterDraw,0x00468890,function
 InitJoypad,0x004688F0,function
 MapJoyButtonByte,0x00468980,function
 MapJoyButtonBit,0x004689B0,function
+th128::MergeJoystickInput,0x004689E0,function
 th128::CiPollJoystickRaw,0x00468D10,function
 th128::Ib1PollInputMain,0x00468E20,function
 UpdateInputSlot,0x004691F0,function
