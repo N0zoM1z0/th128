@@ -5333,7 +5333,7 @@ renderer API without artificial callee work. Named VM captures, captures of
 both arguments, an inline manager-first forwarding helper and the removal
 of extra direct body calls all leave 137B. Logs/source snapshots:
 `.analysis/gui-drawing-{first,vm-local,manager-first,registered-caller,draw-arguments}.*`.
-The simple direct member calls are retained. No source/profile roulette,
+The simple direct member calls are retained. No compiler-profile search,
 register hints or dummy clobbers were added.
 
 Both existing registration contexts now include the real callback and renderer.
@@ -5345,3 +5345,47 @@ initializer still rejects its full field-offset set in
 family and those two affected families were cold-built. Existing shared
 implementations and headers are unchanged, so the other five stage/lifecycle
 units needed no replay in this batch.
+
+## GUI remaining callbacks: complete overlay span and calc ABI (2026-11-30)
+
+The original Japanese v1.00a overlay draw at `0x00422680..0x00422D55`
+is a contiguous 1750B body with no external interior references. The ordinary
+review output truncates at 250 instructions; it is not the complete listing.
+The explicit span review `.analysis/gui-overlay-draw-span.txt` decodes all
+1750 bytes without that truncation. The body carries the GUI in EBX, uses a
+0x20-byte local frame, and ends by restoring the ASCII state and returning 1.
+Its sole caller, callback `0x00422D80..0x00422D89`, has the same 10B ECX-to-EBX
+bridge shape as the newly exact draw callback. Neither overlay owner has
+source/exact credit yet. Review: `.analysis/gui-overlay-draw-review.txt`.
+
+This body formats/enqueues ASCII text rather than calling the VM renderer
+directly. Its complete callee set is:
+
+| Target | Current maintained interface | Current ledger state |
+| --- | --- | --- |
+| 0x00401790 | AsciiInf::CreateTextF | exact |
+| 0x004017F0 | CbfFormatCommaNumber | legacy exact; inspect its actual context before reuse |
+| 0x00420020 | Stats::DecodeEncodedPair | exact |
+| 0x00467420 | AnmManager::GetVmById | exact |
+| 0x004679B0 | AnmHelpers::DeleteVmByIdPtr | exact |
+| 0x0048FAC0 | __ftol2_sse | classified CRT exclusion |
+
+The opening blocks look up VM IDs at GUI +0x58CC and +0x58D4, copy their
+font byte at VM +0x3F3 into the ASCII state, and format values using GUI
++0x5A38 and the state associated with `0x004B8934`. +0x58D8 gates the second
+block. Those GUI words currently lie in unknown header ranges; inspect all
+uses before naming or typing them. Reuse the maintained ASCII state and
+real formatting/lookup interfaces. The draw callback's 10B acceptance does
+not authorize a fake EBX callee for the overlay callback.
+
+The existing 7B calc callback at `0x00422D60` is present despite the absence
+of a Ghidra function object there: attested bytes decode as push ECX, call
+`0x004210B0`, return. The calc body prologue loads GUI from EBP+8; the two
+observed tail epilogues return with RET 4. Evidence:
+`.analysis/gui-calc-callback-abi-bytes.txt` and the contiguous tail decode
+`.analysis/gui-calc-callback-abi-stream.txt`. This supports the existing
+external one-stack-pointer interface; it does not establish the complete
+5438B source or original C++ annotation. Unlike the synthetic renderer,
+`GuiDialogHelpers` supplies no fake GdGuiCalc body: its existing natural
+opaque declaration and 7B credit remain. Any future modern GUI-owner view
+should replace that record once, after full comparison, without extra credit.

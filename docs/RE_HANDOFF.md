@@ -47,7 +47,16 @@ carry no exact credit.
   1750B overlay draw and its 10B callback have fresh target evidence in
   `.analysis/gui-overlay-draw-review.txt` and the complete untruncated
   `.analysis/gui-overlay-draw-span.txt`; read the complete span before writing
-  that source. Its callback at `0x00422D80` has no exact credit yet.
+  that source. Its callback at `0x00422D80` has no exact credit yet. The
+  ordinary review is truncated; the explicit span decodes all 1750 bytes.
+  Its six callees and initial unknown GUI fields are listed in the final
+  knowledge section. It formats/enqueues ASCII text and returns 1.
+
+  The existing 7B calc callback remains a natural opaque-call comparison;
+  its probe contains no synthetic GdGuiCalc body. New attested bytes in
+  `.analysis/gui-calc-callback-abi-bytes.txt` confirm the push-ECX/call/return
+  wrapper and support the core's one-stack-pointer/RET-4 interface. Keep
+  that existing credit and avoid duplicating it when modernizing its view.
 
 - `src/GuiResources.cpp`: new `gui-resource-initialize` frontier (301B),
   with all sixteen target fields recorded. The strict comparator rejects
