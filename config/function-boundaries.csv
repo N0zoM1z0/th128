@@ -805,8 +805,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00420380,0x004203B4,reviewed,high,ow19-release-front-anm-boundary,target-exact
 0x004203C0,0x00420A6B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x004203C0..0x00420A6B (1708 bytes) ends with ret; then padding-then-start 0x00420A70; 3 filler hole(s)
 0x00420A70,0x00420BEC,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00420A70..0x00420BEC (381 bytes) ends with ret; then padding-then-start 0x00420BF0
-0x00420BF0,0x00420C4D,reviewed,high,csb_gui_sub_obj_destroy-boundary,Direct target extent
-0x00420C50,0x00420CD7,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00420C50..0x00420CD7 (136 bytes) ends with ret; then padding-then-start 0x00420CE0
+0x00420BF0,0x00420C4D,reviewed,high,gui-dialog-destroy-boundary,target-exact
+0x00420C50,0x00420CD7,reviewed,high,gui-stage-cleanup-boundary,target-exact
 0x00420CE0,0x00420FCC,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00420CE0..0x00420FCC (749 bytes) ends with ret; then padding-then-start 0x00420FD0; 1 filler hole(s)
 0x00420FD0,0x00421061,reviewed,high,eba-create-gui-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00421070,0x00421081,reviewed,high,gd-gui-destroy-self-boundary,Verified exact VC10 /GL linked-pe extent

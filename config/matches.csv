@@ -566,7 +566,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004200E0,CbgGuiObj::CbgGuiObj,184,exact,100.00,cbg-gui-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00420350,AnmSlots::PreloadFront,46,exact,100.00,ow22-preload-front-anm,linked-pe cold replay exact match (46B)
 0x00420380,AnmSlots::ReleaseFront,53,exact,100.00,ow19-release-front-anm,linked-pe cold replay exact match (53B)
-0x00420BF0,CsbGuiSubObj::Destroy,94,exact,100.00,csb_gui_sub_obj_destroy,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00420BF0,th128::GuiDialogState::Destroy,94,exact,100.00,gui-dialog-destroy,linked-pe cold replay exact match (94B)
+0x00420C50,th128::GuiStageState::CleanupForStageChange,136,exact,100.00,gui-stage-cleanup,linked-pe cold replay exact match (136B)
 0x00420FD0,EbaCreateGui,146,exact,100.00,eba-create-gui,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00421070,GdGuiObj::DestroySelf,18,exact,100.00,gd-gui-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp
 0x00421090,GdGuiObj::DestroyGlobal,28,exact,100.00,gd-gui-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GuiDialogHelpers.cpp

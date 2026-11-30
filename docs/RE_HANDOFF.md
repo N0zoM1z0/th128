@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-11-30. Goal remains 100% exact original Japanese v1.00a.
-Latest added exact scope: pause VM creation, 79B at `0x00414210`, in
-`src/PauseVmCreation.cpp`. Canonical cold comparison passed its complete
-PDB owner and both reviewed linkage fields with zero differences.
+Latest added exact scope: GUI stage cleanup, 136B at `0x00420C50`, in
+`src/GuiStageCleanup.cpp`. The same canonical cold context replaces the 94B
+GUI dialog-destroy owner with real AnmHelpers calls. Both complete owners
+and all seven/eleven fields passed with zero differences.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -15,6 +16,25 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/GuiStageCleanup.cpp`: exact `gui-stage-cleanup` and
+  `gui-dialog-destroy`. Net new credit is 136B; the existing 94B dialog owner
+  is replaced without duplication. The new ordinary context uses real
+  AnmHelpers/AnmManager/AnmResource bodies; shared inputs are unchanged.
+  Only this family needed a cold build. See the final knowledge sections.
+
+  Next recover GUI clear at `0x00420A70` (381B), the first dependency of
+  the 749B GUI destructor at `0x00420CE0`. Complete target evidence is in
+  `.analysis/gui-dialog-clear-review.txt` and
+  `.analysis/gui-dialog-destruction-review.txt`. `GcwGui::Reset` in
+  GuiCoreWave.cpp supplies an existing unaccepted semantic candidate;
+  compose it with the newly accepted dialog owner and real ANM helpers.
+  Next useful command: `sed -n '227,272p' src/GuiCoreWave.cpp`.
+  The 749B target includes three alignment bytes and four member-destruction
+  groups; do not omit its two arrays of eight VMs. Enemy destruction at
+  `0x00415660` also has complete evidence in
+  `.analysis/game-gui-enemy-cleanup-review.txt` (384B including eight padding
+  bytes); its registry matches the existing SptResourceInf layout.
 
 - `src/PauseVmCreation.cpp`: exact `pause-vm-create-if-missing`, 79B.
   Real MotherAsciiState/AnmResource/AnmId types give the incoming x slot reuse
@@ -31,14 +51,6 @@ carry no exact credit.
   The real exact clock body does not recover this frame. All six existing
   exact consumers across LowFpuWaveB/OpusWave20 passed scoped cold replay.
   No new exact credit for this owner. See the final knowledge-base section.
-
-  Next work is GUI stage cleanup at `0x00420C50` (136B), using the real
-  AnmHelpers dialog-ID cleanup and AnmManager resource release. Current local
-  candidates are `src/GuiStageCleanup.cpp/.hpp` and its ordinary probe;
-  the first WIP build is in progress. Evidence for its complete target is
-  `.analysis/game-gui-enemy-cleanup-review.txt`. Full dialog destruction and
-  the 749B GUI owner are in `.analysis/gui-dialog-destruction-review.txt`.
-  The larger game shutdown remains in `.analysis/game-shutdown-span.txt`.
 
 - `src/TitleConstruction.cpp`: exact `title-create` and `title-constructor`.
   Net new credit is 106B; the existing 201B constructor owner is replaced,

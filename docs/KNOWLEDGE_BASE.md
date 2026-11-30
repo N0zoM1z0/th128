@@ -4922,3 +4922,79 @@ convention. Shared sources/headers are unchanged; only this new family needed
 a cold build. Complete target flow and its six direct references from four
 analyzer callers are in `.analysis/game-shutdown-head-callees.txt`; no
 external interior reference or physical hole is omitted.
+
+## GUI stage cleanup and dialog destruction through real ANM helpers (2026-11-30)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Oy- /GL`:
+[GuiStageCleanup.cpp](../src/GuiStageCleanup.cpp) exactly reconstructs
+stage cleanup at `0x00420C50` (136B) and dialog destruction at `0x00420BF0`
+(94B). Canonical cold units `gui-stage-cleanup` and `gui-dialog-destroy`
+passed their complete primary-TU PDB contributions and all seven/eleven
+fields respectively, with zero differences. Evidence:
+`.analysis/gui-stage-cleanup-bank.log`,
+`.analysis/pending/gui-{stage-cleanup,dialog-destroy}.result.json`.
+The first natural candidates already matched both sizes and all normalized
+instructions (`.analysis/gui-stage-cleanup-first.log`).
+
+Stage cleanup consumes no incoming value: it captures the GUI global,
+destroys/clears the dialog at +0x5A1C, and only when game flags &9 is zero
+releases ANM slot 27, clears +0x5904, frees +0x5A20 and clears that pointer.
+Both the conditional and final pointer stores are retained as observed.
+Ghidra's extra fastcall parameter is not read by this body. The observed
+ABI is represented by a no-argument static method. Complete attested flow,
+one direct caller and no interior references:
+`.analysis/game-gui-enemy-cleanup-review.txt`.
+
+Dialog destruction calls the real `AnmHelpers::DeleteVmByIdPtr` on ten AnmId
+members at +0x40..+0x64, deallocates the object, and returns its original
+pointer. Target this is EDI; each ID pointer is passed in ESI. The existing
+real helper body, with its established `/Ob1` profile, recovers these private
+interfaces naturally. Target has three direct callers and no interior
+references (`.analysis/gui-dialog-destruction-review.txt`). The new 94B
+canonical unit replaces `csb_gui_sub_obj_destroy`, so net new credit is only
+136B. The older source/probe remains unchanged for its other exact owners.
+The new context has ordinary calls and no synthetic helper implementation.
+Original class names and full allocation sizes remain unknown.
+
+AnmManager and AnmResource use their existing default-O2 source bodies;
+resource release expands in the stage caller while the ten-call dialog owner
+stays out of line. No compiler-profile search or register hint was needed.
+Shared inputs are unchanged, so only this new canonical family was cold-built.
+The previously exact pause-VM helper and other consumers needed no replay.
+
+## Next GUI and enemy owners: complete spans and member cleanup (2026-11-30)
+
+TH128 Japanese v1.00a: GUI destruction at `0x00420CE0` owns 749 physical
+bytes, including three loop-alignment bytes omitted from Ghidra's 746 body
+bytes. It consumes one stack pointer and returns with RET 4, despite the
+analyzer's extra thiscall parameter. EH handler address is `0x00499500`.
+It first calls the GUI's 381B clear routine at `0x00420A70`, unlinks three
+chain entries, clears two extra VM IDs, walks ten VM IDs and marks VMs of a
+selected resource for deletion, releases ANM slot 27, clears the GUI global,
+then destroys two inline VM buffers and two arrays of eight VM owners.
+The vector destructor callback is the already exact 34B owner at
+`0x00403090`; the arrays have stride 0x4E8. All four GUI destructor calls,
+complete flow and following bytes are in
+`.analysis/gui-dialog-destruction-review.txt`. No new credit for this owner.
+
+The complete clear routine is contiguous `0x00420A70..0x00420BEC` (381B),
+with one reviewed caller and no interior references. Target this arrives in
+EBX. It destroys the dialog, frees or transfers its table to global
+`0x004D2E20` according to game flags &9, disables the calc chain, clears
+three extra VM IDs, resets ten state words, deletes ten digit-VM trees, and
+resets the GUI row states/flags. Full evidence:
+`.analysis/gui-dialog-clear-review.txt`. An existing unaccepted semantic
+candidate is `GcwGui::Reset` in GuiCoreWave.cpp; use the newly accepted dialog
+owner and real AnmHelpers interfaces for further composition. Its original
+class identity is not established by that older view.
+
+Enemy-manager destruction at `0x00415660` owns 384 physical bytes, including
+eight loop-alignment bytes omitted from the 376 analyzer body bytes. It takes
+the manager in EAX, caches it in EDI, calls enemy clear `0x00410EA0`, unlinks
+two chains, frees 32 file pointers in the registry at manager +0xB4, destroys
+the registry's sub table, releases ANM slots 8..15 and clears the manager
+global. The vtable `0x004A26DC` and +0x0C/+0x8C registry layout correspond
+to the already recovered SptResourceInf definition in EclResource.hpp.
+Evidence: `.analysis/game-gui-enemy-cleanup-review.txt`. Future source should
+use that real type's ownership rather than manually installing a vtable.
+No exact credit is claimed for this owner or the larger game shutdown.

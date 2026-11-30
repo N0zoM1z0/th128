@@ -524,7 +524,6 @@ CreateGameWindow
 CreateOffscreenA1R5G5B5Texture
 CsaStartLoaderThread
 CsbFogMgr::~CsbFogMgr
-CsbGuiSubObj::Destroy
 CsbReadTextLine
 CscGuiSubObj::~CscGuiSubObj
 CscLineArray::FreeLines
@@ -1541,6 +1540,8 @@ th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
+th128::GuiDialogState::Destroy
+th128::GuiStageState::CleanupForStageChange
 th128::Ib1PollInputMain
 th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
