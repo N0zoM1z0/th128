@@ -102,6 +102,4 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
 int FinishEnemyFrameDeath(EclRunVm *vm);
 void CollideEnemyFrameCircle(const CoreFloat3 *position, float radius);
 void CollideEnemyFrameBox(const CoreFloat3 *position, float angle, float width, float height);
-AnmId CreateEnemyFrameAnimation(AnmResource *resource, const ZunVec3 *position,
-    int script, int state);
 }

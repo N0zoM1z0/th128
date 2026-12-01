@@ -1,18 +1,22 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after maintaining the real enemy damage providers. All
-**three affected frontier contexts** were cold-built; all five full-owner
-comparisons reject their lengths. No exact credit was added. No build is
-pending. The canonical collector/shot candidates are **914/959B and 551/563B**;
-the enemy frame/composer/pair remain **4452/4609B, 276/300B and 577/607B**.
+Updated 2026-12-01 after maintaining the enemy resource-animation member.
+All **three affected frontier contexts / six complete owners** were cold-built
+and compared. All reject their owned lengths; no exact credit was added.
+The new creator is **160/162B**, with all 11 field identity/addend counts.
+Frame/composer/pair and collector/shot stay **4452/276/577B and 914/551B**.
+No build is pending.
 
-Current producer: `.analysis/enemy-damage-canonical-build.log`; comparison
-summary: `.analysis/enemy-damage-canonical-check.log`; complete decoded fields
-and identity/addend inventories: `.analysis/enemy-damage-canonical-fields.json`.
-The per-unit strict comparison outputs use `enemy-damage-canonical-UNIT`.
-These source changes affect only the selected frontier contexts. The earlier
-shared-vector replay already passed **105 accepted owners / 10,501B / 29
-contexts**, with zero differences; do not repeat it for unchanged inputs.
+Current producer: `.analysis/enemy-animation-canonical-build.log`; comparison
+summary: `.analysis/enemy-animation-canonical-check.log`; exhaustive decoded
+fields and identity/addend inventories: `enemy-animation-canonical-fields.json`.
+The per-unit strict outputs use `enemy-animation-canonical-UNIT`. Actual
+changed-input selection: `.analysis/enemy-animation-affected-units.json`;
+**no accepted owner is affected**. The previous damage-only integration
+reports are historical for their original inputs.
+
+The earlier shared-vector replay passed **105 accepted owners / 10,501B /
+29 contexts**, with zero differences; do not repeat it for unchanged inputs.
 Its selection/results remain `enemy-vector-affected-*` and
 `enemy-vector-replay-UNIT.{json,err}`.
 
@@ -36,8 +40,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1533 exact / 121203B**, including **1499 authored / 119829B**; **1672 source
-mappings**, **137 authored source frontiers**. The native product is not yet
+**1533 exact / 121203B**, including **1499 authored / 119829B**; **1673 source
+mappings**, **138 authored source frontiers**. The native product is not yet
 linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Four historical claims / 399B remain withdrawn: `zun-timer-add` (97B),
@@ -55,6 +59,7 @@ frame owner, joining real providers to recover its code generation naturally.
 | Owner / unit | Maintained candidate and remaining issue |
 | --- | --- |
 | `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4452/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
+| Animation creator, 0x0041F520, `enemy-frame-create-animation` | **160/162B** canonical; all 11 field identities, hidden-result member ABI. Binding receiver and copy scheduling differ. |
 | Damage collector, 0x0043FBF0, `enemy-frame-collect-damage` | **914/959B**, 19/19 fields; extra negative-half literal and one missing gauge reference, frame/alignment differs. |
 | Shot hit, 0x0043EB20, `enemy-damage-shot-collect-hit` | **551/563B**, all 16 field identity/addend counts; clipping control flow, stack locals and timer specialization differ. |
 | `ComposePosition`, 0x00416030, `enemy-frame-compose-position` | **276/300B**, both fields; EDI receiver versus target ESI. |
@@ -65,7 +70,7 @@ frame owner, joining real providers to recover its code generation naturally.
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
 All listed candidates remain frontiers. The latest maintained enemy code is
-`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; five logical provider
+`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; four logical provider
 interfaces remain unresolved (including the mesh setter). Pair interpolation shares the real ECL easing
 body and preserves float rounding at vector products and partial sums.
 
@@ -93,7 +98,7 @@ the maintained ANM owner measurement.
 The complete 959B target damage collector review also corrected a real
 caller ABI error: target 0x0043FBF0 takes **three stack arguments**, returns
 with **RET 0xC**, and has no second position parameter. The declaration is
-now three-parameter `__stdcall`. Its body remains unmapped. Evidence:
+now three-parameter `__stdcall`. Its body is maintained in `src/EnemyFrameDamage.cpp`. Evidence:
 `.analysis/enemy-frame-damage-review.txt` and target caller at 0x0041659B in
 `.analysis/ecl-large-enemy-calc-caller.txt`. The enemy owner still emits
 4452B after this repair; correctness of this interface is not exact credit.
@@ -107,29 +112,42 @@ trial outlined an extra call (539B); an inline setter remained 577B. Neither
 was adopted. See the latest section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
 for paths and the rejected POD vector experiment.
 
-The generic timer's real consumers are now established: two shot sites pass
-4, while the options-menu owner at **0x00446950** passes **60** at
-0x00446AF6. `PrTimer::IsTickMultiple` has a full 33B body with stack modulus,
-`IDIV` and `RET 4`; no other reference was found. The joined shot-only context
-specializes `% 4` to 30B, so the real menu consumer is the next ownership
-hypothesis to test, without artificial uses or compiler-profile changes.
+A private real-menu context has now restored the timer to **33/33B, all
+bytes equal**. Its full 864B options source passes 60, while shot passes 4;
+shot becomes **555/563B**. The private menu itself emits **848/864B** and is
+unadopted. It fixes the old draft's erroneous break after case 0. Its large
+highlight provider and generic resource flag consumers remain open; no
+artificial modulus consumer or hidden output argument was introduced.
+Evidence: `.analysis/enemy-damage-menu-timer-byte-check.json`,
+`enemy-damage-menu.*` and `enemy-damage-menu-build.log`. Moving the shot's
+amount initialization alone leaves 555B; separate early checks emit 531B.
+Neither shot variant was adopted. The source's canonical context still
+contains only the shot roots, so its timer/shot remain **30/551B** there.
 
-Options evidence: `.analysis/enemy-damage-options-code.txt` covers
-0x00446950..0x00446C99; `enemy-damage-options-tail.txt` covers the remaining
-22B (2B filler and five DWORD switch destinations at 0x00446C9C). Those
-owned table references are not external interior callers. The existing
-untracked `src/TitleScoreWave.cpp/.hpp` contains an `UpdateOptions` draft
-with the matching period-60 call; it remains untouched and unmapped. Do not
-commit the full draft merely to recover the timer convention. Its logical
-providers need review against maintained ANM/sound/menu/state APIs. The real
-options caller is 0x00445AD5 inside the 1180B owner at 0x00445770.
+The 162B resource-animation owner at **0x0041F520** is now maintained as
+`EnemyFrameAnimationResource::Create` in `src/EnemyFrame.cpp` with a separate
+partial resource-view header. The former free-function hypothesis emitted
+a scalar ID; the member restores the target hidden result, ECX resource,
+EAX position and `RET 12`. Separate ID declaration/assignment retains the
+target copy boundary. Whole struct position copying preserves target bits.
+Canonical **160/162B** has all 11 field identity/addend counts, but different
+field placement and ordinary instructions. Do not force the remaining VM
+register move before BindVmAtPosition. Complete target and sole-caller
+evidence: `.analysis/enemy-frame-create-animation-review.txt` and
+`.analysis/ecl-large-enemy-calc-caller.txt`.
 
-Next useful bounded command (hypotheses only, not exact evidence):
+Options evidence remains `.analysis/enemy-damage-options-code.txt` and
+`enemy-damage-options-tail.txt` (842B code, 2B filler, 20B owned table). The
+preserved `TitleScoreWave` draft is untouched and unmapped. Its provisional
+dispatch decompilation is `.analysis/title-options-dispatch-hypothesis.txt`;
+the real caller is 0x00445AD5 inside the 1180B owner at 0x00445770.
 
-```bash
-taskset -c 1 scripts/repo-python scripts/ghidra.py decompile \
-  .analysis/title-options-dispatch-hypothesis.txt 0x00445770 0x00446950
-```
+Next investigate real **CreateVm flags/state consumers** and BindVmAtPosition
+ownership: the private shot/menu context specializes flags 0 and state 23,
+which also removes actual target argument pushes and changes binding
+receiver allocation. Retain natural APIs and the existing per-source flags.
+Do not change shared ANM headers or replay their accepted contexts merely
+for these private ownership experiments.
 
 The typed vector value-return trial remains available for later source-shape
 work; no shared ANM change is needed merely to review these damage bodies.
@@ -195,7 +213,7 @@ The separate current frontier contexts/selectors are:
 | Build context | Compare selectors |
 | --- | --- |
 | `enemy-frame-collect-damage` | `enemy-frame-collect-damage`, `enemy-damage-shot-collect-hit` |
-| `enemy-frame-update` | `enemy-frame-update`, `enemy-frame-compose-position` |
+| `enemy-frame-update` | `enemy-frame-update`, `enemy-frame-compose-position`, `enemy-frame-create-animation` |
 | `enemy-frame-step-pair` | `enemy-frame-step-pair` |
 | `anm-vm-update-frame` | `anm-vm-update-frame` |
 | Already covered by accepted ANM color context | `anm-vm-transition-vector3-linked` |

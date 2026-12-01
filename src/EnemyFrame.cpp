@@ -1,4 +1,7 @@
 #include "EnemyFrame.hpp"
+#include "EnemyFrameAnimation.hpp"
+#include "AnmResource.hpp"
+#include "Supervisor.hpp"
 #include "AnmHelpers.hpp"
 #include "EnemyCheckInterrupts.hpp"
 #include "LowFpuWaveA.hpp"
@@ -27,6 +30,22 @@ inline void TickFrameTimer(ZunTimer &timer) {
         timer.current = (int)next;
     }
 }
+}
+
+AnmId EnemyFrameAnimationResource::Create(const ZunVec3 *position,
+    int script, int state) {
+    AnmResource *resource = reinterpret_cast<AnmResource *>(this);
+    g_Supervisor.EnterCriticalSection(9);
+    ++activeVmCount;
+    AnmVm *vm = AllocateAnmVm();
+    if (state >= 0) vm->scriptState = state;
+    vm->stateFlags |= 2U;
+    vm->position = *position;
+    resource->BindVmAtPosition(vm, script, position);
+    AnmId id;
+    id = vm->RegisterWorldVmAtTail();
+    g_Supervisor.LeaveCriticalSection(9);
+    return id;
 }
 
 __declspec(noinline) void EnemyFrameData::ComposePosition() {
@@ -226,7 +245,7 @@ int EnemyFrameData::Update() {
                 ZunVec3 position = AnmHelpers::ResolveVmIdPtr(&animations[0])->secondaryPosition;
                 direction = nextDirection;
                 AnmHelpers::DeleteVmByIdPtr(&animations[0]);
-                animations[0] = CreateEnemyFrameAnimation(resource, &position,
+                animations[0] = reinterpret_cast<EnemyFrameAnimationResource *>(resource)->Create(&position,
                     directionScript + offset, layer + 7);
             }
         }

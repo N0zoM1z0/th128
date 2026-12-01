@@ -560,6 +560,7 @@ GmPosToUv,0x0041F470,function
 GmVec2LenSq,0x0041F4E0,function
 GmSet3F4::Set,0x0041F500,function
 GmOff1C::Get,0x0041F510,function
+th128::EnemyFrameAnimationResource::Create,0x0041F520,function
 GmOff458::Get,0x0041F5D0,function
 GmOff0C::Get,0x0041F5E0,function
 GmMoveObj::Get2C,0x0041F5F0,function

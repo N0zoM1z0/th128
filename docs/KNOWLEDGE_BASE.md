@@ -8998,3 +8998,83 @@ it in a bounded private real-caller experiment; do not add a fake modulus
 use, preserve a register artificially, or change compiler flags to force a
 generic body. No maintained source, ledger, compiler input or exact credit
 changes in this investigation; it needs diff review only.
+
+
+## Real menu consumer restores the generic timer; enemy animation is a member
+
+Target: original JP TH128 v1.00a; compiler: pinned VC10 RTM `/GL`, original
+per-source profiles. A bounded private context joins the complete options
+menu's period-60 timer call to the shot's period-4 calls. The resulting
+`PrTimer::IsTickMultiple` is **33/33B, all bytes equal** to the complete
+attested target review. This is a support observation, not new primary-owner
+exact credit. Shot becomes **555/563B** with all 16 fields; collector, frame,
+composer and pair remain 914/4452/276/577B in that private context. Evidence:
+`.analysis/enemy-damage-menu-timer-byte-check.json`, `enemy-damage-menu.*`
+and `enemy-damage-menu-build.log`; artifacts `build/wip/EnemyDamageMenu`.
+
+The private menu body is **848/864B, 59 decoded fields**. It reuses real menu
+cursor, state-reset, sound, ANM resource and manager implementations under
+their existing profiles; the large highlight method remains an unresolved
+logical member. The preserved `TitleScoreWave` draft wrongly breaks after
+case 0; target 0x00446950 falls through into case 1. Only the private
+`enemy-damage-menu/TitleOptions.cpp` corrects that draft. The untracked
+original remains untouched. The additional dispatch decompilation in
+`.analysis/title-options-dispatch-hypothesis.txt` is provisional; full code
+and owned-table evidence remains the split review recorded above.
+
+Moving the shot amount initialization to entry leaves **555B**. Separating
+the four overlap rejection statements emits **531B**, farther from the
+complete owner. Both remain private (`enemy-damage-shot-{amount,early}*`).
+The full target/candidate instruction diagnostic uses attested review bytes,
+not decompiler output: `.analysis/enemy-damage-shot-menu-diff.txt`. Other
+remaining differences include the specialized generic CreateVm arguments,
+clipping layout, and temporary-to-VM projection copy. Do not expose a hidden
+result parameter or invent register clobbers to remove those copies.
+
+The 162B owner at **0x0041F520..0x0041F5C1** has resource ECX, position EAX,
+hidden `AnmId` result at EBP+8, script at +0xC and state at +0x10; it ends in
+`RET 12`. Its sole real caller at 0x004169B6 pushes the hidden result before
+loading those resource/position registers. A free-function body instead
+returns a scalar ID in EAX and emits **152B**; that interface hypothesis is
+wrong for the observed complete caller/callee contract. A natural resource
+member supplies the hidden return without an explicit output argument.
+Class spelling is still provisional.
+
+The maintained partial view is `EnemyFrameAnimationResource` in
+`src/EnemyFrameAnimation.hpp`, with the actual body in `src/EnemyFrame.cpp`.
+It enters Supervisor section 9, increments resource +0x130, allocates the
+VM, conditionally assigns script state, sets state flag 2, copies the main
+position, calls real **BindVmAtPosition** (not BindVmScript), registers at
+the world tail, copies the ID, then leaves the critical section. The old
+free-function declaration is removed. The complete target has **11 fields**
+(8 DIR32 / 3 REL32); Supervisor fields bind its typed singleton plus
+0x598/0x8F0/0x941. Full evidence: `.analysis/enemy-frame-create-animation-review.txt`
+and the existing real caller review in `ecl-large-enemy-calc-caller.txt`.
+
+A direct local ID initialization emits **153B** and forwards the hidden
+result into the registration call. Separate declaration/assignment retains
+the target ID-copy boundary and emits **160/162B**, with all 11 field
+identity/addend counts but different positions and ordinary instructions.
+Explicit float component copies also emit 160B but introduce x87 loads/stores
+where the target preserves bits through integer moves, so the maintained
+source retains the genuine struct copy. The separate ID-field expression
+adds no improvement. Private sources/builders/complete comparisons use the
+`enemy-frame-create-animation-{member,assigned,idfield,struct-assigned}*`
+families. The remaining two-byte difference includes the target VM-in-EAX
+move before BindVmAtPosition; the joined candidate binding body uses ESI.
+This is an unresolved real-caller/ownership issue, not a reason to add a
+register annotation.
+
+The canonical cold integration completed **three contexts / six owners**.
+The creator remains **160/162B, 11/11 field identity/addend counts**; its
+positions and ordinary instructions differ. Other candidate extents remain
+4452/276/577/914/551B, with 135/2/4/19/16 fields. The collector still has
+the missing gauge reference and extra negative-half literal. Every strict
+whole-owner comparison rejects. Producer, summary and exhaustive diagnostics
+are `.analysis/enemy-animation-canonical-{build,check}.log` and
+`enemy-animation-canonical-fields.json`; per-unit strict outputs use
+`enemy-animation-canonical-UNIT.{json,err}`. The changed-input selection in
+`.analysis/enemy-animation-affected-units.json` contains only those six
+frontiers; no accepted context or shared ANM source/header changed. Thus
+no repeat of the prior 105 accepted-owner replay is needed. `matches.csv`
+is untouched; new source presence supplies no exact credit.
