@@ -7373,3 +7373,56 @@ functions / 119277B, with 1648 source mappings and 120 authored frontiers.
 Only the new eight-TU context was cold-built. Existing shared inputs did not
 change, so unrelated exact contexts were not replayed. Body-only mesh edits
 need that context and both complete comparisons; use the handoff commands.
+
+### Mesh lookup/zeroing refinement and complete caller shapes
+
+For Japanese TH128 v1.00a, pinned VC10 RTM `/GL /O2 /Ob1 /Oy-`, a shared
+natural inline ID resolver and full-object zero initialization improve the
+SceneScriptMesh constructor to **269/274B, 93/95 instructions**. The complete
+166B creator still passes all five address fields with zero byte differences:
+`.analysis/scene-mesh-create-vm-resolve-helper-canonical.result.json`, produced
+by `.analysis/scene-mesh-resolve-helper-canonical-build.log`. Only the existing
+eight-TU context was cold-built; no shared header, recipe or exact ledger changed.
+
+The resolver takes AnmId by reference, calls the real manager lookup and clears
+the ID on failure. This recovers the constructor's target byte-offset index and
+preserved ID-array base. memset over the checked 24B physical owner recovers
+the target null-surface comparison/zero stores and SIB operand order in the
+loop. All six data fields are zeroed; there is no added padding or inert local.
+The remaining differences are the 8B versus 12B frame, delayed versus entry
+EBX save, grouped 16B versus four individual 4B malloc argument cleanups,
+loop-entry jump/alignment and resulting epilogue order. The constructor still
+fails the complete owner-size requirement in
+`.analysis/scene-mesh-constructor-resolve-helper-canonical.result.json`.
+
+Useful private exclusions (same-stem sources/drivers below `.analysis/`):
+
+| Hypothesis | Observation |
+| --- | --- |
+| `scene-mesh-ctor-split-zero` | Independent field assignments alone remain 264B/90 instructions |
+| `scene-mesh-ctor-resolve-helper` | Reference resolver gives 269B/92; remaining three loop SIB spellings differ |
+| `scene-mesh-ctor-resolve-pointer` | Pointer resolver gives the same result; no additional improvement |
+| `scene-mesh-ctor-zero-storage` | Resolver plus memset gives maintained 269B/93 and removes those SIB differences |
+| `scene-mesh-ctor-named-id` | Explicit returned-ID local gives 270B/93 and changes the target result copy; frame remains 8B |
+| `scene-mesh-ctor-count-local` | Explicit shared vertex count leaves the same 269B/93 result |
+| `scene-mesh-ctor-guarded-loop` | Guarded do/while leaves the same 269B/93 result |
+| `scene-mesh-ctor-observed-callers` | All three observed constructor argument pairs leave the same 269B/93 result |
+| `scene-mesh-ctor-eh` | One target-neighbor-motivated /EHsc measurement leaves the original 264B/90 constructor and exact creator unchanged; no profile change adopted |
+
+The fourth constructor call is now confirmed as **17 columns / 17 rows** at
+0x0041C323..0x0041C32A by the successful attested
+`.analysis/scene-mesh-fourth-call-setup.txt` query. The complete known shapes
+are therefore 16/16, 17/7 and 17/17 (the last occurs twice). A large-caller
+decompilation in `scene-mesh-fourth-caller-decomp.cpp` has an unmapped-memory
+warning; the instruction query, not that hypothesis, establishes these arguments.
+
+The related 348B effect factory at 0x00412100 has one contiguous complete owner,
+no external interior references and two direct calls from the 88B callback at
+0x00412D40. The successful attested reviews are
+`.analysis/scene-effect-{factory,dispatch}-review.txt`, with corresponding
+producer logs. The callback receives an AnmVm, follows +0x4AC, emits twice
+when its timer changes below 50, and updates a float/byte and the timer.
+The factory selects a resource VM or 16x16 mesh from the fixed definition at
+0x004B1E98 and the owner at 0x004B8940. The latter already has the independently
+exact EffZero24Global constructor at 0x00411E20; these physical views do not
+justify editing that shared source or awarding another mapping to its constructor.

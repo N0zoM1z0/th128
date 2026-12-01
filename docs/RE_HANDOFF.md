@@ -1,7 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after mesh VM creator recovery. No compiler/analyzer job
-remains running from this checkpoint.
+Updated 2026-12-01 after mesh constructor lookup/zeroing refinement.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -26,6 +25,7 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 - `34f2592`: complete STD interpreter ownership/command findings and two
   rejected camera-helper experiments; no exact-count change.
 - `1f3ec18`: rectangle step-storage/lifetime exclusions; no exact-count change.
+- `4cfe208`: exact 166B mesh VM creator and constructor frontier.
 
 The mesh source/exact checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
@@ -53,8 +53,8 @@ scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
 Documentation-only work needs diff review, not these checks or cold replay.
-No maintained executable source, canonical recipe or ledger changed during
-this cleanup. Progress was therefore not regenerated.
+The earlier storage cleanup changed no maintained executable inputs. Current
+mesh source work uses the affected-scope commands below.
 
 ## Scene work: accepted owners and remaining frontiers
 
@@ -74,7 +74,7 @@ primary-TU comparison and every address field are required for exact credit.
 | `SceneStdLoading.cpp`, legacy `cbf-load-std` unit | Exact 299B / eleven fields | `.analysis/scene-std-loading-canonical.result.json`; replaces the old CbfLoadStd mapping, no duplicate credit. |
 | `SceneOwnerLifecycle.cpp` | Exact 601B / 49 fields | `.analysis/scene-owner-dtor-canonical.result.json`. |
 | `SceneMeshConstruction.cpp`, VM creator | Exact 166B / five fields at 0x00435BC0 | `.analysis/scene-mesh-create-vm-field-order-canonical.result.json`; natural member result, increasing vertex index and z/rhw/color initialization order. |
-| Same source, constructor | 264B / 274B frontier | `.analysis/scene-mesh-constructor-field-order-canonical.result.json`; 8B vs 12B frame, allocation cleanup and index scheduling differ. |
+| Same source, constructor | 269B / 274B frontier | `.analysis/scene-mesh-constructor-resolve-helper-canonical.result.json`; shared ID resolver and memset recover loop/zeroing shapes. Frame, allocation cleanup, EBX save and loop entry still differ. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -123,8 +123,19 @@ The shared AnmId type and all shared headers remain unchanged. The existing
 generic ANM probe preserves full resource/manager APIs against constant-call
 specialization. The successful attested caller query
 `.analysis/scene-mesh-caller-412100-20261201.txt` confirms columns16/rows16;
-STD supplies columns17/rows7 and columns17/rows17. The fourth constructor
-call at 0x0041C32A still needs caller-context review.
+STD supplies columns17/rows7 and columns17/rows17. The successful attested
+`.analysis/scene-mesh-fourth-call-setup.txt` now confirms the fourth constructor
+call at 0x0041C32A also uses columns17/rows17. The complete known shapes are
+16/16, 17/7 and 17/17; the latter occurs twice.
+
+The maintained shared reference resolver plus full 24B memset advances the
+constructor to 269/274B while preserving the strict 166B/five-field creator
+pass in `.analysis/scene-mesh-create-vm-resolve-helper-canonical.result.json`.
+Producer: `.analysis/scene-mesh-resolve-helper-canonical-build.log`.
+Private split-zero, pointer resolver, named ID, count local, guarded loop and
+observed-call-shape variants are recorded in the latest knowledge section.
+A single neighboring-EH-motivated /EHsc measurement changed neither function;
+the canonical compiler profiles remain unchanged.
 
 The 16B mesh callback agrees only diagnostically; 0x00412420 already has an
 independent exact EndVmMini::OnMeshUpdate mapping. Do not duplicate it.
@@ -147,10 +158,17 @@ private draft had the wrong formula and no EH frame; the later draft fixes
 both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
-Next investigate constructor allocation cleanup/index lifetimes or the fourth
-caller, retaining the exact member creator. The latest knowledge section
-records the member-result recovery and failed rectangle/camera variants.
-No build is pending; inspection alone needs no cold comparison.
+Next investigate constructor allocation cleanup/EBX save or continue the related
+effect factory at 0x00412100, retaining the exact member creator. Attested
+`.analysis/scene-effect-{factory,dispatch}-review.txt` covers the 348B factory
+and its only caller, the 88B callback at 0x00412D40. The private natural
+definition-member draft is `.analysis/scene-effect-factory/`; its initial
+348B/112-instruction diagnostic has two differing instructions (returned-ID
+load and alignment NOP). No factory source mapping or exact credit exists yet.
+The named-result variant in `.analysis/scene-effect-factory-named-result.log`
+now has zero normalized instruction differences; complete canonical field
+replay is the next step before accepting it.
+Inspection alone needs no cold comparison.
 
 ## Rebuild only the affected scope
 

@@ -1,10 +1,18 @@
 #include "SceneMeshConstruction.hpp"
 #include "AnmResource.hpp"
 #include <stdlib.h>
+#include <string.h>
 
 namespace th128 {
 extern void *g_LfcSurfaceA;
 extern AnmResource *g_SceneMeshResource;
+
+inline AnmVm *ResolveSceneMeshVm(AnmId &id) {
+    AnmVm *vm = g_AnmManager->GetVmById(id);
+    if (vm == NULL)
+        id.id = 0;
+    return vm;
+}
 
 int __fastcall SceneMeshDrawCallback(SceneMeshVm *vm) {
     vm->owner->CopyToVms();
@@ -13,9 +21,7 @@ int __fastcall SceneMeshDrawCallback(SceneMeshVm *vm) {
 
 AnmId SceneScriptMesh::CreateVm(int rows) {
     AnmId id = g_SceneMeshResource->CreateVm(NULL, 82, 29, 0);
-    AnmVm *vm = g_AnmManager->GetVmById(id);
-    if (vm == NULL)
-        id.id = 0;
+    AnmVm *vm = ResolveSceneMeshVm(id);
     vm->extraData = malloc(rows * 2 * sizeof(EndMeshVert));
     if (rows > 2) {
         vm->flags = (vm->flags & 0xECFFFFFFu) | 0x0C000000u;
@@ -34,11 +40,7 @@ AnmId SceneScriptMesh::CreateVm(int rows) {
 
 SceneScriptMesh::SceneScriptMesh(int columnCount, int rowCount) {
     if (g_LfcSurfaceA == NULL) {
-        columns = rows = 0;
-        ids = NULL;
-        vms = NULL;
-        vertices = NULL;
-        positions = NULL;
+        memset(this, 0, sizeof(*this));
         return;
     }
     columns = columnCount;
@@ -49,9 +51,7 @@ SceneScriptMesh::SceneScriptMesh(int columnCount, int rowCount) {
     positions = static_cast<EndVec3 *>(malloc(columnCount * rowCount * sizeof(EndVec3)));
     for (int i = 0; i < columns - 1; ++i) {
         ids[i] = CreateVm(rowCount);
-        AnmVm *vm = g_AnmManager->GetVmById(ids[i]);
-        if (vm == NULL)
-            ids[i].id = 0;
+        AnmVm *vm = ResolveSceneMeshVm(ids[i]);
         vms[i] = reinterpret_cast<SceneMeshVm *>(vm);
         vms[i]->drawCallback = SceneMeshDrawCallback;
         vms[i]->owner = reinterpret_cast<EndMesh *>(this);
