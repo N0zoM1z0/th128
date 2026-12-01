@@ -9456,13 +9456,75 @@ handler; box returns 0 in that case. Box rotates by negative angle with the
 actual CI sine/cosine callees. The enemy interval is X=[0,length],
 Y=[-width/2,width/2], not centered in both axes. Its outer player extents
 are 16 times the +0xF34/+0xF38 values; inner extents use those values directly.
-Outer-only overlap returns 2. Shared prototypes/bodies have not yet changed,
-so the running reset replay retains fixed inputs.
+Outer-only overlap returns 2. The canonical frame declarations now correctly
+return int. Recursive contracts establish that only the previously completed
+five enemy contexts consume that header, so this does not change inputs of
+the remaining reset replay.
 
 The first standalone private circle source (`enemy-circle-provider/`) shows
 why temporary precision needs review: named float coordinate differences
 introduce stores absent from the target. Its current experiment uses explicit
-double differences/products and one float distance boundary; that revision
-is not yet compiled. Probe-only LTCG register/cleanup choices do not settle
-the ABI in the real frame context. No source mapping or exact credit is
+double differences/products and one float distance boundary; it emits
+**226/232B**, five fields, in the private pair context. The box emits
+**551/644B**, eight versus seven target fields; a separately folded negative
+half constant is extra. Complete PDB/code/field observations are retained in
+`enemy-collision-pair-observations.{json,asm}`. Probe-only LTCG register/cleanup
+choices do not settle the ABI in the real frame context. No source mapping or exact credit is
 claimed for these private trials.
+
+Both complete source providers are now maintained in `src/EnemyCollision.cpp`,
+with ordinary API probes in `probes/enemy-collision-context.cpp`. The canonical
+source additionally snapshots the initial player radius and computes the box's
+negative half-width from its existing positive half-width. The target's hit
+callback remains an actual external declaration, not a substitute body.
+The new canonical context in `build/match-linked/EnemyCollision` emits
+**220/232B / five fields** and **556/644B / seven fields**, respectively.
+Both official comparisons reject the complete owned size. Whole PDB/code/field
+observations use `enemy-collision-canonical-observations.{json,asm}`; the
+producer and strict rejection logs use `enemy-collision-canonical-*`.
+The circle snapshot changes shape-pointer scheduling to EDX and eliminates
+one target reload; its returns also use caller cleanup. Register allocation
+and real call contexts remain open. No exact credit is claimed. The new
+source and header reach **13 owners / six contexts**, selected in
+`enemy-collision-affected-units.json`. The queued final enemy replay covers
+that scope, reusing the collision context only after checking its current
+receipt. It replaces the first five contexts' superseded radial inputs;
+the separate 103 reset consumers keep their original running replay.
+
+Tracking validates **1680 source mappings / 144 authored frontiers**, with
+**1534 exact / 121396B** unchanged. These item/collision mappings are pending
+source checkpoints until the required retained exact verification completes.
+
+
+The additional real circle caller **0x00408640 / 1804B** checks EAX==1 at
+0x00408814 and 0x00408AA4, after passing position in EAX and one radius stack
+slot. The caller relies on callee cleanup. Complete instruction evidence:
+`enemy-collision-caller-code.{txt,log}`; the owned extent comprises **1781B
+code + three alignment bytes + a 20B five-entry jump table** at 0x00408D38.
+Its table is independently read in `enemy-collision-caller-table.{txt,log}`.
+The initial `review_span` query failed when it tried to decode that owned
+array as instructions; retain the failure log and do not truncate the owner
+at RET. The caller decompilation is a provisional hypothesis in
+`enemy-collision-callers-hypothesis.txt`, not exact evidence.
+
+A bounded private source-ABI trial uses ordinary `__fastcall` declarations
+with a copy of the real frame caller and the same compiler profiles. It
+recovers target EAX position and RET4/RET12, emitting **226/232B** and
+**570/644B**. Shape-pointer scheduling/reload and ordinary code still differ;
+it does not settle original declarations and is unadopted. Inputs, producer
+and whole observations use `enemy-collision-fastcall/`,
+`enemy-collision-fastcall-build.log` and
+`enemy-collision-fastcall-observations.{json,asm}`. Canonical declarations
+remain cdecl frontiers, with their differing emitted cleanup recorded above.
+
+The next private trial changes the initial radius snapshot to float and
+uses existing TH128-style sinf/cosf APIs. Circle becomes **234/232B**;
+box becomes **582/644B**, retaining seven fields. The float API wrappers
+restore the target's extra float load/store after each trig call. This is
+compiler/source-shape evidence, not proof of the complete original source.
+The typed IbVec2 bounds experiment materializes the four bounds but emits
+**529/644B** and changes rotation ordering. Both are unadopted; retain
+`enemy-collision-float-math*` and `enemy-collision-vectors*`. No flag sweep,
+forced register, artificial clobber or padding was introduced. Further
+natural progress should use real caller/geometry ownership evidence, rather
+than erase these differences by adding inert operations.

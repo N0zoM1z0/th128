@@ -10,6 +10,11 @@ Current source changes are **pending verification**, not yet checkpointed:
 DC C9 writes ST1; the earlier interpretation was wrong. Both expressions
 use the same 0.5 payload, so literal payload checks alone did not expose it.
 The four source ledgers/recipes and generated progress are also pending.
+`src/EnemyCollision.cpp` now supplies the two complete collision providers;
+the frame header and its two call-field symbols correctly return int.
+Only the previously finished five enemy contexts consume that header;
+`enemy-collision-affected-units.json` records the final 13 selectors / six
+contexts. None of the remaining reset consumers includes it.
 
 **A bounded replay is running; do not restart it or edit its source inputs.**
 `taskset -c 1 ... .analysis/enemy-item-replay.py` (PID 1247798, tool session
@@ -22,12 +27,16 @@ required. Keep AnmVm.cpp and the remaining contexts' inputs fixed.
 
 The first five contexts finished before the radial expression was corrected.
 Their old source and receipts are preserved in `enemy-item-before-radial/`.
-A serial follow-up waits for the existing replay and then cold-builds only
-**11 radial consumers / five contexts**: tool session 98775, queue log
+A serial follow-up waits for the existing replay, cold-builds the five changed
+enemy contexts and verifies **13 final owners / six contexts**: tool session 98775, queue log
 `enemy-item-radial-queue.log`, final producer `enemy-item-radial-replay.py`,
 log `enemy-item-radial-replay.log`. It requires the initial 114 results and
 all 50 retained exact owners to pass before starting. Final current evidence
-must use those fresh 11 results, not the initial five contexts' old source.
+must use those fresh 13 results, not the initial five contexts' old source.
+The separate collision-primary context has finished (tool session 83568;
+`enemy-collision-canonical-build.log`); both owners strictly reject size.
+The queued follow-up verifies and reuses that current receipt rather than
+cold-building it twice.
 
 The official comparator confirms the world animation creator is **228B**
 with all **14 fields** and **one differing byte at +5**: candidate frame
@@ -39,16 +48,32 @@ first emission is **945/834B**, 16 fields. Unequal extents are strict
 rejections, not exact claims. Full-reset and direct-ID-initialization trials
 remain unadopted; see the latest knowledge section.
 
-The next direct collision providers are fully reviewed, still private:
-`enemy-collision-provider-review.{txt,log}` (circle 232B and box 644B),
-`enemy-collision-hit-review.{txt,log}` (691B hit callback), and
-`enemy-collision-circle-constants.{txt,log}`. Both collision functions return
-0/1/2, whereas the current frame header declares void. Circle uses the sum
-of squared radii, a max(radius/2.5,40) graze margin, and returns 1 even when
-positive protection suppresses the callback. Box returns 0 in that case.
-Do not change these shared declarations until the pending replay finishes.
-Private circle inputs are in `enemy-circle-provider/`; its source is being
-reviewed for target float-rounding boundaries and has no exact credit.
+The direct collision providers are fully reviewed and now maintained as
+frontiers in `src/EnemyCollision.cpp`: `enemy-collision-circle` (232B / five
+fields), `enemy-collision-box` (644B / seven fields). Actual target evidence:
+`enemy-collision-provider-review.{txt,log}`, `enemy-collision-hit-review.{txt,log}`
+and `enemy-collision-circle-constants.{txt,log}`. The 691B hit callback remains
+an external stdcall declaration. Both collision functions return 0/1/2.
+Circle uses the sum of squared radii and max(radius/2.5,40) graze expansion;
+it returns 1 even when positive protection suppresses the callback, while
+box returns 0 in that case. A private precision-corrected pair emits
+226/232B and 551/644B, respectively; `enemy-collision-pair-observations.*`
+contains the complete owned extents and fields. The canonical source also
+snapshots the initial player radius and reuses the box half-width. Its
+current extents are **220/232B / five fields** and **556/644B / seven fields**.
+Complete observations: `enemy-collision-canonical-observations.{json,asm}`.
+Keep these inputs fixed until the final six-context verification completes.
+
+Private ABI/math trials are finished and unadopted: fastcall recovers EAX
+position and RET4/RET12 but emits 226/570B; float radius + sinf/cosf emits
+234/582B; IbVec2 bounds give a 529B box. Full source/log/observations use
+`enemy-collision-{fastcall,float-math,vectors}*`. Canonical sources and the
+running replay inputs remain unchanged by those private trials. The real
+1804B caller at 0x00408640 tests result==1 at two sites and owns a five-entry
+tail table; see `enemy-collision-caller-code*` and `enemy-collision-caller-table*`.
+Its initial linear-span query failed on the table; do not reuse that partial
+file as a complete review or shrink its owned extent.
+
 
 Next useful command: `tail -20 .analysis/enemy-item-replay.log` followed by
 `cat .analysis/enemy-item-radial-queue.log`. After both complete, inspect all
@@ -83,9 +108,9 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1534 exact / 121396B**, including **1500 authored / 120022B**; **1678 source
-mappings**, **142 authored source frontiers** (pending item ledger). The
-native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
+**1534 exact / 121396B**, including **1500 authored / 120022B**; **1680 source
+mappings**, **144 authored source frontiers** (pending item/collision ledgers).
+The native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
 `zun-timer-increment` (88B), and `SaSinF` (21B). The two shared timer
@@ -136,11 +161,10 @@ The earlier death/drop checkpoint measurements (before the pending item join) ar
 | `enemy-drop-emit`, 0x004148E0 | **418/431B**, 25 fields; two pi fields lack a public MAP symbol; position EBX/area EDI versus target position EDI/area stack and RET4. |
 | `enemy-drop-emit-all`, 0x004148A0 | **56/53B**, all four field identity/addend counts; register/stack choices differ. |
 
-Only the two direct player-collision interfaces remain unjoined in the frame
-owner. The death body is real; its item allocation (834B) is now pending
-verification, while the polar constructor (32B) remains external. All per-source
-profiles are retained. Original
-TU/visibility boundaries remain open; the constant-return fold and eliminated
+The direct player-collision interfaces and item allocation are now joined,
+pending verification. The death body is real; the polar constructor (32B)
+and player-hit callback (691B) remain external. All per-source profiles
+are retained. Original TU/visibility boundaries remain open; the constant-return fold and eliminated
 gauge reload are codegen frontiers, not reasons to guess flags or force loads.
 
 The final **unadopted** experiment directly reads each known pair output buffer
