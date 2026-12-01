@@ -7289,3 +7289,87 @@ the required spill/lifetime layout; equal total size is insufficient.
 The maintained canonical result remains the twelve-byte strict rejection in
 `scene-rectangle-refinement-canonical.log`; it was not rewritten or replayed
 for these private inputs. Original source/TU identity remains unproved.
+
+### Camera cross-product exclusions and mesh member-result recovery
+
+SceneScriptMesh::CreateVm at 0x00435BC0 is now **exact: all 166B and five
+address fields**, under Japanese TH128 v1.00a and pinned VC10 RTM `/GL`.
+Use a natural member AnmId result, increasing vertex index, and z/rhw/color
+initialization order. Evidence:
+`.analysis/scene-mesh-create-vm-field-order-canonical.result.json`, produced
+by `.analysis/scene-mesh-field-order-canonical-build.log`. Both physical
+return paths and every real call identity are included. Original class/TU
+identity is not proved by exact codegen.
+
+Japanese TH128 v1.00a, pinned VC10 RTM `/GL`: scalar component locals followed
+by aggregate return leave the same right.y product-order difference in the
+375B Apply3DView owner. A pointer-output helper with an aggregate temporary
+instead differs at the initial target.x addition and right.x product. Writing
+that temporary's components individually produces the same result. Evidence:
+`.analysis/scene-camera-cross-{scalar-return,pointer-aggregate,component-assignment}.log`.
+These diagnostics retain 121 instructions; secondary draw/callback retain
+their normalized agreement. None replaces the maintained camera source or
+earns exact credit.
+
+The mesh VM creator at 0x00435BC0 has a more useful source hypothesis:
+**a nonstatic mesh member returning AnmId**, rather than the draft's free
+function. With the shared AnmId unchanged, VC10 naturally emits target-style
+EBX result storage, EDI row input and no EBP frame. The constructor also
+naturally acquires EAX column input and RET4; this does not require a custom
+calling-convention declaration. Original membership/type identity remains a
+hypothesis until exactness and broader ownership evidence settle it.
+
+The first member-only family emitted a 258B constructor and 147B creator.
+Its only resource call used fixed script82/state29/flags0, allowing LTCG to
+remove resource API parameters and receiver loads. A real interpreter family
+with three observed constructor call shapes did not prevent that specialization.
+The maintained generic ANM core probe preserves the dynamic resource/manager
+APIs. Combined with a normal increasing vertex index, this gives 264/274B for
+construction and **165/166B, 56/56 instructions** for creation. The remaining
+creator differences select a vertex pointer based at z (+8), whereas the
+target bases it at rhw (+12). Flat vertex fields and array indexing do not
+fix this. Moving the rhw store before z changes the pointer base but also
+changes the store/constant order; it remains 165B and was not adopted.
+
+Private evidence is `.analysis/scene-mesh-member{,-family,-generic-api,
+-flat-vertex,-indexed-vertices}.log` and `scene-mesh-rhw-first.log`.
+The member family's interpreter is 3284/3056B, still nonexact. It stays a
+private draft; constructor call-shape changes alone do not fix mesh codegen.
+Each experiment's source/driver is retained below `.analysis/`.
+
+Initializing z, then rhw, then color recovers the target's complete loop:
+the compiler schedules the color write first while basing pointer induction
+at rhw. `.analysis/scene-mesh-field-order.log` first gave 166B/56 instructions
+with zero normalized instruction differences. The subsequent canonical cold
+build and strict field replay, rather than that diagnostic, establish exactness.
+Do not reorder the three independent initializations merely for field order.
+
+The successful attested query
+`.analysis/scene-mesh-caller-412100-20261201.txt` confirms a third constructor
+shape, columns16/rows16, in addition to the STD columns17/rows7 and
+columns17/rows17 calls. Its producer has both mapped-text attestation and
+query completion. An earlier batch with guessed interior address 0x0041C2E0
+failed its instruction-boundary check; its partial output is not the successful
+query. The fourth call at 0x0041C32A remains a caller-context question.
+
+Mesh construction and creation are now maintained in SceneMeshConstruction.cpp
+with two source mappings, frontier `scene-mesh-constructor` and exact unit
+`scene-mesh-create-vm`. The eight-TU canonical context retains `/GL`, real ANM
+and ending-mesh implementations and the existing generic ANM probe. Cold
+construction completed in `.analysis/scene-mesh-canonical-build.log`;
+`.analysis/scene-mesh-canonical-owners.json` records the complete 264B/165B
+primary-TU contributions. Both strict comparisons reject their full extent
+sizes in `.analysis/scene-mesh-{constructor,create-vm}-canonical.result.json`.
+These were the first canonical rejections, retained without rewriting them.
+After the field-order source change, the creator's complete 166B primary-TU
+owner passes all five fields with zero byte differences. The constructor still
+rejects its 264/274B size in
+`.analysis/scene-mesh-constructor-field-order-canonical.result.json`; its nine
+fields are declared, but size rejection occurs before their replay. Only the
+creator enters matches.csv. The existing exact 16B mesh callback is not counted
+again. Totals become 1527 exact functions / 120672B, including 1492 authored
+functions / 119277B, with 1648 source mappings and 120 authored frontiers.
+
+Only the new eight-TU context was cold-built. Existing shared inputs did not
+change, so unrelated exact contexts were not replayed. Body-only mesh edits
+need that context and both complete comparisons; use the handoff commands.

@@ -1,7 +1,7 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 for transfer to another agent. Reconstruction work is
-stopped; no compiler/analyzer job remains running from this handoff.
+Updated 2026-12-01 after mesh VM creator recovery. No compiler/analyzer job
+remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -15,18 +15,19 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1526 functions / 120506B, including 1491 authored
-functions / 119111B. There are 1646 source mappings and 119 authored source
+accepted totals are 1527 functions / 120672B, including 1492 authored
+functions / 119277B. There are 1648 source mappings and 120 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
-Recent reconstruction checkpoints, both pushed and remotely verified:
+Recent reconstruction checkpoints, pushed and remotely verified:
 
 - `cb79354`: exact main scene Draw, 1411B / 93 address fields.
 - `34f2592`: complete STD interpreter ownership/command findings and two
   rejected camera-helper experiments; no exact-count change.
+- `1f3ec18`: rectangle step-storage/lifetime exclusions; no exact-count change.
 
-The commit containing this cleanup follows these checkpoints. Read
+The mesh source/exact checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -72,6 +73,8 @@ primary-TU comparison and every address field are required for exact credit.
 | `SceneOwnerInitialization.cpp` | Exact 622B initializer and two 5B entries | `.analysis/scene-owner-initialize-canonical.result.json`, `scene-owner-{calc,draw}-callback-canonical.result.json`. |
 | `SceneStdLoading.cpp`, legacy `cbf-load-std` unit | Exact 299B / eleven fields | `.analysis/scene-std-loading-canonical.result.json`; replaces the old CbfLoadStd mapping, no duplicate credit. |
 | `SceneOwnerLifecycle.cpp` | Exact 601B / 49 fields | `.analysis/scene-owner-dtor-canonical.result.json`. |
+| `SceneMeshConstruction.cpp`, VM creator | Exact 166B / five fields at 0x00435BC0 | `.analysis/scene-mesh-create-vm-field-order-canonical.result.json`; natural member result, increasing vertex index and z/rhw/color initialization order. |
+| Same source, constructor | 264B / 274B frontier | `.analysis/scene-mesh-constructor-field-order-canonical.result.json`; 8B vs 12B frame, allocation cleanup and index scheduling differ. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -92,19 +95,18 @@ repeating these source forms.
 
 ## Interrupted STD and mesh drafts
 
-These are authored C++ drafts, not maintained source mappings or exact units.
-The five files briefly placed in the working source/probe directories were
-moved, with identical contents, to:
+The original five-file draft snapshot is preserved at:
 
 `.analysis/pending/scene-std-20261201/`
 
-That directory preserves their `src/` and `probes/` relative paths:
-`SceneStdInterpreter.{cpp,hpp}`, `SceneMeshConstruction.{cpp,hpp}` and
-`scene-std-interpreter-context.cpp`. No canonical unit was added. Restore
-those explicit files to their original paths only when continuing this work.
-Older private experiment sources and build drivers remain in `.analysis/`.
+It preserves `src/` and `probes/` relative paths. The interpreter source,
+header and probe remain private drafts. Mesh construction source/header have
+now been restored and refined in maintained `src/`, with a dedicated probe and
+two canonical units. Do not overwrite the newer member-return implementation
+with the old free-function snapshot. Older private experiments remain in
+`.analysis/`.
 
-Latest combined diagnostic: `.analysis/scene-std-interpreter-mesh.log`.
+Historical combined diagnostic: `.analysis/scene-std-interpreter-mesh.log`.
 It links real Calc, transition, timer, VM, manager, resource and mesh source:
 
 | Draft owner | Candidate / target | Remaining issue |
@@ -112,6 +114,17 @@ It links real Calc, transition, timer, VM, manager, resource and mesh source:
 | STD interpreter 0x004055F0 | 3308B / 3056B | EH frame is now present, but 0xB0 vs 0xA0, copies/lifetimes and call interfaces differ. |
 | Mesh constructor 0x00412430 | 234B / 274B | Two stack parameters/RET 8 vs target private column register + one stack parameter/RET 4; loop temporaries differ. |
 | Mesh VM creator 0x00435BC0 | 164B / 166B | Source AnmId value return differs from target result storage; frame/loop scheduling differ. |
+
+The newer member-helper family is
+`.analysis/scene-mesh-member-generic-api.log`: interpreter 3284/3056B,
+constructor 264/274B and creator initially 165/166B. The creator's final
+z/rhw/color source order is now strictly exact in the maintained context.
+The shared AnmId type and all shared headers remain unchanged. The existing
+generic ANM probe preserves full resource/manager APIs against constant-call
+specialization. The successful attested caller query
+`.analysis/scene-mesh-caller-412100-20261201.txt` confirms columns16/rows16;
+STD supplies columns17/rows7 and columns17/rows17. The fourth constructor
+call at 0x0041C32A still needs caller-context review.
 
 The 16B mesh callback agrees only diagnostically; 0x00412420 already has an
 independent exact EndVmMini::OnMeshUpdate mapping. Do not duplicate it.
@@ -134,11 +147,21 @@ private draft had the wrong formula and no EH frame; the later draft fixes
 both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
-Next useful action is to read the combined log and the final knowledge
-section, then choose a concrete source/ABI hypothesis. No build is pending
-and no new cold comparison is required merely to inspect this handoff.
+Next investigate constructor allocation cleanup/index lifetimes or the fourth
+caller, retaining the exact member creator. The latest knowledge section
+records the member-result recovery and failed rectangle/camera variants.
+No build is pending; inspection alone needs no cold comparison.
 
 ## Rebuild only the affected scope
+
+Mesh body/header/probe edits currently affect one eight-TU context and two
+owners (creator exact, constructor expected rejection):
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-mesh-constructor --unit scene-mesh-create-vm
+scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-create-vm
+scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-constructor
+```
 
 Main-body/probe-only edits need the eleven-TU main context:
 

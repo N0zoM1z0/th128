@@ -30344,3 +30344,48 @@ linkages = [
   { offset = 1369, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 1403, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.scene-mesh-constructor]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneMeshConstruction.cpp"
+inputs = ["src/SceneMeshConstruction.hpp"]
+support_sources = ["probes/scene-mesh-construction-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EndingMeshHelpers.cpp"]
+output_dir = "build/match-linked/SceneMeshConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneMeshConstructionProbe@12"
+functions = ["th128::SceneScriptMesh::SceneScriptMesh"]
+symbol = "??0SceneScriptMesh@th128@@QAE@HH@Z"
+target_address = 0x00412430
+size = 274
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_LfcSurfaceA@th128@@3PAXA", target = 0x004D3014 },
+  { offset = 65, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 77, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 108, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 127, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 156, type = "REL32", symbol = "?CreateVm@SceneScriptMesh@th128@@QAE?AUAnmId@@H@Z", target = 0x00435BC0 },
+  { offset = 183, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 189, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 218, type = "DIR32", symbol = "?SceneMeshDrawCallback@th128@@YIHPAUSceneMeshVm@1@@Z", target = 0x00412420 },
+]
+
+[units.scene-mesh-create-vm]
+artifact_kind = "linked-pe"
+source = "src/SceneMeshConstruction.cpp"
+inputs = ["src/SceneMeshConstruction.hpp"]
+support_sources = ["probes/scene-mesh-construction-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EndingMeshHelpers.cpp"]
+output_dir = "build/match-linked/SceneMeshConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneMeshConstructionProbe@12"
+functions = ["th128::SceneScriptMesh::CreateVm"]
+symbol = "?CreateVm@SceneScriptMesh@th128@@QAE?AUAnmId@@H@Z"
+target_address = 0x00435BC0
+size = 166
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SceneMeshResource@th128@@3PAUAnmResource@@A", target = 0x004D33F0 },
+  { offset = 17, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 25, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 31, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 60, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+]

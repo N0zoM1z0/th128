@@ -480,7 +480,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412390,0x00412392,reviewed,high,eff-ret0-412390-boundary,Verified exact VC10 /GL linked-pe extent
 0x004123A0,0x00412418,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004123A0..0x00412418 (121 bytes) ends with ret; then padding-then-start 0x00412420; WEAK: no call, jump, pointer or vtable reference found"
 0x00412420,0x0041242F,reviewed,high,end-vm-on-mesh-update-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412430,0x00412541,reviewed,high,bdesc-exact,start after-terminator; refs callx4; descent body 0x00412430..0x00412541 (274 bytes) ends with ret; then padding-then-start 0x00412550
+0x00412430,0x00412541,reviewed,high,scene-mesh-constructor-boundary,"Attested complete 274B owner 0x00412430..0x00412541, adjacent padding, four incoming calls and no external interior references; full physical return included."
 0x00412550,0x0041267E,reviewed,high,scene-mesh-set-rectangle-boundary,"Full 303B owner 0x00412550..0x0041267E, padding neighbors and no external interior references; three calls from scene Calc and freeze setup. Complete physical return path and CopyPairs call included."
 0x00412680,0x004126FB,reviewed,high,end-mesh-sync-verts-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412700,0x00412782,reviewed,high,ow1-copy-strip-pairs-boundary,target-exact
@@ -1186,7 +1186,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00435370,0x00435651,reviewed,high,zc2-init-game-cameras-boundary,target-exact
 0x00435660,0x004358DB,reviewed,high,zc2-init-menu-cameras-boundary,target-exact
 0x004358E0,0x00435BB2,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 103 bytes past 0x00435B4B; state applies to the proposed extent. start padding; refs callx1; descent body 0x004358E0..0x00435BB2 (723 bytes) ends with table; then padding-then-start 0x00435BC0; tables 0x00435B4C+72 0x00435B94+16 0x00435BA4+15; data dwords equal to interior addresses sit in text/float data (chance values): 0x004A9A40->0x0043594B
-0x00435BC0,0x00435C65,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00435BC0..0x00435C65 (166 bytes) ends with ret; then padding-then-start 0x00435C70
+0x00435BC0,0x00435C65,reviewed,high,scene-mesh-create-vm-boundary,"Attested complete 166B owner 0x00435BC0..0x00435C65, adjacent padding, one incoming constructor call and no external interior references; both physical return paths included."
 0x00435C70,0x00435D17,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00435C70..0x00435D17 (168 bytes) ends with ret; then padding-then-start 0x00435D20; WEAK: no call, jump, pointer or vtable reference found"
 0x00435D20,0x00435DF8,reviewed,high,supervisor-restore-surfaces-boundary,Complete 217-byte 0x00435D20..0x00435DF8 owner; five direct callers; no interior references or owned tail table; all three real BindVmScript REL32 identities declared.
 0x00435E00,0x00435E4F,reviewed,high,SpReleaseAllSurfaces-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe

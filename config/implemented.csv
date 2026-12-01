@@ -1608,6 +1608,8 @@ th128::SceneFlashOwner::LoadStd
 th128::SceneFlashOwner::~SceneFlashOwner
 th128::SceneMesh::SetRectangle
 th128::SceneRenderCamera::Apply3DView
+th128::SceneScriptMesh::CreateVm
+th128::SceneScriptMesh::SceneScriptMesh
 th128::SceneSecondaryDrawCallback
 th128::SetStageValueTimer
 th128::ShowNumericPopup
