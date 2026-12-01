@@ -1,8 +1,7 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after large ANM/ECL interpreter refinement and symbolic-identity correction.
-The 105-owner ANM replay and real-caller ECL comparisons are complete; no compiler/analyzer
-job remains running from this checkpoint.
+Updated 2026-12-01 after ECL in-place caller recovery and complete enemy-hook review.
+The current ECL comparisons and earlier 105-owner ANM replay are complete.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -17,7 +16,7 @@ one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
 accepted totals are 1533 functions / 121203B, including 1499 authored
-functions / 119829B. There are 1666 source mappings and 131 authored source
+functions / 119829B. There are 1667 source mappings and 132 authored source
 frontiers. Four historical claims / 399B were withdrawn for wrong constant
 or CRT call identities; historical results are preserved. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
@@ -51,13 +50,15 @@ remote when reporting remote state.
 ## Resume without discarding work
 
 Run `git status --short --branch` and inspect the existing work first.
-These three tracked modifications predated the large-function work. Their
-original contents are preserved under `.analysis/pending/ecl-large-20261201/`:
+These three files had tracked modifications before the large-function work.
+Their original contents are preserved under `.analysis/pending/ecl-large-20261201/`:
 
 - `src/EclVmRun.cpp`
 - `src/EclVmRun.hpp`
 - `probes/ecl-vm-run-context.cpp`
 
+The maintained runner/header have since been continued and committed. Only
+the old synthetic probe remains dirty and inactive; preserve it.
 Many older untracked source/probe files remain, including OpusWave03 and
 older wave contexts. They are preserved work, not cleanup candidates.
 Before new target-dependent work, run the once-per-session checks from
@@ -116,9 +117,9 @@ the interrupted erroneous opcode-80/88 swap. The old probe remains a preserved
 draft and is not part of the new canonical ECL contexts.
 
 Read `.analysis/ecl-main-large-target-code.txt` and
-`.analysis/ecl-main-large-provider-review.txt` before further changes. The final ECL
-cold builds are `.analysis/ecl-main-large-final-cold-build.log` and
-`.analysis/ecl-main-large-final-provider-build.log`. The runner is 7141/7453B,
+`.analysis/ecl-main-large-provider-review.txt` before further changes. The current
+canonical cold build is `.analysis/ecl-large-real-alias-canonical-build.log`;
+full observations/results use `.analysis/ecl-large-real-alias-*`. The runner is 7141/7453B,
 179/180 fields; its full PDB-extent gate rejects. All calls except one merged
 async-spawn site have the expected counts. Existing 150B getter credit is
 freshly re-proved in the real context; the 47/48B pointer getter and 72/74B
@@ -143,8 +144,23 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-get-int-ar
 The ECL recipes now share one four-TU context: real caller probe, runner,
 math/interpolation providers and timer. `EclRunMath.cpp` contains the faithful
 provider algorithms; its FSINCOS counterpart remains a C++ codegen frontier.
-Both large owners still earn no exact credit. The current source/input receipts
-are final, not the earlier trial artifacts.
+Both large owners still earn no exact credit. The current source/input receipt
+is the real-alias canonical build, not the earlier trial artifacts.
+
+The target rotation has two callers; Enemy Calc passes identical input/output
+pointers at 0x00416866. The clean caller probe now preserves this real in-place
+use, and the provider writes Y before saved X. It is 85/94B, not exact.
+`ecl-run-all-contexts` is now a separate 163B/three-field source frontier in the
+same context. Its equal-sized candidate still fails exhaustive field replay.
+An extra float-reader wrapper changed neither runner nor frame and was not
+retained; `pow` square spellings also added nonexistent calls and were rejected.
+
+For the 18,784B enemy hook, read `.analysis/enemy-ecl-hook-large-code.txt` and
+`enemy-ecl-hook-large-tables.txt`. The 11B wrapper adds 0x11C8 to the enemy
+receiver before entering the data view. Decompiler case labels are selector
+indices, not opcodes. Opcodes 0x1A3/0x1A4 are the two -1 wait returns; opcode
+0x20E constructs SceneMesh(17,17) and explains the real EH state. The hook
+remains unmapped. Read the final knowledge section before beginning its source.
 
 ## Scene work: accepted owners and remaining frontiers
 

@@ -31781,3 +31781,23 @@ linkages = [
   { offset = 7352, type = "DIR32", local = true, target = 0x0046FB18 },
   { offset = 7356, type = "DIR32", local = true, target = 0x0046FBD4 },
 ]
+
+[units.ecl-run-all-contexts]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EclVmRun.cpp"
+inputs = ["src/EclVmRun.hpp"]
+support_sources = ["probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclRunMainCaller"
+entry = "EclRunCallerProbe@8"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+functions = ["th128::EclRunVm::RunAllContexts"]
+symbol = "?RunAllContexts@EclRunVm@th128@@QAEHM@Z"
+target_address = 0x0046FE20
+size = 163
+linkages = [
+  { offset = 51, type = "REL32", symbol = "?Run@EclRunContext@th128@@QAEHM@Z", target = 0x0046E100 },
+  { offset = 79, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 122, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]

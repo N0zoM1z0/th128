@@ -90,12 +90,11 @@ int EclRunStack::FreeFrame() {
 }
 
 __declspec(noinline) void __stdcall EclRunRotateVec2(EclRunVec2 *out, const EclRunVec2 *in, float angle) {
-    float s = (float)sin(angle);
-    float c = (float)cos(angle);
+    float s = sinf(angle);
+    float c = cosf(angle);
     float nx = in->x * c - in->y * s;
-    float ny = in->x * s + in->y * c;
+    out->y = in->x * s + in->y * c;
     out->x = nx;
-    out->y = ny;
 }
 
 int EclRunContext::GetIntVar(int id) {

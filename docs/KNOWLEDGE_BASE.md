@@ -8264,3 +8264,107 @@ Equal lengths of support owners add no exact credit. Source/mirror receipts
 and PDB ownership stay distinct from the primary-runner exact lane. In total,
 105 ANM exact owners plus the existing 150B ECL getter passed this work's
 current-input comparisons; both large interpreter owners remain frontiers.
+
+## ECL caller and in-place rotation evidence (2026-12-01)
+
+For original JP TH128 v1.00a / pinned VC10 RTM, the 7,453B generic
+runner remains a frontier. Splitting its dispatch into target/candidate
+case ranges shows that many repeated 4..10B length differences accompany
+ESP-relative versus EBP-relative local accesses. Range lengths are diagnostic
+only: shared tails cross case boundaries. The private case review is
+`.analysis/ecl-large-case-review.py` and `.analysis/ecl-large-cases/`.
+
+`RunAllContexts` has five target caller **functions**, not one generic
+external wrapper: 0x00416160, 0x00417370, 0x004174F0, 0x00417800 and
+0x004446D0. Enemy Calc at 0x00416160 contains two direct sites. Evidence:
+`.analysis/ecl-large-upper-callers.txt`, `.analysis/ecl-large-upper-review.txt`
+and `.analysis/ecl-large-enemy-calc-caller.txt`. The target's original
+whole-link caller context remains unresolved; adding an invented address
+escape is not justified. The complete 163B scheduler is now mapped separately
+as `ecl-run-all-contexts`, with all three call fields. Its candidate also has
+163B, but the exhaustive field/byte comparison rejects it.
+
+Rotation at 0x0046A790 has **two** target callers: generic Run and Enemy Calc.
+At 0x0041685C..0x00416866, ESI points to a stack vector and `MOV EDI,ESI`
+passes that same vector as output. This is a real in-place API use. The
+current clean probe now preserves that observed aliasing shape through a
+meaningful in-place rotation wrapper. The provider uses sinf/cosf and saves
+new X before writing Y then X, following the target's input/output lifetimes.
+This is also the natural algorithm in the separately maintained
+EngineWave1B rotation implementation; its existing 94B credit is not counted
+again or rebound by these diagnostics.
+
+The isolated Y-first source trial still produced 81B when only the generic
+nonaliasing caller was visible; adding the target-observed in-place caller
+produced 87B, restoring the saved-X lifetime. The retained sinf/cosf form
+produces 85/94B. Alignment, float temporaries and input-load scheduling remain
+frontiers. Trial logs/observations use `ecl-large-rotation-{order,alias}`;
+current canonical producer is `.analysis/ecl-large-real-alias-canonical-build.log`.
+The current full-owner observations and strict comparisons are
+`.analysis/ecl-large-real-alias-observations.json` and
+`.analysis/ecl-large-real-alias-results.json`. Main Run is still 7141/7453B,
+179/180 fields; the existing 150B getter passes, and the pointer getter,
+Push and scheduler remain rejected. Only this ECL context needed cold
+compilation; ANM inputs are unchanged.
+
+Two squared-length spellings for opcode 86 were measured and rejected.
+`pow((double)x, 2)` emits extra out-of-line integer-power calls (7125B /
+181 fields); exponent `2.0` emits extra real-power calls (7109B / 183 fields).
+Neither recovers the target's inline double squares, even though an aggregate
+length alone looks closer in another direction. Retain the direct square
+expression. Private source/build/observation files use
+`ecl-large-pow-{square,real-square}` and `EclVmRun-pow-*`.
+
+An additional meaningful float-operand wrapper was also measured because the
+target has callers beyond generic Run. It changed neither the 7141B runner,
+its frame, nor the 85B rotation, so it was not retained. Diagnostic producer:
+`.analysis/ecl-large-operand-context-build.log`; complete observations:
+`.analysis/ecl-large-operand-context-observations.json`.
+
+## Enemy extension dispatcher ownership and waits (2026-12-01)
+
+The original JP target's 18,784B owner at 0x00417FF0 now has a complete
+hash-attested instruction dump and table read:
+`.analysis/enemy-ecl-hook-large-code.txt` and
+`.analysis/enemy-ecl-hook-large-tables.txt`. All **4,595 instructions / 17,762B**
+are contiguous through 0x0041C551. Two alignment bytes precede the 155-DWORD
+main table at 0x0041C554. The selector at 0x0041C7C0 owns 360 bytes; two
+five-DWORD secondary tables at 0x0041C928 and 0x0041C93C end the complete owner
+at 0x0041C94F. The code contains 535 CALL instructions: 522 direct and 13 indirect. This is target
+ownership evidence, not an implemented source mapping or exact result.
+
+The selector handles 175 opcodes through 154 nondefault entries; 185 values
+select the default zero return at 0x0041C52C. Decompiler case labels are
+**selector indices**, not ECL opcodes. Its private hypothesis also loses the
+integer return type and warns about the jump table; never copy those labels
+or its void return into maintained source.
+
+The 11B wrapper at 0x00417FE0 adds 0x11C8 to ECX and tail-jumps to the owner.
+Thus this owner receives the enemy's embedded data view. Its VM backlink
+at data+0x3F7C corresponds to whole-enemy+0x5144, independently agreeing with
+the existing constructor view. The main context at VM+4 owns instruction+4.
+The wrapper and the generic ECL runner do not receive interchangeable `this`
+pointers.
+
+Two opcodes return -1 through 0x0041C52E, bypassing the normal XOR EAX,EAX:
+
+- **0x1A3**, selector 0x40, entry 0x0041B3B5: wait when GUI+0x5A1C is nonzero
+  and the active GUI object's +0x17C getter at 0x00414DF0 returns zero.
+- **0x1A4**, selector 0x41, entry 0x0041B3DD: wait while any manager pointer
+  at +0x5C, +0x60 or +0x64 is nonzero.
+
+Generic Run's hook-result check then skips instruction advance and time
+addition but still evaluates active interpolators. Successful/default
+extension commands return zero and advance normally. This distinction is
+necessary when implementing the complete hook.
+
+**0x20E**, selector 0x7D, entry 0x0041C292, provides a concrete EH dependency:
+it destroys an existing data+0x3F80 mesh, stores the decoded scalar and mode,
+and allocates a 24B SceneMesh only for an ordered positive scalar. Its
+constructor call at 0x0041C32A uses **17 columns / 17 rows**. The allocation's
+construction state at frame+0x488 is the observed source of the real EH
+lifetime; use the existing natural mesh constructor rather than a fake
+cleanup provider. SceneMesh is still a 269/274B frontier in its own context.
+Full enemy-hook source reconstruction remains outstanding. Start with these
+verified receiver/return/EH facts and the complete opcode selector before
+writing its large switch.

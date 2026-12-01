@@ -1539,6 +1539,7 @@ th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunContext::Run
 th128::EclRunStack::Push
+th128::EclRunVm::RunAllContexts
 th128::EndingCalcCallback
 th128::EndingImageLoadThread
 th128::EndingLifetimeOwner::~EndingLifetimeOwner

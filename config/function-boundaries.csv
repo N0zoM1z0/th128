@@ -2259,7 +2259,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046DE40,0x0046DE46,reviewed,high,ecl-vm-get-resource-boundary,Attested 7-byte span 0x0046DE40..0x0046DE46 before 0xCC padding.
 0x0046DE50,0x0046E0F4,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0046DE50..0x0046E0F4 (677 bytes) ends with ret; then padding-then-start 0x0046E100
 0x0046E100,0x0046FE1C,reviewed,high,ecl-run-main-boundary,"Full target owner 0x0046E100..0x0046FE1C: 7104B code/alignment, 64-entry DWORD dispatch table at 0x0046FCC0, 93-byte selector table at 0x0046FDC0; sole direct caller 0x0046FE20. Full attested disassembly and incoming/table references reviewed."
-0x0046FE20,0x0046FEC2,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x0046FE20..0x0046FEC2 (163 bytes) ends with ret; then padding-then-start 0x0046FED0
+0x0046FE20,0x0046FEC2,reviewed,high,ecl-run-all-contexts-boundary,"Hash-attested complete 163B target body through RET 4; no interior entries in full review, three external REL32 call fields, distinct neighbors. Target evidence .analysis/ecl-large-scheduler-review.txt; callers .analysis/ecl-large-upper-callers.txt."
 0x0046FED0,0x0046FF65,reviewed,high,ecl-run-get-int-arg-boundary,Existing reviewed 150B owner 0x0046FED0..0x0046FF65. Full current-input primary-TU PDB contribution compared against the complete target extent.
 0x0046FF70,0x00470025,reviewed,high,ecl-context-get-float-arg-boundary,Attested 182-byte span 0x0046FF70..0x00470025 before 0xCC padding.
 0x00470030,0x00470096,reviewed,high,ecl-context-get-int-var-boundary,Attested 103-byte span 0x00470030..0x00470096 before 0xCC padding.
