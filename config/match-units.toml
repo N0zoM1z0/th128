@@ -15932,17 +15932,20 @@ linkages = [
 
 [units.gt-game-thread-draw-hook]
 artifact_kind = "linked-pe"
-source = "src/GameThreadHelpers.cpp"
-support_sources = ["probes/game-thread-helpers-context.cpp"]
-output_dir = "build/match-linked/GameThreadHelpers"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GameThreadHelpersProbe@48"
-functions = ["GtGameThread::DrawHook"]
-symbol = "?DrawHook@GtGameThread@@QAEHXZ"
+source = "src/GameThreadFrame.cpp"
+inputs = ["src/GameThreadFrame.hpp"]
+support_sources = ["probes/game-thread-frame-context.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp", "src/SupervisorTime.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EnemySpawn.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerStageReset.cpp", "src/AnmHelpers.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GameThreadFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GameThreadFrameProbe@40"
+functions = ["th128::GameThreadFrameCallback"]
+symbol = "?GameThreadFrameCallback@th128@@YIHPAX@Z"
 target_address = 0x00426ED0
 size = 7
 linkages = [
-  { offset = 2, type = "REL32", symbol = "?GtGameThreadDraw@@YGHPAUGtGameThread@@@Z", target = 0x004269D0 },
+  { offset = 2, type = "REL32", symbol = "?RunGameThreadFrame@th128@@YGHPAUFrameThreadState@1@@Z", target = 0x004269D0 },
 ]
 
 [units.gt-game-thread-clear-anm]
@@ -29296,7 +29299,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/GameThreadFrame.cpp"
 inputs = ["src/GameThreadFrame.hpp"]
-support_sources = ["probes/game-thread-frame-context.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp", "src/SupervisorTime.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EnemySpawn.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerStageReset.cpp", "src/AnmHelpers.cpp"]
+support_sources = ["probes/game-thread-frame-context.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp", "src/SupervisorTime.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EnemySpawn.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerStageReset.cpp", "src/AnmHelpers.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GameThreadFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -29335,7 +29339,7 @@ linkages = [
   { offset = 282, type = "REL32", symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z", target = 0x00414FF0 },
   { offset = 287, type = "REL32", symbol = "?RebuildFrameGui@th128@@YAXXZ", target = 0x004203C0 },
   { offset = 292, type = "REL32", symbol = "?PauseBothChains@SpPauseMgr@@SAXXZ", target = 0x004365A0 },
-  { offset = 298, type = "DIR32", symbol = "?g_FramePlayer@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A80 },
+  { offset = 298, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x004B8A80 },
   { offset = 315, type = "REL32", symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ", target = 0x0043D380 },
   { offset = 320, type = "DIR32", symbol = "?g_FrameBullets@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8930 },
   { offset = 349, type = "REL32", symbol = "?EnableBoth@EmEnemyMgr@@SAXXZ", target = 0x00415630 },
@@ -29366,7 +29370,7 @@ linkages = [
   { offset = 667, type = "REL32", symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z", target = 0x00414FF0 },
   { offset = 672, type = "REL32", symbol = "?RebuildFrameGui@th128@@YAXXZ", target = 0x004203C0 },
   { offset = 677, type = "REL32", symbol = "?PauseBothChains@SpPauseMgr@@SAXXZ", target = 0x004365A0 },
-  { offset = 683, type = "DIR32", symbol = "?g_FramePlayer@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A80 },
+  { offset = 683, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x004B8A80 },
   { offset = 700, type = "REL32", symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ", target = 0x0043D380 },
   { offset = 705, type = "DIR32", symbol = "?g_FrameBullets@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8930 },
   { offset = 734, type = "REL32", symbol = "?EnableBoth@EmEnemyMgr@@SAXXZ", target = 0x00415630 },
@@ -29424,7 +29428,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerStageReset.cpp"
 inputs = ["src/PlayerStageReset.hpp"]
-support_sources = ["probes/player-stage-reset-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp"]
+support_sources = ["probes/player-stage-reset-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/PlayerStageReset"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "PlayerStageResetProbe@4"
@@ -29494,7 +29500,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/GameThreadStartup.cpp"
 inputs = ["src/GameThreadStartup.hpp"]
-support_sources = ["probes/game-thread-startup-context.cpp", "src/LoadingScreenCleanup.cpp", "src/AnmManager.cpp", "src/Chain.cpp", "src/AnmVm.cpp"]
+support_sources = ["probes/game-thread-startup-context.cpp", "src/LoadingScreenCleanup.cpp", "src/AnmManager.cpp", "src/Chain.cpp", "src/AnmVm.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GameThreadStartup"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -29512,7 +29519,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/GameThreadStartup.cpp"
 inputs = ["src/GameThreadStartup.hpp"]
-support_sources = ["probes/game-thread-startup-context.cpp", "src/LoadingScreenCleanup.cpp", "src/AnmManager.cpp", "src/Chain.cpp", "src/AnmVm.cpp"]
+support_sources = ["probes/game-thread-startup-context.cpp", "src/LoadingScreenCleanup.cpp", "src/AnmManager.cpp", "src/Chain.cpp", "src/AnmVm.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GameThreadStartup"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -29674,4 +29682,119 @@ linkages = [
   { offset = 1443, type = "DIR32", symbol = "?g_StartupCounterA@th128@@3HA", target = 0x004B8A78 },
   { offset = 1449, type = "DIR32", symbol = "?g_StartupCounterB@th128@@3HA", target = 0x004B8A74 },
   { offset = 1454, type = "REL32", symbol = "?EnableChains@FrameThreadState@th128@@QAEXXZ", target = 0x0040E5B0 },
+]
+
+[units.player-options-rebuild]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerOptions.cpp"
+inputs = ["src/PlayerOptions.hpp", "src/PlayerStageReset.hpp"]
+support_sources = ["probes/player-options-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerOptions"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionsProbe@36"
+functions = ["th128::PlayerStageResetState::RebuildOptions"]
+symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ"
+target_address = 0x0043D380
+size = 2168
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 52 },
+  { offset = 16, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 56 },
+  { offset = 27, type = "DIR32", symbol = "?g_PlayerOptionPositionStarts@th128@@3PAY0BA@HA", target = 0x004B7370 },
+  { offset = 36, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 8 },
+  { offset = 43, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 120 },
+  { offset = 50, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x004B4CC0 },
+  { offset = 59, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x004271C0 },
+  { offset = 70, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 116 },
+  { offset = 110, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 142, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 230, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 56 },
+  { offset = 236, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 52 },
+  { offset = 251, type = "DIR32", local = true, target = 0x0043DBC8 },
+  { offset = 271, type = "REL32", symbol = "?CreateIndicatorVm@PlayerOptionResource@th128@@QAE?AUAnmId@@HH@Z", target = 0x0041F2A0 },
+  { offset = 297, type = "REL32", symbol = "?CreateIndicatorVm@PlayerOptionResource@th128@@QAE?AUAnmId@@HH@Z", target = 0x0041F2A0 },
+  { offset = 345, type = "REL32", symbol = "?CreateIndicatorVm@PlayerOptionResource@th128@@QAE?AUAnmId@@HH@Z", target = 0x0041F2A0 },
+  { offset = 394, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 426, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 464, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 500, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 528, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 613, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 56 },
+  { offset = 619, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 52 },
+  { offset = 638, type = "DIR32", local = true, target = 0x0043DBE0 },
+  { offset = 677, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 694, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 736, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 751, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 818, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 866, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 883, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 925, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 940, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1007, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 1055, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1072, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1114, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1129, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1196, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 1244, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1261, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1303, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1318, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1385, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 1433, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1450, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1492, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1507, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1574, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 1622, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1639, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1681, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1696, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1763, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 1773, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 1878, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 2120, type = "DIR32", local = true, target = 0x0043D47F },
+  { offset = 2124, type = "DIR32", local = true, target = 0x0043D499 },
+  { offset = 2128, type = "DIR32", local = true, target = 0x0043D4B3 },
+  { offset = 2132, type = "DIR32", local = true, target = 0x0043D4BB },
+  { offset = 2136, type = "DIR32", local = true, target = 0x0043D4C1 },
+  { offset = 2140, type = "DIR32", local = true, target = 0x0043D4C9 },
+  { offset = 2144, type = "DIR32", local = true, target = 0x0043D602 },
+  { offset = 2148, type = "DIR32", local = true, target = 0x0043D6BF },
+  { offset = 2152, type = "DIR32", local = true, target = 0x0043D77C },
+  { offset = 2156, type = "DIR32", local = true, target = 0x0043D839 },
+  { offset = 2160, type = "DIR32", local = true, target = 0x0043D8F6 },
+  { offset = 2164, type = "DIR32", local = true, target = 0x0043D9B3 },
+]
+
+[units.player-indicator-create]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerOptions.cpp"
+inputs = ["src/PlayerOptions.hpp", "src/PlayerStageReset.hpp"]
+support_sources = ["probes/player-options-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerOptions"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionsProbe@36"
+functions = ["th128::PlayerOptionResource::CreateIndicatorVm"]
+symbol = "?CreateIndicatorVm@PlayerOptionResource@th128@@QAE?AUAnmId@@HH@Z"
+target_address = 0x0041F2A0
+size = 175
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 26, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 32, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 38, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 49, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 113, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 124, type = "REL32", symbol = "?RegisterWorldVmAtHead@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466DE0 },
+  { offset = 130, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 148, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 154, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 160, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
 ]

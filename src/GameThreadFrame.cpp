@@ -66,8 +66,10 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
             SpawnEnemy("main", &spawn);
             RebuildFrameGui();
             SpPauseMgr::PauseBothChains();
-            EnableRequiredPair(g_FramePlayer);
-            g_PlayerStageReset->RebuildOptions();
+            PlayerStageResetState *player = g_PlayerStageReset;
+            player->calcElement->flags |= 2u;
+            player->drawElement->flags |= 2u;
+            player->RebuildOptions();
             EnableOptionalPair(g_FrameBullets);
             EmEnemyMgr::EnableBoth();
             EnableOptionalPair(g_FrameItems);
@@ -97,8 +99,10 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
         SpawnEnemy("main", &spawn);
         RebuildFrameGui();
         SpPauseMgr::PauseBothChains();
-        EnableRequiredPair(g_FramePlayer);
-        g_PlayerStageReset->RebuildOptions();
+        PlayerStageResetState *player = g_PlayerStageReset;
+        player->calcElement->flags |= 2u;
+        player->drawElement->flags |= 2u;
+        player->RebuildOptions();
         EnableOptionalPair(g_FrameBullets);
         EmEnemyMgr::EnableBoth();
         EnableOptionalPair(g_FrameItems);

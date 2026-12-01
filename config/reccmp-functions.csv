@@ -520,6 +520,7 @@ GmMoveObj::Get18,0x0041F090,function
 GmMoveObj::ClearFlag1,0x0041F0A0,function
 GmMoveObj::ClearFlags01,0x0041F0B0,function
 GmCopyVec3::CopyFrom,0x0041F0C0,function
+th128::PlayerOptionResource::CreateIndicatorVm,0x0041F2A0,function
 GmMoveObj::Get08,0x0041F350,function
 GmNoOp41F360,0x0041F360,function
 Geometry::RectsOverlap,0x0041F370,function
@@ -655,7 +656,7 @@ GtGameThread::DestroyGlobal,0x00426980,function
 GtGameThread::DestroySelf,0x004269B0,function
 th128::RunGameThreadFrame,0x004269D0,function
 GtAnmClear::ClearRet1,0x00426EA0,function
-GtGameThread::DrawHook,0x00426ED0,function
+th128::GameThreadFrameCallback,0x00426ED0,function
 GtGameThread::ClearAnmIfNotFlag2,0x00426EE0,function
 th128::GuiGamePosition::ToScreen,0x00426F10,function
 GtCopyToPathBuf,0x00426F90,function
@@ -930,6 +931,7 @@ SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
 CbbStageLoader::Load,0x0043C280,function
 Player::AngleToPoint,0x0043C330,function
 Player::AngleFromPoint,0x0043C3A0,function
+th128::PlayerStageResetState::RebuildOptions,0x0043D380,function
 PrIncGrazeClamped,0x0043E140,function
 Angle::operator+,0x0043E160,function
 PrAngleDiffA,0x0043E180,function

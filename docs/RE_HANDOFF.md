@@ -1,8 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: loading-screen cleanup at 0x00434E50, 93B and eleven
-fields, and the 5B startup entry at 0x00426420 (one jump field).
+Latest exact work: the real 7B Calc callback at 0x00426ED0 now passes in
+the frame/rebuild context, replacing the legacy DrawHook source mapping.
+Exact totals are unchanged. The 93B loading cleanup and 5B startup entry
+remain exact.
 The 30B game-thread constructor, 79B two-bomb-piece grant,
 35B screen-coordinate and 61B life-piece owners remain exact. Score-display
 update is a full 278B frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
@@ -18,6 +20,32 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/PlayerOptions.cpp`: complete `player-options-rebuild` frontier,
+  2168B including two 24B pointer tables, all 68 address fields. Candidate
+  is 1908B with a natural incoming EDI receiver. Its real 175B indicator
+  creator (`player-indicator-create`) emits 174B; registration's private
+  receiver/result ABI still differs. Neither new owner is exact.
+  Code/data evidence: `.analysis/player-rebuild-code-span.txt` and
+  `.analysis/player-rebuild-tables.txt`. Do not instruction-decode the tables.
+  Current canonical sizes: `.analysis/player-options-final-shapes.log`;
+  complete owner rejections: `.analysis/player-options-final-*-compare.log`.
+
+  PlayerStageResetState now names the 8/C chain pointers and eight 0xE4-byte
+  option slots at +0x87B4, retaining reset/timer offsets. Frame uses that same
+  typed player pointer for chain enabling and RebuildOptions, eliminating
+  two duplicate alias loads. Canonical frame is 1221B; its first
+  249 normalized instructions agree. Disposal, effect priority/type private
+  ABI and record-counter scheduling remain nonexact. The old 1233B closure
+  before view unification is in `.analysis/player-options-consumer-shapes.log`.
+
+  The next useful experiment is direct assignment of returned AnmId values
+  in the two switches: target has twelve separate return temporaries and a
+  0x40 aligned frame; current named-local source has a 0x24 frame. This is
+  unmeasured; preserve natural C++ and both owned tables. Current real caller
+  closure uses 8-TU options, 10-TU reset, 19-TU frame and 11-TU startup
+  contexts. Exact owners there are the startup entry and real Calc callback.
+  Do not replay unrelated exact families.
+
 - `src/LoadingScreenCleanup.cpp`: exact `loading-screen-finish`, complete
   93B / eleven fields. Success sends interrupt one to three loading VM IDs,
   clears IDs/state and the visible flag; startup failure uses interrupt two
@@ -28,11 +56,13 @@ carry no exact credit.
 
 - `src/GameThreadStartup.cpp`: complete 1467B / 152-field frontier and the
   exact 5B forwarding entry at 0x00426420 (one REL32 field). The worker
-  remains 1424B / 361 instructions versus 1467B / 366, with no body credit.
+  is 1422B / 358 instructions versus 1467B / 366 after real player closure,
+  now with target alignment and 0xC frame; no body credit.
   Evidence: `.analysis/game-thread-startup-entry-canonical.result.json` and
   `.analysis/game-thread-startup-canonical-compare.log`. It includes waits,
   game/score/power setup, chain and subsystem creation, BGM and both cleanup paths.
-  Its six-TU context uses the real cleanup, manager, Chain and update setter.
+  Its eleven-TU context includes the real cleanup, player rebuild and ANM
+  closure, with normal-COFF AngleMath and no-/Ob1 AnmVm.
   StartupFps uses observed four-byte member packing (+0x24/+0x2C doubles).
   Worker and factory callback typing remain separate from exactness credit.
   The existing launcher already has an exact canonical owner; its C++ bridge
@@ -40,10 +70,9 @@ carry no exact credit.
 
   The old player-rebuild declaration omitted its real incoming receiver.
   Frame, reset and startup now call PlayerStageResetState::RebuildOptions.
-  The 2168B target body is still absent. Next useful analysis:
-  `scripts/repo-python scripts/ghidra.py query .analysis/player-rebuild-full-span.txt review_span 0x0043D380 0x0043DBF7`.
-  Preserve ordinary source thiscall and recover private EDI through real
-  source/context; do not add a register hint or fake ABI declaration.
+  The 2168B body is now present above, naturally recovering private EDI.
+  Preserve ordinary source thiscall; do not force the remaining interfaces
+  with register hints or false ABI declarations.
 
 - `src/GameThreadConstruction.cpp`: exact `game-thread-construct`, 30B at
   0x00425E40, both REL32 calls. Natural timer/config member initialization
@@ -64,20 +93,23 @@ carry no exact credit.
   1227B / 94 fields. It handles stage startup/restart, chain restoration,
   transition disposal, score updates and clocks. A used double time snapshot
   retains target AND ESP,-8 / SUB ESP,0x5C. After the receiver correction,
-  it emits 1200B / 343 instructions; context still arrives in EAX
-  rather than on the target stack, with different register allocation. The
-  real Calc callback is registered at priority 11;
-  its new 7B MOV/JMP form is not the exact target PUSH/CALL/RET. Keep the
-  existing legacy 7B exact callback row. Evidence:
-  `.analysis/game-thread-frame-receiver-compare.log`.
+  real callee closure recovers its stack argument / RET4. View unification
+  emits 1221B against 1227B; see the latest work above. The
+  real Calc callback is registered at priority 11 and its complete 7B owner
+  now passes comparison in this context.
+  Its legacy unit ID gt-game-thread-draw-hook is retained, with one mapping
+  and no duplicate credit. Evidence:
+  `.analysis/player-options-real-calc-callback.result.json` and
+  `.analysis/player-options-final-frame-compare.log`.
 
 - `src/PlayerStageReset.cpp`: full `player-stage-reset` frontier, 399B /
-  twelve fields. The corrected receiver makes it 401B / 87 instructions
-  versus 399B / 86; receiver ABI and ID/global scheduling still differ.
+  twelve fields. The real callee returns it to 399B / 86 instructions,
+  but ESI lifetime and ID/global scheduling still differ.
   Earlier timer-order and real-reset context experiments did not close it.
   Earlier real-ANM helper diagnostics had zero normalized differences; the
   reset itself receives no exact credit.
-  Evidence: `.analysis/player-stage-reset-receiver-compare.log`.
+  Evidence: `.analysis/player-options-final-reset-compare.log` and
+  `.analysis/player-options-reset-consumer-diff.log`.
 
   The previous checkpoint cold-built its 15-TU frame, four-TU reset and
   two-TU destroy-entry contexts. Build and compare

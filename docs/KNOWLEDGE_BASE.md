@@ -6289,3 +6289,159 @@ inputs, so no redundant cold replay is needed. Failed source and diagnostic:
 `.analysis/game-thread-startup-inline-power.cpp` and
 `.analysis/game-thread-startup-inline-power.log`. Do not repeat that extraction
 without new evidence for the original helper/context.
+
+
+## Complete player option reconstruction and real caller closure (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM /GL /Ob1 /Oy-,
+`src/PlayerOptions.cpp` now maintains the reconstructed full control flow of the 2168B owner at
+0x0043D380, including both switch-table paths. The new eight-TU canonical
+candidate is 1908B, not exact. It naturally consumes its player receiver in
+EDI. A separate real 175B indicator-VM creator at 0x0041F2A0 is maintained
+in the same source and emits 174B, also nonexact. Complete-owner rejections:
+`.analysis/player-options-rebuild-canonical-compare.log` and
+`.analysis/player-indicator-create-canonical-compare.log`. Current sizes,
+decoding and EDI evidence: `.analysis/player-options-canonical-shape.log`.
+Neither new owner receives exact credit.
+
+The player's options begin at +0x87B4: eight 0xE4-byte slots, each with state,
+fixed-point current/previous positions, unfocused/focused offsets, main and
+indicator IDs at +0xB0/+0xB4, index +0xD0 and reset word +0xD4. Position data
+at player +0xF7C has float coordinate arrays at +0x28 and +0x78. Coordinates
+are multiplied by double 128.0 then truncated to integers. Player +0xED8 is
+an integer position pair; +0x438F8 is the previous option count; +0x4397C
+holds the angle and +0x43A88 selects focused offsets. The target view and
+layout checks replace previously unnamed bytes without changing existing
+reset/timer offsets. Original type names and allocation ownership remain
+hypotheses.
+
+The function computes count from game power divided by +0x78 and selects
+one 16-int start-index row using character*2+shotType. It compares the real
+Ow2Gauge::GetRank result with game +0x74. The high branch replaces indicator
+VMs with scripts 14/15/13/14/17/18 and state 12; the low branch sends interrupt
+one to all eight indicator IDs without clearing them. It resets the angle
+through the real normal-COFF NormalizeAngle boundary when the previous count
+is zero, then returns early if count did not change. Otherwise it deletes
+old main VM trees, calculates focused/unfocused fixed-point offsets and
+creates scripts 11/12/11/12/15/16, marks active slots state two, stops the
+remaining main VM trees with interrupt one, stores count and resets all eight
+slot words. Invalid selector defaults retain the target's owned behavior;
+no new guards or failure matrices are added.
+
+The 2168B extent includes RET at 0x0043DBC5, two alignment bytes and two
+six-entry pointer tables at 0x0043DBC8/+0x18. The twelve table references are
+internal to this complete physical owner, despite appearing external to the
+sparse analyzer function. Its canonical recipe declares all 68 address
+fields, including fourteen local fields (two table bases and twelve entries).
+Target code: `.analysis/player-rebuild-code-span.txt`; table bytes and next
+padding: `.analysis/player-rebuild-tables.txt`. The original attempt to apply
+review_span to the whole extent failed while decoding table data; its partial
+output is not complete evidence. Use separate code and data queries, retaining
+the whole extent for the Oracle. Decompiled output in
+`.analysis/player-rebuild-decompile.c` is only a source hypothesis.
+
+The 175B resource method uses the real Supervisor lock 9, increments active
+VM count, allocates a VM, applies nonnegative initial state, zeros position,
+binds its script and registers at the world-list head. Its resource is ECX,
+state is EAX and the hidden AnmId result/script are stack arguments. All eleven
+target fields are declared. Complete target review:
+`.analysis/player-rebuild-resource-entry.txt`. `PlayerOptionResource` is a
+source subtype sharing AnmResource's physical layout; original inheritance
+is unproved. This keeps the new interface local while reusing the actual
+allocator, binder and register implementations, with no ABI shim or fake body.
+
+The first candidate used a named aggregate registration result and emitted
+169B. Capturing the actual returned ID value before constructing the result
+emits 174B. Remaining differences include the real RegisterWorldVmAtHead
+frontier's private receiver/hidden-result interface (candidate EDI/EAX versus
+target EBX/stack). Do not declare a false ABI to obtain the missing byte.
+Primary rebuild measurements were 1876B initially, 1892B with the generic
+rank getter preserved, and 1908B with the target high-rank-first branch.
+Evidence: `.analysis/player-options-{first,scalar-id-generic-gauge,high-rank-first}.log`.
+A generic, used gauge getter in the probe prevents specializing that separate
+public API to the single global object. No compiler profile search is used.
+The eight-TU context uses real ANM manager/VM/script/resource and OpusWave02
+sources; AnmVm.cpp retains no /Ob1, and AngleMath.cpp remains normal COFF.
+
+The real body is now included in all three maintained callers, replacing
+only their previous opaque RebuildOptions boundary. With this closure the
+player reset returns to 399B/86 instructions (from 401B/87), but still fails
+its exhaustive field-offset check. ESI save/restore lifetime and ID/global
+scheduling differ. Evidence:
+`.analysis/player-options-reset-consumer-{compare,diff}.log`. The old matching
+size and diagnostic normalization never establish exactness.
+
+A useful next source hypothesis is the AnmId temporary lifetime: the target
+has a 0x40 aligned frame and twelve distinct return temporaries across the
+two switches, whereas this candidate uses a 0x24 frame with named locals.
+Direct assignment of returned AnmId values is not yet measured. Keep this
+as a source/context hypothesis; do not add unused stack storage or alignment
+hints. The shared world-head registration ABI is another genuine frontier.
+
+
+The real callee closure also changes the other callers materially: frame is
+1233B with the target stack argument, RET4 and aligned 0x5C frame; startup
+is 1422B/358 instructions with natural AND ESP,-8 / SUB ESP,0xC. Existing
+5B startup entry still passes in
+`.analysis/player-options-startup-entry-replay.result.json`. Initial caller
+evidence: `.analysis/player-options-consumer-shapes.log` and the frame/startup
+consumer comparison logs. This does not grant either enclosing body credit.
+
+The frame comparison then exposed two loads for one physical player pointer:
+its chain view and reset view used separate symbols for 0x004B8A80. The source
+now names the real +8/+C chain pointers on PlayerStageResetState and uses one
+local player for enabling and RebuildOptions. Its diagnostic shrinks from
+1233B to 1221B, with the first 249 normalized instructions agreeing. The two
+target player fields now bind the same typed global symbol. Evidence:
+`.analysis/game-thread-frame-player-view.log`. This fast link reused support
+objects for diagnosis only; final evidence uses a fresh bounded cold build.
+Tail disposal, effect-creation type/priority private ABI and record-counter
+scheduling still differ. No prefix or partial-owner match is accepted.
+
+One additional private diagnostic reused real EhBatchB destruction and
+SceneFlash sources, ordinary C++ delete and an explicit counter pointer.
+It emits 1255B and inlines flash setup where the target retains a call;
+it does not recover the redundant target null check or effect-call ABI.
+Source/log: `.analysis/game-thread-frame-real-delete.cpp` and
+`.analysis/game-thread-frame-real-delete.log`. That source/context is not
+retained, and no noinline hint or profile search is used to force its calls.
+The maintained owner keeps the previously reviewed opaque stdcall disposal
+boundary. Its original C++ spelling and linked ownership remain unresolved.
+
+The real 7B Calc callback now passes canonical comparison in the frame
+context: `.analysis/player-options-real-calc-callback.result.json` verifies
+its full primary-TU PDB owner and direct REL32 call to RunGameThreadFrame.
+The canonical unit ID `gt-game-thread-draw-hook` is retained, but its maintained
+source is now GameThreadFrame.cpp::GameThreadFrameCallback. This replaces the
+legacy DrawHook mapping at 0x00426ED0 without additional function/byte credit.
+It is Calc priority 11, not Draw; the source and real interface now agree with
+that observation. The 1221B body is still a separate nonexact frontier.
+Future frame source/header changes require this exact callback comparison
+in addition to the explicit frame-body comparison. GameThreadHelpers.cpp
+itself remains unchanged; its other exact owners need no new replay here.
+
+
+Final current-input cold evidence is
+`.analysis/player-options-unified-player-build.log` and
+`.analysis/player-options-final-shapes.log`: options 1908/2168B, indicator
+174/175B, reset 399/399B (field-offset mismatch), frame 1221/1227B and startup
+1422/1467B. Their complete-owner comparisons reject all five frontiers in
+`.analysis/player-options-final-{rebuild,indicator,reset,frame,startup}-compare.log`.
+The existing 5B startup entry passes in
+`.analysis/player-options-final-startup-entry.result.json`; the modern 7B
+Calc callback passes as above. Exact totals remain 1519 functions / 116987B.
+Only the four consuming contexts were cold-built, followed by the same
+bounded set after the observed player-view correction. No compiler/analyzer
+tool changed, no unrelated exact family was replayed, and no runtime/product
+closure is claimed. After options source/header changes use the existing tools:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit player-options-rebuild --unit player-stage-reset --unit gt-game-thread-draw-hook --unit game-thread-startup-entry
+scripts/repo-python scripts/compare-linked-function.py --unit player-options-rebuild
+scripts/repo-python scripts/compare-linked-function.py --unit player-indicator-create
+scripts/repo-python scripts/compare-linked-function.py --unit player-stage-reset
+scripts/repo-python scripts/compare-linked-function.py --unit gt-game-thread-draw-hook
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup-entry
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup
+```

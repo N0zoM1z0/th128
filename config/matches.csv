@@ -632,7 +632,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00426420,th128::GameThreadStartupEntry,5,exact,100.00,game-thread-startup-entry,Cold pinned VC10 RTM /GL replay; complete 5B primary PDB contribution and its REL32 jump to the real startup candidate; zero differences.
 0x00426980,GtGameThread::DestroyGlobal,38,exact,100.00,gt-game-thread-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426EA0,GtAnmClear::ClearRet1,35,exact,100.00,gt-anm-clear-ret1,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
-0x00426ED0,GtGameThread::DrawHook,7,exact,100.00,gt-game-thread-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x00426ED0,th128::GameThreadFrameCallback,7,exact,100.00,gt-game-thread-draw-hook,Cold pinned VC10 RTM /GL replay; complete 7B primary PDB contribution and direct REL32 call identity; zero differences in the real player/frame context. Replaces the old source mapping without duplicate credit.
 0x00426EE0,GtGameThread::ClearAnmIfNotFlag2,43,exact,100.00,gt-game-thread-clear-anm,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426F10,th128::GuiGamePosition::ToScreen,35,exact,100.00,gui-game-position-to-screen,"Cold pinned VC10 RTM linked-PE comparison; complete 35B primary PDB contribution and all three constant DIR32 fields, zero differences. Evidence: .analysis/gui-screen-position-canonical.result.json."
 0x00426F90,GtCopyToPathBuf,65,exact,100.00,gt-copy-to-path-buf,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp

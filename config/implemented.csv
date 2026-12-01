@@ -888,7 +888,6 @@ GtEnemyTimerMgr::ResetTimerAndLists
 GtGameThread::ClearAnmIfNotFlag2
 GtGameThread::DestroyGlobal
 GtGameThread::DestroySelf
-GtGameThread::DrawHook
 GtGet4D33CC
 GtGlobalsObj::Clear40
 GtGlobalsObj::Clear48
@@ -1541,6 +1540,7 @@ th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
 th128::FrameThreadState::FrameThreadState
+th128::GameThreadFrameCallback
 th128::GameThreadStartupEntry
 th128::GetGuiRoundedValue
 th128::GuiDialogObject::GuiDialogObject
@@ -1581,6 +1581,8 @@ th128::Ow10ShakeBCalc
 th128::Ow23MotherCalc
 th128::Ow23MotherDraw
 th128::Ow23MotherInit
+th128::PlayerOptionResource::CreateIndicatorVm
+th128::PlayerStageResetState::RebuildOptions
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame
 th128::RunGameThreadStartup
