@@ -4,10 +4,37 @@
 #include "Supervisor.hpp"
 #include <math.h>
 
-// Complete JP target owners: circle 232B, box 644B and hit reaction 691B.
+// Complete JP target owners: rectangle 350B, circle 232B, boxes 644B/660B
+// and hit reaction 691B.
 // Physical views and class ownership remain provisional.
 namespace th128 {
 struct CollisionShape { unsigned char unknown00[4]; float radius; };
+
+// Axis-aligned enemy rectangle; the graze fallback replaces its bounds with
+// a fixed 24-unit square around position rather than enlarging enemy size.
+int EnemyFramePlayer::CollideRectangle(const CoreFloat3 *position, const IbVec2 *size) {
+    IbVec2 minimum, maximum;
+    minimum.x = (float)((double)position->x - (double)size->x * 0.5);
+    minimum.y = (float)((double)position->y - (double)size->y * 0.5);
+    maximum.x = (float)((double)position->x + (double)size->x * 0.5);
+    maximum.y = (float)((double)position->y + (double)size->y * 0.5);
+    if (!(collisionMinX > maximum.x || collisionMinY > maximum.y ||
+          collisionMaxX < minimum.x || collisionMaxY < minimum.y)) {
+        if ((g_EnemyFrameGui == NULL || g_EnemyFrameGui->active == 0) &&
+            state != 2 && state != 4 && state != 3 && !(flags & 2U)) {
+            if (protectionTimer.current <= 0) ApplyCollisionHit();
+            return 1;
+        }
+    } else {
+        minimum.x = (float)((double)position->x - 24.0);
+        minimum.y = (float)((double)position->y - 24.0);
+        maximum.x = (float)((double)position->x + 24.0);
+        maximum.y = (float)((double)position->y + 24.0);
+        if (!(collisionMinX > maximum.x || collisionMinY > maximum.y ||
+              collisionMaxX < minimum.x || collisionMaxY < minimum.y)) return 2;
+    }
+    return 0;
+}
 
 int EnemyFramePlayer::CollideCircle(const CoreFloat3 *position, float radius) {
     EnemyFramePlayer *player = this;
@@ -68,6 +95,49 @@ int EnemyFramePlayer::CollideBox(const CoreFloat3 *position, float angle, float 
     if (player->flags & 2U) return 0;
     if (player->protectionTimer.current > 0) return 0;
     player->ApplyCollisionHit();
+    return 1;
+}
+
+// This separate target owner uses centered X and Y intervals. Its receiver
+// remains a real input, unlike the globally specialized CollideBox owner.
+int EnemyFramePlayer::CollideCenteredBox(const CoreFloat3 *position,
+    float angle, float width, float length) {
+    const float dx = this->position.x - position->x;
+    const float dy = this->position.y - position->y;
+    const float negativeAngle = -angle;
+    const float sine = sinf(negativeAngle);
+    const float cosine = cosf(negativeAngle);
+    const float rotatedY = (float)((double)cosine * dy + (double)dx * sine);
+    const float rotatedX = (float)((double)cosine * dx - (double)sine * dy);
+    const float outerX = (float)((double)extentX * 16.0);
+    const float outerY = (float)((double)extentY * 16.0);
+    const float minX = (float)((double)rotatedX - outerX);
+    const float minY = (float)((double)rotatedY - outerY);
+    const float maxX = (float)((double)rotatedX + outerX);
+    const float maxY = (float)((double)rotatedY + outerY);
+    const double halfLength = (double)length * 0.5;
+    const double halfWidth = (double)width * 0.5;
+    if (minX > halfLength) return 0;
+    if (minY > halfWidth) return 0;
+    const double negativeHalfLength = -halfLength;
+    const double negativeHalfWidth = -halfWidth;
+    if (maxX < negativeHalfLength) return 0;
+    if (maxY < negativeHalfWidth) return 0;
+    const float innerMinX = rotatedX - extentX;
+    const float innerMinY = rotatedY - extentY;
+    const float innerMaxX = rotatedX + extentX;
+    const float innerMaxY = rotatedY + extentY;
+    if (innerMinX > halfLength) return 2;
+    if (innerMinY > halfWidth) return 2;
+    if (innerMaxX < negativeHalfLength) return 2;
+    if (innerMaxY < negativeHalfWidth) return 2;
+    if (g_EnemyFrameGui != NULL && g_EnemyFrameGui->active != 0) return 0;
+    if (state == 2) return 0;
+    if (state == 4) return 0;
+    if (state == 3) return 0;
+    if (flags & 2U) return 0;
+    if (protectionTimer.current > 0) return 0;
+    ApplyCollisionHit();
     return 1;
 }
 

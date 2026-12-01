@@ -1556,7 +1556,9 @@ th128::EnemyFrameData::ComposePosition
 th128::EnemyFrameData::Update
 th128::EnemyFramePlayer::ApplyCollisionHit
 th128::EnemyFramePlayer::CollideBox
+th128::EnemyFramePlayer::CollideCenteredBox
 th128::EnemyFramePlayer::CollideCircle
+th128::EnemyFramePlayer::CollideRectangle
 th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnemyWorldAnimationResource::Create

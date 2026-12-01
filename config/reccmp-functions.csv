@@ -970,8 +970,10 @@ SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
 CbbStageLoader::Load,0x0043C280,function
 Player::AngleToPoint,0x0043C330,function
 Player::AngleFromPoint,0x0043C3A0,function
+th128::EnemyFramePlayer::CollideRectangle,0x0043C410,function
 th128::EnemyFramePlayer::CollideCircle,0x0043C570,function
 th128::EnemyFramePlayer::CollideBox,0x0043C660,function
+th128::EnemyFramePlayer::CollideCenteredBox,0x0043CB30,function
 th128::EnemyFramePlayer::ApplyCollisionHit,0x0043D0C0,function
 th128::PlayerStageResetState::RebuildOptions,0x0043D380,function
 PrIncGrazeClamped,0x0043E140,function

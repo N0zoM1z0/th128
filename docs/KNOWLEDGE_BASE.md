@@ -9774,3 +9774,84 @@ That earlier scalar-source result and inputs remain separate as
 negative halves, `enemy-rectangle-replay.py` cold-builds all **six contexts /
 16 owners**; no old collision receipt is reused. Source/header inputs stay
 fixed until completion. Exact remains **1534 / 121396B** while it runs.
+
+
+## Real graze reward exposes global-view alias differences
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: the complete **163B** owner at
+0x0043E090 increments the +0x80 graze counter up to **99,999,999**, awards
+**100** ice gauge capped at 10,000, queues threshold sounds 0x4A/0x49,
+creates a state-23/script-175 world effect at the supplied position, then
+queues pan sound **0x2C** using position X. Position is in EDI; the return
+has no stack cleanup. All **11** fields and the post-first-sound gauge reload
+belong to this extent. Direct references are 0x00408883/0x00408B67 in the
+1804B bullet-state owner and 0x0042BF60. Full attested target evidence:
+`player-collision-remaining-review.{txt,log}`. The same query reviews the
+561B laser collision owner; the neighboring 737B owner has 731 Ghidra body
+addresses in three ranges, so its six physical gap bytes must not be cropped.
+No source/extent claim was made for those other owners.
+
+A bounded private reward body accesses the graze counter through the current
+physical game-state view at **g_Ow9Game +0x80**, keeping the existing named
++0xAC gauge member and real Sound/World-Create providers. It emits **163B**,
+all **11 field identities/types/addends**, but early ESI save/restore and
+field positions differ. Its full 163B replay has **73 byte differences**;
+`player-graze-provider-diagnostic.json` explicitly remains nonaccepted.
+Source/root/producer/log/whole observations: `player-graze-provider*`.
+No new canonical source or exact row is derived from this equal length.
+
+Reusing the existing independent `g_Pr4B4D40` declaration instead, although
+bound to the same target counter address, emits **166/163B / ten fields**,
+loses the gauge reload and changes position from EDI to EBX. This trial is
+`player-graze-existing-counter*`; complete size rejection is retained in its
+separate diagnostic. The compiler treats distinct source global objects
+differently from a field inside the game-state view. This is evidence to
+investigate original object ownership, not permission to arbitrarily merge
+or split globals merely to recover a reload.
+
+The real new consumer also changes support code generation: game-view reward
+context gives death **368/369B / all 18 fields** and collector **909/959B /
+20 fields**; independent-counter context gives death **370B / 17 fields**
+and collector **910B / 19 fields**. These are complete support-context
+observations, not their maintained primary-owner measurements and not exact
+claims. In particular, equal collector field counts can still hide an extra
+negative-half identity and a missing gauge reference. Header/global ownership
+is not settled; shared definitions and the active 16-owner canonical replay
+remain unchanged. No dummy address escape, barrier or profile change was used.
+
+
+## Accepted complete 350B player rectangle collision
+
+JP TH128 v1.00a / pinned VC10 RTM `/GL /Ob1`: **0x0043C410 / 350B** is now
+canonical exact, unit `enemy-collision-rectangle`, maintained in
+`src/EnemyCollision.cpp`. Final cold primary-TU PDB ownership, all **five**
+reviewed fields and every byte pass the linked Oracle. Actual candidate
+binary64 **0.5 / 24.0** bytes equal the independently attested target reads.
+Accepted evidence: `.analysis/enemy-rectangle-accepted.result.json`; original
+cold comparison: `enemy-rectangle-replay-enemy-collision-rectangle.json`;
+complete literal/full-byte cross-check: `enemy-rectangle-canonical-literals.json`.
+There is no cropped extent, masked score, injected padding or register hint.
+
+The final affected comparison completed **16 owners / six cold contexts**:
+rectangle exact, **15** expected owned-size, field-position or ordinary-byte
+rejections. Both COFF and linked recursive contracts establish that scope,
+with no preexisting accepted owner. All six final receipts verify. Scope,
+producer and results: `enemy-rectangle-{affected-units,all-kinds-scope}.json`,
+`enemy-rectangle-replay.py`, matching log/results and per-owner `.json/.err`.
+All six complete PDB/code/field dumps are
+`enemy-rectangle-final-<first-unit>-observations.{json,asm}`. No full-game or
+unchanged prior reset replay was run.
+
+Other primary-context measurements stay as recorded in the earlier final
+member replay; the newly maintained centered box is **527/660B / six fields**,
+not exact. In particular world remains 228B / one differing frame byte,
+frame-animation remains 162B / 30 differences, and shot remains 563B with
+rejected field positions. Private graze-context support emissions are separate
+observations and do not replace those primary measurements.
+
+Tracking/progress now derive **1683 mappings / 146 authored frontiers**,
+**1535 exact / 121746B**, including **1501 authored / 120372B**. Only the new
+350B rectangle enters matches.csv. The diagnostic linked family still does
+not prove native product closure or original class/TU ownership. Knowledge
+checkpoints `08aeed7` and `6b92b22` retain the target facts and rejected shapes
+that led to this natural bounds/branch model.

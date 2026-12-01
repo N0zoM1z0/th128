@@ -1,74 +1,78 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after the complete bounded item/collision replay.
-Exact remains **1534 / 121396B**; native product closure is still open.
+Updated 2026-12-01 after accepting the complete **350B rectangle collision**.
+Canonical exact is now **1535 / 121746B**. Native product closure remains open.
 
-## Active rectangle collision verification
+## Current checkpoint
 
-After pushed checkpoint `474bcce` and knowledge checkpoint `08aeed7`, two
-complete owners are joined: rectangle **0x0043C410 / 350B / five fields**,
-centered rotated box **0x0043CB30 / 660B / six fields**. The rectangle's
-ordinary IbVec2 bounds plus shared final zero return yield a **private 350B
-zero-difference candidate**, all five fields and both literal payloads equal.
-Evidence: `enemy-rectangle-shared-zero-diagnostic.json` and matching complete
-observations. No exact credit has been entered pending canonical verification.
-The centered scalar source emits **527/660B / six fields** privately; existing
-3D XY-local trials are unadopted. See the latest knowledge section.
+`EnemyFramePlayer::CollideRectangle` at **0x0043C410** is exact through
+`enemy-collision-rectangle`: complete primary-TU PDB owner, all **five**
+fields replayed with **zero byte differences**. Both actual literal payloads
+(0.5 and 24.0) independently match attested target reads. The ordinary source
+uses two IbVec2 bounds and a shared final zero return, without ABI hints,
+padding or changed compiler flags. Target player +0xF1C/+0xF28 bounds are
+named in the partial view; +0xF24/+0xF30 stay unknown. Original class names
+and allocation size remain provisional.
 
-Tool session **56650** is running the final cold replay:
-`.analysis/enemy-rectangle-replay.py`, log `enemy-rectangle-replay.log`,
-results `enemy-rectangle-replay-results.json`. Scope
-`enemy-rectangle-affected-units.json` selects **16 frontier owners / six
-linked contexts**, no existing accepted owner. All six cold-build against
-fixed current source; do not reuse the earlier scalar collision receipt.
-The first compile's missing direct IbVec2 include is corrected; preserve
-`enemy-rectangle-collision-build.log` failure and `-resume.log` separately.
-Source/probe/header and two new ledgers are still pending their checkpoint.
+The separate **660B** centered rotation owner is maintained as
+`CollideCenteredBox`, still **527B / six fields**, not exact. Its X and Y
+intervals are +/-length/2 and +/-width/2; existing 644B CollideBox uses
+X=[0,length]. No incoming reference for the centered owner was found.
+Do not infer original retention from the diagnostic API root.
 
-After all 16 comparisons finish, inspect the rectangle's official complete
-result and candidate literal bytes. Enter exact only after canonical zero,
-then update tracking/progress and commit/push the explicitly owned source
-changes. Preserve the unrelated ECL probe and original untracked drafts.
-The prior replay below belongs to `474bcce` inputs and need not be repeated.
+Final `enemy-rectangle-replay.py` completed **16 owners / six cold linked
+contexts**, one exact rectangle and 15 explicit nonexact rejections. Both
+COFF and linked recursive contracts confirm that scope; no preexisting accepted
+owner consumed this changed header. All six final receipts verify. No replay,
+compiler or analyzer from this checkpoint remains running. No full-game
+replay was run. The earlier shared reset's **103 consumers / 38 contexts**,
+including **50 exact owners / 7199B**, were already compared and still have
+unchanged executable inputs (`a4dbb82` / `474bcce`).
 
-## Current checkpoint and comparison scope
+Evidence under `.analysis/`:
 
-The timer flag repair is committed and pushed as `a4dbb82`: remove only
-`timer070.controlFlags = 0x40` from `AnmVm::ResetForReuse`. It set raw timer
-bit 0x80 after memset; target never writes that flags word. VM stateFlags
-0x40 is separate and retained. The **103 existing consumers / 38 contexts**
-were compared, including **50 retained exact owners / 7199B**, all passing.
+- Scope: `enemy-rectangle-affected-units.json` and
+  `enemy-rectangle-all-kinds-scope.json`.
+- Full final results: `enemy-rectangle-replay.log`,
+  `enemy-rectangle-replay-results.json`, per-owner `.json/.err` files.
+- Accepted Oracle: `enemy-rectangle-accepted.result.json`; literal/full-byte
+  cross-check: `enemy-rectangle-canonical-literals.json`.
+- Final PDB/code/fields: `enemy-rectangle-final-<first-unit>-observations.*`
+  for all six contexts. Tracking: `enemy-rectangle-accepted-tracking.log`.
+- The initial missing IbVec2 include failure and corrected build remain
+  separate as `enemy-rectangle-collision-build.log` / `-resume.log`.
+- Successful private derivation: `enemy-rectangle-shared-zero*`. Earlier
+  scalar/vector rejects remain in `enemy-rectangle-initial-*`,
+  `enemy-rectangle-vector-bounds*`, `enemy-centered-three-vectors*`.
 
-This source checkpoint joins complete item allocation (834B), member
-circle/box collision (232B/644B), and the actual 691B player hit reaction.
-`EnemyFrame.hpp` supplies the partial physical Player layout; +0xF78 is state.
-Ordinary member calls recover the observed LTCG cleanup without ABI hints.
-`EnemyDeath.cpp` corrects the radial multiplier to `0.5 + random * 0.5`.
-All owners remain frontiers; matches.csv is unchanged.
+## Next useful work
 
-The initial replay completed **114 owners / 43 contexts**, retaining all 50
-exact owners. Its first five enemy contexts used superseded source and remain
-historical evidence in `enemy-item-before-radial/`. The final serial replay
-cold-built **14 enemy owners / six contexts** against the maintained member
-model. All 14 completed with nonexact rejection; no infrastructure error or
-new exact candidate was found. Replacing the old 11 enemy results gives
-**117 owners / 44 contexts** of effective final affected coverage.
-No replay from that earlier checkpoint remains running.
+The real 163B graze reward is reviewed at **0x0043E090**, with all 11 fields.
+A private game-view counter at g_Ow9Game+0x80 gives 163B and retains all 11
+field identities, but **73 full replay byte differences**. It also restores
+death's missing gauge reference in that support context (**368/369B / 18
+fields**). Using the existing independent counter declaration instead gives
+166B / ten fields and loses that reload. Neither private source is adopted.
+Original global object ownership is unresolved; do not add an address escape
+or merge/split globals just to recover alias effects. Full evidence:
+`player-graze-{provider,existing-counter}*` and the latest
+[knowledge section](KNOWLEDGE_BASE.md).
 
-Evidence below is private under `.analysis/`:
+A useful next bounded command is to inspect real object-base and field users:
 
-- Original scope/results: `enemy-item-reset-previous-units.json`,
-  `enemy-item-reset-retained-exact.json`, `enemy-item-replay-results.json`
-  and `enemy-item-replay.log` (114 complete, all 50 retained passing).
-- Final scope/results: `enemy-hit-affected-units.json`,
-  `enemy-item-radial-replay-results.json`, `enemy-item-radial-replay.log`
-  and each `enemy-item-radial-replay-<unit>.{json,err}`.
-- Final whole PDB/code/field observations:
-  `enemy-item-final-<first-unit>-observations.{json,asm}` for the six contexts.
-- Fresh full-byte diagnostics: `enemy-item-final-death-exact-diagnostic.json`,
-  `enemy-item-final-frame-exact-diagnostic.json`,
-  `enemy-item-final-shot-diagnostic.json`,
-  `enemy-hit-canonical-complete-diagnostic.json`.
+```bash
+scripts/repo-python scripts/ghidra.py query .analysis/player-graze-state-users.txt xrefs_to 256 0x004B4CC0 0x004B4D40 0x004B4D6C
+```
+
+The 1804B bullet-state owner at 0x00408640 supplies four rectangle and two
+circle calls; its target/table evidence is `enemy-collision-caller-*`.
+It is a useful larger reconstruction entry after settling the counter view.
+Keep all six gap bytes of the neighboring 737B owner at 0x0043CDD0: Ghidra
+lists only 731 addresses across three body ranges. No new source claim is
+made for that owner or the reviewed 561B laser-collision owner.
+
+Preserve `probes/ecl-vm-run-context.cpp` and the 186 original untracked drafts.
+Keep heavy tools serial on CPU 1, nice 10, through the shared tool lock.
 
 ## Current enemy frontiers
 
@@ -90,34 +94,17 @@ claims. Numeric field counts alone do not prove positions or identities.
 | `enemy-item-create` | **945/834B**, 16 fields; both pool paths and full VM setup are maintained. |
 | `enemy-collision-circle` | **226/232B**, five fields; pointer retention/scheduling differ. |
 | `enemy-collision-box` | **570/644B**, seven fields; full rotation/range checks remain nonexact. |
+| `enemy-collision-centered-box` | **527/660B**, six fields; aligned frame and float copies differ. |
 | `enemy-collision-apply-hit` | **691/691B**, 27 fields; six field positions and **152 bytes** differ. |
 
-The hit reaction sets state 4, creates script 83 and 32 script-84 effects,
-resets hit time, sets protection current 6 / previous 5, binds player script
-0 and applies the card bonus/flag branches. No life-count write occurs in
-this owner. Its four literals match; the middle 465B agrees after field
-replay, granting no partial exact credit. Remaining differences concentrate
-in entry scheduling/nonvolatile saves and final bonus/epilogue ordering.
-
-The world creator's one-byte frame difference survived a three-coordinate
-value constructor, RAII section lock and unchanged body in a separate LTCG
-TU. A consistent default-zero AnmId constructor model adds an absent store;
-an alternate world-ID constructor changes final test/copy ordering. All are
-unadopted: `enemy-world-{value-position,lock-lifetime,separate-unit,id-type,
-id-constructors,id-constructor}*`. Do not pad the frame or repeat them unchanged.
-Shared AnmId and global timer inputs remain fixed.
-
-The unnamed widened-pi pool is inside a 24B `* CIL *` PDB contribution with
-no object name or public/static MAP symbol (`enemy-item-anonymous-pi-owner.json`).
-Do not bind a neighboring public object. The 32B polar helpers use target
-FSINCOS and remain external; the existing natural-source codegen issue is
-recorded under Laser classes in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
-
-Next useful work: investigate the hit's real position/resource lifetimes or
-circle's shape-pointer lifetime using a bounded private context. Compare the
-whole owner and fields before adopting a source model. Preserve the unrelated
-`probes/ecl-vm-run-context.cpp` edit and 186 original untracked drafts.
-Keep compilation serial on CPU 1, at nice 10, through the shared tool lock.
+The hit remains 691B with 27 fields and 152 full replay differences; same
+size grants no exact credit. World creator's single frame byte at +5 survives
+value-constructor, lock, separate-TU and ID-type trials; see `enemy-world-*`.
+Do not pad the frame or repeat unchanged hypotheses. The unnamed widened-pi
+pool still lacks an ownership anchor (`enemy-item-anonymous-pi-owner.json`).
+Shared AnmId and ZunTimer definitions stayed fixed. The 32B polar helpers'
+FSINCOS source issue remains recorded under Laser classes in the knowledge
+base; they remain external in this source family.
 
 ## Resume and accepted state
 
@@ -139,8 +126,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1534 exact / 121396B**, including **1500 authored / 120022B**; **1681 source
-mappings**, **145 authored source frontiers**.
+**1535 exact / 121746B**, including **1501 authored / 120372B**; **1683 source
+mappings**, **146 authored source frontiers**.
 The native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
@@ -165,7 +152,7 @@ Settle natural Add storage/conversion before starting that affected replay.
 
 ## Other retained work
 
-Last accepted advance is **Ow10GradientCalc at 0x00456D90, 193B**, unit
+The previous accepted advance was **Ow10GradientCalc at 0x00456D90, 193B**, unit
 `screen-gradient-on-calc`, nine fields/five checked literals, zero differences.
 The independent SceneCalc rectangle setter remains **303B / six fields /
 12 differing bytes** at two x87 additions; its 131B strip-copy provider is

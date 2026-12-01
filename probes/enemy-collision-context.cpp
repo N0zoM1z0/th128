@@ -17,3 +17,12 @@ extern "C" AnmId __stdcall EnemyHitCreateVmProbe(AnmResource *resource,
     const ZunVec3 *position, int script, int state, unsigned int flags) {
     return resource->CreateVm(position, script, state, flags);
 }
+
+extern "C" int __stdcall EnemyCollisionRectangleProbe(const CoreFloat3 *position,
+    const th128::IbVec2 *size) {
+    return th128::g_EnemyFramePlayer->CollideRectangle(position, size);
+}
+extern "C" int __stdcall EnemyCollisionCenteredBoxProbe(th128::EnemyFramePlayer *player,
+    const CoreFloat3 *position, float angle, float width, float length) {
+    return player->CollideCenteredBox(position, angle, width, length);
+}

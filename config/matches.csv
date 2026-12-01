@@ -907,6 +907,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C280,CbbStageLoader::Load,162,exact,100.00,cbb-stage-load,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
 0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
+0x0043C410,th128::EnemyFramePlayer::CollideRectangle,350,exact,100.00,enemy-collision-rectangle,Cold VC10 RTM /GL /Ob1 complete 350B PDB owner; all five fields replay with zero byte differences; both literal payloads checked. .analysis/enemy-rectangle-replay-enemy-collision-rectangle.json; .analysis/enemy-rectangle-canonical-literals.json
 0x0043E140,PrIncGrazeClamped,19,exact,100.00,PrIncGrazeClamped,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E160,Angle::operator+,31,exact,100.00,ow15-angle-add-float,linked-pe cold replay exact match (31B)
 0x0043E180,PrAngleDiffA,99,exact,100.00,PrAngleDiffA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

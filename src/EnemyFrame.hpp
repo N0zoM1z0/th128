@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AnmManager.hpp"
-#include "AnmManager.hpp"
+#include "InterpBatch1.hpp"
 #include "AnmVm.hpp"
 #include "AnmVectorInterpolation.hpp"
 #include "CoreMathHelpers.hpp"
@@ -78,7 +78,11 @@ struct EnemyFramePlayer {
     AnmVm animation;
     unsigned char unknown4FC[0xECC - 0x4FC];
     ZunVec3 position;
-    unsigned char unknownED8[0xF34 - 0xED8];
+    unsigned char unknownED8[0xF1C - 0xED8];
+    float collisionMinX, collisionMinY;
+    unsigned char unknownF24[4];
+    float collisionMaxX, collisionMaxY;
+    unsigned char unknownF30[4];
     float extentX, extentY;
     unsigned char unknownF3C[0xF78 - 0xF3C];
     int state;
@@ -87,11 +91,15 @@ struct EnemyFramePlayer {
     unsigned char unknownF94[0x438D8 - 0xF94];
     ZunTimer protectionTimer;
     unsigned int flags;
+    int CollideRectangle(const CoreFloat3 *position, const IbVec2 *size);
     int CollideCircle(const CoreFloat3 *position, float radius);
     int CollideBox(const CoreFloat3 *position, float angle, float width, float length);
+    int CollideCenteredBox(const CoreFloat3 *position, float angle, float width, float length);
     void ApplyCollisionHit();
 };
 typedef char EnemyPlayerPositionOffset[(offsetof(EnemyFramePlayer, position) == 0xECC) ? 1 : -1];
+typedef char EnemyPlayerCollisionMinOffset[(offsetof(EnemyFramePlayer, collisionMinX) == 0xF1C) ? 1 : -1];
+typedef char EnemyPlayerCollisionMaxOffset[(offsetof(EnemyFramePlayer, collisionMaxX) == 0xF28) ? 1 : -1];
 typedef char EnemyPlayerExtentOffset[(offsetof(EnemyFramePlayer, extentX) == 0xF34) ? 1 : -1];
 typedef char EnemyPlayerStateOffset[(offsetof(EnemyFramePlayer, state) == 0xF78) ? 1 : -1];
 typedef char EnemyPlayerShapeOffset[(offsetof(EnemyFramePlayer, shape) == 0xF7C) ? 1 : -1];
