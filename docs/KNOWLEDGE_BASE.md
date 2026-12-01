@@ -9276,3 +9276,50 @@ ECL/enemy base; it processes optional sound/animation, drops and the capped
 callback at +0x11BC, then returns **1** on every path. The frame caller still
 tests its result. Preserve that observation when investigating TU/optimization
 boundaries; do not replace the provider with a constant-return stub.
+
+## Death-provider dependencies, constants and float rounding
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the 369B death owner depends on the
+**228B** world-position animation creator at 0x00407EC0, **431B** counted-drop
+emitter at 0x004148E0 and **834B** item creator at 0x004293D0. The separate
+primary/count-drop wrapper at 0x004148A0 owns **53B**. Complete attested
+reviews: `.analysis/enemy-death-callees-review.{txt,log}` and
+`enemy-death-drop-shapes.{txt,log}`. These are target observations; source
+class names and TU boundaries remain provisional.
+
+The observed launch constants are **-(float pi/2)** and **2.2f**, not 1.5f.
+The eight-byte read at 0x004A6B10 contains `BFC90FDB` and `400CCCCD`.
+Other literals include widened float pi/half-pi, binary64 0.25 and the
+unsigned random conversion factors 2^-31 / 2^-32. Evidence:
+`enemy-death-constants.{txt,log}`. The initial private 1.5f source is retained
+as `enemy-death-provider/EnemyDeathInitialSpeed15.cpp`, is rejected and has
+no exact credit.
+
+The emitter processes counts 0..8 as item kinds 1..9, then clears all ten
+counts. The polar routine at 0x0041F7C0 writes only X/Y with FSINCOS and
+separate radii; it does not initialize Z. The radial multiplier is
+`random + random * 0.5`, as shown by the x87 stack operations, rather than
+`0.5 + random * 0.5`. Z is subsequently translated from zero. Random signed
+values, their pi products and the final angle argument each round to float;
+the jitter's pi product must round before multiplication by 0.25.
+
+Private source experiments use `enemy-death-provider/`, with complete
+observations in `enemy-death-{initial,joined-drops,polar-position,generic}-*`.
+Joining the real emitter naturally recovers ESI for the death receiver.
+A meaningful polar-position constructor hypothesis removes the extra GS
+check present with a separate POD position local; that trial emits
+**412/431B**, with all **25** decoded fields. Three immediate RNG-object
+addresses are fields too; the emitter's exhaustive target count is 25.
+This trial still lacks the separately rounded jitter product and is not
+adopted unchanged.
+
+With only the death caller, the world creator specializes state to four:
+**223/228B**, RET8. An ordinary generic API probe preserves the state test
+and RET12, giving **226/228B**, 14 fields; the binder consumes ESI rather
+than target EAX, and the local frame differs. The generic wrapper is
+**56/53B**, four fields. Death becomes **374/369B**, 17/18 fields: the
+post-sound ice-gauge reload is absent. Its caller also folds tests of the
+known constant return, producing **4441/4609B**. These are compiler
+observations, not exact claims or settled original optimization boundaries.
+No volatile access, artificial escape, register annotation or changed
+compiler profile was introduced to restore those instructions.
