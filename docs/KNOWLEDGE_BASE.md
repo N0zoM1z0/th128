@@ -7258,3 +7258,34 @@ artifacts, target, compiler, Wine prefix, Ghidra project, dirty/untracked
 source work and private target observations were retained. Older WIP binary
 paths in historical notes may now be absent; regenerate only the relevant
 experiment. The removal list is local `.analysis/storage-cleanup-20261201.txt`.
+
+### Rectangle step storage and lifetime exclusions, 2026-12-01
+
+For Japanese TH128 v1.00a, VC10 RTM `/GL`, the remaining two addition sites
+in the complete 303B SceneMesh::SetRectangle owner are sensitive to step
+storage and evaluation lifetime. Moving declarations alone does not fix them.
+No maintained source or exact ledger changed in this investigation.
+
+Bounded private builds reused the receipt-verified SceneCalc support objects,
+compiled only the changed primary TU, and linked serially with the existing
+profile. These are complete-owner diagnostic instruction comparisons, not
+strict acceptance results:
+
+| Source hypothesis | Rectangle observation | Evidence below `.analysis/` |
+| --- | --- | --- |
+| Divide width/height parameters in place | 303B/107 instructions; 21 normalized differences; coordinate loads now agree, but step stack order, cleanup and prologue differ | `scene-rectangle-parameter-step{,-full}.log` |
+| Use signed `cols-1`/`rows-1` in that variant | Same 303B/107 and 21 differences | `scene-rectangle-parameter-signed-step.log` |
+| Signed divisors with maintained scalar locals | Same four addition-instruction differences as maintained source | `scene-rectangle-signed-local-step.log` |
+| Scalar currentX/currentY, copying the position into the vertex | 298B/108; 8B frame instead of 12B and different coordinate stores/loop | `scene-rectangle-scalar-coordinate.log` |
+| Coordinate increments in for update expressions | Same four addition-instruction differences | `scene-rectangle-for-step.log` |
+| Compute steps before initializing position | 303B/107; loop additions agree, but frame grows to 20B and prologue/storage differ | `scene-rectangle-step-lifetime.log` |
+| Declare steps before position, initialize them afterwards | Same four addition-instruction differences | `scene-rectangle-step-declaration.log` |
+
+Each log has a same-stem `.cpp` and `.py` private input/driver (the `-full`
+log additionally prints every instruction). The observations rule out signed
+divisor spelling, loop-update placement and declaration order as standalone
+fixes. The early-computation variant separates the loop operand choice from
+the required spill/lifetime layout; equal total size is insufficient.
+The maintained canonical result remains the twelve-byte strict rejection in
+`scene-rectangle-refinement-canonical.log`; it was not rewritten or replayed
+for these private inputs. Original source/TU identity remains unproved.
