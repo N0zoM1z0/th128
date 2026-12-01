@@ -79,6 +79,7 @@ th128::SceneFlashOwner::~SceneFlashOwner,0x00403710,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
 th128::SceneFlashOwner::Calc,0x00403A70,function
+th128::SceneFlashOwner::Draw,0x004041A0,function
 th128::DrawSceneSecondary,0x00404730,function
 th128::SceneCalcCallback,0x00404AA0,function
 th128::SceneDrawCallback,0x00404AB0,function

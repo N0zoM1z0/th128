@@ -7020,3 +7020,103 @@ after a new source/header/probe edit. Totals stay 1525 exact / 119095B,
 with 1645 source mappings and 119 authored frontiers. Main scene Draw is
 the next unimplemented renderer; retain this source/context evidence when
 using it to investigate the remaining layer or cull stack layouts.
+
+### Exact main scene Draw: real lifetimes and a typed counter/flag view
+
+Japanese TH128 v1.00a, VC10 RTM /GL: SceneFlashOwner::Draw at 0x004041A0
+is now **exact: 1411B / 93 reviewed address fields**. The cold result proves
+a complete primary `source.ltcg.obj` PDB contribution and zero byte
+differences after exhaustive field and call-identity replay:
+`.analysis/scene-main-draw-generic-callback-canonical.result.json`. Production used the new
+eleven-TU context in `.analysis/scene-main-draw-generic-callback-canonical-build.log`.
+The existing five-byte registration entry remains independently credited;
+the new probe's equivalent forwarder adds no duplicate credit.
+
+Attested review decoded all 1411 bytes with no external interior references,
+including the loop alignment, GS epilogue and the sole entry reference:
+`.analysis/scene-main-draw-complete-span.txt`. Compact instructions are in
+`.analysis/scene-main-draw-disassembly.txt`. The earlier decompilation is
+provisional and loses arguments at several COM calls; use the disassembly
+for their complete values and ordering.
+
+The owner returns one under flag 8. Unless fading has reached 60, it flushes
+sprites, copies view offsets into the scene camera, publishes all 0x118
+bytes, applies 3D matrices and viewport index two, enables Z writes, selects
+LESSEQUAL and sets the camera's fog color/start/end. Two real D3DRECT buffers
+clear color and depth: black under fade flag 4 before frame 34, otherwise
+the camera fog color. The frame comparison is signed (JGE). The existing
+header's counter type is provisional, so the new code expresses this read
+with a local int cast; no shared-header churn was needed.
+
+Under fade flag 4, timer <30 allocates the real 0x44 screen-effect owner,
+zeroes it, selects type 3 / duration 30 / zero parameters, registers calc
+priority 15 and draw priority 11, attaches the deletion hook and initializes
+the two real timers. Otherwise it clears the packed color's high byte and
+scene flag 1. A nonzero color high byte publishes the complete packed color
+to the captured manager, enables modulation, and is then cleared. The three
+scene counters are reset on both enabled/disabled paths.
+
+If scene flag 1 is set and world VM zero has a sprite entry (+0x5F4, VM
++0x428), the owner temporarily applies the 2D camera, disables fog/Z writes,
+draws each of the eight VMs with a non-null sprite entry, then restores Z
+writes and the 3D camera. It enables fog, draws scene layers 0..7, flushes,
+and advances +0x2910 when nonzero. Finally it publishes the normal/dark
+modulation state, disables Z writes and selects ALWAYS. Do not replace the
+sprite-entry tests with script-pointer tests or collapse repeated flushes.
+
+Useful compiler/source findings:
+
+| Source form | Main candidate | Finding |
+| --- | --- | --- |
+| Factory/SetCurrent calls | 1190B / 313 instructions | Calls remain outlined; 10B callback adapter |
+| Real type-three creation and timer state operations | 1396B / 360 | Natural ECX member, 5B callback and target protected frame |
+| Explicit lazy initialization, signed clear threshold | 1411B / 362 | Same full size/count; 24 normalized instruction differences |
+| Actual timer/manager lifetimes and captured color | 1411B / 362 | Four normalized differences remain: flag test versus three counter stores |
+| Separate bool flag snapshot | 1413B / 362 | Materializes DL, changes scheduling; rejected |
+| Typed contiguous counter/flag physical view | 1411B / 362 | Zero normalized differences; cold canonical replay exact |
+
+Evidence: `.analysis/scene-main-draw-{first,expanded,lazy-init,state-lifetimes,
+flag-snapshot,typed-state}.log`, with corresponding primary-source snapshots.
+The final typed source is maintained. Calls stayed outlined in the large
+owner even though the small exact scene-flash caller had inlined them.
+The maintained main source contains the actual allocation, registration
+and lazy initialization work seen in the target, rather than an altered
+shared factory or timer implementation. No compiler profile search was used.
+The primary and screen-effect/timer TUs retain the existing scene-flash
+/O2 default-inline profile; geometry/manager/draw/viewport/chain/thread TUs
+retain their existing /Ob1 profiles. All eleven TUs retain /GL.
+
+The timer pointer preserves the observed owner/subobject access order.
+Capture the packed color before setting manager modulationEnabled, and
+retain the manager acquired after the 2D/3D transition for the subsequent
+fog flush. The final four instruction differences were an object-model
+finding: counter stores through the opaque byte-array view preceded the
+flag test. A local physical view names counters at +0x37EC/+0x37F0/+0x37F4
+and their adjacent flag word at +0x37F8. Accessing all four through that
+same typed view lets VC10 schedule TEST before the three MOV stores. Its
+flag offset is checked against SceneFlashOwner. The prefix describes real
+owner storage and creates no object allocation or emitted padding. Original
+class/TU identity remains unproved. No register hints, volatile barriers,
+force-inline attributes, fake callees or target bytes were added.
+
+The first private producer verified current receipts before reusing nine
+unchanged support objects; it compiled only the new primary, probe and 2D
+viewport TU. Later variants recompiled only the primary, retained the other
+ten objects, and dropped the now-unused factory object. Final acceptance
+cold-built all eleven current TUs. The final probe registers the actual main
+forwarding behavior and exercises real generic camera, layer, cull, effect
+and chain APIs with an input callback parameter; it defines no synthetic
+game globals. The final entry is SceneMainDrawProbe@44. The earlier @40
+probe and final generic-callback version are preserved in
+`.analysis/scene-main-draw-{legacy,generic}-probe.cpp`; both canonical result
+files remain intact, and the generic-callback result above is current.
+
+Existing source/header implementations and canonical units were untouched.
+Secondary draw and its callback still agree diagnostically in the expanded
+context; camera, layer and cull remain their previously recorded frontiers.
+Their calls in an exact main owner do not credit those bodies or establish
+a native executable. Main-only edits need only `scene-main-draw`; layer
+source/header/probe edits now additionally affect this caller, so the
+updated RE_HANDOFF.md recipe covers three contexts / six owned comparisons.
+Canonical totals are 1526 exact functions / 120506B (1491 authored / 119111B),
+1646 source mappings and 119 authored source frontiers.

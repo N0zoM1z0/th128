@@ -77,6 +77,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00403710,th128::SceneFlashOwner::~SceneFlashOwner,601,exact,100.00,scene-owner-dtor,"Cold pinned VC10 RTM /GL comparison; complete 601B primary PDB contribution, both array cleanup tails and all 49 fields including owning EH handler; zero differences."
 0x00403970,StageBgMini::Destroy,21,exact,100.00,stage-bg-destroy,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403990,EbaCreateStage,155,exact,100.00,eba-create-stage,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x004041A0,th128::SceneFlashOwner::Draw,1411,exact,100.00,scene-main-draw,"Cold pinned VC10 RTM /GL comparison; complete 1411B primary-TU PDB contribution, all 93 reviewed address fields and call identities replayed; zero byte differences. Five-byte registration entry is independently credited."
 0x00404730,th128::DrawSceneSecondary,865,exact,100.00,scene-secondary-draw,Cold pinned VC10 RTM /GL comparison; complete 865B primary-TU PDB contribution and all 69 reviewed address fields replayed; zero byte differences.
 0x00404AA0,th128::SceneCalcCallback,5,exact,100.00,scene-owner-calc-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Calc body is not credited.
 0x00404AB0,th128::SceneDrawCallback,5,exact,100.00,scene-owner-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Draw body is not credited.

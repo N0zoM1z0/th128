@@ -1,16 +1,13 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest source work: complete scene-layer drawing (744B target) and object
-culling (1592B target) in SceneLayerDrawing.cpp. Current candidates are
-741B and 1541B; both strict comparisons reject complete contribution size.
-The existing 865B secondary draw and 10B callback remain exact with the new
-real layer/culling/VM Draw definitions in their linked context.
-Latest exact work: secondary scene draw (865B) and its third callback (10B),
-adding 875B / two functions. Their complete primary-TU contributions and all
-70 address fields replay with zero differences. The new 3D camera helper
-is a full 375B / fourteen-field frontier with four remaining bytes at one
-x87 multiplication. Main scene Draw (1411B) is still unimplemented.
+Latest exact work: main scene Draw (1411B / 93 address fields), adding one
+function / 1411B. It passes complete primary-TU PDB ownership and field replay
+with zero byte differences. Its existing five-byte callback is not counted
+again. Secondary draw (865B) and its third callback (10B) remain exact.
+Layer drawing (744B target), object culling (1592B target), the 3D camera
+(375B target), Calc and rectangle setup remain frontiers. Main Draw now
+provides the complete real caller for the scene's layers 0..7.
 Scene initialization (622B), its Calc/Draw entries (5B each), the 299B STD
 loader and scene destruction (601B) remain exact. Calc (1831B target) and
 rectangle setup (303B target) remain frontiers; the rectangle has twelve
@@ -31,6 +28,38 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/SceneMainDraw.cpp`: exact `scene-main-draw`, complete 1411B at
+  0x004041A0 / 93 fields, with real layer, camera, VM, screen-effect and
+  chain implementations. Current cold result:
+  `.analysis/scene-main-draw-generic-callback-canonical.result.json`; producer:
+  `.analysis/scene-main-draw-generic-callback-canonical-build.log`. The owning ECX member,
+  0x2C protected frame and five-byte diagnostic callback arise naturally.
+  The original registration callback remains independently mapped; no
+  duplicate credit or native-product closure is claimed.
+
+  Keep the actual type-three creation/lazy timer steps, captured packed
+  color, timer pointer and manager reload after the 2D/3D transition. The
+  typed counter/flag view permits the target flag test before counter
+  stores. A separate bool snapshot worsened codegen. The 34-frame clear
+  threshold is signed; retain the local cast rather than changing the
+  shared header's provisional counter type. Findings and failed variants
+  are in the final knowledge section.
+
+  Only the new source/probe and its recipe were added; no existing source
+  or header changed. A main-body or main-probe edit needs its eleven-TU
+  context and complete 1411B comparison:
+
+  ```bash
+  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-main-draw
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-main-draw
+  ```
+
+  Shared layer input edits need the six-owner recipe below. Existing
+  main-Draw entry/initializer contexts retain their reviewed ECX declaration.
+  Next useful scene work is the remaining 3D-camera multiplication order,
+  layer frame/branch shape, cull temporaries or the complete STD interpreter
+  at 0x004055F0. Exact totals: 1526 functions / 120506B.
+
 - `src/SceneLayerDrawing.cpp`: full `scene-layer-draw` (744B / 29 fields)
   and `scene-object-cull` (1592B / fourteen fields) frontiers. Complete target
   review includes the nine-byte layer alignment gap, all sixteen culling
@@ -50,16 +79,17 @@ carry no exact credit.
   `.analysis/scene-layer-{scene-secondary-draw,scene-secondary-draw-callback,scene-camera-apply-3d}-canonical.result.json`.
   No existing source/header or compiler/Oracle tool changed.
 
-  After editing this new source/header/probe, rebuild only these two
-  contexts (twelve TUs total) and compare all five owners:
+  Layer source/header/probe edits now also affect the main-draw consumer.
+  Rebuild only these three contexts (23 TUs total) and compare all six owners:
 
   ```bash
-  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-layer-draw --unit scene-object-cull --unit scene-secondary-draw --unit scene-secondary-draw-callback --unit scene-camera-apply-3d
+  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-layer-draw --unit scene-object-cull --unit scene-secondary-draw --unit scene-secondary-draw-callback --unit scene-camera-apply-3d --unit scene-main-draw
   scripts/repo-python scripts/compare-linked-function.py --unit scene-layer-draw
   scripts/repo-python scripts/compare-linked-function.py --unit scene-object-cull
   scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw
   scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw-callback
   scripts/repo-python scripts/compare-linked-function.py --unit scene-camera-apply-3d
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-main-draw
   ```
 
   Layer/cull/camera are expected rejections. Keep the plain vectors and
@@ -67,7 +97,8 @@ carry no exact credit.
   depth-write conditions, manual position stores and a source fastcall form
   did not recover the remaining frame/branch shape. Target-derived constants,
   failed commands and context findings are in the final knowledge section.
-  Main Draw (1411B) remains unimplemented. Exact totals stay 1525 / 119095B.
+  Main Draw is now independently exact above; these frontiers gain no byte
+  credit from that caller. Current totals are in PROGRESS.md.
 
 - `src/SceneSecondaryDraw.cpp`: exact `scene-secondary-draw`, complete 865B
   at 0x00404730 / 69 fields, and `scene-secondary-draw-callback`, complete
@@ -147,7 +178,7 @@ carry no exact credit.
   the third Supervisor camera, initializes four vectors/distance, registers
   three entries at priorities 13/2/5, and resets the +0x38 timer and state.
   Failure uses Fatal at 0x0046A320. Calc now has the complete frontier above;
-  Main Draw remains unimplemented; the third callback is now exact above.
+  Main Draw and the third callback are now independently exact above.
   Results: `.analysis/scene-owner-initialize-canonical.result.json` and
   `.analysis/scene-owner-{calc,draw}-callback-canonical.result.json`.
 
