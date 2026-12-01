@@ -9365,3 +9365,63 @@ Canonical totals remain **1534 exact / 121396B**; source mappings become
 **1677**, including **1641** with authored origin and **141** authored
 frontiers. This adds source/dependency knowledge, not exact or native-product
 closure.
+
+## Item pools expose the real binder context and a reset flag error
+
+JP TH128 v1.00a / VC10 RTM `/GL`: complete **834B** owner at
+0x004293D0 has two distinct allocation paths. Ordinary items scan **600**
+0xA40-byte slots from manager+0x14, convert kind 1 to kind 2 and return the
+one-past pointer on exhaustion. Kind 9 uses **100** slots from +0x18AA14;
+it increments +0x1CAB1C before testing occupancy and advances the signed
+cursor at +0x1CAB18 modulo 100 even when occupied. Its value category uses
+the old cursor with signed %4/%8/%16/%32 at post-increment counts
+256/512/1024. The gap between ordinary scan end +0x180614 and the special
+pool is left unknown, not asserted to be more ordinary slots.
+
+Target evidence is the complete item section of
+`.analysis/enemy-death-callees-review.txt`. X bounds are **-192f / +192f**,
+independently read in `enemy-item-limits.{txt,log}`. Both VM resets, both
+script bindings (kind+232 and kind+252), sampling word 0x1010, optional
+state-23/script-104 effect, sound 0x32 and opaque-white color belong to this
+owner. The special path leaves occupied items unchanged apart from manager
+count/cursor advancement. Its velocity helper at 0x00429970 remains an
+external two-float FSINCOS provider.
+
+The first complete private source emits **945/834B**, all **16** decoded
+fields, in `build/wip/EnemyItemProvider`. Joining the real existing AnmVm
+reset changes the binder's input back to target EAX. The world creator
+becomes **228B**, all 14 field offsets/identities/addends and 227 ordinary
+bytes agree; the sole difference is the frame allocation byte at +5
+(**0x0C versus 0x10**). The earlier animation creator becomes **162B** but
+still has **30 ordinary differences** across its complete owner. These are
+private diagnostics, not accepted exact claims. Inputs/producer:
+`enemy-item-provider/`, `enemy-item-provider-build.log`; complete observations
+and comparisons: `enemy-item-provider-observations.{json,asm}` and
+`enemy-item-provider-exact-diagnostic.json`.
+
+The complete **345B** reset review in `enemy-item-reset-review.{txt,log}`
+exposes a semantic error in the existing source: after clearing the VM,
+target writes the timer at +0x70's previous/current/currentF fields but never
+sets its +0x80 flags word. Existing `timer070.controlFlags = 0x40` instead
+sets raw bit **0x80**, because bit zero is the separate initialized flag.
+The target's 0x40 belongs to **VM stateFlags at +0x4B4**. The minimal repair
+removes only the wrong timer assignment; memset already leaves its flags
+zero. The separate stateFlags assignment is retained.
+
+A private full-reset spelling with complete identity-matrix stores and
+member resets reaches **345B** but differs at **237 ordinary bytes**; it is
+not adopted. An ordinary direct AnmId initialization experiment reduces the
+world creator to **221/228B**, so it is also unadopted. Retained inputs/logs:
+`enemy-item-reset-repair/`, `enemy-item-reset-repair-build.log`,
+`enemy-item-reset-complete-diagnostic.json`, and `enemy-item-id-initialize*`.
+Neither stack padding nor register annotations were used to erase the
+remaining one-byte frame difference.
+
+The shared reset repair reaches **103 preexisting units / 38 contexts**,
+including **50 retained exact owners / 7199B**. With the new item dependency,
+the bounded replay selects **114 units / 43 contexts**. Selector lists are
+`enemy-item-reset-previous-units.json`, `enemy-item-reset-retained-exact.json`
+and `enemy-item-affected-units.json`; the running producer/comparator is
+`enemy-item-replay.py`, logging to `enemy-item-replay.log`. This source change
+requires those shared consumers; it is not a full-game replay. No new exact
+credit is claimed while that replay is pending.
