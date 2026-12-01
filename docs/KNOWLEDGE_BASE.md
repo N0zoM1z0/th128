@@ -7929,3 +7929,65 @@ deletes the captured pointer, with two call sites inside 0x004358E0. Before usin
 the older EndingIceWave context for new lifecycle credit, replace its synthetic
 GetTickCount-based support implementations with real providers. This checkpoint
 uses none of those synthetic bodies and changes no historical result.
+
+## 2026-12-01: replace synthetic Ending lifetime credit with real providers
+
+Original Japanese TH128 v1.00a / pinned VC10 RTM /GL now has a real-provider
+EndingLifetime context. The complete state destructor at 0x00412FC0 remains exact
+178B/four fields, and the newly mapped global destroy entry at 0x00413630 is exact
+27B/three fields. The complete owner destructor at 0x004133E0 replays all 37 fields
+but differs at four ordinary bytes, so its former 417B exact row is retired.
+Counts are 1536 exact functions / 121185B (authored 1501 / 119790B), 1665 source
+mappings and 128 authored frontiers: adding 27B while withdrawing 417B lowers
+accepted bytes by 390. Historical reports and source/probes are preserved.
+
+This corrects evidence quality, not a target change. The former CleanBatchK probe
+implements CbkThreadBase::Reset with GetTickCount calls and volatile sink writes;
+the EndingIceWave probe similarly synthesizes the state destructor and resource
+release provider. Those bodies do not implement the target callees and cannot
+supply new natural-source exactness evidence. The two canonical unit IDs
+`cbk-ending-sub-dtor` and `eiw-ending-dtor` now select EndingLifetime.cpp and real
+providers. The 178B owner passes again with real ThreadInf and ANM types; the 417B
+claim is replaced with an explicit source frontier. No old result is edited into
+a pass, and no duplicate exact credit is added for renamed physical views.
+
+[Complete target review](../.analysis/ending-lifetime-full-review.txt) covers the
+178B and 417B destructors, 27B destroy entry and 125B Chain cut. Each of the three
+lifetime functions owns a contiguous span, has no external interior references
+and has reviewed neighbors. The state destructor first calls ThreadInf::Stop, captures
+one ANM manager, marks five found VM trees for deletion and clears every ID. The
+implicit real ThreadInf member destructor then writes its real vtable and calls
+Stop again. The maintained 0xF0 state includes the full 0x1C ThreadInf member at
++0xD0 and final DWORD at +0xEC; the original class/TU names remain unknown.
+
+Owner cleanup snapshots each Chain receiver before its element-null test, enters
+critical section zero conditionally, cuts the element and leaves the section.
+It deletes the state, releases ANM slots 32/33/34/35 with a fresh manager snapshot
+for each slot, frees the script file and clears the owner/auxiliary globals. The
+first ANM manager snapshot precedes the state-pointer clear in the target; keeping
+that lifetime recovers the corresponding instruction order. The destroy entry
+captures the owner once, explicitly calls its destructor and deallocates that
+captured pointer after the destructor clears the global. This gives 27B; the
+initial direct delete form gave 31B with an extra ESI save/copy/restore.
+
+The initial real Chain::CutImpl context permuted its private argument registers.
+The maintained context uses the existing real CbcChainCut body and its declared
+fastcall API, with no synthetic provider or volatile function-pointer constraint.
+LTCG still privately permutes it here: target passes chain in ECX and element in
+EDX, while this linked family uses element in ECX and chain in EDX. The 417B
+caller therefore differs in the four ModRM bytes at 45/47/125/127. Every other
+byte and all 37 fields replay. The target cut review identifies 29 caller
+functions; original TU partition, full caller context and normal-COFF/LTCG
+ownership remain unresolved. Do not invent clobbers, function-address escapes or
+calling-convention changes to remove those four differences.
+
+Private diagnostics are `.analysis/ending-lifetime-{first,real-chain}.log`.
+Canonical producer: [ending-lifetime-canonical-build.log](../.analysis/ending-lifetime-canonical-build.log).
+Final results are `.analysis/ending-lifetime-canonical-UNIT.json` for the three
+selectors, with complete metadata in `ending-lifetime-canonical-owners.json`.
+This is one twelve-TU context using real ANM manager/resource/VM/script, ThreadInf,
+Chain and CleanBatchC sources, retaining their established profiles. Only this
+new affected scope was cold-built. No existing shared source/header or old
+probe implementation changed, so unrelated contexts were not cold-replayed.
+The old initialization/script exact owners and frontiers are unaffected. Native
+product/type unification and runtime validation remain later work.

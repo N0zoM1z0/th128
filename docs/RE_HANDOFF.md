@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after exact Ending tick, Owner Calc and global image-copy reconstruction. No compiler/analyzer
+Updated 2026-12-01 after replacing synthetic Ending lifetime evidence with real providers. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1536 functions / 121575B, including 1501 authored
-functions / 120180B. There are 1664 source mappings and 127 authored source
+accepted totals are 1536 functions / 121185B, including 1501 authored
+functions / 119790B. There are 1665 source mappings and 128 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -37,8 +37,10 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 
 `4ad22a1` added the complete 714B Ending state constructor frontier and inlined
 EH provenance. `ad34855` added the script interpreter frontier and two exact
-image-loading owners. This checkpoint recovers exact Calc, its tick wrapper and
-the global image-loading copy. Read
+image-loading owners. `a1e5c5b` recovered exact Calc, its tick wrapper and the
+global image-loading copy. The current lifetime checkpoint keeps the
+178B state destructor exact with real providers, adds a 27B destroy entry and
+withdraws unsupported historical 417B owner-destructor credit. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -98,6 +100,9 @@ primary-TU comparison and every address field are required for exact credit.
 | Same source, global image-loading copy | Exact 82B / four fields at 0x00413110 | Unreferenced full copy; independent primary-TU owner. |
 | Same source, global image loader | Exact 82B / four fields at 0x004140C0 | Actual zero-argument worker reads global state; explicit ThreadInf callback interface cast. |
 | Same source, state image loader | Exact 76B / three fields at 0x00414120 | Private state input EAX; no observed incoming references. |
+| `EndingLifetime.cpp`, state destructor | Exact 178B / four fields at 0x00412FC0 | Replaces synthetic CbkThreadBase context with real ThreadInf/ANM. |
+| Same source, owner destructor | 417B / 417B frontier; four ordinary bytes differ | All 37 fields replay; Chain argument registers at offsets45/47/125/127. Old synthetic-context credit retired. |
+| Same source, global destroy | Exact 27B / three fields at 0x00413630 | Capture owner, call real destructor and deallocate captured pointer. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -226,6 +231,36 @@ widened to double. Read the final knowledge section before repeating the rejecte
 member/fastcall/read-only-count and explicit-byte-count variants. The old private
 drivers predate the merged module; use the canonical recipe below.
 
+## Ending lifetime: current evidence and next difference
+
+EndingLifetime.cpp/.hpp maintain independent physical lifecycle views with real
+ThreadInf, ANM and Chain providers. The 178B state destructor and new 27B global
+destroy entry are exact. The 417B owner destructor is a frontier after complete
+37-field replay: four ordinary bytes at 45/47/125/127 swap ECX/EDX at Chain cuts.
+The original passes chain in ECX and element in EDX; LTCG privately reverses them
+in this family. The real 125B CbcChainCut body is used without the old volatile
+function-pointer constraint. Target review lists 29 callers; original ownership
+and full caller context remain unresolved. Do not force its ABI with clobbers,
+new function-address escapes or profile changes.
+
+The old 417B exact row depended on synthetic GetTickCount support implementations
+in EndingIceWave's probe and is withdrawn. The 178B legacy row was replaced with
+a fresh complete pass using real ThreadInf::Stop and the actual vtable. New 27B
+credit plus withdrawn 417B lowers exact bytes by 390; function count remains 1536.
+Historical source, probes and results remain preserved. Other old synthetic
+contexts need real providers before supplying new integration evidence.
+
+Target: `.analysis/ending-lifetime-full-review.txt` and producer log.
+Current producer: `.analysis/ending-lifetime-canonical-build.log`.
+Results: `.analysis/ending-lifetime-canonical-UNIT.json` for the three selectors
+below. Complete owners/fields: `ending-lifetime-canonical-owners.json`.
+The first real context gave 178/417/31B; capturing the first ANM manager before
+clearing state and explicitly destroying/deallocating the captured owner gives
+178/417/27B. The four Chain argument bytes remain. Read the latest knowledge section.
+No existing shared implementation or header changed; prior init/script receipts
+remain valid. This checkpoint does not unify all physical views into a native
+product or validate execution.
+
 ## Ending script: current work and next difference
 
 EndingScript.cpp/.hpp maintain the full 1696B interpreter plus three image loaders.
@@ -306,10 +341,21 @@ forms did not recover layout; the observed shared tick wrapper now does.
 For interpreter work, duplicating case 6 cleanup and co-locating the real hold-frame
 function also left the same code differences. The callee uses ECX/EAX and preserves
 EDX; no missing EDX clobber explains the caller register choice. Read the latest
-knowledge section. Future destructor integration must use real providers; the old
-EndingIceWave probe contains synthetic GetTickCount support bodies.
+knowledge section. The new real-provider lifetime scope above replaces the old
+synthetic destructor evidence; its remaining Chain argument frontier is independent.
 
 ## Rebuild only the affected scope
+
+EndingLifetime source/header/probe edits affect only its twelve-TU context:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit cbk-ending-sub-dtor --unit eiw-ending-dtor --unit ending-lifetime-destroy
+```
+
+Compare all three selectors; state destructor and global destroy must remain
+exact, while owner destructor currently has four byte differences. Changes to
+its shared ANM/ThreadInf/Chain/CleanBatchC providers also require this context.
+
 
 EndingScript source/header/probe edits affect only its new 24-TU context:
 

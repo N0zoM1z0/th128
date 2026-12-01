@@ -491,7 +491,6 @@ CbgLoadMapFile
 CbgStageObj::CbgStageObj
 CbjCountIceBits
 CbjEnumJoyAxisCb
-CbkEndingSub::~CbkEndingSub
 CblScoreTable::GetStageValue
 CblSwapKey
 CbmSumU32
@@ -698,7 +697,6 @@ EffSetAC::Set
 EffTable8C::Get
 EffZero24Global::EffZero24Global
 EffZero34::Zero
-EiwEnding::~EiwEnding
 EmEnemyMgr::DamageInCircle
 EmEnemyMgr::DamageInCircle2
 EmEnemyMgr::DamageInColumn
@@ -1531,6 +1529,7 @@ th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
 th128::CullSceneObject
+th128::DestroyEndingLifetimeOwner
 th128::DrawGui
 th128::DrawGuiOverlay
 th128::DrawSceneLayer
@@ -1541,6 +1540,8 @@ th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunStack::Push
 th128::EndingCalcCallback
 th128::EndingImageLoadThread
+th128::EndingLifetimeOwner::~EndingLifetimeOwner
+th128::EndingLifetimeState::~EndingLifetimeState
 th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
 th128::EnemyVmBank::RestartBossDead

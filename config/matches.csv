@@ -367,7 +367,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412F60,EndListNode::Append,50,exact,100.00,end-list-append,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412FA0,EndClear0::Clear,7,exact,100.00,end-clear-0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412FB0,EndNoOp412FB0,1,exact,100.00,end-noop-412fb0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
-0x00412FC0,CbkEndingSub::~CbkEndingSub,178,exact,100.00,cbk-ending-sub-dtor,compare-linked-function.py --unit cbk-ending-sub-dtor
+0x00412FC0,th128::EndingLifetimeState::~EndingLifetimeState,178,exact,100.00,cbk-ending-sub-dtor,Cold pinned VC10 RTM /GL real-provider context; complete owner and all fields replay with zero differences. .analysis/ending-lifetime-canonical-cbk-ending-sub-dtor.json
 0x00413080,EndSub::GetFlag1,9,exact,100.00,end-sub-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413090,EndSub::GetFlag2,10,exact,100.00,end-sub-get-flag2,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004130A0,EndMgr::LoadFile,103,exact,100.00,end-mgr-load-file,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
@@ -376,10 +376,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00413180,EndMgr::IsFlag1,9,exact,100.00,end-mgr-is-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413190,EndOffset3368::Get,6,exact,100.00,end-offset-3368-get,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004131A0,EndMgr::EndMgr,40,exact,100.00,end-mgr-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
-0x004133E0,EiwEnding::~EiwEnding,417,exact,100.00,eiw-ending-dtor,compare-linked-function.py --unit eiw-ending-dtor
 0x00413590,EndSub::DestroySelf,19,exact,100.00,end-sub-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004135B0,EndMgr::Create,96,exact,100.00,end-mgr-create,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413610,EndMgr::DestroySelf,21,exact,100.00,end-mgr-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x00413630,th128::DestroyEndingLifetimeOwner,27,exact,100.00,ending-lifetime-destroy,Cold pinned VC10 RTM /GL real-provider context; complete owner and all fields replay with zero differences. .analysis/ending-lifetime-canonical-ending-lifetime-destroy.json
 0x00413650,th128::EndingOwner::Calc,116,exact,100.00,ending-owner-calc,Cold pinned VC10 RTM /GL complete primary-TU contribution; exhaustive fields and all ordinary bytes agree. .analysis/ending-inline-tick-canonical-ending-owner-calc.json
 0x004136D0,EclRet1_4136D0,6,exact,100.00,ecl-ret1-4136d0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004136E0,th128::EndingCalcCallback,50,exact,100.00,ending-owner-calc-callback,Cold pinned VC10 RTM /GL linked comparison; complete 50B public primary-TU PDB contribution; all four relocation/call-identity fields replayed; zero byte differences. Real owner Calc and ZunTimer providers recover the private EDI receiver.

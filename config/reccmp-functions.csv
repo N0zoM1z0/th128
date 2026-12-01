@@ -384,7 +384,7 @@ EndVmMini::SetPos464,0x00412F40,function
 EndListNode::Append,0x00412F60,function
 EndClear0::Clear,0x00412FA0,function
 EndNoOp412FB0,0x00412FB0,function
-CbkEndingSub::~CbkEndingSub,0x00412FC0,function
+th128::EndingLifetimeState::~EndingLifetimeState,0x00412FC0,function
 EndSub::GetFlag1,0x00413080,function
 EndSub::GetFlag2,0x00413090,function
 EndMgr::LoadFile,0x004130A0,function
@@ -394,10 +394,11 @@ EndMgr::IsFlag1,0x00413180,function
 EndOffset3368::Get,0x00413190,function
 EndMgr::EndMgr,0x004131A0,function
 th128::InitializeEndingOwner,0x004131D0,function
-EiwEnding::~EiwEnding,0x004133E0,function
+th128::EndingLifetimeOwner::~EndingLifetimeOwner,0x004133E0,function
 EndSub::DestroySelf,0x00413590,function
 EndMgr::Create,0x004135B0,function
 EndMgr::DestroySelf,0x00413610,function
+th128::DestroyEndingLifetimeOwner,0x00413630,function
 th128::EndingOwner::Calc,0x00413650,function
 EclRet1_4136D0,0x004136D0,function
 th128::EndingCalcCallback,0x004136E0,function
