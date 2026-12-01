@@ -29885,7 +29885,7 @@ linkages = [
   { offset = 42, type = "DIR32", symbol = "??_C@_0DH@DGEHEBIN@?$IDX?$IDe?$IB?$FL?$IDW?$IDf?$IB?$FL?$ID?$FO?$IC?$KK?$JD?G?$IC?$NN?$IN?$JO?$IC?$NP?$IC?$NM?$IC?$LJ?$IC?q?$IBB@", target = 0x004A1F5C },
   { offset = 47, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
   { offset = 52, type = "REL32", symbol = "?Fatal@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A320 },
-  { offset = 85, type = "DIR32", symbol = "?g_Zc2Cameras@th128@@3PAUZc2CameraSlot@1@A", target = 0x004D306C, addend = 560 },
+  { offset = 85, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
   { offset = 91, type = "DIR32", symbol = "__real@c4160000", target = 0x004A6BBC },
   { offset = 126, type = "DIR32", symbol = "__real@43960000", target = 0x004A6BB8 },
   { offset = 144, type = "DIR32", symbol = "__real@44160000", target = 0x004A6BB4 },
@@ -29934,4 +29934,99 @@ target_address = 0x00404AB0
 size = 5
 linkages = [
   { offset = 1, type = "REL32", symbol = "?Draw@SceneFlashOwner@th128@@QAEHXZ", target = 0x004041A0 },
+]
+
+[units.scene-calc]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneCalc.cpp"
+inputs = ["src/SceneFlash.hpp"]
+support_sources = ["probes/scene-calc-context.cpp", "src/Rng.cpp", "src/AnmVmScript.cpp"]
+output_dir = "build/match-linked/SceneCalc"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneCalcProbe@8"
+functions = ["th128::SceneFlashOwner::Calc"]
+symbol = "?Calc@SceneFlashOwner@th128@@QAEHXZ"
+target_address = 0x00403A70
+size = 1831
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 50, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 143, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
+  { offset = 176, type = "REL32", symbol = "?UpdateBackgroundObjects@SceneFlashOwner@th128@@QAEHXZ", target = 0x00405260 },
+  { offset = 182, type = "REL32", symbol = "?ExecuteSceneScript@th128@@YGHPAUSceneFlashOwner@1@@Z", target = 0x004055F0 },
+  { offset = 200, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 223, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 241, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 246, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 257, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 268, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 278, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 294, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 325, type = "DIR32", symbol = "?g_CardInf@@3PAUCardInf@@A", target = 0x004B8934 },
+  { offset = 340, type = "REL32", symbol = "?Hide@SceneMesh@th128@@QAEXXZ", target = 0x00412790 },
+  { offset = 438, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
+  { offset = 453, type = "DIR32", symbol = "__real@43c00000", target = 0x004A6840 },
+  { offset = 469, type = "DIR32", symbol = "__real@c3400000", target = 0x004A6650 },
+  { offset = 477, type = "REL32", symbol = "?SetRectangle@SceneMesh@th128@@QAEXMMMM@Z", target = 0x00412550 },
+  { offset = 536, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 560, type = "DIR32", symbol = "__real@4038000000000000", target = 0x004A6AC0 },
+  { offset = 591, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 693, type = "DIR32", symbol = "__real@3fe563bac0000000", target = 0x004A6B70 },
+  { offset = 709, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 756, type = "DIR32", symbol = "__real@3ff7ef9a20000000", target = 0x004A6B68 },
+  { offset = 772, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 812, type = "DIR32", symbol = "__real@3fa921fb60000000", target = 0x004A6728 },
+  { offset = 828, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 846, type = "DIR32", symbol = "__real@3fa41b2f80000000", target = 0x004A6B60 },
+  { offset = 899, type = "DIR32", symbol = "__real@4000000000000000", target = 0x004A65B0 },
+  { offset = 957, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A6870 },
+  { offset = 979, type = "REL32", symbol = "?SetRectangle@SceneMesh@th128@@QAEXMMMM@Z", target = 0x00412550 },
+  { offset = 1011, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x004A67B0 },
+  { offset = 1064, type = "DIR32", symbol = "__real@406c000000000000", target = 0x004A6870 },
+  { offset = 1081, type = "DIR32", symbol = "__real@406e000000000000", target = 0x004A67C0 },
+  { offset = 1393, type = "DIR32", symbol = "__real@4040000000000000", target = 0x004A69A8 },
+  { offset = 1403, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
+  { offset = 1444, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 1462, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A6678 },
+  { offset = 1479, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 1497, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A6678 },
+  { offset = 1554, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 1570, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 1585, type = "DIR32", symbol = "__real@3fe6571860000000", target = 0x004A6B58 },
+  { offset = 1601, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 1621, type = "DIR32", symbol = "__real@406fe00000000000", target = 0x004A67B0 },
+  { offset = 1679, type = "DIR32", symbol = "__real@3fa921fb60000000", target = 0x004A6728 },
+  { offset = 1695, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 1700, type = "DIR32", symbol = "?g_SceneCalcRng@th128@@3URng@@A", target = 0x004D2AE0 },
+  { offset = 1711, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
+  { offset = 1729, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 1735, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A6790 },
+  { offset = 1749, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A6580 },
+  { offset = 1755, type = "DIR32", symbol = "__real@4044000000000000", target = 0x004A6B50 },
+  { offset = 1761, type = "DIR32", symbol = "__real@3fa41b2f80000000", target = 0x004A6B60 },
+  { offset = 1792, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 1823, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.scene-mesh-set-rectangle]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneCalc.cpp"
+inputs = ["src/SceneFlash.hpp"]
+support_sources = ["probes/scene-calc-context.cpp", "src/Rng.cpp", "src/AnmVmScript.cpp"]
+output_dir = "build/match-linked/SceneCalc"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneCalcProbe@8"
+functions = ["th128::SceneMesh::SetRectangle"]
+symbol = "?SetRectangle@SceneMesh@th128@@QAEXMMMM@Z"
+target_address = 0x00412550
+size = 303
+linkages = [
+  { offset = 28, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 37, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 52, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 122, type = "DIR32", symbol = "__real@4084000000000000", target = 0x004A65C8 },
+  { offset = 128, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A65C0 },
+  { offset = 291, type = "REL32", symbol = "?CopyPairs@SceneMesh@th128@@QAEXXZ", target = 0x00412700 },
 ]

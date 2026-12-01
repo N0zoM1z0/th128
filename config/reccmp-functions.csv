@@ -78,6 +78,7 @@ th128::SceneFlashOwner::Initialize,0x004034A0,function
 th128::SceneFlashOwner::~SceneFlashOwner,0x00403710,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
+th128::SceneFlashOwner::Calc,0x00403A70,function
 th128::SceneCalcCallback,0x00404AA0,function
 th128::SceneDrawCallback,0x00404AB0,function
 th128::SceneFlashOwner::LoadStd,0x00405130,function
@@ -345,6 +346,7 @@ EffRet0_412260,0x00412260,function
 EffMotion34::CopyTo,0x00412300,function
 EffRet0_412390,0x00412390,function
 EndVmMini::OnMeshUpdate,0x00412420,function
+th128::SceneMesh::SetRectangle,0x00412550,function
 EndMesh::SyncVerts,0x00412680,function
 VertexStrip::CopyPairsToVms,0x00412700,function
 EndMesh::HideAll,0x00412790,function

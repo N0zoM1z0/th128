@@ -1,6 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
+Latest source work: complete scene Calc (1831B target) and rectangle setup
+(303B target) frontiers in SceneCalc.cpp. Canonical comparisons reject both;
+exact totals remain unchanged. The shared live geometry buffer recovers GS
+and the real ECX Calc entry, but its frame is still eight bytes too large.
 Latest exact work: scene initialization (622B) and its two Calc/Draw entries
 (5B each), adding 632B / three functions. The existing 299B STD loader now
 uses real FileSystem/ANM APIs under its retained `cbf-load-std` unit ID,
@@ -21,13 +25,52 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/SceneCalc.cpp`: full `scene-calc` frontier, 1831B / 57 fields including
+  the five-byte gap Ghidra omitted. Candidate is 1833B / 485 instructions
+  versus 484, frame 0x4C versus 0x44. It implements guards, background/script
+  and world/overlay VM updates, camera publish, CardInf-controlled mesh
+  visibility, both distortion modes, phase/RNG updates and the frame counter.
+  Its complete 303B / six-field `scene-mesh-set-rectangle` helper also has
+  matching size/instruction count but wrong field/spill/x87 order. Neither
+  earns byte credit. Results:
+  `.analysis/scene-calc-canonical-compare.log` and
+  `.analysis/scene-mesh-rectangle-canonical-compare.log`.
+
+  A genuine three-element float buffer recovers the GS cookie and ECX
+  receiver without ABI hints. Sharing it across both modes keeps mode-one
+  sine work before the interior-vertex test and removes most of the extra
+  instructions. Its five-byte probe adapter now agrees diagnostically.
+  Struct-only displacement, scalar-only phase loads and the grid-step
+  object did not solve the owner. Two incomplete private pair contexts were
+  discarded; use only the fresh four-TU/canonical logs described in the
+  latest knowledge section.
+
+  SceneFlash.hpp now names camera direction/view offsets and the radius,
+  phase and overlay fields, retaining size 0x3960. STD names are corrected:
+  +0x14 is the relocated object table; parser branch 0x0040568C confirms
+  +0x1C as the command base. +0x18 retains a working instance-record name.
+  Initialization copies the same camera through its typed 0x004D329C view.
+
+  New body/rectangle edits need only the four-TU Calc family with real
+  Rng.cpp and AnmVmScript.cpp; preserve the observed ECX callback boundary.
+  Header edits require all eight contexts / 68 TUs and nine existing exact
+  consumers. No shared ANM/Rng source changed. The real object updater is
+  still 149/154B here; legacy object-update/CopyPairs/Hide exact owners remain
+  independently mapped and gain no duplicate credit.
+  All nine affected exact consumers passed in
+  `.analysis/scene-calc-affected-*.result.json`; frame/startup still reject
+  1221/1227B and 1422/1467B. Final shapes:
+  `.analysis/scene-calc-final-shapes.log`. A final three-float vector
+  constructor test leaves rectangle codegen unchanged; do not repeat it
+  alone as an explanation for the spills. Exact totals are unchanged.
+
 - `src/SceneOwnerInitialization.cpp`: exact `scene-owner-initialize`, full
   622B / 21 fields, plus `scene-owner-calc-callback` and
   `scene-owner-draw-callback` (5B / one REL32 each). It loads the STD, copies
   the third Supervisor camera, initializes four vectors/distance, registers
   three entries at priorities 13/2/5, and resets the +0x38 timer and state.
-  Failure uses Fatal at 0x0046A320. The two callback bodies remain declared,
-  unreconstructed members; the third callback adapter is still unimplemented.
+  Failure uses Fatal at 0x0046A320. Calc now has the complete frontier above;
+  Draw and the third callback adapter remain unimplemented.
   Results: `.analysis/scene-owner-initialize-canonical.result.json` and
   `.analysis/scene-owner-{calc,draw}-callback-canonical.result.json`.
 
@@ -731,11 +774,15 @@ scripts/repo-python scripts/replay-exact-units.py --unit mother-shutdown
 
 ## Next useful work
 
-Continue the scene subsystem through its real Calc/Draw bodies. The Calc
-entry at 0x00403A70 has a sparse Ghidra gap; review the complete physical
-0x00403A70..0x00404196 span before implementing it. Its ECX receiver, full
-scene layout, camera initialization, real STD loader and destructor are now
-available. No Calc/Draw body credit follows from the two exact jump entries.
+Continue the complete Calc frontier. Its target has a 0x44 frame, while the
+shared-buffer source still has 0x4C; the persistent/temporary geometry
+lifetimes and mode-one scheduling remain the useful investigation. Keep the
+live float buffer, real Rng/VM support and full 1831B extent including its
+gap. A same-size rectangle helper still has wrong field offsets. Rebuild only
+`--unit scene-calc --unit scene-mesh-set-rectangle` with the Wine lock, then
+compare both owners explicitly. Commands/failed forms are in the latest
+knowledge section. Draw at 0x004041A0 remains source-absent; no body credit
+follows from the two exact jump entries.
 The 0x00404AD0 wrapper is unreferenced and its incoming receiver remains
 unsettled; do not force an ABI merely to match its twenty bytes.
 

@@ -1598,9 +1598,11 @@ th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
 th128::SceneCalcCallback
 th128::SceneDrawCallback
+th128::SceneFlashOwner::Calc
 th128::SceneFlashOwner::Initialize
 th128::SceneFlashOwner::LoadStd
 th128::SceneFlashOwner::~SceneFlashOwner
+th128::SceneMesh::SetRectangle
 th128::SetStageValueTimer
 th128::ShowNumericPopup
 th128::StageFogStep::Step

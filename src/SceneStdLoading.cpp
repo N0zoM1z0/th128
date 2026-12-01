@@ -6,10 +6,10 @@
 
 namespace {
 struct SceneStdHeader {
-    short instanceCount;
+    short objectCount;
     short vmCount;
+    int instancesOffset;
     int commandsOffset;
-    int objectsOffset;
     int unknown0C;
 };
 }
@@ -33,11 +33,11 @@ int SceneFlashOwner::LoadStd(const char *path) {
         return -1;
     }
     SceneStdHeader *header = reinterpret_cast<SceneStdHeader *>(stageData);
-    stageInstances = reinterpret_cast<unsigned int *>(stageData + 0x90);
+    stageObjects = reinterpret_cast<unsigned int *>(stageData + 0x90);
+    stageInstances = stageData + header->instancesOffset;
     stageCommands = stageData + header->commandsOffset;
-    stageObjects = stageData + header->objectsOffset;
-    for (int i = 0; i < reinterpret_cast<SceneStdHeader *>(stageData)->instanceCount; ++i)
-        stageInstances[i] += reinterpret_cast<unsigned int>(stageData);
+    for (int i = 0; i < reinterpret_cast<SceneStdHeader *>(stageData)->objectCount; ++i)
+        stageObjects[i] += reinterpret_cast<unsigned int>(stageData);
     backgroundData = malloc(reinterpret_cast<SceneStdHeader *>(stageData)->vmCount * sizeof(AnmVm));
     return 0;
 }

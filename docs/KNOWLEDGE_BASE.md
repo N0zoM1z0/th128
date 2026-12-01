@@ -6631,3 +6631,134 @@ for its 865B body and remains unimplemented. Full next-owner physical review
 must include Calc's sparse-body gap before attempting its reconstruction.
 The unrelated unreferenced 20B wrapper at 0x00404AD0 canonicalizes the STD
 load status to zero/-1; its incoming receiver remains a separate question.
+
+## Complete scene Calc frontier and a live shared geometry buffer (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM, the complete scene
+Calc owner at 0x00403A70..0x00404196 is now maintained in `src/SceneCalc.cpp`
+and reproducibly compared as `scene-calc`: target 1831B / 57 fields,
+candidate 1833B / 485 instructions versus 484. It remains nonexact, with a
+0x4C frame versus 0x44 and different temporary/control scheduling. The new
+`scene-mesh-set-rectangle` owner in the same primary TU covers all 303B and
+six fields at 0x00412550; candidate size/instruction count are 303B/107, but
+field offsets and x87/spill ordering differ. Neither grants exact credit.
+Canonical rejections: `.analysis/scene-calc-canonical-compare.log` and
+`.analysis/scene-mesh-rectangle-canonical-compare.log`. The first rejects the
+complete PDB contribution size; the second rejects exhaustive field offsets.
+Producer: `.analysis/scene-calc-canonical-build.log`.
+
+Calc's complete physical review includes the five-byte jump/alignment gap
+0x00403E8B..0x00403E8F omitted from Ghidra's sparse body. It has no external
+interior references, and the registered five-byte entry jumps to its start.
+Evidence: `.analysis/scene-calc-complete-span.txt`; a compact derived listing
+is `.analysis/scene-calc-disassembly.txt`. Decompiler hypotheses are in
+`.analysis/scene-calc-decomp.txt`; they incorrectly describe the function as
+void and do not reliably recover its x87 arguments/locals. Both early and
+normal target returns are one. Complete callee review:
+`.analysis/scene-calc-callees-review.txt`.
+
+The owner returns early for flag 8 or flag 4 with fade count >=60. It clears
+camera view offsets/extra vector, normalizes +0x3854 into +0x386C, sets the
+background color to 0x808080, and updates background objects/script and eight
+world VMs unless flag 4 has reached 30. An overlay-update request ticks three
+VMs under temporarily forced game speed one, then restores speed. It clears
+the request, publishes the complete 0x118 camera to 0x004D329C, handles mesh
+visibility/distortion, increments +0x3814 and returns one. Active CardInf
+flags bit 0 hides the mesh; otherwise its strip VMs are enabled.
+
+Mode one resets the rectangle to (-192,0,384,128), sets vertex alpha 0xC0,
+and displaces only interior vertices by the two sine waves. Mode two uses
+the radius captured before its two-unit decrement, clears alpha outside
+the circle, and otherwise combines a normalized radial displacement with
+sine displacement. Preserve the target center (224,240), carried Z
+subtraction, white/byte-color operations, and phase-Y update from the newly
+updated local phase X. Do not substitute an assumed screen center or an
+independent Y increment. SetRectangle produces a planar grid; both modes
+write the vertex and backing-position Z values to zero.
+
+A real three-element float displacement buffer is a useful compiler finding.
+A struct-only candidate had no GS cookie, chose an EAX Calc receiver and
+needed a seven-byte ECX-to-EAX adapter. Using the actual coordinate buffer
+passed to D3DXVec3Normalize recovers GS and a natural ECX receiver, making
+the probe adapter five bytes. Sharing that live buffer between both modes
+also keeps mode-one sine calculations before the interior-vertex guard,
+instead of sinking them into the guarded block. This supplies real geometric
+work, not padding, a register hint, a fake callback, or a dummy clobber. It
+is a compiler/source observation; the original vector type/TU is unproved.
+The frame is still eight bytes too large, so the buffer finding alone is
+not exactness evidence.
+
+Valid bounded diagnostics:
+
+| Source experiment | Calc candidate | Finding |
+| --- | --- | --- |
+| Struct-only displacement | 1846B / 496 instructions | No GS; EAX receiver; adapter 7B |
+| Float buffer confined to mode two | 1856B / 497 | GS and adapter 5B; frame 0x4C |
+| Separate early returns/common finish | 1833B / 490 | Target guard/exit structure recovered |
+| Real VM support and POD phase pair | 1833B / 490 | Pair copy uses integer moves; frame remains 0x4C |
+| Live buffer shared by both modes | 1833B / 485 | Target unconditional sine placement recovered |
+
+Evidence is in `.analysis/scene-calc-{first,array,flow,real-vm,pair-full,shared-buffer,maintained}.log`.
+Two ad-hoc pair drivers omitted reused support objects; their `pair` and
+`pair-consistent` logs are invalid contexts and must not be interpreted or
+reused. A fresh four-TU `pair-full` build restored the real executable entry,
+Rng and VM sources before accepting the POD-pair observation. No invalid
+result entered a ledger. Canonical production uses the existing receipt and
+executable-entry checks, without those private drivers.
+
+The complete 303B rectangle writes x+192+128 and y+16, computes grid steps,
+copies positions/vertices, computes u=x/640 and v=y/480 with lower clamps,
+sets opaque white/rhw one, and copies vertex pairs into the VM buffers.
+Its target EAX receiver arises naturally with the real CopyPairs body.
+A row-origin parameter-reuse experiment changes some spills but is still
+nonexact; a two-component grid-step object increases its frame from 0xC to
+0x14. Keep the straightforward maintained source. Evidence:
+`.analysis/scene-calc-callee-first.log`, `.analysis/scene-calc-flow.log`,
+`.analysis/scene-calc-grid-step.log` and
+`.analysis/scene-mesh-rectangle-decomp.txt`. The scene's real object-update
+helper is 149/154B here; adding AnmVmScript.cpp does not recover its target
+alignment. Existing canonical 154B object-update, 131B CopyPairs and 38B Hide
+owners remain independently mapped; these alternative emitted helpers add
+no duplicate credit.
+
+A final constructor hypothesis was measured after the affected cold build:
+a three-float vector constructor over the physical EndVec3 base produces
+the same 303B/107 rectangle and the same remaining differences as the simple
+POD initializer. `.analysis/scene-calc-vector-ctor.{cpp,log}` retains this
+negative result. The maintained source is unchanged by that private test.
+
+SceneFlash.hpp now names camera direction/view offsets, overlay state,
+radius, phase pair and distortion mode while retaining the checked 0x3960
+view. The first STD pointer table (+0x14) walks objects in the target object
+updater. Parser branch 0x0040568C adds an offset to +0x1C, confirming that
+section as commands. Header/loader names are corrected accordingly; the
++0x18 section keeps a working instance-record name. Initialization now
+copies the same third camera through its typed 0x004D329C view.
+
+Only eight canonical contexts / 68 TUs are affected: the new four-TU Calc
+family and the seven existing header consumers. The new family contains
+real Rng.cpp and AnmVmScript.cpp, with /GL retained throughout. Existing
+registration contexts retain their reviewed ECX Calc declaration rather
+than acquiring an unproved original TU partition. Neither shared Rng nor
+ANM implementation changed, so their other families need no replay. Existing
+exact comparisons are `.analysis/scene-calc-affected-*.result.json`; full
+frame/startup frontiers are compared separately. All nine exact consumers
+passed. Frame remains 1221/1227B and startup 1422/1467B; see
+`.analysis/scene-calc-{frame,startup}-frontier.log` and
+`.analysis/scene-calc-final-shapes.log`. Canonical exact totals remain
+1523 functions / 118220B. No compiler/Oracle tool or runtime harness changed.
+
+For body-only edits, rebuild the new family and compare both complete owners:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-calc --unit scene-mesh-set-rectangle
+scripts/repo-python scripts/compare-linked-function.py --unit scene-calc
+scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-set-rectangle
+```
+
+Both are expected rejections until the remaining differences are explained.
+Keep the real callback's ECX interface and shared live buffer. Do not repeat
+the struct-only displacement, scalar-only phase copy or grid-step-object
+experiments as standalone explanations, change profiles to fit the frame,
+or crop the owned gap/extent. Header edits additionally require the seven
+existing contexts and all nine exact consumers.

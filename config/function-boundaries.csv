@@ -96,7 +96,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00403990,0x00403A2A,reviewed,high,eba-create-stage-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00403A30,0x00403A41,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00403A30..0x00403A41 (18 bytes) ends with ret; then padding-then-start 0x00403A50; WEAK: no call, jump, pointer or vtable reference found"
 0x00403A50,0x00403A61,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00403A50..0x00403A61 (18 bytes) ends with ret; then padding-then-start 0x00403A70; WEAK: no call, jump, pointer or vtable reference found"
-0x00403A70,0x00404196,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00403A70..0x00404196 (1831 bytes) ends with ret; then padding-then-start 0x004041A0; 1 filler hole(s); data dwords equal to interior addresses sit in text/float data (chance values): 0x004B0150->0x00404064 0x004B01EC->0x00404064 0x004B762C->0x00404064 0x004B7648->0x00404064 0x004B771C->0x00404064 0x004
+0x00403A70,0x00404196,reviewed,high,scene-calc-boundary,"Full 1831B physical owner 0x00403A70..0x00404196, including the five-byte jump/alignment gap 0x00403E8B..0x00403E8F omitted by Ghidra; no external interior references. Address-taken Calc adapter jumps to entry; all 57 address fields included."
 0x004041A0,0x00404722,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004041A0..0x00404722 (1411 bytes) ends with ret; then padding-then-start 0x00404730
 0x00404730,0x00404A90,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00404730..0x00404A90 (865 bytes) ends with ret; then padding-then-start 0x00404AA0
 0x00404AA0,0x00404AA4,reviewed,high,scene-owner-calc-callback-boundary,"Five-byte JMP 0x00404AA0..0x00404AA4, INT3-delimited on both sides, one address-taken use in scene initialization and no interior references. Direct attested bounded span; Ghidra has no function here."
@@ -481,7 +481,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004123A0,0x00412418,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004123A0..0x00412418 (121 bytes) ends with ret; then padding-then-start 0x00412420; WEAK: no call, jump, pointer or vtable reference found"
 0x00412420,0x0041242F,reviewed,high,end-vm-on-mesh-update-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412430,0x00412541,reviewed,high,bdesc-exact,start after-terminator; refs callx4; descent body 0x00412430..0x00412541 (274 bytes) ends with ret; then padding-then-start 0x00412550
-0x00412550,0x0041267E,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00412550..0x0041267E (303 bytes) ends with ret; then padding-then-start 0x00412680
+0x00412550,0x0041267E,reviewed,high,scene-mesh-set-rectangle-boundary,"Full 303B owner 0x00412550..0x0041267E, padding neighbors and no external interior references; three calls from scene Calc and freeze setup. Complete physical return path and CopyPairs call included."
 0x00412680,0x004126FB,reviewed,high,end-mesh-sync-verts-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412700,0x00412782,reviewed,high,ow1-copy-strip-pairs-boundary,target-exact
 0x00412790,0x004127B5,reviewed,high,end-mesh-hide-all-boundary,Verified exact VC10 /GL linked-pe extent

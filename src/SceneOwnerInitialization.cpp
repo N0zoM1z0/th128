@@ -19,7 +19,7 @@ int SceneFlashOwner::Initialize(const char *path) {
         g_GameErrorContext.Fatal("\x83X\x83" "e\x81[\x83W\x83" "f\x81[\x83^\x82\xaa\x93\xc7\x82\xdd\x8d\x9e\x82\xdf\x82\xdc\x82\xb9\x82\xf1\x81" "B\x83" "f\x81[\x83^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n");
         return -1;
     }
-    camera = g_Zc2Cameras[2];
+    camera = g_SceneCamera;
     camera.pos = Zc2Vec3(0.0f, 0.0f, -600.0f);
     camera.at = Zc2Vec3(0.0f, 300.0f, 600.0f);
     camera.up = Zc2Vec3(0.0f, 1.0f, 0.0f);
