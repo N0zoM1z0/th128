@@ -346,6 +346,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004127C0,EndMesh::ShowAll,38,exact,100.00,end-mesh-show-all,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004127F0,EndMesh::SetBlendMode,56,exact,100.00,end-mesh-set-blend-mode,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412830,AnmVmEffects::StartRingRed,306,exact,100.00,ow17-start-ring-effect-red,linked-pe cold replay exact match (306B)
+0x00412B00,th128::SceneRingEffectDraw,44,exact,100.00,scene-ring-effect-draw,Cold pinned VC10 RTM /GL linked comparison; complete 44B public primary-TU PDB contribution; all three relocation/call-identity fields replayed; zero byte differences. Private renderer count promotion recovered through natural primitive-count decrement.
 0x00412B30,AnmVmEffectNoop412B30,3,exact,100.00,anm-vm-effect-noop-412b30,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00412B40,AnmVmEffectNoop412B40,3,exact,100.00,anm-vm-effect-noop-412b40,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00412B50,AnmVmEffects::StartRingGreen,304,exact,100.00,ow17-start-ring-effect-green,linked-pe cold replay exact match (304B)

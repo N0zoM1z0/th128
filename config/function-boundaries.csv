@@ -488,8 +488,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004127C0,0x004127E5,reviewed,high,end-mesh-show-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x004127F0,0x00412827,reviewed,high,end-mesh-set-blend-mode-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412830,0x00412961,reviewed,high,ow17-start-ring-effect-red-boundary,target-exact
-0x00412970,0x00412AFB,reviewed,high,bdesc-exact,start padding; refs datax2; descent body 0x00412970..0x00412AFB (396 bytes) ends with ret; then padding-then-start 0x00412B00
-0x00412B00,0x00412B2B,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs datax2; descent body 0x00412B00..0x00412B2B (44 bytes) ends with ret; then padding-then-start 0x00412B30
+0x00412970,0x00412AFB,reviewed,high,scene-ring-effect-update-boundary,Hash-attested complete 396B owner 0x00412970..0x00412AFB; no external interior references; four entry data references.
+0x00412B00,0x00412B2B,reviewed,high,scene-ring-effect-draw-boundary,Hash-attested explicit span 0x00412B00..0x00412B2B; 44 bytes through RET; padding on both sides; four entry data references and no external interior references.
 0x00412B30,0x00412B32,reviewed,high,anm-vm-effect-noop-412b30-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412B40,0x00412B42,reviewed,high,anm-vm-effect-noop-412b40-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412B50,0x00412C7F,reviewed,high,ow17-start-ring-effect-green-boundary,target-exact
@@ -501,7 +501,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412E10,0x00412E12,reviewed,high,end-get-0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412E20,0x00412E22,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00412E20..0x00412E22 (3 bytes) ends with ret; then padding-then-start 0x00412E30; WEAK: no call, jump, pointer or vtable reference found"
 0x00412E30,0x00412E3F,reviewed,high,end-vec2-add-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412E40,0x00412E5F,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00412E40..0x00412E5F (32 bytes) ends with ret; then adjacent-start 0x00412E60
+0x00412E40,0x00412E5F,reviewed,high,scene-ring-point-polar-boundary,Hash-attested complete 32B owner 0x00412E40..0x00412E5F; no external interior references; neighboring entry begins at 0x00412E60.
 0x00412E60,0x00412E63,reviewed,high,end-get-04-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412E70,0x00412E7C,reviewed,high,end-pair-has-changed-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412E80,0x00412E87,reviewed,high,end-vm-set-mode-0d-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1953,7 +1953,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004628D0,0x0046295A,reviewed,high,anm-rectangle-outlined-boundary,"Complete 139-byte 0x004628D0..0x0046295A owner with two real Rectangle call identities, no interior references or owned tail table."
 0x00462960,0x004629FF,reviewed,high,anm-rectangle-gradient-outlined-boundary,"Complete 160-byte 0x00462960..0x004629FF owner with two real GradientRectangle call identities, no interior references or owned tail table."
 0x00462A00,0x00462B8B,reviewed,high,anm-draw-filled-circle-boundary,exact
-0x00462B90,0x00462D5F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00462B90..0x00462D5F (464 bytes) ends with ret; then adjacent-start 0x00462D60
+0x00462B90,0x00462D5F,reviewed,high,scene-ring-line-draw-boundary,Hash-attested complete 464B owner 0x00462B90..0x00462D5F; no external interior references; only direct caller 0x00412B22.
 0x00462D60,0x00462ECF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00462D60..0x00462ECF (368 bytes) ends with ret; then adjacent-start 0x00462ED0
 0x00462ED0,0x0046309B,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00462ED0..0x0046309B (460 bytes) ends with ret; then padding-then-start 0x004630A0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
 0x004630A0,0x004630BF,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004630A0..0x004630BF (32 bytes) ends with ret; then adjacent-start 0x004630C0

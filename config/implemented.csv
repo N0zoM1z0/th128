@@ -1533,6 +1533,7 @@ th128::CullSceneObject
 th128::DrawGui
 th128::DrawGuiOverlay
 th128::DrawSceneLayer
+th128::DrawSceneRingLine
 th128::DrawSceneSecondary
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
@@ -1611,6 +1612,9 @@ th128::SceneFlashOwner::LoadStd
 th128::SceneFlashOwner::~SceneFlashOwner
 th128::SceneMesh::SetRectangle
 th128::SceneRenderCamera::Apply3DView
+th128::SceneRingEffectDraw
+th128::SceneRingEffectUpdate
+th128::SceneRingPoint::SetPolar
 th128::SceneScriptMesh::CreateVm
 th128::SceneScriptMesh::SceneScriptMesh
 th128::SceneSecondaryDrawCallback

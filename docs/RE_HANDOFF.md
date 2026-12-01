@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after effect-06 emission callback reconstruction. No compiler/analyzer
+Updated 2026-12-01 after shared ring callback reconstruction. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1529 functions / 121093B, including 1494 authored
-functions / 119698B. There are 1651 source mappings and 121 authored source
+accepted totals are 1530 functions / 121137B, including 1495 authored
+functions / 119742B. There are 1655 source mappings and 124 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -31,7 +31,9 @@ Recent reconstruction checkpoints, pushed and remotely verified:
   constructor call-shape review; exact creator retained.
 - `f0206cb`: exact 348B effect factory / seventeen fields, including its EH address.
 
-The emission callback checkpoint follows these checkpoints. Read
+- `79b1535`: exact 73B emission draw and 87/88B update frontier.
+
+The ring callback checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -165,8 +167,8 @@ private draft had the wrong formula and no EH frame; the later draft fixes
 both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
-Next investigate the emission update's current-load CSE, constructor allocation
-cleanup/EBX save, or the red-ring callbacks at 0x00412970 / 0x00412B00. Attested
+Next investigate the ring renderer byte-count lifetime while preserving its exact
+caller, the FSINCOS provider, or the constructor allocation cleanup/EBX save. Attested
 `.analysis/scene-effect-{factory,dispatch}-review.txt` covers the 348B factory
 and its only caller, that callback. The factory is now maintained and exact:
 its definition receiver is the known record at 0x004B1E98, folded by LTCG;
@@ -191,19 +193,42 @@ unchanged; the context now includes real timer/rendering support, without old
 wave stub bodies. The existing initializer/no-op exact rows are not duplicated.
 Inspection alone needs no cold comparison.
 
-For new target evidence on the related red-ring owner, the next bounded query is:
+The shared red/green ring module is now maintained in SceneRingEffect.cpp/.hpp.
+Drawing at 0x00412B00 is strictly exact over 44B / three fields. Natural primitive
+count decrement recovers the private points-ECX/colors-EDX/count-EAX call without
+register annotations. The renderer remains 464/464B with a field-offset rejection;
+its frame is eight rather than twelve bytes and its final cursor advance is
+recomputed. Update is 394/396B; natural polar helper is 34/32B versus FSINCOS.
+Do not reuse the old member/indexed renderer draft as the complete target owner.
 
-```bash
-scripts/repo-python scripts/ghidra.py query .analysis/scene-effect-ring-update-review.txt review 0x00412970
-```
+Producer: `.analysis/scene-ring-corrected-canonical-build.log`.
+Results: `.analysis/scene-ring-{draw,update,polar,line}-canonical.result.json`.
+Owners and renderer fields: `scene-ring-canonical-owners.json` and
+`scene-ring-line-canonical-fields.json` under `.analysis/`. Attested code reviews
+are `scene-effect-ring-{update,draw,polar}-review.txt` and
+`scene-ring-polyline-review.txt`; constant evidence is `scene-ring-constants.txt`.
+The corrected radius is 8*r+8; pi and the low speed threshold use float precision
+widened to double. Read the final knowledge section before repeating the rejected
+member/fastcall/read-only-count and explicit-byte-count variants. The old private
+drivers predate the merged module; use the canonical recipe below.
 
 ## Rebuild only the affected scope
 
-Mesh body/header/probe edits now affect two contexts / twenty-one TUs and five
-owners (creator, factory and emission draw exact; constructor/update frontiers):
+Ring source/header/probe edits affect one seventeen-TU context and four owners:
 
 ```bash
-flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-mesh-constructor --unit scene-mesh-create-vm --unit scene-effect-factory --unit scene-effect-emission-update --unit scene-effect-emission-draw
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-ring-effect-draw --unit scene-ring-effect-update --unit scene-ring-point-polar --unit scene-ring-line-draw
+```
+
+Then compare all four selectors with `compare-linked-function.py --unit NAME`.
+Draw must remain exact; the other three currently reject. The next useful work
+is the renderer count/byte-count lifetime, checking this exact caller each time.
+
+Mesh body/header/probe edits now affect three contexts / thirty-eight TUs and nine
+owners (creator, factory, emission draw and ring draw exact; five frontiers):
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-mesh-constructor --unit scene-mesh-create-vm --unit scene-effect-factory --unit scene-effect-emission-update --unit scene-effect-emission-draw --unit scene-ring-effect-draw --unit scene-ring-effect-update --unit scene-ring-point-polar --unit scene-ring-line-draw
 scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-create-vm
 scripts/repo-python scripts/compare-linked-function.py --unit scene-effect-factory
 scripts/repo-python scripts/compare-linked-function.py --unit scene-effect-emission-draw
@@ -211,10 +236,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit scene-effect-emiss
 scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-constructor
 ```
 
-Effect source/header/probe edits need the three `scene-effect-*` selectors only:
-one thirteen-TU context, with complete factory/draw comparisons and update
-expected rejection. Its primary owner uses /EHsc; explicit support profiles
-retain the existing /GL contexts. No shared ANM, timer or ending source changed.
+Also compare all four ring selectors after mesh edits. Effect source/header/probe
+edits need its three `scene-effect-*` selectors plus these four ring selectors:
+two contexts / thirty TUs, seven owners. Its primary owner uses /EHsc; explicit
+support profiles retain the existing /GL contexts. No shared ANM, timer, angle,
+RNG or ending source changed. SceneFlash.hpp does not reach the ring context.
 
 Main-body/probe-only edits need the eleven-TU main context:
 

@@ -7542,3 +7542,75 @@ context plus its original eight-TU context: five owners / twenty-one TUs.
 Totals become 1529 exact functions / 121093B, including 1494 authored functions
 / 119698B, with 1651 source mappings and 121 authored frontiers. The existing
 initializer and no-op callbacks receive no duplicate credit.
+
+## 2026-12-01: shared ring callbacks and the line-renderer call interface
+
+The original Japanese TH128 v1.00a ring effects share a 0xD8-byte state:
+sixteen XY points at +0, sixteen DWORD colors at +0x80, angle at +0xC0
+and ZunTimer at +0xC4. The complete 396B update at 0x00412970 returns one
+at age 16; on a changed timer it saturating-subtracts 16 from existing point
+alphas, adds a random polar step to the previous point and wraps a random
+angle offset. The draw entry at 0x00412B00 applies VM state and submits the
+current point count. Both red and green table entries reference these callbacks.
+Evidence: [update review](../.analysis/scene-effect-ring-update-review.txt),
+[44B explicit draw span](../.analysis/scene-effect-ring-draw-review.txt),
+[polar helper](../.analysis/scene-effect-ring-polar-review.txt), and
+[464B renderer review](../.analysis/scene-ring-polyline-review.txt), each with
+its same-stem producer log. No reviewed owner has external interior references.
+
+The attested [constant read](../.analysis/scene-ring-constants.txt) fixes radius
+as `8*r + 8`, pi as double(float(pi)) = 3.1415927410125732421875, and the low
+speed threshold as double(float(0.99)) = 0.9900000095367431640625. The angular
+offset divides by double 10. The first private draft incorrectly assumed radius
+`2*r + 2`, full double pi and full double 0.99; normalized instruction comparisons
+hid those literal differences. The maintained ring source corrects them. Address
+replay establishes code linkage, not ownership or correctness of the separately
+linked constant data. In particular the existing AngleMath.cpp full-double pi
+literal differs from the now-read target data at 0x004A6580; its prior code-only
+exact result does not establish that literal's data closure. Keep that separate
+from the new ring literals and from any future native-product claim.
+
+Pinned VC10 RTM /GL measurements distinguish a real ABI/source-shape issue.
+The old Aw3AnmManager::DrawPolyLine draft retains stack parameters and an
+indexed loop; it is not a complete reconstruction of 0x00462B90. A free C++
+renderer with pointer increments recovers the target's four-point loop unroll.
+Submitting `--count` line primitives and then advancing by `count + 1` vertices
+lets LTCG naturally promote count to EAX while points/colors use ECX/EDX. No
+register annotations, invented clobbers or assembly are involved. A read-only
+count stays on the stack; explicit fastcall still leaves the third parameter
+on the stack. Changing only the buffer-check expression does not fix that.
+The caller then reaches 44B and zero normalized instruction differences.
+
+The renderer itself remains a frontier despite reaching the target's 464B:
+its frame is eight rather than twelve bytes, manager/count register allocation
+differs, and it recomputes the final cursor increment rather than retaining the
+target's byte count. Retaining an explicit pre-decrement byte count instead
+restores the stack-passed count and loses the exact caller shape. Same-stem
+private logs under `.analysis/scene-ring-effect-` are `first-build`, `second-build`,
+`small-build`, `renderer-build`, `cdecl-build`, `buffer-build`, `count-build` and
+`byte-count-build`; they are diagnostics, not exact receipts. Early private
+sources/scripts predate the final merged module and are not current build commands.
+
+The natural polar leaf uses cos/sin and emits 34B rather than the target's 32B
+FSINCOS owner. That also prevents the update from reusing the target's preserved
+ECX point pointer. The update additionally differs in its timer comparison copy
+and slow-speed x87 addition order. Keep both as whole-owner frontiers; no inline
+assembly, volatile access or inert byte adjustment is justified.
+
+The new canonical SceneRingEffect context has seventeen real /GL TUs. It retains
+the existing effect/mesh consumers to preserve their observed private renderer
+call context, plus real RNG and angle providers. No shared implementation or
+existing canonical recipe changed. Ring source/header/probe edits need only its
+four selectors; changing mesh/effect inputs also reaches this new consumer.
+
+The corrected cold build is [scene-ring-corrected-canonical-build.log](../.analysis/scene-ring-corrected-canonical-build.log).
+The [draw result](../.analysis/scene-ring-draw-canonical.result.json) accepts the
+complete 44B primary-TU PDB contribution and all three fields with zero differences.
+Update 394/396B and polar 34/32B are rejected at the complete-extent gate; line draw
+464/464B is rejected because its exhaustive field offsets differ. Results are
+`scene-ring-{update,polar,line}-canonical.result.json`; complete owner metadata is
+`scene-ring-canonical-owners.json`, and renderer fields are retained separately in
+`scene-ring-line-canonical-fields.json`. No frontier gains exact credit.
+Totals become 1530 exact functions / 121137B, including 1495 authored functions /
+119742B, with 1655 source mappings and 124 authored frontiers. No full replay or
+Oracle infrastructure change was needed.

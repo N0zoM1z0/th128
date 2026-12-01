@@ -360,6 +360,8 @@ EndMesh::HideAll,0x00412790,function
 EndMesh::ShowAll,0x004127C0,function
 EndMesh::SetBlendMode,0x004127F0,function
 AnmVmEffects::StartRingRed,0x00412830,function
+th128::SceneRingEffectUpdate,0x00412970,function
+th128::SceneRingEffectDraw,0x00412B00,function
 AnmVmEffectNoop412B30,0x00412B30,function
 AnmVmEffectNoop412B40,0x00412B40,function
 AnmVmEffects::StartRingGreen,0x00412B50,function
@@ -370,6 +372,7 @@ AnmVmEffectNoop412DF0,0x00412DF0,function
 AnmVmEffectNoop412E00,0x00412E00,function
 EndGet0::Get,0x00412E10,function
 EndVec2::Add,0x00412E30,function
+th128::SceneRingPoint::SetPolar,0x00412E40,function
 EndGet04::Get,0x00412E60,function
 EndPair::HasChanged,0x00412E70,function
 EndVmMini::SetMode0D,0x00412E80,function
@@ -1376,6 +1379,7 @@ AnmDrawLeaf::GradientRectangle,0x004626B0,function
 AnmDrawLeaf::OutlinedRectangle,0x004628D0,function
 AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function
 AnmManager::DrawFilledCircle,0x00462A00,function
+th128::DrawSceneRingLine,0x00462B90,function
 GetAnmVmDrawPosition,0x004630F0,function
 AnmVm::StartEffect10,0x004631A0,function
 UpdateAnmVmEffect10,0x004634A0,function
