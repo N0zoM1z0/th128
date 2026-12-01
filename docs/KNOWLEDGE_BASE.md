@@ -9725,3 +9725,52 @@ profiles. Inputs/producer/whole observations:
 `enemy-circle-accessor/`, `enemy-circle-accessor-build.py`, matching build log,
 and `enemy-circle-accessor-observations.{json,asm}`. No flags, forced loads or
 register annotations were introduced.
+
+
+## Rectangle zero-difference candidate from real bounds lifetimes
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: the 350B rectangle owner now has a
+**private full-extent zero-difference candidate**, all **five** field
+positions/identities/types/addends and both literal payloads equal. This
+is not yet canonical exact credit; the maintained inputs are undergoing
+cold comparison in six affected contexts.
+
+Initial scalar bounds emit **330/350B**, five fields, but reuse one float
+stack slot and keep size in ESI across comparisons. Two ordinary `IbVec2`
+values for minimum/maximum restore the target **16B** frame, complete bound
+stores before comparisons and **size EAX / position EDX**. Comparing stored
+player bounds on the left also restores target operand order. That source
+emits **338B**: the first GUI failure's shared zero-return block is emitted
+before the hit path, unlike the target's final zero return. Those private
+inputs/producer/complete observations are `enemy-rectangle-vector-bounds*`.
+
+A normal conditional hit branch, graze `else` branch and final `return 0`
+produce **350B** with all ordinary bytes equal after the five address fields
+are replayed. No artificial memory access, padding, ABI hint or profile
+change is involved. Whole-owner evidence:
+`enemy-rectangle-shared-zero-observations.{json,asm}` and
+`enemy-rectangle-shared-zero-diagnostic.json`; source/producer/log share the
+same prefix. The diagnostic explicitly remains `accepted_exact: false`.
+Both independently read target constants, half and 24.0, match actual
+candidate data bytes. Source class names remain provisional.
+
+The centered box's target locals also show repeated 12B spacing between
+XY values. A bounded existing-ZunVec3 experiment leaves Z untouched but
+emits **526/660B**, still with an extra negative-half field; it does not
+recover the target stack layout. Reusing positive halves for negation in
+that experiment gives **514B / six fields**. These vector sources are
+unadopted (`enemy-centered-three-vectors*`, `enemy-rectangle-vector-bounds*`).
+The simpler maintained scalar body with derived negative halves emits
+**527/660B / six fields** in the final private context. This removes the
+spurious negative-half pool identity; it does not settle the missing float
+copy boundaries or aligned frame.
+
+The first canonical compile failed because the new IbVec2 declaration lacked
+its direct `InterpBatch1.hpp` include. Failure is preserved in
+`enemy-rectangle-collision-build.log`; the corrected complete build is
+`enemy-rectangle-collision-resume.log`. No failed build received a receipt.
+That earlier scalar-source result and inputs remain separate as
+`enemy-rectangle-initial-*`. After adopting the zero candidate and derived
+negative halves, `enemy-rectangle-replay.py` cold-builds all **six contexts /
+16 owners**; no old collision receipt is reused. Source/header inputs stay
+fixed until completion. Exact remains **1534 / 121396B** while it runs.

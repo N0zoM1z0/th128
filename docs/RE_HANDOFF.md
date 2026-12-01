@@ -3,24 +3,33 @@
 Updated 2026-12-01 after the complete bounded item/collision replay.
 Exact remains **1534 / 121396B**; native product closure is still open.
 
-## Active rectangle collision join
+## Active rectangle collision verification
 
-After pushed checkpoint `474bcce`, two more complete owners are being joined:
-rectangle **0x0043C410 / 350B / five fields**, centered rotated box
-**0x0043CB30 / 660B / six fields**. The Player view now exposes observed
-+0xF1C/+0xF28 bounds. Fixed graze fallback is +/-24, independently read;
-the centered owner uses +/-length/2 on X and +/-width/2 on Y. No incoming
-reference for the latter was found; its retention/ownership remains open.
-See the latest [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) section for full evidence.
+After pushed checkpoint `474bcce` and knowledge checkpoint `08aeed7`, two
+complete owners are joined: rectangle **0x0043C410 / 350B / five fields**,
+centered rotated box **0x0043CB30 / 660B / six fields**. The rectangle's
+ordinary IbVec2 bounds plus shared final zero return yield a **private 350B
+zero-difference candidate**, all five fields and both literal payloads equal.
+Evidence: `enemy-rectangle-shared-zero-diagnostic.json` and matching complete
+observations. No exact credit has been entered pending canonical verification.
+The centered scalar source emits **527/660B / six fields** privately; existing
+3D XY-local trials are unadopted. See the latest knowledge section.
 
-The first current collision context is cold-building in tool session 42301,
-log `.analysis/enemy-rectangle-collision-build.log`. Scope
-`.analysis/enemy-rectangle-affected-units.json` selects **16 frontiers /
-six linked contexts**, with no accepted owner. After inspecting that first
-context, complete the other five unchanged inputs. Source/probe/header and
-new ledgers are pending. The prior replay below belongs to `474bcce` inputs.
-Do not start another reset replay or repeat the unchanged radius-accessor
-hypothesis: it produced byte-identical 226B circle code and was unadopted.
+Tool session **56650** is running the final cold replay:
+`.analysis/enemy-rectangle-replay.py`, log `enemy-rectangle-replay.log`,
+results `enemy-rectangle-replay-results.json`. Scope
+`enemy-rectangle-affected-units.json` selects **16 frontier owners / six
+linked contexts**, no existing accepted owner. All six cold-build against
+fixed current source; do not reuse the earlier scalar collision receipt.
+The first compile's missing direct IbVec2 include is corrected; preserve
+`enemy-rectangle-collision-build.log` failure and `-resume.log` separately.
+Source/probe/header and two new ledgers are still pending their checkpoint.
+
+After all 16 comparisons finish, inspect the rectangle's official complete
+result and candidate literal bytes. Enter exact only after canonical zero,
+then update tracking/progress and commit/push the explicitly owned source
+changes. Preserve the unrelated ECL probe and original untracked drafts.
+The prior replay below belongs to `474bcce` inputs and need not be repeated.
 
 ## Current checkpoint and comparison scope
 
