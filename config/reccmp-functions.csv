@@ -987,6 +987,8 @@ PrInputFlags::IsFlag50ACSet,0x0043E520,function
 PrInputFlags::Get11C0,0x0043E540,function
 PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
+th128::DamageShot::CollectHit,0x0043EB20,function
+th128::CollectEnemyFrameDamage,0x0043FBF0,function
 Spinner::Randomize,0x00440640,function
 PrPlayerExact::ClearTargetId,0x00440720,function
 PrBulletHit::AddField18,0x004407C0,function

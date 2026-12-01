@@ -8901,3 +8901,68 @@ rejecting first field placement 610 versus 609. Its current report is
 `.analysis/enemy-vector-ending-current-code-diff.txt`; the full tail stays
 in scope. No tool, compiler profile, ECL source, exact ledger or progress total
 changed, and the preexisting dirty probe and 186 untracked drafts remain.
+
+
+## Damage providers in the real enemy caller context
+
+Target: original JP TH128 v1.00a; compiler: VC10 RTM `/GL`. The complete
+959B collector at 0x0043FBF0 and 563B shot-hit owner at 0x0043EB20 now have
+maintained natural source in `src/EnemyFrameDamage.cpp`. They remain linked
+frontiers. The collector has three stack parameters and `RET 12`; the shot
+member's private target inputs are shot EDI, minimum EAX, maximum EDX and
+enemy position on the stack (`RET 4`). The indirect callback uses player ECX,
+shot EDX and the stack position parameter, represented as a three-argument
+`__fastcall` function pointer.
+
+The canonical contracts cover the whole target extents and all **19/16**
+fields. The four collector gauge references bind `g_Ow9Game + 0xAC`, not a
+new overlapping global. The recipes join the real timer, GUI projection, ANM
+helper, ANM resource and sound providers with their original per-source
+profiles. `CbmAddPower` remains a declared external boundary; the existing
+unmapped body in `src/CleanBatchM.cpp` is not duplicated. The same bodies
+are joined into both enemy frame contexts. No shared ANM source or accepted
+owner's compilation context changes, so the previous 105-owner replay is
+not repeated.
+
+Full attested reviews: `.analysis/enemy-frame-damage-review.txt` and
+`.analysis/enemy-damage-shot-review.txt`; target field inventory:
+`.analysis/enemy-damage-target-field-inventory.json`. The earlier private
+measurements and failures above are historical, not canonical acceptance.
+
+Two further private vector-operator hypotheses were rejected: passing the
+addition RHS by value emits **827/783B**, and returning a named local from
+`IbVec3::operator+` emits **787/783B** with more ordinary instruction
+differences. Sources, build logs and JSON/ASM/diffs use
+`.analysis/enemy-vector-rhs-value*` and `enemy-vector-operator-local*`.
+Neither changes the maintained operator or earns exact credit.
+
+The shot target splits its final negative-Y rejection across the type-2 and
+other-type paths (0x0043EBC3..0x0043EBFB), while the current natural source
+folds it into one check. Its early amount local is also stack-resident from
+the entry; the candidate reuses an argument slot later. These are unresolved
+source/context clues, not permission to insert redundant branches or dummy
+storage. The timer's current 30B emission specializes `% 4`; restoring its
+generic 33B target requires evidence for real consumers or ownership, not
+an artificial variable-modulus caller.
+
+The canonical cold integration completed all **three contexts / five selectors**.
+Collector **914/959B** has 19 decoded fields but a missing gauge reference
+and an extra negative-half literal. Shot **551/563B**, enemy frame
+**4452/4609B**, composer **276/300B** and pair **577/607B** have the complete
+16/135/2/4 symbol/addend identity counts. Every whole-owner comparison rejects
+its extent; `matches.csv` is unchanged. Producer/check logs and exhaustive
+field diagnostics are `.analysis/enemy-damage-canonical-{build,check}.log`
+and `.analysis/enemy-damage-canonical-fields.json`; full observations use
+`enemy-damage-canonical-{owner,frame,math}.{json,asm}`. The support-only ANM
+update in these contexts is 13208B; the maintained ANM update frontier
+remains its separate canonical context's 13628B candidate.
+
+Target 0x0043FE68..0x0043FE6D and 0x0043FEA3..0x0043FEA8 negate loaded
+width/height before multiplying by the positive half constant. A private
+trial writes `(double)(-area->width)` / height rather than negating after
+the double conversion. It removes the absent-target negative-half literal,
+but the complete collector shrinks to **898/959B and 18/19 fields**, still
+missing the fourth gauge reference. No exact improvement is proved, so it
+is retained as an unadopted expression/context hypothesis. Inputs, builder,
+producer and observations use `.analysis/enemy-damage-negate-float*`; its
+artifact family is `build/wip/EnemyDamageNegateFloat`.

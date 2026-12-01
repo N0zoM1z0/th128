@@ -1,18 +1,20 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after the shared-vector integration and damage-caller ABI
-repair. The affected cold replay is complete; no build or query is pending.
-All **105 retained exact owners / 10,501 owned bytes / 29 contexts** passed
-with zero differences. The integration adds no exact credit. The two enemy
-contexts and the separate ANM update frontier were also cold-built; the five
-related frontier selectors still reject their owned lengths. The Ending
-interpreter also remains a field-placement frontier in its rebuilt context.
+Updated 2026-12-01 after maintaining the real enemy damage providers. All
+**three affected frontier contexts** were cold-built; all five full-owner
+comparisons reject their lengths. No exact credit was added. No build is
+pending. The canonical collector/shot candidates are **914/959B and 551/563B**;
+the enemy frame/composer/pair remain **4452/4609B, 276/300B and 577/607B**.
 
-Replay selection: `.analysis/enemy-vector-affected-units.json`. Complete
-producer: `.analysis/enemy-vector-affected-replay.log`; per-owner results:
-`.analysis/enemy-vector-replay-UNIT.{json,err}`. It ends with `passed 105
-affected accepted owners`. Do not repeat that replay for unchanged inputs.
-Final enemy ABI producer: `.analysis/enemy-damage-abi-build.log`.
+Current producer: `.analysis/enemy-damage-canonical-build.log`; comparison
+summary: `.analysis/enemy-damage-canonical-check.log`; complete decoded fields
+and identity/addend inventories: `.analysis/enemy-damage-canonical-fields.json`.
+The per-unit strict comparison outputs use `enemy-damage-canonical-UNIT`.
+These source changes affect only the selected frontier contexts. The earlier
+shared-vector replay already passed **105 accepted owners / 10,501B / 29
+contexts**, with zero differences; do not repeat it for unchanged inputs.
+Its selection/results remain `enemy-vector-affected-*` and
+`enemy-vector-replay-UNIT.{json,err}`.
 
 ## Resume and accepted state
 
@@ -34,8 +36,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1533 exact / 121203B**, including **1499 authored / 119829B**; **1670 source
-mappings**, **135 authored source frontiers**. The native product is not yet
+**1533 exact / 121203B**, including **1499 authored / 119829B**; **1672 source
+mappings**, **137 authored source frontiers**. The native product is not yet
 linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Four historical claims / 399B remain withdrawn: `zun-timer-add` (97B),
@@ -53,6 +55,8 @@ frame owner, joining real providers to recover its code generation naturally.
 | Owner / unit | Maintained candidate and remaining issue |
 | --- | --- |
 | `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4452/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
+| Damage collector, 0x0043FBF0, `enemy-frame-collect-damage` | **914/959B**, 19/19 fields; extra negative-half literal and one missing gauge reference, frame/alignment differs. |
+| Shot hit, 0x0043EB20, `enemy-damage-shot-collect-hit` | **551/563B**, all 16 field identity/addend counts; clipping control flow, stack locals and timer specialization differ. |
 | `ComposePosition`, 0x00416030, `enemy-frame-compose-position` | **276/300B**, both fields; EDI receiver versus target ESI. |
 | `StepEnemyFramePair`, 0x0041EB00, `enemy-frame-step-pair` | **577/607B**, all four field identities; EDI input / EBX output, frame 0x2C versus target 0x28. Field offsets 21/67/303/497 versus 21/70/336/527. |
 | `AnmVm::Update`, 0x00459D90, `anm-vm-update-frame` | **13628/13604B**, 432/436 fields, frame 0xCC versus 0xEC; aggregate lifetimes and folded calls remain. |
@@ -61,7 +65,7 @@ frame owner, joining real providers to recover its code generation naturally.
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
 All listed candidates remain frontiers. The latest maintained enemy code is
-`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; six logical provider
+`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; five logical provider
 interfaces remain unresolved (including the mesh setter). Pair interpolation shares the real ECL easing
 body and preserves float rounding at vector products and partial sums.
 
@@ -103,12 +107,12 @@ trial outlined an extra call (539B); an inline setter remained 577B. Neither
 was adopted. See the latest section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
 for paths and the rejected POD vector experiment.
 
-The next source hypothesis is the **actual vector value-return interface**
-and original value-copy boundaries, reconciling the existing
-`TransitionStep<IbVec3>` candidate rather than creating another provider.
-The 959B damage collector is the next substantial opaque provider to join;
-its full target review is already retained. Keep all such candidates frontier
-until complete primary-owner linked comparisons pass.
+The next useful query is a complete review of `PrTimer::IsTickMultiple` at
+0x0043E2A0, then inspect real callers for generic modulus ownership. The
+current joined body specializes `% 4` to 30B versus the generic 33B target.
+Do not add artificial consumers, clobbers or ABI annotations to force it.
+The typed vector value-return trial remains available for later source-shape
+work; no shared ANM change is needed merely to review these damage bodies.
 
 The latest private typed vector trial reaches **783/783B**, all four field
 positions and 292 instructions, but still has ordinary instruction differences.
@@ -119,13 +123,21 @@ The unchanged template member body is also tested privately with real callers.
 A vector-base inheritance trial retains 783B but worsens the remaining code
 differences, so it is not adopted.
 
-A complete private damage/shot draft is now available at
-`.analysis/enemy-frame-damage-provider.cpp`. With real timer, GUI projection,
-ANM helper, sound and resource providers it emits **914/959B and 551/563B**.
-It corrects unordered FP branch behavior and rounds all four shot bounds,
-but still lacks target alignment, one gauge reload and matching field identities.
-It remains unmapped/unadopted. See the latest knowledge section before working
-on it; reuse the existing unmapped `CbmAddPower` draft rather than duplicate it.
+`src/EnemyFrameDamage.cpp` now maintains both complete bodies with partial
+player/shot/area views, using real timer, GUI projection, sound, ANM helper
+and resource providers. Contracts declare all 19/16 target fields; the gauge
+uses `g_Ow9Game + 0xAC`. The shot and the three original enemy owners have
+matching field identity/addend counts. The collector's equal field count
+hides an extra negative-half literal and a missing gauge reference.
+These counts do not settle placement or bytes. `CbmAddPower` stays an
+external declaration; do not duplicate its existing unmapped body.
+
+The private float-negation trial removes the extra negative-half literal,
+but emits **898/959B, 18/19 fields** and still lacks one gauge reload. It is
+not adopted; source, builder and observations use
+`.analysis/enemy-damage-negate-float*` / `build/wip/EnemyDamageNegateFloat`.
+No artificial address escape or redundant clipping branch was added.
+
 The prepared `.analysis/ending-args-view/` source trial has not been built.
 Its context has now been rebuilt and is available for a bounded private trial,
 if work returns to the Ending dispatch frontier.
@@ -162,16 +174,19 @@ The separate current frontier contexts/selectors are:
 
 | Build context | Compare selectors |
 | --- | --- |
+| `enemy-frame-collect-damage` | `enemy-frame-collect-damage`, `enemy-damage-shot-collect-hit` |
 | `enemy-frame-update` | `enemy-frame-update`, `enemy-frame-compose-position` |
 | `enemy-frame-step-pair` | `enemy-frame-step-pair` |
 | `anm-vm-update-frame` | `anm-vm-update-frame` |
 | Already covered by accepted ANM color context | `anm-vm-transition-vector3-linked` |
 
-Both enemy recipes explicitly preserve the ANM support source's `/Ob1`.
+All three enemy recipes preserve each support source's original profile,
+including the ANM support source's `/Ob1`. The new damage source and real
+timer, GUI projection and resource providers are shared by those contexts.
 EclVmRun/EclRunMath sources were not changed in this pass, so their separate
 ECL caller context is unaffected; do not replay it for these changes.
 
-Current observations use `.analysis/enemy-vector-frame-class.*`,
+Prior vector-integration observations use `.analysis/enemy-vector-frame-class.*`,
 `enemy-vector-math-final.*`, `enemy-vector-anm-final.*`, and
 `enemy-damage-abi-{frame,math}-final.*`; strict comparisons reject all new
 frontier owned lengths. `.analysis/enemy-vector-final-field-counts.json` confirms
