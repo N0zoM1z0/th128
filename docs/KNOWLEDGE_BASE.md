@@ -9206,8 +9206,13 @@ all ordinary bytes matching; it has no new canonical credit.
 
 Complete target review: `.analysis/zun-timer-natural-repair-target-review.txt`.
 Private sources are `zun-timer-natural/ZunTimerCommonTail.cpp` (81B Add)
-and `ZunTimerDoubleFast.cpp` (103B Add); current input `ZunTimer.cpp` is the
-latter. Producers/observations use `zun-timer-natural-{build.log,common-tail-
+and `ZunTimerDoubleFast.cpp` (103B Add). A subsequent ordinary inline
+conversion helper taking `const float &` also emits **103/97B**, with the
+same parameter-slot rounding and four fields; reference qualification does
+not recover the target storage sequence. It is not adopted. Snapshot:
+`ZunTimerReferenceRead.cpp`; producer: `zun-timer-natural-reference-read-build.log`;
+current observations: `zun-timer-natural-observations.{json,asm}`. The private
+current `ZunTimer.cpp` is this reference-helper variant. Earlier producers/observations use `zun-timer-natural-{build.log,common-tail-
 observations.*,double-fast-build.log,double-fast-observations.*}`. Shared
 ZunTimer source/probe/recipes are not edited. A real repair reaches **182
 retained exact owners / 20,703B / 42 contexts**, before frontier consumers;
