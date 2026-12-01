@@ -194,6 +194,7 @@ AnmSlots::ReleaseBullet,0x00408330,function
 EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
+th128::BulletFrameOwner::Update,0x00408640,function
 Bullet::AccelStep,0x0040AB90,function
 Bullet::AccelStepEx,0x0040ACD0,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
@@ -976,6 +977,7 @@ th128::EnemyFramePlayer::CollideBox,0x0043C660,function
 th128::EnemyFramePlayer::CollideCenteredBox,0x0043CB30,function
 th128::EnemyFramePlayer::ApplyCollisionHit,0x0043D0C0,function
 th128::PlayerStageResetState::RebuildOptions,0x0043D380,function
+th128::RegisterPlayerGraze,0x0043E090,function
 PrIncGrazeClamped,0x0043E140,function
 Angle::operator+,0x0043E160,function
 PrAngleDiffA,0x0043E180,function

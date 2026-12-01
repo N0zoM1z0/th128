@@ -9941,18 +9941,35 @@ broader API-root proposal in `bullet-frame-value-api-source/` was not used;
 the maintained bullet probe calls only Update.
 
 Direct timer scale reads and float/double vector-scalar overloads give
-**1812/1804B / 63 fields** privately. It still has an aligned **0x30** frame
-versus target's unaligned 0x20, and unresolved call conventions/copy scheduling.
+**1812/1804B / 63 fields** privately. Unlike the preceding 1864B variant,
+its inventory does **not** match: two TimeScale references are missing and
+two float-vector helper calls remain outlined. It still has an aligned
+**0x30** frame versus target's unaligned 0x20, and unresolved call
+conventions/copy scheduling. Rechecked identities/types/addends are in
+`bullet-frame-scalar-types-final-inventory.json`; the preceding variant's
+inventory must not be carried forward to this different source shape.
 No exact credit is claimed. Source-shape snapshots, build logs and full
 PDB/code/field observations are `bullet-frame-{initial,helper,state-body,
 value-api,scalar-types}*`. The first method's cookie was removed through
 meaningful vector value construction; compiler profiles were unchanged.
 
 New source mappings/recipes select only **two new owners / two linked
-contexts**: `bullet-frame-update` and `player-graze-register`. Current cold
-producer is `bullet-frame-replay.py`, log/results share that prefix. All-kind
+contexts**: `bullet-frame-update` and `player-graze-register`. The completed
+cold producer is `bullet-frame-replay.py`; log/results share that prefix.
+The complete primary owner for bullet is **1744/1804B / 61 fields**, rejected
+on size. Its inventory additionally lacks two CamPos address arguments, while
+the two outlined vector helper calls remain. The support bullet in graze's
+context emits 1684B; neither support nor private measurements replace primary
+Oracle evidence. Final full observations are
+`bullet-frame-final-<unit>-observations.{json,asm}`; rechecked inventories are
+`bullet-frame-*-final-inventory.json`.
+
+Graze's primary context is **163B / 11 fields**, rejected on field positions;
+full private diagnostic `bullet-frame-final-graze-diagnostic.json` confirms
+11 identity/type/addend counts and **73 complete-extent byte differences**.
+Both rejection .err files are retained. Both new receipts and the old rectangle
+receipt verify, and all **1706** preexisting recipes are unchanged. All-kind
 scope is `bullet-frame-all-kinds-scope.json`; no existing accepted source
-context consumes the six new source/header/probe files. The prior rectangle
-exact and its old affected replay retain unchanged inputs. Source ledgers
-now describe **1685 mappings / 148 authored frontiers**, with **1535 exact /
-121746B** unchanged while these two canonical builds finish.
+context consumes the six new source/header/probe files. No full-game replay
+was run. Source ledgers now describe **1685 mappings / 148 authored frontiers**,
+with **1535 exact / 121746B** unchanged. Native product closure remains open.

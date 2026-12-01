@@ -3,7 +3,7 @@
 Updated 2026-12-01 after accepting the complete **350B rectangle collision**.
 Canonical exact is now **1535 / 121746B**. Native product closure remains open.
 
-## Active bullet-frame and graze join
+## Bullet frame and graze source checkpoint
 
 New source/headers/probes represent the complete **1804B** bullet frame at
 0x00408640 and **163B** graze reward at 0x0043E090. The bullet view reuses two
@@ -12,23 +12,32 @@ states, the 20B owned table, ex loop, collision, motion, bounds and VM tail
 are retained. Literal checks establish cancel velocity factor **10.0** and
 timeout step **-1.0f**. No shared timer/header definition changed.
 
-Private final input emits **1812/1804B / 63 fields**; 57 external identity
-counts and six local fields match, but offsets and ordinary bytes remain
-unmatched. Graze still emits **163B / 11 identities / 73 full byte differences**.
-Reusing the startup typed view and a position-member experiment did not
-improve that result. Both are frontier source mappings; no new match row.
-See the latest knowledge sections and `bullet-frame-scalar-types*` evidence.
+Final primary contexts give **1744/1804B / 61 fields** for bullet Update and
+**163/163B / 11 fields / 73 full replay byte differences** for graze. The
+Oracle rejects bullet's complete owner size and graze's field positions.
+Both remain source frontiers; matches.csv and all exact totals are unchanged.
+The 1684B bullet emission in graze's support context is a separate observation.
 
-The current serial cold build is tool session **99353**, PID **2131542**:
-`.analysis/bullet-frame-replay.py`, log `bullet-frame-replay.log`, results
-`bullet-frame-replay-results.json`. It builds only **two new contexts**,
-selecting `bullet-frame-update` and `player-graze-register`; the all-kind
-scope is `bullet-frame-all-kinds-scope.json`. The six new files are the two
-src cpp/hpp pairs and their two probes. No preexisting accepted input context
-is affected. Keep source inputs fixed until both builds/comparisons finish.
-Afterward inspect the full primary PDB/field results, review the explicit
-source/config/progress diff, then commit and push the new source checkpoint.
-Preserve the unrelated ECL probe edit and old untracked drafts.
+The private 1812B variant also remains nonexact: its 63 fields include two
+outlined vector-helper calls replacing two TimeScale references. Only the
+preceding 1864B variant matched external identity counts; that inventory does
+not carry forward. Final bullet context additionally lacks two CamPos address
+arguments. See `bullet-frame-*-final-inventory.json` and complete observations.
+
+`bullet-frame-replay.py` completed **two owners / two cold linked contexts**;
+log/results share that prefix, per-owner .err files retain both rejections.
+Complete primary/support PDB and field observations are
+`bullet-frame-final-<unit>-observations.{json,asm}`. Graze's complete diagnostic
+is `bullet-frame-final-graze-diagnostic.json`. Both new receipts and the prior
+rectangle receipt verify; all **1706** preexisting recipes are unchanged.
+Both COFF and linked recursive contracts select only the two new contexts:
+`bullet-frame-all-kinds-scope.json`. No full-game replay was run.
+
+Preserve the unrelated ECL probe edit and 186 old untracked drafts. Next
+bounded analysis is the unjoined ex methods at 0x0040AB10 and 0x0040ADF0;
+`bullet-ex-entry-review.{txt,log}` records the attested review. Scalar ownership
+at 0x0040CCF0 remains internal to AnmVmScript.cpp; trial any real shared exposure
+privately before changing its accepted consumers.
 
 ## Current checkpoint
 
@@ -74,26 +83,21 @@ Evidence under `.analysis/`:
 
 ## Next useful work
 
-The real 163B graze reward is reviewed at **0x0043E090**, with all 11 fields.
-A private game-view counter at g_Ow9Game+0x80 gives 163B and retains all 11
-field identities, but **73 full replay byte differences**. It also restores
-death's missing gauge reference in that support context (**368/369B / 18
-fields**). Using the existing independent counter declaration instead gives
-166B / ten fields and loses that reload. Neither private source is adopted.
-Original global object ownership is unresolved; do not add an address escape
-or merge/split globals just to recover alias effects. Full evidence:
-`player-graze-{provider,existing-counter}*` and the latest
-[knowledge section](KNOWLEDGE_BASE.md).
-
-A useful next bounded command is to inspect real object-base and field users:
+Inspect the complete ex-method review, then derive natural providers and
+compare only their new owner contexts and the two bullet/graze consumers:
 
 ```bash
-scripts/repo-python scripts/ghidra.py query .analysis/player-graze-state-users.txt xrefs_to 256 0x004B4CC0 0x004B4D40 0x004B4D6C
+sed -n '1,240p' .analysis/bullet-ex-entry-review.txt
 ```
 
-The 1804B bullet-state owner at 0x00408640 supplies four rectangle and two
-circle calls; its target/table evidence is `enemy-collision-caller-*`.
-It is a useful larger reconstruction entry after settling the counter view.
+Graze ownership trials through the existing startup view and a position member
+both preserve **163B / 11 identities / 73 byte differences**. The maintained
+free function uses the startup view. Independent-counter spelling gives
+166B / ten fields and loses a gauge reload. Target startup/replay/base-method
+users are in `player-graze-state-users*` and `player-graze-game-state-review*`;
+they do not settle original global object ownership. Do not merge/split globals
+or add address escapes merely to force alias effects.
+
 Keep all six gap bytes of the neighboring 737B owner at 0x0043CDD0: Ghidra
 lists only 731 addresses across three body ranges. No new source claim is
 made for that owner or the reviewed 561B laser-collision owner.
@@ -153,8 +157,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1535 exact / 121746B**, including **1501 authored / 120372B**; **1683 source
-mappings**, **146 authored source frontiers**.
+**1535 exact / 121746B**, including **1501 authored / 120372B**; **1685 source
+mappings**, **148 authored source frontiers**.
 The native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),

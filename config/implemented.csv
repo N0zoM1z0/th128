@@ -1524,6 +1524,7 @@ th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::AsciiNumberText::CreateCommaNumber
 th128::AwardGuiStageBonus
+th128::BulletFrameOwner::Update
 th128::Bz2LzssAddString
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
@@ -1613,6 +1614,7 @@ th128::Ow23MotherDraw
 th128::Ow23MotherInit
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
+th128::RegisterPlayerGraze
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame
 th128::RunGameThreadStartup
