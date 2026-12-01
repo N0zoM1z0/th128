@@ -880,8 +880,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425DB0,0x00425DC6,reviewed,high,gt-4b8a90-enable-both-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425DD0,0x00425E31,reviewed,high,gt-enemy-reset-timer-lists-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425E40,0x00425E5D,reviewed,medium,game-thread-construct-boundary,"Complete attested 30B owner 0x00425E40..0x00425E5D; padding neighbors, no incoming or interior refs. Factory 0x00426910 repeats member initialization and allocates 0x78; medium confidence retained."
-0x00425E60,0x0042641A,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00425E60..0x0042641A (1467 bytes) ends with ret; then padding-then-start 0x00426420
-0x00426420,0x00426424,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00426420..0x00426424 (5 bytes) ends with jmp; then padding-then-start 0x00426430
+0x00425E60,0x0042641A,reviewed,high,game-thread-startup-boundary,Complete attested 1467B span 0x00425E60..0x0042641A; no interior references; padding neighbors and sole entry jump from 0x00426420.
+0x00426420,0x00426424,reviewed,high,game-thread-startup-entry-boundary,Complete 5B jump 0x00426420..0x00426424; padding both sides; factory 0x00426910 passes address to launcher 0x00434CB0; no interior references.
 0x00426430,0x00426900,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00426430..0x00426900 (1233 bytes) ends with ret; then padding-then-start 0x00426910
 0x00426910,0x0042697C,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x00426910..0x0042697C (109 bytes) ends with ret; then padding-then-start 0x00426980
 0x00426980,0x004269A5,reviewed,high,gt-game-thread-destroy-global-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1175,7 +1175,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00434CB0,0x00434D2D,reviewed,high,csa_start_loader_thread-boundary,Direct target extent
 0x00434D30,0x00434D3D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434D30..0x00434D3D (14 bytes) ends with ret; then padding-then-start 0x00434D40; WEAK: no call, jump, pointer or vtable reference found"
 0x00434D40,0x00434E4A,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00434D40..0x00434E4A (267 bytes) ends with ret; then padding-then-start 0x00434E50; WEAK: no call, jump, pointer or vtable reference found"
-0x00434E50,0x00434EAC,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00434E50..0x00434EAC (93 bytes) ends with ret; then padding-then-start 0x00434EB0
+0x00434E50,0x00434EAC,reviewed,high,loading-screen-finish-boundary,Complete attested 93B owner 0x00434E50..0x00434EAC; no interior refs; one startup call at 0x004263D9 supplies base 0x004D2E68 in EDI.
 0x00434EB0,0x00434FBA,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00434EB0..0x00434FBA (267 bytes) ends with ret; then padding-then-start 0x00434FC0; WEAK: no call, jump, pointer or vtable reference found"
 0x00434FC0,0x0043501B,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434FC0..0x0043501B (92 bytes) ends with ret; then padding-then-start 0x00435020; WEAK: no call, jump, pointer or vtable reference found"
 0x00435020,0x00435020,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00435020..0x00435020 (1 bytes) ends with ret; then padding-then-start 0x00435030; WEAK: no call, jump, pointer or vtable reference found"

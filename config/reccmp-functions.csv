@@ -649,6 +649,8 @@ GtLaserMgr::DeleteAll,0x00425D60,function
 GtPairChainB::EnableBoth,0x00425DB0,function
 GtEnemyTimerMgr::ResetTimerAndLists,0x00425DD0,function
 th128::FrameThreadState::FrameThreadState,0x00425E40,function
+th128::RunGameThreadStartup,0x00425E60,function
+th128::GameThreadStartupEntry,0x00426420,function
 GtGameThread::DestroyGlobal,0x00426980,function
 GtGameThread::DestroySelf,0x004269B0,function
 th128::RunGameThreadFrame,0x004269D0,function
@@ -850,6 +852,7 @@ AnmFogState::Enable,0x00434A70,function
 AnmFogState::Disable,0x00434AB0,function
 CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
+th128::LoadingScreenState::Finish,0x00434E50,function
 AnmSpriteViewport::Set2DView,0x00435090,function
 th128::Zc2StageCamOwner::InitGameCameras,0x00435370,function
 th128::Zc2InitMenuCameras,0x00435660,function

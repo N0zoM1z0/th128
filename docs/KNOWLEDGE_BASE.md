@@ -6174,3 +6174,118 @@ flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.p
 flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit game-thread-frame
 scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
 ```
+
+
+## Startup loading cleanup exact and explicit player receiver (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM /GL /Ob1 /Oy-,
+`LoadingScreenState::Finish` is exact at 0x00434E50..0x00434EAC (93B).
+The canonical three-TU build uses the real AnmManager.cpp, not a substitute
+StopVm function. All eleven address fields and the complete primary-TU PDB
+contribution replay with zero differences in
+`.analysis/loading-screen-cleanup-canonical.result.json`.
+Build evidence: `.analysis/loading-screen-cleanup-canonical-build.log`.
+Its generic probe also exercises arbitrary interrupt values; the compiler
+naturally keeps the target private EBX interrupt / EDI receiver conventions.
+
+The sole startup call at 0x004263D9 supplies 0x004D2E68 in EDI. The callee
+checks +0x93C (global 0x004D37A4) for state one, sends interrupt one to the
+three IDs at 0x004B8A68/6C/70, zeros those IDs and state, then conditionally
+clears the flag at 0x004D2E24. This is loading-screen cleanup, not an input
+mode setter. The failure path in the startup owner instead sends interrupt
+two and leaves state two. Fresh complete callee/interface review is in
+`.analysis/game-thread-startup-new-callees.txt`. The partial state base and
+source type names remain hypotheses; no complete Supervisor layout is claimed.
+
+That review also exposed a concrete error in the previous frame/reset
+frontiers: the 2168B function at 0x0043D380 reads its incoming EDI player
+receiver (for example at 0x0043D3DC), whereas their old `RebuildFramePlayer()`
+declaration passed no receiver. Calls are now explicit
+`PlayerStageResetState::RebuildOptions()` calls. The method's natural source
+thiscall remains a hypothesis; its target private EDI interface still needs
+the real body/link context. No fastcall/register declaration is used to force
+it. Interface evidence: `.analysis/game-thread-frame-callees-review.txt`
+(the complete entry through this first EDI use is present; the larger body
+listing is truncated) and `.analysis/game-thread-construction-full-span.txt`
+(the startup loads the player into EDI immediately before 0x004260CB).
+Earlier 399B/1191B/1188B measurements used the old missing-receiver declaration
+and are historical, not evidence for the corrected sources.
+
+`src/GameThreadStartup.cpp` now maintains the whole 1467B startup control flow,
+with a 152-field canonical frontier `game-thread-startup`. It waits for ANM
+availability with exit checks, delivers interrupt two and calls the real
+interface `AnmVm::Update()` (0x00459D90), initializes score/power/lives,
+registers Calc 11 / Draw 62, copies the 60B settings, creates/restarts stage
+systems, handles BGM and waits, then performs success/failure cleanup. The
+last 0x0040E5B0 call uses the frame itself as a chain-pair owner; the real
+30B EnableChains body is present without a duplicate exact ledger claim.
+The five-byte 0x00426420 entry forwards to this complete real candidate.
+The original C++ callback type bridge through the shared task launcher
+remains unproved, and no incompatible callback cast is introduced.
+
+Six factories and the loading-screen cleanup are completely reviewed
+in `.analysis/game-thread-startup-new-callees.txt`; they remain opaque
+boundaries, not fake implementations. In particular 0x00441000 consumes
+replayMode and 0x00403990 consumes stageArgument as stack arguments, despite
+the old startup decompilation omitting them. Existing typed EhBatchA/GUI/
+Card/BGM declarations are reused. Full startup target evidence remains
+`.analysis/game-thread-construction-full-span.txt`; decompilation is only
+a hypothesis. Original allocations, class names and TU partition are not
+inferred from diagnostic success.
+
+The first six-TU diagnostic emits 1424B/361 instructions versus 1467B/366,
+without target eight-byte stack alignment. Giving the actual power conversion
+a used double quotient leaves that code shape unchanged; do not repeat it
+as an alignment workaround. Evidence:
+`.analysis/game-thread-startup-{first,named-quotient}.log`. That first candidate
+also exposed default double-member alignment moving FPS stores to +0x28/+0x30.
+The reviewed target stores at +0x24/+0x2C. Only StartupFps now uses local
+four-byte packing, with an offset assertion; no compiler profile changes.
+
+New startup consumes LoadingScreenCleanup.cpp/header, GameThreadFrame.hpp,
+PlayerStageReset.hpp, AnmManager.cpp, Chain.cpp and AnmVm.cpp. Preserve AnmVm's
+established no-/Ob1 profile. PlayerStageReset edits also require the frame;
+GameThreadFrame.hpp edits require the constructor and startup. These four
+contexts are the bounded affected build scope. The cleanup's separate
+three-TU exact context is unchanged by the later frame/player header edits.
+
+
+The final packed-FPS canonical startup still emits 1424B/361 instructions,
+now with the correct +0x2C/+0x24 stores; its full-owner comparator rejects
+1424/1467. Evidence: `.analysis/game-thread-startup-canonical-shape.log`,
+`.analysis/game-thread-startup-canonical-compare.log` and
+`.analysis/game-thread-startup-packed-fps-build.log`. The complete 5B entry
+passes its canonical owner and sole REL32 field replay in
+`.analysis/game-thread-startup-entry-canonical.result.json`. This grants five
+entry bytes, not startup-body, launcher, factory or runtime closure credit.
+
+After correcting the player receiver, the canonical frame is 1200B/343
+instructions versus 1227B/342, retaining AND ESP,-8 / SUB ESP,0x5C; reset is
+401B/87 versus 399B/86. Their full-owner comparisons reject both. Evidence:
+`.analysis/game-thread-frame-receiver-{shape,compare}.log` and
+`.analysis/player-stage-reset-receiver-{shape,compare}.log`. The changed
+FrameThreadState header also caused its exact 30B constructor to be rebuilt
+and compared, passing in
+`.analysis/game-thread-startup-affected-constructor.result.json`.
+Initial affected build evidence:
+`.analysis/game-thread-startup-affected-canonical-build.log`; the subsequent
+FPS-only header fix rebuilt only the six-TU startup family. No unchanged
+exact family was cold-replayed. The only new credit is 93B cleanup plus 5B
+entry. Future edits use the bounded commands:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit loading-screen-finish
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit game-thread-startup-entry --unit game-thread-startup
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup-entry
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup
+```
+
+
+One bounded inline-power-setter hypothesis was also measured. Calling a real
+inline clamping helper separately for 0/200/400 emits 1420B/360 instructions,
+still without the target prologue and without a full match. The original
+factored source is restored exactly; its canonical receipt verifies current
+inputs, so no redundant cold replay is needed. Failed source and diagnostic:
+`.analysis/game-thread-startup-inline-power.cpp` and
+`.analysis/game-thread-startup-inline-power.log`. Do not repeat that extraction
+without new evidence for the original helper/context.

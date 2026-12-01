@@ -27,6 +27,7 @@ struct FrameThreadState {
     int replayMode;
 
     FrameThreadState();
+    void EnableChains();
 };
 
 typedef char FrameThreadStateSize[(sizeof(FrameThreadState) == 0x78) ? 1 : -1];
@@ -105,7 +106,6 @@ void ResetFramePlayerState();
 void __stdcall ClearFrameEnemies(FrameChainOwner *manager);
 void PrepareFrameReplay();
 void RebuildFrameGui();
-void RebuildFramePlayer();
 void __stdcall ShutdownFrameTransition(SceneFlashOwner *transition);
 int __stdcall RunGameThreadFrame(FrameThreadState *frame);
 int __fastcall GameThreadFrameCallback(void *frame);

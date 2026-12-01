@@ -28,7 +28,7 @@ void ResetFramePlayerState() {
     CbdUpdateMeterA(g_PlayerStageResetGui,
         g_GuiRewardState.lives, g_GuiRewardState.lifePieces);
     Zc3PlayerStartAllOptionAnms(reinterpret_cast<Zc3Player *>(player));
-    RebuildFramePlayer();
+    player->RebuildOptions();
     player->scale87B0 = 1.0f;
     SetResetTimer(&player->timer43910, 0);
 }

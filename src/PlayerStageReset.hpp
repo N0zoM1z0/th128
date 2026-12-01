@@ -23,11 +23,12 @@ struct PlayerStageResetState {
     unsigned char unknown438F0[0x0C];
     ZunTimer timer438FC;
     ZunTimer timer43910;
+
+    void RebuildOptions();
 };
 
 extern PlayerStageResetState *g_PlayerStageReset;
 extern CbdMeterOwner *g_PlayerStageResetGui;
 void ResetFramePlayerState();
-void RebuildFramePlayer();
 
 } // namespace th128

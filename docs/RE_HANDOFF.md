@@ -1,10 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 30B game-thread constructor at 0x00425E40,
-including both call fields. The 79B two-bomb-piece grant, 35B screen-coordinate
-and 61B life-piece owners remain exact. Score-display update is a full 278B
-frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
+Latest exact scope: loading-screen cleanup at 0x00434E50, 93B and eleven
+fields, and the 5B startup entry at 0x00426420 (one jump field).
+The 30B game-thread constructor, 79B two-bomb-piece grant,
+35B screen-coordinate and 61B life-piece owners remain exact. Score-display
+update is a full 278B frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,6 +18,33 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/LoadingScreenCleanup.cpp`: exact `loading-screen-finish`, complete
+  93B / eleven fields. Success sends interrupt one to three loading VM IDs,
+  clears IDs/state and the visible flag; startup failure uses interrupt two
+  and state two. This replaces the earlier input-mode interpretation.
+  Evidence: `.analysis/loading-screen-cleanup-canonical.result.json`.
+  Its three-TU context uses the real AnmManager.cpp and remains independent
+  of frame/player header edits. Those ANM changes now require this consumer.
+
+- `src/GameThreadStartup.cpp`: complete 1467B / 152-field frontier and the
+  exact 5B forwarding entry at 0x00426420 (one REL32 field). The worker
+  remains 1424B / 361 instructions versus 1467B / 366, with no body credit.
+  Evidence: `.analysis/game-thread-startup-entry-canonical.result.json` and
+  `.analysis/game-thread-startup-canonical-compare.log`. It includes waits,
+  game/score/power setup, chain and subsystem creation, BGM and both cleanup paths.
+  Its six-TU context uses the real cleanup, manager, Chain and update setter.
+  StartupFps uses observed four-byte member packing (+0x24/+0x2C doubles).
+  Worker and factory callback typing remain separate from exactness credit.
+  The existing launcher already has an exact canonical owner; its C++ bridge
+  to these zero-input plain-RET workers is still unresolved.
+
+  The old player-rebuild declaration omitted its real incoming receiver.
+  Frame, reset and startup now call PlayerStageResetState::RebuildOptions.
+  The 2168B target body is still absent. Next useful analysis:
+  `scripts/repo-python scripts/ghidra.py query .analysis/player-rebuild-full-span.txt review_span 0x0043D380 0x0043DBF7`.
+  Preserve ordinary source thiscall and recover private EDI through real
+  source/context; do not add a register hint or fake ABI declaration.
+
 - `src/GameThreadConstruction.cpp`: exact `game-thread-construct`, 30B at
   0x00425E40, both REL32 calls. Natural timer/config member initialization
   followed by whole-object memset reproduces the private EDI receiver.
@@ -25,9 +53,9 @@ carry no exact credit.
   has no known incoming references. Names/TU identity remain hypotheses.
   Evidence: `.analysis/game-thread-construct-canonical.result.json`.
 
-  Only its new three-TU context and the affected 15-TU frame need cold builds.
-  `GameThreadFrame.hpp` changes require both consumers; changes to
-  GuiLaserWave.cpp/header now additionally require this constructor context.
+  Constructor-only edits require its three-TU context. Shared
+  `GameThreadFrame.hpp` changes require constructor, frame and startup;
+  changes to GuiLaserWave.cpp/header additionally require construction.
   Next commands after constructor edits:
   `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit game-thread-construct`.
   Compare `game-thread-frame` explicitly after its affected build.
@@ -35,19 +63,21 @@ carry no exact credit.
 - `src/GameThreadFrame.cpp`: full `game-thread-frame` frontier, target
   1227B / 94 fields. It handles stage startup/restart, chain restoration,
   transition disposal, score updates and clocks. A used double time snapshot
-  now emits 1188B / 341 instructions and recovers target AND ESP,-8 / SUB ESP,0x5C. Context still arrives in EAX
+  retains target AND ESP,-8 / SUB ESP,0x5C. After the receiver correction,
+  it emits 1200B / 343 instructions; context still arrives in EAX
   rather than on the target stack, with different register allocation. The
   real Calc callback is registered at priority 11;
   its new 7B MOV/JMP form is not the exact target PUSH/CALL/RET. Keep the
   existing legacy 7B exact callback row. Evidence:
-  `.analysis/game-thread-frame-construction-compare.log`.
+  `.analysis/game-thread-frame-receiver-compare.log`.
 
 - `src/PlayerStageReset.cpp`: full `player-stage-reset` frontier, 399B /
-  twelve fields. Complete size/instruction count agree, but ESI save lifetime
-  and ID/global scheduling differ. Integer-first timer assignment and adding
-  the real reset body to the frame did not fix it. Both real ANM helpers have
-  zero normalized differences; the reset itself receives no exact credit.
-  Evidence: `.analysis/player-stage-reset-canonical-compare.log`.
+  twelve fields. The corrected receiver makes it 401B / 87 instructions
+  versus 399B / 86; receiver ABI and ID/global scheduling still differ.
+  Earlier timer-order and real-reset context experiments did not close it.
+  Earlier real-ANM helper diagnostics had zero normalized differences; the
+  reset itself receives no exact credit.
+  Evidence: `.analysis/player-stage-reset-receiver-compare.log`.
 
   The previous checkpoint cold-built its 15-TU frame, four-TU reset and
   two-TU destroy-entry contexts. Build and compare

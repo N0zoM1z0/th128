@@ -1541,6 +1541,7 @@ th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
 th128::FrameThreadState::FrameThreadState
+th128::GameThreadStartupEntry
 th128::GetGuiRoundedValue
 th128::GuiDialogObject::GuiDialogObject
 th128::GuiDialogScriptState::Tick
@@ -1570,6 +1571,7 @@ th128::IbInterp<IbInt3>::Step
 th128::InitializeGuiResources
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
+th128::LoadingScreenState::Finish
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
 th128::MotherLifecycle::~MotherLifecycle
@@ -1581,6 +1583,7 @@ th128::Ow23MotherDraw
 th128::Ow23MotherInit
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame
+th128::RunGameThreadStartup
 th128::SaClearD3DTexture
 th128::SaHitTestQuad
 th128::SaInitSoundThread

@@ -10,6 +10,7 @@
 #include "OpusWave14.hpp"
 #include "CardInf.hpp"
 #include "GuiScoreDisplay.hpp"
+#include "PlayerStageReset.hpp"
 #include "UpdateTimer.hpp"
 #include <string.h>
 #include <new>
@@ -66,7 +67,7 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
             RebuildFrameGui();
             SpPauseMgr::PauseBothChains();
             EnableRequiredPair(g_FramePlayer);
-            RebuildFramePlayer();
+            g_PlayerStageReset->RebuildOptions();
             EnableOptionalPair(g_FrameBullets);
             EmEnemyMgr::EnableBoth();
             EnableOptionalPair(g_FrameItems);
@@ -97,7 +98,7 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
         RebuildFrameGui();
         SpPauseMgr::PauseBothChains();
         EnableRequiredPair(g_FramePlayer);
-        RebuildFramePlayer();
+        g_PlayerStageReset->RebuildOptions();
         EnableOptionalPair(g_FrameBullets);
         EmEnemyMgr::EnableBoth();
         EnableOptionalPair(g_FrameItems);
