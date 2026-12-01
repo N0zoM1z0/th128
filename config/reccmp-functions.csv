@@ -401,6 +401,7 @@ th128::EndingOwner::Calc,0x00413650,function
 EclRet1_4136D0,0x004136D0,function
 th128::EndingCalcCallback,0x004136E0,function
 EclRet1_413720,0x00413720,function
+th128::EndingScriptState::EndingScriptState,0x00413730,function
 AsciiInf::StopPauseVm,0x00414170,function
 EclGetKeyHoldFrames,0x004141A0,function
 AnmHelpers::StopVmInterrupt2,0x004141C0,function

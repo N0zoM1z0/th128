@@ -1540,6 +1540,7 @@ th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunStack::Push
 th128::EndingCalcCallback
 th128::EndingOwner::Calc
+th128::EndingScriptState::EndingScriptState
 th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm

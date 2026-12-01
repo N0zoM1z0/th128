@@ -7663,11 +7663,13 @@ a calling-convention keyword on the declaration did not change its emitted QAE
 identity. No fabricated constructor ABI or helper body is retained.
 
 The [complete constructor review](../.analysis/ending-script-constructor-review.txt)
-shows three timer construction masks, a base vtable write at state +0xD0 followed
-by memset of the entire 0xF0 object, five VM creations with script strides 0x44,
+shows three timer construction masks, a ThreadInf-compatible member vtable write
+at state +0xD0 followed by memset of the entire 0xF0 object, five VM creations for
+scripts 68..72 (the earlier stride hypothesis is corrected below),
 three separate ID resolutions per VM, and timer resets. Do not repair the observed
 vtable clearing or fold the repeated resolutions based on an adjacent-game guess.
-The constructor is still declaration-only, not a maintained body or exact mapping.
+At that checkpoint the constructor was declaration-only, not a maintained body
+or exact mapping. The later construction section below records its maintained body.
 
 Private logs are `.analysis/ending-initialize-{first,reference,early-guard,status-local}-build.log`.
 The original positive guard gives 114B Calc with shared returns; a ternary gives
@@ -7692,3 +7694,83 @@ Calc fields are `ending-initialize-canonical-owners.json` and
 Totals become 1531 exact functions / 121187B, including 1496 authored functions /
 119792B, with 1658 source mappings and 126 authored frontiers. Only the new context
 was cold-built; prose/knowledge changes need diff review alone.
+
+## 2026-12-01: complete Ending state constructor and inlined EH provenance
+
+The original Japanese TH128 v1.00a state constructor at 0x00413730 now has a
+complete natural C++ body in EndingInitialization.cpp. Pinned VC10 RTM /GL produces
+its full 714B contribution. All eighteen address fields replay, including the
+owner-qualified EH address, real ThreadInf vtable, supervisor field addends and
+real allocation/script/registration call identities. Four ordinary bytes remain
+at offsets 278..281: target copies the returned ID from ESI into ECX before storing
+the slot; candidate stores the slot and reloads ECX from it. This remains a frontier,
+not exact. No padding, clobbers, assembly or incorrect ABI is introduced.
+
+The +0xD0 subobject is represented by the real ThreadInf member, followed by an
+unknown DWORD at +0xEC. The exact ThreadInf constructor/vtable and Stop mappings,
+and [member review](../.analysis/ending-state-member-review.txt), support this
+physical view; the original type name remains unknown. Earlier prose calling it
+a base vtable was a hypothesis. Its construction precedes whole-object memset,
+which overwrites that vtable; preserve the observed order.
+
+The target instruction at 0x00413802 is ADD EBX,0x44 after loading loop index i.
+Scripts are **68+i**, not i*68. The first private 754B draft and earlier prose
+misread that as a stride. No such body was credited. The maintained body corrects
+it, retains five VM creations, resolves each ID three times, writes bytes at
++0x4D0/+0x4D1 and state bit 0x10, then resets all three timers and sets flags/color.
+The inline creation adapter preserves resource evaluation before entering critical
+section 9 and captures the returned AnmId before leaving it. A single manager
+snapshot per VM preserves the target's lookup context across the three resolutions.
+The shared ANM and ThreadInf source implementations are unchanged.
+
+A real /GL constructor provider naturally recovers its two-stack-argument interface
+and RET 8. The owner initializer consequently improves from 522B to 521B. Its GUI
+register/completion-byte scheduling still differs, so equal size grants no credit.
+The existing 50B callback continues to pass; Calc retains its block-layout frontier.
+
+EH provenance is visible in target metadata. Attested
+[handler bytes](../.analysis/ending-state-eh-handler-bytes.txt) lead to FuncInfo at
+0x004AE17C; its [nine-DWORD descriptor](../.analysis/ending-state-eh-info-bytes.txt)
+ends in one. A caller built /EHsc with ThreadInf built under the older default
+support profile gives a descriptor ending zero and a 717B constructor with an
+extra normal-exit state write. Building the real inlined ThreadInf provider /EHsc
+recovers descriptor one and removes that three-byte write. This refines only the
+new consumer's support profile; standalone ThreadInf's 21B constructor cannot by
+itself distinguish that inlined EH requirement. Do not propagate the choice to
+unrelated contexts merely because their standalone bytes match.
+
+Removing /EHsc from the primary is a rejected measurement: constructor shrinks to
+678B and initializer to 484B by losing the target EH registration. The retained
+primary keeps /EHsc and /GL. The EH handler code and separately owned descriptor
+are analysis evidence here, not newly credited exact contributions.
+
+Private evidence is `.analysis/ending-state-construction-{first,find-return,
+capture-id,manager-snapshot,value-order,first-value,default-eh,thread-eh,
+scalar-lookup,raw-id}.log`.
+Forward-return lookup bodies recover control flow; explicit returned-ID capture
+recovers the pre-unlock value; manager snapshot reduces 737B to 717B; provider EH
+recovers 714B. An explicit first lookup from the named result changes register
+allocation unfavorably. Scalar IDs/lookup parameters give the same residual four
+bytes, so the maintained state keeps its existing AnmId array view. Do not repeat
+these as arbitrary source-spelling or profile searches.
+
+The [same-primary-object control](../.analysis/ending-state-thread-default-control.log)
+relinks one verified canonical primary object with only ThreadInf recompiled under
+its default EH profile. Its [report](../.analysis/ending-state-thread-eh-control.json)
+records the shared object SHA-256, 717B/descriptor-zero versus 714B/descriptor-one.
+This isolates provider EH provenance from source spelling and caller compilation.
+The final eleven-TU canonical context declares /EHsc for ThreadInf while keeping
+all prior providers' profiles. Source/header changes affect all four Ending owners;
+no other context or shared source body changed.
+
+Final producer: [ending-state-final-canonical-build.log](../.analysis/ending-state-final-canonical-build.log).
+The [constructor result](../.analysis/ending-state-final-ending-script-state-constructor.json)
+accepts complete PDB ownership and all eighteen fields, then reports exactly four
+ordinary-byte differences at 278..281. The
+[existing callback](../.analysis/ending-state-final-ending-owner-calc-callback.json)
+remains exact over 50B/four fields. Initializer 521/521B and Calc 116/116B reject
+at exhaustive-field placement; their complete contributions and the constructor
+are in `ending-state-final-owners.json`. No new match row is added. Exact totals
+remain 1531 functions / 121187B (authored 1496 / 119792B); the new maintained body
+raises source mappings to 1659 and authored frontiers to 127. The native product
+remains unlinked and unvalidated.

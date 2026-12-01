@@ -62,3 +62,59 @@ int __stdcall InitializeEndingOwner(EndingOwner *owner) {
     return 0;
 }
 }
+
+#include "Supervisor.hpp"
+namespace th128 {
+namespace {
+inline AnmId CreateEndingStateVm(AnmResource *resource, const ZunVec3 *position, int scriptIndex) {
+    g_Supervisor.EnterCriticalSection(9);
+    ++resource->activeVmCount;
+    AnmVm *vm = AllocateAnmVm();
+    vm->scriptState = 23;
+    vm->stateFlags |= 2;
+    vm->position = *position;
+    resource->BindVmScript(vm, scriptIndex);
+    AnmId result;
+    result = vm->RegisterWorldVmAtTail();
+    g_Supervisor.LeaveCriticalSection(9);
+    return result;
+}
+inline AnmVm *FindEndingStateVm(AnmManager *manager, unsigned int id) {
+    if (id == 0) return NULL;
+    for (AnmVmListNode *node = manager->worldVms; node != NULL; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    for (AnmVmListNode *node = manager->uiVms; node != NULL; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    return NULL;
+}
+inline AnmVm *ResolveEndingStateVm(AnmManager *manager, AnmId &id) {
+    AnmVm *vm = FindEndingStateVm(manager, id.id);
+    if (vm == NULL) id.id = 0;
+    return vm;
+}
+inline void ResetEndingTimer(ZunTimer &timer) {
+    timer.Initialize();
+    timer.currentF = 0.0f;
+    timer.current = 0;
+    timer.previous = -1;
+}
+}
+EndingScriptState::EndingScriptState(const void *script) {
+    memset(this, 0, sizeof(*this));
+    ZunVec3 position = { 0.0f, 0.0f, 0.0f };
+    for (unsigned int i = 0; i < 5; ++i) {
+        AnmId created = CreateEndingStateVm(g_EndingAnmResource, &position, i + 0x44);
+        vms[i] = created;
+        AnmManager *manager = g_AnmManager;
+        reinterpret_cast<unsigned char *>(ResolveEndingStateVm(manager, vms[i]))[0x4D0] = 20;
+        reinterpret_cast<unsigned char *>(ResolveEndingStateVm(manager, vms[i]))[0x4D1] = 20;
+        ResolveEndingStateVm(manager, vms[i])->stateFlags |= 0x10;
+    }
+    cursor = script;
+    ResetEndingTimer(timer);
+    ResetEndingTimer(timer2);
+    ResetEndingTimer(timer3);
+    flags |= 1;
+    color = 0xFFFFFF;
+}
+}

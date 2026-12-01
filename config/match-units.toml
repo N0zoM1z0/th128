@@ -30673,7 +30673,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EndingInitialization.cpp"
 inputs = ["src/EndingInitialization.hpp"]
-support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp"]
 output_dir = "build/match-linked/EndingInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 entry = "EndingInitializeProbe@16"
@@ -30719,13 +30719,14 @@ linkages = [
 "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 
 [units.ending-owner-calc]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EndingInitialization.cpp"
 inputs = ["src/EndingInitialization.hpp"]
-support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp"]
 output_dir = "build/match-linked/EndingInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 entry = "EndingInitializeProbe@16"
@@ -30751,12 +30752,13 @@ linkages = [
 "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 
 [units.ending-owner-calc-callback]
 artifact_kind = "linked-pe"
 source = "src/EndingInitialization.cpp"
 inputs = ["src/EndingInitialization.hpp"]
-support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp"]
 output_dir = "build/match-linked/EndingInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 entry = "EndingInitializeProbe@16"
@@ -30781,3 +30783,50 @@ linkages = [
 "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+
+[units.ending-script-state-constructor]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EndingInitialization.cpp"
+inputs = ["src/EndingInitialization.hpp"]
+support_sources = ["probes/ending-initialize-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp"]
+output_dir = "build/match-linked/EndingInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "EndingInitializeProbe@16"
+functions = ["th128::EndingScriptState::EndingScriptState"]
+symbol = "??0EndingScriptState@th128@@QAE@PBX@Z"
+target_address = 0x00413730
+size = 714
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$??0EndingScriptState@th128@@QAE@PBX@Z", target = 0x0049965E, eh_static = true },
+  { offset = 24, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 65, type = "DIR32", symbol = "??_7ThreadInf@@6B@", target = 0x004A6050 },
+  { offset = 104, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 133, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 143, type = "DIR32", symbol = "?g_EndingAnmResource@th128@@3PAUAnmResource@@A", target = 0x004D33F0 },
+  { offset = 150, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 156, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 162, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 173, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 229, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 240, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466D60 },
+  { offset = 246, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 259, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 265, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 271, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 284, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 574, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]
+
+[units.ending-script-state-constructor.support_profiles]
+"probes/ending-initialize-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/anm-core-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]

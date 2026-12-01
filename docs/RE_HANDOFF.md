@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after Ending initializer/callback reconstruction. No compiler/analyzer
+Updated 2026-12-01 after full Ending state construction reconstruction. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -16,7 +16,7 @@ one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
 accepted totals are 1531 functions / 121187B, including 1496 authored
-functions / 119792B. There are 1658 source mappings and 126 authored source
+functions / 119792B. There are 1659 source mappings and 127 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -33,7 +33,9 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 - `79b1535`: exact 73B emission draw and 87/88B update frontier.
 - `60bf240`: exact 44B shared ring draw and update/polar/line frontiers.
 
-The Ending checkpoint follows these checkpoints. Read
+- `6c82285`: exact 50B Ending calc callback and initializer/Calc frontiers.
+
+The state construction checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -85,8 +87,9 @@ primary-TU comparison and every address field are required for exact credit.
 | Same source, emission drawing | Exact 73B / four fields at 0x00412DA0 | `.analysis/scene-effect-emission-draw-canonical.result.json`; real ApplyState and DrawFilledCircle implementations. |
 | Same source, emission update | 87B / 88B frontier at 0x00412D40 | `.analysis/scene-effect-emission-update-canonical.result.json`; cached current load versus target memory threshold compare followed by reload. |
 | `EndingInitialization.cpp`, calc callback | Exact 50B / four fields at 0x004136E0 | `.analysis/ending-initialize-callback-canonical.result.json`; real Calc provider recovers receiver EDI. |
-| Same source, initializer | 522B / 521B frontier at 0x004131D0 | GUI/completion-byte scheduling and missing real script constructor provider. |
+| Same source, initializer | 521B / 521B frontier at 0x004131D0 | Real constructor recovers private stack call; GUI/completion-byte scheduling remains. |
 | Same source, Calc | 116B / 116B frontier at 0x00413650 | Correct private interfaces, completion block precedes update block; field-offset rejection. |
+| Same source, script state constructor | 714B / 714B; four ordinary bytes differ | Complete eighteen-field replay; first ID capture/store sequence at offsets 278..281. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -170,8 +173,8 @@ private draft had the wrong formula and no EH frame; the later draft fixes
 both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
-Next investigate the Ending Calc block layout or its real script-state constructor
-provider at 0x00413730; ring/mesh frontiers remain available independent work. Attested
+Next investigate the state constructor's first ID capture/store sequence, Ending
+Calc block layout or initializer flag addressing; ring/mesh work remains independent. Attested
 `.analysis/scene-effect-{factory,dispatch}-review.txt` covers the 348B factory
 and its only caller, that callback. The factory is now maintained and exact:
 its definition receiver is the known record at 0x004B1E98, folded by LTCG;
@@ -215,43 +218,59 @@ widened to double. Read the final knowledge section before repeating the rejecte
 member/fastcall/read-only-count and explicit-byte-count variants. The old private
 drivers predate the merged module; use the canonical recipe below.
 
-## Ending work: current source and next provider
+## Ending work: current state construction and next difference
 
-EndingInitialization.cpp/.hpp now cover the 521B initializer, 116B Calc and 50B
-callback; only the callback is exact. The constant-one draw callback already has
-independent exact credit at 0x00413720 and receives no duplicate count. The typed
-0x28 owner / 0xF0 state views preserve the observed flags, timer and ID offsets.
-The constructor remains declaration-only; do not report its body as reconstructed.
+EndingInitialization.cpp/.hpp now maintain the full state constructor, owner
+initializer, Calc and callback. Only the 50B callback is exact. The constant-one
+draw callback at 0x00413720 keeps its independent credit. The 0xF0 state now has a
+real ThreadInf-compatible member at +0xD0 and an unknown DWORD at +0xEC; class/TU
+identity remains provisional. Its constructor builds members, memsets all 0xF0
+bytes, creates scripts **68+i**, performs three ID resolutions per VM, writes
+mode bytes/flags and resets three timers. The prior script-stride hypothesis was
+wrong: target ADD EBX,0x44 adds a base to loop index i. No wrong body was credited.
 
-Producer: `.analysis/ending-initialize-canonical-build.log`.
-Results: `.analysis/ending-initialize-{callback,calc,owner}-canonical.result.json`.
-Owner metadata: `ending-initialize-canonical-owners.json`; Calc field positions:
-`ending-initialize-calc-canonical-fields.json`, both under `.analysis/`.
-Target evidence: `ending-owner-{constructor,calc}-review.txt`,
-`ending-calc-callback-span.txt`, `ending-script-constructor-review.txt` and
-`ending-init-constants.txt` under `.analysis/`, with their producer logs.
-The first filename denotes initialization, not an actual owner constructor.
+The complete 714B constructor replays all eighteen fields and differs at four
+ordinary bytes (offsets 278..281). Target copies returned ID ESI into ECX before
+storing the slot; source stores then reloads ECX from the slot. Keep it a frontier.
+A real /GL provider naturally recovers the two-stack call and RET 8; initializer
+is now 521/521B, still rejected for other field/instruction placement. Calc is
+116/116B with reversed completion/update blocks; callback still passes.
 
-Next reconstruct the real /GL state constructor at 0x00413730 from that complete
-714B review. The target takes receiver/script on the stack and RET 8; a natural
-constructor declaration alone produces ECX-thiscall. Keep this as a provider/context
-problem, not an invented ABI shim. Preserve the observed base-vtable write followed
-by whole-object memset, five VM creations and repeated ID resolutions. The other
-bounded choice is Calc block placement: positive guard 114B, ternary 117B, result
-local 123B; the retained early completion guard is 116B but reverses target blocks.
-The callback stays exact. Read the last knowledge section before repeating these.
+The inlined ThreadInf provider must retain /EHsc in this context. Target FuncInfo
+at 0x004AE17C ends one; default-EH ThreadInf changes the /EHsc constructor's descriptor
+to zero and adds a three-byte exit state write. A same-primary-object control
+isolates that provider change. Primary without /EHsc loses the target EH frame.
+Do not change unrelated ThreadInf contexts from standalone byte similarity alone.
+
+Producer: `.analysis/ending-state-final-canonical-build.log`.
+Final results: `.analysis/ending-state-final-UNIT.json` for the four selectors below.
+Constructor/owner metadata is `.analysis/ending-state-final-owners.json`.
+Control: `.analysis/ending-state-thread-default-control.log` and
+`ending-state-thread-eh-control.json`. Target evidence includes
+`ending-state-eh-{handler,info}-bytes.txt`, `ending-state-member-review.txt`,
+`ending-script-constructor-review.txt`, `ending-owner-{constructor,calc}-review.txt`,
+`ending-calc-callback-span.txt` and `ending-init-constants.txt` under `.analysis/`.
+The owner-constructor filename denotes initialization. The EH disassembly query
+failed for an undefined entry; use the later successful attested byte reads.
+
+Next work is the first ID value forwarding. Explicit first lookup from the named
+result changes register allocation; raw IDs/scalar lookup parameters retain the
+four-byte difference. Do not repeat those as spelling searches. Existing Calc
+experiments remain positive guard 114B, ternary 117B, result local 123B; retained
+early completion guard 116B reverses target blocks. Read the final knowledge section.
 
 ## Rebuild only the affected scope
 
-Ending source/header/probe edits affect one ten-TU context and three owners:
+Ending source/header/probe edits affect one eleven-TU context and four owners:
 
 ```bash
-flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-owner-initialize --unit ending-owner-calc --unit ending-owner-calc-callback
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-owner-initialize --unit ending-owner-calc --unit ending-owner-calc-callback --unit ending-script-state-constructor
 ```
 
-Then compare all three with `compare-linked-function.py --unit NAME`; callback
-must remain exact, initializer/Calc currently reject. Its nine support TUs include
-real Chain, GameErrorContext, ZunTimer and ANM core providers. Changes to those shared
+Then compare all four with `compare-linked-function.py --unit NAME`; callback
+must remain exact and the three frontiers reject. Its ten support TUs include real
+ThreadInf (/EHsc), Chain, GameErrorContext, ZunTimer and ANM core providers. Changes
+to those shared
 inputs also reach this new context; mesh/effect/ring body-only edits do not.
 
 Ring source/header/probe edits affect one seventeen-TU context and four owners:

@@ -3,6 +3,7 @@
 #include "AnmManager.hpp"
 #include "AnmResource.hpp"
 #include "ZunTimer.hpp"
+#include "ThreadInf.hpp"
 namespace th128 {
 // Physical TH128 views. Original class and translation-unit identity are unknown.
 struct EndingScriptState {
@@ -14,8 +15,9 @@ struct EndingScriptState {
     unsigned int flags;
     int unknown78;
     unsigned int color;
-    unsigned char unknown80[0xF0 - 0x80];
-    // Target 0x00413730 uses a private two-stack-argument interface; provider not reconstructed.
+    unsigned char unknown80[0xD0 - 0x80];
+    ThreadInf thread;
+    int unknownEC;
     EndingScriptState(const void *script);
 };
 struct EndingOwner {
@@ -39,6 +41,7 @@ struct EndingProgressView {
     unsigned char unknown0000[0x337E];
     unsigned char cleared[6];
 };
+extern AnmResource *g_EndingAnmResource;
 extern EndingGuiView *g_EndingGui;
 extern EndingProgressView *g_EndingProgress;
 extern int g_EndingKind, g_EndingMode;
@@ -52,5 +55,6 @@ int __fastcall EndingCalcCallback(void *owner);
 int __fastcall EndingDrawCallback(void *owner);
 typedef char EndingOwnerSize[(sizeof(EndingOwner) == 0x28) ? 1 : -1];
 typedef char EndingStateSize[(sizeof(EndingScriptState) == 0xF0) ? 1 : -1];
+typedef char EndingStateThread[(offsetof(EndingScriptState, thread) == 0xD0) ? 1 : -1];
 typedef char EndingStateFlags[(offsetof(EndingScriptState, flags) == 0x74) ? 1 : -1];
 }
