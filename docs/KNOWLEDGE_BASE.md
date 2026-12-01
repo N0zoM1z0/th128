@@ -3763,7 +3763,7 @@ file is named):
 | `0x004415A0` | 126B | `src/OpusWave02.cpp` (`Ow2StampReplayStage`) | score load vs frame-stats pointer load order; the ternary store is already required. |
 | `0x00410EA0` | 222B | untracked `src/OpusWave03.cpp` | ESI/EDI roles in the ANM group-marking loop and one hoisted load. |
 | `0x00438360` | 380B | untracked `src/OpusWave03.cpp` | inlined cursor `Set(0)` keeps three leaves (imm 0 / `xor eax,eax` store / count-1) where VC10 merges the zero leaves. Same blocker in `0x00443690` (378B) and the out-of-line setter `0x00411CE0` (33B, ECX value, EDX cursor). |
-| `0x00427260`, `0x00427300`, `0x00424A60`, `0x00426FE0` | 152/150/278/76B | notes only | `PopupNotifications::Show` gets kind in EAX **and** on the stack with an EDI receiver; neither the real source nor stubs reproduce it, and the callers carry an unexplained 4-byte frame slot. |
+| `0x00427260`, `0x00427300`, `0x00424A60`, `0x00426FE0` | 152/150/278/76B | 152B has an unmapped `CleanBatchM.cpp` draft; other entries notes only | `PopupNotifications::Show` gets kind in EAX **and** on the stack with an EDI receiver; neither the real source nor stubs reproduce it, and the callers carry an unexplained 4-byte frame slot. |
 | `0x0044DBB0` | 844B | `src/OpusWave05.cpp` (`Ow5DrawHighScoreMenu`) | loop IV allocation (EBX = rank incremented in both branches, exit test on alpha > 0x5F). Never take its address in the probe (looped `double` vararg ⇒ `and esp,-64`). Siblings `0x0044E4D0`/`0x0044D250` untouched. |
 | `0x00425240` | 188B | notes only | target computes `index+0x8A` before `GetVmById` and reuses EDI as the second loop temp. |
 | heading helpers `0x0041F780`, `0x00432DF0`, `0x0043E440`, `0x004408C0`, `0x0041F7A0`, `0x0043E210`, `0x0041EF00`, `0x00440860` (31–52B); `0x00440690` (141B) | | notes only | target has `and esp,-8` + 8-byte frame; every `atan2f`/`double` form tried stays unaligned (only early-return shapes such as `0x0043C330` align). |
@@ -8466,8 +8466,10 @@ Useful target findings that changed the source:
   quarters damage above current HP; the separate spell predicate then divides
   applied damage by thirty. The latter operation disappears from the original
   decompiler hypothesis because its private call/result registers are wrong.
-- Both damage collection position arguments at the observed call site are the
-  current position. Do not substitute the copied previous-motion record.
+- The damage collector receives the current position, hitbox size and optional
+  special-hit output. The earlier four-argument/two-position interpretation was
+  incorrect; the complete 959B callee review below proves three stack arguments
+  and RET 0xC. Do not substitute the copied previous-motion record.
 - Script interrupts reset age, free asynchronous nodes, reset the real VM and
   select a new subroutine. One path executes that new sub immediately; the
   later interrupt path defers execution. The two expanded reset sequences
@@ -8664,10 +8666,10 @@ if needed; their absence grants no reason for a broad replay.
 
 ## Shared ANM/enemy vector interpolation and vector value types (2026-12-01)
 
-The local shared-provider candidate calls the existing `InterpolateVector`
-implementation in `src/AnmVmScript.cpp` through `AnmVectorInterpolation.hpp`,
-replacing the unresolved `StepEnemyFrameVector` declaration. The integration
-awaits its affected-consumer replay and source checkpoint. It joins a real provider,
+The maintained shared-provider implementation calls the existing `InterpolateVector`
+body in `src/AnmVmScript.cpp` through `AnmVectorInterpolation.hpp`, replacing
+the unresolved `StepEnemyFrameVector` declaration. All 105 affected accepted
+owners passed their complete cold replay. It joins a real provider,
 without creating another implementation of target **0x004065D0..0x004068DE /
 783B**. Japanese TH12.8 v1.00a and VC10 RTM `/O2 /Ob1 /Oy- /GL` remain the
 only target/compiler. Complete attested target review:
@@ -8773,3 +8775,129 @@ budget, ORs special-output bit 2, and caps accumulated damage at 2000. It also
 has gameplay gauge/score and sound side effects; the collector must not be
 replaced with a geometry-only helper. These observations are provider design
 notes, not a reconstructed implementation or runtime evidence.
+
+### Vector value-return trial and damage-area layouts (2026-12-01)
+
+A private `IbVec3 InterpolateVector(transition)` trial changes both real ANM
+and enemy call sites, while reusing verified unchanged support objects.
+It emits **780/783B**, the target's EDI/EBX and 0x4C frame, and four fields.
+The expiration paths now have the target's component-copy scheduling;
+mode 7/17 operand order, epilogue placement and Hermite scheduling still
+prevent an exact claim. The enemy owner is 4454/4609B with 135 fields.
+Changing the order of the natural vector additions and Hermite products emits
+778B; retaining float `t` in the Hermite expressions emits 780B. Neither
+closes the owner. All three remain unadopted; the maintained interface stays
+unchanged during the accepted-consumer replay. Private input directories:
+`.analysis/enemy-vector-value{,-order,-float}/`; observations and diagnostic
+diffs use matching `enemy-vector-value{,-order,-float}` prefixes. The float
+trial reused the `build/wip/EnemyVectorValue` artifact directory; the earlier
+780B trial's separate JSON/ASM and source inputs are retained. These trials
+are diagnostic reuse, not canonical cold exact evidence.
+
+The complete collector/shot decompilation is retained privately in
+`.analysis/enemy-damage-provider-decompile.txt`; it is provisional. In
+particular its unused `this` and pointer-valued damage results are wrong
+inferences, and the gauge sound calls should reuse the existing exact
+`SoundManager::PlaySfx` global-owner model rather than the stale ECX value.
+The damage-area loop's 0x78-byte record has radius +0, angle +8, width/height
++0x10/+0x14, position +0x18, a timer view at +0x4C, damage +0x60, damage used
++0x64, budget +0x68, interval +0x6C, special flag +0x70 and flags +0x74.
+These are target access/layout observations, not original class names.
+
+The **563B** shot collision owner at **0x0043EB20..0x0043ED52** was also
+completely reviewed in `.analysis/enemy-damage-shot-review.txt`: no external
+interior references, one caller and RET 4. It receives the shot in EDI,
+minimum bounds in EAX, maximum bounds in EDX and the position on the stack.
+Those are private LTCG registers, not a reason to encode register hints.
+The indirect definition callback at shot-definition +0x30 is different:
+the target explicitly sets ECX to the player, EDX to the shot and pushes the
+position before CALL EAX (0x0043EC01..0x0043EC10), supporting a three-argument
+fastcall callback hypothesis. Shot state, animation changes and damage side
+effects must be reconstructed together with the geometric test.
+
+For the separate Ending wait frontier, reading the real support contribution
+confirms `EclGetKeyHoldFrames` is already the same 26B instruction body as
+its attested target in `.analysis/ending-wait-hold-callee-review.txt`, with
+only address relocations differing. It receives the bit in ECX, returns in
+EAX and leaves EDX untouched. The target caller's EDI wait-count allocation
+therefore does not justify inventing a clobber or changing that provider's
+ABI/profile; remaining allocation/lifetimes belong to the caller context.
+
+### Typed interpolation view and real damage providers (2026-12-01)
+
+The strongest private vector trial now emits the complete **783/783B owner**,
+292 instructions and all four target field positions **25/74/415/671**.
+It uses the existing `TransitionStep<IbVec3>` member layout, a natural value
+return and named vector temporaries. It still has 57 normalized ordinary
+instruction differences, including mode-17 operand order and ESI restoration;
+this is not exact evidence or an adopted interface. Inputs/observations:
+`.analysis/enemy-vector-value-typed/` and
+`.analysis/enemy-vector-value-typed.{json,asm}`; its code diff retains the full
+owned extent. Direct expression returns instead emit 751B and lose target
+float temporary stores/integer result copies. Calling the unchanged real
+`TransitionStep<IbVec3>::Step()` from both ANM and enemy callers emits 783B
+with further scheduling differences. These are retained under
+`enemy-vector-value-direct` and `enemy-vector-member` prefixes. The maintained
+shared helper remains 741B after its 105-owner replay passed.
+
+A complete **private** natural-C++ draft now joins the 959B damage collector
+and 563B shot-hit body to the existing frame context:
+`.analysis/enemy-frame-damage-provider.cpp`. It reuses the real
+`PrTimer::IsTickMultiple`, `GuiGamePosition::ToScreen`, `AnmHelpers` and
+`SoundManager` implementations, and the existing `CbmAddPower` declaration.
+The 152B power owner is already represented by an unmapped draft in tracked
+`src/CleanBatchM.cpp`; do not add another copy. Its complete target review is
+`.analysis/enemy-damage-notify-review.txt`. The popup interface issue recorded
+in the older OpusWave table remains unresolved.
+
+The first damage draft emits 916/959B and 550/563B. Replacing decompiler-style
+`<=` conjunctions with the target's strict ordered exclusion tests and putting
+the circle branch after the box branches gives 914/959B. Target FNSTSW tests
+at 0x0043FD8F, 0x0043FD92 and 0x0043FEF9..0x0043FEFC let unordered operands
+continue to the hit path; a conjunction of `<=` rejects them. This is a real
+semantic distinction established statically, not a runtime/fuzz claim.
+
+The shot target first rounds **all four** XY bounds to float before any
+collision checks. The first draft rounded only Y; the corrected draft uses
+real `IbVec2` low/high values. With real `AnmResource.cpp` joined, the current
+private collector/shot extents are **914/959B and 551/563B**. Every owner is
+fully decoded; target field inventories are retained in
+`.analysis/enemy-damage-target-field-inventory.json` (19/16/9 fields for
+collector/shot/power). Equal counts are insufficient: the collector still
+introduces a double -0.5 literal absent from the target and lacks one gauge
+reload. Its frame alignment and pointer lifetimes also differ. No artificial
+global-address escape was introduced to recover that reload.
+
+Producers/observations use `enemy-damage-provider-{initial,predicates,resource,
+rounded}` prefixes, with build scripts/logs in `.analysis/` and artifact families
+in `build/wip/EnemyFrameDamage*`. The linked timer emits 30/33B in this context;
+the source's exactness in another context does not confer credit here. The GUI
+projection remains 35B with three fields, but is a support, not an accepted
+primary owner in this diagnostic. The enemy frame itself remains 4452B after
+joining these bodies. The draft is not yet a maintained source mapping or a
+canonical cold unit; these private incremental results grant no exact credit.
+
+The private vector-base inheritance hypothesis also emits 783B, but increases
+the normalized ordinary instruction differences from 57 to 64; it is not
+adopted. It adds no padding or calling-convention annotation. Inputs and
+observations are `.analysis/enemy-vector-derived/` and matching `-derived`
+JSON/ASM/diff/build-log files. The current closest explanatory trial remains
+the typed whole-interpolator view with named local return values, not the
+base-class variation or direct-expression return.
+
+The shared-vector integration's final canonical replay passed **105 accepted
+owners / 10,501 owned bytes / 29 cold contexts**, with zero differences in
+all complete-owner results and their exhaustive fields. The retained selection
+and per-unit result files are the `enemy-vector-affected-*` and
+`enemy-vector-replay-UNIT.{json,err}` families described above. The final log
+ends `passed 105 affected accepted owners`. This retains existing credit;
+it adds no exact function or byte. The two enemy contexts and the separate
+ANM update context were also cold-built, and all five relevant frontier
+selectors correctly reject their complete owned lengths. The shared-field
+identity/addend count observations are
+`.analysis/enemy-vector-final-field-counts.json`. The already-built Ending
+interpreter was compared without another build: it remains 1696B/88 fields,
+rejecting first field placement 610 versus 609. Its current report is
+`.analysis/enemy-vector-ending-current-code-diff.txt`; the full tail stays
+in scope. No tool, compiler profile, ECL source, exact ledger or progress total
+changed, and the preexisting dirty probe and 186 untracked drafts remain.

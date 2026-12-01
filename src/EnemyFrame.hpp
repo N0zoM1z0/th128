@@ -1,6 +1,7 @@
 #pragma once
 #include "AnmManager.hpp"
 #include "AnmVm.hpp"
+#include "AnmVectorInterpolation.hpp"
 #include "CoreMathHelpers.hpp"
 #include "EclVmRun.hpp"
 #include "EnemyEclHelpers.hpp"
@@ -95,8 +96,8 @@ extern CoreFloat3 g_EnemyFrameStageOffset;
 // Logical interfaces for target providers not yet joined to this model.
 // Their private LTCG register contracts must be recovered in linked contexts.
 EmVec2 *StepEnemyFramePair(EmInterp2D *interpolation, EmVec2 *result);
-float *StepEnemyFrameVector(AnmVmVectorTransition *interpolation, float *result);
-int CollectEnemyFrameDamage(const CoreFloat3 *current, const CoreFloat3 *previous,
+// Target 0x0043FBF0 reads three stack parameters and returns with RET 0xC.
+int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
     const float *hitbox, int *special);
 int FinishEnemyFrameDeath(EclRunVm *vm);
 void CollideEnemyFrameCircle(const CoreFloat3 *position, float radius);

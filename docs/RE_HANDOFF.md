@@ -1,18 +1,18 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 during the shared-vector integration pass. Work is active.
-The latest pushed knowledge checkpoint is `b5b33ef`; the source changes are
-still uncommitted pending their affected exact replay. The previous source
-checkpoint remains `de88f0a`. Do not restart a live build just because a log
-has not flushed: inspect its process/handle and receipt outputs first.
+Updated 2026-12-01 after the shared-vector integration and damage-caller ABI
+repair. The affected cold replay is complete; no build or query is pending.
+All **105 retained exact owners / 10,501 owned bytes / 29 contexts** passed
+with zero differences. The integration adds no exact credit. The two enemy
+contexts and the separate ANM update frontier were also cold-built; the five
+related frontier selectors still reject their owned lengths. The Ending
+interpreter also remains a field-placement frontier in its rebuilt context.
 
-The active serial replay is `.analysis/enemy-vector-replay.py`, with output
-`.analysis/enemy-vector-affected-replay.log`; it cold-builds the 29 affected
-accepted contexts and compares all 105 selected owners. The selection is
-retained in `.analysis/enemy-vector-affected-units.json`. Its first context's
-8 owners passed independently; the complete pass is not yet established.
-The enemy frame/math and ANM update frontier builds are separate. Check
-`.analysis/enemy-damage-abi-build.log` before starting another enemy build.
+Replay selection: `.analysis/enemy-vector-affected-units.json`. Complete
+producer: `.analysis/enemy-vector-affected-replay.log`; per-owner results:
+`.analysis/enemy-vector-replay-UNIT.{json,err}`. It ends with `passed 105
+affected accepted owners`. Do not repeat that replay for unchanged inputs.
+Final enemy ABI producer: `.analysis/enemy-damage-abi-build.log`.
 
 ## Resume and accepted state
 
@@ -61,8 +61,8 @@ frame owner, joining real providers to recover its code generation naturally.
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
 All listed candidates remain frontiers. The latest maintained enemy code is
-`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; seven logical provider
-interfaces remain unresolved. Pair interpolation shares the real ECL easing
+`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; six logical provider
+interfaces remain unresolved (including the mesh setter). Pair interpolation shares the real ECL easing
 body and preserves float rounding at vector products and partial sums.
 
 The final **unadopted** experiment directly reads each known pair output buffer
@@ -103,13 +103,32 @@ trial outlined an extra call (539B); an inline setter remained 577B. Neither
 was adopted. See the latest section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
 for paths and the rejected POD vector experiment.
 
-After replay, checkpoint the integration and update this pending state. A
-useful next source hypothesis is the **actual vector value-return interface**
+The next source hypothesis is the **actual vector value-return interface**
 and original value-copy boundaries, reconciling the existing
 `TransitionStep<IbVec3>` candidate rather than creating another provider.
 The 959B damage collector is the next substantial opaque provider to join;
 its full target review is already retained. Keep all such candidates frontier
 until complete primary-owner linked comparisons pass.
+
+The latest private typed vector trial reaches **783/783B**, all four field
+positions and 292 instructions, but still has ordinary instruction differences.
+It is not adopted. Source: `.analysis/enemy-vector-value-typed/`; observations
+and diagnostic diff use the same prefix. Named vector values are important:
+direct expression returns emit 751B and lose target float-copy boundaries.
+The unchanged template member body is also tested privately with real callers.
+A vector-base inheritance trial retains 783B but worsens the remaining code
+differences, so it is not adopted.
+
+A complete private damage/shot draft is now available at
+`.analysis/enemy-frame-damage-provider.cpp`. With real timer, GUI projection,
+ANM helper, sound and resource providers it emits **914/959B and 551/563B**.
+It corrects unordered FP branch behavior and rounds all four shot bounds,
+but still lacks target alignment, one gauge reload and matching field identities.
+It remains unmapped/unadopted. See the latest knowledge section before working
+on it; reuse the existing unmapped `CbmAddPower` draft rather than duplicate it.
+The prepared `.analysis/ending-args-view/` source trial has not been built.
+Its context has now been rebuilt and is available for a bounded private trial,
+if work returns to the Ending dispatch frontier.
 
 ## Evidence and affected comparisons
 
@@ -133,11 +152,11 @@ The initial math-primary trials accidentally lost four support files' inherited
 `/Ob1` settings. Only the corrected **snapshot** family is current evidence.
 The canonical units now explicitly retain every source's original profile.
 
-The current vector integration affects **105 accepted owners / 29 contexts**
+The completed vector integration replay covered **105 accepted owners / 29 contexts**
 through `AnmVmScript.cpp`. The recursive current contracts select that scope;
 no full cold replay is needed. Reproduce with the retained private selector
 and `.analysis/enemy-vector-replay.py`, or pass its named units to existing
-repository build/compare scripts. Do not rerun a verified live pass.
+repository build/compare scripts only after new changes affect those inputs.
 
 The separate current frontier contexts/selectors are:
 
@@ -154,8 +173,10 @@ ECL caller context is unaffected; do not replay it for these changes.
 
 Current observations use `.analysis/enemy-vector-frame-class.*`,
 `enemy-vector-math-final.*`, `enemy-vector-anm-final.*`, and
-`enemy-damage-abi-frame.*`; strict comparisons reject all new frontier owned
-lengths. The pre-ABI vector-only frame is also 4452B. Historical pair snapshots
+`enemy-damage-abi-{frame,math}-final.*`; strict comparisons reject all new
+frontier owned lengths. `.analysis/enemy-vector-final-field-counts.json` confirms
+all field identities/addends for the 135/2/4/4-field frame/composer/pair/vector
+contracts; matching counts do not settle placement or bytes. The pre-ABI vector-only frame is also 4452B. Historical pair snapshots
 remain evidence for their original sources, not the current source state.
 
 ## Preserved work and storage cleanup

@@ -98,7 +98,7 @@ int EnemyFrameData::Update() {
     }
     if (relativePosition.duration != 0) {
         float temporary[3];
-        const float *value = StepEnemyFrameVector(&relativePosition, temporary);
+        const float *value = InterpolateVector(&relativePosition, temporary);
         relative.vel.x = value[0] - relative.pos.x;
         relative.vel.y = value[1] - relative.pos.y;
         relative.vel.z = value[2] - relative.pos.z;
@@ -107,7 +107,7 @@ int EnemyFrameData::Update() {
     }
     if (absolutePosition.duration != 0) {
         float temporary[3];
-        const float *value = StepEnemyFrameVector(&absolutePosition, temporary);
+        const float *value = InterpolateVector(&absolutePosition, temporary);
         absolute.vel.x = value[0] - absolute.pos.x;
         absolute.vel.y = value[1] - absolute.pos.y;
         absolute.vel.z = value[2] - absolute.pos.z;
@@ -148,7 +148,7 @@ int EnemyFrameData::Update() {
     if (!(flags & 0x21U)) {
         int special = 0;
         int amount = damage != NULL ? damage(this) :
-            CollectEnemyFrameDamage(&current.pos, &current.pos, hitbox, &special);
+            CollectEnemyFrameDamage(&current.pos, hitbox, &special);
         if (g_EnemyFramePlayer->damageMode == 0 || g_EnemyFramePlayer->damageMode == 2)
             amount /= 5;
         if (g_EnemyFrameGui->active == 0) {

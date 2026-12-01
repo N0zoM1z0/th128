@@ -1,4 +1,6 @@
 #include "AnmVm.hpp"
+#include "AnmVectorInterpolation.hpp"
+#include "InterpBatch1.hpp"
 #include "AnmVmGeometry.hpp"
 #include "AnmVmView.hpp"
 #include "AnmResource.hpp"
@@ -598,85 +600,93 @@ namespace
         return (int)((double)delta * eased + transition->values[0]);
     }
 
-    // The target's three-component vector helper uses mode 7 for relative updates.
-    float *InterpolateVector(AnmVmVectorTransition *transition, float result[3])
-    {
-        if (AdvanceTransition(&transition->timer, &transition->duration,
-            transition->mode))
-        {
-            const unsigned int endpoint = (transition->mode == 7) ? 0 : 3;
-            result[0] = transition->values[endpoint];
-            result[1] = transition->values[endpoint + 1];
-            result[2] = transition->values[endpoint + 2];
-            return result;
-        }
-
-        unsigned int mode = transition->mode;
-        if (mode == 7)
-        {
-            transition->values[0] += transition->values[3];
-            transition->values[1] += transition->values[4];
-            transition->values[2] += transition->values[5];
-            result[0] = transition->values[0];
-            result[1] = transition->values[1];
-            result[2] = transition->values[2];
-            return result;
-        }
-
-        if (mode == 17)
-        {
-            transition->values[0] += transition->values[9];
-            transition->values[1] += transition->values[10];
-            transition->values[2] += transition->values[11];
-            result[0] = transition->values[0];
-            result[1] = transition->values[1];
-            result[2] = transition->values[2];
-            transition->values[9] += transition->values[3];
-            transition->values[10] += transition->values[4];
-            transition->values[11] += transition->values[5];
-            return result;
-        }
-
-        const double t = (double)transition->timer.currentF /
-            (double)transition->duration;
-        if (mode == 8)
-        {
-            const double tMinusOne = t - 1.0;
-            const float h00 = (float)((t + t + 1.0) * tMinusOne * tMinusOne);
-            const float h01 = (float)(t * t * (3.0 - (t + t)));
-            const float h10 = (float)((1.0 - t) * (1.0 - t) * t);
-            const float h11 = (float)(tMinusOne * t * t);
-            result[0] = h00 * transition->values[0] +
-                h01 * transition->values[3] +
-                h10 * transition->values[6] +
-                h11 * transition->values[9];
-            result[1] = h00 * transition->values[1] +
-                h01 * transition->values[4] +
-                h10 * transition->values[7] +
-                h11 * transition->values[10];
-            result[2] = h00 * transition->values[2] +
-                h01 * transition->values[5] +
-                h10 * transition->values[8] +
-                h11 * transition->values[11];
-            return result;
-        }
-
-        --mode;
-        float eased = (float)t;
-        if (mode <= 15U)
-        {
-            eased = EaseTransition(mode, eased);
-        }
-        result[0] = eased *
-            (transition->values[3] - transition->values[0]) + transition->values[0];
-        result[1] = eased *
-            (transition->values[4] - transition->values[1]) + transition->values[1];
-        result[2] = eased *
-            (transition->values[5] - transition->values[2]) + transition->values[2];
-        return result;
+    // Use the existing vector value type: operators round each component.
+    inline const th128::IbVec3 &ReadTransitionVector(const float *value) {
+        return *reinterpret_cast<const th128::IbVec3 *>(value);
+    }
+    inline th128::IbVec3 AddTransitionVector(const th128::IbVec3 &left,
+        const th128::IbVec3 &right) {
+        return left + right;
+    }
+    inline th128::IbVec3 ScaleTransitionVector(const th128::IbVec3 &value, float scale) {
+        return value * scale;
+    }
+    inline void SetVectorTransitionTime(ZunTimer &timer, int duration) {
+        timer.Initialize();
+        timer.current = duration;
+        timer.previous = duration - 1;
+        timer.currentF = (float)duration;
+    }
 }
 
+// Shared target 0x004065D0: ANM, scene, player and enemy callers use this owner.
+float *InterpolateVector(AnmVmVectorTransition *transition, float result[3])
+{
+    int duration = transition->duration;
+    if (duration > 0) {
+        transition->timer.Increment();
+        duration = transition->duration;
+        if (transition->timer.current >= duration) {
+            SetVectorTransitionTime(transition->timer, duration);
+            transition->duration = 0;
+            if (transition->mode != 7) {
+                memcpy(result, transition->values + 3, sizeof(th128::IbVec3));
+                return result;
+            }
+            memcpy(result, transition->values, sizeof(th128::IbVec3));
+            return result;
+        }
+    }
+    const unsigned int mode = transition->mode;
+    if (mode == 7) {
+        const th128::IbVec3 value = AddTransitionVector(
+            ReadTransitionVector(transition->values + 3),
+            ReadTransitionVector(transition->values));
+        memcpy(transition->values, &value, sizeof(value));
+        memcpy(result, &value, sizeof(value));
+        return result;
+    }
+    if (mode == 17) {
+        const th128::IbVec3 value = AddTransitionVector(
+            ReadTransitionVector(transition->values + 9),
+            ReadTransitionVector(transition->values));
+        memcpy(transition->values, &value, sizeof(value));
+        memcpy(result, &value, sizeof(value));
+        const th128::IbVec3 velocity = AddTransitionVector(
+            ReadTransitionVector(transition->values + 3),
+            ReadTransitionVector(transition->values + 9));
+        memcpy(transition->values + 9, &velocity, sizeof(velocity));
+        return result;
+    }
+    float t = (float)((double)transition->timer.currentF / (double)duration);
+    if (mode == 8) {
+        const double u = t;
+        const double minusOne = u - 1.0;
+        const float h00 = (float)(minusOne * minusOne * (u * 2.0 + 1.0));
+        const float h01 = (float)(u * u * (3.0 - u * 2.0));
+        const float h10 = (float)((1.0 - u) * (1.0 - u) * u);
+        const float h11 = (float)(minusOne * u * u);
+        const th128::IbVec3 value = AddTransitionVector(AddTransitionVector(AddTransitionVector(
+            ScaleTransitionVector(ReadTransitionVector(transition->values), h00),
+            ScaleTransitionVector(ReadTransitionVector(transition->values + 3), h01)),
+            ScaleTransitionVector(ReadTransitionVector(transition->values + 6), h10)),
+            ScaleTransitionVector(ReadTransitionVector(transition->values + 9), h11));
+        memcpy(result, &value, sizeof(value));
+        return result;
+    }
+    const unsigned int modeIndex = mode - 1;
+    if (modeIndex <= 15U) t = EaseTransition(modeIndex, t);
+    const th128::IbVec3 delta(
+        transition->values[3] - transition->values[0],
+        transition->values[4] - transition->values[1],
+        transition->values[5] - transition->values[2]);
+    const th128::IbVec3 value = AddTransitionVector(ScaleTransitionVector(delta, t),
+        ReadTransitionVector(transition->values));
+    memcpy(result, &value, sizeof(value));
+    return result;
+}
 
+namespace {
     float *InterpolateScale(AnmVmScaleTransition *transition, float result[2])
     {
         if (AdvanceTransition(&transition->timer, &transition->duration,

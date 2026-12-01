@@ -2515,13 +2515,13 @@ linkages = [
   { offset = 10729, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
   { offset = 10746, type = "DIR32", symbol = "__real@4084000000000000", target = 0x004A65C8 },
   { offset = 10777, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A65C0 },
-  { offset = 11133, type = "REL32", symbol = "?InterpolateVector@?A0xcccfbf55@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
-  { offset = 11176, type = "REL32", symbol = "?InterpolateVector@?A0xcccfbf55@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
+  { offset = 11133, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
+  { offset = 11176, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 11232, type = "REL32", symbol = "?InterpolateColorVector@?A0xcccfbf55@@YAPAHPAUAnmVmColorTransition@@QAH@Z", target = 0x0045D3D0 },
   { offset = 11282, type = "REL32", symbol = "?InterpolateInteger@?A0xcccfbf55@@YAHPAUAnmVmIntegerTransition@@@Z", target = 0x0045D6C0 },
   { offset = 11318, type = "REL32", symbol = "?InterpolateScale@?A0xcccfbf55@@YAPAMPAUAnmVmScaleTransition@@QAM@Z", target = 0x0045DB20 },
   { offset = 11366, type = "REL32", symbol = "?InterpolateScale@?A0xcccfbf55@@YAPAMPAUAnmVmScaleTransition@@QAM@Z", target = 0x0045DB20 },
-  { offset = 11414, type = "REL32", symbol = "?InterpolateVector@?A0xcccfbf55@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
+  { offset = 11414, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 11468, type = "REL32", symbol = "?InterpolateAngle@?A0xcccfbf55@@YAPAMPAUAnmVmScalarTransition@@PAM@Z", target = 0x0045D810 },
   { offset = 11510, type = "REL32", symbol = "?InterpolateColorVector@?A0xcccfbf55@@YAPAHPAUAnmVmColorTransition@@QAH@Z", target = 0x0045D3D0 },
   { offset = 11560, type = "REL32", symbol = "?InterpolateInteger@?A0xcccfbf55@@YAHPAUAnmVmIntegerTransition@@@Z", target = 0x0045D6C0 },
@@ -2853,7 +2853,7 @@ inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/Ang
 object = "build/match/AnmVmUpdate.obj"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
 functions = ["InterpolateVector"]
-symbol = "?InterpolateVector@?A0xcccfbf55@@YAXPAUAnmVmVectorTransition@@QAM@Z"
+symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z"
 target_address = 0x004065D0
 size = 783
 relocations = []
@@ -31807,7 +31807,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -31825,9 +31825,9 @@ linkages = [
   { offset = 298, type = "REL32", symbol = "?EclRunNormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
   { offset = 307, type = "REL32", symbol = "?EclRunNormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
   { offset = 347, type = "REL32", symbol = "?StepEnemyFramePair@th128@@YAPAUEmVec2@@PAUEmInterp2D@@PAU2@@Z", target = 0x0041EB00 },
-  { offset = 398, type = "REL32", symbol = "?StepEnemyFrameVector@th128@@YAPAMPAUAnmVmVectorTransition@@PAM@Z", target = 0x004065D0 },
+  { offset = 398, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 465, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x0046AE00 },
-  { offset = 503, type = "REL32", symbol = "?StepEnemyFrameVector@th128@@YAPAMPAUAnmVmVectorTransition@@PAM@Z", target = 0x004065D0 },
+  { offset = 503, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 582, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x0046AE00 },
   { offset = 599, type = "REL32", symbol = "?StepPosition@CoreMotionState@@QAEXXZ", target = 0x0046AE80 },
   { offset = 617, type = "DIR32", symbol = "?g_EnemyFrameStageOffset@th128@@3UCoreFloat3@@A", target = 0x004D315C },
@@ -31845,7 +31845,7 @@ linkages = [
   { offset = 898, type = "REL32", symbol = "?RunAllContexts@EclRunVm@th128@@QAEHM@Z", target = 0x0046FE20 },
   { offset = 1008, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
   { offset = 1058, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
-  { offset = 1084, type = "REL32", symbol = "?CollectEnemyFrameDamage@th128@@YAHPBUCoreFloat3@@0PBMPAH@Z", target = 0x0043FBF0 },
+  { offset = 1084, type = "REL32", symbol = "?CollectEnemyFrameDamage@th128@@YGHPBUCoreFloat3@@PBMPAH@Z", target = 0x0043FBF0 },
   { offset = 1090, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
   { offset = 1129, type = "DIR32", symbol = "?g_EnemyFrameGui@th128@@3PAUEnemyFrameGui@1@A", target = 0x004B8950 },
   { offset = 1184, type = "DIR32", symbol = "?g_EnemyFrameManager@th128@@3PAUEnemyFrameManager@1@A", target = 0x004B8948 },
@@ -31954,6 +31954,7 @@ linkages = [
 ]
 
 [units.enemy-frame-update.support_profiles]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -31968,7 +31969,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -31982,6 +31983,7 @@ linkages = [
 ]
 
 [units.enemy-frame-compose-position.support_profiles]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -31996,7 +31998,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EclRunMath.cpp"
 inputs = ["src/EclVmRun.hpp", "src/EnemyMgrMathHelpers.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EnemyFrame.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EnemyFrame.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp"]
 output_dir = "build/match-linked/EnemyFrameMath"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32012,6 +32014,7 @@ linkages = [
 ]
 
 [units.enemy-frame-step-pair.support_profiles]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyEclHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -32024,3 +32027,23 @@ linkages = [
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.anm-vm-transition-vector3-linked]
+frontier = true # Shared vector interpolation provider; full 783B owner and four target fields.
+artifact_kind = "linked-pe"
+source = "src/AnmVmScript.cpp"
+inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp"]
+support_sources = ["probes/anm-vm-update-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/AnmVmColorInterpolation"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmVmUpdateProbe@4"
+functions = ["InterpolateVector"]
+symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z"
+target_address = 0x004065D0
+size = 783
+linkages = [
+  { offset = 25, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+  { offset = 74, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 415, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A6668 },
+  { offset = 671, type = "REL32", symbol = "?EaseTransition@?A0xcccfbf55@@YGMIM@Z", target = 0x0046B190 },
+]
