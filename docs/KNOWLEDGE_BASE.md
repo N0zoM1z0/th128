@@ -9855,3 +9855,104 @@ Tracking/progress now derive **1683 mappings / 146 authored frontiers**,
 not prove native product closure or original class/TU ownership. Knowledge
 checkpoints `08aeed7` and `6b92b22` retain the target facts and rejected shapes
 that led to this natural bounds/branch model.
+
+
+## Game-state users and unchanged graze ownership trials
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: target users associate the graze
+counter **0x004B4D40** with startup and replay state, while gauge
+**0x004B4D6C** has the observed reward/threshold consumers. Complete bounded
+references for base 0x004B4CC0 and both fields are
+`.analysis/player-graze-state-users.{txt,log}`. Startup owner 0x00425E60
+writes gauge 10000 at 0x00425F02 and counter zero at 0x00425F79; owner
+0x00426430 passes base **0x004B4CC0 in EDI** to the play-time method at
+0x00427420. Full target bodies: `player-graze-game-state-review.{txt,log}`.
+These observations support reusing the existing startup physical view;
+they do not settle original C++ global-object ownership.
+
+Using `StartupGameState::field080/field0AC` through the current game-state
+base gives the same private **163B / 11 identities / 73 byte differences**
+as the raw field pointer. A three-coordinate position member model also
+leaves the same full comparison and is unadopted. Inputs/producers/full
+observations and diagnostics use `player-graze-state-view*` and
+`player-graze-position-member*`. The maintained reward uses the existing
+startup view and the simpler free function, with no shared declaration
+changes. The previously observed independent-counter 166B/ten-field result
+remains separate; do not merge/split globals simply to change alias effects.
+
+## Complete bullet frame state machine and owned table
+
+JP TH128 v1.00a / pinned VC10 RTM `/GL /Ob1`: owner **0x00408640 / 1804B**
+is represented in `src/BulletFrame.cpp/.hpp`. Its full extent is **1781B code,
+three alignment bytes and a five-DWORD jump table** at 0x00408D38. Complete
+attested bytes are `bullet-frame-whole-bytes.{txt,log}`; earlier instruction,
+reference and table reviews are `enemy-collision-caller-*`. All **63** target
+fields are declared in `bullet-frame-update`, including the table-base
+address and five local case destinations. No physical tail is cropped.
+
+The physical bullet view holds two existing AnmVms at **+8/+0x4F0**, position
+at **+0x9D8**, velocity at **+0x9E4**, hitbox at **+0x9F8**, state at **+0xA2A**,
+scale transition at **+0x1154**, and age/lifetime timers at **+0x1184/+0x1198**.
+Bullet +0x430 is the first VM's **anmFileEntry**, supplying sprite dimensions;
++0x438 is that VM's **integerVariables[0]**, signaling the spawn transition.
+These offsets agree with the independently reconstructed VM layout. This is
+a physical view, not a new allocation-size or original-class-name claim.
+
+State 1 runs ex-motion steps until their summed repeat request is zero,
+then full motion and player collision. State 2 moves by a half-step, tests
+collision after age >=8, and enters state 1 immediately if the VM integer
+register is nonzero: that transition can therefore move **1.5 steps** during
+one update. A state-2 hit interrupts both VMs when the shadow flag is active;
+the active-state hit interrupts the first VM. State 3 takes a dying half-step.
+State 4 joins the common tail without motion. State 5 waits while age <3,
+creates the cancel effect when age==3, and joins half motion from age >=3.
+Cooldown can decrement inside each ex loop and again at the common tail;
+that apparent repetition is in the target, not a reason to simplify it.
+
+The common tail applies wrap/bounds rules, decrements bounds grace, updates
+the first VM and optionally the second, and resets/removes the bullet if
+bounds or first-VM completion require it. Player detection uses the real
+rectangle/circle members, and graze uses the real 163B reward source. Cancel
+motion uses **velocity * timeScale rounded to float, then *10.0 rounded to
+float**, with duration 30/mode 6. The timeout step is **-1.0f**, not +1.
+The running lifetime timer does no lazy initialization; its lower threshold
+is widened **0.99f**, upper is **1.01f**. Independent target payloads:
+`bullet-frame-constants.{txt,log}` and
+`bullet-frame-countdown-constant.{txt,log}`. The initial positive-countdown
+draft is retained separately in `bullet-frame-initial/` and was corrected
+before canonical compilation or source acceptance.
+
+Known ANM, sound, collision, interrupt, effect-motion and bullet-motion
+providers are joined with their existing per-source profiles. Nine ex-motion
+interfaces and the scalar interpolation boundary remain unjoined. The scalar
+body already exists internally in AnmVmScript.cpp; exposing its real shared
+ownership remains separate work. Ordinary source declarations are retained;
+no fabricated register ABI, provider body or fixed return fills those gaps.
+
+The first helper-oriented private body emits **1116B / 47 fields** because
+large helpers remain outlined. Direct per-state operations then emit
+**1900B / 65 fields**, exposing extra GS checks, outlined interrupt wrappers,
+a repeated dispatcher call and two missing effect-reference argument fields.
+Using real three-coordinate value construction, direct interrupt calls and
+the target's do/while repeat structure gives **1864B / 63 fields**. Its
+inventory matches **57 external identity/type/addend counts** plus six local
+fields, without proving field offsets or local destination offsets. A
+broader API-root proposal in `bullet-frame-value-api-source/` was not used;
+the maintained bullet probe calls only Update.
+
+Direct timer scale reads and float/double vector-scalar overloads give
+**1812/1804B / 63 fields** privately. It still has an aligned **0x30** frame
+versus target's unaligned 0x20, and unresolved call conventions/copy scheduling.
+No exact credit is claimed. Source-shape snapshots, build logs and full
+PDB/code/field observations are `bullet-frame-{initial,helper,state-body,
+value-api,scalar-types}*`. The first method's cookie was removed through
+meaningful vector value construction; compiler profiles were unchanged.
+
+New source mappings/recipes select only **two new owners / two linked
+contexts**: `bullet-frame-update` and `player-graze-register`. Current cold
+producer is `bullet-frame-replay.py`, log/results share that prefix. All-kind
+scope is `bullet-frame-all-kinds-scope.json`; no existing accepted source
+context consumes the six new source/header/probe files. The prior rectangle
+exact and its old affected replay retain unchanged inputs. Source ledgers
+now describe **1685 mappings / 148 authored frontiers**, with **1535 exact /
+121746B** unchanged while these two canonical builds finish.

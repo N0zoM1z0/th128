@@ -3,6 +3,33 @@
 Updated 2026-12-01 after accepting the complete **350B rectangle collision**.
 Canonical exact is now **1535 / 121746B**. Native product closure remains open.
 
+## Active bullet-frame and graze join
+
+New source/headers/probes represent the complete **1804B** bullet frame at
+0x00408640 and **163B** graze reward at 0x0043E090. The bullet view reuses two
+real VMs; +0x430 is anmFileEntry and +0x438 is integerVariables[0]. All five
+states, the 20B owned table, ex loop, collision, motion, bounds and VM tail
+are retained. Literal checks establish cancel velocity factor **10.0** and
+timeout step **-1.0f**. No shared timer/header definition changed.
+
+Private final input emits **1812/1804B / 63 fields**; 57 external identity
+counts and six local fields match, but offsets and ordinary bytes remain
+unmatched. Graze still emits **163B / 11 identities / 73 full byte differences**.
+Reusing the startup typed view and a position-member experiment did not
+improve that result. Both are frontier source mappings; no new match row.
+See the latest knowledge sections and `bullet-frame-scalar-types*` evidence.
+
+The current serial cold build is tool session **99353**, PID **2131542**:
+`.analysis/bullet-frame-replay.py`, log `bullet-frame-replay.log`, results
+`bullet-frame-replay-results.json`. It builds only **two new contexts**,
+selecting `bullet-frame-update` and `player-graze-register`; the all-kind
+scope is `bullet-frame-all-kinds-scope.json`. The six new files are the two
+src cpp/hpp pairs and their two probes. No preexisting accepted input context
+is affected. Keep source inputs fixed until both builds/comparisons finish.
+Afterward inspect the full primary PDB/field results, review the explicit
+source/config/progress diff, then commit and push the new source checkpoint.
+Preserve the unrelated ECL probe edit and old untracked drafts.
+
 ## Current checkpoint
 
 `EnemyFramePlayer::CollideRectangle` at **0x0043C410** is exact through
