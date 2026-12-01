@@ -5992,3 +5992,115 @@ The preceding exact AddBomb owner ends at 0x004270FF without a padding gap;
 the new 79B owner ends at 0x0042714E, followed by one padding byte and the
 existing bomb-decrement helper at 0x00427150. Its single direct caller and
 absence of interior references support the reviewed high-confidence extent.
+
+## Game-thread frame and player restart: complete frontiers (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM, the complete
+1227B frame owner at 0x004269D0..0x00426E9A is now maintained in
+`src/GameThreadFrame.cpp`, with all 94 target address fields. It remains a
+1191B/345-instruction candidate against 1227B/342, without exact credit.
+Target evidence: `.analysis/game-thread-update-full-span.txt` (complete,
+no interior references); decompilation is only a source hypothesis in
+`.analysis/game-thread-update-decompile.c`. Canonical evidence is
+`.analysis/game-thread-stage-canonical-build.log` and
+`.analysis/game-thread-frame-canonical-compare.log`.
+
+Registration at 0x0042619C passes callback 0x00426ED0 to
+Chain::CreateAndRegisterCalc at 0x00468830, priority 11. The next registration
+uses the separate 0x00426EE0 callback on Draw, priority 62. Evidence:
+`.analysis/game-thread-callback-registration.txt` and
+`.analysis/game-thread-tick-callback-refs.txt`. Therefore GtGameThreadDraw /
+DrawHook are legacy working names for the Calc path, and the score-update
+call at 0x00426E23 is from this game-thread body, not GUI Calc. The score
+boundary note is corrected without changing its source or comparison inputs.
+The separate GUI Calc call to the dialogue parser at 0x00421CAA is unchanged.
+
+The frame owns a ZunTimer at +0x10 (current at +0x14), flags at +0x60 and
+replay mode at +0x74. Banner flag 0x100 with bonus time <120 returns 1 before
+advancing. At frame zero it records elapsed time for non-replay mode, ends
+the GUI bonus, handles the exit request and starts the background/fade. A
+live transition defers system rebuilding using flag 0x800. Otherwise it clears
+bullets/player/items/enemies/lasers, clears both game counters, prepares replay,
+zeros an 0x54-byte EspSpawnData and spawns `main`, rebuilds GUI/player, restores
+the observed required/optional chain pairs, handles BGM and stops stage/pause
+VMs. The frame-30 deferred branch repeats that setup and resets its timer.
+The `main` literal is independently attested in
+`.analysis/game-thread-main-script-literal.txt`.
+
+Frame five sets the stage-ready word to two. A completed transition is shut
+down and freed through the observed two calls. Flag 4 sets flag 0x80 and
+returns 1. The special-mode path handles exit inputs and effects at frames
+3600/4140, then the body updates displayed score. Each of flags 0x10/0x20/0x40
+returns 3. Otherwise it conditionally increments the route record's frame
+counter (stride 0x66C, field +0x65C, cap 215999999), increments game +0x60/+0x64
+and advances the embedded timer. Views remain partial; original classes,
+record bounds, allocation sizes and TU ownership are unproved.
+
+The 15-TU context uses real timer, thread/time, ANM manager/script/VM, spawn,
+screen-effect factory/start, chain, effect helpers and the new player reset.
+Standard no-argument and stdcall boundaries whose bodies are absent remain
+reviewed declarations, not substitute implementations. Callee evidence is
+`.analysis/game-thread-frame-callees-review.txt`; the larger 1708B/2168B
+listings are truncated and establish only the inspected entry/interface,
+not full reconstruction of those callees. Source profiles retain /GL and the
+established no-/Ob1 SupervisorTime.cpp and AnmVm.cpp exceptions. No flags were
+searched to recover the target frame.
+
+The candidate takes its context in EAX and lacks target AND ESP,-8 / 0x5C
+frame (candidate 0x54). Modeling the actual registered callback and adding
+real player-reset/delete bodies did not change the 1191B owner. Its new 7B
+callback is MOV EAX,ECX / JMP, while target is PUSH ECX / CALL / RET. It is
+not accepted or substituted for the already exact legacy 7B callback.
+Logs: `.analysis/game-thread-frame-{first,registered-callback,real-reset}.log`.
+A normal no-argument FrameThreadState::OnCalc member, forwarded by the same
+registered callback, also produced the identical 1191B body and MOV/JMP
+bridge. That ordinary class-source hypothesis is preserved in
+`.analysis/game-thread-frame-member-method.{cpp,hpp,log}`; the canonical
+free-function source is restored byte for byte. Do not repeat that change
+without new evidence. Do not add an unobserved address escape, alignment
+storage, register hint or normal-COFF owner to force that interface.
+
+The existing natural GtGameThread::DestroySelf source now has a complete
+20B/two-call-field frontier at 0x004269B0. It emits 18B, missing the target's
+PUSH/POP ECX stack allocation. No unused local is added. The target has no
+incoming/interior references and retains medium boundary confidence.
+Evidence: `.analysis/game-thread-small-entries-review.txt`,
+`.analysis/game-thread-destroy-entry-first.log` and
+`.analysis/game-thread-destroy-self-canonical-compare.log`. Shared legacy
+source/probe are unchanged; only its new two-TU context is built.
+
+`src/PlayerStageReset.cpp` implements the complete 399B owner at 0x0043AB20,
+including all twelve address fields and the final timer reset. It sets state
++0xF78, resets timer +0x438FC to -1 and +0xF80/+0xF94 to zero, clears three
+flag bits, clears +0xF70/+0xF74, deletes/clears IDs +0x87A8/+0x87AC, refreshes
+the life meter, restarts option ANMs, rebuilds the player, restores scale to
+one and resets timer +0x43910. The -1.0 constant is attested in
+`.analysis/player-stage-reset-constant.txt`.
+
+Its four-TU candidate is 399B/86 instructions but saves ESI later and restores
+it earlier, and schedules the second ID clear / GUI global load differently.
+The integer-first setter order from ZunTimer::SetCurrent did not change that
+result. Real DeleteVmByIdPtr (70B) and GetVmById (89B) have zero normalized
+differences in `.analysis/player-stage-reset-real-helpers.log`; this is
+not proof of the enclosing reset. Adding this real body to the frame context
+also leaves its 399B shape unchanged. Evidence:
+`.analysis/player-stage-reset-{first,integer-first-full}.log` and
+`.analysis/player-stage-reset-canonical-compare.log`. No player-reset exact
+credit is claimed, and the shorter interface review does not certify the
+opaque 2168B player rebuild.
+
+Only these three new contexts need cold builds; existing executable inputs
+are unchanged. After edits build the affected frontier(s) with the Wine lock
+and run their strict comparators:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit game-thread-frame --unit player-stage-reset
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
+scripts/repo-python scripts/compare-linked-function.py --unit player-stage-reset
+```
+
+The frame consumes PlayerStageReset.cpp/header and GuiScoreDisplay.hpp. The
+reset additionally consumes GuiScoreRewards.hpp. Those shared input changes
+now require these additional contexts. GameThreadHelpers source changes
+additionally require `game-thread-destroy-self`, built/compared explicitly.
+Knowledge and source coverage add no exact bytes.

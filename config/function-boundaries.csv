@@ -822,7 +822,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004231C0,0x004231E0,reviewed,medium,gui-dialog-tick-boundary,"Complete 33B contiguous physical span, padding on both sides, two real call identities and no interior references. No incoming reference or Ghidra function; preserve medium confidence."
 0x004231F0,0x00424A2B,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 179 bytes past 0x00424978; state applies to the proposed extent. start padding; refs callx2; descent body 0x004231F0..0x00424A2B (6204 bytes) ends with table; then padding-then-start 0x00424A30; tables 0x0042497C+124 0x004249F8+16 0x00424A08+16 0x00424A18+20; 3 filler hole(s)
 0x00424A30,0x00424A58,reviewed,high,tw1-decrypt-string-boundary,target-exact
-0x00424A60,0x00424B75,reviewed,high,gui-score-display-update-boundary,"Attested complete 278B span 0x00424A60..0x00424B75, followed by padding; direct GUI Calc call 0x00426E23; no external interior refs."
+0x00424A60,0x00424B75,reviewed,high,gui-score-display-update-boundary,"Attested complete 278B span 0x00424A60..0x00424B75, followed by padding; direct game-thread frame call 0x00426E23; no external interior refs."
 0x00424B80,0x00424FAF,reviewed,high,popup-show-boundary,"Complete 1072-byte target extent, neighbors, incoming and interior references reviewed; all 56 address fields declared; no unrelated external interior entries. Includes owned switch tables and physical alignment bytes."
 0x00424FB0,0x0042507D,reviewed,high,gui-stage-bonus-boundary,"Complete 206B owner after preceding tables and before two padding bytes; one executor caller, no interior refs; eight target fields including timer game-speed immediate."
 0x00425080,0x004250FD,reviewed,high,ow6-gui-end-bonus-boundary,target-exact
@@ -885,8 +885,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00426430,0x00426900,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00426430..0x00426900 (1233 bytes) ends with ret; then padding-then-start 0x00426910
 0x00426910,0x0042697C,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x00426910..0x0042697C (109 bytes) ends with ret; then padding-then-start 0x00426980
 0x00426980,0x004269A5,reviewed,high,gt-game-thread-destroy-global-boundary,Verified exact VC10 /GL linked-pe extent
-0x004269B0,0x004269C3,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004269B0..0x004269C3 (20 bytes) ends with ret; then padding-then-start 0x004269D0; WEAK: no call, jump, pointer or vtable reference found"
-0x004269D0,0x00426E9A,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004269D0..0x00426E9A (1227 bytes) ends with ret; then padding-then-start 0x00426EA0
+0x004269B0,0x004269C3,reviewed,medium,game-thread-destroy-self-boundary,"Complete 20B padded span 0x004269B0..0x004269C3, no incoming or interior references; retain medium confidence."
+0x004269D0,0x00426E9A,reviewed,high,game-thread-frame-boundary,Complete attested 1227B span 0x004269D0..0x00426E9A; padding both sides; one call from registered callback 0x00426ED0; no interior refs.
 0x00426EA0,0x00426EC2,reviewed,high,gt-anm-clear-ret1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00426ED0,0x00426ED6,reviewed,high,gt-game-thread-draw-hook-boundary,Verified exact VC10 /GL linked-pe extent
 0x00426EE0,0x00426F0A,reviewed,high,gt-game-thread-clear-anm-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1284,7 +1284,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043A530,0x0043A539,reviewed,high,SpFlagC8_ctor-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A540,0x0043A546,reviewed,high,SpFlag5C_ctor-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A550,0x0043AB1C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0043A550..0x0043AB1C (1485 bytes) ends with ret; then padding-then-start 0x0043AB20
-0x0043AB20,0x0043ACAE,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0043AB20..0x0043ACAE (399 bytes) ends with ret; then padding-then-start 0x0043ACB0
+0x0043AB20,0x0043ACAE,reviewed,high,player-stage-reset-boundary,"Complete attested 399B span 0x0043AB20..0x0043ACAE; four incoming callsites from two owners, no interior references, following padding."
 0x0043ACB0,0x0043ACB2,reviewed,high,SpRet0_43ACB0-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043ACC0,0x0043ACC2,reviewed,high,SpRet0_43ACC0-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043ACD0,0x0043AE9E,reviewed,high,ebf-player-dtor-boundary,0x0043acd0..0x0043ae9f (463B)

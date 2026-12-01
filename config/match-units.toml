@@ -29290,3 +29290,159 @@ linkages = [
   { offset = 66, type = "DIR32", symbol = "?g_Ow8Gui@th128@@3PAUOw8MeterOwner@1@A", target = 0x004B8950 },
   { offset = 74, type = "REL32", symbol = "?Ow8UpdateMeterB@th128@@YGXPAUOw8MeterOwner@1@HH@Z", target = 0x0041FD50 },
 ]
+
+[units.game-thread-frame]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GameThreadFrame.cpp"
+inputs = ["src/GameThreadFrame.hpp"]
+support_sources = ["probes/game-thread-frame-context.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp", "src/SupervisorTime.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EnemySpawn.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerStageReset.cpp", "src/AnmHelpers.cpp"]
+support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GameThreadFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GameThreadFrameProbe@40"
+functions = ["th128::RunGameThreadFrame"]
+symbol = "?RunGameThreadFrame@th128@@YGHPAUFrameThreadState@1@@Z"
+target_address = 0x004269D0
+size = 1227
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_FrameGui@th128@@3PAUFrameGuiState@1@A", target = 0x004B8950 },
+  { offset = 60, type = "DIR32", symbol = "?g_FrameThread@th128@@3PAUFrameThreadState@1@A", target = 0x004B8954 },
+  { offset = 70, type = "REL32", symbol = "?GetElapsedSeconds@@YANXZ", target = 0x00455160 },
+  { offset = 76, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 136 },
+  { offset = 81, type = "REL32", symbol = "?Ow6GuiEndBonus@th128@@YAXXZ", target = 0x00425080 },
+  { offset = 92, type = "DIR32", symbol = "?g_FrameLoader@th128@@3VThreadInf@@A", target = 0x004D3658 },
+  { offset = 97, type = "REL32", symbol = "?Stop@ThreadInf@@QAEXXZ", target = 0x0046ACF0 },
+  { offset = 103, type = "DIR32", symbol = "?g_FrameSessionFlags@th128@@3IA", target = 0x004D33F8 },
+  { offset = 120, type = "DIR32", symbol = "?g_FrameNextScene@th128@@3HA", target = 0x004D33C0 },
+  { offset = 139, type = "REL32", symbol = "?StartFrameStageBackground@th128@@YAXXZ", target = 0x00406350 },
+  { offset = 144, type = "REL32", symbol = "?StartFadeOut60@StageBgStateMini@@SAXXZ", target = 0x00406560 },
+  { offset = 150, type = "DIR32", symbol = "?g_SceneFlashOwner@th128@@3PAUSceneFlashOwner@1@A", target = 0x004B8924 },
+  { offset = 157, type = "REL32", symbol = "?StartSceneFlash30@th128@@YAXXZ", target = 0x00406450 },
+  { offset = 170, type = "DIR32", symbol = "?g_FrameGui@th128@@3PAUFrameGuiState@1@A", target = 0x004B8950 },
+  { offset = 187, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 207, type = "REL32", symbol = "?Ow14ResetBulletManager@th128@@YAXXZ", target = 0x004082C0 },
+  { offset = 212, type = "REL32", symbol = "?ResetFramePlayerState@th128@@YAXXZ", target = 0x0043AB20 },
+  { offset = 217, type = "REL32", symbol = "?ResetPool@EffItemMgrMini@@SAXXZ", target = 0x00410E20 },
+  { offset = 223, type = "DIR32", symbol = "?g_FrameEnemies@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8948 },
+  { offset = 229, type = "REL32", symbol = "?ClearFrameEnemies@th128@@YGXPAUFrameChainOwner@1@@Z", target = 0x00410EA0 },
+  { offset = 234, type = "REL32", symbol = "?DeleteAll@GtLaserMgr@@SAXXZ", target = 0x00425D60 },
+  { offset = 240, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 96 },
+  { offset = 246, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 100 },
+  { offset = 251, type = "REL32", symbol = "?PrepareFrameReplay@th128@@YAXXZ", target = 0x00442090 },
+  { offset = 264, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 277, type = "DIR32", symbol = "??_C@_04GHJNJNPO@main?$AA@", target = 0x004A28B8 },
+  { offset = 282, type = "REL32", symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z", target = 0x00414FF0 },
+  { offset = 287, type = "REL32", symbol = "?RebuildFrameGui@th128@@YAXXZ", target = 0x004203C0 },
+  { offset = 292, type = "REL32", symbol = "?PauseBothChains@SpPauseMgr@@SAXXZ", target = 0x004365A0 },
+  { offset = 298, type = "DIR32", symbol = "?g_FramePlayer@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A80 },
+  { offset = 315, type = "REL32", symbol = "?RebuildFramePlayer@th128@@YAXXZ", target = 0x0043D380 },
+  { offset = 320, type = "DIR32", symbol = "?g_FrameBullets@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8930 },
+  { offset = 349, type = "REL32", symbol = "?EnableBoth@EmEnemyMgr@@SAXXZ", target = 0x00415630 },
+  { offset = 354, type = "DIR32", symbol = "?g_FrameItems@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A5C },
+  { offset = 383, type = "DIR32", symbol = "?g_FrameLasers@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A60 },
+  { offset = 413, type = "DIR32", symbol = "?g_FrameOwner4B8940@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8940 },
+  { offset = 430, type = "DIR32", symbol = "?g_FrameOwner4B892C@th128@@3PAUFrameChainOwner@1@A", target = 0x004B892C },
+  { offset = 460, type = "DIR32", symbol = "?g_FrameOwner4B8A90@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A90 },
+  { offset = 477, type = "REL32", symbol = "?EnableChains@CardInf@@SAXXZ", target = 0x0040D680 },
+  { offset = 483, type = "DIR32", symbol = "?g_FrameOwner4B8938@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8938 },
+  { offset = 501, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 144 },
+  { offset = 510, type = "DIR32", symbol = "?g_FrameBgm@th128@@3PAUFrameBgmState@1@A", target = 0x004B8A98 },
+  { offset = 521, type = "REL32", symbol = "?Ow8BgmPlayHeard@th128@@YGHHH@Z", target = 0x00434900 },
+  { offset = 526, type = "DIR32", symbol = "?g_FrameAscii@th128@@3PAUFrameAsciiState@1@A", target = 0x004B8920 },
+  { offset = 543, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 548, type = "REL32", symbol = "?Ow13StopAsciiPauseVm@th128@@YAXXZ", target = 0x00414170 },
+  { offset = 592, type = "REL32", symbol = "?Ow14ResetBulletManager@th128@@YAXXZ", target = 0x004082C0 },
+  { offset = 597, type = "REL32", symbol = "?ResetFramePlayerState@th128@@YAXXZ", target = 0x0043AB20 },
+  { offset = 602, type = "REL32", symbol = "?ResetPool@EffItemMgrMini@@SAXXZ", target = 0x00410E20 },
+  { offset = 608, type = "DIR32", symbol = "?g_FrameEnemies@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8948 },
+  { offset = 614, type = "REL32", symbol = "?ClearFrameEnemies@th128@@YGXPAUFrameChainOwner@1@@Z", target = 0x00410EA0 },
+  { offset = 619, type = "REL32", symbol = "?DeleteAll@GtLaserMgr@@SAXXZ", target = 0x00425D60 },
+  { offset = 625, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 96 },
+  { offset = 631, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 100 },
+  { offset = 636, type = "REL32", symbol = "?PrepareFrameReplay@th128@@YAXXZ", target = 0x00442090 },
+  { offset = 649, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 662, type = "DIR32", symbol = "??_C@_04GHJNJNPO@main?$AA@", target = 0x004A28B8 },
+  { offset = 667, type = "REL32", symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z", target = 0x00414FF0 },
+  { offset = 672, type = "REL32", symbol = "?RebuildFrameGui@th128@@YAXXZ", target = 0x004203C0 },
+  { offset = 677, type = "REL32", symbol = "?PauseBothChains@SpPauseMgr@@SAXXZ", target = 0x004365A0 },
+  { offset = 683, type = "DIR32", symbol = "?g_FramePlayer@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A80 },
+  { offset = 700, type = "REL32", symbol = "?RebuildFramePlayer@th128@@YAXXZ", target = 0x0043D380 },
+  { offset = 705, type = "DIR32", symbol = "?g_FrameBullets@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8930 },
+  { offset = 734, type = "REL32", symbol = "?EnableBoth@EmEnemyMgr@@SAXXZ", target = 0x00415630 },
+  { offset = 739, type = "DIR32", symbol = "?g_FrameItems@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A5C },
+  { offset = 768, type = "DIR32", symbol = "?g_FrameLasers@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A60 },
+  { offset = 798, type = "DIR32", symbol = "?g_FrameOwner4B8940@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8940 },
+  { offset = 815, type = "DIR32", symbol = "?g_FrameOwner4B892C@th128@@3PAUFrameChainOwner@1@A", target = 0x004B892C },
+  { offset = 845, type = "DIR32", symbol = "?g_FrameOwner4B8A90@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8A90 },
+  { offset = 862, type = "REL32", symbol = "?EnableChains@CardInf@@SAXXZ", target = 0x0040D680 },
+  { offset = 868, type = "DIR32", symbol = "?g_FrameOwner4B8938@th128@@3PAUFrameChainOwner@1@A", target = 0x004B8938 },
+  { offset = 885, type = "REL32", symbol = "?Ow8BgmRestart@th128@@YAHXZ", target = 0x004349F0 },
+  { offset = 891, type = "DIR32", symbol = "?g_FrameBgm@th128@@3PAUFrameBgmState@1@A", target = 0x004B8A98 },
+  { offset = 902, type = "REL32", symbol = "?Ow8BgmPlayHeard@th128@@YGHHH@Z", target = 0x00434900 },
+  { offset = 907, type = "REL32", symbol = "?Ow13StopAsciiPauseVm@th128@@YAXXZ", target = 0x00414170 },
+  { offset = 917, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 929, type = "DIR32", symbol = "?g_FrameStageReady@th128@@3HA", target = 0x004D59E8 },
+  { offset = 935, type = "DIR32", symbol = "?g_SceneFlashOwner@th128@@3PAUSceneFlashOwner@1@A", target = 0x004B8924 },
+  { offset = 958, type = "REL32", symbol = "?ShutdownFrameTransition@th128@@YGXPAUSceneFlashOwner@1@@Z", target = 0x00403710 },
+  { offset = 964, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 1002, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 144 },
+  { offset = 1011, type = "DIR32", symbol = "?g_FramePressedButtons@th128@@3IA", target = 0x004DAFF8 },
+  { offset = 1027, type = "DIR32", symbol = "?g_FrameSessionFlags@th128@@3IA", target = 0x004D33F8 },
+  { offset = 1049, type = "DIR32", symbol = "?g_FrameNextScene@th128@@3HA", target = 0x004D33C0 },
+  { offset = 1079, type = "REL32", symbol = "?Ow10CreateScreenEffect@th128@@YGPAUOw10ScreenEffect@1@HHHHHH@Z", target = 0x004572B0 },
+  { offset = 1098, type = "DIR32", symbol = "?g_FrameEffectMode@th128@@3UEffMode558@@A", target = 0x004D2E68 },
+  { offset = 1103, type = "REL32", symbol = "?SetMode558@EffMode558@@QAEXH@Z", target = 0x00411C70 },
+  { offset = 1108, type = "REL32", symbol = "?UpdateGuiScoreDisplay@th128@@YAXXZ", target = 0x00424A60 },
+  { offset = 1143, type = "DIR32", symbol = "?g_FrameReplay@th128@@3PAUFrameReplayState@1@A", target = 0x004B8A84 },
+  { offset = 1158, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 132 },
+  { offset = 1164, type = "DIR32", symbol = "?g_FrameScoreRecords@th128@@3PAUFrameScoreRecord@1@A", target = 0x004B8A88 },
+  { offset = 1198, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 96 },
+  { offset = 1204, type = "DIR32", symbol = "?g_FrameGame@th128@@3UFrameGameState@1@A", target = 0x004B4CC0, addend = 100 },
+  { offset = 1212, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+]
+
+[units.game-thread-destroy-self]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GameThreadHelpers.cpp"
+support_sources = ["probes/game-thread-helpers-context.cpp"]
+output_dir = "build/match-linked/GameThreadDestroyEntry"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "GameThreadHelpersProbe@48"
+functions = ["GtGameThread::DestroySelf"]
+symbol = "?DestroySelf@GtGameThread@@QAEPAU1@XZ"
+target_address = 0x004269B0
+size = 20
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?GtGameThreadDtor@@YGXPAUGtGameThread@@@Z", target = 0x00426430 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+[units.player-stage-reset]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerStageReset.cpp"
+inputs = ["src/PlayerStageReset.hpp"]
+support_sources = ["probes/player-stage-reset-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp"]
+output_dir = "build/match-linked/PlayerStageReset"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerStageResetProbe@4"
+functions = ["th128::ResetFramePlayerState"]
+symbol = "?ResetFramePlayerState@th128@@YAXXZ"
+target_address = 0x0043AB20
+size = 399
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x004B8A80 },
+  { offset = 35, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 78, type = "DIR32", symbol = "__real@bf800000", target = 0x004A6688 },
+  { offset = 255, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 268, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+  { offset = 274, type = "DIR32", symbol = "?g_PlayerStageResetGui@th128@@3PAUCbdMeterOwner@@A", target = 0x004B8950 },
+  { offset = 281, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 64 },
+  { offset = 287, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x004B4CC0, addend = 60 },
+  { offset = 295, type = "REL32", symbol = "?CbdUpdateMeterA@@YGXPAUCbdMeterOwner@@HH@Z", target = 0x0041FC80 },
+  { offset = 301, type = "REL32", symbol = "?Zc3PlayerStartAllOptionAnms@th128@@YGXPAUZc3Player@1@@Z", target = 0x0043A180 },
+  { offset = 306, type = "REL32", symbol = "?RebuildFramePlayer@th128@@YAXXZ", target = 0x0043D380 },
+  { offset = 361, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]

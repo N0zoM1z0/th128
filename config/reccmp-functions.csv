@@ -649,6 +649,8 @@ GtLaserMgr::DeleteAll,0x00425D60,function
 GtPairChainB::EnableBoth,0x00425DB0,function
 GtEnemyTimerMgr::ResetTimerAndLists,0x00425DD0,function
 GtGameThread::DestroyGlobal,0x00426980,function
+GtGameThread::DestroySelf,0x004269B0,function
+th128::RunGameThreadFrame,0x004269D0,function
 GtAnmClear::ClearRet1,0x00426EA0,function
 GtGameThread::DrawHook,0x00426ED0,function
 GtGameThread::ClearAnmIfNotFlag2,0x00426EE0,function
@@ -913,6 +915,7 @@ AnmHelpers::IsVmAlive6C,0x0043A3A0,function
 SpFlag10::SpFlag10,0x0043A520,function
 SpFlagC8::SpFlagC8,0x0043A530,function
 SpFlag5C::SpFlag5C,0x0043A540,function
+th128::ResetFramePlayerState,0x0043AB20,function
 SpRet0_43ACB0,0x0043ACB0,function
 SpRet0_43ACC0,0x0043ACC0,function
 EbfPlayer::~EbfPlayer,0x0043ACD0,function

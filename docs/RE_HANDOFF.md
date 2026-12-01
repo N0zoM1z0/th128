@@ -17,6 +17,39 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/GameThreadFrame.cpp`: full `game-thread-frame` frontier, target
+  1227B / 94 fields. It handles stage startup/restart, chain restoration,
+  transition disposal, score updates and clocks. Candidate remains 1191B:
+  context arrives in EAX, lacks target eight-byte alignment and has different
+  register allocation. The real Calc callback is registered at priority 11;
+  its new 7B MOV/JMP form is not the exact target PUSH/CALL/RET. Keep the
+  existing legacy 7B exact callback row. Evidence:
+  `.analysis/game-thread-frame-canonical-compare.log`.
+
+- `src/PlayerStageReset.cpp`: full `player-stage-reset` frontier, 399B /
+  twelve fields. Complete size/instruction count agree, but ESI save lifetime
+  and ID/global scheduling differ. Integer-first timer assignment and adding
+  the real reset body to the frame did not fix it. Both real ANM helpers have
+  zero normalized differences; the reset itself receives no exact credit.
+  Evidence: `.analysis/player-stage-reset-canonical-compare.log`.
+
+  Only the new 15-TU frame, four-TU reset and two-TU destroy-entry contexts
+  were cold-built. Existing source/headers are unchanged. Build and compare
+  these frontiers explicitly after edits; the frame consumes the reset and
+  GuiScoreDisplay.hpp, while both also consume GuiScoreRewards.hpp through
+  the reset. The existing DestroySelf source is now a complete 18/20B frontier,
+  missing PUSH/POP ECX; no padding is added. Details and failed approaches are
+  in the last knowledge section.
+
+  A normal OnCalc member source gave the identical 1191B result; the
+  canonical free-function source is restored byte for byte. Do not repeat
+  that class-source change without new evidence.
+
+  0x004269D0 is the game-thread Calc body despite the legacy Draw working
+  names. The prior score-update boundary label is corrected. Large callee
+  entry/interface reviews are not full body reconstructions. Source coverage
+  and these observations add no exact credit.
+
 - `src/GuiBombPieces.cpp`: exact `gui-add-two-bomb-pieces` at 0x00427100
   (79B, ten fields), first natural candidate. It clears fragments at bomb
   count >=9, otherwise adds two, clears fragments at >=5 before AddBomb and
