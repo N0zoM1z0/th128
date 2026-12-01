@@ -1183,6 +1183,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00456C20,SfwScreenEffect::OnDrawFade,130,exact,100.00,screen-fade-wave-on-draw-fade,linked-pe cold replay exact match (130B)
 0x00456CB0,LfbScreenFade::OnCalc,135,exact,100.00,lfb_screen_fade_on_calc,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00456D40,ScreenEffect::OnDrawFadePlayfield,72,exact,100.00,ow11-fade-draw-playfield,linked-pe cold replay exact match (72B)
+0x00456D90,th128::Ow10GradientCalc,193,exact,100.00,screen-gradient-on-calc,"Cold VC10 /GL real Start/Chain callback context; complete 193B PDB owner, all 9 fields and five literal payloads checked; zero differences. .analysis/screen-gradient-canonical.result.json"
 0x00456E60,ScreenEffect::OnDrawFadeScreen,62,exact,100.00,ow11-fade-draw-screen,linked-pe cold replay exact match (62B)
 0x00456EA0,ScreenEffect::OnDrawFadeInner,72,exact,100.00,ow11-fade-draw-inner,linked-pe cold replay exact match (72B)
 0x00456EF0,SfwScreenEffect::OnCalcFlash,203,exact,100.00,screen-fade-wave-on-calc-flash,linked-pe cold replay exact match (203B)

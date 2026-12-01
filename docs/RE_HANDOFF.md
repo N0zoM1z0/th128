@@ -1,24 +1,26 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after maintaining the enemy resource-animation member.
-All **three affected frontier contexts / six complete owners** were cold-built
-and compared. All reject their owned lengths; no exact credit was added.
-The new creator is **160/162B**, with all 11 field identity/addend counts.
-Frame/composer/pair and collector/shot stay **4452/276/577B and 914/551B**.
-No build is pending.
+Updated 2026-12-01 after restoring the exact registered gradient callback.
+**Ow10GradientCalc, 0x00456D90, 193B** passes its complete cold VC10 `/GL`
+owner, all **nine fields**, and five independently checked literal payloads
+with **zero differences**. Unit: `screen-gradient-on-calc`; source:
+`src/ScreenGradient.cpp`. Only its new real Start/Chain context was built.
+No build or query is pending.
 
-Current producer: `.analysis/enemy-animation-canonical-build.log`; comparison
-summary: `.analysis/enemy-animation-canonical-check.log`; exhaustive decoded
-fields and identity/addend inventories: `enemy-animation-canonical-fields.json`.
-The per-unit strict outputs use `enemy-animation-canonical-UNIT`. Actual
-changed-input selection: `.analysis/enemy-animation-affected-units.json`;
-**no accepted owner is affected**. The previous damage-only integration
-reports are historical for their original inputs.
+Evidence: `.analysis/screen-gradient-canonical-build.log`,
+`screen-gradient-canonical.result.json`,
+`screen-gradient-canonical-constant-check.json`; target owner/constants:
+`fade-threshold-owner-review.txt` / `screen-gradient-target-constants.txt`.
+The old `zc2-fade-on-calc` recipe and mapping are replaced. Historical
+reports are retained. Legacy ZeroCallMedium2 source/probe are untouched.
 
-The earlier shared-vector replay passed **105 accepted owners / 10,501B /
-29 contexts**, with zero differences; do not repeat it for unchanged inputs.
-Its selection/results remain `enemy-vector-affected-*` and
-`enemy-vector-replay-UNIT.{json,err}`.
+The previous enemy work remains current: creator **160/162B**, with all
+11 field identity/addend counts; frame/composer/pair and collector/shot
+**4452/276/577B and 914/551B**. Its three contexts / six complete owners
+were cold-built and rejected; `enemy-animation-canonical-*` retains those
+results. The earlier **105 accepted owners / 10,501B / 29 contexts**
+shared-vector replay also remains valid for unchanged inputs. Neither
+replay is needed for this independent gradient source.
 
 ## Resume and accepted state
 
@@ -40,16 +42,25 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1533 exact / 121203B**, including **1499 authored / 119829B**; **1673 source
-mappings**, **138 authored source frontiers**. The native product is not yet
+**1534 exact / 121396B**, including **1500 authored / 120022B**; **1673 source
+mappings**, **137 authored source frontiers**. The native product is not yet
 linked or runtime-validated. Source presence and equal size give no exact credit.
 
-Four historical claims / 399B remain withdrawn: `zun-timer-add` (97B),
-`zun-timer-increment` (88B), `zc2-fade-on-calc` (193B), and `SaSinF` (21B).
-The first three bind the wrong double threshold: target 0x004A6698 widens
-`0.99f` (`3FEFAE1480000000`), not binary64 `0.99`. The old sine binding points
-to `__CIatan` at 0x0048FBE0. Shared source repairs remain open. Historical
-result files are unchanged; independently proved callers keep their own credit.
+Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
+`zun-timer-increment` (88B), and `SaSinF` (21B). The two shared timer
+implementations still compare with binary64 0.99 instead of the observed
+widened `0.99f`; the sine recipe still binds target `__CIatan` as `__CIsin`.
+The 193B gradient claim is now restored through the real callback context
+and correct literal identity. Do not alter historical results or rename
+sine to atan merely to reproduce a call.
+
+Private natural timer input `.analysis/zun-timer-natural/` corrects both
+thresholds and removes Add's forced volatile accesses and the probe's unused
+global address escape. Increment reaches 88B with matching fields/ordinary
+bytes; Add becomes **81/97B**, merging its two target conversion paths.
+Neither shared repair is adopted. Changing ZunTimer.cpp reaches **182
+accepted owners / 42 contexts**; scope lists are `zun-timer-repair-*-scope.json`.
+Settle natural Add storage/conversion before starting that affected replay.
 
 ## Large-function work to continue
 
@@ -191,9 +202,13 @@ not adopted; source, builder and observations use
 `.analysis/enemy-damage-negate-float*` / `build/wip/EnemyDamageNegateFloat`.
 No artificial address escape or redundant clipping branch was added.
 
-The prepared `.analysis/ending-args-view/` source trial has not been built.
-Its context has now been rebuilt and is available for a bounded private trial,
-if work returns to the Ending dispatch frontier.
+The `.analysis/ending-args-view/` trial is now built in
+`build/wip/EndingArgumentsView` with a consistent private probe header. It
+retains 1696B / 88 fields and the same first mismatch 610 versus 609; it is
+not adopted. Producer/diff: `ending-args-view-build.log` / `ending-args-view-diff.txt`.
+The meaningful ID constructor trial in `.analysis/enemy-animation-id-constructor/`
+also remains 160/162B and does not settle original class ownership; it is
+unadopted. Use its retained builder/comparison before repeating that hypothesis.
 
 ## Evidence and affected comparisons
 

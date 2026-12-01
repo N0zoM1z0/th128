@@ -1262,7 +1262,7 @@ SfwDrawGradientRect,0x00456A30,function
 SfwScreenEffect::OnDrawFade,0x00456C20,function
 LfbScreenFade::OnCalc,0x00456CB0,function
 ScreenEffect::OnDrawFadePlayfield,0x00456D40,function
-th128::Zc2Fade::OnCalc,0x00456D90,function
+th128::Ow10GradientCalc,0x00456D90,function
 ScreenEffect::OnDrawFadeScreen,0x00456E60,function
 ScreenEffect::OnDrawFadeInner,0x00456EA0,function
 SfwScreenEffect::OnCalcFlash,0x00456EF0,function

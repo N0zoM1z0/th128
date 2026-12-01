@@ -9123,3 +9123,47 @@ to manipulate ABI, or mix inconsistent class definitions across TUs.
 These target investigations change only knowledge. No compiler input or
 ledger changed after the completed three-context cold integration; diff
 review is sufficient for this checkpoint.
+
+
+## Exact registered gradient callback with the corrected threshold
+
+Original Japanese TH128 v1.00a / pinned VC10 RTM `/GL`: the complete
+**193B** owner at **0x00456D90..0x00456E50** now passes all **nine**
+DIR32/REL32 fields and ordinary bytes with **zero differences**. The new
+canonical unit is `screen-gradient-on-calc`, source `src/ScreenGradient.cpp`,
+using the already-declared `Ow10GradientCalc(void *)` fastcall callback.
+Full target review: `.analysis/fade-threshold-owner-review.txt`; cold producer
+and exact result: `.analysis/screen-gradient-canonical-build.log` and
+`screen-gradient-canonical.result.json`.
+
+Its two target data references, 0x0045740F and 0x00457434, are the real
+`Ow10ScreenEffect::Start` registrations for types 6/7. The new probe exercises
+that Start implementation with six dynamic parameters and the real Chain
+provider. Each support retains its existing compiler profile. The old
+`zc2-fade-on-calc` unit is replaced; its historical result is not modified.
+The legacy ZeroCallMedium2 source/probe remain outside this new context.
+No accepted input was changed, so only the new four-TU context was cold-built.
+Start emits 352/400B as a support here and receives no credit from this
+context; its existing exact 400B context is unchanged.
+
+The lower bound is double widened from binary32 **0.99f**, bits
+`3FEFAE1480000000`, not binary64 0.99. The upper bound remains float 1.01.
+All five literal payloads (128, 0.125, the two bounds and double 1) were
+independently read through attested Ghidra and checked in the cold PE:
+`.analysis/screen-gradient-target-constants.txt` and
+`screen-gradient-canonical-constant-check.json`. This closes the earlier
+constant-identity withdrawal for this physical owner.
+
+The first direct callback candidate had the correct 193B extent and every
+field position, but reversed the two x87 slow-add operands. A meaningful
+local float snapshot of the speed followed by addition to currentF recovers
+the target load order. Flattening the view or merely reversing the addition
+source operands did not change those four bytes. An ordinary inline member
+helper remained outlined, leaving a 10B callback, and was rejected. Private
+inputs/logs use `.analysis/screen-gradient*`; none uses forced inlining,
+volatile access, register annotations or changed compiler flags.
+
+One authored function / **193B** is restored: canonical totals become
+**1534 exact / 121396B**, including **1500 authored / 120022B**. Source
+mappings remain 1673; authored source frontiers decrease to 137. This is
+complete-function exact codegen evidence, not native product/runtime closure.

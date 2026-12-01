@@ -21370,16 +21370,15 @@ linkages = [
   { offset = 412, type = "DIR32", local = true, target = 0x004562F1 },
 ]
 
-[units.zc2-fade-on-calc]
-frontier = true
+[units.screen-gradient-on-calc]
 artifact_kind = "linked-pe"
-source = "src/ZeroCallMedium2.cpp"
-support_sources = ["probes/zero-call-medium2-context.cpp"]
-output_dir = "build/match-linked/ZeroCallMedium2"
+source = "src/ScreenGradient.cpp"
+support_sources = ["probes/screen-gradient-context.cpp", "src/OpusWave10.cpp", "src/Chain.cpp"]
+output_dir = "build/match-linked/ScreenGradient"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "ZeroCallMedium2Probe@40"
-functions = ["th128::Zc2Fade::OnCalc"]
-symbol = "?OnCalc@Zc2Fade@th128@@QAEHXZ"
+entry = "ScreenGradientProbe@8"
+functions = ["th128::Ow10GradientCalc"]
+symbol = "?Ow10GradientCalc@th128@@YIHPAX@Z"
 target_address = 0x00456D90
 size = 193
 linkages = [
@@ -21388,11 +21387,15 @@ linkages = [
   { offset = 61, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
   { offset = 67, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x004A67A8 },
   { offset = 72, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
-  { offset = 99, type = "DIR32", symbol = "__real@3fefae147ae147ae", target = 0x004A6698 },
+  { offset = 99, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A6698 },
   { offset = 112, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004A6694 },
   { offset = 131, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
   { offset = 166, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
+
+[units.screen-gradient-on-calc.support_profiles]
+"src/OpusWave10.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.zc3-player-start-all-option-anms]
 artifact_kind = "linked-pe"
