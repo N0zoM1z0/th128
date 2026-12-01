@@ -10011,3 +10011,50 @@ rejects. The predecessor's existing **384B** ledger extent correctly keeps
 355B code, one alignment byte and the 28B table. No boundary or database
 mutation is needed. Keep this generated-reference hypothesis separate from
 the actual indexed load and its guard.
+
+## Real ex-step sources, math visibility and the polar frontier
+
+JP TH128 v1.00a / pinned VC10 RTM `/GL /Ob1`: the natural ex-step trial
+represents the complete 116B initial-speed owner and 158B angular owner.
+It refines the existing bullet's unknown region with timers at +0xD5C and
++0xDEC, acceleration/angular velocity at +0xE00/+0xE04 and duration +0xE20.
+Existing later offsets stay unchanged. No register ABI annotation, padding,
+barrier, volatile field or new compiler switch is used.
+
+With the real **normal-COFF** AddAngles provider and an unjoined polar
+boundary, the two methods emit **119/116B** and **158/158B**. The latter has
+all five identity/type/addend counts but **44 full replay byte differences**:
+its returned heading goes through an extra stack rounding store and is then
+kept on the x87 stack across speed arithmetic. Input/producer/full evidence:
+`bullet-ex-source/BulletFrameEx.initial.cpp`, `bullet-ex-private-build.py`,
+`bullet-ex-private-observations.{json,asm}` and matching family observations.
+The diagnostic refuses unequal complete extents; it never crops 119 to 116.
+
+Joining a real natural C++ cos/sin polar body together with **LTCG** AngleMath
+changes the methods to **117/116B** and **156/158B**. The scalar math return
+now lands directly in heading as in the target, but the polar receiver uses
+ESI and both ex owners retain their bullet in EDI. The polar body itself is
+**34/32B**, with two intrinsic math calls instead of target FSINCOS. Full
+inputs, producer and observations are `bullet-ex-source/BulletFrameEx.cpp`,
+`bullet-ex-providers-build.py` and `bullet-ex-providers-*`. This remains a
+failed provider reconstruction; it is not adopted as a matching callee and
+none of these near sizes enters the exact ledger.
+
+Keeping the original unjoined polar interface while joining real LTCG
+AngleMath yields **119/116B** and **158/158B / five fields / zero full replay
+byte differences** privately. Field positions and identities also agree.
+The Math `/GL /Ob1` profile already exists in ANM linked contexts; this is a
+real provider-visibility hypothesis, not a compiler-switch search or a
+changed ABI. `bullet-ex-angle-build.py` / `bullet-ex-angle-observations.*`
+retain the isolated result. The original target's 32B polar body is still
+unreconstructed, as is the correct shared Increment threshold; the complete
+caller comparison does not settle either provider or native product closure.
+
+Maintained `src/BulletFrameEx.cpp` joins the two real ex methods into the
+bullet caller, with ordinary declarations for the polar boundary. Four
+owners / three cold contexts are selected by both artifact kinds in
+`bullet-ex-{affected-units,all-kinds-scope}.json`; no preexisting accepted
+owner consumes the changed inputs. `bullet-ex-replay.py` is the serial cold
+producer, with matching log/results and per-owner rejection/result files.
+The private zero-difference result is not yet an accepted match while that
+canonical replay is running.

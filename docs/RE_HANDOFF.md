@@ -3,6 +3,25 @@
 Updated 2026-12-01 after accepting the complete **350B rectangle collision**.
 Canonical exact is now **1535 / 121746B**. Native product closure remains open.
 
+## Active ex-provider cold comparison
+
+`src/BulletFrameEx.cpp` now contains the real 116B initial-speed and 158B
+angular steps. BulletFrame.hpp refines only their observed timer/acceleration
+fields and keeps existing offsets. Shared ZunTimer/AngleMath source is fixed.
+The private angular comparison is **158B / five fields / zero differences**
+with real LTCG AngleMath and the original unjoined polar boundary. This is
+not yet exact ledger credit. A joined cos/sin polar candidate emits 34/32B
+and changes caller registers; its failed evidence is retained privately.
+
+Canonical cold producer `.analysis/bullet-ex-replay.py` runs as tool session
+**32501**, PID **2227121**, log `bullet-ex-replay.log`, results
+`bullet-ex-replay-results.json`. Scope is **four owners / three contexts**:
+new initial/angular owners share BulletFrameEx primary, followed by the
+changed bullet-frame and graze contexts. Both artifact-kind contracts select
+only those four; no preexisting exact consumer is affected. Keep executable
+inputs fixed until the job ends, inspect complete primary results, verify all
+three receipts, then accept only actual Oracle passes and regenerate progress.
+
 ## Bullet frame and graze source checkpoint
 
 New source/headers/probes represent the complete **1804B** bullet frame at
