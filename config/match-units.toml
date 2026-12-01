@@ -30030,3 +30030,133 @@ linkages = [
   { offset = 128, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A65C0 },
   { offset = 291, type = "REL32", symbol = "?CopyPairs@SceneMesh@th128@@QAEXXZ", target = 0x00412700 },
 ]
+
+[units.scene-secondary-draw]
+artifact_kind = "linked-pe"
+source = "src/SceneSecondaryDraw.cpp"
+inputs = ["src/SceneSecondaryDraw.hpp"]
+support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/SceneSecondaryDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneSecondaryDrawProbe@12"
+functions = ["th128::DrawSceneSecondary"]
+symbol = "?DrawSceneSecondary@th128@@YGHPAUSceneFlashOwner@1@@Z"
+target_address = 0x00404730
+size = 865
+linkages = [
+  { offset = 35, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 40, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 46, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C, addend = 232 },
+  { offset = 64, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C, addend = 236 },
+  { offset = 80, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 87, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 93, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 97, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 102, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
+  { offset = 108, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 113, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 137, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 144, type = "DIR32", symbol = "?g_SceneCurrentCameraIndex@th128@@3HA", target = 0x004D33B8 },
+  { offset = 156, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 161, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 166, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 174, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 197, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 202, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 207, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 228, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 233, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 238, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 259, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 269, type = "REL32", symbol = "?DrawVmGroup@AnmManager@@QAEHI@Z", target = 0x00466CE0 },
+  { offset = 275, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 280, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 285, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 306, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 316, type = "REL32", symbol = "?DrawVmGroup@AnmManager@@QAEHI@Z", target = 0x00466CE0 },
+  { offset = 322, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 327, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 332, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 353, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 364, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 369, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 389, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 400, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 405, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 425, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 436, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 441, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 491, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 496, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 501, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 527, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 535, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 540, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 545, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 552, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 573, type = "REL32", symbol = "?DrawSceneLayer@th128@@YGHPAUSceneFlashOwner@1@H@Z", target = 0x00405300 },
+  { offset = 581, type = "REL32", symbol = "?DrawSceneLayer@th128@@YGHPAUSceneFlashOwner@1@H@Z", target = 0x00405300 },
+  { offset = 589, type = "REL32", symbol = "?DrawSceneLayer@th128@@YGHPAUSceneFlashOwner@1@H@Z", target = 0x00405300 },
+  { offset = 597, type = "REL32", symbol = "?DrawSceneLayer@th128@@YGHPAUSceneFlashOwner@1@H@Z", target = 0x00405300 },
+  { offset = 603, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 608, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 614, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 678, type = "DIR32", symbol = "__real@bf800000", target = 0x004A6688 },
+  { offset = 693, type = "REL32", symbol = "?Add@ZunTimer@@QAEXM@Z", target = 0x0046AA20 },
+  { offset = 752, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 757, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 778, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 783, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 788, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 809, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 818, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 823, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 828, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 836, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+]
+
+[units.scene-secondary-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/SceneSecondaryDraw.cpp"
+inputs = ["src/SceneSecondaryDraw.hpp"]
+support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/SceneSecondaryDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneSecondaryDrawProbe@12"
+functions = ["th128::SceneSecondaryDrawCallback"]
+symbol = "?SceneSecondaryDrawCallback@th128@@YIHPAX@Z"
+target_address = 0x00404AC0
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawSceneSecondary@th128@@YGHPAUSceneFlashOwner@1@@Z", target = 0x00404730 },
+]
+
+[units.scene-camera-apply-3d]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneSecondaryDraw.cpp"
+inputs = ["src/SceneSecondaryDraw.hpp"]
+support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/SceneSecondaryDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneSecondaryDrawProbe@12"
+functions = ["th128::SceneRenderCamera::Apply3DView"]
+symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ"
+target_address = 0x004351F0
+size = 375
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 20, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 29, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 103, type = "DIR32", symbol = "__imp__D3DXMatrixLookAtLH@16", target = 0x0049A2D0 },
+  { offset = 109, type = "DIR32", symbol = "__real@44e10000", target = 0x004A66FC },
+  { offset = 134, type = "DIR32", symbol = "__real@41f00000", target = 0x004A66F8 },
+  { offset = 154, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 176, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 201, type = "DIR32", symbol = "__imp__D3DXMatrixPerspectiveFovLH@20", target = 0x0049A2CC },
+  { offset = 206, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 225, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 322, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
+  { offset = 327, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 367, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]

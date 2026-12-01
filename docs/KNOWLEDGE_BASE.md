@@ -6829,3 +6829,90 @@ replay was limited to this four-TU family and its two full owners. Totals remain
 1523 exact functions / 118220B. Next investigate the x87 addition operand
 selection or the Calc local/copy lifetimes from real source/consumer evidence,
 using the two canonical commands above after a source change.
+
+
+### Exact secondary scene draw and a four-byte 3D camera frontier
+
+Japanese TH128 v1.00a, VC10 RTM /GL: the complete secondary scene drawing
+owner at 0x00404730 is now **exact: 865B / 69 address fields**. Its third
+registration callback at 0x00404AC0 is also **exact: 10B / one REL32**.
+Both cold canonical results prove primary `source.ltcg.obj` PDB contributions,
+complete extents, all reviewed fields and zero final byte differences:
+`.analysis/scene-secondary-draw-canonical.result.json` and
+`.analysis/scene-secondary-draw-callback-canonical.result.json`. The four-TU
+producer is `.analysis/scene-secondary-draw-canonical-build.log`; maintained
+source is SceneSecondaryDraw.cpp with its new isolated header and probe.
+
+The draw owner returns one immediately under scene flag 8. Unless fading
+has reached 60, it flushes sprites, copies the current global view offsets
+into its camera, publishes all 0x118 camera bytes, applies 3D matrices and
+selects viewport index two. It disables fog, draws ANM groups 27 and 28 with
+the observed depth comparisons, and restores the scene camera's fog color,
+start and end states. Under scene flag 1 it enables fog and calls the real
+stdcall layer renderer for layers 8,9,10,11. It sets manager color modulation
+to 0x80808080/disabled, or 0xFF404040/enabled under +0x2918. Positive fade
+time advances by -1 using the real timer implementation; completion changes
+scene flags and packed color. The final render state disables Z writes,
+selects ALWAYS depth comparison, and disables fog. Preserve the repeated
+flush/state calls, even where adjacent state values agree.
+
+The callback saves EBX, transfers its ECX scene argument into EBX, calls the
+draw owner, restores EBX and returns. This private interface emerges from
+ordinary C++ under /GL with the real implementation. It differs from the
+five-byte Calc/main-Draw entry jumps. Source class/TU identity remains
+unproved; byte credit covers these complete owners, not a native product.
+
+The first 780B / 206-instruction candidate reloaded the global ANM manager
+after the timer update. The target keeps the manager captured before that
+call and flushes that same object afterward. Preserving that real lifetime,
+loading fog parameters before flushing, and using a common return recovered
+865B / 217 instructions. State-store ordering matches in the final context,
+which accesses both device and fog cache through the existing AnmFogState
+view of the same Supervisor region (root +8; device absolute 0x004D2E70, fog cache
+0x004D37F8). Separate fog/global declarations and a separate graphics-view
+global did not recover it. No register hints, volatile barriers, fake callees,
+padding or profile changes were added.
+
+A single fixed-camera caller lets LTCG replace the 3D camera receiver with
+a global access. The real generic camera API call in the new probe retains
+the EDI receiver, also recovering the target draw-side call setup. Evidence:
+`.analysis/scene-secondary-draw-{first,cached,graphics,camera,generic-camera}.log`;
+source snapshots are retained beside those diagnostic logs. Early runs used
+the declarations-only header and the two-argument probe; the final header
+exports the camera view and the three-argument probe exercises its API. No
+incomplete support-object context was used. Final production cold-builds all
+four TUs: primary source, registration/generic-camera probe, AnmManager.cpp
+and ZunTimer.cpp.
+The shared sources/headers are unchanged; unrelated exact contexts need no
+replay.
+
+The camera method at 0x004351F0 is a complete **375B / fourteen-field
+frontier**, not exact. It builds target=pos+at and eye=pos+offset, calls the
+imported LookAtLH and PerspectiveFovLH functions, uses the unsigned viewport
+width/height aspect, field of view +0x48, and near/far 30/1800. It uploads
+view/projection matrices, normalizes at cross up into the right vector at
++0x30, and publishes offsets +0xE8/+0xEC to the manager. The physical view
+also names fog start +0xFC, end +0x100 and color +0x114 without modifying the
+older SceneFlash camera header. Target evidence:
+`.analysis/scene-secondary-dependencies.txt` and
+`.analysis/scene-camera-constants.txt`; provisional decompilation:
+`.analysis/scene-draw-decomp.txt`.
+
+Its current strict comparison replays all fourteen fields and differs in
+four bytes at offsets 280,281,283,284. At the second multiplication in
+right.y, the candidate loads `[edi+0xc]` then multiplies `[esi+8]`; the target
+loads `[esi+8]` then multiplies `[edi+0xc]`. The 375B / 121-instruction size,
+frame, GS cookie and other instructions agree. Reversing those operands in
+C++ leaves codegen unchanged; `.analysis/scene-camera-cross-order.{cpp,log}`
+retains that negative result. Acceptance result:
+`.analysis/scene-camera-apply-3d-canonical.result.json`. Keep it a frontier
+until the complete comparison has zero differences.
+
+Further scene work can follow the unimplemented 1411B main Draw or 744B
+stdcall layer renderer at 0x00405300. The latter has only 735 Ghidra body
+bytes because its 0x004053E7..0x004053EF gap is omitted; review the full
+physical span before coding or crediting it. The existing interior-valued
+dword near the 3D camera remains chance data, not an incoming code reference.
+Use the three scoped commands in RE_HANDOFF.md after changing this new
+source family. Totals are now 1525 exact functions / 119095B (1490 authored /
+117700B), with 1643 source mappings and 117 authored source frontiers.

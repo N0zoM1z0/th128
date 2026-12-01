@@ -1,17 +1,15 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest source work: complete scene Calc (1831B target) and rectangle setup
-(303B target) frontiers in SceneCalc.cpp. Canonical comparisons reject both;
-exact totals remain unchanged. Rectangle now replays all six address fields
-and differs in 12 bytes at two x87 additions. Calc now preserves the target's
-ordered nonnegative-weight test, including its unordered/NaN rejection. Its
-shared live geometry buffer recovers GS and the real ECX entry, but the frame
-is still eight bytes too large.
-Latest exact work: scene initialization (622B) and its two Calc/Draw entries
-(5B each), adding 632B / three functions. The existing 299B STD loader now
-uses real FileSystem/ANM APIs under its retained `cbf-load-std` unit ID,
-without duplicate credit. Scene destruction remains exact at 601B.
+Latest exact work: secondary scene draw (865B) and its third callback (10B),
+adding 875B / two functions. Their complete primary-TU contributions and all
+70 address fields replay with zero differences. The new 3D camera helper
+is a full 375B / fourteen-field frontier with four remaining bytes at one
+x87 multiplication. Main scene Draw (1411B) is still unimplemented.
+Scene initialization (622B), its Calc/Draw entries (5B each), the 299B STD
+loader and scene destruction (601B) remain exact. Calc (1831B target) and
+rectangle setup (303B target) remain frontiers; the rectangle has twelve
+remaining bytes and Calc retains the ordered weight/NaN correction.
 Frame and startup bodies remain frontiers. Totals are in PROGRESS.md.
 The 30B game-thread constructor, 79B two-bomb-piece grant,
 35B screen-coordinate and 61B life-piece owners remain exact. Score-display
@@ -27,6 +25,42 @@ ledgers. Source presence, analyzer hypotheses and diagnostic normalized diffs
 carry no exact credit.
 
 ## Latest work
+
+- `src/SceneSecondaryDraw.cpp`: exact `scene-secondary-draw`, complete 865B
+  at 0x00404730 / 69 fields, and `scene-secondary-draw-callback`, complete
+  10B at 0x00404AC0 / one REL32. Both pass current-input cold VC10 RTM /GL
+  primary-TU PDB comparison. Results:
+  `.analysis/scene-secondary-draw-canonical.result.json` and
+  `.analysis/scene-secondary-draw-callback-canonical.result.json`.
+
+  The third callback naturally saves/restores EBX around the draw call.
+  Keep the manager captured across the timer update and the shared Supervisor
+  device/fog view: reloading the global manager and splitting the graphics
+  state change target bytes. The real generic camera call in the probe is
+  needed to retain the camera receiver; a single fixed-camera caller lets
+  LTCG remove it. No ABI/register hints or compiler profile changes were used.
+
+  `scene-camera-apply-3d` covers all 375B and fourteen fields at 0x004351F0.
+  Current strict result is four differing bytes (280,281,283,284), at the
+  second product in right.y. Reversing the source multiplication operands
+  does not change codegen. Result:
+  `.analysis/scene-camera-apply-3d-canonical.result.json`. Do not credit it.
+  The new physical camera view is isolated in SceneSecondaryDraw.hpp; no
+  existing shared header or ANM/timer source changed. After source edits,
+  rebuild only this four-TU context and compare its three owners:
+
+  ```bash
+  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-secondary-draw --unit scene-secondary-draw-callback --unit scene-camera-apply-3d
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw-callback
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-camera-apply-3d
+  ```
+
+  The camera result is an expected mismatch. Main Draw and the complete
+  744B layer renderer at 0x00405300 remain unimplemented. Ghidra omits a
+  nine-byte gap inside the latter; request a full physical span before
+  reconstructing it. Target review and failed experiments are in the latest
+  knowledge section. Canonical totals: 1525 functions / 119095B.
 
 - `src/SceneCalc.cpp`: full `scene-calc` frontier, 1831B / 57 fields including
   the five-byte gap Ghidra omitted. Candidate is 1834B / 485 instructions
@@ -83,7 +117,7 @@ carry no exact credit.
   the third Supervisor camera, initializes four vectors/distance, registers
   three entries at priorities 13/2/5, and resets the +0x38 timer and state.
   Failure uses Fatal at 0x0046A320. Calc now has the complete frontier above;
-  Draw and the third callback adapter remain unimplemented.
+  Main Draw remains unimplemented; the third callback is now exact above.
   Results: `.analysis/scene-owner-initialize-canonical.result.json` and
   `.analysis/scene-owner-{calc,draw}-callback-canonical.result.json`.
 

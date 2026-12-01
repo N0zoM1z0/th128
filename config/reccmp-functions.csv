@@ -79,8 +79,10 @@ th128::SceneFlashOwner::~SceneFlashOwner,0x00403710,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
 th128::SceneFlashOwner::Calc,0x00403A70,function
+th128::DrawSceneSecondary,0x00404730,function
 th128::SceneCalcCallback,0x00404AA0,function
 th128::SceneDrawCallback,0x00404AB0,function
+th128::SceneSecondaryDrawCallback,0x00404AC0,function
 th128::SceneFlashOwner::LoadStd,0x00405130,function
 Stage::UpdateBgObjects,0x00405260,function
 BgScript::JumpToLabel,0x004061E0,function
@@ -861,6 +863,7 @@ CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
 th128::LoadingScreenState::Finish,0x00434E50,function
 AnmSpriteViewport::Set2DView,0x00435090,function
+th128::SceneRenderCamera::Apply3DView,0x004351F0,function
 th128::Zc2StageCamOwner::InitGameCameras,0x00435370,function
 th128::Zc2InitMenuCameras,0x00435660,function
 RestoreSupervisorSurfaces,0x00435D20,function
