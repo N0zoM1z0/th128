@@ -142,12 +142,27 @@ preserved `TitleScoreWave` draft is untouched and unmapped. Its provisional
 dispatch decompilation is `.analysis/title-options-dispatch-hypothesis.txt`;
 the real caller is 0x00445AD5 inside the 1180B owner at 0x00445770.
 
-Next investigate real **CreateVm flags/state consumers** and BindVmAtPosition
-ownership: the private shot/menu context specializes flags 0 and state 23,
-which also removes actual target argument pushes and changes binding
-receiver allocation. Retain natural APIs and the existing per-source flags.
-Do not change shared ANM headers or replay their accepted contexts merely
-for these private ownership experiments.
+The next ownership evidence is now retained: BindVmAtPosition has two
+discovered sites, 0x0041F585 and generic CreateVm's 0x0046718D. The complete
+CreateVm query finds **128 direct references without truncation**:
+`.analysis/enemy-animation-create-all-xrefs.txt`. The first combined query
+was capped at 100 for that owner. The cached enemy-extension code at
+0x00418CA1 proves **state 9 / flags 0**, so state-23-only specialization is
+incomplete; a real nonzero/variable flags user is not yet established.
+
+The 26B owner at 0x00407E90 fills an ID buffer via CreateVm and returns it,
+with null position, flags 0 and incoming script/state. No incoming reference
+is found. It may be an ID constructor or value factory. A non-POD ID value
+could also explain a free function's hidden result; the maintained resource
+member is an ABI hypothesis, not proof of original class ownership. The
+next useful bounded experiment is a natural value-factory/copy model from
+that evidence, keeping definitions consistent and leaving the shared AnmId
+header untouched until settled. Full reviews: `enemy-animation-create-early-callers.txt`
+and the 39B title slot helper in `enemy-animation-create-small-callers.txt`.
+See the latest knowledge section before treating either as a real root.
+
+Retain existing per-source flags. Do not change shared ANM headers or replay
+accepted contexts merely for private ownership experiments.
 
 The typed vector value-return trial remains available for later source-shape
 work; no shared ANM change is needed merely to review these damage bodies.

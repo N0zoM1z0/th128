@@ -9078,3 +9078,48 @@ are `.analysis/enemy-animation-canonical-{build,check}.log` and
 frontiers; no accepted context or shared ANM source/header changed. Thus
 no repeat of the prior 105 accepted-owner replay is needed. `matches.csv`
 is untouched; new source presence supplies no exact credit.
+
+
+## Binding callers and unresolved ID value construction
+
+The complete attested reference query finds two BindVmAtPosition sites:
+**0x0041F585** in the maintained 162B creator and **0x0046718D** in generic
+CreateVm. The latter binding path disappears when a private context
+specializes all flags to zero, leaving a different single-caller private VM
+register allocation. This explains the next ownership question; it does not
+authorize a register hint. Evidence: `.analysis/enemy-animation-bind-create-xrefs.txt`.
+Its CreateVm half was capped at 100 references; the successful
+`.analysis/enemy-animation-create-all-xrefs.txt` query raises the bound and
+returns **128 discovered direct references without truncation**.
+
+One cached complete enemy-extension review already proves a different real
+state: **0x00418CA1** passes **state 9, flags 0**, with position enemy+0x34
+and decoded script index. Evidence: `.analysis/enemy-ecl-hook-large-code.txt`,
+0x00418C72..0x00418CA6. Thus the state-23-only context is incomplete. This
+site supplies no evidence for nonzero flags; their actual users/ownership
+remain unproved. Do not assume that one must exist just to stop constant
+propagation.
+
+The 39B title helper at **0x00444DE0..0x00444E06** passes null position,
+state 23, flags 0 and script equal to its menu slot, then stores the returned
+ID at owner+0x2C8+4*slot. Its eight discovered references belong to four
+callers. Full review: `.analysis/enemy-animation-create-small-callers.txt`.
+The other requested addresses in that query were not the intended starts;
+they supply no new exact or caller credit. The corrected full reviews of
+0x00407A70 and 0x00407E90 are `enemy-animation-create-early-callers.txt`.
+
+The latter **26B** owner clears the position argument, takes flags 0, passes
+its incoming script/state values, writes the supplied ID buffer through
+CreateVm, and returns that same buffer. No incoming reference is discovered.
+This may be an ID constructor or a value factory; its body alone does not
+establish which. In particular, a non-POD ID value can also explain a hidden
+result for a free function. The maintained resource member is a natural ABI
+hypothesis, not proof of the original class relationship. Keep the shared
+POD `AnmId` declaration unchanged until real construction/copy evidence
+settles it. A bounded private value-factory experiment may use a meaningful
+value constructor and full real caller; do not add an empty constructor only
+to manipulate ABI, or mix inconsistent class definitions across TUs.
+
+These target investigations change only knowledge. No compiler input or
+ledger changed after the completed three-context cold integration; diff
+review is sufficient for this checkpoint.
