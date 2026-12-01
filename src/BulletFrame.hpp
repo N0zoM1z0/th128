@@ -19,7 +19,14 @@ struct BulletFrameOwner {
     unsigned int exFlags;                            // +A20
     unsigned char unknownA24[6];
     unsigned short state;                            // +A2A
-    unsigned char unknownA2C[0xE74 - 0xA2C];
+    unsigned char unknownA2C[0xD5C - 0xA2C];
+    ZunTimer initialSpeedTimer;                       // +D5C
+    unsigned char unknownD70[0xDEC - 0xD70];
+    ZunTimer angularTimer;                            // +DEC
+    float angularAcceleration, angularVelocity;       // +E00, +E04
+    unsigned char unknownE08[0x18];
+    int angularDuration;                              // +E20
+    unsigned char unknownE24[0xE74 - 0xE24];
     int exMode;                                      // +E74
     unsigned char unknownE78[0xEC4 - 0xE78];
     ZunTimer timeout;                                // +EC4
@@ -31,8 +38,8 @@ struct BulletFrameOwner {
 
     int Update();                                   // 0x00408640
     void ProcessExInstructions();                    // 0x00409A90; unjoined
-    int StepExFlag1();                               // 0x0040AB10; unjoined
-    int StepExFlag8();                               // 0x0040ADF0; unjoined
+    int StepExFlag1();                               // 0x0040AB10
+    int StepExFlag8();                               // 0x0040ADF0
     int StepExMode0();                               // 0x0040AE90; unjoined
     int StepExMode1();                               // 0x0040B050; unjoined
     int StepExMode2();                               // 0x0040B200; unjoined
@@ -43,6 +50,10 @@ struct BulletFrameOwner {
 typedef char BulletFrameShadowOffset[(offsetof(BulletFrameOwner, shadow) == 0x4F0) ? 1 : -1];
 typedef char BulletFramePositionOffset[(offsetof(BulletFrameOwner, position) == 0x9D8) ? 1 : -1];
 typedef char BulletFrameStateOffset[(offsetof(BulletFrameOwner, state) == 0xA2A) ? 1 : -1];
+typedef char BulletInitialSpeedTimerOffset[(offsetof(BulletFrameOwner, initialSpeedTimer) == 0xD5C) ? 1 : -1];
+typedef char BulletAngularTimerOffset[(offsetof(BulletFrameOwner, angularTimer) == 0xDEC) ? 1 : -1];
+typedef char BulletAngularAccelerationOffset[(offsetof(BulletFrameOwner, angularAcceleration) == 0xE00) ? 1 : -1];
+typedef char BulletAngularDurationOffset[(offsetof(BulletFrameOwner, angularDuration) == 0xE20) ? 1 : -1];
 typedef char BulletFrameModeOffset[(offsetof(BulletFrameOwner, exMode) == 0xE74) ? 1 : -1];
 typedef char BulletFrameScaleOffset[(offsetof(BulletFrameOwner, scaleTransition) == 0x1154) ? 1 : -1];
 typedef char BulletFrameAgeOffset[(offsetof(BulletFrameOwner, age) == 0x1184) ? 1 : -1];

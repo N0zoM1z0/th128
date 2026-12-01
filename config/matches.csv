@@ -187,6 +187,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,linked-pe cold replay exact match (317B)
 0x0040ACD0,Bullet::AccelStepEx,273,exact,100.00,ow18-bullet-accel-step-ex,linked-pe cold replay exact match (273B)
+0x0040ADF0,th128::BulletFrameOwner::StepExFlag8,158,exact,100.00,bullet-ex-angular-acceleration,Complete cold pinned VC10 RTM /GL primary-TU PDB contribution; all five exhaustive linked fields and all 158 owned bytes replay with zero differences.
 0x0040B3D0,Bullet::ReflectLeftWall,108,exact,100.00,ow7-bullet-reflect-left,linked-pe cold replay exact match (108B)
 0x0040B440,Bullet::ReflectRightWall,108,exact,100.00,ow7-bullet-reflect-right,linked-pe cold replay exact match (108B)
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)

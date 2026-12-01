@@ -1,67 +1,43 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after accepting the complete **350B rectangle collision**.
-Canonical exact is now **1535 / 121746B**. Native product closure remains open.
+Updated 2026-12-01 after accepting the complete **158B angular bullet step**.
+Canonical exact is now **1536 / 121904B**. Native product closure remains open.
 
-## Active ex-provider cold comparison
+## Angular bullet step checkpoint
 
-`src/BulletFrameEx.cpp` now contains the real 116B initial-speed and 158B
-angular steps. BulletFrame.hpp refines only their observed timer/acceleration
-fields and keeps existing offsets. Shared ZunTimer/AngleMath source is fixed.
-The private angular comparison is **158B / five fields / zero differences**
-with real LTCG AngleMath and the original unjoined polar boundary. This is
-not yet exact ledger credit. A joined cos/sin polar candidate emits 34/32B
-and changes caller registers; its failed evidence is retained privately.
+`BulletFrameOwner::StepExFlag8` at **0x0040ADF0 / 158B** is exact through
+`bullet-ex-angular-acceleration`: complete primary-TU PDB contribution,
+all **five** DIR32/REL32 fields and ordinary bytes replay with **zero
+differences**. Source `src/BulletFrameEx.cpp` joins real LTCG AngleMath and
+shared timer source, retaining the original unjoined XY-polar interface.
+No register annotation, forced inline, volatile field or profile search is
+used. The 32B FSINCOS provider and correct shared Increment threshold remain
+separate unresolved owners; caller exactness does not close either body.
 
-Canonical cold producer `.analysis/bullet-ex-replay.py` runs as tool session
-**32501**, PID **2227121**, log `bullet-ex-replay.log`, results
-`bullet-ex-replay-results.json`. Scope is **four owners / three contexts**:
-new initial/angular owners share BulletFrameEx primary, followed by the
-changed bullet-frame and graze contexts. Both artifact-kind contracts select
-only those four; no preexisting exact consumer is affected. Keep executable
-inputs fixed until the job ends, inspect complete primary results, verify all
-three receipts, then accept only actual Oracle passes and regenerate progress.
+The same source's initial-speed step is **119/116B**, with four identities,
+and remains frontier. BulletFrame.hpp refines observed fields at +0xD5C,
++0xDEC, +0xE00/+0xE04 and +0xE20; all earlier offsets stay asserted.
+The complete bullet Update is still **1744/1804B / 61 fields** in its primary
+context, and graze **163B / 11 fields / 73 byte differences**. Neither gains
+exact credit. Bullet's 1684B emission in graze's support context is separate.
 
-## Bullet frame and graze source checkpoint
+`bullet-ex-replay.py` completed **four owners / three cold contexts**:
+one exact pass and three expected owned-size/field-position rejections.
+The new Ex, bullet and graze receipts, plus the unchanged rectangle receipt,
+verify. Both artifact-kind contracts select only these four; no preexisting
+exact owner consumed the changed inputs. No full-game replay was run.
+Evidence: `bullet-ex-{affected-units,all-kinds-scope}.json`, matching
+replay log/results and per-owner files, `bullet-ex-angular-accepted.result.json`,
+`bullet-ex-final-<first-unit>-{methods,family}.{json,asm}`,
+`bullet-ex-final-graze-diagnostic.json` and accepted tracking log.
 
-New source/headers/probes represent the complete **1804B** bullet frame at
-0x00408640 and **163B** graze reward at 0x0043E090. The bullet view reuses two
-real VMs; +0x430 is anmFileEntry and +0x438 is integerVariables[0]. All five
-states, the 20B owned table, ex loop, collision, motion, bounds and VM tail
-are retained. Literal checks establish cancel velocity factor **10.0** and
-timeout step **-1.0f**. No shared timer/header definition changed.
+Private failed polar/math joins and complete compiler observations are in
+`bullet-ex-{private,providers,angle}*`. The natural polar body emits 34/32B;
+joining it changes caller registers, so it is unadopted. The two new ex
+methods are real bullet dependencies; the existing Update probe remains the
+only bullet API root. Preserve ECL dirty work and 186 older drafts.
 
-Final primary contexts give **1744/1804B / 61 fields** for bullet Update and
-**163/163B / 11 fields / 73 full replay byte differences** for graze. The
-Oracle rejects bullet's complete owner size and graze's field positions.
-Both remain source frontiers; matches.csv and all exact totals are unchanged.
-The 1684B bullet emission in graze's support context is a separate observation.
-
-The private 1812B variant also remains nonexact: its 63 fields include two
-outlined vector-helper calls replacing two TimeScale references. Only the
-preceding 1864B variant matched external identity counts; that inventory does
-not carry forward. Final bullet context additionally lacks two CamPos address
-arguments. See `bullet-frame-*-final-inventory.json` and complete observations.
-
-`bullet-frame-replay.py` completed **two owners / two cold linked contexts**;
-log/results share that prefix, per-owner .err files retain both rejections.
-Complete primary/support PDB and field observations are
-`bullet-frame-final-<unit>-observations.{json,asm}`. Graze's complete diagnostic
-is `bullet-frame-final-graze-diagnostic.json`. Both new receipts and the prior
-rectangle receipt verify; all **1706** preexisting recipes are unchanged.
-Both COFF and linked recursive contracts select only the two new contexts:
-`bullet-frame-all-kinds-scope.json`. No full-game replay was run.
-
-Preserve the unrelated ECL probe edit and 186 old untracked drafts. The
-unjoined ex methods at 0x0040AB10 and 0x0040ADF0 are now fully reviewed;
-`bullet-ex-entry-review*`, `bullet-ex-entry-bytes*` and
-`bullet-ex-predecessor-review*` retain the evidence. The apparent interior
-READ into flag 1 requires out-of-range switch index 8; the actual guard is
-index <=6. Existing 384B predecessor ownership remains correct. Scalar ownership
-at 0x0040CCF0 remains internal to AnmVmScript.cpp; trial any real shared exposure
-privately before changing its accepted consumers.
-
-## Current checkpoint
+## Rectangle checkpoint (unchanged)
 
 `EnemyFramePlayer::CollideRectangle` at **0x0043C410** is exact through
 `enemy-collision-rectangle`: complete primary-TU PDB owner, all **five**
@@ -105,31 +81,38 @@ Evidence under `.analysis/`:
 
 ## Next useful work
 
-Next trial: derive natural ex providers from the complete review, then
-compare their new owner contexts and the two bullet/graze consumers. Flag 1
-uses 5.0 - timer.currentF * 5.0 * 0.0625, rounded before adding base speed;
-flag 8 uses AddAngles and acceleration. Both call the same 32B XY-only
-FSINCOS provider and the still-nonexact shared Increment. Preserve those
-boundaries and ordinary source ABIs. No experiment is running. Useful read:
+Three turn-mode owners are fully reviewed at **0x0040AE90 / 433B**,
+**0x0040B050 / 427B** and **0x0040B200 / 453B**. Private natural sources
+in `bullet-turn-source/` reach all three complete sizes and every field
+position/identity, but still have **8 / 8 / 9 ordinary byte differences**.
+They remain unadopted: original player-angle argument is ECX, the joined
+Ow7 provider chooses EAX; slow-tick x87 operands are also reversed. Changing
+reset store order removes ten earlier differences. Compound addition and a
+speed-value snapshot do not fix the remaining slow-tick bytes in this context.
+
+Target/full compiler evidence: `bullet-ex-modes-review*`,
+`bullet-turn-{initial,refined,speed-snapshot}-observations.*` and producers.
+Attested `bullet-turn-player-angle-users*` finds 16 direct calls and no
+reported pointer reference. Do not add an unused function-address escape or
+register hint to lock ECX. Existing OpusWave07.hpp declares a namespaced
+AddAngles while the real joined implementation is global; private mode
+sources explicitly call `::AddAngles` to keep the correct provider binding.
+No compiler, analyzer or private replay from this checkpoint is running.
 
 ```bash
-sed -n '1,240p' .analysis/bullet-ex-entry-review.txt
+sed -n '1,240p' .analysis/bullet-turn-refined-observations.asm
 ```
 
-Graze ownership trials through the existing startup view and a position member
-both preserve **163B / 11 identities / 73 byte differences**. The maintained
-free function uses the startup view. Independent-counter spelling gives
-166B / ten fields and loses a gauge reload. Target startup/replay/base-method
-users are in `player-graze-state-users*` and `player-graze-game-state-review*`;
-they do not settle original global object ownership. Do not merge/split globals
-or add address escapes merely to force alias effects.
+The flag-40 owner at 0x0040B550 / 347B is also fully reviewed in the same
+mode query and remains unimplemented. It uses existing left/right reflection
+providers and an unjoined bottom-wall helper at 0x0040B4F0. Scalar ownership
+at 0x0040CCF0 remains internal to AnmVmScript.cpp; trial shared exposure
+privately before changing its accepted consumers.
 
-Keep all six gap bytes of the neighboring 737B owner at 0x0043CDD0: Ghidra
-lists only 731 addresses across three body ranges. No new source claim is
-made for that owner or the reviewed 561B laser-collision owner.
-
-Preserve `probes/ecl-vm-run-context.cpp` and the 186 original untracked drafts.
-Keep heavy tools serial on CPU 1, nice 10, through the shared tool lock.
+Keep six physical gap bytes of the 737B owner at 0x0043CDD0; Ghidra lists
+only 731 addresses. No source claim is made for it or the 561B laser owner.
+Preserve `probes/ecl-vm-run-context.cpp` and all 186 old untracked drafts;
+keep heavy tools serial on CPU 1, nice 10, through the shared lock.
 
 ## Current enemy frontiers
 
@@ -183,8 +166,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1535 exact / 121746B**, including **1501 authored / 120372B**; **1685 source
-mappings**, **148 authored source frontiers**.
+**1536 exact / 121904B**, including **1502 authored / 120530B**; **1687 source
+mappings**, **149 authored source frontiers**.
 The native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),

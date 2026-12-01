@@ -195,8 +195,10 @@ EbaCreateBulletMgr,0x00408450,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
 th128::BulletFrameOwner::Update,0x00408640,function
+th128::BulletFrameOwner::StepExFlag1,0x0040AB10,function
 Bullet::AccelStep,0x0040AB90,function
 Bullet::AccelStepEx,0x0040ACD0,function
+th128::BulletFrameOwner::StepExFlag8,0x0040ADF0,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
 Bullet::WrapAround,0x0040B6B0,function

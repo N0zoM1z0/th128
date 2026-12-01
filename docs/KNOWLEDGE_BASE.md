@@ -10058,3 +10058,68 @@ owner consumes the changed inputs. `bullet-ex-replay.py` is the serial cold
 producer, with matching log/results and per-owner rejection/result files.
 The private zero-difference result is not yet an accepted match while that
 canonical replay is running.
+
+## Canonical 158B angular step and bounded turn-mode trials
+
+JP TH128 v1.00a / pinned VC10 RTM `/GL /Ob1`: complete **158B** owner
+at **0x0040ADF0** is now exact in `bullet-ex-angular-acceleration`, source
+`src/BulletFrameEx.cpp`. The primary-TU MAP/PDB owner and every one of its
+five DIR32/REL32 fields pass with **zero ordinary byte differences**.
+Canonical acceptance: `bullet-ex-angular-accepted.result.json`; cold producer
+`bullet-ex-replay.py`, complete log/results and per-owner `.json/.err` files
+share its prefix. This accepts a caller with its real declared polar boundary,
+not the unadopted 34B cos/sin provider or the incorrect shared timer literal.
+The existing bullet Update probe alone roots the bullet; no artificial ex
+API root, function-pointer escape or register convention was added.
+
+The cold affected replay completes **four owners / three contexts**: this
+one pass, initial-speed 119/116B rejection, Update 1744/1804B rejection, and
+graze's 163B field-position rejection. Graze's separate complete diagnostic
+still finds 11 identities/types/addends and 73 byte differences. Both
+artifact-kind contracts in `bullet-ex-{affected-units,all-kinds-scope}.json`
+select these four and no preexisting accepted owner. All three current cold
+receipts and the unchanged rectangle receipt verify. Complete final code,
+PDB and fields are `bullet-ex-final-<first-unit>-{methods,family}.*`;
+graze diagnostic is `bullet-ex-final-graze-diagnostic.json`. No broad replay
+was run. All preexisting recipes except the two affected frontier caller
+contexts are unchanged.
+
+Ledgers/progress become **1536 exact / 121904B**, including **1502 authored /
+120530B**, **1687 mappings / 149 authored frontiers**. The partial bullet view
+names the observed initial/angular timers, acceleration and duration while
+preserving all existing offsets. Native product closure remains open.
+
+The next three modes are fully reviewed in `bullet-ex-modes-review*`:
+0x0040AE90 / 433B, 0x0040B050 / 427B, 0x0040B200 / 453B, all contiguous
+with no reported external interior reference. On period expiry they play the
+configured sound, increment turn count, choose relative/absolute/player-aimed
+heading, optionally add aim from position +0x10D8, restore configured speed,
+and lazily reset the timer at +0xE34. The final turn rebuilds XY velocity,
+clears ex bit 0x10 and requests another dispatcher iteration. Between turns
+speed is `speed - currentF * speed / duration`; the running timer has the
+observed widened 0.99f / float 1.01 thresholds. No source mapping is added yet.
+
+Private `bullet-turn-source/` plus `bullet-turn-private-build.py` joins real
+OpusWave07 without its old probe. Initial complete sizes/field sets already
+agree: **433B / nine fields / 18 differences**, **427B / nine / 18**, and
+**453B / eleven / 19**. Resetting current before previous recovers ten bytes
+in each, leaving **8 / 8 / 9 differences** in `bullet-turn-refined-*`.
+Compound slow addition and a meaningful float speed snapshot leave the same
+result (`bullet-turn-speed-snapshot-*`); the earlier gradient snapshot finding
+does not transfer to this different compiler context. No source is adopted.
+
+One/two remaining bytes are player-angle argument EAX instead of target ECX;
+the other seven are the slow-tick x87 operand order. The fully attested
+`bullet-turn-player-angle-users*` lists 16 direct references, no reported
+pointer reference. Its call convention cannot be recovered by introducing an
+unused address escape. The existing Ow7 probe contains such a store; it was
+not reused in these trials. Also keep `::AddAngles` explicit if including
+OpusWave07.hpp: that header's legacy namespaced declaration would hide the
+real global AngleMath function and bind a different source symbol. These are
+unresolved provider/context facts, not new exact claims or edits to old results.
+
+The same complete target query reviews **347B at 0x0040B550**, the flag-40
+reflection/count owner. It calls known left/right wall providers and the
+unjoined bottom-wall helper at 0x0040B4F0, optionally changes speed and counts
+successful reflections. It remains unimplemented; boundary constants and the
+bottom helper need direct review before source adoption.
