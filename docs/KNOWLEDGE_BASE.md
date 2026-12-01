@@ -8539,3 +8539,95 @@ opaque logical interface hides that linked private register contract.
 Hypothesis: reconstructing the real provider can recover part of the caller's
 allocation naturally. This is not evidence for a dummy clobber, register
 annotation, invented address escape or compiler-option change.
+
+## Enemy frame pair interpolation: real provider and value-return exclusions (2026-12-01)
+
+The 4,609B enemy update now reaches a real two-component interpolation body,
+not an unresolved declaration. This is a **source frontier**, with no new exact
+credit. The target is Japanese TH12.8 v1.00a, VC10 RTM `/GL`, complete
+**0x0041EB00..0x0041ED5E / 607B**. The source lives beside the existing scalar
+interpolator in `src/EclRunMath.cpp`, so both use the same real easing provider.
+The full target review is `.analysis/enemy-frame-large-provider-review.txt`:
+four calls from the frame owner, no external interior entries or owned tables,
+RET at the end, then CC before the distinct setter at 0x0041ED60. Its complete
+contract has two REL32 fields (timer Increment and easing), the global time
+scale address and the double-3.0 literal at 0x004A6668.
+
+The target distinguishes expiration from nonpositive duration. Positive
+duration ticks the timer, reloads duration, then clamps an expired timer and
+clears duration. Only mode 7 returns the initial pair on expiration; other
+modes return the endpoint. Nonpositive duration skips the tick but still runs
+the mode logic. Mode 7 adds the endpoint into the initial pair. Mode 17 adds
+velocity into the initial pair, produces that result, then adds the endpoint
+into velocity. These are not interchangeable with an unconditional early
+endpoint return.
+
+Progress is rounded to float after dividing currentF by the integer duration.
+Hermite basis arithmetic uses double intermediates, then rounds each of four
+coefficients to float. Each scaled pair and each partial pair sum also rounds
+to float; a flattened scalar dot product loses those boundaries. The source
+uses natural pair operations with read-only inputs and independent float
+results. Ordinary easing applies only to unsigned mode-1 <= 15, followed by a
+float pair subtraction, float scaling and initial-pair addition.
+
+Useful failed approaches are retained privately. The first by-value,
+in-place pair helpers emitted 725B and unnecessary integer copies of the
+input pairs. Read-only inputs eliminated that copy pattern and naturally
+selected EDI input / EBX output in a diagnostic link. Returning the existing
+POD `EmVec2` by value instead generated EAX/EDX results, unlike the target.
+A separate vector value with a real conversion constructor recovered a hidden
+output buffer but still did not recover the complete target code. Neither
+value-return experiment is adopted. Original vector class identity and return
+semantics remain unresolved; these observations do not justify ABI annotations,
+dummy clobbers or invented address escapes.
+
+The primary-math unit must preserve **every source's original profile** when
+changing the primary owner. In particular, the probe, ZunTimer, AnmManager and
+AnmHelpers retain `/Ob1`; inheriting the math primary's default would drop it.
+The initial math-primary experiments did drop those inherited settings and
+therefore cannot establish caller improvements or regressions. That context
+was corrected before final cold comparisons. The interrupted build and all
+failed experiment logs remain private; historical results were not rewritten.
+
+For the next provider, **0x004065D0 / 783B already has a maintained source
+view**, `InterpolateVector` in `src/AnmVmScript.cpp`. Do not create another
+unreconciled implementation for the opaque frame declaration. Its anonymous
+namespace currently prevents direct reuse from the enemy TU. Review its whole
+target and genuine calling sites before selecting a shared interface. Moving
+or exposing that body would affect the ANM interpreter context and its known
+accepted consumers; the current pair-only change does not touch those inputs.
+
+The final primary-math cold candidate is **577/607B**, frame 0x2C versus
+0x28, with all four field identities present. Field offsets are 21, 67, 303
+and 497 versus target 21, 70, 336 and 527. Thus the timer call already occupies
+the right offset, but subsequent stores and vector arithmetic still differ.
+The target repeats the duration's stack copy immediately before lazy timer
+initialization; a useful next source hypothesis is the existing real
+`ZunTimer::SetCurrent(duration)` boundary rather than manually spelling its
+stores. This has not been compiled or credited. Final primary evidence is
+`.analysis/enemy-frame-pair-math-snapshot.{json,asm}` and its `-strict.{json,err}`;
+producer log: `.analysis/enemy-frame-pair-math-snapshot-build.log`. The complete
+comparator rejects the size; no partial extent or instruction mask is accepted.
+
+Joining this provider confirms the earlier caller-allocation hypothesis in a
+bounded, useful way. The final **4455/4609B** frame candidate now has incoming
+**ECX**, keeps data in **ESI**, and allocates **0x54**, all as observed in the
+target. Its first pair call and two normalization fields reach the correct
+161/183/192 offsets. All 135 field identity/addend counts agree, although
+positions after those calls and ordinary bytes still differ. The composer
+remains 276/300B with its two identities. The caller still reads through the
+returned pointer and emits MOV EDI,EAX where the target reads its known stack
+output; that is the next natural result-storage hypothesis. These observations
+are complete-candidate diagnostics, not cropped exactness evidence.
+
+Final frame evidence: `.analysis/enemy-frame-pair-frame-snapshot.{json,asm}`;
+strict results use `-enemy-frame-update` and `-enemy-frame-compose-position`.
+All field/addend identity counts are recorded in
+`.analysis/enemy-frame-pair-snapshot-field-counts.json`. Three affected contexts
+were cold-built serially at the final source state and all eight selectors
+compared. The existing **150B GetIntArg / one __ftol2_sse field** remains exact,
+zero differences; the other seven selectors remain rejected frontiers.
+ECL Run remains 7141/7453B and RunAllContexts 163/163B with differing fields.
+The 105 accepted ANM owners have unchanged executable inputs and were not
+replayed. Total accepted credit stays **1533 functions / 121203B**; source
+mappings become **1670**, authored source frontiers **135**.

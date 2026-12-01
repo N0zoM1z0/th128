@@ -1,5 +1,6 @@
 #include "EclVmRun.hpp"
 #include "ZunTimer.hpp"
+#include "EnemyMgrMathHelpers.hpp"
 
 #include <math.h>
 
@@ -9,6 +10,16 @@ namespace th128 {
 namespace {
 const double kEclPi = (double)3.1415927410125732421875f;
 const double kEclTwoPi = (double)6.283185482025146484375f;
+
+inline EmVec2 AddFramePair(const EmVec2 &left, const EmVec2 &right) {
+    EmVec2 result = { left.x + right.x, left.y + right.y };
+    return result;
+}
+
+inline EmVec2 ScaleFramePair(const EmVec2 &value, float weight) {
+    EmVec2 result = { value.x * weight, value.y * weight };
+    return result;
+}
 
     float __stdcall EaseEclScalar(unsigned int modeIndex, float t)
     {
@@ -198,5 +209,65 @@ __declspec(noinline) float EclRunInterpScalar(EclRunInterp *interp) {
     if (modeIndex <= 15)
         eased = EaseEclScalar(modeIndex, t);
     return (interp->goal - interp->start) * eased + interp->start;
+}
+
+// Target 0x0041EB00. Each vector operation produces a pair of float results;
+// Hermite products and partial sums must retain those rounding boundaries.
+__declspec(noinline) EmVec2 *StepEnemyFramePair(EmInterp2D *interp, EmVec2 *result) {
+    int duration = interp->duration;
+    if (duration > 0) {
+        ZunTimer *timer = reinterpret_cast<ZunTimer *>(&interp->timer);
+        timer->Increment();
+        duration = interp->duration;
+        if (interp->timer.current >= duration) {
+            timer->Initialize();
+            timer->current = duration;
+            timer->previous = duration - 1;
+            timer->currentF = (float)duration;
+            interp->duration = 0;
+            if (interp->mode != 7) {
+                *result = interp->end;
+                return result;
+            }
+            *result = interp->start;
+            return result;
+        }
+    }
+
+    const unsigned int mode = (unsigned int)interp->mode;
+    if (mode == 7) {
+        interp->start = AddFramePair(interp->start, interp->end);
+        *result = interp->start;
+        return result;
+    }
+    if (mode == 17) {
+        interp->start = AddFramePair(interp->start, interp->vel1);
+        *result = interp->start;
+        interp->vel1 = AddFramePair(interp->end, interp->vel1);
+        return result;
+    }
+
+    float t = (float)((double)interp->timer.currentF / (double)duration);
+    if (mode == 8) {
+        const double u = t;
+        const double minusOne = u - 1.0;
+        const float startWeight = (float)(minusOne * minusOne * (u * 2.0 + 1.0));
+        const float endWeight = (float)(u * u * (3.0 - u * 2.0));
+        const float startTangent = (float)((1.0 - u) * (1.0 - u) * u);
+        const float endTangent = (float)(minusOne * u * u);
+        *result = AddFramePair(AddFramePair(AddFramePair(
+            ScaleFramePair(interp->start, startWeight),
+            ScaleFramePair(interp->end, endWeight)),
+            ScaleFramePair(interp->vel0, startTangent)),
+            ScaleFramePair(interp->vel1, endTangent));
+        return result;
+    }
+
+    const unsigned int modeIndex = mode - 1;
+    if (modeIndex <= 15)
+        t = EaseEclScalar(modeIndex, t);
+    EmVec2 delta = { interp->end.x - interp->start.x, interp->end.y - interp->start.y };
+    *result = AddFramePair(ScaleFramePair(delta, t), interp->start);
+    return result;
 }
 }

@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after full enemy-frame source and position composition.
-The new thirteen-TU cold build and both complete comparisons are finished; no job remains.
-Earlier ECL comparisons and the 105-owner ANM replay remain valid for their unchanged inputs.
+Updated 2026-12-01 after joining the real enemy-frame pair interpolator.
+Three affected cold contexts and eight complete comparisons are finished; no job remains.
+The 150B ECL getter remains exact. The 105-owner ANM replay has unchanged inputs.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -17,7 +17,7 @@ one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
 accepted totals are 1533 functions / 121203B, including 1499 authored
-functions / 119829B. There are 1669 source mappings and 134 authored source
+functions / 119829B. There are 1670 source mappings and 135 authored source
 frontiers. Four historical claims / 399B were withdrawn for wrong constant
 or CRT call identities; historical results are preserved. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
@@ -86,35 +86,56 @@ complete natural source in `src/EnemyFrame.cpp/.hpp`. The physical receiver
 is whole-enemy+0x11C8; this owner connects motion, real ECL, damage/death,
 collision, fourteen ANM attachments and mesh deformation. Its complete target
 contract has 71 REL32 calls and 64 DIR32 fields, no owned tables. The final
-candidate is **4433/4609B**, with all 135 fields and matching direct-call
-identity counts; its frame is 0x50 versus target 0x54, incoming private EBX
-versus target ECX. It remains rejected, with no new exact credit.
+candidate is **4455/4609B**. Joining the real pair provider naturally restored
+**incoming ECX, data held in ESI and the target 0x54 frame**. All 135 field
+identity/addend counts agree; the first pair call and two normalization calls
+now occupy target field offsets 161, 183 and 192. Snapshot scheduling, result
+storage and later instructions still differ; the complete owner remains rejected.
 
-The position composer (`enemy-frame-compose-position`, 0x00416030) is
+The position composer (`enemy-frame-compose-position`, 0x00416030) remains
 **276/300B**, both fields present, frame 0x1C, incoming EDI versus target ESI.
-The shared new context includes real ECL/math/ANM/timer/drop/sound providers.
-The previously untracked `EnemyCheckInterrupts.cpp/.hpp` provider draft was
-reviewed against its complete 536B target and adopted unchanged; other wave
-drafts and the dirty old ECL probe remain untouched. Eight logical provider
-interfaces and their private ABIs remain unresolved. No native closure claim.
+The new pair provider (`enemy-frame-step-pair`, 0x0041EB00) is **577/607B**,
+with all four field identities, private EDI input / EBX output, frame 0x2C
+versus target 0x28. It is real natural code in `src/EclRunMath.cpp`, sharing
+its existing easing body. Seven logical provider interfaces remain unresolved.
+All three owners are source frontiers; no new exact credit or native closure.
 
-Current evidence: `.analysis/enemy-frame-large-{review,provider-review,constants}.txt`,
-`enemy-frame-large-snapshot-build.log` and `enemy-frame-large-snapshot-observations.json`.
-Strict results use `.analysis/enemy-frame-large-snapshot-UNIT.{json,err}`;
-the first differing call field is 149 versus target 161. Read the final knowledge
-section before editing: it records mixed FP precision, unordered vertex
-rejection, scalar snapshot copying, the hidden damage division and rejected
-outlined reset wrapper.
-Next implement the real 607B StepEnemyFramePair provider: target EDI input /
-EBX output and preserved ESI are visible in the attested provider review. The
-current opaque interface hides this contract; do not add caller register hints
-or dummy clobbers. Existing accepted contexts consume none of these new files;
-only the two new owners needed comparison. The complete affected-scope loop is:
+Read the last two knowledge sections for FP rounding boundaries, hidden damage
+division, motion copying and the rejected POD/non-POD value-return experiments.
+Current evidence: `.analysis/enemy-frame-pair-{math,frame}-snapshot.{json,asm}`,
+corresponding `-build.log` and strict result files. Field identity/addend counts
+are in `.analysis/enemy-frame-pair-snapshot-field-counts.json`. The initial
+math-primary diagnostic accidentally dropped inherited /Ob1 settings for four
+support files; only the corrected snapshot family is current evidence.
+
+Next investigate the target's use of the known pair output buffer. The current
+caller consumes the returned pointer and emits an extra MOV EDI,EAX; the target
+loads the stack pair directly. Using the real output buffer after the call is a
+natural source hypothesis, not a register annotation. Also review the existing
+real ZunTimer::SetCurrent boundary for the provider's expiration stores.
+The 783B vector provider at 0x004065D0 already has a maintained anonymous-namespace
+view (`InterpolateVector`, `src/AnmVmScript.cpp`); reconcile that implementation
+before exposing it to the frame owner. Do not add another unreconciled copy.
+ANM source edits would affect its known accepted consumers; pair-only work does not.
+
+`EclRunMath.cpp` edits affect three contexts / eight selectors. The current
+pair-only pass rebuilt each context once at the final source state and compared
+all eight: GetIntArg retains a complete 150B / one-relocation zero-difference
+pass; seven frontiers reject. The source mapping total rises by one, with zero
+new exact credit. Full affected-scope commands are:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit enemy-frame-update
+scripts/repo-python scripts/build-match-unit.py --unit enemy-frame-step-pair
+scripts/repo-python scripts/build-match-unit.py --unit ecl-run-main
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-update
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-compose-position
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-step-pair
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-all-contexts
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-get-int-arg
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-get-int-arg0-ptr
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-stack-push
 ```
 
 `AnmVm::Update` (`anm-vm-update-frame`, 0x00459D90, 13604B) now has a full

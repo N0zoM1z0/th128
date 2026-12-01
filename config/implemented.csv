@@ -1636,6 +1636,7 @@ th128::ShowNumericPopup
 th128::StageFogStep::Step
 th128::StartGuiDialog
 th128::StartSceneFlash30
+th128::StepEnemyFramePair
 th128::Tc1UpdateDigitSprites
 th128::TickEndingState
 th128::TimedBulletMove::MoveAndResetTimer

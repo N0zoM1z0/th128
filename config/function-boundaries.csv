@@ -697,7 +697,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041E860,0x0041E9AD,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0041E860..0x0041E9AD (334 bytes) ends with ret; then padding-then-start 0x0041E9B0
 0x0041E9B0,0x0041EA35,reviewed,high,ow2-enemy-cancel-nearby-bullets-boundary,target-exact
 0x0041EA40,0x0041EAF5,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0041EA40..0x0041EAF5 (182 bytes) ends with ret; then padding-then-start 0x0041EB00; 1 filler hole(s)
-0x0041EB00,0x0041ED5E,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0041EB00..0x0041ED5E (607 bytes) ends with ret; then padding-then-start 0x0041ED60
+0x0041EB00,0x0041ED5E,reviewed,high,enemy-frame-step-pair-boundary,"Attested 0x0041EB00..0x0041ED5E, 607B, complete RET and no owned tables or external interior entries. Four calls from EnemyFrameData::Update; following CC then distinct 0x0041ED60 setter. Two REL32 calls and two DIR32 fields reviewed in .analysis/enemy-frame-large-provider-review.txt."
 0x0041ED60,0x0041ED63,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041ED60..0x0041ED63 (4 bytes) ends with ret; then padding-then-start 0x0041ED70; WEAK: no call, jump, pointer or vtable reference found"
 0x0041ED70,0x0041ED7A,reviewed,high,em-interp2d-set-start-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041ED80,0x0041ED8B,reviewed,high,em-interp2d-set-end-boundary,Verified exact VC10 /GL linked-pe extent
