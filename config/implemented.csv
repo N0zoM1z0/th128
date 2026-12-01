@@ -1517,6 +1517,7 @@ std::basic_string<char>::erase
 std::basic_string<char>::max_size
 std::char_traits<char>::copy
 th128::AddTwoBombPieces
+th128::AdvanceEndingScript
 th128::AlignedScriptTest::Draw
 th128::AlignedScriptTest::DrawHook
 th128::AlignedSoundTest::Draw
@@ -1539,6 +1540,7 @@ th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunStack::Push
 th128::EndingCalcCallback
+th128::EndingImageLoadThread
 th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
 th128::EnemyVmBank::RestartBossDead
@@ -1578,6 +1580,7 @@ th128::InitializeEndingOwner
 th128::InitializeGuiResources
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
+th128::LoadEndingImage
 th128::LoadingScreenState::Finish
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw

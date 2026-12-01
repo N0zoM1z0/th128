@@ -535,9 +535,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413720,0x00413725,reviewed,high,ecl-ret1-413720-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413730,0x004139F9,reviewed,high,ending-script-state-constructor-boundary,Hash-attested complete 714B 0x00413730..0x004139F9; no external interior references; only direct caller 0x004133B7; RET 8 followed by six padding bytes.
 0x00413A00,0x00413A1F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00413A00..0x00413A1F (32 bytes) ends with ret; then adjacent-start 0x00413A20; WEAK: no call, jump, pointer or vtable reference found"
-0x00413A20,0x004140BF,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 75 bytes past 0x00414074; state applies to the proposed extent. start after-terminator; refs callx2; descent body 0x00413A20..0x004140BF (1696 bytes) ends with table; then adjacent-start 0x004140C0; tables 0x00414078+72; 1 filler hole(s)
-0x004140C0,0x00414111,reviewed,high,bnew-referenced,found by after-table-aligned; start after-table; refs immx1; descent body 0x004140C0..0x00414111 (82 bytes) ends with ret; then padding-then-start 0x00414120
-0x00414120,0x0041416B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00414120..0x0041416B (76 bytes) ends with ret; then padding-then-start 0x00414170; WEAK: no call, jump, pointer or vtable reference found"
+0x00413A20,0x004140BF,reviewed,high,ending-script-run-boundary,Attested full code span 0x413A20..0x414077 includes 3B alignment; 18 DWORD table at 0x414078..0x4140BF belongs to this 1696B owner. All 18 apparent Ghidra external interior references originate in that owned table. Neighbor begins 0x4140C0.
+0x004140C0,0x00414111,reviewed,high,ending-image-load-thread-boundary,"Attested explicit span 0x4140C0..0x414111, 82B through RET; no external interior references. One address reference from script opcode7; next aligned entry 0x414120."
+0x00414120,0x0041416B,reviewed,medium,ending-image-load-boundary,"Attested complete 76B function 0x414120..0x41416B through RET, no external interior references or callers, CC padding before next entry0x414170. Reads state pointer in EAX."
 0x00414170,0x00414195,reviewed,high,ow13-ascii-stop-pause-vm-boundary,target-exact
 0x004141A0,0x004141B9,reviewed,high,ecl-get-key-hold-frames-boundary,Verified exact VC10 /GL linked-pe extent
 0x004141C0,0x004141CF,reviewed,high,ow13-stop-vm-interrupt2-boundary,target-exact

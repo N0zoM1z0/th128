@@ -7774,3 +7774,91 @@ are in `ending-state-final-owners.json`. No new match row is added. Exact totals
 remain 1531 functions / 121187B (authored 1496 / 119792B); the new maintained body
 raises source mappings to 1659 and authored frontiers to 127. The native product
 remains unlinked and unvalidated.
+
+## 2026-12-01: Ending script dispatch and image-loading owners
+
+The original Japanese TH128 v1.00a Ending interpreter at 0x00413A20 now has a
+complete natural C++ implementation in EndingScript.cpp. Pinned VC10 RTM /GL
+emits a 1696B contribution, matching the full target extent; it remains a frontier
+because address-field positions and ordinary instructions differ. The adjacent
+82B global-state loader and 76B state-argument loader pass their complete canonical
+comparisons, with four and three fields respectively. These claims cover code
+owners, not a linked native game or runtime validation.
+
+The interpreter owns 1624B of code/alignment at 0x00413A20..0x00414077 and all
+18 DWORD jump-table entries at 0x00414078..0x004140BF. Ghidra's 1621B function
+boundary omits the three-byte alignment and table. Its eighteen apparent external
+interior references all originate in that owned table; they are local bindings,
+not independent entries. Evidence: [full disassembly](../.analysis/ending-script-run-disassembly.txt),
+[code span](../.analysis/ending-script-run-code-span.txt), and
+[table/string/float reads](../.analysis/ending-script-run-table-and-constants.txt).
+The new recipe declares all 88 fields, including table base and eighteen local
+entries; it does not hide the DWORD table behind a data span.
+
+The extended 0xF0 physical view identifies the image filename at +0x70, four
+resource pointers at +0x80, sixteen image VM IDs at +0x90 and the image slot at
++0xEC. Header frame/opcode/payload-size are a ushort and two bytes. These are
+physical views, not proof of original class/TU names. Async flag 4 returns zero
+without advancing timers. Opcode 7 starts loading and also returns without a
+script-timer increment. Opcode 12 deletes text VMs, loads the next file, zeroes all
+0xF0 bytes, resets three timers and continues at the new cursor without skipping
+its first instruction. Opcode 0 returns minus one.
+
+Text clearing passes a single space, not an empty string. Capture the resolved
+text VM before decrypting its format; this recovers target loads/lifetimes. Keep
+four separately scoped AnmId results for opcode 8 and difficulty cases 15/16/17,
+and preserve the post-creation cursor/index reloads. Wait cases 5/6 use unsigned
+20-frame hold comparisons and signed remainder by six. Case 5's negative argument
+resets the wait timer to 999 each visit; case 6 instead clears the line and global
+0x004D2AD4 when it completes. Timer thresholds are the observed widened float
+0.9900000095367431640625 and float 1.01; [constant reads](../.analysis/ending-script-timer-and-pause-constants.txt)
+also confirm double 1.0 and pause coordinates 480/392. The slow increment rounds
+the float sum before the CRT conversion.
+
+The [82B entry](../.analysis/ending-image-thread-span.txt) ignores the supplied
+context and reads the global owner's state. The [76B companion](../.analysis/ending-image-thread-review.txt)
+reads its state in EAX and has no observed callers. Both preload slot 32+index,
+store the returned resource using the reloaded index, clear async flag 4, interrupt
+the captured GUI VM with one and clear its ID. The worker is declared with its
+observed zero-argument RET ABI; the call site explicitly casts its address to
+ThreadInf's single-argument callback type. Do not falsely give the worker RET 4.
+[ThreadInf Start](../.analysis/ending-thread-start-review.txt) forwards routine and
+argument to the target CRT. [CRT startup](../.analysis/ending-thread-crt-startup-review.txt)
+pushes that argument, calls the routine, then passes EAX directly to endthreadex.
+[CRT exit](../.analysis/ending-thread-crt-exit-review.txt) calls ExitThread. This
+explains the normal machine path despite the callback type mismatch; it does not
+establish portable C++ callback compatibility or validate game execution.
+
+The first private interpreter was 1560/1696B; a named text VM and case ordering
+recovered control flow and separate results, giving 1576B. A large inline-marked
+reset wrapper still remained outlined. Expanding its one use directly and
+preserving full BGM interfaces gives 1696B. Real ScreenEffect Start and dynamic
+Chain priority consumers recover EDI as draw priority, rather than accidentally
+specializing its interface. The 24-TU context retains each existing provider's
+profile, including default /O2 for EnemyEclHelpers/EndingMeshHelpers/SoundManager
+and /EHsc for the existing EndingInitialization/ThreadInf providers. No shared
+source implementation changes. Private logs are `ending-script-{first,ordered,
+expanded-context,instruction-view}-build.log` under `.analysis/`. An explicit
+current-instruction local and reversing the slow-add source operands did not
+improve the emitted interpreter and were not adopted.
+
+The complete same-size interpreter still rejects at exhaustive field placement;
+its first differing field offset is 610 versus target 609. Dispatch uses EAX for
+the cursor and ECX for opcode instead of the target's reverse assignment; waiting
+retains a count in EDX instead of EDI, case 6's SFX block is laid out differently,
+and reset flag/x87 load scheduling remain. Do not mistake equal extent or a
+normalized diagnostic for exactness. Final canonical results are
+`ending-script-canonical-{ending-script-run,ending-image-load-thread,ending-image-load}.json`;
+producer is [ending-script-canonical-build.log](../.analysis/ending-script-canonical-build.log).
+Only this new context was cold-built, and only its three primary owners compared.
+
+Two further constructor hypotheses were rejected independently before this work:
+moving the manager snapshot before the ID-slot store retained 714B but worsened
+register allocation (22 normalized instruction differences); typed mode-byte
+fields without a shared snapshot gave 734B and three manager reloads. Logs are
+`ending-id-{before-store,typed-mode-view}.log`. Existing constructor/callback
+sources and receipts are unchanged; the constructor remains a four-byte frontier.
+
+The two new exact owners add 158B: totals are 1533 functions / 121345B, including
+1498 authored functions / 119950B. The three new source mappings give 1662 mappings
+and 128 authored frontiers. Generated progress remains ledger-derived.

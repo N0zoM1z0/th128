@@ -1,0 +1,212 @@
+#include "EndingScript.hpp"
+#include "EndingMeshHelpers.hpp"
+#include "AnmHelpers.hpp"
+#include "AnmText.hpp"
+#include "UpdateTimer.hpp"
+#include "EnemyEclHelpers.hpp"
+#include "TinyWave01.hpp"
+#include "OpusWave08.hpp"
+#include "OpusWave10.hpp"
+#include "PauseVmCreation.hpp"
+#include "SoundManager.hpp"
+#include <string.h>
+extern int g_Difficulty;
+namespace th128 {
+namespace {
+inline int Argument(const EndingInstruction *instruction, int index) {
+    return reinterpret_cast<const int *>(instruction + 1)[index];
+}
+inline const char *Payload(const EndingInstruction *instruction) {
+    return reinterpret_cast<const char *>(instruction + 1);
+}
+inline const EndingInstruction *Next(const EndingInstruction *instruction) {
+    return reinterpret_cast<const EndingInstruction *>(Payload(instruction) + instruction->payloadSize);
+}
+inline AnmTextVmView *TextVm(AnmId &id) {
+    AnmVm *vm = g_AnmManager->GetVmById(id);
+    if (vm == NULL) id.id = 0;
+    return reinterpret_cast<AnmTextVmView *>(vm);
+}
+
+}
+unsigned int LoadEndingImage(EndingScriptState *context) {
+    EndingScriptView *state = reinterpret_cast<EndingScriptView *>(context);
+    state->resources[state->imageSlot] = AnmManager::PreloadAnm(state->imageSlot + 32, state->imageName);
+    state->flags &= ~4U;
+    EndingGuiView *gui = g_EndingGui;
+    g_AnmManager->StopVmById(gui->vm, 1);
+    gui->vm.id = 0;
+    return 0;
+}
+unsigned int EndingImageLoadThread() {
+    EndingScriptView *state = reinterpret_cast<EndingScriptView *>(g_EndMgr->sub);
+    state->resources[state->imageSlot] = AnmManager::PreloadAnm(state->imageSlot + 32, state->imageName);
+    state->flags &= ~4U;
+    EndingGuiView *gui = g_EndingGui;
+    g_AnmManager->StopVmById(gui->vm, 1);
+    gui->vm.id = 0;
+    return 0;
+}
+int __stdcall AdvanceEndingScript(EndingScriptState *context) {
+    EndingScriptView *state = reinterpret_cast<EndingScriptView *>(context);
+    if (state->flags & 4) return 0;
+    if ((g_EndingPressedInput & 0x200) || (g_EndingPressedInput & 1)) state->flags |= 8;
+    while (state->instructionTimer.current >= state->instruction->frame) {
+        switch (state->instruction->opcode) {
+        case 0:
+            return -1;
+        case 3:
+            if (state->line == 0) {
+                for (int i = 0; i < 5; ++i) {
+                    TextVm(state->textVms[i])->DrawTextAt(0xFFFFFF, 0, 4, 0, 0, " ");
+                    g_AnmManager->StopVmById(state->textVms[i], 3);
+                }
+                AnmTextVmView *vm = TextVm(state->textVms[0]);
+                vm->DrawTextAt(state->color, 0, 4, 0, 0,
+                    Tw1DecryptString(Payload(state->instruction)));
+                g_AnmManager->StopVmById(state->textVms[0], 2);
+                ++state->line;
+            } else {
+                AnmTextVmView *vm = TextVm(state->textVms[state->line]);
+                vm->DrawTextAt(state->color, 0, 4, 0, 0,
+                    Tw1DecryptString(Payload(state->instruction)));
+                g_AnmManager->StopVmById(state->textVms[state->line], 2);
+                if (++state->line >= 5) state->line = 0;
+            }
+            break;
+        case 4:
+            for (int i = 0; i < 5; ++i) g_AnmManager->StopVmById(state->textVms[i], 3);
+            break;
+        case 5:
+            if (state->waitTimer.current <= 0)
+                SetUpdateTimerCurrent(&state->waitTimer, Argument(state->instruction, 0));
+            state->waitTimer.Add(-1.0f);
+            if (Argument(state->instruction, 0) < 0) SetUpdateTimerCurrent(&state->waitTimer, 999);
+            if ((g_EndingPressedInput & 0x80201) || state->waitTimer.current <= 0) {
+                g_SoundManager.PlaySfx(0);
+                SetUpdateTimerCurrent(&state->waitTimer, 0);
+            } else {
+                if ((g_EndMgr->flags20 & 1) || !(state->flags & 8) ||
+                    (EclGetKeyHoldFrames(9) < 20U && EclGetKeyHoldFrames(0) < 20U) ||
+                    state->waitTimer.current % 6 != 0) return 0;
+                SetUpdateTimerCurrent(&state->waitTimer, 0);
+            }
+            break;
+        case 6:
+            if (state->waitTimer.current <= 0)
+                SetUpdateTimerCurrent(&state->waitTimer, Argument(state->instruction, 0));
+            state->waitTimer.Add(-1.0f);
+            if ((g_EndingPressedInput & 0x80201) || state->waitTimer.current <= 0) {
+                g_SoundManager.PlaySfx(0);
+            } else {
+                if ((g_EndMgr->flags20 & 1) || !(state->flags & 8) ||
+                    (EclGetKeyHoldFrames(9) < 20U && EclGetKeyHoldFrames(0) < 20U) ||
+                    state->waitTimer.current % 6 != 0) return 0;
+            }
+            SetUpdateTimerCurrent(&state->waitTimer, 0);
+            state->line = 0;
+            g_End4D2AD4 = 0;
+            break;
+        case 7: {
+            EnsurePauseVm(480.0f, 392.0f);
+            const int slot = Argument(state->instruction, 0) + 32;
+            if (slot >= 0) g_AnmManager->ReleaseAnm(slot);
+            state->flags |= 4;
+            state->imageName = Payload(state->instruction) + 4;
+            state->imageSlot = Argument(state->instruction, 0);
+            // The observed worker entry has no arguments and reads the global owner.
+            state->thread.Start(reinterpret_cast<ThreadStartRoutine>(&EndingImageLoadThread), context);
+            state->instruction = Next(state->instruction);
+            return 0;
+        }
+        case 8: {
+            AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
+            AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
+                NULL, Argument(state->instruction, 2), 23, 0);
+            state->imageVms[Argument(state->instruction, 0)] = created;
+            break;
+        }
+        case 15: {
+            if (g_Difficulty == 1) {
+                AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
+                    NULL, Argument(state->instruction, 2), 23, 0);
+                state->imageVms[Argument(state->instruction, 0)] = created;
+            }
+            break;
+        }
+        case 16: {
+            if (g_Difficulty == 2) {
+                AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
+                    NULL, Argument(state->instruction, 2), 23, 0);
+                state->imageVms[Argument(state->instruction, 0)] = created;
+            }
+            break;
+        }
+        case 17: {
+            if (g_Difficulty == 3) {
+                AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
+                    NULL, Argument(state->instruction, 2), 23, 0);
+                state->imageVms[Argument(state->instruction, 0)] = created;
+            }
+            break;
+        }
+        case 9:
+            state->color = Argument(state->instruction, 0);
+            break;
+        case 10:
+            Ow8PlayBgmFile(0, Payload(state->instruction));
+            Ow8BgmPlayHeard(0, 8);
+            break;
+        case 11:
+            Ow8BgmFadeOut(3.0f);
+            state->flags &= ~1U;
+            break;
+        case 12: {
+            for (int i = 0; i < 5; ++i) AnmHelpers::DeleteVmByIdPtr(&state->textVms[i]);
+            unsigned char *file = static_cast<unsigned char *>(EndMgr::LoadFile(Payload(state->instruction)));
+            if (file == NULL) return -1;
+            memset(state, 0, sizeof(*state));
+            state->instruction = reinterpret_cast<const EndingInstruction *>(file + *reinterpret_cast<unsigned int *>(file + 4));
+            state->timer.Initialize();
+            state->timer.currentF = 0.0f;
+            state->timer.current = 0;
+            state->timer.previous = -1;
+            state->instructionTimer.Initialize();
+            state->instructionTimer.currentF = 0.0f;
+            state->instructionTimer.current = 0;
+            state->instructionTimer.previous = -1;
+            state->waitTimer.Initialize();
+            state->waitTimer.currentF = 0.0f;
+            state->waitTimer.current = 0;
+            state->waitTimer.previous = -1;
+            state->flags |= 2;
+            state->color = 0xFFFFFF;
+            continue;
+        }
+        case 13:
+            Ow10CreateScreenEffect(0, Argument(state->instruction, 0), 0, 0, 0, 75);
+            break;
+        case 14:
+            Ow10CreateScreenEffect(5, Argument(state->instruction, 0), 0, 0, 0, 75);
+            break;
+        default:
+            break;
+        }
+        state->instruction = Next(state->instruction);
+    }
+    ZunTimer &timer = state->instructionTimer;
+    timer.previous = timer.current;
+    if (*timer.gameSpeed > 0.9900000095367431640625 && *timer.gameSpeed < 1.01f) {
+        ++timer.current;
+        timer.currentF = (float)(timer.currentF + 1.0);
+    } else {
+        const float next = timer.currentF + *timer.gameSpeed;
+        timer.currentF = next;
+        timer.current = (int)next;
+    }
+    return 0;
+}
+}
