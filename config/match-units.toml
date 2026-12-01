@@ -30035,10 +30035,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SceneSecondaryDraw.cpp"
 inputs = ["src/SceneSecondaryDraw.hpp"]
-support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/scene-layer-drawing-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/SceneLayerDrawing.cpp", "src/AnmDraw.cpp"]
 output_dir = "build/match-linked/SceneSecondaryDraw"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SceneSecondaryDrawProbe@12"
+entry = "SceneLayerDrawingProbe@28"
 functions = ["th128::DrawSceneSecondary"]
 symbol = "?DrawSceneSecondary@th128@@YGHPAUSceneFlashOwner@1@@Z"
 target_address = 0x00404730
@@ -30119,10 +30119,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SceneSecondaryDraw.cpp"
 inputs = ["src/SceneSecondaryDraw.hpp"]
-support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/scene-layer-drawing-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/SceneLayerDrawing.cpp", "src/AnmDraw.cpp"]
 output_dir = "build/match-linked/SceneSecondaryDraw"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SceneSecondaryDrawProbe@12"
+entry = "SceneLayerDrawingProbe@28"
 functions = ["th128::SceneSecondaryDrawCallback"]
 symbol = "?SceneSecondaryDrawCallback@th128@@YIHPAX@Z"
 target_address = 0x00404AC0
@@ -30136,10 +30136,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneSecondaryDraw.cpp"
 inputs = ["src/SceneSecondaryDraw.hpp"]
-support_sources = ["probes/scene-secondary-draw-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp"]
+support_sources = ["probes/scene-layer-drawing-context.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/SceneLayerDrawing.cpp", "src/AnmDraw.cpp"]
 output_dir = "build/match-linked/SceneSecondaryDraw"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SceneSecondaryDrawProbe@12"
+entry = "SceneLayerDrawingProbe@28"
 functions = ["th128::SceneRenderCamera::Apply3DView"]
 symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ"
 target_address = 0x004351F0
@@ -30159,4 +30159,79 @@ linkages = [
   { offset = 322, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
   { offset = 327, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 367, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.scene-layer-draw]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneLayerDrawing.cpp"
+inputs = ["src/SceneLayerDrawing.hpp"]
+support_sources = ["probes/scene-layer-drawing-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp"]
+output_dir = "build/match-linked/SceneLayerDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneLayerDrawingProbe@28"
+functions = ["th128::DrawSceneLayer"]
+symbol = "?DrawSceneLayer@th128@@YGHPAUSceneFlashOwner@1@H@Z"
+target_address = 0x00405300
+size = 744
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 33, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 38, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
+  { offset = 44, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 49, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 73, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 79, type = "DIR32", symbol = "?g_SceneCurrentCameraIndex@th128@@3HA", target = 0x004D33B8 },
+  { offset = 141, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
+  { offset = 181, type = "REL32", symbol = "?CullSceneObject@th128@@YIHPBUSceneObject@1@PBUSceneVector@1@MPBUSceneRenderCamera@1@@Z", target = 0x00404AF0 },
+  { offset = 417, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 426, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 431, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 437, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 451, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 460, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 465, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 471, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
+  { offset = 482, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 526, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 531, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 536, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 577, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 582, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 587, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 619, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 627, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+  { offset = 704, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 709, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 714, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]
+
+[units.scene-object-cull]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneLayerDrawing.cpp"
+inputs = ["src/SceneLayerDrawing.hpp"]
+support_sources = ["probes/scene-layer-drawing-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp"]
+output_dir = "build/match-linked/SceneLayerDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneLayerDrawingProbe@28"
+functions = ["th128::CullSceneObject"]
+symbol = "?CullSceneObject@th128@@YIHPBUSceneObject@1@PBUSceneVector@1@MPBUSceneRenderCamera@1@@Z"
+target_address = 0x00404AF0
+size = 1592
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 250, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 819, type = "DIR32", symbol = "__imp__D3DXMatrixTranslation@16", target = 0x0049A2B8 },
+  { offset = 870, type = "DIR32", symbol = "__imp__D3DXVec3ProjectArray@36", target = 0x0049A2DC },
+  { offset = 876, type = "DIR32", symbol = "__real@44020000", target = 0x004A677C },
+  { offset = 894, type = "DIR32", symbol = "__real@43ec0000", target = 0x004A6778 },
+  { offset = 911, type = "DIR32", symbol = "__real@42f00000", target = 0x004A6774 },
+  { offset = 923, type = "DIR32", symbol = "__real@41000000", target = 0x004A674C },
+  { offset = 1477, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
+  { offset = 1496, type = "DIR32", symbol = "__real@44000000", target = 0x004A6770 },
+  { offset = 1515, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
+  { offset = 1540, type = "DIR32", symbol = "__real@407d000000000000", target = 0x004A6768 },
+  { offset = 1560, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 1582, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]

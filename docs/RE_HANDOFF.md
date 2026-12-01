@@ -1,6 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
+Latest source work: complete scene-layer drawing (744B target) and object
+culling (1592B target) in SceneLayerDrawing.cpp. Current candidates are
+741B and 1541B; both strict comparisons reject complete contribution size.
+The existing 865B secondary draw and 10B callback remain exact with the new
+real layer/culling/VM Draw definitions in their linked context.
 Latest exact work: secondary scene draw (865B) and its third callback (10B),
 adding 875B / two functions. Their complete primary-TU contributions and all
 70 address fields replay with zero differences. The new 3D camera helper
@@ -26,6 +31,44 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/SceneLayerDrawing.cpp`: full `scene-layer-draw` (744B / 29 fields)
+  and `scene-object-cull` (1592B / fourteen fields) frontiers. Complete target
+  review includes the nine-byte layer alignment gap, all sixteen culling
+  samples, ordered depth/rectangle tests and unordered-distance continuation.
+  Candidate layer is 741B / 198 instructions with frame 0x1C versus 0x14;
+  cull is 1541B / 443 with aligned 0x20C frame versus unaligned 0x1FC.
+  Neither earns exact credit. Current shapes and results:
+  `.analysis/scene-layer-drawing-final-shapes.log` and
+  `.analysis/scene-layer-{scene-layer-draw,scene-object-cull}-canonical.result.json`.
+
+  The new six-TU family includes the real secondary draw, AnmManager,
+  ZunTimer and AnmDraw sources plus the registration/generic API probe.
+  The secondary draw's existing canonical family now includes the real
+  layer/culling and VM Draw definitions too. Both exact owners still pass
+  complete comparison (865B / 69 fields and 10B / one field); camera retains
+  its four-byte mismatch. Current results:
+  `.analysis/scene-layer-{scene-secondary-draw,scene-secondary-draw-callback,scene-camera-apply-3d}-canonical.result.json`.
+  No existing source/header or compiler/Oracle tool changed.
+
+  After editing this new source/header/probe, rebuild only these two
+  contexts (twelve TUs total) and compare all five owners:
+
+  ```bash
+  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-layer-draw --unit scene-object-cull --unit scene-secondary-draw --unit scene-secondary-draw-callback --unit scene-camera-apply-3d
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-layer-draw
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-object-cull
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw-callback
+  scripts/repo-python scripts/compare-linked-function.py --unit scene-camera-apply-3d
+  ```
+
+  Layer/cull/camera are expected rejections. Keep the plain vectors and
+  full physical extents. Vector constructors worsened culling; independent
+  depth-write conditions, manual position stores and a source fastcall form
+  did not recover the remaining frame/branch shape. Target-derived constants,
+  failed commands and context findings are in the final knowledge section.
+  Main Draw (1411B) remains unimplemented. Exact totals stay 1525 / 119095B.
+
 - `src/SceneSecondaryDraw.cpp`: exact `scene-secondary-draw`, complete 865B
   at 0x00404730 / 69 fields, and `scene-secondary-draw-callback`, complete
   10B at 0x00404AC0 / one REL32. Both pass current-input cold VC10 RTM /GL
@@ -45,22 +88,9 @@ carry no exact credit.
   second product in right.y. Reversing the source multiplication operands
   does not change codegen. Result:
   `.analysis/scene-camera-apply-3d-canonical.result.json`. Do not credit it.
-  The new physical camera view is isolated in SceneSecondaryDraw.hpp; no
-  existing shared header or ANM/timer source changed. After source edits,
-  rebuild only this four-TU context and compare its three owners:
-
-  ```bash
-  flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-secondary-draw --unit scene-secondary-draw-callback --unit scene-camera-apply-3d
-  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw
-  scripts/repo-python scripts/compare-linked-function.py --unit scene-secondary-draw-callback
-  scripts/repo-python scripts/compare-linked-function.py --unit scene-camera-apply-3d
-  ```
-
-  The camera result is an expected mismatch. Main Draw and the complete
-  744B layer renderer at 0x00405300 remain unimplemented. Ghidra omits a
-  nine-byte gap inside the latter; request a full physical span before
-  reconstructing it. Target review and failed experiments are in the latest
-  knowledge section. Canonical totals: 1525 functions / 119095B.
+  The physical camera view is isolated in SceneSecondaryDraw.hpp. Its
+  canonical context now uses the real layer/culling and VM Draw sources;
+  use the scoped recipe above. The camera result remains an expected mismatch.
 
 - `src/SceneCalc.cpp`: full `scene-calc` frontier, 1831B / 57 fields including
   the five-byte gap Ghidra omitted. Candidate is 1834B / 485 instructions

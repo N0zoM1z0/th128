@@ -6916,3 +6916,107 @@ dword near the 3D camera remains chance data, not an incoming code reference.
 Use the three scoped commands in RE_HANDOFF.md after changing this new
 source family. Totals are now 1525 exact functions / 119095B (1490 authored /
 117700B), with 1643 source mappings and 117 authored source frontiers.
+
+### Complete scene-layer and sixteen-sample object-culling frontiers
+
+Japanese TH128 v1.00a / VC10 RTM /GL now has complete maintained source for
+DrawSceneLayer at 0x00405300 (744B) and CullSceneObject at 0x00404AF0
+(1592B), in SceneLayerDrawing.cpp. Both remain nonexact: canonical candidates
+are 741B / 198 instructions and 1541B / 443, versus 200 and 444 target
+instructions. Full PDB contribution-size checks reject both; no cropped
+comparison or exact ledger entry was used. Evidence:
+`.analysis/scene-layer-drawing-final-shapes.log`,
+`.analysis/scene-layer-scene-layer-draw-canonical.result.json` and
+`.analysis/scene-layer-scene-object-cull-canonical.result.json`.
+
+Direct attested physical-span review decodes all 744B / 1592B, with no
+external interior references. The layer's nine-byte 0x004053E7..0x004053EF
+alignment region contains LEA ESP,[ESP] and MOV EDI,EDI; it belongs to the
+complete comparison even though Ghidra omits it. Evidence:
+`.analysis/scene-layer-complete-span.txt` and
+`.analysis/scene-object-cull-complete-span.txt`; compact disassembly and
+provisional `.analysis/scene-layer-cull-decomp.txt` are retained separately.
+The canonical frontier recipes include all 29 layer and fourteen cull
+address fields. Size rejection occurs before candidate field replay.
+
+The layer walks 0x10 instance records (+0x18 section), terminated by a
+negative signed object index. Objects from +0x14 have a signed byte layer,
+flags at +3, position +4 and size +0x10; parts start at +0x1C. Part type,
+byte count, script and VM index occupy four shorts; the stride byte count
+is stored as a signed short. Instance and part streams advance by their
+observed record/stride sizes. The caller snapshots the instance position
+into a local three-float vector for culling. Culled instances clear flag 1
+and increment +0x37F0. Accepted objects set flag 2 and their instances set
+flag 1; +0x37EC counts accepted objects and +0x37F4 counts drawn parts.
+Only part type zero draws. Modes >=4 update VM world position and optional
+sprite-relative scale; mode 8 enables fog. The bit-12 depth-write state
+is cached across parts and restored when necessary. Keep every target
+flush/state call. The manager byte +0x4E9690 is set to one; its source name
+is a working description.
+
+Culling first rounds the object world center and camera eye (pos+offset),
+then compares their squared distance with the limit. Target 0x00404BDC
+uses TEST AH,5 / JNP after comparing limit with distance: only ordered
+excess distance is rejected. Unordered values continue. Do not use the
+decompiler's positive `distance <= limit` condition, which changes that
+case. The source's `if (distance > distanceSquared) return 1` preserves it.
+
+The projection uses sixteen local samples in this order: eight cuboid
+corners; four middle-X-plane corners; two middle-X/middle-Z samples at the
+Y endpoints; then (centerX,minY,centerZ-halfZ/2) and
+(centerX,maxY,centerZ+halfZ/2). Preserve those last four TH128 samples.
+Half-extents are rounded floats before endpoints are formed. All sixteen
+identity-matrix stores precede imported D3DXMatrixTranslation, then
+D3DXVec3ProjectArray uses two 12-byte strides and the real viewport,
+projection, view and world matrices. Projected samples require ordered
+0 <= z <= 1. X/Y min and max checks are independent. The rectangle test
+includes all edges: x 128..512 and y 16..464. Initial bounds are minX 520,
+minY 472, maxX 120, maxY 8. Target bottom comparison uses a double constant;
+retain the source literal type. Constants:
+`.analysis/scene-object-cull-constants.txt`.
+
+Bounded compiler observations, all retaining /GL and the real dependencies:
+
+| Source/context | Layer | Cull | Finding |
+| --- | --- | --- | --- |
+| POD position copy; fixed camera cull caller | 738B / 198 | 1610B / 449 | Camera parameter specialized away |
+| Scalar position initializer; generic cull API caller | 741B / 198 | 1582B / 457 | Natural target ECX/EDX and stack camera interface retained |
+| Constructor/member-operator vector type | 741B / 198 | 1951B / 555 | Much larger; rejected |
+| Independent depth conditions; named POD vectors | 741B / 198 | 1582B / 457 | No recovery of layer frame/conditions |
+| Local difference and explicit scalar identity initialization | 741B / 198 | 1541B / 443 | Maintained clean POD geometry flow; still nonexact |
+| Member source interface changed to observed free fastcall shape | 741B / 198 | 1541B / 443 | Identical code shape; ABI spelling does not explain the frame |
+
+Logs are `.analysis/scene-layer-drawing-{first-retry,refined,vector,
+independent-depth,scalar-identity,fastcall}.log`. Early snapshots preserve
+the corresponding primary/header/probe versions. The original `first.log`
+is a Wine-path connection-reset failure, not a codegen result. Its six
+objects had already compiled; a bounded retry reused all six unchanged
+objects and completed the link. Later private variants recompiled the two
+changed TUs and retained all four unchanged real support objects. Final
+canonical production rebuilt both six-TU contexts from current inputs.
+
+The maintained layer frame is 0x1C versus target 0x14. It also moves the
+viewport-index store past the instance sentinel load and simplifies the
+second depth-write test. Cull aligns ESP to eight bytes and allocates
+0x20C, while the target uses the ordinary EBP frame / 0x1FC. The remaining
+vector temporary/copy lifetimes are unresolved. Do not remove /GL, disable
+GS, add padding, force-inline hints or volatile clobbers to fit either.
+Read-only TH11 StageLayerDrawing/StageCulling supplied source hypotheses;
+its twelve samples, viewport 32..416, bit-11 depth flag, min/max else-if
+and compiler profile are not TH128 evidence and were not adopted.
+
+The existing secondary-draw context now uses the real new layer/culling
+and AnmDraw sources and the same generic API probe, replacing the previous
+external layer boundary. Its full 865B / 69-field draw owner and 10B /
+one-field callback still pass cold strict replay with zero differences:
+`.analysis/scene-layer-scene-secondary-draw-canonical.result.json` and
+`.analysis/scene-layer-scene-secondary-draw-callback-canonical.result.json`.
+The camera still replays fourteen fields with four differing bytes in
+`.analysis/scene-layer-scene-camera-apply-3d-canonical.result.json`.
+All five owned comparisons used `.analysis/scene-layer-drawing-canonical-build.log`.
+Shared ANM/timer/header implementations and Oracle tools are unchanged;
+no unrelated contexts were replayed. Use RE_HANDOFF.md's five-owner recipe
+after a new source/header/probe edit. Totals stay 1525 exact / 119095B,
+with 1645 source mappings and 119 authored frontiers. Main scene Draw is
+the next unimplemented renderer; retain this source/context evidence when
+using it to investigate the remaining layer or cull stack layouts.

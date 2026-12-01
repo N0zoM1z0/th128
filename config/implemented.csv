@@ -1529,8 +1529,10 @@ th128::Bz2LzssAddString
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
+th128::CullSceneObject
 th128::DrawGui
 th128::DrawGuiOverlay
+th128::DrawSceneLayer
 th128::DrawSceneSecondary
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr

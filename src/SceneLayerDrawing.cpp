@@ -1,0 +1,166 @@
+#include "SceneLayerDrawing.hpp"
+#include "AnmManager.hpp"
+#include "AnmResource.hpp"
+#include "AnmDraw.hpp"
+#include "Supervisor.hpp"
+
+extern "C" {
+__declspec(dllimport) D3DMATRIX *WINAPI D3DXMatrixTranslation(D3DMATRIX *, float, float, float);
+__declspec(dllimport) th128::SceneVector *WINAPI D3DXVec3ProjectArray(
+    th128::SceneVector *, UINT, const th128::SceneVector *, UINT,
+    const D3DVIEWPORT9 *, const D3DMATRIX *, const D3DMATRIX *, const D3DMATRIX *, UINT);
+}
+
+namespace th128 {
+extern SceneRenderCamera *g_SceneCurrentCamera;
+extern int g_SceneCurrentCameraIndex;
+
+struct SceneDrawCounters {
+    int drawnObjects, culledObjects, drawnParts;
+};
+struct SceneAnmDrawState {
+    unsigned char unknown000[0x4E9690];
+    unsigned char sceneMode;
+};
+
+inline SceneDrawCounters &DrawCounters(SceneFlashOwner *scene) {
+    return *reinterpret_cast<SceneDrawCounters *>(scene->unknown37EC);
+}
+inline AnmFogState &LayerGraphics() {
+    return *reinterpret_cast<AnmFogState *>(reinterpret_cast<unsigned char *>(&g_Supervisor) + 8);
+}
+
+inline SceneVector operator+(const SceneVector &a, const SceneVector &b) {
+    SceneVector result = { a.x + b.x, a.y + b.y, a.z + b.z };
+    return result;
+}
+inline SceneVector operator-(const SceneVector &a, const SceneVector &b) {
+    SceneVector result = { a.x - b.x, a.y - b.y, a.z - b.z };
+    return result;
+}
+
+int __fastcall CullSceneObject(const SceneObject *object, const SceneVector *instancePosition, float distanceSquared,
+    const SceneRenderCamera *camera) {
+    SceneVector worldPosition = *instancePosition + object->position;
+    SceneVector cameraPosition = camera->offset + camera->pos;
+    SceneVector difference = worldPosition - cameraPosition;
+    float distance = difference.x * difference.x + difference.y * difference.y + difference.z * difference.z;
+    if (distance > distanceSquared)
+        return 1;
+    SceneVector half = { (float)(object->size.x * 0.5), (float)(object->size.y * 0.5), (float)(object->size.z * 0.5) };
+    SceneVector corners[16] = {
+        { object->position.x + half.x, object->position.y + half.y, object->position.z + half.z },
+        { object->position.x + half.x, object->position.y + half.y, object->position.z - half.z },
+        { object->position.x + half.x, object->position.y - half.y, object->position.z + half.z },
+        { object->position.x + half.x, object->position.y - half.y, object->position.z - half.z },
+        { object->position.x - half.x, object->position.y + half.y, object->position.z + half.z },
+        { object->position.x - half.x, object->position.y + half.y, object->position.z - half.z },
+        { object->position.x - half.x, object->position.y - half.y, object->position.z + half.z },
+        { object->position.x - half.x, object->position.y - half.y, object->position.z - half.z },
+        { object->position.x, object->position.y - half.y, object->position.z - half.z },
+        { object->position.x, object->position.y + half.y, object->position.z - half.z },
+        { object->position.x, object->position.y - half.y, object->position.z + half.z },
+        { object->position.x, object->position.y + half.y, object->position.z + half.z },
+        { object->position.x, object->position.y - half.y, object->position.z },
+        { object->position.x, object->position.y + half.y, object->position.z },
+        { object->position.x, object->position.y - half.y, (float)(object->position.z - half.z * 0.5) },
+        { object->position.x, object->position.y + half.y, (float)(half.z * 0.5 + object->position.z) }
+    };
+    D3DMATRIX world;
+    world._12 = world._13 = world._14 = world._21 = world._23 = world._24 =
+        world._31 = world._32 = world._34 = world._41 = world._42 = world._43 = 0.0f;
+    world._11 = world._22 = world._33 = world._44 = 1.0f;
+    D3DXMatrixTranslation(&world, instancePosition->x, instancePosition->y, instancePosition->z);
+    SceneVector projected[16];
+    D3DXVec3ProjectArray(projected, sizeof(SceneVector), corners, sizeof(SceneVector),
+        &camera->viewport, &camera->projectionMatrix, &camera->viewMatrix, &world, 16);
+    float minX = 520.0f, minY = 472.0f, maxX = 120.0f, maxY = 8.0f;
+    for (int i = 0; i < 16; ++i) {
+        if (projected[i].z >= 0.0f && projected[i].z <= 1.0f) {
+            if (projected[i].x < minX) minX = projected[i].x;
+            if (maxX < projected[i].x) maxX = projected[i].x;
+            if (projected[i].y < minY) minY = projected[i].y;
+            if (maxY < projected[i].y) maxY = projected[i].y;
+        }
+    }
+    if (maxX >= 128.0f && minX <= 512.0f && maxY >= 16.0f && minY <= 464.0)
+        return 0;
+    return 1;
+}
+
+int __stdcall DrawSceneLayer(SceneFlashOwner *scene, int layer) {
+    SceneInstance *instance = reinterpret_cast<SceneInstance *>(scene->stageInstances);
+    BOOL zWriteEnabled = TRUE;
+    g_SceneCurrentCamera = reinterpret_cast<SceneRenderCamera *>(&g_SceneCamera);
+    g_SceneCurrentCamera->Apply3DView();
+    LayerGraphics().device->SetViewport(&g_SceneCurrentCamera->viewport);
+    g_SceneCurrentCameraIndex = 2;
+    reinterpret_cast<SceneAnmDrawState *>(g_AnmManager)->sceneMode = 1;
+    for (; instance->objectIndex >= 0; ++instance) {
+        SceneObject *object = reinterpret_cast<SceneObject *>(scene->stageObjects[instance->objectIndex]);
+        if (object->layer != layer)
+            continue;
+        SceneVector position;
+        position.x = instance->position.x;
+        position.y = instance->position.y;
+        position.z = instance->position.z;
+        if (CullSceneObject(object, &position, scene->cameraDistanceSquared,
+                reinterpret_cast<const SceneRenderCamera *>(&g_SceneCamera)) != 0) {
+            ++DrawCounters(scene).culledObjects;
+            instance->flags &= ~1u;
+            continue;
+        }
+        object->flags |= 2;
+        for (SceneObjectPart *part = reinterpret_cast<SceneObjectPart *>(object + 1);
+             part->type >= 0;
+             part = reinterpret_cast<SceneObjectPart *>(reinterpret_cast<unsigned char *>(part) + part->size)) {
+            AnmVm *vm = &static_cast<AnmVm *>(scene->backgroundData)[part->vmIndex];
+            if (part->type != 0)
+                continue;
+            if ((vm->flags & 0x1F000000u) >= 0x04000000u) {
+                vm->position.x = part->position.x + instance->position.x;
+                vm->position.y = part->position.y + instance->position.y;
+                vm->position.z = part->position.z + instance->position.z;
+                if (part->width != 0.0f) {
+                    vm->scaleX = part->width / vm->anmFileEntry->spriteWidth;
+                    vm->flags |= 8;
+                }
+                if (part->height != 0.0f) {
+                    vm->scaleY = part->height / vm->anmFileEntry->spriteHeight;
+                    vm->flags |= 8;
+                }
+            }
+            if (((vm->flags >> 24) & 0x1Fu) == 8) {
+                if (LayerGraphics().enabled != 1) {
+                    g_AnmManager->FlushSpriteBatch();
+                    LayerGraphics().enabled = 1;
+                    LayerGraphics().device->SetRenderState(D3DRS_FOGENABLE, TRUE);
+                }
+            } else if (LayerGraphics().enabled != 0) {
+                g_AnmManager->FlushSpriteBatch();
+                LayerGraphics().enabled = 0;
+                LayerGraphics().device->SetRenderState(D3DRS_FOGENABLE, FALSE);
+            }
+            unsigned int noDepthWrite = (vm->flags >> 12) & 1u;
+            if (noDepthWrite != 0 && zWriteEnabled) {
+                g_AnmManager->FlushSpriteBatch();
+                LayerGraphics().device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+                zWriteEnabled = FALSE;
+            } else if (noDepthWrite == 0 && !zWriteEnabled) {
+                g_AnmManager->FlushSpriteBatch();
+                LayerGraphics().device->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
+                zWriteEnabled = TRUE;
+            }
+            vm->Draw(g_AnmManager);
+            ++DrawCounters(scene).drawnParts;
+        }
+        instance->flags |= 1u;
+        ++DrawCounters(scene).drawnObjects;
+    }
+    if (!zWriteEnabled) {
+        g_AnmManager->FlushSpriteBatch();
+        LayerGraphics().device->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
+    }
+    return 0;
+}
+}

@@ -83,8 +83,10 @@ th128::DrawSceneSecondary,0x00404730,function
 th128::SceneCalcCallback,0x00404AA0,function
 th128::SceneDrawCallback,0x00404AB0,function
 th128::SceneSecondaryDrawCallback,0x00404AC0,function
+th128::CullSceneObject,0x00404AF0,function
 th128::SceneFlashOwner::LoadStd,0x00405130,function
 Stage::UpdateBgObjects,0x00405260,function
+th128::DrawSceneLayer,0x00405300,function
 BgScript::JumpToLabel,0x004061E0,function
 StageBgStateMini::SetVecPair,0x00406260,function
 StageBgStateMini::SetFlag2910,0x004062B0,function
