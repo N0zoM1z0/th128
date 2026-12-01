@@ -9323,3 +9323,45 @@ known constant return, producing **4441/4609B**. These are compiler
 observations, not exact claims or settled original optimization boundaries.
 No volatile access, artificial escape, register annotation or changed
 compiler profile was introduced to restore those instructions.
+
+The maintained source now combines the four real providers in
+[EnemyDeath.cpp](../src/EnemyDeath.cpp), with the physical views in
+[EnemyDeath.hpp](../src/EnemyDeath.hpp). Units: `enemy-finish-death`,
+`enemy-world-animation-create`, `enemy-drop-emit`, `enemy-drop-emit-all`.
+The final emitter explicitly rounds the jitter's pi product; it emits
+**418/431B**, 25 fields. The other new canonical extents are **374/369B**,
+**226/228B** and **56/53B**, respectively. These four source mappings cover
+**1081 target bytes** and confer no exact credit.
+
+All **ten complete owners / four affected contexts** were cold-built and
+strictly rejected: `.analysis/enemy-death-canonical-{build,check}.log` and
+`enemy-death-canonical-fields.json`. Scope:
+`enemy-death-affected-units.json`; all previously accepted contracts remain
+unchanged. The frame primary is now **4441/4609B**, 135 fields; composer,
+pair, animation creator, collector and shot remain **276/577/160/914/551B**.
+Their original per-source profiles are retained, including `/GL` everywhere
+and `/Ob1` on the new provider/probe in the math-primary context. Neither the
+independent SceneCalc context nor the 105-owner ANM replay was rebuilt.
+
+All **14 distinct numeric literal payloads** agree with independent attested
+reads and the candidate PE: `enemy-death-more-constants.{txt,log}` and
+`enemy-death-canonical-literals.json`, together with the earlier constants
+read. One binding remains unavailable: widened float pi is pooled into
+unnamed candidate data, without the expected public `__real` MAP name.
+Its two field payloads match, but payload equality does not authenticate a
+public symbol or data owner. The emitter therefore has two unbound manifest
+symbol references as well as differing code. No alias or Oracle exception
+was introduced to manufacture a binding.
+
+Changing only ownership to `EnemyDeathDropArea::Emit/EmitAll` gives the same
+**418B / 56B** and field counts. That hypothesis is not adopted; original
+member/free-function ownership remains unproved. Private inputs, producer
+and complete observations: `enemy-death-area/`, `enemy-death-area-build.log`,
+`enemy-death-area-observations.{json,asm}`. The 834B item provider already has
+a complete target review and supplies additional real world-animation/binder
+call sites, making it the next useful dependency to reconstruct.
+
+Canonical totals remain **1534 exact / 121396B**; source mappings become
+**1677**, including **1641** with authored origin and **141** authored
+frontiers. This adds source/dependency knowledge, not exact or native-product
+closure.

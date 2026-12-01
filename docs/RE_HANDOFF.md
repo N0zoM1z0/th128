@@ -1,31 +1,42 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after joining the enemy and scene mesh providers.
-The enemy's rectangle call now uses the real `SceneMesh::SetRectangle`
-implementation and its EAX receiver; the setter reuses the existing
-`Ow1CopyStripPairs` body. Shared declaration: `src/SceneMesh.hpp`.
-Only **eight frontier selectors / four contexts** are affected; no accepted
-consumer changes. Evidence: `.analysis/enemy-scene-mesh-canonical-{build,check}.log`
-and `enemy-scene-mesh-canonical-fields.json`. No new exact credit.
-
-The **303B** setter replays all **six fields**, with the same **12 ordinary
-byte differences** at two x87 additions. Its real **131B** copy support has
-zero differences against independently attested target bytes; it already
-has a separate exact owner and is not counted twice. Enemy frame/composer/
-pair and creator are **4454/276/577/160B**; collector/shot remain **914/551B**.
-Scene Calc is **1834/1831B**. All eight complete canonical comparisons reject.
+Updated 2026-12-01 after joining the real death/drop providers.
+`src/EnemyDeath.cpp/.hpp` now covers four complete target owners / **1081B**:
+death completion, world-position animation creation, counted drops and the
+primary/count-drop wrapper. All **ten complete owners / four affected
+contexts** were cold-built and strictly rejected; no new exact credit.
+Evidence: `.analysis/enemy-death-canonical-{build,check}.log`,
+`enemy-death-canonical-fields.json`; selector scope:
+`enemy-death-affected-units.json`. All accepted contracts remain unchanged.
 No build or query is pending.
 
-A natural position snapshot before the rectangle call emits **4477/4609B**
-and recovers the three-coordinate copy, but not its stack slots. The bounded
-scope variant is identical; neither is adopted. Private inputs/observations:
-`.analysis/enemy-mesh-position-{snapshot,scoped}-*`.
+New candidates are **374/369B**, **226/228B**, **418/431B** and **56/53B**.
+Death lacks one post-sound ice-gauge reload. The world creator's binder uses
+ESI rather than target EAX, with a different local frame. The emitter retains
+25 fields and the target float rounding, but its ABI/locals differ; widened
+float pi also pools into unnamed data with no public MAP binding. All **14
+numeric literal payloads** independently match target and candidate bytes:
+`enemy-death-canonical-literals.json`. Payload equality is not exact credit.
 
-Last accepted advance remains **Ow10GradientCalc, 0x00456D90, 193B**, with
-nine fields and five independently checked literals, zero differences.
-Unit `screen-gradient-on-calc`; evidence `screen-gradient-canonical-*`.
-The earlier **105 accepted owners / 10,501B / 29 contexts** shared-vector
-replay remains valid for unchanged inputs. Do not repeat it for this mesh work.
+The real constant-return death body folds two caller tests: enemy frame is
+now **4441/4609B**, 135 fields. Composer/pair/creator and collector/shot remain
+**276/577/160B** and **914/551B**. Do not add escapes, clobbers or guessed
+compiler flags to preserve the old instructions. The alternate DropArea
+method-ownership trial changes neither new drop extent and is unadopted.
+
+Next useful command:
+`sed -n '/address: 0x004293D0/,$p' .analysis/enemy-death-callees-review.txt`.
+That **834B** item provider supplies additional real world-creator/binder
+call sites. The 32B polar constructor still uses FSINCOS and remains a
+logical external declaration. The two direct player-collision providers
+are also still unjoined.
+
+Last accepted advance remains **Ow10GradientCalc, 0x00456D90, 193B**,
+unit `screen-gradient-on-calc`, nine fields/five checked literals and zero
+differences. The independent SceneCalc setter remains **303B / six fields /
+12 differing bytes**. Its 131B strip-copy support is byte-identical in the
+prior mesh contexts. The earlier **105 accepted owners / 10,501B / 29 contexts**
+ANM replay remains valid for unchanged inputs; neither was repeated here.
 
 ## Resume and accepted state
 
@@ -47,8 +58,8 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1534 exact / 121396B**, including **1500 authored / 120022B**; **1673 source
-mappings**, **137 authored source frontiers**. The native product is not yet
+**1534 exact / 121396B**, including **1500 authored / 120022B**; **1677 source
+mappings**, **141 authored source frontiers**. The native product is not yet
 linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
@@ -78,7 +89,7 @@ frame owner, joining real providers to recover its code generation naturally.
 
 | Owner / unit | Maintained candidate and remaining issue |
 | --- | --- |
-| `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4454/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
+| `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4441/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
 | Animation creator, 0x0041F520, `enemy-frame-create-animation` | **160/162B** canonical; all 11 field identities, hidden-result member ABI. Binding receiver and copy scheduling differ. |
 | Damage collector, 0x0043FBF0, `enemy-frame-collect-damage` | **914/959B**, 19/19 fields; extra negative-half literal and one missing gauge reference, frame/alignment differs. |
 | Shot hit, 0x0043EB20, `enemy-damage-shot-collect-hit` | **551/563B**, all 16 field identity/addend counts; clipping control flow, stack locals and timer specialization differ. |
@@ -91,18 +102,20 @@ frame owner, joining real providers to recover its code generation naturally.
 | Enemy extension dispatcher, 0x00417FF0 | Complete **18784B** target review, still unmapped. Opcode 0x20E explains real mesh-construction EH; decompiler selector labels are not opcodes. |
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
-The next unresolved provider has a complete attested review:
-`sed -n '1,155p' .analysis/enemy-death-provider-review.txt`.
-Death completion at 0x00417370 is **369B**, uses the whole-enemy ESI base,
-and returns one after its real side effects. The caller nevertheless tests
-that result; original optimization/TU boundaries remain open. No new source
-body or exact claim is made for it.
+The four new death/drop units are maintained frontiers:
 
-All listed candidates remain frontiers. The latest maintained enemy code is
-`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; three logical provider
-interfaces remain unresolved: death completion and the two player collision
-helpers. The mesh setter shares its real scene provider. Pair interpolation shares the real ECL easing
-body and preserves float rounding at vector products and partial sums.
+| Unit / target | Current evidence |
+| --- | --- |
+| `enemy-finish-death`, 0x00417370 | **374/369B**, 17/18 fields; whole-enemy ESI recovered naturally, one gauge reload absent. |
+| `enemy-world-animation-create`, 0x00407EC0 | **226/228B**, all 14 field identity/addend counts; generic API probe retains the state test and RET12. |
+| `enemy-drop-emit`, 0x004148E0 | **418/431B**, 25 fields; two pi fields lack a public MAP symbol; position EBX/area EDI versus target position EDI/area stack and RET4. |
+| `enemy-drop-emit-all`, 0x004148A0 | **56/53B**, all four field identity/addend counts; register/stack choices differ. |
+
+Only the two direct player-collision interfaces remain unjoined in the frame
+owner. The death body is real; its item allocation (834B) and polar constructor
+(32B) remain external providers. All per-source profiles are retained. Original
+TU/visibility boundaries remain open; the constant-return fold and eliminated
+gauge reload are codegen frontiers, not reasons to guess flags or force loads.
 
 The final **unadopted** experiment directly reads each known pair output buffer
 instead of consuming the returned pointer. It emits **4468/4609B**, matches the
@@ -257,15 +270,16 @@ no full cold replay is needed. Reproduce with the retained private selector
 and `.analysis/enemy-vector-replay.py`, or pass its named units to existing
 repository build/compare scripts only after new changes affect those inputs.
 
-The mesh join was cold-built only in the following four affected contexts.
-Its scope is `.analysis/enemy-scene-mesh-affected-units.json`; no accepted
-owner consumes the new header or changed source. ANM owners below remain
-unchanged and need no new replay.
+The current death join cold-built only EnemyDeath, EnemyFrame, EnemyFrameMath
+and EnemyFrameDamage: `.analysis/enemy-death-affected-units.json`. No accepted
+contract changed. The independent SceneCalc and ANM contexts listed below
+remain unchanged and need no new replay.
 
 The separate current frontier contexts/selectors are:
 
 | Build context | Compare selectors |
 | --- | --- |
+| `enemy-finish-death` | `enemy-finish-death`, `enemy-world-animation-create`, `enemy-drop-emit`, `enemy-drop-emit-all` |
 | `scene-calc` | `scene-calc`, `scene-mesh-set-rectangle` |
 | `enemy-frame-collect-damage` | `enemy-frame-collect-damage`, `enemy-damage-shot-collect-hit` |
 | `enemy-frame-update` | `enemy-frame-update`, `enemy-frame-compose-position`, `enemy-frame-create-animation` |
@@ -275,7 +289,8 @@ The separate current frontier contexts/selectors are:
 
 All three enemy recipes preserve each support source's original profile,
 including the ANM support source's `/Ob1`. The damage source and real timer,
-GUI projection, resource, rectangle and strip-copy providers are shared by those contexts.
+GUI projection, resource, rectangle, strip-copy and death/drop providers are
+shared by those contexts.
 EclVmRun/EclRunMath sources were not changed in this pass, so their separate
 ECL caller context is unaffected; do not replay it for these changes.
 

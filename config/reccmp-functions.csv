@@ -178,6 +178,7 @@ BulletRet0D,0x00407E50,function
 BulletRet0E,0x00407E60,function
 ZunTimer::operator==,0x00407E70,function
 AnmHelpers::StopVmInterrupt1,0x00407EB0,function
+th128::EnemyWorldAnimationResource::Create,0x00407EC0,function
 BulletItemMini::ResetTimersAndClearFlag0,0x00407FB0,function
 BulletSub380::Reset,0x00408060,function
 BulletManagerMini::GetAnm,0x00408090,function
@@ -457,6 +458,8 @@ DropArea::SetRadius,0x00414840,function
 DropSet0::Set,0x00414860,function
 DropGet0::Get,0x00414870,function
 DropState::Commit,0x00414880,function
+th128::EmitAllEnemyDrops,0x004148A0,function
+th128::EnemyDropPosition::Emit,0x004148E0,function
 DropArea::Reset,0x00414A90,function
 DropArea::ClearCounts,0x00414AB0,function
 DropOff34::Get,0x00414AE0,function
@@ -509,6 +512,7 @@ EmRet1_415A60,0x00415A60,function
 CbnEnemy::~CbnEnemy,0x00415EC0,function
 th128::EnemyFrameData::ComposePosition,0x00416030,function
 th128::EnemyFrameData::Update,0x00416160,function
+th128::FinishEnemyFrameDeath,0x00417370,function
 EmEnemyMgr::DamageInCircle,0x00417C30,function
 EmEnemyMgr::DamageInColumn,0x00417D20,function
 th128::Zc10KillEnemiesInBox,0x00417DF0,function
