@@ -27563,7 +27563,7 @@ size = 231
 linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 69, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
-  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2eb1c432d", target = 0x004A6818 },
+  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A6818 },
   { offset = 198, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
   { offset = 220, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
 ]
@@ -27584,7 +27584,7 @@ size = 231
 linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 69, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
-  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2eb1c432d", target = 0x004A6818 },
+  { offset = 150, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A6818 },
   { offset = 198, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
   { offset = 220, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
 ]
@@ -27605,7 +27605,7 @@ size = 317
 linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 75, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
-  { offset = 177, type = "DIR32", symbol = "__real@3f1a36e2eb1c432d", target = 0x004A6818 },
+  { offset = 177, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A6818 },
   { offset = 234, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
   { offset = 281, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
   { offset = 306, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
@@ -27627,7 +27627,7 @@ size = 273
 linkages = [
   { offset = 54, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 78, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
-  { offset = 180, type = "DIR32", symbol = "__real@3f1a36e2eb1c432d", target = 0x004A6818 },
+  { offset = 180, type = "DIR32", symbol = "__real@3f1a36e2e0000000", target = 0x004A6818 },
   { offset = 237, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
   { offset = 262, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
 ]

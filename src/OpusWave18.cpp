@@ -26,7 +26,7 @@ int Ow18MovingLaser::MoveStepA() {
     delta.y = acceleration.y * g_TimeScale;
     delta.z = acceleration.z * g_TimeScale;
     velocity += delta;
-    if (fabsf(velocity.x) > 0.0001 || fabsf(velocity.y) > 0.0001) {
+    if (fabsf(velocity.x) > (double)0.0001f || fabsf(velocity.y) > (double)0.0001f) {
         heading = atan2f(velocity.y, velocity.x);
     }
     timer.Increment();
@@ -44,7 +44,7 @@ int Ow18MovingLaserB::MoveStepB() {
     delta.y = acceleration.y * g_TimeScale;
     delta.z = acceleration.z * g_TimeScale;
     velocity += delta;
-    if (fabsf(velocity.x) > 0.0001 || fabsf(velocity.y) > 0.0001) {
+    if (fabsf(velocity.x) > (double)0.0001f || fabsf(velocity.y) > (double)0.0001f) {
         heading = atan2f(velocity.y, velocity.x);
     }
     timer.Increment();
@@ -62,7 +62,7 @@ int Ow18Bullet::AccelStep() {
     delta.y = acceleration.y * g_TimeScale;
     delta.z = acceleration.z * g_TimeScale;
     Ow18Vec3Add(&velocity, &velocity, &delta);
-    if (fabsf(velocity.x) > 0.0001 || fabsf(velocity.y) > 0.0001) {
+    if (fabsf(velocity.x) > (double)0.0001f || fabsf(velocity.y) > (double)0.0001f) {
         heading = atan2f(velocity.y, velocity.x);
         speed = sqrtf(velocity.x * velocity.x + velocity.y * velocity.y);
     }
@@ -81,7 +81,7 @@ int Ow18Bullet::AccelStepEx() {
     delta.y = exAcceleration.y * g_TimeScale;
     delta.z = exAcceleration.z * g_TimeScale;
     velocity += delta;
-    if (fabsf(velocity.x) > 0.0001 || fabsf(velocity.y) > 0.0001) {
+    if (fabsf(velocity.x) > (double)0.0001f || fabsf(velocity.y) > (double)0.0001f) {
         heading = atan2f(velocity.y, velocity.x);
     }
     exTimer.Increment();

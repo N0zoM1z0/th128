@@ -10218,3 +10218,23 @@ before observation. The 1038B flag-100 review needed a separate complete
 512-instruction export (`bullet-ex-flag100-full-code.txt`); the earlier review
 truncates after 250 instructions. Keep its GS cookie and imported normalize
 call. Neither owner has a new maintained source mapping.
+
+## Repairing the OpusWave18 epsilon payload (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the four accelerated laser/bullet steps
+need `(double)0.0001f`, preserving the target's binary32 rounding before
+widening. Binary64 `0.0001` is a different value. The source now uses that
+natural conversion and all four recipes bind `__real@3f1a36e2e0000000` at
+0x004A6818. Fresh attested bytes (`epsilon-repair-target.txt`) and the cold
+linked literal payloads agree: `000000e0e2361a3f`.
+
+The first cold context compares all six complete primary owners successfully:
+25B rewind, 57B fade, 231B + 231B laser steps and 317B + 273B bullet steps,
+including all fields. `epsilon-repair-literals-ow18-timer-rewind.json` also
+checks the five literal uses against the original PE. This source checkpoint
+keeps the four repaired units as frontiers until their complete affected
+scope finishes. Input closure independently confirms **17 owners / seven
+contexts**, listed in `epsilon-repair-groups.json`; the serial producer is
+`epsilon-repair-replay.py`, with log, per-owner results and literal checks
+under the same `.analysis/epsilon-repair-*` prefix. No whole-game replay or
+compiler/profile change is involved.
