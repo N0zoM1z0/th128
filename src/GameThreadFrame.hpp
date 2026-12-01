@@ -6,8 +6,14 @@
 #include "AnmManager.hpp"
 #include "EffectBitmapHelpers.hpp"
 #include "SceneFlash.hpp"
+#include "GuiLaserWave.hpp"
+#include <stddef.h>
 
 namespace th128 {
+
+struct FrameThreadSettings : GlwConfig {
+    FrameThreadSettings() { ResetDefaults(); }
+};
 
 struct FrameThreadState {
     unsigned int lifecycleFlags;
@@ -15,11 +21,16 @@ struct FrameThreadState {
     ChainElem *calcElement;
     ChainElem *drawElement;
     ZunTimer timer;
-    unsigned char unknown024[0x3C];
+    FrameThreadSettings settings;
     unsigned int flags;
     unsigned char unknown064[0x10];
     int replayMode;
+
+    FrameThreadState();
 };
+
+typedef char FrameThreadStateSize[(sizeof(FrameThreadState) == 0x78) ? 1 : -1];
+typedef char FrameThreadSettingsOffset[(offsetof(FrameThreadState, settings) == 0x24) ? 1 : -1];
 
 struct FrameChainOwner {
     unsigned char unknown000[8];

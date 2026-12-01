@@ -648,6 +648,7 @@ GtLaserNode::Unlink,0x00425D40,function
 GtLaserMgr::DeleteAll,0x00425D60,function
 GtPairChainB::EnableBoth,0x00425DB0,function
 GtEnemyTimerMgr::ResetTimerAndLists,0x00425DD0,function
+th128::FrameThreadState::FrameThreadState,0x00425E40,function
 GtGameThread::DestroyGlobal,0x00426980,function
 GtGameThread::DestroySelf,0x004269B0,function
 th128::RunGameThreadFrame,0x004269D0,function

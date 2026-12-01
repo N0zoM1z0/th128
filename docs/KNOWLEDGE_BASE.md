@@ -6104,3 +6104,73 @@ reset additionally consumes GuiScoreRewards.hpp. Those shared input changes
 now require these additional contexts. GameThreadHelpers source changes
 additionally require `game-thread-destroy-self`, built/compared explicitly.
 Knowledge and source coverage add no exact bytes.
+
+
+## Game-thread construction exact; frame alignment recovered (2026-12-01)
+
+For original Japanese TH128 v1.00a with pinned VC10 RTM, the complete 30B
+owner 0x00425E40..0x00425E5D is exact in `game-thread-construct`.
+The canonical comparator verifies its complete PDB contribution and both
+REL32 call identities: configuration defaults at 0x004277C0 and memset at
+0x0047BB30, operand offsets 9 and 19. Evidence:
+`.analysis/game-thread-construct-canonical.result.json` and
+`.analysis/game-thread-construction-canonical-build.log`. The source is
+`src/GameThreadConstruction.cpp`; its three-TU context uses real
+GuiLaserWave.cpp and a generic construction/config-reset probe. The profile
+is the established configuration-reset /GL /Ob1 /Oy- context, not a flag
+search. The 119B ResetDefaults helper also has zero diagnostic normalized
+differences here; its existing exact context is unchanged.
+
+The target clears embedded timer bit zero at +0x20, constructs the 60B
+configuration at +0x24 through the real ResetDefaults call, then zeros the
+whole 0x78-byte object. Natural member constructors followed by the enclosing
+constructor's memset reproduce that sequence and private EDI receiver.
+`FrameThreadSettings` is a source type hypothesis wrapping the existing
+configuration layout, without fake callees or manual pre-memset writes.
+Names, original inheritance and TU partition are unproved. Whole-object size
+is independently supported by the 0x78 allocation and repeated initialization
+sequence in factory 0x00426910..0x0042697C (109B). Evidence:
+`.analysis/game-thread-construction-full-span.txt` and
+`.analysis/game-thread-factory-review.txt`. The 30B standalone owner has no
+known incoming/interior references and retains medium boundary confidence.
+
+The factory's virtual +0x14 call uses the existing
+`g_Supervisor.d3dDevice` at 0x004D2E70. The local SDK IDirect3DDevice9 vtable
+identifies this as EvictManagedResources. Factory semantics also set stage
+ready to zero, publish the frame, set flag 4 and replay mode, and launch
+entry 0x00426420 through 0x00434CB0. That five-byte entry jumps to the full
+1467B startup worker at 0x00425E60, not the constructor. Its plain-RET,
+zero-input body returns status in EAX. Existing task-launcher C++ callback
+typing remains unresolved as discussed in the earlier worker review; do not
+invent an incompatible function-pointer cast to claim a factory match.
+The startup decompilation in
+`.analysis/game-thread-construction-decompile.c` is only a hypothesis.
+Factory/startup observations confer no exact credit.
+
+A used `const double startedAt = GetElapsedSeconds()` followed by the real
+global double store changes the frame candidate from 1191B/345 instructions
+to 1188B/341. VC10 now naturally emits target AND ESP,-8 and SUB ESP,0x5C,
+without unused alignment storage. Its context still arrives in EAX rather
+than the target stack slot, and frame/register scheduling still differs.
+The seven-byte callback remains MOV EAX,ECX / JMP, not target PUSH/CALL/RET.
+This is a source/context frontier, with no new frame or callback credit.
+Diagnostic evidence: `.analysis/game-thread-frame-named-time.log` and
+`.analysis/game-thread-frame-named-time-prologue.log`. Earlier 1191B failures
+above are historical results, not current measurements.
+The affected canonical cold build retains 1188B/341 instructions and the
+recovered prologue in `.analysis/game-thread-frame-construction-shape.log`.
+Its complete-owner comparator rejects the size mismatch in
+`.analysis/game-thread-frame-construction-compare.log`; the existing 1227B,
+94-field recipe is retained unchanged. No shortened comparison is accepted.
+
+Only the new three-TU construction and affected 15-TU frame contexts are
+cold-built. Player reset, legacy game-thread helpers, configuration source
+and their old exact consumers are unchanged. Future GameThreadFrame.hpp
+changes require both new contexts; GuiLaserWave.cpp/header changes also
+require construction in addition to their existing consumers. Use:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit game-thread-construct
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit game-thread-frame
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
+```

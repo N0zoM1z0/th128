@@ -879,7 +879,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425D60,0x00425DA3,reviewed,high,gt-laser-mgr-delete-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425DB0,0x00425DC6,reviewed,high,gt-4b8a90-enable-both-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425DD0,0x00425E31,reviewed,high,gt-enemy-reset-timer-lists-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425E40,0x00425E5D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00425E40..0x00425E5D (30 bytes) ends with ret; then padding-then-start 0x00425E60; WEAK: no call, jump, pointer or vtable reference found"
+0x00425E40,0x00425E5D,reviewed,medium,game-thread-construct-boundary,"Complete attested 30B owner 0x00425E40..0x00425E5D; padding neighbors, no incoming or interior refs. Factory 0x00426910 repeats member initialization and allocates 0x78; medium confidence retained."
 0x00425E60,0x0042641A,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00425E60..0x0042641A (1467 bytes) ends with ret; then padding-then-start 0x00426420
 0x00426420,0x00426424,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00426420..0x00426424 (5 bytes) ends with jmp; then padding-then-start 0x00426430
 0x00426430,0x00426900,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00426430..0x00426900 (1233 bytes) ends with ret; then padding-then-start 0x00426910

@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact scope: the complete 79B two-bomb-piece grant at 0x00427100,
-including all ten address fields. The 35B screen-coordinate and 61B life-piece
-owners remain exact. Score-display update is a full 278B frontier (273B
-candidate); dialogue construction and AddLife also remain nonexact.
+Latest exact scope: the complete 30B game-thread constructor at 0x00425E40,
+including both call fields. The 79B two-bomb-piece grant, 35B screen-coordinate
+and 61B life-piece owners remain exact. Score-display update is a full 278B
+frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
 Totals are in PROGRESS.md.
 Read [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
 [LINKED_ORACLE.md](LINKED_ORACLE.md) and [shared tools](SHARED_TOOLS.md).
@@ -17,14 +17,30 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/GameThreadConstruction.cpp`: exact `game-thread-construct`, 30B at
+  0x00425E40, both REL32 calls. Natural timer/config member initialization
+  followed by whole-object memset reproduces the private EDI receiver.
+  Factory 0x00426910 allocates 0x78 and repeats that sequence; settings at
+  +0x24 are 60B. Boundary confidence remains medium: the standalone owner
+  has no known incoming references. Names/TU identity remain hypotheses.
+  Evidence: `.analysis/game-thread-construct-canonical.result.json`.
+
+  Only its new three-TU context and the affected 15-TU frame need cold builds.
+  `GameThreadFrame.hpp` changes require both consumers; changes to
+  GuiLaserWave.cpp/header now additionally require this constructor context.
+  Next commands after constructor edits:
+  `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit game-thread-construct`.
+  Compare `game-thread-frame` explicitly after its affected build.
+
 - `src/GameThreadFrame.cpp`: full `game-thread-frame` frontier, target
   1227B / 94 fields. It handles stage startup/restart, chain restoration,
-  transition disposal, score updates and clocks. Candidate remains 1191B:
-  context arrives in EAX, lacks target eight-byte alignment and has different
-  register allocation. The real Calc callback is registered at priority 11;
+  transition disposal, score updates and clocks. A used double time snapshot
+  now emits 1188B / 341 instructions and recovers target AND ESP,-8 / SUB ESP,0x5C. Context still arrives in EAX
+  rather than on the target stack, with different register allocation. The
+  real Calc callback is registered at priority 11;
   its new 7B MOV/JMP form is not the exact target PUSH/CALL/RET. Keep the
   existing legacy 7B exact callback row. Evidence:
-  `.analysis/game-thread-frame-canonical-compare.log`.
+  `.analysis/game-thread-frame-construction-compare.log`.
 
 - `src/PlayerStageReset.cpp`: full `player-stage-reset` frontier, 399B /
   twelve fields. Complete size/instruction count agree, but ESI save lifetime
@@ -33,8 +49,8 @@ carry no exact credit.
   zero normalized differences; the reset itself receives no exact credit.
   Evidence: `.analysis/player-stage-reset-canonical-compare.log`.
 
-  Only the new 15-TU frame, four-TU reset and two-TU destroy-entry contexts
-  were cold-built. Existing source/headers are unchanged. Build and compare
+  The previous checkpoint cold-built its 15-TU frame, four-TU reset and
+  two-TU destroy-entry contexts. Build and compare
   these frontiers explicitly after edits; the frame consumes the reset and
   GuiScoreDisplay.hpp, while both also consume GuiScoreRewards.hpp through
   the reset. The existing DestroySelf source is now a complete 18/20B frontier,
@@ -42,8 +58,8 @@ carry no exact credit.
   in the last knowledge section.
 
   A normal OnCalc member source gave the identical 1191B result; the
-  canonical free-function source is restored byte for byte. Do not repeat
-  that class-source change without new evidence.
+  canonical free-function source is retained with the later time snapshot.
+  Do not repeat that class-source change without new evidence.
 
   0x004269D0 is the game-thread Calc body despite the legacy Draw working
   names. The prior score-update boundary label is corrected. Large callee

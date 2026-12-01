@@ -34,8 +34,10 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
     if ((g_FrameGui->flags & 0x100u) != 0 && g_FrameGui->bonusTimer.current < 120)
         return 1;
     if (frame->timer.current == 0) {
-        if (g_FrameThread->replayMode == 0)
-            g_FrameGame.startedAt = GetElapsedSeconds();
+        if (g_FrameThread->replayMode == 0) {
+            const double startedAt = GetElapsedSeconds();
+            g_FrameGame.startedAt = startedAt;
+        }
         Ow6GuiEndBonus();
         if ((frame->flags & 8u) != 0) {
             g_FrameLoader.Stop();

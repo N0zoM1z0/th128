@@ -628,6 +628,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425D60,GtLaserMgr::DeleteAll,68,exact,100.00,gt-laser-mgr-delete-all,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00425DB0,GtPairChainB::EnableBoth,23,exact,100.00,gt-4b8a90-enable-both,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00425DD0,GtEnemyTimerMgr::ResetTimerAndLists,98,exact,100.00,gt-enemy-reset-timer-lists,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
+0x00425E40,th128::FrameThreadState::FrameThreadState,30,exact,100.00,game-thread-construct,linked-pe cold replay exact match (30B; both complete REL32 call identities)
 0x00426980,GtGameThread::DestroyGlobal,38,exact,100.00,gt-game-thread-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426EA0,GtAnmClear::ClearRet1,35,exact,100.00,gt-anm-clear-ret1,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426ED0,GtGameThread::DrawHook,7,exact,100.00,gt-game-thread-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp

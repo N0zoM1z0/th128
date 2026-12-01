@@ -1540,6 +1540,7 @@ th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
 th128::ExitMotherScenes
+th128::FrameThreadState::FrameThreadState
 th128::GetGuiRoundedValue
 th128::GuiDialogObject::GuiDialogObject
 th128::GuiDialogScriptState::Tick
