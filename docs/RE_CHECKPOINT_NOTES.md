@@ -13,6 +13,14 @@ Inline private filenames below are provenance labels, not retained artifacts.
 Use the current unit recipe or a relevant Ghidra query to regenerate what
 is needed; do not restore whole historical artifact trees.
 
+Correction to archived exact claims: the later target literal/call review
+withdrew `zun-timer-add` (97B), `zun-timer-increment` (88B),
+`zc2-fade-on-calc` (193B), and the old `SaSinF` binding (21B). The timer/fade
+threshold and sine CRT identity were wrong. Those archived pass statements
+are superseded; the snapshots below remain unchanged. See the
+[large ANM finding](KNOWLEDGE_BASE.md#large-anm-interpreter-full-owner-operand-order-and-literal-identity-2026-12-01)
+and current `config/matches.csv` before relying on an older claim.
+
 ## Archived advance from e3e2036 (2026-11-26)
 
 `SupervisorScreenshot.cpp` now has two complete VC10 RTM `/GL /Ob1 /Oy-`

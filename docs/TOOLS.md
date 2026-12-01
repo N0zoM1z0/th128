@@ -45,18 +45,18 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-The 2026-12-01 storage cleanup removed old noncanonical `build/wip/`
-compiled objects, executables, PDBs and maps. Current canonical
-`build/match-linked/` receipt artifacts were retained; only obsolete support
-objects outside current recipes/receipts were removed, so cleanup alone
-is not a reason to cold-build them. A strict comparison still requires a
-valid receipt for the current inputs. If the selected context is missing or
-its executable inputs changed, `build-match-unit.py --unit NAME` recreates
-it; `replay-exact-units.py --unit NAME` builds and compares it. See
-[the handoff](RE_HANDOFF.md#retained-state-and-storage-cleanup) for the three
-retained active WIP directories. Older private incremental scripts may need
-their selected artifacts rebuilt; logs are diagnostic history, not exact
-credit.
+The 2026-12-01 handoff cleanup removed noncanonical WIP compiled artifacts,
+the old EndingLifetime control's generated family and five obsolete ECL
+support objects outside current receipts. Current canonical receipt-listed
+artifacts remain. Cleanup alone does not require a cold build. A strict
+comparison still requires the current receipt; rebuild the selected context
+only if its artifacts are missing or executable inputs changed.
+
+`build/wip/` now retains logs, anchors and historical receipts, with compiled
+trial families removed. Old private incremental drivers may require their
+selected base rebuilt first. See [retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
+for the protected inputs and removal record. Logs and archived receipts are
+provenance, not exact credit.
 
 ## Local tool selection
 

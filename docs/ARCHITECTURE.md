@@ -52,15 +52,18 @@ per-file totals. [PROGRESS.md](PROGRESS.md) is the generated aggregate.
 The handoff carries the current work and next command; the knowledge base
 retains target/compiler findings and failed hypotheses.
 
-The active families at the 2026-11-26 handoff are:
+Source families relevant to the 2026-12-01 handoff:
 
-| Source family | Current evidence |
+| Source family | Scope and current navigation |
 | --- | --- |
-| `TextImageLifetime.cpp` | Five exact image/font creation and destruction owners, 1,139B / 80 fields |
-| `TextTexture.cpp`, `AnmText.cpp` | Four scratch-image/text backend candidates and four VM-text candidates; all remain frontiers |
-| `CardInf.cpp`, `CardInfActions.cpp`, `AsciiInf.cpp`, `PopupNotifications.cpp` | Mixed lifecycle/drawing/score exact owners and activation/notification frontiers; see current handoff |
-| `SupervisorFrame.cpp`, `SupervisorPresent.cpp`, screenshot/surface/device owners | Mixed exact helpers and complete frame/camera/Present frontiers; retained findings are in the knowledge base |
-| `AnmVmScript.cpp`, `AnmManager.cpp`, ANM helper/resource/draw owners | Exact leaves and callbacks alongside larger unresolved owners; archived ANM frontier detail is in RE_CHECKPOINT_NOTES.md |
+| `EnemyFrame.cpp/.hpp`, `EclRunMath.cpp` | Complete 4609B enemy frame source, position composition and real pair interpolation; all three owners remain frontiers. Current measurements and trials are in the handoff. |
+| `EclVmRun.cpp/.hpp` | Generic 7453B ECL interpreter and context scheduler remain frontiers; the 150B integer-argument getter retains exact credit in the real caller context. |
+| `AnmVmScript.cpp`, `AnmManager.cpp`, ANM helper/resource/draw owners | The 13604B ANM interpreter remains a frontier alongside separately accepted helpers. `InterpolateVector` already has a private source view here; reconcile it before joining the enemy caller. |
+| `EndingScript.cpp`, `EndingInitialization.cpp`, `EndingLifetime.cpp`, `ChainWave.cpp` | 1696B interpreter frontier, exact image-loading/tick/Calc/lifetime helpers and reviewed Chain dispatch. Current receipts and scopes come from canonical recipes. |
+| Scene draw/mesh/effect/ring owners | Exact main Draw and selected factories/callbacks alongside STD interpreter, mesh-constructor and motion/rendering frontiers. Detailed findings remain in the knowledge base. |
+| `TextImageLifetime.cpp`, `TextTexture.cpp`, `AnmText.cpp` | Image/font lifetime owners and text-rendering frontiers; use ledger rows for per-owner status. |
+| `CardInf.cpp`, `CardInfActions.cpp`, `AsciiInf.cpp`, `PopupNotifications.cpp` | Lifecycle, drawing, score and notification owners with mixed exact/frontier status. |
+| Supervisor frame/Present/screenshot/surface/device owners | Accepted helpers alongside complete frame, camera and adaptive-Present frontiers. |
 
 This is a navigation map. Source presence and an exact subset do not prove
 native product closure or runtime behavior. Historical phase totals and

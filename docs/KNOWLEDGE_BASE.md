@@ -12,7 +12,7 @@ Historical private artifacts were pruned at the operator's request on
 may no longer exist; only a small active subset is retained. The findings,
 failed approaches, source history and canonical unit recipes remain.
 Regenerate a relevant query or selected cold comparison when needed; see
-[the handoff](RE_HANDOFF.md#retained-state-and-storage-cleanup) for retained
+[the handoff](RE_HANDOFF.md#preserved-work-and-storage-cleanup) for retained
 state and rebuild commands.
 
 ## Target
@@ -8631,3 +8631,33 @@ ECL Run remains 7141/7453B and RunAllContexts 163/163B with differing fields.
 The 105 accepted ANM owners have unchanged executable inputs and were not
 replayed. Total accepted credit stays **1533 functions / 121203B**; source
 mappings become **1670**, authored source frontiers **135**.
+
+## Handoff cleanup and unadopted pair-buffer trial (2026-12-01)
+
+The maintained enemy update remains **4455/4609B with frame 0x54** at source
+checkpoint `de88f0a`. The subsequent private caller trial ignores the pair
+function's returned pointer and reads its known output buffer. With the corrected
+per-source profiles it produces **4468/4609B**, all 135 fields, and target call
+field offsets **161/183/192/232/276/298/307/347**. The pair output stack slot
+now agrees, but the frame grows to **0x5C** versus target 0x54. This diagnostic
+is **unadopted**, not an exact result or a completed interface reconstruction.
+The pair stays 577/607B and the composer 276/300B. Evidence and source remain
+in `.analysis/enemy-frame-pair-buffer{.json,.asm,-caller.cpp,-build.log}`.
+
+The operator then requested cleanup and handoff, ending reconstruction work
+for this session. No executable source, recipe or ledger changed during cleanup;
+no compiler, analyzer or replay was run for the documentation edits. The long,
+repetitive handoff was replaced with the current state, remaining hypotheses
+and affected context selectors. Earlier instructions and measurements remain
+in Git at `de88f0a:docs/RE_HANDOFF.md`; that historical text is not current
+guidance. In particular, the old EndingLifetime full-provider control's receipt
+is no longer replayable after artifact cleanup. The accepted separate-interface
+context, EndingLifetimeBoundary, and all current canonical receipt-listed
+artifacts remain.
+
+Cleanup removed 467 generated noncanonical build files, **23.78 MiB logical /
+24.50 MiB allocated**. Historical logs, source variants, dumps, anchors, the
+original executable, compiler, Wine prefix and Ghidra project remain. All 187
+preexisting dirty/untracked work files were verified unchanged. Removal record:
+`.analysis/storage-cleanup-handoff-20261201.txt`. Trial binaries must be rebuilt
+if needed; their absence grants no reason for a broad replay.
