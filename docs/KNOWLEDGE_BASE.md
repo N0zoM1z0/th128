@@ -7614,3 +7614,81 @@ Update 394/396B and polar 34/32B are rejected at the complete-extent gate; line 
 Totals become 1530 exact functions / 121137B, including 1495 authored functions /
 119742B, with 1655 source mappings and 124 authored frontiers. No full replay or
 Oracle infrastructure change was needed.
+
+## 2026-12-01: ring parameter order exclusion and Ending initialization
+
+The ring line renderer's count-first signature does not solve its retained-byte-count
+problem under pinned VC10 RTM /GL. With natural primitive-count decrement it still
+emits 464B and preserves the 44B caller; retaining byte count again produces a
+466B renderer and a 48B caller. Evidence: `.analysis/scene-ring-count-first.log`
+and `scene-ring-count-first-bytes.log`. Those private experiments reused verified
+canonical support objects, changed no compiler profile and left maintained ring
+source/recipes untouched. Do not repeat parameter ordering as the missing lifetime
+fix. No new ring exact credit is claimed.
+
+The original Japanese TH128 v1.00a Ending owner initializer is the full 521B
+0x004131D0..0x004133D8, with one stack owner argument and an int status result.
+It allocates two 0x24-byte ChainElem values, enables flags 0/1, registers calc at
+priority 32 and draw at 59, and stores them at owner +8/+0xC. The GUI resource at
++0x1C894 lazily creates script 22, layer 23, at (480,392,0), writing its AnmId at
++0x1C89C. A six-entry script-path table starts at 0x004B1E68. The selected ending
+indexes completion bytes at persistent state +0x337E: a previously zero byte sets
+owner +0x20 bit 0; persistent bit 0 is always set, and mode zero also sets bit 4.
+It loads the selected script, logs the verified damaged-data message on failure,
+or constructs a 0xF0 state from the loaded blob plus its DWORD offset at +4.
+Evidence: [owner review](../.analysis/ending-owner-constructor-review.txt) and
+[constants/table read](../.analysis/ending-init-constants.txt), with producer logs.
+This is initialization, despite the older private evidence filename saying constructor.
+
+The 50B callback at 0x004136E0 tests mode at 0x004B4D28. Positive mode requests
+next scene 2 or 16 according to supervisor bit 0x2000 and returns one; otherwise
+it forwards context ECX to the owner's private EDI Calc receiver. The complete
+116B Calc at 0x00413650 calls script advance, increments its real embedded timer
+at state +4, increments owner +0x24, and may return six for skip input on frames
+not divisible by twelve. Script completion requests the same next scene.
+Evidence: [callback span](../.analysis/ending-calc-callback-span.txt) and
+[Calc review](../.analysis/ending-owner-calc-review.txt). Both have no external
+interior references. Existing EndingMeshHelpers.cpp has an older unmapped Calc
+shape with an opaque timer call; the new typed view uses real ZunTimer code so its
+private call interface is measured rather than declared to fit.
+
+Compiler measurements keep the whole owners separate. The first initializer was
+537B; an AnmId reference plus named resource result recovers the target's retained
+GUI handle address/stack result and reduces it to 522B. Completion-byte address
+scheduling, GUI register choice and the script-state construction call still differ.
+The target's 714B constructor at 0x00413730 takes receiver and script on the stack
+and ends RET 8; a declaration alone emits normal C++ ECX-thiscall in the caller.
+Keep the natural constructor declaration and reconstruct its real /GL provider;
+a calling-convention keyword on the declaration did not change its emitted QAE
+identity. No fabricated constructor ABI or helper body is retained.
+
+The [complete constructor review](../.analysis/ending-script-constructor-review.txt)
+shows three timer construction masks, a base vtable write at state +0xD0 followed
+by memset of the entire 0xF0 object, five VM creations with script strides 0x44,
+three separate ID resolutions per VM, and timer resets. Do not repair the observed
+vtable clearing or fold the repeated resolutions based on an adjacent-game guess.
+The constructor is still declaration-only, not a maintained body or exact mapping.
+
+Private logs are `.analysis/ending-initialize-{first,reference,early-guard,status-local}-build.log`.
+The original positive guard gives 114B Calc with shared returns; a ternary gives
+117B arithmetic selection, an early completion guard gives 116B with the completion
+block before the update block, and a result local gives 123B. The early guard is
+retained as natural source with an explicit block-layout frontier. The callback
+remains 50B with zero normalized differences in these contexts. No profile changes
+or new barriers were used. The existing constant-one draw callback at 0x00413720
+has independent exact credit already; its new logical callback view adds none.
+
+The final [ten-TU cold build](../.analysis/ending-initialize-canonical-build.log)
+uses real Chain, ANM manager/resource/VM, GameErrorContext and ZunTimer providers;
+it excludes the unused mesh probe and EndingMeshHelpers implementation from the
+private first build. No shared implementation changed. The
+[50B callback result](../.analysis/ending-initialize-callback-canonical.result.json)
+passes all four fields with zero differences. The initializer's 522/521B extent
+is rejected, and the 116/116B Calc is rejected for exhaustive field offsets because
+its completion block precedes the update block. Their results are
+`ending-initialize-{owner,calc}-canonical.result.json`; complete owner metadata and
+Calc fields are `ending-initialize-canonical-owners.json` and
+`ending-initialize-calc-canonical-fields.json`. They add no exact credit.
+Totals become 1531 exact functions / 121187B, including 1496 authored functions /
+119792B, with 1658 source mappings and 126 authored frontiers. Only the new context
+was cold-built; prose/knowledge changes need diff review alone.

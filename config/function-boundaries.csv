@@ -523,15 +523,15 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413180,0x00413188,reviewed,high,end-mgr-is-flag1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413190,0x00413195,reviewed,high,end-offset-3368-get-boundary,Verified exact VC10 /GL linked-pe extent
 0x004131A0,0x004131C7,reviewed,high,end-mgr-ctor-boundary,Verified exact VC10 /GL linked-pe extent
-0x004131D0,0x004133D8,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004131D0..0x004133D8 (521 bytes) ends with ret; then padding-then-start 0x004133E0
+0x004131D0,0x004133D8,reviewed,high,ending-owner-initialize-boundary,Hash-attested complete 521B 0x004131D0..0x004133D8; no external interior references; caller 0x004135ED; padded before neighboring destructor.
 0x004133E0,0x00413580,reviewed,high,eiw-ending-dtor-boundary,0x004133E0..0x00413580
 0x00413590,0x004135A2,reviewed,high,end-sub-destroy-self-boundary,Verified exact VC10 /GL linked-pe extent
 0x004135B0,0x0041360F,reviewed,high,end-mgr-create-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413610,0x00413624,reviewed,high,end-mgr-destroy-self-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413630,0x0041364A,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00413630..0x0041364A (27 bytes) ends with ret; then padding-then-start 0x00413650
-0x00413650,0x004136C3,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00413650..0x004136C3 (116 bytes) ends with ret; then padding-then-start 0x004136D0
+0x00413650,0x004136C3,reviewed,high,ending-owner-calc-boundary,Hash-attested complete 116B 0x00413650..0x004136C3; no external interior references; only direct caller 0x0041370B.
 0x004136D0,0x004136D5,reviewed,high,ecl-ret1-4136d0-boundary,Verified exact VC10 /GL linked-pe extent
-0x004136E0,0x00413711,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004136E0..0x00413711 (50 bytes) ends with ret; then padding-then-start 0x00413720
+0x004136E0,0x00413711,reviewed,high,ending-owner-calc-callback-boundary,Hash-attested explicit 50B span 0x004136E0..0x00413711; no external interior references; entry referenced by initializer callback assignment; neighboring padding on both sides.
 0x00413720,0x00413725,reviewed,high,ecl-ret1-413720-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413730,0x004139F9,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00413730..0x004139F9 (714 bytes) ends with ret; then padding-then-start 0x00413A00
 0x00413A00,0x00413A1F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00413A00..0x00413A1F (32 bytes) ends with ret; then adjacent-start 0x00413A20; WEAK: no call, jump, pointer or vtable reference found"

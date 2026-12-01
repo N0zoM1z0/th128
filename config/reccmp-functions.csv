@@ -392,11 +392,14 @@ EndMgr::IsFlag0,0x00413170,function
 EndMgr::IsFlag1,0x00413180,function
 EndOffset3368::Get,0x00413190,function
 EndMgr::EndMgr,0x004131A0,function
+th128::InitializeEndingOwner,0x004131D0,function
 EiwEnding::~EiwEnding,0x004133E0,function
 EndSub::DestroySelf,0x00413590,function
 EndMgr::Create,0x004135B0,function
 EndMgr::DestroySelf,0x00413610,function
+th128::EndingOwner::Calc,0x00413650,function
 EclRet1_4136D0,0x004136D0,function
+th128::EndingCalcCallback,0x004136E0,function
 EclRet1_413720,0x00413720,function
 AsciiInf::StopPauseVm,0x00414170,function
 EclGetKeyHoldFrames,0x004141A0,function

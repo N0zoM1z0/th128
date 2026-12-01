@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after shared ring callback reconstruction. No compiler/analyzer
+Updated 2026-12-01 after Ending initializer/callback reconstruction. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1530 functions / 121137B, including 1495 authored
-functions / 119742B. There are 1655 source mappings and 124 authored source
+accepted totals are 1531 functions / 121187B, including 1496 authored
+functions / 119792B. There are 1658 source mappings and 126 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -30,10 +30,10 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 - `fef44d2`: constructor lookup/zeroing refinement to 269/274B and complete
   constructor call-shape review; exact creator retained.
 - `f0206cb`: exact 348B effect factory / seventeen fields, including its EH address.
-
 - `79b1535`: exact 73B emission draw and 87/88B update frontier.
+- `60bf240`: exact 44B shared ring draw and update/polar/line frontiers.
 
-The ring callback checkpoint follows these checkpoints. Read
+The Ending checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -84,6 +84,9 @@ primary-TU comparison and every address field are required for exact credit.
 | `SceneEffectFactory.cpp`, effect factory | Exact 348B / seventeen fields at 0x00412100 | `.analysis/scene-effect-factory-canonical.result.json`; fixed-definition member, named resource result and owner-qualified EH address. |
 | Same source, emission drawing | Exact 73B / four fields at 0x00412DA0 | `.analysis/scene-effect-emission-draw-canonical.result.json`; real ApplyState and DrawFilledCircle implementations. |
 | Same source, emission update | 87B / 88B frontier at 0x00412D40 | `.analysis/scene-effect-emission-update-canonical.result.json`; cached current load versus target memory threshold compare followed by reload. |
+| `EndingInitialization.cpp`, calc callback | Exact 50B / four fields at 0x004136E0 | `.analysis/ending-initialize-callback-canonical.result.json`; real Calc provider recovers receiver EDI. |
+| Same source, initializer | 522B / 521B frontier at 0x004131D0 | GUI/completion-byte scheduling and missing real script constructor provider. |
+| Same source, Calc | 116B / 116B frontier at 0x00413650 | Correct private interfaces, completion block precedes update block; field-offset rejection. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -167,8 +170,8 @@ private draft had the wrong formula and no EH frame; the later draft fixes
 both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
-Next investigate the ring renderer byte-count lifetime while preserving its exact
-caller, the FSINCOS provider, or the constructor allocation cleanup/EBX save. Attested
+Next investigate the Ending Calc block layout or its real script-state constructor
+provider at 0x00413730; ring/mesh frontiers remain available independent work. Attested
 `.analysis/scene-effect-{factory,dispatch}-review.txt` covers the 348B factory
 and its only caller, that callback. The factory is now maintained and exact:
 its definition receiver is the known record at 0x004B1E98, folded by LTCG;
@@ -212,7 +215,44 @@ widened to double. Read the final knowledge section before repeating the rejecte
 member/fastcall/read-only-count and explicit-byte-count variants. The old private
 drivers predate the merged module; use the canonical recipe below.
 
+## Ending work: current source and next provider
+
+EndingInitialization.cpp/.hpp now cover the 521B initializer, 116B Calc and 50B
+callback; only the callback is exact. The constant-one draw callback already has
+independent exact credit at 0x00413720 and receives no duplicate count. The typed
+0x28 owner / 0xF0 state views preserve the observed flags, timer and ID offsets.
+The constructor remains declaration-only; do not report its body as reconstructed.
+
+Producer: `.analysis/ending-initialize-canonical-build.log`.
+Results: `.analysis/ending-initialize-{callback,calc,owner}-canonical.result.json`.
+Owner metadata: `ending-initialize-canonical-owners.json`; Calc field positions:
+`ending-initialize-calc-canonical-fields.json`, both under `.analysis/`.
+Target evidence: `ending-owner-{constructor,calc}-review.txt`,
+`ending-calc-callback-span.txt`, `ending-script-constructor-review.txt` and
+`ending-init-constants.txt` under `.analysis/`, with their producer logs.
+The first filename denotes initialization, not an actual owner constructor.
+
+Next reconstruct the real /GL state constructor at 0x00413730 from that complete
+714B review. The target takes receiver/script on the stack and RET 8; a natural
+constructor declaration alone produces ECX-thiscall. Keep this as a provider/context
+problem, not an invented ABI shim. Preserve the observed base-vtable write followed
+by whole-object memset, five VM creations and repeated ID resolutions. The other
+bounded choice is Calc block placement: positive guard 114B, ternary 117B, result
+local 123B; the retained early completion guard is 116B but reverses target blocks.
+The callback stays exact. Read the last knowledge section before repeating these.
+
 ## Rebuild only the affected scope
+
+Ending source/header/probe edits affect one ten-TU context and three owners:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-owner-initialize --unit ending-owner-calc --unit ending-owner-calc-callback
+```
+
+Then compare all three with `compare-linked-function.py --unit NAME`; callback
+must remain exact, initializer/Calc currently reject. Its nine support TUs include
+real Chain, GameErrorContext, ZunTimer and ANM core providers. Changes to those shared
+inputs also reach this new context; mesh/effect/ring body-only edits do not.
 
 Ring source/header/probe edits affect one seventeen-TU context and four owners:
 
@@ -222,7 +262,9 @@ flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py 
 
 Then compare all four selectors with `compare-linked-function.py --unit NAME`.
 Draw must remain exact; the other three currently reject. The next useful work
-is the renderer count/byte-count lifetime, checking this exact caller each time.
+for this scope is the renderer count/byte-count lifetime, checking its exact caller.
+Count-first parameter ordering did not solve it; both new private logs are recorded
+in the knowledge section and maintained ring inputs are unchanged.
 
 Mesh body/header/probe edits now affect three contexts / thirty-eight TUs and nine
 owners (creator, factory, emission draw and ring draw exact; five frontiers):
