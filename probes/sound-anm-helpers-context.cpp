@@ -56,7 +56,7 @@ extern "C" int __stdcall SoundAnmHelpersProbe(
         (void *)&SaStartSfxThread,
         (void *)&SaLoadBgmTable,
         (void *)&SaBgmThreadProc,
-        (void *)&SaSinF,
+        (void *)&SaAtanF,
         (void *)&SaClearD3DTexture,
         (void *)&SaHitTestOrientedRect,
         (void *)&SaHitTestQuad,

@@ -1356,7 +1356,7 @@ AnmInterpHelpers::ShortestAngleDifference3,0x0045DEA0,function
 AnmInterpHelpers::AngleScaleNorm,0x0045DF10,function
 AnmInterpHelpers::AngleAddNorm,0x0045DF30,function
 AnmVmEffect10Vertex::SetPolarForUpdate,0x0045E010,function
-th128::SaSinF,0x0045E040,function
+th128::SaAtanF,0x0045E040,function
 AnmVm::SetSecondaryScaleTransition,0x0045E080,function
 AnmInterp<ZunVec2>::SetDuration,0x0045E110,function
 AnmInterp<ZunVec2>::SetStart,0x0045E130,function

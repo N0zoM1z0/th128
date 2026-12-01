@@ -10238,3 +10238,35 @@ contexts**, listed in `epsilon-repair-groups.json`; the serial producer is
 `epsilon-repair-replay.py`, with log, per-owner results and literal checks
 under the same `.analysis/epsilon-repair-*` prefix. No whole-game replay or
 compiler/profile change is involved.
+
+
+## Completed epsilon recovery and corrected atan wrapper (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the affected epsilon replay completed
+**17 owners / seven cold contexts**. Four repaired owners and ten retained
+owners pass their complete PDB extents and every field; the three prior
+frontiers still reject. All seven receipts verify. All **21 literal uses**
+compared against the original PE agree, including the fresh attested epsilon
+read. Diagnostic sizes/fields are unchanged: Bullet update **1744/1804B /
+61/63 fields**, graze **163/163B / 11 identities / different field positions**,
+and initial speed **119/116B / four identities**. Evidence:
+`.analysis/epsilon-repair-{replay.log,results.json,frontiers.json}` and the
+per-context literal files. The four **1052B** epsilon claims are restored.
+
+The former `SaSinF` wrapper is now correctly named **SaAtanF** and calls
+`atan` in source; the recipe binds **__CIatan**, not __CIsin, at 0x0048FBE0.
+A bounded scan of pinned `libcmt.lib` finds `_atan_.obj`'s 282B section
+uniquely at 0x0048FBA0, with __CIatan at +0x40. This archive identity
+diagnostic does not grant exact credit. The attested complete **21B** wrapper
+loads a float, calls that entry, rounds through its float argument slot and
+returns with RET 4; no external interior references are present. Its cold
+canonical comparison then proves the full 21B owner and one call field.
+All **11 affected owners / one context** pass. Evidence is
+`.analysis/atan-wrapper-{target-review.txt,crt-identity.json,replay.log,results.json}`.
+Its existing compiler-generated exclusion remains; no authored credit is
+added for this wrapper.
+
+Canonical totals are **1539 exact / 122353B**, including **1504 authored /
+120958B**, with **1689 mappings / 149 authored frontiers**. Only the two timer
+claims / 185B remain withdrawn. Profiles, ABI declarations and TU LTCG
+ownership are unchanged; native product closure and runtime proof remain open.

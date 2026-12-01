@@ -102,7 +102,7 @@ int SaShutdownSoundThreads();
 void SaStartSfxThread();
 int __stdcall SaLoadBgmTable(SaSoundMgr *mgr);
 unsigned long __stdcall SaBgmThreadProc(void *param);
-float __stdcall SaSinF(float x);
+float __stdcall SaAtanF(float x);
 void __stdcall SaClearD3DTexture(SaD3DTexture **ppTex);
 int __stdcall SaHitTestOrientedRect(float cx, float cy, float w, float h, float angle, float px, float py);
 int __stdcall SaHitTestQuad(float x1, float y1, float x2, float y2, float x3, float y3, float px, float py);

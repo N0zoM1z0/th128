@@ -20925,20 +20925,19 @@ linkages = [
   { offset = 13, type = "REL32", symbol = "?SaLoadFile@th128@@YGPAXPBDHH@Z", target = 0x00469C40 },
 ]
 
-[units.SaSinF]
-frontier = true
+[units.SaAtanF]
 artifact_kind = "linked-pe"
 source = "src/SoundAnmHelpers.cpp"
 support_sources = ["probes/sound-anm-helpers-context.cpp"]
 output_dir = "build/match-linked/SoundAnmHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "SoundAnmHelpersProbe@48"
-functions = ["th128::SaSinF"]
-symbol = "?SaSinF@th128@@YGMM@Z"
+functions = ["th128::SaAtanF"]
+symbol = "?SaAtanF@th128@@YGMM@Z"
 target_address = 0x0045e040
 size = 21
 linkages = [
-  { offset = 7, type = "REL32", symbol = "__CIsin", target = 0x0048FBE0 },
+  { offset = 7, type = "REL32", symbol = "__CIatan", target = 0x0048FBE0 },
 ]
 
 [units.SaClearD3DTexture]
@@ -27548,7 +27547,6 @@ linkages = [
 ]
 
 [units.ow18-laser-move-step-a]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave18.cpp"
 inputs = ["src/OpusWave18.hpp"]
@@ -27569,7 +27567,6 @@ linkages = [
 ]
 
 [units.ow18-laser-move-step-b]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave18.cpp"
 inputs = ["src/OpusWave18.hpp"]
@@ -27590,7 +27587,6 @@ linkages = [
 ]
 
 [units.ow18-bullet-accel-step]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave18.cpp"
 inputs = ["src/OpusWave18.hpp"]
@@ -27612,7 +27608,6 @@ linkages = [
 ]
 
 [units.ow18-bullet-accel-step-ex]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave18.cpp"
 inputs = ["src/OpusWave18.hpp"]

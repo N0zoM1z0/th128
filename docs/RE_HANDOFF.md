@@ -1,75 +1,60 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** for operator handoff. Reconstruction work is stopped;
-no compiler, analyzer or replay is running. The last unfinished private
-`bullet-path-value-build.py` link was terminated at the operator's request.
-Its source remains available; it has no validated result or exact credit.
+Updated **2026-12-02**. Work resumed from the operator handoff. The epsilon
+repair and the atan wrapper repair below have completed their affected cold
+comparisons. The formerly interrupted private typed-vector path trial has
+now completed and is rejected below. No compiler, analyzer or replay is running.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1534 exact / 121280B**, including **1500 authored / 119906B**.
-There are **1689 source mappings / 153 authored frontiers**. Native Windows
+**1539 exact / 122353B**, including **1504 authored / 120958B**.
+There are **1689 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
-The latest completed source advance adds **428B**: the bottom-wall helper
-and reflection step below. Four earlier epsilon claims / **1052B** were
-withdrawn after independently checking their literal payload, so the net
-change from the preceding 1536-function checkpoint is **-2 functions / -624B**.
-Historical results remain unchanged; they cannot prove the missing data identity.
+The latest checkpoint restores **five exact claims / 1073B** after correcting
+four literal identities and one CRT call identity. No historical result was
+rewritten. Only two older claims remain withdrawn: timer Add / **97B** and
+Increment / **88B**. The gradient 193B owner remains independently restored.
 
 | Owner | Current evidence |
 | --- | --- |
+| `ow18-laser-move-step-a` / `-b` | **231B each exact**; widened 0.0001f literal checked. |
+| `ow18-bullet-accel-step` / `-ex` | **317B / 273B exact**; same literal checked. |
+| `SaAtanF`, 0x0045E040 | **21B exact**, one __CIatan call; renamed from incorrect SaSinF. Compiler-generated origin remains excluded. |
 | `bullet-reflect-bottom`, 0x0040B4F0 | **81B exact**, one field; binary64 448 checked. |
 | `bullet-ex-reflection-step`, 0x0040B550 | **347B exact**, nine fields; all four literals checked. |
-| `bullet-ex-angular-acceleration`, 0x0040ADF0 | **158B exact**, five fields; retained after the bounce join. |
+| `bullet-ex-angular-acceleration`, 0x0040ADF0 | **158B exact**, five fields; retained through epsilon repair. |
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
-| `bullet-frame-update`, 0x00408640 | 1744/1804B, 61 fields; frontier, full jump table remains owned. |
-| `player-graze-register`, 0x0043E090 | 163/163B, 11 fields; field positions differ. |
+| `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
+| `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
 
-`src/BulletFrameBounce.cpp` and the refined physical view are the verified
-source checkpoint. The completed `bullet-bounce-replay.py` covered **six
-owners / four cold contexts**: three exact passes including the retained
-angular owner, and three explicit frontier rejections. All four receipts
-verify; the prior rectangle context is unchanged. No full-game replay ran.
-Literal payloads were checked against both attested Ghidra reads and the
-original executable. Evidence is local under `.analysis/bullet-bounce-*`,
-especially replay log/results, per-owner JSON/error files,
-`bullet-bounce-canonical-literals.json` and both scope lists.
+## Completed repairs and remaining timer work
 
-## First repair: four incorrect epsilon bindings
+The binary64 value at **0x004A6818** is widened binary32 `0.0001f`, bits
+**3F1A36E2E0000000**. `src/OpusWave18.cpp` now uses `(double)0.0001f`, and
+all four recipes use `__real@3f1a36e2e0000000`. The complete affected scope
+is **17 owners / seven cold contexts**: 14 exact passes, three frontier
+rejections. All seven receipts verify and all **21 literal uses** agree
+with the original PE; epsilon also agrees with the fresh attested Ghidra
+read. Scope, producer, log, per-owner comparisons and literal checks are in
+`.analysis/epsilon-repair-*`. `epsilon-repair-frontiers.json` records the
+complete sizes and field diagnostics for the three rejected frontiers.
 
-The actual binary64 value at **0x004A6818** is widened binary32 `0.0001f`,
-bits **3F1A36E2E0000000**. These four sources/recipes instead use binary64
-`0.0001`, bits **3F1A36E2EB1C432D**:
+`SaAtanF` uses a real source `atan` call. The pinned `_atan_.obj` section
+uniquely places __CIatan at 0x0048FBE0, agreeing with the complete attested
+wrapper. All **11 owners / one cold context** pass with the corrected
+source, header and probe. Evidence is `.analysis/atan-wrapper-*`.
+Compiler profiles and per-TU LTCG ownership are unchanged. No whole-game
+replay was run.
 
-| Withdrawn unit | Owned size |
-| --- | ---: |
-| `ow18-laser-move-step-a` | 231B |
-| `ow18-laser-move-step-b` | 231B |
-| `ow18-bullet-accel-step` | 317B |
-| `ow18-bullet-accel-step-ex` | 273B |
-
-They remain source frontiers. `src/OpusWave18.cpp` and their old literal
-bindings have deliberately not been changed during handoff: doing so requires
-the affected cold comparison, rather than a documentation-only assertion.
-Next agent should repair all four comparisons with the observed widened
-float value, update the four real-symbol bindings, then compare the complete
-**17 owners / seven contexts** in `.analysis/epsilon-affected-units.json`.
-Exactly this source scope is needed; preserve every per-TU `/GL` profile.
-Only restore exact rows after full owner/field comparison and literal checks.
-
-```bash
-sed -n '1,100p' src/OpusWave18.cpp
-cat .analysis/epsilon-withdrawal-audit.json
-cat .analysis/epsilon-affected-units.json
-```
-
-Other withdrawn claims remain `zun-timer-add` (97B), `zun-timer-increment`
-(88B) and `SaSinF` (21B): **seven withdrawn claims / 1258B** in total.
-Timer code still uses binary64 0.99 instead of widened 0.99f; the sine recipe
-binds target __CIatan as __CIsin. The 193B gradient owner has already been
-restored through `screen-gradient-on-calc`. Keep those independent statuses.
+Shared timer code still uses binary64 0.99 instead of widened 0.99f. The
+private natural Increment candidate already reaches 88B with matching fields
+and ordinary bytes; the natural Add candidate is 103/97B. Do not promote
+that private Increment result or retain the old Add volatile accesses as a
+codegen remedy. Review `.analysis/zun-timer-natural-*` and the affected
+scope lists before changing the shared source; all known consumers need
+their affected comparison.
 
 ## Useful private frontiers
 
@@ -86,8 +71,14 @@ The path step at 0x0040B7D0 / 409B has a complete target review. Its current
 private C-style vector-output candidate is **385/409B / five identities**
 with corrected epsilon and atan2f. The 379B direct atan2/double-local forms
 are earlier failures; their original epsilon binding was also wrong. The
-later typed `TransitionStep<IbVec3>` value-return trial was interrupted during
-link and **has no measurement**. Retain all source hypotheses separately.
+later typed `TransitionStep<IbVec3>` value-return trial now completes at
+**386/409B / five provisional identities** and is rejected on full size.
+Its helper has the target's 783B size and four field positions, but the same
+template in the current canonical TransitionSteps context has **200 ordinary
+byte differences** after full replay. Matching size/field positions do not
+prove the provider. Evidence: `bullet-path-value-{resumed-build.log,functions.json,
+observations.json}` and `transition-step-vec3-initial-comparison.json`. Retain
+all source hypotheses separately.
 The 1038B owner at 0x0040BA40 has complete code in
 `bullet-ex-flag100-full-code.txt`; the earlier 250-instruction review is
 truncated. It includes a real GS cookie, D3DXVec2Normalize and two cleanup
@@ -96,7 +87,10 @@ paths. Do not remove cookie/frame work to make a candidate fit.
 Original class names, TU ownership and ABI hypotheses remain provisional.
 The vector interpolator at 0x004065D0 has a shared public implementation in
 AnmVmScript.cpp; scalar 0x0040CCF0 remains internal. Trial any shared exposure
-privately before touching accepted consumers. The polar FSINCOS leaves remain
+privately before touching accepted consumers. The next useful step is to compare the
+typed/C-style vector bodies and component evaluation order around the first
+provider difference at +0xA3, then trial a natural fix privately. Do not change
+shared ANM source on the strength of the 783B size alone. The polar FSINCOS leaves remain
 unreconstructed. Older enemy/ANM/Ending measurements and failed approaches
 belong to [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), not this current-state guide.
 

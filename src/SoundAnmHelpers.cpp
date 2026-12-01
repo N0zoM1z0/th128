@@ -117,8 +117,8 @@ unsigned long __stdcall SaBgmThreadProc(void *param) {
     return 0;
 }
 
-float __stdcall SaSinF(float x) {
-    return (float)sin(x);
+float __stdcall SaAtanF(float x) {
+    return (float)atan(x);
 }
 
 void __stdcall SaClearD3DTexture(SaD3DTexture **ppTex) {

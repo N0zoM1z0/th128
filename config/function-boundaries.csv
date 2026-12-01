@@ -1879,7 +1879,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045DFD0,0x0045E005,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045DFD0..0x0045E005 (54 bytes) ends with ret; then padding-then-start 0x0045E010; WEAK: no call, jump, pointer or vtable reference found"
 0x0045E010,0x0045E02F,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0045E010..0x0045E02F (32 bytes) ends with ret; then adjacent-start 0x0045E030
 0x0045E030,0x0045E033,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0045E030..0x0045E033 (4 bytes) ends with ret; then padding-then-start 0x0045E040; WEAK: no call, jump, pointer or vtable reference found"
-0x0045E040,0x0045E054,reviewed,high,SaSinF-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
+0x0045E040,0x0045E054,reviewed,high,atan-wrapper-target-review,Attested 21B extent; one __CIatan call; RET 4; padding follows; no external interior references
 0x0045E060,0x0045E077,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0045E060..0x0045E077 (24 bytes) ends with ret; then padding-then-start 0x0045E080; WEAK: no call, jump, pointer or vtable reference found"
 0x0045E080,0x0045E10B,reviewed,high,anm-vm-set-position-transition-boundary,Hash-attested target body at 0x0045E080; body size and terminator are recorded in the target function inventory.
 0x0045E110,0x0045E113,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045E110..0x0045E113 (4 bytes) ends with ret; then padding-then-start 0x0045E120; WEAK: no call, jump, pointer or vtable reference found"
