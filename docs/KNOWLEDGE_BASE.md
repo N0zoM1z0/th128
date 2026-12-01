@@ -9973,3 +9973,41 @@ scope is `bullet-frame-all-kinds-scope.json`; no existing accepted source
 context consumes the six new source/header/probe files. No full-game replay
 was run. Source ledgers now describe **1685 mappings / 148 authored frontiers**,
 with **1535 exact / 121746B** unchanged. Native product closure remains open.
+
+## Bullet ex-step semantics and a rejected interior-reference hypothesis
+
+JP TH128 v1.00a target / VC10 context: complete entry review
+`bullet-ex-entry-review.{txt,log}` covers **116B at 0x0040AB10** and
+**158B at 0x0040ADF0**. No source mapping or exact claim is added here.
+The first method receives the bullet in EDX; the second receives it in EAX
+and saves it in ESI. These are observations, not source ABI annotations.
+
+Flag 1 clears itself with XOR and returns one when timer current at +0xD60
+is greater than 16. Otherwise it constructs a temporary speed increment
+`float(5.0 - (double)timer.currentF * 5.0 * 0.0625)`, adds the base speed,
+sets XY velocity from heading and that rounded speed, increments the timer
+at +0xD5C and returns zero. The `DC C9` multiply changes ST1, leaving the
+5.0 value in ST0; reading it as ST0 multiplication produces the wrong
+formula. Both literal payloads are directly read at **0x004A6808 / 5.0**
+and **0x004A6848 / 0.0625** in `bullet-ex-entry-bytes.{txt,log}` and decoded
+in `bullet-ex-entry-constants.json`. The extra speed is 5 at currentF zero
+and zero at currentF 16; integer current 17 takes the clear/repeat path.
+
+Flag 8 clears bit 8 and returns one when current at +0xDF0 reaches duration
+at +0xE20. Otherwise heading becomes AddAngles(heading,
+float(angularVelocity at +0xE04 * TimeScale)); speed adds acceleration at
++0xE00 times TimeScale, XY velocity is rebuilt, timer at +0xDEC increments,
+and it returns zero. Both methods call **0x0040D110**, whose complete 32B
+read contains FSINCOS, writes X/Y only, and returns with RET 8. Existing
+ZunTimer::Increment remains a separate known nonexact dependency; no shared
+repair or fabricated polar implementation is introduced by this review.
+
+Ghidra reports a READ from **0x0040AA5A to 0x0040AB14**, inside flag 1.
+That is not evidence for a valid second entry. Full predecessor review
+`bullet-ex-predecessor-review.{txt,log}` establishes unsigned **index <=6**
+before JMP [index*4 + **0x0040AAF4**]. Its seven DWORD slots occupy
+**0x0040AAF4..0x0040AB0F**; 0x0040AB14 would require index 8, which the guard
+rejects. The predecessor's existing **384B** ledger extent correctly keeps
+355B code, one alignment byte and the 28B table. No boundary or database
+mutation is needed. Keep this generated-reference hypothesis separate from
+the actual indexed load and its guard.

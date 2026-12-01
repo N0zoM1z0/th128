@@ -33,9 +33,12 @@ rectangle receipt verify; all **1706** preexisting recipes are unchanged.
 Both COFF and linked recursive contracts select only the two new contexts:
 `bullet-frame-all-kinds-scope.json`. No full-game replay was run.
 
-Preserve the unrelated ECL probe edit and 186 old untracked drafts. Next
-bounded analysis is the unjoined ex methods at 0x0040AB10 and 0x0040ADF0;
-`bullet-ex-entry-review.{txt,log}` records the attested review. Scalar ownership
+Preserve the unrelated ECL probe edit and 186 old untracked drafts. The
+unjoined ex methods at 0x0040AB10 and 0x0040ADF0 are now fully reviewed;
+`bullet-ex-entry-review*`, `bullet-ex-entry-bytes*` and
+`bullet-ex-predecessor-review*` retain the evidence. The apparent interior
+READ into flag 1 requires out-of-range switch index 8; the actual guard is
+index <=6. Existing 384B predecessor ownership remains correct. Scalar ownership
 at 0x0040CCF0 remains internal to AnmVmScript.cpp; trial any real shared exposure
 privately before changing its accepted consumers.
 
@@ -83,8 +86,12 @@ Evidence under `.analysis/`:
 
 ## Next useful work
 
-Inspect the complete ex-method review, then derive natural providers and
-compare only their new owner contexts and the two bullet/graze consumers:
+Next trial: derive natural ex providers from the complete review, then
+compare their new owner contexts and the two bullet/graze consumers. Flag 1
+uses 5.0 - timer.currentF * 5.0 * 0.0625, rounded before adding base speed;
+flag 8 uses AddAngles and acceleration. Both call the same 32B XY-only
+FSINCOS provider and the still-nonexact shared Increment. Preserve those
+boundaries and ordinary source ABIs. No experiment is running. Useful read:
 
 ```bash
 sed -n '1,240p' .analysis/bullet-ex-entry-review.txt
