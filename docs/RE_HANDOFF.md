@@ -28,6 +28,27 @@ carry no exact credit.
 
 ## Latest work
 
+- STD interpreter target review: use the complete 3056B extent at
+  0x004055F0..0x004061DF, including one NOP and both jump tables. Successful
+  attested code/byte queries are
+  `.analysis/scene-std-interpreter-{code-span,owned-bytes}.txt`. Opcode 0
+  skips command advance and script-timer increment but still updates camera
+  interpolators/motion. Modes 5/6/7 use a float-rounded
+  `2*pi*t/period - pi` sine input without angle normalization. The final
+  knowledge section records command/layout observations. The first private
+  C++ diagnostic is 3316B and lacks the target EH frame; its motion formula
+  has since been corrected in the draft. It has no source mapping or exact
+  credit. Next: review mesh construction at 0x00412430 and compile the
+  corrected `.analysis/scene-std-interpreter.cpp` with target-supported EH,
+  then compare the whole owned extent. First diagnostic:
+  `.analysis/scene-std-interpreter-first.log`.
+
+  Camera output-reference and scalar pointer-output helpers were rejected:
+  the first moves the two-instruction difference to right.x; the second
+  changes size/frame to 369B/0x24. Maintained camera source is unchanged.
+  See `.analysis/scene-camera-cross-{output,pointer}.log`; do not repeat
+  these shapes alone. Totals remain 1526 exact functions / 120506B.
+
 - `src/SceneMainDraw.cpp`: exact `scene-main-draw`, complete 1411B at
   0x004041A0 / 93 fields, with real layer, camera, VM, screen-effect and
   chain implementations. Current cold result:

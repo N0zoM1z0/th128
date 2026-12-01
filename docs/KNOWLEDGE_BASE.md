@@ -7120,3 +7120,77 @@ source/header/probe edits now additionally affect this caller, so the
 updated RE_HANDOFF.md recipe covers three contexts / six owned comparisons.
 Canonical totals are 1526 exact functions / 120506B (1491 authored / 119111B),
 1646 source mappings and 119 authored source frontiers.
+
+### STD interpreter ownership and command semantics; camera output-helper negatives
+
+Original Japanese TH128 v1.00a / VC10 RTM /GL scope: the STD interpreter at
+0x004055F0 owns a 3056B review extent through 0x004061DF. The instruction
+span is 2951B through RET 4 at 0x00406174, followed by one NOP at
+0x00406177, a nineteen-entry table at 0x00406178 and a seven-entry table at
+0x004061C4. The next function starts at 0x004061E0. All twenty-six table
+references into the body originate within this complete extent; they are
+not separate callers. Do not use Ghidra's 2951B body as the comparison size.
+
+Successful attested evidence is `.analysis/scene-std-interpreter-code-span.txt`
+(2952B including the NOP) and
+`.analysis/scene-std-interpreter-owned-bytes.txt` (all 3056B). The corresponding
+`.log` files contain mapped-.text attestation. The first private
+`scene-std-interpreter-complete-span.txt` attempt tried to decode the tables
+as instructions and failed at the last byte; it is a failed query, not a
+complete extent proof. The later split code/byte queries supersede it.
+Decompiler output remains a private hypothesis in
+`.analysis/scene-std-interpreter-decomp.txt`.
+
+The sole reviewed caller is Calc at 0x00403B25. The target takes its scene
+pointer on the stack and returns zero with RET 4. The current command is at
+scene +0x4C; command time/opcode/signed size are +0/+4/+6. Due commands are
+executed while command.time <= scriptTimer.current. The source names and
+original TU identity remain unknown.
+
+| Opcode | Observed operation |
+| --- | --- |
+| 0 | Stop command processing without advancing the command or incrementing the script timer; still update camera interpolation and motion. |
+| 1 | Set the script timer from argument 1; jump to command-base + argument 0; retest time without applying the old command's size. |
+| 2, 3, 10 | Set camera position / start ordinary position interpolation / start mode-eight position interpolation with two tangents. Opcode 2 also stores the rounded position delta at camera +0xF0. |
+| 4, 5, 11 | Set camera at vector / start ordinary at interpolation / start mode-eight at interpolation. |
+| 6, 18 | Set camera up vector / start its interpolation. |
+| 7 | Set camera field of view. |
+| 8, 9 | Set packed RGBA and float fog channels/start/end / start fog interpolation. |
+| 12 | Set the low-byte camera-motion mode and reset its timer; mode zero also clears the camera offset vector. |
+| 13 | Set the clear color at 0x004D3828. |
+| 14 | Negative script index clears world-VM flag 1; otherwise reset the VM, set the word at VM +0x4D0 to 0x1010, and bind the script. |
+| 17 | Clean up/delete the old mesh, reset radii/phase, and construct a 17x7 mesh for distortion mode 1 or 17x17 otherwise. |
+| 15, 16, other | Advance by the signed command size. Opcode 16 is also the separate label-search helper's marker. |
+
+The vector transition views start at scene +0x50 (at), +0x9C (position)
+and +0xE8 (up), each 0x4C bytes. Fog transition starts at +0x134 and has a
+0x1C value type; its duration is +0x1B8. Camera fog is the complete 0x1C
+view at camera +0xFC, including packed RGBA at +0x114. Frame-end updates
+occur in at, position, fog, up order, only for nonzero durations. The vector
+step uses a hidden aggregate result; the older void InterpolateVector
+hypothesis is not evidence for that ABI.
+
+Motion modes 1/2 normalize the angle before cos/sin and wrap at 512/2048.
+Modes 5/6/7 do not call NormalizeAngle: the observed sine input is the
+float-rounded `t * double(float(pi)) * 2 / period - double(float(pi))`, with
+periods 2048/512/512 and timer wraps 2048/1024/512. Ghidra's one-operand
+`FMUL ST1` spelling is ambiguous: pinned Capstone decodes DC C9 as
+`fmul st(1), st(0)`, leaving pi live until the final reverse subtraction.
+Do not read it as multiplying ST0 by ST1. The decompiler misses the x87
+intrinsic argument. Mixed double constants
+include promoted -0.1f, 0.05f and 0.01f. Mode 1 subtracts double 1 from the
+rounded cosine before scaling offset/up; mode 2 rounds its first sine and
+normalized angle before reuse. Mesh construction at 0x00412430 is still an
+unimplemented dependency and needs its own target review.
+
+Two bounded camera helper diagnostics retain the existing compiler profile
+and five declared support objects from the verified secondary-draw receipt.
+`.analysis/scene-camera-cross-output.log` uses an alias-safe output-reference
+aggregate helper: it remains 375B / 121 instructions with two normalized
+instruction differences, now at the first product of right.x instead of the
+previous right.y product. `.analysis/scene-camera-cross-pointer.log` uses
+three scalar locals and a pointer-returning helper: it worsens to 369B /
+119 instructions and a 0x24 frame. Neither is adopted or earns exact credit.
+Secondary draw/callback remain diagnostically 865B/10B with zero normalized
+differences; no maintained executable input changed, so no cold replay was
+needed for these private rejected variants.
