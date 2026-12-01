@@ -87,10 +87,21 @@ paths. Do not remove cookie/frame work to make a candidate fit.
 Original class names, TU ownership and ABI hypotheses remain provisional.
 The vector interpolator at 0x004065D0 has a shared public implementation in
 AnmVmScript.cpp; scalar 0x0040CCF0 remains internal. Trial any shared exposure
-privately before touching accepted consumers. The next useful step is to compare the
-typed/C-style vector bodies and component evaluation order around the first
-provider difference at +0xA3, then trial a natural fix privately. Do not change
-shared ANM source on the strength of the 783B size alone. The polar FSINCOS leaves remain
+privately before touching accepted consumers. The fresh full helper export is
+`transition-step-vec3-target-full-code.txt`: all 783B / 292 instructions
+agree with the original PE. The ordinary 250-instruction review is truncated.
+Before another trial, read the earlier typed free-function source and its
+57-normalized-instruction diff, selectively restored from the local archive:
+
+```bash
+sed -n '623,674p' .analysis/restored/.analysis/enemy-vector-value-typed/AnmVmScript.cpp
+cat .analysis/restored/.analysis/enemy-vector-value-typed-diff.txt
+```
+
+The generic member's first difference at +0xA3 is mode-7 component-load and
+x87 operand scheduling. Use the earlier free-function trial as another input;
+its instruction-diff metric differs from the current 200 byte offsets. Trial
+changes privately before touching the shared ANM source. The polar FSINCOS leaves remain
 unreconstructed. Older enemy/ANM/Ending measurements and failed approaches
 belong to [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), not this current-state guide.
 

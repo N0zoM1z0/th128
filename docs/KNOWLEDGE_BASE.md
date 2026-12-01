@@ -10270,3 +10270,42 @@ Canonical totals are **1539 exact / 122353B**, including **1504 authored /
 120958B**, with **1689 mappings / 149 authored frontiers**. Only the two timer
 claims / 185B remain withdrawn. Profiles, ABI declarations and TU LTCG
 ownership are unchanged; native product closure and runtime proof remain open.
+
+## Completed typed-vector path trial; helper size is insufficient (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the previously interrupted
+`bullet-path-value-build.py` now completes, reusing the freshly verified
+BulletFrameBounce support objects and compiling the private caller/view plus
+unchanged maintained TransitionSteps source. The full path owner at
+0x0040B7D0 is **386/409B**, with five provisional field identities. It remains
+rejected on complete size; the C-style output candidate's 385B result is a
+separate failure. The typed interpolator binding is a hypothesis, not a
+proved target API. Evidence is `.analysis/bullet-path-value-{resumed-build.log,
+functions.json,observations.json}`; no private bytes/source enter the ledger.
+
+The typed member provider itself emits **783B**, with all four target fields
+at **25/74/415/671**. A complete diagnostic replay of the same unchanged
+member in this session's current canonical TransitionSteps context still
+finds **200 ordinary byte differences**, first at **+0xA3**, against target
+0x004065D0. `transition-step-vec3-initial-comparison.{json,asm}` retains that
+result with explicit `accepted_exact = false`; the owner remains mapped to
+the independent AnmVmScript frontier. No source ownership was reassigned.
+
+Fresh attested target code covers all **783B / 292 instructions**, equals
+the original PE, and ends at 0x004068DE. Use
+`transition-step-vec3-target-full-code.txt` and `-target-coverage.json`;
+`-target-review.txt` intentionally retains the ordinary 250-instruction
+query's truncated code alongside its boundary/reference observations.
+The first difference lies in mode 7: target loads end.x at +0xA3 between
+the integer start.x and start.y loads; the generic member copies all three
+start components first and initially loads the local start.x operand.
+ESI restoration and later operand scheduling also remain different.
+
+The earlier free-function typed-return trial is already documented under
+"Typed interpolation view and real damage providers": **783B / 57 normalized
+instruction differences** (a different metric from the 200 byte offsets).
+Its source and diff were selectively restored from the verified local archive
+into `.analysis/restored/.analysis/enemy-vector-value-typed/` and the matching
+`-diff.txt`. Compare those retained inputs before repeating generic member
+or inheritance trials. No compiler-profile, ABI annotation or shared-source
+change is justified by matching 783B and four field positions alone.
