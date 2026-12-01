@@ -1601,6 +1601,7 @@ th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
 th128::SceneCalcCallback
 th128::SceneDrawCallback
+th128::SceneEffectDefinition::Create
 th128::SceneFlashOwner::Calc
 th128::SceneFlashOwner::Draw
 th128::SceneFlashOwner::Initialize

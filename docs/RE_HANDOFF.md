@@ -1,6 +1,7 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after mesh constructor lookup/zeroing refinement.
+Updated 2026-12-01 after exact effect factory recovery. No compiler/analyzer
+job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -14,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1527 functions / 120672B, including 1492 authored
-functions / 119277B. There are 1648 source mappings and 120 authored source
+accepted totals are 1528 functions / 121020B, including 1493 authored
+functions / 119625B. There are 1649 source mappings and 120 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -26,8 +27,10 @@ Recent reconstruction checkpoints, pushed and remotely verified:
   rejected camera-helper experiments; no exact-count change.
 - `1f3ec18`: rectangle step-storage/lifetime exclusions; no exact-count change.
 - `4cfe208`: exact 166B mesh VM creator and constructor frontier.
+- `fef44d2`: constructor lookup/zeroing refinement to 269/274B and complete
+  constructor call-shape review; exact creator retained.
 
-The mesh source/exact checkpoint follows these checkpoints. Read
+The effect-factory exact checkpoint follows these checkpoints. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -75,6 +78,7 @@ primary-TU comparison and every address field are required for exact credit.
 | `SceneOwnerLifecycle.cpp` | Exact 601B / 49 fields | `.analysis/scene-owner-dtor-canonical.result.json`. |
 | `SceneMeshConstruction.cpp`, VM creator | Exact 166B / five fields at 0x00435BC0 | `.analysis/scene-mesh-create-vm-field-order-canonical.result.json`; natural member result, increasing vertex index and z/rhw/color initialization order. |
 | Same source, constructor | 269B / 274B frontier | `.analysis/scene-mesh-constructor-resolve-helper-canonical.result.json`; shared ID resolver and memset recover loop/zeroing shapes. Frame, allocation cleanup, EBX save and loop entry still differ. |
+| `SceneEffectFactory.cpp`, effect factory | Exact 348B / seventeen fields at 0x00412100 | `.analysis/scene-effect-factory-canonical.result.json`; fixed-definition member, named resource result and owner-qualified EH address. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
 signed 34-frame threshold, captured packed color and typed counter/flag
@@ -159,27 +163,34 @@ both. The target really allocates `columns * 4 - 1` bytes for each of the
 two mesh arrays. Do not silently change this to `(columns - 1) * 4`.
 
 Next investigate constructor allocation cleanup/EBX save or continue the related
-effect factory at 0x00412100, retaining the exact member creator. Attested
+88B emission callback at 0x00412D40, retaining both exact owners. Attested
 `.analysis/scene-effect-{factory,dispatch}-review.txt` covers the 348B factory
-and its only caller, the 88B callback at 0x00412D40. The private natural
-definition-member draft is `.analysis/scene-effect-factory/`; its initial
-348B/112-instruction diagnostic has two differing instructions (returned-ID
-load and alignment NOP). No factory source mapping or exact credit exists yet.
-The named-result variant in `.analysis/scene-effect-factory-named-result.log`
-now has zero normalized instruction differences; complete canonical field
-replay is the next step before accepting it.
+and its only caller, that callback. The factory is now maintained and exact:
+its definition receiver is the known record at 0x004B1E98, folded by LTCG;
+the owner at 0x004B8940 supplies its resource and embedded mesh list.
+Named resource-result storage recovers the target stack copy/alignment.
+The private drafts in `.analysis/scene-effect-factory/` are older observations.
+The emission callback follows AnmVm +0x4AC, emits twice on timer changes below
+50, then changes a float/byte and increments its embedded timer. First verify
+the double at 0x004A68F8, and include real ZunTimer source in a private context
+before judging its ESI timer receiver. The callback is not yet source-mapped.
 Inspection alone needs no cold comparison.
 
 ## Rebuild only the affected scope
 
-Mesh body/header/probe edits currently affect one eight-TU context and two
-owners (creator exact, constructor expected rejection):
+Mesh body/header/probe edits now affect two contexts / eighteen TUs and three
+owners (creator and effect factory exact, constructor expected rejection):
 
 ```bash
-flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-mesh-constructor --unit scene-mesh-create-vm
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-mesh-constructor --unit scene-mesh-create-vm --unit scene-effect-factory
 scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-create-vm
+scripts/repo-python scripts/compare-linked-function.py --unit scene-effect-factory
 scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-constructor
 ```
+
+Effect-factory-only source/header/probe edits need just `scene-effect-factory`
+and its ten-TU context. Its primary owner uses /EHsc; explicit support profiles
+retain the existing /GL contexts. No shared ANM, timer or ending source changed.
 
 Main-body/probe-only edits need the eleven-TU main context:
 

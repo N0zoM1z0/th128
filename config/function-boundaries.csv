@@ -472,7 +472,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004120D0,0x004120D5,reviewed,high,eff-ret1-4120d0-boundary,Verified exact VC10 /GL linked-pe extent
 0x004120E0,0x004120E5,reviewed,high,eff-ret1-4120e0-boundary,Verified exact VC10 /GL linked-pe extent
 0x004120F0,0x004120F5,reviewed,high,eff-ret1-4120f0-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412100,0x0041225B,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00412100..0x0041225B (348 bytes) ends with ret; then padding-then-start 0x00412260
+0x00412100,0x0041225B,reviewed,high,scene-effect-factory-boundary,"Attested complete contiguous 348B owner 0x00412100..0x0041225B, following padding, two direct calls from 0x00412D40, no external interior references. Complete EH prologue, both allocation paths, null allocations and return included."
 0x00412260,0x00412262,reviewed,high,eff-ret0-412260-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412270,0x004122F0,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs datax2; descent body 0x00412270..0x004122F0 (129 bytes) ends with ret; then padding-then-start 0x00412300
 0x00412300,0x0041234C,reviewed,high,eff-motion34-copy-to-boundary,Verified exact VC10 /GL linked-pe extent

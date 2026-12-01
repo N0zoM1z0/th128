@@ -347,6 +347,7 @@ EffRet1_4120C0,0x004120C0,function
 EffRet1_4120D0,0x004120D0,function
 EffRet1_4120E0,0x004120E0,function
 EffRet1_4120F0,0x004120F0,function
+th128::SceneEffectDefinition::Create,0x00412100,function
 EffRet0_412260,0x00412260,function
 EffMotion34::CopyTo,0x00412300,function
 EffRet0_412390,0x00412390,function

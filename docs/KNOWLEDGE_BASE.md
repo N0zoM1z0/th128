@@ -7426,3 +7426,53 @@ The factory selects a resource VM or 16x16 mesh from the fixed definition at
 0x004B1E98 and the owner at 0x004B8940. The latter already has the independently
 exact EffZero24Global constructor at 0x00411E20; these physical views do not
 justify editing that shared source or awarding another mapping to its constructor.
+
+### Exact fixed-definition effect factory, 348B / seventeen fields
+
+Japanese TH128 v1.00a, VC10 RTM `/GL /EHsc /O2 /Ob1 /Oy-`:
+SceneEffectDefinition::Create at 0x00412100 is **exact over all 348B and
+seventeen address fields**, including the owning function's authenticated
+EH handler address. Evidence: `.analysis/scene-effect-factory-canonical.result.json`;
+producer: `.analysis/scene-effect-factory-canonical-build.log`. The primary-TU
+PDB contribution, complete control flow, internal alignment, field offsets,
+targets, addends and real call identities all agree. Handler code and effect
+definition data have no exact credit from this comparison.
+
+Use a natural const member of the effect definition. The known record at
+0x004B1E98 is its receiver in the probe, so LTCG folds that address into direct
+field loads while retaining normal member AnmId result storage. Unlike a
+fabricated ABI, the source uses its actual receiver fields and returns an
+ordinary value. Original class/TU identity remains unproved. The owner at
+0x004B8940 has resource +0x10 and embedded list anchor +0x18, consistent with
+the independently reconstructed 36B global-owner view.
+
+For nonnegative scripts the factory creates a state-23 resource VM, validates
+the ID, runs the optional initialization callback with VM/context and copies
+update/draw/destroy/stop callbacks. Script -1 creates a zero-initialized 32B
+node, appends it, creates a 16x16 mesh and copies update/draw callbacks.
+Other negative scripts retain result zero. Keep the observed allocation/null
+paths; no additional failure matrix or runtime claim is needed for this codegen
+checkpoint.
+
+The first private member candidate was 348B/112 instructions with only two
+normalized instruction differences: loading the resource result through its
+returned pointer instead of its stack temporary, and the compiler's alignment
+NOP. Naming the returned AnmId before assigning the function result restores
+both. Private observations are `.analysis/scene-effect-factory{,-named-result}.log`;
+their inputs/drivers remain below `.analysis/`. No target bytes, padding or
+calling-convention override was introduced.
+
+The canonical context has ten TUs: the new owner/probe plus the complete existing
+eight-TU mesh context. Its owner alone uses /EHsc; explicit support profiles
+retain those sources' existing /GL profiles. Only this new context was cold-built
+after the prior eight-TU mesh refinement. Counts become 1528 exact functions /
+121020B, including 1493 authored functions / 119625B, with 1649 source mappings
+and 120 authored frontiers.
+
+A future mesh source/header/probe edit now reaches **two contexts / eighteen
+TUs**, with exact mesh creator, exact effect factory and frontier constructor
+owners. An effect-factory-only edit reaches its ten-TU context. The next useful
+owner is the 88B emission callback at 0x00412D40; its reviewed instructions are
+in `.analysis/scene-effect-dispatch-review.txt`. Model its +0x4AC context and
+embedded timer naturally, verify the double at 0x004A68F8, and link the real
+ZunTimer implementation before judging its private timer receiver.

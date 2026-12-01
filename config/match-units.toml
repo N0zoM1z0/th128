@@ -30389,3 +30389,46 @@ linkages = [
   { offset = 31, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
   { offset = 60, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
 ]
+
+[units.scene-effect-factory]
+artifact_kind = "linked-pe"
+source = "src/SceneEffectFactory.cpp"
+inputs = ["src/SceneEffectFactory.hpp"]
+support_sources = ["probes/scene-effect-factory-context.cpp", "src/SceneMeshConstruction.cpp", "probes/scene-mesh-construction-context.cpp", "probes/anm-core-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/EndingMeshHelpers.cpp"]
+output_dir = "build/match-linked/SceneEffectFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SceneEffectFactoryProbe@4"
+functions = ["th128::SceneEffectDefinition::Create"]
+symbol = "?Create@SceneEffectDefinition@th128@@QBE?AUAnmId@@PAX@Z"
+target_address = 0x00412100
+size = 348
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$?Create@SceneEffectDefinition@th128@@QBE?AUAnmId@@PAX@Z", target = 0x0049968B, eh_static = true },
+  { offset = 21, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 39, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98 },
+  { offset = 45, type = "DIR32", symbol = "?g_SceneEffectOwner@th128@@3PAUSceneEffectOwner@1@A", target = 0x004B8940 },
+  { offset = 76, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 85, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 93, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 106, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 4 },
+  { offset = 123, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 8 },
+  { offset = 134, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 12 },
+  { offset = 146, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 16 },
+  { offset = 158, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 20 },
+  { offset = 186, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 274, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 303, type = "REL32", symbol = "??0SceneScriptMesh@th128@@QAE@HH@Z", target = 0x00412430 },
+  { offset = 312, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 8 },
+  { offset = 320, type = "DIR32", symbol = "?g_SceneEffectDefinition@th128@@3USceneEffectDefinition@1@A", target = 0x004B1E98, addend = 12 },
+]
+
+[units.scene-effect-factory.support_profiles]
+"probes/scene-effect-factory-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SceneMeshConstruction.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/scene-mesh-construction-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/anm-core-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EndingMeshHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]

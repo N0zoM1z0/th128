@@ -335,6 +335,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004120D0,EffRet1_4120D0,6,exact,100.00,eff-ret1-4120d0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x004120E0,EffRet1_4120E0,6,exact,100.00,eff-ret1-4120e0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x004120F0,EffRet1_4120F0,6,exact,100.00,eff-ret1-4120f0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00412100,th128::SceneEffectDefinition::Create,348,exact,100.00,scene-effect-factory,"Cold pinned VC10 RTM /GL /EHsc linked-PE comparison; complete 348B primary-TU PDB contribution, all 17 reviewed address fields/call identities including the owner-qualified EH handler address replay with zero byte differences. EH handler code and definition data are not credited."
 0x00412260,EffRet0_412260,3,exact,100.00,eff-ret0-412260,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00412300,EffMotion34::CopyTo,77,exact,100.00,eff-motion34-copy-to,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00412390,EffRet0_412390,3,exact,100.00,eff-ret0-412390,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
