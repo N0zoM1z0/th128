@@ -8420,3 +8420,122 @@ placement. Complete current owner/field observations are
 is `ending-large-reset-canonical-code-diff.txt`; it keeps the full table and
 all fields in scope and confers no exact credit. No ledgers or progress totals
 changed, and no full-game or unrelated ANM replay was run.
+
+## Enemy frame update: full source frontier and real caller context (2026-12-01)
+
+Original JP TH128 v1.00a / pinned VC10 RTM now has a complete natural C++
+frame-update algorithm in [EnemyFrame.cpp](../src/EnemyFrame.cpp), with the
+0x3FB0 embedded data view in [EnemyFrame.hpp](../src/EnemyFrame.hpp).
+The complete target owner is **0x00416160..0x00417360 / 4,609B**. Its target
+receiver arrives in ECX and represents whole-enemy+0x11C8. The method returns
+**-1** for cull/script/callback termination, **1** for completed death handling,
+and **0** for ordinary completion or the already-updated guard. Ghidra's void
+return hypothesis loses that distinction. There are no owned tables or external
+interior entries; the two caller functions are 0x00414FF0 and 0x004158F0.
+Evidence: `.analysis/enemy-frame-large-review.txt` and the complete
+instruction dump `.analysis/ecl-large-enemy-calc-caller.txt`.
+
+The source covers all observed frame paths: movement/interpolation, clipping,
+two ECL executions, damage/interrupt/death processing, player collision,
+directional animation, fourteen animation attachments, hit flashing, mesh
+warping and timer advancement. The first four 0x34 records are previous,
+current, relative and absolute motion states. Layout assertions bind the VM
+backlink at +0x3F7C, HP block at +0x3E3C, flags at +0x3EE4 and pair interpolator
+at +0x338. Original class/field names remain hypotheses. The separate position
+composer at **0x00416030..0x0041615B / 300B** is also maintained: sum relative
+and absolute positions, derive velocity, step current position, optionally clamp
+against center/size bounds, then update relative position to preserve the clamp.
+Its seven incoming sites belong to this frame owner and the large enemy hook.
+
+The target contract declares **135 fields: 71 REL32 calls + 64 DIR32 fields**.
+The entire Ghidra instruction dump was checked against all 4,609 canonical PE
+bytes before field enumeration. The stripped target has no HIGHLOW entries for
+these absolute operands; all 64 absolute memory fields must be accounted for
+from decoded instructions. The immediate flag mask **0x00400000** is not an
+address, despite equaling the image base. Treating every image-range immediate
+as a pointer falsely adds two fields here. The composer owns one call field
+and one double-0.5 field. All target FP constant bytes were independently read
+through attested Ghidra in `.analysis/enemy-frame-large-constants.txt`.
+
+Useful target findings that changed the source:
+
+- Clip arithmetic keeps double half-width/height through the comparisons;
+  rounding those intermediates to float is unsupported. DC C9 multiplies
+  **ST1**, leaving the double 0.5 available for the Y calculation.
+- Damage is divided by five for player modes 0/2. The special-hit accounting
+  quarters damage above current HP; the separate spell predicate then divides
+  applied damage by thirty. The latter operation disappears from the original
+  decompiler hypothesis because its private call/result registers are wrong.
+- Both damage collection position arguments at the observed call site are the
+  current position. Do not substitute the copied previous-motion record.
+- Script interrupts reset age, free asynchronous nodes, reset the real VM and
+  select a new subroutine. One path executes that new sub immediately; the
+  later interrupt path defers execution. The two expanded reset sequences
+  preserve the six observed FreeList/Reset/FindSub calls.
+- Width/height come from VM +0x64/+0x44 and +0x60/+0x40 products. Child heading
+  comes from current angle at data+0x50, not radius at +0x54. Direction changes
+  preserve the resolved VM resource and secondary position across deletion.
+- Hit sound has three separate observed sites: explicit sound ID, default
+  0x23 and low-HP 0x24. A merged source sound variable initially folded these
+  into one call; the retained branch form preserves all three.
+- Mesh radius squared is held as double; squared XY distance is first rounded
+  to float. The resulting weight is rounded to float and must compare ordered
+  nonnegative: negative **or unordered** hides the vertex. Channels use normal
+  C++ truncating conversions; no x87 assembly or rounding-mode workaround is
+  introduced. Normalize the full XYZ displacement before the sine offsets,
+  then clamp texture sample coordinates to the observed 129/511 and 17/463
+  boundaries and derive UVs by 640/480.
+
+The thirteen-TU context uses real existing ECL, math, ANM manager/helper,
+damage/drop, timer and sound implementations. It retains the established
+profiles of those providers, including LowFpuWaveA's existing /Ob1 profile;
+all game owners retain /GL. The preexisting untracked
+`EnemyCheckInterrupts.cpp/.hpp` draft is adopted unchanged after checking its
+complete 536B target in `.analysis/enemy-frame-large-provider-review.txt`.
+It is a real provider, not a stub; it still has no independent exact claim.
+That review also covers the 398B motion step, 607B pair interpolation and
+162B animation creator. Eight logical provider interfaces still need to be
+joined to their private implementations/ABIs; no native product closure is
+claimed by these source views or the linked anchors.
+
+The first complete frame candidate was 4288B / 129 fields. Expanding the
+observed reset calls and preserving the three sound sites produced 4386B /
+135 fields. The precision/boundary/composer pass produced 4368/4609B. Replacing the
+trivial whole-record snapshot assignment with two vector copies and six
+scalar float assignments restores the target's scalar x87-copy semantics.
+The maintained candidate is **4433/4609B**, an aligned 0x50 frame versus
+target 0x54, and all **135 fields**. The first call field moves from offset
+84 to 149, versus target 161; copy scheduling still differs.
+Every declared external direct-call identity has exactly the target's count
+(71 total); positions and ordinary bytes still differ. Its incoming private
+receiver is currently EBX versus target ECX. The composer is **276/300B**,
+with both fields and frame 0x1C, but private receiver EDI versus target ESI.
+Both complete canonical comparisons correctly reject the owned sizes. No
+cropped or normalized score enters the exact ledger.
+
+Current producer: `.analysis/enemy-frame-large-snapshot-build.log`. Complete
+PDB/field observations: `.analysis/enemy-frame-large-snapshot-observations.json`;
+strict results: `.analysis/enemy-frame-large-snapshot-UNIT.{json,err}`.
+The current comparison also verifies all 71 external direct-call identity
+counts; the earlier inventory is `enemy-frame-large-final-call-inventory.json`.
+The first and second cold observations are retained separately. This real
+caller context still emits generic ECL Run at 7141/7453B; RunAllContexts is
+155/163B. Thus adding this observed caller does not by itself solve the earlier
+ECL alignment frontier. Other support extents are motion step 364/398B and
+interrupt checker 559/536B; none gains separate credit here.
+
+Only the new frame/composer context was built and compared. Existing accepted
+contexts consume none of the newly authored files and were unchanged. The two
+new source mappings add 4,909B of source-covered target scope, with **zero new
+exact credit**. Exact totals remain 1533 / 121203B; source mappings are 1669
+and authored source frontiers 134. Prior untracked wave drafts and the inactive
+dirty synthetic ECL probe remain preserved.
+
+Next join the real **607B pair interpolator at 0x0041EB00** before attempting
+caller register changes. Its attested body receives the interpolator in EDI
+and output buffer in EBX, and preserves ESI. The target frame keeps its data
+in ESI through these four calls, then moves it to EBX later. The current
+opaque logical interface hides that linked private register contract.
+Hypothesis: reconstructing the real provider can recover part of the caller's
+allocation naturally. This is not evidence for a dummy clobber, register
+annotation, invented address escape or compiler-option change.

@@ -1,0 +1,106 @@
+#pragma once
+#include "AnmManager.hpp"
+#include "AnmVm.hpp"
+#include "CoreMathHelpers.hpp"
+#include "EclVmRun.hpp"
+#include "EnemyEclHelpers.hpp"
+#include "EnemyDropHelpers.hpp"
+#include "EndingMeshHelpers.hpp"
+#include "EnemyMgrMathHelpers.hpp"
+
+namespace th128 {
+// Embedded enemy data view, reached by adding 0x11C8 to the complete enemy.
+// Names and original class identity remain provisional.
+struct EnemyFrameMesh : EndMesh {
+    void SetRect(float x, float y, float width, float height);
+};
+struct EnemyFrameData {
+    CoreMotionState previous, current, relative, absolute; // +000..+0CF
+    float hitbox[4];                                      // +0D0
+    AnmId animations[14];                                 // +0E0
+    unsigned char unknown118[8];
+    CoreFloat3 animationOffsets[14];                      // +120
+    unsigned char unknown1C8[0x18];
+    int animationParents[14];                             // +1E0
+    unsigned char unknown218[0x14];
+    int directionScript, direction, unknown234, layer;    // +22C
+    unsigned char unknown23C[0x30];
+    ZunTimer age, age2;                                   // +26C, +280
+    unsigned char unknown294[0x0C];
+    AnmVmVectorTransition relativePosition;               // +2A0
+    AnmVmVectorTransition absolutePosition;               // +2EC
+    EmInterp2D relativePolar;                             // +338
+    EmInterp2D absolutePolar;                             // +374
+    EmInterp2D relativeOrbit;                             // +3B0
+    EmInterp2D absoluteOrbit;                             // +3EC
+    unsigned char unknown428[0x3E20 - 0x428];
+    float width, height;                                 // +3E20
+    float boundsCenterX, boundsCenterY, boundsWidth, boundsHeight; // +3E28
+    unsigned char unknown3E38[4];
+    EclHp hp;                                            // +3E3C
+    DropState drop;                                      // +3E54
+    unsigned char unknown3E68[0x2C];
+    int flashTicks, unknown3E98, hitSound;                 // +3E94
+    ZunTimer damageProtection, collisionProtection;       // +3EA0, +3EB4
+    unsigned char unknown3EC8[0x1C];
+    unsigned int flags, flags2;                          // +3EE4, +3EE8
+    unsigned char unknown3EEC[0x90];
+    EclRunVm *vm;                                        // +3F7C
+    EnemyFrameMesh *mesh;                                // +3F80
+    float meshRadiusGoal, meshRadius;                    // +3F84, +3F88
+    unsigned int meshColor;                              // +3F8C
+    float meshPhaseX, meshPhaseY;                        // +3F90, +3F94
+    unsigned char unknown3F98[8];
+    int (__thiscall *afterScript)(EnemyFrameData *);       // +3FA0
+    void *unknown3FA4;
+    int (__thiscall *damage)(EnemyFrameData *);            // +3FA8
+    void (__thiscall *collision)(EnemyFrameData *);        // +3FAC
+
+    int Update();                                       // 0x00416160
+    void ComposePosition();                             // 0x00416030
+};
+typedef char EnemyFrameSize[(sizeof(EnemyFrameData) == 0x3FB0) ? 1 : -1];
+typedef char EnemyFrameVmOffset[(offsetof(EnemyFrameData, vm) == 0x3F7C) ? 1 : -1];
+typedef char EnemyFrameFlagsOffset[(offsetof(EnemyFrameData, flags) == 0x3EE4) ? 1 : -1];
+typedef char EnemyFrameHpOffset[(offsetof(EnemyFrameData, hp) == 0x3E3C) ? 1 : -1];
+typedef char EnemyFrameInterpOffset[(offsetof(EnemyFrameData, relativePolar) == 0x338) ? 1 : -1];
+
+struct EnemyFrameManager {
+    unsigned char unknown00[0x24];
+    int damageFromSpecial, damageFromNormal;
+};
+struct EnemyFramePlayer {
+    unsigned char unknown00[0xF78];
+    int damageMode;
+};
+struct EnemyFrameGui {
+    unsigned char unknown00[0x5A1C];
+    int active;
+};
+struct EnemyFrameSupervisor {
+    unsigned char unknown00[0x60];
+    unsigned int flags;
+};
+struct EnemyFrameSpell {
+    unsigned char unknown00[0x7C];
+    unsigned int flags;
+};
+extern EnemyFrameManager *g_EnemyFrameManager;
+extern EnemyFramePlayer *g_EnemyFramePlayer;
+extern EnemyFrameGui *g_EnemyFrameGui;
+extern EnemyFrameSupervisor *g_EnemyFrameSupervisor;
+extern EnemyFrameSpell *g_EnemyFrameSpell;
+extern CoreFloat3 g_EnemyFrameStageOffset;
+
+// Logical interfaces for target providers not yet joined to this model.
+// Their private LTCG register contracts must be recovered in linked contexts.
+EmVec2 *StepEnemyFramePair(EmInterp2D *interpolation, EmVec2 *result);
+float *StepEnemyFrameVector(AnmVmVectorTransition *interpolation, float *result);
+int CollectEnemyFrameDamage(const CoreFloat3 *current, const CoreFloat3 *previous,
+    const float *hitbox, int *special);
+int FinishEnemyFrameDeath(EclRunVm *vm);
+void CollideEnemyFrameCircle(const CoreFloat3 *position, float radius);
+void CollideEnemyFrameBox(const CoreFloat3 *position, float angle, float width, float height);
+AnmId CreateEnemyFrameAnimation(AnmResource *resource, const ZunVec3 *position,
+    int script, int state);
+}

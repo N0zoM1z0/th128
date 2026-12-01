@@ -1,7 +1,7 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after the Ending interpreter reset-lifetime refinement.
-The Ending cold build and four complete comparisons are finished; no job remains.
+Updated 2026-12-01 after full enemy-frame source and position composition.
+The new thirteen-TU cold build and both complete comparisons are finished; no job remains.
 Earlier ECL comparisons and the 105-owner ANM replay remain valid for their unchanged inputs.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -17,7 +17,7 @@ one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
 accepted totals are 1533 functions / 121203B, including 1499 authored
-functions / 119829B. There are 1667 source mappings and 132 authored source
+functions / 119829B. There are 1669 source mappings and 134 authored source
 frontiers. Four historical claims / 399B were withdrawn for wrong constant
 or CRT call identities; historical results are preserved. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
@@ -77,8 +77,45 @@ large-function work uses the affected-scope commands below.
 
 ## Current large-function focus
 
-The operator explicitly requested large/key functions. Continue the ANM
-interpreter and then the ECL runners; small helpers are dependencies only.
+The operator explicitly requested large/key functions. Current work is the
+4,609B enemy frame owner and its real providers; ANM/ECL interpreter frontiers
+remain open. Small helpers are dependencies only.
+
+`EnemyFrameData::Update` (`enemy-frame-update`, 0x00416160, 4609B) now has
+complete natural source in `src/EnemyFrame.cpp/.hpp`. The physical receiver
+is whole-enemy+0x11C8; this owner connects motion, real ECL, damage/death,
+collision, fourteen ANM attachments and mesh deformation. Its complete target
+contract has 71 REL32 calls and 64 DIR32 fields, no owned tables. The final
+candidate is **4433/4609B**, with all 135 fields and matching direct-call
+identity counts; its frame is 0x50 versus target 0x54, incoming private EBX
+versus target ECX. It remains rejected, with no new exact credit.
+
+The position composer (`enemy-frame-compose-position`, 0x00416030) is
+**276/300B**, both fields present, frame 0x1C, incoming EDI versus target ESI.
+The shared new context includes real ECL/math/ANM/timer/drop/sound providers.
+The previously untracked `EnemyCheckInterrupts.cpp/.hpp` provider draft was
+reviewed against its complete 536B target and adopted unchanged; other wave
+drafts and the dirty old ECL probe remain untouched. Eight logical provider
+interfaces and their private ABIs remain unresolved. No native closure claim.
+
+Current evidence: `.analysis/enemy-frame-large-{review,provider-review,constants}.txt`,
+`enemy-frame-large-snapshot-build.log` and `enemy-frame-large-snapshot-observations.json`.
+Strict results use `.analysis/enemy-frame-large-snapshot-UNIT.{json,err}`;
+the first differing call field is 149 versus target 161. Read the final knowledge
+section before editing: it records mixed FP precision, unordered vertex
+rejection, scalar snapshot copying, the hidden damage division and rejected
+outlined reset wrapper.
+Next implement the real 607B StepEnemyFramePair provider: target EDI input /
+EBX output and preserved ESI are visible in the attested provider review. The
+current opaque interface hides this contract; do not add caller register hints
+or dummy clobbers. Existing accepted contexts consume none of these new files;
+only the two new owners needed comparison. The complete affected-scope loop is:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit enemy-frame-update
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-update
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-compose-position
+```
 
 `AnmVm::Update` (`anm-vm-update-frame`, 0x00459D90, 13604B) now has a full
 436-field target contract, including both owned DWORD tables. The natural
@@ -163,7 +200,7 @@ indices, not opcodes. Opcodes 0x1A3/0x1A4 are the two -1 wait returns; opcode
 0x20E constructs SceneMesh(17,17) and explains the real EH state. The hook
 remains unmapped. Read the final knowledge section before beginning its source.
 
-## Latest Ending interpreter refinement
+## Ending interpreter refinement
 
 The key 1,696B Ending interpreter now shares a small inline timer-reset
 helper for opcode 12. This restores the target ordering of the last timer

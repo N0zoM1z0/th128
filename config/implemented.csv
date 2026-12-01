@@ -1546,6 +1546,8 @@ th128::EndingLifetimeOwner::~EndingLifetimeOwner
 th128::EndingLifetimeState::~EndingLifetimeState
 th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
+th128::EnemyFrameData::ComposePosition
+th128::EnemyFrameData::Update
 th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnsurePauseVm
