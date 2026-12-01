@@ -1,35 +1,60 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after joining the real death/drop providers.
-`src/EnemyDeath.cpp/.hpp` now covers four complete target owners / **1081B**:
-death completion, world-position animation creation, counted drops and the
-primary/count-drop wrapper. All **ten complete owners / four affected
-contexts** were cold-built and strictly rejected; no new exact credit.
-Evidence: `.analysis/enemy-death-canonical-{build,check}.log`,
-`enemy-death-canonical-fields.json`; selector scope:
-`enemy-death-affected-units.json`. All accepted contracts remain unchanged.
-No build or query is pending.
+Updated 2026-12-01 during the item-provider/shared-reset replay. The exact
+count remains **1534 / 121396B**; no new owner is accepted in this pass.
 
-New candidates are **374/369B**, **226/228B**, **418/431B** and **56/53B**.
-Death lacks one post-sound ice-gauge reload. The world creator's binder uses
-ESI rather than target EAX, with a different local frame. The emitter retains
-25 fields and the target float rounding, but its ABI/locals differ; widened
-float pi also pools into unnamed data with no public MAP binding. All **14
-numeric literal payloads** independently match target and candidate bytes:
-`enemy-death-canonical-literals.json`. Payload equality is not exact credit.
+Current source changes are **pending verification**, not yet checkpointed:
+`src/EnemyItem.cpp` implements the complete 834B item provider at 0x004293D0;
+`src/AnmVm.cpp` removes the wrong timer flag assignment in ResetForReuse;
+`src/EnemyDeath.cpp` corrects the radial factor to `0.5 + random * 0.5`.
+DC C9 writes ST1; the earlier interpretation was wrong. Both expressions
+use the same 0.5 payload, so literal payload checks alone did not expose it.
+The four source ledgers/recipes and generated progress are also pending.
 
-The real constant-return death body folds two caller tests: enemy frame is
-now **4441/4609B**, 135 fields. Composer/pair/creator and collector/shot remain
-**276/577/160B** and **914/551B**. Do not add escapes, clobbers or guessed
-compiler flags to preserve the old instructions. The alternate DropArea
-method-ownership trial changes neither new drop extent and is unadopted.
+**A bounded replay is running; do not restart it or edit its source inputs.**
+`taskset -c 1 ... .analysis/enemy-item-replay.py` (PID 1247798, tool session
+12855) covers **114 units / 43 contexts**, including **50 retained exact
+owners / 7199B**. It aborts on any retained exact rejection. Status and
+results: `.analysis/enemy-item-replay.log`, `enemy-item-replay-results.json`.
+The minimal shared reset repair reaches 103 preexisting units / 38 contexts;
+the five item/death/enemy contexts make up the rest. No full-game replay is
+required. Keep AnmVm.cpp and the remaining contexts' inputs fixed.
 
-Next useful command:
-`sed -n '/address: 0x004293D0/,$p' .analysis/enemy-death-callees-review.txt`.
-That **834B** item provider supplies additional real world-creator/binder
-call sites. The 32B polar constructor still uses FSINCOS and remains a
-logical external declaration. The two direct player-collision providers
-are also still unjoined.
+The first five contexts finished before the radial expression was corrected.
+Their old source and receipts are preserved in `enemy-item-before-radial/`.
+A serial follow-up waits for the existing replay and then cold-builds only
+**11 radial consumers / five contexts**: tool session 98775, queue log
+`enemy-item-radial-queue.log`, final producer `enemy-item-radial-replay.py`,
+log `enemy-item-radial-replay.log`. It requires the initial 114 results and
+all 50 retained exact owners to pass before starting. Final current evidence
+must use those fresh 11 results, not the initial five contexts' old source.
+
+The official comparator confirms the world animation creator is **228B**
+with all **14 fields** and **one differing byte at +5**: candidate frame
+0x0C versus target 0x10. Do not add padding or dummy locals. The other
+animation creator is **162B / 30 ordinary differences**. Evidence:
+`enemy-item-replay-enemy-world-animation-create.json`,
+`enemy-item-replay-enemy-frame-create-animation.json`. The new item source's
+first emission is **945/834B**, 16 fields. Unequal extents are strict
+rejections, not exact claims. Full-reset and direct-ID-initialization trials
+remain unadopted; see the latest knowledge section.
+
+The next direct collision providers are fully reviewed, still private:
+`enemy-collision-provider-review.{txt,log}` (circle 232B and box 644B),
+`enemy-collision-hit-review.{txt,log}` (691B hit callback), and
+`enemy-collision-circle-constants.{txt,log}`. Both collision functions return
+0/1/2, whereas the current frame header declares void. Circle uses the sum
+of squared radii, a max(radius/2.5,40) graze margin, and returns 1 even when
+positive protection suppresses the callback. Box returns 0 in that case.
+Do not change these shared declarations until the pending replay finishes.
+Private circle inputs are in `enemy-circle-provider/`; its source is being
+reviewed for target float-rounding boundaries and has no exact credit.
+
+Next useful command: `tail -20 .analysis/enemy-item-replay.log` followed by
+`cat .analysis/enemy-item-radial-queue.log`. After both complete, inspect all
+retained results, record the final owned extents/fields, review the explicit
+source/ledger diff, commit and push. Preserve the unrelated probe and 186
+untracked drafts listed below.
 
 Last accepted advance remains **Ow10GradientCalc, 0x00456D90, 193B**,
 unit `screen-gradient-on-calc`, nine fields/five checked literals and zero
@@ -58,9 +83,9 @@ game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
 Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1534 exact / 121396B**, including **1500 authored / 120022B**; **1677 source
-mappings**, **141 authored source frontiers**. The native product is not yet
-linked or runtime-validated. Source presence and equal size give no exact credit.
+**1534 exact / 121396B**, including **1500 authored / 120022B**; **1678 source
+mappings**, **142 authored source frontiers** (pending item ledger). The
+native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
 
 Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
 `zun-timer-increment` (88B), and `SaSinF` (21B). The two shared timer
@@ -102,7 +127,7 @@ frame owner, joining real providers to recover its code generation naturally.
 | Enemy extension dispatcher, 0x00417FF0 | Complete **18784B** target review, still unmapped. Opcode 0x20E explains real mesh-construction EH; decompiler selector labels are not opcodes. |
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
-The four new death/drop units are maintained frontiers:
+The earlier death/drop checkpoint measurements (before the pending item join) are:
 
 | Unit / target | Current evidence |
 | --- | --- |
@@ -112,8 +137,9 @@ The four new death/drop units are maintained frontiers:
 | `enemy-drop-emit-all`, 0x004148A0 | **56/53B**, all four field identity/addend counts; register/stack choices differ. |
 
 Only the two direct player-collision interfaces remain unjoined in the frame
-owner. The death body is real; its item allocation (834B) and polar constructor
-(32B) remain external providers. All per-source profiles are retained. Original
+owner. The death body is real; its item allocation (834B) is now pending
+verification, while the polar constructor (32B) remains external. All per-source
+profiles are retained. Original
 TU/visibility boundaries remain open; the constant-return fold and eliminated
 gauge reload are codegen frontiers, not reasons to guess flags or force loads.
 

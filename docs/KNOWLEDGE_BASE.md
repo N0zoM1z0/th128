@@ -9298,8 +9298,9 @@ no exact credit.
 The emitter processes counts 0..8 as item kinds 1..9, then clears all ten
 counts. The polar routine at 0x0041F7C0 writes only X/Y with FSINCOS and
 separate radii; it does not initialize Z. The radial multiplier is
-`random + random * 0.5`, as shown by the x87 stack operations, rather than
-`0.5 + random * 0.5`. Z is subsequently translated from zero. Random signed
+`0.5 + random * 0.5`: DC C9 multiplies ST1 by ST0, leaving the loaded 0.5
+at ST0 before FADDP. The earlier opposite interpretation was incorrect.
+Z is subsequently translated from zero. Random signed
 values, their pi products and the final angle argument each round to float;
 the jitter's pi product must round before multiplication by 0.25.
 
@@ -9425,3 +9426,43 @@ and `enemy-item-affected-units.json`; the running producer/comparator is
 `enemy-item-replay.py`, logging to `enemy-item-replay.log`. This source change
 requires those shared consumers; it is not a full-game replay. No new exact
 credit is claimed while that replay is pending.
+
+
+## Direct enemy collision results and precision boundaries
+
+JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
+oriented box **0x0043C660 / 644B** return **0, 1 or 2**, despite the current
+frame declaration returning void. Attested complete code, following bytes
+and references: `.analysis/enemy-collision-provider-review.{txt,log}`.
+The common hit callback is **0x0043D0C0 / 691B**, one stack player pointer,
+RET4; its full review is `enemy-collision-hit-review.{txt,log}`. Source
+class names and TU ownership remain provisional.
+
+The circle takes position in EAX and one radius stack argument, RET4. Its
+squared distance rounds to float after adding the two squared coordinate
+differences; the individual differences are not first stored as floats.
+The hit threshold is the sum of squared enemy/player radii. Outside it, the
+graze expansion is max(enemy radius / 2.5, 40), with the divided radius
+rounded to float. The player radius plus expansion is squared without an
+intervening float store. Constants are independently read in
+`enemy-collision-circle-constants.{txt,log}`: binary64 2.5 and binary32 40.
+Equality is outside the tested region; preserve the observed unordered
+comparison behavior too.
+
+Both owners guard the GUI's +0x5A1C flag, player states 2/4/3 and player
++0x438EC bit 1 before calling the real hit handler. Circle returns 1 for
+an otherwise valid hit when positive +0x438DC protection suppresses the
+handler; box returns 0 in that case. Box rotates by negative angle with the
+actual CI sine/cosine callees. The enemy interval is X=[0,length],
+Y=[-width/2,width/2], not centered in both axes. Its outer player extents
+are 16 times the +0xF34/+0xF38 values; inner extents use those values directly.
+Outer-only overlap returns 2. Shared prototypes/bodies have not yet changed,
+so the running reset replay retains fixed inputs.
+
+The first standalone private circle source (`enemy-circle-provider/`) shows
+why temporary precision needs review: named float coordinate differences
+introduce stores absent from the target. Its current experiment uses explicit
+double differences/products and one float distance boundary; that revision
+is not yet compiled. Probe-only LTCG register/cleanup choices do not settle
+the ABI in the real frame context. No source mapping or exact credit is
+claimed for these private trials.
