@@ -1597,6 +1597,7 @@ th128::SaShutdownSoundThreads
 th128::SaSinF
 th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
+th128::SceneFlashOwner::~SceneFlashOwner
 th128::SetStageValueTimer
 th128::ShowNumericPopup
 th128::StageFogStep::Step

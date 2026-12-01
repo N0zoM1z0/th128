@@ -6445,3 +6445,94 @@ scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
 scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup-entry
 scripts/repo-python scripts/compare-linked-function.py --unit game-thread-startup
 ```
+
+
+## Scene-owner destructor exact with real owned members (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM, the complete 601B
+owner at 0x00403710..0x00403968 is exact in `scene-owner-dtor`, maintained as
+SceneFlashOwner::~SceneFlashOwner in `src/SceneOwnerLifecycle.cpp`.
+`.analysis/scene-owner-dtor-canonical.result.json` verifies the complete
+primary PDB contribution and all 49 address fields, including the owning
+compiler-generated EH handler at target 0x00499446. Cold producer evidence:
+`.analysis/scene-owner-lifecycle-canonical-build.log`. No historical result
+was changed and no byte credit is claimed for that separate handler's code.
+
+The destructor cuts chain entries at +8/+C/+0x383C under Supervisor lock zero,
+frees data +0x10/+0x3840/+0x1C8, cleans and deletes background +0x3818, and
+conditionally releases ANM slot (resourceFlags & 1)+3 when the game flag is
+clear. It clears either global at 0x004B8928/24 when equal to this, then C++
+automatically destroys three VMs at +0x2934 and eight at +0x1CC. Each stored
+VM uses the existing GuiVmStorage extra-data destructor at 0x00403090.
+The compiler emits both real EH vector cleanup calls; no manual iterator or
+fabricated callback body is supplied. Full target evidence:
+`.analysis/scene-owner-destruction-review.txt`.
+
+This ties the existing flash view to the lifecycle: its flags +0x37F8 and
+20B timer +0x37FC end at the resource flags +0x3810. SceneFlash.hpp now names
+the observed members and both owned VM arrays, with the old timer offsets
+preserved. It remains a partial physical view; original class name, complete
+allocation layout and TU ownership are not established. The +0x3818 child
+calls the real 252B StageBgMini::Cleanup at 0x004032C0, not ThreadInf cleanup.
+All supporting source is TH128-local.
+
+Two target lifetime details matter. The background pointer is captured
+before Cleanup and that original pointer is deleted, rather than rereading
+the member after a callback-capable call. The resource-slot address is also
+captured once; Release is followed by reading/deleting its current value and
+zeroing the same slot. The first manager/index reconstruction was 619B; the
+captured pointers recover the 601B extent. Ordinary typed `delete`, following
+the actual cleanup/Release calls, recovers the target's scratch-load and
+array-address code shape. Target and source behavior both include the
+redundant message-buffer zero store.
+
+The chain boundary uses existing CbcChainCut's reviewed ECX-chain/EDX-entry
+fastcall API, also used in the GUI lifecycle. Its independent exact /GL
+owner at 0x004686D0 remains unchanged; it is not compiled into this owner or
+replaced with a fake body. This selected link's direct Chain::CutImpl model
+chooses private EDX-chain/EAX-entry and differs at the three calls. Using the
+known separate API preserves the observed boundary. Original C++ API spelling
+and actual cross-TU ownership remain unproved; the accepted claim is the
+reproducible 601B owner and its exact call identities. The owner retains /GL
+and /EHsc; actual ANM/Chain support profiles and the no-/Ob1 AsciiInfCore
+profile are retained without a compiler-profile search.
+
+Bounded diagnostic history is preserved in
+`.analysis/scene-owner-lifecycle-{first,typed,owned-profiles}.log`,
+`.analysis/scene-owner-cbc-boundary.log` and
+`.analysis/scene-owner-cpp-delete.log`. The first is 619B; typed captured-pointer
+versions are 601B with ten instruction-shape differences; the existing
+fastcall boundary reduces that to four; ordinary typed delete leaves zero.
+No register hints, barriers, dummy clobbers or padding were added.
+
+GameThreadFrame now deletes the typed SceneFlashOwner directly and its
+recipe binds the real destructor, replacing the opaque ShutdownFrameTransition
+boundary. This keeps the frame at 1221/1227B; it still fails full-owner replay.
+Its redundant-null-test, effect creation ABI and record-counter frontier
+remain unresolved. Existing exact owners all pass after the header change:
+Calc callback 7B, flash start 272B, game-thread constructor 30B and startup
+entry 5B. Results: `.analysis/scene-owner-affected-{calc,flash,construct,startup-entry}.result.json`.
+Full frame/startup rejections: `.analysis/scene-owner-{frame,startup}-frontier.log`;
+current sizes: `.analysis/scene-owner-final-shapes.log`. Only the new six-TU
+lifecycle and four existing consuming contexts were cold-built. No other
+exact family needed replay. Future changes to SceneFlash.hpp require these
+consumers, including both exact entries; lifecycle-body changes additionally
+require the frame context which contains the real destructor.
+
+The earlier player-return-temporary hypothesis was separately falsified:
+direct aggregate assignment and `.id` scalar-member assignment both emit
+1748B with a 0x3C frame, merging branches the target retains. Evidence:
+`.analysis/player-options-direct-return.{cpp,log}` and
+`.analysis/player-options-scalar-member.{cpp,log}`. The maintained 1908B
+PlayerOptions.cpp was not edited, so its callers needed no replay for those
+private tests. Do not repeat either form as a standalone explanation for
+the target's 0x40 aligned frame.
+
+After lifecycle edits use the new unit and the real frame context:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-owner-dtor --unit gt-game-thread-draw-hook
+scripts/repo-python scripts/compare-linked-function.py --unit scene-owner-dtor
+scripts/repo-python scripts/compare-linked-function.py --unit gt-game-thread-draw-hook
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
+```

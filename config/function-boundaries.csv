@@ -91,7 +91,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004033D0,0x00403488,reviewed,high,cbg-stage-ctor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00403490,0x00403497,reviewed,high,stage-flag-80-clear-bit0-boundary,target-exact
 0x004034A0,0x0040370D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004034A0..0x0040370D (622 bytes) ends with ret; then padding-then-start 0x00403710
-0x00403710,0x00403968,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x00403710..0x00403968 (601 bytes) ends with ret; then padding-then-start 0x00403970
+0x00403710,0x00403968,reviewed,high,scene-owner-dtor-boundary,"Complete attested 601B owner 0x00403710..0x00403968; padding neighbors, no interior refs; five direct calls from stage create, game-thread teardown and frame. Both VM-array cleanup tails are included."
 0x00403970,0x00403984,reviewed,high,stage-bg-destroy-boundary,target-exact
 0x00403990,0x00403A2A,reviewed,high,eba-create-stage-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00403A30,0x00403A41,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00403A30..0x00403A41 (18 bytes) ends with ret; then padding-then-start 0x00403A50; WEAK: no call, jump, pointer or vtable reference found"

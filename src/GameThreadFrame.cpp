@@ -121,10 +121,7 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
         g_FrameStageReady = 2;
     SceneFlashOwner *transition = g_SceneFlashOwner;
     if (transition != NULL && (transition->flags & 8u) != 0) {
-        if (transition != NULL) {
-            ShutdownFrameTransition(transition);
-            ::operator delete(transition);
-        }
+        delete transition;
     }
     if ((frame->flags & 4u) != 0) {
         frame->flags |= 0x80u;

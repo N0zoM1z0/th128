@@ -1,10 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact work: the real 7B Calc callback at 0x00426ED0 now passes in
-the frame/rebuild context, replacing the legacy DrawHook source mapping.
-Exact totals are unchanged. The 93B loading cleanup and 5B startup entry
-remain exact.
+Latest exact work: SceneFlashOwner destruction at 0x00403710 is exact,
+601B including both owned VM-array cleanup tails and all 49 address fields.
+The real 7B Calc callback, 272B flash start, 30B constructor and 5B startup
+entry passed their affected comparisons. Frame now calls the real typed
+destructor but remains nonexact. The 93B loading cleanup remains exact.
 The 30B game-thread constructor, 79B two-bomb-piece grant,
 35B screen-coordinate and 61B life-piece owners remain exact. Score-display
 update is a full 278B frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
@@ -20,6 +21,33 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/SceneOwnerLifecycle.cpp`: exact `scene-owner-dtor`, complete
+  601B / 49 fields including the owner-qualified EH handler reference.
+  It cuts three chain entries, frees three buffers, cleans/deletes the
+  background, releases the selected ANM slot, clears owner globals and
+  automatically destroys the three/eight GuiVmStorage arrays. SceneFlash.hpp
+  now joins these members to the previously observed flash flags/timer.
+  Full class allocation and original TU identity remain unproved.
+  Evidence: `.analysis/scene-owner-dtor-canonical.result.json` and
+  `.analysis/scene-owner-destruction-review.txt`.
+
+  Capturing the background and resource-slot pointers recovers the owned
+  lifetimes; ordinary typed delete recovers the remaining scratch loads.
+  The existing reviewed ECX/EDX CbcChainCut boundary is retained separately
+  from its unchanged exact /GL owner. Direct Class::CutImpl in this context
+  instead chooses a different private interface. See the latest knowledge
+  section before changing that boundary; no ABI hints or fake bodies were used.
+
+  Only the new six-TU lifecycle and four affected contexts were cold-built:
+  frame (21 TUs), flash (7), constructor (3), startup (11). All four existing
+  exact owners above passed; frame remains 1221/1227B and startup 1422/1467B.
+  Results: `.analysis/scene-owner-affected-*.result.json` and
+  `.analysis/scene-owner-{frame,startup}-frontier.log`.
+  After lifecycle-body edits, build `--unit scene-owner-dtor` and
+  `--unit gt-game-thread-draw-hook` with the Wine lock, then compare those
+  two units and `game-thread-frame`. Shared SceneFlash.hpp edits additionally
+  require flash, constructor and startup contexts. No unrelated cold replay.
+
 - `src/PlayerOptions.cpp`: complete `player-options-rebuild` frontier,
   2168B including two 24B pointer tables, all 68 address fields. Candidate
   is 1908B with a natural incoming EDI receiver. Its real 175B indicator
@@ -34,15 +62,18 @@ carry no exact credit.
   option slots at +0x87B4, retaining reset/timer offsets. Frame uses that same
   typed player pointer for chain enabling and RebuildOptions, eliminating
   two duplicate alias loads. Canonical frame is 1221B; its first
-  249 normalized instructions agree. Disposal, effect priority/type private
-  ABI and record-counter scheduling remain nonexact. The old 1233B closure
+  249 normalized instructions agree. The redundant transition null test,
+  effect priority/type private ABI and record-counter scheduling remain
+  nonexact. Disposal now uses the exact typed scene destructor above.
+  The old 1233B closure
   before view unification is in `.analysis/player-options-consumer-shapes.log`.
 
-  The next useful experiment is direct assignment of returned AnmId values
-  in the two switches: target has twelve separate return temporaries and a
-  0x40 aligned frame; current named-local source has a 0x24 frame. This is
-  unmeasured; preserve natural C++ and both owned tables. Current real caller
-  closure uses 8-TU options, 10-TU reset, 19-TU frame and 11-TU startup
+  Direct aggregate assignment and `.id` scalar-member assignment were both
+  measured privately: each gives 1748B / 0x3C frame and merges target branches.
+  Neither explains the target's twelve temporaries and 0x40 aligned frame.
+  Evidence: `.analysis/player-options-{direct-return,scalar-member}.log`.
+  Maintained source is unchanged; preserve natural C++ and both owned tables.
+  Current real caller closure uses 8-TU options, 10-TU reset, 21-TU frame and 11-TU startup
   contexts. Exact owners there are the startup entry and real Calc callback.
   Do not replay unrelated exact families.
 
@@ -662,6 +693,13 @@ scripts/repo-python scripts/replay-exact-units.py --unit mother-shutdown
 ```
 
 ## Next useful work
+
+For the frame frontier, the scene destructor is now exact and present in
+the link. Inspect the remaining redundant transition null test and effect
+factory priority/type interface before changing source; deleting the typed
+owner alone leaves 1221B. Use the lifecycle/frame commands above and compare
+the full frame explicitly. For player options, do not repeat the two failed
+return-assignment forms without new target or compiler evidence.
 
 For `mother-exit-scenes`, inspect the actual game/title destructor contexts
 before changing source or compiler settings. Missing callee alignment is a

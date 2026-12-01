@@ -106,7 +106,6 @@ void ResetFramePlayerState();
 void __stdcall ClearFrameEnemies(FrameChainOwner *manager);
 void PrepareFrameReplay();
 void RebuildFrameGui();
-void __stdcall ShutdownFrameTransition(SceneFlashOwner *transition);
 int __stdcall RunGameThreadFrame(FrameThreadState *frame);
 int __fastcall GameThreadFrameCallback(void *frame);
 
