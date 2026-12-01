@@ -39,7 +39,6 @@ void AnmVm::ResetForReuse()
     timer070.currentF = 0.0f;
     timer070.gameSpeed = 0;
     timer070.initialized = 0;
-    timer070.controlFlags = 0x40;
     stateFlags = 0x40;
 
     managerNode.vm = this;
