@@ -1,5 +1,6 @@
 #include "SceneFlash.hpp"
-#include "EndingMeshHelpers.hpp"
+#include "SceneMesh.hpp"
+#include "OpusWave01.hpp"
 #include "CardInf.hpp"
 #include "Rng.hpp"
 #include "AngleMath.hpp"
@@ -10,31 +11,8 @@ extern "C" __declspec(dllimport) th128::Zc2Vec3 *__stdcall D3DXVec3Normalize(
     th128::Zc2Vec3 *out, const th128::Zc2Vec3 *source);
 
 namespace th128 {
-// Physical mesh view shared with EndingMeshHelpers. Original type/TU identity
-// is provisional; the scene's cleanup still uses StageBgMini's reviewed API.
-struct SceneMesh : EndMesh {
-    void SetRectangle(float x, float y, float width, float height);
-    void CopyPairs();
-    void Hide();
-};
-
 extern int __stdcall ExecuteSceneScript(SceneFlashOwner *scene);
 extern Rng g_SceneCalcRng;
-
-void SceneMesh::CopyPairs() {
-    if (cols == 0)
-        return;
-    EndMeshVert *v = verts;
-    for (int i = 0; i < cols - 1; ++i) {
-        EndMeshVert *dst = static_cast<EndMeshVert *>(vms[i]->extraData);
-        for (int j = 0; j < rows; ++j) {
-            dst[0] = v[0];
-            dst[1] = v[rows];
-            dst += 2;
-            ++v;
-        }
-    }
-}
 
 void SceneMesh::Hide() {
     for (int i = 0; i < cols - 1; ++i)
@@ -68,7 +46,7 @@ void SceneMesh::SetRectangle(float x, float y, float width, float height) {
         position.y = originY;
         position.x += stepX;
     }
-    CopyPairs();
+    Ow1CopyStripPairs(reinterpret_cast<Ow1Strip *>(this));
 }
 
 int SceneFlashOwner::UpdateBackgroundObjects() {

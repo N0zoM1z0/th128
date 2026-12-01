@@ -6,15 +6,13 @@
 #include "EclVmRun.hpp"
 #include "EnemyEclHelpers.hpp"
 #include "EnemyDropHelpers.hpp"
-#include "EndingMeshHelpers.hpp"
+#include "SceneMesh.hpp"
 #include "EnemyMgrMathHelpers.hpp"
 
 namespace th128 {
 // Embedded enemy data view, reached by adding 0x11C8 to the complete enemy.
 // Names and original class identity remain provisional.
-struct EnemyFrameMesh : EndMesh {
-    void SetRect(float x, float y, float width, float height);
-};
+typedef SceneMesh EnemyFrameMesh;
 struct EnemyFrameData {
     CoreMotionState previous, current, relative, absolute; // +000..+0CF
     float hitbox[4];                                      // +0D0

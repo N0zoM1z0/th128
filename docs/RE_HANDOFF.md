@@ -1,26 +1,31 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after restoring the exact registered gradient callback.
-**Ow10GradientCalc, 0x00456D90, 193B** passes its complete cold VC10 `/GL`
-owner, all **nine fields**, and five independently checked literal payloads
-with **zero differences**. Unit: `screen-gradient-on-calc`; source:
-`src/ScreenGradient.cpp`. Only its new real Start/Chain context was built.
+Updated 2026-12-01 after joining the enemy and scene mesh providers.
+The enemy's rectangle call now uses the real `SceneMesh::SetRectangle`
+implementation and its EAX receiver; the setter reuses the existing
+`Ow1CopyStripPairs` body. Shared declaration: `src/SceneMesh.hpp`.
+Only **eight frontier selectors / four contexts** are affected; no accepted
+consumer changes. Evidence: `.analysis/enemy-scene-mesh-canonical-{build,check}.log`
+and `enemy-scene-mesh-canonical-fields.json`. No new exact credit.
+
+The **303B** setter replays all **six fields**, with the same **12 ordinary
+byte differences** at two x87 additions. Its real **131B** copy support has
+zero differences against independently attested target bytes; it already
+has a separate exact owner and is not counted twice. Enemy frame/composer/
+pair and creator are **4454/276/577/160B**; collector/shot remain **914/551B**.
+Scene Calc is **1834/1831B**. All eight complete canonical comparisons reject.
 No build or query is pending.
 
-Evidence: `.analysis/screen-gradient-canonical-build.log`,
-`screen-gradient-canonical.result.json`,
-`screen-gradient-canonical-constant-check.json`; target owner/constants:
-`fade-threshold-owner-review.txt` / `screen-gradient-target-constants.txt`.
-The old `zc2-fade-on-calc` recipe and mapping are replaced. Historical
-reports are retained. Legacy ZeroCallMedium2 source/probe are untouched.
+A natural position snapshot before the rectangle call emits **4477/4609B**
+and recovers the three-coordinate copy, but not its stack slots. The bounded
+scope variant is identical; neither is adopted. Private inputs/observations:
+`.analysis/enemy-mesh-position-{snapshot,scoped}-*`.
 
-The previous enemy work remains current: creator **160/162B**, with all
-11 field identity/addend counts; frame/composer/pair and collector/shot
-**4452/276/577B and 914/551B**. Its three contexts / six complete owners
-were cold-built and rejected; `enemy-animation-canonical-*` retains those
-results. The earlier **105 accepted owners / 10,501B / 29 contexts**
-shared-vector replay also remains valid for unchanged inputs. Neither
-replay is needed for this independent gradient source.
+Last accepted advance remains **Ow10GradientCalc, 0x00456D90, 193B**, with
+nine fields and five independently checked literals, zero differences.
+Unit `screen-gradient-on-calc`; evidence `screen-gradient-canonical-*`.
+The earlier **105 accepted owners / 10,501B / 29 contexts** shared-vector
+replay remains valid for unchanged inputs. Do not repeat it for this mesh work.
 
 ## Resume and accepted state
 
@@ -60,8 +65,9 @@ global address escape. Increment reaches 88B with matching fields/ordinary
 bytes; ordinary float-local Add becomes **81/97B**, merging its two target
 conversion paths. A double-fast-path trial retains both conversion calls but
 emits **103/97B**, rounding through the argument slot rather than the target
-field. Neither shared repair is adopted. The private current input is the
-103B variant; both source/observation snapshots are retained. Changing ZunTimer.cpp reaches **182
+field. Neither shared repair is adopted. An ordinary inline conversion helper
+taking `const float &` also stays 103B; it is unadopted and is the private current input. All source/observation
+snapshots are retained. Changing ZunTimer.cpp reaches **182
 accepted owners / 42 contexts**; scope lists are `zun-timer-repair-*-scope.json`.
 Settle natural Add storage/conversion before starting that affected replay.
 
@@ -72,27 +78,37 @@ frame owner, joining real providers to recover its code generation naturally.
 
 | Owner / unit | Maintained candidate and remaining issue |
 | --- | --- |
-| `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4452/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
+| `EnemyFrameData::Update`, 0x00416160, `enemy-frame-update` | **4454/4609B**, 135 fields; real pair and shared vector providers retain ECX entry, ESI data pointer and target 0x54 frame. First call fields 161/183/192 agree. Snapshot scheduling, result storage and later instructions differ. |
 | Animation creator, 0x0041F520, `enemy-frame-create-animation` | **160/162B** canonical; all 11 field identities, hidden-result member ABI. Binding receiver and copy scheduling differ. |
 | Damage collector, 0x0043FBF0, `enemy-frame-collect-damage` | **914/959B**, 19/19 fields; extra negative-half literal and one missing gauge reference, frame/alignment differs. |
 | Shot hit, 0x0043EB20, `enemy-damage-shot-collect-hit` | **551/563B**, all 16 field identity/addend counts; clipping control flow, stack locals and timer specialization differ. |
 | `ComposePosition`, 0x00416030, `enemy-frame-compose-position` | **276/300B**, both fields; EDI receiver versus target ESI. |
+| `SceneMesh::SetRectangle`, 0x00412550, `scene-mesh-set-rectangle` | **303/303B**, all six fields replay; 12 differing bytes at two x87 additions. Real shared strip-copy provider. |
+| `SceneFlashOwner::Calc`, 0x00403A70, `scene-calc` | **1834/1831B**, 57 fields; remains a frontier in its own canonical scene context. |
 | `StepEnemyFramePair`, 0x0041EB00, `enemy-frame-step-pair` | **577/607B**, all four field identities; EDI input / EBX output, frame 0x2C versus target 0x28. Field offsets 21/67/303/497 versus 21/70/336/527. |
 | `AnmVm::Update`, 0x00459D90, `anm-vm-update-frame` | **13628/13604B**, 432/436 fields, frame 0xCC versus 0xEC; aggregate lifetimes and folded calls remain. |
 | `EclRunContext::Run`, 0x0046E100, `ecl-run-main` | **7141/7453B**, 179/180 fields; alignment is hoisted into RunAllContexts and one async-spawn call is folded. |
 | Enemy extension dispatcher, 0x00417FF0 | Complete **18784B** target review, still unmapped. Opcode 0x20E explains real mesh-construction EH; decompiler selector labels are not opcodes. |
 | Ending interpreter, 0x00413A20, `ending-script-run` | **1696/1696B**, full 88-field / 18-DWORD contract; first field mismatch 610 versus 609. Three image-loading owners remain exact. |
 
+The next unresolved provider has a complete attested review:
+`sed -n '1,155p' .analysis/enemy-death-provider-review.txt`.
+Death completion at 0x00417370 is **369B**, uses the whole-enemy ESI base,
+and returns one after its real side effects. The caller nevertheless tests
+that result; original optimization/TU boundaries remain open. No new source
+body or exact claim is made for it.
+
 All listed candidates remain frontiers. The latest maintained enemy code is
-`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; four logical provider
-interfaces remain unresolved (including the mesh setter). Pair interpolation shares the real ECL easing
+`src/EnemyFrame.cpp/.hpp` and `src/EclRunMath.cpp`; three logical provider
+interfaces remain unresolved: death completion and the two player collision
+helpers. The mesh setter shares its real scene provider. Pair interpolation shares the real ECL easing
 body and preserves float rounding at vector products and partial sums.
 
 The final **unadopted** experiment directly reads each known pair output buffer
 instead of consuming the returned pointer. It emits **4468/4609B**, matches the
 first eight call-field offsets and the pair's stack slot, but grows the frame
 to **0x5C**; it does not close the owner. That historical pass maintained
-4455B / 0x54; the current shared-vector owner is 4452B / 0x54.
+4455B / 0x54; the shared-vector-only snapshot was 4452B / 0x54, before the mesh join.
 Source: `.analysis/enemy-frame-pair-buffer-caller.cpp`; observations:
 `.analysis/enemy-frame-pair-buffer.{json,asm}`. Its generated WIP binaries were
 removed during cleanup. Earlier POD/non-POD value-return experiments also
@@ -114,8 +130,8 @@ caller ABI error: target 0x0043FBF0 takes **three stack arguments**, returns
 with **RET 0xC**, and has no second position parameter. The declaration is
 now three-parameter `__stdcall`. Its body is maintained in `src/EnemyFrameDamage.cpp`. Evidence:
 `.analysis/enemy-frame-damage-review.txt` and target caller at 0x0041659B in
-`.analysis/ecl-large-enemy-calc-caller.txt`. The enemy owner still emits
-4452B after this repair; correctness of this interface is not exact credit.
+`.analysis/ecl-large-enemy-calc-caller.txt`. The enemy owner emitted
+4452B immediately after this repair, before the mesh join; correctness of this interface is not exact credit.
 
 Unadopted snapshots of the initial vector in modes 7/17 emit 777B; using
 member duration reads and typed assignments emits 780B and recovers the
@@ -241,10 +257,16 @@ no full cold replay is needed. Reproduce with the retained private selector
 and `.analysis/enemy-vector-replay.py`, or pass its named units to existing
 repository build/compare scripts only after new changes affect those inputs.
 
+The mesh join was cold-built only in the following four affected contexts.
+Its scope is `.analysis/enemy-scene-mesh-affected-units.json`; no accepted
+owner consumes the new header or changed source. ANM owners below remain
+unchanged and need no new replay.
+
 The separate current frontier contexts/selectors are:
 
 | Build context | Compare selectors |
 | --- | --- |
+| `scene-calc` | `scene-calc`, `scene-mesh-set-rectangle` |
 | `enemy-frame-collect-damage` | `enemy-frame-collect-damage`, `enemy-damage-shot-collect-hit` |
 | `enemy-frame-update` | `enemy-frame-update`, `enemy-frame-compose-position`, `enemy-frame-create-animation` |
 | `enemy-frame-step-pair` | `enemy-frame-step-pair` |
@@ -252,8 +274,8 @@ The separate current frontier contexts/selectors are:
 | Already covered by accepted ANM color context | `anm-vm-transition-vector3-linked` |
 
 All three enemy recipes preserve each support source's original profile,
-including the ANM support source's `/Ob1`. The new damage source and real
-timer, GUI projection and resource providers are shared by those contexts.
+including the ANM support source's `/Ob1`. The damage source and real timer,
+GUI projection, resource, rectangle and strip-copy providers are shared by those contexts.
 EclVmRun/EclRunMath sources were not changed in this pass, so their separate
 ECL caller context is unaffected; do not replay it for these changes.
 

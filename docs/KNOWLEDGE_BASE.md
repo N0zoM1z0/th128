@@ -9219,3 +9219,60 @@ retained exact owners / 20,703B / 42 contexts**, before frontier consumers;
 selection lists are `zun-timer-repair-{accepted,all}-scope.json`. Recover the
 natural storage/conversion model before running that affected scope. The
 independent gradient closure above needs only its own new context.
+
+## Enemy and scene share the real rectangle and strip-copy providers
+
+Original JP TH128 v1.00a / pinned VC10 RTM `/GL`: enemy frame call
+**0x00416E53** targets the existing **0x00412550 / 303B** rectangle setter,
+not a separate implementation. [SceneMesh.hpp](../src/SceneMesh.hpp) now
+shares that physical view with the enemy caller. Its EAX receiver is recovered
+naturally when the real setter body is linked; the former opaque member
+received the mesh in ECX. Original class/TU ownership remains provisional.
+The setter's final call is the already-maintained **0x00412700 / 131B**
+`Ow1CopyStripPairs`; its duplicated `SceneMesh::CopyPairs` body is removed.
+Target evidence: `.analysis/scene-calc-callees-review.txt` and the caller
+in `ecl-large-enemy-calc-caller.txt` at 0x00416E16/0x00416E53.
+
+The scene-only canonical rectangle still emits **303B**, with all **six**
+field positions, identities and addends replayed successfully. Its **12**
+ordinary differences remain at offsets 230..234 and 259..265, the two x87
+coordinate additions. It stays a frontier. Its real copy support emits
+**131B**, no fields, and equals all target bytes independently read through
+attested Ghidra: `scene-mesh-copy-target-bytes.{txt,log}` and
+`enemy-scene-mesh-canonical-copy-check.json` (all four canonical contexts).
+This support check gives no new exact
+credit; the copy owner already has a separate accepted context.
+
+Only **eight frontier selectors / four contexts** consume the changed inputs;
+no accepted owner changes. All three enemy recipes now include the real
+SceneCalc/Rng/OpusWave01 providers, retaining each provider's existing `/Ob1`
+profile even in the math-primary context. `SceneFlash.hpp`, shared timer and
+ANM implementations are unchanged. Scope: `enemy-scene-mesh-affected-units.json`;
+producer/comparisons: `enemy-scene-mesh-canonical-{build,check}.log` and
+`enemy-scene-mesh-canonical-fields.json`. The two-root private diagnostic
+uses `enemy-scene-mesh/` and `build/wip/EnemySceneMesh`.
+
+Complete comparisons reject all eight owners. Maintained extents are frame
+**4454/4609B**, composer **276/300B**, pair **577/607B**, creator **160/162B**,
+collector **914/959B**, shot **551/563B**, Scene Calc **1834/1831B** and
+rectangle **303/303B**. All complete field identity/addend counts agree
+except the collector's already-known missing gauge and extra negative-half
+reference. Matching counts do not settle offsets or ordinary bytes. Canonical
+ledgers and exact totals remain unchanged: **1534 / 121396B**.
+
+A natural `CoreFloat3` position snapshot before the rectangle call restores
+its three-coordinate copy but emits **4477/4609B**, 135 fields and a 0x54
+frame. The temporary occupies different stack slots; enclosing only that
+call in a smaller scope changes neither the extent nor the frame. Both
+trials remain unadopted. Inputs: `enemy-mesh-position-snapshot/`; producers
+and complete PDB/field observations use `enemy-mesh-position-{snapshot,scoped}-*`.
+Do not add inert copies or register constraints to force the target slots.
+
+The next unresolved death provider is now fully reviewed at
+**0x00417370..0x004174E0 / 369B**:
+`.analysis/enemy-death-provider-review.{txt,log}`. Target ESI is the whole
+ECL/enemy base; it processes optional sound/animation, drops and the capped
++300 gauge award, optionally resets/runs a death subroutine, invokes the
+callback at +0x11BC, then returns **1** on every path. The frame caller still
+tests its result. Preserve that observation when investigating TU/optimization
+boundaries; do not replace the provider with a constant-return stub.
