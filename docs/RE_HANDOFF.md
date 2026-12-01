@@ -1,7 +1,8 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after ECL in-place caller recovery and complete enemy-hook review.
-The current ECL comparisons and earlier 105-owner ANM replay are complete.
+Updated 2026-12-01 after the Ending interpreter reset-lifetime refinement.
+The Ending cold build and four complete comparisons are finished; no job remains.
+Earlier ECL comparisons and the 105-owner ANM replay remain valid for their unchanged inputs.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
 [shared tools](SHARED_TOOLS.md) before continuing.
@@ -162,6 +163,26 @@ indices, not opcodes. Opcodes 0x1A3/0x1A4 are the two -1 wait returns; opcode
 0x20E constructs SceneMesh(17,17) and explains the real EH state. The hook
 remains unmapped. Read the final knowledge section before beginning its source.
 
+## Latest Ending interpreter refinement
+
+The key 1,696B Ending interpreter now shares a small inline timer-reset
+helper for opcode 12. This restores the target ordering of the last timer
+stores before flags/color initialization. It still has 88 fields and all
+18 owned DWORD entries, and still fails at field offset 610 versus 609.
+Wait-count lifetime, sound/cleanup layout, cursor/opcode allocation and the
+slow tick's operand order remain. Read the final knowledge section before
+repeating the rejected wait/helper/float/label experiments.
+
+Only `src/EndingScript.cpp` changed. Its four recipes share the 24-TU
+`build/match-linked/EndingScript` context; other Ending initialization and
+ANM contexts do not consume this source. The current producer is
+`.analysis/ending-large-reset-canonical-build.log`; current results use
+`.analysis/ending-large-reset-canonical-UNIT.*`. The three existing image
+loaders pass their complete 82B/76B/82B owners again; the interpreter still
+rejects. No exact-count or ledger change. Source changes require a
+cold build of this context and all four complete comparisons. Documentation
+changes do not require compilation or replay.
+
 ## Scene work: accepted owners and remaining frontiers
 
 All extents below include physical gaps/tables where present. The complete
@@ -189,7 +210,7 @@ primary-TU comparison and every address field are required for exact credit.
 | Same source, Calc | Exact 116B / five fields at 0x00413650 | Observed inline script/timer wrapper restores update-first block layout. |
 | Same source, state tick | Exact 32B / two fields at 0x00413A00 | Normalize completion to one, otherwise increment first timer; no observed callers. |
 | Same source, script state constructor | 714B / 714B; four ordinary bytes differ | Complete eighteen-field replay; first ID capture/store sequence at offsets 278..281. |
-| `EndingScript.cpp`, script interpreter | 1696B / 1696B frontier | Complete code/alignment + 18-entry table, 88 fields declared; field placement differs from offset 609. |
+| `EndingScript.cpp`, script interpreter | 1696B / 1696B frontier | Complete code/alignment + 18-entry table, 88 fields declared; reset helper recovers the final timer/flags store order. Field placement still differs at 610 versus 609. |
 | Same source, global image-loading copy | Exact 82B / four fields at 0x00413110 | Unreferenced full copy; independent primary-TU owner. |
 | Same source, global image loader | Exact 82B / four fields at 0x004140C0 | Actual zero-argument worker reads global state; explicit ThreadInf callback interface cast. |
 | Same source, state image loader | Exact 76B / three fields at 0x00414120 | Private state input EAX; no observed incoming references. |

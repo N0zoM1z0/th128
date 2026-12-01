@@ -22,6 +22,12 @@ inline const char *Payload(const EndingInstruction *instruction) {
 inline const EndingInstruction *Next(const EndingInstruction *instruction) {
     return reinterpret_cast<const EndingInstruction *>(Payload(instruction) + instruction->payloadSize);
 }
+inline void ResetScriptTimer(ZunTimer &timer) {
+    timer.Initialize();
+    timer.currentF = 0.0f;
+    timer.current = 0;
+    timer.previous = -1;
+}
 inline AnmTextVmView *TextVm(AnmId &id) {
     AnmVm *vm = g_AnmManager->GetVmById(id);
     if (vm == NULL) id.id = 0;
@@ -179,18 +185,9 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
             if (file == NULL) return -1;
             memset(state, 0, sizeof(*state));
             state->instruction = reinterpret_cast<const EndingInstruction *>(file + *reinterpret_cast<unsigned int *>(file + 4));
-            state->timer.Initialize();
-            state->timer.currentF = 0.0f;
-            state->timer.current = 0;
-            state->timer.previous = -1;
-            state->instructionTimer.Initialize();
-            state->instructionTimer.currentF = 0.0f;
-            state->instructionTimer.current = 0;
-            state->instructionTimer.previous = -1;
-            state->waitTimer.Initialize();
-            state->waitTimer.currentF = 0.0f;
-            state->waitTimer.current = 0;
-            state->waitTimer.previous = -1;
+            ResetScriptTimer(state->timer);
+            ResetScriptTimer(state->instructionTimer);
+            ResetScriptTimer(state->waitTimer);
             state->flags |= 2;
             state->color = 0xFFFFFF;
             continue;

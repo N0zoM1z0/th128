@@ -8368,3 +8368,55 @@ cleanup provider. SceneMesh is still a 269/274B frontier in its own context.
 Full enemy-hook source reconstruction remains outstanding. Start with these
 verified receiver/return/EH facts and the complete opcode selector before
 writing its large switch.
+
+## Ending interpreter reset lifetime refinement (2026-12-01)
+
+For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
+Ending interpreter at 0x00413A20 now follows the target's opcode-12 reset
+store order: initialize/reset the final timer, then OR state flags with 2,
+then store the white text color. A small natural `ResetScriptTimer` inline
+helper shared by the three timer resets recovers that order. It replaces
+three duplicated sequences without changing the shared timer implementation,
+ABI or compiler options. The target sequence is at 0x00413F33..0x00413F40 in
+`.analysis/ending-script-run-disassembly.txt`.
+
+The full extent still owns 1,624B code/alignment plus all 18 DWORD entries,
+with 88 exhaustive address fields. It remains a frontier: the first differing
+field offset is still candidate 610 versus target 609. Remaining differences
+include dispatch cursor/opcode register allocation, the wait-count lifetime
+across the real hold-frame calls, case-6 sound/cleanup layout, and the slow
+timer addition's x87 load order. This refinement does not add exact credit.
+
+The bounded private measurements retain complete extents/tables and are only
+diagnostics. Their logs and code-only reports use `.analysis/ending-large-*`:
+
+| Source hypothesis | Complete size / fields | Observation |
+| --- | --- | --- |
+| Reverse case-6 if/else | 1696 / 88 | Same candidate code; not retained. |
+| Ordinary inline `CanSkipWait(state, remaining)` | 1584 / 84 | Helper remains outlined; contradicts the target call structure. |
+| Force that helper inline | 1728 / 90 | Also absorbs hold-frame calls into global input reads; not retained. |
+| Add noinline only to the caller TU's hold-function declaration | 1728 / 90 | Does not prevent that absorption; not retained. The provider definition was unchanged. |
+| Use compound float addition for the slow tick | 1696 / 88 | Does not change the x87 operand order. |
+| Widen both addition inputs to double, then round the result to float | 1696 / 88 | Same remaining operand-order difference; not retained. |
+| Explicit case-6 sound/completion labels | 1696 / 88 | Same wait layout; not retained. |
+| Three calls to the small timer-reset inline helper | 1696 / 88 | Restores the reset/flag-store ordering; retained. |
+
+Private experiments compile only their changed primary TU and borrow the
+unchanged, receipt-verified provider objects for diagnostics. The retained
+source must instead be cold-built through the canonical 24-TU context.
+The directly affected recipes are exactly `ending-script-run` and the three
+already accepted `ending-image-load-thread`, `ending-image-load` and
+`ending-image-load-global-copy` owners. Other Ending initialization and ANM
+contexts do not compile the changed source and need no replay.
+
+The retained source's canonical cold producer is
+`.analysis/ending-large-reset-canonical-build.log`. All three existing image
+loaders pass again over their complete 82B/four-field, 76B/three-field and
+82B/four-field owners. The interpreter correctly rejects at exhaustive field
+placement. Complete current owner/field observations are
+`.analysis/ending-large-reset-canonical-observations.json`; strict results are
+`.analysis/ending-large-reset-canonical-UNIT.{json,err}` and the result index
+`ending-large-reset-canonical-results.json`. The code-only explanatory diff
+is `ending-large-reset-canonical-code-diff.txt`; it keeps the full table and
+all fields in scope and confers no exact credit. No ledgers or progress totals
+changed, and no full-game or unrelated ANM replay was run.
