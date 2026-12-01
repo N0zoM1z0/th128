@@ -10309,3 +10309,24 @@ into `.analysis/restored/.analysis/enemy-vector-value-typed/` and the matching
 `-diff.txt`. Compare those retained inputs before repeating generic member
 or inheritance trials. No compiler-profile, ABI annotation or shared-source
 change is justified by matching 783B and four field positions alone.
+
+## Vector addition spelling does not explain member scheduling (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: two bounded private four-TU contexts retain
+`/GL /O2 /Ob1 /Oy-` and the ordinary TransitionSteps two-input probe. Only
+private copies of IbVec3::operator+ differ. Sequential x/y/z result assignment
+instead of constructor arguments, and a separate rhs-first addition spelling,
+each produce the same complete **783B / four-field** vector member. Both
+retain **200 target byte differences**, and **zero ordinary byte differences
+from the unchanged generic-member baseline** after excluding its four address
+fields. The integer control remains **335B / six fields / zero target byte
+differences** in both private images; it acquires no new canonical credit.
+
+Inputs, cold producers and full-owner observations are
+`.analysis/vector-{sequential,rhs-first}/`, corresponding `-build.py` / build
+logs and `-observations.json`; images are `build/wip/VectorSequential` and
+`VectorRhsFirst`. The shared sources and accepted receipts are unchanged.
+These failures rule out those two ordinary operator spellings in this context;
+they do not settle the original vector API or compiler scheduling generally.
+Next compare the retained typed free-function shape in a small context before
+changing the shared ANM helper or any of its accepted callers.
