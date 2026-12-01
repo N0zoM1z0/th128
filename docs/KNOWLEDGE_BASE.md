@@ -8742,3 +8742,34 @@ Evidence: `.analysis/enemy-vector-{snapshot,member-snapshot}.{json,asm}`,
 trials, and `.analysis/enemy-pair-mode-snapshots.{cpp,json,asm}`. The maintained
 vector remains the 741B candidate with four fields, target EDI/EBX private
 registers and target 0x4C frame; the maintained pair remains 577B.
+
+## Enemy damage collector: three stack arguments, not four (2026-12-01)
+
+The logical damage declaration used by `EnemyFrameData::Update` had an extra
+position parameter and the wrong cleanup convention. Complete Japanese
+TH12.8 v1.00a target review of **0x0043FBF0..0x0043FFAE / 959B** shows only
+three incoming stack parameters: position at EBP+8, two-component hitbox size
+at EBP+0xC, optional special-hit output at EBP+0x10. Both the early return at
+0x0043FC20 and final return at 0x0043FFAC use **RET 0xC**. The sole caller at
+0x0041659B pushes exactly those three pointers, in reverse order, and performs
+no caller cleanup. There is no fourth position argument or incoming register
+receiver in the complete callee. This supports the natural three-argument
+`__stdcall` interface; it is not a register-forcing experiment.
+
+Evidence: `.analysis/enemy-frame-damage-review.txt` (complete attested owner,
+no external interior entries, CC-separated following owner), and the retained
+caller instructions at 0x0041658A..0x004165A0 in
+`.analysis/ecl-large-enemy-calc-caller.txt`. The collector body remains
+unmapped, with no new exact credit. Only the enemy frame header/caller and
+its reviewed call-field symbol need this repair; the shared vector source,
+ANM exact consumers and ECL runner context are unaffected.
+
+For future provider reconstruction: the early return compares player globals
+at +0xF84 and +0xF80 before touching the optional output. The first scan has
+256 entries at player+0xFA8, stride 0x78, followed by a cap of 160. The second
+scan has 2000 entries based at player+0x8EDC, also stride 0x78. It handles
+axis-aligned/rotated boxes and a circular path, updates each entry's damage
+budget, ORs special-output bit 2, and caps accumulated damage at 2000. It also
+has gameplay gauge/score and sound side effects; the collector must not be
+replaced with a geometry-only helper. These observations are provider design
+notes, not a reconstructed implementation or runtime evidence.
