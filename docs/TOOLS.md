@@ -45,11 +45,18 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-Build outputs are disposable and were cleared during the 2026-11-26
-storage cleanup. A strict comparison needs a newly built selected context;
-`build-match-unit.py --unit NAME` recreates it, while
-`replay-exact-units.py --unit NAME` builds and compares it. Historical private
-experiment scripts/logs are not required inputs.
+The 2026-12-01 storage cleanup removed old noncanonical `build/wip/`
+compiled objects, executables, PDBs and maps. Current canonical
+`build/match-linked/` receipt artifacts were retained; only obsolete support
+objects outside current recipes/receipts were removed, so cleanup alone
+is not a reason to cold-build them. A strict comparison still requires a
+valid receipt for the current inputs. If the selected context is missing or
+its executable inputs changed, `build-match-unit.py --unit NAME` recreates
+it; `replay-exact-units.py --unit NAME` builds and compares it. See
+[the handoff](RE_HANDOFF.md#retained-state-and-storage-cleanup) for the three
+retained active WIP directories. Older private incremental scripts may need
+their selected artifacts rebuilt; logs are diagnostic history, not exact
+credit.
 
 ## Local tool selection
 

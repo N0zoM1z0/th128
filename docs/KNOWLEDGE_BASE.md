@@ -1,7 +1,11 @@
 # TH128 working knowledge
 
-Verified findings, current blockers and failed approaches worth avoiding.
-Facts here are TH128-local unless marked as a hypothesis.
+Verified findings, blockers and failed approaches worth avoiding.
+Facts here are TH128-local unless marked as a hypothesis. Sections are
+chronological snapshots: old counts, source-presence statements, candidate
+sizes and affected scopes describe their checkpoint. Use the current
+[handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
+present status; later findings supersede earlier hypotheses.
 
 Historical private artifacts were pruned at the operator's request on
 2026-11-26. Inline `.analysis/` or `build/` filenames identify past work and
@@ -6735,8 +6739,9 @@ section as commands. Header/loader names are corrected accordingly; the
 +0x18 section keeps a working instance-record name. Initialization now
 copies the same third camera through its typed 0x004D329C view.
 
-Only eight canonical contexts / 68 TUs are affected: the new four-TU Calc
-family and the seven existing header consumers. The new family contains
+At that checkpoint, eight canonical contexts / 68 TUs were affected
+(the current shared-header scope is eleven / 91; see RE_HANDOFF.md):
+the new four-TU Calc family and the seven existing header consumers. The new family contains
 real Rng.cpp and AnmVmScript.cpp, with /GL retained throughout. Existing
 registration contexts retain their reviewed ECX Calc declaration rather
 than acquiring an unproved original TU partition. Neither shared Rng nor
@@ -7194,3 +7199,62 @@ three scalar locals and a pointer-returning helper: it worsens to 369B /
 Secondary draw/callback remain diagnostically 865B/10B with zero normalized
 differences; no maintained executable input changed, so no cold replay was
 needed for these private rejected variants.
+
+### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
+
+No new exact owners were accepted after main Draw. Canonical totals remain
+1526 functions / 120506B. Main Draw is implemented and exact; the old
+handoff's source-absent statement and rectangle-field-offset warning were
+obsolete. The rectangle's six fields replay and its remaining twelve bytes
+are two addition load sites. The handoff is now a short current-state guide;
+prior chronological details remain in Git and this knowledge base.
+
+The latest private combined STD/mesh diagnostic is
+`.analysis/scene-std-interpreter-mesh.log`. Natural /GL C++ with the
+interpreter's target-supported `/EHsc` gives 3308/3056B for the interpreter,
+234/274B for the mesh constructor and 164/166B for its VM creator. The
+interpreter now has the EH framework, but frame size 0xB0 versus 0xA0,
+aggregate copies/lifetimes and private interfaces differ. Mesh construction
+still takes two stack arguments/RET 8 versus the target's register column
+and one stack argument/RET 4. The VM creator's AnmId result storage and loop
+shape also differ. The 16B callback has zero normalized differences only;
+its target already has the exact EndVmMini::OnMeshUpdate mapping. None of
+these diagnostics earns additional credit.
+
+The first 3316B draft lacked EH and misread DC C9 as writing ST0. That read
+was corrected before source adoption: modes 5/6/7 compute the float-rounded
+`2*pi*t/period - pi` input. The later `/EHsc` and combined variants preserve
+that correction. Do not reuse the first draft's arithmetic or infer a shared
+AnmId ABI change merely from one private result-storage convention.
+
+Mesh constructor and VM creator were reviewed independently through attested
+Ghidra: `.analysis/scene-mesh-{constructor,vm}-review.txt`, plus their
+producer logs. Construction allocates two arrays with `columns * 4 - 1`
+bytes, then columns*rows vertices/positions. It creates columns-1 VM strips,
+installs the draw callback/owner and clears blend bits. The creator uses
+resource 0x004D33F0, script 82/state 29, allocates rows*2 vertices and selects
+render mode by rows > 2; only z/rhw/color are initialized in that loop.
+The unusual allocation size and untouched vertex fields are target behavior.
+
+The operator requested transfer/cleanup before canonical recipes or source
+mappings were added. Five authored source/header/probe files were moved
+byte-for-byte from src/probes into
+`.analysis/pending/scene-std-20261201/`, preserving their relative paths.
+They remain local drafts. Original `.analysis/scene-std-interpreter-*` and
+`scene-mesh-construction-*` inputs/logs/drivers are retained too.
+No maintained executable input or ledger changed during cleanup; no compiler,
+Ghidra run, broad CI, replay or progress refresh was needed for documentation.
+
+Current recipe include-closure inspection shows SceneFlash.hpp reaches eleven
+linked contexts / 91 TUs. The old eight / 68 count predates layer/secondary
+and main Draw. Use the handoff's affected-scope guidance and current recipes,
+not old checkpoint counts.
+
+Old WIP compiled objects/executables/PDBs/maps were removed, retaining text
+logs and the three active SceneStdInterpreter, SceneStdInterpreterMesh and
+SceneMeshConstruction directories. Obsolete support objects absent from both
+current recipes and current receipts were also removed. Current receipt
+artifacts, target, compiler, Wine prefix, Ghidra project, dirty/untracked
+source work and private target observations were retained. Older WIP binary
+paths in historical notes may now be absent; regenerate only the relevant
+experiment. The removal list is local `.analysis/storage-cleanup-20261201.txt`.
