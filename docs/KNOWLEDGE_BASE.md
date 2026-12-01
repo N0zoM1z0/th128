@@ -8661,3 +8661,84 @@ original executable, compiler, Wine prefix and Ghidra project remain. All 187
 preexisting dirty/untracked work files were verified unchanged. Removal record:
 `.analysis/storage-cleanup-handoff-20261201.txt`. Trial binaries must be rebuilt
 if needed; their absence grants no reason for a broad replay.
+
+## Shared ANM/enemy vector interpolation and vector value types (2026-12-01)
+
+The local shared-provider candidate calls the existing `InterpolateVector`
+implementation in `src/AnmVmScript.cpp` through `AnmVectorInterpolation.hpp`,
+replacing the unresolved `StepEnemyFrameVector` declaration. The integration
+awaits its affected-consumer replay and source checkpoint. It joins a real provider,
+without creating another implementation of target **0x004065D0..0x004068DE /
+783B**. Japanese TH12.8 v1.00a and VC10 RTM `/O2 /Ob1 /Oy- /GL` remain the
+only target/compiler. Complete attested target review:
+`.analysis/enemy-frame-vector-review.txt` (nine call sites, no external
+interior entries, complete RET, CC-separated neighbors, no owned tables).
+The linked frontier `anm-vm-transition-vector3-linked` declares all four
+fields: timer Increment at 25, time-scale address at 74, double 3 at 415,
+and easing at 671. The old normal-COFF frontier's stale void symbol is also
+corrected; neither recipe confers exact credit.
+
+The target rounds the timer ratio to float before computing its Hermite
+basis. Each scaled vector, subtraction and partial vector sum also rounds
+its three components to float. The old flattened scalar expressions did not
+preserve all these boundaries. The shared implementation uses the existing
+`IbVec3` value operators and the existing complete ANM easing body. The
+by-value timer setter helper captures duration before lazy initialization;
+mode 7 alone selects the initial vector on expiration. Nonpositive duration
+still executes mode logic, including additive mode 7 and accelerating mode 17.
+
+A first POD `ZunVec3` operation experiment generated **969B**, a 0x6C frame,
+security-cookie code and nine address fields, versus the target's 0x4C frame
+and four fields. Reusing the maintained non-POD `IbVec3` type instead yields
+**741/783B**, EDI interpolator / EBX output, frame **0x4C**, and exactly the
+four field identities. This supports a vector class hypothesis; it does not
+settle the original type or hidden-result ABI. The logical output-pointer
+interface remains provisional. Private sources/observations:
+`.analysis/enemy-vector-AnmVmScript-pod.cpp`,
+`.analysis/enemy-vector-frame-initial.{json,asm}`,
+`.analysis/enemy-vector-frame-class.{json,asm}`.
+
+The real provider emits the enemy frame as **4452/4609B** with all 135 field
+identities, ESI data receiver and the existing 0x54 frame. Its first three
+call-field offsets remain 161/183/192; later instruction scheduling and
+owned extents still differ. The composer remains 276/300B and the pair
+provider 577/607B in this context. Equal field counts are not exactness.
+The ANM provider retains `/Ob1` explicitly in both enemy contexts, including
+the math-primary recipe; no compiler profile was changed to chase sizes.
+
+An unadopted private vector experiment snapshots the initial `IbVec3` by
+value in modes 7/17. It emits **777/783B**, still with four fields and the
+0x4C frame, but does not close the complete owner. Target mode 7 snapshots
+initial components through integer moves; the experiment still has different
+x87 operand order and output-copy scheduling. Source and observations:
+`.analysis/enemy-vector-AnmVmScript-snapshot.cpp`,
+`.analysis/enemy-vector-snapshot.{json,asm}`. Do not promote its size to exact
+credit or replace the maintained source merely to match the length.
+
+Two pair-expiration trials also remain unadopted. Calling the real
+`ZunTimer::SetCurrent(duration)` emits 539B with an extra call instead of the
+target's inlined initialization. A natural inline by-value setter remains
+577B, identical to the maintained size; it does not restore the target's
+repeated duration stack store. Evidence:
+`.analysis/enemy-frame-pair-{setcurrent,inline-setter}.{cpp,json,asm}` and
+matching build logs. No timer profile or shared timer source was altered.
+
+Affected accepted consumers are derived from current recursive quoted-input
+contracts, not from a historical total:
+`.analysis/enemy-vector-affected-before.json` and
+`.analysis/enemy-vector-affected-units.json`. They select **105 exact owners /
+29 contexts**; the two enemy contexts and the large ANM update frontier are
+separate. Replay outputs use `.analysis/enemy-vector-replay-UNIT.{json,err}`;
+the serial producer log is `.analysis/enemy-vector-affected-replay.log`.
+
+Further unadopted value-snapshot experiments retain the current vector before
+mode 7/17 updates. The vector grows to 777B; using member duration reads and
+typed vector assignments then emits 780B. The latter recovers the repeated
+duration store and time-scale field at target offset 74, but component copy
+scheduling, x87 operand order and result stores still differ. The pair snapshot
+emits 597/607B. These are explanatory source hypotheses, not exact matches.
+Evidence: `.analysis/enemy-vector-{snapshot,member-snapshot}.{json,asm}`,
+`enemy-vector-member-snapshot-diff.txt`, corresponding `AnmVmScript-*.cpp`
+trials, and `.analysis/enemy-pair-mode-snapshots.{cpp,json,asm}`. The maintained
+vector remains the 741B candidate with four fields, target EDI/EBX private
+registers and target 0x4C frame; the maintained pair remains 577B.
