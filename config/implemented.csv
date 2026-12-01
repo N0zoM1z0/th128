@@ -1524,7 +1524,9 @@ th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::AsciiNumberText::CreateCommaNumber
 th128::AwardGuiStageBonus
+th128::BulletFrameOwner::ReflectBottomWall
 th128::BulletFrameOwner::StepExFlag1
+th128::BulletFrameOwner::StepExFlag40
 th128::BulletFrameOwner::StepExFlag8
 th128::BulletFrameOwner::Update
 th128::Bz2LzssAddString

@@ -201,6 +201,8 @@ Bullet::AccelStepEx,0x0040ACD0,function
 th128::BulletFrameOwner::StepExFlag8,0x0040ADF0,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
+th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
+th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
 th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 Bullet::StartCancel,0x0040BFC0,function

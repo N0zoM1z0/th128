@@ -185,11 +185,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
-0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,linked-pe cold replay exact match (317B)
-0x0040ACD0,Bullet::AccelStepEx,273,exact,100.00,ow18-bullet-accel-step-ex,linked-pe cold replay exact match (273B)
 0x0040ADF0,th128::BulletFrameOwner::StepExFlag8,158,exact,100.00,bullet-ex-angular-acceleration,Complete cold pinned VC10 RTM /GL primary-TU PDB contribution; all five exhaustive linked fields and all 158 owned bytes replay with zero differences.
 0x0040B3D0,Bullet::ReflectLeftWall,108,exact,100.00,ow7-bullet-reflect-left,linked-pe cold replay exact match (108B)
 0x0040B440,Bullet::ReflectRightWall,108,exact,100.00,ow7-bullet-reflect-right,linked-pe cold replay exact match (108B)
+0x0040B4F0,th128::BulletFrameOwner::ReflectBottomWall,81,exact,100.00,bullet-reflect-bottom,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
+0x0040B550,th128::BulletFrameOwner::StepExFlag40,347,exact,100.00,bullet-ex-reflection-step,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)
 0x0040B970,th128::TimedBulletMove::MoveAndResetTimer,206,exact,100.00,bullet-move-reset-timer,linked-pe cold replay exact match (206B)
 0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
@@ -771,12 +771,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0042A820,LmLaserMgr::CancelAll,47,exact,100.00,LmLaserMgr_CancelAll,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A850,LmLaserMgr::CheckAll30,56,exact,100.00,LmLaserMgr_CheckAll30,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042ABD0,ZcaGetBulletParam32,54,exact,100.00,zca-get-bullet-param32,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
-0x0042BA20,LaserA::MoveStep,231,exact,100.00,ow18-laser-move-step-a,linked-pe cold replay exact match (231B)
 0x0042C170,LmRet0_42C170,3,exact,100.00,LmRet0_42C170,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042DB90,LmRet0_42DB90,3,exact,100.00,LmRet0_42DB90,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
-0x004312A0,LaserB::MoveStep,231,exact,100.00,ow18-laser-move-step-b,linked-pe cold replay exact match (231B)
 0x00431390,Laser::TickFade,57,exact,100.00,ow18-laser-tick-fade,linked-pe cold replay exact match (57B)
 0x00432010,LmLaserLine::GetSubPlus234,18,exact,100.00,LmLaserLine_GetSubPlus234,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A70,LmRet0_432A70,3,exact,100.00,LmRet0_432A70,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe

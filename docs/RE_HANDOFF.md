@@ -1,177 +1,148 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after accepting the complete **158B angular bullet step**.
-Canonical exact is now **1536 / 121904B**. Native product closure remains open.
+Updated **2026-12-02** for operator handoff. Reconstruction work is stopped;
+no compiler, analyzer or replay is running. The last unfinished private
+`bullet-path-value-build.py` link was terminated at the operator's request.
+Its source remains available; it has no validated result or exact credit.
 
-## Active reflection cold comparison
+## Authoritative state
 
-New `src/BulletFrameBounce.cpp` contains the bottom-wall 81B and full 347B
-reflection step; both are privately zero-difference with exhaustive fields.
-The source uses a single-radius point bound, real left/right wall and sound
-providers, and the original declared polar boundary. Four binary64 constants,
-including the actual speed sentinel **-990**, are independently read.
-BulletFrame.hpp only refines observed sound/bounce fields and adds the real
-bottom method; existing offsets stay asserted.
+[PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
+**1534 exact / 121280B**, including **1500 authored / 119906B**.
+There are **1689 source mappings / 153 authored frontiers**. Native Windows
+i386 product closure and runtime validation remain open.
 
-The serial cold producer `.analysis/bullet-bounce-replay.py` is tool session
-**23183**, log `bullet-bounce-replay.log`, results `bullet-bounce-replay-results.json`.
-It covers **six owners / four contexts**: two new bounce owners, the existing
-initial/angular pair, bullet Update and graze. All-kind scope is
-`bullet-bounce-all-kinds-scope.json`; the existing 158B angular exact is the
-only preexisting accepted consumer. Keep executable inputs fixed, inspect
-all primary results and literal payloads, verify all four receipts, and only
-then update matches/progress and commit the source. Source/config work is
-pending; preserve ECL dirty work and 186 older untracked drafts.
+The latest completed source advance adds **428B**: the bottom-wall helper
+and reflection step below. Four earlier epsilon claims / **1052B** were
+withdrawn after independently checking their literal payload, so the net
+change from the preceding 1536-function checkpoint is **-2 functions / -624B**.
+Historical results remain unchanged; they cannot prove the missing data identity.
 
-## Angular bullet step checkpoint
+| Owner | Current evidence |
+| --- | --- |
+| `bullet-reflect-bottom`, 0x0040B4F0 | **81B exact**, one field; binary64 448 checked. |
+| `bullet-ex-reflection-step`, 0x0040B550 | **347B exact**, nine fields; all four literals checked. |
+| `bullet-ex-angular-acceleration`, 0x0040ADF0 | **158B exact**, five fields; retained after the bounce join. |
+| `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
+| `bullet-frame-update`, 0x00408640 | 1744/1804B, 61 fields; frontier, full jump table remains owned. |
+| `player-graze-register`, 0x0043E090 | 163/163B, 11 fields; field positions differ. |
 
-`BulletFrameOwner::StepExFlag8` at **0x0040ADF0 / 158B** is exact through
-`bullet-ex-angular-acceleration`: complete primary-TU PDB contribution,
-all **five** DIR32/REL32 fields and ordinary bytes replay with **zero
-differences**. Source `src/BulletFrameEx.cpp` joins real LTCG AngleMath and
-shared timer source, retaining the original unjoined XY-polar interface.
-No register annotation, forced inline, volatile field or profile search is
-used. The 32B FSINCOS provider and correct shared Increment threshold remain
-separate unresolved owners; caller exactness does not close either body.
+`src/BulletFrameBounce.cpp` and the refined physical view are the verified
+source checkpoint. The completed `bullet-bounce-replay.py` covered **six
+owners / four cold contexts**: three exact passes including the retained
+angular owner, and three explicit frontier rejections. All four receipts
+verify; the prior rectangle context is unchanged. No full-game replay ran.
+Literal payloads were checked against both attested Ghidra reads and the
+original executable. Evidence is local under `.analysis/bullet-bounce-*`,
+especially replay log/results, per-owner JSON/error files,
+`bullet-bounce-canonical-literals.json` and both scope lists.
 
-The same source's initial-speed step is **119/116B**, with four identities,
-and remains frontier. BulletFrame.hpp refines observed fields at +0xD5C,
-+0xDEC, +0xE00/+0xE04 and +0xE20; all earlier offsets stay asserted.
-The complete bullet Update is still **1744/1804B / 61 fields** in its primary
-context, and graze **163B / 11 fields / 73 byte differences**. Neither gains
-exact credit. Bullet's 1684B emission in graze's support context is separate.
+## First repair: four incorrect epsilon bindings
 
-`bullet-ex-replay.py` completed **four owners / three cold contexts**:
-one exact pass and three expected owned-size/field-position rejections.
-The new Ex, bullet and graze receipts, plus the unchanged rectangle receipt,
-verify. Both artifact-kind contracts select only these four; no preexisting
-exact owner consumed the changed inputs. No full-game replay was run.
-Evidence: `bullet-ex-{affected-units,all-kinds-scope}.json`, matching
-replay log/results and per-owner files, `bullet-ex-angular-accepted.result.json`,
-`bullet-ex-final-<first-unit>-{methods,family}.{json,asm}`,
-`bullet-ex-final-graze-diagnostic.json` and accepted tracking log.
+The actual binary64 value at **0x004A6818** is widened binary32 `0.0001f`,
+bits **3F1A36E2E0000000**. These four sources/recipes instead use binary64
+`0.0001`, bits **3F1A36E2EB1C432D**:
 
-Private failed polar/math joins and complete compiler observations are in
-`bullet-ex-{private,providers,angle}*`. The natural polar body emits 34/32B;
-joining it changes caller registers, so it is unadopted. The two new ex
-methods are real bullet dependencies; the existing Update probe remains the
-only bullet API root. Preserve ECL dirty work and 186 older drafts.
+| Withdrawn unit | Owned size |
+| --- | ---: |
+| `ow18-laser-move-step-a` | 231B |
+| `ow18-laser-move-step-b` | 231B |
+| `ow18-bullet-accel-step` | 317B |
+| `ow18-bullet-accel-step-ex` | 273B |
 
-## Rectangle checkpoint (unchanged)
-
-`EnemyFramePlayer::CollideRectangle` at **0x0043C410** is exact through
-`enemy-collision-rectangle`: complete primary-TU PDB owner, all **five**
-fields replayed with **zero byte differences**. Both actual literal payloads
-(0.5 and 24.0) independently match attested target reads. The ordinary source
-uses two IbVec2 bounds and a shared final zero return, without ABI hints,
-padding or changed compiler flags. Target player +0xF1C/+0xF28 bounds are
-named in the partial view; +0xF24/+0xF30 stay unknown. Original class names
-and allocation size remain provisional.
-
-The separate **660B** centered rotation owner is maintained as
-`CollideCenteredBox`, still **527B / six fields**, not exact. Its X and Y
-intervals are +/-length/2 and +/-width/2; existing 644B CollideBox uses
-X=[0,length]. No incoming reference for the centered owner was found.
-Do not infer original retention from the diagnostic API root.
-
-Final `enemy-rectangle-replay.py` completed **16 owners / six cold linked
-contexts**, one exact rectangle and 15 explicit nonexact rejections. Both
-COFF and linked recursive contracts confirm that scope; no preexisting accepted
-owner consumed this changed header. All six final receipts verify. No replay,
-compiler or analyzer from this checkpoint remains running. No full-game
-replay was run. The earlier shared reset's **103 consumers / 38 contexts**,
-including **50 exact owners / 7199B**, were already compared and still have
-unchanged executable inputs (`a4dbb82` / `474bcce`).
-
-Evidence under `.analysis/`:
-
-- Scope: `enemy-rectangle-affected-units.json` and
-  `enemy-rectangle-all-kinds-scope.json`.
-- Full final results: `enemy-rectangle-replay.log`,
-  `enemy-rectangle-replay-results.json`, per-owner `.json/.err` files.
-- Accepted Oracle: `enemy-rectangle-accepted.result.json`; literal/full-byte
-  cross-check: `enemy-rectangle-canonical-literals.json`.
-- Final PDB/code/fields: `enemy-rectangle-final-<first-unit>-observations.*`
-  for all six contexts. Tracking: `enemy-rectangle-accepted-tracking.log`.
-- The initial missing IbVec2 include failure and corrected build remain
-  separate as `enemy-rectangle-collision-build.log` / `-resume.log`.
-- Successful private derivation: `enemy-rectangle-shared-zero*`. Earlier
-  scalar/vector rejects remain in `enemy-rectangle-initial-*`,
-  `enemy-rectangle-vector-bounds*`, `enemy-centered-three-vectors*`.
-
-## Next useful work
-
-Three turn-mode owners are fully reviewed at **0x0040AE90 / 433B**,
-**0x0040B050 / 427B** and **0x0040B200 / 453B**. Private natural sources
-in `bullet-turn-source/` reach all three complete sizes and every field
-position/identity, but still have **8 / 8 / 9 ordinary byte differences**.
-They remain unadopted: original player-angle argument is ECX, the joined
-Ow7 provider chooses EAX; slow-tick x87 operands are also reversed. Changing
-reset store order removes ten earlier differences. Compound addition and a
-speed-value snapshot do not fix the remaining slow-tick bytes in this context.
-
-Target/full compiler evidence: `bullet-ex-modes-review*`,
-`bullet-turn-{initial,refined,speed-snapshot}-observations.*` and producers.
-Attested `bullet-turn-player-angle-users*` finds 16 direct calls and no
-reported pointer reference. Do not add an unused function-address escape or
-register hint to lock ECX. Existing OpusWave07.hpp declares a namespaced
-AddAngles while the real joined implementation is global; private mode
-sources explicitly call `::AddAngles` to keep the correct provider binding.
-The new bounce cold replay above is running; keep its executable inputs fixed.
+They remain source frontiers. `src/OpusWave18.cpp` and their old literal
+bindings have deliberately not been changed during handoff: doing so requires
+the affected cold comparison, rather than a documentation-only assertion.
+Next agent should repair all four comparisons with the observed widened
+float value, update the four real-symbol bindings, then compare the complete
+**17 owners / seven contexts** in `.analysis/epsilon-affected-units.json`.
+Exactly this source scope is needed; preserve every per-TU `/GL` profile.
+Only restore exact rows after full owner/field comparison and literal checks.
 
 ```bash
-sed -n '1,240p' .analysis/bullet-turn-refined-observations.asm
+sed -n '1,100p' src/OpusWave18.cpp
+cat .analysis/epsilon-withdrawal-audit.json
+cat .analysis/epsilon-affected-units.json
 ```
 
-The flag-40 owner at 0x0040B550 / 347B is also fully reviewed in the same
-mode query and remains unimplemented. It uses existing left/right reflection
-providers and an unjoined bottom-wall helper at 0x0040B4F0. Scalar ownership
-at 0x0040CCF0 remains internal to AnmVmScript.cpp; trial shared exposure
-privately before changing its accepted consumers.
+Other withdrawn claims remain `zun-timer-add` (97B), `zun-timer-increment`
+(88B) and `SaSinF` (21B): **seven withdrawn claims / 1258B** in total.
+Timer code still uses binary64 0.99 instead of widened 0.99f; the sine recipe
+binds target __CIatan as __CIsin. The 193B gradient owner has already been
+restored through `screen-gradient-on-calc`. Keep those independent statuses.
 
-Keep six physical gap bytes of the 737B owner at 0x0043CDD0; Ghidra lists
-only 731 addresses. No source claim is made for it or the 561B laser owner.
-Preserve `probes/ecl-vm-run-context.cpp` and all 186 old untracked drafts;
-keep heavy tools serial on CPU 1, nice 10, through the shared lock.
+## Useful private frontiers
 
-## Current enemy frontiers
+Three turn modes at 0x0040AE90 / 433B, 0x0040B050 / 427B and 0x0040B200 /
+453B reach their complete sizes and field sets, with **8 / 8 / 9** ordinary
+byte differences. Player-angle argument is EAX versus target ECX, plus a
+reversed slow-tick x87 addition. Direct timer code, compound addition and a
+slow-branch speed snapshot do not fix it. A whole-tick snapshot adds 6B.
+The const-point-member hypothesis does not resolve the argument register.
+Do not introduce an unused address escape or register hint. Keep explicit
+`::AddAngles` when including the legacy namespaced OpusWave07 declaration.
 
-These are measurements in each owner's maintained primary context, not exact
-claims. Numeric field counts alone do not prove positions or identities.
+The path step at 0x0040B7D0 / 409B has a complete target review. Its current
+private C-style vector-output candidate is **385/409B / five identities**
+with corrected epsilon and atan2f. The 379B direct atan2/double-local forms
+are earlier failures; their original epsilon binding was also wrong. The
+later typed `TransitionStep<IbVec3>` value-return trial was interrupted during
+link and **has no measurement**. Retain all source hypotheses separately.
+The 1038B owner at 0x0040BA40 has complete code in
+`bullet-ex-flag100-full-code.txt`; the earlier 250-instruction review is
+truncated. It includes a real GS cookie, D3DXVec2Normalize and two cleanup
+paths. Do not remove cookie/frame work to make a candidate fit.
 
-| Owner / unit | Candidate / target; remaining finding |
-| --- | --- |
-| `enemy-frame-update` | **4438/4609B**, 135 fields; snapshot/result storage and later scheduling differ. |
-| `enemy-frame-compose-position` | **276/300B**, two fields; receiver and arithmetic scheduling differ. |
-| `enemy-frame-create-animation` | **162/162B**, all 11 fields replay; **30 byte differences**. |
-| `enemy-frame-step-pair` | **577/607B**, four fields; frame 0x2C vs 0x28 and field positions differ. |
-| `enemy-frame-collect-damage` | **914/959B**, 19 fields; extra negative-half literal and missing gauge reference. |
-| `enemy-damage-shot-collect-hit` | **563/563B**, 16 fields; complete comparison rejects field positions. |
-| `enemy-finish-death` | **375/369B**, 17/18 fields; gauge reload absent. |
-| `enemy-world-animation-create` | **228/228B**, all 14 fields replay; one byte at +5, frame 0x0C vs 0x10. |
-| `enemy-drop-emit` | **419/431B**, 25 fields; two widened-pi references still lack an ownership anchor. |
-| `enemy-drop-emit-all` | **55/53B**, four fields; register/stack choices differ. |
-| `enemy-item-create` | **945/834B**, 16 fields; both pool paths and full VM setup are maintained. |
-| `enemy-collision-circle` | **226/232B**, five fields; pointer retention/scheduling differ. |
-| `enemy-collision-box` | **570/644B**, seven fields; full rotation/range checks remain nonexact. |
-| `enemy-collision-centered-box` | **527/660B**, six fields; aligned frame and float copies differ. |
-| `enemy-collision-apply-hit` | **691/691B**, 27 fields; six field positions and **152 bytes** differ. |
+Original class names, TU ownership and ABI hypotheses remain provisional.
+The vector interpolator at 0x004065D0 has a shared public implementation in
+AnmVmScript.cpp; scalar 0x0040CCF0 remains internal. Trial any shared exposure
+privately before touching accepted consumers. The polar FSINCOS leaves remain
+unreconstructed. Older enemy/ANM/Ending measurements and failed approaches
+belong to [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), not this current-state guide.
 
-The hit remains 691B with 27 fields and 152 full replay differences; same
-size grants no exact credit. World creator's single frame byte at +5 survives
-value-constructor, lock, separate-TU and ID-type trials; see `enemy-world-*`.
-Do not pad the frame or repeat unchanged hypotheses. The unnamed widened-pi
-pool still lacks an ownership anchor (`enemy-item-anonymous-pi-owner.json`).
-Shared AnmId and ZunTimer definitions stayed fixed. The 32B polar helpers'
-FSINCOS source issue remains recorded under Laser classes in the knowledge
-base; they remain external in this source family.
+## Preserved work and storage cleanup
 
-## Resume and accepted state
+Preserve `probes/ecl-vm-run-context.cpp` and the **186 original untracked
+source/probe drafts**. Their contents were not cleaned or staged. Private
+source hypotheses and current evidence stay in `.analysis/`; older material
+and redundant builds are archived locally under `.analysis/archive/`.
+Local cleanup record: `.analysis/cleanup-2026-12-02.txt`.
+The two verified archives are:
+
+- `.analysis/archive/build-retired-2026-12-02.tar.xz` (about 13.8 MiB):
+  inactive builds, private wip output and obsolete support objects.
+- `.analysis/archive/analysis-retired-2026-12-02.tar.xz` (about 2.4 MiB):
+  older logs, dumps and source snapshots.
+
+Both archives are ignored and are not pushed. Current bullet/epsilon/timer
+inputs, producers and evidence remain directly available. Nine canonical
+cache directories remain: the seven epsilon-scope contexts, EnemyCollision
+and ScreenGradient. Retired cache deletion does not remove accepted ledger
+history; regenerate a selected context when needed. Inspect archive contents
+and extract only the needed paths into a scratch directory:
+
+```bash
+tar -tJf .analysis/archive/analysis-retired-2026-12-02.tar.xz
+mkdir -p .analysis/restored
+tar -xJf .analysis/archive/analysis-retired-2026-12-02.tar.xz -C .analysis/restored .analysis/enemy-world-id-type
+```
+
+Build/analysis directory usage fell by about **278 MiB**. Target/tool/prefix/
+project sizes were unchanged. Git objects are compacted without pruning
+objects or expiring reflogs. The original draft files and ECL dirty edit were
+content-checked after cleanup. Treat the dirty ECL probe and untracked drafts
+as unvalidated experiments; they confer no exact credit.
+
+The target, `.tools/msvc1000`, `.tools/wineprefix-msvc1000`,
+`ghidra-project/TH128*` and this game's Java/cache state remain in place.
+No prefix, database, tool payload or game data should be removed to save space.
+
+## Resume rules
 
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
-[shared tools](SHARED_TOOLS.md). Inspect `git status --short --branch` first.
-Before new target-dependent work, run the three once-per-session checks:
+[shared tools](SHARED_TOOLS.md). Inspect dirty work before starting. Use the
+three once-per-session identity checks before new target-dependent work:
 
 ```bash
 scripts/repo-python scripts/verify-target.py
@@ -179,56 +150,9 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The sole target is ignored `resources/th128.exe`: original Japanese v1.00a,
-752640B, SHA-256 `ba515750ece845b56640fe440592fc39ebb7bdd1ed87c541b67a19b148e767d4`.
-Use VC10 RTM cl16.00.30319.01 / link10.00.30319.01, retain `/GL`, and use this
-game's Wine prefix and Ghidra project. Wrappers use one CPU at nice 10; keep
-Wine builds serial. No compiler, analyzer or replay is needed for ordinary notes.
-
-[PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current totals:
-**1536 exact / 121904B**, including **1502 authored / 120530B**; **1687 source
-mappings**, **149 authored source frontiers**.
-The native product is not yet linked or runtime-validated. Source presence and equal size give no exact credit.
-
-Three historical claims / 206B remain withdrawn: `zun-timer-add` (97B),
-`zun-timer-increment` (88B), and `SaSinF` (21B). The two shared timer
-implementations still compare with binary64 0.99 instead of the observed
-widened `0.99f`; the sine recipe still binds target `__CIatan` as `__CIsin`.
-The 193B gradient claim is now restored through the real callback context
-and correct literal identity. Do not alter historical results or rename
-sine to atan merely to reproduce a call.
-
-Private natural timer input `.analysis/zun-timer-natural/` corrects both
-thresholds and removes Add's forced volatile accesses and the probe's unused
-global address escape. Increment reaches 88B with matching fields/ordinary
-bytes; ordinary float-local Add becomes **81/97B**, merging its two target
-conversion paths. A double-fast-path trial retains both conversion calls but
-emits **103/97B**, rounding through the argument slot rather than the target
-field. Neither shared repair is adopted. An ordinary inline conversion helper
-taking `const float &` also stays 103B; it is unadopted and is the private current input. All source/observation
-snapshots are retained. Changing ZunTimer.cpp reaches **182
-accepted owners / 42 contexts**; scope lists are `zun-timer-repair-*-scope.json`.
-Settle natural Add storage/conversion before starting that affected replay.
-
-## Other retained work
-
-The previous accepted advance was **Ow10GradientCalc at 0x00456D90, 193B**, unit
-`screen-gradient-on-calc`, nine fields/five checked literals, zero differences.
-The independent SceneCalc rectangle setter remains **303B / six fields /
-12 differing bytes** at two x87 additions; its 131B strip-copy provider is
-byte-identical in those contexts. No new scene replay was needed here.
-
-Other maintained frontiers: ANM Update **13628/13604B**, 432/436 fields;
-ECL Run **7141/7453B**, 179/180 fields; Ending interpreter **1696/1696B**,
-first field at 610 vs 609. The complete 18784B enemy extension dispatcher is
-reviewed but unmapped. Do not substitute support-context emissions for the
-owners' own canonical measurements.
-
-Useful earlier experiments and their paths are in
-[KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), especially the enemy frame/vector,
-damage/menu, animation ownership, world-frame and collision sections.
-Private typed vectors can reach 783B but still differ; pair-output-buffer
-reads grow the enemy frame to 0x5C. Neither model is adopted. A real menu
-context can restore the 33B shot timer, but remains a private frontier and
-does not settle the original resource/flag consumers. Keep existing per-TU
-profiles and shared-input consumers explicit when changing that context.
+Target: original Japanese 1.00a, 752640B, SHA-256
+`ba515750ece845b56640fe440592fc39ebb7bdd1ed87c541b67a19b148e767d4`.
+Use pinned VC10 RTM cl16.00.30319.01 / link10.00.30319.01, direct attested
+`scripts/ghidra.py` and `scripts/repo-python`. Keep heavy work serial on CPU 1,
+nice 10. Rebuild only affected complete owners and known consumers. Notes
+need diff review only; Git records provenance, not prose freshness gates.

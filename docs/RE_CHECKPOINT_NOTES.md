@@ -8,18 +8,19 @@ are historical. Use [the current handoff](RE_HANDOFF.md),
 [progress](PROGRESS.md) and canonical ledgers for current state.
 [The knowledge base](KNOWLEDGE_BASE.md) records findings and failed approaches.
 
-Historical private logs, dumps and probe outputs were pruned on 2026-11-26.
-Inline private filenames below are provenance labels, not retained artifacts.
-Use the current unit recipe or a relevant Ghidra query to regenerate what
-is needed; do not restore whole historical artifact trees.
+Historical private logs, dumps and probe outputs were pruned on 2026-11-26;
+later material may be retained directly or in the 2026-12-02 local archives.
+Private filenames below are provenance references: check the current handoff
+before relying on their availability. Use a selected recipe/query or restore
+the required subset rather than a whole historical artifact tree.
 
-Correction to archived exact claims: the later target literal/call review
-withdrew `zun-timer-add` (97B), `zun-timer-increment` (88B),
-`zc2-fade-on-calc` (193B), and the old `SaSinF` binding (21B). The timer/fade
-threshold and sine CRT identity were wrong. Those archived pass statements
-are superseded; the snapshots below remain unchanged. See the
-[large ANM finding](KNOWLEDGE_BASE.md#large-anm-interpreter-full-owner-operand-order-and-literal-identity-2026-12-01)
-and current `config/matches.csv` before relying on an older claim.
+Corrections to archived claims: timer Add/Increment and SaSinF remain
+withdrawn; the old fade binding was superseded by the restored 193B
+`screen-gradient-on-calc` context. On 2026-12-02 four OpusWave18 epsilon
+claims (1052B) were also withdrawn because the original literal is widened
+0.0001f, not binary64 0.0001. These corrections do not rewrite the snapshots.
+Use [the current handoff](RE_HANDOFF.md) and `config/matches.csv` for accepted
+state, and its cleanup section to locate retained or archived private evidence.
 
 ## Archived advance from e3e2036 (2026-11-26)
 

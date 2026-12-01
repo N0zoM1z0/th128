@@ -8,12 +8,13 @@ sizes and affected scopes describe their checkpoint. Use the current
 present status; later findings supersede earlier hypotheses.
 
 Historical private artifacts were pruned at the operator's request on
-2026-11-26. Inline `.analysis/` or `build/` filenames identify past work and
-may no longer exist; only a small active subset is retained. The findings,
-failed approaches, source history and canonical unit recipes remain.
-Regenerate a relevant query or selected cold comparison when needed; see
-[the handoff](RE_HANDOFF.md#preserved-work-and-storage-cleanup) for retained
-state and rebuild commands.
+2026-11-26. Further cleanup on 2026-12-02 archives older experiments and
+redundant builds under the ignored local `.analysis/archive/` directory.
+Use [the handoff cleanup section](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
+for retained inputs and restoration instructions. Historical private paths
+may require selective extraction; a fresh clone needs regeneration from the
+canonical recipe and its private original target. Historical measurements
+below remain snapshots, not current acceptance authority.
 
 ## Target
 
@@ -10178,3 +10179,42 @@ provider emits **102/108B**. It does not settle original API ownership.
 Inputs/producers/full observations use `bullet-turn-{direct-timer,member-angle,
 tick-snapshot}*`. No address escape, ABI annotation or changed profile rescues
 those candidates; the old Ow7 source and exact context stay unchanged.
+
+## Operator handoff, verified reflection and withdrawn epsilon claims (2026-12-02)
+
+The operator ended the reconstruction goal and requested code/document
+cleanup and handoff. The unfinished typed vector-return trial was terminated;
+`bullet-path-value-interrupted.txt` records that it has no completed result.
+No new reconstruction or broad replay is part of this cleanup.
+
+Complete frozen-input `bullet-bounce-replay.py` finished six owners / four
+contexts: bottom **81B exact / one field**, reflection **347B exact / nine
+fields**, and retained angular **158B exact / five fields**. The initial,
+frame and graze owners retain explicit rejection results. All four current
+receipts and the unchanged rectangle receipt verify. All four literal payloads
+agree with attested reads and original PE data (`bullet-bounce-canonical-literals.json`).
+Only the two new reflection owners enter matches.csv.
+
+Independent target data at 0x004A6818 is **3F1A36E2E0000000**, widened
+0.0001f. Four prior OpusWave18 units incorrectly bind it as
+**3F1A36E2EB1C432D**, binary64 0.0001. Actual compiler/target bytes in
+`epsilon-withdrawal-audit.json` prove the mismatch. The 231B + 231B laser
+moves and 317B + 273B bullet acceleration claims are withdrawn (**1052B**).
+Their source and recipe still need the repair and complete **17-owner /
+seven-context** comparison in `epsilon-affected-units.json`; no historical
+result was rewritten. Literal-symbol/address replay alone did not prove the
+payload. Check real data bytes before restoring these claims.
+
+Canonical totals after +428B new reflection and -1052B unsupported claims:
+**1534 exact / 121280B**, including **1500 authored / 119906B**, **1689 source
+mappings / 153 authored frontiers**. Seven claims / 1258B remain withdrawn
+including timer Add/Increment and SaSinF. Gradient 193B remains restored in
+its real callback context. Current state is in RE_HANDOFF.md and PROGRESS.md.
+
+The 409B path trial is 379B with direct atan2 or a const double local,
+and **385B** with atan2f and the corrected widened epsilon. No owned-size
+match exists. The typed TransitionStep<IbVec3> return trial was interrupted
+before observation. The 1038B flag-100 review needed a separate complete
+512-instruction export (`bullet-ex-flag100-full-code.txt`); the earlier review
+truncates after 250 instructions. Keep its GS cookie and imported normalize
+call. Neither owner has a new maintained source mapping.
