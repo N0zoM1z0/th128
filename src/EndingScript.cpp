@@ -38,6 +38,15 @@ unsigned int LoadEndingImage(EndingScriptState *context) {
     gui->vm.id = 0;
     return 0;
 }
+unsigned int LoadEndingImageFromGlobal() {
+    EndingScriptView *state = reinterpret_cast<EndingScriptView *>(g_EndMgr->sub);
+    state->resources[state->imageSlot] = AnmManager::PreloadAnm(state->imageSlot + 32, state->imageName);
+    state->flags &= ~4U;
+    EndingGuiView *gui = g_EndingGui;
+    g_AnmManager->StopVmById(gui->vm, 1);
+    gui->vm.id = 0;
+    return 0;
+}
 unsigned int EndingImageLoadThread() {
     EndingScriptView *state = reinterpret_cast<EndingScriptView *>(g_EndMgr->sub);
     state->resources[state->imageSlot] = AnmManager::PreloadAnm(state->imageSlot + 32, state->imageName);

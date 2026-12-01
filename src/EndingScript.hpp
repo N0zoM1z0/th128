@@ -24,6 +24,7 @@ struct EndingScriptView {
 extern unsigned int g_EndingPressedInput;
 unsigned int LoadEndingImage(EndingScriptState *state);
 unsigned int EndingImageLoadThread();
+unsigned int LoadEndingImageFromGlobal();
 typedef char EndingInstructionSize[(sizeof(EndingInstruction) == 4) ? 1 : -1];
 typedef char EndingScriptViewSize[(sizeof(EndingScriptView) == 0xF0) ? 1 : -1];
 typedef char EndingScriptResourcesOffset[(offsetof(EndingScriptView, resources) == 0x80) ? 1 : -1];

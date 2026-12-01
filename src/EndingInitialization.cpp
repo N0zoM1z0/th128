@@ -11,13 +11,21 @@ int __fastcall EndingCalcCallback(void *context) {
     }
     return static_cast<EndingOwner *>(context)->Calc();
 }
+// Shared script/timer sequence; a standalone target copy is also retained.
+inline int TickEndingStateInline(EndingScriptState *state) {
+    if (AdvanceEndingScript(state) != 0) return 1;
+    state->timer.Increment();
+    return 0;
+}
+int TickEndingState(EndingScriptState *state) {
+    return TickEndingStateInline(state);
+}
 int EndingOwner::Calc() {
     EndingScriptState *script = state;
-    if (AdvanceEndingScript(script) != 0) {
+    if (TickEndingStateInline(script) != 0) {
         g_EndingNextScene = (g_EndingSupervisorFlags & 0x2000) ? 2 : 16;
         return 1;
     }
-    script->timer.Increment();
     ++frameCount;
     unsigned int flags = state->flags;
     if (!(flags & 4) && !(completionFlags & 2) && (flags & 2) && (g_EndingInput & 0x200)) {

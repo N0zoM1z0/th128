@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after Ending script and image-loading reconstruction. No compiler/analyzer
+Updated 2026-12-01 after exact Ending tick, Owner Calc and global image-copy reconstruction. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1533 functions / 121345B, including 1498 authored
-functions / 119950B. There are 1662 source mappings and 128 authored source
+accepted totals are 1536 functions / 121575B, including 1501 authored
+functions / 120180B. There are 1664 source mappings and 127 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -36,8 +36,9 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 - `6c82285`: exact 50B Ending calc callback and initializer/Calc frontiers.
 
 `4ad22a1` added the complete 714B Ending state constructor frontier and inlined
-EH provenance. This checkpoint adds the script interpreter frontier and two exact
-image-loading owners. Read
+EH provenance. `ad34855` added the script interpreter frontier and two exact
+image-loading owners. This checkpoint recovers exact Calc, its tick wrapper and
+the global image-loading copy. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -90,9 +91,11 @@ primary-TU comparison and every address field are required for exact credit.
 | Same source, emission update | 87B / 88B frontier at 0x00412D40 | `.analysis/scene-effect-emission-update-canonical.result.json`; cached current load versus target memory threshold compare followed by reload. |
 | `EndingInitialization.cpp`, calc callback | Exact 50B / four fields at 0x004136E0 | `.analysis/ending-initialize-callback-canonical.result.json`; real Calc provider recovers receiver EDI. |
 | Same source, initializer | 521B / 521B frontier at 0x004131D0 | Real constructor recovers private stack call; GUI/completion-byte scheduling remains. |
-| Same source, Calc | 116B / 116B frontier at 0x00413650 | Correct private interfaces, completion block precedes update block; field-offset rejection. |
+| Same source, Calc | Exact 116B / five fields at 0x00413650 | Observed inline script/timer wrapper restores update-first block layout. |
+| Same source, state tick | Exact 32B / two fields at 0x00413A00 | Normalize completion to one, otherwise increment first timer; no observed callers. |
 | Same source, script state constructor | 714B / 714B; four ordinary bytes differ | Complete eighteen-field replay; first ID capture/store sequence at offsets 278..281. |
 | `EndingScript.cpp`, script interpreter | 1696B / 1696B frontier | Complete code/alignment + 18-entry table, 88 fields declared; field placement differs from offset 609. |
+| Same source, global image-loading copy | Exact 82B / four fields at 0x00413110 | Unreferenced full copy; independent primary-TU owner. |
 | Same source, global image loader | Exact 82B / four fields at 0x004140C0 | Actual zero-argument worker reads global state; explicit ThreadInf callback interface cast. |
 | Same source, state image loader | Exact 76B / three fields at 0x00414120 | Private state input EAX; no observed incoming references. |
 
@@ -225,10 +228,10 @@ drivers predate the merged module; use the canonical recipe below.
 
 ## Ending script: current work and next difference
 
-EndingScript.cpp/.hpp maintain the full 1696B interpreter plus two image loaders.
-The 82B global-state worker and 76B state-argument companion are exact; the
-interpreter remains a frontier despite equal size. Its first field placement
-mismatch is candidate 610 versus target 609. Dispatch cursor/opcode registers,
+EndingScript.cpp/.hpp maintain the full 1696B interpreter plus three image loaders.
+The 82B global-state worker, its independent unreferenced 82B copy at 0x00413110
+and 76B state-argument companion are exact. The interpreter remains a frontier
+despite equal size. Its first field placement mismatch is candidate 610 versus target 609. Dispatch cursor/opcode registers,
 wait-count register, case 6 SFX block placement and reset/x87 scheduling differ.
 Keep the full 72B/18-DWORD local jump table and all 88 address fields.
 
@@ -238,7 +241,8 @@ A large inline-marked reset wrapper stayed outlined. Constant-only BGM calls
 removed required arguments; factory-only screen-effect use chose EDI for type.
 The maintained context preserves the full interfaces and EDI priority. An explicit
 instruction local and reversing slow-add source operands did not improve code;
-do not repeat these as spelling searches. Shared providers are unchanged.
+do not repeat these as spelling searches. ANM, timer, thread and sound bodies
+are unchanged.
 
 Target evidence: `.analysis/ending-script-run-{review,disassembly,code-span,table-and-constants}.txt`,
 `ending-script-timer-and-pause-constants.txt`, `ending-image-thread-{span,review}.txt`.
@@ -249,17 +253,18 @@ Target CRT startup pushes the argument then hands the return value to endthreade
 which calls ExitThread; see `ending-thread-{start-review,crt-startup-review,crt-exit-review}.txt`.
 Native product/runtime validation is still outstanding.
 
-Canonical producer: `.analysis/ending-script-canonical-build.log`.
-Results: `.analysis/ending-script-canonical-UNIT.json` for the three selectors below.
+Current producer: `.analysis/ending-inline-tick-canonical-build.log`.
+Results: `.analysis/ending-inline-tick-canonical-UNIT.json` for the four script selectors below.
 This is one 24-TU context; its real EndingInitialization/ThreadInf providers retain
 /EHsc, and existing providers keep their established profiles. Changes to any of
-these shared inputs also require these three comparisons.
+these shared inputs also require these four comparisons.
 
 ## Ending work: current state construction and next difference
 
 EndingInitialization.cpp/.hpp now maintain the full state constructor, owner
-initializer, Calc and callback. Only the 50B callback is exact. The constant-one
-draw callback at 0x00413720 keeps its independent credit. The 0xF0 state now has a
+initializer, Calc and callback. Calc is now exact over 116B/five fields; the 50B
+callback remains exact. TickEndingState adds a 32B/two-field exact owner.
+The constant-one draw callback at 0x00413720 keeps its independent credit. The 0xF0 state now has a
 real ThreadInf-compatible member at +0xD0 and an unknown DWORD at +0xEC; class/TU
 identity remains provisional. Its constructor builds members, memsets all 0xF0
 bytes, creates scripts **68+i**, performs three ID resolutions per VM, writes
@@ -271,7 +276,9 @@ ordinary bytes (offsets 278..281). Target copies returned ID ESI into ECX before
 storing the slot; source stores then reloads ECX from the slot. Keep it a frontier.
 A real /GL provider naturally recovers the two-stack call and RET 8; initializer
 is now 521/521B, still rejected for other field/instruction placement. Calc is
-116/116B with reversed completion/update blocks; callback still passes.
+116/116B and now exact: a shared inline script/timer sequence restores the
+observed update-first block layout. Its complete standalone copy at 0x00413A00
+normalizes completion to one and otherwise increments the captured state timer.
 
 The inlined ThreadInf provider must retain /EHsc in this context. Target FuncInfo
 at 0x004AE17C ends one; default-EH ThreadInf changes the /EHsc constructor's descriptor
@@ -279,9 +286,9 @@ to zero and adds a three-byte exit state write. A same-primary-object control
 isolates that provider change. Primary without /EHsc loses the target EH frame.
 Do not change unrelated ThreadInf contexts from standalone byte similarity alone.
 
-Producer: `.analysis/ending-state-final-canonical-build.log`.
-Final results: `.analysis/ending-state-final-UNIT.json` for the four selectors below.
-Constructor/owner metadata is `.analysis/ending-state-final-owners.json`.
+Current producer: `.analysis/ending-inline-tick-canonical-build.log`.
+Current results: `.analysis/ending-inline-tick-canonical-UNIT.json` for the five initialization selectors below.
+Current owners/fields are `.analysis/ending-inline-tick-canonical-owners.json`.
 Control: `.analysis/ending-state-thread-default-control.log` and
 `ending-state-thread-eh-control.json`. Target evidence includes
 `ending-state-eh-{handler,info}-bytes.txt`, `ending-state-member-review.txt`,
@@ -294,30 +301,35 @@ The constructor still needs the first ID value forwarding. Explicit first lookup
 from the named result changes register allocation; raw IDs/scalar lookup parameters retain the
 four-byte difference. A snapshot before the slot store worsens allocation; typed
 mode fields without the snapshot give 734B. Neither private form was adopted.
-Do not repeat those as spelling searches. Existing Calc
-experiments remain positive guard 114B, ternary 117B, result local 123B; retained
-early completion guard 116B reverses target blocks. Read the final knowledge section.
+Do not repeat those as spelling searches. Earlier Calc guard/ternary/result-local
+forms did not recover layout; the observed shared tick wrapper now does.
+For interpreter work, duplicating case 6 cleanup and co-locating the real hold-frame
+function also left the same code differences. The callee uses ECX/EAX and preserves
+EDX; no missing EDX clobber explains the caller register choice. Read the latest
+knowledge section. Future destructor integration must use real providers; the old
+EndingIceWave probe contains synthetic GetTickCount support bodies.
 
 ## Rebuild only the affected scope
 
 EndingScript source/header/probe edits affect only its new 24-TU context:
 
 ```bash
-flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-script-run --unit ending-image-load-thread --unit ending-image-load
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-script-run --unit ending-image-load-thread --unit ending-image-load --unit ending-image-load-global-copy
 ```
 
-Compare all three with `compare-linked-function.py --unit NAME`; both image loaders
-must remain exact, while the interpreter currently rejects for field positions.
+Compare all four with `compare-linked-function.py --unit NAME`; all three image
+loaders must remain exact, while the interpreter rejects for field positions.
 
 EndingInitialization source/header/probe edits affect its original eleven-TU context
-and the new script context above (seven primary owners total):
+and the new script context above (nine primary owners total):
 
 ```bash
-flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-owner-initialize --unit ending-owner-calc --unit ending-owner-calc-callback --unit ending-script-state-constructor
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit ending-owner-initialize --unit ending-owner-calc --unit ending-owner-calc-callback --unit ending-script-state-constructor --unit ending-state-tick
 ```
 
-Also build the three script selectors above, then compare all seven selectors.
-The callback and two image loaders must remain exact; the four frontiers reject.
+Also build the four script selectors above, then compare all nine selectors.
+Calc, tick, callback and three image loaders must remain exact; the initializer,
+constructor and interpreter frontiers reject.
 The original ten support TUs include real ThreadInf (/EHsc), Chain,
 GameErrorContext, ZunTimer and ANM core providers. Changes to those shared inputs
 also reach the script context; scene mesh/effect/ring body-only edits do not.

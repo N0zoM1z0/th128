@@ -518,7 +518,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00413080,0x00413088,reviewed,high,end-sub-get-flag1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413090,0x00413099,reviewed,high,end-sub-get-flag2-boundary,Verified exact VC10 /GL linked-pe extent
 0x004130A0,0x00413106,reviewed,high,end-mgr-load-file-boundary,Verified exact VC10 /GL linked-pe extent
-0x00413110,0x00413161,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00413110..0x00413161 (82 bytes) ends with ret; then padding-then-start 0x00413170; WEAK: no call, jump, pointer or vtable reference found"
+0x00413110,0x00413161,reviewed,medium,ending-image-load-global-copy-boundary,"Hash-attested explicit 82B span0x413110..0x413161 through ordinary RET, no incoming/interior references; CC-delimited before0x413170. Complete body and four fields duplicate the global worker semantics."
 0x00413170,0x0041317B,reviewed,high,end-mgr-is-flag0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413180,0x00413188,reviewed,high,end-mgr-is-flag1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413190,0x00413195,reviewed,high,end-offset-3368-get-boundary,Verified exact VC10 /GL linked-pe extent
@@ -534,7 +534,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004136E0,0x00413711,reviewed,high,ending-owner-calc-callback-boundary,Hash-attested explicit 50B span 0x004136E0..0x00413711; no external interior references; entry referenced by initializer callback assignment; neighboring padding on both sides.
 0x00413720,0x00413725,reviewed,high,ecl-ret1-413720-boundary,Verified exact VC10 /GL linked-pe extent
 0x00413730,0x004139F9,reviewed,high,ending-script-state-constructor-boundary,Hash-attested complete 714B 0x00413730..0x004139F9; no external interior references; only direct caller 0x004133B7; RET 8 followed by six padding bytes.
-0x00413A00,0x00413A1F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00413A00..0x00413A1F (32 bytes) ends with ret; then adjacent-start 0x00413A20; WEAK: no call, jump, pointer or vtable reference found"
+0x00413A00,0x00413A1F,reviewed,medium,ending-state-tick-boundary,Hash-attested explicit 32B span 0x413A00..0x413A1F; no incoming/interior references; RET followed immediately by interpreter0x413A20. Calls Advance413A20 and Increment402AC0.
 0x00413A20,0x004140BF,reviewed,high,ending-script-run-boundary,Attested full code span 0x413A20..0x414077 includes 3B alignment; 18 DWORD table at 0x414078..0x4140BF belongs to this 1696B owner. All 18 apparent Ghidra external interior references originate in that owned table. Neighbor begins 0x4140C0.
 0x004140C0,0x00414111,reviewed,high,ending-image-load-thread-boundary,"Attested explicit span 0x4140C0..0x414111, 82B through RET; no external interior references. One address reference from script opcode7; next aligned entry 0x414120."
 0x00414120,0x0041416B,reviewed,medium,ending-image-load-boundary,"Attested complete 76B function 0x414120..0x41416B through RET, no external interior references or callers, CC padding before next entry0x414170. Reads state pointer in EAX."

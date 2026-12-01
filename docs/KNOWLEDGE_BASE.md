@@ -7862,3 +7862,70 @@ sources and receipts are unchanged; the constructor remains a four-byte frontier
 The two new exact owners add 158B: totals are 1533 functions / 121345B, including
 1498 authored functions / 119950B. The three new source mappings give 1662 mappings
 and 128 authored frontiers. Generated progress remains ledger-derived.
+
+## 2026-12-01: observed tick wrapper recovers exact Ending Calc
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM /GL, preserving the observed
+script/timer wrapper recovers the complete 116B EndingOwner::Calc at 0x00413650.
+All five fields replay and all ordinary bytes agree. Its shared inline sequence
+also has a complete 32B standalone owner at 0x00413A00, with two exact call fields.
+The additional global image-loading copy at 0x00413110 is exact over 82B/four
+fields. Three new rows add 230B; this does not close the 1696B interpreter frontier
+or validate a native game product.
+
+The [32B target span](../.analysis/ending-state-cleanup-wrapper-span.txt) executes
+AdvanceEndingScript on the captured state, returns **one** on script completion,
+otherwise increments the state's first timer and returns zero. It has no observed
+incoming/interior references. Its body appears inline at the beginning of the
+116B owner Calc. The maintained TickEndingState API and shared inline
+implementation preserve that source structure. The owner then increments its
+frame counter, reloads its current state flags, applies the twelve-frame skip
+condition and selects the completion scene. The direct comparison form previously
+emitted completion before update; retaining this real helper restores the target's
+update-first layout naturally, without changing flags, compiler options or ABI.
+The original class/TU names remain unproved.
+
+The [82B copy](../.analysis/ending-loading-entry-span.txt) is CC-delimited and has
+no observed incoming/interior references. It reads global Ending state and has the
+same complete behavior as the already exact worker at 0x004140C0, including
+PreloadAnm, async-flag clear and captured GUI VM interrupt/ID clear. It is maintained
+as LoadEndingImageFromGlobal; /OPT:NOICF retains its independent public contribution.
+Why the original retains both copies is unknown. No new target code or data is
+embedded, and neither unused owner proves a reachable runtime path.
+
+The [hold-frame callee review](../.analysis/ending-wait-hold-callee-review.txt)
+confirms 0x004141A0 has exactly four calls, all inside the interpreter. Its 26B body
+uses ECX for bit index and EAX for mask/result and preserves EDX. The real provider
+in the current context emits the same instructions, so the interpreter's EDX
+versus EDI wait-count choice is not explained by a missing target EDX clobber.
+Duplicating case 6 cleanup had no code effect. Moving the identical real hold
+function into the primary TU, omitting the separate provider, also left the
+interpreter at 1696B with the same fields and code differences; the hold function
+remained 26B. These private variants were not adopted. Do not change calling
+conventions or invent clobbers to make this caller fit.
+
+Private experiments: `.analysis/ending-script-{duplicate-clear,local-hold}.log`,
+`ending-script-{baseline,local-hold}-code-diff.txt`, and
+[successful tick diagnostic](../.analysis/ending-inline-tick.log).
+The code-only diagnostic excludes the already reviewed 72B relocated table from
+instruction alignment to avoid false decoded instructions; it still reports the
+whole 1696B owner and all 88 fields. It is not an acceptance lane.
+
+The new source/header edits reach exactly the existing eleven-TU initialization
+context and the 24-TU script context. Both were cold-built once and all nine primary
+owners compared. Final producer is
+[ending-inline-tick-canonical-build.log](../.analysis/ending-inline-tick-canonical-build.log);
+results are `.analysis/ending-inline-tick-canonical-UNIT.json` for initialization,
+Calc, callback, constructor, tick, interpreter and three image loaders. The 50B
+callback and previous 82B/76B image loaders remain exact. The initializer remains
+521/521B with field-placement rejection, constructor remains 714/714B with four
+ordinary differences, and interpreter remains 1696/1696B with field-placement
+rejection. Exact additions require the full receipts/comparisons, not the private
+normalized diagnostic.
+
+The reviewed global destruction entry at 0x00413630 remains unmapped. Its 27B
+body snapshots the global owner in EBX, calls the destructor at 0x004133E0 and
+deletes the captured pointer, with two call sites inside 0x004358E0. Before using
+the older EndingIceWave context for new lifecycle credit, replace its synthetic
+GetTickCount-based support implementations with real providers. This checkpoint
+uses none of those synthetic bodies and changes no historical result.

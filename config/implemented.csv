@@ -1581,6 +1581,7 @@ th128::InitializeGuiResources
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadEndingImage
+th128::LoadEndingImageFromGlobal
 th128::LoadingScreenState::Finish
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
@@ -1631,6 +1632,7 @@ th128::StageFogStep::Step
 th128::StartGuiDialog
 th128::StartSceneFlash30
 th128::Tc1UpdateDigitSprites
+th128::TickEndingState
 th128::TimedBulletMove::MoveAndResetTimer
 th128::TitleInf::Create
 th128::TitleInf::TitleInf

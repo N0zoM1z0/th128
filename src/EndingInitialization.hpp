@@ -50,6 +50,7 @@ extern char g_EndingPath[260];
 extern unsigned int g_EndingSupervisorFlags, g_EndingInput;
 extern int g_EndingNextScene;
 int __stdcall AdvanceEndingScript(EndingScriptState *state);
+int TickEndingState(EndingScriptState *state);
 int __stdcall InitializeEndingOwner(EndingOwner *owner);
 int __fastcall EndingCalcCallback(void *owner);
 int __fastcall EndingDrawCallback(void *owner);
