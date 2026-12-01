@@ -6677,7 +6677,7 @@ independent Y increment. SetRectangle produces a planar grid; both modes
 write the vertex and backing-position Z values to zero.
 
 A real three-element float displacement buffer is a useful compiler finding.
-A struct-only candidate had no GS cookie, chose an EAX Calc receiver and
+A non-POD vector candidate had no GS cookie, chose an EAX Calc receiver and
 needed a seven-byte ECX-to-EAX adapter. Using the actual coordinate buffer
 passed to D3DXVec3Normalize recovers GS and a natural ECX receiver, making
 the probe adapter five bytes. Sharing that live buffer between both modes
@@ -6692,7 +6692,7 @@ Valid bounded diagnostics:
 
 | Source experiment | Calc candidate | Finding |
 | --- | --- | --- |
-| Struct-only displacement | 1846B / 496 instructions | No GS; EAX receiver; adapter 7B |
+| Non-POD vector displacement | 1846B / 496 instructions | No GS; EAX receiver; adapter 7B |
 | Float buffer confined to mode two | 1856B / 497 | GS and adapter 5B; frame 0x4C |
 | Separate early returns/common finish | 1833B / 490 | Target guard/exit structure recovered |
 | Real VM support and POD phase pair | 1833B / 490 | Pair copy uses integer moves; frame remains 0x4C |
@@ -6758,7 +6758,74 @@ scripts/repo-python scripts/compare-linked-function.py --unit scene-mesh-set-rec
 
 Both are expected rejections until the remaining differences are explained.
 Keep the real callback's ECX interface and shared live buffer. Do not repeat
-the struct-only displacement, scalar-only phase copy or grid-step-object
+the non-POD vector displacement, scalar-only phase copy or grid-step-object
 experiments as standalone explanations, change profiles to fit the frame,
 or crop the owned gap/extent. Header edits additionally require the seven
 existing contexts and all nine exact consumers.
+
+
+### Scene rectangle address replay and the ordered Calc weight test
+
+For Japanese TH128 v1.00a under VC10 RTM /GL, scalar rectangle step locals
+recover every address-field offset in the complete 303B owner at 0x00412550.
+The strict result is still **mismatch: 12 bytes**, with all six address fields
+replayed, primary PDB ownership retained, and 107 instructions matching the
+target count. This is a source improvement, not exact credit. Evidence:
+`.analysis/scene-rectangle-refinement-canonical.log`; source diagnostic:
+`.analysis/scene-rectangle-scalar-step.{cpp,log}`.
+
+The remaining normalized differences are just these four instructions:
+
+| Addition | Candidate | Target |
+| --- | --- | --- |
+| Y load | `fld st(3)` | `fld dword ptr [ebp-8]` |
+| Y add | `fadd dword ptr [ebp-8]` | `fadd st(4)` |
+| X load | `fld st(4)` | `fld dword ptr [ebp-0xc]` |
+| X add | `fadd dword ptr [ebp-0xc]` | `fadd st(5)` |
+
+The byte differences occupy offsets 230..234 and 259..265. Reversing source
+addition operands, explicit double promotion of the additions, a natural
+stdcall free-function interface, a real generic caller, and a direct vertex
+position view all retain the same four differences. Double step locals instead
+produce 330B / 121 instructions; retain float steps. The read-only TH11
+StageMesh source suggested the scalar-step lifetime hypothesis; only the
+TH128-local target and VC10 comparisons establish this result. TH11 constants,
+compiler profiles, force-inline hints and volatile stores were not adopted.
+Private evidence: `.analysis/scene-rectangle-{add-order,promoted-add,free-api,
+double-stride,generic-consumer,vertex-position-view}.{cpp,log}`.
+
+Calc also contained a real floating-point predicate error. At 0x00403EF0 the
+target loads weight, compares it with zero at 0x00403EF4, then tests AH bit 0
+at 0x00403EFA and jumps to alpha-zero on C0. Less-than and unordered/NaN both
+take that path. The previous `if (weight < 0) ... else ...` incorrectly let
+unordered values enter the displacement/color branch. The maintained ordered
+`if (weight >= 0) ... else ...` preserves the target decision. Do not revert
+it to reduce candidate size. Target evidence:
+`.analysis/scene-calc-disassembly.txt`; candidate:
+`.analysis/scene-calc-ordered-weight.{cpp,log}`.
+
+With both changes, the complete Calc candidate is 1834B / 485 instructions,
+versus target 1831B / 484. Its frame remains 0x4C versus 0x44. The four-TU
+canonical build completed in `.analysis/scene-calc-refinement-canonical-build.log`;
+`.analysis/scene-calc-refinement-canonical.log` correctly rejects the owned
+extent size. No crop, profile change or relocation omission was used.
+
+Additional bounded diagnostics, all retaining the ordered weight predicate:
+
+| Source hypothesis | Calc result | Decision |
+| --- | --- | --- |
+| Guarded loops/common indices and hoisted row work | 1850B / 489 instructions | No frame improvement; reject |
+| Plain POD EndVec3 displacement | 1834B / 485 | Same GS/ECX code as float array; array syntax alone is not the explanation |
+| Separate camera-zero and relative vectors | 1838B / 486 | No improvement; retain initialized carried Z |
+| Packed BGRA union vertex view | 1823B / 482 | Changes relative-vector copies away from target; size alone is insufficient |
+
+Evidence: `.analysis/scene-calc-{guarded-loops,pod-displacement,scoped-relative,
+color-union}.{cpp,log}`. These private drivers verify the current canonical
+receipt and reuse all three support objects (real probe, Rng.cpp and
+AnmVmScript.cpp); the generic-consumer diagnostic recompiles its changed probe.
+Only the ordered predicate and scalar float rectangle steps are maintained.
+No shared header, support source, tool or exact ledger changed; the affected
+replay was limited to this four-TU family and its two full owners. Totals remain
+1523 exact functions / 118220B. Next investigate the x87 addition operand
+selection or the Calc local/copy lifetimes from real source/consumer evidence,
+using the two canonical commands above after a source change.

@@ -44,14 +44,17 @@ void SceneMesh::Hide() {
 void SceneMesh::SetRectangle(float x, float y, float width, float height) {
     if (cols == 0)
         return;
+    EndVec3 position;
+    position.x = (float)(x + 192.0 + 128.0);
+    float originY = (float)(y + 16.0);
+    position.y = originY;
+    position.z = 0.0f;
+    float stepX = width / (int)((unsigned int)cols - 1u);
+    float stepY = height / (int)((unsigned int)rows - 1u);
     EndVec3 *p = positions;
-    EndVec3 position = { (float)(x + 192.0 + 128.0), (float)(y + 16.0), 0.0f };
-    float startY = position.y;
-    width /= (cols - 1);
-    height /= (rows - 1);
     EndMeshVert *v = verts;
     for (int i = 0; i < cols; ++i) {
-        for (int j = 0; j < rows; ++j) {
+        for (int j = 0; j < rows; ++j, ++p, ++v) {
             *p = position;
             v->pos = position;
             v->u = (float)(p->x / 640.0);
@@ -60,12 +63,10 @@ void SceneMesh::SetRectangle(float x, float y, float width, float height) {
             if (v->v < 0.0f) v->v = 0.0f;
             v->color = 0xFFFFFFFFu;
             v->rhw = 1.0f;
-            position.y += height;
-            ++p;
-            ++v;
+            position.y += stepY;
         }
-        position.y = startY;
-        position.x += width;
+        position.y = originY;
+        position.x += stepX;
     }
     CopyPairs();
 }
@@ -175,9 +176,7 @@ int SceneFlashOwner::Calc() {
                     float distanceSquared = relative.x * relative.x + relative.y * relative.y;
                     float weight = (float)(radiusSquared - distanceSquared);
                     unsigned char *color = reinterpret_cast<unsigned char *>(&v->color);
-                    if (weight < 0.0f) {
-                        color[3] = 0;
-                    } else {
+                    if (weight >= 0.0f) {
                         weight = (float)(weight / radiusSquared);
                         v->color = 0xFFFFFFFFu;
                         color[3] = 0x60;
@@ -195,6 +194,8 @@ int SceneFlashOwner::Calc() {
                         v->pos.y += displacement[1];
                         v->pos.z = 0.0f;
                         p->z = 0.0f;
+                    } else {
+                        color[3] = 0;
                     }
                     angles.x = NormalizeAngle((float)(angles.x + 1.5707963705062866));
                     angles.y = NormalizeAngle((float)(angles.x - 0.6981317400932312));

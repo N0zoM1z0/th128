@@ -3,8 +3,11 @@
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
 Latest source work: complete scene Calc (1831B target) and rectangle setup
 (303B target) frontiers in SceneCalc.cpp. Canonical comparisons reject both;
-exact totals remain unchanged. The shared live geometry buffer recovers GS
-and the real ECX Calc entry, but its frame is still eight bytes too large.
+exact totals remain unchanged. Rectangle now replays all six address fields
+and differs in 12 bytes at two x87 additions. Calc now preserves the target's
+ordered nonnegative-weight test, including its unordered/NaN rejection. Its
+shared live geometry buffer recovers GS and the real ECX entry, but the frame
+is still eight bytes too large.
 Latest exact work: scene initialization (622B) and its two Calc/Draw entries
 (5B each), adding 632B / three functions. The existing 299B STD loader now
 uses real FileSystem/ANM APIs under its retained `cbf-load-std` unit ID,
@@ -26,21 +29,31 @@ carry no exact credit.
 ## Latest work
 
 - `src/SceneCalc.cpp`: full `scene-calc` frontier, 1831B / 57 fields including
-  the five-byte gap Ghidra omitted. Candidate is 1833B / 485 instructions
+  the five-byte gap Ghidra omitted. Candidate is 1834B / 485 instructions
   versus 484, frame 0x4C versus 0x44. It implements guards, background/script
   and world/overlay VM updates, camera publish, CardInf-controlled mesh
   visibility, both distortion modes, phase/RNG updates and the frame counter.
   Its complete 303B / six-field `scene-mesh-set-rectangle` helper also has
-  matching size/instruction count but wrong field/spill/x87 order. Neither
-  earns byte credit. Results:
-  `.analysis/scene-calc-canonical-compare.log` and
-  `.analysis/scene-mesh-rectangle-canonical-compare.log`.
+  matching size/instruction count, all six fields replayed, and 12 remaining
+  byte differences at the Y/X additions. Scalar step locals recover the
+  target spills; four normalized instruction differences remain. Neither
+  earns byte credit. Current results:
+  `.analysis/scene-calc-refinement-canonical.log` and
+  `.analysis/scene-rectangle-refinement-canonical.log`.
+
+  Target 0x00403EFA tests C0 after comparing weight with zero; unordered
+  values follow the alpha-zero path too. The maintained `weight >= 0`
+  condition fixes the previous inverted-negative test. Keep this semantic
+  correction even though it increases candidate size by one byte. New
+  guarded-loop, POD-vector, color-union and rectangle consumer/view
+  diagnostics did not explain the remaining frame or addition order. See
+  the final knowledge section before repeating them.
 
   A genuine three-element float buffer recovers the GS cookie and ECX
   receiver without ABI hints. Sharing it across both modes keeps mode-one
   sine work before the interior-vertex test and removes most of the extra
   instructions. Its five-byte probe adapter now agrees diagnostically.
-  Struct-only displacement, scalar-only phase loads and the grid-step
+  Non-POD vector displacement, scalar-only phase loads and the grid-step
   object did not solve the owner. Two incomplete private pair contexts were
   discarded; use only the fresh four-TU/canonical logs described in the
   latest knowledge section.
