@@ -494,8 +494,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412B40,0x00412B42,reviewed,high,anm-vm-effect-noop-412b40-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412B50,0x00412C7F,reviewed,high,ow17-start-ring-effect-green-boundary,target-exact
 0x00412C80,0x00412D3A,reviewed,high,start-anm-vm-effect-06-boundary,Complete 187-byte body between padding; referenced from the effect table at 0x004B1EB4.
-0x00412D40,0x00412D97,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00412D40..0x00412D97 (88 bytes) ends with ret; then padding-then-start 0x00412DA0
-0x00412DA0,0x00412DE8,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs datax1; descent body 0x00412DA0..0x00412DE8 (73 bytes) ends with ret; then padding-then-start 0x00412DF0
+0x00412D40,0x00412D97,reviewed,high,scene-effect-emission-update-boundary,"Attested full contiguous 88B owner 0x00412D40..0x00412D97, one effect-table data reference at 0x004B1EB8, no external interior references, following padding and both physical return paths reviewed."
+0x00412DA0,0x00412DE8,reviewed,high,scene-effect-emission-draw-boundary,"Attested explicit complete 73B span 0x00412DA0..0x00412DE8; Ghidra has no function here. One effect-table data reference at 0x004B1EBC, zero external interior references, padding before/after and final physical return reviewed; no database mutation."
 0x00412DF0,0x00412DF2,reviewed,high,anm-vm-effect-noop-412df0-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412E00,0x00412E02,reviewed,high,anm-vm-effect-noop-412e00-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412E10,0x00412E12,reviewed,high,end-get-0-boundary,Verified exact VC10 /GL linked-pe extent

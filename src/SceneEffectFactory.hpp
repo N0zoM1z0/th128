@@ -41,6 +41,8 @@ struct SceneEffectOwner {
     int unknown14;
     SceneEffectLink meshes;
 };
+int __fastcall SceneEffectEmissionCallback(AnmVm *vm);
+int __fastcall SceneEffectEmissionDrawCallback(AnmVm *vm);
 extern SceneEffectOwner *g_SceneEffectOwner;
 extern SceneEffectDefinition g_SceneEffectDefinition;
 typedef char EffectOwnerResourceOffset[(offsetof(SceneEffectOwner, resource) == 0x10) ? 1 : -1];

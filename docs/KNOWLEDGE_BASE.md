@@ -7476,3 +7476,69 @@ owner is the 88B emission callback at 0x00412D40; its reviewed instructions are
 in `.analysis/scene-effect-dispatch-review.txt`. Model its +0x4AC context and
 embedded timer naturally, verify the double at 0x004A68F8, and link the real
 ZunTimer implementation before judging its private timer receiver.
+
+### Exact effect-06 emission drawing and update frontier
+
+Japanese TH128 v1.00a, pinned VC10 RTM `/GL /EHsc /O2 /Ob1 /Oy-`:
+SceneEffectEmissionDrawCallback at 0x00412DA0 is **exact over all 73B and four
+address fields**. Evidence: `.analysis/scene-effect-emission-draw-canonical.result.json`;
+producer: `.analysis/scene-effect-emission-canonical-build.log`. Both manager
+loads and the real ApplyState / DrawFilledCircle call identities replay with
+zero byte differences. The 348B factory remains exact over seventeen fields
+in `.analysis/scene-effect-emission-factory-canonical.result.json`.
+
+Ghidra has no function at the drawing entry; the completed, attested explicit
+73B review is `.analysis/scene-effect-emission-draw-span.txt`. It includes
+both padding neighbors, the effect-table reference and zero external interior
+references, without changing the database. The earlier `review` query only
+reported the label/reference and did not provide a function body. Keep those
+observations distinct.
+
+Drawing captures the extraData context, applies the VM render state, reloads
+the manager and draws a 32-segment filled circle at context x/y with scale as
+radius, zero angle and both full colors, then returns zero. Real AnmDraw.cpp
+and AnmWave3.cpp implementations recover the private manager/VM and circle
+register interfaces; the new context does not use the old wave's stub bodies.
+
+The 0x2C-byte context matches the independently exact StartAnmVmEffect06 at
+0x00412C80: position +0, ZunTimer +0xC, scale +0x20, DWORD colors +0x24/+0x28.
+The successful attested `.analysis/scene-effect-definition-records.txt` read
+binds the first record at 0x004B1E98 to red-ring callbacks (start 0x00412830,
+update 0x00412970, draw 0x00412B00). The next record at 0x004B1EB0 binds the
+existing initializer and new emission update/draw entries. This is target
+observation, not additional data or callback exact credit.
+
+The complete 88B update at 0x00412D40 is now maintained as a **87B frontier**.
+Below age 50 it emits two red-ring effects when current differs from previous,
+subtracts double 1.5 from scale, adds three to the high byte of color2 and calls
+the real timer increment; age 50 or later returns one. The double is verified
+by `.analysis/scene-effect-emission-constant.txt`. Its strict rejection is
+`.analysis/scene-effect-emission-update-canonical.result.json`; the complete
+87B PDB owner is in `scene-effect-emission-update-canonical-owner.json`.
+Size rejection occurs before replaying its four declared target fields.
+
+The remaining update difference is the cached current load: source loads EAX
+before the threshold comparison, whereas target compares memory first and
+loads current again on the active path. Positive guard placement restores
+target branch layout, but not that read pattern. Frame/alive predicates,
+DWORD color with byte view, and a separate callback TU retain 87B. A result
+variable gives 82B and a shared epilogue instead of the target's two returns.
+Private same-stem evidence is `scene-effect-emission{,-positive-guard,
+-frame-predicate,-alive-predicate,-color-view,-split,-return-value}.log`.
+
+A directed real-timer API measurement distinguishes provider eligibility:
+`timer-guard` uses ZunTimer::operator< and gives 93B with an actual call under
+/Ob1; caller-only /Ob2 (`timer-inline`) still gives 93B. /Ob2 on both caller
+and timer provider (`timer-provider`) permits inlining but returns to the same 87B
+cached-load candidate. No policy change was adopted, and this does not explain
+the original source/TU pipeline. All logs have the `scene-effect-emission-`
+prefix below `.analysis/`; do not repeat these flags as a one-byte fix.
+
+One thirteen-TU canonical context now covers exact factory, frontier update
+and exact draw. It adds real ZunTimer, AnmDraw and AnmWave3 source; all retain
+/GL and their recorded support profiles. Only affected source was cold-built;
+no shared implementation changed. Future mesh edits reach this thirteen-TU
+context plus its original eight-TU context: five owners / twenty-one TUs.
+Totals become 1529 exact functions / 121093B, including 1494 authored functions
+/ 119698B, with 1651 source mappings and 121 authored frontiers. The existing
+initializer and no-op callbacks receive no duplicate credit.
