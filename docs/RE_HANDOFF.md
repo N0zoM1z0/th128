@@ -127,9 +127,11 @@ mkdir -p .analysis/restored
 tar -xJf .analysis/archive/analysis-retired-2026-12-02.tar.xz -C .analysis/restored .analysis/enemy-world-id-type
 ```
 
-Build/analysis directory usage fell by about **278 MiB**. Target/tool/prefix/
-project sizes were unchanged. Git objects are compacted without pruning
-objects or expiring reflogs. The original draft files and ECL dirty edit were
+Build/analysis directory usage fell by about **278 MiB**; Git object packing
+saved another **74 MiB** (about **79 MiB → 4.4 MiB**), for about **352 MiB**
+released in total, including archive storage. Target/tool/prefix/project
+sizes were unchanged. Git objects were compacted without pruning objects or
+expiring reflogs. The original draft files and ECL dirty edit were
 content-checked after cleanup. Treat the dirty ECL probe and untracked drafts
 as unvalidated experiments; they confer no exact credit.
 
