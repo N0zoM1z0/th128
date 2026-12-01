@@ -3,6 +3,25 @@
 Updated 2026-12-01 after the complete bounded item/collision replay.
 Exact remains **1534 / 121396B**; native product closure is still open.
 
+## Active rectangle collision join
+
+After pushed checkpoint `474bcce`, two more complete owners are being joined:
+rectangle **0x0043C410 / 350B / five fields**, centered rotated box
+**0x0043CB30 / 660B / six fields**. The Player view now exposes observed
++0xF1C/+0xF28 bounds. Fixed graze fallback is +/-24, independently read;
+the centered owner uses +/-length/2 on X and +/-width/2 on Y. No incoming
+reference for the latter was found; its retention/ownership remains open.
+See the latest [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) section for full evidence.
+
+The first current collision context is cold-building in tool session 42301,
+log `.analysis/enemy-rectangle-collision-build.log`. Scope
+`.analysis/enemy-rectangle-affected-units.json` selects **16 frontiers /
+six linked contexts**, with no accepted owner. After inspecting that first
+context, complete the other five unchanged inputs. Source/probe/header and
+new ledgers are pending. The prior replay below belongs to `474bcce` inputs.
+Do not start another reset replay or repeat the unchanged radius-accessor
+hypothesis: it produced byte-identical 226B circle code and was unadopted.
+
 ## Current checkpoint and comparison scope
 
 The timer flag repair is committed and pushed as `a4dbb82`: remove only
@@ -25,7 +44,7 @@ cold-built **14 enemy owners / six contexts** against the maintained member
 model. All 14 completed with nonexact rejection; no infrastructure error or
 new exact candidate was found. Replacing the old 11 enemy results gives
 **117 owners / 44 contexts** of effective final affected coverage.
-No replay or compiler process from this checkpoint remains running.
+No replay from that earlier checkpoint remains running.
 
 Evidence below is private under `.analysis/`:
 

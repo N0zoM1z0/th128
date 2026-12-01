@@ -9671,3 +9671,57 @@ full replay differences** and six differing field positions:
 `enemy-hit-canonical-complete-diagnostic.json`. No match row changed;
 **1534 exact / 121396B** remains the canonical total. The native product is
 not closed by these linked-family frontiers.
+
+
+## Stored rectangle bounds and centered player collision owner
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: the complete **350B** owner at
+0x0043C410 compares a centered enemy rectangle against player bounds at
+**+0xF1C/+0xF20** (minimum X/Y) and **+0xF28/+0xF2C** (maximum X/Y).
+It halves incoming size components in extended precision, then rounds each
+computed boundary to float. Four direct references come from the reviewed
+1804B owner at 0x00408640. Target size is in EAX, position in EDX, global
+player in ECX, plain RET. Source member ownership is a hypothesis, not
+original naming evidence.
+
+If the initial rectangles miss, this owner replaces the enemy bounds with
+a **fixed +/-24** square around its position and retries overlap for return
+2. It does not add 24 to enemy half-size. Initial overlap passes the common
+GUI/state/flag guards and returns 1 even if positive protection suppresses
+the hit reaction. Equality stays inside the range; ordered rejection tests
+preserve target unordered behavior. Full target instructions, complete
+extents, no interior references, adjacent bytes and incoming references:
+`.analysis/enemy-collision-rectangle-callers-review.{txt,log}`.
+
+The separate **660B** owner at 0x0043CB30 has the same trig/float boundaries
+as the existing 644B rotation owner, but both enemy axes are centered:
+**X=[-length/2,+length/2], Y=[-width/2,+width/2]**. The 644B owner instead
+uses X=[0,length]. Outer player extents are 16 times its +0xF34/+0xF38
+values; inner checks use those values directly. Outer-only overlap returns
+2; positive protection returns 0. The complete target keeps its player in
+ESI and position in EAX, then cleans three float stack arguments. No incoming
+reference was found by the full function query; original retention and class
+ownership remain open. Do not replace its explicit receiver with the global
+merely because other collision owners specialize that way.
+
+The fixed-square literal is independently read as binary64 **24.0**, bytes
+`0000000000003840`; half is binary64 0.5. Evidence:
+`enemy-collision-rectangle-constants.{txt,log}`. Exhaustive fields decoded
+from the cached attested instruction extents are **5** for rectangle and
+**6** for centered box, in `enemy-rectangle-target-fields.json`.
+Maintained source/API probes and complete frontier recipes now cover both
+owners; the partial Player view names only the four newly observed bounds,
+leaving +0xF24/+0xF30 unknown. Current affected scope is **16 frontier owners /
+six contexts**, `enemy-rectangle-affected-units.json`. Compilation/comparison
+is pending; no exact row changes.
+
+An ordinary inline `CollisionShape::Radius()` accessor was tested before
+this source join. It leaves the existing circle **226B / five fields** and
+its complete raw code SHA unchanged from the canonical member context.
+It therefore does not explain the target's shape reload after FNSTSW; the
+hypothesis is unadopted. The retained canonical support receipt was checked
+before compiling only the changed private TU and relinking with the same
+profiles. Inputs/producer/whole observations:
+`enemy-circle-accessor/`, `enemy-circle-accessor-build.py`, matching build log,
+and `enemy-circle-accessor-observations.{json,asm}`. No flags, forced loads or
+register annotations were introduced.
