@@ -6536,3 +6536,98 @@ scripts/repo-python scripts/compare-linked-function.py --unit scene-owner-dtor
 scripts/repo-python scripts/compare-linked-function.py --unit gt-game-thread-draw-hook
 scripts/repo-python scripts/compare-linked-function.py --unit game-thread-frame
 ```
+
+## Scene initialization and real STD loading exact (2026-12-01)
+
+For original Japanese TH128 v1.00a and pinned VC10 RTM, the complete scene
+initialization owner at 0x004034A0..0x0040370D is exact: 622B and all 21
+address fields. The two registered five-byte Calc/Draw entries at
+0x00404AA0/0x00404AB0 also pass complete primary-TU PDB ownership and their
+REL32 fields. Maintained source: `src/SceneOwnerInitialization.cpp`.
+Evidence: `.analysis/scene-owner-initialize-canonical.result.json` and
+`.analysis/scene-owner-{calc,draw}-callback-canonical.result.json`.
+The 299B STD loader at 0x00405130 is now exact in
+`src/SceneStdLoading.cpp`, with all eleven fields and real FileSystem/ANM
+APIs: `.analysis/scene-std-loading-canonical.result.json`. Its old canonical
+ID `cbf-load-std` is retained and its mapping migrated; this adds no duplicate
+credit. Only initialization and the two entries add 632B / three functions.
+
+The initializer captures the current stage value into +0x3810, sets the
+primary owner global, and loads the STD path. Failure uses the real Fatal
+method at 0x0046A320, not Log at 0x0046A250. Success copies the complete third
+Supervisor camera (0x118 bytes from 0x004D329C) into +0x3848, then sets position
+(0,0,-600), target (0,300,600), up (0,1,0), offset (0,0,0), and the +0x290C
+squared-distance value to 3100*3100. It allocates three chain entries and
+registers Calc/Draw/secondary Draw at priorities 13/2/5, then resets the
++0x38 timer to zero, clears +0x3814/+0x94/+0xE0 and sets flags bit 0.
+Full initialization review: `.analysis/scene-owner-construction-review.txt`;
+factory, pointer entries and callee reviews:
+`.analysis/scene-owner-factory-callback-review.txt`,
+`.analysis/scene-owner-init-details.txt` and
+`.analysis/scene-owner-init-callees.txt`.
+
+The factory allocates exactly 0x3960 bytes. The copied camera ends at this
+same extent, joining the prior lifecycle/flash view to a complete physical
+allocation view; SceneFlash.hpp now checks that size and the camera/timer
+offsets. The +0x3840 buffer previously called messageData is raw STD data,
+with size +0x3844. The working copy is +0x10, its pointer table +0x14, two
+relative sections +0x18/+0x1C, and its ANM resource +0x1C4. Section/member names
+remain working hypotheses; the original C++ class and TU identity are unknown.
+The loader relocates each pointer-table entry by the working-buffer base and
+allocates a count*0x4E8 VM buffer without constructing those VMs.
+
+A real callee closure settled the initializer's private interface without
+register hints. The initial call through CreateAndRegister helpers outlined
+allocation; explicit natural new/SetCallback/Register operations recover
+all three expansions. An opaque Cbf-style preload dependency then leaves
+LoadStd with the wrong receiver interface and initialization at 620B.
+A second generic loader caller does not fix it. Using the actual
+AnmManager::PreloadAnm and its real LoadAnm support recovers the filename
+EAX / stack receiver boundary, the initializer's pointer lifetime, and all
+622 bytes. Existing Chain, ANM and logger bodies are unchanged; the empty
+ellipsis release logger is the already target-reviewed RET owner described
+in the ANM loading section, not an artificial dependency body. SetCurrent(0)
+uses the real timer implementation and reproduces the integer/float stores.
+No /GL was removed or compiler profile searched.
+
+Private diagnostics are retained in
+`.analysis/scene-owner-initialize-{first,owned,explicit,generic,real-loading,maintained}.log`.
+The first rough candidate used Log and the helper calls; the intermediate
+owned-profile test used SetCurrent(-1), which does not implement the target
+reset and was discarded. Explicit-allocation and generic-caller tests use
+correct zero reset semantics but remain 620B. Real-loading and maintained
+candidates give 622B/183 instructions and loader 299B/102, both with zero
+normalized differences before strict canonical replay. Diagnostic results
+alone gave no exact credit.
+
+Canonical replay cold-built seven contexts (64 TUs total): the two new eight-TU
+initialization/loader contexts plus the existing lifecycle (6), frame (21),
+flash (7), constructor (3) and startup (11). Header consumers were enumerated
+through the existing recursive input contract. The five existing consumers
+all pass in `.analysis/scene-owner-init-affected-*.result.json`. All nine
+complete canonical comparisons pass. Full frame (1221/1227B) and startup
+(1422/1467B) comparisons remain frontiers; see
+`.analysis/scene-owner-init-{frame,startup}-frontier.log` and
+`.analysis/scene-owner-init-final-shapes.log`. No ANM source changed, so its
+other exact families required no replay. Canonical producer log:
+`.analysis/scene-owner-initialize-canonical-build.log`.
+
+After initializer or loader edits build and compare both owning contexts;
+a SceneFlash.hpp change additionally requires the five existing contexts.
+Only changing the lifecycle body requires its own context and the frame.
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit scene-owner-initialize --unit cbf-load-std
+scripts/repo-python scripts/compare-linked-function.py --unit scene-owner-initialize
+scripts/repo-python scripts/compare-linked-function.py --unit scene-owner-calc-callback
+scripts/repo-python scripts/compare-linked-function.py --unit scene-owner-draw-callback
+scripts/repo-python scripts/compare-linked-function.py --unit cbf-load-std
+```
+
+The Calc and Draw entries forward ECX to declared members at 0x00403A70 and
+0x004041A0. Both bodies begin by consuming ECX; neither body is reconstructed
+or credited here. The secondary entry at 0x00404AC0 still adapts ECX to EBX
+for its 865B body and remains unimplemented. Full next-owner physical review
+must include Calc's sparse-body gap before attempting its reconstruction.
+The unrelated unreferenced 20B wrapper at 0x00404AD0 canonicalizes the STD
+load status to zero/-1; its incoming receiver remains a separate question.

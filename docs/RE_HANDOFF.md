@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
 Updated 2026-12-01. Goal remains 100% exact original Japanese v1.00a.
-Latest exact work: SceneFlashOwner destruction at 0x00403710 is exact,
-601B including both owned VM-array cleanup tails and all 49 address fields.
-The real 7B Calc callback, 272B flash start, 30B constructor and 5B startup
-entry passed their affected comparisons. Frame now calls the real typed
-destructor but remains nonexact. The 93B loading cleanup remains exact.
+Latest exact work: scene initialization (622B) and its two Calc/Draw entries
+(5B each), adding 632B / three functions. The existing 299B STD loader now
+uses real FileSystem/ANM APIs under its retained `cbf-load-std` unit ID,
+without duplicate credit. Scene destruction remains exact at 601B.
+Frame and startup bodies remain frontiers. Totals are in PROGRESS.md.
 The 30B game-thread constructor, 79B two-bomb-piece grant,
 35B screen-coordinate and 61B life-piece owners remain exact. Score-display
 update is a full 278B frontier (273B candidate); dialogue construction and AddLife also remain nonexact.
@@ -21,13 +21,50 @@ carry no exact credit.
 
 ## Latest work
 
+- `src/SceneOwnerInitialization.cpp`: exact `scene-owner-initialize`, full
+  622B / 21 fields, plus `scene-owner-calc-callback` and
+  `scene-owner-draw-callback` (5B / one REL32 each). It loads the STD, copies
+  the third Supervisor camera, initializes four vectors/distance, registers
+  three entries at priorities 13/2/5, and resets the +0x38 timer and state.
+  Failure uses Fatal at 0x0046A320. The two callback bodies remain declared,
+  unreconstructed members; the third callback adapter is still unimplemented.
+  Results: `.analysis/scene-owner-initialize-canonical.result.json` and
+  `.analysis/scene-owner-{calc,draw}-callback-canonical.result.json`.
+
+  `src/SceneStdLoading.cpp`: the existing 299B / eleven-field STD loader
+  also passes in its own primary-TU context. Its mapping replaces CbfLoadStd
+  under the legacy `cbf-load-std` unit ID; do not count it twice. Real
+  PreloadAnm/LoadAnm closure recovers the filename EAX / stack receiver
+  interface and changes the initializer from 620B to exact 622B. The generic
+  second caller alone did not fix it. Evidence:
+  `.analysis/scene-std-loading-canonical.result.json`.
+
+  Factory allocation and camera-copy extent establish the 0x3960 physical
+  view in SceneFlash.hpp. The old +0x3840 messageData name is corrected to
+  rawStageData (STD buffer), with size +0x3844 and camera +0x3848. Original
+  class/TU identity and section-role names remain provisional. The explicit
+  new/SetCallback/Register operations retain all three target expansions;
+  no register hints, padding or compiler-profile search were used.
+
+  Seven contexts / 64 TUs were cold-built: two new eight-TU contexts and
+  the five existing consumers below. Initializer/loader edits require both
+  new contexts and all four comparisons (initializer, two callbacks, loader).
+  Shared SceneFlash.hpp edits additionally require lifecycle, frame, flash,
+  constructor and startup. All unchanged ANM contexts stay outside this scope.
+  Use the commands in the latest knowledge section with the Wine lock.
+  All nine canonical comparisons passed, including the five existing exact
+  consumers in `.analysis/scene-owner-init-affected-*.result.json`. Full
+  frame/startup comparisons still reject 1221/1227B and 1422/1467B; current
+  shapes are in `.analysis/scene-owner-init-final-shapes.log`.
+
 - `src/SceneOwnerLifecycle.cpp`: exact `scene-owner-dtor`, complete
   601B / 49 fields including the owner-qualified EH handler reference.
   It cuts three chain entries, frees three buffers, cleans/deletes the
   background, releases the selected ANM slot, clears owner globals and
   automatically destroys the three/eight GuiVmStorage arrays. SceneFlash.hpp
   now joins these members to the previously observed flash flags/timer.
-  Full class allocation and original TU identity remain unproved.
+  The initializer/factory now establish the 0x3960 allocation view above;
+  original class and TU identity remain unproved.
   Evidence: `.analysis/scene-owner-dtor-canonical.result.json` and
   `.analysis/scene-owner-destruction-review.txt`.
 
@@ -693,6 +730,14 @@ scripts/repo-python scripts/replay-exact-units.py --unit mother-shutdown
 ```
 
 ## Next useful work
+
+Continue the scene subsystem through its real Calc/Draw bodies. The Calc
+entry at 0x00403A70 has a sparse Ghidra gap; review the complete physical
+0x00403A70..0x00404196 span before implementing it. Its ECX receiver, full
+scene layout, camera initialization, real STD loader and destructor are now
+available. No Calc/Draw body credit follows from the two exact jump entries.
+The 0x00404AD0 wrapper is unreferenced and its incoming receiver remains
+unsettled; do not force an ABI merely to match its twenty bytes.
 
 For the frame frontier, the scene destructor is now exact and present in
 the link. Inspect the remaining redundant transition null test and effect

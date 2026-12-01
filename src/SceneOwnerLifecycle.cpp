@@ -27,11 +27,11 @@ SceneFlashOwner::~SceneFlashOwner() {
         free(stageData);
         stageData = NULL;
     }
-    if (messageData != NULL) {
-        free(messageData);
-        messageData = NULL;
+    if (rawStageData != NULL) {
+        free(rawStageData);
+        rawStageData = NULL;
     }
-    messageData = NULL;
+    rawStageData = NULL;
     if (backgroundData != NULL) {
         free(backgroundData);
         backgroundData = NULL;

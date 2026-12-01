@@ -73,10 +73,13 @@ address,name,size,status,match_percent,unit,evidence
 0x004033C0,StageFlag7C::GetBit0,7,exact,100.00,stage-flag-7c-get-bit0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004033D0,CbgStageObj::CbgStageObj,185,exact,100.00,cbg-stage-ctor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00403490,StageFlag80::ClearBit0,8,exact,100.00,stage-flag-80-clear-bit0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004034A0,th128::SceneFlashOwner::Initialize,622,exact,100.00,scene-owner-initialize,"Cold pinned VC10 RTM /GL comparison; complete 622B primary-TU PDB contribution and all 21 address fields; zero differences with real STD, ANM, Chain, timer and logger closure."
 0x00403710,th128::SceneFlashOwner::~SceneFlashOwner,601,exact,100.00,scene-owner-dtor,"Cold pinned VC10 RTM /GL comparison; complete 601B primary PDB contribution, both array cleanup tails and all 49 fields including owning EH handler; zero differences."
 0x00403970,StageBgMini::Destroy,21,exact,100.00,stage-bg-destroy,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403990,EbaCreateStage,155,exact,100.00,eba-create-stage,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
-0x00405130,CbfLoadStd,299,exact,100.00,cbf-load-std,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchF
+0x00404AA0,th128::SceneCalcCallback,5,exact,100.00,scene-owner-calc-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Calc body is not credited.
+0x00404AB0,th128::SceneDrawCallback,5,exact,100.00,scene-owner-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Draw body is not credited.
+0x00405130,th128::SceneFlashOwner::LoadStd,299,exact,100.00,cbf-load-std,"Cold pinned VC10 RTM /GL comparison; complete 299B primary-TU PDB contribution and all eleven fields, using real FileSystem/ANM APIs; zero differences. Existing exact owner migrated without duplicate credit."
 0x00405260,Stage::UpdateBgObjects,154,exact,100.00,cwa-stage-update-bg,linked-pe-exact
 0x004061E0,BgScript::JumpToLabel,118,exact,100.00,cwa-bg-jump-to-label,linked-pe-exact
 0x00406260,StageBgStateMini::SetVecPair,65,exact,100.00,stage-bg-set-vec-pair,exact VC10 /GL linked-PE match via replay-exact-units.py

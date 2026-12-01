@@ -485,7 +485,6 @@ CbeInit40e820
 CbeInit411e50
 CbeInit429ea0
 CbeInit445330
-CbfLoadStd
 CbgCheckReplayVersion
 CbgGuiObj::CbgGuiObj
 CbgLoadMapFile
@@ -1597,6 +1596,10 @@ th128::SaShutdownSoundThreads
 th128::SaSinF
 th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
+th128::SceneCalcCallback
+th128::SceneDrawCallback
+th128::SceneFlashOwner::Initialize
+th128::SceneFlashOwner::LoadStd
 th128::SceneFlashOwner::~SceneFlashOwner
 th128::SetStageValueTimer
 th128::ShowNumericPopup

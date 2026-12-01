@@ -74,10 +74,13 @@ StageBgMini::Cleanup,0x004032C0,function
 StageFlag7C::GetBit0,0x004033C0,function
 CbgStageObj::CbgStageObj,0x004033D0,function
 StageFlag80::ClearBit0,0x00403490,function
+th128::SceneFlashOwner::Initialize,0x004034A0,function
 th128::SceneFlashOwner::~SceneFlashOwner,0x00403710,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
-CbfLoadStd,0x00405130,function
+th128::SceneCalcCallback,0x00404AA0,function
+th128::SceneDrawCallback,0x00404AB0,function
+th128::SceneFlashOwner::LoadStd,0x00405130,function
 Stage::UpdateBgObjects,0x00405260,function
 BgScript::JumpToLabel,0x004061E0,function
 StageBgStateMini::SetVecPair,0x00406260,function

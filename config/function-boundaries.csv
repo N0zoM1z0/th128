@@ -90,7 +90,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004033C0,0x004033C6,reviewed,high,stage-flag-7c-get-bit0-boundary,target-exact
 0x004033D0,0x00403488,reviewed,high,cbg-stage-ctor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00403490,0x00403497,reviewed,high,stage-flag-80-clear-bit0-boundary,target-exact
-0x004034A0,0x0040370D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004034A0..0x0040370D (622 bytes) ends with ret; then padding-then-start 0x00403710
+0x004034A0,0x0040370D,reviewed,high,scene-owner-initialize-boundary,"Full attested 622B owner 0x004034A0..0x0040370D, padding neighbors and no external interior references; direct call from the stage factory. All physical bytes and 21 address fields included."
 0x00403710,0x00403968,reviewed,high,scene-owner-dtor-boundary,"Complete attested 601B owner 0x00403710..0x00403968; padding neighbors, no interior refs; five direct calls from stage create, game-thread teardown and frame. Both VM-array cleanup tails are included."
 0x00403970,0x00403984,reviewed,high,stage-bg-destroy-boundary,target-exact
 0x00403990,0x00403A2A,reviewed,high,eba-create-stage-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
@@ -99,12 +99,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x00403A70,0x00404196,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00403A70..0x00404196 (1831 bytes) ends with ret; then padding-then-start 0x004041A0; 1 filler hole(s); data dwords equal to interior addresses sit in text/float data (chance values): 0x004B0150->0x00404064 0x004B01EC->0x00404064 0x004B762C->0x00404064 0x004B7648->0x00404064 0x004B771C->0x00404064 0x004
 0x004041A0,0x00404722,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004041A0..0x00404722 (1411 bytes) ends with ret; then padding-then-start 0x00404730
 0x00404730,0x00404A90,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00404730..0x00404A90 (865 bytes) ends with ret; then padding-then-start 0x00404AA0
-0x00404AA0,0x00404AA4,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00404AA0..0x00404AA4 (5 bytes) ends with jmp; then padding-then-start 0x00404AB0
-0x00404AB0,0x00404AB4,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00404AB0..0x00404AB4 (5 bytes) ends with jmp; then padding-then-start 0x00404AC0
+0x00404AA0,0x00404AA4,reviewed,high,scene-owner-calc-callback-boundary,"Five-byte JMP 0x00404AA0..0x00404AA4, INT3-delimited on both sides, one address-taken use in scene initialization and no interior references. Direct attested bounded span; Ghidra has no function here."
+0x00404AB0,0x00404AB4,reviewed,high,scene-owner-draw-callback-boundary,"Five-byte JMP 0x00404AB0..0x00404AB4, INT3-delimited on both sides, one address-taken use in scene initialization and no interior references within the reviewed enclosing span. Ghidra has no function here."
 0x00404AC0,0x00404AC9,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00404AC0..0x00404AC9 (10 bytes) ends with ret; then padding-then-start 0x00404AD0
 0x00404AD0,0x00404AE3,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00404AD0..0x00404AE3 (20 bytes) ends with ret; then padding-then-start 0x00404AF0; WEAK: no call, jump, pointer or vtable reference found"
 0x00404AF0,0x00405127,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00404AF0..0x00405127 (1592 bytes) ends with ret; then padding-then-start 0x00405130
-0x00405130,0x0040525A,reviewed,high,cbf-load-std-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
+0x00405130,0x0040525A,reviewed,high,cbf-load-std-boundary,"Full attested 299B owner 0x00405130..0x0040525A; two incoming calls from initialization and the separate reload wrapper, padding neighbors and no external interior references. Eleven address fields."
 0x00405260,0x004052F9,reviewed,high,cwa-stage-update-bg-boundary,target-exact
 0x00405300,0x004055E7,reviewed,high,bdesc-exact,start padding; refs callx12; descent body 0x00405300..0x004055E7 (744 bytes) ends with ret; then padding-then-start 0x004055F0; 1 filler hole(s)
 0x004055F0,0x004061DF,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 105 bytes past 0x00406176; state applies to the proposed extent. start padding; refs callx1; descent body 0x004055F0..0x004061DF (3056 bytes) ends with table; then adjacent-start 0x004061E0; tables 0x00406178+76 0x004061C4+28; 1 filler hole(s)
