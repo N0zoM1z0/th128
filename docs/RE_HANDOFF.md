@@ -57,8 +57,11 @@ sine to atan merely to reproduce a call.
 Private natural timer input `.analysis/zun-timer-natural/` corrects both
 thresholds and removes Add's forced volatile accesses and the probe's unused
 global address escape. Increment reaches 88B with matching fields/ordinary
-bytes; Add becomes **81/97B**, merging its two target conversion paths.
-Neither shared repair is adopted. Changing ZunTimer.cpp reaches **182
+bytes; ordinary float-local Add becomes **81/97B**, merging its two target
+conversion paths. A double-fast-path trial retains both conversion calls but
+emits **103/97B**, rounding through the argument slot rather than the target
+field. Neither shared repair is adopted. The private current input is the
+103B variant; both source/observation snapshots are retained. Changing ZunTimer.cpp reaches **182
 accepted owners / 42 contexts**; scope lists are `zun-timer-repair-*-scope.json`.
 Settle natural Add storage/conversion before starting that affected replay.
 

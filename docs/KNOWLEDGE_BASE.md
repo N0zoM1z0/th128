@@ -9167,3 +9167,50 @@ One authored function / **193B** is restored: canonical totals become
 **1534 exact / 121396B**, including **1500 authored / 120022B**. Source
 mappings remain 1673; authored source frontiers decrease to 137. This is
 complete-function exact codegen evidence, not native product/runtime closure.
+
+
+## Bounded ID, Ending and natural timer experiments
+
+For the same JP v1.00a / VC10 RTM `/GL` scope, a meaningful four-byte
+`EnemyAnimationId` constructor was tested with the actual enemy caller. Its
+body performs the full observed allocation/binding/registration work; no
+empty constructor or explicit hidden output parameter is used. It reaches
+**160/162B**, all 11 field identity/addend counts, but neither field positions
+nor ordinary bytes match. It does not settle the constructor/factory/member
+hypothesis and is not adopted. Inputs, builder and complete diagnostic:
+`.analysis/enemy-animation-id-constructor/`,
+`enemy-animation-id-constructor-build.py`,
+`enemy-animation-id-constructor-complete.json`. The actual shared ID type
+and maintained resource-member candidate remain unchanged.
+
+The prepared Ending `arguments[0]` view was compiled with a consistent
+private probe definition. It emits exactly the same **1696B / 88 fields** as
+the maintained interpreter: first field mismatch 610 versus 609 and 23
+ordinary diagnostic blocks. The full owned 72B relocated tail stays in
+scope. Inputs/artifacts are `.analysis/ending-args-view/` and
+`build/wip/EndingArgumentsView`; producer/diff are
+`ending-args-view-build.log` / `ending-args-view-diff.txt`. The updated private
+diagnostic reads the retained attested code span. No header/source change
+is adopted and no unchanged exact image-loading owner is replayed.
+
+A shared timer repair was investigated privately before committing to its
+large affected scope. Both comparisons now use `(double)0.99f`. Add's
+forced volatile field aliases and the probe's unused global address escape
+are removed. The ordinary float-local Add merges its paths to **81/97B**,
+three fields / one conversion call. Explicit double arithmetic in the fast
+path restores two conversion calls but emits **103/97B**, four fields: the
+compiler rounds via the parameter slot and then copies to currentF, whereas
+target rounds directly through currentF. Neither Add version is adopted.
+The independent Increment is **88/88B**, with the four field positions and
+all ordinary bytes matching; it has no new canonical credit.
+
+Complete target review: `.analysis/zun-timer-natural-repair-target-review.txt`.
+Private sources are `zun-timer-natural/ZunTimerCommonTail.cpp` (81B Add)
+and `ZunTimerDoubleFast.cpp` (103B Add); current input `ZunTimer.cpp` is the
+latter. Producers/observations use `zun-timer-natural-{build.log,common-tail-
+observations.*,double-fast-build.log,double-fast-observations.*}`. Shared
+ZunTimer source/probe/recipes are not edited. A real repair reaches **182
+retained exact owners / 20,703B / 42 contexts**, before frontier consumers;
+selection lists are `zun-timer-repair-{accepted,all}-scope.json`. Recover the
+natural storage/conversion model before running that affected scope. The
+independent gradient closure above needs only its own new context.
