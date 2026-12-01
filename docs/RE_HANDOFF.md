@@ -107,10 +107,30 @@ trial outlined an extra call (539B); an inline setter remained 577B. Neither
 was adopted. See the latest section of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
 for paths and the rejected POD vector experiment.
 
-The next useful query is a complete review of `PrTimer::IsTickMultiple` at
-0x0043E2A0, then inspect real callers for generic modulus ownership. The
-current joined body specializes `% 4` to 30B versus the generic 33B target.
-Do not add artificial consumers, clobbers or ABI annotations to force it.
+The generic timer's real consumers are now established: two shot sites pass
+4, while the options-menu owner at **0x00446950** passes **60** at
+0x00446AF6. `PrTimer::IsTickMultiple` has a full 33B body with stack modulus,
+`IDIV` and `RET 4`; no other reference was found. The joined shot-only context
+specializes `% 4` to 30B, so the real menu consumer is the next ownership
+hypothesis to test, without artificial uses or compiler-profile changes.
+
+Options evidence: `.analysis/enemy-damage-options-code.txt` covers
+0x00446950..0x00446C99; `enemy-damage-options-tail.txt` covers the remaining
+22B (2B filler and five DWORD switch destinations at 0x00446C9C). Those
+owned table references are not external interior callers. The existing
+untracked `src/TitleScoreWave.cpp/.hpp` contains an `UpdateOptions` draft
+with the matching period-60 call; it remains untouched and unmapped. Do not
+commit the full draft merely to recover the timer convention. Its logical
+providers need review against maintained ANM/sound/menu/state APIs. The real
+options caller is 0x00445AD5 inside the 1180B owner at 0x00445770.
+
+Next useful bounded command (hypotheses only, not exact evidence):
+
+```bash
+taskset -c 1 scripts/repo-python scripts/ghidra.py decompile \
+  .analysis/title-options-dispatch-hypothesis.txt 0x00445770 0x00446950
+```
+
 The typed vector value-return trial remains available for later source-shape
 work; no shared ANM change is needed merely to review these damage bodies.
 

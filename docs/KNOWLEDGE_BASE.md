@@ -8966,3 +8966,35 @@ missing the fourth gauge reference. No exact improvement is proved, so it
 is retained as an unadopted expression/context hypothesis. Inputs, builder,
 producer and observations use `.analysis/enemy-damage-negate-float*`; its
 artifact family is `build/wip/EnemyDamageNegateFloat`.
+
+
+## The generic damage timer also serves the options menu
+
+For the same JP v1.00a / VC10 RTM scope, a full attested review confirms
+0x0043E2A0 is **33B**, receives the timer in ECX and a stack modulus, uses
+signed `IDIV`, and ends in `RET 4`. It has no external interior references.
+The discovered direct references are exactly the two shot sites at
+0x0043EC41 / 0x0043EC5A and the options site at **0x00446AF6**. Evidence:
+`.analysis/enemy-damage-timer-review.txt` and its attested producer log.
+
+The latter site pushes **0x3C**, takes the timer address at owner +0x2B4,
+and plays sound 2 on a successful tick while the selected option is 1. The
+full owner is **0x00446950..0x00446CAF (864B)**: 842B through the final
+return, two filler bytes, then five owned DWORD switch destinations at
+0x00446C9C. The real caller is 0x00445AD5 inside 0x00445770 (1180B).
+Evidence: `.analysis/enemy-damage-options-code.txt`,
+`enemy-damage-options-tail.txt`, and their successful attested logs. Table
+entries refer back into the code; they do not create independent interior
+entry owners. Initial `review_span` attempts started mid-instruction or
+linearly decoded the table and failed; their `enemy-damage-timer-other-*`
+outputs are incomplete diagnostics, superseded by the split code/data review.
+
+This is a real second modulus consumer, so the shot-only `% 4` specialization
+is an incomplete linked-context hypothesis. It does not yet prove a particular
+TU partition or settle the remaining shot source shape. An existing preserved
+untracked `TitleScoreWave` draft has this menu logic and period-60 call.
+Review its logical providers and reuse actual maintained APIs before using
+it in a bounded private real-caller experiment; do not add a fake modulus
+use, preserve a register artificially, or change compiler flags to force a
+generic body. No maintained source, ledger, compiler input or exact credit
+changes in this investigation; it needs diff review only.
