@@ -31810,7 +31810,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -31872,13 +31872,13 @@ linkages = [
   { offset = 1575, type = "REL32", symbol = "?Reset@LfaEclVm@th128@@QAEXXZ", target = 0x00414580 },
   { offset = 1593, type = "REL32", symbol = "?FindSub@EclRunResource@th128@@QAEPAUEclRunInstr@2@PBD@Z", target = 0x00470610 },
   { offset = 1698, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
-  { offset = 1714, type = "REL32", symbol = "?CollideEnemyFrameCircle@th128@@YAXPBUCoreFloat3@@M@Z", target = 0x0043C570 },
+  { offset = 1714, type = "REL32", symbol = "?CollideCircle@EnemyFramePlayer@th128@@QAEHPBUCoreFloat3@@M@Z", target = 0x0043C570 },
   { offset = 1730, type = "REL32", symbol = "?ResolveVmIdPtr@AnmHelpers@@YGPAUAnmVm@@PAUAnmId@@@Z", target = 0x00467780 },
   { offset = 1747, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
   { offset = 1768, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
   { offset = 1784, type = "REL32", symbol = "?EclRunNormalizeAngle@th128@@YGMM@Z", target = 0x0046A700 },
   { offset = 1799, type = "REL32", symbol = "?EclRunRotateVec2@th128@@YGXPAUEclRunVec2@1@PBU21@M@Z", target = 0x0046A790 },
-  { offset = 1875, type = "REL32", symbol = "?CollideEnemyFrameBox@th128@@YAXPBUCoreFloat3@@MMM@Z", target = 0x0043C660 },
+  { offset = 1875, type = "REL32", symbol = "?CollideBox@EnemyFramePlayer@th128@@QAEHPBUCoreFloat3@@MMM@Z", target = 0x0043C660 },
   { offset = 1885, type = "DIR32", symbol = "?g_EnemyFrameSupervisor@th128@@3PAUEnemyFrameSupervisor@1@A", target = 0x004B8954 },
   { offset = 1922, type = "DIR32", symbol = "__real@bf9eb851e0000000", target = 0x004A6C00 },
   { offset = 1943, type = "DIR32", symbol = "__real@3f9eb851e0000000", target = 0x004A6BE0 },
@@ -31975,13 +31975,17 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-frame-compose-position]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32013,13 +32017,17 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-frame-step-pair]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EclRunMath.cpp"
 inputs = ["src/EclVmRun.hpp", "src/EnemyMgrMathHelpers.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EnemyFrame.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EnemyFrame.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrameMath"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32057,6 +32065,10 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.anm-vm-transition-vector3-linked]
 frontier = true # Shared vector interpolation provider; full 783B owner and four target fields.
@@ -32083,7 +32095,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrameDamage.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrameDamage"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32136,13 +32148,17 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-damage-shot-collect-hit]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrameDamage.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrameDamage"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32192,13 +32208,17 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-frame-create-animation]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32239,13 +32259,17 @@ linkages = [
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "probes/enemy-death-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-finish-death]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyDeath.cpp"
 inputs = ["src/EnemyDeath.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyDeath"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32292,13 +32316,17 @@ linkages = [
 "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-world-animation-create]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyDeath.cpp"
 inputs = ["src/EnemyDeath.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyDeath"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32341,13 +32369,17 @@ linkages = [
 "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-drop-emit]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyDeath.cpp"
 inputs = ["src/EnemyDeath.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyDeath"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32401,13 +32433,17 @@ linkages = [
 "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-drop-emit-all]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyDeath.cpp"
 inputs = ["src/EnemyDeath.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp"]
+support_sources = ["src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/EnemyDeath"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -32440,3 +32476,218 @@ linkages = [
 "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.enemy-item-create]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EnemyItem.cpp"
+inputs = ["src/EnemyDeath.hpp"]
+support_sources = ["src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
+output_dir = "build/match-linked/EnemyItem"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyFrameProbe@4"
+functions = ["th128::EnemyDropPosition::CreateItem"]
+symbol = "?CreateItem@EnemyDropPosition@th128@@QBEPAUEnemyDroppedItem@2@HMM@Z"
+target_address = 0x004293D0
+size = 834
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_EffItemMgr@@3PAUEffItemMgrMini@@A", target = 0x004B8A5C },
+  { offset = 243, type = "REL32", symbol = "?FromAngle@EnemyItemVelocity@th128@@QAEXMM@Z", target = 0x00429970 },
+  { offset = 296, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 435, type = "DIR32", symbol = "__real@c3400000", target = 0x004A6650 },
+  { offset = 491, type = "DIR32", symbol = "__real@43400000", target = 0x004A6640 },
+  { offset = 533, type = "REL32", symbol = "?FromAngle@EnemyItemVelocity@th128@@QAEXMM@Z", target = 0x00429970 },
+  { offset = 586, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 670, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 693, type = "REL32", symbol = "?Create@EnemyWorldAnimationResource@th128@@QAE?AUAnmId@@HHPBUCoreFloat3@@@Z", target = 0x00407EC0 },
+  { offset = 703, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 709, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 732, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 754, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 762, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 779, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 804, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+]
+
+[units.enemy-item-create.support_profiles]
+"src/EnemyFrameDamage.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/GuiScreenPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyEclHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDropHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+"src/EnemyCheckInterrupts.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.enemy-collision-circle]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EnemyCollision.cpp"
+inputs = ["src/EnemyFrame.hpp"]
+support_sources = ["src/EnemyItem.cpp", "src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVm.cpp", "probes/enemy-collision-context.cpp"]
+output_dir = "build/match-linked/EnemyCollision"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyFrameProbe@4"
+functions = ["th128::EnemyFramePlayer::CollideCircle"]
+symbol = "?CollideCircle@EnemyFramePlayer@th128@@QAEHPBUCoreFloat3@@M@Z"
+target_address = 0x0043C570
+size = 232
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+  { offset = 78, type = "DIR32", symbol = "__real@4004000000000000", target = 0x004A6910 },
+  { offset = 87, type = "DIR32", symbol = "__real@42200000", target = 0x004A6A00 },
+  { offset = 153, type = "DIR32", symbol = "?g_EnemyFrameGui@th128@@3PAUEnemyFrameGui@1@A", target = 0x004B8950 },
+  { offset = 217, type = "REL32", symbol = "?ApplyCollisionHit@EnemyFramePlayer@th128@@QAEXXZ", target = 0x0043D0C0 },
+]
+
+[units.enemy-collision-circle.support_profiles]
+"src/EnemyFrameDamage.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/GuiScreenPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyEclHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDropHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+"src/EnemyCheckInterrupts.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.enemy-collision-box]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EnemyCollision.cpp"
+inputs = ["src/EnemyFrame.hpp"]
+support_sources = ["src/EnemyItem.cpp", "src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVm.cpp", "probes/enemy-collision-context.cpp"]
+output_dir = "build/match-linked/EnemyCollision"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyFrameProbe@4"
+functions = ["th128::EnemyFramePlayer::CollideBox"]
+symbol = "?CollideBox@EnemyFramePlayer@th128@@QAEHPBUCoreFloat3@@MMM@Z"
+target_address = 0x0043C660
+size = 644
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+  { offset = 55, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 76, type = "REL32", symbol = "__CIcos", target = 0x004902C0 },
+  { offset = 148, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 279, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 459, type = "DIR32", symbol = "?g_EnemyFrameGui@th128@@3PAUEnemyFrameGui@1@A", target = 0x004B8950 },
+  { offset = 529, type = "REL32", symbol = "?ApplyCollisionHit@EnemyFramePlayer@th128@@QAEXXZ", target = 0x0043D0C0 },
+]
+
+[units.enemy-collision-box.support_profiles]
+"src/EnemyFrameDamage.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/GuiScreenPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyEclHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDropHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+"src/EnemyCheckInterrupts.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.enemy-collision-apply-hit]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EnemyCollision.cpp"
+inputs = ["src/EnemyFrame.hpp"]
+support_sources = ["src/EnemyItem.cpp", "src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVm.cpp", "probes/enemy-collision-context.cpp"]
+output_dir = "build/match-linked/EnemyCollision"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyFrameProbe@4"
+functions = ["th128::EnemyFramePlayer::ApplyCollisionHit"]
+symbol = "?ApplyCollisionHit@EnemyFramePlayer@th128@@QAEXXZ"
+target_address = 0x0043D0C0
+size = 691
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 33, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 47, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 69, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 92, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 102, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 107, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 162, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 172, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 185, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 191, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 197, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 208, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 263, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 274, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466D60 },
+  { offset = 280, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 293, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 299, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 305, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 315, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 434, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 480, type = "DIR32", symbol = "?g_EnemyFrameSupervisor@th128@@3PAUEnemyFrameSupervisor@1@A", target = 0x004B8954 },
+  { offset = 525, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 582, type = "DIR32", symbol = "__real@40c00000", target = 0x004A6AB8 },
+  { offset = 621, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 627, type = "DIR32", symbol = "?g_CardInf@@3PAUCardInf@@A", target = 0x004B8934 },
+  { offset = 667, type = "DIR32", symbol = "?g_CardGateState@@3PAUCardGateStateView@@A", target = 0x004B892C },
+]
+
+[units.enemy-collision-apply-hit.support_profiles]
+"src/EnemyFrameDamage.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/GuiScreenPosition.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyEclHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDropHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+"src/EnemyCheckInterrupts.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/SceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/OpusWave01.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyFrame.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"src/EnemyItem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+"probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]

@@ -95,7 +95,7 @@ void EnemyDropPosition::Emit(DropArea *area) const {
         for (int item = 0; item < *count; ++item) {
             EnemyDropPosition point(angle, area->radiusX, area->radiusY);
             const float random = (float)((float)g_SceneCalcRng.GetU32() / 4294967296.0);
-            const float scale = (float)((double)random * 0.5 + random);
+            const float scale = (float)((double)random * 0.5 + 0.5);
             point.x *= scale;
             point.y *= scale;
             point.x = x + point.x;

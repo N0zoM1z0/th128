@@ -1,4 +1,6 @@
 #pragma once
+
+#include "AnmManager.hpp"
 #include "AnmManager.hpp"
 #include "AnmVm.hpp"
 #include "AnmVectorInterpolation.hpp"
@@ -68,10 +70,34 @@ struct EnemyFrameManager {
     unsigned char unknown00[0x24];
     int damageFromSpecial, damageFromNormal;
 };
+// Partial layout from the JP collision/hit owners; allocation size is unresolved.
+struct CollisionShape;
 struct EnemyFramePlayer {
-    unsigned char unknown00[0xF78];
-    int damageMode;
+    unsigned char unknown000[0x10];
+    AnmResource *resource;
+    AnmVm animation;
+    unsigned char unknown4FC[0xECC - 0x4FC];
+    ZunVec3 position;
+    unsigned char unknownED8[0xF34 - 0xED8];
+    float extentX, extentY;
+    unsigned char unknownF3C[0xF78 - 0xF3C];
+    int state;
+    CollisionShape *shape;
+    ZunTimer hitTime;
+    unsigned char unknownF94[0x438D8 - 0xF94];
+    ZunTimer protectionTimer;
+    unsigned int flags;
+    int CollideCircle(const CoreFloat3 *position, float radius);
+    int CollideBox(const CoreFloat3 *position, float angle, float width, float length);
+    void ApplyCollisionHit();
 };
+typedef char EnemyPlayerPositionOffset[(offsetof(EnemyFramePlayer, position) == 0xECC) ? 1 : -1];
+typedef char EnemyPlayerExtentOffset[(offsetof(EnemyFramePlayer, extentX) == 0xF34) ? 1 : -1];
+typedef char EnemyPlayerStateOffset[(offsetof(EnemyFramePlayer, state) == 0xF78) ? 1 : -1];
+typedef char EnemyPlayerShapeOffset[(offsetof(EnemyFramePlayer, shape) == 0xF7C) ? 1 : -1];
+typedef char EnemyPlayerHitTimeOffset[(offsetof(EnemyFramePlayer, hitTime) == 0xF80) ? 1 : -1];
+typedef char EnemyPlayerProtectionOffset[(offsetof(EnemyFramePlayer, protectionTimer) == 0x438D8) ? 1 : -1];
+typedef char EnemyPlayerFlagsOffset[(offsetof(EnemyFramePlayer, flags) == 0x438EC) ? 1 : -1];
 struct EnemyFrameGui {
     unsigned char unknown00[0x5A1C];
     int active;
@@ -98,6 +124,4 @@ EmVec2 *StepEnemyFramePair(EmInterp2D *interpolation, EmVec2 *result);
 int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
     const float *hitbox, int *special);
 int FinishEnemyFrameDeath(EclRunVm *vm);
-void CollideEnemyFrameCircle(const CoreFloat3 *position, float radius);
-void CollideEnemyFrameBox(const CoreFloat3 *position, float angle, float width, float height);
 }

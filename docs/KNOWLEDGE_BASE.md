@@ -9528,3 +9528,146 @@ The typed IbVec2 bounds experiment materializes the four bounds but emits
 forced register, artificial clobber or padding was introduced. Further
 natural progress should use real caller/geometry ownership evidence, rather
 than erase these differences by adding inert operations.
+
+
+## World-frame byte survives natural ownership and type trials
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: the **228B** world creator still
+has all **14 fields** and exactly one differing byte, frame allocation at
++5 (0x0C versus 0x10). Three bounded natural trials leave the same complete
+comparison: a three-coordinate value constructor, a section-index RAII lock
+whose destructor unlocks after copying the result, and an independent LTCG
+TU containing the unchanged creator body. Inputs, producers and full owned
+comparisons use `enemy-world-value-position*`, `enemy-world-lock-lifetime*`
+and `enemy-world-separate-unit*`. Neither shared headers nor profiles changed.
+These results reject those explanations for the unused four frame bytes;
+they do not justify padding or dummy locals. Original TU/late optimization
+context remains unresolved.
+
+A consistent private AnmId value-type model rebuilds every participating TU
+against copied headers. Default-zero plus unsigned-value constructors require
+replacing seven aggregate initializers with ordinary constructor calls.
+The initial default-only attempt correctly fails C2552 on old aggregates;
+its inputs/log remain in `enemy-world-id-type*`. The complete model in
+`enemy-world-id-constructors*` emits **234/228B** for the world creator and
+**168/162B** for the resource creator. It adds a result-buffer zero store
+before registration, absent from the target. It is unadopted; the shared
+AnmId definition remains unchanged.
+
+The adjacent 26B factory at 0x00407E90 supports considering an ID-constructor
+ownership model. A separate world-ID constructor with real death/item callers
+emits **228B / 14 fields**, but still allocates 0x0C and moves the final
+Supervisor flag test after the ID copy. The target tests before copying.
+Complete observations and explicit field-position rejection:
+`enemy-world-id-constructor-observations.{json,asm}` and
+`enemy-world-id-constructor-diagnostic.json`. Its class/TU inputs and producer
+are retained in `enemy-world-id-constructor*`; it is unadopted. Equal length
+and neighboring helper names do not settle ownership.
+
+The emitter's unnamed widened-pi references now have a more precise producer
+observation: in the retained collision context both point to 0x00411040,
+`.rdata+0x40`, bytes `00000060fb210940`. The enclosing PDB contribution is
+**24B at .rdata+0x38**, owned by **`* CIL *`**, with no object name. Neither
+public nor actual static MAP symbols names the literal. Evidence:
+`enemy-item-anonymous-pi-owner.json`. A neighboring object's public name is
+not an ownership anchor for this pool; no alias or Oracle exception was added.
+
+## Real player hit reaction and collision member ABI
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`: the complete **691B** owner at
+0x0043D0C0 sets player state 4, creates script 83, creates **32** script-84
+world effects, assigns their positions, resets the +0xF80 timer, conditionally
+queues sound 2, sets the +0x438D8 protection timer to current **6 / previous 5**,
+binds player animation script 0, then applies the card bonus/flag branches.
+There is no life-count write in this owner. Target code/references:
+`enemy-collision-hit-review.{txt,log}`. The protection float is independently
+read as **6.0f / 40C00000** in `enemy-hit-timer-constant.{txt,log}`.
+
+The card branch tests active bit 0 and +0x28 current time. At time >=60 it
+clears the bonus and bits 1/2/6; earlier, a nonzero +0x3C gate sets bit 6.
+The world/UI ID lookup returns immediately on a match and skips ID zero.
+These are target observations, not a claim about later life-loss behavior.
+
+The first real hit source emits **696/691B**, all **27 fields**. The isolated
+context specializes the first generic CreateVm's state/flags to zero and
+removes two target stack arguments; the hand-written lookup also introduced
+an extra null test before falling through to the UI list. An ordinary generic
+CreateVm API probe retains all observed input parameters, while a small inline
+early-return lookup uses the existing AnmManager search logic. The revised
+source emits **691B**, with all 27 field identities/types/addends and all four
+numeric payloads equal. The first six field positions still differ. Full
+replay records **152 differing bytes**: 139 in the first 160B and 13 in the
+final bonus/epilogue block; the middle **465B** agrees after field replay.
+That interior agreement grants no exact credit. Inputs/producers:
+`enemy-hit-provider*`, `enemy-hit-lookup*`; complete diagnostic:
+`enemy-hit-lookup-complete-diagnostic.json`, exhaustive contract:
+`enemy-hit-contract.json`. The probe's initial incomplete AnmId include failure
+and corrected bounded resume remain in their separate logs.
+
+A coherent private Player member model recompiles all participating TUs
+against the same partial player layout. It naturally specializes the circle
+and box receiver to the existing player global, retaining position EAX and
+**RET4 / RET12**. The hit member retains the target player stack parameter and
+RET4. No explicit fastcall hint, dummy clobber or changed profile is needed.
+Whole private extents are **226/232B**, **570/644B** and **691/691B**; field
+counts are **5/7/27**. The hit still has the same 152-byte complete difference.
+Evidence: `enemy-player-members/`, `enemy-player-members-build.log`,
+`enemy-player-members-observations.{json,asm}` and
+`enemy-player-members-hit-diagnostic.json`. Original class naming is still
+provisional; this is a compatible physical/member model, not proof of names.
+
+That member model and full hit body are now maintained in
+`src/EnemyCollision.cpp`, with the shared partial layout in `src/EnemyFrame.hpp`.
+The old +0xF78 damageMode name becomes state. The frame and ordinary API probes
+call the actual members; the generic CreateVm probe preserves its full input
+interface. New unit `enemy-collision-apply-hit` covers all **691B / 27 fields**.
+No exact row was added. Tracking/progress now derive **1681 mappings / 145
+authored frontiers**, with **1534 exact / 121396B** unchanged.
+
+The final member/header/source scope is **14 owners / six linked contexts**,
+recorded in `enemy-hit-affected-units.json`. It is disjoint from the original
+**103 reset consumers / 38 contexts** already being replayed. The final enemy
+queue cold-built all six changed contexts, replacing the earlier free-function
+inputs without reusing their old collision receipt. The AnmId/global timer
+inputs stayed fixed. Final results and canonical emissions follow below.
+
+
+## Complete bounded reset and enemy member replay
+
+JP TH128 v1.00a / VC10 RTM: the shared reset repair completed its **103 existing
+consumers / 38 contexts**, including **50 retained exact owners / 7199B**, with
+zero retained rejections. Commit `a4dbb82` contains only removal of the wrong
+timer flags assignment. Original replay `enemy-item-replay.py` completed
+**114 comparisons / 43 contexts**; its first 11 enemy owners used superseded
+inputs and remain historical. Final `enemy-item-radial-replay.py` cold-built
+**14 current enemy owners / six contexts**; all completed with nonexact
+rejection, no new exact candidate and no infrastructure failure. Replacing
+those 11 superseded enemy results yields **117 owners / 44 contexts** of
+final affected coverage. No full-game replay was run.
+
+Evidence under `.analysis/`: `enemy-item-replay-results.json` and matching log;
+`enemy-item-radial-replay-results.json`, matching log, per-owner `.json/.err`;
+`enemy-item-final-<first-unit>-observations.{json,asm}` for all six current
+linked contexts. The 14-unit scope is `enemy-hit-affected-units.json`, disjoint
+from `enemy-item-reset-previous-units.json`'s 103 existing consumers.
+
+Final primary-context emissions (candidate/target B; decoded field count):
+frame **4438/4609; 135**, compose **276/300; 2**, frame-animation creator
+**162/162; 11**, pair **577/607; 4**, collector **914/959; 19**, shot
+**563/563; 16**, death **375/369; 17** (target 18), world creator
+**228/228; 14**, emitter **419/431; 25**, all-drops **55/53; 4**, item
+**945/834; 16**, circle **226/232; 5**, box **570/644; 7**, hit **691/691; 27**.
+Equal sizes remain nonexact. The generic CreateVm API probe prevents the
+prior state/flags argument elimination; shot now reaches 563B, but its
+complete comparison rejects differing field positions.
+
+Fresh whole-owner diagnostics confirm world **one differing byte at +5**
+and frame-animation **30 differing bytes**, with all 14/11 fields replayed.
+`enemy-item-final-{death,frame}-exact-diagnostic.json` records both; these are
+private diagnostics, never acceptance receipts. Shot rejection is
+`enemy-item-final-shot-diagnostic.json`. The maintained hit still has all
+27 identity/type/addend counts and four literal payloads equal, but **152
+full replay differences** and six differing field positions:
+`enemy-hit-canonical-complete-diagnostic.json`. No match row changed;
+**1534 exact / 121396B** remains the canonical total. The native product is
+not closed by these linked-family frontiers.

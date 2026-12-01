@@ -1549,10 +1549,14 @@ th128::EndingLifetimeOwner::~EndingLifetimeOwner
 th128::EndingLifetimeState::~EndingLifetimeState
 th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
+th128::EnemyDropPosition::CreateItem
 th128::EnemyDropPosition::Emit
 th128::EnemyFrameAnimationResource::Create
 th128::EnemyFrameData::ComposePosition
 th128::EnemyFrameData::Update
+th128::EnemyFramePlayer::ApplyCollisionHit
+th128::EnemyFramePlayer::CollideBox
+th128::EnemyFramePlayer::CollideCircle
 th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnemyWorldAnimationResource::Create

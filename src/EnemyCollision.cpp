@@ -1,0 +1,152 @@
+#include "EnemyFrame.hpp"
+#include "CardActivityViews.hpp"
+#include "SoundManager.hpp"
+#include "Supervisor.hpp"
+#include <math.h>
+
+// Complete JP target owners: circle 232B, box 644B and hit reaction 691B.
+// Physical views and class ownership remain provisional.
+namespace th128 {
+struct CollisionShape { unsigned char unknown00[4]; float radius; };
+
+int EnemyFramePlayer::CollideCircle(const CoreFloat3 *position, float radius) {
+    EnemyFramePlayer *player = this;
+    const double dy = (double)player->position.y - position->y;
+    const double dx = (double)player->position.x - position->x;
+    const float distanceSquared = (float)(dx * dx + dy * dy);
+    const double playerRadius = player->shape->radius;
+    const double radiusSquared = (double)radius * radius;
+    if (distanceSquared >= radiusSquared + playerRadius * playerRadius) {
+        radius = (float)((double)radius / 2.5);
+        if (radius < 40.0f) radius = 40.0f;
+        const double expanded = (double)player->shape->radius + radius;
+        if (distanceSquared >= radiusSquared + expanded * expanded) return 0;
+        return 2;
+    }
+    if (g_EnemyFrameGui != NULL && g_EnemyFrameGui->active != 0) return 0;
+    if (player->state == 2) return 0;
+    if (player->state == 4) return 0;
+    if (player->state == 3) return 0;
+    if (player->flags & 2U) return 0;
+    if (player->protectionTimer.current <= 0)
+        player->ApplyCollisionHit();
+    return 1;
+}
+int EnemyFramePlayer::CollideBox(const CoreFloat3 *position, float angle, float width, float length) {
+    EnemyFramePlayer *player = this;
+    const float dx = player->position.x - position->x;
+    const float dy = player->position.y - position->y;
+    const float negativeAngle = -angle;
+    const float sine = (float)sin((double)negativeAngle);
+    const float cosine = (float)cos((double)negativeAngle);
+    const float rotatedY = (float)((double)cosine * dy + (double)dx * sine);
+    const float rotatedX = (float)((double)cosine * dx - (double)sine * dy);
+    const float outerX = (float)((double)player->extentX * 16.0);
+    const float outerY = (float)((double)player->extentY * 16.0);
+    const float minX = (float)((double)rotatedX - outerX);
+    const float minY = (float)((double)rotatedY - outerY);
+    const float maxX = (float)((double)rotatedX + outerX);
+    const float maxY = (float)((double)rotatedY + outerY);
+    if (minX > length) return 0;
+    const double halfWidth = (double)width * 0.5;
+    if (minY > halfWidth) return 0;
+    if (maxX < 0.0f) return 0;
+    const double negativeHalfWidth = -halfWidth;
+    if (maxY < negativeHalfWidth) return 0;
+    const float innerMinX = rotatedX - player->extentX;
+    const float innerMinY = rotatedY - player->extentY;
+    const float innerMaxX = rotatedX + player->extentX;
+    const float innerMaxY = rotatedY + player->extentY;
+    if (innerMinX > length) return 2;
+    if (innerMinY > halfWidth) return 2;
+    if (innerMaxX < 0.0f) return 2;
+    if (innerMaxY < negativeHalfWidth) return 2;
+    if (g_EnemyFrameGui != NULL && g_EnemyFrameGui->active != 0) return 0;
+    if (player->state == 2) return 0;
+    if (player->state == 4) return 0;
+    if (player->state == 3) return 0;
+    if (player->flags & 2U) return 0;
+    if (player->protectionTimer.current > 0) return 0;
+    player->ApplyCollisionHit();
+    return 1;
+}
+
+}
+
+namespace th128 {
+
+struct EnemyHitBomb {
+    unsigned char unknown000[0x3C];
+    int active;
+};
+
+static inline void SetHitTime(ZunTimer *timer, int value) {
+    timer->Initialize();
+    timer->currentF = (float)value;
+    timer->current = value;
+    timer->previous = value - 1;
+}
+
+static inline AnmVm *FindHitAnimation(AnmId id) {
+    if (id.id == 0) return NULL;
+    AnmManager *manager = g_AnmManager;
+    for (AnmVmListNode *node = manager->worldVms; node != NULL; node = node->next)
+        if (node->vm->id == id.id) return node->vm;
+    for (AnmVmListNode *node = manager->uiVms; node != NULL; node = node->next)
+        if (node->vm->id == id.id) return node->vm;
+    return NULL;
+}
+
+void EnemyFramePlayer::ApplyCollisionHit() {
+    EnemyFramePlayer *player = this;
+    CardEffectResourceView *effects = g_CardEffectResources;
+    player->state = 4;
+    ZunVec3 position;
+    position.x = (float)((double)player->position.x + 128.0 + 192.0);
+    position.y = (float)((double)player->position.y + 16.0);
+    position.z = player->position.z;
+    const AnmId initial = effects->resource->CreateVm(NULL, 83, 0, 0);
+    AnmVm *effect = g_AnmManager->GetVmById(initial);
+    if (effect != NULL) effect->position = position;
+
+    ZunVec3 zero;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    int remaining = 32;
+    do {
+        AnmResource *resource = g_CardEffectResources->resource;
+        g_Supervisor.EnterCriticalSection(9);
+        ++resource->activeVmCount;
+        AnmVm *vm = AllocateAnmVm();
+        vm->stateFlags |= 2U;
+        vm->scriptState = 0;
+        vm->position = zero;
+        resource->BindVmScript(vm, 84);
+        AnmId id;
+        id = vm->RegisterWorldVmAtTail();
+        g_Supervisor.LeaveCriticalSection(9);
+
+        AnmVm *created = FindHitAnimation(id);
+        if (created != NULL) created->position = position;
+    } while (--remaining != 0);
+
+    SetHitTime(&player->hitTime, 0);
+    if (g_EnemyFrameSupervisor != NULL && !(g_EnemyFrameSupervisor->flags & 0x200U))
+        g_SoundManager.PlaySfx(2);
+    SetHitTime(&player->protectionTimer, 6);
+    player->resource->BindVmScript(&player->animation, 0);
+
+    CardInf *card = g_CardInf;
+    unsigned int flags = card->flags;
+    if (flags & 1U) {
+        if (card->timer.current >= 60) {
+            flags &= ~0x46U;
+            card->bonus = 0;
+            card->flags = flags;
+        } else if (reinterpret_cast<EnemyHitBomb *>(g_CardGateState)->active != 0) {
+            card->flags = flags | 0x40U;
+        }
+    }
+}
+}

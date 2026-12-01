@@ -168,7 +168,7 @@ int EnemyFrameData::Update() {
         int special = 0;
         int amount = damage != NULL ? damage(this) :
             CollectEnemyFrameDamage(&current.pos, hitbox, &special);
-        if (g_EnemyFramePlayer->damageMode == 0 || g_EnemyFramePlayer->damageMode == 2)
+        if (g_EnemyFramePlayer->state == 0 || g_EnemyFramePlayer->state == 2)
             amount /= 5;
         if (g_EnemyFrameGui->active == 0) {
             if (amount > 0) {
@@ -214,7 +214,7 @@ int EnemyFrameData::Update() {
         if (collision != NULL) {
             collision(this);
         } else if (!(flags & 0x8000U)) {
-            CollideEnemyFrameCircle(&current.pos, (float)((double)hitbox[2] * 0.5));
+            g_EnemyFramePlayer->CollideCircle(&current.pos, (float)((double)hitbox[2] * 0.5));
         } else {
             AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
             CoreFloat3 center;
@@ -228,7 +228,7 @@ int EnemyFrameData::Update() {
             center.x = current.pos.x + center.x;
             center.y = current.pos.y + center.y;
             center.z = current.pos.z + center.z;
-            CollideEnemyFrameBox(&center, main->unknown02C, hitbox[2], hitbox[3]);
+            g_EnemyFramePlayer->CollideBox(&center, main->unknown02C, hitbox[2], hitbox[3]);
         }
     }
 

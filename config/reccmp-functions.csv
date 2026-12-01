@@ -764,6 +764,7 @@ CbdReg428360,0x00428360,function
 ItemManager::~ItemManager,0x00428430,function
 EbaCreateLaserMgr,0x00428500,function
 IlRet0_4293C0,0x004293C0,function
+th128::EnemyDropPosition::CreateItem,0x004293D0,function
 th128::Zc5ClearActiveItems,0x00429770,function
 IlIsNZ0::IsNonZero,0x00429900,function
 IlGet4B4D38,0x00429910,function
@@ -969,6 +970,9 @@ SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
 CbbStageLoader::Load,0x0043C280,function
 Player::AngleToPoint,0x0043C330,function
 Player::AngleFromPoint,0x0043C3A0,function
+th128::EnemyFramePlayer::CollideCircle,0x0043C570,function
+th128::EnemyFramePlayer::CollideBox,0x0043C660,function
+th128::EnemyFramePlayer::ApplyCollisionHit,0x0043D0C0,function
 th128::PlayerStageResetState::RebuildOptions,0x0043D380,function
 PrIncGrazeClamped,0x0043E140,function
 Angle::operator+,0x0043E160,function
