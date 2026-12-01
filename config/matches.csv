@@ -367,7 +367,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412F60,EndListNode::Append,50,exact,100.00,end-list-append,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412FA0,EndClear0::Clear,7,exact,100.00,end-clear-0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412FB0,EndNoOp412FB0,1,exact,100.00,end-noop-412fb0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
-0x00412FC0,th128::EndingLifetimeState::~EndingLifetimeState,178,exact,100.00,cbk-ending-sub-dtor,Cold pinned VC10 RTM /GL real-provider context; complete owner and all fields replay with zero differences. .analysis/ending-lifetime-canonical-cbk-ending-sub-dtor.json
+0x00412FC0,th128::EndingLifetimeState::~EndingLifetimeState,178,exact,100.00,cbk-ending-sub-dtor,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-cbk-ending-sub-dtor.json
 0x00413080,EndSub::GetFlag1,9,exact,100.00,end-sub-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413090,EndSub::GetFlag2,10,exact,100.00,end-sub-get-flag2,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004130A0,EndMgr::LoadFile,103,exact,100.00,end-mgr-load-file,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
@@ -376,10 +376,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00413180,EndMgr::IsFlag1,9,exact,100.00,end-mgr-is-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413190,EndOffset3368::Get,6,exact,100.00,end-offset-3368-get,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004131A0,EndMgr::EndMgr,40,exact,100.00,end-mgr-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x004133E0,th128::EndingLifetimeOwner::~EndingLifetimeOwner,417,exact,100.00,eiw-ending-dtor,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-eiw-ending-dtor.json
 0x00413590,EndSub::DestroySelf,19,exact,100.00,end-sub-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004135B0,EndMgr::Create,96,exact,100.00,end-mgr-create,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00413610,EndMgr::DestroySelf,21,exact,100.00,end-mgr-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
-0x00413630,th128::DestroyEndingLifetimeOwner,27,exact,100.00,ending-lifetime-destroy,Cold pinned VC10 RTM /GL real-provider context; complete owner and all fields replay with zero differences. .analysis/ending-lifetime-canonical-ending-lifetime-destroy.json
+0x00413630,th128::DestroyEndingLifetimeOwner,27,exact,100.00,ending-lifetime-destroy,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-ending-lifetime-destroy.json
 0x00413650,th128::EndingOwner::Calc,116,exact,100.00,ending-owner-calc,Cold pinned VC10 RTM /GL complete primary-TU contribution; exhaustive fields and all ordinary bytes agree. .analysis/ending-inline-tick-canonical-ending-owner-calc.json
 0x004136D0,EclRet1_4136D0,6,exact,100.00,ecl-ret1-4136d0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004136E0,th128::EndingCalcCallback,50,exact,100.00,ending-owner-calc-callback,Cold pinned VC10 RTM /GL linked comparison; complete 50B public primary-TU PDB contribution; all four relocation/call-identity fields replayed; zero byte differences. Real owner Calc and ZunTimer providers recover the private EDI receiver.
@@ -1387,12 +1388,12 @@ address,name,size,status,match_percent,unit,evidence
 0x00468180,ChainElem::~ChainElem,12,exact,100.00,chain-elem-dtor,Cold pinned VC10 /GL linked-PE replay; complete 12-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004681D0,Chain::RegisterCalc,159,exact,100.00,chain-register-calc,Cold pinned VC10 /GL linked-PE replay; complete 159-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00468270,Chain::RegisterDraw,159,exact,100.00,chain-register-draw,Cold pinned VC10 /GL linked-PE replay; complete 159-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x00468310,LcwChain::RunCalcChain,332,exact,100.00,lcw_run_calc_chain,build/match-linked/LowCallWaveA/lcw_run_calc_chain.json
-0x00468460,CwChain::RunDrawChain,284,exact,100.00,cw-run-draw-chain,compare-linked-function.py --unit cw-run-draw-chain
-0x00468580,CwChain::CutList,105,exact,100.00,cw-cut-list,compare-linked-function.py --unit cw-cut-list
+0x00468310,CwChain::RunCalcChain,332,exact,100.00,lcw_run_calc_chain,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-lcw_run_calc_chain.json
+0x00468460,CwChain::RunDrawChain,284,exact,100.00,cw-run-draw-chain,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-cw-run-draw-chain.json
+0x00468580,CwChain::CutList,105,exact,100.00,cw-cut-list,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-cw-cut-list.json
 0x004685F0,Chain::Release,46,exact,100.00,chain-release,Cold pinned VC10 /GL linked-PE replay; complete 46-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00468620,Chain::CreateElem,85,exact,100.00,chain-create-elem,Cold pinned VC10 /GL linked-PE replay; complete 85-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x00468680,CwChain::Cut,79,exact,100.00,cw-cut,compare-linked-function.py --unit cw-cut
+0x00468680,CwChain::Cut,79,exact,100.00,cw-cut,Cold pinned VC10 RTM /GL; complete primary-TU owner and exhaustive fields replay with zero differences. Reviewed independent Chain cut ABI; .analysis/chain-boundary-canonical-cw-cut.json
 0x004686D0,CbcChainCut,125,exact,100.00,cbc-chain-cut,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchCProbe (0 diffs)
 0x00468750,ChainElem::`scalar deleting destructor',23,exact,100.00,chain-elem-deleting-dtor,Cold pinned VC10 /GL linked-PE replay; complete 23-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00468770,Chain::CreateAndRegisterCalcImmediate,84,exact,100.00,chain-create-and-register-calc-immediate,Cold pinned VC10 /GL linked-PE replay; complete 84-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

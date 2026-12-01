@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after replacing synthetic Ending lifetime evidence with real providers. No compiler/analyzer
+Updated 2026-12-01 after reviewed Chain cut ABI recovery and exact dispatch consolidation. No compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,8 +15,8 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1536 functions / 121185B, including 1501 authored
-functions / 119790B. There are 1665 source mappings and 128 authored source
+accepted totals are 1537 functions / 121602B, including 1502 authored
+functions / 120207B. There are 1665 source mappings and 127 authored source
 frontiers. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
@@ -38,9 +38,11 @@ Recent reconstruction checkpoints, pushed and remotely verified:
 `4ad22a1` added the complete 714B Ending state constructor frontier and inlined
 EH provenance. `ad34855` added the script interpreter frontier and two exact
 image-loading owners. `a1e5c5b` recovered exact Calc, its tick wrapper and the
-global image-loading copy. The current lifetime checkpoint keeps the
-178B state destructor exact with real providers, adds a 27B destroy entry and
-withdraws unsupported historical 417B owner-destructor credit. Read
+global image-loading copy. `e695b2c` kept the 178B state destructor exact with
+real providers, added a 27B destroy entry and withdrew unsupported historical
+417B credit. The new checkpoint proves
+that 417B owner under its reviewed separate Chain cut ABI and consolidates four
+exact runtime dispatch/cut owners in ChainWave. Read
 `git log -3 --oneline` for the current local history and compare with the
 remote when reporting remote state.
 
@@ -101,7 +103,7 @@ primary-TU comparison and every address field are required for exact credit.
 | Same source, global image loader | Exact 82B / four fields at 0x004140C0 | Actual zero-argument worker reads global state; explicit ThreadInf callback interface cast. |
 | Same source, state image loader | Exact 76B / three fields at 0x00414120 | Private state input EAX; no observed incoming references. |
 | `EndingLifetime.cpp`, state destructor | Exact 178B / four fields at 0x00412FC0 | Replaces synthetic CbkThreadBase context with real ThreadInf/ANM. |
-| Same source, owner destructor | 417B / 417B frontier; four ordinary bytes differ | All 37 fields replay; Chain argument registers at offsets45/47/125/127. Old synthetic-context credit retired. |
+| Same source, owner destructor | Exact 417B / 37 fields under reviewed separate Chain cut ABI | New caller-owner proof; full-provider family still differs at45/47/125/127. Original linked closure unknown. |
 | Same source, global destroy | Exact 27B / three fields at 0x00413630 | Capture owner, call real destructor and deallocate captured pointer. |
 
 Keep the main Draw's real type-three effect/lazy timer initialization,
@@ -231,35 +233,43 @@ widened to double. Read the final knowledge section before repeating the rejecte
 member/fastcall/read-only-count and explicit-byte-count variants. The old private
 drivers predate the merged module; use the canonical recipe below.
 
-## Ending lifetime: current evidence and next difference
+## Chain dispatch and Ending lifetime: current evidence
 
-EndingLifetime.cpp/.hpp maintain independent physical lifecycle views with real
-ThreadInf, ANM and Chain providers. The 178B state destructor and new 27B global
-destroy entry are exact. The 417B owner destructor is a frontier after complete
-37-field replay: four ordinary bytes at 45/47/125/127 swap ECX/EDX at Chain cuts.
-The original passes chain in ECX and element in EDX; LTCG privately reverses them
-in this family. The real 125B CbcChainCut body is used without the old volatile
-function-pointer constraint. Target review lists 29 callers; original ownership
-and full caller context remain unresolved. Do not force its ABI with clobbers,
-new function-address escapes or profile changes.
+EndingLifetime's state destructor 178B/four fields, owner destructor 417B/37 fields
+and global destroy 27B/three fields are exact in the new eleven-TU context at
+`build/match-linked/EndingLifetimeBoundary`. The caller retains CbcChainCut's
+independently reviewed ECX-chain/EDX-element interface, also used by the exact
+Scene owner. Target runtime caller review independently confirms that interface.
+No source/ABI shim, new address escape, clobber or compiler switch was introduced;
+real ThreadInf/ANM providers remain. The Oracle's symbolic cut binding does not
+implement the callee or make this diagnostic image runnable.
 
-The old 417B exact row depended on synthetic GetTickCount support implementations
-in EndingIceWave's probe and is withdrawn. The 178B legacy row was replaced with
-a fresh complete pass using real ThreadInf::Stop and the actual vtable. New 27B
-credit plus withdrawn 417B lowers exact bytes by 390; function count remains 1536.
-Historical source, probes and results remain preserved. Other old synthetic
-contexts need real providers before supplying new integration evidence.
+The old twelve-TU full-provider output at `build/match-linked/EndingLifetime`
+is preserved. It still differs at45/47/125/127, where LTCG privately swaps cut
+arguments. Its contract and primary-object identity are archived in
+`.analysis/ending-lifetime-full-provider-context.json`; the same primary object
+was used in the separate-interface diagnostic. That receipt remains valid.
+Original TU/COFF/LTCG ownership and shared linked-product closure are unresolved.
+The old synthetic-context 417B result is still retired; current credit comes
+from the new complete comparison, not that historical result.
 
-Target: `.analysis/ending-lifetime-full-review.txt` and producer log.
-Current producer: `.analysis/ending-lifetime-canonical-build.log`.
-Results: `.analysis/ending-lifetime-canonical-UNIT.json` for the three selectors
-below. Complete owners/fields: `ending-lifetime-canonical-owners.json`.
-The first real context gave 178/417/31B; capturing the first ANM manager before
-clearing state and explicitly destroying/deallocating the captured owner gives
-178/417/27B. The four Chain argument bytes remain. Read the latest knowledge section.
-No existing shared implementation or header changed; prior init/script receipts
-remain valid. This checkpoint does not unify all physical views into a native
-product or validate execution.
+ChainWave.cpp now owns exact Calc332B/27 fields, Draw284B/25 fields, CutList105B/
+nine fields and Cut79B/nine fields, 800B total. The Calc copy previously retried
+callback result2 after the pause check; target branches to the check again.
+The retry label now precedes pauseFlag handling. The `lcw_run_calc_chain` unit
+migrates its existing332B credit to CwChain; old LowCallWaveA source/probe remain.
+Keep Calc's nine local DWORD entries at468438..46845B and all332B, including three
+alignment bytes. Apparent Ghidra interior references originate in the owned table.
+
+Target: `.analysis/chain-runtime-callers-review.txt`, `chain-calc-dispatch-table.txt`
+and earlier `ending-lifetime-full-review.txt`, with producer logs. Cold producers:
+`ending-lifetime-boundary-canonical-build.log` and `chain-dispatch-repair-canonical-build.log`.
+All seven final results are `.analysis/chain-boundary-canonical-UNIT.json`;
+complete metadata is `chain-boundary-canonical-owners.json`. Other source/body
+frontiers are unchanged. Read the latest knowledge section before changing the
+cut ownership model. Do not force the full-provider family with register hints,
+volatile escapes or fake callees. Product/type unification and runtime validation
+remain later work.
 
 ## Ending script: current work and next difference
 
@@ -341,21 +351,29 @@ forms did not recover layout; the observed shared tick wrapper now does.
 For interpreter work, duplicating case 6 cleanup and co-locating the real hold-frame
 function also left the same code differences. The callee uses ECX/EAX and preserves
 EDX; no missing EDX clobber explains the caller register choice. Read the latest
-knowledge section. The new real-provider lifetime scope above replaces the old
-synthetic destructor evidence; its remaining Chain argument frontier is independent.
+knowledge section. The reviewed separate-ABI lifetime scope above replaces the
+old synthetic destructor evidence; the full-provider Chain argument issue remains independent.
 
 ## Rebuild only the affected scope
 
-EndingLifetime source/header/probe edits affect only its twelve-TU context:
+EndingLifetime source/header/probe edits affect only its eleven-TU caller context:
 
 ```bash
 flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit cbk-ending-sub-dtor --unit eiw-ending-dtor --unit ending-lifetime-destroy
 ```
 
-Compare all three selectors; state destructor and global destroy must remain
-exact, while owner destructor currently has four byte differences. Changes to
-its shared ANM/ThreadInf/Chain/CleanBatchC providers also require this context.
+All three must remain exact. Shared ANM/ThreadInf/Chain changes also reach it.
+The preserved twelve-TU control is separate and is not a current acceptance unit.
 
+ChainWave source/header/probe edits affect one two-TU context and four owners:
+
+```bash
+flock .analysis/wine-build.lock scripts/repo-python scripts/build-match-unit.py --unit lcw_run_calc_chain --unit cw-run-draw-chain --unit cw-cut-list --unit cw-cut
+```
+
+Compare all four selectors; all must remain exact. No other recipe consumes
+ChainWave.cpp. Adding its known cut implementation requires reviewing the
+independent interface and original ownership, not silently changing that ABI.
 
 EndingScript source/header/probe edits affect only its new 24-TU context:
 

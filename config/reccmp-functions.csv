@@ -1511,7 +1511,7 @@ ChainElem::ChainElem(ChainCallback),0x00468160,function
 ChainElem::~ChainElem,0x00468180,function
 Chain::RegisterCalc,0x004681D0,function
 Chain::RegisterDraw,0x00468270,function
-LcwChain::RunCalcChain,0x00468310,function
+CwChain::RunCalcChain,0x00468310,function
 CwChain::RunDrawChain,0x00468460,function
 CwChain::CutList,0x00468580,function
 Chain::Release,0x004685F0,function

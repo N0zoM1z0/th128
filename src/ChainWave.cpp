@@ -21,46 +21,58 @@ CwChain::CwChain() {
 }
 
 int CwChain::RunCalcChain() {
-    LockChain();
-    int count;
+    if ((g_CwGameFlags & 0x8000u) != 0) {
+        EnterCriticalSection(&g_CwChainCs);
+        ++g_CwChainLockDepth;
+    }
+
+    int ret;
 restart:
-    CwChainNode *node = calcHead.node.next;
-    count = 0;
-    while (node != NULL) {
-        nextNode = node->next;
-        CwChainElem *elem = node->owner;
+    CwChainNode *cur = calcHead.node.next;
+    ret = 0;
+    while (cur != NULL) {
+        nextNode = cur->next;
+        CwChainElem *elem = cur->owner;
         if (elem->cb != NULL) {
-            if ((elem->flags & 2) != 0) {
+            if ((elem->flags & 2u) != 0) {
+            run_cb:
                 if (pauseFlag != 0) {
-                    goto do_unreg;
+                    goto paused_cb;
                 }
-            repeat_cb:
-                UnlockChain();
-                int res = elem->cb(elem->arg);
-                LockChain();
-                switch (res) {
+                if ((g_CwGameFlags & 0x8000u) != 0) {
+                    LeaveCriticalSection(&g_CwChainCs);
+                    --g_CwChainLockDepth;
+                }
+                int r = elem->cb(elem->arg);
+                if ((g_CwGameFlags & 0x8000u) != 0) {
+                    EnterCriticalSection(&g_CwChainCs);
+                    ++g_CwChainLockDepth;
+                }
+                switch (r) {
                 case 0:
                     CwChainCutInternal(this, elem);
                     break;
+                case 1:
+                    break;
                 case 2:
-                    if ((elem->flags & 2) != 0) {
-                        goto repeat_cb;
+                    if ((elem->flags & 2u) != 0) {
+                        goto run_cb;
                     }
                     break;
                 case 4:
                 case 8:
-                    count = 0;
+                    ret = 0;
                     goto done;
                 case 3:
-                    count = 1;
+                    ret = 1;
                     goto done;
                 case 5:
-                    count = -1;
+                    ret = -1;
                     goto done;
                 case 6:
                     goto restart;
                 case 7:
-                do_unreg:
+                paused_cb:
                     if (elem->onUnreg != NULL) {
                         elem->onUnreg(elem->arg);
                     }
@@ -69,13 +81,17 @@ restart:
                     break;
                 }
             }
-            ++count;
+            ++ret;
         }
-        node = nextNode;
+        cur = nextNode;
     }
+
 done:
-    UnlockChain();
-    return count;
+    if ((g_CwGameFlags & 0x8000u) != 0) {
+        LeaveCriticalSection(&g_CwChainCs);
+        --g_CwChainLockDepth;
+    }
+    return ret;
 }
 
 int CwChain::RunDrawChain() {

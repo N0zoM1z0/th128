@@ -7991,3 +7991,74 @@ new affected scope was cold-built. No existing shared source/header or old
 probe implementation changed, so unrelated contexts were not cold-replayed.
 The old initialization/script exact owners and frontiers are unaffected. Native
 product/type unification and runtime validation remain later work.
+
+## 2026-12-01: reviewed Chain cut ABI and exact dispatch consolidation
+
+For Japanese TH128 v1.00a / pinned VC10 RTM /GL, the 417B Ending owner destructor
+now passes all 37 fields and every ordinary byte under the independently reviewed
+Chain cut interface. This replaces the retired synthetic-context claim with a
+fresh scoped result. State destructor 178B/four fields and global destroy
+27B/three fields also pass. Source and compiler switches are unchanged. The
+original full-provider family still differs in four bytes; its shared linked
+closure and original TU/COFF/LTCG ownership remain unproved.
+
+The [runtime caller review](../.analysis/chain-runtime-callers-review.txt) confirms
+ECX-chain/EDX-element at the standalone Cut wrapper (0x00468680), Calc and Draw.
+The earlier complete cut review lists 29 callers and independently decodes all
+125B of the callee. This is the same real CbcChainCut declaration already used
+by the exact 601B Scene owner at 0x00403710. Its reviewed interface can be retained
+as an independently owned routine; forcing its implementation into every caller's
+LTCG family is not established by target evidence.
+
+The [same-primary-object control](../.analysis/ending-lifetime-abi-boundary.log)
+relinks the unchanged authenticated EndingLifetime primary object with only the
+separate CbcChainCut implementation outside that link. The existing target-reviewed
+fastcall declaration retains the observed interface. No new signature, source
+shim, function-address escape, clobber or compiler switch is introduced. Other
+real ThreadInf/ANM/Chain providers remain. The canonical caller context cold-builds
+all eleven TUs; CbcChainCut has its own existing source/owner. Its unresolved
+binding is the Oracle's ordinary symbolic data anchor in a non-runnable image,
+not a substitute function implementation.
+
+| Ending owner context | Complete size | Replayed fields | Ordinary differences |
+| --- | ---: | ---: | ---: |
+| Full CbcChainCut provider linked into the family | 417B | 37 | 45/47/125/127 |
+| Independently reviewed Chain cut interface | 417B | 37 | zero |
+
+The original twelve-TU output at `build/match-linked/EndingLifetime` remains
+untouched. `.analysis/ending-lifetime-full-provider-context.json` retains its
+contract and primary-object identity; its receipt and object identity were
+verified after the new comparisons. The new canonical output is separately
+`build/match-linked/EndingLifetimeBoundary`. Neither result is rewritten or used
+to assert a runnable shared product. The source-level target interfaces and
+complete code-owner comparisons are the claims here.
+
+The same target review found an actual behavioral divergence in ChainWave's
+previously unmapped Calc copy: on callback result 2 it retried after the pause
+check. Target 0x004683BE branches to 0x00468364, which rechecks pauseFlag first.
+The corrected natural source places the retry label before that check, preserving
+onUnreg handling if the callback sets pauseFlag. Status 6 still restarts the
+traversal, and callback/locking/count behavior is retained. The existing TH128-local
+LowCallWaveA source supplied a source hypothesis; the complete TH128 comparison
+settles the migrated body.
+
+Calc now passes over all 332B/27 fields in ChainWave.cpp, alongside unchanged
+Draw 284B/25 fields, CutList 105B/nine fields and Cut 79B/nine fields. These four
+owners total 800B. The former `lcw_run_calc_chain` unit ID and address retain one
+credit row, now mapped to CwChain::RunCalcChain; the older source/probe remain.
+Calc owns its 293B code, three alignment bytes and nine DWORD table entries at
+0x00468438..0x0046845B. All nine apparent Ghidra external interior references
+originate in that owned table. [Table read](../.analysis/chain-calc-dispatch-table.txt)
+and the complete local relocation replay preserve every entry. Linear diagnostic
+decoding of table DWORDs produces false instructions; that diagnostic is not an
+acceptance score. Draw's complete table remains included as well.
+
+Cold producers are `.analysis/ending-lifetime-boundary-canonical-build.log` and
+`chain-dispatch-repair-canonical-build.log`. Final seven results are
+`.analysis/chain-boundary-canonical-UNIT.json`, with complete owner/field metadata
+in `chain-boundary-canonical-owners.json`. All seven pass over 1422B. Only the two
+affected contexts (eleven and two TUs) were rebuilt; no shared Chain.cpp/header
+was changed and no unrelated replay ran. Counts become 1537 exact functions /
+121602B (authored 1502 / 120207B), 1665 mappings and 127 authored frontiers. The
+417B addition is newly proved caller-owner credit, not restoration of the old
+synthetic evidence. Runtime and product closure remain outstanding.

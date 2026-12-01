@@ -2108,7 +2108,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00468190,0x004681C8,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00468190..0x004681C8 (57 bytes) ends with ret; then padding-then-start 0x004681D0; WEAK: no call, jump, pointer or vtable reference found"
 0x004681D0,0x0046826E,reviewed,high,bdesc-exact,start padding; refs callx27; descent body 0x004681D0..0x0046826E (159 bytes) ends with ret; then padding-then-start 0x00468270
 0x00468270,0x0046830E,reviewed,high,bdesc-exact,start padding; refs callx64; descent body 0x00468270..0x0046830E (159 bytes) ends with ret; then padding-then-start 0x00468310
-0x00468310,0x0046845B,reviewed,high,lcw_run_calc_chain-boundary,confirmed
+0x00468310,0x0046845B,reviewed,high,lcw_run_calc_chain-boundary,"Hash-attested293B function body through468434, 3B alignment468435..437 and nine DWORD local table468438..45B total332B. Nine apparent external interior references originate in the owned table; four CC bytes before Draw468460."
 0x00468460,0x0046857B,reviewed,high,cw-run-draw-chain-boundary,0x00468460..0x0046857B
 0x00468580,0x004685E8,reviewed,high,cw-cut-list-boundary,0x00468580..0x004685E8
 0x004685F0,0x0046861D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004685F0..0x0046861D (46 bytes) ends with ret; then padding-then-start 0x00468620; WEAK: no call, jump, pointer or vtable reference found"

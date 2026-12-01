@@ -531,6 +531,7 @@ CsdRestoreSystemSettings
 CsdThreadObj::StartWorker
 CwChain::Cut
 CwChain::CutList
+CwChain::RunCalcChain
 CwChain::RunDrawChain
 DebugLog46C320
 DebugPrint
@@ -1015,7 +1016,6 @@ LaserLineInf::Slot00
 LaserOneVm::LaserOneVm
 LaserThreeVm::LaserThreeVm
 LaserTwoVm::LaserTwoVm
-LcwChain::RunCalcChain
 LfaEclVm::Reset
 LfbCancelAllLasers
 LfbLaserBase::LfbLaserBase
