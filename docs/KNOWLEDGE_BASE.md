@@ -10360,3 +10360,21 @@ instruction differences remain a different metric; current progress is measured
 as replayed byte offsets over all 783B. Next work from the preserved mode17
 candidate and the full 292-instruction target export, before changing any
 shared source or rebuilding its consumers.
+
+## Vector result lifetime and copy-add trial (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM, same five-TU small /GL context: naming the
+mode-17 result, storing it into start and returning that local leaves the
+complete **783B / four-field / 26-byte-difference** result unchanged.
+`.analysis/vector-free-named-result/`, its producer, observations and diff
+retain the failed lifetime hypothesis. A private consistent header copy with
+operator+ implemented by copying *this and invoking a natural componentwise
+operator+= expands the full owner to **899B**, with four fields and complete
+decoding. It is rejected on full owned size, not compared as a cropped 783B
+slice. Evidence is `.analysis/vector-copy-add-*` and `build/wip/VectorCopyAdd`.
+The initial duplicate private/canonical pragma-once template inclusion failed
+compilation; its log is retained separately. The corrected private context
+uses one consistent header definition and completes the cold link.
+
+These experiments do not replace the 26-difference mode17 candidate. No
+shared source, exact ledger, compiler profile or accepted consumer changed.
