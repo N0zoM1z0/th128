@@ -3,6 +3,26 @@
 Updated 2026-12-01 after accepting the complete **158B angular bullet step**.
 Canonical exact is now **1536 / 121904B**. Native product closure remains open.
 
+## Active reflection cold comparison
+
+New `src/BulletFrameBounce.cpp` contains the bottom-wall 81B and full 347B
+reflection step; both are privately zero-difference with exhaustive fields.
+The source uses a single-radius point bound, real left/right wall and sound
+providers, and the original declared polar boundary. Four binary64 constants,
+including the actual speed sentinel **-990**, are independently read.
+BulletFrame.hpp only refines observed sound/bounce fields and adds the real
+bottom method; existing offsets stay asserted.
+
+The serial cold producer `.analysis/bullet-bounce-replay.py` is tool session
+**23183**, log `bullet-bounce-replay.log`, results `bullet-bounce-replay-results.json`.
+It covers **six owners / four contexts**: two new bounce owners, the existing
+initial/angular pair, bullet Update and graze. All-kind scope is
+`bullet-bounce-all-kinds-scope.json`; the existing 158B angular exact is the
+only preexisting accepted consumer. Keep executable inputs fixed, inspect
+all primary results and literal payloads, verify all four receipts, and only
+then update matches/progress and commit the source. Source/config work is
+pending; preserve ECL dirty work and 186 older untracked drafts.
+
 ## Angular bullet step checkpoint
 
 `BulletFrameOwner::StepExFlag8` at **0x0040ADF0 / 158B** is exact through
@@ -97,7 +117,7 @@ reported pointer reference. Do not add an unused function-address escape or
 register hint to lock ECX. Existing OpusWave07.hpp declares a namespaced
 AddAngles while the real joined implementation is global; private mode
 sources explicitly call `::AddAngles` to keep the correct provider binding.
-No compiler, analyzer or private replay from this checkpoint is running.
+The new bounce cold replay above is running; keep its executable inputs fixed.
 
 ```bash
 sed -n '1,240p' .analysis/bullet-turn-refined-observations.asm

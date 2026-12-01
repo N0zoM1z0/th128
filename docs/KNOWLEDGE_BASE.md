@@ -10123,3 +10123,58 @@ reflection/count owner. It calls known left/right wall providers and the
 unjoined bottom-wall helper at 0x0040B4F0, optionally changes speed and counts
 successful reflections. It remains unimplemented; boundary constants and the
 bottom helper need direct review before source adoption.
+
+## Reflection source shapes and directly verified boundary constants
+
+JP TH128 v1.00a / pinned VC10 RTM `/GL /Ob1`: private complete comparisons
+now give **81B / one field / zero differences** for the bottom-wall owner
+at **0x0040B4F0**, and **347B / nine fields / zero differences** for the
+reflection step at **0x0040B550**. These are not ledger credit while canonical
+cold comparison is pending. Maintained proposal: `src/BulletFrameBounce.cpp`.
+Full target review is `bullet-turn-angle-bottom-review*` and
+`bullet-ex-modes-review*`; private full diagnostics are
+`bullet-bounce-radius-observations.{json,asm}` and its producer/build log.
+The existing angular step still compares 158B / five fields / zero differences
+in this joined private context (`bullet-bounce-radius-ex-observations.*`).
+
+The bottom wall tests y >=448. When bounce mask 0x10 is clear, it negates
+heading and mirrors position as **448 - y + 448**, retaining the target's
+floating operation order; replacing that with 896 - y is not the observed
+source shape. With mask 0x10 set it still returns one without moving or
+turning. Its one literal is binary64 448, not a float comparison constant.
+
+The reflection step first tests point bounds, then handles top, bottom,
+right and left in that order. Multiple contacts count **once per update**;
+mask 0x10 still permits reporting/counting contacts. It optionally replaces
+speed only when the configured float is greater than **-990.0**, rebuilds
+XY velocity, plays sound on a reported contact and clears ex bit 0x40 when
+the count reaches its limit. Inside the playfield it returns before this
+completion check. Do not simplify those seemingly unusual boundary rules.
+
+Attested `bullet-bounce-constants.{txt,log}` independently reads binary64
+**-990 at 0x004A6718**, **448 at 0x004A6600**, **192 at 0x004A65D8** and
+**-192 at 0x004A6608**; decoded payloads are `bullet-bounce-constants.json`.
+The first full source reused real sprite bounds with width/height zero.
+That emits **357/347B / ten fields**: a zero-times-half operation and its
+extra 0.5 reference survive precise floating evaluation. A natural single
+radius point-bounds predicate removes that different operation and gives the
+complete 347B result. No arithmetic padding, compiler switch, register hint
+or assembly is introduced. Preserve `bullet-bounce-{initial,radius}-*` as
+separate failed/successful source-shape observations.
+
+Only six owners / four cold contexts consume the changed physical header
+and new source. Both artifact-kind contracts are recorded in
+`bullet-bounce-{affected-units,all-kinds-scope}.json`. Exactly one preexisting
+exact owner is affected: the 158B angular step. The serial producer is
+`bullet-bounce-replay.py`, with matching log/results and per-owner files.
+Executable inputs stay fixed through all four builds and comparisons.
+
+Additional turn-mode trials remain unadopted. Direct owner-field timer code
+still gives **8 / 8 / 9** ordinary differences; a whole-tick speed snapshot
+increases all three full extents by **6B** and is rejected on size. An existing
+EgfVec3 const-member player-angle hypothesis, joined with a real body, still
+uses argument EAX and leaves the same caller differences; that direct-return
+provider emits **102/108B**. It does not settle original API ownership.
+Inputs/producers/full observations use `bullet-turn-{direct-timer,member-angle,
+tick-snapshot}*`. No address escape, ABI annotation or changed profile rescues
+those candidates; the old Ow7 source and exact context stay unchanged.
