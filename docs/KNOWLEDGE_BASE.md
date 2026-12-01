@@ -10330,3 +10330,33 @@ These failures rule out those two ordinary operator spellings in this context;
 they do not settle the original vector API or compiler scheduling generally.
 Next compare the retained typed free-function shape in a small context before
 changing the shared ANM helper or any of its accepted callers.
+
+## Small typed free-function context reaches 26 vector-helper byte differences (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: extracting the retained typed free-function
+body into a private primary TU, with real two-input callers and the unchanged
+TransitionSteps/OpusWave18/timer sources, emits the complete **783B** owner
+with four fields at **25/74/415/671**. Its full diagnostic replay has **41
+ordinary byte differences**, first +0xF2; mode 7 now agrees. This changes both
+API shape and the calling/TU context, so it does not independently prove which
+change explains the scheduling. All profiles retain /GL /O2 /Ob1 /Oy-.
+
+Using the target's mode-17 operand ordering, `start = cur + vel1` and
+`vel1 = vel1 + end`, reduces that full-owner difference count to **26**.
+Remaining offsets are **272,273,277,278,286,287,289,290,291,292,293,294,295,297,
+327,330,336,339,746,747,751,752,762,763,768,769**. They cover mode-17 Y/Z x87
+addition order, start/output store scheduling, and the final linear result's
+Y/Z addition order. Reversing the final vector addition spelling in a separate
+cold private context leaves **26 differences**; that spelling is not a fix.
+All three private free-function images' binary64 3.0 payloads agree with the
+original PE (`vector-free-literals.json`). No constant or code bytes are patched.
+
+Evidence is `.analysis/vector-free-{small,mode17,final-order}/`, matching
+`-build.py` / build logs / `-observations.json`; mode17 additionally has
+`vector-free-mode17-diff.txt`. The existing shared AnmVmScript owner, accepted
+sources, recipes, ledgers and receipts remain unchanged. These are complete
+private diagnostic replays, not canonical acceptance. The older 57 normalized
+instruction differences remain a different metric; current progress is measured
+as replayed byte offsets over all 783B. Next work from the preserved mode17
+candidate and the full 292-instruction target export, before changing any
+shared source or rebuilding its consumers.

@@ -58,6 +58,24 @@ their affected comparison.
 
 ## Useful private frontiers
 
+The newest small-context typed free-function candidate for the **783B** vector
+helper at 0x004065D0 has **26 ordinary byte differences**, improved from the
+unchanged member's 200. All four field positions agree; binary64 3.0 is
+payload-checked. It remains a private frontier, with no exact credit. Inputs:
+`.analysis/vector-free-mode17/`; producer `vector-free-mode17-build.py`;
+full comparison `vector-free-mode17-observations.json` and instruction diff
+`vector-free-mode17-diff.txt`. Sequential operator assignments and rhs-first
+operator spelling reproduce the member's same 200 differences. Reversing the
+free-function's final addition leaves the 26-difference result unchanged.
+Next inspect mode-17 Y/Z additions and output/start stores against the full
+target export; preserve this improved candidate before another private trial:
+
+```bash
+cat .analysis/vector-free-mode17-diff.txt
+cat .analysis/vector-free-mode17/source.cpp
+```
+
+
 Three turn modes at 0x0040AE90 / 433B, 0x0040B050 / 427B and 0x0040B200 /
 453B reach their complete sizes and field sets, with **8 / 8 / 9** ordinary
 byte differences. Player-angle argument is EAX versus target ECX, plus a
