@@ -15,7 +15,6 @@ address,name,size,status,match_percent,unit,evidence
 0x00402A50,AsciiInf::GetStructSize,6,exact,100.00,ascii-get-struct-size,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402A60,AsciiIdEquals,10,exact,100.00,ascii-id-equals,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402A70,AsciiInf::FindEntryById,78,exact,100.00,ascii-find-entry-by-id,exact VC10 /GL linked-PE match via replay-exact-units.py
-0x00402AC0,ZunTimer::Increment,88,exact,100.00,zun-timer-increment,Cold pinned VC10 /GL linked-PE replay; complete 88-byte PDB contribution; three reviewed DIR32 constants and one REL32 __ftol2_sse relocation; zero byte differences.
 0x00402B20,ZunTimerModulo,16,exact,100.00,zun-timer-modulo,Cold pinned VC10 /GL /Ob1 /Oy- complete 16-byte public primary-TU PDB contribution behind an independent two-call probe context; current receipts; no fields; zero byte differences.
 0x00402B30,AsciiAnmVmMini::SetByte3F3,7,exact,100.00,ascii-anm-vm-set-byte-3f3,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402B40,AsciiAnmVmMini::SetInt3F0,7,exact,100.00,ascii-anm-vm-set-int-3f0,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -1184,7 +1183,6 @@ address,name,size,status,match_percent,unit,evidence
 0x00456C20,SfwScreenEffect::OnDrawFade,130,exact,100.00,screen-fade-wave-on-draw-fade,linked-pe cold replay exact match (130B)
 0x00456CB0,LfbScreenFade::OnCalc,135,exact,100.00,lfb_screen_fade_on_calc,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00456D40,ScreenEffect::OnDrawFadePlayfield,72,exact,100.00,ow11-fade-draw-playfield,linked-pe cold replay exact match (72B)
-0x00456D90,th128::Zc2Fade::OnCalc,193,exact,100.00,zc2-fade-on-calc,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00456E60,ScreenEffect::OnDrawFadeScreen,62,exact,100.00,ow11-fade-draw-screen,linked-pe cold replay exact match (62B)
 0x00456EA0,ScreenEffect::OnDrawFadeInner,72,exact,100.00,ow11-fade-draw-inner,linked-pe cold replay exact match (72B)
 0x00456EF0,SfwScreenEffect::OnCalcFlash,203,exact,100.00,screen-fade-wave-on-calc-flash,linked-pe cold replay exact match (203B)
@@ -1257,7 +1255,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0045DEA0,AnmInterpHelpers::ShortestAngleDifference3,99,exact,100.00,anm-interp-shortest-angle-diff3,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 99-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045DF10,AnmInterpHelpers::AngleScaleNorm,31,exact,100.00,anm-interp-angle-scale-norm,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 31-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045DF30,AnmInterpHelpers::AngleAddNorm,31,exact,100.00,anm-interp-angle-add-norm,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 31-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x0045E040,th128::SaSinF,21,exact,100.00,SaSinF,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
 0x0045E080,AnmVm::SetSecondaryScaleTransition,140,exact,100.00,anm-vm-set-secondary-scale-transition-linked,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 140-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E110,AnmInterp<ZunVec2>::SetDuration,4,exact,100.00,anm-interp-vec2-set-duration,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E130,AnmInterp<ZunVec2>::SetStart,11,exact,100.00,anm-interp-vec2-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 11-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1436,7 +1433,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0046A970,MenuCursor::Move,121,exact,100.00,menu-cursor-move,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind an independent three-call probe; current receipts; no fields; zero byte differences.
 0x0046A9F0,CoreTimer::ClearFlag0,5,exact,100.00,core-timer-clear-flag0,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046AA00,CoreTimer::ResetScale,18,exact,100.00,core-timer-reset-scale,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x0046AA20,ZunTimer::Add,97,exact,100.00,zun-timer-add,Cold pinned VC10 /GL /Ob1 /Oy- linked primary-TU PDB contribution; all four reviewed DIR32/REL32 fields replay to the __real constants and __ftol2_sse; zero byte differences across all 97 bytes.
 0x0046AAF0,CoreTimer::GetScale,6,exact,100.00,core-timer-get-scale,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046AB70,Ew1aSumBytes,13,exact,100.00,engine-wave-1a-sum-bytes,linked-pe cold replay exact match (13B)
 0x0046AB80,CoreChecksumWords,116,exact,100.00,core-checksum-words,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1515,7 +1511,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046DE20,EclStack::GetSp,7,exact,100.00,ecl-stack-get-sp,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046DE30,EclStack::SetSp,7,exact,100.00,ecl-stack-set-sp,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046DE40,EclVm::GetResource,7,exact,100.00,ecl-vm-get-resource,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x0046FED0,th128::EclRunContext::GetIntArg,150,exact,100.00,ecl-run-get-int-arg,150B linked-pe VC10 /GL exact
+0x0046FED0,th128::EclRunContext::GetIntArg,150,exact,100.00,ecl-run-get-int-arg,Fresh VC10 RTM /GL real-caller cold context; complete 150B owner and its one REL32 field replay with zero byte differences.
 0x0046FF70,EclContext::GetFloatArg,182,exact,100.00,ecl-context-get-float-arg,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470030,EclContext::GetIntVar,103,exact,100.00,ecl-context-get-int-var,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004700A0,EclContext::GetFloatVar,148,exact,100.00,ecl-context-get-float-var,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

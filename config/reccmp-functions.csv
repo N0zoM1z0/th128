@@ -1640,6 +1640,7 @@ EclStack::GetPtr,0x0046DE10,function
 EclStack::GetSp,0x0046DE20,function
 EclStack::SetSp,0x0046DE30,function
 EclVm::GetResource,0x0046DE40,function
+th128::EclRunContext::Run,0x0046E100,function
 th128::EclRunContext::GetIntArg,0x0046FED0,function
 EclContext::GetFloatArg,0x0046FF70,function
 EclContext::GetIntVar,0x00470030,function

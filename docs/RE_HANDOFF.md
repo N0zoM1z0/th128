@@ -1,6 +1,7 @@
 # TH128 reconstruction handoff
 
-Updated 2026-12-01 after reviewed Chain cut ABI recovery and exact dispatch consolidation. No compiler/analyzer
+Updated 2026-12-01 after large ANM/ECL interpreter refinement and symbolic-identity correction.
+The 105-owner ANM replay and real-caller ECL comparisons are complete; no compiler/analyzer
 job remains running from this checkpoint.
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md), [linked Oracle](LINKED_ORACLE.md) and
@@ -15,9 +16,10 @@ Use pinned VC10 RTM and retain `/GL` for game owners. Tool wrappers run on
 one CPU at nice 10; use one Wine build at a time and this game's prefix.
 
 [PROGRESS.md](PROGRESS.md) is generated from canonical ledgers. Current
-accepted totals are 1537 functions / 121602B, including 1502 authored
-functions / 120207B. There are 1665 source mappings and 127 authored source
-frontiers. Private drafts and normalized diagnostic diffs add no credit.
+accepted totals are 1533 functions / 121203B, including 1499 authored
+functions / 119829B. There are 1666 source mappings and 131 authored source
+frontiers. Four historical claims / 399B were withdrawn for wrong constant
+or CRT call identities; historical results are preserved. Private drafts and normalized diagnostic diffs add no credit.
 The native reconstructed product is not yet linked or runtime-validated.
 
 Recent reconstruction checkpoints, pushed and remotely verified:
@@ -40,7 +42,7 @@ EH provenance. `ad34855` added the script interpreter frontier and two exact
 image-loading owners. `a1e5c5b` recovered exact Calc, its tick wrapper and the
 global image-loading copy. `e695b2c` kept the 178B state destructor exact with
 real providers, added a 27B destroy entry and withdrew unsupported historical
-417B credit. The new checkpoint proves
+417B credit. Checkpoint `9a51efb` proves
 that 417B owner under its reviewed separate Chain cut ABI and consolidates four
 exact runtime dispatch/cut owners in ChainWave. Read
 `git log -3 --oneline` for the current local history and compare with the
@@ -49,8 +51,8 @@ remote when reporting remote state.
 ## Resume without discarding work
 
 Run `git status --short --branch` and inspect the existing work first.
-These three tracked modifications predate the current scene work and remain
-untouched:
+These three tracked modifications predated the large-function work. Their
+original contents are preserved under `.analysis/pending/ecl-large-20261201/`:
 
 - `src/EclVmRun.cpp`
 - `src/EclVmRun.hpp`
@@ -69,7 +71,80 @@ scripts/repo-python scripts/verify-toolchain.py --check
 
 Documentation-only work needs diff review, not these checks or cold replay.
 The earlier storage cleanup changed no maintained executable inputs. Current
-mesh source work uses the affected-scope commands below.
+large-function work uses the affected-scope commands below.
+
+## Current large-function focus
+
+The operator explicitly requested large/key functions. Continue the ANM
+interpreter and then the ECL runners; small helpers are dependencies only.
+
+`AnmVm::Update` (`anm-vm-update-frame`, 0x00459D90, 13604B) now has a full
+436-field target contract, including both owned DWORD tables. The natural
+source repairs opcode-40/47 operand ordering, view/interpolation result
+storage and widened-binary32 two-pi/0.99 constants, and removes this owner's
+volatile scheduling hints. Fresh cold candidate: **13628B / frame 0xCC**;
+target frame 0xEC. The Oracle correctly rejects the complete owner size.
+Four resolver counts now agree; cursor allocation, return layout and folded
+child/RNG/binder/allocation calls remain. Read the final knowledge sections
+before further experiments; shared return labels were tried and rejected.
+
+Current evidence:
+
+- `.analysis/anm-update-large-target-{review,code}.txt`
+- `.analysis/anm-update-large-complete-observations.json`
+- `.analysis/anm-update-large-final-cold-build.log`
+- `.analysis/anm-update-large-canonical.err`
+- `.analysis/anm-update-large-affected-replay.log` (105 retained exact owners,
+  29 contexts; serialized Wine, one CPU, nice 10)
+
+The shared timer implementations and historical `SaSinF` body were not
+changed. Their four wrong symbolic exact claims are now frontiers, with
+source repairs still needed. The corrected main owner earns no exact credit.
+
+Next large ECL owners, already separated by target evidence:
+
+- `0x0046E100`, 7453B: generic `EclRunContext::Run`, receiver EBX, 64-entry
+  DWORD table + 93-byte selector table; caller `0x0046FE20`.
+- `0x00417FF0`, 18784B: enemy extension opcodes 0x100..0x267, receiver ECX,
+  VM at owner+0x3F7C, real EH frame; wrapper `0x00417FE0`.
+
+The generic source mapping is now `ecl-run-main`. Its clean context enters
+real `RunAllContexts`, supplies `EclRunMath.cpp` and the existing real timer
+provider, and retains `/GL`. The 2D view, opcode 86/87/89 ordering and real
+scalar/Hermite bodies follow the full target review. Source corrections reverse
+the interrupted erroneous opcode-80/88 swap. The old probe remains a preserved
+draft and is not part of the new canonical ECL contexts.
+
+Read `.analysis/ecl-main-large-target-code.txt` and
+`.analysis/ecl-main-large-provider-review.txt` before further changes. The final ECL
+cold builds are `.analysis/ecl-main-large-final-cold-build.log` and
+`.analysis/ecl-main-large-final-provider-build.log`. The runner is 7141/7453B,
+179/180 fields; its full PDB-extent gate rejects. All calls except one merged
+async-spawn site have the expected counts. Existing 150B getter credit is
+freshly re-proved in the real context; the 47/48B pointer getter and 72/74B
+push remain frontiers. All 105 ANM comparisons passed.
+
+Continue with the ECL alignment/call-shape frontier or ANM aggregate lifetimes.
+For ECL, target runner alignment belongs to frame 0x130; the candidate hoists
+it into RunAllContexts and uses frame 0x134. The separate scheduling TU and
+noinline runner trials did not fix this and were rejected. Do not add fake
+address escapes. Preserve the original raw-word stack-copy semantics; the
+by-value typed-push variant was also rejected. Read the last knowledge section
+and `.analysis/ecl-main-large-final-observations.json` before editing.
+
+Next useful command after ECL source changes:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-get-int-arg
+```
+
+The ECL recipes now share one four-TU context: real caller probe, runner,
+math/interpolation providers and timer. `EclRunMath.cpp` contains the faithful
+provider algorithms; its FSINCOS counterpart remains a C++ codegen frontier.
+Both large owners still earn no exact credit. The current source/input receipts
+are final, not the earlier trial artifacts.
 
 ## Scene work: accepted owners and remaining frontiers
 

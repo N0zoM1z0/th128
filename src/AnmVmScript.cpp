@@ -1070,9 +1070,9 @@ __declspec(noinline) int AnmVm::BindAnmFile(
 
 namespace
 {
-    // The target divides its binary64 2*pi constant by a float-rounded
-    // segment count, then stores the quotient as float.
-    const double kAnmVmGeometryTwoPi = 6.28318530717958647692;
+    // The geometry step widens a binary32 two-pi value, divides by a
+    // float-rounded segment count, then stores the quotient as float.
+    const float kAnmVmGeometryTwoPi = 6.283185482025146484375f;
 
 
 }
@@ -1517,7 +1517,6 @@ AnmVmUpdateScriptLoop:
     case 102:
     {
         flags |= 1U;
-        const AnmVmInstructionHeader * volatile variantInstruction = instruction;
         int fileIndex;
         if (anmFileResolver == 0)
         {
@@ -1547,7 +1546,7 @@ AnmVmUpdateScriptLoop:
         }
         BindAnmFile(fileResource, fileIndex);
         lastScriptFrame = timer070.current;
-        scriptDataOffsetCopy = NextInstructionAddress(variantInstruction);
+        scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
 
@@ -1988,7 +1987,7 @@ AnmVmUpdateScriptLoop:
     {
         flags = (flags & 0xE9FFFFFFU) | 0x09000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
-        extraData = malloc(vertexCount * 0x38);
+        extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
@@ -1997,7 +1996,7 @@ AnmVmUpdateScriptLoop:
     {
         flags = (flags & 0xEDFFFFFFU) | 0x0D000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
-        extraData = malloc(vertexCount * 0x38);
+        extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
@@ -2006,7 +2005,7 @@ AnmVmUpdateScriptLoop:
     {
         flags = (flags & 0xEEFFFFFFU) | 0x0E000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
-        extraData = malloc(vertexCount * 0x38);
+        extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
@@ -2262,23 +2261,23 @@ AnmVmUpdateScriptLoop:
 
     case 40:
     {
+        unsigned int value;
         if ((stateFlags & 2U) != 0)
         {
             const unsigned int limit =
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
-            const unsigned int value = limit == 0
+            value = limit == 0
                 ? 0
                 : reinterpret_cast<Rng *>(0x004D2AD8)->GetU32() % limit;
-            *IntegerDestination(*this, instruction) = (int)value;
-            scriptDataOffsetCopy = NextInstructionAddress(instruction);
-            continue;
         }
-
-        const unsigned int limit =
-            (unsigned int)IntegerSource(*this, instruction, 12, 2U);
-        const unsigned int value = limit == 0
-            ? 0
-            : reinterpret_cast<Rng *>(0x004D2AE0)->GetU32() % limit;
+        else
+        {
+            const unsigned int limit =
+                (unsigned int)IntegerSource(*this, instruction, 12, 2U);
+            value = limit == 0
+                ? 0
+                : reinterpret_cast<Rng *>(0x004D2AE0)->GetU32() % limit;
+        }
         *IntegerDestination(*this, instruction) = (int)value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
@@ -2286,9 +2285,7 @@ AnmVmUpdateScriptLoop:
 
     case 41:
     {
-        const volatile unsigned char *vmStateFlags =
-            reinterpret_cast<const volatile unsigned char *>(&stateFlags);
-        const bool useUiRandom = (*vmStateFlags & 2U) != 0;
+        const bool useUiRandom = (stateFlags & 2U) != 0;
         float limit = ReadInstructionFloat(instruction, 12);
         float value;
         if (useUiRandom)
@@ -2356,7 +2353,8 @@ AnmVmUpdateStoreUnaryFloat:
     case 47:
     {
         const float angle = FloatSource(*this, instruction, 8, 1U);
-        *FloatDestination(*this, instruction) = AddAngles(angle, 0.0f);
+        float *destination = FloatDestination(*this, instruction);
+        *destination = AddAngles(angle, 0.0f);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
@@ -2464,41 +2462,40 @@ AnmVmUpdateAfterScript:
     }
 
     {
-        const float frameGameSpeed = g_TimeScale;
         if (scriptVector.x != 0.0f)
         {
             unknown024 = AddAngles(
-                unknown024, frameGameSpeed * scriptVector.x);
+                unknown024, g_TimeScale * scriptVector.x);
             flags |= 4U;
         }
 
         if (scriptVector.y != 0.0f)
         {
             unknown028 = AddAngles(
-                unknown028, frameGameSpeed * scriptVector.y);
+                unknown028, g_TimeScale * scriptVector.y);
             flags |= 4U;
         }
 
         if (scriptVector.z != 0.0f)
         {
             unknown02C = AddAngles(
-                unknown02C, frameGameSpeed * scriptVector.z);
+                unknown02C, g_TimeScale * scriptVector.z);
             flags |= 4U;
         }
 
         if (unknown054 != 0.0f)
         {
-            scaleY += frameGameSpeed * unknown054;
+            scaleY += g_TimeScale * unknown054;
             flags |= 8U;
         }
 
         if (unknown050 != 0.0f)
         {
-            scaleX += unknown050 * frameGameSpeed;
+            scaleX += unknown050 * g_TimeScale;
             flags |= 0x0CU;
         }
 
-        float scroll = textureScrollX + frameGameSpeed * textureOffsetX;
+        float scroll = textureScrollX + g_TimeScale * textureOffsetX;
         if (scroll >= 1.0f)
         {
             scroll -= 1.0f;
@@ -2509,7 +2506,7 @@ AnmVmUpdateAfterScript:
         }
         textureScrollX = scroll;
 
-        scroll = textureScrollY + textureOffsetY * frameGameSpeed;
+        scroll = textureScrollY + textureOffsetY * g_TimeScale;
         if (scroll < 1.0f)
         {
             if (scroll < 0.0f)
@@ -2533,55 +2530,45 @@ AnmVmUpdateAfterScript:
             position.y += stageOffset[1];
             position.z += stageOffset[2];
         }
-        }
-    union AnmVmUpdateScratch
-    {
-        float floats[12];
-        int integers[3];
-    } scratch;
+    }
 
     if ((stateFlags & 0x20U) != 0)
     {
-        bool cornersValid = true;
+        // These are separate output vectors, shared by all view-mode paths.
+        ZunVec3 topLeft, topRight, bottomLeft, bottomRight;
         switch ((flags >> 24) & 0x1FU)
         {
         case 0:
-            BuildAnmVmViewCornersMode0(this, scratch.floats, scratch.floats + 3, scratch.floats + 6, scratch.floats + 9);
+            BuildAnmVmViewCornersMode0(this, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
             break;
         case 1:
-            BuildAnmVmViewCornersMode1(this, scratch.floats, scratch.floats + 3, scratch.floats + 6, scratch.floats + 9);
+            BuildAnmVmViewCornersMode1(this, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
             break;
         case 2:
         case 3:
-            BuildAnmVmViewCornersMode23(this, scratch.floats, scratch.floats + 3, scratch.floats + 6, scratch.floats + 9);
-            break;
-        default:
-            cornersValid = false;
+            BuildAnmVmViewCornersMode23(this, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
             break;
         }
 
-        if (cornersValid)
-        {
-            const float textureWidth = 640.0f;
-            const float textureHeight = 480.0f;
-            float *textureCoordinates = &textureRect[0][0];
-            textureCoordinates[0] = scratch.floats[0] / textureWidth;
-            textureCoordinates[1] = scratch.floats[1] / textureHeight;
-            if (textureCoordinates[0] < 0.0f) textureCoordinates[0] = 0.0f;
-            if (textureCoordinates[1] < 0.0f) textureCoordinates[1] = 0.0f;
-            textureCoordinates[2] = scratch.floats[3] / textureWidth;
-            textureCoordinates[3] = scratch.floats[4] / textureHeight;
-            if (textureCoordinates[2] < 0.0f) textureCoordinates[2] = 0.0f;
-            if (textureCoordinates[3] < 0.0f) textureCoordinates[3] = 0.0f;
-            textureCoordinates[4] = scratch.floats[6] / textureWidth;
-            textureCoordinates[5] = scratch.floats[7] / textureHeight;
-            if (textureCoordinates[4] < 0.0f) textureCoordinates[4] = 0.0f;
-            if (textureCoordinates[5] < 0.0f) textureCoordinates[5] = 0.0f;
-            textureCoordinates[6] = scratch.floats[9] / textureWidth;
-            textureCoordinates[7] = scratch.floats[10] / textureHeight;
-            if (textureCoordinates[6] < 0.0f) textureCoordinates[6] = 0.0f;
-            if (textureCoordinates[7] < 0.0f) textureCoordinates[7] = 0.0f;
-        }
+        const float textureWidth = 640.0f;
+        const float textureHeight = 480.0f;
+        float *textureCoordinates = &textureRect[0][0];
+        textureCoordinates[0] = topLeft.x / textureWidth;
+        textureCoordinates[1] = topLeft.y / textureHeight;
+        if (textureCoordinates[0] < 0.0f) textureCoordinates[0] = 0.0f;
+        if (textureCoordinates[1] < 0.0f) textureCoordinates[1] = 0.0f;
+        textureCoordinates[2] = topRight.x / textureWidth;
+        textureCoordinates[3] = topRight.y / textureHeight;
+        if (textureCoordinates[2] < 0.0f) textureCoordinates[2] = 0.0f;
+        if (textureCoordinates[3] < 0.0f) textureCoordinates[3] = 0.0f;
+        textureCoordinates[4] = bottomLeft.x / textureWidth;
+        textureCoordinates[5] = bottomLeft.y / textureHeight;
+        if (textureCoordinates[4] < 0.0f) textureCoordinates[4] = 0.0f;
+        if (textureCoordinates[5] < 0.0f) textureCoordinates[5] = 0.0f;
+        textureCoordinates[6] = bottomRight.x / textureWidth;
+        textureCoordinates[7] = bottomRight.y / textureHeight;
+        if (textureCoordinates[6] < 0.0f) textureCoordinates[6] = 0.0f;
+        if (textureCoordinates[7] < 0.0f) textureCoordinates[7] = 0.0f;
 
     }
 
@@ -2592,23 +2579,26 @@ AnmVmUpdateAfterScript:
             reinterpret_cast<AnmVmVectorTransition *>(&viewPosition);
         if ((flags & 0x200U) != 0)
         {
-            InterpolateVector(transition, scratch.floats);
-            memcpy(&alternatePosition, scratch.floats, sizeof(alternatePosition));
+            ZunVec3 value;
+            memcpy(&alternatePosition, InterpolateVector(transition, &value.x),
+                sizeof(alternatePosition));
         }
         else
         {
-            InterpolateVector(transition, scratch.floats);
-            memcpy(&secondaryPosition, scratch.floats, sizeof(secondaryPosition));
+            ZunVec3 value;
+            memcpy(&secondaryPosition, InterpolateVector(transition, &value.x),
+                sizeof(secondaryPosition));
         }
     }
 
     if (vm->colorTransition.duration != 0)
     {
-        InterpolateColorVector(&vm->colorTransition, scratch.integers);
+        int temporary[3];
+        const int *value = InterpolateColorVector(&vm->colorTransition, temporary);
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->color);
-        channels[0] = (unsigned char)scratch.integers[0];
-        channels[1] = (unsigned char)scratch.integers[1];
-        channels[2] = (unsigned char)scratch.integers[2];
+        channels[0] = (unsigned char)value[0];
+        channels[1] = (unsigned char)value[1];
+        channels[2] = (unsigned char)value[2];
     }
 
     if (effectTransition.duration != 0)
@@ -2619,39 +2609,40 @@ AnmVmUpdateAfterScript:
 
     if (scaleTransition.duration != 0)
     {
-        InterpolateScale(&scaleTransition, scratch.floats);
-        memcpy(&scaleX, scratch.floats, sizeof(float) * 2);
+        float value[2];
+        memcpy(&scaleX, InterpolateScale(&scaleTransition, value), sizeof(float) * 2);
         flags |= 8U;
     }
 
     if (secondaryScaleTransition.duration != 0)
     {
-        InterpolateScale(&secondaryScaleTransition, scratch.floats);
-        memcpy(&scale2X, scratch.floats, sizeof(float) * 2);
+        float value[2];
+        memcpy(&scale2X, InterpolateScale(&secondaryScaleTransition, value), sizeof(float) * 2);
         flags |= 0x10U;
     }
 
     if (positionTransition.duration != 0)
     {
-        InterpolateVector(&positionTransition, scratch.floats);
-        memcpy(&unknown024, scratch.floats, sizeof(ZunVec3));
+        float value[3];
+        memcpy(&unknown024, InterpolateVector(&positionTransition, value), sizeof(ZunVec3));
         flags |= 4U;
     }
 
     if (viewTransition.duration != 0)
     {
-        InterpolateAngle(&viewTransition, scratch.floats);
-        memcpy(&unknown02C, scratch.floats, sizeof(float));
+        float value;
+        unknown02C = *InterpolateAngle(&viewTransition, &value);
         flags |= 4U;
     }
 
     if (vm->secondaryColorTransition.duration != 0)
     {
-        InterpolateColorVector(&vm->secondaryColorTransition, scratch.integers);
+        int temporary[3];
+        const int *value = InterpolateColorVector(&vm->secondaryColorTransition, temporary);
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->secondaryColor);
-        channels[0] = (unsigned char)scratch.integers[0];
-        channels[1] = (unsigned char)scratch.integers[1];
-        channels[2] = (unsigned char)scratch.integers[2];
+        channels[0] = (unsigned char)value[0];
+        channels[1] = (unsigned char)value[1];
+        channels[2] = (unsigned char)value[2];
     }
 
     if (secondaryEffectTransition.duration != 0)
@@ -2725,15 +2716,9 @@ AnmVmUpdateAfterScript:
     }
     else
     {
-        // Keep the target's operand evaluation order: secondary first,
-        // alternate second, then primary position. Volatile reads prevent
-        // LTCG from folding this path into the mode-9 addition sequence.
-        const volatile float &alternateX = alternatePosition.x;
-        const volatile float &alternateY = alternatePosition.y;
-        const volatile float &alternateZ = alternatePosition.z;
-        centerX = alternateX + secondaryPosition.x;
-        centerY = alternateY + secondaryPosition.y;
-        centerZ = alternateZ + secondaryPosition.z;
+        centerX = secondaryPosition.x + alternatePosition.x;
+        centerY = secondaryPosition.y + alternatePosition.y;
+        centerZ = secondaryPosition.z + alternatePosition.z;
         centerX = position.x + centerX;
         centerY = position.y + centerY;
         centerZ = position.z + centerZ;
@@ -2850,7 +2835,8 @@ AnmVmUpdateAfterScript:
     }
 
     timer070.previous = timer070.current;
-    if (*timer070.gameSpeed > 0.99 && *timer070.gameSpeed < 1.01f)
+    // The lower threshold is the widened binary32 value, as in the target.
+    if (*timer070.gameSpeed > (double)0.99f && *timer070.gameSpeed < 1.01f)
     {
         ++timer070.current;
         timer070.currentF += 1.0f;

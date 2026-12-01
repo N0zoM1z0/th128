@@ -8062,3 +8062,205 @@ was changed and no unrelated replay ran. Counts become 1537 exact functions /
 121602B (authored 1502 / 120207B), 1665 mappings and 127 authored frontiers. The
 417B addition is newly proved caller-owner credit, not restoration of the old
 synthetic evidence. Runtime and product closure remain outstanding.
+
+## Large ANM interpreter: full owner, operand order and literal identity (2026-12-01)
+
+The 13,604B `AnmVm::Update` owner at `0x00459D90` is still a frontier.
+For original Japanese TH128 v1.00a and VC10 RTM `/O2 /Ob1 /Oy- /GL`,
+its canonical recipe now declares all **436 target address fields**:
+286 external REL32 calls and 150 DIR32 fields, including the two dispatch
+roots and every one of the 120 local DWORD destinations. The first table
+is `0x0045D0D4+464` (opcodes -1..114); the second is `0x0045D2A4+16`
+(view modes 0..3). Code, internal alignment and both tables remain one
+complete owner, ending at `0x0045D2B3`. An equal function size never proved
+these bindings. Full target review/code:
+`.analysis/anm-update-large-target-{review,code}.txt`;
+[recipe](../config/match-units.toml), [source](../src/AnmVmScript.cpp).
+
+The main source now follows two concrete target ordering constraints:
+opcode 40 keeps UI/world limit resolution and RNG calls in separate paths,
+then shares the destination-address resolution/store at `0x0045C279`;
+opcode 47 resolves its destination at `0x0045C45F` before calling AddAngles
+at `0x0045C47C`. All four resolver call counts are now correct: integer
+value 82, float value 93, integer address 13 and float address 12.
+The previous source had 14 integer-address and 11 float-address calls.
+The frame update reloads `g_TimeScale` at its observed call boundaries.
+The artificial shared scratch union is replaced by independent view corners
+and typed interpolation temporaries; consumers use the helpers' returned
+result pointers. The target's view-mode switch falls through to normalization
+without the old invented `cornersValid` guard. Volatile cursor/state/geometry
+scheduling hints are removed from this owner.
+
+Two literal identities change actual behavior and are independently checked
+against their cold-linked source constants:
+
+| Use | Target address / binary64 bits | Source meaning |
+| --- | --- | --- |
+| Mode-9 angular step | `0x004A6578`, `401921fb60000000` | Widen binary32 two-pi (`6.283185482025146484375f`), then divide by a float-rounded segment count. The old full-precision binary64 two-pi was wrong. |
+| Timer lower threshold | `0x004A6698`, `3fefae1480000000` | Widen `0.99f`; equality takes the scaled path. The old binary64 `0.99` (`3fefae147ae147ae`) would admit the binary32 boundary value into the increment path. |
+
+Attested data reads: `.analysis/anm-update-large-constants.txt`.
+Complete cold observations, including candidate fields, call identities and
+literal bytes: `.analysis/anm-update-large-complete-observations.json`.
+The fresh 16-TU cold producer is `.analysis/anm-update-large-final-cold-build.log`.
+The candidate is **13,628B**, frame `0xCC` versus target `0xEC`, with 432
+fields (283 REL32 / 149 DIR32) versus 436. The strict Oracle rejects the full
+PDB extent: `.analysis/anm-update-large-canonical.err`. It has four rather
+than two cookie-check calls, and folds target child/RNG/binding/allocation
+sites (4/5, 3/4, 1/2 and 1/3 respectively). The two zero-double geometry
+references are absent and there is one extra game-speed reference.
+These observations grant no exact credit. Original source/TU ownership and
+remaining aggregate lifetimes are still open; do not restore volatile hints
+to recover the old 13,604B length.
+
+A natural shared-exit-label trial improved the opening branch layout but
+expanded the complete owner to 13,992B, retaining the wrong cursor/frame
+choices. It was rejected, not retained:
+`.analysis/anm-update-large-exit-edges-{relink.log,diff.txt}`.
+The final comparison also retains the separately compiled normal-COFF ANM
+update wrapper; its original ownership/alignment is not settled by this work.
+
+The literal review invalidates three historical symbolic claims:
+`zun-timer-add` (97B), `zun-timer-increment` (88B), and
+`zc2-fade-on-calc` (193B) declared `__real@3fefae147ae147ae` at
+`0x004A6698`. Their sources still need repair; the old result files are left
+intact and these recipes are now frontiers. The main interpreter's local
+threshold is corrected without changing the shared timer implementations.
+
+The same call-identity review places the pinned VC10 `_atan_.obj` section
+uniquely at `0x0048FBA0`, with `__CIatan` at `0x0048FBE0`; `_acos_.obj`
+places `__CIacos` at `0x0048FF60`. Thus the old 21B `SaSinF` recipe's
+`__CIsin -> 0x0048FBE0` binding is wrong. That exact claim is also withdrawn;
+its compiler-generated origin remains excluded. Bounded CRT observation:
+`.analysis/anm-update-large-crt-calls.txt`. Do not relabel a source sine call
+as target atan merely to reproduce call bytes. These four withdrawals total
+399B; they do not revoke independently compared callers of the timer API.
+
+The shared script source affects 105 retained exact owners across 29 existing
+link contexts. All 105 complete cold comparisons passed. Their bounded replay is recorded in
+`.analysis/anm-update-large-affected-replay.log`; the selected owners are
+`.analysis/anm-update-large-affected-units.json`. No full-game replay is needed.
+
+## Distinct large ECL dispatchers (2026-12-01)
+
+The next large ECL targets are separate owners, not alternate boundaries for
+one interpreter. Direct hash-attested review:
+`.analysis/ecl-large-functions-target-review.txt`.
+
+- `0x0046E100..0x0046FE1C`, **7,453B**, is the generic context runner:
+  receiver EBX, one stack delta-time argument, frame `0x130`, opcodes 0..92.
+  It owns a 64-entry DWORD table at `0x0046FCC0` and a 93-byte dispatch table
+  at `0x0046FDC0`. The only observed direct caller is `0x0046FE20` (163B).
+  The existing `EclRunContext::Run` draft belongs here. Its old probe contains
+  synthetic provider bodies and must not supply a new exact proof.
+- `0x00417FF0..0x0041C94F`, **18,784B**, is the enemy extension-command
+  dispatcher: incoming receiver ECX, VM pointer at owner+`0x3F7C`, active
+  context+4, current instruction+4, opcode at instruction+4. It subtracts
+  `0x100` and accepts a range of 360 opcode values, then uses a 155-entry
+  DWORD table plus a 360-byte selector table. Two additional five-entry
+  tables belong to the same owner. Its frame is `0x470` with a real EH
+  handler reference at `0x004998AE`. The sole observed caller is the 11B
+  wrapper at `0x00417FE0`. The generic context runner's draft does not
+  reconstruct this large game-command body.
+
+Only the generic runner now has a maintained source-present frontier mapping
+(`ecl-run-main`); the enemy extension body remains unmapped. These observations
+supply no exact or native-product credit.
+
+The clean generic-runner context uses a minimal caller of real `RunAllContexts`
+and compiles the maintained runner, [ECL math providers](../src/EclRunMath.cpp)
+and existing timer implementation. It uses the previously registered ECL
+`/O2 /Oy- /Gy /MT /GL` profile, retaining the timer provider's measured `/Ob1`
+profile. It does not include the old synthetic probe. The three existing ECL
+getter/push recipes now share this context; only `ecl-run-get-int-arg` had an
+accepted match before this work. The 48B pointer getter and 74B push were
+frontiers, not additional accepted claims.
+
+Full runner/caller code: `.analysis/ecl-main-large-target-code.txt`.
+Provider target review: `.analysis/ecl-main-large-provider-review.txt`.
+Independent angle-constant reads: `.analysis/ecl-main-large-angle-constants.txt`.
+The target runner has 114 direct external call fields, two local dispatch roots,
+64 local DWORD entries and a 93-byte raw selector table. The complete canonical
+comparison must keep that last byte table as an owned `data_spans` region.
+
+The interrupted draft's swapped math operations were rejected: opcode 80
+calls `__CIcos` at `0x004902C0`; opcode 88 calls `__CIsqrt` at `0x00490090`.
+The original three dirty files are preserved under
+`.analysis/pending/ecl-large-20261201/`. Continued source work retains the
+observed stdcall rotation boundary and uses an 8B two-dimensional vector view
+for the target's paired X/Y temporaries. Original high-level type identity
+remains provisional. For opcodes 86 and 89, destination resolution precedes
+the final square-sum/angle-difference computation. Opcode 87 rounds Y and X
+differences to floats, in that order, before atan2; its destination is resolved
+after the math call.
+
+The provider source implements real angle normalization, shortest-angle
+difference, polar X/Y conversion, sixteen-mode easing, scalar/Hermite stepping
+and lazy timer reset. For `0x0040CCF0`, nonpositive duration skips the tick but
+still evaluates the selected mode; it is not an unconditional endpoint return.
+Mode 7 integrates the goal into the start; mode 17 integrates velocity and
+acceleration. Hermite mode 8 rounds the timer ratio and each coefficient to
+binary32, then accumulates goal/start/tangent products in the observed order.
+The old fake probe did not implement these operations.
+
+The `0x00470380` polar leaf is a 32B FSINCOS implementation that writes X/Y;
+`0x004703A0` is a separate existing no-op-hook owner. The standard C++ cos/sin
+provider remains a codegen frontier. Shared timer literal repairs and native
+closure remain outstanding; including their current real source body does not
+restore the withdrawn timer claims. The older `EclVmHelpers` layer also uses a
+partial duration-slot view and a void hook declaration, while the generic
+runner consumes an integer hook result. Its types must be reconciled before
+joining the models into a native product.
+
+Final cold runner producer: `.analysis/ecl-main-large-final-cold-build.log`.
+The independent primary-math mirror is a diagnostic under
+`build/wip/EclRunMathProviders`, with unit inputs in
+`.analysis/ecl-main-large-provider-unit.json`. It does not confer new exact
+credit for helper owners already counted through other source models.
+
+The final ECL candidate is **7,141B / 179 fields** versus target
+7,453B / 180 fields: 113 versus 114 REL32 calls, and 66 DIR32 fields on
+both sides. The only call-count disagreement is two versus three async-spawn
+sites. The full 64-DWORD table and 93-byte selector are included. The strict
+complete-PDB gate rejects the size; no cropped or masked score is accepted.
+The 150B integer argument getter replays exactly in this real context, including
+its one ftol relocation, replacing its former synthetic-probe producer and
+preserving existing credit. The pointer getter is 47/48B and general Push
+72/74B; both remain frontiers. Results:
+`.analysis/ecl-main-large-final-results.json`,
+`.analysis/ecl-main-large-final-observations.json`, and
+`.analysis/ecl-main-large-final-ecl-run-get-int-arg.result.json`.
+
+Inlining is a real source-structure constraint here. The initial 6,869B runner
+emitted 30 out-of-line generic Push calls, whereas the target expands every
+script push. Ordinary `inline` changed no code. A typed by-value template
+remained out of line (6,773B); forcing that typed form produced 7,797B and
+changed the target's raw-word float-copy structure. Those variants were
+rejected. Keeping the existing word-copy API as a forced-inline primitive
+produces the current 7,141B owner and the correct direct-call inventory except
+for the one folded spawn. It preserves the single capacity check before the
+tag/value pair; adding another guard would change the target stack behavior.
+Private snapshots/logs use the `ecl-main-large-{inline-push,typed-values,
+typed-inline,forceinline-push}` prefixes.
+
+The target aligns the context runner itself (`and esp,-8`, frame `0x130`)
+and leaves the 163B RunAllContexts caller unaligned. The current compiler
+hoists alignment into the caller; its runner uses frame `0x134`. A separate
+real scheduling TU and a noinline runner annotation did not change this.
+The partition trial was not retained; its source is
+`.analysis/EclVmScheduling-rejected-partition.cpp`. The minimal real caller
+is retained because it allows the observed private VM receiver in EDI.
+The caller also reaches 163B, but its alignment/access instructions still
+reject byte equality. A raw absolute-entry search found no Run-address
+reference in the target: do not invent an address escape to stop hoisting.
+Original TU ownership and alignment policy remain unresolved.
+
+The final primary-math mirror is
+`.analysis/ecl-main-large-final-provider-observations.json` (producer
+`.analysis/ecl-main-large-final-provider-build.log`). It covers full generated
+contributions: normalization 144/144B, angle difference 99/99B, polar 34/32B,
+rotation 81/94B, scalar step 355/332B, reset 52/52B and easing 736/728B.
+Equal lengths of support owners add no exact credit. Source/mirror receipts
+and PDB ownership stay distinct from the primary-runner exact lane. In total,
+105 ANM exact owners plus the existing 150B ECL getter passed this work's
+current-input comparisons; both large interpreter owners remain frontiers.

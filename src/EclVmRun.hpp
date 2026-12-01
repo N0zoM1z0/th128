@@ -115,17 +115,17 @@ public:
 typedef char EclRunContextSizeCheck[(sizeof(EclRunContext) == 0x11A4) ? 1 : -1];
 typedef char EclRunVmSizeCheck[(sizeof(EclRunVm) == 0x11BC) ? 1 : -1];
 
-struct EclRunVec3 {
+struct EclRunVec2 {
     float x;
     float y;
-    float z;
 
     void FromAngle(float angle, float radius);
 };
+typedef char EclRunVec2SizeCheck[(sizeof(EclRunVec2) == 8) ? 1 : -1];
 
 float __stdcall EclRunNormalizeAngle(float angle);
 float __stdcall EclRunNormalizeAngleDiff(float a, float b);
-void EclRunRotateVec2(EclRunVec3 *out, const EclRunVec3 *in, float angle);
+void __stdcall EclRunRotateVec2(EclRunVec2 *out, const EclRunVec2 *in, float angle);
 float EclRunInterpScalar(EclRunInterp *interp);
 void EclRunResetInterpTimer(void *interp);
 void __cdecl EclRunSubNotFoundLog(const char *fmt, ...);

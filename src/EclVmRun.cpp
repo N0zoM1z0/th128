@@ -28,7 +28,7 @@ static inline void *EclRunLocalPtr(EclRunStack *s, int offset) {
     return (unsigned char *)s + off;
 }
 
-int EclRunStack::Push(const void *val, char typeTag) {
+__forceinline int EclRunStack::Push(const void *val, char typeTag) {
     if (sp + 4 >= 0x1000) {
         return -1;
     }
@@ -89,7 +89,7 @@ int EclRunStack::FreeFrame() {
     return 0;
 }
 
-void EclRunRotateVec2(EclRunVec3 *out, const EclRunVec3 *in, float angle) {
+__declspec(noinline) void __stdcall EclRunRotateVec2(EclRunVec2 *out, const EclRunVec2 *in, float angle) {
     float s = (float)sin(angle);
     float c = (float)cos(angle);
     float nx = in->x * c - in->y * s;
@@ -676,7 +676,7 @@ int EclRunContext::Run(float deltaTime) {
             case 81: {
                 float ang = EclRunNormalizeAngle(GetFloatArg(2));
                 float rad = GetFloatArg(3);
-                EclRunVec3 v;
+                EclRunVec2 v;
                 v.FromAngle(ang, rad);
                 *GetFloatArgPtr(0) = v.x;
                 *GetFloatArgPtr(1) = v.y;
@@ -685,9 +685,10 @@ int EclRunContext::Run(float deltaTime) {
             case 86: {
                 float x = GetFloatArg(1);
                 float y = GetFloatArg(2);
-                double dx = x;
                 double dy = y;
-                *GetFloatArgPtr(0) = (float)(dx * dx + dy * dy);
+                double dx = x;
+                float *destination = GetFloatArgPtr(0);
+                *destination = (float)(dx * dx + dy * dy);
                 break;
             }
             case 82: {
@@ -700,22 +701,25 @@ int EclRunContext::Run(float deltaTime) {
                 float y1 = GetFloatArg(2);
                 float x2 = GetFloatArg(3);
                 float y2 = GetFloatArg(4);
-                float ang = (float)atan2(y2 - y1, x2 - x1);
+                float dy = y2 - y1;
+                float dx = x2 - x1;
+                float ang = (float)atan2((double)dy, (double)dx);
                 *GetFloatArgPtr(0) = ang;
                 break;
             }
             case 89: {
                 float a = GetFloatArg(1);
                 float b = GetFloatArg(2);
-                *GetFloatArgPtr(0) = EclRunNormalizeAngleDiff(b, a);
+                float *destination = GetFloatArgPtr(0);
+                *destination = EclRunNormalizeAngleDiff(b, a);
                 break;
             }
             case 90: {
-                EclRunVec3 in;
+                EclRunVec2 in;
                 in.x = GetFloatArg(2);
                 in.y = GetFloatArg(3);
                 float ang = EclRunNormalizeAngle(GetFloatArg(4));
-                EclRunVec3 out;
+                EclRunVec2 out;
                 EclRunRotateVec2(&out, &in, ang);
                 *GetFloatArgPtr(0) = out.x;
                 *GetFloatArgPtr(1) = out.y;
@@ -781,7 +785,7 @@ update_interps:
     return 0;
 }
 
-int EclRunVm::RunAllContexts(float deltaTime) {
+__declspec(noinline) int EclRunVm::RunAllContexts(float deltaTime) {
     EclRunNode *node = &listHead;
     int isMain = 1;
     while (node != NULL) {
