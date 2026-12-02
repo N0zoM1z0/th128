@@ -1730,3 +1730,4 @@ NormalizeScaledVector
 BombState::BombState
 DestroyBombGlobal
 TickBombState
+CreateBombState

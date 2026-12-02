@@ -4184,6 +4184,38 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb factory needs the inline constructor view (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `CreateBombState` at
+**0x00407700..0x0040776B / 108B** is ordinary allocation/construction,
+callback registration, and guarded cleanup/delete on registration failure.
+The full target has one caller at 0x004262A8, no external interior entry and
+adjacent INT3 padding; review: `.analysis/bomb-state/callback-review.txt`.
+
+Using the existing separately compiled constructor gives **69B**, retaining
+a constructor call instead of the target's expansion. Making the same real
+body visible as `inline BombState::BombState()` gives the complete **108B /
+seven fields / zero differences** in
+`.analysis/bomb-factory-inline/result.json`. First failed source/recipe/result:
+`.analysis/bomb-factory/`. Primary and support profiles were retained across
+the two controls; constructor source visibility is the changed input.
+
+Maintained `src/BombFactory.cpp` uses `src/BombStateInline.hpp`; its family
+excludes `src/BombState.cpp`. The old standalone constructor unit retains
+that out-of-line definition and is unchanged. As with the fog inline view,
+these are isolated reconstruction contexts, not two constructor definitions
+to link into one native product; original TU partition remains unproved.
+The AnmVm constructor stays a real normal support object; GuiCoreWave cleanup
+and AnmHelpers retain their established `/GL` profiles. Registration stays
+an external declared interface, preserving the observed failure check even
+though its current separate source model returns zero. No source padding,
+custom ABI or compiler-profile control was added to make the expansion fit.
+Canonical unit `bomb-state-factory` passed its complete cold comparison:
+**one family / 108B / seven fields**, zero differences. Log:
+`.analysis/bomb-factory-inline/canonical-replay.log`. Only the new factory
+source/headers/probe and recipe changed; existing constructor/tick/global
+destruction consumers did not need replay.
+
 ## Bomb tick uses an active guard and a state switch (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: ordinary

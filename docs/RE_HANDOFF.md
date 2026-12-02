@@ -40,6 +40,16 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest Bomb factory checkpoint: `CreateBombState`, **0x00407700 / 108B**,
+canonical `bomb-state-factory`, passed one cold family / seven fields with
+zero differences. It uses the natural inline constructor view in
+`src/BombStateInline.hpp`, while the old standalone constructor unit retains
+`src/BombState.cpp`. These isolated definitions are not a native-product link
+plan. Evidence: `.analysis/bomb-factory-inline/canonical-replay.log`.
+Only new executable inputs changed; no prior accepted consumer was affected.
+Next useful lifecycle scope is **159B activation at 0x00407810**, or the
+reviewed **471B effect updater at 0x00407C50**.
+
 Latest Bomb tick checkpoint: `TickBombState`, **0x00407790 / 70B**, unit
 `bomb-state-tick`, uses a nonzero active guard and a state switch. Its four
 fields and the header's existing 47B constructor consumer pass in two cold
@@ -48,10 +58,8 @@ families: **107B / seven fields**, zero differences. Log:
 at **0x00407C50 / 471B** has a verified one-stack-pointer / integer / RET 4
 interface, but no maintained implementation yet. Full reviewed factory,
 callback and activation entries are in `.analysis/bomb-state/callback-review.txt`.
-Next useful lifecycle scope: the **108B factory at 0x00407700**, with the
-existing constructor, registration and cleanup sources; or the **159B bomb
-activation at 0x00407810**. Keep their new source/context separate until
-complete exact comparison passes.
+The factory is subsequently accepted above. The **159B bomb activation at
+0x00407810** still needs source and complete exact comparison.
 
 Latest Bomb checkpoint: `BombState::BombState`, **0x00407460 / 47B**,
 canonical `bomb-state-constructor`, passed one-owner / three-field cold replay.

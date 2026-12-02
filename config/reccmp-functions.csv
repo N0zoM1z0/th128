@@ -1731,3 +1731,4 @@ NormalizeScaledVector,0x00407230,function
 BombState::BombState,0x00407460,function
 DestroyBombGlobal,0x004077F0,function
 TickBombState,0x00407790,function
+CreateBombState,0x00407700,function

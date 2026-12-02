@@ -187,7 +187,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407460,0x0040748E,reviewed,medium,bomb-state-constructor-boundary,Full 0x00407460..0x0040748E; adjacent INT3 padding and no external interior references. Attested .analysis/vector-scale-neighbor.txt.
 0x00407490,0x00407543,reviewed,high,cbd-reg-407490-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00407550,0x004076F0,reviewed,high,gcw_enemy_flag_mgr_cleanup-boundary,confirmed
-0x00407700,0x0040776B,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00407700..0x0040776B (108 bytes) ends with ret; then padding-then-start 0x00407770
+0x00407700,0x0040776B,reviewed,high,bomb-state-factory-boundary,"Full 0x00407700..0x0040776B; caller at 0x004262A8, no external interior reference, adjacent INT3 padding. .analysis/bomb-state/callback-review.txt."
 0x00407770,0x00407784,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00407770..0x00407784 (21 bytes) ends with ret; then padding-then-start 0x00407790; WEAK: no call, jump, pointer or vtable reference found"
 0x00407790,0x004077D5,reviewed,high,bomb-state-tick-boundary,Complete 0x00407790..0x004077D5; callback address at 0x004074D0; no external interior reference and following INT3 padding. .analysis/bomb-state/callback-review.txt.
 0x004077E0,0x004077E5,reviewed,high,bullet-ret1-4077e0-boundary,target-exact
