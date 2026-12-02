@@ -1,21 +1,22 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after canonical archive-memory opener acceptance.
-`Pbg::Archive::OpenMemory`, **0x0044F6A0 / 130B**, is now exact over its
-complete owned extent and all six address fields. All **54 existing affected
-exact claims** also pass: **55 units / 17 artifact families** cold-replayed.
-The source distinction is the real zeroing `MemFile` base constructor.
+Updated **2026-12-02** after four new exact archive/resource path owners:
+`OpenMemory` **130B**, `ReadFromPath` **208B**, `GetPathSize` **251B**, and
+`ResourceFile::OpenFromPath` **47B**: **636B** added this session.
+The memory-opener change retained all 54 affected prior exact claims in one
+55-unit scoped replay. The path trio then passed one new seven-TU family;
+no shared header changed and the completed prior scope was not replayed.
 
-Evidence: `.analysis/archive-memory-natural/canonical-replay.log`,
-`canonical-results.json` and `canonical-result.json`. The FileSystem logger
-fix is already remotely verified at `73d154e` (28 prior claims retained).
-The next useful work is canonical adoption of the private path-reader trio,
-not another replay of the completed 55-unit scope.
+The FileSystem logger fix is remotely saved at `73d154e`; the 130B memory
+opener at `62cdfd5`. New trio evidence is
+`.analysis/archive-path-natural/canonical-replay.log` and
+`canonical-results.json`. Original class/TU names and native product closure
+remain open. Source/probe drafts and the separate ANM VM work are preserved.
 
 ## Authoritative state
 
-[PROGRESS.md](PROGRESS.md) records **1554 exact / 125295B**, including
-**1519 authored / 123900B**, **1708 mappings / 153 authored frontiers**.
+[PROGRESS.md](PROGRESS.md) records **1557 exact / 125801B**, including
+**1522 authored / 124406B**, **1711 mappings / 153 authored frontiers**.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.
@@ -41,44 +42,44 @@ Six provider diagnostics remain zero; they do not add new exact credit.
 [The knowledge base](KNOWLEDGE_BASE.md#replay-loader-recovered-494b-exact-with-shared-reader-binding-2026-12-02)
 retains the implementation and rejected contexts.
 
-## Next: canonical path-reader trio
+## Accepted path family; next resource question
 
-The private seven-TU family `.analysis/archive-path-natural/` uses ordinary
-C++ free functions, the real `Zc12FindDatEntry`, Archive, File, cipher and LZSS
-providers. Its three complete owners now have zero-difference linked replay:
+`src/PbgArchivePaths.cpp/.hpp` and `probes/archive-path-context.cpp` own the
+new 208B / 251B / 47B family. Canonical units are `pbg-read-from-path`,
+`pbg-get-path-size` and `pbg-resource-open-from-path`; output
+`build/match-linked/ArchivePaths`. Full target and canonical evidence is in
+the new [knowledge entry](KNOWLEDGE_BASE.md#mounted-archivedisk-path-family-recovered-506b-exact-2026-12-02).
+The basename helper's positive condition settles the prior nine differences;
+`baseline-*` and the rejected 273B `explicit-name-*` model are retained.
 
-- `Pbg::ResourceFile::OpenFromPath`, **0x00450F00 / 47B**, two REL32 fields.
-- `Pbg::ReadFromPath`, **0x00450380 / 208B**, eleven fields including its
-  owner-qualified compiler EH-handler address.
-- `Pbg::GetPathSize`, **0x00450450 / 251B**, ten fields including its
-  owner-qualified compiler EH-handler address.
+The 130B memory opener is canonical `pbg-archive-open-memory`, output
+`build/match-linked/ArchiveMemory`; its complete result and all 54 retained
+consumers are in `.analysis/archive-memory-natural/canonical-results.json`.
+Neither completed family needs another cold replay without an input change.
 
-These are still private, without canonical credit. Correct sources and inputs:
-`ArchivePaths.cpp`, `ArchivePaths.hpp`, `probe.cpp`, `unit.json` and the three
-`path-*-unit.json` files. Full results: `positive-separator-results.json`.
-`compare.py` reproduces complete comparisons against the retained family.
-The positive basename condition `separator != NULL ? separator + 1 : path`
-settles the last nine size-owner differences while retaining both other
-owners. `baseline-*` records the 251B / nine-difference form; the explicit
-local-name model was rejected at **273B**.
+The adjacent **ResourceFile::Open**, 0x004511D0 / **173B**, remains unmapped
+and nonexact. It calls FreeResource, including a null argument on LockResource
+failure, and returns byte 1 on every exit. Private cleanup models in
+`.analysis/resource-file-natural/` retain 47 normalized differences: the
+common error block follows the copy block instead of preceding it. Member
+CloseOnFailure, normal-COFF and bool-interface controls did not settle it.
+Do not repeat those forms or convert existing /GL owners. Next inspect the
+error-close interface and genuine caller visibility before another qualified
+source model. Start with:
 
-Adopt these as new source/header/probe and three canonical units in one new
-family. Their implementation adds no change to the just-accepted shared
-headers, so replay only that new family unless adoption changes an actual
-shared executable input. Keep the real provider bodies and per-TU profiles;
-free-function ECX paths arise naturally under /GL, with no ABI annotation.
-Registry capacity and the original class/overload relationship remain
-provisional. The old Zc12DatEntry view returned at 0x00450270 has the archive
-layout (entries/count/name/file), not the directory-entry name-at-zero layout.
+```bash
+cat .analysis/archive-small-current/resource-open-span.txt
+cat .analysis/resource-file-natural/cleanup-helper-source.cpp
+```
 
-The canonical memory-opener unit is `pbg-archive-open-memory`, output
-`build/match-linked/ArchiveMemory`; its new resource stream declarations are
-in `PbgResourceFile.hpp`. The base table has eight slots; resource table
-0x004A4964 has nine. Slot 8 is the 47B / RET 8 path opener, not ReadWhole.
-The resource Open body at **0x004511D0 / 173B** remains nonexact and unmapped;
-its target really calls FreeResource. Do not promote its separate 47-difference
-cleanup trials. The [knowledge entry](KNOWLEDGE_BASE.md#archive-resource-opener-base-initialization-recovers-the-130b-owner-2026-12-02)
-links complete target reviews and the constructor controls.
+The original slot-8/class relationship remains provisional; the reviewed
+interface is RET 8, not ReadWhole.
+
+The 47B opener's two real providers are now implemented; use their ordinary
+free-function APIs and genuine /GL context rather than the old forced
+fastcall declarations or opaque probe stubs. The existing Zc12DatEntry lookup
+view has archive layout, not directory-entry layout; its 32-element source
+bound is not new TH128 capacity evidence.
 
 ## Next: OpenPath
 

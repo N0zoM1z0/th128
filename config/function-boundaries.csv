@@ -1604,8 +1604,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00450250,0x00450263,reviewed,high,TaStripDirSlash-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450270,0x00450343,reviewed,high,zc12-find-dat-entry-boundary,0x00450270..0x00450343 (212 bytes)
 0x00450350,0x00450374,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00450350..0x00450374 (37 bytes) ends with ret; then padding-then-start 0x00450380; WEAK: no call, jump, pointer or vtable reference found"
-0x00450380,0x0045044F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00450380..0x0045044F (208 bytes) ends with ret; then adjacent-start 0x00450450
-0x00450450,0x0045054A,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00450450..0x0045054A (251 bytes) ends with ret; then padding-then-start 0x00450550
+0x00450380,0x0045044F,reviewed,high,pbg-read-from-path-complete-span,208B complete attested span; no registered external interior references. Two RET exits and one registered direct entry call; adjacent next owner at 0x00450450.
+0x00450450,0x0045054A,reviewed,high,pbg-get-path-size-complete-span,251B complete attested span; no registered external interior references. Three RET exits and one registered direct entry call; five following INT3 bytes before 0x00450550.
 0x00450550,0x00450553,reviewed,high,LsObj08_Get08-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00450560,0x00450859,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00450560..0x00450859 (762 bytes) ends with ret; then padding-then-start 0x00450860; 2 filler hole(s)
 0x00450860,0x00450A1A,reviewed,high,lzss-decompress-boundary,"Complete 443-byte body with two returns between CC padding; four callers (archive header and entry readers, replay and score loaders)."
@@ -1620,7 +1620,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00450E50,0x00450E61,reviewed,high,LsMemStream_ctor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00450E70,0x00450EB7,reviewed,high,pbg-memfile-deleting-destructor-boundary,Complete body ending in RET between CC padding; no interior references.
 0x00450EC0,0x00450EF0,reviewed,high,pbg-memfile-destructor-boundary,Complete body ending in RET between CC padding; no interior references.
-0x00450F00,0x00450F2E,reviewed,high,bdesc-exact,start padding; refs datax2; descent body 0x00450F00..0x00450F2E (47 bytes) ends with ret; then padding-then-start 0x00450F30
+0x00450F00,0x00450F2E,reviewed,high,pbg-resource-open-from-path-complete-span,47B complete attested span; no registered external interior references. Two vtable references and RET 8; following one INT3 before 0x00450F30.
 0x00450F30,0x00450F54,reviewed,high,pbg-memfile-close-boundary,Complete body ending in RET between CC padding; no interior references.
 0x00450F60,0x00450FBA,reviewed,high,pbg-memfile-read-boundary,Complete body ending in RET between CC padding; no interior references.
 0x00450FC0,0x00450FC6,reviewed,high,pbg-memfile-tell-boundary,Complete body ending in RET between CC padding; no interior references.

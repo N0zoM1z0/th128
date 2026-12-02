@@ -12582,3 +12582,66 @@ source/profile contract is the registered canonical context. Next inspect
 corner-builder/submission source gaps and the parent's floating temporary
 lifetimes. Do not reinstate the old Sleep/volatile probe definitions to obtain
 register allocation.
+
+## Mounted archive/disk path family recovered: 506B exact (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: three new owners in
+`src/PbgArchivePaths.cpp` are canonical exact, **506B** in total:
+
+| Owner | Complete target span | Exhaustive fields |
+| --- | --- | --- |
+| `Pbg::ReadFromPath` | 0x00450380..0x0045044F / 208B | six DIR32 / five REL32 |
+| `Pbg::GetPathSize` | 0x00450450..0x0045054A / 251B | six DIR32 / four REL32 |
+| `Pbg::ResourceFile::OpenFromPath` | 0x00450F00..0x00450F2E / 47B | two REL32 |
+
+A single cold seven-TU family retains the real archive, File,
+`Zc12FindDatEntry`, cipher and LZSS bodies. All three complete public
+primary-TU contributions pass zero-difference canonical replay. Read and size
+include the authenticated owner-qualified compiler EH-handler address fields;
+this does not credit the separately owned generated handler code or data.
+The new units are `pbg-read-from-path`, `pbg-get-path-size` and
+`pbg-resource-open-from-path`, output `build/match-linked/ArchivePaths`.
+Only this new family was replayed: existing headers and prior accepted contexts
+were not changed by this implementation addition.
+
+The real lookup at 0x00450270 returns an archive-shaped object with
+entries/count/name/file at +0/+4/+8/+12. Its legacy `Zc12DatEntry` name is
+misleading: directory-entry names are at +0, whereas this lookup compares the
+archive name at +8. The reconstruction uses the reviewed compatible view;
+registry capacity and original type/overload names remain provisional.
+Ordinary free-function declarations acquire ECX path arguments naturally
+through /GL with the genuine producer bodies; no calling-convention escape
+or synthetic clobber is needed.
+
+A found archive owns read and size results even on failure. The basename is
+the suffix after the first slash. ReadEntry receives null destination; a
+missing entry produces zero size rather than disk fallback. Only a missing
+archive constructs a real stack File, calls Open in `r` mode and reads
+ReadWhole(GetSize()) or returns GetSize(). Open's result is intentionally
+ignored, and the File destructor closes its handle. The 47B virtual opener
+sets data, size and cursor, then returns byte data-nonnull; its second stack
+argument is unused. Both target table references and RET 8 were reviewed.
+
+The first private model had exact 47B / 208B owners and a complete
+251B / ten-field / nine-difference size owner. The remaining differences were
+its filename-selection block orientation. The natural positive condition
+`separator != NULL ? separator + 1 : path` makes all three owners exact.
+An explicit local name variable instead grew the size owner to **273B**;
+that model was rejected, not cropped. Keep the common helper and profiles.
+The File TU is visible under /GL in this new context so its trivial size and
+destructor operations inline while real Open/ReadWhole calls remain; this
+does not establish the original TU partition or convert existing normal-COFF
+File claims.
+
+Target reviews are
+[path-read-span.txt](../.analysis/archive-small-current/path-read-span.txt),
+[path-size-span.txt](../.analysis/archive-small-current/path-size-span.txt) and
+[memory-read-whole-span.txt](../.analysis/archive-small-current/memory-read-whole-span.txt)
+(the last filename predates the corrected slot-8 interpretation).
+[archive-path-natural/](../.analysis/archive-path-natural/) retains
+`baseline-ArchivePaths.cpp`, `baseline-results.json`, the rejected
+`explicit-name-*` model, `positive-separator-results.json`, per-owner private
+units and source/probe/profile snapshots. Canonical evidence is
+`canonical-replay.log`, `canonical-results.json` and the three
+`pbg-*-canonical.json` results. All extents and fields pass without adding
+credit for provider sizes, vtable ownership or native product closure.

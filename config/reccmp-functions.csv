@@ -1167,6 +1167,8 @@ Pbg::IFile::`scalar deleting destructor',0x00450210,function
 TaVtbl850B::SetVtblB,0x00450240,function
 TaStripDirSlash,0x00450250,function
 th128::Zc12FindDatEntry,0x00450270,function
+Pbg::ReadFromPath,0x00450380,function
+Pbg::GetPathSize,0x00450450,function
 LsObj08::Get08,0x00450550,function
 th128::CompressScoreData,0x00450560,function
 Pbg::DecompressLzss,0x00450860,function
@@ -1181,6 +1183,7 @@ Pbg::MemFile::Write,0x00450E40,function
 LsMemStream::LsMemStream,0x00450E50,function
 Pbg::MemFile::`scalar deleting destructor',0x00450E70,function
 Pbg::MemFile::~MemFile,0x00450EC0,function
+Pbg::ResourceFile::OpenFromPath,0x00450F00,function
 Pbg::MemFile::Close,0x00450F30,function
 Pbg::MemFile::Read,0x00450F60,function
 Pbg::MemFile::Tell,0x00450FC0,function

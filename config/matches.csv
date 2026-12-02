@@ -1085,6 +1085,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00450240,TaVtbl850B::SetVtblB,7,exact,100.00,TaVtbl850B_SetVtblB,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450250,TaStripDirSlash,20,exact,100.00,TaStripDirSlash,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450270,th128::Zc12FindDatEntry,212,exact,100.00,zc12-find-dat-entry,Exact VC10 LTCG match via ZeroCallMedium12Probe@52
+0x00450380,Pbg::ReadFromPath,208,exact,100.00,pbg-read-from-path,Cold pinned VC10 /GL complete linked owner and exhaustive fields; zero differences with genuine File/Archive/FindDatEntry providers.
+0x00450450,Pbg::GetPathSize,251,exact,100.00,pbg-get-path-size,Cold pinned VC10 /GL complete linked owner and exhaustive fields; zero differences with genuine File/Archive/FindDatEntry providers.
 0x00450550,LsObj08::Get08,4,exact,100.00,LsObj08_Get08,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00450560,th128::CompressScoreData,762,exact,100.00,score-compress,"Cold pinned VC10 /GL linked-PE comparison: full 762B primary-TU PDB contribution, all 30 reviewed fields, zero byte differences; includes 12 physical alignment bytes. Existing interface and compiler profiles retained."
 0x00450860,Pbg::DecompressLzss,443,exact,100.00,lzss-decompress,"Cold pinned VC10 /GL linked-PE comparison: full 443B primary-TU PDB contribution, all four reviewed fields, zero byte differences. Natural four-stack-argument interface without an address escape; all six existing exact consumers retained across the complete ten-owner / three-context scope."
@@ -1099,6 +1101,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00450E50,LsMemStream::LsMemStream,18,exact,100.00,LsMemStream_ctor,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00450E70,Pbg::MemFile::`scalar deleting destructor',72,exact,100.00,pbg-memfile-deleting-destructor,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed vtable or CRT targets; zero byte differences.
 0x00450EC0,Pbg::MemFile::~MemFile,49,exact,100.00,pbg-memfile-destructor,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed vtable or CRT targets; zero byte differences.
+0x00450F00,Pbg::ResourceFile::OpenFromPath,47,exact,100.00,pbg-resource-open-from-path,Cold pinned VC10 /GL complete linked owner and exhaustive fields; zero differences with genuine File/Archive/FindDatEntry providers.
 0x00450F30,Pbg::MemFile::Close,37,exact,100.00,pbg-memfile-close,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed vtable or CRT targets; zero byte differences.
 0x00450F60,Pbg::MemFile::Read,91,exact,100.00,pbg-memfile-read,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed vtable or CRT targets; zero byte differences.
 0x00450FC0,Pbg::MemFile::Tell,7,exact,100.00,pbg-memfile-tell,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed vtable or CRT targets; zero byte differences.

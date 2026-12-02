@@ -1706,3 +1706,6 @@ th128::SaveMotherScores
 th128::EncryptScoreBlocks
 LsLzssDeleteNode
 th128::CompressScoreData
+Pbg::ReadFromPath
+Pbg::GetPathSize
+Pbg::ResourceFile::OpenFromPath
