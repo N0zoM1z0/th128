@@ -327,6 +327,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410E70,EffGuiMini::GetFieldC0,12,exact,100.00,eff-gui-get-field-c0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E80,EffGuiMini::GetSubB4Field08,15,exact,100.00,eff-gui-get-sub-b4-field-08,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410E90,EffGuiMini::GetSubB4,12,exact,100.00,eff-gui-get-sub-b4,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410F80,th128::EnablePlayerAndRebuildOptions,31,exact,100.00,actor-control-player-enable,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay; all 31 bytes, zero differences (.analysis/actor-control/canonical-results.json)."
 0x00410FA0,MenuOwner::MenuOwner,155,exact,100.00,ow5-menu-owner-ctor,linked-pe cold replay exact match (155B)
 0x00411040,CbdReg411040,180,exact,100.00,cbd-reg-411040,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00411BD0,EffGet0A::Get,3,exact,100.00,eff-get-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp

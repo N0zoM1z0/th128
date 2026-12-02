@@ -4184,6 +4184,78 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Player chain enable: 31B exact; typed enemy clear: 222B frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+**EnablePlayerAndRebuildOptions, 0x00410F80..0x00410F9E / 31B**, is now
+canonical exact in `src/ActorControl.cpp/.hpp`. The complete primary PDB
+owner, DIR32 at +3 and REL32 at +25 pass with zero byte differences.
+The same new ten-TU cold family compares **ClearEnemyControl,
+0x00410EA0..0x00410F7D / 222B**: complete size agrees, but its sole address
+field is at +7 instead of target +8, so it remains frontier. Only these two
+new owners were built; existing source/header/profiles were unchanged.
+[Canonical results](../.analysis/actor-control/canonical-results.json),
+[cold build/comparison](../.analysis/actor-control/canonical-replay.log).
+
+The 31B entry loads the player at **0x004B8A80**, ORs bit 1 into the two
+chain elements at player +8/+0x0C, then calls the actual RebuildOptions
+provider at **0x0043D380** with private EDI receiver. Both chain pointers
+are used directly, as in the target. The ordinary member interface acquires
+EDI naturally; no ABI shim or register hint is involved. The complete
+31B owner has a sole call from **0x004115D0** inside unmaintained
+**0x004113D0 / 1228B**, and one following INT3 byte before the independently
+exact menu-owner constructor. No external interior entry exists.
+[Entry/provider review](../.analysis/effect-motion/next-owner-review.txt).
+
+The real PlayerOptions source and its existing seven support TUs are used,
+with a new caller probe that invokes the original PlayerOptionsProbe using
+dynamic player/resource/script/state/ID/interrupt/position/flags/gauge inputs.
+AnmVm.cpp retains its existing non-Ob1 profile; AngleMath.cpp stays normal
+COFF. This preserves the actual callee's generic API and linked interface.
+The rebuild body's separate 2168B frontier and native product closure remain
+open. Its exact caller does not prove that body exact.
+
+The enemy clear now has maintained source using real **AnmManager, AnmVm,
+AnmResource and ChainElem** views. Slots **loadedAnms[8..15]** are resource
+pointers, not abstract integer group IDs. For each resource it walks world
+and UI lists, snapshots next, and marks matching `vm->resource` (+0x42C)
+with `flags |= 0x20000000` (+0x4B0). It then snapshots each enemy node's
+next pointer and uses natural C++ delete through virtual destructor slot 5.
+Finally it clears +0xC4/+0x5C and disables both chains. The partial enemy
+layout and virtual interface names remain provisional; no destructor body
+or runnable product is claimed.
+
+Its complete **222B** physical extent includes seven loop-alignment bytes
+missing from Ghidra's sparse 215B body. Six call sites in four actual owners
+reference it; two following INT3 bytes are outside the extent.
+[Physical extent](../.analysis/effect-motion/enemy-clear-span.txt),
+[all callers/references](../.analysis/effect-motion/next-owner-review.txt).
+
+Private controls retain useful source/context differences:
+
+- A countdown with typed resource iterator emits **219B**. Manager EDI and
+  slot ESI agree with the target, but the count moves into EBX and the frame
+  changes. Its chain pointer load is hoisted before counter clearing.
+- A conventional increasing group loop plus natural inline chain disabling
+  emits **222B**, restoring the target stack count. Manager/slot become
+  ESI/EDI, the global field moves to +7 and the tail load is still hoisted.
+- Direct real-array indexing generates an **identical whole owner hash**
+  for both clear and player enable versus the iterator control. It is the
+  retained clearer source, not an additional exact improvement. All three
+  controls preserve the 31B player's complete exact result.
+
+Evidence: `.analysis/actor-control/{initial,countup-inline,direct-array}-observations.json`
+and the corresponding source/logs. This confirms the older untracked
+OpusWave03 clear's register/load frontier without changing that draft.
+Do not repeat counter/index/inline-chain forms unchanged or force a stack
+slot with volatile/address escapes.
+
+The known maintained game-frame/shutdown callers still use their earlier
+partial declarations; joining this new real clear requires a consistent
+private type model and complete affected comparisons. The exact 31B entry's
+actual caller is **0x004113D0**, not the separately maintained game-frame
+owner at **0x004269D0**. No unrelated caller source was edited.
+
 ## Freeze masks: complete lengths and all sixteen fields recovered (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the maintained AddMask

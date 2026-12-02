@@ -30,7 +30,25 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. No build is running at this
 checkpoint. The current continuous session already completed its preflights.
 
-## Latest exact scope: motion adapter and point distance
+## Latest actor-control checkpoint
+
+`src/ActorControl.cpp/.hpp` adds exact player chain-enable/rebuild entry
+**0x00410F80 / 31B**, all bytes and two address fields passing. Its ten-TU
+family uses real PlayerOptions/ANM providers with the existing support
+profiles and dynamic legacy probe. Rebuild itself remains frontier.
+Enemy clear **0x00410EA0 / 222B** is now maintained using actual resource,
+VM and Chain types, but its +7 global field differs from target +8. It stays
+frontier; source counter/index controls are recorded in the latest knowledge
+entry. Evidence: `.analysis/actor-control/canonical-results.json` and
+`canonical-replay.log`. Only these two new owners were cold-built.
+
+The 31B entry's real caller is unmaintained **0x004113D0 / 1228B**, not the
+maintained game-frame owner at 0x004269D0. Existing frame/shutdown partial
+clear declarations were not changed or joined speculatively. Enemy-clear
+physical extent includes seven alignment bytes omitted from the 215B sparse
+body. Target reviews are under `.analysis/effect-motion/`.
+
+## Earlier exact scope: motion adapter and point distance
 
 `src/EffectMotionHelpers.cpp/.hpp` adds canonical exact **0x00410BF0 /
 16B** motion adapter and **0x00410D50 / 32B** point squared distance.
@@ -107,13 +125,20 @@ base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
 Do not repeat those controls. Logs/sources are in
 `.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
 
-For an independent next scope, review nearby unmaintained **0x00410EA0 /
-222B** and **0x00410F80 / 31B**, then inspect actual providers/consumers:
+The next useful scope is the actual unmaintained owner at **0x004113D0 /
+1228B**, now with the real 31B player-enable provider available. Review it
+and neighboring initialization before choosing a source type or TU:
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/effect-motion/next-owner-review.txt review 0x00410EA0 0x00410F80
+  .analysis/actor-control/owner-review.txt review 0x004113D0
 ```
+
+The new enemy clear still differs in loop register allocation and one
+hoisted chain load. Its countdown gives 219B, increasing loop 222B, and
+array indexing is byte-identical to the iterator. Keep the untracked older
+OpusWave03 draft unchanged; do not repeat these controls without fresh type
+or caller evidence.
 
 Use [functions.csv](../config/functions.csv),
 [matches.csv](../config/matches.csv) and

@@ -429,8 +429,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410E70,0x00410E7B,reviewed,high,eff-gui-get-field-c0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410E80,0x00410E8E,reviewed,high,eff-gui-get-sub-b4-field-08-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410E90,0x00410E9B,reviewed,high,eff-gui-get-sub-b4-boundary,Verified exact VC10 /GL linked-pe extent
-0x00410EA0,0x00410F7D,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x00410EA0..0x00410F7D (222 bytes) ends with ret; then padding-then-start 0x00410F80; 1 filler hole(s)
-0x00410F80,0x00410F9E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410F80..0x00410F9E (31 bytes) ends with ret; then padding-then-start 0x00410FA0
+0x00410EA0,0x00410F7D,reviewed,high,actor-control-enemy-clear-boundary,"Complete 222B physical owner includes seven alignment bytes omitted from the sparse 215B analyzer body; six call sites/four callers, no external interior entry, two following INT3 bytes. Attested .analysis/effect-motion/next-owner-review.txt and enemy-clear-span.txt."
+0x00410F80,0x00410F9E,reviewed,high,actor-control-player-enable-boundary,"Complete 31B owner, sole call from 0x004115D0 within 0x004113D0, no external interior entry, one following INT3 byte before the exact menu constructor. Attested .analysis/effect-motion/next-owner-review.txt."
 0x00410FA0,0x0041103A,reviewed,high,ow5-menu-owner-ctor-boundary,target-exact
 0x00411040,0x004110F3,reviewed,high,cbd-reg-411040-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00411100,0x004112B4,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00411100..0x004112B4 (437 bytes) ends with ret; then padding-then-start 0x004112C0

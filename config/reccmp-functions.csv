@@ -1763,3 +1763,5 @@ th128::FreezeMaskGrid::AddMask,0x004106E0,function
 th128::FreezeMaskGrid::ClearMask,0x00410820,function
 th128::EffectPoint2::DistanceSquared,0x00410D50,function
 th128::AdvanceEffectMotion,0x00410BF0,function
+th128::ClearEnemyControl,0x00410EA0,function
+th128::EnablePlayerAndRebuildOptions,0x00410F80,function
