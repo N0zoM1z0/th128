@@ -4184,6 +4184,37 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Value-returning pair assignment reproduces the complete 23B leaf (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: natural C++
+`PlayerOptionPairCopy::operator=` in `src/PlayerOptionPairCopy.cpp` reproduces
+**0x0043E480..0x0043E496 / 23B** exactly. Copy x then y into the receiver,
+then return `*this` **by value**. Generic consumers use both returned pairs,
+so the compiler naturally retains ECX receiver, EDX source and EAX output
+buffer, with a plain RET. No assembly, ABI hints or profile change is used.
+
+One new two-TU canonical cold family passes the complete primary PDB owner,
+the exhaustive empty address-field set and all bytes. Evidence:
+`.analysis/player-option-pair-copy/canonical-replay.log`; private complete
+comparison: the same directory's `result.json`. New source/header/probe
+inputs are isolated; existing consumers did not change.
+
+The independent span review is
+`.analysis/bomb-state/player-option-pair-copy-review.txt`. There is no
+registered entry reference, so boundary confidence remains medium and the
+original class, scalar type and retention stay unproved. The isolated
+integer-pair source models the observed two-word copy; it does not establish
+that every option position uses this original type or that the game calls
+this leaf. Source presence, exact codegen and native product closure remain
+separate claims.
+
+Applying a value-copy type and an intermediate returned position to both
+motion models gives **254B / 497B**, rejected against 252B / 495B. Full
+observations are `.analysis/player-option-wrap-copy-value/observations.json`.
+That hypothesis was not adopted; the maintained motion owners remain
+**252B / 12 differences** and **495B / four differences**. Do not repeat the
+same value-copy insertion as though the isolated leaf match proved its use.
+
 ## Common option placement recovers complete lengths; remaining stack operands stay frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: a shared member that

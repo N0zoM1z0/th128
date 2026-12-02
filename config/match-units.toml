@@ -34624,3 +34624,16 @@ linkages = [
   { offset = 116, type = "DIR32", symbol = "__real@3fbaceea00000000", target = 0x004A66D8 },
   { offset = 142, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
 ]
+
+[units.player-option-pair-copy]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionPairCopyProbe@24"
+functions = ["th128::PlayerOptionPairCopy::operator="]
+symbol = "??4PlayerOptionPairCopy@th128@@QAE?AU01@ABU01@@Z"
+target_address = 0x0043E480
+size = 23
+linkages = []

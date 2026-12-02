@@ -40,6 +40,19 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest exact checkpoint: value-returning pair assignment at
+**0x0043E480 / 23B**, unit `player-option-pair-copy`. One new two-TU cold
+family passes its whole PDB owner and empty field set with zero differences:
+`.analysis/player-option-pair-copy/canonical-replay.log`. Source:
+`src/PlayerOptionPairCopy.cpp`. ECX/EDX/EAX private inputs emerge naturally.
+No registered entry reference exists; original scalar/class identity and
+retention remain unproved, so boundary confidence stays medium.
+
+The value-copy insertion into both motion models finished at **254B / 497B**,
+strictly rejected and not adopted. Evidence:
+`.analysis/player-option-wrap-copy-value/observations.json`. The exact
+isolated copy leaf does not settle either motion's remaining stack operands.
+
 Latest maintained option cohort: **495B orbit / 252B wrapped orbit** in
 `src/PlayerOptionOrbit.cpp`, with complete owners matching the target lengths and all
 **30 address fields replayed**. Ordinary bytes still differ: **four** for
@@ -60,9 +73,9 @@ value-return controls, so do not repeat them unchanged.
 New independent evidence: the adjacent **0x0043E480 / 23B** copies a receiver
 and a separate eight-byte result, supporting a value-returning assignment
 hypothesis. Its attested review is
-`.analysis/bomb-state/player-option-pair-copy-review.txt`. A focused private
-candidate is `.analysis/player-option-wrap-copy-value/`; inspect its complete
-result and compare both real caller owners before any source promotion.
+`.analysis/bomb-state/player-option-pair-copy-review.txt`. The focused private
+value-copy candidate is subsequently rejected above; its full observations
+are retained. The isolated 23B copy leaf is subsequently exact above.
 
 Earlier source checkpoint: ring option updater **0x0043DD20 / 495B** and
 polar leaf **0x0043E460 / 32B**, `src/PlayerOptionOrbit.cpp`. One new cold
