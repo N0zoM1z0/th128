@@ -12689,3 +12689,31 @@ The prior exact families are unchanged. Next investigate the source control
 flow responsible for the error block preceding the copy block; repeating
 member/base cleanup wrappers or the early-return visibility model is not a
 new hypothesis.
+
+## ANM corner callee cleanup recovers two sprite wrappers (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: the mode-0 and mode-2/3 corner builders clean up
+their remaining stack arguments. Their reviewed target bodies end in
+**RET 8** and **RET 4**. The ordinary `__stdcall` declarations let `/GL`
+choose the observed private register arguments while retaining that cleanup.
+The previous cdecl declarations left an extra three-byte stack adjustment
+in each drawing wrapper.
+
+With the natural vector-value corner implementation and genuine providers,
+`AnmDrawLeaf::PixelAlignedSprite` (**0x0045F5D0 / 52B**) and
+`AnmDrawLeaf::UnrotatedSprite` (**0x0045FA10 / 55B**) both pass complete cold
+linked comparison: public primary-TU PDB ownership, all six address fields
+per owner, and zero byte differences. The target review includes both full
+extents, adjacent padding and references; neither has an external interior
+entry. Evidence is in `.analysis/anm-view-stdcall/wrappers-target.txt` and
+`early-results.json`. The earlier private eight-TU control is retained in
+`unit.json`, `inputs.json` and `wrapper-observations.json`.
+
+The shared header reaches 179 existing accepted units in 45 linked families.
+Their affected cold replay is still running; source adoption and the two
+ledger promotions will be checkpointed after that scope completes. The
+corner builders themselves remain frontiers: mode 2/3 reaches its complete
+1020B size with 46 ordinary byte differences in the private joined context.
+Swapping the first parent-vector operands reduces that to 42, without
+resolving the x87 ordering. Keep the consistent natural vector expression
+while investigating the original vector/operator form.
