@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "DebugLog.hpp"
+#include "CoreMath.hpp"
 #include "PbgArchive.hpp"
 #include "Supervisor.hpp"
 
@@ -59,7 +59,7 @@ unsigned char *__stdcall OpenPath(const char *path, int *outSize, int isExternal
             g_Supervisor.LeaveCriticalSection(2);
             return NULL;
         }
-        DebugPrint("%s Decode ... \r\n", slash);
+        DebugLog46C320("%s Decode ... \r\n", slash);
         unsigned char *buffer = (unsigned char *)malloc(entrySize);
         if (buffer == NULL)
         {
@@ -71,12 +71,12 @@ unsigned char *__stdcall OpenPath(const char *path, int *outSize, int isExternal
         return buffer;
     }
 
-    DebugPrint("%s Load ... \r\n", path);
+    DebugLog46C320("%s Load ... \r\n", path);
     HANDLE handle = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL,
                                 OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, NULL);
     if (handle == INVALID_HANDLE_VALUE)
     {
-        DebugPrint("error : %s is not found.\r\n", path);
+        DebugLog46C320("error : %s is not found.\r\n", path);
         g_Supervisor.LeaveCriticalSection(2);
         return NULL;
     }
@@ -84,7 +84,7 @@ unsigned char *__stdcall OpenPath(const char *path, int *outSize, int isExternal
     unsigned char *buffer = (unsigned char *)malloc(fileSize);
     if (buffer == NULL)
     {
-        DebugPrint("error : %s allocation error.\r\n", path);
+        DebugLog46C320("error : %s allocation error.\r\n", path);
         CloseHandle(handle);
         g_Supervisor.LeaveCriticalSection(2);
         return NULL;
@@ -126,7 +126,7 @@ int __stdcall WriteDataToFile(const char *path, const void *data, unsigned int s
         FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
                        NULL, GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
                        (LPSTR)&message, 0, NULL);
-        DebugPrint("error : %s write error %s\r\n", path, message);
+        DebugLog46C320("error : %s write error %s\r\n", path, message);
         LocalFree(message);
         g_Supervisor.LeaveCriticalSection(2);
         return -1;
@@ -136,12 +136,12 @@ int __stdcall WriteDataToFile(const char *path, const void *data, unsigned int s
     if (size != written)
     {
         CloseHandle(handle);
-        DebugPrint("error : %s write error\r\n", path);
+        DebugLog46C320("error : %s write error\r\n", path);
         g_Supervisor.LeaveCriticalSection(2);
         return -2;
     }
     CloseHandle(handle);
-    DebugPrint("%s write ...\r\n", path);
+    DebugLog46C320("%s write ...\r\n", path);
     g_Supervisor.LeaveCriticalSection(2);
     return 0;
 }
@@ -157,12 +157,12 @@ int __stdcall OpenWriteStream(const char *path)
         FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
                        NULL, GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
                        (LPSTR)&message, 0, NULL);
-        DebugPrint("error : %s write error %s\r\n", path, message);
+        DebugLog46C320("error : %s write error %s\r\n", path, message);
         LocalFree(message);
         g_Supervisor.LeaveCriticalSection(2);
         return -1;
     }
-    DebugPrint("%s open ...\r\n", path);
+    DebugLog46C320("%s open ...\r\n", path);
     return 0;
 }
 
@@ -177,12 +177,12 @@ int __stdcall OpenReadStream(const char *path)
         FormatMessageA(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
                        NULL, GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
                        (LPSTR)&message, 0, NULL);
-        DebugPrint("error : %s write error %s\r\n", path, message);
+        DebugLog46C320("error : %s write error %s\r\n", path, message);
         LocalFree(message);
         g_Supervisor.LeaveCriticalSection(2);
         return -1;
     }
-    DebugPrint("%s open ...\r\n", path);
+    DebugLog46C320("%s open ...\r\n", path);
     return 0;
 }
 

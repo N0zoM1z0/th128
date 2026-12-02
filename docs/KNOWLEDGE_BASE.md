@@ -12258,6 +12258,69 @@ forms emitted the same candidate. Keep the existing per-TU profiles and member
 ABI. Maintained FileSystem source, recipes and exact ledgers were untouched;
 the logger-name fix still needs affected-consumer replay when adopted there.
 
+## FileSystem logger separated; OpenPath lookup and exit hypotheses (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: FileSystem now uses the existing
+`DebugLog46C320` declaration from `CoreMath.hpp` for target **0x0046C320**.
+Its seven canonical logger fields were renamed without changing their target,
+addend or offset. `PbgArchive.cpp` retains `DebugPrint` for **0x0044FD30**.
+The one-byte release bodies have different target identities even though they
+have the same bytes. This resolves the FileSystem/archive symbol collision
+before a joined implementation is considered. `JoystickMerge.cpp` still has
+a separate old `DebugPrint` binding to 0x0046C320; it is outside this change.
+
+The affected exact scope is the seven FileSystem owners and 21 exact consumers,
+**28 claims / 11 contexts**. The selected units and complete replay log are
+[affected-exact.txt](../.analysis/open-path-refine/affected-exact.txt) and
+[logger-scoped-replay.log](../.analysis/open-path-refine/logger-scoped-replay.log).
+All 28 complete, receipt-bound canonical comparisons pass with zero byte
+differences after cold builds of those 11 contexts. No new exact claim is
+made here.
+
+The retained private joined model uses genuine archive ReadEntry/Open
+operations, the real replay loader and the score constructor. It produces
+the original all-stack archive receiver/name/destination call naturally,
+with **ReadEntry 328B** and **LoadReplay 494B** contributions. These private
+sizes alone do not establish exactness. A plain entry-size helper with an
+early size return also reproduces the target's entry-pointer-to-size register
+reuse, unlike the initial inline loop with an initially zero size.
+
+Complete private OpenPath diagnostics, all against the **445B** target:
+
+| Natural source model | Bytes | Normalized differences |
+| --- | --- | --- |
+| Shared success, individual early failure returns | 451 | 275 |
+| Shared success/failure labels | 442 | 243 |
+| Shared success, only missing external file uses a failure label | 451 | 275 |
+| Shared success, archive failures use a common label | 455 | 393 |
+
+The last two experiments and their source/log/diff records are under
+[open-path-refine/](../.analysis/open-path-refine/). The 451B model retains an
+extra flag-mask live range and a split failure test; the 442B model hoists the
+path load and uses different result/handle registers. Neither is accepted.
+Keep both actual malloc-null branches and the original basename fallback.
+Do not add register constraints or change profiles to compensate.
+
+The entry-size operation is already reconstructed separately as
+`th128::PbwArchive::GetEntrySize`, target **0x0044F920 / 51B**, canonical unit
+`pbw-archive-get-entry-size` in `PbgWave.cpp`. Its layout and directory walk
+agree with the Pbg archive view. A private model calls the equivalent ordinary
+`Pbg::Archive` member across the archive TU; this is a caller-visibility
+hypothesis, not another mapping or new credit for the existing getter.
+
+That member experiment is now measured. With an ordinary out-of-line member
+under the preserved archive `/GL /Ob1` profile, OpenPath is **396/445B** and
+retains an extra call to the 51B getter. Defining the same member inline in the
+private header restores the directory walk but yields **442/445B / 243
+normalized differences**, identical to the static-helper shared-failure model.
+Thus moving the getter to a member does not settle the remaining path-load,
+result-register and handle-register differences. The private snapshots are
+`out-of-line-*`, `inline-observations.json` and `inline-diff.txt`; their logs
+are `member-build.log` and `member-inline-build.log`. No maintained archive
+header or getter mapping changed. Factoring the entire archive lane into an
+ordinary helper leaves it out of line and reduces the public OpenPath body to
+300B; that incomplete inlining model is also rejected (`archive-helper-*`).
+
 
 ## Vector arithmetic interface and in-place recurrence limits (2026-12-02)
 

@@ -1,9 +1,11 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after two ASCII source mappings and private codegen
-trials. ASCII executable source and exact ledgers are unchanged. The next task remains
-**FileSystem::OpenPath**: investigate the path/result lifetimes in the new
-442/445B private model; its logger identity conflict is now resolved privately.
+Updated **2026-12-02** while separating the FileSystem/archive release loggers.
+Maintained FileSystem source now uses the existing `DebugLog46C320` identity;
+all **28 affected exact claims / 11 contexts** passed complete cold replay.
+Evidence: `.analysis/open-path-refine/logger-scoped-replay.log`.
+The private OpenPath lifetime models remain nonexact; the new getter-member
+controls do not improve the retained 442/445B result.
 
 ## Authoritative state
 
@@ -62,21 +64,19 @@ sed -n '1,190p' src/PbgArchive.cpp
 ```
 
 The preceding handoff identified these two distinctions, now addressed in the
-private model above; maintained-source adoption remains open:
+private model above; the logger identity is now adopted in maintained source:
 
 - **ReadEntry visibility:** target OpenPath pushes destination, name and the
   archive pointer, then calls **0x0044F7D0** (RET 12). The accepted loader context
   still lacks the real archive body and uses ECX there. The new private
   joined model emits the target's all-stack form naturally under the
   existing archive /GL profile.
-- **Distinct release loggers:** FileSystem recipes bind the C++ name
-  `DebugPrint` to **0x0046C320**, while archive recipes bind that same name to
-  **0x0044FD30**. These are distinct target functions. The existing
-  `DebugLog46C320` declaration/body in `CoreMath.hpp/.cpp` names the former;
-  `DebugLog.hpp/.cpp` names the latter. `ChainDebugLog` at **0x00468130** is a
-  third function. Resolve the shared-name collision before joining bodies.
-  A maintained-source fix affects existing FileSystem consumers and recipe
-  bindings; replay their complete affected scope when making that change.
+- **Distinct release loggers:** FileSystem source and seven call bindings now
+  use `DebugLog46C320` for **0x0046C320**, reusing `CoreMath.hpp/.cpp`.
+  Archive source retains `DebugPrint` / `DebugLog.hpp/.cpp` for **0x0044FD30**.
+  `ChainDebugLog` at **0x00468130** remains a third function. The FileSystem
+  fix retains all 28 affected exact claims. JoystickMerge's
+  separate old `DebugPrint` binding to 0x0046C320 remains outside this change.
 
 The original `unit.json` in `.analysis/open-path-natural/` remains an
 unbuilt draft with empty linkages. The newer `distinct-unit.json` and source
