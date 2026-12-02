@@ -1742,3 +1742,5 @@ th128::PlayerOptionOrbitState::UpdateOrbit,0x0043DD20,function
 th128::PlayerOptionOrbitPoint::SetPolar,0x0043E460,function
 th128::PlayerOptionOrbitState::UpdateWrappedOrbit,0x0043DC10,function
 th128::PlayerOptionPairCopy::operator=,0x0043E480,function
+th128::UpdatePlayerState,0x0043B680,function
+th128::PlayerUpdateCallback,0x0043C260,function

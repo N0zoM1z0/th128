@@ -4184,6 +4184,58 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Player state update recovered; registered 7B callback exact (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the new maintained
+`UpdatePlayerState` source covers **0x0043B680..0x0043C1CF / 2896B**.
+The physical extent contains **2876B of code/alignment plus the 20B local
+switch table at 0x0043C1BC**. The sparse analyzer body omits 17 alignment
+bytes and the table. All five table entries resolve within this owner;
+their reported interior references are local, not extra entries. The
+complete target has **102 fields**, including the dispatch base and five
+local pointer entries. Do not crop to the sparse body or hide the relocated
+table under data spans. [Attested instructions](../.analysis/bomb-state/player-update-b680-code.txt),
+[literal/table reads](../.analysis/bomb-state/player-update-literals.txt).
+
+The partial view follows three 0x4E8 VMs at +0x14/+0x4FC/+0x9E4, then
+position +0xECC and fixed coordinates +0xED8. The already accepted TH128
+`EbfPlayer` destructor independently supports this VM prefix. The main
+routine handles five states, the 2000-record pool at +0x8EDC (stride 0x78),
+protection/blink, VM/sprite updates, six additional bounds, timers and
+active/blocked subsystem paths. The record's first four floats are two
+growth pairs: **[+0] += [+4] and [+8] += [+0xC]**. They are not motion-position
+updates; motion begins +0x18. The earlier emission parameter named `angle`
+at +4 remains a provisional name in another view; this finding changes no
+accepted emitter bytes. State 2 tests root **+0xA4 / 0x004B4D64**, whose full
+semantic name remains unresolved. Timer threshold binary64 bits
+**0x3FEFAE1480000000** represent widened **0.99f**, not binary64 0.99.
+
+One new canonical cold family gives **2744B / 107 fields**, with complete
+PDB contribution, complete normalization and all five local table targets
+checked. Strict complete-size acceptance rejects it. The source uses
+ordinary declared callee interfaces; the missing actual private provider
+contexts still affect call allocation and optimization. This is source
+presence with no exact or product-closure credit. Do not tune flags or
+invent register constraints. [Canonical observations](../.analysis/player-update/canonical-observations.json),
+[size rejection](../.analysis/player-update/canonical-main-compare.log).
+
+The registered **PlayerUpdateCallback, 0x0043C260..0x0043C266 / 7B**, is
+canonical exact in its independent two-TU cold family: ECX context is pushed
+for the reviewed stdcall update interface, then its result is returned.
+The complete contribution and sole REL32 at +2 replay with zero differences.
+Initialization takes its address at **0x0043A5D1**. [Canonical exact result](../.analysis/player-update/canonical-callback-compare.json),
+[entry and neighbor review](../.analysis/bomb-state/player-update-entry-span.txt).
+Existing accepted sources and their consumers were unchanged.
+
+The adjacent **0x0043C1D0 / 138B** draws the player when state != 2: write
+VM0 position (x + 128 + 192, y + 16, z), copy it to VM1, then draw VM1
+before VM0. Its **0x0043C270 / 10B** ECX adapter is registered at 0x0043A5E1.
+This is drawing, not a destructor/cleanup path. Investigate with the real
+AnmDraw provider and dynamic manager consumers before declaring the private
+ESI player/EAX VM interfaces. The 398B motion update and the 150B gauge
+helper were independently reviewed but are not reconstructed here.
+[Related reviews](../.analysis/bomb-state/player-update-related-review.txt).
+
 ## Value-returning pair assignment reproduces the complete 23B leaf (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: natural C++

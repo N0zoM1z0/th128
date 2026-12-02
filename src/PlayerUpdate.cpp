@@ -1,0 +1,263 @@
+#include "PlayerUpdate.hpp"
+#include "PlayerStageReset.hpp"
+#include "SupervisorPauseHelpers.hpp"
+#include "BombState.hpp"
+#include "BombActivate.hpp"
+#include "BombGridReset.hpp"
+#include "UpdateTimer.hpp"
+#include "SoundManager.hpp"
+#include "LaserMotherHelpers.hpp"
+#include "ZeroCallMedium.hpp"
+#include "ZeroCallMedium8.hpp"
+#include "AngleMath.hpp"
+
+namespace th128 {
+static inline void SubtractPlayerTimer(ZunTimer &timer, float amount)
+{
+    timer.previous = timer.current;
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f)
+        timer.currentF -= amount;
+    else {
+        float scaled = *timer.gameSpeed * amount;
+        timer.currentF -= scaled;
+    }
+    timer.current = (int)timer.currentF;
+}
+static inline void AdvancePlayerTimer(ZunTimer &timer)
+{
+    int current = timer.current;
+    float *speed = timer.gameSpeed;
+    timer.previous = current;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        float value = timer.currentF;
+        ++current;
+        value += 1.0f;
+        timer.current = current;
+        timer.currentF = value;
+    } else {
+        float value = *speed + timer.currentF;
+        timer.currentF = value;
+        timer.current = (int)value;
+    }
+}
+static inline ZunVec3 PlayerSubtract(const ZunVec3 &a, const ZunVec3 &b)
+{
+    ZunVec3 result = {a.x - b.x, a.y - b.y, a.z - b.z};
+    return result;
+}
+static inline ZunVec3 PlayerAdd(const ZunVec3 &a, const ZunVec3 &b)
+{
+    ZunVec3 result = {a.x + b.x, a.y + b.y, a.z + b.z};
+    return result;
+}
+static inline ZunVec3 PlayerScale(const ZunVec3 &a, double scale)
+{
+    ZunVec3 result = {(float)(a.x * scale), (float)(a.y * scale), (float)(a.z * scale)};
+    return result;
+}
+static inline void StopPlayerQueuedSound(int id)
+{
+    int slot = 0;
+    for (; slot < 12; ++slot) {
+        if (g_SoundManager.queuedIds[slot] < 0) break;
+        if (g_SoundManager.queuedIds[slot] == id) {
+            g_SoundManager.queuedCounts[slot] = -1;
+            return;
+        }
+    }
+    if (slot < 12) {
+        g_SoundManager.queuedIds[slot] = id;
+        g_SoundManager.queuedCounts[slot] = -1;
+    }
+}
+static inline AnmVm *FindBlockedPlayerVm(AnmId id)
+{
+    if (id.id == 0) return 0;
+    for (AnmVmListNode *node = g_AnmManager->worldVms; node != 0; node = node->next)
+        if (node->vm->id == id.id) return node->vm;
+    for (AnmVmListNode *node = g_AnmManager->uiVms; node != 0; node = node->next)
+        if (node->vm->id == id.id) return node->vm;
+    return 0;
+}
+static inline void DeleteBlockedPlayerVm(AnmId *id)
+{
+    AnmVm *vm = FindBlockedPlayerVm(*id);
+    if (vm != 0) {
+        vm->flags |= 0x20000000u;
+        if (vm->childNode.previous == 0)
+            for (AnmVmListNode *node = vm->childNode.next; node != 0; node = node->next)
+                node->vm->flags |= 0x20000000u;
+    }
+    id->id = 0;
+}
+
+int __stdcall UpdatePlayerState(PlayerUpdateState *player)
+{
+    switch (player->state) {
+    case 0: {
+        int y = 480 * 128 - (player->stateTimer.current * (80 * 128)) / 60;
+        player->fixedPosition.y = y;
+        player->position.y = (float)(y * 0.0078125);
+        reinterpret_cast<SpPlayer *>(player)->ResetAllOptFlags();
+        player->horizontalState = 0;
+        player->verticalState = 0;
+        if (player->stateTimer.current < 30) {
+            float radius = (float)(player->stateTimer.current * 512.0 / 30.0 + 64.0);
+            LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&player->respawnPosition), radius, 0, 1);
+            LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&player->respawnPosition), (float)(radius * 0.25), 0, 0);
+        } else {
+            CancelPlayerBullets();
+            LmLaserMgr::CancelAll(1, 0);
+        }
+        if (player->stateTimer.current < 60) break;
+        player->state = 1;
+        SetUpdateTimerCurrent(&player->stateTimer, 0);
+    }
+    case 1: {
+        if (g_PlayerUpdateGui != 0 && g_PlayerUpdateGui->dialog == 0 &&
+            g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running != 0 &&
+            g_BombState != 0 && g_BombState->active == 0 &&
+            g_PlayerUpdateGame.fB0 >= 10000 && (g_PlayerUpdateButtons & 2u) != 0) {
+            ActivateBombState();
+            GtDecrementBomb();
+            AdjustPlayerBombGauge(-10000);
+            ZcGuiUpdateMeterAnms(reinterpret_cast<ZcGui *>(g_PlayerUpdateGui));
+            reinterpret_cast<PlayerStageResetState *>(player)->RebuildOptions();
+        }
+        if (player->stateTimer.current < 30) {
+            CancelPlayerBullets();
+            LmLaserMgr::CancelAll(1, 0);
+        }
+        PlayerUpdateDialog *dialog = g_PlayerUpdateGui->dialog;
+        if (dialog != 0) {
+            if (g_AnmManager->GetVmById(dialog->vmId) != 0) break;
+            dialog->vmId.id = 0;
+        }
+        player->MoveFromInput();
+        break;
+    }
+    case 4:
+        if (player->stateTimer.current >= 8) {
+            player->HandleDeath();
+            ++g_PlayerUpdateStage->deaths;
+            g_PlayerUpdateStage->field018 = 0;
+        } else {
+            if (player->cooldown.current > 0) {
+                SetUpdateTimerCurrent(&player->cooldown, 0);
+                g_SoundManager.StopSfx(31);
+                g_SoundManager.StopSfx(70);
+            }
+            if (g_BombState != 0 && g_BombState->active == 0 &&
+                g_PlayerUpdateGame.fB0 >= 10000 && (g_PlayerUpdateButtons & 2u) != 0) {
+                SetUpdateTimerCurrent(&player->cooldown, 60);
+                ActivateBombState();
+                GtDecrementBomb();
+                AdjustPlayerBombGauge(-10000);
+                player->state = 1;
+            }
+            break;
+        }
+    case 2:
+        if (player->stateTimer.current >= 30) {
+            if (g_PlayerUpdateGame.fA4 < 0) {
+                if (g_PlayerUpdateReplay->mode == 1) BeginReplayFailure();
+                else BeginGameFailure();
+            } else {
+                player->state = 0;
+                g_TimeScale = 1.0f;
+                reinterpret_cast<BombItemEmitter *>(player)->Emit(&player->position, 32.0f, 16.0f, 30, 150, 0);
+                if (g_PlayerUpdateGame.f44 < 2) g_PlayerUpdateGame.Set44AndUpdateGui();
+                player->respawnPosition = player->position;
+                player->position.x = 0.0f;
+                player->position.y = 480.0f;
+                player->fixedPosition.x = 0;
+                player->fixedPosition.y = 480 * 128;
+                SetUpdateTimerCurrent(&player->protection, 280);
+                SetUpdateTimerCurrent(&player->stateTimer, 0);
+            }
+        }
+        break;
+    case 3:
+        switch (player->stateTimer.current) {
+        case 4: break;
+        case 15: LmLaserMgr::CancelAll(1, 0); break;
+        }
+        break;
+    }
+
+    player->speed = 1.0f;
+    for (int i = 0; i < 2000; ++i) {
+        PlayerUpdateVolume &volume = player->volumes[i];
+        if ((volume.flags & 1u) == 0) continue;
+        PlayerUpdateMotion &motion = volume.motion;
+        if ((motion.flags & 1u) == 0) {
+            motion.velocity.SetPolar(motion.angle, motion.step * g_TimeScale);
+            motion.velocity.z = 0.0f;
+        } else {
+            motion.radius += motion.radialStep * g_TimeScale;
+            motion.angle = NormalizeAngle(NormalizeAngle(motion.step * g_TimeScale + motion.angle));
+        }
+        motion.Update();
+        volume.radius += volume.radiusStep;
+        volume.secondaryRadius += volume.secondaryStep;
+        SubtractPlayerTimer(volume.timer, 1.0f);
+        if (volume.timer.current <= 0) volume.flags &= ~1u;
+    }
+    if (player->protection.current > 0) {
+        SubtractPlayerTimer(player->protection, 1.0f);
+        if (player->stateTimer.current != player->stateTimer.previous && player->stateTimer.current % 3 == 0) {
+            player->vms[0].secondaryColor = 0xFF0000FFu;
+            player->vms[0].flags = (player->vms[0].flags & ~0x20000u) | 0x10000u;
+        } else player->vms[0].flags &= ~0x30000u;
+    } else player->vms[0].flags &= ~0x30000u;
+    if ((player->flags & 8u) != 0 && player->stateTimer.current != player->stateTimer.previous &&
+        player->stateTimer.current % 2 == 0) {
+        player->vms[0].secondaryColor = 0xFF000000u;
+        player->vms[0].flags = (player->vms[0].flags & ~0x20000u) | 0x10000u;
+    } else player->vms[0].flags &= ~0x30000u;
+    player->vms[0].Update();
+    if (player->vms[1].resource != 0)
+        Zc8AnmSetSprite(reinterpret_cast<Zc8AnmVm *>(&player->vms[1]),
+            reinterpret_cast<Zc8AnmLoaded *>(player->vms[1].resource), player->vms[0].anmFileIndex + 79);
+
+    player->primaryMin = PlayerSubtract(player->position, player->primaryExtent);
+    player->primaryMax = PlayerAdd(player->position, player->primaryExtent);
+    player->halfSecondaryMin = PlayerSubtract(player->position, PlayerScale(player->secondaryExtent, 0.5));
+    player->halfSecondaryMax = PlayerAdd(player->position, PlayerScale(player->secondaryExtent, 0.5));
+    player->tertiaryMin = PlayerSubtract(player->position, player->tertiaryExtent);
+    player->tertiaryMax = PlayerAdd(player->position, player->tertiaryExtent);
+    player->secondaryMin = PlayerSubtract(player->position, player->secondaryExtent);
+    player->secondaryMax = PlayerAdd(player->position, player->secondaryExtent);
+    AdvancePlayerTimer(player->stateTimer);
+    AdvancePlayerTimer(player->aliveTimer);
+
+    if (g_PlayerUpdateGui->dialog == 0) {
+        if (g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running != 0 && player->stateTimer.current % 60 == 0) {
+            ++g_PlayerUpdateGame.f70;
+            if (g_PlayerUpdateGame.f70 > 1024) g_PlayerUpdateGame.f70 = 1024;
+            else if (g_PlayerUpdateGame.f70 < -1024) g_PlayerUpdateGame.f70 = -1024;
+        }
+        if (g_PlayerUpdateGui->dialog == 0 && g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running != 0 &&
+            (g_PlayerUpdateGui->flags & 8u) == 0) {
+            UpdatePlayerActiveSystem(player);
+            UpdatePlayerSharedSystem(player);
+            return 1;
+        }
+    }
+    player->chargeTimer.Initialize();
+    player->chargeTimer.current = -1;
+    player->chargeTimer.currentF = -1.0f;
+    player->chargeTimer.previous = -2;
+    player->volumeGate = 0;
+    player->volumeByte = 0;
+    player->cooldown.Initialize();
+    player->cooldown.current = 0;
+    player->cooldown.currentF = 0.0f;
+    player->cooldown.previous = -1;
+    StopPlayerQueuedSound(31);
+    StopPlayerQueuedSound(70);
+    if (player->indicatorId.id != 0) DeleteBlockedPlayerVm(&player->indicatorId);
+    UpdatePlayerSharedSystem(player);
+    return 1;
+}
+}

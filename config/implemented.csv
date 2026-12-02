@@ -1741,3 +1741,5 @@ th128::PlayerOptionOrbitState::UpdateOrbit
 th128::PlayerOptionOrbitPoint::SetPolar
 th128::PlayerOptionOrbitState::UpdateWrappedOrbit
 th128::PlayerOptionPairCopy::operator=
+th128::UpdatePlayerState
+th128::PlayerUpdateCallback

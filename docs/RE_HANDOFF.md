@@ -38,7 +38,30 @@ relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
 
-## Latest ANM source checkpoint
+## Latest player update checkpoint
+
+The main update at **0x0043B680 / 2896B** now has maintained source in
+`src/PlayerUpdate.cpp` and partial views in `PlayerUpdate.hpp`. The complete
+physical owner includes **17 alignment bytes and a five-DWORD local switch
+table**; Ghidra's sparse 2859B body is not its exact extent. Target has
+102 fields. The new canonical cold candidate is **2744B / 107 fields**,
+strictly size-rejected, with full local table ownership checked. It remains
+frontier; declared private callees do not establish their linked contexts.
+
+Its registered calculation callback **0x0043C260 / 7B** is canonical exact,
+including the complete PDB owner and sole call relocation. Evidence:
+`.analysis/player-update/canonical-{build.log,callback-compare.json,observations.json}`.
+Only these two new units were built; accepted shared consumers were unchanged.
+
+The adjacent **0x0043C1D0 / 138B** is the player's drawing path, not cleanup:
+translate the first VM's position, copy it to the second, and draw second
+then first when state != 2. **0x0043C270 / 10B** is its registered adapter.
+This is the next bounded source scope. Reuse the actual `AnmDraw.cpp` provider
+and a generic manager consumer to investigate the private ESI/EAX interfaces.
+Do not change the accepted update callback's header merely for draw declarations.
+Attested review: `.analysis/bomb-state/player-update-entry-span.txt`.
+
+## Earlier option source checkpoint
 
 Latest exact checkpoint: value-returning pair assignment at
 **0x0043E480 / 23B**, unit `player-option-pair-copy`. One new two-TU cold
@@ -57,15 +80,6 @@ A subsequent mutating member returning the updated position by value gives
 `.analysis/player-option-wrap-mutator-value/{observations.json,disassembly.txt}`.
 No source/profiles changed for this private control. Avoid repeating the
 getter/copy/return controls without independent type or caller evidence.
-
-Next useful target scope is the larger, unmaintained player-band owner at
-**0x0043B680 / 2896B**. First inspect actual calls and data flow for option
-or pair-type evidence; its role is not established by this address band:
-
-```bash
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/bomb-state/player-update-b680-review.txt review 0x0043B680
-```
 
 Latest maintained option cohort: **495B orbit / 252B wrapped orbit** in
 `src/PlayerOptionOrbit.cpp`, with complete owners matching the target lengths and all
