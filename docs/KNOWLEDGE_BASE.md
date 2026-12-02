@@ -4215,6 +4215,16 @@ That hypothesis was not adopted; the maintained motion owners remain
 **252B / 12 differences** and **495B / four differences**. Do not repeat the
 same value-copy insertion as though the isolated leaf match proved its use.
 
+A final mutating-placement return control also leaves the maintained code
+unchanged: let the inline member update the real position fields and return
+that updated position by value, while its two callers ignore the result.
+The complete owners become **254B wrapped / 461B orbit**, both rejected;
+all field counts alone still agree. Source, cold receipts, observations and
+full disassembly are `.analysis/player-option-wrap-mutator-value/`.
+Neither by-value getters, value assignment insertion nor this mutating return
+recovers the remaining stack operands. Keep the void member placement and
+its canonical 252B/12-difference and 495B/four-difference results.
+
 ## Common option placement recovers complete lengths; remaining stack operands stay frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: a shared member that

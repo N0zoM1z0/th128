@@ -52,6 +52,20 @@ The value-copy insertion into both motion models finished at **254B / 497B**,
 strictly rejected and not adopted. Evidence:
 `.analysis/player-option-wrap-copy-value/observations.json`. The exact
 isolated copy leaf does not settle either motion's remaining stack operands.
+A subsequent mutating member returning the updated position by value gives
+**254B / 461B** and is also rejected:
+`.analysis/player-option-wrap-mutator-value/{observations.json,disassembly.txt}`.
+No source/profiles changed for this private control. Avoid repeating the
+getter/copy/return controls without independent type or caller evidence.
+
+Next useful target scope is the larger, unmaintained player-band owner at
+**0x0043B680 / 2896B**. First inspect actual calls and data flow for option
+or pair-type evidence; its role is not established by this address band:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/bomb-state/player-update-b680-review.txt review 0x0043B680
+```
 
 Latest maintained option cohort: **495B orbit / 252B wrapped orbit** in
 `src/PlayerOptionOrbit.cpp`, with complete owners matching the target lengths and all
