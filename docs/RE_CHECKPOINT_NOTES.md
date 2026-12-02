@@ -14,11 +14,14 @@ Private filenames below are provenance references: check the current handoff
 before relying on their availability. Use a selected recipe/query or restore
 the required subset rather than a whole historical artifact tree.
 
-Corrections to archived claims: timer Add/Increment and SaSinF remain
-withdrawn; the old fade binding was superseded by the restored 193B
-`screen-gradient-on-calc` context. On 2026-12-02 four OpusWave18 epsilon
-claims (1052B) were also withdrawn because the original literal is widened
-0.0001f, not binary64 0.0001. These corrections do not rewrite the snapshots.
+Corrections to archived claims: timer Add/Increment remain withdrawn. The
+old `SaSinF` name was corrected to the 21B exact `SaAtanF` compiler helper,
+excluded from authored totals; the old fade binding was superseded by the
+restored 193B `screen-gradient-on-calc` context. The four OpusWave18 epsilon
+claims (1052B) were temporarily withdrawn on 2026-12-02, then restored after
+full affected comparisons with the correct widened 0.0001f literal. All ten
+pi claims and the game-thread multiplier claim are also restored. These
+corrections do not rewrite the snapshots.
 Use [the current handoff](RE_HANDOFF.md) and `config/matches.csv` for accepted
 state, and its cleanup section to locate retained or archived private evidence.
 

@@ -52,11 +52,12 @@ per-file totals. [PROGRESS.md](PROGRESS.md) is the generated aggregate.
 The handoff carries the current work and next command; the knowledge base
 retains target/compiler findings and failed hypotheses.
 
-Source families relevant to the 2026-12-01 handoff:
+Source families for current navigation (2026-12-02):
 
 | Source family | Scope and current navigation |
 | --- | --- |
-| `EnemyFrame.cpp/.hpp`, `EclRunMath.cpp` | Complete 4609B enemy frame source, position composition and real pair interpolation; all three owners remain frontiers. Current measurements and trials are in the handoff. |
+| `ReplayLoad.cpp`, `FileSystem.cpp`, `PbgArchive.cpp` | Replay loader is exact in its six-TU context; OpenPath and archive reads remain frontiers. FileSystem/archive logger names currently collide when joining bodies; read the handoff before integrating them. |
+| `EnemyFrame.cpp/.hpp`, `EclRunMath.cpp` | Complete 4609B enemy frame source, position composition and real pair interpolation; all three owners remain frontiers. Measurements and trials are retained in the knowledge base. |
 | `EclVmRun.cpp/.hpp` | Generic 7453B ECL interpreter and context scheduler remain frontiers; the 150B integer-argument getter retains exact credit in the real caller context. |
 | `AnmVmScript.cpp`, `AnmManager.cpp`, ANM helper/resource/draw owners | The 13604B ANM interpreter remains a frontier alongside separately accepted helpers. `InterpolateVector` already has a private source view here; reconcile it before joining the enemy caller. |
 | `EndingScript.cpp`, `EndingInitialization.cpp`, `EndingLifetime.cpp`, `ChainWave.cpp` | 1696B interpreter frontier, exact image-loading/tick/Calc/lifetime helpers and reviewed Chain dispatch. Current receipts and scopes come from canonical recipes. |

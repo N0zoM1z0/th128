@@ -12142,3 +12142,62 @@ ledgers now record **1553 exact / 125165B**, including **1518 authored /
 product/runtime closure remains open. The next bounded target is the real
 public OpenPath body: it now has the correct ABI in a genuine shared context,
 but its remaining 496/445B source differences still need target-local review.
+
+
+## OpenPath caller visibility and distinct release loggers (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: the next **FileSystem::OpenPath** investigation
+must distinguish archive-call visibility and logger identity before assigning
+its **496/445B** discrepancy to local source spelling. The 494B replay loader
+is already exact; this observation adds no exact claim and changes no source.
+The complete previously attested target is
+[open-path-full-span.txt](../.analysis/replay-loader-natural/open-path-full-span.txt),
+**0x00469C40..0x00469DFC, 445B**. Its public stack ABI is established by the
+accepted loader's genuine shared-reader context, not by an unused address
+escape. The original null-allocation branches at 0x00469CF7 / 0x00469D6F
+must be preserved.
+
+At the archive call, the original pushes destination, name and the archive
+pointer, then calls **0x0044F7D0** at 0x00469D06. The archive source mapping
+records an LTCG all-stack receiver/name/destination call with RET 12. The
+current real OpenPath candidate instead passes the receiver in ECX through
+the default member declaration; its context lacks `PbgArchive.cpp`.
+A private model with the real archive body and genuine dynamic ReadEntry/Open
+operations is therefore the next useful visibility experiment. This does not
+justify manually changing the declaration to an incorrect calling convention
+or assuming the model will remove the whole 51B discrepancy.
+
+Before joining these sources, resolve a concrete name collision:
+
+| Target | Current source/recipe identity |
+| --- | --- |
+| **0x0046C320**, FileSystem release logger | FileSystem calls `DebugPrint`, and its stream recipes bind that name here. The existing distinct `DebugLog46C320` declaration/body is in `CoreMath.hpp/.cpp`, unit `core-math-debug-log-46c320`. |
+| **0x0044FD30**, archive release logger | `PbgArchive.cpp` calls `DebugPrint`; its canonical archive recipes bind that name here. `DebugLog.hpp/.cpp`, unit `debug-print`, already names this function. |
+| **0x00468130**, Chain logger | Separate `ChainDebugLog`; not the FileSystem logger. |
+
+Both former logger targets are distinct one-byte release bodies. The current
+recipes can describe them in separate contexts, but one C++ symbol cannot
+represent both identities in a joined context. Review
+[FileSystem.cpp](../src/FileSystem.cpp),
+[PbgArchive.cpp](../src/PbgArchive.cpp),
+[CoreMath.hpp](../src/CoreMath.hpp) and
+[match-units.toml](../config/match-units.toml). Reuse the existing distinct
+FileSystem logger identity in a private model first. A later maintained fix
+must update the affected symbol bindings and compare complete FileSystem
+owners and known shared consumers; it is not a prose-only correction.
+
+The interrupted private setup is retained in
+[open-path-natural/](../.analysis/open-path-natural/): copied FileSystem source,
+probe operations 9/10, four complete string literals with their query log,
+and a seven-TU unit draft. **It has not been built or compared**, and
+`unit.json` has empty linkages. No compiler was left running for this setup.
+The genuine archive support is intended to retain its existing profile;
+other profiles are copied unchanged from the accepted loader context. Do not treat this draft as
+a canonical recipe or reuse a historical receipt as a pass.
+
+The original directory walk reuses a register first for an entry pointer,
+then for its size. A plain entry-size lookup helper returning int is an
+untested source hypothesis, not a result. Complete OpenPath fields and any
+physical tail still need review before acceptance. The operator switched to
+handoff/storage cleanup at this point, so no speculative implementation or
+new replay was undertaken.

@@ -45,18 +45,14 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-The 2026-12-01 handoff cleanup removed noncanonical WIP compiled artifacts,
-the old EndingLifetime control's generated family and five obsolete ECL
-support objects outside current receipts. Current canonical receipt-listed
-artifacts remain. Cleanup alone does not require a cold build. A strict
-comparison still requires the current receipt; rebuild the selected context
-only if its artifacts are missing or executable inputs changed.
-
-`build/wip/` now retains logs, anchors and historical receipts, with compiled
-trial families removed. Old private incremental drivers may require their
-selected base rebuilt first. See [retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
-for the protected inputs and removal record. Logs and archived receipts are
-provenance, not exact credit.
+The 2026-12-02 handoff cleanup removed regenerated private WIP binaries and
+stale Shutdown frontier binaries, retaining sources, MAPs, logs, response
+files and historical receipts. Current accepted canonical artifacts remain.
+A retained receipt does not make a removed artifact available: rebuild only
+the selected context when required. Private incremental drivers may require
+their selected base rebuilt first. See [retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
+for the removal record and older archives. Cleanup alone needs no cold build;
+logs and archived receipts are provenance, not new exact credit.
 
 ## Local tool selection
 
