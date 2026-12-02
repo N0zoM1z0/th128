@@ -4184,6 +4184,44 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb tick uses an active guard and a state switch (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: ordinary
+`int __fastcall TickBombState(void *)` reproduces the complete
+**0x00407790..0x004077D5 / 70B** Chain callback. It returns 1 throughout.
+Inactive state skips work; state 1 tests globals 0x004B4CF8/0x004B4CF4 and calls the
+effect update at **0x00407C50**. A successful update clears active state;
+otherwise the real timer at +0x14 increments. The active field is now named
+at **+0x3C** in `BombState.hpp`, preserving the existing 0x558B layout.
+
+A plain nested `if` emits 72B with CMP EAX,1. A standalone state switch emits
+71B with SUB EAX,0 then DEC EAX. An outer nonzero guard plus a one-case switch
+naturally emits the target TEST/DEC sequence and gives **70B / four fields /
+zero differences** in `.analysis/bomb-tick-guarded-switch/replay-result.json`.
+Earlier controls are retained in `.analysis/bomb-tick/` and
+`.analysis/bomb-tick-switch/`. No padding, assembly, register hints or compiler
+profile changes were used. The final probe stores the real callback and
+context in the existing `ChainElem::callback`/`arg` fields, preserving the
+ordinary callback ABI through an escaped function address.
+
+Full target, reference and neighbor review:
+`.analysis/bomb-state/callback-review.txt`. The callback address is registered
+at 0x004074D0; there is no external interior entry. The effect updater's
+interface is independently confirmed in
+`.analysis/bomb-tick-guarded-switch/effect-interface.txt`: it loads the object
+from [EBP+8], initializes its working volatile registers internally, returns
+0 or -1 in EAX and ends both paths with RET 4. Its 471B implementation and
+original name remain unreconstructed.
+The adjacent 108B factory at 0x00407700 inlines Bomb construction and calls
+registration at 0x00407490; it is the next lifecycle candidate. The 159B
+activation entry at 0x00407810 initializes this timer and uses player X for
+sound panning; its source is also open.
+Canonical `bomb-state-tick` and the changed header's existing constructor
+consumer both pass cold complete-owner/field comparison: **107B / seven
+fields**, zero differences, in two families. Evidence:
+`.analysis/bomb-tick-guarded-switch/canonical-replay.log`. No other canonical
+source consumes this header; existing shared timer/ANM inputs are unchanged.
+
 ## Shutdown now has all field identities; source-shape controls normalize away (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM, current `game-thread-shutdown` context with

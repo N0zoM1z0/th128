@@ -1729,3 +1729,4 @@ TextImage::AlphaBlendToSurface
 NormalizeScaledVector
 BombState::BombState
 DestroyBombGlobal
+TickBombState

@@ -40,6 +40,19 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest Bomb tick checkpoint: `TickBombState`, **0x00407790 / 70B**, unit
+`bomb-state-tick`, uses a nonzero active guard and a state switch. Its four
+fields and the header's existing 47B constructor consumer pass in two cold
+families: **107B / seven fields**, zero differences. Log:
+`.analysis/bomb-tick-guarded-switch/canonical-replay.log`. The effect updater
+at **0x00407C50 / 471B** has a verified one-stack-pointer / integer / RET 4
+interface, but no maintained implementation yet. Full reviewed factory,
+callback and activation entries are in `.analysis/bomb-state/callback-review.txt`.
+Next useful lifecycle scope: the **108B factory at 0x00407700**, with the
+existing constructor, registration and cleanup sources; or the **159B bomb
+activation at 0x00407810**. Keep their new source/context separate until
+complete exact comparison passes.
+
 Latest Bomb checkpoint: `BombState::BombState`, **0x00407460 / 47B**,
 canonical `bomb-state-constructor`, passed one-owner / three-field cold replay.
 New source/header/probe use the real ZunTimer and AnmVm members; no existing
