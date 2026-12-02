@@ -1,51 +1,47 @@
 #include "FreezeMaskGrid.hpp"
 namespace th128 {
-void FreezeMaskGrid::AddMask(const ZunVec3 *position, const unsigned int *mask, int height, int width)
+void FreezeMaskGrid::AddMask(const ZunVec3 *pos, const unsigned int *mask, int h, int w)
 {
-    // Phase bias and destination bias are distinct in the original.
-    int bitOffset = (int)(position->x + 384.0f - width * 16) % 32;
-    int left = (int)(((double)position->x + 192.0 - (double)width * 16.0) * 0.03125);
-    int y = (int)((double)position->y - (double)height * 0.5);
-    for (int row = 0; row < height; ++row, ++y) {
-        int destination = 12 * y + left + 1;
-        for (int column = 0; column < width; ++column) {
-            int carryColumn = left + column + 1;
-            if (carryColumn - 1 >= 0)
-                if (carryColumn - 1 < 12)
-                    if ((unsigned int)y <= 447) {
-                        bits[destination + column - 1] |= (mask[row * width + column] >> bitOffset);
-                    }
-            if (carryColumn >= 0)
-                if (carryColumn < 12)
-                    if ((unsigned int)y <= 447)
-                        if (bitOffset > 0) {
-                            bits[destination + column] |= (mask[row * width + column] << (32 - bitOffset));
-                        }
+    // The phase bias differs from the destination-word bias.
+    int shift = (int)(pos->x + 384.0f - (w << 4)) % 32;
+    int wordX = (int)((pos->x + 192.0 - (double)w * 16.0) * 0.03125);
+    int startY = (int)(pos->y - (double)h * 0.5);
+    for (int y = 0; y < h; ++y)
+    {
+        for (int x = 0; x < w; ++x)
+        {
+            if (wordX + x >= 0 && wordX + x < 12 && (unsigned int)(startY + y) <= 447)
+            {
+                bits[(startY + y) * 12 + wordX + x] |= mask[y * w + x] >> shift;
+            }
+            if (wordX + x + 1 >= 0 && wordX + x + 1 < 12 && (unsigned int)(startY + y) <= 447 && shift > 0)
+            {
+                bits[(startY + y) * 12 + wordX + x + 1] |= mask[y * w + x] << (32 - shift);
+            }
         }
     }
 }
-void FreezeMaskGrid::ClearMask(const ZunVec3 *position, const unsigned int *mask, int height, int width)
+
+void FreezeMaskGrid::ClearMask(const ZunVec3 *pos, const unsigned int *mask, int h, int w)
 {
-    // Phase bias and destination bias are distinct in the original.
-    int bitOffset = (int)(position->x + 384.0f - width * 16) % 32;
-    int left = (int)(((double)position->x + 192.0 - (double)width * 16.0) * 0.03125);
-    int y = (int)((double)position->y - (double)height * 0.5);
-    for (int row = 0; row < height; ++row, ++y) {
-        int destination = 12 * y + left + 1;
-        for (int column = 0; column < width; ++column) {
-            int carryColumn = left + column + 1;
-            if (carryColumn - 1 >= 0)
-                if (carryColumn - 1 < 12)
-                    if ((unsigned int)y <= 447) {
-                        bits[destination + column - 1] &= ~(mask[row * width + column] >> bitOffset);
-                    }
-            if (carryColumn >= 0)
-                if (carryColumn < 12)
-                    if ((unsigned int)y <= 447)
-                        if (bitOffset > 0) {
-                            bits[destination + column] &= ~(mask[row * width + column] << (32 - bitOffset));
-                        }
+    // The phase bias differs from the destination-word bias.
+    int shift = (int)(pos->x + 384.0f - (w << 4)) % 32;
+    int wordX = (int)((pos->x + 192.0 - (double)w * 16.0) * 0.03125);
+    int startY = (int)(pos->y - (double)h * 0.5);
+    for (int y = 0; y < h; ++y)
+    {
+        for (int x = 0; x < w; ++x)
+        {
+            if (wordX + x >= 0 && wordX + x < 12 && (unsigned int)(startY + y) <= 447)
+            {
+                bits[(startY + y) * 12 + wordX + x] &= ~(mask[y * w + x] >> shift);
+            }
+            if (wordX + x + 1 >= 0 && wordX + x + 1 < 12 && (unsigned int)(startY + y) <= 447 && shift > 0)
+            {
+                bits[(startY + y) * 12 + wordX + x + 1] &= ~(mask[y * w + x] << (32 - shift));
+            }
         }
     }
 }
+
 }

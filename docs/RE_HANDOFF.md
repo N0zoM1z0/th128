@@ -73,11 +73,13 @@ Evidence: `.analysis/tracked-area/affected-{scope,results}.json` and
   `canonical-replay.log`.
 - `src/FreezeMaskGrid.cpp/.hpp`: AddMask **0x004106E0 / 308B** and
   ClearMask **0x00410820 / 312B** now have complete source/recipes. One new
-  two-TU family emits **303/307B**, eight observed fields each; strict size
-  rejection. Phase uses **x+384**, destination word uses **x+192**. Preserve
-  signed row conversion, signed remainder and separately clipped carry.
-  Evidence: `.analysis/freeze-mask/canonical-results.json` and
-  `canonical-replay-final.log`. No existing shared source changed.
+  two-TU family now emits complete **308/312B**, all **16 address fields**
+  pass, but **60/67 ordinary differences** remain. Direct row/column matrix
+  expressions plus float phase and unsigned row clipping supersede the old
+  303/307B source. First ordinary difference +0x7E: target keeps destination
+  base in EDI; candidate keeps source index there. Evidence:
+  `.analysis/freeze-mask-matrix/canonical-results.json` and
+  `canonical-replay.log`. No shared provider/header/profile changed.
 - `src/FreezePulse.cpp`: Update **0x004103D0 / 146B**, nine fields,
   still rejected by field positions. Real motion/reset providers are present.
   Generic manager/reset-entry/live-interrupt controls did not improve it.
@@ -99,13 +101,19 @@ views or caller context. Actual manager **0x0040EAA0** is a complete
 Ghidra's sparse 4517B body); its calc/draw adapters at 0x004101B0/0x004101C0
 are independently exact **5B/7B**. Its full body is not maintained.
 
-The next useful mask control is the existing, unmapped
-`EffBitmapMgr::OrMask/ClearMask` source in `src/EffectBitmapHelpers.cpp`.
-Its direct row/column loops emit **320/328B**, eight fields each, strictly
-rejected in `.analysis/freeze-mask-existing/`. They recover the target signed
-column-check shape. The next private control addresses observed float-phase
-subtraction and unsigned-row clipping; no shared source is changed yet.
-Existing accepted contexts remain untouched.
+The corrected older mask source has now been adapted into the current view:
+all fields pass, but 60/67 ordinary differences remain. Explicit carry-row
+base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
+Do not repeat those controls. Logs/sources are in
+`.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
+
+For an independent next scope, review nearby unmaintained **0x00410EA0 /
+222B** and **0x00410F80 / 31B**, then inspect actual providers/consumers:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/effect-motion/next-owner-review.txt review 0x00410EA0 0x00410F80
+```
 
 Use [functions.csv](../config/functions.csv),
 [matches.csv](../config/matches.csv) and

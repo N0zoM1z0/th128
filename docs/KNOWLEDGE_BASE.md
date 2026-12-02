@@ -4184,6 +4184,57 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Freeze masks: complete lengths and all sixteen fields recovered (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the maintained AddMask
+**0x004106E0 / 308B** and ClearMask **0x00410820 / 312B** now emit the
+complete target lengths, with **all eight address fields per owner** replayed
+successfully. Strict comparison still finds **60/67 ordinary byte differences**;
+both remain frontier. This supersedes the earlier 303/307B source. Only the
+two changed owners in their existing two-TU family were cold-built; no shared
+provider/header/profile changed.
+[Current canonical results](../.analysis/freeze-mask-matrix/canonical-results.json),
+[cold build/comparison](../.analysis/freeze-mask-matrix/canonical-replay.log).
+
+The useful source was already present, unmapped, as `EffBitmapMgr::OrMask`
+and `ClearMask` in `src/EffectBitmapHelpers.cpp`. Their direct row/column
+matrix expressions preserve the target's signed column-test shape. A bounded
+comparison of that unchanged source gives **320/328B**, eight observed fields
+each, strictly size-rejected. The code is a hypothesis until the target
+comparison passes; it is not accepted merely because it was older source.
+[Existing-source observations](../.analysis/freeze-mask-existing/observations.json).
+
+Two target-driven corrections recover both lengths and all literal/call
+fields: retain the first phase expression as float (`x + 384.0f` before
+subtracting `w << 4`), and express row clipping as unsigned **row <= 447**
+after the signed coordinate conversion. Keep the original direct expressions
+`(startY+y)*12 + wordX + x` and `mask[y*w+x]`; the newer explicit carry/base
+locals disturbed loop strength reduction and register allocation. The
+corrected older implementation gives the same **308/312B, 60/67 differences**
+when adapted to the current `FreezeMaskGrid` view, so the shared older source
+and all of its accepted consumers remain untouched. The canonical source is
+still `src/FreezeMaskGrid.cpp/.hpp`, with the same names and recipe/profile.
+[Corrected existing-body control](../.analysis/freeze-mask-existing/typed-observations.json),
+[current-view private comparison](../.analysis/freeze-mask-matrix/direct-observations.json).
+
+The first ordinary difference is at **+0x7E** in both owners. Coordinate
+conversion, private point/mask inputs and the 0x10 frame before that point
+now agree. The target keeps destination row base in EDI and source row index
+on the stack; the candidate retains the source index in EDI and spills the
+destination base. Initialization, address formation, short/long branch
+selection and loop alignment then diverge. No relocation masking or trimmed
+comparison was used; all 620 bytes and physical alignment remain owned.
+
+A new explicit carry-row-base local emits **323/327B** with a larger frame;
+it is rejected. Reordering the left-column and row terms in the direct
+index produces an **identical complete owner hash for both functions**;
+it adds no improvement. Those controls and full observations are retained
+as `.analysis/freeze-mask-matrix/{row-base,column-first}-*` and their `.cpp`
+files. Do not repeat the initial source, corrected type/view, explicit base
+or operand-order controls unchanged. A further attempt needs evidence for
+source/caller context governing the two loop-index lifetimes; the float
+conversion and field identities are no longer the current gap.
+
 ## Effect motion adapter and point distance: 48B canonical exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
