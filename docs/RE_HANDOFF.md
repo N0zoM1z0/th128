@@ -40,6 +40,17 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest exact checkpoint: option focus transition at **0x0043DF20 / 108B**,
+unit `player-option-update-focus`. A natural two-coordinate copy assignment
+and a focus write after the branches recover the target scheduling and ESI
+receiver. One new cold family passes all **three fields**, zero differences:
+`.analysis/player-option-focus-assignment/canonical-replay.log`.
+Trivial assignment gave 112B; scalar shared-tail copies gave 108B with 32
+ordinary differences. Existing source/header inputs were unchanged.
+The next related source candidate is the 495B owner at 0x0043DD20; review its
+complete span before selecting a model. The 108B predecessor command below
+is now completed, and its source/exact checkpoint supersedes that pending task.
+
 Latest bounded follow-up: adjacent **0x00407E90 / 26B** forwards a real
 AnmId result from CreateVm with null position/flags zero. Its private resource
 member model gives **17B / one field**; adding actual AnmVm registration

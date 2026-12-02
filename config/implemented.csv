@@ -1736,3 +1736,4 @@ StartBombEffect
 ResetBombTrackedObjects
 AdvanceBombEffect
 BombItemEmitter::Emit
+th128::PlayerOptionFocusState::UpdateFocus

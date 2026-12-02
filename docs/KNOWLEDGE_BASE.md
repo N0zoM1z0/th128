@@ -4184,6 +4184,42 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Option focus transition: copy assignment recovers the complete 108B owner (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the full
+**0x0043DF20..0x0043DF8B / 108B** focus transition is reconstructed in
+`src/PlayerOptionFocus.cpp`, unit `player-option-update-focus`. A local
+partial option view uses integer position pairs at +0x54/+0x5C/+0x6C,
+primary AnmId at +0xB0 and the previous focus word at **+0xCC**. The existing
+player view supplies focus at +0x43A88 through 0x004B8A80. Original class
+and field names remain hypotheses; no shared PlayerOptions layout changed.
+
+When focus is zero, a previously nonzero focus sends interrupt **6** to the
+main VM, then copies +0x5C/+0x60 to +0x6C/+0x70. When focus is nonzero, a
+previously zero focus sends interrupt **3**, then copies +0x6C/+0x70 to
++0x54/+0x58. Finally store the raw focus word, not a Boolean. The real
+AnmManager source provides its private StopVmById ABI; a generic interrupt
+consumer prevents constant-only propagation. The option receiver naturally
+uses ESI. Target evidence, including both returns and neighboring bytes:
+`.analysis/bomb-state/player-emission-predecessor.txt`.
+
+The first trivial pair assignment with focus stored inside each branch gives
+**112B**. Scalar copies with one shared focus write give **108B / 32 byte
+differences**: loads and stores are scheduled in groups, with early register
+restoration. A natural two-coordinate copy assignment operator plus the
+shared focus write gives a complete **108B / three-field / zero-difference**
+private replay. Both primary and probe were cold-compiled with the revised
+position type. An earlier warm link retained the old probe type and is
+explicitly excluded as an inconsistent cross-TU model. Private controls:
+`.analysis/player-option-focus{,-shared-tail,-assignment}/`; the last
+`result.json` and `cold-build.log` contain the valid private comparison.
+
+Canonical acceptance cold-builds only this new three-TU family: complete
+108B primary PDB contribution, all three reviewed fields and zero byte
+differences. Evidence:
+`.analysis/player-option-focus-assignment/canonical-replay.log`.
+No existing executable input or known accepted consumer changed.
+
 ## Adjacent origin-VM wrapper: real registration does not fix private ABI (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
