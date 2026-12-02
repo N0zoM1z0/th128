@@ -1767,3 +1767,4 @@ th128::EnablePlayerAndRebuildOptions
 th128::DebugMenu::Update
 th128::DebugMenuLoadThread
 CbdCb411bb0
+th128::LoadDebugMenuScript

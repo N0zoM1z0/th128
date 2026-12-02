@@ -16,6 +16,35 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Debug-menu loader: complete 109B match (2026-12-02)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: **0x004112D0 / 109B**
+now reproduces its full physical owner and all **ten DIR32/REL32 fields**.
+The natural source in `src/DebugMenuLoad.cpp` joins actual player/bullet/item
+factory implementations from EhBatchA, actual GuiConstruction, and the real
+MenuCursor provider. The target's otherwise unexplained saved EDI emerges
+from this compiled context without register hints or dummy clobbers.
+[Canonical full comparison](../.analysis/menu-debug/canonical-load-results.json),
+[cold replay](../.analysis/menu-debug/canonical-load-replay.log),
+[target instructions and references](../.analysis/menu-debug/loader-review.txt).
+
+The body snapshots the menu pointer, creates player, bullet, item and text
+managers, loads the selected ECL filename into the enemy manager, creates
+GUI state, copies the script subroutine count into the third cursor, moves
+it +1 then -1, restores menu state 1 and returns zero. The text/enemy create
+calls remain opaque reviewed boundaries; this exact owner does not establish
+their bodies or native product closure. The historical EhBatchA name
+`LaserMgr` at 0x00428500 describes this item-pool-sized allocation; it is
+retained as a source symbol, not new evidence of its gameplay identity.
+
+Only this new 27-TU canonical family was cold-built. Existing DebugMenu
+recipes do not include the new loader TU and their executable inputs were
+unchanged. Neither the legacy EhBatchA probe's placeholder constructors nor
+the enemy-spawn placeholder probe was included. The earlier 1201/1228B
+Update frontier and its cursor-branch deficit remain unchanged. The draw
+owner at 0x004118A0 / 780B, including its table, is the next independent
+scope; its callback is at 0x00411BC0 / 10B.
+
 ## Debug ECL menu: typed source and two exact entries (2026-12-02)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: the menu calc adapter

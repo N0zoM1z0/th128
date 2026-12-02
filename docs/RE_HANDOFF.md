@@ -30,6 +30,16 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest exact loader checkpoint
+
+`src/DebugMenuLoad.cpp` adds **0x004112D0 / 109B**, complete exact with
+all ten address fields. One new 27-TU cold family retains actual EhBatchA,
+GuiConstruction, cursor and existing menu providers; no placeholder bodies
+were introduced. Evidence: `.analysis/menu-debug/canonical-load-results.json`
+and `canonical-load-replay.log`. Previous accepted inputs were unchanged.
+The target saved-EDI behavior emerges naturally. Text/enemy factories remain
+opaque call boundaries; exact loader bytes do not establish product closure.
+
 ## Latest debug-menu checkpoint
 
 `src/DebugMenu.cpp/.hpp` maintains the real **0x004113D0 / 1228B**
@@ -47,8 +57,8 @@ and returned-value consumers were checked; do not repeat these controls or
 add barriers/padding. Actual ThreadInf and AnmVm offsets are guarded in the
 new header. The thread entry uses observed plain-RET cdecl and an explicit
 cast at Start; native entry-contract closure remains open. The loader body
-at **0x004112D0 / 109B** is still opaque. The neighboring **0x00411100 /
-437B** is destruction, not loading. Full target evidence and private source
+at **0x004112D0 / 109B** is now exact in its own family above. The
+neighboring **0x00411100 / 437B** is destruction, not loading. Full target evidence and private source
 controls are under `.analysis/menu-debug/`; useful findings are in the
 latest [knowledge entry](KNOWLEDGE_BASE.md#debug-ecl-menu-typed-source-and-two-exact-entries-2026-12-02).
 
@@ -147,18 +157,19 @@ base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
 Do not repeat those controls. Logs/sources are in
 `.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
 
-The next useful scope is the **109B loader at 0x004112D0**, already
-reviewed in `.analysis/menu-debug/loader-review.txt`. It creates player,
-bullet, item, text, enemy and GUI managers; selects the filename through the
-menu's file cursor; sets subroutine count; calls Move(+1)/Move(-1); then
-returns the menu to state 1. Join actual factory providers before drawing
-conclusions about its saved-register contract. The draw owner at
-**0x004118A0 / 780B** is another independent scope with physical tables.
+The next useful scope is **0x004118A0 / 780B**, the menu draw owner
+with its complete physical table; the **0x00411BC0 / 10B** draw callback
+must use the actual body's register contract. Start with an attested full
+span and references before source work:
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-debug/loader-span.txt review_span 0x004112D0 109
+  .analysis/menu-debug/draw-span.txt review_span 0x004118A0 780
 ```
+
+The loader has now been reconstructed with real factory providers. Its
+thread callback retains the plain-RET ABI observation; native entry closure
+remains separate from exact comparison.
 
 The new enemy clear still differs in loop register allocation and one
 hoisted chain load. Its countdown gives 219B, increasing loop 222B, and

@@ -1768,3 +1768,4 @@ th128::EnablePlayerAndRebuildOptions,0x00410F80,function
 th128::DebugMenu::Update,0x004113D0,function
 th128::DebugMenuLoadThread,0x004112C0,function
 CbdCb411bb0,0x00411BB0,function
+th128::LoadDebugMenuScript,0x004112D0,function
