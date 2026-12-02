@@ -4184,6 +4184,66 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Shared motion: correct nested angle ABI and real hundredth quantizer (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: maintained source now covers **StepPosition,
+0x0046AE80 / 398B**, **ApplyPosition, 0x0046B010 / 373B**, and
+**QuantizePosition, 0x0046C180 / 99B** in `CoreMathHelpers.cpp`.
+The first adds Cartesian velocity before quantizing; the second only
+quantizes Cartesian position. In orbital mode both form a polar offset,
+optionally scale/rotate it for an ellipse, add the center stored in the
+velocity slot, and quantize. Z follows the observed addition of double zero.
+[Step target](../.analysis/bomb-state/player-update-related-review.txt),
+[apply/quantize target](../.analysis/core-motion/related-review.txt).
+
+The nested angle-difference helper has **two float arguments and RET 8**,
+consistent with the independently exact 99B `ShortestAngleDifference2` at
+0x0046C0E0. The third stack float seen before its call is radius already
+reserved for the **outer FromPolar** call. Two NormalizeAngle calls consume
+their own angle arguments while preserving that radius, then FromPolar
+consumes angle/radius with RET 8. The earlier three-argument declaration
+therefore described the wrong ABI. The declaration and both calls now take
+two arguments. This is a nested outgoing-argument lifetime, not a reason to
+add a dummy callee parameter.
+
+The old probe-only `QuantizePosition` that incremented X by one is removed.
+The real source rounds each X/Y product with double **100.0** to float,
+calls double floor, rounds its result to float, then divides by double 100.
+Keep both float round trips; Z is unchanged. Target's quantizer receives
+the motion in ESI, whereas both larger target entries receive it in EAX.
+The natural source still has no register constraints or assembly.
+
+Private controls use one two-call probe and the actual three motion bodies.
+The existing core `/O2 /Oy- /GL` profile expands the quantizer at the orbital
+tails, producing **428B / 401B / 86B**. The usual game `/Ob1` profile keeps
+the target's outlined calls and gives **360B / 333B / 86B**, with **14/14/5
+fields**. This is the new canonical frontier context; no existing profile
+was changed. Its fresh full-source canonical build confirms these same
+360/333/86B contributions, complete normalization and 14/14/5 decoded
+candidate fields. The strict comparator rejects the complete lengths before
+field replay; equal counts do not establish matching offsets or identities.
+The target still uses a 64-byte-aligned ESP frame while the
+candidate uses EBP locals, and Cartesian store scheduling differs. All
+complete-size comparisons reject. An explicit VC10 `floorf` wrapper control
+leaves the large owners at 360/333B and makes the quantizer 88B; rejected.
+[Private observations](../.analysis/core-motion/outlined-observations.json),
+[floorf control](../.analysis/core-motion/floorf-observations.json).
+Original TU/profile identity remains open; no exact credit is inferred.
+
+The changed shared source/header and old probe have a complete affected
+scope of **33 owners / 14 contexts**, including **10 accepted owners**.
+Their serial cold build/comparison is recorded in
+[affected scope](../.analysis/core-motion/affected-scope.json),
+[replay log](../.analysis/core-motion/affected-replay.log), and
+[full current results](../.analysis/core-motion/affected-results.json).
+The terminal run completed all **33 owners / 14 cold contexts**. All ten
+accepted owners (**1353B / 35 fields**) pass with zero differences. The 23
+frontiers remain rejected: complete-size/field checks or ordinary bytes still
+differ. Current examples are enemy frame 4438B, composer 276B, pair step
+577B and item creator 945B. The world creator retains its known full 228B /
+14-field / one-frame-byte difference, and the 162B animation creator retains
+30 byte differences; neither is a new match. No unchanged context was replayed.
+
 ## Notification stack-kind uses reviewed; mutable-parameter controls rejected (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM: a fresh attested instruction review of the
@@ -4194,7 +4254,7 @@ as the loop index. CreateVm's by-value result also reuses incoming parameter
 slots. The entry uses EAX directly for its ten-way table. This supports one
 source parameter with multiple lifetimes; it does not establish a third
 source argument. [Attested instructions](../.analysis/popup-inputs/target-code.txt).
-The separately owned table remains inside the existing complete 1072B recipe;
+The separately reviewed 40B table belongs to the same complete 1072B owner;
 the 1032B query is an instruction/data-flow review, not a cropped comparison.
 
 Two private controls preserve the established VC10 profiles and real

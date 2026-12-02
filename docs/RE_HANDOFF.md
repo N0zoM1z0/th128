@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
 Prepared on **2026-12-02**. The operator stopped the reconstruction goal to
-prepare this handoff. Reconstruction has since resumed; the StageFog controls
-below are complete, with no build running. Current
+prepare this handoff. Reconstruction has since resumed; current work is
+listed below. Current
 counts and exact bytes come from [PROGRESS.md](PROGRESS.md) and the canonical
 ledgers; this note keeps the restart state and useful next work.
 
@@ -37,6 +37,34 @@ Use [functions.csv](../config/functions.csv),
 relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
+
+## Latest shared motion checkpoint
+
+`CoreMathHelpers.cpp/.hpp` now correct the nested angle-difference call to
+two float arguments. The apparent third stack float belongs to the later
+FromPolar call. The old probe's +1 quantizer stub is replaced by the real
+hundredth-position quantizer. New maintained frontier units cover
+**0x0046AE80 / 398B**, **0x0046B010 / 373B**, and **0x0046C180 / 99B**.
+Canonical outlined candidates are **360/333/86B**, not exact; frame alignment
+and store lifetimes remain unresolved. No accepted profile was changed.
+
+The scoped serial replay finished **33 owners / 14 cold contexts**. All
+**10 previously accepted owners / 1353B / 35 fields** remain exact; all 23
+frontiers still fail complete comparisons. Evidence:
+`.analysis/core-motion/{affected-scope.json,affected-replay.log,affected-results.json}`.
+Current enemy-frame/composer/pair-step/item candidates are 4438/276/577/945B.
+The world creator's 228B/one-byte frame difference is the old known frontier.
+No unrelated context was replayed, and no compile is running at this checkpoint.
+
+The separate PlayerUpdateMotion view still declares its update interface;
+joining this real shared provider requires a consistent private type/caller
+model first. Another bounded source of caller evidence is the unmaintained
+146B motion consumer at **0x004103D0**:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/core-motion/caller-4103d0.txt review 0x004103D0
+```
 
 ## Latest player update checkpoint
 

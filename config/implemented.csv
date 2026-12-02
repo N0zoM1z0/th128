@@ -1746,3 +1746,6 @@ th128::PlayerUpdateCallback
 th128::DrawPlayerState
 th128::PlayerDrawCallback
 th128::AdjustPlayerBombGauge
+CoreMotionState::StepPosition
+CoreMotionState::ApplyPosition
+CoreMotionState::QuantizePosition

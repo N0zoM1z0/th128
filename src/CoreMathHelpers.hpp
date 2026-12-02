@@ -79,4 +79,5 @@ unsigned short CoreChecksumWords(const unsigned short *buf, int byteLen);
 unsigned int CoreChecksumDwords(const unsigned int *buf, int byteLen);
 
 float __stdcall CoreNormalizeAngle(float angle);
-float __stdcall CoreShortestAngleDiff(float a, float b, float c);
+// 0x0046C0E0: two stack floats, RET 8; the outer polar radius is not its argument.
+float __stdcall CoreShortestAngleDiff(float a, float b);

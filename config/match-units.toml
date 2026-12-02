@@ -34831,3 +34831,81 @@ linkages = [
   { offset = 118, type = "REL32", symbol = "?ZcGuiUpdateMeterAnms@th128@@YGXPAUZcGui@1@@Z", target = 0x425820 },
   { offset = 135, type = "DIR32", symbol = "?g_PlayerUpdateGame@th128@@3UGtGlobalsObj@@A", target = 0x4b4cc0, addend = 176 },
 ]
+
+[units.core-motion-step-position]
+frontier = true # Complete target owner; aligned frame and private context unresolved
+artifact_kind = "linked-pe"
+source = "src/CoreMathHelpers.cpp"
+support_sources = ["probes/core-motion-position-context.cpp"]
+output_dir = "build/match-linked/CoreMotionPosition"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CoreMotionPositionProbe@8"
+functions = ["CoreMotionState::StepPosition"]
+symbol = "?StepPosition@CoreMotionState@@QAEXXZ"
+target_address = 0x46ae80
+size = 398
+linkages = [
+  { offset = 51, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 67, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 81, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 106, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 123, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 160, type = "REL32", symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z", target = 0x46c1f0 },
+  { offset = 190, type = "REL32", symbol = "?CoreShortestAngleDiff@@YGMMM@Z", target = 0x46c0e0 },
+  { offset = 199, type = "REL32", symbol = "?CoreNormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 208, type = "REL32", symbol = "?CoreNormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 221, type = "REL32", symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z", target = 0x46c1f0 },
+  { offset = 248, type = "REL32", symbol = "__CIsin", target = 0x490190 },
+  { offset = 269, type = "REL32", symbol = "__CIcos", target = 0x4902c0 },
+  { offset = 370, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4a65a0 },
+  { offset = 389, type = "REL32", symbol = "?QuantizePosition@CoreMotionState@@QAEXXZ", target = 0x46c180 },
+]
+
+[units.core-motion-apply-position]
+frontier = true # Complete target owner; aligned frame and private context unresolved
+artifact_kind = "linked-pe"
+source = "src/CoreMathHelpers.cpp"
+support_sources = ["probes/core-motion-position-context.cpp"]
+output_dir = "build/match-linked/CoreMotionPosition"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CoreMotionPositionProbe@8"
+functions = ["CoreMotionState::ApplyPosition"]
+symbol = "?ApplyPosition@CoreMotionState@@QAEXXZ"
+target_address = 0x46b010
+size = 373
+linkages = [
+  { offset = 26, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 42, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 56, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 81, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 98, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 135, type = "REL32", symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z", target = 0x46c1f0 },
+  { offset = 165, type = "REL32", symbol = "?CoreShortestAngleDiff@@YGMMM@Z", target = 0x46c0e0 },
+  { offset = 174, type = "REL32", symbol = "?CoreNormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 183, type = "REL32", symbol = "?CoreNormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 196, type = "REL32", symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z", target = 0x46c1f0 },
+  { offset = 223, type = "REL32", symbol = "__CIsin", target = 0x490190 },
+  { offset = 244, type = "REL32", symbol = "__CIcos", target = 0x4902c0 },
+  { offset = 345, type = "DIR32", symbol = "__real@0000000000000000", target = 0x4a65a0 },
+  { offset = 364, type = "REL32", symbol = "?QuantizePosition@CoreMotionState@@QAEXXZ", target = 0x46c180 },
+]
+
+[units.core-motion-quantize-position]
+frontier = true # Complete target owner; aligned frame and private context unresolved
+artifact_kind = "linked-pe"
+source = "src/CoreMathHelpers.cpp"
+support_sources = ["probes/core-motion-position-context.cpp"]
+output_dir = "build/match-linked/CoreMotionPosition"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CoreMotionPositionProbe@8"
+functions = ["CoreMotionState::QuantizePosition"]
+symbol = "?QuantizePosition@CoreMotionState@@QAEXXZ"
+target_address = 0x46c180
+size = 99
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 32, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 46, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 71, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
+  { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+]

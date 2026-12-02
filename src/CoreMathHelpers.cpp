@@ -179,7 +179,7 @@ void CoreMotionState::StepPosition()
     else
     {
         CoreFloat2 local;
-        local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle, radius))), radius);
+        local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle))), radius);
         local.y *= ellipseScaleY;
         float ea = ellipseAngle;
         float s = sinf(ea);
@@ -213,7 +213,7 @@ void CoreMotionState::ApplyPosition()
     else
     {
         CoreFloat2 local;
-        local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle, radius))), radius);
+        local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle))), radius);
         local.y *= ellipseScaleY;
         float ea = ellipseAngle;
         float s = sinf(ea);
@@ -228,4 +228,10 @@ void CoreMotionState::ApplyPosition()
     next.z = (float)(vel.z + 0.0);
     pos = next;
     QuantizePosition();
+}
+
+void CoreMotionState::QuantizePosition()
+{
+    pos.x = (float)((float)floor((double)(float)(pos.x * 100.0)) / 100.0);
+    pos.y = (float)((float)floor((double)(float)(pos.y * 100.0)) / 100.0);
 }

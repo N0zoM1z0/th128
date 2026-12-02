@@ -11,11 +11,6 @@ __declspec(noinline) unsigned short CoreRng::GetU16()
     return seed;
 }
 
-__declspec(noinline) void CoreMotionState::QuantizePosition()
-{
-    pos.x += 1.0f;
-}
-
 typedef void (CoreTimer::*ResetScaleFn)();
 typedef void (CoreFloat2::*FromPolarFn)(float, float);
 

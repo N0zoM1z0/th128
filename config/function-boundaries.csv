@@ -2177,8 +2177,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046ADE0,0x0046ADEE,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046ADE0..0x0046ADEE (15 bytes) ends with ret; then padding-then-start 0x0046ADF0; WEAK: no call, jump, pointer or vtable reference found"
 0x0046ADF0,0x0046ADF3,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046ADF0..0x0046ADF3 (4 bytes) ends with ret; then padding-then-start 0x0046AE00; WEAK: no call, jump, pointer or vtable reference found"
 0x0046AE00,0x0046AE70,reviewed,high,core-motion-update-velocity-boundary,Attested 113-byte span 0x0046AE00..0x0046AE70 before 0xCC padding.
-0x0046AE80,0x0046B00D,reviewed,high,bdesc-exact,"start padding; refs callx8, jmpx1; descent body 0x0046AE80..0x0046B00D (398 bytes) ends with ret; then padding-then-start 0x0046B010"
-0x0046B010,0x0046B184,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0046B010..0x0046B184 (373 bytes) ends with ret; then padding-then-start 0x0046B190
+0x0046AE80,0x0046B00D,reviewed,high,core-motion-step-position-boundary,"Full 0x0046AE80..0x0046B00D; six real callers, no interior entry, two following INT3 bytes. .analysis/bomb-state/player-update-related-review.txt"
+0x0046B010,0x0046B184,reviewed,high,core-motion-apply-position-boundary,"Full 0x0046B010..0x0046B184; four calls from 0x00417FF0, no interior entry, eleven following INT3 bytes. .analysis/core-motion/related-review.txt"
 0x0046B190,0x0046B467,reviewed,medium,bdesc-extent-correction,descent extends the inventory span by 718 bytes past 0x0046B199; state applies to the proposed extent. start padding; refs callx15; descent body 0x0046B190..0x0046B467 (728 bytes) ends with table; then padding-then-start 0x0046B470; tables 0x0046B428+64; 1 filler hole(s); WEAK: switch table bound not in this body (entries taken while they point into the body)
 0x0046B470,0x0046B549,reviewed,high,engine-wave-1b-point-in-rotated-rect-boundary,0x0046b470:218
 0x0046B550,0x0046B638,reviewed,high,SaHitTestQuad-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
@@ -2192,7 +2192,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046C0C0,0x0046C0DA,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0046C0C0..0x0046C0DA (27 bytes) ends with ret; then padding-then-start 0x0046C0E0; WEAK: no call, jump, pointer or vtable reference found"
 0x0046C0E0,0x0046C142,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0046C0E0..0x0046C142 (99 bytes) ends with ret; then padding-then-start 0x0046C150
 0x0046C150,0x0046C177,reviewed,high,engine-wave-1b-advance-angle-boundary,0x0046c150:40
-0x0046C180,0x0046C1E2,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0046C180..0x0046C1E2 (99 bytes) ends with ret; then padding-then-start 0x0046C1F0
+0x0046C180,0x0046C1E2,reviewed,high,core-motion-quantize-position-boundary,"Full 0x0046C180..0x0046C1E2; exactly two calls from motion StepPosition/ApplyPosition, no interior entry, thirteen following INT3 bytes. .analysis/core-motion/related-review.txt"
 0x0046C1F0,0x0046C20F,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x0046C1F0..0x0046C20F (32 bytes) ends with ret; then adjacent-start 0x0046C210
 0x0046C210,0x0046C221,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0046C210..0x0046C221 (18 bytes) ends with ret; then padding-then-start 0x0046C230; WEAK: no call, jump, pointer or vtable reference found"
 0x0046C230,0x0046C233,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046C230..0x0046C233 (4 bytes) ends with ret; then padding-then-start 0x0046C240; WEAK: no call, jump, pointer or vtable reference found"
