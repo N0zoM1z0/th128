@@ -26505,22 +26505,23 @@ linkages = [
 
 [units.ow5-menu-owner-ctor]
 artifact_kind = "linked-pe"
-source = "src/OpusWave05.cpp"
-inputs = ["src/OpusWave05.hpp"]
-support_sources = ["probes/opus-wave05-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp"]
-output_dir = "build/match-linked/OpusWave05"
+source = "src/DebugMenuConstruction.cpp"
+support_sources = ["probes/debug-menu-construction-context.cpp", "src/DebugMenuLifecycle.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletHelpers.cpp", "src/ItemLaserHelpers.cpp", "src/CleanBatchD.cpp", "src/AnmVm.cpp"]
+output_dir = "build/match-linked/DebugMenuConstruction"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "OpusWave05Probe@8"
-functions = ["MenuOwner::MenuOwner"]
-symbol = "??0Ow5MenuOwner@th128@@QAE@XZ"
-target_address = 0x00410FA0
+entry = "DebugMenuConstructionProbe@48"
+functions = ["th128::DebugMenuLifecycle::DebugMenuLifecycle"]
+symbol = "??0DebugMenuLifecycle@th128@@QAE@XZ"
+target_address = 0x410fa0
 size = 155
 linkages = [
-  { offset = 3, type = "DIR32", symbol = "??_7Ow5Sub10@th128@@6B@", target = 0x004A6050 },
-  { offset = 123, type = "REL32", symbol = "??0Ow5AnmVm@th128@@QAE@XZ", target = 0x004031A0 },
-  { offset = 135, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
-  { offset = 147, type = "DIR32", symbol = "?g_Ow5MenuOwner@th128@@3PAUOw5MenuOwner@1@A", target = 0x004B893C },
+  { offset = 3, type = "DIR32", symbol = "??_7ThreadInf@@6B@", target = 0x4a6050 },
+  { offset = 123, type = "REL32", symbol = "??0AnmVm@@QAE@XZ", target = 0x4031a0 },
+  { offset = 135, type = "REL32", symbol = "_memset", target = 0x47bb30 },
+  { offset = 147, type = "DIR32", symbol = "?g_DebugMenuLifecycle@th128@@3PAUDebugMenuLifecycle@1@A", target = 0x4b893c },
 ]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+normal_support_sources = ["src/AnmVm.cpp"]
 
 [units.ow6-title-set-child-visible]
 artifact_kind = "linked-pe"
@@ -35446,38 +35447,42 @@ linkages = [
 
 [units.debug-menu-create]
 artifact_kind = "linked-pe"
-source = "src/DebugMenuAllocation.cpp"
-support_sources = ["probes/debug-menu-allocation-context.cpp", "src/OpusWave05.cpp", "probes/opus-wave05-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchD.cpp"]
-output_dir = "build/match-linked/DebugMenuAllocation"
+source = "src/DebugMenuConstruction.cpp"
+support_sources = ["probes/debug-menu-construction-context.cpp", "src/DebugMenuLifecycle.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletHelpers.cpp", "src/ItemLaserHelpers.cpp", "src/CleanBatchD.cpp", "src/AnmVm.cpp"]
+output_dir = "build/match-linked/DebugMenuConstruction"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "DebugMenuAllocationProbe@20"
+entry = "DebugMenuConstructionProbe@48"
 functions = ["th128::CreateDebugMenuOwner"]
-symbol = "?CreateDebugMenuOwner@th128@@YAPAUOw5MenuOwner@1@XZ"
+symbol = "?CreateDebugMenuOwner@th128@@YAPAUDebugMenuLifecycle@1@XZ"
 target_address = 0x411340
 size = 68
 linkages = [
   { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x47296c },
-  { offset = 21, type = "REL32", symbol = "??0Ow5MenuOwner@th128@@QAE@XZ", target = 0x410fa0 },
+  { offset = 21, type = "REL32", symbol = "??0DebugMenuLifecycle@th128@@QAE@XZ", target = 0x410fa0 },
   { offset = 33, type = "REL32", symbol = "?CbdReg411040@@YGHPAUCbdChainOwner@@@Z", target = 0x411040 },
-  { offset = 47, type = "REL32", symbol = "?DestroyDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z", target = 0x411100 },
+  { offset = 47, type = "REL32", symbol = "??1DebugMenuLifecycle@th128@@QAE@XZ", target = 0x411100 },
   { offset = 53, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
 ]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+normal_support_sources = ["src/AnmVm.cpp"]
 
 [units.debug-menu-release]
 artifact_kind = "linked-pe"
-source = "src/DebugMenuAllocation.cpp"
-support_sources = ["probes/debug-menu-allocation-context.cpp", "src/OpusWave05.cpp", "probes/opus-wave05-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchD.cpp"]
-output_dir = "build/match-linked/DebugMenuAllocation"
+source = "src/DebugMenuConstruction.cpp"
+support_sources = ["probes/debug-menu-construction-context.cpp", "src/DebugMenuLifecycle.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletHelpers.cpp", "src/ItemLaserHelpers.cpp", "src/CleanBatchD.cpp", "src/AnmVm.cpp"]
+output_dir = "build/match-linked/DebugMenuConstruction"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "DebugMenuAllocationProbe@20"
+entry = "DebugMenuConstructionProbe@48"
 functions = ["th128::ReleaseDebugMenuOwner"]
-symbol = "?ReleaseDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z"
+symbol = "?ReleaseDebugMenuOwner@th128@@YGXPAUDebugMenuLifecycle@1@@Z"
 target_address = 0x4113b0
 size = 18
 linkages = [
-  { offset = 6, type = "REL32", symbol = "?DestroyDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z", target = 0x411100 },
+  { offset = 6, type = "REL32", symbol = "??1DebugMenuLifecycle@th128@@QAE@XZ", target = 0x411100 },
   { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
 ]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+normal_support_sources = ["src/AnmVm.cpp"]
 
 [units.debug-menu-dtor]
 artifact_kind = "linked-pe"
@@ -35578,3 +35583,21 @@ linkages = [
   { offset = 212, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x472ecd },
 ]
 support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+
+[units.debug-menu-scalar-delete]
+artifact_kind = "linked-pe"
+source = "src/DebugMenuConstruction.cpp"
+support_sources = ["probes/debug-menu-construction-context.cpp", "src/DebugMenuLifecycle.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletHelpers.cpp", "src/ItemLaserHelpers.cpp", "src/CleanBatchD.cpp", "src/AnmVm.cpp"]
+output_dir = "build/match-linked/DebugMenuConstruction"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "DebugMenuConstructionProbe@48"
+functions = ["th128::DebugMenuLifecycle::ScalarDeletingDestructor"]
+symbol = "??_GDebugMenuLifecycle@th128@@QAEPAXI@Z"
+target_address = 0x411390
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1DebugMenuLifecycle@th128@@QAE@XZ", target = 0x411100 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
+]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiStageCleanup.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+normal_support_sources = ["src/AnmVm.cpp"]

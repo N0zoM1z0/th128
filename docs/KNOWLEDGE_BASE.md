@@ -16,6 +16,55 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Menu construction and ordinary deletion reconciled (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM: real-member construction **0x00410FA0 /
+155B**, allocation **0x00411340 / 68B**, nullable release **0x004113B0 / 18B**
+and generated scalar deletion **0x00411390 / 18B** reproduce **259B / 13
+fields**. Affected destruction retains **860B / 93 fields**. The complete
+changed scope is **seven owners / 1119B / 106 fields**, two cold families;
+six accepted owners are preserved. Only the 18B generated helper adds exact
+credit. Its origin is compiler-generated, excluded from authored totals.
+[Canonical results](../.analysis/menu-construction/canonical-results.json),
+[cold replay](../.analysis/menu-construction/canonical-replay.log).
+
+`DebugMenuLifecycle` now declares its real constructor and supplies the
+allocation/release API. `DebugMenuConstruction.cpp` uses ordinary new/delete;
+the destructor and pool owners remain in their prior `/GL /EHsc` TU. The old
+DebugMenuAllocation source/header/probe and opaque destruction API are retired.
+The existing `ow5-menu-owner-ctor` recipe ID is retained with the new primary
+source/symbol. The unused legacy Ow5 constructor definition remains in
+OpusWave05 so its other unchanged accepted inputs do not require rebuilding;
+it is no longer constructor authority.
+
+The real ThreadInf, three MenuCursors and GuiVmStorage generate the complete
+155B constructor, including the ThreadInf vtable and the call to the real
+116B AnmVm constructor. The VM TU is explicitly normal COFF, guided by its
+existing complete normal-COFF match and observed ECX entry; the owner retains
+`/GL`. Source inputs are shared with the real 437B destructor. The generic
+caller still exposes the actual registration pointer to retain its stack ABI.
+Original TU partition and profiles are not settled by these exact contexts.
+[Constructor physical review](../.analysis/menu-lifecycle/ctor-span.txt),
+[VM constructor and references](../.analysis/menu-lifecycle/ctor-review.txt).
+
+The private link emits MSVC public `??_GDebugMenuLifecycle@th128@@QAEPAXI@Z`
+as one complete 18B primary contribution. Ordinary C++ delete specializes
+its flags to one: call the real destructor, deallocate, return the former
+object pointer. This exactly reproduces both target REL32 identities and
+all ordinary bytes; there is no authored helper body or pointer return.
+The fragment previously left as a deleting-helper hypothesis is now backed
+by actual compiler emission. It remains unreferenced with medium boundary
+confidence; its retention and original class identifiers are not recovered.
+[Private complete comparison](../.analysis/menu-construction/complete-compare.log),
+[generated owner inventory](../.analysis/menu-construction/primary-owners.json),
+[target neighborhood](../.analysis/menu-draw/nearby-span.txt).
+
+Adding the constructor declaration changes the shared header input, so all
+three existing destruction owners were cold-replayed as a separate family.
+No unrelated OpusWave05 or other accepted contexts were replayed. Normal-COFF
+AnmVm constructor credit is unchanged. Runtime/product closure and the
+1201/1228B Update and 688/780B Draw frontiers remain separate work.
+
 ## Real menu/global-pool destruction: 860B exact (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL /EHsc`: complete menu destructor

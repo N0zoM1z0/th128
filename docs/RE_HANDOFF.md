@@ -30,6 +30,24 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest construction/deletion checkpoint
+
+`src/DebugMenuConstruction.cpp` now supplies the exact **155B constructor**,
+**68B factory**, **18B nullable release** and naturally emitted **18B scalar
+deleting destructor** on the real DebugMenuLifecycle member model. The old
+DebugMenuAllocation source/header/probe and opaque destructor API are retired.
+The `ow5-menu-owner-ctor`, `debug-menu-create`, `debug-menu-release` unit IDs
+are retained with their new source/symbol/context. The new
+`debug-menu-scalar-delete` owner is compiler-generated, not authored credit.
+
+Two cold families pass **seven owners / 1119B / 106 fields**, preserving all
+six accepted owners. This includes all three destruction owners affected by
+the shared header declaration. Evidence: `.analysis/menu-construction/`
+`canonical-results.json` and `canonical-replay.log`. The VM provider is normal
+COFF based on its existing exact lane/ECX entry; menu owners retain `/GL`.
+Original TU partition remains unknown. The unused older Ow5 definition is
+kept for unchanged OpusWave05 consumers and is no longer constructor authority.
+
 ## Latest exact destruction checkpoint
 
 `src/DebugMenuLifecycle.cpp/.hpp` and `DebugMenuOwnedPools.hpp` add complete
@@ -48,23 +66,14 @@ original language linkage is a source hypothesis. All failed controls and
 that distinction are recorded in the latest knowledge entry. No fake provider
 bodies or register hints were added, and existing shared inputs were unchanged.
 
-## Latest allocation/release checkpoint
+## Earlier allocation/release context
 
-`src/DebugMenuAllocation.cpp/.hpp` adds exact allocation **0x00411340 /
-68B** and nullable release **0x004113B0 / 18B**: complete owners and seven
-REL32 fields pass. Both are unreferenced with medium boundary confidence.
-One new seven-TU cold family retains actual existing constructor and
-registration providers. Its generic caller exposes the real registration
-pointer, preserving the observed stack ABI; the earlier direct-only context
-emitted 69B with a private EBX registration receiver. No existing accepted
-input changed. Evidence: `.analysis/menu-allocation/canonical-results.json`
-and `canonical-replay.log`.
-
-Those allocation/release contexts retain their observed opaque stack-receiver
-API; the 437B body is now exact in its separate real-member context above.
-The neighboring 0x00411390 / 18B deleting-helper hypothesis is uncredited;
-do not manufacture its pointer return. Original retention/class hierarchy
-and native product closure remain separate from exact comparisons.
+Checkpoint `8c5a4a9` matched the 68/18B pair through the old Ow5 constructor
+and an opaque stack-receiver destruction interface. Those source/probe files
+are now retired in favor of ordinary new/delete over the real member model
+above. Historical logs remain in `.analysis/menu-allocation/`. The former
+0x00411390 helper hypothesis is now reproduced by compiler emission, with no
+handwritten pointer return.
 
 ## Latest drawing checkpoint
 
@@ -214,19 +223,20 @@ The draw frontier needs source expression or caller evidence to explain the
 partial tail merge; its full target span is `.analysis/menu-debug/draw-span.txt`.
 The nearby allocation/release entries are now exact. The database had no
 functions at those entries; the successful explicit 130B physical review is
-`.analysis/menu-draw/nearby-span.txt`. Keep 0x00411390 uncredited.
+`.analysis/menu-draw/nearby-span.txt`. The 0x00411390 helper is now exact
+and classified as compiler-generated.
 
-The 437B body is now exact with real member ownership. The next useful task
-is to reconcile the exact constructor **0x00410FA0 / 155B** and existing
-68/18B allocation/release consumers with this member model. Their current
-Ow5 and free-API views remain separate diagnostic contexts. Ordinary C++
-delete can then test whether the uncredited **0x00411390 / 18B** fragment
-is a generated deleting helper, without fabricating a pointer return.
+Construction, destruction and their allocation/deletion consumers now agree
+on the real member model. The next useful scope is the existing **63B bullet
+entry destructor at 0x00408170**, whose actual source is already a provider
+in this family but has no canonical source mapping. Review is complete in
+`.analysis/menu-lifecycle/owned-managers-review.txt`. Use a primary
+BulletHelpers context that preserves the real array-destructor callback; do
+not introduce a fabricated callback body or shorten ownership checks.
 
-```bash
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-lifecycle/ctor-review.txt review 0x00410FA0
-```
+The large Update/Draw gaps still need source/caller evidence rather than
+repeating their recorded controls. The unlink C-interface hypothesis remains
+scoped to the observed no-unwind contract, not original linkage recovery.
 
 The loader has now been reconstructed with real factory providers. Its
 thread callback retains the plain-RET ABI observation; native entry closure

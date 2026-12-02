@@ -437,7 +437,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004112C0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004112D0,authored_game,,authored,high,game-band-origin-sweep
 0x00411340,authored_game,,authored,medium,game-band-origin-sweep-new-rows
-0x00411390,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00411390,compiler_generated,DebugMenu,exclude,high,debug-menu-scalar-delete-codegen
 0x004113B0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004113D0,authored_game,,authored,high,game-band-origin-sweep
 0x004118A0,authored_game,,authored,high,game-band-origin-sweep

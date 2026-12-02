@@ -331,7 +331,7 @@ EffTable8C::Get,0x00410E60,function
 EffGuiMini::GetFieldC0,0x00410E70,function
 EffGuiMini::GetSubB4Field08,0x00410E80,function
 EffGuiMini::GetSubB4,0x00410E90,function
-MenuOwner::MenuOwner,0x00410FA0,function
+th128::DebugMenuLifecycle::DebugMenuLifecycle,0x00410FA0,function
 CbdReg411040,0x00411040,function
 EffGet0A::Get,0x00411BD0,function
 EffInputStateMini::UpdateRepeatMasks,0x00411BE0,function
@@ -1775,3 +1775,4 @@ th128::CreateDebugMenuOwner,0x00411340,function
 th128::ReleaseDebugMenuOwner,0x004113B0,function
 th128::DebugMenuLifecycle::~DebugMenuLifecycle,0x00411100,function
 th128::DebugMenuBulletPool::~DebugMenuBulletPool,0x00408370,function
+th128::DebugMenuLifecycle::ScalarDeletingDestructor,0x00411390,function

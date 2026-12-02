@@ -1136,7 +1136,7 @@ Menu::ZeroState
 MenuCursor::Move
 MenuCursor::Pop
 MenuCursor::Push
-MenuOwner::MenuOwner
+th128::DebugMenuLifecycle::DebugMenuLifecycle
 ModeOwner::SetMode
 MpwRegisterSupervisorChains
 MpwSupervisor::LoadConfig
@@ -1774,3 +1774,4 @@ th128::CreateDebugMenuOwner
 th128::ReleaseDebugMenuOwner
 th128::DebugMenuLifecycle::~DebugMenuLifecycle
 th128::DebugMenuBulletPool::~DebugMenuBulletPool
+th128::DebugMenuLifecycle::ScalarDeletingDestructor
