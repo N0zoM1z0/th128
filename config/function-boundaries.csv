@@ -390,8 +390,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040FEB0,0x004101A4,reviewed,high,as-draw-freeze-hud-boundary,757B freeze HUD text draw callback
 0x004101B0,0x004101B4,reviewed,high,card-effect-calc-callback-boundary,Full 0x004101B0..0x004101B4; eleven following INT3 bytes; sole outgoing jump to 0x0040EAA0; real entry reference at 0x0040E897. .analysis/freeze-pulse/callback-span.txt
 0x004101C0,0x004101C6,reviewed,high,card-effect-draw-callback-boundary,Full 0x004101C0..0x004101C6; nine following INT3 bytes; sole call to 0x0040FEB0; real entry reference at 0x0040E8E7. .analysis/freeze-pulse/callback-span.txt
-0x004101D0,0x004102E0,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004101D0..0x004102E0 (273 bytes) ends with ret; then padding-then-start 0x004102F0
-0x004102F0,0x004103C2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004102F0..0x004103C2 (211 bytes) ends with ret; then padding-then-start 0x004103D0; WEAK: no call, jump, pointer or vtable reference found"
+0x004101D0,0x004102E0,reviewed,high,freeze-pulse-start-available-boundary,"Complete 273B body including three loop alignment bytes, call from 0x0043F439, no external interior entry, fifteen following INT3 bytes. Attested .analysis/freeze-pulse/adjacent-review.txt."
+0x004102F0,0x004103C2,reviewed,medium,freeze-pulse-start-direct-boundary,"Complete 211B unreferenced body, no external interior entry, thirteen following INT3 bytes; original retention and class identity are open. Attested .analysis/freeze-pulse/adjacent-review.txt."
 0x004103D0,0x00410461,reviewed,high,freeze-pulse-update-boundary,"Full 0x004103D0..0x00410461; sole call from 0x0040EACD, no external interior entry, fourteen following INT3 bytes. .analysis/core-motion/caller-4103d0.txt"
 0x00410470,0x00410476,reviewed,high,eff-clear-0a-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410480,0x004104F1,reviewed,high,freeze-tracked-area-init-boundary,"Complete 114B body, sole call from 0x00410650, no external interior reference; fourteen following INT3 bytes. Attested .analysis/freeze-pulse/tracked-area-{related,create,insert}-review.txt."

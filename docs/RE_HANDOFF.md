@@ -38,6 +38,40 @@ relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
 
+## Latest pulse-start source checkpoint
+
+Both reviewed starts are now maintained in `src/FreezePulseStart.cpp/.hpp`:
+**0x004101D0 / 273B** allocates from two slots and copies/clears the ice
+gauge; **0x004102F0 / 211B** initializes a supplied pulse directly. Real
+area, animation and sound providers emit both complete target lengths with
+**13/nine fields**, but exhaustive field positions still fail. They remain
+frontier. The direct entry remains unreferenced with medium boundary
+confidence. No exact credit was added by this source checkpoint.
+
+Scoped cold comparison covered these two new owners and the only changed
+header consumer, pulse Update: **three owners / two families**. Update
+remains 146B/nine fields and rejected. Evidence:
+`.analysis/freeze-pulse-start/affected-{scope,results}.json` and
+`canonical-replay.log`. The previous four exact area owners had no changed
+executable input and were not replayed again.
+
+Private source controls are recorded in the latest knowledge entry. Common
+inline initialization outlined an 8B wrapper; the adopted explicit bodies
+retain full entries. Local-manager caching did not improve allocation and
+made direct initialization 212B, so it was rejected. Remaining differences
+are entry manager/gauge order and vector-copy/manager-load scheduling.
+Do not repeat those unchanged controls. No compile is running at this
+checkpoint.
+
+Next useful independent scope: adjacent unmaintained **0x004106E0 / 308B**
+and **0x00410820 / 312B**, or fresh evidence for the starts' vector/caller
+context. Inspect through the existing attested wrapper:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/tracked-area/neighbor-review.txt review 0x004106E0 0x00410820
+```
+
 ## Latest tracked-area checkpoint
 
 Four new canonical exact owners in `src/FreezeTrackedArea.cpp/.hpp`:
@@ -54,13 +88,10 @@ advance/pulse/player update remain frontiers (**447/146/2744B**).
 Evidence: `.analysis/tracked-area/affected-{scope,results}.json` and
 `affected-replay.log`. No unrelated replay was performed.
 
-Next scope: the already reviewed pulse starts **0x004101D0 / 273B** and
-**0x004102F0 / 211B**, with the real area creator now available. Their
-radius is confirmed **50.0f**, not an unresolved scalar. Private initial
-source drafts are in `.analysis/freeze-pulse-start/`; no result is claimed
-for them yet. Use actual EnemyWorldAnimationResource::Create and sound
-providers; their older frontier limitations still apply. No compile is
-running at this checkpoint.
+The pulse starts are subsequently maintained in the latest checkpoint above.
+Their radius is confirmed **50.0f**. Actual animation and sound providers
+are present in that new diagnostic context; their separate exact/frontier
+statuses and native product limitations still apply.
 
 ## Latest card-effect callback checkpoint
 

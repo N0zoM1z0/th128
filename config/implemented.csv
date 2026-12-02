@@ -1756,3 +1756,5 @@ th128::FreezeTrackedArea::Initialize
 th128::FreezeTrackedArea::Clear
 th128::FreezeTrackedAreaManager::Create
 th128::FreezeTrackedArea::InsertIntoLists
+th128::StartAvailableFreezePulse
+th128::FreezePulse::Start

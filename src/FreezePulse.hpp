@@ -11,6 +11,7 @@ struct FreezePulse {
     ZunTimer timer;
     AnmId vmId;
     int Update();
+    void Start(const CoreFloat3 *position);
 };
 typedef char FreezePulseSize[(sizeof(FreezePulse) == 0x54) ? 1 : -1];
 typedef char FreezePulseTimerOffset[(offsetof(FreezePulse, timer) == 0x3C) ? 1 : -1];

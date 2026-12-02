@@ -4184,6 +4184,68 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Freeze pulse starts: complete 273B/211B source frontiers (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: two maintained entries
+in `src/FreezePulseStart.cpp/.hpp` now cover **StartAvailableFreezePulse,
+0x004101D0..0x004102E0 / 273B**, and **FreezePulse::Start,
+0x004102F0..0x004103C2 / 211B**. The ten-TU canonical context emits both
+complete target lengths and **13/nine fields**, but strict exhaustive
+field-position replay fails. They remain frontier; equal sizes give no
+exact credit. The sole changed existing-header consumer, the 146B pulse
+update, was also cold-built and remains rejected with nine fields.
+[Three complete results](../.analysis/freeze-pulse-start/affected-results.json),
+[two-family cold comparison](../.analysis/freeze-pulse-start/canonical-replay.log),
+[affected scope](../.analysis/freeze-pulse-start/affected-scope.json).
+
+The allocating entry copies the ice gauge (0x004B4D6C) to manager +0x6B200,
+scans exactly two 0x54-byte pulse slots starting at +0x10, and clears the
+gauge both on exhaustion and after activation. The direct entry initializes
+a supplied slot and neither copies nor clears the gauge. Both set active,
+reset the timer, clear exactly 0x34 motion bytes, copy position by value,
+create script 33/state 23 through the resource at manager +0x65DDC, set
+manager +0x6B218 to one, and play sound 47 with position.x pan. They then
+create a tracked area at the stored motion position, radius **50.0f**,
+lifetime signed `storedGauge / 100`, kind one, storing the pointer at +0x38.
+[Attested entries and references](../.analysis/freeze-pulse/adjacent-review.txt),
+[attested radius](../.analysis/freeze-pulse/start-radius-bytes.txt).
+
+The allocating entry's actual call is 0x0043F439. Its complete extent
+includes three loop-alignment bytes; fifteen following INT3 bytes are outside.
+The direct entry has no registered external reference and thirteen following
+INT3 bytes; its boundary confidence stays medium because original retention
+and class identity remain open. Its ESI receiver/EBX position and both
+plain RETs emerge from ordinary C++ `/GL` interfaces, without register hints.
+
+The real providers are FreezeTrackedArea, AnmHelpers, AnmManager,
+EnemyDeath, SoundManager, AnmVmScript, AnmResource and AnmVm. SoundManager
+keeps its existing non-Ob1 support profile; every source keeps `/GL`.
+The probe exercises dynamic resource state/script, sound ID, area lifetime/kind
+and manager lookup so the callees remain generic. Existing provider source
+and accepted recipes were unchanged. The manager and position casts bridge
+existing overlapping partial views; they add no runtime operation or product
+closure claim. The animation creator's old frontier remains separate.
+
+The first common-inline-helper/minimal-provider model gave **276B** for
+allocation and an **8B wrapper** for direct initialization. Retaining two
+complete source bodies, ordinary private C++ entry interfaces, a single
+manager-slot view per Create call and real animation binding/registration
+providers gives the maintained **273/211B** model. This grouped control does
+not establish the original TU partition. No profile sweep was used.
+[Initial observations](../.analysis/freeze-pulse-start/initial-observations.json),
+[maintained private observations](../.analysis/freeze-pulse-start/providers-observations.json).
+
+A local-manager-before-copy control leaves the allocator's entire owner hash
+unchanged and grows the direct entry to **212B**; it was rejected and not
+adopted. Canonical remaining differences include allocating manager/gauge
+load order (target fields +5/+11, candidate gauge +5/manager +12), manager
+reload placement before the vector-copy tail, and result/local register
+scheduling. Target direct manager/call fields are +81/+116, candidate +91/+117.
+Later fields agree again; never crop, mask or shift the mismatching prefix.
+[Rejected local-manager observations](../.analysis/freeze-pulse-start/local-manager-observations.json).
+Further work needs evidence for shared vector/view or caller context, not
+another unchanged pointer-caching spelling control.
+
 ## Freeze tracked-area pool and two lists: 584B canonical exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the maintained
