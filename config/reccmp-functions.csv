@@ -1750,3 +1750,4 @@ th128::AdjustPlayerBombGauge,0x00427300,function
 CoreMotionState::StepPosition,0x0046AE80,function
 CoreMotionState::ApplyPosition,0x0046B010,function
 CoreMotionState::QuantizePosition,0x0046C180,function
+th128::FreezePulse::Update,0x004103D0,function

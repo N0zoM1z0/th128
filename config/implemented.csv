@@ -1749,3 +1749,4 @@ th128::AdjustPlayerBombGauge
 CoreMotionState::StepPosition
 CoreMotionState::ApplyPosition
 CoreMotionState::QuantizePosition
+th128::FreezePulse::Update

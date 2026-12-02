@@ -34909,3 +34909,28 @@ linkages = [
   { offset = 71, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
   { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
 ]
+
+[units.freeze-pulse-update]
+frontier = true # Complete 146B owner; field positions and register lifetimes remain unresolved
+artifact_kind = "linked-pe"
+source = "src/FreezePulse.cpp"
+support_sources = ["probes/freeze-pulse-context.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/BombGridReset.cpp", "src/Rng.cpp"]
+output_dir = "build/match-linked/FreezePulse"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "FreezePulseGenericProbe@24"
+functions = ["th128::FreezePulse::Update"]
+symbol = "?Update@FreezePulse@th128@@QAEHXZ"
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+target_address = 0x4103d0
+size = 146
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x46ae00 },
+  { offset = 14, type = "REL32", symbol = "?StepPosition@CoreMotionState@@QAEXXZ", target = 0x46ae80 },
+  { offset = 19, type = "DIR32", symbol = "?g_CardEffectMgr@@3PAUCardEffectMgrMini@@A", target = 0x4b8938 },
+  { offset = 67, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x467480 },
+  { offset = 72, type = "REL32", symbol = "?ResetBombTrackedObjects@@YAHXZ", target = 0x410a60 },
+  { offset = 85, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 91, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x467420 },
+  { offset = 116, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
+  { offset = 136, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x402ac0 },
+]

@@ -4184,6 +4184,58 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
+0x004103D0..0x00410461 / 146B**, now has a maintained source mapping.
+It updates velocity, steps position, then compares timer.current against
+signed **(manager +0x6B200 - 2000) / 80**. Below that threshold it increments
+the timer and returns zero. Otherwise it sends VM interrupt 1 and invokes
+the shared tracked-object reset. A zero reset count plus missing VM clears
+the ID and active word silently; all other completion paths play sound 71
+and clear active. Completion returns one.
+[Complete attested owner](../.analysis/core-motion/caller-4103d0.txt).
+
+The sole call is from the manager update at 0x0040EACD. The 0x54-byte pulse
+view has motion at +4 (0x34 bytes), an unknown word +0x38, timer +0x3C and
+VM ID +0x50. Its timer initialized bit is therefore at +0x4C, consistent
+with the already exact 7B CardEffectSub54 constructor. The adjacent start
+owners independently initialize those offsets and clear exactly 0x34 motion
+bytes. Their allocator scans **two** ordinary pulse slots, not all three
+0x54 subobjects described by the manager constructor.
+[Adjacent initialization reviews](../.analysis/freeze-pulse/adjacent-review.txt).
+Original C++ class/TU identity remains provisional.
+
+The old unmapped SgwEffect view names the reset as an opaque CheckExpire
+member. This new source instead reuses the independently exact 237B
+`ResetBombTrackedObjects` free-function model at 0x00410A60; no pulse input
+is consumed by its observed body. The actual motion, ANM manager, sound,
+timer, reset and RNG sources participate in the new eight-TU context.
+SoundManager retains its existing profile without `/Ob1`. No existing
+source/header or accepted consumer changed. The reused ZunTimer provider's
+known 0.99-versus-widened-0.99f debt remains open; this owner does not compare
+or grant exact credit to that callee or establish native closure.
+
+The canonical complete candidate is **146B / nine decoded fields**, but
+strict exhaustive-field acceptance rejects it. Target offsets are
+**7/14/19/67/72/85/91/116/136**; candidate offsets are
+**5/12/17/66/71/85/91/117/138**. The target saves EBX at entry, retains one
+across the completion paths, and has an extra four-byte stack slot. The
+candidate saves/restores EBX around the stop/reset calls and rematerializes
+the two return values. No padding, artificial local, ABI hint or source
+return change was used.
+[Canonical observations](../.analysis/freeze-pulse/canonical-observations.json),
+[strict rejection](../.analysis/freeze-pulse/canonical-compare.log).
+
+A global-manager-only probe first gave **140B / eight fields** because
+GetVmById's manager input was folded. An ordinary dynamic manager consumer
+restores that interface and gives the maintained 146B/nine-field candidate.
+Exposing the real reset entry through a returned function pointer and,
+separately, keeping a full interrupt input live across the stop call both
+produce the identical complete owner hash as that generic context. Neither
+control is adopted. Inputs, full observations and listings are under
+`.analysis/freeze-pulse/{generic,reset-entry,live-interrupt}-*`.
+
 ## Shared motion: correct nested angle ABI and real hundredth quantizer (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM: maintained source now covers **StepPosition,

@@ -392,7 +392,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004101C0,0x004101C6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004101C0..0x004101C6 (7 bytes) ends with ret; then padding-then-start 0x004101D0
 0x004101D0,0x004102E0,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004101D0..0x004102E0 (273 bytes) ends with ret; then padding-then-start 0x004102F0
 0x004102F0,0x004103C2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004102F0..0x004103C2 (211 bytes) ends with ret; then padding-then-start 0x004103D0; WEAK: no call, jump, pointer or vtable reference found"
-0x004103D0,0x00410461,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004103D0..0x00410461 (146 bytes) ends with ret; then padding-then-start 0x00410470
+0x004103D0,0x00410461,reviewed,high,freeze-pulse-update-boundary,"Full 0x004103D0..0x00410461; sole call from 0x0040EACD, no external interior entry, fourteen following INT3 bytes. .analysis/core-motion/caller-4103d0.txt"
 0x00410470,0x00410476,reviewed,high,eff-clear-0a-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410480,0x004104F1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410480..0x004104F1 (114 bytes) ends with ret; then padding-then-start 0x00410500
 0x00410500,0x00410589,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00410500..0x00410589 (138 bytes) ends with ret; then padding-then-start 0x00410590

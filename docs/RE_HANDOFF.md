@@ -38,7 +38,32 @@ relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
 
-## Latest shared motion checkpoint
+## Latest freeze pulse checkpoint
+
+The 146B real motion caller at **0x004103D0** is now maintained in
+`src/FreezePulse.cpp/.hpp`, unit `freeze-pulse-update`. It advances motion,
+uses `(manager.field6B200 - 2000)/80` as its timer threshold, stops the VM,
+calls the real tracked-object reset and handles completion/sound. The
+0x54-byte partial view agrees with the earlier exact constructor's timer bit.
+The old opaque CheckExpire view is not used by this recipe.
+
+One new eight-TU canonical family emits the complete **146B / nine-field**
+owner but fails exhaustive field positions; it remains frontier. Target
+entry/EBX lifetimes and an extra four stack bytes differ. The generic manager
+consumer is required; reset-entry exposure and a live-interrupt control do
+not improve the owner. Evidence:
+`.analysis/freeze-pulse/canonical-{build.log,observations.json,compare.log}`.
+Existing providers, accepted profiles and consumers were unchanged.
+
+The adjacent **0x004101D0 / 273B** allocates from two ordinary pulse slots,
+copies/clears the ice gauge, initializes motion/timer and creates the world
+VM. **0x004102F0 / 211B** initializes a supplied pulse directly and has no
+registered entry reference. Their complete reviews are
+`.analysis/freeze-pulse/adjacent-review.txt`. Next inspect the registered
+manager callback adapters at **0x004101B0 / 5B** and **0x004101C0 / 7B**;
+the explicit span query is under `.analysis/freeze-pulse/callback-span*`.
+
+## Earlier shared motion checkpoint
 
 `CoreMathHelpers.cpp/.hpp` now correct the nested angle-difference call to
 two float arguments. The apparent third stack float belongs to the later
@@ -63,13 +88,7 @@ Keep the canonical direct-call probe and the existing profiles.
 
 The separate PlayerUpdateMotion view still declares its update interface;
 joining this real shared provider requires a consistent private type/caller
-model first. Another bounded source of caller evidence is the unmaintained
-146B motion consumer at **0x004103D0**:
-
-```bash
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/core-motion/caller-4103d0.txt review 0x004103D0
-```
+model first. The 146B motion consumer at 0x004103D0 is maintained above.
 
 ## Latest player update checkpoint
 
