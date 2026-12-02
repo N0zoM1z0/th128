@@ -4184,6 +4184,36 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Notification stack-kind uses reviewed; mutable-parameter controls rejected (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: a fresh attested instruction review of the
+notification dispatcher's **0x00424B80..0x00424F87 / 1032B code/alignment**
+confirms that its kind stack slot is real. Case 7/8 reads **[EBP+8]** after
+DeleteVmByIdPtr; both digit loops overwrite that slot with zero and use it
+as the loop index. CreateVm's by-value result also reuses incoming parameter
+slots. The entry uses EAX directly for its ten-way table. This supports one
+source parameter with multiple lifetimes; it does not establish a third
+source argument. [Attested instructions](../.analysis/popup-inputs/target-code.txt).
+The separately owned table remains inside the existing complete 1072B recipe;
+the 1032B query is an instruction/data-flow review, not a cropped comparison.
+
+Two private controls preserve the established VC10 profiles and real
+SoundManager/PopupNotifications bodies. Reuse `kind` as each eight-digit
+loop's index instead of a new `i`: the gauge becomes **143B / nine fields**,
+and the popup **1008B / 54 fields**. Kind is now stack-only; the required
+EAX copy does not emerge. A probe that exercises the real notification kinds
+0/1/2/3/4/6/7/8/9 instead of an arbitrary kind leaves those same sizes and
+interfaces. Both gauge comparisons strictly reject the 150B target. Popup
+observations cover its full contribution and relocated table, but this
+support owner is not an accepted primary-owner comparison.
+[Mutable-kind control](../.analysis/popup-inputs/reuse-kind-observations.json),
+[closed-kind control](../.analysis/popup-inputs/closed-kinds-observations.json).
+
+Neither control is adopted. The maintained gauge remains **146B**, and no
+accepted source/header or recipe changed. Do not repeat these source/probe
+variants unchanged. Actual nested VM-provider interfaces remain a separate
+context question; this small family still declares those dependencies.
+
 ## Player bomb gauge now replayable; duplicated notification input stays open (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM: **AdjustPlayerBombGauge,
