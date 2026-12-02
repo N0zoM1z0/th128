@@ -12257,3 +12257,37 @@ Next investigate the path/result lifetimes and common-exit dataflow in this
 forms emitted the same candidate. Keep the existing per-TU profiles and member
 ABI. Maintained FileSystem source, recipes and exact ledgers were untouched;
 the logger-name fix still needs affected-consumer replay when adopted there.
+
+
+## Vector arithmetic interface and in-place recurrence limits (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: a consistent private copy of the small five-TU
+free-function context reproduces the retained **783B / four fields / 26 byte
+differences** vector baseline at 0x004065D0. All thirteen source/header inputs
+are copied through one include graph, including the nested probe sources.
+The profiles remain unchanged, with /GL and one available CPU affinity.
+
+Replacing only IbVec3's member addition with an ordinary non-member
+`operator+(const IbVec3&, const IbVec3&)` still emits the full **783B** owner
+with all four field positions, but increases the difference count to **41**.
+This interface change affects scheduling, but it does not explain the target.
+The previous member interface remains the stronger candidate in this context.
+
+Keeping member addition and expressing only mode 17 as `cur += vel1`,
+`start = cur`, `vel1 += end` emits a complete **750B** owner. Its four fields
+and full decoding do not rescue the missing 33 bytes: the complete-owner
+comparison rejects its size. Do not compare a shortened target span. This
+ordinary in-place recurrence removes vector temporaries retained by the target.
+The private integer control remains **335B / six fields / zero differences**
+after exhaustive field replay; the complete eight-byte binary64 3.0 payload
+also agrees with the target. Neither diagnostic adds canonical exact credit.
+
+Sources, per-model input hashes, cold build logs and observations are under
+[vector-free-operator/](../.analysis/vector-free-operator/), with the compact
+results in `summary.json`. `baseline-source.cpp` and
+`baseline-InterpBatch1.hpp` retain the 26-difference source; the non-member
+header and in-place source/header have separate snapshots. The current image
+is the rejected 750B trial. No maintained interpolation source, recipe or
+accepted consumer changed. Next retain the named vector temporaries and
+investigate mode-17 result copying separately from the final linear Y/Z adds;
+do not replace the shared operator with either rejected interface.
