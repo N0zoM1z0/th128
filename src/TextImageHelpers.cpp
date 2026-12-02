@@ -191,7 +191,8 @@ bool TextImage::AlphaBlendToSurface(IDirect3DSurface9 *surface, int x, int y, in
             unsigned char *dst = static_cast<unsigned char *>(locked.pBits) + y * dstPitch + x * 2;
             for (int row = 0; row < h; ++row)
             {
-                for (int col = 0; col < w; ++col)
+                int col;
+                for (col = 0; col < w; ++col)
                 {
                     const int srcA = src[1] >> 4;
                     const int dstG = dst[0] >> 4;
@@ -209,8 +210,8 @@ bool TextImage::AlphaBlendToSurface(IDirect3DSurface9 *surface, int x, int y, in
                     dst += 2;
                     src += 2;
                 }
-                src += srcPitch - w * 2;
-                dst += dstPitch - w * 2;
+                src += srcPitch - col * 2;
+                dst += dstPitch - col * 2;
             }
             break;
         }
@@ -221,7 +222,8 @@ bool TextImage::AlphaBlendToSurface(IDirect3DSurface9 *surface, int x, int y, in
             unsigned short *src16 = reinterpret_cast<unsigned short *>(src);
             for (int row = 0; row < h; ++row)
             {
-                for (int col = 0; col < w; ++col)
+                int col;
+                for (col = 0; col < w; ++col)
                 {
                     if (*src16 & 0x8000)
                         *dst = *src16;
@@ -229,9 +231,9 @@ bool TextImage::AlphaBlendToSurface(IDirect3DSurface9 *surface, int x, int y, in
                     ++src16;
                 }
                 src16 = reinterpret_cast<unsigned short *>(
-                    reinterpret_cast<unsigned char *>(src16) + srcPitch - w * 2);
+                    reinterpret_cast<unsigned char *>(src16) + srcPitch - col * 2);
                 dst = reinterpret_cast<unsigned short *>(
-                    reinterpret_cast<unsigned char *>(dst) + dstPitch - w * 2);
+                    reinterpret_cast<unsigned char *>(dst) + dstPitch - col * 2);
             }
             break;
         }
@@ -240,17 +242,24 @@ bool TextImage::AlphaBlendToSurface(IDirect3DSurface9 *surface, int x, int y, in
             unsigned char *dst = static_cast<unsigned char *>(locked.pBits) + y * dstPitch + x * 4;
             for (int row = 0; row < h; ++row)
             {
-                for (int col = 0; col < w; ++col)
+                int col;
+                for (col = 0; col < w; ++col)
                 {
                     const int srcA = src[3];
-                    dst[0] = static_cast<unsigned char>(dst[0] + (((src[0] - dst[0]) * srcA) >> 8));
-                    dst[1] = static_cast<unsigned char>(dst[1] + (((src[1] - dst[1]) * srcA) >> 8));
-                    dst[2] = static_cast<unsigned char>(dst[2] + (((src[2] - dst[2]) * srcA) >> 8));
+                    const int dstBlue = dst[0];
+                    const int srcBlue = src[0];
+                    dst[0] = static_cast<unsigned char>(dstBlue + (((srcBlue - dstBlue) * srcA) >> 8));
+                    const int dstGreen = dst[1];
+                    const int srcGreen = src[1];
+                    dst[1] = static_cast<unsigned char>(dstGreen + (((srcGreen - dstGreen) * srcA) >> 8));
+                    const int dstRed = dst[2];
+                    const int srcRed = src[2];
+                    dst[2] = static_cast<unsigned char>(dstRed + (((srcRed - dstRed) * srcA) >> 8));
                     dst += 4;
                     src += 4;
                 }
-                src += srcPitch - w * 4;
-                dst += dstPitch - w * 4;
+                src += srcPitch - col * 4;
+                dst += dstPitch - col * 4;
             }
             break;
         }

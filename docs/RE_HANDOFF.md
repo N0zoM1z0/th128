@@ -1,21 +1,26 @@
 # TH128 reconstruction handoff
 
-The TextImage copy pair is now **448B new exact**: two complete **224B**
-owners, all **eight fields** and loop padding match in the existing four-TU
-`TextImageFontDraw` context. No source/header/profile changed, so only these
-two new units were cold replayed. Evidence:
-`.analysis/text-surface-copy/canonical-results.json` and `canonical-replay.log`.
-The broad helper probe's 220B/223B context and the ineffective `/Zp4` control
-are retained privately; keep the established profiles.
+The TextImage copy pair contributes **448B new exact**: two complete 224B
+owners and all eight fields in the established `TextImageFontDraw` context.
+After the adjacent blend source correction, **all six accepted
+TextImageHelpers owners / 732B / 13 fields** passed a fresh affected-only
+cold replay in two families. No header or profile changed. Evidence:
+`.analysis/text-surface-copy/affected-exact-replay.log` and
+`affected-results.json`. The two known drawing-frontier consumers were also
+rebuilt and remain full 543B/284B candidates with all nine identities each.
 
-The adjacent blend target is 645B. Review shows its row stride uses the
-actual visited-column count (zero for nonpositive width), while the earlier
-source subtracts formal width. A private natural-loop control is under
-`.analysis/text-surface-copy/VisitedColumns.cpp`; do not assume a match before
-the full result is recorded. Useful target comparison:
+`text-image-alpha-blend` is now a maintained **645B frontier**, not exact:
+all three field positions and identities agree but **217 byte differences**
+remain. Its row advance now uses actual visited columns, zero for
+nonpositive width; explicit 8888 channel values reproduce that inner loop's
+instruction shape. The target's 4444 behavior and unsupported-format exit
+remain as observed. Focus next on 4444 expression/data lifetimes and frame
+slots. Keep the existing profiles; the 669B byte-expression and 647B pitch
+reordering controls failed. Useful full diagnostics:
 
 ```bash
-cat .analysis/text-surface-copy/blend-font-context-diff.txt
+cat .analysis/text-surface-copy/affected-results.json
+cat .analysis/text-surface-copy/channels-diff.txt
 ```
 
 The D3D clock/lifetime family is now **five exact owners / 534B / 51 fields**

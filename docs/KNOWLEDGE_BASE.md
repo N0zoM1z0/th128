@@ -13170,3 +13170,60 @@ The same target review covers the adjacent 645B blend owner. Its row strides
 subtract the number of columns actually visited, which is zero for a
 nonpositive width; the earlier source subtracts the formal width instead.
 That is a source/data-flow question for the next bounded comparison.
+
+## TextImage blend row-count semantics and a complete 645B frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **AlphaBlendToSurface,
+0x00452310..0x00452594 / 645B**, now has a maintained source mapping and
+`text-image-alpha-blend` frontier recipe in the established four-TU font
+context. It receives image in ECX, x in EDX and surface/y/width/height on
+the stack, ending RET 16. This is a complete unreferenced owner with eleven
+following INT3 bytes and no registered external interior entry.
+[Attested target review](../.analysis/text-surface-copy/target-review.txt).
+
+The three pixel-format loops advance each row by pitch minus **actual
+visited columns**, not pitch minus formal width. A nonpositive width visits
+zero columns. Target +0xD5 zeroes the 4444 count before its signed guard;
++0x19B zeroes the 1555 count; +0x1F3 does the same for 8888. The source now
+keeps each loop's column variable in scope for row advancement. This fixes
+the prior negative-width behavior without a clamp or new branch. Explicit
+integer channel values in the 8888 path also recover the target's inner
+pixel instruction shape. The genuine unsigned-byte storage and arithmetic
+remain intact; alpha is not written in this path.
+
+The 4444 path intentionally writes the green high nibble before reading the
+blue low nibble from that same destination byte. Keep its observed rounding
+and alpha formula, including the `(dst[1] >> 2) & 0x3C` term. A successful
+lock followed by a format mismatch unlocks and returns true. An unsupported
+matching format returns false before UnlockRect, as in the target. No
+additional error handling was introduced.
+
+Bounded controls, all using the existing profiles, are retained privately:
+
+- Original unused font-context body: **651B**, different private argument
+  allocation and row-stride data flow.
+- Actual-column loop fix alone: **651B**, now the target argument allocation,
+  but different pixel temporaries and register lifetimes.
+- Actual columns plus explicit 8888 channel values: **645B**, all three field
+  positions/identities agree, but the complete strict comparison still has
+  **217 byte differences**. This is the maintained frontier, with no exact
+  credit. Remaining differences include the 4444 arithmetic scheduling and
+  local lifetimes; equal size does not establish equivalence.
+- A byte-pointer/compound-expression hypothesis, informed by read-only TH11
+  source, emits **669B** under TH128's VC10 context; rejected. TH11 is not
+  target evidence. Reordering the pitch declaration and the 4444 sums emits
+  **647B** and is also rejected.
+
+Private complete observations and differences are under
+`.analysis/text-surface-copy/{visited,channels,byte-channels,flow}-*`.
+
+The changed source's complete affected accepted scope passed fresh cold
+replay: **six owners / 732B / 13 fields in two families**, including the new
+copy pair. The known height-wrapper consumer was rebuilt as a third family;
+its complete 284B owner and the outlined-draw 543B owner retain all nine
+resolved identities apiece, including the genuine CIL EH handler. Both
+remain rejected by strict complete-size comparison. The maintained blend's
+canonical full 645B replay confirms the same 217 differences as the private
+control. No unchanged GdiFont or other accepted context was rebuilt.
+[Affected cold replay](../.analysis/text-surface-copy/affected-exact-replay.log),
+[all nine complete comparisons/observations](../.analysis/text-surface-copy/affected-results.json).

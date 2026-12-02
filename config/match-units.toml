@@ -34285,3 +34285,22 @@ linkages = [
   { offset = 167, type = "REL32", symbol = "_memcpy", target = 0x00486FA0 },
   { offset = 216, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.text-image-alpha-blend]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextImageHelpers.cpp"
+support_sources = ["probes/text-image-font-context.cpp", "src/TextImageFonts.cpp", "src/GdiFont.cpp"]
+support_profiles = { "probes/text-image-font-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/TextImageFonts.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/GdiFont.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/TextImageFontDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TextImageFontProbe@36"
+functions = ["TextImage::AlphaBlendToSurface"]
+symbol = "?AlphaBlendToSurface@TextImage@@QAE_NPAUIDirect3DSurface9@@HHHH@Z"
+target_address = 0x00452310
+size = 645
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 52, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 635, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
