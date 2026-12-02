@@ -10528,3 +10528,23 @@ do not restore NormalizeAngle's independently withdrawn constant identity.
 Current totals: **1539 exact / 121871B**, including **1504 authored / 120476B**,
 **1694 mappings / 154 authored frontiers**. Five pi claims / 612B and two timer
 claims / 185B remain withdrawn. The vector helper stays at 26 private differences.
+
+## Remaining pi repair: core codegen passes, dependency replay in flight (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: explicitly widening `3.1415927f` and
+`6.2831855f` in AngleMath.cpp produces the complete **144B / 153B / 99B**
+normal-COFF owners with zero differences, including exhaustive relocations.
+The actual _kPi/_kTwoPi data and negative-pi literal uses agree with the
+original PE; this closes the earlier constant-payload counterexample for
+these newly built objects, without rewriting historical evidence.
+
+The source edits (including the two OpusWave07 reflection pi expressions)
+and two real-symbol binding edits remain uncommitted at this intermediate
+knowledge checkpoint. All five repaired selectors stay frontier. Recursive
+input closure confirms exactly **148 owners / 28 contexts**, with overlapping
+contexts built once. Serial producer `.analysis/angle-remaining-replay.py`
+records complete results per owner and successful-owner literal payloads in
+`angle-remaining-{results,literals}.json`, with the running log in
+`angle-remaining-replay.log`. The three core passes do not yet authorize
+restoration: finish the full affected scope and check the retained owners
+before accepting the source checkpoint. No whole-game replay is involved.

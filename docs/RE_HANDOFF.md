@@ -3,7 +3,13 @@
 Updated **2026-12-02**. Work resumed from the operator handoff. The epsilon
 repair and the atan wrapper repair below have completed their affected cold
 comparisons. The formerly interrupted private typed-vector path trial has
-now completed and is rejected below. No compiler, analyzer or replay is running.
+now completed and is rejected below. The remaining pi repair is in flight:
+`.analysis/angle-remaining-replay.py` cold-builds the 148-owner / 28-context
+recursive scope serially. Source edits and two binding edits are uncommitted;
+all five repaired selectors stay frontier until the whole scope completes.
+Inspect the live process/session and `angle-remaining-replay.log` before
+resuming; do not restart a live replay. Three AngleMath primary COFF owners
+have passed, with their actual widened literal payloads checked.
 
 ## Authoritative state
 
