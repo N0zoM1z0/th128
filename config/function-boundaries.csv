@@ -902,7 +902,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00427190,0x004271B4,reviewed,high,gt-globals-set44-update-gui-boundary,Verified exact VC10 /GL linked-pe extent
 0x004271C0,0x00427256,reviewed,high,ow2-gauge-get-rank-boundary,target-exact
 0x00427260,0x004272F7,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x00427260..0x004272F7 (152 bytes) ends with ret; then padding-then-start 0x00427300
-0x00427300,0x00427395,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00427300..0x00427395 (150 bytes) ends with ret; then padding-then-start 0x004273A0
+0x00427300,0x00427395,reviewed,high,player-bomb-gauge-boundary,"Full 0x00427300..0x00427395; ten following INT3 bytes, no external interior entry; real calls from card activity, player update and player death. .analysis/bomb-state/player-update-related-review.txt"
 0x004273A0,0x00427417,reviewed,high,zca-advance-stage-boundary,"Direct hash-attested target extent, neighbor and reference review."
 0x00427420,0x00427496,reviewed,high,game-play-time-accumulate-boundary,"Complete attested 119B span, five calls, no interior references, following INT3; owner in EDI reads timestamp +0x88."
 0x004274A0,0x004274BF,reviewed,high,gt-timestamp-save-boundary,Verified exact VC10 /GL linked-pe extent

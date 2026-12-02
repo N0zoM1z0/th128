@@ -1745,3 +1745,4 @@ th128::UpdatePlayerState
 th128::PlayerUpdateCallback
 th128::DrawPlayerState
 th128::PlayerDrawCallback
+th128::AdjustPlayerBombGauge

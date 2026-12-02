@@ -66,10 +66,21 @@ The earlier update inputs were unchanged. `PlayerDraw.hpp` keeps the new
 declarations separate. Attested target review:
 `.analysis/bomb-state/player-update-entry-span.txt`.
 
-Next bounded scope is gauge adjustment **0x00427300 / 150B**, already
-reviewed in `.analysis/bomb-state/player-update-related-review.txt`.
-Use actual SoundManager and PopupNotifications providers to investigate the
-observed private call interfaces; do not substitute register declarations.
+Gauge adjustment **0x00427300 / 150B** is now maintained in
+`src/PlayerBombGauge.cpp`, unit `player-bomb-gauge`. Actual SoundManager and
+PopupNotifications providers give a complete **146B / nine-field** owner,
+strictly rejected. This reproduces the older popup-interface blocker: target
+passes kind in EAX and on the stack and keeps an extra frame slot. Do not
+repeat the same providers/stubs or invent a duplicate source argument.
+Evidence: `.analysis/player-bomb-gauge/canonical-{build.log,observations.json}`.
+
+Next useful analysis is the original notification dispatcher's stack-kind
+use and its real callers, or an unresolved player-update provider such as
+the reviewed **0x0046AE80 / 398B** motion step. Existing target reviews are
+under `.analysis/bomb-state/player-update-related-review.txt`; regenerate
+only a needed archived notification span through attested Ghidra. The main
+update still uses declarations, so these separate bodies confer no new
+exact credit on it. No compile is running at this checkpoint.
 
 ## Earlier option source checkpoint
 

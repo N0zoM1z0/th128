@@ -3775,7 +3775,7 @@ file is named):
 | `0x004415A0` | 126B | `src/OpusWave02.cpp` (`Ow2StampReplayStage`) | score load vs frame-stats pointer load order; the ternary store is already required. |
 | `0x00410EA0` | 222B | untracked `src/OpusWave03.cpp` | ESI/EDI roles in the ANM group-marking loop and one hoisted load. |
 | `0x00438360` | 380B | untracked `src/OpusWave03.cpp` | inlined cursor `Set(0)` keeps three leaves (imm 0 / `xor eax,eax` store / count-1) where VC10 merges the zero leaves. Same blocker in `0x00443690` (378B) and the out-of-line setter `0x00411CE0` (33B, ECX value, EDX cursor). |
-| `0x00427260`, `0x00427300`, `0x00424A60`, `0x00426FE0` | 152/150/278/76B | 152B has an unmapped `CleanBatchM.cpp` draft; other entries notes only | `PopupNotifications::Show` gets kind in EAX **and** on the stack with an EDI receiver; neither the real source nor stubs reproduce it, and the callers carry an unexplained 4-byte frame slot. |
+| `0x00427260`, `0x00427300`, `0x00424A60`, `0x00426FE0` | 152/150/278/76B | 152B has an unmapped `CleanBatchM.cpp` draft; 150B now maintained in `PlayerBombGauge.cpp` (146B frontier); other entries notes only | `PopupNotifications::Show` gets kind in EAX **and** on the stack with an EDI receiver; neither the real source nor stubs reproduce it, and the callers carry an unexplained 4-byte frame slot. |
 | `0x0044DBB0` | 844B | `src/OpusWave05.cpp` (`Ow5DrawHighScoreMenu`) | loop IV allocation (EBX = rank incremented in both branches, exit test on alpha > 0x5F). Never take its address in the probe (looped `double` vararg ⇒ `and esp,-64`). Siblings `0x0044E4D0`/`0x0044D250` untouched. |
 | `0x00425240` | 188B | notes only | target computes `index+0x8A` before `GetVmById` and reuses EDI as the second loop temp. |
 | heading helpers `0x0041F780`, `0x00432DF0`, `0x0043E440`, `0x004408C0`, `0x0041F7A0`, `0x0043E210`, `0x0041EF00`, `0x00440860` (31–52B); `0x00440690` (141B) | | notes only | target has `and esp,-8` + 8-byte frame; every `atan2f`/`double` form tried stays unaligned (only early-return shapes such as `0x0043C330` align). |
@@ -4183,6 +4183,41 @@ constructor instead of assigning result fields. Under the same profile that
 prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
+
+## Player bomb gauge now replayable; duplicated notification input stays open (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **AdjustPlayerBombGauge,
+0x00427300..0x00427395 / 150B**, now has maintained natural source and a
+canonical `player-bomb-gauge` frontier. Add the signed amount to root +0xB0,
+cap above 30000, compare the new and old signed `/10000` tiers, then play
+sound 72, show notification 2/0 and update the meter on a rising tier.
+Otherwise clamp a negative total to zero. Real callers include card
+activity, player update and player death. [Attested complete review](../.analysis/bomb-state/player-update-related-review.txt).
+
+One new four-TU canonical cold family includes actual SoundManager and
+PopupNotifications sources. Preserve SoundManager's existing `/O2 /Oy- /GL`
+profile without `/Ob1`. The primary/probe/popup retain `/O2 /Ob1 /Oy- /GL`.
+Generic notification inputs prevent constant folding its kind, while the
+sound calls use the real singleton. The candidate is **146B / nine fields**,
+with complete PDB ownership and normalization; strict size acceptance
+rejects it. No exact credit or source changes to those accepted providers.
+[Canonical observation](../.analysis/player-bomb-gauge/canonical-observations.json),
+[size rejection](../.analysis/player-bomb-gauge/canonical-compare.log).
+
+The target supplies kind 2 in **EAX and a stack slot**, before the stack value
+0; the candidate supplies EAX kind plus only stack value. Target also keeps
+an extra `push ecx` frame slot and pops it in both exits. The early global
+load/amount addition scheduling differs too. Actual provider bodies
+naturally recover the target EDX sound ID and EDI popup receiver, but do not
+explain the duplicate input or frame. This confirms the older OpusWave
+frontier note with a maintained, bounded reproduction. Do not add a fake
+source parameter, stack padding or register declaration. Further work needs
+the target dispatcher's actual stack-kind uses and caller evidence.
+[Complete private instructions](../.analysis/player-bomb-gauge/disassembly.txt).
+
+The main player update already declared this interface; it still does so.
+No shared source/header was changed, no accepted consumer was rebuilt, and
+the separate gauge recipe does not prove the update's linked context.
 
 ## Player draw entry exact; 138B body remains a 137B frontier (2026-12-02)
 
