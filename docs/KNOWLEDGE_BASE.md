@@ -11490,3 +11490,74 @@ pointer is anchored at the record start. The new whole-owner diff shows the
 first route-lifetime differences after header copy. A direct array-field /
 iterator hypothesis is now useful; first inspect the earlier byte-array and
 typed-view failures. Do not repeat the old checksum-helper/profile trials.
+
+
+## Score Save route cursor recovered; fixed reductions remain (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **th128::SaveMotherScores,
+0x00443040..0x00443386, 839B** now has a maintained **841B / 39-field**
+frontier whose route-loop instruction shape matches the target. This earns
+**no exact credit**. Direct `sf->routes8[i]` field accesses replace the
+named route-record pointer; all arithmetic, byte ranges, copied extents,
+interfaces, profiles and /GL ownership remain unchanged. The compiler now
+anchors the EAX induction cursor at route index +0xC and uses EDX for the
+route counter, as in the target. The 0x20 frame remains natural.
+
+The complete affected comparison covers **two owners / two five-TU contexts**.
+Canonical `score-save` rejects the 841B contribution; **score-encrypt-blocks
+retains its complete 274B exact result and all three REL32 fields**.
+[Canonical results](../.analysis/score-save-route/canonical-results.json),
+`canonical.log`, `canonical-score-encrypt-blocks.json` and
+[complete affected diagnostics](../.analysis/score-save-route/affected-scope.json)
+record the outcome. Both current linked receipts verify. The Save diagnostic
+uses the entire actual PDB contribution, every decoded field and the union
+of candidate/target lengths; it does not slice a target-sized prefix.
+
+Save has all **27 DIR32 + 12 REL32** identities, with no missing/extra field
+identities. The full score filename **15B** and CP932 failure format **38B**
+equal original PE data, including terminators. Full normalized byte
+differences fall **740 -> 437**, including extent differences. These are
+frontier diagnostics, not canonical acceptance or a two-byte-difference
+claim. The exact ledgers and progress totals remain unchanged at **1550 /
+124424B**, including **1515 authored / 123029B**, with **149 authored frontiers**.
+
+The [complete normalized instruction diff](../.analysis/score-save-route/direct-array-diff.txt)
+now leaves only the later-exit displacement different before the fixed
+card block at target +0xFB. The card loop's partial-sum slot assignments and
+final reduction register/order differ. The status loop itself agrees, but
+its reduction at target +0x1A1 uses live ESI in the original; the candidate
+loads an EDX temporary and takes two more bytes. Later code/field positions
+therefore shift by two bytes. These observations do not settle the original
+source type, inlining boundary or TU partition.
+
+Eight bounded private models used frozen supports, recompiling only the
+changed primary TU and relinking serially under the existing one-CPU/nice-10
+wrapper. Each has its complete source, field inventory, normalized listing
+and diff under `.analysis/score-save-route/`; none supplies exact credit:
+
+| Model / evidence prefix | Complete bytes / fields | Full normalized differences | Finding |
+| --- | --- | --- | --- |
+| `direct-array` | 841 / 39 | 437 | Maintained route improvement. |
+| `shared-checksum-state` | 841 / 39 | 437 | Reusing ordinary sum/cursor/index locals leaves identical normalized code. |
+| `fixed-block-helper` | 844 / 39 | 746 | Helper only for card/status changes frame to 0x1C and loses route agreement. |
+| `fixed-block-cursor` | 841 / 39 | 459 | Advancing cursor/countdown loop improves card reduction but changes both fixed-block address biases. |
+| `fixed-block-record-range` | 844 / 39 | 746 | Record-start range [8, sizeof(record)) generates the helper's same normalized code. |
+| `fixed-block-field-reduction` | 1032 / 40 | 894 | Summing into actual checksum fields expands code and adds a WriteFile IAT field. |
+| `signed-fixed-sums` | 841 / 39 | 437 | Bounded signed card/status sums generate identical code; signedness remains unresolved. |
+| `fixed-block-data-member` | 841 / 39 | 437 | Local sums over typed data members generate identical code. |
+
+The [fresh attested target review](../.analysis/score-save-route-current-full-span.txt)
+decodes all 839B, two registered direct entry calls at **0x00426443 /
+0x0043336F**, no registered external interior reference, and nine following
+INT3 bytes before the one-byte RET at 0x00443390. Original target/compiler
+identity remains pinned. Baseline source, two unit recipes and receipts are
+saved under `baseline-*`; historical observations are untouched.
+
+Next inspect card/status reduction dataflow in `direct-array-diff.txt`
+against the maintained source before proposing another model. Repeating
+shared locals, signed sums, direct data members, pointer countdowns,
+record-start bounds or the tested helper forms adds no evidence. Do not
+hand-unroll compiler partial sums or add register hints/clobbers. A qualified
+Save change needs only these two score contexts and the complete comparisons.
+The unchanged archive/compressor/shutdown contexts are not replayed; this
+checkpoint does not establish native product or runtime closure.

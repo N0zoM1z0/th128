@@ -66,16 +66,15 @@ int SaveMotherScores() {
     unsigned char *dst = buf + 0x18;
 
     for (unsigned int i = 0; i < 8; ++i) {
-        ScoreRouteView *rb = &sf->routes8[i];
-        if (rb->magic0 == 0x5243) {
-            rb->routeIdxC = i;
+        if (sf->routes8[i].magic0 == 0x5243) {
+            sf->routes8[i].routeIdxC = i;
             unsigned int sum = 0;
-            unsigned char *p = (unsigned char *)rb + 8;
+            unsigned char *p = (unsigned char *)&sf->routes8[i] + 8;
             for (int j = 0; j < 0x664; ++j) {
                 sum += p[j];
             }
-            rb->checksum4 = sum;
-            memcpy(dst, rb, sizeof(ScoreRouteView));
+            sf->routes8[i].checksum4 = sum;
+            memcpy(dst, &sf->routes8[i], sizeof(ScoreRouteView));
             dst += sizeof(ScoreRouteView);
             outPos += sizeof(ScoreRouteView);
         }

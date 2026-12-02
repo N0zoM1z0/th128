@@ -1,13 +1,14 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The score block encoder at 0x00469B20 is now
-**274B exact / three REL32 fields**. The first mirrored cursor model based
-on the TH128-local exact decryptor matches naturally, retaining all existing
-profiles, /GL owners, public interface and early allocation-failure return.
-Only the affected **two owners / two five-TU contexts** were cold-built.
-Save remains a complete **826/839B, 39/39-identity frontier**; both full
-literal payloads remain equal. Current evidence is
-`.analysis/score-encoder-mirror/`; both score receipts are current.
+Updated **2026-12-02**. Save now uses direct route-array fields, recovering
+the target's route-index cursor and complete route-loop instruction shape.
+It remains a complete **841/839B, 39/39-identity frontier**: full normalized
+differences fall **740 -> 437**, but fixed-block checksum reductions differ.
+Eight private models are recorded under `.analysis/score-save-route/`.
+Only the affected **two owners / two five-TU contexts** are replayed;
+the score encoder at 0x00469B20 remains **274B exact / three REL32 fields**.
+Both complete Save literal payloads remain equal. Current score-context
+evidence and receipts are described in the score persistence section below.
 
 Archive checkpoint **3bda4e7** retains the **328/328B, 12/12-identity** entry
 frontier (166 normalized differences) and all eight earlier exact claims.
@@ -42,7 +43,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `Pbg::DecompressLzss`, 0x00450860 | **443B exact**, four fields; scalar/macro source, natural RET 16 without address escape; ten affected owners / three contexts complete. |
 | `DecryptBlocks`, 0x00469A00 | **274B exact**, three CRT call fields; AL key/five stack arguments, retained block end and common RET 20; ten affected owners / three contexts complete. |
 | `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
-| `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
+| `th128::SaveMotherScores`, 0x00443040 | **841/839B**, all 39 field identities; route loop recovered, fixed-block checksum reductions differ; 437 normalized differences. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **274B exact**, three call fields; mirrored backward input cursor and retained block end, natural AL key/RET 20; both affected contexts complete. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
 | `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
@@ -148,16 +149,14 @@ Private helper, found-label, checksum-order, result-branch and read/decode-phase
 models are retained; the final phase model repeats the maintained 328B body.
 The Knowledge Base section “Archive entry frontier” lists the commands and failures.
 
-The score encoder's mirrored TH128 cursor model is now exact; its older
-291/280/315B guard/counter models remain historical failures. Next inspect
-the **839B Save** route traversal against the current complete 826B candidate.
-The target's route cursor points at the route-index field (+0xC); the
-maintained named route pointer points at the record start. The next useful
-read is `sed -n '24,125p' .analysis/score-encoder-mirror/save-diff.txt`, then
-the route loop in `src/ScorePersistence.cpp`. The diff is a raw diagnostic;
-use full canonical comparison for acceptance. Read the older byte/typed
-view and checksum-helper failures before a new direct-array/iterator model.
-Do not repeat the six header models or these unchanged archive contexts.
+The score encoder's mirrored TH128 cursor model is exact; its older
+291/280/315B guard/counter models remain historical failures. Save's direct
+array model now recovers the route traversal. Next inspect the fixed card
+and status checksum reductions in
+`.analysis/score-save-route/direct-array-diff.txt`, starting at target +0xFB
+and +0x1A1. The diff is diagnostic; use full canonical comparison for
+acceptance. Read the eight-model findings in the Knowledge Base before a
+new candidate. Do not repeat the six header models or unchanged archive contexts.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct
@@ -166,27 +165,44 @@ closure.
 
 ## Score persistence: encoder exact, Save frontier
 
-`src/ScoreCipher.cpp` now matches the complete **274B** target, all three
+`src/ScoreCipher.cpp` matches the complete **274B** target, all three
 fields and physical alignment in `score-encrypt-blocks`. Its current proof is
-`.analysis/score-encoder-mirror/canonical-score-encrypt-blocks.json`; the
+`.analysis/score-save-route/canonical-score-encrypt-blocks.json`; the
 private matching model does not supply acceptance credit. The natural model
 retains the block end, reuses the backward input cursor and updates
 `size`, `in`, `limit` at the block bottom. No declaration/profile change is
 used. AL key, five stack arguments and the early RET 20 path match.
 
-`src/ScorePersistence.cpp` still gives **826/839B**, all **27 DIR32 + 12 REL32**
-identities, and 740 full normalized byte differences. Current complete
+`src/ScorePersistence.cpp` gives **841/839B**, all **27 DIR32 + 12 REL32**
+identities, and 437 full normalized byte differences. Current complete
 comparison and literal checks are
-`.analysis/score-encoder-mirror/affected-score-save.json` / `affected-scope.json`;
+`.analysis/score-save-route/affected-score-save.json` / `affected-scope.json`;
 canonical `score-save` remains rejected. Both complete literal payloads match:
-15B score filename and 38B CP932 failure format. Original span/data evidence
-remains `score-save-full-span.txt`, `score-save-transforms.txt` and
-`score-save-strings.txt` under `.analysis/`.
+15B score filename and 38B CP932 failure format. Fresh complete target review
+is `.analysis/score-save-route-current-full-span.txt`: 839B, two registered
+direct entry calls, no registered external interior reference and nine following
+INT3 bytes. Original transform/literal observations remain under `.analysis/`.
 
-Save retains direct byte sums and the target's 0x20 frame. Older byte-array
-and typed physical views both gave 826B. Calling the existing exact checksum
-member under unchanged /Ob1 leaves three calls (671B/43 fields); a local
-shared checksum routine inlines but gives 844B/39 fields and a 0x1C frame.
+Save retains direct byte sums and the target's 0x20 frame. Direct route-array
+fields replace the named record pointer, recovering the +0xC route-index
+cursor, EAX cursor / EDX counter and route body. The initial exit displacement
+still reflects the later two-byte excess. Card partial-sum slots/reduction
+and status reduction remain different; this is not a two-byte-difference claim.
+The next useful command is:
+
+```bash
+cat .analysis/score-save-route/direct-array-diff.txt
+```
+
+Shared loop state, signed fixed sums and direct fixed data-member reads give
+the same normalized code. An advancing pointer/countdown loop changes address bias;
+a fixed-block helper and record-start [8, sizeof(record)) loop both give the
+same 844B/0x1C-frame code. Summing directly into checksum fields grows to
+1032B/40 fields. Do not repeat these models without new evidence.
+Older byte-array and typed physical views both gave 826B. Calling the existing
+exact checksum member under unchanged /Ob1 leaves three calls (671B/43 fields);
+a local shared checksum routine for all three block types inlines but gives
+844B/39 fields and a 0x1C frame.
 Do not repeat those helper/profile models without new evidence. Compression
 at 0x00450560 is exact in its separate context; these score contexts still
 use its reviewed three-stack-argument boundary.
