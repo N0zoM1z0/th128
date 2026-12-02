@@ -4184,6 +4184,41 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Real DeleteVm provider recovers Bomb global destruction (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: joining the real
+`AnmHelpers::DeleteVmByIdPtr` source removes the ESI/EDI gap in
+`DestroyBombGlobal` at **0x004077F0 / 27B**. The natural wrapper source is
+unchanged. Its private complete PDB owner and all three fields now pass with
+zero differences in `.analysis/bomb-provider-delete/result.json`.
+
+The source correction is limited to the four DeleteVm calls in
+`GcwEnemyFlagMgr::Cleanup` in `src/GuiCoreWave.cpp`. They use the maintained
+AnmId/AnmHelpers interface instead of the provisional Gcw helper declaration;
+the 4-byte ID views refer to the same reviewed object slots. Joining
+`src/AnmHelpers.cpp` retains its existing `/GL` profile. This lets LTCG see
+the real helper's register use and naturally selects the target EDI cleanup
+receiver. No register hints or additional synthetic provider were introduced.
+The private control of the existing cleanup owner remains **417B / all
+42 fields / zero differences**, including the four updated call identities:
+`.analysis/bomb-cleanup-real/result.json`. This is a visibility/codegen
+finding, not proof of original TU partition or product linkage closure.
+Canonical cold replay of both owners then passed **444B / 45 fields** with
+zero differences, logged in
+`.analysis/bomb-provider-delete/canonical-replay.log`. The wrapper is promoted
+as `bomb-global-destroy`; the existing cleanup retains its exact claim with
+the four real helper identities. A source/support-consumer search selects
+only these two families and the `game-thread-shutdown` frontier.
+That known consumer was also cold-built with its existing source/profiles
+and the added real helper support. Its complete public contribution is
+**1237B / 124 decoded fields**, versus target **1233B / 124 declared fields**.
+The strict comparator rejects owner size before field replay; equal field
+counts do not prove equal identities or offsets. It remains a frontier, with
+no cropped comparison or exact credit. New evidence:
+`.analysis/bomb-provider-delete/shutdown-build.log`, `shutdown-result.json`
+and `inspect-shutdown.py`. This differs from the historical 1233B/125-field
+shutdown controls; those earlier results are retained unchanged.
+
 ## Bomb construction preserves member initialization before whole-object clear (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete

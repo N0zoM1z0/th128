@@ -1,3 +1,4 @@
+#include "AnmHelpers.hpp"
 #include "GuiCoreWave.hpp"
 
 #include <stdlib.h>
@@ -62,12 +63,12 @@ int GcwAsciiInf::Init() {
 
 void GcwEnemyFlagMgr::Cleanup() {
     if (flag3c != 0 && (g_GcwGrazeA + g_GcwGrazeB * 2) == 5) {
-        GcwDeleteVmByIdPtr(&vm40);
+        AnmHelpers::DeleteVmByIdPtr(reinterpret_cast<AnmId *>(&vm40));
         GcwAddGrazeOrPoints(0xa);
     }
-    GcwDeleteVmByIdPtr(&vm40);
-    GcwDeleteVmByIdPtr(&vm44);
-    GcwDeleteVmByIdPtr(&vm48);
+    AnmHelpers::DeleteVmByIdPtr(reinterpret_cast<AnmId *>(&vm40));
+    AnmHelpers::DeleteVmByIdPtr(reinterpret_cast<AnmId *>(&vm44));
+    AnmHelpers::DeleteVmByIdPtr(reinterpret_cast<AnmId *>(&vm48));
 
     g_GcwChain->Cut(calc8);
     g_GcwChain->Cut(drawC);
