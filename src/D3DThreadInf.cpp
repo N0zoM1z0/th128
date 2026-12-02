@@ -1,4 +1,7 @@
 #include "D3DThreadInf.hpp"
+D3DThreadInf g_D3DThread;
+D3DThreadInf::D3DThreadInf() {}
+D3DThreadInf::~D3DThreadInf() {}
 double __cdecl GetElapsedSeconds();
 void D3DThreadInf::RunClock()
 {
@@ -27,4 +30,9 @@ int __cdecl D3DClockEntry()
     D3DThreadInf::RunClock();
     g_D3DThread.stopRequested = 1;
     return 0;
+}
+
+void DestroyD3DThreadInPlace(D3DThreadInf *object)
+{
+    object->D3DThreadInf::~D3DThreadInf();
 }

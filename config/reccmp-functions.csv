@@ -1194,7 +1194,9 @@ th128::LdCreateProcessAndWait,0x00451060,function
 LsResStream::LsResStream,0x00451120,function
 LsMemStream::ScalarDelete,0x00451140,function
 LsMemStream::CloseDtor,0x00451190,function
-LsInit4B4D80,0x00451280,function
+D3DThreadInf::D3DThreadInf,0x00451280,function
+DestroyD3DThreadInPlace,0x004512B0,function
+D3DThreadInf::`scalar deleting destructor',0x004512C0,function
 CsdThreadObj::StartWorker,0x004512F0,function
 D3DThreadInf::RunClock,0x00451340,function
 D3DClockEntry,0x004514F0,function

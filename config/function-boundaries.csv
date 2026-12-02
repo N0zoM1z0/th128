@@ -1632,9 +1632,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451140,0x00451187,reviewed,high,LsMemStream_ScalarDelete-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451190,0x004511C0,reviewed,high,LsMemStream_CloseDtor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x004511D0,0x0045127C,reviewed,high,resource-open-complete-span,"Complete attested 173B span, three RET 8 exits, one vtable reference at 0x004A4964, no registered external interior reference and three following INT3 bytes before 0x00451280."
-0x00451280,0x004512A5,reviewed,high,LsInit4B4D80-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x004512B0,0x004512BF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004512B0..0x004512BF (16 bytes) ends with ret; then adjacent-start 0x004512C0; WEAK: no call, jump, pointer or vtable reference found"
-0x004512C0,0x004512E6,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x004512C0..0x004512E6 (39 bytes) ends with ret; then padding-then-start 0x004512F0
+0x00451280,0x004512A5,reviewed,high,d3d-thread-constructor-boundary,Previously accepted complete 38B extent at 0x00451280..0x004512A5; the genuine C++ constructor preserves all seven fields and following padding.
+0x004512B0,0x004512BF,reviewed,high,d3d-thread-destroy-in-place-boundary,Complete first 16B of attested lifetime review 0x004512B0..0x004512BF; RET immediately before distinct vtable-referenced deleting owner 0x004512C0; no external interior reference.
+0x004512C0,0x004512E6,reviewed,high,d3d-thread-deleting-destructor-boundary,"Complete attested 39B extent 0x004512C0..0x004512E6, separate vtable reference at 0x004A49A0, RET 4 and nine following INT3 bytes; no external interior reference."
 0x004512F0,0x00451335,reviewed,high,clean-small-wave-d-start-worker-boundary,0x004512f0:70
 0x00451340,0x004514E6,reviewed,high,d3d-clock-run-boundary,Complete attested contiguous 423B span at 0x00451340..0x004514E6; no external interior references; RET then nine INT3 bytes before the reviewed entry wrapper.
 0x004514F0,0x00451501,reviewed,high,d3d-clock-entry-boundary,"Complete attested 18B span at 0x004514F0..0x00451501; CALL, ten-byte store, XOR EAX/EAX and RET; no external interior references. Two address immediates are already bound in the exact StartWorker owner."

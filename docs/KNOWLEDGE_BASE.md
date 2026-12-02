@@ -12965,11 +12965,11 @@ The worker directly uses the singleton at **0x004B4D80**. Its reviewed state
 fields are flags **+0x20**, elapsed **+0x24**, previous **+0x2C**, next tick
 **+0x34**, and tick counter **+0x4C**. The packed derived-class header is a
 partial state view, not a constructor/vtable or native object closure claim.
-It sets running bit 2, polls elapsed time under Supervisor critical section
+It sets flag mask 2, polls elapsed time under Supervisor critical section
 **index 5**, and resets the next threshold if the clock regresses. Polling
 continues until current time is strictly greater than the threshold; then
 it advances the threshold by **1/60 second** until caught up, increments the
-counter once, and sleeps **13ms**. Stop bit 1 is tested before this polling
+counter once, and sleeps **13ms**. Stop mask 1 is tested before this polling
 cycle and after Sleep, preserving the target's two-loop structure. The full
 8B period constant matches the attested value at **0x004A66D0**.
 
@@ -13043,3 +13043,63 @@ Evidence: `.analysis/anm-view-stdcall/canonical-results.json`,
 `.analysis/anm-view-typed/canonical-frontier-results.json`,
 `canonical-ascii-observations.json`, `parent-getter-observations.json`,
 `chain-fields-observations.json` and `corner-translation-observations.json`.
+
+## D3D thread lifetime recovered with the real base class: 534B exact scope (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: the complete D3D clock/lifetime family now passes
+**five owners / 534B / 51 fields**, cold-built once from five `/GL` TUs.
+[Cold construction](../.analysis/d3d-thread-lifetime/canonical-build.log),
+[strict comparisons](../.analysis/d3d-thread-lifetime/canonical-comparisons.log),
+[complete results](../.analysis/d3d-thread-lifetime/canonical-results.json).
+Only the changed D3D family was replayed. ThreadInf/SupervisorTime source
+inputs remain unchanged; the retired manual initializer's other consumers
+need no replay.
+
+| Owner | Target | Fields | Credit |
+| --- | --- | ---: | --- |
+| `D3DThreadInf::D3DThreadInf` | 0x00451280 / 38B | 7 | Replaces `LsInit4B4D80` for the same extent |
+| `DestroyD3DThreadInPlace` | 0x004512B0 / 16B | 2 | New ordinary destruction entry |
+| scalar deleting destructor | 0x004512C0 / 39B | 3 | New compiler-generated exact owner, excluded from authored totals |
+| `D3DThreadInf::RunClock` | 0x00451340 / 423B | 37 | Retained |
+| `D3DClockEntry` | 0x004514F0 / 18B | 2 | Retained |
+
+Net exact growth is **55B / two owners**, including **39B** with the existing
+compiler-generated origin. The constructor migration adds no duplicate
+credit. Its real ThreadInf base initializes handle/thread ID/stop/running;
+the derived constructor stores the genuine D3D vtable at **0x004A49A0**.
+The global `g_D3DThread` now has real C++ construction, vtable emission and
+exit destruction in this diagnostic context. Unknown state fields and full
+native product closure remain open.
+
+The attested **0x004512B0..0x004512E6 / 55B** review contains two separate
+entries: the first 16B ends in RET, then the 39B deleting owner starts at
+0x004512C0. The vtable data reference at 0x004A49A0 points to the second
+entry. Both write the **ThreadInf base vtable (0x004A6050)** and call real
+**Stop (0x0046ACF0)**; the deleting form tests `flags & 1`, calls operator
+delete (0x004729EC), returns the object pointer and uses RET 4.
+[Complete target review](../.analysis/d3d-thread-lifetime/lifetime-target.txt).
+Thus 0x004512B0 was a destruction body, not a second constructor.
+
+Natural empty derived constructor/destructor definitions, the global
+singleton and genuine `ThreadInf.cpp` already reproduce the 38B constructor,
+39B deleting owner and prior 441B clock pair exactly. The ordinary virtual
+destructor emitted a complete 16B body with **two differences**: ECX input
+and an ECX-based vtable store, versus target EAX input and an ESI-based store.
+Removing a direct qualified-destructor probe call did not change those two
+bytes; retain `qualified-*` and `virtual-only-*` in the analysis directory.
+
+A natural **in-place destruction free entry**, calling
+`object->D3DThreadInf::~D3DThreadInf()`, emits the complete target 16B and both
+fields without annotations, barriers, register hints or ABI changes. Its
+original source entry's member/free-function identity remains provisional;
+its complete codegen is independently exact. The virtual deleting interface
+keeps its normal compiler-generated ABI. The new probe exercises this entry
+and virtual deletion and returns the actual global object's address.
+[Full private controls](../.analysis/d3d-thread-lifetime/in-place-results.json).
+
+The already-recorded CRT path still directly calls the stored thread entry
+then terminates through `_endthreadex`/ExitThread. It permits the observed
+plain RET path without a subsequent normal return depending on ESP; the
+original C++ callback type bridge remains unrecovered. The old StartWorker
+context stays external here; no incompatible callback cast or adapter was
+introduced to obtain its bytes.

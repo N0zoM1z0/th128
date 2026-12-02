@@ -1075,7 +1075,6 @@ LsDeleteRaw
 LsDisableImeDll
 LsFade44::LsFade44
 LsGdiFont::ReleaseFont
-LsInit4B4D80
 LsInitSurface
 LsLzssContractNode
 LsLzssFindNextNode
@@ -1721,3 +1720,6 @@ TextImage::DrawOutlinedTextWithHeight
 TextImage::DrawOutlinedText
 D3DThreadInf::RunClock
 D3DClockEntry
+D3DThreadInf::D3DThreadInf
+DestroyD3DThreadInPlace
+D3DThreadInf::`scalar deleting destructor'

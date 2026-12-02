@@ -1,5 +1,27 @@
 # TH128 reconstruction handoff
 
+The D3D clock/lifetime family is now **five exact owners / 534B / 51 fields**
+in one five-TU cold context. The genuine **38B** constructor replaces the
+manual LsInit4B4D80 claim; a **16B** in-place destruction entry and **39B**
+compiler-generated deleting owner add **55B**, with 39B excluded from authored
+totals. The prior 423B/18B clock pair remains zero. Evidence:
+`.analysis/d3d-thread-lifetime/canonical-results.json` and
+`canonical-comparisons.log`. Existing base/time source inputs did not change,
+so no unchanged accepted family was replayed.
+
+The 16B target destruction entry receives EAX; a natural free entry calling
+the real destructor matches it, while the virtual member model remains two
+bytes different. Its original source entry kind is provisional. The real
+global instance now has construction/vtable/exit destruction. The old
+StartWorker callback-type bridge remains external; prior CRT target evidence
+already explains the plain RET path, so do not repeat that preflight or add
+an incompatible cast. Useful current code/evidence:
+
+```bash
+cat src/D3DThreadInf.cpp
+cat .analysis/d3d-thread-lifetime/lifetime-target.txt
+```
+
 Updated **2026-12-02** after exact ANM sprite-wrapper adoption:
 `PixelAlignedSprite` **0x0045F5D0 / 52B** and `UnrotatedSprite`
 **0x0045FA10 / 55B** add **107B**. Ordinary callee-clean corner declarations
