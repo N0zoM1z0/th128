@@ -35089,3 +35089,49 @@ linkages = [
   { offset = 199, type = "REL32", symbol = "?Create@FreezeTrackedAreaManager@th128@@QAEPAUFreezeTrackedArea@2@PBUZunVec3@@MHH@Z", target = 0x410590 },
 ]
 frontier = true
+
+[units.freeze-mask-grid-add]
+artifact_kind = "linked-pe"
+source = "src/FreezeMaskGrid.cpp"
+support_sources = ["probes/freeze-mask-grid-context.cpp"]
+output_dir = "build/match-linked/FreezeMaskGrid"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "FreezeMaskGridProbe@20"
+functions = ["th128::FreezeMaskGrid::AddMask"]
+symbol = "?AddMask@FreezeMaskGrid@th128@@QAEXPBUZunVec3@@PBIHH@Z"
+target_address = 0x4106e0
+size = 308
+linkages = [
+  { offset = 21, type = "DIR32", symbol = "__real@4078000000000000", target = 0x4a6628 },
+  { offset = 35, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 58, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a65d8 },
+  { offset = 67, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+  { offset = 75, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x4a6620 },
+  { offset = 80, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 95, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a65a8 },
+  { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+]
+frontier = true
+
+[units.freeze-mask-grid-clear]
+artifact_kind = "linked-pe"
+source = "src/FreezeMaskGrid.cpp"
+support_sources = ["probes/freeze-mask-grid-context.cpp"]
+output_dir = "build/match-linked/FreezeMaskGrid"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "FreezeMaskGridProbe@20"
+functions = ["th128::FreezeMaskGrid::ClearMask"]
+symbol = "?ClearMask@FreezeMaskGrid@th128@@QAEXPBUZunVec3@@PBIHH@Z"
+target_address = 0x410820
+size = 312
+linkages = [
+  { offset = 21, type = "DIR32", symbol = "__real@4078000000000000", target = 0x4a6628 },
+  { offset = 35, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 58, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a65d8 },
+  { offset = 67, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+  { offset = 75, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x4a6620 },
+  { offset = 80, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 95, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a65a8 },
+  { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+]
+frontier = true

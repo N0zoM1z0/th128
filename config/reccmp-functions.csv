@@ -1759,3 +1759,5 @@ th128::FreezeTrackedAreaManager::Create,0x00410590,function
 th128::FreezeTrackedArea::InsertIntoLists,0x00410660,function
 th128::StartAvailableFreezePulse,0x004101D0,function
 th128::FreezePulse::Start,0x004102F0,function
+th128::FreezeMaskGrid::AddMask,0x004106E0,function
+th128::FreezeMaskGrid::ClearMask,0x00410820,function

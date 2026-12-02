@@ -4184,6 +4184,73 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Freeze bit-mask stamp/erase and signed conversion evidence (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: maintained
+`src/FreezeMaskGrid.cpp/.hpp` now covers **AddMask, 0x004106E0 / 308B**,
+and **ClearMask, 0x00410820 / 312B**. One new two-TU canonical family
+emits complete **303/307B** owners with eight observed address fields each;
+both fail strict owner-size comparison. They remain source frontiers.
+No shared executable input changed and no existing context was replayed.
+[Canonical comparisons/owners/fields](../.analysis/freeze-mask/canonical-results.json),
+[final cold build](../.analysis/freeze-mask/canonical-replay-final.log).
+
+Both operate on the original manager's **5376 words at +0x65DE4**, twelve
+words per pixel row and 448 rows, agreeing with the independently exact
+CbjIceGrid/count view. The position arrives in EAX; grid/mask/height/word
+width remain on the stack and both end RET 16. Five actual manager calls
+reference AddMask; ClearMask's sole call is 0x0040F1F9. Class/TU identity
+remains provisional. AddMask's complete 308B extent includes three loop
+alignment bytes absent from Ghidra's sparse 305B body. ClearMask includes
+one alignment NOP in its 312B body. Following twelve/eight INT3 bytes are
+outside the respective owners; neither has an external interior entry.
+[Attested reviews](../.analysis/tracked-area/neighbor-review.txt),
+[complete AddMask extent](../.analysis/freeze-mask/add-span.txt).
+
+The source mask uses `height` rows of `width` 32-bit words. Coordinates are:
+
+- Signed bit phase: `int(x + 384.0f - width*16) % 32`.
+- Left word: `int((double(x) + 192.0 - double(width)*16.0) * 0.03125)`.
+- Top pixel row: `int(double(y) - double(height)*0.5)`.
+
+Each source word contributes a right-shifted primary word and, only for
+positive bit phase, a left-shifted carry to the next word. Clip those two
+columns separately to 0..11 and each signed row through an unsigned 0..447
+check. This permits a visible carry when the primary word is just left of
+the grid. AddMask ORs both fragments; ClearMask ANDs their complements.
+Keep separate source loads across the two destination writes, as in the
+target; the source and destination pointer types can alias.
+
+The **384.0** phase bias and **192.0** destination bias are distinct.
+The phase uses signed remainder, not `& 31`. The byte reader independently
+confirms double payloads **0.03125 / 384.0 / 0.5** at
+0x004A6620/0x004A6628/0x004A65A8; 192.0/16.0 are the previously attested
+shared literals. The natural float phase expression still emits the target
+double-precision 384.0 memory operand under VC10. A forced double source
+expression instead emits FILD/FSUBP where the target uses FISUB. Thus a
+qword literal operand alone does not determine the source expression type.
+[Attested constants](../.analysis/tracked-area/mask-constants.txt).
+
+Completed private controls, all with the same profile and complete owners:
+
+| Source model | Add/Clear sizes | Observation |
+| --- | ---: | --- |
+| 2D array, unsigned stored row | 350/354B | VC10 folds signed-then-unsigned conversion into an inline control-word/FISTP path; only seven fields remain. |
+| 2D array, signed row and unsigned clipping | 316/320B | Restores all three `__ftol2_sse` calls/eight fields. |
+| Flat word index, base outside row guard | 304/308B | Restores a 0x10 local frame; forced double phase still uses FILD/FSUBP. |
+| Float phase, per-row base, signed row | **303/307B** | Maintained model; target FISUB and all literal identities emerge naturally, but full owner sizes differ. |
+| Explicit countdown/source offset | 300/304B | Compiler advances the source pointer instead of preserving the target's relative source index. |
+| Shared row index for source and destination | 312/320B | Larger 0x18 frame and different loop/alignment layout; rejected. |
+
+Private sources and `*-observations.json` are in `.analysis/freeze-mask/`.
+The initial array header is retained as `FreezeMaskGrid-2d.hpp`. The
+maintained canonical source has the final whitespace/comments and current
+receipt; historical controls were not rewritten to claim a pass.
+Remaining differences involve column-range branch combining, integer-index
+lifetimes and register reuse. A future control needs evidence for the
+original clipping helper/view or caller context. Do not repeat these row,
+array and countdown forms unchanged, or add padding to fill the size gap.
+
 ## Freeze pulse starts: complete 273B/211B source frontiers (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: two maintained entries
