@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Reconstruction goal remains active: original JP
+Updated **2026-12-03**. Reconstruction goal remains active: original JP
 v1.00a exact codegen first. Current totals are generated in
 [PROGRESS.md](PROGRESS.md); canonical ledgers and recipes are authoritative.
 
@@ -30,6 +30,24 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest exact destruction checkpoint
+
+`src/DebugMenuLifecycle.cpp/.hpp` and `DebugMenuOwnedPools.hpp` add complete
+exact **437B menu destruction** and **220B bullet-pool destruction**, and
+replace the **203B item-pool** comparison with actual entry ownership.
+One new fifteen-TU cold family passes **860B / 93 fields**. New exact credit
+is **657B**; the already exact item owner is not counted twice. Evidence:
+`.analysis/menu-lifecycle/canonical-results.json` and `canonical-replay.log`.
+The `item-manager-dtor` unit ID is retained with its new source/symbol/context.
+
+Real ThreadInf/GuiVmStorage members generate the unwind state and final
+vtable/Stop naturally. Explicit cached pointers match global destruction;
+real BulletItemMini/IlItemEntry arrays generate the vector cleanup. A C
+fastcall unlink boundary gives the target's omitted array-owner unwind frames;
+original language linkage is a source hypothesis. All failed controls and
+that distinction are recorded in the latest knowledge entry. No fake provider
+bodies or register hints were added, and existing shared inputs were unchanged.
+
 ## Latest allocation/release checkpoint
 
 `src/DebugMenuAllocation.cpp/.hpp` adds exact allocation **0x00411340 /
@@ -42,7 +60,8 @@ emitted 69B with a private EBX registration receiver. No existing accepted
 input changed. Evidence: `.analysis/menu-allocation/canonical-results.json`
 and `canonical-replay.log`.
 
-The 437B destruction body remains an opaque observed stack-receiver API.
+Those allocation/release contexts retain their observed opaque stack-receiver
+API; the 437B body is now exact in its separate real-member context above.
 The neighboring 0x00411390 / 18B deleting-helper hypothesis is uncredited;
 do not manufacture its pointer return. Original retention/class hierarchy
 and native product closure remain separate from exact comparisons.
@@ -197,16 +216,16 @@ The nearby allocation/release entries are now exact. The database had no
 functions at those entries; the successful explicit 130B physical review is
 `.analysis/menu-draw/nearby-span.txt`. Keep 0x00411390 uncredited.
 
-The next useful dependency is the real **0x00411100 / 437B destructor**,
-already fully reviewed in `.analysis/menu-debug/loader-review.txt`. It cuts
-both chains under supervisor locks, destroys GUI/player/bullet/enemy/item/text
-objects, frees VM extra data, clears the menu global and destroys ThreadInf.
-Use real member/provider and unwind evidence before choosing its source type;
-the current free API declaration only models the observed call boundary.
+The 437B body is now exact with real member ownership. The next useful task
+is to reconcile the exact constructor **0x00410FA0 / 155B** and existing
+68/18B allocation/release consumers with this member model. Their current
+Ow5 and free-API views remain separate diagnostic contexts. Ordinary C++
+delete can then test whether the uncredited **0x00411390 / 18B** fragment
+is a generated deleting helper, without fabricating a pointer return.
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-allocation/destructor-review.txt review 0x00411100
+  .analysis/menu-lifecycle/ctor-review.txt review 0x00410FA0
 ```
 
 The loader has now been reconstructed with real factory providers. Its

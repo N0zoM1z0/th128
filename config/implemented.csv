@@ -984,7 +984,7 @@ InterpolateVector
 InvertTextImageAlpha
 IsWindowMinimized
 ItemManager::OnTickGate
-ItemManager::~ItemManager
+th128::DebugMenuItemPool::~DebugMenuItemPool
 Laser::TickFade
 LaserA::MoveStep
 LaserB::MoveStep
@@ -1772,3 +1772,5 @@ th128::DebugMenuDrawing::Draw
 CbdCb411bc0
 th128::CreateDebugMenuOwner
 th128::ReleaseDebugMenuOwner
+th128::DebugMenuLifecycle::~DebugMenuLifecycle
+th128::DebugMenuBulletPool::~DebugMenuBulletPool

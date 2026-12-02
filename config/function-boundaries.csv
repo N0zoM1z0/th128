@@ -233,7 +233,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004082C0,0x004082FD,reviewed,high,ow14-reset-bullet-manager-boundary,target-exact
 0x00408300,0x0040832D,reviewed,high,ow22-preload-bullet-anm-boundary,target-exact
 0x00408330,0x00408364,reviewed,high,ow19-release-bullet-anm-boundary,target-exact
-0x00408370,0x0040844B,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00408370..0x0040844B (220 bytes) ends with ret; then padding-then-start 0x00408450
+0x00408370,0x0040844B,reviewed,high,bullet-pool-dtor-boundary,"Complete attested 220B owner, four callers/call sites, no external interior entry, four following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00408450,0x00408514,reviewed,high,eba-create-bullet-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00408520,0x00408532,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00408520..0x00408532 (19 bytes) ends with ret; then padding-then-start 0x00408540; WEAK: no call, jump, pointer or vtable reference found"
 0x00408540,0x0040855C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00408540..0x0040855C (29 bytes) ends with ret; then padding-then-start 0x00408560
@@ -433,7 +433,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410F80,0x00410F9E,reviewed,high,actor-control-player-enable-boundary,"Complete 31B owner, sole call from 0x004115D0 within 0x004113D0, no external interior entry, one following INT3 byte before the exact menu constructor. Attested .analysis/effect-motion/next-owner-review.txt."
 0x00410FA0,0x0041103A,reviewed,high,ow5-menu-owner-ctor-boundary,target-exact
 0x00411040,0x004110F3,reviewed,high,cbd-reg-411040-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
-0x00411100,0x004112B4,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00411100..0x004112B4 (437 bytes) ends with ret; then padding-then-start 0x004112C0
+0x00411100,0x004112B4,reviewed,high,debug-menu-dtor-boundary,"Complete attested contiguous 437B owner 0x00411100..0x004112B4, eleven following INT3 bytes; three physical callers in .analysis/menu-draw/nearby-span.txt, no external interior entry. Full instructions .analysis/menu-debug/loader-review.txt."
 0x004112C0,0x004112C7,reviewed,high,debug-menu-load-thread-boundary,"Complete 8B owner: CALL loader, XOR EAX,EAX, plain RET. Address taken at 0x004116EA; no external interior reference; eight following INT3 bytes. Attested .analysis/menu-debug/thread-entry-span.txt."
 0x004112D0,0x0041133C,reviewed,high,debug-menu-load-boundary,"Complete contiguous 109B owner ending in plain RET, sole call from the 8B load-thread entry, no external interior reference, three following INT3 bytes. Attested .analysis/menu-debug/loader-review.txt."
 0x00411340,0x00411383,reviewed,medium,debug-menu-create-boundary,"Complete 68B explicit physical owner 0x00411340..0x00411383, followed by twelve INT3 bytes. Unreferenced and absent from database function inventory; no external interior entry in the attested 130B nearby review. .analysis/menu-draw/nearby-span.txt."
@@ -965,7 +965,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004282F0,0x00428317,reviewed,high,IlItemEntry_ctor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00428320,0x0042835E,reviewed,high,IlItemEntry_dtor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00428360,0x00428423,reviewed,high,cbd-reg-428360-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
-0x00428430,0x004284FA,reviewed,high,item-manager-dtor-boundary,exact
+0x00428430,0x004284FA,reviewed,high,item-manager-dtor-boundary,"Complete attested 203B owner, four callers/call sites, no external interior entry, five following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00428500,0x004285C3,reviewed,high,eba-create-laser-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004285D0,0x004285E2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004285D0..0x004285E2 (19 bytes) ends with ret; then padding-then-start 0x004285F0; WEAK: no call, jump, pointer or vtable reference found"
 0x004285F0,0x0042860C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004285F0..0x0042860C (29 bytes) ends with ret; then padding-then-start 0x00428610

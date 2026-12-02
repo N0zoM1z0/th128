@@ -16,6 +16,60 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Real menu/global-pool destruction: 860B exact (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL /EHsc`: complete menu destructor
+**0x00411100 / 437B**, bullet-pool destructor **0x00408370 / 220B** and
+item-pool destructor **0x00428430 / 203B** reproduce all **860B / 93 address
+fields**, including the menu's authenticated owner-qualified EH-handler field.
+The first two are new exact owners (**657B**); the item owner replaces the
+older ItemWave1 placeholder-probe context without additional exact credit.
+[Canonical full comparisons](../.analysis/menu-lifecycle/canonical-results.json),
+[cold replay](../.analysis/menu-lifecycle/canonical-replay.log).
+
+`DebugMenuLifecycle` uses real ThreadInf at +0x10 and GuiVmStorage at +0x2C8.
+Their implicit destruction produces the two-member unwind state, VM extra-data
+free/clear at outer +0x774, real ThreadInf vtable store and Stop. Explicit
+cached object pointers reproduce GUI/player/bullet/enemy/item/sound destruction
+and deallocation. Existing real GUI, player, enemy and sound providers remain
+in the context; their own unresolved exactness is not inferred from this owner.
+[Menu instructions](../.analysis/menu-debug/loader-review.txt).
+
+The pool views use actual BulletItemMini and IlItemEntry arrays, with the
+observed 2001/716 counts and 0x11B8/0xA40 strides. Bullet cleanup calls real
+AnmManager resource marking before entry destruction. Item size 0x1CAB24
+includes the known counter tail. The target calls the EH vector-destructor
+iterator, rather than a hand-written or padded cleanup loop.
+[Pool and bullet-entry instructions](../.analysis/menu-lifecycle/owned-managers-review.txt).
+
+The unlink interface must be visible to these array-owning callers as not
+introducing C++ unwind cleanup under the selected VC10 `/EHsc` model. A
+C-linkage fastcall declaration gives the observed ECX-chain/EDX-entry call
+and complete target code. Original language linkage and identifiers remain
+hypotheses; absence of owner unwind frames alone does not recover their exact
+source spelling. This is an observed out-of-line interface, with no invented
+body, register clobber, noinline/nothrow attribute or changed compiler profile.
+
+Bounded private controls isolate that decision:
+
+- Ordinary delete expressions with legacy real-provider views: 440B/45 fields.
+- Cached destruction/deallocation: 434B/45 fields; the remaining three bytes
+  track bullet/item receiver conventions, not missing member cleanup.
+- Real entry-array models with a C++-visible unlink path: menu 435B, pools
+  285/268B. Both pools acquire 65B of unwind frame absent from the target.
+- The observed C interface with the same real members/providers: complete
+  437/220/203B and all 45/25/23 fields pass. The negative controls remain in
+  `initial-*`, `cached-*`, `real-pools-*`; final private evidence is
+  `complete-pools-compare.log` under `.analysis/menu-lifecycle/`.
+
+Only the new fifteen-TU canonical family was cold-built. No existing source,
+shared header or support profile changed; the item recipe moved to this real
+primary owner. Old ItemWave1 source and historical results remain untouched.
+The earlier allocation/release recipes still use their observed opaque
+437B interface and were not silently joined across source-type views. A next
+useful exact task is to reconcile the real constructor and consumers, and
+let normal C++ deletion test the uncredited 0x00411390 helper hypothesis.
+
 ## Debug-menu allocation/release: 86B exact and registration ABI (2026-12-02)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: allocation **0x00411340 /

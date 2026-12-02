@@ -771,7 +771,7 @@ IlPlayerMgr::GetF7C,0x004282A0,function
 IlItemEntry::IlItemEntry,0x004282F0,function
 IlItemEntry::~IlItemEntry,0x00428320,function
 CbdReg428360,0x00428360,function
-ItemManager::~ItemManager,0x00428430,function
+th128::DebugMenuItemPool::~DebugMenuItemPool,0x00428430,function
 EbaCreateLaserMgr,0x00428500,function
 IlRet0_4293C0,0x004293C0,function
 th128::EnemyDropPosition::CreateItem,0x004293D0,function
@@ -1773,3 +1773,5 @@ th128::DebugMenuDrawing::Draw,0x004118A0,function
 CbdCb411bc0,0x00411BC0,function
 th128::CreateDebugMenuOwner,0x00411340,function
 th128::ReleaseDebugMenuOwner,0x004113B0,function
+th128::DebugMenuLifecycle::~DebugMenuLifecycle,0x00411100,function
+th128::DebugMenuBulletPool::~DebugMenuBulletPool,0x00408370,function
