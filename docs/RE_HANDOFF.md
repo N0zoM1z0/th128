@@ -40,6 +40,22 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest Bomb activation checkpoint: `ActivateBombState`, **0x00407810 / 159B**,
+unit `bomb-state-activate`, is exact with all eight fields. The expanded
+BombState layout was checked against all three existing header consumers:
+**four cold families / 384B / 22 fields**, zero differences. This is the
+current input evidence for constructor/tick/factory as well as activation:
+`.analysis/bomb-activate/canonical-replay.log`.
+
+The real `StartBombEffect` source in the same TU is a maintained frontier:
+target **0x00407A70 / 478B / 20 fields**, candidate **532B / 21 fields**,
+strict size rejection. It expands Chain::CreateAndRegisterCalcImmediate and
+has an extra RegisterCalc field. Next join genuine generic screen-effect
+callers/visibility while retaining existing profiles; avoid noinline hints.
+Evidence: `.analysis/bomb-activate/start-canonical-observations.json` and
+the target/constant reads under `.analysis/bomb-state/start-effect-*`.
+The **471B updater at 0x00407C50** remains a separate open owner.
+
 Latest Bomb factory checkpoint: `CreateBombState`, **0x00407700 / 108B**,
 canonical `bomb-state-factory`, passed one cold family / seven fields with
 zero differences. It uses the natural inline constructor view in
@@ -47,8 +63,8 @@ zero differences. It uses the natural inline constructor view in
 `src/BombState.cpp`. These isolated definitions are not a native-product link
 plan. Evidence: `.analysis/bomb-factory-inline/canonical-replay.log`.
 Only new executable inputs changed; no prior accepted consumer was affected.
-Next useful lifecycle scope is **159B activation at 0x00407810**, or the
-reviewed **471B effect updater at 0x00407C50**.
+Activation is subsequently accepted above; the effect-start and advancing
+updater bodies remain the next lifecycle scope.
 
 Latest Bomb tick checkpoint: `TickBombState`, **0x00407790 / 70B**, unit
 `bomb-state-tick`, uses a nonzero active guard and a state switch. Its four
@@ -58,8 +74,7 @@ families: **107B / seven fields**, zero differences. Log:
 at **0x00407C50 / 471B** has a verified one-stack-pointer / integer / RET 4
 interface, but no maintained implementation yet. Full reviewed factory,
 callback and activation entries are in `.analysis/bomb-state/callback-review.txt`.
-The factory is subsequently accepted above. The **159B bomb activation at
-0x00407810** still needs source and complete exact comparison.
+The factory and activation are subsequently accepted above.
 
 Latest Bomb checkpoint: `BombState::BombState`, **0x00407460 / 47B**,
 canonical `bomb-state-constructor`, passed one-owner / three-field cold replay.

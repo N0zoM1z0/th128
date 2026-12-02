@@ -1731,3 +1731,5 @@ BombState::BombState
 DestroyBombGlobal
 TickBombState
 CreateBombState
+ActivateBombState
+StartBombEffect

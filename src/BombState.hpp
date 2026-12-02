@@ -1,6 +1,8 @@
 #pragma once
 
-#include "AnmVm.hpp"
+#include "AnmManager.hpp"
+
+struct ChainElem;
 
 struct BombState
 {
@@ -9,9 +11,14 @@ struct BombState
     ZunTimer timer14;
     ZunTimer timer28;
     int active;
-    unsigned char unknown040[0x4C - 0x40];
+    AnmId effectId, unknownId, worldId;
     AnmVm vm;
-    unsigned char unknown534[0x558 - 0x534];
+    void *allocation534;
+    void *background538;
+    ZunVec3 position;
+    float radius, duration;
+    int cardActive;
+    ChainElem *extraChain;
 
     BombState();
 };

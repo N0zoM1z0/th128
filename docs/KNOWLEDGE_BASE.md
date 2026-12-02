@@ -4184,6 +4184,46 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb activation exact; effect-start source exposes a Chain inlining gap (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `ActivateBombState`,
+**0x00407810..0x004078AE / 159B**, is exact. It rejects an active Bomb,
+sets active state and resets its timer, snapshots CardInf's active/60-frame
+condition into +0x550, pans SFX 46 from player X, and starts the effect for
+the zero combined mode. The object layout now names the three ANM IDs,
+position at +0x53C, scalar fields +0x548/+0x54C and snapshot at +0x550,
+without changing the 0x558B size. The 0x004B8934 view here is the maintained
+CardInf, whose timer current is +0x28 and flags/bonus are +0x7C/+0x80.
+
+The EAX-argument effect-start provider is real C++ in `src/BombActivate.cpp`,
+not a custom-register ABI declaration. Its ordinary source body gives LTCG
+the target interface used by the activation caller. It creates both ANMs,
+sets the player's protection timer to 200, copies player position, updates
+the card bonus flags, performs both observed counter increments and creates
+the real 0x44B screen-shake object/Chain callback. Attested constants are
+32.0f, 10.0f and 200.0f:
+`.analysis/bomb-state/start-effect-{review,constants}.txt`.
+
+`StartBombEffect` remains frontier `bomb-effect-start`: target **478B /
+20 reviewed fields**, current complete public contribution **532B / 21
+fields**. Canonical comparison rejects size before field replay; no exact
+credit or cropped comparison is used. The candidate has an extra direct
+`Chain::RegisterCalc` call because CreateAndRegisterCalcImmediate expands
+where the target retains its 84B helper call. Next investigate genuine
+callers/visibility, such as the existing generic screen-effect Start body;
+do not add noinline/register hints or change the pinned Chain profile just
+to retain that call. Evidence: `.analysis/bomb-activate/start-canonical-error.txt`
+and `start-canonical-observations.json`. The 471B advancing updater remains
+separate and unreconstructed.
+
+Canonical cold scope covers the changed header's three accepted consumers
+(constructor, tick and factory) plus activation: **four families / 384B /
+22 fields**, all zero differences. Log:
+`.analysis/bomb-activate/canonical-replay.log`. No existing timer, SoundManager,
+ANM, EnemyDeath or Chain executable input/profile changed. The initial private
+binding mistakes are retained separately from corrected, strict private
+results in `.analysis/bomb-activate/{unit-reviewed,reviewed-result}.json`.
+
 ## Bomb factory needs the inline constructor view (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `CreateBombState` at

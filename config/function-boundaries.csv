@@ -192,7 +192,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407790,0x004077D5,reviewed,high,bomb-state-tick-boundary,Complete 0x00407790..0x004077D5; callback address at 0x004074D0; no external interior reference and following INT3 padding. .analysis/bomb-state/callback-review.txt.
 0x004077E0,0x004077E5,reviewed,high,bullet-ret1-4077e0-boundary,target-exact
 0x004077F0,0x0040780A,reviewed,medium,bomb-global-destroy-boundary,"Full 0x004077F0..0x0040780A; INT3 neighbors, no external interior or known incoming references. .analysis/vector-last-neighbor.txt."
-0x00407810,0x004078AE,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00407810..0x004078AE (159 bytes) ends with ret; then padding-then-start 0x004078B0
+0x00407810,0x004078AE,reviewed,high,bomb-state-activate-boundary,Full 0x00407810..0x004078AE; two calls from 0x0043B680; no external interior entry and INT3 tail. .analysis/bomb-state/callback-review.txt.
 0x004078B0,0x004078F5,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004078B0..0x004078F5 (70 bytes) ends with ret; then padding-then-start 0x00407900; WEAK: no call, jump, pointer or vtable reference found"
 0x00407900,0x00407905,reviewed,high,bullet-ret1-407900-boundary,target-exact
 0x00407910,0x00407912,reviewed,high,bullet-ret0-407910-boundary,target-exact
@@ -208,7 +208,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407A30,0x00407A36,reviewed,high,enemy-mgr-get-field-65ddc-boundary,target-exact
 0x00407A40,0x00407A4C,reviewed,high,enemy-mgr-set-flag-6b1fc-bit2-boundary,target-exact
 0x00407A50,0x00407A69,reviewed,high,enemy-mgr-trigger-6b200-boundary,target-exact
-0x00407A70,0x00407C4D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00407A70..0x00407C4D (478 bytes) ends with ret; then padding-then-start 0x00407C50
+0x00407A70,0x00407C4D,reviewed,high,bomb-effect-start-boundary,"Full 0x00407A70..0x00407C4D; one activation caller, no external interior entry and INT3 tail. .analysis/bomb-state/start-effect-review.txt."
 0x00407C50,0x00407E26,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00407C50..0x00407E26 (471 bytes) ends with ret; then padding-then-start 0x00407E30
 0x00407E30,0x00407E35,reviewed,high,bullet-ret1-407e30-boundary,target-exact
 0x00407E40,0x00407E42,reviewed,high,bullet-ret0-407e40-boundary,target-exact
