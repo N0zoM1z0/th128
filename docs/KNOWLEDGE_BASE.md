@@ -16,6 +16,33 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Global pool release: two real 29B owners exact (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL /EHsc`: bullet release
+**0x00408540 / 29B** and item release **0x004285F0 / 29B** reproduce their
+complete primary contributions and all **six DIR32/REL32 fields**. New
+`DebugPoolRelease.cpp` caches each real pool pointer, checks it, explicitly
+destroys it and calls operator delete. The actual pool destructors retain
+the target EAX receiver. One new sixteen-TU cold family supplies the real
+providers; no accepted executable inputs changed.
+[Strict full comparisons](../.analysis/pool-global-release/canonical-results.json),
+[cold build and comparison log](../.analysis/pool-global-release/canonical-replay.log).
+
+Ordinary `delete g_pool` emits 28B: load EAX first, save/copy ESI and call
+the destructor directly. Caching and explicit destruction generate the
+target's 29B sequence: save ESI, load/test ESI, move it into EAX, destroy
+and deallocate. Both targets have one call from DebugMenu Update, no external
+interior references and three following INT3 bytes.
+[Bullet release review](../.analysis/bullet-item-lifetime/pool-consumers-review.txt),
+[item release review](../.analysis/bullet-item-lifetime/item-release-review.txt),
+[rejected delete-expression owner inventory](../.analysis/pool-global-release/delete-expression-results.json).
+
+The nearby 19B helper at 0x00408520 remains a generated-deletion hypothesis,
+not an authored pointer-return body or accepted owner. An ordinary delete
+context emits a generic 31B helper with a flags test; the target omits that
+test. Actual factory/deletion context is the next useful evidence.
+[Target helper span](../.analysis/pool-global-release/bullet-helper-span.txt).
+
 ## Bullet entry lifetime from actual members: 137B exact (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: constructor **0x00408120 /

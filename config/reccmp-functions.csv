@@ -1778,3 +1778,5 @@ th128::DebugMenuBulletPool::~DebugMenuBulletPool,0x00408370,function
 th128::DebugMenuLifecycle::ScalarDeletingDestructor,0x00411390,function
 th128::BulletEntryLifecycle::BulletEntryLifecycle,0x00408120,function
 th128::BulletEntryLifecycle::~BulletEntryLifecycle,0x00408170,function
+th128::DestroyDebugBullets,0x00408540,function
+th128::DestroyDebugItems,0x004285F0,function

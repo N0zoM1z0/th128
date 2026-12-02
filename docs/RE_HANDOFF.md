@@ -30,6 +30,20 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest global-release checkpoint
+
+`src/DebugPoolRelease.cpp/.hpp` adds exact **29B bullet release** at
+0x00408540 and **29B item release** at 0x004285F0, using cached real pool
+pointers and explicit destruction/deallocation. One new sixteen-TU cold
+family passes **58B / six fields**; existing accepted inputs are unchanged.
+Ordinary delete expressions emit 28B and remain rejected. Evidence:
+`.analysis/pool-global-release/canonical-results.json` and
+`canonical-replay.log`.
+
+The nearby 19B bullet helper is still unaccepted: ordinary delete alone
+emits a generic 31B flags-testing helper. Review actual factory context;
+do not author a pointer-return helper to imitate generated code.
+
 ## Latest bullet-entry lifetime checkpoint
 
 `src/BulletEntryLifecycle.cpp/.hpp` supplies exact **74B construction**
@@ -242,11 +256,14 @@ functions at those entries; the successful explicit 130B physical review is
 and classified as compiler-generated.
 
 Construction, destruction and their allocation/deletion consumers now agree
-on the real member model, including the bullet entry lifetime. Next inspect
-the bullet-pool factory **0x00408450 / 197B** and global release
-**0x00408540 / 29B**. The existing factory is exact through an older opaque
-entry view; the real pool/entry type can now replace that context. Review
-both target owners before editing, and retain complete callback identities.
+on the real member model, including the bullet entry lifetime and both
+global releases. The next scope is the bullet-pool factory **0x00408450 /
+197B**, still exact through an older opaque entry view and placeholder probe.
+The real pool/entry type can now replace that context. Attested review is
+`.analysis/bullet-item-lifetime/pool-consumers-review.txt`; preserve its full
+197B, EH handler, constructor/destructor callback identities and EDI startup
+receiver. Actual startup already exists in OpusWave22. The 19B deletion
+fragment at 0x00408520 may need this factory context to specialize its flags.
 
 The large Update/Draw gaps still need source/caller evidence rather than
 repeating their recorded controls. The unlink C-interface hypothesis remains

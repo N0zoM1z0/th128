@@ -192,6 +192,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00408330,AnmSlots::ReleaseBullet,53,exact,100.00,ow19-release-bullet-anm,linked-pe cold replay exact match (53B)
 0x00408370,th128::DebugMenuBulletPool::~DebugMenuBulletPool,220,exact,100.00,bullet-pool-dtor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay, zero byte differences (.analysis/menu-lifecycle/canonical-results.json)."
 0x00408450,EbaCreateBulletMgr,197,exact,100.00,eba-create-bullet-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x00408540,th128::DestroyDebugBullets,29,exact,100.00,debug-pool-release-bullets,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
@@ -743,6 +744,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00428360,CbdReg428360,196,exact,100.00,cbd-reg-428360,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00428430,th128::DebugMenuItemPool::~DebugMenuItemPool,203,exact,100.00,item-manager-dtor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay, zero byte differences (.analysis/menu-lifecycle/canonical-results.json)."
 0x00428500,EbaCreateLaserMgr,196,exact,100.00,eba-create-laser-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x004285F0,th128::DestroyDebugItems,29,exact,100.00,debug-pool-release-items,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
 0x004293C0,IlRet0_4293C0,3,exact,100.00,IlRet0_4293C0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429770,th128::Zc5ClearActiveItems,385,exact,100.00,zc5-clear-active-items,exact
 0x00429900,IlIsNZ0::IsNonZero,8,exact,100.00,IlIsNZ0_IsNonZero,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe

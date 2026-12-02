@@ -236,7 +236,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00408370,0x0040844B,reviewed,high,bullet-pool-dtor-boundary,"Complete attested 220B owner, four callers/call sites, no external interior entry, four following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00408450,0x00408514,reviewed,high,eba-create-bullet-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00408520,0x00408532,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00408520..0x00408532 (19 bytes) ends with ret; then padding-then-start 0x00408540; WEAK: no call, jump, pointer or vtable reference found"
-0x00408540,0x0040855C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00408540..0x0040855C (29 bytes) ends with ret; then padding-then-start 0x00408560
+0x00408540,0x0040855C,reviewed,high,debug-pool-release-bullets-boundary,"Complete attested 29B owner 0x00408540..0x0040855C, no external interior reference, one direct call from DebugMenu Update and three following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt and item-release-review.txt."
 0x00408560,0x004085C9,reviewed,high,bullet-bounds-tall-boundary,target-exact
 0x004085D0,0x00408639,reviewed,high,bullet-bounds-normal-boundary,target-exact
 0x00408640,0x00408D4B,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 23 bytes past 0x00408D34; state applies to the proposed extent. start padding; refs callx1; descent body 0x00408640..0x00408D4B (1804 bytes) ends with table; then padding-then-start 0x00408D50; tables 0x00408D38+20; 1 filler hole(s)
@@ -968,7 +968,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00428430,0x004284FA,reviewed,high,item-manager-dtor-boundary,"Complete attested 203B owner, four callers/call sites, no external interior entry, five following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00428500,0x004285C3,reviewed,high,eba-create-laser-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004285D0,0x004285E2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004285D0..0x004285E2 (19 bytes) ends with ret; then padding-then-start 0x004285F0; WEAK: no call, jump, pointer or vtable reference found"
-0x004285F0,0x0042860C,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004285F0..0x0042860C (29 bytes) ends with ret; then padding-then-start 0x00428610
+0x004285F0,0x0042860C,reviewed,high,debug-pool-release-items-boundary,"Complete attested 29B owner 0x004285F0..0x0042860C, no external interior reference, one direct call from DebugMenu Update and three following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt and item-release-review.txt."
 0x00428610,0x00429117,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 39 bytes past 0x004290F0; state applies to the proposed extent. start padding; refs callx1; descent body 0x00428610..0x00429117 (2824 bytes) ends with table; then padding-then-start 0x00429120; tables 0x004290F4+36; 1 filler hole(s)
 0x00429120,0x00429206,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00429120..0x00429206 (231 bytes) ends with ret; then padding-then-start 0x00429210
 0x00429210,0x00429359,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00429210..0x00429359 (330 bytes) ends with ret; then padding-then-start 0x00429360; 1 filler hole(s)
