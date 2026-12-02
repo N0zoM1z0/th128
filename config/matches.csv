@@ -1129,6 +1129,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00451930,FindTextImageFormat,55,exact,100.00,text-image-find-format,"Cold VC10 /GL linked-PE replay (55B, 3 DIR32 fields, 0 diffs)."
 0x00451990,AddTextColor4444,42,exact,100.00,text-image-add-color-4444,"Cold VC10 /GL linked-PE replay (42B, 0 fields, 0 diffs)."
 0x00451DB0,TextImage::SetAlpha,150,exact,100.00,text-image-set-alpha,"Cold VC10 /GL linked-PE replay (150B, 0 fields, 0 diffs)."
+0x00452150,TextImage::CopyFromSurface,224,exact,100.00,text-image-copy-from-surface,"Cold pinned VC10 RTM /GL linked comparison: complete 224B public primary-TU PDB contribution, all four cookie/copy fields and zero byte differences in the real font context. No source or profile change."
+0x00452230,TextImage::CopyToSurface,224,exact,100.00,text-image-copy-to-surface,"Cold pinned VC10 RTM /GL linked comparison: complete 224B public primary-TU PDB contribution, all four cookie/copy fields and zero byte differences in the real font context. No source or profile change."
 0x004525A0,CreateOffscreenA1R5G5B5Texture,37,exact,100.00,text-image-create-offscreen-texture,"Cold VC10 /GL linked-PE replay (37B, 2 DIR32 fields, 0 diffs)."
 0x004525D0,InitializeTextFonts,516,exact,100.00,text-fonts-initialize,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary with /O2 /Oy- /GL RNG support; current three-source cold linked context; complete 516-byte primary PDB contribution and all 32 address fields replayed with zero differences; .analysis/text-image-lifetime-final-results.json.
 0x004527E0,DestroyTextFonts,83,exact,100.00,text-fonts-destroy,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary with /O2 /Oy- /GL RNG support; current three-source cold linked context; complete 83-byte primary PDB contribution and all 10 address fields replayed with zero differences; .analysis/text-image-lifetime-final-results.json.
@@ -1325,6 +1327,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00461760,AdcwAnmManager::DrawTriangleStrip2D,335,exact,100.00,adcw_draw_triangle_strip_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_strip_2d.json
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
+0x004630F0,GetAnmVmDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
 0x00463750,AmcAnmManager::AmcAnmManager,2763,exact,100.00,amc-anm-manager-ctor,Cold pinned VC10 /GL /EHsc linked-PE replay; complete 2763-byte primary-TU PDB contribution; all 129 reviewed fields replay with zero byte differences.
 0x00464240,EbfAnmMgr::~EbfAnmMgr,223,exact,100.00,ebf-anm-mgr-dtor,compare-linked-function.py --unit ebf-anm-mgr-dtor
 0x00464510,AnmHelpers::NormalizeTextureFormat,40,exact,100.00,anm-normalize-texture-format,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 40-byte public primary-TU PDB contribution and all 2 reviewed address fields; zero byte differences.
@@ -1567,5 +1570,3 @@ address,name,size,status,match_percent,unit,evidence
 0x004707D0,EclStack::Pop,83,exact,100.00,ecl-stack-pop,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470830,EclStack::AllocFrame,64,exact,100.00,ecl-stack-alloc-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470870,EclStack::FreeFrame,41,exact,100.00,ecl-stack-free-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x00452150,TextImage::CopyFromSurface,224,exact,100.00,text-image-copy-from-surface,"Cold pinned VC10 RTM /GL linked comparison: complete 224B public primary-TU PDB contribution, all four cookie/copy fields and zero byte differences in the real font context. No source or profile change."
-0x00452230,TextImage::CopyToSurface,224,exact,100.00,text-image-copy-to-surface,"Cold pinned VC10 RTM /GL linked comparison: complete 224B public primary-TU PDB contribution, all four cookie/copy fields and zero byte differences in the real font context. No source or profile change."

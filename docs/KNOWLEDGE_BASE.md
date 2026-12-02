@@ -13128,6 +13128,29 @@ body and register convention agree. Full target and diagnostic evidence:
 `.analysis/anm-mode1-cleanup/wrappers-target.txt`, `observations.json` and
 `anm-sprite-rotated-diff.txt`.
 
+## ANM draw-position constructor recovers the remaining X addition (2026-12-02)
+
+`GetAnmVmDrawPosition`, **0x004630F0 / 108B**, uses two rounded three-float
+vector sums: secondary + position, then alternate. A local vector value
+class derived from the existing `ZunVec3` POD, with an ordinary three-float
+constructor, recovers the target's X load/add order. The prior aggregate
+return already matched every other byte but reversed the memory operands
+at +0x34..+0x3B. Earlier plain value-construction and operator spellings did
+not resolve those eight differences; the constructed derived value does.
+This source representation does not establish the original class hierarchy.
+
+The complete direct Ghidra review finds one 108B range, no external interior
+entries, four calls from the draw dispatcher, and a plain RET. In this LTCG
+context the VM is in ECX and the hidden three-float result is in EAX. There
+are no linked fields. Target evidence:
+`.analysis/anm-mode1-cleanup/position-target.txt`; private owner comparison:
+`.analysis/anm-position-value/result.json`. Canonical adoption retains all
+157 prior affected claims: **158 complete owners / 31 cold families / 718
+fields**, zero differences. The current receipts and exhaustive consumer
+scope were checked after the final family. Evidence in the same directory:
+`canonical-scope.json`, `canonical-results.json`, `canonical-replay.log` and
+`final-audit.txt`. No unchanged family was replayed.
+
 ## TextImage surface copies recovered: 448B exact in the real font context (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM: **CopyFromSurface,

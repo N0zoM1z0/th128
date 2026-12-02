@@ -71,14 +71,19 @@ namespace
         } channels;
     };
 
-    inline ZunVec3 AddDrawVectors(const ZunVec3 &left, const ZunVec3 &right)
+    struct DrawVector : ZunVec3
     {
-        ZunVec3 result = {
-            left.x + right.x,
-            left.y + right.y,
-            left.z + right.z
-        };
-        return result;
+        DrawVector(float xx, float yy, float zz)
+        {
+            x = xx;
+            y = yy;
+            z = zz;
+        }
+    };
+
+    inline DrawVector AddDrawVectors(const ZunVec3 &left, const ZunVec3 &right)
+    {
+        return DrawVector(left.x + right.x, left.y + right.y, left.z + right.z);
     }
 }
 
