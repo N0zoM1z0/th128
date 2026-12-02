@@ -4184,6 +4184,41 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb construction preserves member initialization before whole-object clear (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x00407460..0x0040748E / 47B** owner is reproduced by the ordinary
+`BombState` constructor in `src/BombState.cpp`. Two real `ZunTimer` members
+at +0x14/+0x28 clear bit 0 at +0x24/+0x38, then the real `AnmVm` member
+at +0x4C is constructed. The constructor body clears all **0x558B**, sets
+flag bit 1 at +0 and stores this in the global at **0x004B892C**.
+The member initialization being overwritten is an observed source/lifetime
+pattern, not padding introduced for code generation. Known source types
+leave the unrecovered fields as layout-only byte ranges.
+
+The natural placement-new caller gives LTCG the target ESI receiver and EAX
+return without register or ABI hints. `src/AnmVm.cpp` is a normal support
+object, consistent with the existing normal-COFF constructor evidence; this
+experiment grants no new claim to that support object's code. The Bomb owner
+retains `/GL`. The complete primary-TU PDB owner and all **three fields**
+(AnmVm constructor, memset, global pointer) pass with zero differences in
+`.analysis/bomb-state/result.json`; target review:
+`.analysis/vector-scale-neighbor.txt`. No known incoming or external interior
+reference exists; the boundary remains medium confidence. Original class
+name and unknown field meanings remain provisional.
+Canonical unit `bomb-state-constructor` subsequently passed its complete cold
+replay (one owner / three fields), retained in
+`.analysis/bomb-state/canonical-replay.log`. Existing shared inputs and
+accepted consumers were unchanged; no unrelated replay was needed.
+
+Neighbor **0x004077F0 / 27B** conditionally destroys the global at 0x004B892C
+through **0x00407550**, then calls operator delete at **0x004729EC**.
+It is an observation only, not an accepted source owner. Review:
+`.analysis/vector-last-neighbor.txt`. The separate **0x004071C0 / 62B**
+review selects a 0x118-stride viewport record at +0x204, invokes Set2DView
+at 0x00435090 and the device's SetViewport, then saves the index at +0x550;
+see `.analysis/vector-neighbor-review.txt`. Its source and context remain open.
+
 ## Normalize then scale uses an ordinary three-argument stdcall source (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: complete owner

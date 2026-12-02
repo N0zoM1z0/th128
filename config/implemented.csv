@@ -1727,3 +1727,4 @@ TextImage::CopyFromSurface
 TextImage::CopyToSurface
 TextImage::AlphaBlendToSurface
 NormalizeScaledVector
+BombState::BombState

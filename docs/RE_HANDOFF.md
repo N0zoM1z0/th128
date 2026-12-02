@@ -40,6 +40,14 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest Bomb checkpoint: `BombState::BombState`, **0x00407460 / 47B**,
+canonical `bomb-state-constructor`, passed one-owner / three-field cold replay.
+New source/header/probe use the real ZunTimer and AnmVm members; no existing
+shared input changed. Log: `.analysis/bomb-state/canonical-replay.log`.
+The global deletion wrapper at **0x004077F0 / 27B** calls the destructor at
+**0x00407550**, whose source/context is the next useful Bomb investigation.
+Neighbor reviews are retained in `.analysis/vector-{scale,last}-neighbor.txt`.
+
 Subsequent exact checkpoint: `NormalizeScaledVector`, **0x00407230 / 42B**,
 in `src/VectorNormalize.cpp`. Canonical `vector-normalize-scaled` passed
 one-owner / one-DIR32-field cold replay with zero differences; log:
