@@ -10553,12 +10553,12 @@ before accepting the source checkpoint. No whole-game replay is involved.
 
 TH128 Japanese v1.00a / VC10 RTM, private canonical-profile two-TU context:
 a plain `current = (int)(currentF += value)` Add implementation, with the
-widened 0.99f threshold and no volatile accesses, reinterpret casts or noinline
-annotations, still produces **103/97B / four fields**. Its complete owner is
+widened 0.99f threshold and no volatile accesses, reinterpret casts or source
+noinline annotations, still produces **103/97B / four fields**. Its complete owner is
 rejected on size; no cropped comparison is used. This assignment-expression
 shape does not solve the earlier natural Add mismatch.
 
-The same source's unannotated Increment retains **88/88B / four fields /
+The same source's Increment retains **88/88B / four fields /
 zero complete-replay byte differences**, with both 0.99f/1.01f threshold
 payloads checked against the original PE. This is private diagnostic evidence
 only: no shared timer source, recipe or exact claim changes while the pi
@@ -10606,3 +10606,35 @@ the two bounded repair scopes. Current canonical totals: **1544 exact /
 frontiers**. Only timer Add/Increment / **185B** remain withdrawn. Product
 closure, original TU ownership, runtime validation and the 26-difference
 private vector helper remain separate open work.
+
+
+## Named real-literal binding audit and game-thread multiplier withdrawal (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the 27B owner at **0x00427710**
+multiplies its input by **100.0**, not 1000.0. The original PE constant at
+0x004A6590 is **4059000000000000**. The existing source and recipe named
+1000.0 (`__real@408f400000000000`), so its historical code-field replay did
+not establish the identity of that data. The exact claim is withdrawn pending
+repair and the complete affected comparison. Historical results are unchanged.
+
+A bounded audit compared all **553** manifest fields named `_real@...` or
+`__real@...` with their original PE payloads, including **294** fields in
+then-accepted units. This owner is the only additional accepted mismatch;
+the other two mismatches are the already-withdrawn timer thresholds. This
+checks declared literal payload identity, not arbitrary named data or whole
+product closure. Evidence: `.analysis/all-real-literal-binding-audit.json`; the fresh attested
+`.analysis/gt-scale-original-read.txt` confirms both the literal and complete
+27B body plus following padding.
+The changed source/header/probe closure is **49 owners / five contexts**
+(`.analysis/gt-scale-affected-groups.json`).
+
+The fully local-header timer trial removes the inherited Increment noinline
+declaration as well as source annotations and the unused probe address escape.
+Increment still has **88B / four fields / zero diagnostic differences**;
+ordinary separate Add assignments still emit **103/97B / four fields**, with
+parameter-slot rounding. No timer source change or exact credit is adopted.
+The earlier assignment trial actually inherited the maintained header's
+Increment declaration; its source-only annotation removal did not prove that
+annotation absent from the whole context. Evidence: `.analysis/zun-timer-direct-*`
+and `.analysis/zun-timer-direct/`. Next timer work must address storage/conversion
+semantics rather than repeat assignment spelling trials.

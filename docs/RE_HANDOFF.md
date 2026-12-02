@@ -1,23 +1,23 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The remaining pi repair completed its full affected
-cold comparison: 148 owners / 28 contexts. All five repaired owners are exact
-again, with actual literal payloads checked. No compiler, analyzer or replay
-is running. Target/tool/prefix/project and interrupted ECL/draft work remain
-preserved.
+Updated **2026-12-02**. A named-real literal audit found one additional bad
+claim: the 27B game-thread setter multiplies by 100.0, while source/recipe
+say 1000.0. Its claim is withdrawn; repair scope is 49 owners / five contexts.
+Timer Add ordinary assignments still emit 103/97B; leave shared timer source
+unchanged until a natural storage/conversion candidate is found.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1544 exact / 122483B**, including **1509 authored / 121088B**.
-There are **1694 source mappings / 149 authored frontiers**. Native Windows
+**1543 exact / 122456B**, including **1508 authored / 121061B**.
+There are **1694 source mappings / 150 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
 five / **612B** cover the three AngleMath owners and two wall reflections.
 The earlier five / 874B were restored in their four smaller contexts.
-Historical results are untouched. Only the two timer claims / **185B** remain
-withdrawn; the unannotated private Increment candidate does not grant credit.
+Historical results are untouched. The two timer claims / **185B** and the
+game-thread setter / **27B** are withdrawn; the unannotated private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |

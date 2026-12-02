@@ -685,7 +685,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004276C0,GtGlobalsObj::SetB0,7,exact,100.00,gt-globals-setb0,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004276D0,GtGlobalsObj::SetA4Clamp100000,35,exact,100.00,gt-globals-seta4-clamp,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427700,GtGlobalsObj::SetFA0,16,exact,100.00,gt-globals-setfa0,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
-0x00427710,GtSet1CMul1000,27,exact,100.00,gt-set1c-mul1000,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427730,GtGlobalsObj::Clear48,8,exact,100.00,gt-globals-clear48,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427740,GtGlobalsObj::Set04,4,exact,100.00,gt-globals-set04,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00427750,GtGlobalsObj::Set80,7,exact,100.00,gt-globals-set80,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
