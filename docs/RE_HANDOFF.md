@@ -116,7 +116,9 @@ and ordinary bytes; the natural Add candidate is 103/97B. Do not promote
 that private Increment result or retain the old Add volatile accesses as a
 codegen remedy. Review `.analysis/zun-timer-natural-*` and the affected
 scope lists before changing the shared source; all known consumers need
-their affected comparison.
+their affected comparison. The latest unannotated assignment-expression
+trial also gives Increment **88B exact in private diagnostics**, Add **103/97B**;
+see `.analysis/zun-timer-assignment-*`. Neither trial changes canonical credit.
 
 ## Useful private frontiers
 

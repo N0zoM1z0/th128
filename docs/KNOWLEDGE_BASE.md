@@ -10548,3 +10548,22 @@ records complete results per owner and successful-owner literal payloads in
 `angle-remaining-replay.log`. The three core passes do not yet authorize
 restoration: finish the full affected scope and check the retained owners
 before accepting the source checkpoint. No whole-game replay is involved.
+
+## Timer assignment-expression trial without volatile or noinline (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM, private canonical-profile two-TU context:
+a plain `current = (int)(currentF += value)` Add implementation, with the
+widened 0.99f threshold and no volatile accesses, reinterpret casts or noinline
+annotations, still produces **103/97B / four fields**. Its complete owner is
+rejected on size; no cropped comparison is used. This assignment-expression
+shape does not solve the earlier natural Add mismatch.
+
+The same source's unannotated Increment retains **88/88B / four fields /
+zero complete-replay byte differences**, with both 0.99f/1.01f threshold
+payloads checked against the original PE. This is private diagnostic evidence
+only: no shared timer source, recipe or exact claim changes while the pi
+consumer replay is in flight. Inputs/producer/results:
+`.analysis/zun-timer-assignment/`, `zun-timer-assignment-build.py`, build log
+and `zun-timer-assignment-observations.json`. Finish the pi scope before a
+shared timer change, and batch any timer source cleanup into its complete
+known-consumer comparison rather than invalidating the live pi receipts.
