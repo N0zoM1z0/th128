@@ -257,6 +257,7 @@ AsciiInf::SetFontId
 AsciiInf::SetLayer
 AsciiInf::SetScale
 AsciiInf::StopPauseVm
+AsciiInfCore::DrawEntry
 AsciiInfCore::DrawFormattedNow
 AsciiInfCore::DrawIntNow
 AsciiInfCore::DrawLayer

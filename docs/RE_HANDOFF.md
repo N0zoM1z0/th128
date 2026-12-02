@@ -9,8 +9,7 @@ controls do not improve the retained 442/445B result.
 
 ## Authoritative state
 
-[PROGRESS.md](PROGRESS.md) records **1553 exact / 125165B**, including
-**1518 authored / 123770B**, **1706 mappings / 152 authored frontiers**.
+[PROGRESS.md](PROGRESS.md) generates the current exact and source totals.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.
@@ -98,6 +97,7 @@ ownership or absence of computed/optimized-away address uses.
 | Scope | Current observation and evidence |
 | --- | --- |
 | ASCII layer / immediate format, 0x00401970 / 0x00402610 | New complete 340B / 357B source mappings. Canonical candidates 339B / 358B, 252 / 82 differences; all 28 affected exact owners retained across three contexts after real camera/renderer binding. `.analysis/ascii-provider-join/`. DrawEntry owns 2204B code plus 92B jump tables, all within its 2296B extent. |
+| ASCII glyph draw, 0x00401AD0 | New maintained 2296B owner, including both jump tables; cold candidate 2352B / 83 fields, 58 external identities resolved, 2161 full normalized differences. Two support controls / 538B have zero differences. `.analysis/ascii-entry-real/`; eight-TU family with real providers. |
 | `PrepareFrameReplay`, 0x00442090 | **384/384B**, 22 identities, 21 differences. Three grouping models failed; `.analysis/replay-stage-grouping/`. |
 | `SaveMotherScores`, 0x00443040 | **841/839B**, all 39 identities, 437 differences. Route loop recovered; fixed-block checksum reductions remain. `.analysis/score-save-route/`; later real-codec/loader trials in the knowledge base. |
 | Archive ReadEntry / ReadHeader | **328/328B**, 12 identities, 166 differences / **396/384B**, 14 identities. `.analysis/archive-entry-natural/`, `.analysis/archive-header-natural/`; six header models rejected. |

@@ -9,6 +9,7 @@ AsciiInf::CreateTextF,0x00401790,function
 th128::AsciiNumberText::CreateCommaNumber,0x004017F0,function
 AsciiAlignedText::CreateAlignedTextF,0x00401900,function
 AsciiInfCore::DrawLayer,0x00401970,function
+AsciiInfCore::DrawEntry,0x00401AD0,function
 AsciiMeasureStringWidth,0x004023D0,function
 AsciiInfCore::DrawLayer2,0x00402600,function
 AsciiInfCore::DrawFormattedNow,0x00402610,function

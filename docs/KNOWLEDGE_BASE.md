@@ -12454,3 +12454,52 @@ instruction-start set. This is a split review of one 2296B owner, not a
 dispatch-table address operands and all 23 local DIR32 table entries, as well
 as its other fields. Next recover DrawEntry's real dependency visibility and
 API without introducing an artificial pointer escape or register clobber.
+
+
+## Glyph drawing maintained with real providers and all physical fields (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `AsciiInfCore::DrawEntry` at **0x00401AD0** now has
+an independent maintained implementation in `AsciiEntryDrawing.cpp` and the
+canonical frontier `ascii-draw-entry`. The full **2296B** target remains 2204B
+of code plus 92B of jump tables. The source implements font/sprite selection,
+alignment, per-font advances, newlines/spaces, shadow/main passes and position
+updates through ordinary typed views. It uses the real width, sprite binding,
+corner-builder and sprite-submission interfaces. The preserved untracked
+AsciiDrawString source/header/probe are not modified or staged.
+
+The target inventory has **71 DIR32 / twelve REL32** fields: 25 local fields
+(two dispatch addresses and 23 table entries), plus 58 external occurrences.
+The cold eight-TU family produces **2352/2296B**, also 83 fields. Every actual
+field is enumerated; all 58 external identities correspond, and all **36
+floating literal uses** have equal payloads. Local destinations remain part
+of the comparison rather than being masked or replaced with original targets.
+Full normalized comparison has **2161 differing byte offsets** over the union
+of complete extents. The strict canonical comparator rejects the full size.
+The candidate keeps the receiver in ESI, one entry argument on the stack and
+RET 4, with an aligned 0x28 frame; the target has two stack arguments, RET 8
+and an unaligned 0x20 frame. No calling-convention or register hint is added.
+
+Two genuine support controls retain their complete codegen in this family:
+**BindSprite 98B / zero fields** and **AsciiMeasureStringWidth 440B / nineteen
+fields**, with zero byte differences, matching field positions and matching
+constant payloads. These are support diagnostics and add no canonical credit.
+The new family leaves existing exact contexts and executable inputs unchanged;
+no old cohort is cold-replayed.
+
+A private probe with real runtime output pointers and sprite-submission flags
+changes the corner builder **834 -> 923B** and submission **1632 -> 1704B**;
+the DrawEntry contribution retains 2352B / 83 fields and the same normalized
+instruction diff. Both remain different from the 1209B / 1532B target providers. This
+rules out fixed global corner outputs as a sufficient explanation for the
+parent's ABI/frame gap. The probe exercises genuine operations and contains
+no function-address escape, dummy clobber or behavioral test matrix.
+
+Evidence is [ascii-entry-real/](../.analysis/ascii-entry-real/):
+`maintained-unit.json`, `maintained-build.log`, `maintained-observations.json`,
+`maintained-controls.json`, `canonical.err`, the 83-field `reviewed-unit.json`
+and `literals.json`. `fixed-outputs-*` and `runtime-outputs-*` retain the
+private visibility controls. The maintained cold receipt verifies; its
+source/profile contract is the registered canonical context. Next inspect
+corner-builder/submission source gaps and the parent's floating temporary
+lifetimes. Do not reinstate the old Sleep/volatile probe definitions to obtain
+register allocation.
