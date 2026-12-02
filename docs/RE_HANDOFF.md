@@ -1,9 +1,11 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. LZSS node deletion at 0x00450CD0 is newly
-**79B exact / seven fields** with real tree-operation providers and the
-attested ECX-node fastcall interface. Only this new three-TU canonical
-context was cold-built; old exact inputs remain unchanged.
+Updated **2026-12-02**. Checkpoint **8e4e064** maintains the complete score
+compressor:
+**773/762B, 30/30 field identities**, a canonical frontier with no exact
+credit. PbgWave's tree capacity is corrected to **8193 nodes**. The complete
+six-owner / three-context comparison retains all five old exact claims,
+including the 79B delete helper with the real PbgWave replacement.
 
 Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
 Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
@@ -13,14 +15,15 @@ receipts remain current. Three further private encoder loop models fail
 Shutdown source/recipe remain checkpoint 239fdb8: **1233/1233B,
 125/124 fields**, nonexact. Its ignored canonical cache still contains the
 discarded disposal experiment and is stale; rebuild that one unit only with
-a qualified new source change. No compiler/analyzer/replay is running.
-ECL/drafts and private state remain preserved.
+a qualified new source change. Canonical replay and the private real-save
+experiment are complete. No compiler/analyzer/replay is running; ECL/drafts
+and private state remain preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
 **1546 exact / 122671B**, including **1511 authored / 121276B**.
-There are **1699 source mappings / 152 authored frontiers**. Native Windows
+There are **1700 source mappings / 153 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -32,7 +35,8 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
-| `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, all seven fields, real Contract/Find/Replace implementations. |
+| `th128::CompressScoreData`, 0x00450560 | **773/762B**, all 30 identities; whole frontier, no exact credit. |
+| `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
 | `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **271/274B**, all three call identities; natural AL key/RET 20, end-pointer lifetime remains different. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
@@ -52,29 +56,57 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 ## Current LZSS compression work
 
-`src/LzssTreeErase.cpp` / unit `lzss-delete-node` completes the recursive
-79B helper with the whole tail jump, all four DIR32/three REL32 fields,
-and the original self-call displacement. Canonical evidence is
-`.analysis/lzss-erase/canonical-result.json`; its receipt is current.
-The cdecl private model is 87B; the actual ECX/no-stack interface recovers
-79B without changing any provider. No replay is needed for docs-only work.
+`src/ScoreCompression.cpp` / `score-compress` covers the complete 762B target,
+including its 12 physical alignment bytes. The six-TU /GL context compiles
+**773B**, has the target's 0x28 frame and all **25 DIR32 / five REL32**
+identities. Complete canonical comparison rejects the size. Evidence is
+`.analysis/score-compression/canonical.log`, its six result/error files,
+`final-fields.json`, `final-diff.txt` and `final-scope.json`.
 
-The next useful target is the **762B compressor, 0x00450560..0x00450859**.
-A new complete contiguous attested dump retains all 12 bytes omitted by
-Ghidra's sparse body ranges: `.analysis/score-compression-full-span.txt`.
-Its tree dependencies now all have exact owners, including AddString,
-Contract, Replace, FindNext and Delete. Inspect the full serialization,
-tree updates and bit writer before adding the compressor source. Next:
+Real helpers recover the observed partial inlining: ordinary O2 erase,
+Contract and FindNext, with PbgWave's existing /Ob1 Replace and the actual
+567B AddString. Erase now uses ordinary O2 in both current contexts and
+retains its complete **79B/seven-field exact** body. The four-TU erase
+recipe includes PbgWave; the previous three-TU result remains historical.
+
+PbgWave's 4098-node declaration/probe definition were too small for the
+observed sentinel index 0x2000 and 8193-node clear loop. Both now use
+**0x2001**. All four PbgWave exact owners plus erase pass cold comparison;
+only the compressor is rejected. This is the complete affected **six-owner /
+three-context** scope. Receipts for these contexts and both older score
+contexts are current; no broad replay is needed.
+
+The expression bit writer preserves per-bit history reads and folds the zero
+terminator. The target does not flush a final partial byte. Failed variants
+include 581B/14 fields without first-level delete inlining, 923B/41 with
+replacement over-inlined, 765B/30 with real PbgWave replacement, 784B/30 with
+a const-ref bit template, and 757B/30 with a different consumption counter.
+Reader expression, guard and counter-capture variants do not recover exact.
+The retained source keeps separate initial-fill/remaining-lookahead roles
+and the guarded countdown. Details and private paths are in the final
+Knowledge Base section; do not repeat these models without new evidence.
+
+Remaining differences include EDI's zero lifetime before malloc, fill/input
+pointer scheduling, and swapped match-position/count slots. The private
+ten-TU real Save context is complete and remains **773B/30 fields**; Save
+is 826B, encoder 271B and erase 79B. The entire compressor codegen equals
+the six-TU canonical candidate after all 30 reviewed field replays. Evidence
+is `real-save-{build.log,diff.txt,fields.json,normalized.json}` under
+`.analysis/score-compression/`. No canonical score recipe changes, and no
+original-target exact credit follows from this candidate-to-candidate equality.
+Do not repeat this context or nearby counter/reader spellings without new
+evidence. Inspect reader/writer source roles and initialization/zero lifetime
+against the retained full diff next:
 
 ```bash
-rg '^0x00450[5678]' .analysis/score-compression-full-span.txt
+sed -n '1,100p' .analysis/score-compression/final-diff.txt
 ```
 
-The reset globals overlap real tree members: 0x004D0AB0 is sentinel.right,
-and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Reuse one real tree view
-in a future shared native context; separate symbolic aliases do not establish
-data/product closure. The score contexts still retain the reviewed opaque
-compressor boundary. Existing provider headers/sources have not been changed.
+The reset aliases overlap real tree members: 0x004D0AB0 is sentinel.right,
+and 0x004B8AB4/+4/+8 are node[1].parent/left/right. The corrected capacities
+help layout fidelity but separate symbols still do not prove native shared
+data/product closure. Score-save/encoder canonical contexts retain their
+reviewed opaque compressor boundary; the new body has its own frontier.
 
 ## Current score persistence frontier
 
@@ -113,8 +145,8 @@ calls (671B/43 fields); a local shared checksum routine inlines but gives
 844B/39 fields and a 0x1C frame. Both failed models are removed and recorded
 in the final Knowledge Base section. Do not repeat them or change the exact
 checksum provider's flags without new evidence. Compression at 0x00450560
-is still a reviewed opaque three-stack-argument stdcall boundary; its full
-762B algorithm remains open.
+is now maintained as the separate `score-compress` frontier. These two
+older contexts still retain their reviewed three-stack-argument boundary.
 
 A qualified change to either new source affects **both new canonical
 contexts**, since each contains both sources. Rebuild/compare only

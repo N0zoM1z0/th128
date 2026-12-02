@@ -11084,3 +11084,19 @@ reader/writer object evidence next; no cropped match is permitted. The two
 existing score-save/encoder receipts remain current and still use the
 reviewed opaque compressor boundary. A private real-save linked context can
 exercise the maintained body without changing those canonical recipes.
+
+### Real Save context does not change compressor codegen
+
+The subsequent private **ten-TU** context includes real SaveMotherScores,
+FileSystem, GameErrorContext, EncryptScoreBlocks and all maintained tree
+providers. It still gives compressor **773B / 30 fields**, Save **826B**,
+encoder **271B** and erase **79B**. The entire 773B compressor is identical
+to the six-TU canonical candidate after replaying every one of its 30
+reviewed address fields, including call identities. This is equality between
+two compiler candidates, not equality with the 762B original, and grants no
+exact credit. No canonical score recipe or source input changes for this
+experiment. Thus simply adding this actual Save caller does not explain the
+remaining register lifetime/slot differences. Do not repeat it without new
+source or caller evidence. Private producer/result: `real-save-build.py`,
+`real-save-build.log`, `real-save-diff.txt`, `real-save-fields.json` and
+`real-save-normalized.json` under `.analysis/score-compression/`.
