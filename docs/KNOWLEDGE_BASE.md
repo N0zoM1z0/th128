@@ -12201,3 +12201,59 @@ untested source hypothesis, not a result. Complete OpenPath fields and any
 physical tail still need review before acceptance. The operator switched to
 handoff/storage cleanup at this point, so no speculative implementation or
 new replay was undertaken.
+
+## OpenPath shared exits reduce the complete candidate to 442B (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: joining the genuine archive implementation and
+separating the two release logger names resolves the private model's receiver
+visibility question. `ReadEntry` naturally receives receiver, name and
+destination on the stack; OpenPath pushes all three before its call. Its C++
+member declaration remains unchanged. The decorated member symbol alone does
+not describe the ABI selected by LTCG.
+
+The seven-TU private model uses a FileSystem snapshot calling the existing
+`DebugLog46C320` identity, while genuine `PbgArchive.cpp` retains `DebugPrint`
+for 0x0044FD30. No logger body is added to this diagnostic link. This joined
+baseline still produces **496/445B**, so archive visibility alone does not
+recover OpenPath. Its initial diagnostic has unresolved derived addresses;
+no normalized difference count is claimed for that baseline.
+
+A natural directory-size helper returns the found entry's size or zero. Its
+inlined lookup recovers the target's EDI result and out-of-line found block.
+Sharing one `DWORD fileSize` between archive lookup and `ReadFile` restores
+the single local slot. Sharing the successful buffer/leave path removes the
+duplicate successful unlock tail. The complete source trials are retained in
+[the private summary](../.analysis/open-path-natural/trial-summary.json):
+
+| Model | Full candidate / target | Decoded address fields | Normalized byte differences |
+| --- | --- | --- | --- |
+| Helper, shared size and successful exit | 451 / 445B | 35 | 275 |
+| Common failure label as well | 442 / 445B | 34 | 243 |
+| Explicit success/failure labels | 442 / 445B | 34 | 243 |
+| Separate branch-local buffer lifetimes | 480 / 445B | 38 | 280 |
+| Join only external-file failures | 442 / 445B | 34 | 243 |
+
+All five normalized diagnostics resolve every decoded address field, compare
+complete PDB contributions, and retain both allocation-null branches. They
+remain `accepted_exact=false`; these are diagnostic address normalizations,
+not canonical acceptance recipes. The first three models were cold-built;
+later trials recompiled the private primary and relinked frozen support
+objects. [The relink input record](../.analysis/open-path-natural/relink-inputs.json)
+retains source and support-object hashes for the final trial.
+
+The 451B model keeps 0x8000 in EBX from entry through CreateFile failure and
+emits an extra lock-flag test there. Joining failures removes that reuse and
+recovers the target's opening immediate TEST and delayed register saves.
+The 442B models then hoist the path load into ESI before the external/archive
+branch; the target loads ESI only for the archive path and EDI for the external
+path. They keep the allocated buffer in ESI and handle in EDI, reversing the
+target's roles and losing the external path's three-byte load. The successful
+unlock/return differs accordingly. See the complete
+[final diff](../.analysis/open-path-natural/external-failure-diff.txt) and
+[field observations](../.analysis/open-path-natural/external-failure-observations.json).
+
+Next investigate the path/result lifetimes and common-exit dataflow in this
+442B model. Repeating label placement alone is unlikely to help: three such
+forms emitted the same candidate. Keep the existing per-TU profiles and member
+ABI. Maintained FileSystem source, recipes and exact ledgers were untouched;
+the logger-name fix still needs affected-consumer replay when adopted there.

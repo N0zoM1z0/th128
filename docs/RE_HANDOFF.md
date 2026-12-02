@@ -1,10 +1,9 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** for operator-requested documentation/storage cleanup
-and transfer to another agent. No reconstruction source, recipe, ledger or
-historical result changed in this cleanup; no compiler/analyzer/replay ran.
-The next reconstruction task is **FileSystem::OpenPath**, after resolving the
-private model's logger identity conflict described below.
+Updated **2026-12-02** after private OpenPath source/codegen trials. Maintained
+source, recipes and exact ledgers are unchanged. The next task remains
+**FileSystem::OpenPath**: investigate the path/result lifetimes in the new
+442/445B private model; its logger identity conflict is now resolved privately.
 
 ## Authoritative state
 
@@ -37,6 +36,20 @@ retains the implementation and rejected contexts.
 
 ## Next: OpenPath
 
+Private trials now join genuine archive bodies and give FileSystem its distinct
+`DebugLog46C320` name. ReadEntry naturally receives all three arguments on the
+stack without an ABI declaration change. A directory-size helper, shared size
+slot and common exits reduce OpenPath to **442/445B**, with **34 resolved address
+fields / 243 normalized byte differences**. The remaining path hoist and
+ESI/EDI roles are concrete gaps; no new exact credit. See the
+[new knowledge entry](KNOWLEDGE_BASE.md#openpath-shared-exits-reduce-the-complete-candidate-to-442b-2026-12-02)
+and `.analysis/open-path-natural/trial-summary.json`. The final source is
+`external-failure.cpp`; `distinct-unit.json` selects its working copy and
+`relink.py` rebuilds only the private primary against frozen support objects.
+No build is pending. Preserve `shared-success.cpp` (451B) as the alternate
+control-flow model. Label-only variations and separate local buffers have
+already been tried.
+
 Target **0x00469C40..0x00469DFC, 445B**. The real implementation in the accepted
 loader context is **496B**, and its score constructor is **185/172B**;
 neither is a new exact claim. Review the complete attested span and source:
@@ -48,14 +61,14 @@ sed -n '1,110p' src/FileSystem.cpp
 sed -n '1,190p' src/PbgArchive.cpp
 ```
 
-Two concrete distinctions must be addressed in a private model before
-interpreting the remaining size/register differences:
+The preceding handoff identified these two distinctions, now addressed in the
+private model above; maintained-source adoption remains open:
 
 - **ReadEntry visibility:** target OpenPath pushes destination, name and the
-  archive pointer, then calls **0x0044F7D0** (RET 12). The current candidate
-  emits the default member-call form with ECX; the real archive body is
-  absent from that context. Join genuine archive operations under
-  the existing archive /GL profile before changing any ABI declaration.
+  archive pointer, then calls **0x0044F7D0** (RET 12). The accepted loader context
+  still lacks the real archive body and uses ECX there. The new private
+  joined model emits the target's all-stack form naturally under the
+  existing archive /GL profile.
 - **Distinct release loggers:** FileSystem recipes bind the C++ name
   `DebugPrint` to **0x0046C320**, while archive recipes bind that same name to
   **0x0044FD30**. These are distinct target functions. The existing
@@ -65,13 +78,14 @@ interpreting the remaining size/register differences:
   A maintained-source fix affects existing FileSystem consumers and recipe
   bindings; replay their complete affected scope when making that change.
 
-The interrupted setup in `.analysis/open-path-natural/` contains a FileSystem
-snapshot, probe operations 9/10 for real Archive ReadEntry/Open, and an
-**unbuilt seven-TU `unit.json` with empty linkages**. It is a starting draft,
-not a runnable acceptance recipe or a positive experiment. No build is pending.
+The original `unit.json` in `.analysis/open-path-natural/` remains an
+unbuilt draft with empty linkages. The newer `distinct-unit.json` and source
+trials above were built, but also remain diagnostic, without canonical
+acceptance linkages. The probe includes operations 9/10 for genuine Archive
+ReadEntry/Open. No build is pending.
 See [the new knowledge entry](KNOWLEDGE_BASE.md#openpath-caller-visibility-and-distinct-release-loggers-2026-12-02)
 for evidence and limits. Both target allocation-null branches are real;
-retain them. An entry-size helper is only an untested source hypothesis.
+retain them. The entry-size helper has now been tested in the private trials above.
 
 Do not repeat the eleven-TU extra-caller model, move the loader through the
 alternate interface, or reintroduce unused function pointers/clobbers to
