@@ -44,9 +44,16 @@ Latest Bomb checkpoint: `BombState::BombState`, **0x00407460 / 47B**,
 canonical `bomb-state-constructor`, passed one-owner / three-field cold replay.
 New source/header/probe use the real ZunTimer and AnmVm members; no existing
 shared input changed. Log: `.analysis/bomb-state/canonical-replay.log`.
-The global deletion wrapper at **0x004077F0 / 27B** calls the destructor at
-**0x00407550**, whose source/context is the next useful Bomb investigation.
-Neighbor reviews are retained in `.analysis/vector-{scale,last}-neighbor.txt`.
+The global deletion wrapper at **0x004077F0 / 27B** now has frontier source
+`src/BombGlobal.cpp`, unit `bomb-global-destroy`: complete owner and three
+fields, five ESI-versus-EDI byte differences. Its cleanup provider at
+**0x00407550** already has an accepted 417B source model under the provisional
+name `GcwEnemyFlagMgr::Cleanup`; the new minimal context produces a 426B ESI
+provider. Next join genuine DeleteVmByIdPtr/graze/nested cleanup providers to
+resolve the wrapper's receiver choice. Source/driver/results are retained in
+`.analysis/bomb-global/`; target reviews in
+`.analysis/vector-{scale,last}-neighbor.txt` and
+`.analysis/bomb-state/destructor-review.txt`.
 
 Subsequent exact checkpoint: `NormalizeScaledVector`, **0x00407230 / 42B**,
 in `src/VectorNormalize.cpp`. Canonical `vector-normalize-scaled` passed

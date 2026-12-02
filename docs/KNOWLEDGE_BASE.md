@@ -4213,11 +4213,39 @@ accepted consumers were unchanged; no unrelated replay was needed.
 
 Neighbor **0x004077F0 / 27B** conditionally destroys the global at 0x004B892C
 through **0x00407550**, then calls operator delete at **0x004729EC**.
-It is an observation only, not an accepted source owner. Review:
-`.analysis/vector-last-neighbor.txt`. The separate **0x004071C0 / 62B**
+Review: `.analysis/vector-last-neighbor.txt`. The separate **0x004071C0 / 62B**
 review selects a 0x118-stride viewport record at +0x204, invokes Set2DView
 at 0x00435090 and the device's SetViewport, then saves the index at +0x550;
 see `.analysis/vector-neighbor-review.txt`. Its source and context remain open.
+
+The 417B cleanup owner at **0x00407550** already has an exact source model,
+`GcwEnemyFlagMgr::Cleanup` in `src/GuiCoreWave.cpp`. Its old class name is
+provisional: the new Bomb construction and global-deletion evidence connect
+that owner to this 0x558B object. In particular, the final freed field at
+**+0x4F8 = 0x4C + 0x4AC** is the embedded AnmVm's `extraData`. The full
+attested review, including no external interior entry and ordinary callers,
+is `.analysis/bomb-state/destructor-review.txt`. This does not yet establish
+the original C++ destructor/subobject-destruction source partition.
+
+`src/BombGlobal.cpp` now supplies the natural global Cleanup/delete wrapper
+as frontier `bomb-global-destroy`. A new two-support-TU context uses the real
+`GuiCoreWave.cpp` cleanup body, retains its existing `/GL` profile, and leaves
+missing helper implementations as declared external bindings. It reproduces
+the complete **27B / three-field** owner but has **five ordinary byte
+differences at +0/+2/+8/+16/+25**, all ESI versus target EDI selection.
+The cleanup provider in this minimal joined context is 426B with an ESI
+receiver, unlike its existing accepted context and target's EDI receiver.
+Do not substitute that provider result for the existing exact claim. Private
+source/contract/driver and result: `.analysis/bomb-global/`.
+The next useful investigation is genuine provider visibility and ABI for
+DeleteVmByIdPtr (0x004679B0), AddGrazeOrPoints (0x00427070) and the nested
+cleanup at 0x004032C0. No register hints, dummy clobbers or toy providers
+were added to select EDI; wrapper size alone earns no exact credit.
+The canonical cold build and complete comparison confirm the same five-byte
+mismatch, with all three fields replayed; logs:
+`.analysis/bomb-global/canonical-build.log` and `canonical-result.json`.
+No existing source/header changed for this new family, so accepted consumers
+did not need replay.
 
 ## Normalize then scale uses an ordinary three-argument stdcall source (2026-12-02)
 
