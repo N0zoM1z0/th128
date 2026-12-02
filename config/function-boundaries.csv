@@ -2132,7 +2132,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00469940,0x004699A4,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00469940..0x004699A4 (101 bytes) ends with ret; then padding-then-start 0x004699B0
 0x004699B0,0x004699FC,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004699B0..0x004699FC (77 bytes) ends with ret; then padding-then-start 0x00469A00
 0x00469A00,0x00469B11,reviewed,high,decrypt-blocks-complete-span,"Complete attested 274B body with one common RET 0x14, six direct entry call sites across four caller functions, no registered external interior reference; followed by 14 INT3 bytes before the next function. Corrects the old two-return description."
-0x00469B20,0x00469C31,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00469B20..0x00469C31 (274 bytes) ends with ret; then padding-then-start 0x00469C40
+0x00469B20,0x00469C31,reviewed,high,score-encoder-complete-span,"Complete attested 274B body with two RET 0x14 exits; three registered direct entry calls at 0x00443240, 0x00441A1E and 0x00441A32; no registered external interior reference; fourteen following INT3 bytes before 0x00469C40."
 0x00469C40,0x00469DFC,reviewed,high,bdesc-exact,start padding; refs callx22; descent body 0x00469C40..0x00469DFC (445 bytes) ends with ret; then padding-then-start 0x00469E00
 0x00469E00,0x00469E90,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00469E00..0x00469E90 (145 bytes) ends with ret; then padding-then-start 0x00469EA0
 0x00469EA0,0x00469FD2,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00469EA0..0x00469FD2 (307 bytes) ends with ret; then padding-then-start 0x00469FE0

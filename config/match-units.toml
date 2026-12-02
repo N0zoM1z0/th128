@@ -33487,7 +33487,6 @@ linkages = [
 ]
 
 [units.score-encrypt-blocks]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScoreCipher.cpp"
 inputs = ["src/ScoreCipher.hpp"]

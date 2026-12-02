@@ -1,23 +1,19 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. ReadEntry now has a complete **328/328B**
-frontier and **12/12 field identities**, with four early field positions and
-**166 normalized bytes** still different. It is explicitly rejected; no exact
-credit is added. The complete affected **ten-owner / three-context** cold
-comparison retains all eight existing exact claims. Current evidence is
-`.analysis/archive-entry-natural/`; all three receipts are current.
+Updated **2026-12-02**. The score block encoder at 0x00469B20 is now
+**274B exact / three REL32 fields**. The first mirrored cursor model based
+on the TH128-local exact decryptor matches naturally, retaining all existing
+profiles, /GL owners, public interface and early allocation-failure return.
+Only the affected **two owners / two five-TU contexts** were cold-built.
+Save remains a complete **826/839B, 39/39-identity frontier**; both full
+literal payloads remain equal. Current evidence is
+`.analysis/score-encoder-mirror/`; both score receipts are current.
 
-Header investigation checkpoint **3a396f7** records six rejected natural
-models (392/394/396/393/396/396B versus 384B), fresh full-span/reference review
-and its complete open-mode literal. Header source stays at **396B**.
-The 274B decryptor from **cc9f7a0**, 443B decoder from **b4d1e8c**, and separate
-762B compressor from **b2b9175** remain exact. The compressor has no changed
-input and was not replayed.
-
-Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
-Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
-receipts remain current. Three further private encoder loop models fail
-(291B, 280B, 315B) and are not adopted. No score exact credit is added.
+Archive checkpoint **3bda4e7** retains the **328/328B, 12/12-identity** entry
+frontier (166 normalized differences) and all eight earlier exact claims.
+Header checkpoint **3a396f7** records six rejected models. Those unchanged
+contexts are not replayed. The 274B decryptor (**cc9f7a0**), 443B decoder
+(**b4d1e8c**) and separate 762B compressor (**b2b9175**) remain current.
 
 Shutdown source/recipe remain checkpoint 239fdb8: **1233/1233B,
 125/124 fields**, nonexact. Its ignored canonical cache still contains the
@@ -29,8 +25,8 @@ ECL/drafts and private state remain preserved.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1549 exact / 124150B**, including **1514 authored / 122755B**.
-There are **1700 source mappings / 150 authored frontiers**. Native Windows
+**1550 exact / 124424B**, including **1515 authored / 123029B**.
+There are **1700 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -47,7 +43,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `DecryptBlocks`, 0x00469A00 | **274B exact**, three CRT call fields; AL key/five stack arguments, retained block end and common RET 20; ten affected owners / three contexts complete. |
 | `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
 | `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
-| `th128::EncryptScoreBlocks`, 0x00469B20 | **271/274B**, all three call identities; natural AL key/RET 20, end-pointer lifetime remains different. |
+| `th128::EncryptScoreBlocks`, 0x00469B20 | **274B exact**, three call fields; mirrored backward input cursor and retained block end, natural AL key/RET 20; both affected contexts complete. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
 | `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
 | `GtSet1CMul100`, 0x00427710 | **27B exact**, two fields and binary64 100.0 payload checked; all five affected contexts complete. |
@@ -150,66 +146,56 @@ malloc/message/logger/error-free offsets **90/153/158/171** are currently
 and found/error block order remain different. Do not count this as exact.
 Private helper, found-label, checksum-order, result-branch and read/decode-phase
 models are retained; the final phase model repeats the maintained 328B body.
-The latest Knowledge Base section lists the commands and failures.
+The Knowledge Base section “Archive entry frontier” lists the commands and failures.
 
-Next revisit the separate **271/274B score encoder** using the now-exact
-TH128 decryptor's retained block end, reused backward cursor and
-size/cursor/limit updates as a local source hypothesis. First read the older
-291/280/315B failures in `.analysis/score-cipher-loop/` and the score-persistence
-Knowledge Base section. The next useful command is
-`sed -n '1,125p' src/BlockCipher.cpp src/ScoreCipher.cpp`.
-Do not replay these unchanged archive contexts for encoder-only analysis.
+The score encoder's mirrored TH128 cursor model is now exact; its older
+291/280/315B guard/counter models remain historical failures. Next inspect
+the **839B Save** route traversal against the current complete 826B candidate.
+The target's route cursor points at the route-index field (+0xC); the
+maintained named route pointer points at the record start. The next useful
+read is `sed -n '24,125p' .analysis/score-encoder-mirror/save-diff.txt`, then
+the route loop in `src/ScorePersistence.cpp`. The diff is a raw diagnostic;
+use full canonical comparison for acceptance. Read the older byte/typed
+view and checksum-helper failures before a new direct-array/iterator model.
+Do not repeat the six header models or these unchanged archive contexts.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct
 capacities/exact functions do not yet establish native shared data/product
 closure.
 
-## Current score persistence frontier
+## Score persistence: encoder exact, Save frontier
 
-`src/ScorePersistence.cpp` reconstructs the whole 839B score-save callee of
-Shutdown and Mother. `src/ScoreCipher.cpp` reconstructs its whole 274B encoder.
-The two new five-TU /GL contexts use real FileSystem and GameErrorContext
-providers and ordinary generic operations. Existing exact source/headers and
-profiles are unchanged; old untracked TitleScoreWave/CryptoFileWave drafts
-are untouched. No broader replay is needed for this scope.
+`src/ScoreCipher.cpp` now matches the complete **274B** target, all three
+fields and physical alignment in `score-encrypt-blocks`. Its current proof is
+`.analysis/score-encoder-mirror/canonical-score-encrypt-blocks.json`; the
+private matching model does not supply acceptance credit. The natural model
+retains the block end, reuses the backward input cursor and updates
+`size`, `in`, `limit` at the block bottom. No declaration/profile change is
+used. AL key, five stack arguments and the early RET 20 path match.
 
-The complete save inventory is **27 DIR32 + 12 REL32**; the encoder has
-three CRT calls. Canonical results are `.analysis/score-persistence-canonical.log`
-and its two result/error files. `.analysis/score-persistence-final-scope.json`
-and `score-persistence-final-{score-save,score-encrypt-blocks}.json` contain
-full contribution/field diagnostics and the two complete literal checks.
-The attested source evidence is `score-save-full-span.txt`,
-`score-save-transforms.txt` and `score-save-strings.txt` under `.analysis/`.
+`src/ScorePersistence.cpp` still gives **826/839B**, all **27 DIR32 + 12 REL32**
+identities, and 740 full normalized byte differences. Current complete
+comparison and literal checks are
+`.analysis/score-encoder-mirror/affected-score-save.json` / `affected-scope.json`;
+canonical `score-save` remains rejected. Both complete literal payloads match:
+15B score filename and 38B CP932 failure format. Original span/data evidence
+remains `score-save-full-span.txt`, `score-save-transforms.txt` and
+`score-save-strings.txt` under `.analysis/`.
 
-The encoder now naturally uses AL for the key and five stack arguments with
-RET 20. Its initialization closely follows the target; remaining differences
-include block-length reloads, loop alignment/scheduling and cursor lifetime.
-Target stores a block end separately at [EBP-4], then copies it to the next
-cursor at [EBP-8] at the loop bottom. The 271B candidate advances the cursor
-at block entry. Further source work needs new lifetime/caller evidence.
-Independent for counters, guard changes and precomputed pass counts have
-now failed. The retained comparison is:
+Save retains direct byte sums and the target's 0x20 frame. Older byte-array
+and typed physical views both gave 826B. Calling the existing exact checksum
+member under unchanged /Ob1 leaves three calls (671B/43 fields); a local
+shared checksum routine inlines but gives 844B/39 fields and a 0x1C frame.
+Do not repeat those helper/profile models without new evidence. Compression
+at 0x00450560 is exact in its separate context; these score contexts still
+use its reviewed three-stack-argument boundary.
 
-```bash
-scripts/repo-python scripts/diff-linked-target.py build/match-linked/ScoreCipher '?EncryptScoreBlocks@th128@@YGPAEPAEHEEHH@Z' 0x00469B20 274
-```
-
-Save retains direct byte sums with the target's 0x20 frame. Byte-array and
-typed views remain 826B after the encoder interface repair. Calling the
-existing exact checksum member under unchanged /Ob1 instead leaves three
-calls (671B/43 fields); a local shared checksum routine inlines but gives
-844B/39 fields and a 0x1C frame. Both failed models are removed and recorded
-in the final Knowledge Base section. Do not repeat them or change the exact
-checksum provider's flags without new evidence. Compression at 0x00450560
-is now exact in the separate `score-compress` context. These two
-older contexts still retain their reviewed three-stack-argument boundary.
-
-A qualified change to either new source affects **both new canonical
-contexts**, since each contains both sources. Rebuild/compare only
-`score-save` and `score-encrypt-blocks`, including complete owned extents and
-all fields. Existing shutdown/Mother contexts still use their reviewed opaque
-Save boundary; no real-provider integration or native closure is claimed.
+A qualified source change to Save or encoder affects **both score contexts**;
+compare only `score-save` and `score-encrypt-blocks`, with complete extents and
+fields. Shutdown/Mother retain their reviewed opaque Save boundary. The older
+ten-TU real-Save experiment used the former 773B compressor / 271B encoder;
+its results remain historical, not current native closure evidence.
 
 ## Current shutdown frontier
 

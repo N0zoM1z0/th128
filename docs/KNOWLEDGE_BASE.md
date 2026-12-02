@@ -10962,6 +10962,10 @@ without new target evidence.
 
 ## Encoder loop lifetime models rejected (2026-12-02)
 
+Historical failed models: the later “Score block encoder recovered” section
+records the canonical 274B recovery using the newly exact TH128 decryptor's
+mirrored cursor state. The failures below remain unchanged.
+
 TH128 Japanese v1.00a / VC10 RTM / the same five-TU encoder context:
 independent scoped `for` counters with a nonnull outer allocation branch
 give 291/274B. Restoring the observed early failure return gives 280/274B,
@@ -11422,3 +11426,67 @@ retained block end, reused backward cursor, and size/cursor/limit update order
 applied to the separate 271/274B score encoder. Read its earlier 291/280/315B
 failed loop models first; this local compiler evidence justifies a new
 candidate, not a repeat of the old loop/count spellings.
+
+
+## Score block encoder recovered: 274B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **th128::EncryptScoreBlocks,
+0x00469B20..0x00469C31, 274B**, now passes canonical `score-encrypt-blocks`:
+one complete primary-TU PDB contribution, all **three REL32 fields**, and
+zero byte differences. Evidence:
+[canonical result](../.analysis/score-encoder-mirror/canonical-score-encrypt-blocks.json),
+`canonical.log` / `canonical-results.json`, and the current
+`build/match-linked/ScoreCipher` receipt. This adds **one authored claim /
+274B**. Both five-TU score contexts, their per-TU profiles, /GL ownership,
+entry, public declaration and reviewed bindings are unchanged.
+
+The source hypothesis comes from the **TH128-local exact 274B decryptor**,
+not an adjacent-game compiler. The encoder mirrors its actual cursor/end
+roles: retain the block end, reuse the input cursor for both backward passes,
+share an ordinary loop index, then update **size, input cursor, limit** in
+that source order. The destination cursor remains forward. The first private
+mirror model already gives complete 274B/three-field zero-difference replay;
+`mirror-cursor-fields.json` remains `accepted_exact=false`, separate from
+subsequent canonical acceptance. No source byte patch, padding, register hint,
+address escape, force-inline annotation or ABI shim is used.
+
+The original early allocation-failure return is retained: return the input
+buffer, rather than the decryptor's common-exit form. The target naturally
+uses **AL for the key, five stack arguments and RET 20**. Copy length occupies
+[ebp-4] before allocation; the same slot later retains the real block end.
+The next-iteration cursor is restored at [ebp-8] at the loop bottom, replacing
+the old 271B frontier's early advance/separate backward pointer. This coherent
+model also reproduces the internal alignment instruction naturally. It does
+not isolate a single source spelling as the unique original implementation.
+
+The exact fields are **malloc +69 -> 0x00472F6F**, **memcpy +119 ->
+0x00486FA0**, **free +255 -> 0x0047290C**, all REL32, width four and zero
+addend. [Fresh full-span review](../.analysis/score-encoder-current-full-span.txt)
+decodes all 274B, two RET 20 exits, three registered direct entry sites
+(**0x00443240 / 0x00441A1E / 0x00441A32**), no registered external interior
+reference, and fourteen following INT3 bytes. The boundary ledger now records
+this complete observation. Baseline 271B source/unit/receipt snapshots remain
+under `.analysis/score-encoder-mirror/`; the older 291/280/315B loop failures
+are not edited or repeated.
+
+The complete affected cold comparison is **two owners / two five-TU contexts**:
+encoder becomes exact; Save remains rejected at **826/839B**. The full Save
+contribution still has all **39/39 identities**, with **740 normalized byte
+differences** including the differing extents; it earns no credit. Both full
+literal payloads remain equal: the 15B score filename and 38B CP932 failure
+format, including terminators. [Affected-scope evidence](../.analysis/score-encoder-mirror/affected-scope.json)
+and `affected-score-save.json` include complete ownership, every field and
+those literal checks. The raw whole-owner `save-diff.txt` is diagnostic only;
+its relocated addresses are not byte-acceptance evidence.
+
+Only ScoreCipher.cpp changes. The unchanged archive and compressor contexts
+are not replayed; no native product/runtime closure is claimed. Current
+canonical totals are **1550 exact / 124424B**, including **1515 authored /
+123029B**; authored mapped frontiers fall to **149**.
+
+Next inspect Save's route traversal. In the target the induction cursor is
+anchored at the route-index field (+0xC), whereas the maintained named route
+pointer is anchored at the record start. The new whole-owner diff shows the
+first route-lifetime differences after header copy. A direct array-field /
+iterator hypothesis is now useful; first inspect the earlier byte-array and
+typed-view failures. Do not repeat the old checksum-helper/profile trials.
