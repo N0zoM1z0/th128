@@ -1316,7 +1316,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043DD20,0x0043DF0E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0043DD20..0x0043DF0E (495 bytes) ends with ret; then padding-then-start 0x0043DF10
 0x0043DF10,0x0043DF17,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043DF10..0x0043DF17 (8 bytes) ends with ret; then padding-then-start 0x0043DF20; WEAK: no call, jump, pointer or vtable reference found"
 0x0043DF20,0x0043DF8B,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs callx1; descent body 0x0043DF20..0x0043DF8B (108 bytes) ends with ret; then padding-then-start 0x0043DF90
-0x0043DF90,0x0043E088,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0043DF90..0x0043E088 (249 bytes) ends with ret; then padding-then-start 0x0043E090; 1 filler hole(s)
+0x0043DF90,0x0043E088,reviewed,high,bomb-player-emission-boundary,"Attested full 0x0043DF90..0x0043E088 span; includes LEA ECX,[ECX] at 0x0043DFBD omitted from Ghidra body, both RET 24 exits, neighbor padding and interior references reviewed. .analysis/bomb-state/player-emit-span.txt"
 0x0043E090,0x0043E132,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0043E090..0x0043E132 (163 bytes) ends with ret; then padding-then-start 0x0043E140
 0x0043E140,0x0043E152,reviewed,high,PrIncGrazeClamped-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E160,0x0043E17E,reviewed,high,ow15-angle-add-float-boundary,target-exact

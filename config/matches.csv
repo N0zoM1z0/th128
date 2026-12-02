@@ -294,7 +294,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040FEB0,th128::AsDrawFreezeHud,757,exact,100.00,as-draw-freeze-hud,757B linked-pe VC10 /GL exact
 0x00410470,EffClear0A::Clear,7,exact,100.00,eff-clear-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410960,CbjCountIceBits,252,exact,100.00,cbj-count-ice-bits,compare-linked-function.py --unit cbj-count-ice-bits
-0x00410A60,ResetBombTrackedObjects,237,exact,100.00,bomb-tracked-objects-reset,Canonical VC10 /GL cold complete 237B PDB owner and exhaustive seven-field replay; zero differences. .analysis/bomb-grid-reset-rows/canonical-replay.log
+0x00410A60,ResetBombTrackedObjects,237,exact,100.00,bomb-tracked-objects-reset,Canonical VC10 /GL cold complete 237B PDB owner and exhaustive seven-field replay; zero differences. .analysis/bomb-emission-bounded/canonical-reset-result.json
 0x00410B50,EffPopCount32,60,exact,100.00,eff-popcount32,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410B90,EffSet0::Set,3,exact,100.00,eff-set-0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410BA0,EffListNode::InsertAfter,23,exact,100.00,eff-list-insert-after,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -919,6 +919,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043C410,th128::EnemyFramePlayer::CollideRectangle,350,exact,100.00,enemy-collision-rectangle,Cold VC10 RTM /GL /Ob1 complete 350B PDB owner; all five fields replay with zero byte differences; both literal payloads checked. .analysis/enemy-rectangle-replay-enemy-collision-rectangle.json; .analysis/enemy-rectangle-canonical-literals.json
+0x0043DF90,BombItemEmitter::Emit,249,exact,100.00,bomb-player-emission,Canonical VC10 /GL cold full 249B PDB owner and exhaustive three-field replay; zero differences. .analysis/bomb-emission-bounded/canonical-emission-result.json
 0x0043E140,PrIncGrazeClamped,19,exact,100.00,PrIncGrazeClamped,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E160,Angle::operator+,31,exact,100.00,ow15-angle-add-float,linked-pe cold replay exact match (31B)
 0x0043E180,PrAngleDiffA,99,exact,100.00,PrAngleDiffA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

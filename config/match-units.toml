@@ -34514,3 +34514,20 @@ linkages = [
   { offset = 401, type = "REL32", symbol = "?StopSfx@SoundManager@@QAEXH@Z", target = 0x00458590 },
   { offset = 424, type = "DIR32", symbol = "__real@3f000000", target = 0x004A68D8 },
 ]
+
+[units.bomb-player-emission]
+artifact_kind = "linked-pe"
+source = "src/BombEmission.cpp"
+support_sources = ["probes/bomb-emission-context.cpp"]
+output_dir = "build/match-linked/BombEmission"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BombEmissionProbe@0"
+functions = ["BombItemEmitter::Emit"]
+symbol = "?Emit@BombItemEmitter@@QAEPAUBombEmission@@PBUZunVec3@@MMHHH@Z"
+target_address = 0x0043DF90
+size = 249
+linkages = [
+  { offset = 107, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 123, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 188, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]

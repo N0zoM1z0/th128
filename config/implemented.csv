@@ -1735,3 +1735,4 @@ ActivateBombState
 StartBombEffect
 ResetBombTrackedObjects
 AdvanceBombEffect
+BombItemEmitter::Emit

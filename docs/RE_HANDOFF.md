@@ -40,6 +40,20 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest exact checkpoint: `BombItemEmitter::Emit`, **0x0043DF90 / 249B**,
+unit `bomb-player-emission`, is exact with all three fields. Its bounded
+2000-record ring search reproduces both RET 24 exits and the three alignment
+bytes omitted from Ghidra's body. The shared player view's accepted reset
+consumer was also cold-built and compared: **two families / 486B / 10 fields**,
+zero differences. Results:
+`.analysis/bomb-emission-bounded/canonical-{emission,reset}-result.json`.
+The build log `canonical-replay.log` retains the initial source-ledger gate
+rejection; the two final comparison files follow the reviewed source mapping.
+The known updater consumer was separately cold-built and compared: unchanged
+**447B / 21 fields**, identical owner hash, still rejected against 471B.
+Evidence in the same directory: `advance-{build.log,error.txt,observations.json}`.
+Current progress is generated in [PROGRESS.md](PROGRESS.md).
+
 Latest updater source: `AdvanceBombEffect`, **0x00407C50 / 471B**, now has
 `src/BombAdvance.cpp` and frontier unit `bomb-effect-advance`. Its one-family
 canonical cold build is **447B / 21 fields**, with strict owner-size rejection
@@ -49,22 +63,19 @@ StopSfx path; a second sound consumer does not help. These private controls
 are `.analysis/bomb-advance-generic{,-pair}/`; don't repeat them unchanged.
 Canonical evidence is `.analysis/bomb-advance/canonical-{build.log,error.txt,observations.json}`.
 Next investigate actual call visibility/inline boundaries and generic
-parameter use for CancelAll and StopSfx, without hints/profile sweeps. The
-249B player emission owner is an independent next source candidate.
+parameter use for CancelAll and StopSfx, without hints/profile sweeps. The player emission owner is subsequently exact above.
 
 Latest reset helper checkpoint: `ResetBombTrackedObjects`,
 **0x00410A60 / 237B**, unit `bomb-tracked-objects-reset`, is exact with all
 seven fields in one new cold family. Log:
 `.analysis/bomb-grid-reset-rows/canonical-replay.log`. Its flat 80-cell view
 uses group-local cursors; signed random remainder and the promoted `3.8f`
-double scale preserve the target's arithmetic. Existing shared inputs are
-unchanged. The player emission interface is now reviewed in
+double scale preserve the target's arithmetic. The player emission interface is reviewed in
 `.analysis/bomb-state/player-emit-review.txt`, with its scale read in
 `.analysis/bomb-state/emit-scale.txt`.
 The **471B updater at 0x00407C50** is subsequently source-present above;
-the **249B player emission callee** still needs source and exact comparison;
-the latter needs its complete physical span, including Ghidra's three skipped
-bytes, reviewed before exact acceptance.
+the **249B player emission callee** is subsequently exact above, including
+its complete physical span and the three skipped alignment bytes.
 
 Latest Bomb activation checkpoint: `ActivateBombState`, **0x00407810 / 159B**,
 unit `bomb-state-activate`, is exact with all eight fields. The expanded

@@ -4184,6 +4184,47 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Player emission bounded ring search is exact, including skipped alignment (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x0043DF90..0x0043E088 / 249B** `BombItemEmitter::Emit` is reconstructed
+in `src/BombEmission.cpp`, unit `bomb-player-emission`. The ordinary thiscall
+interface returns the record pointer in EAX and uses RET 24 for six stack
+arguments. The member-function pointer probe preserves that real interface.
+
+The player partial view has **2000 records of 0x78 bytes at +0x8EDC**, with
+a signed cursor at **+0x43A8C**. Advance the cursor modulo 2000 before testing
+the selected record; an occupied record moves to the next or wraps to the
+base. A bounded loop tests at most 2000 records. A free record is cleared,
+marked with flag bits 0/1, its 0x34-byte motion subobject cleared again,
+then position/radius/angle, timer and metadata are initialized. Exhaustion
+returns the current record without initialization. Do not invent a null
+failure return. These partial names do not identify the whole player class.
+
+The initial while-occupied formulation emits **245B** through loop peeling
+and a shared exit. The bounded loop with initialization/return inside the
+free-slot branch reproduces **249B**, including the target's alignment
+`LEA ECX,[ECX]` at **0x0043DFBD..0x0043DFBF**. Ghidra's 246-byte body omitted
+those three bytes; the attested complete-span review includes them and
+checks interior references and neighbors. No padding was added to source.
+Target evidence: `.analysis/bomb-state/player-emit-span.txt`; private
+controls: `.analysis/bomb-emission/` and `.analysis/bomb-emission-bounded/`.
+The latter's `replay-result.json` records a full PDB owner and exhaustive
+three-field replay with zero differences, prior to canonical adoption.
+
+Canonical cold construction covers the new emitter and the reset consumer
+of the expanded shared player header: **two families / 486B / 10 fields**,
+zero differences. Final complete results:
+`.analysis/bomb-emission-bounded/canonical-{emission,reset}-result.json`.
+The retained build/replay log also records an initial source-ledger gate
+rejection before the new reviewed source mapping was entered; final results
+were produced afterward from those same cold artifacts. No historical result
+was rewritten. The known frontier updater was cold-built separately and
+compared over its full owner: **447B / 21 fields**, unchanged owner hash
+`56ca040154afe7cb60f7f291b4870b0a27fa1e4cde67cbfb59676909dda9bf01` and
+strict size rejection against 471B. See the same directory's
+`advance-{build.log,error.txt,observations.json}`. It earns no exact credit.
+
 ## Bomb updater source recovered; generic provider interfaces still alter codegen (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete

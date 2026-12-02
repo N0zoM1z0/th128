@@ -1736,3 +1736,4 @@ ActivateBombState,0x00407810,function
 StartBombEffect,0x00407A70,function
 ResetBombTrackedObjects,0x00410A60,function
 AdvanceBombEffect,0x00407C50,function
+BombItemEmitter::Emit,0x0043DF90,function
