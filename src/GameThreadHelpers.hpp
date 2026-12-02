@@ -261,7 +261,7 @@ int GtAddGrazeOrPoints(int delta);
 void GtDecrementBomb();
 void __stdcall GtAdvanceStage(int branch);
 void GtStopAllSoundBuffers();
-void __stdcall GtSet1CMul1000(GtGlobalsObj *obj, float sec);
+void __stdcall GtSet1CMul100(GtGlobalsObj *obj, float sec);
 int GtGet4D33CC();
 int GtIs4D33CCZero();
 void GtNoOp4277B0();

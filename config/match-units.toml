@@ -16747,20 +16747,19 @@ target_address = 0x00427700
 size = 16
 linkages = []
 
-[units.gt-set1c-mul1000]
-frontier = true
+[units.gt-set1c-mul100]
 artifact_kind = "linked-pe"
 source = "src/GameThreadHelpers.cpp"
 support_sources = ["probes/game-thread-helpers-context.cpp"]
 output_dir = "build/match-linked/GameThreadHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "GameThreadHelpersProbe@48"
-functions = ["GtSet1CMul1000"]
-symbol = "?GtSet1CMul1000@@YGXPAUGtGlobalsObj@@M@Z"
+functions = ["GtSet1CMul100"]
+symbol = "?GtSet1CMul100@@YGXPAUGtGlobalsObj@@M@Z"
 target_address = 0x00427710
 size = 27
 linkages = [
-  { offset = 8, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A6590 },
+  { offset = 8, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A6590 },
   { offset = 13, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
 

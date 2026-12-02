@@ -733,7 +733,7 @@ GtGlobalsObj::Clear40,0x004276B0,function
 GtGlobalsObj::SetB0,0x004276C0,function
 GtGlobalsObj::SetA4Clamp100000,0x004276D0,function
 GtGlobalsObj::SetFA0,0x00427700,function
-GtSet1CMul1000,0x00427710,function
+GtSet1CMul100,0x00427710,function
 GtGlobalsObj::Clear48,0x00427730,function
 GtGlobalsObj::Set04,0x00427740,function
 GtGlobalsObj::Set80,0x00427750,function

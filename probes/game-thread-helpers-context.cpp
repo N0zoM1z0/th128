@@ -76,7 +76,7 @@ extern "C" int __stdcall GameThreadHelpersProbe(
     go->Set70(n); go->ClearFlag2(); go->Max08With78();
     go->Set3C(n); go->Clear40(); go->SetB0(n);
     go->SetA4Clamp100000(n); go->SetFA0(fa);
-    Set1CFn p1C = &GtSet1CMul1000;
+    Set1CFn p1C = &GtSet1CMul100;
     p1C(go, fa);
     go->Clear48(); go->Set04(n); go->Set80(n); go->Set68(n); go->Set4C(n); go->Clear60And64();
     acc += GtGet4D33CC() + GtIs4D33CCZero();

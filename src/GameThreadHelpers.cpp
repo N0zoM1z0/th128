@@ -342,9 +342,9 @@ void GtGlobalsObj::SetA4Clamp100000(int v)
 
 void GtGlobalsObj::SetFA0(float v) { fA0 = v; }
 
-void __stdcall GtSet1CMul1000(GtGlobalsObj *obj, float sec)
+void __stdcall GtSet1CMul100(GtGlobalsObj *obj, float sec)
 {
-    obj->f1C = (int)(sec * 1000.0);
+    obj->f1C = (int)(sec * 100.0);
 }
 
 void GtGlobalsObj::Clear48() { f48 = 0; }

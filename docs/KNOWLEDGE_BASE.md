@@ -10549,7 +10549,7 @@ records complete results per owner and successful-owner literal payloads in
 restoration: finish the full affected scope and check the retained owners
 before accepting the source checkpoint. No whole-game replay is involved.
 
-## Timer assignment-expression trial without volatile or noinline (2026-12-02)
+## Timer assignment-expression trial without volatile accesses (2026-12-02)
 
 TH128 Japanese v1.00a / VC10 RTM, private canonical-profile two-TU context:
 a plain `current = (int)(currentF += value)` Add implementation, with the
@@ -10638,3 +10638,32 @@ Increment declaration; its source-only annotation removal did not prove that
 annotation absent from the whole context. Evidence: `.analysis/zun-timer-direct-*`
 and `.analysis/zun-timer-direct/`. Next timer work must address storage/conversion
 semantics rather than repeat assignment spelling trials.
+
+
+## Game-thread multiplier restored with complete consumer closure (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **GtSet1CMul100 at 0x00427710 is exact
+again**, after correcting the source multiplier to binary64 100.0 and naming
+the source/API/recipe accordingly. The full **27B** primary-TU contribution,
+DIR32 at +8 and FTOL2_SSE call at +13 match. The compiled real constant
+`__real@4059000000000000` contains **0000000000005940**, equal to original
+0x004A6590. The fresh attested read also covers the complete target body and
+following padding (`.analysis/gt-scale-original-read.txt`).
+
+The complete recursive source/header/probe scope is **49 owners / five cold
+contexts**: **44 retained exact passes, one restored pass, four frontier
+rejections**. All five receipts verify against current inputs; profiles and
+LTCG TU ownership are unchanged. Full frontier observations remain separate:
+frame 1221/1227B (94/94 fields), scene exit 166/168B (19/19), destruction
+entry 18/20B (2/2), startup 1422/1467B (144/152). These are complete PDB
+contributions, not cropped matches. All four decode completely and remain
+unaccepted. No whole-game replay or tool change was needed.
+
+Evidence: `.analysis/gt-scale-repair-{groups,results,literals}.json`,
+`gt-scale-repair-replay.py`, its terminal log, per-owner JSON/error files and
+`gt-scale-frontier-diagnostics.json`. A new bounded named-real check covers
+all **553 fields / 294 accepted fields** and finds no accepted mismatch;
+only the two withdrawn timer thresholds remain inconsistent
+(`.analysis/all-real-literal-binding-repaired-audit.json`). Canonical totals
+return to **1544 exact / 122483B**, **1509 authored / 121088B**. Historical
+results and withdrawal evidence remain unchanged.

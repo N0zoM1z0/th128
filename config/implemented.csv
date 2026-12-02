@@ -917,7 +917,7 @@ GtNoOp4277B0
 GtPairChainA::EnableBoth
 GtPairChainB::EnableBoth
 GtReplayMgr::DisableBoth
-GtSet1CMul1000
+GtSet1CMul100
 GtSoundSlot::StopAndSaveStatus
 GtStopAllSoundBuffers
 GtTimestampObj::Save
