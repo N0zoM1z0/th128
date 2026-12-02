@@ -4184,6 +4184,33 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Adjacent origin-VM wrapper: real registration does not fix private ABI (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x00407E90..0x00407EA9 / 26B** entry forwards to `AnmResource::CreateVm`
+at 0x004670B0 with null position and flags zero. Script/state are supplied in
+ECX/EAX; the resource is on the stack, the AnmId result buffer in ESI.
+The wrapper returns that buffer in EAX and uses RET 4. Its sole address field
+is the CreateVm call at **+15**. Full target span, neighboring padding and
+zero registered external interior references were reviewed in
+`.analysis/bomb-state/adjacent-helper-review.txt`. No registered entry
+references were found; original class/consumer identity remains unresolved.
+
+A natural resource-member forwarding `return CreateVm(0, script, state, 0)`
+with a real AnmId return emits **17B / one field**. Its linked CreateVm uses
+EDI for position and EBX for resource, so the wrapper lacks the target's
+frame/resource stack setup. A generic CreateVm consumer keeps position,
+state and flags dynamic. Adding actual `src/AnmVm.cpp` registration providers
+with their established `/O2 /Oy- /GL` profile leaves the wrapper's normalized
+17B instruction sequence unchanged. Both strict comparisons reject the
+complete size before field replay; no source mapping or exact row is added.
+
+Private source/recipes, cold receipts, observations and complete wrapper
+disassembly: `.analysis/anm-origin-wrapper/` and `.analysis/anm-origin-real-vm/`.
+Do not repeat this provider-only control or force register/ABI hints. The
+next useful evidence is a genuine consumer or a better-supported resource
+source boundary; unrelated profile or parameter-order sweeps are unwarranted.
+
 ## Player emission bounded ring search is exact, including skipped alignment (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete

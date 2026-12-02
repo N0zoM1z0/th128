@@ -40,6 +40,22 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest bounded follow-up: adjacent **0x00407E90 / 26B** forwards a real
+AnmId result from CreateVm with null position/flags zero. Its private resource
+member model gives **17B / one field**; adding actual AnmVm registration
+leaves the normalized wrapper unchanged. No source/exact row was adopted.
+Target span: `.analysis/bomb-state/adjacent-helper-review.txt`; controls:
+`.analysis/anm-origin-{wrapper,real-vm}/`. Original class/consumer is open;
+no registered entry references were found. Avoid repeating the provider-only
+control. An independent next candidate is the emission predecessor at
+0x0043DF20 (108B, one inventory call reference); first review its full span:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/bomb-state/player-emission-predecessor.txt \
+  review_span 0x0043DF20 0x0043DF8B
+```
+
 Latest exact checkpoint: `BombItemEmitter::Emit`, **0x0043DF90 / 249B**,
 unit `bomb-player-emission`, is exact with all three fields. Its bounded
 2000-record ring search reproduces both RET 24 exits and the three alignment
@@ -63,14 +79,16 @@ StopSfx path; a second sound consumer does not help. These private controls
 are `.analysis/bomb-advance-generic{,-pair}/`; don't repeat them unchanged.
 Canonical evidence is `.analysis/bomb-advance/canonical-{build.log,error.txt,observations.json}`.
 Next investigate actual call visibility/inline boundaries and generic
-parameter use for CancelAll and StopSfx, without hints/profile sweeps. The player emission owner is subsequently exact above.
+parameter use for CancelAll and StopSfx, without hints/profile sweeps. The
+player emission owner is subsequently exact above.
 
 Latest reset helper checkpoint: `ResetBombTrackedObjects`,
 **0x00410A60 / 237B**, unit `bomb-tracked-objects-reset`, is exact with all
 seven fields in one new cold family. Log:
 `.analysis/bomb-grid-reset-rows/canonical-replay.log`. Its flat 80-cell view
 uses group-local cursors; signed random remainder and the promoted `3.8f`
-double scale preserve the target's arithmetic. The player emission interface is reviewed in
+double scale preserve the target's arithmetic. The player emission interface
+is reviewed in
 `.analysis/bomb-state/player-emit-review.txt`, with its scale read in
 `.analysis/bomb-state/emit-scale.txt`.
 The **471B updater at 0x00407C50** is subsequently source-present above;
