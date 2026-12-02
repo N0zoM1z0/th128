@@ -3658,8 +3658,11 @@ Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
 - **Python inspection API note:** `scripts/linked_image.py` exposes
   `linked_image.PEImage(path).read_address(va, size)` and
   `linked_image.map_publics(map_path)` (returning dicts with `'symbol'` and
-  `'address'`). `scripts/record-source.py` requires `--boundary target-exact`
-  and must be run *before* `compare-linked-function.py`.
+  `'address'`). `scripts/record-source.py` takes a descriptive `--boundary`
+  note; `target-exact` is not a required literal. Establish a missing source
+  mapping without `--exact` before canonical comparison. Add `--exact EVIDENCE`
+  only after the complete strict comparison passes; the recording
+  command does not run the comparator or validate an exact claim itself.
 
 ## VC10 LTCG isolated-TU findings (2026-11-28, claude-opus-5.5, OpusWave01..07)
 
@@ -3669,12 +3672,15 @@ Verified against TH128 (`resources/th128.exe`, VC10 RTM `cl 16.00.30319.01`,
 anchored by `ltcg_link.cold_link`, so callees and globals with standard ABIs
 can stay declared-only.
 
-- **Declare globals extern-only.** A global defined in the probe but never
-  assigned lets LTCG prove it aliases nothing, merging loads across stores
-  (`0x00420020` shrank 36B). Extern-only (anchored) globals behave like the
-  original. When a loop stores through a pointer read from a global struct,
-  also escape the struct's address in the probe (`g_escape = &g_struct`), or
-  VC10 turns the loop into `rep stos` (`0x004518E0`).
+- **Probe definitions can change alias analysis.** In these historical
+  isolated contexts, a probe-defined global that was never assigned let
+  LTCG merge loads across stores (`0x00420020` shrank 36B). Declaring the
+  unresolved owner extern avoided that unsupported assumption. A historical
+  address-escape control also prevented `rep stos` at `0x004518E0`; it did
+  not recover that owner's complete target ABI. These are compiler
+  observations, not rules to hide genuine global definitions or add unused
+  escape sinks. Recover real owners and uses from TH128 evidence; do not
+  introduce dummy clobbers or probe side effects solely to force codegen.
 - **Constant-divisor `idiv` vs reciprocal multiply.** VC10 uses magic
   multiplies when the dividend is a register local and `idiv` (sharing
   quotient/remainder) when it is re-read from memory. `0x00420020` needs a
@@ -13250,3 +13256,34 @@ canonical full 645B replay confirms the same 217 differences as the private
 control. No unchanged GdiFont or other accepted context was rebuilt.
 [Affected cold replay](../.analysis/text-surface-copy/affected-exact-replay.log),
 [all nine complete comparisons/observations](../.analysis/text-surface-copy/affected-results.json).
+
+## TextImage follow-up controls before handoff (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM, `AlphaBlendToSurface` target **645B**:
+the maintained canonical frontier stays **645B / 217 differences**. The
+following private controls were launched before the operator requested
+handoff cleanup. The last in-flight build then finished; no further build
+was started. None was adopted into source, recipes or the exact ledger.
+
+| Private model | Complete owner | Finding |
+| --- | ---: | --- |
+| `SharedCounters.cpp` | 645B | Common row/column variables recover several target stack slots; full private comparison still has 209 differences and three fields. |
+| `BytePack.cpp` | 645B | A byte-sized intermediate before the green shift produces the identical owner hash as the maintained channel-value model. It does not change the code. |
+| `SharedPitch.cpp` | 647B | Common counters plus source/pixel/destination-pitch declaration order recover the target frame slots and non-4444 instruction sequence. The 4444 arithmetic and physical branch/loop alignment still differ; strict full-size acceptance fails. |
+| `GreenUpdate.cpp` | 647B | An explicit incremental green update produces the identical owner hash as `SharedPitch.cpp`; it adds no improvement. |
+
+Sources, unit JSONs, complete owner/field observations and instruction diffs
+remain in `.analysis/text-blend-natural/`. Start with
+`sharedpitch-diff.txt` and `handoff-observations.json`. Its fields are at
++7/+52/+637, whereas the target's last check field is +635; never crop two
+bytes or normalize away loop alignment. Some generated WIP binaries have
+since been archived; the observations and sources remain directly available.
+The 647B model is useful evidence for expression/data lifetimes, not an
+accepted replacement for the maintained 645B frontier. No profile changed.
+
+A separate `review 0x004516A0` query returned **no database function**. That
+query did not decode or review the provisional 5B inventory span; it does
+not establish absence of an entry, its jump destination or destructor
+identity. A future investigation must use attested `review_span` on the
+explicit range before drawing those conclusions. No reconstruction or
+exact claim was made for that address during this handoff.

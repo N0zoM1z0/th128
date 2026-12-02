@@ -45,14 +45,15 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-The 2026-12-02 handoff cleanup removed regenerated private WIP binaries and
-stale Shutdown frontier binaries, retaining sources, MAPs, logs, response
-files and historical receipts. Current accepted canonical artifacts remain.
-A retained receipt does not make a removed artifact available: rebuild only
-the selected context when required. Private incremental drivers may require
-their selected base rebuilt first. See [retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
-for the removal record and older archives. Cleanup alone needs no cold build;
-logs and archived receipts are provenance, not new exact credit.
+Private WIP caches may have been retired after their measurements were saved.
+Sources, MAPs, logs, response files and historical receipts remain; accepted
+canonical build caches are retained. Some retired binaries and temporary
+staging snapshots are in the local compressed archives listed under
+[retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup). Inspect
+that record before restoring a selected artifact or rebuilding its context.
+A receipt cannot replay a missing binary, and a restored historical build
+must still satisfy its source/tool receipt before it supplies exact evidence.
+Storage and prose cleanup alone require diff review, not a cold replay.
 
 ## Local tool selection
 
