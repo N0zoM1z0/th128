@@ -11612,3 +11612,56 @@ same route destination induction variable from a single offset, so its
 physical presence does not prove an independent source cursor. These models
 are not adopted. Their complete sources, build logs, field inventories and
 instruction diffs are retained; no unchanged canonical context is replayed.
+
+
+## Save checksum member and endpoint models rejected (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: three further private Save models fail the
+complete **839B / 39-field** comparison. The maintained direct-array **841B**
+frontier, every canonical recipe, the exact checksum provider and all exact
+claims remain unchanged. Each model reuses frozen supports, compiling only
+its private primary TU under Save's established profile and relinking serially.
+
+| Evidence prefix under `.analysis/score-save-route/` | Complete Save bytes / fields | Full normalized differences | Finding |
+| --- | --- | --- | --- |
+| `fixed-block-member-template` | 841 / 39 | 437 | Fixed-size physical record templates with ordinary inline checksum members generate the maintained normalized code exactly. |
+| `fixed-block-end-cursor` | 763 / 40 | 756 | A pointer-to-record-end stopping condition changes the frame/code shape and adds a WriteFile IAT field at 0x0049A0AC. |
+| `same-tu-real-checksum` | 844 / 39 | 767 | The actual CscScoreBuf member algorithm collocated with Save inlines but does not recover the target. |
+
+All three retain both full target string payloads. Every actual field is
+resolved against the reviewed symbols/addends and the whole actual PDB
+contribution is compared, including excess/missing bytes. The end-cursor
+model has one extra field identity; the other two retain all 39 identities.
+These are explicit rejections, not near-exact acceptance. Complete sources,
+build logs, field inventories, normalized listings and diffs have the prefixes
+above; the maintained source is not replaced by any of them.
+
+The same-TU experiment copies the already maintained
+`CscScoreBuf::CalcChecksum(int)` body into its private TU, calls it for all
+three records and retains Save's existing flags. It does not add inline,
+noinline, register, barrier or calling-convention annotations, and does not
+change `src/CleanSmallWaveC.cpp` or its canonical profile. Its separately
+emitted checksum contribution is **80B**, versus the original **82B**:
+**zero fields / 25 full byte differences**, including the differing extents.
+The private body receives length in **EAX** and uses plain RET; the original
+reads length at **[EBP+8]** and uses **RET 4**, with this in ECX. The common
+loop, which sums two bytes per iteration, agrees, but the entry schedule, physical NOP
+and exit differ. This does not isolate a compiler flag or prove the original
+TU partition. The member's canonical 82B result remains separate and unchanged.
+
+Evidence: `same-tu-real-checksum-body-fields.json`,
+`same-tu-real-checksum-body-diff.txt` and the strict private size rejection in
+`same-tu-real-checksum-callee.json`. These retain `accepted_exact=false`.
+The [fresh attested checksum span](../.analysis/score-save-checksum-current-span.txt)
+decodes **0x00442820..0x00442871 / 82B**, no registered external interior
+reference, fourteen following INT3 bytes, and exactly three registered entry
+references, all direct calls in the score loader at **0x00442F1F /
+0x00442F66 / 0x00442FA8**. There is no registered entry data reference.
+The query log records the full original mapped-text attestation.
+
+Next review those real loader call sites and their length/receiver constraints
+before another member/TU experiment. The private method's register interface
+must not be repaired with an ABI annotation, artificial function-pointer
+escape or profile roulette. The current direct loops remain the best Save
+frontier. No unchanged canonical owner is replayed for these private failures
+or this knowledge-only checkpoint; exact counts remain **1550 / 124424B**.

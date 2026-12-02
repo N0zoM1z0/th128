@@ -4,7 +4,7 @@ Updated **2026-12-02**. Save now uses direct route-array fields, recovering
 the target's route-index cursor and complete route-loop instruction shape.
 It remains a complete **841/839B, 39/39-identity frontier**: full normalized
 differences fall **740 -> 437**, but fixed-block checksum reductions differ.
-Eight private models are recorded under `.analysis/score-save-route/`.
+Private models and complete diagnostics are recorded under `.analysis/score-save-route/`.
 Only the affected **two owners / two five-TU contexts** are replayed;
 the score encoder at 0x00469B20 remains **274B exact / three REL32 fields**.
 Both complete Save literal payloads remain equal. Current score-context
@@ -158,8 +158,9 @@ array model now recovers the route traversal. Next inspect the fixed card
 and status checksum reductions in
 `.analysis/score-save-route/direct-array-diff.txt`, starting at target +0xFB
 and +0x1A1. The diff is diagnostic; use full canonical comparison for
-acceptance. Read the eight-model findings in the Knowledge Base before a
-new candidate. Do not repeat the six header models or unchanged archive contexts.
+acceptance. Read the initial eight-model findings and follow-up checksum
+ABI observations in the Knowledge Base before a new candidate. Do not repeat
+the six header models or unchanged archive contexts.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct
@@ -230,6 +231,29 @@ Two further private route models also generate the same full 841B code:
 `fixed-block-sizeof-index` uses size_t/sizeof bounds. The original target's
 derived route destination therefore does not prove a separate source cursor.
 Canonical sources/recipes/receipts remain unchanged by these experiments.
+
+Three further models are rejected: fixed-record inline template methods give
+the same **841B/39-field/437-difference** code; end-pointer loops give
+**763B/40 fields/756 differences**, including an extra WriteFile IAT field;
+the real checksum member collocated with Save under Save's existing profile
+gives **844B/39 fields/767 differences**. The latter member itself is **80/82B**
+with 25 full byte differences: EAX length/plain RET replaces the original
+stack length/RET 4. No exact provider, source or profile is changed.
+
+Fresh `.analysis/score-save-checksum-current-span.txt` confirms the original
+checksum's complete **82B**, no registered external interior reference,
+fourteen following INT3 bytes and three registered direct calls, all in
+the score loader: **0x00442F1F / 0x00442F66 / 0x00442FA8**. Next inspect these
+real caller constraints before another member/TU hypothesis. Useful read:
+
+```bash
+cat .analysis/score-save-route/same-tu-real-checksum-body-diff.txt
+sed -n '95,135p' src/ReplayScoreWave.cpp
+```
+
+The isolated method's changed register interface is a context observation,
+not evidence for changing the exact checksum provider's profile or ABI.
+Do not add a register annotation or artificial pointer escape to recover RET 4.
 
 ## Current shutdown frontier
 
