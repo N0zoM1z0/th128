@@ -12921,3 +12921,24 @@ Source: [GdiFont.cpp](../src/GdiFont.cpp),
 [TextImageFonts.cpp](../src/TextImageFonts.cpp),
 [TextImageHelpers.cpp](../src/TextImageHelpers.cpp).
 Runtime and native product closure remain open.
+
+## Font/string visibility and RECT initialization controls rejected (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: neither of two bounded source-context controls
+improves the maintained font/text frontiers. No accepted input, ledger or
+compiler profile changed; these notes require diff review only.
+
+- An `extern template class std::basic_string<char>` declaration plus a
+  separate genuine explicit-instantiation `/GL` TU leaves the used inline
+  `assign` instantiations owned by the font's primary object. Constructor,
+  setter and `assign(ptr,len)` remain **114B / 44B / 199B**; the string-copy
+  assignment remains **216B** with its growth body inline. This model did
+  not actually move those helpers to the new provider. Do not repeat it as
+  an opaque-provider experiment. [Complete ownership observations](../.analysis/gdi-string-instantiation/functions.json).
+- Replacing all seven drawing `RECT` aggregate initializers with explicit
+  `left/top/right/bottom` assignments preserves the entire **543B** candidate,
+  all nine field positions, and **zero differences between the normalized
+  complete candidates**. The extra eight-byte ESP alignment remains. This
+  is candidate equivalence, not a target match.
+  [Full observation](../.analysis/gdi-rect-members/observation.json),
+  [candidate equivalence](../.analysis/gdi-rect-members/candidate-equivalence.json).

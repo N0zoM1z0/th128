@@ -52,6 +52,12 @@ cat .analysis/gdi-font-construction/assign-self-review.txt
 cat .analysis/gdi-font-construction/assign-self-candidate.txt
 ```
 
+Two bounded follow-ups are now rejected: explicit string class instantiation
+still leaves the used inline helpers in the font TU (114B/44B unchanged),
+and seven RECT member-by-member initializations produce the identical full
+543B normalized drawing candidate. See `.analysis/gdi-string-instantiation/`
+and `.analysis/gdi-rect-members/`; do not repeat these two source forms.
+
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md) records the current totals from the canonical ledgers.
