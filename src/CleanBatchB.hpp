@@ -6,6 +6,12 @@ struct CbbListNode {
     void *data;
     CbbListNode *next;
     CbbListNode *prev;
+
+    void Initialize(void *value) {
+        data = value;
+        next = 0;
+        prev = 0;
+    }
 };
 
 struct CbbAnmVm {
@@ -174,9 +180,7 @@ struct CbbReplayBlock {
         memset(this, 0, sizeof(CbbReplayBlock));
         extraCursor = extra;
         inputCursor = inputs;
-        node.data = this;
-        node.next = 0;
-        node.prev = 0;
+        node.Initialize(this);
     }
 };
 struct CbbReplayList {

@@ -1429,7 +1429,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004425A0,0x004425B9,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425A0..0x004425B9 (26 bytes) ends with ret; then padding-then-start 0x004425C0; WEAK: no call, jump, pointer or vtable reference found"
 0x004425C0,0x004425ED,reviewed,high,sw1-init-replay-header-boundary,target-exact
 0x004425F0,0x0044262E,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425F0..0x0044262E (63 bytes) ends with ret; then padding-then-start 0x00442630; WEAK: no call, jump, pointer or vtable reference found"
-0x00442630,0x004426B8,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00442630..0x004426B8 (137 bytes) ends with ret; then padding-then-start 0x004426C0
+0x00442630,0x004426B8,reviewed,high,cbb-replay-alloc-stage-block-boundary,"Attested complete 137B, four direct entry calls, no registered external interior reference, seven following INT3 bytes; original caller consumes EAX node result. Full canonical VC10 /GL owner and both fields exact."
 0x004426C0,0x004426F6,reviewed,high,PrReplayChunk_UnlinkNode-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442700,0x0044273F,reviewed,high,PrReplayChunk_DeleteSelf-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442740,0x0044279C,reviewed,high,PrReplayList_FreeStageChunks-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

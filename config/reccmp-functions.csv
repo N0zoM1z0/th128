@@ -1047,6 +1047,7 @@ PrZero4D2AE4,0x00442560,function
 PrGet4D2AE0,0x00442570,function
 PrBuf90::PrBuf90,0x00442580,function
 ReplayHeader::Init,0x004425C0,function
+CbbReplayMgr::AllocStageBlock,0x00442630,function
 PrReplayChunk::UnlinkNode,0x004426C0,function
 PrReplayChunk::DeleteSelf,0x00442700,function
 PrReplayList::FreeStageChunks,0x00442740,function

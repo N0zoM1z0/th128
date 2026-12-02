@@ -973,6 +973,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442570,PrGet4D2AE0,7,exact,100.00,PrGet4D2AE0,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442580,PrBuf90::PrBuf90,19,exact,100.00,PrBuf90_ctor,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004425C0,ReplayHeader::Init,46,exact,100.00,sw1-init-replay-header,linked-pe-exact
+0x00442630,CbbReplayMgr::AllocStageBlock,137,exact,100.00,cbb-replay-alloc-stage-block,Cold pinned VC10 /GL linked comparison; complete 137B primary owner and both reviewed REL32 fields; zero differences.
 0x004426C0,PrReplayChunk::UnlinkNode,55,exact,100.00,PrReplayChunk_UnlinkNode,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442700,PrReplayChunk::DeleteSelf,64,exact,100.00,PrReplayChunk_DeleteSelf,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442740,PrReplayList::FreeStageChunks,93,exact,100.00,PrReplayList_FreeStageChunks,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

@@ -467,6 +467,7 @@ CardVec2::operator*
 CardVec3::SubInPlace
 CardZeroCheck::IsZero
 CbbReplayMenu::CbbReplayMenu
+CbbReplayMgr::AllocStageBlock
 CbbScoreMgr::CbbScoreMgr
 CbbStageLoader::Load
 CbbWaveFile::Read

@@ -11723,3 +11723,78 @@ All explicitly remain `accepted_exact=false`. These are private rejections,
 not new canonical acceptance or native product closure. Do not repeat this
 joined context without changed executable evidence; source spelling and
 caller count alone do not settle the original TU or interprocedural boundary.
+
+
+## Replay block allocator recovered: 137B exact and real node result (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **CbbReplayMgr::AllocStageBlock,
+0x00442630..0x004426B8, 137B**, now passes the canonical linked Oracle over
+its complete primary-TU PDB contribution and both reviewed REL32 fields,
+with **zero byte differences**. This adds **one authored claim / 137B**.
+Proof: [complete canonical result](../.analysis/replay-append/final-cbb-replay-alloc-stage-block.json),
+[five-owner results](../.analysis/replay-append/final-results.json),
+`final-canonical.log` and the current CleanBatchB linked receipt.
+
+The target allocates a **0x18B0** replay block, clears it, sets the input
+cursor at +0x1518 and FPS cursor at +0x18A0, binds its embedded node at
++0x18A4 to the block, traverses the stage list at manager **+0x64 / stride
+12**, appends the node and increments count **+0x134**. It returns that node
+in **EAX**. The result is a real interface requirement: in the
+[complete 1257B initialization caller](../.analysis/replay-append-initialize-caller-current-span.txt),
+the call at **0x004409BE** uses EBX for the receiver and EDI for stage, then
+**0x004409C5 stores EAX at manager +0x130**. The implementation must not be
+declared void to fit an isolated comparison.
+
+The [fresh complete allocator review](../.analysis/replay-append-current-span.txt)
+decodes all 137B, four registered direct entry calls (**0x004409BE /
+0x004412D9 / 0x004416F1 / 0x004420E9**), no registered external interior
+reference, no registered entry data reference and seven following INT3 bytes.
+Every target field is reviewed and replayed, including call identity:
+
+| Offset | Type / width / addend | Original target |
+| --- | --- | --- |
+| +7 | REL32 / 4 / 0 | operator new, 0x0047296C |
+| +29 | REL32 / 4 / 0 | memset, 0x0047BB30 |
+
+The maintained allocator body already returns the node. The source change
+is only `src/CleanBatchB.hpp`: add an ordinary `CbbListNode::Initialize`
+operation that sets data and clears both links, then use it in the replay
+block constructor. It recovers the target's cleanup/store/zero schedule.
+The natural EBX receiver, EDI stage and EAX result arise under the established
+context; no ABI declaration, register hint, barrier, address escape, padding,
+force-inline/noinline annotation or compiler-profile change is added.
+Equality does not prove the original helper name or method split; this
+initializer receives no separate target claim.
+
+The complete affected scope is **five owners / one two-TU context**, retaining
+the source, probe, entry, /GL ownership and existing per-unit profiles.
+The four earlier exact owners **cbb-wave-read / cbb-stage-load /
+cbb-score-mgr-ctor / cbb-replay-menu-ctor** all retain complete passes; the
+new allocator becomes exact. Only CleanBatchB.cpp and its existing probe
+include the changed header. No unchanged PlayerReplayHelpers, score,
+archive, compressor or shutdown context is replayed. Their unrelated shared
+data and native closure questions remain open.
+
+Useful failed observations remain immutable under `.analysis/replay-append/`:
+
+| Model | Complete bytes / target | Fields | Full normalized differences |
+| --- | --- | --- | --- |
+| Existing Pr void-returning body | 161 / 137 | 2 identities, positions differ | 145; also fails the original result interface |
+| Existing node-returning Cbb baseline | 137 / 137 | 2 positions equal | 17, all at +39..+55 |
+| Typed 900 six-byte input records | 137 / 137 | 2 positions equal | 17; entire normalized code equals baseline |
+| Declaration-order cursor initialization | 137 / 137 | 2 positions equal | 17; entire normalized code equals baseline |
+| Ordinary node initialization method | 137 / 137 | 2 positions equal | 0 privately, then complete canonical acceptance above |
+
+The private source/header/probe snapshots and `inputs.json` records preserve
+all changed executable inputs and comparison settings. Baseline unit recipes,
+header and linked receipt are saved as `baseline-*`. The original baseline
+mismatch and private `accepted_exact=false` results are not edited into passes;
+the five new `final-*` canonical results supply acceptance. The Pr model is
+not entered as a second source mapping for the same original owner.
+
+The exact and source ledgers now generate **1551 exact / 124561B**, including
+**1516 authored / 123166B**, with **1701 source mappings / 149 authored
+frontiers**. Tracking validation passes with the original target required.
+Next inspect the unmapped **384B** recording caller at **0x00442090** and its
+use of this node-returning allocator. These exact functions do not establish
+native product closure, runtime behavior or original array bounds/type names.

@@ -1,17 +1,20 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Save now uses direct route-array fields, recovering
-the target's route-index cursor and complete route-loop instruction shape.
-It remains a complete **841/839B, 39/39-identity frontier**: full normalized
-differences fall **740 -> 437**, but fixed-block checksum reductions differ.
-Private models and complete diagnostics are recorded under `.analysis/score-save-route/`.
-Only the affected **two owners / two five-TU contexts** are replayed;
-the score encoder at 0x00469B20 remains **274B exact / three REL32 fields**.
-Both complete Save literal payloads remain equal. Current score-context
-evidence and receipts are described in the score persistence section below.
-The subsequent private **ten-TU real-compressor context** retains the same
-841B Save code; compressor/encoder/erase retain complete zero-difference
-diagnostics. It does not explain the remaining checksum reductions.
+Updated **2026-12-02**. The replay block allocator at **0x00442630** is now
+**137B exact / two REL32 fields**, including its real node result in EAX.
+An ordinary node initialization method recovers the remaining constructor
+schedule under unchanged profiles. The complete affected comparison is
+**five owners / one two-TU context**: four prior exact owners retained, one
+new authored claim. Evidence is `.analysis/replay-append/final-*`; the
+CleanBatchB receipt is current. Next inspect its 384B recording caller at
+0x00442090; the command is in the replay block section below.
+
+Save remains a complete **841/839B, 39/39-identity frontier**, with 437 full
+normalized differences; its route loop is recovered. The ten-TU real-codec
+and seven-TU real-loader experiments do not resolve the checksum reductions.
+Their results remain private; the score encoder remains **274B exact** in
+its canonical context. These unchanged score/archive contexts are not replayed
+for the replay allocator change. ECL/drafts and private state remain preserved.
 
 Archive checkpoint **3bda4e7** retains the **328/328B, 12/12-identity** entry
 frontier (166 normalized differences) and all eight earlier exact claims.
@@ -29,8 +32,8 @@ ECL/drafts and private state remain preserved.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1550 exact / 124424B**, including **1515 authored / 123029B**.
-There are **1700 source mappings / 149 authored frontiers**. Native Windows
+**1551 exact / 124561B**, including **1516 authored / 123166B**.
+There are **1701 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -46,6 +49,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `Pbg::DecompressLzss`, 0x00450860 | **443B exact**, four fields; scalar/macro source, natural RET 16 without address escape; ten affected owners / three contexts complete. |
 | `DecryptBlocks`, 0x00469A00 | **274B exact**, three CRT call fields; AL key/five stack arguments, retained block end and common RET 20; ten affected owners / three contexts complete. |
 | `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
+| `CbbReplayMgr::AllocStageBlock`, 0x00442630 | **137B exact**, two fields; natural EBX receiver / EDI stage / EAX node result, ordinary node initialization; five affected owners exact. |
 | `th128::SaveMotherScores`, 0x00443040 | **841/839B**, all 39 field identities; route loop recovered, fixed-block checksum reductions differ; 437 normalized differences. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **274B exact**, three call fields; mirrored backward input cursor and retained block end, natural AL key/RET 20; both affected contexts complete. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
@@ -166,6 +170,41 @@ The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct
 capacities/exact functions do not yet establish native shared data/product
 closure.
+
+## Replay block append recovered
+
+`src/CleanBatchB.cpp` already has the correct node-returning allocator.
+`CbbListNode::Initialize` in its header now groups the real data/next/prev
+initialization, replacing three direct stores in the block constructor.
+There are no register/ABI hints or profile changes. All five affected owners
+pass in the unchanged two-TU context:
+`.analysis/replay-append/final-results.json` and `final-canonical.log`.
+The new complete claim is `final-cbb-replay-alloc-stage-block.json`.
+
+Fresh `.analysis/replay-append-current-span.txt` covers all 137B, four direct
+entry calls, no registered external interior reference and seven following
+INT3 bytes. Both fields are REL32, width four/addend zero: **+7 operator new
+-> 0x0047296C**, **+29 memset -> 0x0047BB30**. The original initialization
+caller at 0x004409BE saves returned EAX at manager +0x130, confirmed in the
+complete 1257B caller review
+`.analysis/replay-append-initialize-caller-current-span.txt`.
+
+Do not map the generic Pr void-returning body to this owner: its complete
+161B candidate also has the wrong result interface. The correct Cbb baseline
+was 137B/two fields with 17 byte differences in constructor scheduling.
+Typed six-byte inputs and declaration-order cursor initialization reproduce
+that baseline; an ordinary node initialization method gives the complete
+canonical zero-difference result. Their immutable observations remain under
+`.analysis/replay-append/`; the Knowledge Base records the scope and failures.
+
+Next inspect the actual recording caller at 0x00442090, currently unmapped:
+
+```bash
+scripts/repo-python scripts/ghidra.py query .analysis/replay-record-frame-current-span.txt review_span 0x00442090 0x0044220F
+```
+
+Class names, bounds beyond accessed fields and original TU partition remain
+hypotheses. Exact codegen does not establish native product/runtime closure.
 
 ## Score persistence: encoder exact, Save frontier
 
