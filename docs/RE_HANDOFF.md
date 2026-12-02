@@ -1,22 +1,22 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after four new exact archive/resource path owners:
-`OpenMemory` **130B**, `ReadFromPath` **208B**, `GetPathSize` **251B**, and
-`ResourceFile::OpenFromPath` **47B**: **636B** added this session.
-The memory-opener change retained all 54 affected prior exact claims in one
-55-unit scoped replay. The path trio then passed one new seven-TU family;
-no shared header changed and the completed prior scope was not replayed.
+Updated **2026-12-02** after exact registry-slot mounting:
+`Pbg::OpenArchiveSlot`, **0x00450350 / 37B**, passes the new six-TU canonical
+family `pbg-open-archive-slot` with all four fields. Evidence:
+`.analysis/archive-slot-natural/canonical-replay.log` and
+`canonical-result.json`. No existing source/header input changed, so no
+unchanged accepted family was replayed.
 
-The FileSystem logger fix is remotely saved at `73d154e`; the 130B memory
-opener at `62cdfd5`. New trio evidence is
-`.analysis/archive-path-natural/canonical-replay.log` and
-`canonical-results.json`. Original class/TU names and native product closure
-remain open. Source/probe drafts and the separate ANM VM work are preserved.
+Resource Open remains the maintained 173B / 47-difference frontier. Nested
+error-label and single-iteration break-loop controls both coalesce cleanup
+and produce 155B, missing one 18B target close/return block. Those negative
+models and the 37B target discovery are retained in
+`.analysis/resource-nested-label/`. Parallel ANM changes remain separate.
 
 ## Authoritative state
 
-[PROGRESS.md](PROGRESS.md) records **1557 exact / 125801B**, including
-**1522 authored / 124406B**, **1712 mappings / 154 authored frontiers**.
+[PROGRESS.md](PROGRESS.md) records **1558 exact / 125838B**, including
+**1523 authored / 124443B**, **1713 mappings / 154 authored frontiers**.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.
@@ -57,6 +57,11 @@ The 130B memory opener is canonical `pbg-archive-open-memory`, output
 consumers are in `.analysis/archive-memory-natural/canonical-results.json`.
 Neither completed family needs another cold replay without an input change.
 
+`src/PbgArchiveSlots.cpp/.hpp` implements the neighboring 37B mount operation;
+its real registry/Open provider family is saved under `ArchiveSlot`. The
+legacy array's original capacity remains unknown. The 31B neighbor at
+0x0044F5B0 is an ANM callback/script wrapper and does not settle that question.
+
 The adjacent **ResourceFile::Open**, 0x004511D0 / **173B**, is now a maintained
 **173/173B / 47-difference frontier**, unit `pbg-resource-open`, source
 `src/PbgResourceFile.cpp`, output `build/match-linked/ResourceFile`. It calls FreeResource, including a null argument on LockResource
@@ -68,7 +73,9 @@ The new base-interface cleanup controls also failed: nested cleanup remains
 173B at the wrong field positions; early cleanup remains 172B even with eight
 real caller/provider TUs. See `.analysis/resource-interface-close/` and
 `.analysis/resource-open-callers/`. Do not repeat these cleanup/visibility
-forms or convert existing /GL owners. Next inspect control-flow source shapes
+forms or convert existing /GL owners. Nested allocation-error labels and
+single-iteration break loops also emit 155B by merging two target exits; do
+not repeat them. Next inspect control-flow source shapes
 that can place the shared error block before the copy block. Start with:
 
 ```bash

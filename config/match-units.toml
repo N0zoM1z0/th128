@@ -33981,3 +33981,22 @@ linkages = [
   { offset = 144, type = "REL32", symbol = "_memcpy", target = 0x00486FA0 },
   { offset = 160, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x0049A0CC },
 ]
+
+[units.pbg-open-archive-slot]
+artifact_kind = "linked-pe"
+source = "src/PbgArchiveSlots.cpp"
+support_sources = ["probes/archive-slot-context.cpp", "src/ZeroCallMedium12.cpp", "src/PbgArchive.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp"]
+output_dir = "build/match-linked/ArchiveSlot"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ArchiveSlotProbe@20"
+functions = ["Pbg::OpenArchiveSlot"]
+symbol = "?OpenArchiveSlot@Pbg@@YA_NPBD@Z"
+support_profiles = { "src/PbgArchive.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+target_address = 0x00450350
+size = 37
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Zc12DatCount@@3HA", target = 0x004B8AA0 },
+  { offset = 9, type = "DIR32", symbol = "?g_Zc12DatTable@@3PAUZc12DatEntry@@A", target = 0x004D3830 },
+  { offset = 14, type = "REL32", symbol = "?Open@Archive@Pbg@@QAE_NPBD@Z", target = 0x0044F5F0 },
+  { offset = 29, type = "DIR32", symbol = "?g_Zc12DatCount@@3HA", target = 0x004B8AA0 },
+]

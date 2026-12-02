@@ -12717,3 +12717,39 @@ corner builders themselves remain frontiers: mode 2/3 reaches its complete
 Swapping the first parent-vector operands reduces that to 42, without
 resolving the x87 ordering. Keep the consistent natural vector expression
 while investigating the original vector/operator form.
+
+## Archive slot mounting recovered: 37B exact; resource cleanup coalescing (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `Pbg::OpenArchiveSlot`,
+**0x00450350..0x00450374 / 37B**, is canonical exact. One new six-TU family
+uses the real registry, Archive, cipher and decoder bodies; its complete public
+primary-TU contribution and **three DIR32 / one REL32** fields replay with zero
+differences. Unit `pbg-open-archive-slot`, output
+`build/match-linked/ArchiveSlot`; no existing executable input changed.
+
+The original indexes the 16B registry at **0x004D3830** using the count at
+**0x004B8AA0**, calls Archive::Open at 0x0044F5F0, increments that count only
+on success and returns a byte boolean. Ordinary C++ acquires the private EBX
+filename / EAX archive call naturally with the genuine callee body. There is
+no target bounds guard; the existing registry declaration's 32 elements do
+not establish original capacity. The full target has two RET exits, no
+registered entry/interior references and eleven following INT3 bytes.
+
+Evidence: [neighbor-50350.txt](../.analysis/resource-nested-label/neighbor-50350.txt),
+[archive-slot-natural/](../.analysis/archive-slot-natural/) `unit.json`, source
+and probe snapshots, `private-result.json`, `canonical-replay.log` and
+`canonical-result.json`. A second neighbor review, `neighbor-f5b0.txt`,
+identifies 0x0044F5B0 as an ANM script/callback wrapper, not registry
+initialization. Its adjacency provides no capacity or TU evidence.
+
+Two further natural resource-Open error-flow models are rejected. Placing a
+shared error label inside the malloc-null branch, and a single-iteration
+loop using break for common failures, each emit **155B** with the same eight
+identities. The compiler coalesces the LockResource-failure Close/return and
+common Close/return into one exit, removing the target's additional 18B
+copy. The maintained 173B / 47-difference frontier is unchanged; neither
+shorter model is cropped or promoted. Inputs, logs and complete PDB/field
+observations are in [resource-nested-label/](../.analysis/resource-nested-label/):
+`label-source.cpp`, `label-result.json`, current loop source and
+`loop-result.json`. These resolve those two source-shape hypotheses; another
+error label or break-loop spelling is not a new trial.

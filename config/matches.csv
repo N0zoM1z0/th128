@@ -1085,6 +1085,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00450240,TaVtbl850B::SetVtblB,7,exact,100.00,TaVtbl850B_SetVtblB,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450250,TaStripDirSlash,20,exact,100.00,TaStripDirSlash,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450270,th128::Zc12FindDatEntry,212,exact,100.00,zc12-find-dat-entry,Exact VC10 LTCG match via ZeroCallMedium12Probe@52
+0x00450350,Pbg::OpenArchiveSlot,37,exact,100.00,pbg-open-archive-slot,Cold pinned VC10 /GL complete 37B public owner and four fields; zero differences with genuine Archive::Open and registry providers.
 0x00450380,Pbg::ReadFromPath,208,exact,100.00,pbg-read-from-path,Cold pinned VC10 /GL complete linked owner and exhaustive fields; zero differences with genuine File/Archive/FindDatEntry providers.
 0x00450450,Pbg::GetPathSize,251,exact,100.00,pbg-get-path-size,Cold pinned VC10 /GL complete linked owner and exhaustive fields; zero differences with genuine File/Archive/FindDatEntry providers.
 0x00450550,LsObj08::Get08,4,exact,100.00,LsObj08_Get08,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
@@ -1308,6 +1309,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0045EF60,FlushAnmSpriteBatch,213,exact,100.00,anm-manager-flush-sprite-batch,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 213-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045F040,AnmDrawLeaf::AppendSprite,138,exact,100.00,anm-sprite-append,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 138-byte primary-TU PDB contribution; all 0 reviewed fields and physical tails replay with zero byte differences.
 0x0045F0D0,AnmManager::AllocQuad,25,exact,100.00,tw1-anm-alloc-quad,linked-pe-exact
+0x0045FA50,SetRotatedAnmViewPoint(ZunVec2*),54,exact,100.00,anm-view-point-rotate-2d,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
+0x0045FA90,SetRotatedAnmViewPoint(ZunVec3*),54,exact,100.00,anm-view-point-rotate-xy,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
 0x00461370,th128::Zc10BuildRibbonU,248,exact,100.00,zc10-build-ribbon-u,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461470,th128::Zc10BuildRibbonV,248,exact,100.00,zc10-build-ribbon-v,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461570,AnmVm::FillVertexColors,34,exact,100.00,tw1-fill-vertex-colors,linked-pe-exact

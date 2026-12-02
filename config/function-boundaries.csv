@@ -1603,7 +1603,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00450240,0x00450246,reviewed,high,TaVtbl850B_SetVtblB-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450250,0x00450263,reviewed,high,TaStripDirSlash-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00450270,0x00450343,reviewed,high,zc12-find-dat-entry-boundary,0x00450270..0x00450343 (212 bytes)
-0x00450350,0x00450374,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00450350..0x00450374 (37 bytes) ends with ret; then padding-then-start 0x00450380; WEAK: no call, jump, pointer or vtable reference found"
+0x00450350,0x00450374,reviewed,high,archive-slot-complete-span,"Complete attested 37B span, two RET exits, no registered entry/interior references and eleven following INT3 bytes before 0x00450380."
 0x00450380,0x0045044F,reviewed,high,pbg-read-from-path-complete-span,208B complete attested span; no registered external interior references. Two RET exits and one registered direct entry call; adjacent next owner at 0x00450450.
 0x00450450,0x0045054A,reviewed,high,pbg-get-path-size-complete-span,251B complete attested span; no registered external interior references. Three RET exits and one registered direct entry call; five following INT3 bytes before 0x00450550.
 0x00450550,0x00450553,reviewed,high,LsObj08_Get08-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
