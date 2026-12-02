@@ -1,19 +1,22 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Shutdown baseline source/recipe are checkpoint
-239fdb8: **1233/1233B, 125/124 fields**, still nonexact. Explicit disposal
-and an ordinary member-destructor model both fail to improve it; neither is
-adopted. The current ignored canonical cache is the discarded disposal
-experiment, so its receipt is stale after source restoration. Rebuild this
-one unit with the next qualified source change before canonical comparison.
-No compiler/analyzer/replay is running; ECL/drafts and private state remain
-preserved.
+Updated **2026-12-02**. Score persistence checkpoint **aaa0ccc** adds two
+complete maintained frontiers: Save **826/839B, 39/39 fields**, encoder
+**271/274B, 3/3 fields**. Both complete canonical comparisons reject the
+extent; both receipts are current and all field identities agree. The full
+filename and CP932 error payload agree. No exact credit is added.
+
+Shutdown source/recipe remain checkpoint 239fdb8: **1233/1233B,
+125/124 fields**, nonexact. Its ignored canonical cache still contains the
+discarded disposal experiment and is stale; rebuild that one unit only with
+a qualified new source change. No compiler/analyzer/replay is running.
+ECL/drafts and private state remain preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
 **1545 exact / 122592B**, including **1510 authored / 121197B**.
-There are **1696 source mappings / 150 authored frontiers**. Native Windows
+There are **1698 source mappings / 152 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -25,6 +28,8 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
+| `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
+| `th128::EncryptScoreBlocks`, 0x00469B20 | **271/274B**, all three call identities; natural AL key/RET 20, end-pointer lifetime remains different. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
 | `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
 | `GtSet1CMul100`, 0x00427710 | **27B exact**, two fields and binary64 100.0 payload checked; all five affected contexts complete. |
@@ -39,6 +44,51 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
+
+## Current score persistence frontier
+
+`src/ScorePersistence.cpp` reconstructs the whole 839B score-save callee of
+Shutdown and Mother. `src/ScoreCipher.cpp` reconstructs its whole 274B encoder.
+The two new five-TU /GL contexts use real FileSystem and GameErrorContext
+providers and ordinary generic operations. Existing exact source/headers and
+profiles are unchanged; old untracked TitleScoreWave/CryptoFileWave drafts
+are untouched. No broader replay is needed for this scope.
+
+The complete save inventory is **27 DIR32 + 12 REL32**; the encoder has
+three CRT calls. Canonical results are `.analysis/score-persistence-canonical.log`
+and its two result/error files. `.analysis/score-persistence-final-scope.json`
+and `score-persistence-final-{score-save,score-encrypt-blocks}.json` contain
+full contribution/field diagnostics and the two complete literal checks.
+The attested source evidence is `score-save-full-span.txt`,
+`score-save-transforms.txt` and `score-save-strings.txt` under `.analysis/`.
+
+The encoder now naturally uses AL for the key and five stack arguments with
+RET 20. Its initialization closely follows the target; remaining differences
+include block-length reloads, loop alignment/scheduling and cursor lifetime.
+Target stores a block end separately at [EBP-4], then copies it to the next
+cursor at [EBP-8] at the loop bottom. The 271B candidate advances the cursor
+at block entry. Recover that natural source lifetime next, without artificial
+storage or register constraints. The next useful command is:
+
+```bash
+scripts/repo-python scripts/diff-linked-target.py build/match-linked/ScoreCipher '?EncryptScoreBlocks@th128@@YGPAEPAEHEEHH@Z' 0x00469B20 274
+```
+
+Save retains direct byte sums with the target's 0x20 frame. Byte-array and
+typed views remain 826B after the encoder interface repair. Calling the
+existing exact checksum member under unchanged /Ob1 instead leaves three
+calls (671B/43 fields); a local shared checksum routine inlines but gives
+844B/39 fields and a 0x1C frame. Both failed models are removed and recorded
+in the final Knowledge Base section. Do not repeat them or change the exact
+checksum provider's flags without new evidence. Compression at 0x00450560
+is still a reviewed opaque three-stack-argument stdcall boundary; its full
+762B algorithm remains open.
+
+A qualified change to either new source affects **both new canonical
+contexts**, since each contains both sources. Rebuild/compare only
+`score-save` and `score-encrypt-blocks`, including complete owned extents and
+all fields. Existing shutdown/Mother contexts still use their reviewed opaque
+Save boundary; no real-provider integration or native closure is claimed.
 
 ## Current shutdown frontier
 
