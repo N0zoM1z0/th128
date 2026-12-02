@@ -27,8 +27,30 @@ Only target: ignored `resources/th128.exe`, **752640B**, SHA-256
 Use VC10 RTM **cl 16.00.30319.01 / link 10.00.30319.01**, `/GL`, repository
 Python and attested direct `scripts/ghidra.py`. Keep Wine/compiler and Ghidra
 serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
-Keep this game's prefix/project/cache isolated. No build is running at this
-checkpoint. The current continuous session already completed its preflights.
+Keep this game's prefix/project/cache isolated. The current continuous
+session already completed its preflights.
+
+## Latest debug-menu checkpoint
+
+`src/DebugMenu.cpp/.hpp` maintains the real **0x004113D0 / 1228B**
+debug ECL menu update. It emits **1201B** with 77 observed fields and remains
+frontier; the size check rejects it before exhaustive field acceptance.
+The registered calc adapter **0x00411BB0 / 5B** and load-thread entry
+**0x004112C0 / 8B** pass their complete owners and both REL32 identities.
+Evidence: `.analysis/menu-debug/canonical-results.json` and
+`canonical-compare.log`, using the unchanged `canonical-replay.log` cold
+build. Only this new 24-TU family was cold-built, serially on one CPU;
+previous accepted inputs were unchanged.
+
+The 27-byte deficit corresponds to merged cursor zero leaves. Dynamic mode
+and returned-value consumers were checked; do not repeat these controls or
+add barriers/padding. Actual ThreadInf and AnmVm offsets are guarded in the
+new header. The thread entry uses observed plain-RET cdecl and an explicit
+cast at Start; native entry-contract closure remains open. The loader body
+at **0x004112D0 / 109B** is still opaque. The neighboring **0x00411100 /
+437B** is destruction, not loading. Full target evidence and private source
+controls are under `.analysis/menu-debug/`; useful findings are in the
+latest [knowledge entry](KNOWLEDGE_BASE.md#debug-ecl-menu-typed-source-and-two-exact-entries-2026-12-02).
 
 ## Latest actor-control checkpoint
 
@@ -125,13 +147,17 @@ base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
 Do not repeat those controls. Logs/sources are in
 `.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
 
-The next useful scope is the actual unmaintained owner at **0x004113D0 /
-1228B**, now with the real 31B player-enable provider available. Review it
-and neighboring initialization before choosing a source type or TU:
+The next useful scope is the **109B loader at 0x004112D0**, already
+reviewed in `.analysis/menu-debug/loader-review.txt`. It creates player,
+bullet, item, text, enemy and GUI managers; selects the filename through the
+menu's file cursor; sets subroutine count; calls Move(+1)/Move(-1); then
+returns the menu to state 1. Join actual factory providers before drawing
+conclusions about its saved-register contract. The draw owner at
+**0x004118A0 / 780B** is another independent scope with physical tables.
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/actor-control/owner-review.txt review 0x004113D0
+  .analysis/menu-debug/loader-span.txt review_span 0x004112D0 109
 ```
 
 The new enemy clear still differs in loop register allocation and one

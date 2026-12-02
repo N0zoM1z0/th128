@@ -16,6 +16,61 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Debug ECL menu: typed source and two exact entries (2026-12-02)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: the menu calc adapter
+**0x00411BB0 / 5B** and load-thread entry **0x004112C0 / 8B** reproduce
+complete PDB owners and their sole REL32 identities. The real menu update
+**0x004113D0 / 1228B** now has maintained source, but emits **1201B** and
+is rejected by the complete-owner size check. Its 77 observed address fields
+are not an exhaustive passing comparison. No exact credit belongs to Update
+or to the opaque load body at 0x004112D0.
+[Canonical comparisons](../.analysis/menu-debug/canonical-results.json),
+[cold build](../.analysis/menu-debug/canonical-replay.log),
+[post-registration comparison](../.analysis/menu-debug/canonical-compare.log).
+
+The update enumerates `../../data/*.ecl`, manages three cursors, destroys
+and reloads managers through a worker, starts a selected enemy subroutine,
+and handles gameplay escape back to selection. Target observations establish
+ThreadInf at +0x10, state +0x30, cursors +0x3C/+0x114/+0x1EC, actual AnmVm
+at +0x2C8 and a separate 20-byte tail at +0x7B0. The older constructor's
+raw VM-sized range does not establish an alternative AnmVm size. Existing
+constructor inputs and accepted contexts were left unchanged.
+[Full 1228B physical review](../.analysis/menu-debug/owner-span.txt),
+[constant reads](../.analysis/menu-debug/constants.txt).
+
+The thread entry calls the 109B loader, returns zero, and ends in plain
+RET. The maintained declaration therefore uses cdecl with no arguments;
+its explicit cast at the generic ThreadInf API records the observed ABI
+boundary. Native thread-entry contract closure remains open. The calc
+adapter is the registered fastcall callback whose sole body is a jump to
+Update. Both have no external interior entry; the following eight/eleven
+INT3 bytes are outside their owners.
+[Thread entry](../.analysis/menu-debug/thread-entry-span.txt),
+[calc entry](../.analysis/menu-debug/calc-entry-span.txt).
+
+Bounded source controls, all retaining the existing per-provider profiles:
+
+- Initial full source emits 1217B. The constant mode argument specializes
+  its setter; a generic caller with dynamic mode restores the target call.
+- Forwarding the real cursor setter's result and moving the file counter
+  initialization before FindFirstFile produces 1201B. The remaining 27-byte
+  size deficit corresponds to three merged zero-result cursor leaves
+  (7/10/10B). The target preserves distinct positive-count and zero-count
+  stores. This does not prove those are the only ordinary differences.
+- Consuming actual generic API results and exposing the input's first
+  DWORD through a typed overlapping view leaves 1201B. These controls do
+  not justify compiler barriers, clobber stand-ins or padding.
+
+Snapshots and complete observations are under `.analysis/menu-debug/`:
+`initial-*`, `generic-return-*`, `observable-api-*`. The new 24-TU family
+uses real ActorControl, PlayerOptions, ANM, cursor, thread, input, spawn and
+mode providers. It excludes the older enemy-spawn probe's placeholder bodies.
+No existing executable input changed; only the three new owners needed a
+cold build. The neighboring **0x00411100 / 437B is destruction**, whereas
+**0x004112D0 / 109B is loading**; do not conflate them. Draw at 0x004118A0
+owns tables separately from this update.
+
 ## Target
 
 - `resources/th128.exe` is the original Japanese v1.00a: 752,640 bytes,

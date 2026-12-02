@@ -1764,3 +1764,6 @@ th128::EffectPoint2::DistanceSquared
 th128::AdvanceEffectMotion
 th128::ClearEnemyControl
 th128::EnablePlayerAndRebuildOptions
+th128::DebugMenu::Update
+th128::DebugMenuLoadThread
+CbdCb411bb0
