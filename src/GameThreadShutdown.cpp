@@ -124,10 +124,15 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
     CutShutdownEntry(g_Chain, frame->calcElement);
     CutShutdownEntry(g_Chain, frame->drawElement);
     g_FrameThread = NULL;
-    if ((g_StartupGame.flags & 0x22u) == 0)
-        g_SoundManager.EnqueueBgmCommand((g_Supervisor.textureFormatFlags & 0x10u) ? 4 : 3, 0, "dummy");
+    if ((g_StartupGame.flags & 0x22u) == 0) {
+        if ((g_Supervisor.textureFormatFlags & 0x10u) != 0)
+            g_SoundManager.EnqueueBgmCommand(4, 0, "dummy");
+        else
+            g_SoundManager.EnqueueBgmCommand(3, 0, "dummy");
+    }
     GtStopAllSoundBuffers();
-    g_LfcClearColor = (g_StartupGame.flags & 1u) ? 0 : 0xFF000000u;
+    const char complete = static_cast<char>(*reinterpret_cast<const char *>(&g_StartupGame.flags) & 1);
+    g_LfcClearColor = complete ? 0 : 0xFF000000u;
     g_CbeFlag4d2ad4 = 1;
 }
 }

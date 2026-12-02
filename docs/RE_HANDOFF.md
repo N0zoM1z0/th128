@@ -1,11 +1,12 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Complete 1233B GameThread shutdown source and all
-124 target fields are maintained. The current 24-TU cold candidate is
-**1238/1233B / 125 fields** and is rejected as nonexact; its nine literal
-uses agree with the original. The current receipt verifies. No compiler,
-analyzer or replay is running. Existing ECL/drafts and private game state
-remain preserved.
+Updated **2026-12-02**. Shutdown now has the complete **1233/1233B** extent,
+but the strict comparison rejects its **125/124 fields** and register/field
+position differences. BGM branch pushes and the final signed-byte promotion
+are restored. The current 23-TU caller context retains the independently
+reviewed Chain-cut interface; its provider keeps its own /GL owner. All nine
+literal uses agree and the receipt is current. No compiler/analyzer/replay is
+running. Existing ECL/drafts and private game state remain preserved.
 
 ## Authoritative state
 
@@ -23,7 +24,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
-| `th128::ShutdownGameThread`, 0x00426430 | **1238/1233B**, 125/124 fields; complete nonexact source; all target identities retained plus one extra LeaveCriticalSection IAT load. |
+| `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
 | `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
 | `GtSet1CMul100`, 0x00427710 | **27B exact**, two fields and binary64 100.0 payload checked; all five affected contexts complete. |
 | AngleMath + OpusWave07 pi repair | **144 / 153 / 99 / 108 / 108B exact**; correct widened pi/two-pi data; full affected comparison complete. |
@@ -44,24 +45,28 @@ remain withdrawn; the private Increment candidate does not grant credit.
 the final RET 4. All **79 absolute fields / 45 external call fields** are
 reviewed; the stripped original PE relocation table alone omits the absolute
 fields. A single new owner/context is affected; no old exact source/header
-is changed. The 24 /GL TUs retain the existing per-provider profiles.
+is changed. The 23 /GL TUs retain the existing per-provider profiles.
 
-The committed candidate is **1238B / 125 fields**, with the target's 0x10
-frame and no GS cookie. All target call/data identities remain, plus a second
-LeaveCriticalSection IAT field. Field positions, EDI-versus-ESI zero lifetime,
-mode-branch layout, BGM argument selection and final flag-byte promotion are
-still different. No cropped comparison or exact credit is permitted. All
-nine real/string literal uses match the original PE. A generic SoundManager
-operation prevents singleton/filename specialization; the generic CreateVm
-operation consumes its returned ID. Full PauseVmCreation providers recover
-the nested helper's 79B shape; a field-reference spelling change does not
-change the shutdown's complete function hash.
+The current candidate is **1233B / 125 fields**, with the target's 0x10
+frame and no GS cookie. All target identities remain plus a second
+LeaveCriticalSection IAT field. Register/field positions and mode placement
+remain different. No cropped comparison or exact credit is permitted.
+All nine real/string uses match. Source now uses the observed BGM branch
+calls and a signed byte view of the final flags read.
 
-Canonical evidence uses `.analysis/game-shutdown-field-reference-*`: build
-log, strict rejection, full fields, disassembly and literal checks. Scope is
-`game-shutdown-final-scope.json`. Earlier complete rejected hypotheses remain
-under `game-shutdown-{natural,typed-first,generic-sound,generic-vm,pause-closure}-*`.
-Next, inspect the remaining instruction groups without rebuilding first:
+The full CbcChainCut provider permutes its private ECX/EDX arguments; an
+ordinary generic direct-call operation does not prevent it. The current
+23-TU link uses the independently reviewed fastcall boundary, as established
+for EndingLifetime. The provider's own /GL owner and all other dependencies
+are unchanged. No volatile pointer, address escape, ABI shim or flag change
+is added. Native shared closure/original partition remain unproved.
+
+Current evidence: `.analysis/game-shutdown-tail-types-*`, including full
+fields and nine literal payload checks. Earlier variants and the frozen
+full-provider context remain separate. Next inspect captured disposal-pointer
+lifetimes (the existing Ending lifetime cleanup has an applicable explicit
+destruct/then-deallocate pattern) and the mode tree. Do not repeat the
+no-effect field-reference spelling or generic-chain-call hypothesis.
 
 ```bash
 scripts/repo-python scripts/diff-linked-target.py build/match-linked/GameThreadShutdown \
@@ -69,11 +74,9 @@ scripts/repo-python scripts/diff-linked-target.py build/match-linked/GameThreadS
   > .analysis/game-shutdown-next-review.txt
 ```
 
-Prioritize actual value/receiver lifetimes and type views. Do not repeat the
-no-effect reference spelling or add volatile storage, padding or register
-hints. The 20B self-deletion wrapper remains an 18B frontier, and the shared
-timer repair remains open. Keep their consumers unchanged until a qualified
-source candidate exists.
+The 20B self-deletion wrapper remains an 18B frontier, and the shared timer
+repair remains open. Keep their consumers unchanged until a qualified source
+candidate exists.
 
 ## Completed game-thread creation
 

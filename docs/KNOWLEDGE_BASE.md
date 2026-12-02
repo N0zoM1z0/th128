@@ -10792,3 +10792,40 @@ The maintained source/header/probe affect **one new owner / one context**
 (`game-shutdown-final-scope.json`); no old exact unit was replayed. Current
 canonical totals stay **1545 exact / 122592B**, **1510 authored / 121197B**;
 source presence increases to **1696 mappings / 150 authored frontiers**.
+
+
+## Shutdown reaches full extent with reviewed ABI and tail types (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: ShutdownGameThread now has the complete
+**1233/1233B** extent, but remains nonexact with **125/124 fields** and
+ordinary register/control-flow differences. The strict comparator rejects
+its exhaustive field inventory. All target identities are retained plus one
+extra LeaveCriticalSection IAT field; all nine real/string payload uses agree.
+
+A relevant provider mismatch was isolated first: the full linked CbcChainCut
+body is 125B but swaps chain/entry between ECX/EDX. A genuine independent
+direct call with unknown chain/entry does not prevent that private convention;
+the parent remains 1238B. Its old probe uses a volatile function pointer;
+that constraint is not copied. A fresh attested query records **59 direct
+call references** and no registered address-taking reference
+(`.analysis/game-shutdown-chain-cut-xrefs.txt`). The known independent
+ECX-chain/EDX-entry boundary is the same one already used by the exact Ending
+owner. Leaving this separately owned provider outside the caller link restores
+the caller ABI without changing declarations, compiler flags or the provider's
+own /GL ownership. Other real dependencies remain in the **23-TU** context;
+original mixed ownership and native shared-product closure are still unproved.
+This is a cold caller context, not a same-primary-object relink control.
+
+The remaining tail had a ternary producing SETNE/add-three instead of target
+branch pushes. Two ordinary EnqueueBgmCommand branches restore PUSH 4/3.
+A const char view of the actual flags byte restores byte load/mask and signed
+promotion; it is an object-representation read, with no volatile access or
+compiler barrier. Together these source corrections give the target extent.
+The chosen registers still differ; size equality grants no exact credit.
+
+Evidence: `.analysis/game-shutdown-{generic-chain,chain-boundary,tail-types}-*`;
+`game-shutdown-tail-types-fields.json` includes the complete current owner and
+all fields, with a separate nine-use literal check. The full-provider recipe
+and receipt are retained in `game-shutdown-full-provider-chain-generic-*.json`.
+The new generic chain probe operation was not retained after its rejected
+hypothesis. Existing source mappings/exact counts are unchanged.
