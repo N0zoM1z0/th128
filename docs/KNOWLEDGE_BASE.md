@@ -13127,3 +13127,46 @@ body and register convention agree. Full target and diagnostic evidence:
 `.analysis/anm-view-typed/mode1-target.txt` and
 `.analysis/anm-mode1-cleanup/wrappers-target.txt`, `observations.json` and
 `anm-sprite-rotated-diff.txt`.
+
+## TextImage surface copies recovered: 448B exact in the real font context (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **CopyFromSurface,
+0x00452150..0x0045222F / 224B**, and **CopyToSurface,
+0x00452230..0x0045230F / 224B**, are canonical exact, **448B** combined.
+The new `text-image-copy-from-surface` and `text-image-copy-to-surface` units
+reuse the existing four-TU `TextImageFontDraw` context and its established
+per-TU profiles. Both complete public primary-TU contributions, physical
+loop alignment and all **eight fields** replay with zero differences.
+[Target review](../.analysis/text-surface-copy/target-review.txt),
+[cold replay](../.analysis/text-surface-copy/canonical-replay.log),
+[complete results](../.analysis/text-surface-copy/canonical-results.json).
+No source, header or profile changed. Only the two new owners were cold
+replayed; unchanged accepted contexts were not rebuilt.
+
+Both methods receive image in ESI and surface in ECX in this linked context.
+The target COM calls use GetDesc/LockRect/UnlockRect at vtable offsets
+**0x30/0x34/0x38**. Each full owner has the cookie field at **+7**, two
+security-check calls at **+43/+216**, and memcpy at **+167**. The latter binds
+to **0x00486FA0**. FromSurface checks bitmap, takes a readonly lock, ignores
+the lock result, and copies image-pitch bytes per signed-height row only
+when formats match. ToSurface checks bitmap and LockRect != D3D_OK before
+copying. A successful lock always reaches UnlockRect and returns true even
+when the formats differ. No error handling or bounds clamp was added.
+
+The original broad helper probe directly calls these two methods and emits
+**220B / 223B**, reserving 0x50 stack bytes; target reserves 0x4C. The existing
+real font context has no such direct copy calls and emits both complete
+**224B** owners with the target's frame, return scheduling and loop padding.
+The target review has no registered entry references for either method;
+this result establishes a matching context, not the original call graph or
+TU partition. The complete source already existed and needed no spelling
+or ABI changes.
+
+A single `/Zp4` control, motivated by the nearby packed clock-state data,
+left the broad-probe candidates at **220B / 223B** and did not explain their
+frames. It is rejected; no packing flag was adopted.
+[Control observations](../.analysis/text-surface-copy/pack4-observations.json).
+The same target review covers the adjacent 645B blend owner. Its row strides
+subtract the number of columns actually visited, which is zero for a
+nonpositive width; the earlier source subtracts the formal width instead.
+That is a source/data-flow question for the next bounded comparison.

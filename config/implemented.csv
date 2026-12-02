@@ -1723,3 +1723,5 @@ D3DClockEntry
 D3DThreadInf::D3DThreadInf
 DestroyD3DThreadInPlace
 D3DThreadInf::`scalar deleting destructor'
+TextImage::CopyFromSurface
+TextImage::CopyToSurface

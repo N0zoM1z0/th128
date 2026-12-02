@@ -1,5 +1,23 @@
 # TH128 reconstruction handoff
 
+The TextImage copy pair is now **448B new exact**: two complete **224B**
+owners, all **eight fields** and loop padding match in the existing four-TU
+`TextImageFontDraw` context. No source/header/profile changed, so only these
+two new units were cold replayed. Evidence:
+`.analysis/text-surface-copy/canonical-results.json` and `canonical-replay.log`.
+The broad helper probe's 220B/223B context and the ineffective `/Zp4` control
+are retained privately; keep the established profiles.
+
+The adjacent blend target is 645B. Review shows its row stride uses the
+actual visited-column count (zero for nonpositive width), while the earlier
+source subtracts formal width. A private natural-loop control is under
+`.analysis/text-surface-copy/VisitedColumns.cpp`; do not assume a match before
+the full result is recorded. Useful target comparison:
+
+```bash
+cat .analysis/text-surface-copy/blend-font-context-diff.txt
+```
+
 The D3D clock/lifetime family is now **five exact owners / 534B / 51 fields**
 in one five-TU cold context. The genuine **38B** constructor replaces the
 manual LsInit4B4D80 claim; a **16B** in-place destruction entry and **39B**
