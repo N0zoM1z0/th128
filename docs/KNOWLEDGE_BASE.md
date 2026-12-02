@@ -13103,3 +13103,27 @@ plain RET path without a subsequent normal return depending on ESP; the
 original C++ callback type bridge remains unrecovered. The old StartWorker
 context stays external here; no incompatible callback cast or adapter was
 introduced to obtain its bytes.
+
+## ANM corner value controls and rotated-wrapper ABI (2026-12-02)
+
+TH128 Japanese v1.00a, pinned VC10 RTM with unchanged per-TU /GL profiles.
+
+Two further corner-source controls do not improve the earlier parent-getter
+frontier: a scalar-add helper emits full Mode0 **1209B / 44 differences**
+and Mode23 **1020B / 36 differences**; consistently typed derived corner
+outputs emit **1209B / 53** and **1020B / 34**. Keep the earlier **44/34**
+model. Evidence: `.analysis/anm-view-scalar-add/`,
+`.analysis/anm-view-typed-corners/` and their observations in
+`.analysis/anm-view-typed/`.
+
+Mode1's complete 623B target ends in RET 4 and contains FSINCOS without an
+external call. A private consistent stdcall control across the actual three
+source callers reduces both rotated wrappers from 51B to their target 48B,
+but leaves **31 ordinary differences** in each and changes field offsets.
+The target passes three corner pointers in EBX/ESI/EDI and one on the stack;
+the candidate passes all four on the stack and preserves the VM in ESI
+across its trigonometric calls. Retain the current frontier until the real
+body and register convention agree. Full target and diagnostic evidence:
+`.analysis/anm-view-typed/mode1-target.txt` and
+`.analysis/anm-mode1-cleanup/wrappers-target.txt`, `observations.json` and
+`anm-sprite-rotated-diff.txt`.
