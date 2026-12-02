@@ -73,11 +73,11 @@ int __stdcall Ow5DrawHighScoreMenu(Ow5ScoreMenu *menu) {
 }
 
 float __stdcall Ow5AngleDiff(float a, float b) {
-    if (a - b > 3.141592653589793) {
-        return (float)(a - (b + 6.283185307179586));
+    if (a - b > (double)3.1415927f) {
+        return (float)(a - (b + (double)6.2831855f));
     }
-    if (b - a > 3.141592653589793) {
-        return (float)(a - (b - 6.283185307179586));
+    if (b - a > (double)3.1415927f) {
+        return (float)(a - (b - (double)6.2831855f));
     }
     return a - b;
 }

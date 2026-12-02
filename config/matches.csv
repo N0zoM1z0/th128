@@ -300,6 +300,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410CB0,EffAdd4B4D60,22,exact,100.00,eff-add-4b4d60,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410CD0,ZunTimer::operator>,18,exact,100.00,zun-timer-greater,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00410CF0,EffGet04::Get,4,exact,100.00,eff-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410D00,Rng::SignedAngle,66,exact,100.00,ow16-rand-angle,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x00410D70,EffNoOp410D70,1,exact,100.00,eff-noop-410d70,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410DA0,AnmHelpers::IsVmAlive,30,exact,100.00,ow13-is-vm-alive,linked-pe cold replay exact match (30B)
 0x00410DC0,EffPtrArray::FreeAll,83,exact,100.00,eff-ptr-array-free-all,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -344,9 +345,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00412790,EndMesh::HideAll,38,exact,100.00,end-mesh-hide-all,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004127C0,EndMesh::ShowAll,38,exact,100.00,end-mesh-show-all,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x004127F0,EndMesh::SetBlendMode,56,exact,100.00,end-mesh-set-blend-mode,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x00412830,AnmVmEffects::StartRingRed,306,exact,100.00,ow17-start-ring-effect-red,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x00412B00,th128::SceneRingEffectDraw,44,exact,100.00,scene-ring-effect-draw,Cold pinned VC10 RTM /GL linked comparison; complete 44B public primary-TU PDB contribution; all three relocation/call-identity fields replayed; zero byte differences. Private renderer count promotion recovered through natural primitive-count decrement.
 0x00412B30,AnmVmEffectNoop412B30,3,exact,100.00,anm-vm-effect-noop-412b30,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00412B40,AnmVmEffectNoop412B40,3,exact,100.00,anm-vm-effect-noop-412b40,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
+0x00412B50,AnmVmEffects::StartRingGreen,304,exact,100.00,ow17-start-ring-effect-green,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x00412C80,StartAnmVmEffect06,187,exact,100.00,start-anm-vm-effect-06,"Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; CRT, constant and game-speed relocations replayed; zero byte differences."
 0x00412DA0,th128::SceneEffectEmissionDrawCallback,73,exact,100.00,scene-effect-emission-draw,"Cold pinned VC10 RTM /GL linked-PE comparison; complete 73B primary-TU PDB contribution, both manager DIR32 fields and both real ApplyState/DrawFilledCircle REL32 call identities replay with zero byte differences."
 0x00412DF0,AnmVmEffectNoop412DF0,3,exact,100.00,anm-vm-effect-noop-412df0,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
@@ -507,6 +510,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EE20,EmInterp2D::GetDuration,4,exact,100.00,em-interp2d-get-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE30,EmInterp2D::ClearDuration,8,exact,100.00,em-interp2d-clear-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE40,TransitionProgress<IbVec2>::EvalProgress,44,exact,100.00,transition-progress-vec2,linked-pe cold replay exact match (44B)
+0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFB0,EmShort41E::Get,8,exact,100.00,em-short-41e-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFD0,EmGet4B4D30,6,exact,100.00,em-get-4b4d30,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -1451,6 +1455,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046B860,Ew1bCircleInsideRotatedRect,228,exact,100.00,engine-wave-1b-circle-inside-rotated-rect,linked-pe cold replay exact match (228B)
 0x0046BF00,LineEquationFromPoints,105,exact,100.00,geo-line-equation-from-points,Cold pinned VC10 /GL linked-PE replay; complete 105-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C0C0,Vec2LengthSq,27,exact,100.00,core-math-vec2-length-sq,Cold pinned VC10 /GL linked-PE replay; complete 27-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0046C0E0,ShortestAngleDifference2,99,exact,100.00,core-math-shortest-angle-diff2,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x0046C150,Ew1bAdvanceAngle,40,exact,100.00,engine-wave-1b-advance-angle,linked-pe cold replay exact match (40B)
 0x0046C210,MultiplyFloatPtr,18,exact,100.00,core-math-multiply-float-ptr,Cold pinned VC10 /GL linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C230,DecTimeScaleRef,4,exact,100.00,core-math-dec-time-scale-ref,Cold pinned VC10 /GL linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

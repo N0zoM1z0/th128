@@ -26,13 +26,13 @@ float __stdcall Vec2LengthSq(const ZunVec2 *v)
 
 float __stdcall ShortestAngleDifference2(float target, float current)
 {
-    if (target - current > 3.141592653589793)
+    if (target - current > (double)3.1415927f)
     {
-        return (float)(target - (current + 6.283185307179586));
+        return (float)(target - (current + (double)6.2831855f));
     }
-    if (current - target > 3.141592653589793)
+    if (current - target > (double)3.1415927f)
     {
-        return (float)(target - (current - 6.283185307179586));
+        return (float)(target - (current - (double)6.2831855f));
     }
     return target - current;
 }

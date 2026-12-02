@@ -10453,3 +10453,27 @@ Canonical totals after withdrawal: **1530 exact / 120902B**, including
 Together with timer Add/Increment, twelve claims / 1671B remain withdrawn.
 The new 35B shot callback and independent codegen claims for callers of angle
 helpers are retained; their call identity does not prove the callee's data.
+
+## Five pi claims restored with actual widened literals (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: CoreMath, OpusWave05, OpusWave16 and
+OpusWave17 now explicitly widen `3.1415927f` / `6.2831855f` to double.
+The five real-symbol bindings use **400921FB60000000 / 401921FB60000000**.
+All **19 affected complete owners / four cold contexts** pass; recursive
+quoted-input closure agrees with the selected source/support scope. All
+**26 literal uses** agree with original PE data, and all four receipts are
+current. Full source profiles and LTCG ownership are unchanged.
+
+Restored claims / **874B**: core-math-shortest-angle-diff2 and ow5-angle-diff
+**99B each**, ow16-rand-angle **66B**, ring red/green **306B / 304B**.
+Private producer, groups, complete per-owner results and payloads use the
+`.analysis/angle-small-repair-*` prefix. No historical result was altered.
+AngleMath (three claims / 396B) and OpusWave07 (two / 216B) remain frontiers
+with unchanged source. Their combined direct source/support scope is
+**145 owners / 27 contexts**, saved in `angle-constant-remaining-scope.json`;
+verify recursive closure before changing them, and combine their overlapping
+Bullet contexts in one repair replay. Timer Add/Increment are separate.
+
+Current totals: **1535 exact / 121776B**, **1500 authored / 120381B**,
+**1690 mappings / 154 authored frontiers**. Seven claims / 797B remain
+withdrawn. This is data-identity repair, not new runtime/product closure.

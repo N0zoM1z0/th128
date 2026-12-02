@@ -8,15 +8,15 @@ now completed and is rejected below. No compiler, analyzer or replay is running.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1530 exact / 120902B**, including **1495 authored / 119507B**.
-There are **1690 source mappings / 159 authored frontiers**. Native Windows
+**1535 exact / 121776B**, including **1500 authored / 120381B**.
+There are **1690 source mappings / 154 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
-The latest audit withdraws **10 angle claims / 1486B**: target pi and two-pi
-are widened binary32 values, but those sources/recipes use full binary64
-precision. Historical results remain untouched. The preceding 35B player shot
-callback remains exact. Including the two timer claims, **12 claims / 1671B**
-currently remain withdrawn. Repair scope and evidence are below.
+The pi audit withdrew ten claims / 1486B; five / **874B** are now restored
+with corrected source and literal bindings after the full affected replay.
+The five AngleMath/OpusWave07 claims / **612B** still need repair. Including
+the two timer claims, **seven claims / 797B** currently remain withdrawn.
+Historical results are untouched; the 35B shot callback remains exact.
 
 | Owner | Current evidence |
 | --- | --- |
@@ -44,13 +44,18 @@ seven retained owners. Withdrawn units are listed in
 `angle-constant-compiler-audit.json` and Ghidra reads in
 `angle-constant-identity-read.txt`.
 
-Source is deliberately unchanged at this audit checkpoint. Six source files
-need repair. Direct source/support closure is **162 owners / 31 contexts**,
-recorded in `angle-constant-affected-{units,by-source}.json`; check recursive
-input closure before using those lists for a source change. CoreMath,
-OpusWave05, OpusWave16 and OpusWave17 can be repaired in four small contexts;
-AngleMath and OpusWave07 require their own larger affected scopes. Do not
-restore a row merely because its address-replayed instructions match.
+CoreMath / OpusWave05 / OpusWave16 / OpusWave17 now use explicit widened
+binary32 pi/two-pi. All **19 affected owners / four cold contexts** pass,
+all four receipts verify, and all **26 literal uses** agree with the original
+PE. Scope was checked through recursive input closure. Full evidence is
+`.analysis/angle-small-repair-*`; the five repaired recipes are exact again.
+
+AngleMath and OpusWave07 remain unchanged. Their combined direct source/support
+scope is **145 owners / 27 contexts**, listed in
+`angle-constant-remaining-scope.json`; check recursive closure before editing.
+Repair them together to avoid replaying overlapping Bullet contexts twice.
+Keep every per-TU /GL profile. The initial six-source scope (162 / 31) remains
+in `angle-constant-affected-{units,by-source}.json` as audit history.
 
 ## New shot callback
 

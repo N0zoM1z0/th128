@@ -23,7 +23,7 @@ int __fastcall Ow17StartRingEffectRed(Ow17AnmVm *vm, const ZunVec3 *position) {
     memset(data, 0, sizeof(Ow17RingEffectData));
     data->x = position->x;
     data->y = position->y;
-    data->angle = (float)(Ow17RandSigned() * 3.141592653589793);
+    data->angle = (float)(Ow17RandSigned() * (double)3.1415927f);
     Ow17SetTimer(data->timer, 1);
     int fade = 0;
     for (int i = 0; i < 16; i++) {
@@ -46,7 +46,7 @@ int __fastcall Ow17StartRingEffectGreen(Ow17AnmVm *vm, const ZunVec3 *position) 
     memset(data, 0, sizeof(Ow17RingEffectData));
     data->x = position->x;
     data->y = position->y;
-    data->angle = (float)(Ow17RandSigned() * 3.141592653589793);
+    data->angle = (float)(Ow17RandSigned() * (double)3.1415927f);
     Ow17SetTimer(data->timer, 1);
     int fade = 0;
     for (int i = 0; i < 16; i++) {
