@@ -944,6 +944,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004407C0,PrBulletHit::AddField18,16,exact,100.00,PrBulletHit_AddField18,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407F0,PrAngleDiffB,99,exact,100.00,PrAngleDiffB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004408A0,PrVec3::DistSq2DB,32,exact,100.00,PrVec3_DistSq2DB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x004408E0,PrPlayerExact::SetFixedPos,110,exact,100.00,PrPlayerExact_SetFixedPos,Cold pinned VC10 RTM /GL canonical comparison; complete 110B primary-TU PDB contribution and both DIR32 fields; zero differences. Full binary64 1/128 payload checked. All 76 affected owners/12 contexts compared; 56 prior exact retained.
 0x00440950,PrFpsCounter::Get34,9,exact,100.00,PrFpsCounter_Get34,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440990,RibReplayMgr::Initialize,1257,exact,100.00,rib-replay-initialize,"Cold VC10 LTCG linked-PE exact match (1257B, 73 linkages, 0 diffs)"
 0x00441000,EbaCreateReplayA,196,exact,100.00,eba-create-replay-a,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA

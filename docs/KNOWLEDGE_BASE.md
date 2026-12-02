@@ -11902,3 +11902,68 @@ remain **1551 / 124561B**, including **1516 authored / 123166B**. Native
 product closure and runtime behavior remain open. Inspect the saved two-region
 stage diff and the setter's copy/conversion/reset operations before a new
 source grouping or type hypothesis; do not repeat the rejected models.
+
+
+## Replay player position restored: 110B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **PrPlayerExact::SetFixedPos,
+0x004408E0..0x0044094D**, matches the complete **110B** primary-TU PDB
+contribution and both DIR32 fields, with zero differences. The fields are
+**+1 -> g_PrPlayer, 0x004B8A80**, and **+30 -> binary64 1/128,
+0x004A65F0**, width four and addend zero. The entire eight-byte scale payload
+is equal: bits **3F80000000000000**. The existing ECX position-pointer / plain
+RET interface is recovered naturally without an ABI or profile change.
+
+The useful source distinction is the XY fixed-to-float conversion operation.
+An ordinary static `ConvertReplayPositionXY(PrVec3 *, const PrIVec2 *)` computes
+only X/Y and preserves Z. Calling it after the two fixed-coordinate stores
+recovers the target's FILD/scale-load order and early option-reset constant.
+The conversion is inlined naturally: the resulting owner still has exactly
+the two reviewed data fields and no new call field. The eight reset stores
+remain in the existing loop. No barrier, register hint, forced inlining,
+volatile access, dummy clobber or profile change is used. This compiler
+observation establishes exact codegen in the declared context; it does not
+settle the original source spelling or TU partition.
+
+Private whole-vector assignment and division by 128.0 both retained the old
+110B/two-field/25-difference body. Grouping conversion and option reset gives
+zero differences; removing the separate reset helper also gives zero, so
+only the meaningful coordinate conversion is adopted. Full sources, input
+hashes, logs, field inventories, whole literal and normalized diffs remain in
+`.analysis/replay-restore-player/`. The canonical setter result is
+[PrPlayerExact_SetFixedPos.json](../.analysis/replay-restore-player/canonical/PrPlayerExact_SetFixedPos.json).
+
+The complete affected scope is **76 owners / 12 linked contexts**: the 53-owner
+Pr family, EnemyFrame/Math/Damage/Death/Item/Collision, BulletFrame/Graze/Ex/Bounce,
+and replay preparation. Each context is cold-built once, serially on one CPU
+at low priority, with all existing profiles and normal/LTCG ownership retained.
+All **56 prior exact** owners pass their strict canonical comparisons; the
+setter supplies the sole new exact. The **20 initial frontiers** have complete
+actual PDB extents and every observed field inventoried, including BulletFrame's
+five-entry physical tail table. Unbound fields in three rejected owners remain
+explicit rather than receiving invented target bindings. Available unchanged
+frontier baselines have identical whole replayed bodies except the setter.
+
+Producer/results: [affected replay log](../.analysis/replay-restore-player/affected-replay.log),
+[canonical outcomes](../.analysis/replay-restore-player/canonical/results.json),
+and [complete frontier inventories](../.analysis/replay-restore-player/affected-frontiers.json).
+Some old frontier artifacts were absent before this change; that baseline
+limitation is recorded separately in `baseline-available-affected-frontiers.json`.
+Current receipts and complete new comparisons are available for every affected
+context. No historical result is rewritten.
+
+In the rebuilt real five-TU caller context, the setter is also **110B / two
+fields / zero differences**, and the whole scale payload agrees. FreeStageChunks
+**93B**, AllocStageBlock **137B** and GetRank **151B** retain full zero-difference
+diagnostics. The caller remains exactly the previous **384B / 22 identities /
+21-difference frontier**, with the guard field at +96 rather than +102 and the
+recording epilogue schedule still different. These support diagnostics in
+[stage-context/results.json](../.analysis/replay-restore-player/stage-context/results.json)
+add no separate canonical credit. The next bounded source hypothesis belongs
+to this isolated caller; do not repeat the failed copy/division/early-return
+models or rebuild unchanged score/archive contexts.
+
+The ledgers now record **1552 exact / 124671B**, including **1517 authored /
+123276B**, with **1703 source mappings / 150 authored frontiers**. Native
+product closure and runtime behavior remain open. Only affected contexts were
+replayed; no whole-game cold replay or broad CI was run.

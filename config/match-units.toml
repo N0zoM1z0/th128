@@ -18882,7 +18882,6 @@ size = 32
 linkages = []
 
 [units.PrPlayerExact_SetFixedPos]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerReplayHelpers.cpp"
 support_sources = ["probes/player-replay-helpers-context.cpp"]

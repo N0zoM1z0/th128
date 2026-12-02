@@ -203,13 +203,18 @@ void PrPlayerExact::ClearTargetId(int id)
 
 void PrBulletHit::AddField18(float v) { field18 += v; }
 
+static void ConvertReplayPositionXY(PrVec3 *out, const PrIVec2 *fixed)
+{
+    out->x = (float)(fixed->x * 0.0078125);
+    out->y = (float)(fixed->y * 0.0078125);
+}
+
 void PrPlayerExact::SetFixedPos(const PrIVec2 *p)
 {
     PrPlayerExact *pl = g_PrPlayer;
     pl->fixedPosED8.x = p->x;
     pl->fixedPosED8.y = p->y;
-    pl->posECC.x = (float)(pl->fixedPosED8.x * 0.0078125);
-    pl->posECC.y = (float)(pl->fixedPosED8.y * 0.0078125);
+    ConvertReplayPositionXY(&pl->posECC, &pl->fixedPosED8);
     for (int i = 0; i < 8; ++i)
     {
         *(int *)((unsigned char *)&pl->opts8810[0].flag78 + i * 0xE4) = 1;
