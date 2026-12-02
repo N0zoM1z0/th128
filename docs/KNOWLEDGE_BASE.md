@@ -11561,3 +11561,54 @@ hand-unroll compiler partial sums or add register hints/clobbers. A qualified
 Save change needs only these two score contexts and the complete comparisons.
 The unchanged archive/compressor/shutdown contexts are not replayed; this
 checkpoint does not establish native product or runtime closure.
+
+
+## Current real compressor context leaves Save unchanged (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: linking maintained Save to the newly exact
+**762B compressor / 274B encoder** and real tree providers leaves its complete
+**841B / 39-field** frontier unchanged. The entire normalized instruction
+listing equals the current five-TU candidate, with **437** full normalized
+byte differences from the 839B original and both full literals equal.
+The real-provider context does not recover the fixed-block reductions.
+
+This is a new private **ten-TU** experiment; the earlier ten-TU observation
+used the former 773B compressor / 271B encoder and 826B Save. The new producer
+combines the established score and compression source sets, retaining each
+existing per-TU profile and /GL. Save is the primary object. It adds no source
+shim, ABI annotation, compiler flag or canonical recipe. Heavy compilation
+and linking remain serial under the existing one-CPU/nice-10 wrappers.
+
+| Complete contribution | Bytes | Fields | Full normalized differences |
+| --- | --- | --- | --- |
+| SaveMotherScores | 841 / 839 | 39 / 39 identities | 437 |
+| CompressScoreData | 762 / 762 | 30 / 30, positions equal | 0 |
+| EncryptScoreBlocks | 274 / 274 | 3 / 3, positions equal | 0 |
+| LsLzssDeleteNode | 79 / 79 | 7 / 7, positions equal | 0 |
+
+Every actual field is resolved through the existing reviewed symbol/addend
+bindings; no missing/extra identities remain. All bytes of each full PDB
+contribution are compared, including physical alignment. The three support
+contributions have their own MAP/PDB object identities; they are private
+diagnostics rather than primary-owner canonical acceptance. All four results
+explicitly retain `accepted_exact=false`. This experiment grants no new
+exact credit, original TU ownership or native product/runtime closure.
+The unresolved data anchors and overlapping shared tree aliases remain open.
+
+Evidence: [results](../.analysis/score-save-real-context/results.json),
+`build.py`, `build.log`, `inputs.json`, `observe.py` and per-owner
+`*-fields.json` / `*-asm.txt` / `*-diff.txt` under the same directory.
+The input record preserves source hashes, profiles, entry and reviewed unit
+settings. Existing canonical sources, recipes, receipts and counts are
+unchanged. Do not repeat this completed experiment without changed executable
+inputs.
+
+Two additional bounded source hypotheses under `.analysis/score-save-route/`
+also reproduce the maintained 841B/39-field code exactly after normalization:
+**single-append-offset** removes the redundant destination cursor and uses
+`buf + outPos` for route copies; **fixed-block-sizeof-index** uses size_t
+indices and sizeof-derived fixed-block bounds. The compiler synthesizes the
+same route destination induction variable from a single offset, so its
+physical presence does not prove an independent source cursor. These models
+are not adopted. Their complete sources, build logs, field inventories and
+instruction diffs are retained; no unchanged canonical context is replayed.

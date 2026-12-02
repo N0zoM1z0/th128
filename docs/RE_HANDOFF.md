@@ -9,6 +9,9 @@ Only the affected **two owners / two five-TU contexts** are replayed;
 the score encoder at 0x00469B20 remains **274B exact / three REL32 fields**.
 Both complete Save literal payloads remain equal. Current score-context
 evidence and receipts are described in the score persistence section below.
+The subsequent private **ten-TU real-compressor context** retains the same
+841B Save code; compressor/encoder/erase retain complete zero-difference
+diagnostics. It does not explain the remaining checksum reductions.
 
 Archive checkpoint **3bda4e7** retains the **328/328B, 12/12-identity** entry
 frontier (166 normalized differences) and all eight earlier exact claims.
@@ -212,6 +215,21 @@ compare only `score-save` and `score-encrypt-blocks`, with complete extents and
 fields. Shutdown/Mother retain their reviewed opaque Save boundary. The older
 ten-TU real-Save experiment used the former 773B compressor / 271B encoder;
 its results remain historical, not current native closure evidence.
+
+The new `.analysis/score-save-real-context/` ten-TU experiment uses maintained
+Save, the **762B compressor / 274B encoder** and real tree providers, with
+all existing per-TU profiles retained. Its complete normalized Save listing
+is identical to the five-TU candidate. Compressor **762B/30 fields**, encoder
+**274B/3 fields** and erase **79B/7 fields** retain zero-difference diagnostics,
+including field positions. This private result grants no new canonical credit;
+it excludes this real-provider context change as the remaining Save remedy.
+Do not repeat it without a changed executable input.
+
+Two further private route models also generate the same full 841B code:
+`single-append-offset` removes the separately maintained destination cursor;
+`fixed-block-sizeof-index` uses size_t/sizeof bounds. The original target's
+derived route destination therefore does not prove a separate source cursor.
+Canonical sources/recipes/receipts remain unchanged by these experiments.
 
 ## Current shutdown frontier
 
