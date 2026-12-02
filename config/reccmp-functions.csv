@@ -1059,6 +1059,7 @@ RswScoreFile::RswScoreFile,0x00442CB0,function
 EbaCreateScoreMgr,0x00442D90,function
 CsdDestroyScoreGlobal,0x00442DF0,function
 RswScoreFile::LoadAndParse,0x00442E80,function
+th128::SaveMotherScores,0x00443040,function
 CbbScoreMgr::CbbScoreMgr,0x004433A0,function
 CbdReg443430,0x00443430,function
 EbcScoreMgr::~EbcScoreMgr,0x004434F0,function
@@ -1564,6 +1565,7 @@ th128::Ib1PollInputRaw,0x004695C0,function
 PollKeyboardState,0x00469940,function
 ClearKeyboardState,0x004699B0,function
 DecryptBlocks,0x00469A00,function
+th128::EncryptScoreBlocks,0x00469B20,function
 FileSystem::FileExists,0x00469E00,function
 FileSystem::WriteDataToFile,0x00469EA0,function
 FileSystem::OpenWriteStream,0x00469FE0,function

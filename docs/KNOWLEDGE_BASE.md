@@ -10867,3 +10867,90 @@ the source restoration. Rebuild this one owner before the next canonical
 comparison, preferably with the next qualified source hypothesis. No compiler
 or receipt-refresh run is needed for this knowledge-only checkpoint; existing
 exact owners and all counts remain unchanged.
+
+## Complete score-save and encoder frontiers (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the real shutdown/Mother score-save
+callee now has a complete maintained reconstruction at **0x00443040,
+839B**, together with its **0x00469B20, 274B** block encoder. Both remain
+frontiers; no exact credit is added. The canonical units are `score-save`
+and `score-encrypt-blocks`, each with five /GL TUs and the existing ordinary
+O2 FileSystem/GameErrorContext profiles. Existing providers and shared
+headers are unchanged. The old untracked TitleScoreWave/CryptoFileWave drafts
+remain untouched; their relevant algorithms were extracted into the narrow
+ScorePersistence/ScoreCipher sources with real providers and corrected data.
+
+The [complete attested save span](../.analysis/score-save-full-span.txt)
+contains two direct entry calls, no external interior reference and nine
+following INT3 bytes. Its whole owner contains **39 fields: 27 DIR32 and
+12 REL32**. The stripped PE base-relocation table does not enumerate its
+absolute fields. The [attested transform review](../.analysis/score-save-transforms.txt)
+confirms three encoder entry calls, no interior entry, its full 274B body,
+and three CRT calls. Reviewed inventories/bindings are
+`score-save-target-all-fields.json`, `score-save-reviewed-linkages.json`
+and `score-cipher-reviewed-linkages.json` under `.analysis/`.
+
+Save copies the 24B file header into a 2MiB staging buffer. It appends only
+route blocks tagged 0x5243, writing the route index at +0xC and a byte sum at
++4 over +8..+0x66B. It then appends the 0x947C card block (sum length 0x9474)
+and the 0x42C status block (sum length 0x424). VC10 unrolls these byte sums
+into four lanes with 0x199, 0x251D and 0x109 iterations. The existing loader
+view's `checksum4` header member is actually written with packedSize+24 here;
+the save-side physical view names it fileSize4 without changing that shared
+header. The final ADD 0x414 folds the status size and header subtraction;
+it does not imply a smaller status record.
+
+Compression at 0x00450560 remains an independently reviewed opaque boundary:
+three stack arguments (data, uncompressed length, packed-length pointer),
+pointer result and RET 0xC. The full 762B compressor is not reconstructed.
+Save encrypts the packed buffer with key 0xAC, step 0x35, block 0x10 and
+limit equal to packed size. The maintained encoder naturally produces the
+target's **AL key / five stack arguments / RET 0x14** interface in the real
+caller context. It allocates/copies min(size,limit), adjusts the processed
+size by odd-byte/tail rules, and emits reverse alternating bytes in two
+passes per block. A non-runnable generic operation supplies independent
+arguments; no volatile/address-escape/register shim or fake helper is used.
+
+FileSystem::WriteStream and CloseStream inline naturally into Save; the
+real OpenWriteStream and GameErrorContext::Fatal remain out of line at
+185B and 193B in this context. The filename at 0x004A3BA4 is the full
+15B `scoreth128.dat` string including NUL. The 38B CP932 failure format at
+0x004A3C8C is `error : スコアファイルが書き込めない\n` plus NUL, rather than
+the old draft's English placeholder. Both entire compiler string payloads
+are checked against the original PE. App-data/game-directory addresses are
+0x004D3999/0x004D4999. The failure path deliberately retains the target's
+working-directory behavior.
+
+The retained direct-loop Save is **826/839B**, with all **39 target field
+identities**; register/position differences begin at the route traversal.
+The retained encoder is **271/274B**, with all three call identities; its
+initialization/AL interface now agrees, while loop block-length loads,
+end-pointer storage and their scheduling still differ. Whole PDB
+contributions and all fields are decoded, and the strict canonical Oracle
+rejects both extents. Evidence: [canonical log](../.analysis/score-persistence-canonical.log),
+`score-persistence-final-{score-save,score-encrypt-blocks}.json` and
+`score-persistence-final-scope.json`. These are complete rejections, not
+cropped matches. Native closure and runtime behavior remain unproved.
+
+Useful failed models are retained privately. The older key-first Zc10
+implementation produces a CL-key/extra EAX-size interface in this caller;
+a data,size,key source signature with the reviewed encoder algorithm
+recovers AL without an ABI annotation. Moving the destination pointer before
+the allocation gives a natural early failure return and reduces encoder
+287B to 280B; initializing its source cursor before the null check changes
+stores but stays 280B. Advancing the source cursor at block entry gives the
+retained 271B. The target still stores the block end separately and copies
+it to the next-iteration cursor at the bottom; recovering that source
+lifetime is the next encoder question. Evidence uses `score-cipher-*`
+source/diff files under `.analysis/`.
+
+For Save, byte-array versus typed physical route views both remain
+826B with direct loops after the encoder interface repair. Calling the real
+CscScoreBuf::CalcChecksum under its unchanged /Ob1 profile keeps three
+calls: **671B / 43 fields**, not the target's inlined sums. A local ordinary
+shared checksum routine instead inlines to **844B / 39 fields**, with a
+0x1C frame and changed early return/register allocation. Neither helper
+model is adopted. See `score-save-real-checksum-*` and
+`score-save-local-checksum-*`; complete field diagnostics accompany both.
+Do not repeat these models or change the exact checksum provider's profile
+without new target evidence.
