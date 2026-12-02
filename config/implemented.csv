@@ -1209,6 +1209,7 @@ PrObj74::Get74
 PrPlayerExact::ClearTargetId
 PrPlayerExact::GetOptFloat4C
 PrPlayerExact::GetOptPtr
+PrPlayerExact::SetFixedPos
 PrReplayChunk::DeleteSelf
 PrReplayChunk::GetFpsCount
 PrReplayChunk::GetInputByteCount
@@ -1619,6 +1620,7 @@ th128::Ow23MotherDraw
 th128::Ow23MotherInit
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
+th128::PrepareFrameReplay
 th128::RegisterPlayerGraze
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame

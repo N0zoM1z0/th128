@@ -11798,3 +11798,107 @@ frontiers**. Tracking validation passes with the original target required.
 Next inspect the unmapped **384B** recording caller at **0x00442090** and its
 use of this node-returning allocator. These exact functions do not establish
 native product closure, runtime behavior or original array bounds/type names.
+
+
+## Replay stage preparation reconstructed: complete 384B frontier (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **th128::PrepareFrameReplay,
+0x00442090..0x0044220F**, now has a maintained implementation in
+`src/ReplayStageReset.cpp`. Its complete candidate is **384/384B**, with
+all **18 DIR32 / four REL32** identities and **21 normalized byte differences**.
+The related **PrPlayerExact::SetFixedPos**, **0x004408E0..0x0044094D**, is also
+mapped as a complete **110/110B / two-identity / 25-difference frontier**.
+Both strict canonical comparisons reject their field positions. Neither
+enters matches.csv or adds exact credit.
+
+The [full stage preparation review](../.analysis/replay-record-frame-current-span.txt)
+decodes all 384B, both RET exits, two registered entry calls, no registered
+external interior reference and adjacent executable code at 0x00442210.
+The existing GameThreadFrame.hpp declaration supplies the actual API name.
+In the [complete 1227B frame caller review](../.analysis/replay-stage-prepare-callers-current-span.txt),
+both **0x00426ACA / 0x00426C4B** calls have no consumed result: the next code
+either overwrites EAX or calls memset before reading it. The natural void,
+no-argument interface is retained without an ABI annotation.
+
+The function enables three replay chain elements by setting flag 2. In
+recording mode it frees the current stage's chunks, installs the real node
+returned by the 137B allocator, conditionally snapshots stage/game fields,
+saves player fixed coordinates and focus, and resets the frame counter.
+In playback mode it restores the saved player position/focus, sets manager
++0x14 on stage 3, resets input/FPS cursors and clears slot state. Other modes
+still clear the frame counter. The duplicate counter store in recording mode
+is retained naturally. The physical fields are reused from existing TH128
+views; original names/types beyond the observed accesses remain hypotheses.
+
+The new canonical context contains **five TUs**: the new implementation and
+operation probe, plus actual PlayerReplayHelpers, CleanBatchB and OpusWave02
+providers. The primary/probe retain the established sibling replay-initializer
+profile; each provider retains its existing /GL profile. The probe supplies
+runtime manager, game state, player, stage, position, guard and gauge inputs
+and exercises genuine provider operations. No dummy clobber, artificial
+address escape, inline/noinline hint or profile roulette is introduced.
+
+All four direct call fields retain their original positions, width four,
+zero addend and reviewed identities:
+
+| Offset | Target |
+| --- | --- |
+| +79 | FreeStageChunks, 0x00442740 |
+| +90 | node-returning AllocStageBlock, 0x00442630 |
+| +123 | GetRank, 0x004271C0 |
+| +302 | SetFixedPos, 0x004408E0 |
+
+The stripped original's linked-field scan alone reports only those four
+relative calls. The **18 absolute operands** are independently reviewed from
+the attested span and pinned Capstone instruction offsets, including the
+immediate gauge receiver address and every game-state addend. They are not
+omitted because the PE base-relocation table lacks them. The new manifest
+binds all 22 fields.
+
+The remaining 21 byte differences lie in **+94..+104** and **+256..+266**.
+The candidate hoists the guard CMP ahead of the current-node store, moving
+its DIR32 field from original **+102** to **+96**. In the recording epilogue
+it interleaves POP EDI/ESI with the focus/counter stores; the target performs
+the stores first. Every other field position agrees. An explicit early-return
+model generates the same complete normalized code. No barriers, volatile
+fields, register hints, inert padding or code patches are used to change it.
+
+Canonical producer/results: `.analysis/replay-stage-reset/canonical.py`,
+`canonical.log`, [strict outcomes](../.analysis/replay-stage-reset/canonical-results.json),
+and [complete diagnostics](../.analysis/replay-stage-reset/canonical-observations/results.json).
+The diagnostics verify the current receipt, decode complete actual PDB
+contributions and compare the union of full candidate/target extents after
+resolving every actual field. In this new caller context the real support
+bodies remain **93B/one field**, **137B/two fields** and **151B/two fields**
+with zero differences. Those support observations remain `accepted_exact=false`;
+their existing canonical claims and original contexts are unchanged.
+
+The [complete 110B position-setter review](../.analysis/replay-restore-player-current-span.txt)
+has one registered entry call at **0x004421BD**, no registered external
+interior reference and two following INT3 bytes. ECX supplies the two fixed
+coordinates. The function restores player +0xED8/+0xEDC, converts them into
+float +0xECC/+0xED0, leaves Z untouched and writes eight reset values of 1
+at +0x8888 through +0x8EC4 with stride 0xE4. Its two fields are the player
+global **+1 -> 0x004B8A80** and double scale **+30 -> 0x004A65F0**.
+The [whole scale review](../.analysis/replay-restore-scale-reviewed.txt) and
+compiled payload agree on binary64 **0.0078125**, bits **3F80000000000000**.
+
+The existing source in PlayerReplayHelpers.cpp produces a complete 110B body
+and both identities, but hoists FILD/the scale load before the second
+coordinate store and moves the reset constant. Its scale field is **+24**,
+not +30, giving 25 full normalized differences. Private whole-vector copy
+and division by 128.0 models both generate the baseline's identical complete
+normalized code and equal full 8B scale payload. Sources, inputs, build logs,
+field inventories and diffs remain under `.analysis/replay-restore-player/`.
+The shared source is untouched; its current known change scope is **76 owners
+/ 12 contexts**, so those failed private models trigger no consumer replay.
+
+Only the new five-TU context is cold-built; the setter's unchanged, valid
+two-TU receipt supplies its canonical rejection. Existing shared source/header
+inputs, profiles, exact claims and frame caller recipe remain unchanged.
+No broad CI, runtime matrix or whole-game cold replay is run. Tracking now
+records **1703 source mappings / 151 authored frontiers**, while exact totals
+remain **1551 / 124561B**, including **1516 authored / 123166B**. Native
+product closure and runtime behavior remain open. Inspect the saved two-region
+stage diff and the setter's copy/conversion/reset operations before a new
+source grouping or type hypothesis; do not repeat the rejected models.

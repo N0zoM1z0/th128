@@ -1383,7 +1383,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00440860,0x00440893,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440860..0x00440893 (52 bytes) ends with ret; then padding-then-start 0x004408A0; WEAK: no call, jump, pointer or vtable reference found"
 0x004408A0,0x004408BF,reviewed,high,PrVec3_DistSq2DB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004408C0,0x004408DE,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x004408C0..0x004408DE (31 bytes) ends with ret; then padding-then-start 0x004408E0; WEAK: no call, jump, pointer or vtable reference found"
-0x004408E0,0x0044094D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004408E0..0x0044094D (110 bytes) ends with ret; then padding-then-start 0x00440950
+0x004408E0,0x0044094D,reviewed,high,replay-player-position-full-span,"Attested complete 110B, one direct entry call at 0x004421BD, no registered external interior reference, two following INT3 bytes. Position pointer is ECX; both DIR32 fields and complete binary64 scale payload reviewed."
 0x00440950,0x00440958,reviewed,high,PrFpsCounter_Get34-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440960,0x0044098C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00440960..0x0044098C (45 bytes) ends with ret; then padding-then-start 0x00440990; WEAK: no call, jump, pointer or vtable reference found"
 0x00440990,0x00440E78,reviewed,high,rib-replay-initialize-boundary,0x00440990..0x00440E78
@@ -1403,7 +1403,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442020,0x00442029,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00442020..0x00442029 (10 bytes) ends with ret; then padding-then-start 0x00442030
 0x00442030,0x0044206A,reviewed,high,PrReplayMgr_GetFastForwardStepB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,0x00442089,reviewed,high,tw1-item-mgr-tick-gate-boundary,target-exact
-0x00442090,0x0044220F,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00442090..0x0044220F (384 bytes) ends with ret; then adjacent-start 0x00442210
+0x00442090,0x0044220F,reviewed,high,replay-stage-prepare-full-span,"Attested complete 384B, two direct entry calls at 0x00426ACA/0x00426C4B, no registered external interior reference, adjacent executable at 0x00442210. Callers do not consume a result. All 18 DIR32/four REL32 fields reviewed."
 0x00442210,0x00442355,reviewed,high,zc3-replay-stage-init-boundary,target-exact
 0x00442360,0x00442378,reviewed,high,PrReplayMgr_GetTagStr-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442380,0x00442392,reviewed,high,PrStageEntry24_ResetZero-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

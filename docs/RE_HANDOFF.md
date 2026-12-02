@@ -1,13 +1,19 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The replay block allocator at **0x00442630** is now
-**137B exact / two REL32 fields**, including its real node result in EAX.
-An ordinary node initialization method recovers the remaining constructor
-schedule under unchanged profiles. The complete affected comparison is
-**five owners / one two-TU context**: four prior exact owners retained, one
-new authored claim. Evidence is `.analysis/replay-append/final-*`; the
-CleanBatchB receipt is current. Next inspect its 384B recording caller at
-0x00442090; the command is in the replay block section below.
+Updated **2026-12-02**. The allocator's 384B caller is now implemented as
+the existing **th128::PrepareFrameReplay** interface in
+`src/ReplayStageReset.cpp`. It prepares recording/playback stages and remains
+a complete **384B / 22-identity frontier**, with **21 normalized differences**
+in two scheduling regions. Its 110B player-position callee is also mapped:
+**110B / two identities / 25 differences**, with its whole binary64 scale
+payload checked. Neither adds exact credit. The new five-TU receipt is current;
+details and the next useful reads are in the replay preparation section.
+
+The **137B exact** allocator checkpoint remains **086cc8e**. Its source and
+all earlier shared provider sources are unchanged. Three real providers retain
+complete zero-difference diagnostics in the new caller context. This work
+builds only that new context and reuses the unchanged setter's valid receipt;
+it does not replay the wider shared Pr source scope.
 
 Save remains a complete **841/839B, 39/39-identity frontier**, with 437 full
 normalized differences; its route loop is recovered. The ten-TU real-codec
@@ -33,7 +39,7 @@ ECL/drafts and private state remain preserved.
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
 **1551 exact / 124561B**, including **1516 authored / 123166B**.
-There are **1701 source mappings / 149 authored frontiers**. Native Windows
+There are **1703 source mappings / 151 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -50,6 +56,8 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `DecryptBlocks`, 0x00469A00 | **274B exact**, three CRT call fields; AL key/five stack arguments, retained block end and common RET 20; ten affected owners / three contexts complete. |
 | `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
 | `CbbReplayMgr::AllocStageBlock`, 0x00442630 | **137B exact**, two fields; natural EBX receiver / EDI stage / EAX node result, ordinary node initialization; five affected owners exact. |
+| `th128::PrepareFrameReplay`, 0x00442090 | **384/384B**, all 22 identities; 21 normalized differences at node/guard scheduling and recording epilogue. |
+| `PrPlayerExact::SetFixedPos`, 0x004408E0 | **110/110B**, both identities and full scale payload; 25 normalized differences, literal field +24 versus target +30. |
 | `th128::SaveMotherScores`, 0x00443040 | **841/839B**, all 39 field identities; route loop recovered, fixed-block checksum reductions differ; 437 normalized differences. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **274B exact**, three call fields; mirrored backward input cursor and retained block end, natural AL key/RET 20; both affected contexts complete. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
@@ -197,14 +205,56 @@ that baseline; an ordinary node initialization method gives the complete
 canonical zero-difference result. Their immutable observations remain under
 `.analysis/replay-append/`; the Knowledge Base records the scope and failures.
 
-Next inspect the actual recording caller at 0x00442090, currently unmapped:
-
-```bash
-scripts/repo-python scripts/ghidra.py query .analysis/replay-record-frame-current-span.txt review_span 0x00442090 0x0044220F
-```
+The caller at 0x00442090 is now the maintained stage preparation frontier
+below. Its complete review establishes recording/playback preparation at the
+two frame-stage entry paths, rather than a per-frame input writer.
 
 Class names, bounds beyond accessed fields and original TU partition remain
 hypotheses. Exact codegen does not establish native product/runtime closure.
+
+## Replay stage preparation frontiers
+
+`src/ReplayStageReset.cpp` implements the existing `PrepareFrameReplay`
+declaration from GameThreadFrame.hpp. Both original calls at **0x00426ACA /
+0x00426C4B** ignore a result, confirmed by the complete 1227B caller review
+`.analysis/replay-stage-prepare-callers-current-span.txt`. The complete
+384B target is `.analysis/replay-record-frame-current-span.txt`: two entry
+calls, no registered external interior reference, adjacent code at 0x00442210.
+
+The five-TU context joins real PlayerReplayHelpers, CleanBatchB and OpusWave02
+providers under their established profiles, plus the new source and meaningful
+operation probe. Canonical `frame-prepare-replay` rejects the field positions;
+complete diagnostics are in
+`.analysis/replay-stage-reset/canonical-observations/`. All 22 identities
+(18 DIR32 / four REL32) agree. Only the recording-guard field moves:
+**target +102 / candidate +96**. Remaining byte differences occupy the
+node/guard sequence and recording epilogue. FreeStageChunks **93B**, allocator
+**137B** and GetRank **151B** retain full zero-difference diagnostics here;
+these support observations grant no new canonical credit.
+
+The existing setter body is now the `PrPlayerExact_SetFixedPos` frontier.
+Fresh `.analysis/replay-restore-player-current-span.txt` covers all 110B,
+one direct call, no registered external interior reference and two following
+INT3 bytes. Its fields are the player global at **+1** and binary64 1/128 at
+**+30**; the candidate scale field is **+24**. The whole 8B payload equals
+0x004A65F0. Full baseline and failed aggregate-copy/divide-by-128 models are
+under `.analysis/replay-restore-player/`; both alternatives reproduce the
+same complete code. Shared Pr source remains unchanged. Its current declared
+change scope is **76 owners / 12 contexts**; require a private positive before
+touching it and replay that complete affected scope if it changes.
+
+Explicit early return also leaves the 384B candidate unchanged. Read the
+remaining scheduling regions before another source/type hypothesis:
+
+```bash
+cat .analysis/replay-stage-reset/canonical-observations/frame-prepare-replay-diff.txt
+cat .analysis/replay-restore-player/baseline-diff.txt
+```
+
+Do not repeat coordinate-copy/division/early-return models or add volatile
+fields, barriers, register hints or profile changes to force those schedules.
+The existing frame caller recipe still uses its reviewed opaque boundary;
+its source/header inputs are unchanged. Native shared closure remains open.
 
 ## Score persistence: encoder exact, Save frontier
 
