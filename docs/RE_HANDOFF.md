@@ -1,41 +1,27 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after the D3D clock thread: **423B worker + 18B
-entry = 441B new exact**. Canonical `d3d-clock-run` and `d3d-clock-entry`
-pass one new three-TU cold family, full public ownership and all **39 fields**.
-Evidence: `.analysis/d3d-worker-natural/canonical-results.json` and
-`canonical-replay.log`. No existing executable input changed, so no unchanged
-accepted family was replayed. The real GetElapsedSeconds body is reused.
+Updated **2026-12-02** after exact ANM sprite-wrapper adoption:
+`PixelAlignedSprite` **0x0045F5D0 / 52B** and `UnrotatedSprite`
+**0x0045FA10 / 55B** add **107B**. Ordinary callee-clean corner declarations
+and natural vector-value parent translation recover both complete owners.
+All **179 prior affected claims** remain exact: **181 units / 45 cold
+families**, all 835 fields and all ordinary bytes pass. Evidence:
+`.analysis/anm-view-stdcall/canonical-results.json` and `canonical-replay.log`.
+The source/header adoption is complete; do not rerun this completed scope.
 
-`src/D3DThreadInf.cpp/.hpp` models the global clock at 0x004B4D80. Static
-singleton access removes the nonexistent receiver; `previous > now` fixes
-the last two x87 bytes. The entry sets stopRequested +0x0C to one, returns
-zero and ends in plain RET. Before a future join with the old StartWorker
-context, review its opaque callback typedef and CRT call path; do not infer
-RET 4 from the old declaration. The header is a partial state view; object
-construction/native product closure remain open. Useful next evidence:
+The next corner model is `.analysis/anm-view-parent-getter/`: an inline
+parent-position getter plus chained Y-anchor stores reaches complete
+**1209B / 44 differences** and **1020B / 34 differences** in the genuine
+AnmCore context. The remaining differences are x87 operand order. Keep this
+private while refining it; the maintained builders still have frontier status.
+Whole-corner translation factoring introduces uninlined calls under `/Ob1`
+and is a rejected shape. Preserve /GL and the established per-TU profiles.
 
-```bash
-cat .analysis/d3d-worker-natural/entry-span.txt
-sed -n '57,68p' src/CleanSmallWaveD.cpp
-```
-
-Recent exact ANM helpers total **125B**:
-paired XY rotation owners **0x0045FA50 / 54B** and **0x0045FA90 / 54B**,
-and quad rollback **0x0045F0F0 / 17B**. The independent `AnmViewPoint`
-and `AnmQuadAllocation` families pass complete primary-TU PDB ownership,
-exhaustive fields and zero raw differences. Evidence:
+The independent XY rotation pair and quad rollback are already saved:
+**0x0045FA50 / 54B**, **0x0045FA90 / 54B**, **0x0045F0F0 / 17B**,
+**125B** combined. Their two small families need no replay here. Evidence:
 `.analysis/anm-view-rotate-point/canonical-results.json` and
 `.analysis/anm-quad-undo/canonical-result.json`.
-
-Working corner-ABI adoption has two more sprite wrappers passing cold
-comparison (**52B / 55B**). Its **179 prior claims + two new owners** in
-**45 families** are still being replayed. Keep the dirty view source/header;
-`.analysis/anm-view-stdcall/canonical-scope.json` identifies the remaining
-scope. A private vertical-anchor chain reaches the full 1209B mode-0 size
-with 60 remaining x87 byte differences; see `.analysis/anm-view-vertical-chain/`.
-The private vector-value field-return form reduces mode 2/3 to 40 differences
-(`.analysis/anm-view-value-fields/`); keep it private during the active replay.
 
 The recent archive checkpoint recovered exact registry-slot mounting:
 `Pbg::OpenArchiveSlot`, **0x00450350 / 37B**, passes the new six-TU canonical

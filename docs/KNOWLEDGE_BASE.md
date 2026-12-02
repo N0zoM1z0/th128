@@ -12709,9 +12709,9 @@ entry. Evidence is in `.analysis/anm-view-stdcall/wrappers-target.txt` and
 `early-results.json`. The earlier private eight-TU control is retained in
 `unit.json`, `inputs.json` and `wrapper-observations.json`.
 
-The shared header reaches 179 existing accepted units in 45 linked families.
-Their affected cold replay is still running; source adoption and the two
-ledger promotions will be checkpointed after that scope completes. The
+The shared header's 179 prior claims and the two new wrappers subsequently
+passed all 45 cold families. The source and both ledger promotions are now
+adopted; the detailed note below records that complete scope. The
 corner builders themselves remain frontiers: mode 2/3 reaches its complete
 1020B size with 46 ordinary byte differences in the private joined context.
 Swapping the first parent-vector operands reduces that to 42, without
@@ -13001,3 +13001,45 @@ Sources and full private controls are in
 `.analysis/d3d-worker-natural/instance-*` and `left-now-*`.
 The original static/member source declaration and broader TU ownership remain
 hypotheses; the complete target-bound codegen claim above is reproducible.
+
+## Natural ANM corner values and callee cleanup recover 107 exact bytes (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `AnmVmView.cpp` replaces 24 `volatile` scalar
+locals with ordinary vector-value sums and component updates. Each anchor
+branch recomputes its center; the parent condition is checked again after
+writing the corners. These operations reproduce the target's observable
+loads and float materialization without compiler barriers.
+
+The mode-0 and mode-2/3 APIs now use ordinary `__stdcall`. Their target
+**RET 8 / RET 4** cleanup survives `/GL` register promotion and removes the
+extra caller stack adjustment. `PixelAlignedSprite` (**0x0045F5D0 / 52B**)
+and `UnrotatedSprite` (**0x0045FA10 / 55B**) are exact over their full public
+primary-TU PDB contributions and all six address fields each. The complete
+affected replay passes **181 units / 45 cold families**, retaining all
+**179 prior claims** and exhaustively replaying **835 address fields**.
+All 45 receipts also match the final executable inputs; no late accepted
+header consumer was missing from that scope.
+
+The corner builders remain frontiers. Their reviewed recipes now declare
+all target fields: mode 0 has the half literal at +101 and `floor` calls at
++334/+590; mode 2/3 has the half literal at +94. Canonical mode 2/3 reaches
+**1020B / 46 ordinary differences**. Mode 0 reaches **1201/1209B** in the
+real ANM context, which naturally emits the target's 64-byte stack alignment;
+the two-TU probe alone emits 1101B. DrawEntry is now **2356/2296B**, with all
+83 address fields resolved and 2144 complete normalized byte differences.
+
+The best next source model is private `anm-view-parent-getter`: a small
+inline parent-position getter and chained Y-anchor stores yield complete
+**1209B / 44 differences** and **1020B / 34 differences** in the genuine
+AnmCore context. Both residuals are x87 operand-order differences. Returning
+vector fields individually worsens the combined mode-0 result to 76;
+changing the vector inheritance model alone leaves 56 mode-2/3 differences.
+Encapsulating the whole corner translation is not inlined under `/Ob1` and
+introduces four calls per owner (774B/628B); do not force it with attributes
+or a profile change. Keep the getter control for a future complete match.
+
+Evidence: `.analysis/anm-view-stdcall/canonical-results.json`,
+`canonical-replay.log`, `wrappers-target.txt`, `late-results.json`,
+`.analysis/anm-view-typed/canonical-frontier-results.json`,
+`canonical-ascii-observations.json`, `parent-getter-observations.json`,
+`chain-fields-observations.json` and `corner-translation-observations.json`.

@@ -1,297 +1,195 @@
 #include "AnmVm.hpp"
 #include "AnmVmView.hpp"
-
 #include <math.h>
 
-void BuildAnmVmViewCornersMode0(
-    const AnmVm *vm,
-    float *topLeft,
-    float *topRight,
-    float *bottomLeft,
-    float *bottomRight)
+namespace
 {
-    const AnmVm *parent = vm->parentVm;
-    const bool inheritParent = parent != 0 && (vm->stateFlags & 0x100U) == 0;
-
-    float width = vm->uvScrollX * vm->scaleX * vm->scale2X;
-    float height = vm->uvScrollY * vm->scaleY * vm->scale2Y;
-    if (inheritParent)
+struct ViewVector : ZunVec3
+{
+    ViewVector(float vx, float vy, float vz)
     {
-        width = parent->scale2X * parent->scaleX * width;
-        height = parent->scale2Y * parent->scaleY * height;
+        x = vx;
+        y = vy;
+        z = vz;
     }
-
-    const float centerX =
-        vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
-    const float centerY =
-        vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
-
-    // Anchor value 3 is a no-write mode in the target; do not replace the
-    // caller's existing corner coordinates with a synthetic zero rectangle.
-    const unsigned int horizontalAnchor = (vm->flags >> 20) & 3U;
-    if (horizontalAnchor != 3U)
-    {
-        float left;
-        float right;
-        switch (horizontalAnchor)
-        {
-        case 0:
-            left = (float)floor((double)(centerX - width * 0.5f));
-            right = left + width;
-            break;
-        case 1:
-            left = centerX;
-            right = centerX + width;
-            break;
-        default:
-            left = centerX - width;
-            right = centerX;
-            break;
-        }
-
-        topLeft[0] = left;
-        topRight[0] = right;
-        bottomLeft[0] = left;
-        bottomRight[0] = right;
-    }
-
-    const unsigned int verticalAnchor = (vm->flags >> 22) & 3U;
-    if (verticalAnchor != 3U)
-    {
-        float top;
-        float bottom;
-        switch (verticalAnchor)
-        {
-        case 0:
-            top = (float)floor((double)(centerY - height * 0.5f));
-            bottom = top + height;
-            break;
-        case 1:
-            top = centerY;
-            bottom = centerY + height;
-            break;
-        default:
-            top = centerY - height;
-            bottom = centerY;
-            break;
-        }
-
-        topLeft[1] = top;
-        topRight[1] = top;
-        bottomLeft[1] = bottom;
-        bottomRight[1] = bottom;
-    }
-
-    if (inheritParent)
-    {
-        // Preserve the target's per-corner x87 addition order. The original
-        // materializes each parent offset as a float before adding it to a
-        // corner, and swaps the first two X operands for the middle corners.
-        volatile float topLeftX =
-            parent->secondaryPosition.x + parent->position.x;
-        topLeftX = parent->alternatePosition.x + topLeftX;
-        topLeft[0] = topLeft[0] + topLeftX;
-        volatile float topLeftY =
-            parent->secondaryPosition.y + parent->position.y;
-        topLeftY = parent->alternatePosition.y + topLeftY;
-        topLeft[1] = topLeft[1] + topLeftY;
-
-        volatile float topRightX =
-            parent->position.x + parent->secondaryPosition.x;
-        topRightX = parent->alternatePosition.x + topRightX;
-        topRight[0] = topRight[0] + topRightX;
-        volatile float topRightY =
-            parent->secondaryPosition.y + parent->position.y;
-        topRightY = parent->alternatePosition.y + topRightY;
-        topRight[1] = topRight[1] + topRightY;
-
-        volatile float bottomLeftX =
-            parent->position.x + parent->secondaryPosition.x;
-        bottomLeftX = parent->alternatePosition.x + bottomLeftX;
-        bottomLeft[0] = bottomLeft[0] + bottomLeftX;
-        volatile float bottomLeftY =
-            parent->secondaryPosition.y + parent->position.y;
-        bottomLeftY = parent->alternatePosition.y + bottomLeftY;
-        bottomLeft[1] = bottomLeft[1] + bottomLeftY;
-
-        volatile float bottomRightX =
-            parent->secondaryPosition.x + parent->position.x;
-        bottomRightX = parent->alternatePosition.x + bottomRightX;
-        bottomRight[0] = bottomRight[0] + bottomRightX;
-        volatile float bottomRightY =
-            parent->secondaryPosition.y + parent->position.y;
-        bottomRightY = parent->alternatePosition.y + bottomRightY;
-        bottomRight[1] = bottomRight[1] + bottomRightY;
-
-        // The target also translates each temporary corner Z by the parent,
-        // then replaces all four Z values with the child's center Z below.
-        volatile float topLeftZ =
-            parent->secondaryPosition.z + parent->position.z;
-        topLeftZ = parent->alternatePosition.z + topLeftZ;
-        topLeft[2] = topLeft[2] + topLeftZ;
-        volatile float topRightZ =
-            parent->secondaryPosition.z + parent->position.z;
-        topRightZ = parent->alternatePosition.z + topRightZ;
-        topRight[2] = topRight[2] + topRightZ;
-        volatile float bottomLeftZ =
-            parent->secondaryPosition.z + parent->position.z;
-        bottomLeftZ = parent->alternatePosition.z + bottomLeftZ;
-        bottomLeft[2] = bottomLeft[2] + bottomLeftZ;
-        volatile float bottomRightZ =
-            parent->secondaryPosition.z + parent->position.z;
-        bottomRightZ = parent->alternatePosition.z + bottomRightZ;
-        bottomRight[2] = bottomRight[2] + bottomRightZ;
-    }
-
-    const float centerZ =
-        vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
-    topLeft[2] = centerZ;
-    topRight[2] = centerZ;
-    bottomLeft[2] = centerZ;
-    bottomRight[2] = centerZ;
+};
+// Return each sum as a vector value before the next translation stage.
+inline ViewVector AddViewVectors(const ZunVec3 &a, const ZunVec3 &b)
+{
+    return ViewVector(a.x + b.x, a.y + b.y, a.z + b.z);
+}
 }
 
-void BuildAnmVmViewCornersMode23(
+void __stdcall BuildAnmVmViewCornersMode0(
     const AnmVm *vm,
     float *topLeft,
     float *topRight,
     float *bottomLeft,
     float *bottomRight)
 {
-    const AnmVm *parent = vm->parentVm;
-    const bool inheritParent = parent != 0 && (vm->stateFlags & 0x100U) == 0;
-
-    float width = vm->uvScrollX * vm->scaleX * vm->scale2X;
-    float height = vm->uvScrollY * vm->scaleY * vm->scale2Y;
-    if (inheritParent)
+    ZunVec3 *tl = reinterpret_cast<ZunVec3 *>(topLeft);
+    ZunVec3 *tr = reinterpret_cast<ZunVec3 *>(topRight);
+    ZunVec3 *bl = reinterpret_cast<ZunVec3 *>(bottomLeft);
+    ZunVec3 *br = reinterpret_cast<ZunVec3 *>(bottomRight);
+    float w = vm->uvScrollX * vm->scaleX * vm->scale2X;
+    float h = vm->uvScrollY * vm->scaleY * vm->scale2Y;
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        width = parent->scale2X * parent->scaleX * width;
-        height = parent->scale2Y * parent->scaleY * height;
+        w *= vm->parentVm->scale2X * vm->parentVm->scaleX;
+        h *= vm->parentVm->scale2Y * vm->parentVm->scaleY;
     }
 
-    const float centerX =
-        vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
-    const float centerY =
-        vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
-
-    // Mode 2/3 shares the target's no-write handling for anchor value 3.
-    const unsigned int horizontalAnchor = (vm->flags >> 20) & 3U;
-    if (horizontalAnchor != 3U)
+    float halfH = (float)(h * 0.5);
+    // Anchor 3 preserves the caller's existing coordinates.
+    switch ((vm->flags >> 20) & 3U)
     {
-        float left;
-        float right;
-        switch (horizontalAnchor)
-        {
-        case 0:
-            left = centerX - width * 0.5f;
-            right = left + width;
-            break;
-        case 1:
-            left = centerX;
-            right = centerX + width;
-            break;
-        default:
-            left = centerX - width;
-            right = centerX;
-            break;
-        }
-
-        topLeft[0] = left;
-        topRight[0] = right;
-        bottomLeft[0] = left;
-        bottomRight[0] = right;
+    case 0:
+    {
+        float left = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) - (float)(w * 0.5);
+        left = (float)floor((double)left);
+        tl->x = bl->x = left;
+        tr->x = br->x = left + w;
+        break;
+    }
+    case 1:
+    {
+        tl->x = bl->x = vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
+        tr->x = br->x = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) + w;
+        break;
+    }
+    case 2:
+    {
+        tl->x = bl->x = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) - w;
+        tr->x = br->x = vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
+        break;
+    }
     }
 
-    const unsigned int verticalAnchor = (vm->flags >> 22) & 3U;
-    if (verticalAnchor != 3U)
+    switch ((vm->flags >> 22) & 3U)
     {
-        float top;
-        float bottom;
-        switch (verticalAnchor)
-        {
-        case 0:
-            top = centerY - height * 0.5f;
-            bottom = top + height;
-            break;
-        case 1:
-            top = centerY;
-            bottom = centerY + height;
-            break;
-        default:
-            top = centerY - height;
-            bottom = centerY;
-            break;
-        }
-
-        topLeft[1] = top;
-        topRight[1] = top;
-        bottomLeft[1] = bottom;
-        bottomRight[1] = bottom;
+    case 0:
+    {
+        float top = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) - halfH;
+        top = (float)floor((double)top);
+        tl->y = tr->y = top;
+        bl->y = br->y = top + h;
+        break;
+    }
+    case 1:
+    {
+        tl->y = tr->y = vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
+        bl->y = br->y = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) + h;
+        break;
+    }
+    case 2:
+    {
+        tl->y = tr->y = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) - h;
+        bl->y = br->y = vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
+        break;
+    }
     }
 
-    if (inheritParent)
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        // The non-rotated target path materializes a 3D parent offset for
-        // each corner. Its X operand order differs for the right corners.
-        volatile float topLeftX =
-            parent->secondaryPosition.x + parent->position.x;
-        topLeftX = parent->alternatePosition.x + topLeftX;
-        topLeft[0] = topLeft[0] + topLeftX;
-        volatile float topLeftY =
-            parent->secondaryPosition.y + parent->position.y;
-        topLeftY = parent->alternatePosition.y + topLeftY;
-        topLeft[1] = topLeft[1] + topLeftY;
-        volatile float topLeftZ =
-            parent->secondaryPosition.z + parent->position.z;
-        topLeftZ = parent->alternatePosition.z + topLeftZ;
-        topLeft[2] = topLeft[2] + topLeftZ;
-
-        volatile float topRightX =
-            parent->position.x + parent->secondaryPosition.x;
-        topRightX = parent->alternatePosition.x + topRightX;
-        topRight[0] = topRight[0] + topRightX;
-        volatile float topRightY =
-            parent->secondaryPosition.y + parent->position.y;
-        topRightY = parent->alternatePosition.y + topRightY;
-        topRight[1] = topRight[1] + topRightY;
-        volatile float topRightZ =
-            parent->secondaryPosition.z + parent->position.z;
-        topRightZ = parent->alternatePosition.z + topRightZ;
-        topRight[2] = topRight[2] + topRightZ;
-
-        volatile float bottomLeftX =
-            parent->secondaryPosition.x + parent->position.x;
-        bottomLeftX = parent->alternatePosition.x + bottomLeftX;
-        bottomLeft[0] = bottomLeft[0] + bottomLeftX;
-        volatile float bottomLeftY =
-            parent->secondaryPosition.y + parent->position.y;
-        bottomLeftY = parent->alternatePosition.y + bottomLeftY;
-        bottomLeft[1] = bottomLeft[1] + bottomLeftY;
-        volatile float bottomLeftZ =
-            parent->secondaryPosition.z + parent->position.z;
-        bottomLeftZ = parent->alternatePosition.z + bottomLeftZ;
-        bottomLeft[2] = bottomLeft[2] + bottomLeftZ;
-
-        volatile float bottomRightX =
-            parent->position.x + parent->secondaryPosition.x;
-        bottomRightX = parent->alternatePosition.x + bottomRightX;
-        bottomRight[0] = bottomRight[0] + bottomRightX;
-        volatile float bottomRightY =
-            parent->secondaryPosition.y + parent->position.y;
-        bottomRightY = parent->alternatePosition.y + bottomRightY;
-        bottomRight[1] = bottomRight[1] + bottomRightY;
-        volatile float bottomRightZ =
-            parent->secondaryPosition.z + parent->position.z;
-        bottomRightZ = parent->alternatePosition.z + bottomRightZ;
-        bottomRight[2] = bottomRight[2] + bottomRightZ;
+        *tl += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *tr += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *bl += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *br += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
     }
 
-    const float centerZ =
-        vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
-    topLeft[2] = centerZ;
-    topRight[2] = centerZ;
-    bottomLeft[2] = centerZ;
-    bottomRight[2] = centerZ;
+    tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
+}
+
+void __stdcall BuildAnmVmViewCornersMode23(
+    const AnmVm *vm,
+    float *topLeft,
+    float *topRight,
+    float *bottomLeft,
+    float *bottomRight)
+{
+    ZunVec3 *tl = reinterpret_cast<ZunVec3 *>(topLeft);
+    ZunVec3 *tr = reinterpret_cast<ZunVec3 *>(topRight);
+    ZunVec3 *bl = reinterpret_cast<ZunVec3 *>(bottomLeft);
+    ZunVec3 *br = reinterpret_cast<ZunVec3 *>(bottomRight);
+    float w = vm->uvScrollX * vm->scaleX * vm->scale2X;
+    float h = vm->uvScrollY * vm->scaleY * vm->scale2Y;
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
+    {
+        w *= vm->parentVm->scale2X * vm->parentVm->scaleX;
+        h *= vm->parentVm->scale2Y * vm->parentVm->scaleY;
+    }
+
+    float halfH = (float)(h * 0.5);
+    // Anchor 3 preserves the caller's existing coordinates.
+    switch ((vm->flags >> 20) & 3U)
+    {
+    case 0:
+    {
+        tl->x = bl->x = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) - (float)(w * 0.5);
+        tr->x = br->x = tl->x + w;
+        break;
+    }
+    case 1:
+    {
+        tl->x = bl->x = vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
+        tr->x = br->x = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) + w;
+        break;
+    }
+    case 2:
+    {
+        tl->x = bl->x = (vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x) - w;
+        tr->x = br->x = vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
+        break;
+    }
+    }
+
+    switch ((vm->flags >> 22) & 3U)
+    {
+    case 0:
+    {
+        tl->y = tr->y = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) - halfH;
+        bl->y = br->y = tl->y + h;
+        break;
+    }
+    case 1:
+    {
+        tl->y = tr->y = vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
+        bl->y = br->y = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) + h;
+        break;
+    }
+    case 2:
+    {
+        tl->y = tr->y = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) - h;
+        bl->y = br->y = vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
+        break;
+    }
+    }
+
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
+    {
+        *tl += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *tr += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *bl += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+        *br += AddViewVectors(
+            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
+            vm->parentVm->alternatePosition);
+    }
+
+    tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
 }
 
 void BuildAnmVmViewCornersMode1(

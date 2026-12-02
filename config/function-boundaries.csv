@@ -1921,9 +1921,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045F0D0,0x0045F0E8,reviewed,high,tw1-anm-alloc-quad-boundary,target-exact
 0x0045F0F0,0x0045F100,reviewed,high,anm-undo-quad-allocation-boundary,"Reviewed complete 17B DEC/ADD/RET owner and adjacent padding, with no known incoming or external interior reference. The two affected offsets match the real ANM batch counter and vertex cursor."
 0x0045F110,0x0045F5C8,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x0045F110..0x0045F5C8 (1209 bytes) ends with ret; then padding-then-start 0x0045F5D0
-0x0045F5D0,0x0045F603,reviewed,high,anm-sprite-pixel-aligned-boundary,Complete 52-byte 0x0045F5D0..0x0045F603 owner; no interior refs; four quad pointers and two real call identities.
+0x0045F5D0,0x0045F603,reviewed,high,anm-sprite-pixel-aligned-boundary,"Reviewed complete 52B owner from 0x0045F5D0 through its RET at 0x0045F601; adjacent padding and all incoming/interior references checked, with no external interior entry."
 0x0045F610,0x0045FA0B,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0045F610..0x0045FA0B (1020 bytes) ends with ret; then padding-then-start 0x0045FA10
-0x0045FA10,0x0045FA46,reviewed,high,anm-sprite-unrotated-boundary,Complete 55-byte 0x0045FA10..0x0045FA46 owner; no interior refs; four quad pointers and two real call identities.
+0x0045FA10,0x0045FA46,reviewed,high,anm-sprite-unrotated-boundary,"Reviewed complete 55B owner from 0x0045FA10 through its RET at 0x0045FA44; adjacent padding and all incoming/interior references checked, with no external interior entry."
 0x0045FA50,0x0045FA85,reviewed,high,anm-view-point-rotate-2d-boundary,Complete 54B scalar XY rotate/translate owner reviewed from prologue through RET 24; no known incoming references or external interior entry; adjacent padding separates the paired identical body.
 0x0045FA90,0x0045FAC5,reviewed,high,anm-view-point-rotate-xy-boundary,Complete 54B scalar XY rotate/translate owner reviewed from prologue through RET 24; no known incoming references or external interior entry; adjacent padding separates the paired identical body.
 0x0045FAD0,0x0045FD3E,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x0045FAD0..0x0045FD3E (623 bytes) ends with ret; then padding-then-start 0x0045FD40

@@ -2518,9 +2518,9 @@ linkages = [
   { offset = 10375, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 10449, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 10610, type = "DIR32", local = true, target = 0x0045D2A4 },
-  { offset = 10649, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
+  { offset = 10649, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
   { offset = 10691, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
-  { offset = 10729, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
+  { offset = 10729, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
   { offset = 10746, type = "DIR32", symbol = "__real@4084000000000000", target = 0x004A65C8 },
   { offset = 10777, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A65C0 },
   { offset = 11133, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
@@ -2741,7 +2741,7 @@ inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
 object = "build/match/AnmVmView.obj"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
 functions = ["BuildAnmVmViewCornersMode0"]
-symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F110
 size = 1209
 relocations = []
@@ -2754,7 +2754,7 @@ inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
 object = "build/match/AnmVmView.obj"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
 functions = ["BuildAnmVmViewCornersMode23"]
-symbol = "?BuildAnmVmViewCornersMode23@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F610
 size = 1020
 relocations = []
@@ -3020,10 +3020,14 @@ output_dir = "build/match-linked/AnmVmView"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnmVmViewProbe@20"
 functions = ["BuildAnmVmViewCornersMode0"]
-symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F110
 size = 1209
-linkages = []
+linkages = [
+  { offset = 101, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 334, type = "REL32", symbol = "_floor", target = 0x0048FDF0 },
+  { offset = 590, type = "REL32", symbol = "_floor", target = 0x0048FDF0 },
+]
 
 [units.anm-vm-view-corners-mode23-linked]
 frontier = true # LTCG measurement for the target's private register convention in the non-rotated mode-2/3 helper.
@@ -3035,10 +3039,12 @@ output_dir = "build/match-linked/AnmVmView"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnmVmViewProbe@20"
 functions = ["BuildAnmVmViewCornersMode23"]
-symbol = "?BuildAnmVmViewCornersMode23@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F610
 size = 1020
-linkages = []
+linkages = [
+  { offset = 94, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+]
 
 [units.anm-vm-view-corners-mode1-linked]
 frontier = true # LTCG measurement for the target's private register convention and FSINCOS path in the rotated helper.
@@ -7349,7 +7355,6 @@ linkages = [
 ]
 
 [units.anm-sprite-pixel-aligned]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
 support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
@@ -7365,12 +7370,11 @@ linkages = [
   { offset = 14, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
   { offset = 19, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
   { offset = 24, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 29, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
+  { offset = 29, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
   { offset = 41, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 
 [units.anm-sprite-unrotated]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
 support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
@@ -7386,7 +7390,7 @@ linkages = [
   { offset = 16, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
   { offset = 21, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
   { offset = 26, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 31, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
+  { offset = 31, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
   { offset = 44, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 
@@ -33839,7 +33843,7 @@ linkages = [
   { offset = 2007, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
   { offset = 2012, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
   { offset = 2023, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 2028, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
+  { offset = 2028, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
   { offset = 2034, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 2043, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
   { offset = 2061, type = "DIR32", symbol = "__real@4000000000000000", target = 0x004A65B0 },
@@ -33847,7 +33851,7 @@ linkages = [
   { offset = 2107, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
   { offset = 2112, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
   { offset = 2117, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 2122, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
+  { offset = 2122, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
   { offset = 2128, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 2137, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
   { offset = 2204, type = "DIR32", local = true, target = 0x00401B71 },

@@ -6,7 +6,7 @@ struct AnmVm;
 // BL, BR order. Keep the four output pointers explicit rather than pretending
 // they are a single packed array; the original caller owns four separate
 // temporary vectors.
-void BuildAnmVmViewCornersMode0(
+void __stdcall BuildAnmVmViewCornersMode0(
     const AnmVm *vm,
     float *topLeft,
     float *topRight,
@@ -18,7 +18,7 @@ void BuildAnmVmViewCornersMode1(
     float *topRight,
     float *bottomLeft,
     float *bottomRight);
-void BuildAnmVmViewCornersMode23(
+void __stdcall BuildAnmVmViewCornersMode23(
     const AnmVm *vm,
     float *topLeft,
     float *topRight,
