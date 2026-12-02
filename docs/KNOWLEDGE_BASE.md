@@ -16,6 +16,29 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Debug-menu draw: complete owned table and next providers (2026-12-02)
+
+Original JP TH128 v1.00a, target-only review: **0x004118A0..0x00411BAB**
+is a **780B** draw owner: 763 instruction bytes through RET at 0x00411B9A,
+one NOP at 0x00411B9B, and four DWORD switch destinations at
+0x00411B9C. The indirect jump at 0x004118DA indexes states 1..4 to
+**0x00411944 / 0x004118E1 / 0x00411AE1 / 0x00411A98**. Pseudo-disassembly
+prints the table as instructions; those lines are data, not additional
+control flow. There is no external interior reference, four following INT3
+bytes, and the sole incoming call is from the draw adapter at 0x00411BC3.
+[Attested full span](../.analysis/menu-debug/draw-span.txt),
+[successful query](../.analysis/menu-debug/draw-span-corrected-query.log).
+
+The body reads its menu receiver from EBX and returns one. Its text calls
+at 0x00401900 already map to maintained `AsciiAlignedText::CreateAlignedTextF`
+(108B); the EDI pointer to a four-byte local is the returned AsciiTextId
+storage. The other rendering call at 0x0045F5D0 maps to maintained
+`AnmDrawLeaf::PixelAlignedSprite` (52B). Use these real providers when
+reconstructing the draw body and its 10B registered adapter; do not invent
+register-constrained declarations. No source, compiler comparison or exact
+credit was added for drawing in this review. The query syntax is
+`review_span START END`, with an inclusive ending address.
+
 ## Debug-menu loader: complete 109B match (2026-12-02)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: **0x004112D0 / 109B**

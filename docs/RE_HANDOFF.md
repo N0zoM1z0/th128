@@ -159,12 +159,15 @@ Do not repeat those controls. Logs/sources are in
 
 The next useful scope is **0x004118A0 / 780B**, the menu draw owner
 with its complete physical table; the **0x00411BC0 / 10B** draw callback
-must use the actual body's register contract. Start with an attested full
-span and references before source work:
+must use the actual body's register contract. The full attested span is now
+`.analysis/menu-debug/draw-span.txt`: 763B instructions, one NOP, four DWORD
+state destinations. The receiver is EBX; text and sprite calls have actual
+AsciiAlignedText/AnmDraw providers. No draw source or exact claim yet. The
+query can be repeated if needed:
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-debug/draw-span.txt review_span 0x004118A0 780
+  .analysis/menu-debug/draw-span.txt review_span 0x004118A0 0x00411BAB
 ```
 
 The loader has now been reconstructed with real factory providers. Its
