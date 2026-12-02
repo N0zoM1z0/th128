@@ -33184,10 +33184,10 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/PlayerShotHitSound.cpp"
 inputs = ["src/PlayerShotHitSound.hpp"]
-support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/PlayerShotHitSound"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "ShotSoundProbe@16"
+entry = "ShotSoundProbe@20"
 functions = ["th128::ClearShotHeightAndPlayHit"]
 symbol = "?ClearShotHeightAndPlayHit@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
 target_address = 0x004401E0
@@ -33195,4 +33195,68 @@ size = 35
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_ShotSoundPlayer@th128@@3PAUShotSoundPlayer@1@A", target = 0x004B8A80 },
   { offset = 26, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+]
+
+[units.player-shot-clear-tracked-target-a]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotHitSound.cpp"
+inputs = ["src/PlayerShotHitSound.hpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerShotHitSound"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ShotSoundProbe@20"
+functions = ["th128::ClearShotTrackedTargetA"]
+symbol = "?ClearShotTrackedTargetA@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
+target_address = 0x0043FFB0
+size = 11
+linkages = [
+]
+
+[units.player-shot-clear-tracked-target-b]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotHitSound.cpp"
+inputs = ["src/PlayerShotHitSound.hpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerShotHitSound"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ShotSoundProbe@20"
+functions = ["th128::ClearShotTrackedTargetB"]
+symbol = "?ClearShotTrackedTargetB@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
+target_address = 0x00440360
+size = 11
+linkages = [
+]
+
+[units.player-shot-callback-noop]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotHitSound.cpp"
+inputs = ["src/PlayerShotHitSound.hpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerShotHitSound"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ShotSoundProbe@20"
+functions = ["th128::ShotCallbackNoOp"]
+symbol = "?ShotCallbackNoOp@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
+target_address = 0x004404A0
+size = 5
+linkages = [
+]
+
+[units.player-shot-velocity-y-from-option-vm]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotHitSound.cpp"
+inputs = ["src/PlayerShotHitSound.hpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerShotHitSound"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ShotSoundProbe@20"
+functions = ["th128::SetShotVelocityYFromOptionVm"]
+symbol = "?SetShotVelocityYFromOptionVm@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
+target_address = 0x004405F0
+size = 68
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 31, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 46, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 55, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
 ]

@@ -10470,10 +10470,61 @@ Private producer, groups, complete per-owner results and payloads use the
 `.analysis/angle-small-repair-*` prefix. No historical result was altered.
 AngleMath (three claims / 396B) and OpusWave07 (two / 216B) remain frontiers
 with unchanged source. Their combined direct source/support scope is
-**145 owners / 27 contexts**, saved in `angle-constant-remaining-scope.json`;
+**143 owners / 27 contexts**, saved in `angle-constant-remaining-scope.json`;
 verify recursive closure before changing them, and combine their overlapping
 Bullet contexts in one repair replay. Timer Add/Increment are separate.
 
 Current totals: **1535 exact / 121776B**, **1500 authored / 120381B**,
 **1690 mappings / 154 authored frontiers**. Seven claims / 797B remain
 withdrawn. This is data-identity repair, not new runtime/product closure.
+
+## Four more exact shot callbacks, with real VM receiver context (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the definition at 0x004B1CB0 has five
+callback slots +0x2C..+0x3C. Complete attested neighborhood/per-owner spans,
+existing reviewed boundaries, adjacent padding and external references cover:
+
+- **0x0043FFB0 / 11B**, tracked target pointer/ID reset at shot +0x54/+0x64.
+- **0x004401E0 / 35B**, the previously exact height/SFX callback, retained.
+- **0x00440360 / 11B**, second tracked-target reset body.
+- **0x004404A0 / 5B**, genuine zero-return callback; the complete target body
+  has no state update or hidden tail, so this is not a placeholder stub.
+- **0x004405F0 / 68B**, signed definition byte +0x1C indexes a player option
+  (stride 0xE4, primaryVm at player +0x8780 + index*0xE4). It resolves the real
+  AnmId through AnmManager, normalizes VM floatVariables[0] (+0x440) twice,
+  writes shot velocity.y (+0x30), and returns zero.
+
+The five source signatures have player ECX, shot EDX and one stack callback
+argument with RET 4. Unused argument meaning and original class names remain
+provisional outside the separately reviewed +0x30 hit call. Physical player,
+shot and definition views reuse the existing PlayerOption/AnmId layout;
+there is no register declaration or ABI spoofing.
+
+The first private six-TU context produced **62/68B / three fields** for the
+last callback. Both NormalizeAngle calls were present; the missing field was
+the caller's global AnmManager load. All GetVmById calls in that context used
+the same global receiver, allowing LTCG receiver specialization. Adding a
+real GetVmById operation on an independently supplied manager, with its result
+consumed by the probe, restores the real EDX receiver and the target **68B /
+four fields**. This is a supported public API call, not a clobber, barrier,
+unused address escape or forced calling convention. The existing reset/hit
+callbacks remain fastcall because their live definition-table slots require it.
+
+Canonical cold construction uses the actual SoundManager, AnmManager and
+AngleMath bodies and unchanged per-TU /GL profiles. All **five complete
+primary-TU owners / 130B / six exhaustive fields** pass. Only the affected
+family context is replayed; the existing 35B owner is retained, and four new
+owners add **95B**. Evidence: `.analysis/shot-callback-neighborhood-span.txt`,
+`shot-callback-small-{a,b,c}.txt`, `shot-callback-family-{initial,general}-observations.json`
+and `shot-family-canonical-*`. The initial incomplete AnmId include-order
+failure is retained separately; no shared header was edited to work around it.
+
+The source/header expansion adds five consumers to the next AngleMath repair
+scope: the current union for AngleMath/OpusWave07 is **148 owners / 28 contexts**,
+regenerated in `angle-constant-remaining-scope.json`. The earlier 143/27 scope
+was corrected from the saved union before this expansion. These caller matches
+do not restore NormalizeAngle's independently withdrawn constant identity.
+
+Current totals: **1539 exact / 121871B**, including **1504 authored / 120476B**,
+**1694 mappings / 154 authored frontiers**. Five pi claims / 612B and two timer
+claims / 185B remain withdrawn. The vector helper stays at 26 private differences.

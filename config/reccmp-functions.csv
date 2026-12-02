@@ -1006,7 +1006,11 @@ PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
 th128::DamageShot::CollectHit,0x0043EB20,function
 th128::CollectEnemyFrameDamage,0x0043FBF0,function
+th128::ClearShotTrackedTargetA,0x0043FFB0,function
 th128::ClearShotHeightAndPlayHit,0x004401E0,function
+th128::ClearShotTrackedTargetB,0x00440360,function
+th128::ShotCallbackNoOp,0x004404A0,function
+th128::SetShotVelocityYFromOptionVm,0x004405F0,function
 Spinner::Randomize,0x00440640,function
 PrPlayerExact::ClearTargetId,0x00440720,function
 PrBulletHit::AddField18,0x004407C0,function

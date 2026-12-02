@@ -1688,3 +1688,7 @@ th128::ZcEnemy::GetIntVarPtr
 th128::ZcGuiUpdateMeterAnms
 th128::ZcPlayerStopAllOptionAnms
 th128::ClearShotHeightAndPlayHit
+th128::ClearShotTrackedTargetA
+th128::ClearShotTrackedTargetB
+th128::ShotCallbackNoOp
+th128::SetShotVelocityYFromOptionVm

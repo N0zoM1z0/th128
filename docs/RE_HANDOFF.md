@@ -8,21 +8,22 @@ now completed and is rejected below. No compiler, analyzer or replay is running.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1535 exact / 121776B**, including **1500 authored / 120381B**.
-There are **1690 source mappings / 154 authored frontiers**. Native Windows
+**1539 exact / 121871B**, including **1504 authored / 120476B**.
+There are **1694 source mappings / 154 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 The pi audit withdrew ten claims / 1486B; five / **874B** are now restored
 with corrected source and literal bindings after the full affected replay.
 The five AngleMath/OpusWave07 claims / **612B** still need repair. Including
 the two timer claims, **seven claims / 797B** currently remain withdrawn.
-Historical results are untouched; the 35B shot callback remains exact.
+Historical results are untouched. Four new shot callbacks add **95B**; the
+original 35B shot callback remains exact in the expanded context.
 
 | Owner | Current evidence |
 | --- | --- |
 | `ow18-laser-move-step-a` / `-b` | **231B each exact**; widened 0.0001f literal checked. |
 | `ow18-bullet-accel-step` / `-ex` | **317B / 273B exact**; same literal checked. |
-| `player-shot-clear-height-play-hit`, 0x004401E0 | **35B exact**, two fields; real SoundManager provider and definition-table callback ABI. |
+| Shot callback family, 0x0043FFB0..0x00440633 | **11 / 35 / 11 / 5 / 68B exact**; five separate complete owners, six fields, one six-TU context. |
 | `SaAtanF`, 0x0045E040 | **21B exact**, one __CIatan call; renamed from incorrect SaSinF. Compiler-generated origin remains excluded. |
 | `bullet-reflect-bottom`, 0x0040B4F0 | **81B exact**, one field; binary64 448 checked. |
 | `bullet-ex-reflection-step`, 0x0040B550 | **347B exact**, nine fields; all four literals checked. |
@@ -51,24 +52,38 @@ PE. Scope was checked through recursive input closure. Full evidence is
 `.analysis/angle-small-repair-*`; the five repaired recipes are exact again.
 
 AngleMath and OpusWave07 remain unchanged. Their combined direct source/support
-scope is **145 owners / 27 contexts**, listed in
+scope is **148 owners / 28 contexts**, listed in
 `angle-constant-remaining-scope.json`; check recursive closure before editing.
-Repair them together to avoid replaying overlapping Bullet contexts twice.
+The updated scope includes all five shot-family consumers of AngleMath.
+Repair the two sources together to avoid replaying overlapping Bullet contexts twice.
 Keep every per-TU /GL profile. The initial six-source scope (162 / 31) remains
 in `angle-constant-affected-{units,by-source}.json` as audit history.
 
-## New shot callback
+## Shot callback family
 
-`src/PlayerShotHitSound.cpp` clears the shot height at +0x6C and plays SFX 21
-with the global player's position.x at +0xECC. Complete attested span and
-adjacent/reference review, the definition table at 0x004B1CB0 (+0x30 points
-to 0x004401E0), and the 0x0043EC01..0x0043EC10 caller establish the real
-three-argument fastcall interface. Player ECX and position stack arguments
-are unused by this body; shot is EDX and the target returns with RET 4.
-The four-TU canonical /GL context includes real SoundManager and its existing
-probe. The full 35B primary contribution and both fields match; its receipt
-is current. Evidence uses `.analysis/player-shot-hit-*` and
-`player-shot-hit-sound-canonical-*`. Existing shared inputs are unchanged.
+`src/PlayerShotHitSound.cpp` now covers the five definition-table slots
+0x004B1CDC..0x004B1CEC. The two reset callbacks clear shot tracked-target
+pointer/ID at +0x54/+0x64; the hit callback clears height +0x6C and plays
+SFX 21 at global player x +0xECC; the no-op callback returns zero; the last
+callback selects an option with signed definition +0x1C, 0xE4 stride and
+primaryVm offset +0xB0, then normalizes VM float variable +0x440 twice into
+shot velocity.y. Names/views remain provisional; fastcall and RET 4 are
+observed. The original +0x30 hit caller ABI has a complete separate review.
+
+The first private last-callback candidate is 62/68B: one global-manager-only
+caller lets LTCG specialize the receiver into GetVmById. The retained context
+also exercises GetVmById on a genuinely supplied unknown manager. It restores
+the caller's real EDX global-manager argument without any ABI annotation,
+barrier, dummy clobber or unused address escape. All five canonical owners
+then pass (**130B, six fields**) in one six-TU cold context. The original 35B
+owner is included in that complete affected comparison. Its source/header
+are consumed only by these five recipes.
+
+Evidence: `.analysis/shot-callback-{neighborhood-span,small-a,small-b,small-c}.txt`,
+`shot-callback-family-{initial,general}-observations.json`, and
+`shot-family-canonical-*`. The family source joins actual AnmManager,
+AngleMath and SoundManager bodies. This does **not** restore the angle
+callee's withdrawn literal identity or prove product/runtime closure.
 
 ## Completed repairs and remaining timer work
 
