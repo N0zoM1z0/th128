@@ -40,6 +40,24 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest complete source: ring option updater **0x0043DD20 / 495B** and
+polar leaf **0x0043E460 / 32B**, `src/PlayerOptionOrbit.cpp`. One new cold
+family yields **461B / 20 fields** and **44B / two fields** respectively;
+both have strict full-size rejection and remain frontier. Exact count stays
+1580; source totals come from [PROGRESS.md](PROGRESS.md). The main gap is
+EBP/0x0C versus aligned ESP/0x14 frame layout; the leaf still uses natural
+cos/sin instead of target FSINCOS. Target constants and strict comparisons
+are recorded in the latest knowledge entry. Evidence:
+`.analysis/player-option-orbit/canonical-{build.log,observations.json,disassembly.txt}`.
+Next inspect the polar leaf's other real caller, **0x0043DC10 / 252B**, for
+point construction/layout evidence before further source controls:
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/bomb-state/player-option-offset-review.txt \
+  review_span 0x0043DC10 0x0043DD0B
+```
+
 Latest exact checkpoint: option focus transition at **0x0043DF20 / 108B**,
 unit `player-option-update-focus`. A natural two-coordinate copy assignment
 and a focus write after the branches recover the target scheduling and ESI
@@ -47,9 +65,7 @@ receiver. One new cold family passes all **three fields**, zero differences:
 `.analysis/player-option-focus-assignment/canonical-replay.log`.
 Trivial assignment gave 112B; scalar shared-tail copies gave 108B with 32
 ordinary differences. Existing source/header inputs were unchanged.
-The next related source candidate is the 495B owner at 0x0043DD20; review its
-complete span before selecting a model. The 108B predecessor command below
-is now completed, and its source/exact checkpoint supersedes that pending task.
+The adjacent 495B orbit owner is subsequently source-present above.
 
 Latest bounded follow-up: adjacent **0x00407E90 / 26B** forwards a real
 AnmId result from CreateVm with null position/flags zero. Its private resource
@@ -58,14 +74,7 @@ leaves the normalized wrapper unchanged. No source/exact row was adopted.
 Target span: `.analysis/bomb-state/adjacent-helper-review.txt`; controls:
 `.analysis/anm-origin-{wrapper,real-vm}/`. Original class/consumer is open;
 no registered entry references were found. Avoid repeating the provider-only
-control. An independent next candidate is the emission predecessor at
-0x0043DF20 (108B, one inventory call reference); first review its full span:
-
-```bash
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/bomb-state/player-emission-predecessor.txt \
-  review_span 0x0043DF20 0x0043DF8B
-```
+control. The independent 108B option focus owner is subsequently exact above.
 
 Latest exact checkpoint: `BombItemEmitter::Emit`, **0x0043DF90 / 249B**,
 unit `bomb-player-emission`, is exact with all three fields. Its bounded

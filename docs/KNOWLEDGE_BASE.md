@@ -4184,6 +4184,56 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Ring option turn smoothing recovered; stack layout and polar leaf remain open (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x0043DD20..0x0043DF0E / 495B** option orbit update and its
+**0x0043E460..0x0043E47F / 32B** polar provider now have maintained source
+in `src/PlayerOptionOrbit.cpp`. Canonical units are
+`player-option-update-orbit` and `player-option-orbit-polar`. Both remain
+frontiers. One new three-TU cold family uses the unchanged accepted normal
+COFF AngleMath boundary and an escaping polar member pointer to preserve the
+reviewed ordinary ECX/two-float/RET-8 interface. No existing input changed.
+
+Only option index zero, unfocused and with either absolute motion component
+**greater than 0.001f**, updates the shared player orbit angle. Desired angle
+is atan2f of the separate direction pair at player +0xEFC/+0xF00. If the
+absolute normalized shortest delta is **strictly less than float pi/16
+widened to double**, snap to the desired angle. Otherwise recompute that
+delta: divide by **3.0** when its absolute value is strictly below widened
+float pi/4, or **5.0** otherwise; normalize the step, add the old angle and
+normalize again. Do not merge the repeated difference/normalization calls
+or replace either strict comparison with <=.
+
+The selected raw focus value indexes angle/radius pairs at option +0x1C
+with stride eight. Store the resulting heading at +0xA8 and call the polar
+provider. Fixed position +0x54/+0x58 is player +0xED8/+0xEDC minus the
+truncated product of each polar coordinate with **-128.0**. Preserve the
+negative scale, conversion and subtraction order. Partial player/option
+names and original type identity remain hypotheses. Attested full owners:
+`.analysis/bomb-state/player-option-follow-review.txt` and
+`player-option-orbit-polar.txt`; literal reads:
+`.analysis/bomb-state/player-option-orbit-constants.txt`.
+
+The complete canonical orbit candidate is **461B / 20 fields** against
+495B / 20 reviewed fields. It naturally uses EDI for the option and ESI for
+the player, but has an EBP-relative 0x0C frame where the target aligns ESP
+to eight and allocates 0x14. Local addressing and scheduling remain open;
+no alignment hints, unused locals or forced layouts were added. Equal field
+counts do not establish matching offsets or identities; strict owner size
+rejection occurs before replay. The natural double cos/sin provider is
+**44B / two fields** against target **32B / no fields / FSINCOS**, also
+strictly rejected. The private initial cosf/sinf provider was 60B and had
+an extra intermediate float narrowing; the maintained formula narrows only
+when storing the final products. Its orbit caller still emits 461B.
+
+Complete canonical owner/decoder observations and both rejection files:
+`.analysis/player-option-orbit/canonical-observations.json`,
+`canonical-disassembly.txt`, `player-option-*-canonical-error.txt`.
+Cold construction: `canonical-build.log`. Neither mapping adds exact credit.
+The polar target's other registered caller is the 252B owner at 0x0043DC10;
+review it next for independent evidence about point construction and layout.
+
 ## Option focus transition: copy assignment recovers the complete 108B owner (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the full

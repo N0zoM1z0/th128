@@ -1737,3 +1737,5 @@ ResetBombTrackedObjects
 AdvanceBombEffect
 BombItemEmitter::Emit
 th128::PlayerOptionFocusState::UpdateFocus
+th128::PlayerOptionOrbitState::UpdateOrbit
+th128::PlayerOptionOrbitPoint::SetPolar
