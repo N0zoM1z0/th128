@@ -1576,7 +1576,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044F7D0,0x0044F917,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0044F7D0..0x0044F917 (328 bytes) ends with ret; then padding-then-start 0x0044F920
 0x0044F920,0x0044F952,reviewed,high,pbw-archive-get-entry-size-boundary,0x0044F920..0x0044F952
 0x0044F960,0x0044F994,reviewed,high,pbw-archive-find-entry-boundary,0x0044F960..0x0044F994
-0x0044F9A0,0x0044FB1F,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0044F9A0..0x0044FB1F (384 bytes) ends with ret; then adjacent-start 0x0044FB20
+0x0044F9A0,0x0044FB1F,reviewed,high,archive-header-complete-span,"Complete attested 384B body with three RET 4 exits; one registered direct entry call at 0x0044F631, no registered external interior reference; adjacent next function begins at 0x0044FB20. The old callx2 inventory count is superseded by this complete-span query."
 0x0044FB20,0x0044FC72,reviewed,high,pbg-archive-parse-directory-boundary,Complete 339-byte body with two returns between CC padding; called once from the header reader at 0x0044FAAE.
 0x0044FC80,0x0044FCAE,reviewed,high,TaStrDupMalloc-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044FCB0,0x0044FCC9,reviewed,high,pbg-archive-entry-destructor-boundary,Complete 26-byte body between CC padding; referenced by address from the vector iterator calls.

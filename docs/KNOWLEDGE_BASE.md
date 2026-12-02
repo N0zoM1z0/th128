@@ -11280,3 +11280,64 @@ runtime comparisons remain separate work.
 ReadHeader's actual packed-buffer/listing-offset lifetimes and cleanup flow
 are a useful next investigation. The score encoder at 0x00469B20 is a
 separate **271/274B** frontier; decryptor exactness does not restore it.
+
+
+## Archive header: six natural models rejected (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **Archive::ReadHeader,
+0x0044F9A0..0x0044FB1F, 384B**, remains a frontier. Maintained source stays
+**396B / fourteen fields**. No source, recipe, exact ledger, compiler profile
+or canonical artifact is changed by these private experiments; totals stay
+**1549 exact / 124150B**. Full sources, build/relink commands, PDB contribution
+observations and complete normalized listings/diffs are retained under
+`.analysis/archive-header-natural/`. None receives exact credit.
+
+[Fresh complete-span review](../.analysis/archive-header-next-full-span.txt)
+covers all 384B and its neighbors: three RET 4 exits, one registered direct
+entry call at **0x0044F631**, no registered external interior reference, and
+the adjacent directory parser at 0x0044FB20. The boundary note's old callx2
+count is superseded by this query. The existing ESI receiver, stack filename,
+0x1C /GS frame and fourteen target fields remain correct. The open-mode
+literal is independently read through attested Ghidra:
+[open-mode-bytes.txt](../.analysis/archive-header-natural/open-mode-bytes.txt)
+confirms the complete two-byte `r`/NUL payload at **0x004A4880**; private PE
+literal payloads are checked too.
+
+| Source model | Complete candidate | Observation |
+| --- | --- | --- |
+| Flat negative guards / shared cleanup | **392B / 14 fields** | Moves success to the tail; still retains offset in EDI. |
+| Capture packed size before GetSize/Seek | **394B / 14** | Loads/unmasks size early; EDI holds size, EBX offset, packed pointer spills. |
+| Split GetSize and offset subtraction | **396B / 14** | Retains the baseline offset/packed-pointer register roles. |
+| Use header[2] directly without a snapshot | **393B / 14** | Shrinks frame to 0x18 and reloads size; does not match. |
+| Flat guards with positive final success check | **396B / 14** | Reproduces the split-offset normalized listing completely. |
+| Assign offset inside the Seek argument | **396B / 14** | Reproduces the split-offset normalized listing completely. |
+
+The corresponding prefixes are `flat-cleanup`, `cached-packed-size`,
+`split-offset`, `direct-header-size`, `positive-success`, `seek-assignment`.
+The first experiment cold-builds all five TUs; subsequent experiments compile
+only the changed private primary and relink its frozen providers. All preserve
+/GL and the existing normal DebugLog provider. Each comparison covers the whole
+candidate contribution and all fields, with `accepted_exact=false`; differing
+extents are rejected before canonical replay, never cropped.
+
+The target retains packed size in **EBX**, packed allocation in **EDI**, and
+listing offset at **[ebp-0x1C]**. EBX then becomes the decoded listing pointer.
+The baseline instead retains offset in EDI, packed allocation in EBX, and a
+separate packed-size snapshot on the stack. Removing the snapshot in this
+model loses a physical frame word and does not recover the target; changing
+cleanup/assignment spelling alone also does not settle these lifetimes.
+Do not repeat the six models without new dataflow evidence.
+
+[Consumer-context callee observations](../.analysis/archive-header-natural/callee-context-observations.json)
+verify the entire **274B decryptor / three fields** and **443B decoder / four
+fields** inside the unchanged canonical PbgArchive link: both give zero
+normalized byte differences with their complete attested targets. These are
+support-module diagnostics (`accepted_exact=false`), not new primary-owner
+acceptance. Different callee bodies therefore do not explain this baseline
+header mismatch. Canonical receipts remain untouched and current.
+
+A useful next investigation is the adjacent **328B ReadEntry**: the target
+has a found-entry block immediately after its lookup, whereas the current
+323B candidate places it after the common error path and merges the two key
+byte loads. Review its whole span before trying a natural lookup/helper
+organization. Header literal validation and knowledge alone add no exact bytes.

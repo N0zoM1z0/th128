@@ -1,13 +1,16 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The archive/replay decryptor at 0x00469A00 is
-now **274B exact / three CRT fields**. A natural in-place output cursor,
-retained block end and ordinary bookkeeping match under unchanged VC10
-profiles and /GL ownership. The complete affected comparison covers
-**ten owners / three contexts**: seven existing exact owners remain exact,
-including the **443B decoder** recovered in **b4d1e8c**; the two archive
-frontiers remain rejected. The **762B compressor** from **b2b9175** has no
-changed input and was not rebuilt.
+Updated **2026-12-02**. Six private ReadHeader models are rejected
+(**392 / 394 / 396 / 393 / 396 / 396B** versus 384B), all with fourteen
+fields. The maintained 396B source and all canonical receipts stay unchanged.
+The fresh full-span query corrects the old entry-reference count to one;
+its complete two-byte open-mode literal is also verified. No exact credit is
+added. Details and failed commands are in the latest Knowledge Base section.
+
+Checkpoint **cc9f7a0** recovered the **274B decryptor / three fields**;
+its complete ten-owner / three-context comparison retains seven older exact
+owners, including the **443B decoder** from **b4d1e8c**. The **762B compressor**
+from **b2b9175** has no changed input and remains current.
 
 Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
 Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
@@ -127,13 +130,21 @@ code/tables. Current full observations are
 | `pbg-archive-read-header` | **396 / 384B** | All **14 / 14** identities, differing offsets/lifetimes. |
 | `pbg-archive-read-entry` | **323 / 328B** | **11 / 12**; no separate cipher-key step (+1) load. |
 
-Next inspect ReadHeader's packed-buffer/listing-offset lifetimes and cleanup
-flow. The next useful command is
-`scripts/repo-python scripts/ghidra.py query .analysis/archive-header-next-full-span.txt review_span 0x0044F9A0 0x0044FB1F`.
-The adjacent-game goto-cleanup source is only a hypothesis; establish TH128's
-complete flow before adopting it. A source change needs the full affected
-comparison; these two diagnostics grant no exact credit. The score encoder
-at 0x00469B20 remains a separate **271/274B** frontier.
+ReadHeader remains **396/384B**. Its target keeps size in EBX, packed data
+in EDI and offset on the stack; all six tested models fail to recover those
+lifetimes. Current-source callee diagnostics prove that both codec bodies
+already give complete zero-difference observations in this consumer context:
+`.analysis/archive-header-natural/callee-context-observations.json`.
+Do not repeat the cleanup/early-size/direct-header/offset-assignment models
+without new evidence. Private sources, full field inventories and whole
+listings use the model names in the latest Knowledge Base section.
+
+Next inspect **ReadEntry, 0x0044F7D0..0x0044F917**: found-block ordering and
+separate key/step byte loads remain open. The next useful command is
+`scripts/repo-python scripts/ghidra.py query .analysis/archive-entry-next-full-span.txt review_span 0x0044F7D0 0x0044F917`.
+A natural lookup/helper model needs target evidence; no ABI/profile hint is
+justified. The score encoder at 0x00469B20 remains a separate **271/274B**
+frontier.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct
