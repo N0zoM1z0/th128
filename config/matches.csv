@@ -305,6 +305,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410B90,EffSet0::Set,3,exact,100.00,eff-set-0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410BA0,EffListNode::InsertAfter,23,exact,100.00,eff-list-insert-after,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410BC0,EffListNode::Unlink,37,exact,100.00,eff-list-unlink,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00410BF0,th128::AdvanceEffectMotion,16,exact,100.00,effect-motion-advance,Cold VC10 RTM /GL complete primary PDB owner and exhaustive fields; zero differences (.analysis/effect-motion/canonical-results.json).
 0x00410C00,EffCopyVec3::CopyFrom,17,exact,100.00,eff-copy-vec3,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410C20,EffZero34::Zero,14,exact,100.00,eff-zero-34,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410C30,EffSetAC::Set,7,exact,100.00,eff-set-ac,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -316,6 +317,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00410CD0,ZunTimer::operator>,18,exact,100.00,zun-timer-greater,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00410CF0,EffGet04::Get,4,exact,100.00,eff-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410D00,Rng::SignedAngle,66,exact,100.00,ow16-rand-angle,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
+0x00410D50,th128::EffectPoint2::DistanceSquared,32,exact,100.00,effect-motion-distance,Cold VC10 RTM /GL complete primary PDB owner and exhaustive fields; zero differences (.analysis/effect-motion/canonical-results.json).
 0x00410D70,EffNoOp410D70,1,exact,100.00,eff-noop-410d70,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410DA0,AnmHelpers::IsVmAlive,30,exact,100.00,ow13-is-vm-alive,linked-pe cold replay exact match (30B)
 0x00410DC0,EffPtrArray::FreeAll,83,exact,100.00,eff-ptr-array-free-all,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp

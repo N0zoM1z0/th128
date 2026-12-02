@@ -30,7 +30,19 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. No build is running at this
 checkpoint. The current continuous session already completed its preflights.
 
-## Latest exact scope: tracked-area pool and lists
+## Latest exact scope: motion adapter and point distance
+
+`src/EffectMotionHelpers.cpp/.hpp` adds canonical exact **0x00410BF0 /
+16B** motion adapter and **0x00410D50 / 32B** point squared distance.
+One new three-TU family with real CoreMathHelpers passes **48B / two fields**,
+zero differences; no existing executable input changed. Evidence:
+`.analysis/effect-motion/canonical-results.json` and `canonical-replay.log`.
+Both remain unreferenced with medium boundary confidence; original type and
+retention are not settled. The step provider's codegen frontier remains
+separate. **0x00410D80 / 32B** is a confirmed FSINCOS polar member, already
+covered by the known natural-source limitation; do not repeat flag controls.
+
+## Earlier exact scope: tracked-area pool and lists
 
 Four owners in `src/FreezeTrackedArea.cpp/.hpp` are canonical exact:
 Initialize **0x00410480 / 114B**, Clear **0x00410500 / 138B**, Create
@@ -87,16 +99,13 @@ views or caller context. Actual manager **0x0040EAA0** is a complete
 Ghidra's sparse 4517B body); its calc/draw adapters at 0x004101B0/0x004101C0
 are independently exact **5B/7B**. Its full body is not maintained.
 
-For an independent small scope, review nearby unmaintained **0x00410BF0 /
-16B**, **0x00410D50 / 32B** and **0x00410D80 / 32B**, then inspect their
-actual providers/consumers before choosing a source model:
-
-```bash
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/freeze-mask/next-small-span.txt review_span 0x00410BF0 0x00410BFF
-scripts/repo-python scripts/ghidra.py query \
-  .analysis/freeze-mask/next-resolver-review.txt review 0x00410D50 0x00410D80
-```
+The next useful mask control is the existing, unmapped
+`EffBitmapMgr::OrMask/ClearMask` source in `src/EffectBitmapHelpers.cpp`.
+Its direct row/column loops emit **320/328B**, eight fields each, strictly
+rejected in `.analysis/freeze-mask-existing/`. They recover the target signed
+column-check shape. The next private control addresses observed float-phase
+subtraction and unsigned-row clipping; no shared source is changed yet.
+Existing accepted contexts remain untouched.
 
 Use [functions.csv](../config/functions.csv),
 [matches.csv](../config/matches.csv) and

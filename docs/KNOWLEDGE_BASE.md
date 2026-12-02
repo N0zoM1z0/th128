@@ -4184,6 +4184,56 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Effect motion adapter and point distance: 48B canonical exact (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+**AdvanceEffectMotion, 0x00410BF0..0x00410BFF / 16B**, and
+**EffectPoint2::DistanceSquared, 0x00410D50..0x00410D6F / 32B**, are now
+canonical exact in `src/EffectMotionHelpers.cpp/.hpp`. One new three-TU cold
+family with the actual CoreMathHelpers provider passes both complete primary
+PDB contributions, all **48B / two REL32 fields**, zero differences. No
+existing executable source/header/profile changed, so only the two new units
+were built and compared.
+[Canonical results](../.analysis/effect-motion/canonical-results.json),
+[cold build/comparison](../.analysis/effect-motion/canonical-replay.log).
+
+The adapter takes motion in EAX, preserves it in ESI for the actual
+UpdateVelocity call at +3 (field +4), restores EAX, then tail-jumps to
+StepPosition at +11 (field +12). Its ordinary stdcall source declaration
+acquires those private inputs naturally under `/GL`; no ABI/register hint
+or stub was needed. The complete owner has eleven preceding INT3 bytes and
+ends immediately before the independently exact vector copy at 0x00410C00.
+The complete comparison confirms this caller interface; the 398B step's
+separate codegen frontier and native product closure remain unresolved.
+[Attested physical span](../.analysis/freeze-mask/next-small-span.txt).
+
+The distance member reads two coordinates from ECX and EAX, subtracts Y then
+X on the x87 stack, squares and adds them, then rounds through a local float
+before returning ST0 with plain RET. One natural squared-distance expression
+emits this complete 32B body, as with other independently exact point-distance
+copies. The two-coordinate view does not establish original class identity.
+The next owner is the exact one-byte NoOp at 0x00410D70; it is outside this
+32B comparison. Both new owners have no registered external entry/interior
+reference, so boundary confidence remains **medium**, with original retention
+still open.
+[Attested distance review](../.analysis/freeze-mask/next-resolver-review.txt).
+
+The same review confirms **0x00410D80 / 32B** is a three-call polar member
+using `FSINCOS`, not a VM-ID resolver. It has the already known spill/reload
+of `this`, and writes radius-scaled X/Y. No new source or exact claim was
+made: it belongs to the previously documented 32B FSINCOS family, which the
+natural-C++ policy excludes from another unchanged compiler-flag attempt.
+
+A source scan also found the older, unmapped `EffBitmapMgr::OrMask` and
+`ClearMask` bodies already in `src/EffectBitmapHelpers.cpp`. They use direct
+matrix expressions rather than the newer explicit carry/base locals. A bounded new
+two-TU comparison of that unchanged source emits complete **320/328B**
+owners/eight fields each, strictly size-rejected. It does reproduce the
+target's signed column-check shape. Evidence:
+`.analysis/freeze-mask-existing/{build.log,observations.json}`. Next inspect
+the observed float integer-subtraction and unsigned-row clipping differences;
+source presence alone gives no exact credit.
+
 ## Freeze bit-mask stamp/erase and signed conversion evidence (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: maintained

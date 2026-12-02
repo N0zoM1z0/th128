@@ -406,7 +406,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410B90,0x00410B92,reviewed,high,eff-set-0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410BA0,0x00410BB6,reviewed,high,eff-list-insert-after-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410BC0,0x00410BE4,reviewed,high,eff-list-unlink-boundary,Verified exact VC10 /GL linked-pe extent
-0x00410BF0,0x00410BFF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00410BF0..0x00410BFF (16 bytes) ends with jmp; then adjacent-start 0x00410C00; WEAK: no call, jump, pointer or vtable reference found"
+0x00410BF0,0x00410BFF,reviewed,medium,effect-motion-advance-boundary,"Complete unreferenced 16B owner, no external interior entry; eleven preceding INT3 bytes; adjacent exact vector copy at 0x00410C00. Attested .analysis/freeze-mask/next-small-span.txt."
 0x00410C00,0x00410C10,reviewed,high,eff-copy-vec3-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410C20,0x00410C2D,reviewed,high,eff-zero-34-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410C30,0x00410C36,reviewed,high,eff-set-ac-boundary,Verified exact VC10 /GL linked-pe extent
@@ -418,7 +418,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00410CD0,0x00410CE1,reviewed,high,zun-timer-greater-boundary,Complete 18-byte body from PUSH EBP to RET 4 between CC padding; no interior references.
 0x00410CF0,0x00410CF3,reviewed,high,eff-get-04-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410D00,0x00410D41,reviewed,high,ow16-rand-angle-boundary,target-exact
-0x00410D50,0x00410D6F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00410D50..0x00410D6F (32 bytes) ends with ret; then adjacent-start 0x00410D70; WEAK: no call, jump, pointer or vtable reference found"
+0x00410D50,0x00410D6F,reviewed,medium,effect-motion-distance-boundary,"Complete unreferenced 32B body, no external interior entry; after the preceding reviewed owner; adjacent exact one-byte NoOp at 0x00410D70. Attested .analysis/freeze-mask/next-resolver-review.txt."
 0x00410D70,0x00410D70,reviewed,high,eff-noop-410d70-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410D80,0x00410D9F,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00410D80..0x00410D9F (32 bytes) ends with ret; then adjacent-start 0x00410DA0
 0x00410DA0,0x00410DBD,reviewed,high,ow13-is-vm-alive-boundary,target-exact

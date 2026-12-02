@@ -1761,3 +1761,5 @@ th128::StartAvailableFreezePulse,0x004101D0,function
 th128::FreezePulse::Start,0x004102F0,function
 th128::FreezeMaskGrid::AddMask,0x004106E0,function
 th128::FreezeMaskGrid::ClearMask,0x00410820,function
+th128::EffectPoint2::DistanceSquared,0x00410D50,function
+th128::AdvanceEffectMotion,0x00410BF0,function

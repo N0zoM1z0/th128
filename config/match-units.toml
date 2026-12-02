@@ -35135,3 +35135,33 @@ linkages = [
   { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
 ]
 frontier = true
+
+[units.effect-motion-distance]
+artifact_kind = "linked-pe"
+source = "src/EffectMotionHelpers.cpp"
+support_sources = ["probes/effect-motion-helpers-context.cpp", "src/CoreMathHelpers.cpp"]
+output_dir = "build/match-linked/EffectMotionHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EffectMotionHelpersProbe@12"
+functions = ["th128::EffectPoint2::DistanceSquared"]
+symbol = "?DistanceSquared@EffectPoint2@th128@@QBEMPBU12@@Z"
+target_address = 0x410d50
+size = 32
+linkages = [
+]
+
+[units.effect-motion-advance]
+artifact_kind = "linked-pe"
+source = "src/EffectMotionHelpers.cpp"
+support_sources = ["probes/effect-motion-helpers-context.cpp", "src/CoreMathHelpers.cpp"]
+output_dir = "build/match-linked/EffectMotionHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EffectMotionHelpersProbe@12"
+functions = ["th128::AdvanceEffectMotion"]
+symbol = "?AdvanceEffectMotion@th128@@YGXPAUCoreMotionState@@@Z"
+target_address = 0x410bf0
+size = 16
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x46ae00 },
+  { offset = 12, type = "REL32", symbol = "?StepPosition@CoreMotionState@@QAEXXZ", target = 0x46ae80 },
+]
