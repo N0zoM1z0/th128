@@ -1714,3 +1714,4 @@ Pbg::ResourceFile::Open,0x004511D0,function
 Pbg::OpenArchiveSlot,0x00450350,function
 SetRotatedAnmViewPoint(ZunVec2*),0x0045FA50,function
 SetRotatedAnmViewPoint(ZunVec3*),0x0045FA90,function
+GdiFont::Recreate,0x00451600,function

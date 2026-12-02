@@ -1642,7 +1642,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451520,0x0045158F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00451520..0x0045158F (112 bytes) ends with ret; then adjacent-start 0x00451590; WEAK: no call, jump, pointer or vtable reference found"
 0x00451590,0x004515C7,reviewed,high,LsGdiFont_dtor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x004515D0,0x004515FA,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004515D0..0x004515FA (43 bytes) ends with ret; then padding-then-start 0x00451600; WEAK: no call, jump, pointer or vtable reference found"
-0x00451600,0x00451647,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00451600..0x00451647 (72 bytes) ends with ret; then padding-then-start 0x00451650; WEAK: no call, jump, pointer or vtable reference found"
+0x00451600,0x00451647,reviewed,high,gdi-font-recreate-boundary,Complete attested 72B span ending in RET; no registered entry/interior references; eight following INT3 bytes before 0x00451650.
 0x00451650,0x00451663,reviewed,high,LsGdiFont_ReleaseFont-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451670,0x0045169F,reviewed,high,LsInitSurface-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x004516A0,0x004516A4,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x004516A0..0x004516A4 (5 bytes) ends with jmp; then padding-then-start 0x004516B0; WEAK: no call, jump, pointer or vtable reference found"

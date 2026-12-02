@@ -34028,3 +34028,19 @@ symbol = "?SetRotatedAnmViewPoint@@YGXPAUZunVec3@@MMMMMM@Z"
 target_address = 0x0045FA90
 size = 54
 linkages = []
+
+[units.gdi-font-recreate]
+artifact_kind = "linked-pe"
+source = "src/GdiFont.cpp"
+support_sources = ["probes/gdi-font-context.cpp"]
+output_dir = "build/match-linked/GdiFont"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "GdiFontProbe@4"
+functions = ["GdiFont::Recreate"]
+symbol = "?Recreate@GdiFont@@QAEXXZ"
+target_address = 0x00451600
+size = 72
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0049A030 },
+  { offset = 65, type = "DIR32", symbol = "__imp__CreateFontA@56", target = 0x0049A034 },
+]

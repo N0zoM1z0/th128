@@ -1713,3 +1713,4 @@ Pbg::ResourceFile::Open
 Pbg::OpenArchiveSlot
 SetRotatedAnmViewPoint(ZunVec2*)
 SetRotatedAnmViewPoint(ZunVec3*)
+GdiFont::Recreate

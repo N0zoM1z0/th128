@@ -12780,3 +12780,46 @@ Evidence: `.analysis/anm-view-typed/adjacent-vector-helpers.txt`,
 `.analysis/anm-view-rotate-point/canonical-2d-result.json`,
 `canonical-xy-result.json`, and
 `build/match-linked/AnmViewPoint/linked.receipt.json`.
+
+## GDI font recreation recovered: 72B exact with the real VC10 string (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `GdiFont::Recreate`,
+**0x00451600..0x00451647 / 72B**, is canonical exact. The new two-TU family
+`gdi-font-recreate`, output `build/match-linked/GdiFont`, reproduces the whole
+public primary-TU contribution and both import fields with zero differences.
+It changes no earlier executable input, so only this new family was replayed.
+Evidence: `.analysis/thread-inline-natural/font-span.txt`,
+`font-canonical-replay.log` and `font-canonical-result.json`.
+
+The method receives its object in ESI naturally under `/GL`. It releases an
+existing handle through **DeleteObject (IAT 0x0049A030)**, clears the handle,
+selects the SSO or heap-backed face string, then calls **CreateFontA (IAT
+0x0049A034)** and stores the returned handle. Height/width are +8/+4 and
+weight is +0x28. The pitch/family argument is `DEFAULT_PITCH | FF_MODERN`
+(0x30), with `DEFAULT_CHARSET` (1) and zero rotation/style/quality arguments.
+This is a complete method claim, not font-object lifetime or product closure.
+
+The source uses genuine `std::string` in [GdiFont.hpp](../src/GdiFont.hpp).
+Pinned VC10 release `std::string` occupies **28B**, not 24B: its `<xstring>`
+`_String_val` stores `_Alval` after the buffer, length and capacity fields.
+Consequently the previously modeled +0x24 font gap belongs to the string's
+allocator storage, and weight follows at +0x28 without a separate field.
+The first private model added that gap twice: its complete 72B owner and two
+fields matched except for the weight displacement (+0x2C versus +0x28).
+Removing the duplicate field gives canonical zero. The maintained header
+asserts the compiler's string size and the two reviewed member offsets.
+No existing manual font view or its accepted destructor/release context was
+changed. The adjacent constructor and name setter remain open.
+
+Two bounded negative controls are also retained without exact credit:
+
+- `.analysis/memfile-seek-natural/`: a single result variable with guarded
+  successful cases emits **129B**, not the complete 107B MemFile::Seek.
+  It does not solve the previously documented ESI save/exit placement.
+- `.analysis/thread-inline-natural/pixel-{baseline-result,result}.json`:
+  the standalone alpha-gated RGB accumulation helper at **0x00451970 / 30B**
+  produces a complete 30B owner with no fields but **23 differences**.
+  Both ordinary cdecl argument-order models retain count in ESI and use
+  volatile color temporaries; the target receives count in EDX and saves ESI
+  for color scratch. No forced ABI or register annotation was adopted, and
+  these private models did not alter TextTexture or any accepted input.

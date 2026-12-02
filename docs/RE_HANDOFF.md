@@ -26,6 +26,16 @@ and produce 155B, missing one 18B target close/return block. Those negative
 models and the 37B target discovery are retained in
 `.analysis/resource-nested-label/`. Parallel ANM changes remain separate.
 
+The independent GDI font recreation owner is now exact: **0x00451600 /
+72B**, canonical `gdi-font-recreate`, new two-TU output
+`build/match-linked/GdiFont`. Only this family was replayed. Its genuine VC10
+release `std::string` occupies 28B, explaining the old +0x24 manual gap and
+putting weight at +0x28. Full owner and both GDI imports are zero; evidence:
+`.analysis/thread-inline-natural/font-canonical-result.json`. Constructor
+0x00451520 / 112B and name setter 0x004515D0 / 43B remain the next local
+questions. The private Seek result-variable model (129/107B) and color
+accumulator (30B / 23 differences) were rejected without maintained changes.
+
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md) records the current totals from the canonical ledgers.
