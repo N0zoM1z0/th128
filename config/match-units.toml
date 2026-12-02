@@ -33647,16 +33647,15 @@ linkages = [
 ]
 
 [units.rib-replay-load]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayLoad.cpp"
-support_sources = ["probes/replay-load-context.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp"]
+support_sources = ["probes/replay-load-context.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp"]
 output_dir = "build/match-linked/ReplayLoad"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"]
 entry = "ReplayLoadProbe@12"
 functions = ["RibReplayMgr::LoadReplay"]
 symbol = "?LoadReplay@RibReplayMgr@@QAEHPBD@Z"
-support_profiles = { "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_profiles = { "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
 target_address = 0x00441E20
 size = 494
 linkages = [

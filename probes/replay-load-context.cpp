@@ -1,3 +1,6 @@
+#include <new>
+#pragma comment(linker, "/alternatename:?RswLoadFile@th128@@YGPAXPBDPAKH@Z=?OpenPath@FileSystem@@YGPAEPBDPAHH@Z")
+
 #include "ReplayInitBatch.hpp"
 #include "ReplayScoreWave.hpp"
 #include "FileSystem.hpp"
@@ -53,5 +56,7 @@ extern "C" int __stdcall ReplayLoadProbe(int operation, RibReplayMgr *manager,
         return (int)FileSystem::ReadStream(input->outputSize);
     if (operation == 6)
         return FileSystem::CloseStream();
+    if (operation == 8)
+        return (int)new (manager) th128::RswScoreFile();
     return (int)FileSystem::OpenPath(input->filename, input->fileSize, input->external);
 }

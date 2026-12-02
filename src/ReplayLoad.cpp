@@ -10,6 +10,13 @@
 #include <string.h>
 
 namespace {
+bool IsReplayHeaderValid(const RibFileHeader *header) {
+    if (header->magic != 0x72383231)
+        return false;
+    if (header->version != 2)
+        return false;
+    return true;
+}
 struct ReplayLoadStorage {
     unsigned char unknown000[0x39c];
     unsigned char *unpacked39c;
@@ -28,7 +35,7 @@ int RibReplayMgr::LoadReplay(const char *filename) {
             return -1;
         }
         fileHeader = reinterpret_cast<RibFileHeader *>(FileSystem::ReadStream(sizeof(RibFileHeader)));
-        if (fileHeader->magic != 0x72383231 || fileHeader->version != 2) {
+        if (!IsReplayHeaderValid(fileHeader)) {
             FileSystem::CloseStream();
             _chdir(th128::g_RswGameDir);
             return -1;

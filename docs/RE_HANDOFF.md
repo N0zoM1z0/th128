@@ -1,24 +1,29 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. **PrPlayerExact::SetFixedPos is now 110B exact**:
-the complete canonical PDB owner, both DIR32 fields and whole binary64 1/128
-payload agree. An ordinary XY conversion helper recovers the target schedule
-without changing profiles, ABI declarations or the option-reset loop.
+Updated **2026-12-02**. **RibReplayMgr::LoadReplay is now 494B exact**:
+its complete canonical owner, all **seven DIR32 / eighteen REL32** fields,
+every byte and the whole 10B path format agree. A plain header-validation
+operation restores the normal-file error order. The genuine score-file reader
+shares the real FileSystem API through its existing alternate interface,
+retaining RET 12 and the loader's 0x108 frame without an artificial escape,
+clobber, stack overlap or compiler-profile change.
 
-The complete affected **76 owners / 12 contexts** have been rebuilt once,
-serially on one CPU at low priority. All **56 prior exact** claims remain
-exact. Current results are under `.analysis/replay-restore-player/canonical/`;
-complete frontier inventories and real-caller diagnostics are alongside them.
+Only the affected **one owner / six-TU context** is cold-built. Six real
+provider diagnostics remain zero; their older canonical inputs are unchanged.
+Current results and real same-entry ABI audit are under
+`.analysis/replay-loader-callers/canonical-observations/`, with strict acceptance
+in `.analysis/replay-loader-callers/canonical-result.json`.
 
-The allocator's **384B** caller remains **384B / 22 identities / 21 differences**
-in the same two scheduling regions. Its rebuilt five-TU context retains
-zero-difference diagnostics for all four real providers, including the newly
-exact setter. Three operation-grouping models now fail to improve it; see
-`.analysis/replay-stage-grouping/`. Current work is the adjacent 494B replay
-loader, now implemented as a **495/494B / 25-identity frontier**. Its normal
-error layout and OpenPath ABI remain different; all six actual provider bodies
-retain zero-difference diagnostics. The 137B allocator checkpoint remains
-**086cc8e**.
+PrPlayerExact::SetFixedPos remains **110B exact** (7be6cbc); its wider shared
+source is unchanged. PrepareFrameReplay remains **384B / 22 identities /
+21 differences**. Three grouping models under `.analysis/replay-stage-grouping/`
+do not improve it. The 137B allocator remains checkpoint **086cc8e**.
+
+The next useful target is **FileSystem::OpenPath, 0x00469C40, 445B**. Its ABI
+is now correct in the loader context, but the actual body is **496/445B** and
+uncredited. The score constructor is **185/172B** in this context and also
+adds no credit. Review source/target behavior and full owned fields before a
+new private source hypothesis; keep the existing /GL profiles and shared binding.
 
 Save remains a complete **841/839B, 39/39-identity frontier**, with 437 full
 normalized differences; its route loop is recovered. The ten-TU real-codec
@@ -43,8 +48,8 @@ ECL/drafts and private state remain preserved.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1552 exact / 124671B**, including **1517 authored / 123276B**.
-There are **1704 source mappings / 151 authored frontiers**. Native Windows
+**1553 exact / 125165B**, including **1518 authored / 123770B**.
+There are **1704 source mappings / 150 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -63,6 +68,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `CbbReplayMgr::AllocStageBlock`, 0x00442630 | **137B exact**, two fields; natural EBX receiver / EDI stage / EAX node result, ordinary node initialization; five affected owners exact. |
 | `th128::PrepareFrameReplay`, 0x00442090 | **384/384B**, all 22 identities; 21 normalized differences at node/guard scheduling and recording epilogue. |
 | `PrPlayerExact::SetFixedPos`, 0x004408E0 | **110B exact**, both DIR32 fields at +1/+30 and full binary64 scale payload; all 56 prior affected exact retained. |
+| `RibReplayMgr::LoadReplay`, 0x00441E20 | **494B exact**, all 25 fields and full path format; genuine shared reader binding, original 0x108 frame; six providers retain zero diagnostics. |
 | `th128::SaveMotherScores`, 0x00443040 | **841/839B**, all 39 field identities; route loop recovered, fixed-block checksum reductions differ; 437 normalized differences. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **274B exact**, three call fields; mirrored backward input cursor and retained block end, natural AL key/RET 20; both affected contexts complete. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
@@ -251,40 +257,46 @@ Player-state capture and block reset both inline but reproduce the same full
 diagnostics; no maintained source or canonical receipt changes. Do not repeat
 these models, the equivalent early return, or copy/division variants.
 
-Current work: **RibReplayMgr::LoadReplay, 0x00441E20..0x0044200D, 494B**.
-`src/ReplayLoad.cpp` and `rib-replay-load` now map it as a complete
-**495/494B, 25/25-identity, 321-difference frontier**. The five-TU receipt is
-current; strict comparison rejects its owner size. Six real provider bodies
-retain full zero-difference diagnostics without separate canonical credit.
-The fresh attested span has five entry calls, no registered external interior
-reference and two following INT3 bytes. The existing declaration supplies the
-API; target EBX is the receiver, ECX the filename, and EAX returns -1/0. The
-decompiler misses AL keys 0x5E/0x7D and calls the integer result void. Follow
-instructions when reconstructing normal-file validation versus embedded data,
-two cipher passes, unpacked stage traversal and buffer ownership.
+**RibReplayMgr::LoadReplay, 0x00441E20..0x0044200D, is 494B exact**.
+`rib-replay-load` replays all 25 fields and the complete 10B format. The current
+six-TU receipt and strict zero result are under
+`.analysis/replay-loader-callers/canonical-result.json` and
+`canonical-observations/`. Its six real providers remain zero. Source/compiler
+settings are fixed; only this canonical owner consumes the changed source/probe.
 
-Current full observations are `.analysis/replay-loader-natural/first-observations/`.
-The ordinary error block is ordered differently. Actual OpenPath specializes
-its filename to EAX in this /GL context, where the target uses three stack
-arguments. Its fresh complete 445B review confirms stack inputs and RET 12.
-Using the existing opaque RswLoadFile boundary yields 494B/25 fields/66
-differences, but grows the frame to 0x10C and keeps the wrong error order.
-A separate read-packed label with real FileSystem gives the identical initial
-495B body. These private models are preserved and unadopted.
+The plain header-validation function inlines naturally and restores the error
+block. The probe links the existing RswLoadFile interface to the same real
+FileSystem::OpenPath entry, consumed by the real RswScoreFile constructor.
+The loader still calls FileSystem directly, preserving body visibility and
+natural size/packed lifetime reuse. `real-api-binding.json` verifies both API
+names and both callers share one entry, with no data anchor and RET 12.
+The public OpenPath body itself is **496/445B**, and the score constructor
+**185/172B** here; no dependent credit or whole-product closure is claimed.
+
+Rejected private models in `.analysis/replay-loader-callers/`:
+separate validation gives **495B/306 differences**; validation helper alone
+**495B/258**; six additional real caller sources give the initial identical
+**495B/321**. Routing the loader itself through the real alternate API gives
+**494B/two differences** but a 0x10C frame. Do not repeat these models, add
+unreferenced function pointers or force stack overlap/ABI/profile changes.
+The initialized-image literal-VA census under
+`.analysis/replay-openpath-visibility/image-literal-census.txt` finds no reader
+address word, with the known callback at 0x00440BCC as a positive control;
+it does not settle original source address-taking or TU ownership.
 
 The next useful reads are:
 
 ```bash
-cat .analysis/replay-loader-natural/first-observations/replay-load-diff.txt
 cat .analysis/replay-loader-natural/open-path-full-span.txt
+cat src/FileSystem.cpp
+cat .analysis/replay-loader-callers/canonical-observations/real-api-binding.json
 ```
 
-Investigate actual caller/address-use and visibility evidence. Do not repeat
-those control-flow/boundary models, change /GL ownership, introduce artificial
-function-pointer escapes or manually overlap locals to change the frame.
-The adopted loader keeps the real FileSystem API and its established profile.
-No old shared source/header or canonical input changes; no wider Pr, score,
-archive or initializer replay is needed. Product/runtime closure remains open.
+Analyze the now-public real OpenPath body against its full 445B target before
+editing shared FileSystem.cpp. Derive its complete affected owner/context scope
+and require a private positive first. Keep /GL in existing owners and all
+provider profiles. No broader replay is needed for the unchanged Pr, score,
+archive or initializer inputs at this checkpoint. Product/runtime closure is open.
 
 ## Score persistence: encoder exact, Save frontier
 

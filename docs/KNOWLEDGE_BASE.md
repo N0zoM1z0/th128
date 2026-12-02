@@ -12067,3 +12067,78 @@ Tracking now records **1704 source mappings / 151 authored frontiers**;
 exact totals remain **1552 / 124671B**, including **1517 authored / 123276B**.
 Only this new context and bounded private experiments are built, serially on
 one CPU at low priority. Existing source inputs need no consumer replay.
+
+
+## Replay loader recovered: 494B exact with shared reader binding (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **RibReplayMgr::LoadReplay,
+0x00441E20..0x0044200D**, now matches its complete **494B** primary-TU PDB
+contribution, all **seven DIR32 / eighteen REL32** fields and every owned byte.
+The whole **10B** replay path format also agrees. Strict acceptance is
+[canonical-result.json](../.analysis/replay-loader-callers/canonical-result.json);
+[current full diagnostics](../.analysis/replay-loader-callers/canonical-observations/results.json)
+verify the receipt and retain six real provider bodies at zero differences.
+This adds only the loader's 494B; no dependent body or runtime closure is credited.
+
+Two natural source/context distinctions resolve the former frontier. A plain
+`IsReplayHeaderValid` checks magic and version separately and returns bool.
+It inlines without a hint and restores the target's complete normal-file
+validation, CloseStream and error-return order. Separate tests left directly
+in the caller instead emit a 495B/25-field/306-difference body; the helper gives
+495B/25 fields/258 differences, with remaining shifts starting at OpenPath.
+The maintained loader keeps its real FileSystem call and ordinary local size.
+
+The existing **RswLoadFile** and **FileSystem::OpenPath** views both name target
+**0x00469C40**, whose complete attested body reads three stack arguments and
+returns with RET 12. The probe's ordinary linker alternate-name binding now
+resolves these names to the same real /GL implementation. It is consumed by
+the actual `RswScoreFile` constructor from ReplayScoreWave.cpp, exposed through
+a genuine placement-construction operation. That source retains its existing
+/GL /Ob1 profile. No unused function pointer, normal-COFF substitution, dummy
+callee/clobber, volatile access, register hint or forced inlining is added.
+
+This real second interface preserves the public stack ABI while the loader's
+direct FileSystem call retains body visibility. C2 can naturally reuse the
+size/packed local storage, leaving the original **0x108** frame. Moving the
+loader itself through the alternate interface also binds the real body, but
+emits **494B/25 fields/two differences**: frame 0x10C and its out-size address.
+It is rejected and unadopted; no manual union, pointer pun or stack overlap is
+used. The actual separate consumer is necessary in the accepted context.
+
+[real-api-binding.json](../.analysis/replay-loader-callers/canonical-observations/real-api-binding.json)
+checks that both public names and both real callers resolve to one executable
+entry, with no Rsw data anchor, and all implementation returns are RET 12.
+In this context OpenPath is **496/445B** and the score constructor **185/172B**;
+these bodies are not new exact claims. The binding establishes current native
+call identity/ABI, not original symbol names, original TU partition or product
+closure. Existing public API declarations and per-TU compiler profiles remain
+unchanged.
+
+The six-TU accepted context contains the loader, probe, FileSystem, block
+cipher, LZSS and ReplayScoreWave. Complete support diagnostics remain
+**274B/3 fields, 443B/4, 145B/14, 185B/17, 77B/4 and 49B/6**, all zero.
+Only **rib-replay-load** consumes the changed source/probe; other canonical
+inputs are unchanged. It is cold-built once after adopting the private positive;
+no wider Pr/score/archive or whole-game replay is run.
+
+The private eleven-TU model joined SceneStdLoading, HelpInf, GuiResources,
+EndingInitialization, AnmLoading and AnmTextureLoading under their existing
+profiles, with real operations. Its full 495B listing equals the original
+321-difference frontier, and all six support diagnostics remain zero. More
+callers alone do not explain this ABI choice; do not repeat that context.
+The read-only initialized-image address census also finds no retained literal
+VA for OpenPath/OpenReadStream/ReadStream; the known 0x00442010 callback is
+found at 0x00440BCC as a positive control. No literal pointer to these three
+entries remains in the scanned image; this does not settle optimized-away or
+computed uses or original TU ownership.
+The census and exact attestation wrapper stay private under
+`.analysis/replay-openpath-visibility/`; the first scan's extra synthetic TDB
+block is excluded in the bounded image-only result.
+
+Sources, input and frozen-object hashes, full extents/fields, failed models
+and build logs remain under `.analysis/replay-loader-callers/`. The canonical
+ledgers now record **1553 exact / 125165B**, including **1518 authored /
+123770B**, with **1704 source mappings / 150 authored frontiers**. Native
+product/runtime closure remains open. The next bounded target is the real
+public OpenPath body: it now has the correct ABI in a genuine shared context,
+but its remaining 496/445B source differences still need target-local review.
