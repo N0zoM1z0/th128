@@ -1919,7 +1919,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045EF60,0x0045F034,reviewed,high,anm-renderer-flush-sprite-batch-boundary,Hash-attested 213-byte target body at 0x0045EF60..0x0045F034; 90 direct call references; RET before 0x0045F040.
 0x0045F040,0x0045F0C9,reviewed,high,anm-sprite-append-boundary,"Complete 138-byte 0x0045F040..0x0045F0C9 owner, RET and padding before next entry; no interior xrefs or linkage fields."
 0x0045F0D0,0x0045F0E8,reviewed,high,tw1-anm-alloc-quad-boundary,target-exact
-0x0045F0F0,0x0045F100,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045F0F0..0x0045F100 (17 bytes) ends with ret; then padding-then-start 0x0045F110; WEAK: no call, jump, pointer or vtable reference found"
+0x0045F0F0,0x0045F100,reviewed,high,anm-undo-quad-allocation-boundary,"Reviewed complete 17B DEC/ADD/RET owner and adjacent padding, with no known incoming or external interior reference. The two affected offsets match the real ANM batch counter and vertex cursor."
 0x0045F110,0x0045F5C8,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x0045F110..0x0045F5C8 (1209 bytes) ends with ret; then padding-then-start 0x0045F5D0
 0x0045F5D0,0x0045F603,reviewed,high,anm-sprite-pixel-aligned-boundary,Complete 52-byte 0x0045F5D0..0x0045F603 owner; no interior refs; four quad pointers and two real call identities.
 0x0045F610,0x0045FA0B,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0045F610..0x0045FA0B (1020 bytes) ends with ret; then padding-then-start 0x0045FA10

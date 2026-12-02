@@ -12823,3 +12823,23 @@ Two bounded negative controls are also retained without exact credit:
   volatile color temporaries; the target receives count in EDX and saves ESI
   for color scratch. No forced ABI or register annotation was adopted, and
   these private models did not alter TextTexture or any accepted input.
+
+## ANM quad rollback recovers the unreferenced 17B owner (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **0x0045F0F0..0x0045F100** undoes one quad
+reservation. It decrements the batch count at **+0x4E96EC** and moves the
+vertex cursor at **+0x8696F0** back **six 28B vertices**. The adjacent exact
+allocator at 0x0045F0D0 performs the inverse update.
+
+`UndoAnmQuadAllocation` uses the real `AnmManager` fields and typed vertex
+pointer arithmetic. Its ordinary `__stdcall` API naturally receives the
+manager in EAX under `/GL`. Canonical unit `anm-undo-quad-allocation` passes
+one new two-TU cold family: complete **17B** public primary-TU PDB owner,
+no address fields, and **zero raw byte differences**. Existing source and
+headers are unchanged, so no previous accepted family needs replay.
+
+Ghidra has no database function at this address. The explicit span review
+covers the complete DEC/ADD/RET sequence and both padding boundaries;
+there is no known incoming or external interior reference. Evidence:
+`.analysis/anm-view-typed/view-leading-helper-span.txt` and
+`.analysis/anm-quad-undo/canonical-result.json`.

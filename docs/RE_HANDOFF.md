@@ -1,10 +1,12 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after two exact ANM XY rotation helpers:
-**0x0045FA50 / 54B** and **0x0045FA90 / 54B**, **108B** combined.
-The new two-TU `AnmViewPoint` family passes complete primary-TU ownership
-and zero raw byte differences for both owners. Evidence:
-`.analysis/anm-view-rotate-point/canonical-results.json`.
+Updated **2026-12-02** after three exact ANM helpers, **125B** combined:
+paired XY rotation owners **0x0045FA50 / 54B** and **0x0045FA90 / 54B**,
+and quad rollback **0x0045F0F0 / 17B**. The independent `AnmViewPoint`
+and `AnmQuadAllocation` families pass complete primary-TU PDB ownership,
+exhaustive fields and zero raw differences. Evidence:
+`.analysis/anm-view-rotate-point/canonical-results.json` and
+`.analysis/anm-quad-undo/canonical-result.json`.
 
 Working corner-ABI adoption has two more sprite wrappers passing cold
 comparison (**52B / 55B**). Its **179 prior claims + two new owners** in
@@ -12,6 +14,8 @@ comparison (**52B / 55B**). Its **179 prior claims + two new owners** in
 `.analysis/anm-view-stdcall/canonical-scope.json` identifies the remaining
 scope. A private vertical-anchor chain reaches the full 1209B mode-0 size
 with 60 remaining x87 byte differences; see `.analysis/anm-view-vertical-chain/`.
+The private vector-value field-return form reduces mode 2/3 to 40 differences
+(`.analysis/anm-view-value-fields/`); keep it private during the active replay.
 
 The recent archive checkpoint recovered exact registry-slot mounting:
 `Pbg::OpenArchiveSlot`, **0x00450350 / 37B**, passes the new six-TU canonical

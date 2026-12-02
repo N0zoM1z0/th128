@@ -34044,3 +34044,17 @@ linkages = [
   { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0049A030 },
   { offset = 65, type = "DIR32", symbol = "__imp__CreateFontA@56", target = 0x0049A034 },
 ]
+
+[units.anm-undo-quad-allocation]
+artifact_kind = "linked-pe"
+source = "src/AnmQuadAllocation.cpp"
+inputs = ["src/AnmQuadAllocation.hpp", "src/AnmManager.hpp", "src/AnmVmGeometry.hpp"]
+support_sources = ["probes/anm-quad-allocation-context.cpp"]
+output_dir = "build/match-linked/AnmQuadAllocation"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmQuadAllocationProbe@4"
+functions = ["UndoAnmQuadAllocation"]
+symbol = "?UndoAnmQuadAllocation@@YGXPAUAnmManager@@@Z"
+target_address = 0x0045F0F0
+size = 17
+linkages = []
