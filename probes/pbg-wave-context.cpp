@@ -4,7 +4,7 @@ namespace th128 {
 
 int g_PbwArchiveCount = 0;
 PbwArchive g_PbwArchives[16];
-PbwLzssTreeNode g_PbwLzssTree[4098];
+PbwLzssTreeNode g_PbwLzssTree[0x2001];
 
 static volatile int g_Sink = 0;
 

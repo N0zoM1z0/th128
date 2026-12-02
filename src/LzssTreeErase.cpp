@@ -1,5 +1,6 @@
 #include "LzssTreeErase.hpp"
 #include "LzssStreamHelpers.hpp"
+#include "PbgWave.hpp"
 
 void __fastcall LsLzssDeleteNode(int node) {
     if (g_LsTree[node].parent == 0)
@@ -11,6 +12,6 @@ void __fastcall LsLzssDeleteNode(int node) {
     } else {
         int next = LsLzssFindNextNode(node);
         LsLzssDeleteNode(next);
-        LsLzssReplaceNode(node, next);
+        th128::PbwLzssReplaceNode(node, next);
     }
 }

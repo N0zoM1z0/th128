@@ -11007,3 +11007,80 @@ shared tree fields: 0x004D0AB0 is sentinel[0x2000].right, while
 independent data allocations in a future shared native product. The 762B
 compressor itself remains an opaque boundary in the score context; no source
 or exact credit for it is claimed yet.
+
+## Complete LZSS compressor and tree-capacity repair (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: `src/ScoreCompression.cpp` now covers the
+whole **0x00450560..0x00450859, 762B** compressor. Canonical `score-compress`
+is a complete **773/762B frontier**, with **30/30 field identities** and a
+0x28 frame. The strict Oracle rejects its complete contribution size; no
+exact credit is added. All **25 DIR32 / five REL32** fields, including the
+physical alignment bytes omitted by Ghidra's sparse body, are retained.
+Evidence: [contiguous attested span](../.analysis/score-compression-full-span.txt),
+[canonical scope log](../.analysis/score-compression/canonical.log),
+[full final fields](../.analysis/score-compression/final-fields.json) and
+`final-diff.txt` / `final-scope.json` in `.analysis/score-compression/`.
+
+The source allocates twice the input length, clears an 8KiB history and
+8193-node tree, fills up to 18 lookahead bytes and seeds the sentinel/root.
+Lengths <=2 emit a one-bit literal tag and eight data bits. Longer matches
+emit a zero tag, 13-bit position and four-bit length-minus-three. Each
+consumed byte deletes the expired node, reads a replacement or shrinks the
+lookahead, wraps the position modulo 8192 and calls the real AddString when
+lookahead remains. Position zero is passed through to that helper, whose
+existing early return preserves the reserved end-marker position. The end
+is a zero tag plus 13 zero bits; the target returns the completed-byte count
+without an extra partial-byte flush. Allocation failure leaves the output
+length untouched, as in the complete target control flow.
+
+The bit writer retains byte source expressions inside its bit loop: target
+literal emission repeatedly reads the history byte. Copying the value before
+the loop changes that data flow. A small local expression macro preserves
+it while still folding the constant-zero terminator. The bounded byte reader
+returns EOF only after the input limit; 0xFF is an ordinary byte. No target
+instructions, padding, dummy storage, register hints or address escapes are
+used.
+
+The actual caller inlines one deletion level, Contract and FindNext, while
+retaining calls to recursive Delete, Replace and AddString. Keeping erase's
+inherited /Ob1 yields **581B / 14 fields**. Ordinary O2 erase with the
+LzssStreamHelpers O2 replacement instead over-inlines replacement, yielding
+**923B / 41 fields**. Reusing the real PbgWave replacement under its existing
+/Ob1 profile recovers **765B / 30 fields** and the target's partial inlining.
+Erase now uses ordinary O2 in both its owner and compressor contexts; its
+whole **79B / seven-field** canonical comparison remains exact with the real
+PbgWave replacement. The old three-TU erase result is historical; current
+four-TU evidence is `canonical-lzss-delete-node.json` in the directory above.
+This narrows a useful linked context, not the original TU partition.
+
+PbgWave's tree declaration and its legacy probe definition incorrectly used
+4098 nodes. The target clear loop writes **8193 nodes**, and AddString uses
+sentinel index 0x2000. Both declarations now use **0x2001**, consistent with
+the existing LzssStreamHelpers/BigZeroCall2 views. The complete affected
+comparison covers **six owners / three contexts**: all four PbgWave claims
+and the 79B delete claim remain exact; the new compressor is explicitly
+rejected. Contract/Find/AddString/Replace implementations retain their established
+source/profiles; erase changes its replacement provider and allows ordinary
+O2 inlining. Separate tree/window symbol aliases still do not establish shared
+native data ownership or a runnable product.
+
+Useful failed source models are private and receive no credit. A const-ref
+bit template gives **784B / 30 fields** and leaves extra operations in the
+constant-zero terminator. An expression bit loop restores 765B; moving token
+count assignment earlier stays 765B. A tail-tested consumption counter gives
+757B; replacing the bounded reader with an expression does not improve it.
+Separate fill/available counters with either a for loop or guarded countdown
+give 773B. The retained form keeps those source roles explicit and uses the
+observed guarded countdown. Deferring count capture until after emission
+stays 773B. Sources, build logs, whole disassemblies and complete field
+observations use the corresponding names under `.analysis/score-compression/`.
+Do not repeat these guard/counter/reader spellings without new evidence.
+
+The remaining differences include a long-lived EDI zero before allocation,
+input-pointer and initial-fill scheduling, and swapped match-position/count
+stack slots. The target uses EBX as the early zero and retains the input
+cursor in EDI during fill. Inspect real score/replay caller context and
+reader/writer object evidence next; no cropped match is permitted. The two
+existing score-save/encoder receipts remain current and still use the
+reviewed opaque compressor boundary. A private real-save linked context can
+exercise the maintained body without changing those canonical recipes.

@@ -96,7 +96,7 @@ struct PbwThreadInf {
 
 extern int g_PbwArchiveCount;
 extern PbwArchive g_PbwArchives[16];
-extern PbwLzssTreeNode g_PbwLzssTree[4098];
+extern PbwLzssTreeNode g_PbwLzssTree[0x2001];
 
 void __stdcall PbwEnqueueBgmCommand(int cmd, int arg, const char *label);
 void PbwSetBgmVol();

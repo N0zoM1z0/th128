@@ -1161,6 +1161,7 @@ TaVtbl850B::SetVtblB,0x00450240,function
 TaStripDirSlash,0x00450250,function
 th128::Zc12FindDatEntry,0x00450270,function
 LsObj08::Get08,0x00450550,function
+th128::CompressScoreData,0x00450560,function
 Pbg::DecompressLzss,0x00450860,function
 LsLzssResetVars,0x00450A20,function
 LsLzssInitTree,0x00450A50,function

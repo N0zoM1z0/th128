@@ -1697,3 +1697,4 @@ th128::ShutdownGameThread
 th128::SaveMotherScores
 th128::EncryptScoreBlocks
 LsLzssDeleteNode
+th128::CompressScoreData
