@@ -126,6 +126,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004071A0,BulletAnmManagerMini::ResetColorMod,26,exact,100.00,bullet-anm-reset-color-mod,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407200,BulletAnmManagerMini::SetColorMod,22,exact,100.00,bullet-anm-set-color-mod,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407220,BulletField08::Get,4,exact,100.00,bullet-field-08-get,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00407230,NormalizeScaledVector,42,exact,100.00,vector-normalize-scaled,Canonical VC10 /GL cold linked comparison: complete 42B PDB owner and exhaustive DIR32 import field; zero differences. .analysis/vector-normalize/canonical-replay.log
 0x00407260,BulletVec3::LengthSq2D,27,exact,100.00,bullet-vec3-length-sq-2d,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407280,BulletVec3::operator-,25,exact,100.00,bullet-vec3-sub,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004072A0,BulletAngle::Sub,31,exact,100.00,bullet-angle-sub,exact VC10 /GL linked-PE match via replay-exact-units.py

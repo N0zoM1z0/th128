@@ -1726,3 +1726,4 @@ D3DThreadInf::`scalar deleting destructor'
 TextImage::CopyFromSurface
 TextImage::CopyToSurface
 TextImage::AlphaBlendToSurface
+NormalizeScaledVector

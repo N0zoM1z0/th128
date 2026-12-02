@@ -40,6 +40,15 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Subsequent exact checkpoint: `NormalizeScaledVector`, **0x00407230 / 42B**,
+in `src/VectorNormalize.cpp`. Canonical `vector-normalize-scaled` passed
+one-owner / one-DIR32-field cold replay with zero differences; log:
+`.analysis/vector-normalize/canonical-replay.log`. Its ordinary stdcall
+declaration naturally acquires ESI output / EAX input / RET 4 under LTCG.
+No existing shared source changed. The Ascii leaf reviews in
+`.analysis/{leaf-next-review,ascii-leaf-span}.txt` are observations only;
+their existing helper bodies have not acquired new exact claims.
+
 `GetAnmVmDrawPosition`, **0x004630F0 / 108B**, now matches with two natural
 constructed vector-value additions in `src/AnmDraw.cpp`. The prior aggregate
 return reversed eight X-addition bytes. The full public primary-TU PDB owner

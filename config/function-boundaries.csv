@@ -161,7 +161,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004071C0,0x004071FD,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004071C0..0x004071FD (62 bytes) ends with ret; then padding-then-start 0x00407200; WEAK: no call, jump, pointer or vtable reference found"
 0x00407200,0x00407215,reviewed,high,bullet-anm-set-color-mod-boundary,target-exact
 0x00407220,0x00407223,reviewed,high,bullet-field-08-get-boundary,target-exact
-0x00407230,0x00407259,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00407230..0x00407259 (42 bytes) ends with ret; then padding-then-start 0x00407260; WEAK: no call, jump, pointer or vtable reference found"
+0x00407230,0x00407259,reviewed,medium,vector-normalize-scaled-boundary,Complete 0x00407230..0x00407259; adjacent INT3 padding; no incoming or external interior references. Attested .analysis/leaf-timer-review.txt.
 0x00407260,0x0040727A,reviewed,high,bullet-vec3-length-sq-2d-boundary,target-exact
 0x00407280,0x00407298,reviewed,high,bullet-vec3-sub-boundary,target-exact
 0x004072A0,0x004072BE,reviewed,high,bullet-angle-sub-boundary,target-exact

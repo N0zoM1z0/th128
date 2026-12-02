@@ -1727,3 +1727,4 @@ UndoAnmQuadAllocation,0x0045F0F0,function
 TextImage::CopyFromSurface,0x00452150,function
 TextImage::CopyToSurface,0x00452230,function
 TextImage::AlphaBlendToSurface,0x00452310,function
+NormalizeScaledVector,0x00407230,function

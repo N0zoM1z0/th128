@@ -34303,3 +34303,18 @@ linkages = [
   { offset = 52, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
   { offset = 635, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.vector-normalize-scaled]
+artifact_kind = "linked-pe"
+source = "src/VectorNormalize.cpp"
+support_sources = ["probes/vector-normalize-context.cpp"]
+output_dir = "build/match-linked/VectorNormalize"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "VectorNormalizeProbe@12"
+functions = ["NormalizeScaledVector"]
+symbol = "?NormalizeScaledVector@@YGXPAUNormalizedVector3@@PBU1@M@Z"
+target_address = 0x00407230
+size = 42
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
+]

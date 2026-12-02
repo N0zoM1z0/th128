@@ -4184,6 +4184,31 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Normalize then scale uses an ordinary three-argument stdcall source (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: complete owner
+**0x00407230..0x00407259 / 42B** calls D3DXVec3Normalize and multiplies
+the output XYZ components by the supplied float. Natural source in
+`src/VectorNormalize.cpp`, with a genuine direct caller in
+`probes/vector-normalize-context.cpp`, reproduces the physical **ESI output,
+EAX input, stack float / RET 4** convention. The source declaration is ordinary
+three-argument `__stdcall`; LTCG removes the two pointer stack arguments.
+The import keeps its real `dllimport`/stdcall declaration. No register hints
+or custom ABI declarations are needed.
+
+The private complete PDB contribution and exhaustive field replay have zero
+differences, including the sole DIR32 field at +7 binding
+`__imp__D3DXVec3Normalize@8` to **0x0049A2A0**. Target review:
+`.analysis/leaf-timer-review.txt`; private source contract, cold driver and
+result: `.analysis/vector-normalize/`. Original function name, source type
+and TU remain unknown. There are no known incoming or external interior
+references, so the boundary retains medium confidence despite complete
+byte equality. Adjacent INT3 bytes lie outside the 42B owner.
+Canonical unit `vector-normalize-scaled` subsequently passed its complete
+cold replay (one owner / one field), logged in
+`.analysis/vector-normalize/canonical-replay.log`. No existing shared input
+or accepted consumer changed.
+
 ## StageFog addition controls do not change the remaining load order (2026-12-02)
 
 TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`, complete
