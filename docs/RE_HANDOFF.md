@@ -57,6 +57,12 @@ strict owner-size rejection, still frontier. Evidence is in
 `.analysis/bomb-provider-delete/shutdown-{build.log,result.json}`. Next useful
 work is its complete instruction/layout difference; the previous 125-field
 controls are historical and should not be substituted for this new context.
+The subsequent full diagnostic confirms all 124 field identities and nine
+literal payloads, but **339 instructions versus target 332**. Scene switch
+control gives 1245B/128 fields; value-slot assignment, explicit disposal in
+the new context, and shared-label mode exits all reproduce the same complete
+1237B candidate. Do not repeat those controls. See the 2026-12-02 shutdown
+knowledge entry and `.analysis/shutdown-{switch,slot-value,disposal-real-context,mode-exits}/`.
 Earlier five-difference controls remain in `.analysis/bomb-global/`;
 target reviews in
 `.analysis/vector-{scale,last}-neighbor.txt` and

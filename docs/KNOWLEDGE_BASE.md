@@ -4184,6 +4184,41 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Shutdown now has all field identities; source-shape controls normalize away (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM, current `game-thread-shutdown` context with
+the real DeleteVm helper: the full **1237B / 124-field** candidate has no
+missing or extra target field identities, and all **nine** reviewed real/
+string payload uses agree. This supplements the prior field-count observation;
+offsets and code still differ. Complete diagnostics:
+`.analysis/bomb-provider-delete/shutdown-complete-fields.json`, its
+`-literals.json` companion, and `shutdown-diff.txt`/`shutdown-diff.py`.
+The candidate contains **339 instructions versus target 332**. The net +4B
+size difference hides mode-4/16 block placement, retained pause-ID slot
+address, and pointer-register/copy differences across multiple delete paths.
+This is not a four-byte-local fix or an exact comparison.
+
+Four private controls retain the canonical `/GL` profiles and reuse its
+receipt-verified support objects; drivers check frozen object/input hashes
+before reporting results. Only the primary TU was recompiled for each trial:
+
+- A natural scene `switch` emits **1245B / 128 fields** and is rejected as
+  a layout hypothesis: `.analysis/shutdown-switch/`.
+- A normal value-slot assignment operator leaves **1237B / 124 fields**:
+  `.analysis/shutdown-slot-value/`.
+- Explicit destructor/operator-delete disposal, retried because the real
+  helper materially changed the linked context, also leaves **1237B / 124**:
+  `.analysis/shutdown-disposal-real-context/`.
+- Early mode exits to a shared cleanup label leave **1237B / 124**:
+  `.analysis/shutdown-mode-exits/`.
+
+The last three controls have exactly the current candidate's complete
+relocation-replayed byte hash (including branch bytes),
+`7e2b0ff5d3aa713c75feaec301030d2513388355ff4e5b6f6a74a8e8ec6d670f`.
+Their ordinary source distinctions are normalized away here; repeating those
+forms is not a new hypothesis. The hash compares compiler candidates, not
+target equality. No maintained executable input or exact ledger changed.
+
 ## Real DeleteVm provider recovers Bomb global destruction (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: joining the real
