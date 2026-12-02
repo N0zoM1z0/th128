@@ -34000,3 +34000,31 @@ linkages = [
   { offset = 14, type = "REL32", symbol = "?Open@Archive@Pbg@@QAE_NPBD@Z", target = 0x0044F5F0 },
   { offset = 29, type = "DIR32", symbol = "?g_Zc12DatCount@@3HA", target = 0x004B8AA0 },
 ]
+
+[units.anm-view-point-rotate-2d]
+artifact_kind = "linked-pe"
+source = "src/AnmViewPoint.cpp"
+inputs = ["src/AnmViewPoint.hpp", "src/CoreMath.hpp", "src/ZunMath.hpp"]
+support_sources = ["probes/anm-view-point-context.cpp"]
+output_dir = "build/match-linked/AnmViewPoint"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmViewPointProbe@32"
+functions = ["SetRotatedAnmViewPoint(ZunVec2*)"]
+symbol = "?SetRotatedAnmViewPoint@@YGXPAUZunVec2@@MMMMMM@Z"
+target_address = 0x0045FA50
+size = 54
+linkages = []
+
+[units.anm-view-point-rotate-xy]
+artifact_kind = "linked-pe"
+source = "src/AnmViewPoint.cpp"
+inputs = ["src/AnmViewPoint.hpp", "src/CoreMath.hpp", "src/ZunMath.hpp"]
+support_sources = ["probes/anm-view-point-context.cpp"]
+output_dir = "build/match-linked/AnmViewPoint"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmViewPointProbe@32"
+functions = ["SetRotatedAnmViewPoint(ZunVec3*)"]
+symbol = "?SetRotatedAnmViewPoint@@YGXPAUZunVec3@@MMMMMM@Z"
+target_address = 0x0045FA90
+size = 54
+linkages = []

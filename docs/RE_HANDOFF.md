@@ -1,6 +1,19 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after exact registry-slot mounting:
+Updated **2026-12-02** after two exact ANM XY rotation helpers:
+**0x0045FA50 / 54B** and **0x0045FA90 / 54B**, **108B** combined.
+The new two-TU `AnmViewPoint` family passes complete primary-TU ownership
+and zero raw byte differences for both owners. Evidence:
+`.analysis/anm-view-rotate-point/canonical-results.json`.
+
+Working corner-ABI adoption has two more sprite wrappers passing cold
+comparison (**52B / 55B**). Its **179 prior claims + two new owners** in
+**45 families** are still being replayed. Keep the dirty view source/header;
+`.analysis/anm-view-stdcall/canonical-scope.json` identifies the remaining
+scope. A private vertical-anchor chain reaches the full 1209B mode-0 size
+with 60 remaining x87 byte differences; see `.analysis/anm-view-vertical-chain/`.
+
+The recent archive checkpoint recovered exact registry-slot mounting:
 `Pbg::OpenArchiveSlot`, **0x00450350 / 37B**, passes the new six-TU canonical
 family `pbg-open-archive-slot` with all four fields. Evidence:
 `.analysis/archive-slot-natural/canonical-replay.log` and
@@ -15,8 +28,7 @@ models and the 37B target discovery are retained in
 
 ## Authoritative state
 
-[PROGRESS.md](PROGRESS.md) records **1558 exact / 125838B**, including
-**1523 authored / 124443B**, **1713 mappings / 154 authored frontiers**.
+[PROGRESS.md](PROGRESS.md) records the current totals from the canonical ledgers.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.

@@ -12753,3 +12753,30 @@ observations are in [resource-nested-label/](../.analysis/resource-nested-label/
 `label-source.cpp`, `label-result.json`, current loop source and
 `loop-result.json`. These resolve those two source-shape hypotheses; another
 error label or break-loop spelling is not a new trial.
+
+## Paired ANM XY rotation helpers recover 108 exact bytes (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **0x0045FA50** and **0x0045FA90** are complete
+**54B** XY rotation/translation helpers. Both write
+`x * cosine - y * sine + centerX` and
+`x * sine + y * cosine + centerY` through the output pointer. The reviewed
+physical convention is output **EAX**, six scalar float arguments on the
+stack, and **RET 24**. Each full prologue-to-return extent has adjacent
+padding, no known incoming reference and no external interior entry.
+
+The two ordinary `SetRotatedAnmViewPoint` overloads in `AnmViewPoint.cpp`
+produce **54B / zero raw differences** each under the existing VC10 `/GL`
+profile. Canonical units `anm-view-point-rotate-2d` and
+`anm-view-point-rotate-xy` use one new two-TU family, `AnmViewPoint`.
+Complete public primary-TU PDB ownership and exhaustive field replay pass;
+neither owner contains an address field. No existing executable input changes
+for this family, so its two owners are the affected cold scope.
+
+The target bodies are identical and unreferenced. Assigning the first to a
+2D output and the second to XY fields of a 3D output is a reconstruction
+choice; the original types, overload relationship and TU remain unresolved.
+
+Evidence: `.analysis/anm-view-typed/adjacent-vector-helpers.txt`,
+`.analysis/anm-view-rotate-point/canonical-2d-result.json`,
+`canonical-xy-result.json`, and
+`build/match-linked/AnmViewPoint/linked.receipt.json`.

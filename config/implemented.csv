@@ -1711,3 +1711,5 @@ Pbg::GetPathSize
 Pbg::ResourceFile::OpenFromPath
 Pbg::ResourceFile::Open
 Pbg::OpenArchiveSlot
+SetRotatedAnmViewPoint(ZunVec2*)
+SetRotatedAnmViewPoint(ZunVec3*)
