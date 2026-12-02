@@ -4184,6 +4184,43 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb tracked-object reset recovered: 237B and signed timer delays (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x00410A60..0x00410B4C / 237B** helper is exact in
+`src/BombGridReset.cpp`, unit `bomb-tracked-objects-reset`. One new cold
+family passes the full primary-TU PDB contribution and all **seven fields**
+with zero differences: `.analysis/bomb-grid-reset-rows/canonical-replay.log`.
+No existing executable input or Rng profile changed.
+
+The source walks a flat view of 80 cells in eight groups of ten, using a
+group-local cell cursor and returning the total number of visited objects.
+Each object gets `(int)g_BombResetRng.GetU32() % 5` as its timer value; this
+naturally produces the observed signed CDQ/IDIV and preserves negative
+remainders for high-bit-set raw random values. The real Rng implementation
+supplies its private ESI receiver. A single cursor outside both loops gave
+232B with different cursor/count stack slots; the accepted group-local form
+gives the target 237B frame/control flow. The accepted flat cell array avoids
+walking a pointer across separate two-dimensional subarrays. Private first
+control: `.analysis/bomb-grid-reset/`; final source/input/frozen-support
+records and strict private comparison: `.analysis/bomb-grid-reset-rows/`.
+
+The player emission interface was independently reviewed at **0x0043DF90**:
+ECX receiver, position pointer, two floats and three integers on the stack,
+object-pointer result in EAX, RET 24 on both exits. It allocates from an
+existing 0x78-stride, 2000-entry ring; its source and complete physical 249B
+comparison remain open. Ghidra lists 246 body bytes over that 249B span,
+so a future owned comparison must also cover the three skipped bytes.
+Evidence: `.analysis/bomb-state/player-emit-review.txt`.
+
+The qword scaling constant is exactly **3.799999952316284**, the double
+promotion of `3.8f`, not the double literal `3.8`. The source explicitly
+widens the object's float and `3.8f`, then narrows the product to float before
+the call, reproducing the target spill/reload. Attested data:
+`.analysis/bomb-state/emit-scale.txt`. Partial object/grid names remain
+hypotheses; this exact owner does not establish all manager words' ownership.
+The 471B updater can now use this real reset implementation as a provider.
+
 ## Two real screen-effect contexts do not recover the retained Chain call (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM, `StartBombEffect` target **478B**: adding the

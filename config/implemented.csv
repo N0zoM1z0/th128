@@ -1733,3 +1733,4 @@ TickBombState
 CreateBombState
 ActivateBombState
 StartBombEffect
+ResetBombTrackedObjects

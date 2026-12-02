@@ -40,6 +40,20 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest reset helper checkpoint: `ResetBombTrackedObjects`,
+**0x00410A60 / 237B**, unit `bomb-tracked-objects-reset`, is exact with all
+seven fields in one new cold family. Log:
+`.analysis/bomb-grid-reset-rows/canonical-replay.log`. Its flat 80-cell view
+uses group-local cursors; signed random remainder and the promoted `3.8f`
+double scale preserve the target's arithmetic. Existing shared inputs are
+unchanged. The player emission interface is now reviewed in
+`.analysis/bomb-state/player-emit-review.txt`, with its scale read in
+`.analysis/bomb-state/emit-scale.txt`.
+Next useful scope: implement the **471B updater at 0x00407C50** using this
+real reset provider, or reconstruct the **249B player emission callee**;
+the latter needs its complete physical span, including Ghidra's three skipped
+bytes, reviewed before exact acceptance.
+
 Latest Bomb activation checkpoint: `ActivateBombState`, **0x00407810 / 159B**,
 unit `bomb-state-activate`, is exact with all eight fields. The expanded
 BombState layout was checked against all three existing header consumers:
@@ -58,11 +72,9 @@ do not repeat these controls or add noinline hints/profile sweeps.
 Evidence: `.analysis/bomb-activate/start-canonical-observations.json` and
 the target/constant reads under `.analysis/bomb-state/start-effect-*`.
 The **471B updater at 0x00407C50** remains a separate open owner.
-Its **237B helper at 0x00410A60** now has a complete review in
-`.analysis/bomb-state/advance-reset-review.txt`: 80 heads at 12-byte strides,
-linked-object timer updates and signed random division by 5. Next useful
-commands are an attested `review 0x0043DF90` for the 249B player callee and
-`read_bytes 8 0x004A68A8` for the still-undecoded scale, before source work.
+Its **237B helper at 0x00410A60** is subsequently accepted above. The target
+review remains `.analysis/bomb-state/advance-reset-review.txt`; source and
+callee/scale evidence now replace the earlier pending review commands.
 
 Latest Bomb factory checkpoint: `CreateBombState`, **0x00407700 / 108B**,
 canonical `bomb-state-factory`, passed one cold family / seven fields with

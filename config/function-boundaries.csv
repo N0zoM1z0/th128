@@ -401,7 +401,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004106E0,0x00410813,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004106E0..0x00410813 (308 bytes) ends with ret; then padding-then-start 0x00410820; 1 filler hole(s)
 0x00410820,0x00410957,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410820..0x00410957 (312 bytes) ends with ret; then padding-then-start 0x00410960
 0x00410960,0x00410A5B,reviewed,high,cbj-count-ice-bits-boundary,0x00410960..0x00410a5c (252B)
-0x00410A60,0x00410B4C,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00410A60..0x00410B4C (237 bytes) ends with ret; then padding-then-start 0x00410B50
+0x00410A60,0x00410B4C,reviewed,high,bomb-tracked-objects-reset-boundary,"Complete 0x00410A60..0x00410B4C; two entry calls at 0x00407CFF/0x00410417, no external interior entry and INT3 tail. .analysis/bomb-state/advance-reset-review.txt."
 0x00410B50,0x00410B8B,reviewed,high,eff-popcount32-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410B90,0x00410B92,reviewed,high,eff-set-0-boundary,Verified exact VC10 /GL linked-pe extent
 0x00410BA0,0x00410BB6,reviewed,high,eff-list-insert-after-boundary,Verified exact VC10 /GL linked-pe extent
