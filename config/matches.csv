@@ -1115,7 +1115,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00451280,LsInit4B4D80,38,exact,100.00,LsInit4B4D80,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004512F0,CsdThreadObj::StartWorker,70,exact,100.00,clean-small-wave-d-start-worker,linked-pe cold replay exact match (70B)
 0x00451510,LsNoOp451510,1,exact,100.00,LsNoOp451510,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
-0x00451590,LsGdiFont::~LsGdiFont,56,exact,100.00,LsGdiFont_dtor,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
+0x00451590,GdiFont::~GdiFont,56,exact,100.00,gdi-font-destructor,"Cold pinned VC10 RTM /GL linked-PE comparison: complete 56B public primary-TU PDB contribution, both fields and zero byte differences. All five previously affected exact owners also retained across two build families."
 0x00451600,GdiFont::Recreate,72,exact,100.00,gdi-font-recreate,"Cold pinned VC10 RTM /GL linked-PE replay: complete public primary-TU PDB contribution, both reviewed GDI import fields and zero byte differences."
 0x00451650,LsGdiFont::ReleaseFont,20,exact,100.00,LsGdiFont_ReleaseFont,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00451670,LsInitSurface,48,exact,100.00,LsInitSurface,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe

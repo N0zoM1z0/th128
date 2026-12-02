@@ -1639,9 +1639,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451340,0x004514E6,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00451340..0x004514E6 (423 bytes) ends with ret; then padding-then-start 0x004514F0
 0x004514F0,0x00451501,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx2; descent body 0x004514F0..0x00451501 (18 bytes) ends with ret; then padding-then-start 0x00451510
 0x00451510,0x00451510,reviewed,high,LsNoOp451510-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x00451520,0x0045158F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00451520..0x0045158F (112 bytes) ends with ret; then adjacent-start 0x00451590; WEAK: no call, jump, pointer or vtable reference found"
-0x00451590,0x004515C7,reviewed,high,LsGdiFont_dtor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x004515D0,0x004515FA,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004515D0..0x004515FA (43 bytes) ends with ret; then padding-then-start 0x00451600; WEAK: no call, jump, pointer or vtable reference found"
+0x00451520,0x0045158F,reviewed,high,gdi-font-constructor-boundary,Complete attested contiguous 112B EH constructor; RET 4; no registered entry/interior references; next destructor starts immediately.
+0x00451590,0x004515C7,reviewed,high,gdi-font-destructor-boundary,Previously accepted complete 56B destructor extent at 0x00451590..0x004515C7; cold comparison of the genuine VC10 class and both fields is zero.
+0x004515D0,0x004515FA,reviewed,high,gdi-font-set-face-boundary,Complete attested contiguous 43B span; RET 4; no registered entry/interior references; five following INT3 bytes.
 0x00451600,0x00451647,reviewed,high,gdi-font-recreate-boundary,Complete attested 72B span ending in RET; no registered entry/interior references; eight following INT3 bytes before 0x00451650.
 0x00451650,0x00451663,reviewed,high,LsGdiFont_ReleaseFont-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451670,0x0045169F,reviewed,high,LsInitSurface-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
@@ -1656,8 +1656,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004519C0,0x00451CF0,reviewed,high,text-image-fill-transparent-boundary,"Complete 817-byte owner, neighbors, all incoming/interior references and physical tails reviewed through attested target queries; 14 exhaustive address fields. No external interior entries or physical tables."
 0x00451D00,0x00451DA5,reviewed,high,text-image-invert-alpha-boundary,"Complete 166-byte owner, neighbors, all incoming/interior references and physical tails reviewed through attested target queries; 3 exhaustive address fields. No external interior entries or physical tables."
 0x00451DB0,0x00451E45,reviewed,medium,text-image-set-alpha-boundary,Contiguous 150B unreferenced method ending in RET before INT3 padding.
-0x00451E50,0x00451F60,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00451E50..0x00451F60 (273 bytes) ends with ret; then padding-then-start 0x00451F70; WEAK: no call, jump, pointer or vtable reference found"
-0x00451F70,0x00452148,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00451F70..0x00452148 (473 bytes) ends with ret; then padding-then-start 0x00452150
+0x00451E50,0x00451F60,reviewed,high,text-image-draw-font-height-boundary,Complete attested contiguous 273B span ending RET 24; no registered entry/interior references; fifteen following INT3 bytes.
+0x00451F70,0x00452148,reviewed,high,text-image-draw-outlined-boundary,Complete attested contiguous 473B span; both returns RET 20; one registered caller and no external interior reference; seven following INT3 bytes.
 0x00452150,0x0045222F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00452150..0x0045222F (224 bytes) ends with ret; then adjacent-start 0x00452230; WEAK: no call, jump, pointer or vtable reference found"
 0x00452230,0x0045230F,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00452230..0x0045230F (224 bytes) ends with ret; then adjacent-start 0x00452310; WEAK: no call, jump, pointer or vtable reference found"
 0x00452310,0x00452594,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00452310..0x00452594 (645 bytes) ends with ret; then padding-then-start 0x004525A0; WEAK: no call, jump, pointer or vtable reference found"

@@ -38,6 +38,7 @@ struct TextImage
     HBITMAP bitmap;
     void *pixels;
 
+    bool DrawOutlinedTextWithHeight(int x, int y, const char *text, int height, COLORREF foreground, COLORREF outline);
     bool SetAlpha(unsigned char alpha);
     bool DrawOutlinedText(HFONT font, const char *text, int x, int y, COLORREF foreground, COLORREF outline);
     bool CopyFromSurface(IDirect3DSurface9 *surface);

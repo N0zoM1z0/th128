@@ -9,6 +9,9 @@ struct GdiFont
     int height;
     std::string face;
     int weight;
+    GdiFont();
+    ~GdiFont();
+    void SetFace(const char *name);
     void Recreate();
 };
 

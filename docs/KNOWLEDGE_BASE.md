@@ -12843,3 +12843,81 @@ covers the complete DEC/ADD/RET sequence and both padding boundaries;
 there is no known incoming or external interior reference. Evidence:
 `.analysis/anm-view-typed/view-leading-helper-span.txt` and
 `.analysis/anm-quad-undo/canonical-result.json`.
+
+## Real font lifetime and the complete 901B text frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **GdiFont::~GdiFont, 0x00451590 / 56B**, now
+passes canonical comparison using the genuine `std::string` member and its
+compiler-generated destruction. It replaces the old `LsGdiFont` manual view
+for this same target address; **no new exact function or byte credit** is
+added. The handle release plus member destruction produces the full target
+56B with both DeleteObject/operator-delete identities and zero differences.
+`gdi-font-recreate` retains its full **72B** match after adding the constructor,
+name setter and destructor to the source and lifecycle probe.
+
+The complete affected exact scope is **six owners in two build families**:
+those two font methods and all four existing TextImageHelpers claims. Every
+one passed its complete cold comparison, including all fields. The new
+TextImage method declaration has only two existing direct consumers, the
+helper TU and its probe; no unchanged family was replayed. Evidence:
+[six-owner cold replay](../.analysis/gdi-font-construction/canonical-exact-scope.log),
+[destructor result](../.analysis/gdi-font-construction/canonical-destructor-result.json),
+and [recreation result](../.analysis/gdi-font-construction/canonical-recreate-result.json).
+The retired `LsGdiFont_dtor` recipe was removed after the replacement passed;
+its old source, the other LzssStreamHelpers owners and historical results
+remain unchanged.
+
+Four complete target owners, **901B** combined, now have maintained frontier
+recipes and source mappings. None adds exact credit:
+
+| Canonical unit | Target | Full candidate | Fields |
+| --- | --- | ---: | ---: |
+| `gdi-font-constructor` | 0x00451520 / 112B | 114B | 4 |
+| `gdi-font-set-face` | 0x004515D0 / 43B | 44B | 1 |
+| `text-image-draw-font-height` | 0x00451E50 / 273B | 284B | 9 |
+| `text-image-draw-outlined` | 0x00451F70 / 473B | 543B | 9 |
+
+Cold construction and complete primary-TU ownership/field observations:
+[cold frontier construction](../.analysis/gdi-font-construction/canonical-frontier-build.log)
+and [complete candidate observations](../.analysis/gdi-font-construction/canonical-frontiers.json). All **23 field identities** resolve, including
+the exact owner-qualified EH handlers and full CP932 face literal. Strict
+comparison rejects every full owner for size; no cropped comparison or
+relocation-masked percentage is an acceptance result.
+
+The constructor first default-constructs its 28B string, then sets handle and
+width to zero, weight to **600**, height to **16**, and face to the 13-byte
+CP932 spelling of **ＭＳ ゴシック** at 0x004A49A4. The name setter performs
+inline strlen and calls the same `std::string::assign(ptr,length)` provider,
+0x00453210. Target constructor/setter use that provider's ECX receiver and
+ESI length. The candidate provider takes ESI/EDI, requiring an extra save in
+each caller. Adding the genuine existing StlStringBatch context did not
+change 114B/44B and is not retained in the canonical family.
+
+An attested lower-level distinction narrows the next question: target
+`assign(string,pos,count)` at **0x00452E50 / 152B** calls the separate
+`_Grow` at **0x004531C0 / 68B**. The candidate's 216B instantiation inlines
+that growth body. This puts visibility/inlining of `_Grow` next; it does not
+settle the original TU partition or flags. Evidence: `assign-review.txt`,
+`assign-self-review.txt`, `assign-candidate.txt` and
+`assign-self-candidate.txt` in the same analysis directory.
+
+The height wrapper creates a real stack font, resets width/height, creates
+its GDI handle, delegates outlined drawing, and destroys the font after
+saving the boolean result. Target instruction review contains all three
+inlined lifetime bodies. `/Ob1` left calls and a 106B wrapper; default `/O2`
+for this caller and GdiFont provider yields the required inline shape. The
+separate TextImage provider retains its previously accepted profile. A
+private alternative that gave that provider `/EHsc` produced 277B; aligning
+it with the existing profile gives the canonical 284B, so the smaller private
+result was not promoted. No /GL owner was converted or ABI forced.
+
+The HFONT drawing entry uses six optional outline rectangles and one
+foreground rectangle. All existing expressions agree with the full target
+review, including the duplicated `(x+2,y)` outline pass. The complete
+candidate adds `AND ESP,-8` and uses ESP-relative locals; target uses an
+unaligned EBP frame of 0x90 bytes. This frame difference remains unresolved;
+no padding, alignment annotation, dummy clobber or behavioral fix was added.
+Source: [GdiFont.cpp](../src/GdiFont.cpp),
+[TextImageFonts.cpp](../src/TextImageFonts.cpp),
+[TextImageHelpers.cpp](../src/TextImageHelpers.cpp).
+Runtime and native product closure remain open.

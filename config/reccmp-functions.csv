@@ -1197,7 +1197,9 @@ LsMemStream::CloseDtor,0x00451190,function
 LsInit4B4D80,0x00451280,function
 CsdThreadObj::StartWorker,0x004512F0,function
 LsNoOp451510,0x00451510,function
-LsGdiFont::~LsGdiFont,0x00451590,function
+GdiFont::GdiFont,0x00451520,function
+GdiFont::~GdiFont,0x00451590,function
+GdiFont::SetFace,0x004515D0,function
 LsGdiFont::ReleaseFont,0x00451650,function
 LsInitSurface,0x00451670,function
 DestroyTextImage,0x004516B0,function
@@ -1208,6 +1210,8 @@ AddTextColor4444,0x00451990,function
 FillTransparentTextColors,0x004519C0,function
 InvertTextImageAlpha,0x00451D00,function
 TextImage::SetAlpha,0x00451DB0,function
+TextImage::DrawOutlinedTextWithHeight,0x00451E50,function
+TextImage::DrawOutlinedText,0x00451F70,function
 CreateOffscreenA1R5G5B5Texture,0x004525A0,function
 InitializeTextFonts,0x004525D0,function
 DestroyTextFonts,0x004527E0,function

@@ -30,15 +30,27 @@ and produce 155B, missing one 18B target close/return block. Those negative
 models and the 37B target discovery are retained in
 `.analysis/resource-nested-label/`. Parallel ANM changes remain separate.
 
-The independent GDI font recreation owner is now exact: **0x00451600 /
-72B**, canonical `gdi-font-recreate`, new two-TU output
-`build/match-linked/GdiFont`. Only this family was replayed. Its genuine VC10
-release `std::string` occupies 28B, explaining the old +0x24 manual gap and
-putting weight at +0x28. Full owner and both GDI imports are zero; evidence:
-`.analysis/thread-inline-natural/font-canonical-result.json`. Constructor
-0x00451520 / 112B and name setter 0x004515D0 / 43B remain the next local
-questions. The private Seek result-variable model (129/107B) and color
-accumulator (30B / 23 differences) were rejected without maintained changes.
+The font lifecycle now uses real `std::string` construction/destruction.
+**GdiFont::~GdiFont, 0x00451590 / 56B**, replaces the manual LsGdiFont claim
+with canonical zero differences and no additional byte credit. The **72B**
+recreation owner and all four affected TextImageHelpers exact claims remain
+zero: **six complete owners / two cold build families**. Evidence:
+`.analysis/gdi-font-construction/canonical-exact-scope.log`.
+
+Four maintained frontiers now cover **901 target bytes**: constructor
+**114/112B**, name setter **44/43B**, height/draw wrapper **284/273B**, and
+HFONT drawing **543/473B**. All 23 field identities resolve; strict comparison
+rejects each full size. See `canonical-frontiers.json` in that directory.
+The 277B wrapper with a private provider-profile alternative is not canonical.
+Next inspect target `_Grow` visibility: target 0x00452E50 calls it, while the
+candidate's string assignment inlines it and uses different private registers.
+The HFONT drawing candidate also adds eight-byte ESP alignment absent from
+target; all rectangle expressions were verified. Useful next evidence:
+
+```bash
+cat .analysis/gdi-font-construction/assign-self-review.txt
+cat .analysis/gdi-font-construction/assign-self-candidate.txt
+```
 
 ## Authoritative state
 

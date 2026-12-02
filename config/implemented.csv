@@ -1075,7 +1075,6 @@ LsDeleteRaw
 LsDisableImeDll
 LsFade44::LsFade44
 LsGdiFont::ReleaseFont
-LsGdiFont::~LsGdiFont
 LsInit4B4D80
 LsInitSurface
 LsLzssContractNode
@@ -1715,3 +1714,8 @@ SetRotatedAnmViewPoint(ZunVec2*)
 SetRotatedAnmViewPoint(ZunVec3*)
 GdiFont::Recreate
 UndoAnmQuadAllocation
+GdiFont::GdiFont
+GdiFont::~GdiFont
+GdiFont::SetFace
+TextImage::DrawOutlinedTextWithHeight
+TextImage::DrawOutlinedText
