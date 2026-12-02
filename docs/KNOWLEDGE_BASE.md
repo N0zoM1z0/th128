@@ -4184,6 +4184,55 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Common option placement recovers complete lengths; remaining stack operands stay frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: a shared member that
+places an option around the player, with the polar leaf across an ordinary
+thiscall boundary, brings **0x0043DD20 / 495B** to its complete length and
+all **20 fields**, leaving only **four ordinary byte differences** at
++8/+421/+437/+456. These are stack allocation/local offsets, not relocation
+fields. Do not normalize or pad them away. The primitive polar provider
+still has its natural C++ source; its unknown original TU/inline-assembly
+visibility is not established by a declaration-only caller family.
+
+The other real polar caller, **0x0043DC10..0x0043DD0B / 252B**, is now fully
+reviewed in `.analysis/bomb-state/player-option-offset-review.txt`. It picks
+radius **64.0f unfocused / 24.0f focused**, places around player +0xED8/+0xEDC
+with the same negative-128/truncate/subtract order, and advances heading by
+**0.10471975803375244**, a binary32 value widened to double (float pi/30).
+If X is below **-204*128** or above **204*128**, shift by **408*128**, set
+wrap flag bit zero at +0xD8 and reset word +0xD4 to one. Back in range, set
+the reset word only when the old wrap bit was set, then clear that bit.
+The independent literal reads are
+`.analysis/bomb-state/player-option-wrap-constants.txt`.
+
+Both motions fit one partial option view: heading +0xA8, index +0xD0,
+reset +0xD4 and wrap flags +0xD8. The new member placement writes +0x54/+0x58.
+The exact focus checkpoint independently uses those same physical position
+words; original class and complete allocation identity remain provisional.
+
+Bounded private controls keep the existing profiles and cold-compile every
+changed class definition together with its probe:
+
+| Source/context | Wrapped 252B owner | Orbit 495B owner | Finding |
+| --- | ---: | ---: | --- |
+| Visible real cos/sin provider, direct placement | 249B | 461B | Compiler caches the global player pointer across the visible pure provider. |
+| Independent ordinary polar declaration | 254B | 461B | Restores the target's post-call global reread; frame/scheduling still differ. |
+| Existing ZunVec3 as the point base | 292B | 517B | Adds /GS cookie fields/calls absent from both targets; reject this layout, preserve /GS. |
+| Shared static inline placement | 252B, field-offset rejection | 495B, 20 fields / four differences | Establishes the target alignment and nearly all scheduling without changing flags. |
+| Free value return with the focus position type | 258B | 463B | Return/copy lifetimes do not recover the target. |
+| Polar constructor declaration | 252B, field-offset rejection | 495B / four differences | Does not improve the setter interface; not adopted. |
+| One option class and a placement member | 252B, ten fields / 15 differences | 495B, 20 fields / four differences | Remaining wrapped differences are four stack bytes and right-wrap statement scheduling. |
+| Value-returning placement member/getter | 258B | 463B | Does not improve either complete owner; not adopted. |
+
+Sources, receipts, full owners and observations remain under
+`.analysis/player-option-wrap{,-opaque,-vec3,-placement,-value,-constructor,-member,-getter}/`.
+The member's `private-observations.json` and placement's
+`orbit-replay-result.json` hold complete exhaustive private comparisons.
+None grants exact credit. The 252B member's right-wrap store order is being
+reconciled with the reviewed target in the maintained source; canonical
+comparisons, rather than an equal length, decide the retained result.
+
 ## Ring option turn smoothing recovered; stack layout and polar leaf remain open (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
