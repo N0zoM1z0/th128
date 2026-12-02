@@ -394,10 +394,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x004102F0,0x004103C2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004102F0..0x004103C2 (211 bytes) ends with ret; then padding-then-start 0x004103D0; WEAK: no call, jump, pointer or vtable reference found"
 0x004103D0,0x00410461,reviewed,high,freeze-pulse-update-boundary,"Full 0x004103D0..0x00410461; sole call from 0x0040EACD, no external interior entry, fourteen following INT3 bytes. .analysis/core-motion/caller-4103d0.txt"
 0x00410470,0x00410476,reviewed,high,eff-clear-0a-boundary,Verified exact VC10 /GL linked-pe extent
-0x00410480,0x004104F1,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410480..0x004104F1 (114 bytes) ends with ret; then padding-then-start 0x00410500
-0x00410500,0x00410589,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00410500..0x00410589 (138 bytes) ends with ret; then padding-then-start 0x00410590
-0x00410590,0x0041065D,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00410590..0x0041065D (206 bytes) ends with ret; then padding-then-start 0x00410660; 1 filler hole(s)
-0x00410660,0x004106DD,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410660..0x004106DD (126 bytes) ends with ret; then padding-then-start 0x004106E0
+0x00410480,0x004104F1,reviewed,high,freeze-tracked-area-init-boundary,"Complete 114B body, sole call from 0x00410650, no external interior reference; fourteen following INT3 bytes. Attested .analysis/freeze-pulse/tracked-area-{related,create,insert}-review.txt."
+0x00410500,0x00410589,reviewed,high,freeze-tracked-area-clear-boundary,"Complete 138B body, calls from 0x0040F40F/0x0040F558, no external interior reference; six following INT3 bytes. Attested .analysis/freeze-pulse/tracked-area-{related,create,insert}-review.txt."
+0x00410590,0x0041065D,reviewed,high,freeze-tracked-area-create-boundary,"Complete 206B physical extent includes six alignment bytes; three external calls, no external interior reference; two following INT3 bytes. Attested .analysis/freeze-pulse/tracked-area-{related,create,insert}-review.txt."
+0x00410660,0x004106DD,reviewed,high,freeze-tracked-area-insert-boundary,"Complete 126B body, sole call from 0x004104E8, no external interior reference; two following INT3 bytes. Attested .analysis/freeze-pulse/tracked-area-{related,create,insert}-review.txt."
 0x004106E0,0x00410813,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004106E0..0x00410813 (308 bytes) ends with ret; then padding-then-start 0x00410820; 1 filler hole(s)
 0x00410820,0x00410957,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00410820..0x00410957 (312 bytes) ends with ret; then padding-then-start 0x00410960
 0x00410960,0x00410A5B,reviewed,high,cbj-count-ice-bits-boundary,0x00410960..0x00410a5c (252B)

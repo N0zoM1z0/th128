@@ -4184,6 +4184,72 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Freeze tracked-area pool and two lists: 584B canonical exact (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the maintained
+`src/FreezeTrackedArea.cpp/.hpp` covers four complete owners: Initialize
+**0x00410480 / 114B**, Clear **0x00410500 / 138B**, Create
+**0x00410590 / 206B**, InsertIntoLists **0x00410660 / 126B**. The new
+four-TU canonical context uses the real AnmHelpers and AnmManager providers.
+All **584B / 15 address fields** pass complete primary PDB ownership and
+exhaustive byte/field comparison with zero differences.
+[Canonical results](../.analysis/tracked-area/canonical-results.json),
+[cold build/comparison](../.analysis/tracked-area/canonical-replay.log).
+
+The 0x68-byte area extends the existing 0x50-byte BombTrackedObject view.
+The first 12 bytes are a node (owner, next, previous), active is +0x0C,
+position +0x10, radius +0x1C, lifetime timer +0x20, phase timer +0x34,
+state +0x48 and kind +0x4C. Two VM IDs occupy +0x50/+0x54, a counter
++0x58, and the second list node +0x5C. Initialize copies the whole vector,
+sets active/state to one, resets the first node and inserts both nodes.
+Clear resets active/lifetime, calls real DeleteVmByIdPtr twice and unlinks
+both nodes. A generic natural node-removal helper preserves the target
+aliasing and scheduling; no barriers or artificial clobbers were added.
+[Initializer/clear review](../.analysis/freeze-pulse/tracked-area-related-review.txt).
+
+The manager's 4000 areas begin at +0x10C, cursor at +0x65A0C, global-list
+sentinel at +0x65A10 and grid sentinels at +0x65A1C. Each search iteration
+advances the signed cursor modulo 4000. On exhaustion Create still returns
+and initializes the last checked slot; it does not return null. Kind zero
+sets phase current/previous to 3/2, all other kinds to 0/-1. The complete
+206B extent includes six loop-alignment bytes absent from Ghidra's sparse
+200B body. The ordinary constant `% 4000` emits the target IDIV naturally.
+[Create review](../.analysis/freeze-pulse/tracked-area-create-review.txt),
+[physical extent](../.analysis/freeze-pulse/tracked-area-create-span.txt).
+
+Grid coordinates truncate `(x + 192.0) / -48.0` and
+`y / double(-44.8f)`, then use sentinel index `-(10*xCell + yCell)`.
+Retain the observed negative constants and indexing; no clamp was added.
+The second node is inserted after the global sentinel. The existing reset
+view begins at each grid sentinel's next word (+0x65A20), so its cell
+stride/head offsets remain unchanged. Its node-to-object cast is a real
+zero-offset base conversion.
+[Insert review](../.analysis/freeze-pulse/tracked-area-insert-review.txt),
+[double payloads](../.analysis/freeze-pulse/tracked-area-grid-constants.txt).
+
+The initial scalar-position model gave 114B with 39 ordinary differences;
+struct assignment makes Initialize exact. Directly spelling both unlink
+blocks gave 138B/nine differences; a shared natural removal helper with
+previous-before-next clearing left four differences. Next-before-previous
+clearing makes Clear exact. All controls retained the same profiles and
+real providers. Evidence: `.analysis/tracked-area/{initial,copy-unlink,
+node-order}-observations.json`; the rejected spellings remain private.
+
+The shared node view and pulse +0x38 pointer typing required only **five
+existing cold families**: reset **237B / seven fields** and emission
+**249B / three fields** remain exact. Advance, pulse update and player
+update remain strict frontiers at **447/146/2744B**. No unrelated owner
+was replayed.
+[Affected scope](../.analysis/tracked-area/affected-scope.json),
+[complete observations](../.analysis/tracked-area/affected-results.json).
+
+The adjacent start functions store Create's returned area at pulse +0x38;
+that field is now a typed pointer. Their radius payload at 0x004A6B18 is
+**50.0f** (`00004842`), independently read through attested Ghidra.
+[Radius bytes](../.analysis/freeze-pulse/start-radius-bytes.txt).
+Original class/TU identity, full manager behavior and native product
+closure remain open; the matching diagnostic context does not prove them.
+
 ## Registered card-effect calc/draw adapters: 12B canonical exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **CardEffectCalcCallback,

@@ -3,10 +3,11 @@
 #include "ZunTimer.hpp"
 #include "AnmManager.hpp"
 namespace th128 {
+struct FreezeTrackedArea;
 struct FreezePulse {
     int active;
     CoreMotionState motion;
-    unsigned int unknown038;
+    FreezeTrackedArea *trackedArea;
     ZunTimer timer;
     AnmId vmId;
     int Update();

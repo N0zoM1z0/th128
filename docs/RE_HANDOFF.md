@@ -38,6 +38,30 @@ relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
 
+## Latest tracked-area checkpoint
+
+Four new canonical exact owners in `src/FreezeTrackedArea.cpp/.hpp`:
+Initialize **0x00410480 / 114B**, Clear **0x00410500 / 138B**, Create
+**0x00410590 / 206B**, InsertIntoLists **0x00410660 / 126B**. The new
+four-TU cold family passes **584B / 15 fields**, including all six Create
+alignment bytes. Results: `.analysis/tracked-area/canonical-results.json`.
+
+The shared BombTrackedObject now names its node, active, phase timer and
+state fields; the complete area adds two VM IDs, counter and second node.
+Pulse +0x38 is a typed area pointer. All five affected existing contexts
+were cold-built: reset/emission remain exact (**486B / ten fields**),
+advance/pulse/player update remain frontiers (**447/146/2744B**).
+Evidence: `.analysis/tracked-area/affected-{scope,results}.json` and
+`affected-replay.log`. No unrelated replay was performed.
+
+Next scope: the already reviewed pulse starts **0x004101D0 / 273B** and
+**0x004102F0 / 211B**, with the real area creator now available. Their
+radius is confirmed **50.0f**, not an unresolved scalar. Private initial
+source drafts are in `.analysis/freeze-pulse-start/`; no result is claimed
+for them yet. Use actual EnemyWorldAnimationResource::Create and sound
+providers; their older frontier limitations still apply. No compile is
+running at this checkpoint.
+
 ## Latest card-effect callback checkpoint
 
 **0x004101B0 / 5B** calculation and **0x004101C0 / 7B** drawing adapters are
@@ -71,11 +95,10 @@ The adjacent **0x004101D0 / 273B** allocates from two ordinary pulse slots,
 copies/clears the ice gauge, initializes motion/timer and creates the world
 VM. **0x004102F0 / 211B** initializes a supplied pulse directly and has no
 registered entry reference. Their complete reviews are
-`.analysis/freeze-pulse/adjacent-review.txt`. Both call the unmaintained
+`.analysis/freeze-pulse/adjacent-review.txt`. Both call the subsequently exact
 **0x00410590 / 206B** tracked-area creator and retain its result at pulse
-+0x38. This is the next useful provider scope before reconstructing the two
-initializers. Read the scalar at 0x004A6B18 through the attested byte reader
-before assigning its source value.
++0x38. The creator is maintained in the latest checkpoint above. The scalar at
+0x004A6B18 has since been attested as 50.0f.
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \

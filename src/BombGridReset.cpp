@@ -8,8 +8,9 @@ int ResetBombTrackedObjects()
         BombTrackedCell *cell = row;
         for (int column = 10; column != 0; --column)
         {
-            for (BombTrackedObject *object = cell->head; object != 0; object = object->next)
+            for (BombTrackedNode *node = cell->head; node != 0; node = node->next)
             {
+                BombTrackedObject *object = static_cast<BombTrackedObject *>(node);
                 int delay = (int)g_BombResetRng.GetU32() % 5;
                 object->timer.Initialize();
                 object->timer.current = delay;

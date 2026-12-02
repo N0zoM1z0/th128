@@ -1753,3 +1753,7 @@ CoreMotionState::QuantizePosition,0x0046C180,function
 th128::FreezePulse::Update,0x004103D0,function
 th128::CardEffectCalcCallback,0x004101B0,function
 th128::CardEffectDrawCallback,0x004101C0,function
+th128::FreezeTrackedArea::Initialize,0x00410480,function
+th128::FreezeTrackedArea::Clear,0x00410500,function
+th128::FreezeTrackedAreaManager::Create,0x00410590,function
+th128::FreezeTrackedArea::InsertIntoLists,0x00410660,function

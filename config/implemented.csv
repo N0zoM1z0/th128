@@ -1752,3 +1752,7 @@ CoreMotionState::QuantizePosition
 th128::FreezePulse::Update
 th128::CardEffectCalcCallback
 th128::CardEffectDrawCallback
+th128::FreezeTrackedArea::Initialize
+th128::FreezeTrackedArea::Clear
+th128::FreezeTrackedAreaManager::Create
+th128::FreezeTrackedArea::InsertIntoLists
