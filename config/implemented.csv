@@ -1734,3 +1734,4 @@ CreateBombState
 ActivateBombState
 StartBombEffect
 ResetBombTrackedObjects
+AdvanceBombEffect

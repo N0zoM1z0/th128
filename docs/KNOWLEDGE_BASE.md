@@ -4184,6 +4184,47 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Bomb updater source recovered; generic provider interfaces still alter codegen (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete
+**0x00407C50..0x00407E26 / 471B** updater now has maintained source in
+`src/BombAdvance.cpp`, frontier `bomb-effect-advance`. It refreshes player
+protection to 10 frames; at 180 it cancels the card bonus, plays SFX 71,
+invokes the real 237B grid reset and returns -1. At 120 it cancels lasers,
+sets the manager's 12000/one transition fields and flag bit 2, releases its
+effect/background, restores speed, interrupts the world VM, pans SFX 47 and
+stops/plays the observed sounds. Before 120 it copies player position and
+sets speed to **0.5f**, independently read at 0x004A68D8 in
+`.analysis/bomb-state/advance-speed.txt`. Other paths return zero.
+
+The initial real-provider context emits **447B / 21 fields** against target
+**471B / 21 reviewed fields**. Constant-only CancelAll(1,0) and StopSfx(51)
+calls lose their target argument setup; zero/state register allocation also
+differs. This is a full PDB owner, not a cropped near match. Target field
+inventory comes from the complete attested review in
+`.analysis/bomb-tick-guarded-switch/effect-interface.txt`; private source,
+recipe, result and disassembly observations are in `.analysis/bomb-advance/`.
+
+A generic probe using supplied laser and sound parameters instead gives
+**524B / 23 fields**: the laser parameters remain generic, but StopSfx's
+positive constant path expands into the updater. A second generic sound
+consumer leaves the same size/count. These controls recompile only the
+probe, hash-check the copied primary/support objects and retain all existing
+profiles. Evidence: `.analysis/bomb-advance-generic/` and
+`.analysis/bomb-advance-generic-pair/`. Neither is adopted. They distinguish
+parameter propagation from inlining; they do not justify noinline hints,
+profile sweeps, register declarations or altered callee semantics.
+
+The maintained context exposes the updater's verified ordinary stdcall
+interface and the reset helper's integer-result interface, and uses actual
+SoundManager, LaserMotherHelpers, AnmHelpers/Manager, AsciiInfCore, grid reset,
+Rng and activation source. Existing accepted units and shared inputs are
+unchanged; the 471B updater earns source presence only.
+Canonical cold construction of this one new family confirms **447B / 21
+fields** and strict complete-owner size rejection before field replay.
+Evidence: `.analysis/bomb-advance/canonical-build.log`, `canonical-error.txt`
+and `canonical-observations.json`. No unrelated accepted unit needed replay.
+
 ## Bomb tracked-object reset recovered: 237B and signed timer delays (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the complete

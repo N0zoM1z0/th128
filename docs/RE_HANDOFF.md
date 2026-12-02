@@ -40,6 +40,18 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
+Latest updater source: `AdvanceBombEffect`, **0x00407C50 / 471B**, now has
+`src/BombAdvance.cpp` and frontier unit `bomb-effect-advance`. Its one-family
+canonical cold build is **447B / 21 fields**, with strict owner-size rejection
+against target 471B/21. Real providers include the accepted grid reset.
+Generic laser/sound consumers give 524B/23 fields by expanding the positive
+StopSfx path; a second sound consumer does not help. These private controls
+are `.analysis/bomb-advance-generic{,-pair}/`; don't repeat them unchanged.
+Canonical evidence is `.analysis/bomb-advance/canonical-{build.log,error.txt,observations.json}`.
+Next investigate actual call visibility/inline boundaries and generic
+parameter use for CancelAll and StopSfx, without hints/profile sweeps. The
+249B player emission owner is an independent next source candidate.
+
 Latest reset helper checkpoint: `ResetBombTrackedObjects`,
 **0x00410A60 / 237B**, unit `bomb-tracked-objects-reset`, is exact with all
 seven fields in one new cold family. Log:
@@ -49,8 +61,8 @@ double scale preserve the target's arithmetic. Existing shared inputs are
 unchanged. The player emission interface is now reviewed in
 `.analysis/bomb-state/player-emit-review.txt`, with its scale read in
 `.analysis/bomb-state/emit-scale.txt`.
-Next useful scope: implement the **471B updater at 0x00407C50** using this
-real reset provider, or reconstruct the **249B player emission callee**;
+The **471B updater at 0x00407C50** is subsequently source-present above;
+the **249B player emission callee** still needs source and exact comparison;
 the latter needs its complete physical span, including Ghidra's three skipped
 bytes, reviewed before exact acceptance.
 

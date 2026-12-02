@@ -209,7 +209,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407A40,0x00407A4C,reviewed,high,enemy-mgr-set-flag-6b1fc-bit2-boundary,target-exact
 0x00407A50,0x00407A69,reviewed,high,enemy-mgr-trigger-6b200-boundary,target-exact
 0x00407A70,0x00407C4D,reviewed,high,bomb-effect-start-boundary,"Full 0x00407A70..0x00407C4D; one activation caller, no external interior entry and INT3 tail. .analysis/bomb-state/start-effect-review.txt."
-0x00407C50,0x00407E26,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00407C50..0x00407E26 (471 bytes) ends with ret; then padding-then-start 0x00407E30
+0x00407C50,0x00407E26,reviewed,high,bomb-effect-advance-boundary,"Full 0x00407C50..0x00407E26; one callback caller; [EBP+8] state pointer, integer return and RET 4; no external interior entry and INT3 tail. .analysis/bomb-tick-guarded-switch/effect-interface.txt."
 0x00407E30,0x00407E35,reviewed,high,bullet-ret1-407e30-boundary,target-exact
 0x00407E40,0x00407E42,reviewed,high,bullet-ret0-407e40-boundary,target-exact
 0x00407E50,0x00407E52,reviewed,high,bullet-ret0-407e50-boundary,target-exact
