@@ -13,8 +13,9 @@ complete frontier inventories and real-caller diagnostics are alongside them.
 The allocator's **384B** caller remains **384B / 22 identities / 21 differences**
 in the same two scheduling regions. Its rebuilt five-TU context retains
 zero-difference diagnostics for all four real providers, including the newly
-exact setter. Read its current diff before a bounded recording-state source
-grouping hypothesis. The 137B allocator checkpoint remains **086cc8e**.
+exact setter. Three operation-grouping models now fail to improve it; see
+`.analysis/replay-stage-grouping/`. Current work is the adjacent 494B replay
+loader. The 137B allocator checkpoint remains **086cc8e**.
 
 Save remains a complete **841/839B, 39/39-identity frontier**, with 437 full
 normalized differences; its route loop is recovered. The ten-TU real-codec
@@ -240,17 +241,31 @@ Its real providers retain **110B / 93B / 137B / 151B** zero-difference
 diagnostics in `.analysis/replay-restore-player/stage-context/`, without new
 support-owner credit. Their source profiles remain unchanged.
 
-The next useful command is:
+Game-state capture produces a real extra call and a 277B primary owner.
+Player-state capture and block reset both inline but reproduce the same full
+384B normalized listing. Sources, inputs and full inventories are under
+`.analysis/replay-stage-grouping/`. All four providers retain zero-difference
+diagnostics; no maintained source or canonical receipt changes. Do not repeat
+these models, the equivalent early return, or copy/division variants.
+
+Current work: **RibReplayMgr::LoadReplay, 0x00441E20..0x0044200D, 494B**.
+The fresh attested span has five entry calls, no registered external interior
+reference and two following INT3 bytes. The existing declaration supplies the
+API; target EBX is the receiver, ECX the filename, and EAX returns -1/0. The
+decompiler misses AL keys 0x5E/0x7D and calls the integer result void. Follow
+instructions when reconstructing normal-file validation versus embedded data,
+two cipher passes, unpacked stage traversal and buffer ownership.
+
+The next useful reads are:
 
 ```bash
-cat .analysis/replay-restore-player/stage-context/frame-prepare-replay-diff.txt
+cat .analysis/replay-loader-natural/full-span.txt
+cat src/ReplayInitBatch.hpp
 ```
 
-Inspect recording-state capture and focus/counter stores as ordinary operations.
-A qualified change confined to ReplayStageReset.cpp affects that one canonical
-context. Do not repeat the identical early-return model or add volatile fields,
-barriers, register hints or profile changes. Do not rebuild the unchanged score,
-archive or wider Pr contexts for this isolated caller experiment.
+Keep a new loader implementation isolated; existing shared headers/providers
+need no source change. Preserve existing per-provider profiles and ordinary
+opaque boundaries; no register hints, fabricated callees or forced inlining.
 
 ## Score persistence: encoder exact, Save frontier
 

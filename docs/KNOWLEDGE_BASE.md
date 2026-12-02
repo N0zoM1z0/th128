@@ -11967,3 +11967,33 @@ The ledgers now record **1552 exact / 124671B**, including **1517 authored /
 123276B**, with **1703 source mappings / 150 authored frontiers**. Native
 product closure and runtime behavior remain open. Only affected contexts were
 replayed; no whole-game cold replay or broad CI was run.
+
+
+## Replay preparation grouping limits (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: three ordinary operation-grouping models do not
+improve the **384B PrepareFrameReplay** frontier. Inputs, frozen-provider
+object hashes, complete actual primary contributions, every field and normalized
+listings are under `.analysis/replay-stage-grouping/`; all results are private.
+
+- `game-snapshot`: extracting the guarded game-state capture leaves a real
+  extra helper call. The primary owner is **277/384B, 13/22 fields**, with ten
+  original identities absent and one unbound helper call. It is rejected;
+  helper bytes are not borrowed into the primary extent.
+- `player-state`: the smaller coordinate/focus/counter capture inlines, but
+  the complete normalized **384B / 22-field / 21-difference** listing equals
+  the maintained baseline.
+- `reset-blocks`: grouping FreeStageChunks, allocation and node installation
+  also inlines and produces that identical complete baseline listing.
+
+All four real providers retain complete **110B / 93B / 137B / 151B**
+zero-difference diagnostics in all three experiments, including the setter's
+whole 8B scale payload. No profile, ABI declaration or forced inlining changes.
+The maintained source, canonical receipt and exact ledgers are unchanged; no
+consumer replay or progress refresh is needed for recording these failures.
+Do not repeat these groupings or the earlier equivalent early-return model.
+Continue with the adjacent, already-declared **RibReplayMgr::LoadReplay,
+0x00441E20..0x0044200D (494B)**; its fresh complete span is
+`.analysis/replay-loader-natural/full-span.txt` (five entry calls, no registered
+external interior reference, two following INT3 bytes). Its decompiler output
+is provisional and omits AL cipher keys; use the attested instructions.
