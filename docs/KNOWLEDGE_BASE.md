@@ -10829,3 +10829,41 @@ all fields, with a separate nine-use literal check. The full-provider recipe
 and receipt are retained in `game-shutdown-full-provider-chain-generic-*.json`.
 The new generic chain probe operation was not retained after its rejected
 hypothesis. Existing source mappings/exact counts are unchanged.
+
+
+## Shutdown disposal and member-destructor models rejected (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: two further natural lifetime models do
+not remove the remaining shutdown differences. Neither is adopted.
+
+An inline typed helper that captures a pointer, tests it, explicitly calls
+its destructor and then ::operator delete replaces the thirteen delete
+expressions. Unlike the useful Ending destroy-entry correction, this parent
+remains **1233B / 125 fields**: all target identities plus the extra
+LeaveCriticalSection IAT field. The register/field-position mismatch persists.
+The helper is reverted, not retained as an extra source abstraction. Failed
+source: `.analysis/game-shutdown-explicit-disposal-source.cpp`; full owned
+observations, literal checks and rejection use `game-shutdown-explicit-disposal-*`.
+
+A separate private model expresses the entire cleanup as an ordinary,
+unannotated C++ member destructor over the same FrameThreadState layout.
+All compiler profiles and the reviewed Chain-cut boundary are retained.
+VC10 naturally puts this on the stack: the body reads [EBP+8] at +0x3C4
+and ends with RET 4, while remaining **1233B / 125 fields**, with all target
+identities and the same extra import. All nine real/string uses still agree.
+Thus RET 4 alone does not identify a free stdcall cleanup versus a privatized
+member destructor. Changing the shared Frame class is not justified by this
+observation. Private inputs/producer: `.analysis/game-shutdown-destructor/`
+and `game-shutdown-destructor-build.py`; full observations:
+`game-shutdown-destructor-complete-fields.json` and its literal file; diff:
+`game-shutdown-destructor-diff.txt`. This is diagnostic evidence, not a new
+canonical source mapping or exact claim.
+
+The maintained source and recipe are restored exactly to checkpoint 239fdb8.
+Their complete comparison remains the earlier `game-shutdown-tail-types-*`
+result; no historical result is overwritten. The ignored canonical cache
+still contains the discarded disposal build, so its receipt is stale after
+the source restoration. Rebuild this one owner before the next canonical
+comparison, preferably with the next qualified source hypothesis. No compiler
+or receipt-refresh run is needed for this knowledge-only checkpoint; existing
+exact owners and all counts remain unchanged.

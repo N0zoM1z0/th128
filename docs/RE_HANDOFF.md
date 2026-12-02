@@ -1,12 +1,13 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Shutdown now has the complete **1233/1233B** extent,
-but the strict comparison rejects its **125/124 fields** and register/field
-position differences. BGM branch pushes and the final signed-byte promotion
-are restored. The current 23-TU caller context retains the independently
-reviewed Chain-cut interface; its provider keeps its own /GL owner. All nine
-literal uses agree and the receipt is current. No compiler/analyzer/replay is
-running. Existing ECL/drafts and private game state remain preserved.
+Updated **2026-12-02**. Shutdown baseline source/recipe are checkpoint
+239fdb8: **1233/1233B, 125/124 fields**, still nonexact. Explicit disposal
+and an ordinary member-destructor model both fail to improve it; neither is
+adopted. The current ignored canonical cache is the discarded disposal
+experiment, so its receipt is stale after source restoration. Rebuild this
+one unit with the next qualified source change before canonical comparison.
+No compiler/analyzer/replay is running; ECL/drafts and private state remain
+preserved.
 
 ## Authoritative state
 
@@ -61,17 +62,24 @@ for EndingLifetime. The provider's own /GL owner and all other dependencies
 are unchanged. No volatile pointer, address escape, ABI shim or flag change
 is added. Native shared closure/original partition remain unproved.
 
-Current evidence: `.analysis/game-shutdown-tail-types-*`, including full
-fields and nine literal payload checks. Earlier variants and the frozen
-full-provider context remain separate. Next inspect captured disposal-pointer
-lifetimes (the existing Ending lifetime cleanup has an applicable explicit
-destruct/then-deallocate pattern) and the mode tree. Do not repeat the
-no-effect field-reference spelling or generic-chain-call hypothesis.
+Baseline evidence: `.analysis/game-shutdown-tail-types-*`, including full
+fields and nine literal payload checks. Explicit destruction/deallocation
+and a default-ABI member destructor remain 1233B/125 fields; their private
+records use `game-shutdown-explicit-disposal-*` and
+`game-shutdown-destructor-*`. The private member naturally reads this from
+[EBP+8] and uses RET 4, so that physical convention alone does not justify
+changing the shared Frame class. Neither model fixes register lifetimes.
+Do not repeat field-reference, generic-chain, disposal-helper or simple
+member-role trials without new evidence.
+
+Next inspect actual object/type views and mode-tree lowering against the
+retained full target span. The canonical cache is stale; do not mistake its
+last private experiment for current-source evidence. The next canonical
+comparison needs only this one affected 23-TU context:
 
 ```bash
-scripts/repo-python scripts/diff-linked-target.py build/match-linked/GameThreadShutdown \
-  '?ShutdownGameThread@th128@@YGXPAUFrameThreadState@1@@Z' 0x00426430 1233 \
-  > .analysis/game-shutdown-next-review.txt
+scripts/repo-python scripts/build-match-unit.py --unit game-thread-shutdown
+scripts/repo-python scripts/compare-linked-function.py --unit game-thread-shutdown
 ```
 
 The 20B self-deletion wrapper remains an 18B frontier, and the shared timer
