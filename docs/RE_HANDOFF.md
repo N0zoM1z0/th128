@@ -1,17 +1,17 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Game-thread creation at 0x00426910 is now **109B
-exact / eight fields**. The loader at 0x00434CB0 retains **126B exact /
-sixteen fields** after replacing its partial thread type and simplified Stop
-with the real ThreadInf implementation. The complete affected scope is two
-owners / two cold contexts; both receipts verify. No compiler/analyzer/replay
-is running. Interrupted ECL/draft work and private game state are preserved.
+Updated **2026-12-02**. Complete 1233B GameThread shutdown source and all
+124 target fields are maintained. The current 24-TU cold candidate is
+**1238/1233B / 125 fields** and is rejected as nonexact; its nine literal
+uses agree with the original. The current receipt verifies. No compiler,
+analyzer or replay is running. Existing ECL/drafts and private game state
+remain preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
 **1545 exact / 122592B**, including **1510 authored / 121197B**.
-There are **1695 source mappings / 149 authored frontiers**. Native Windows
+There are **1696 source mappings / 150 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -23,6 +23,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
+| `th128::ShutdownGameThread`, 0x00426430 | **1238/1233B**, 125/124 fields; complete nonexact source; all target identities retained plus one extra LeaveCriticalSection IAT load. |
 | `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
 | `GtSet1CMul100`, 0x00427710 | **27B exact**, two fields and binary64 100.0 payload checked; all five affected contexts complete. |
 | AngleMath + OpusWave07 pi repair | **144 / 153 / 99 / 108 / 108B exact**; correct widened pi/two-pi data; full affected comparison complete. |
@@ -37,7 +38,44 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
 
-## Game-thread creation and next shutdown work
+## Current shutdown frontier
+
+`src/GameThreadShutdown.cpp` covers the full disposal/retry branches through
+the final RET 4. All **79 absolute fields / 45 external call fields** are
+reviewed; the stripped original PE relocation table alone omits the absolute
+fields. A single new owner/context is affected; no old exact source/header
+is changed. The 24 /GL TUs retain the existing per-provider profiles.
+
+The committed candidate is **1238B / 125 fields**, with the target's 0x10
+frame and no GS cookie. All target call/data identities remain, plus a second
+LeaveCriticalSection IAT field. Field positions, EDI-versus-ESI zero lifetime,
+mode-branch layout, BGM argument selection and final flag-byte promotion are
+still different. No cropped comparison or exact credit is permitted. All
+nine real/string literal uses match the original PE. A generic SoundManager
+operation prevents singleton/filename specialization; the generic CreateVm
+operation consumes its returned ID. Full PauseVmCreation providers recover
+the nested helper's 79B shape; a field-reference spelling change does not
+change the shutdown's complete function hash.
+
+Canonical evidence uses `.analysis/game-shutdown-field-reference-*`: build
+log, strict rejection, full fields, disassembly and literal checks. Scope is
+`game-shutdown-final-scope.json`. Earlier complete rejected hypotheses remain
+under `game-shutdown-{natural,typed-first,generic-sound,generic-vm,pause-closure}-*`.
+Next, inspect the remaining instruction groups without rebuilding first:
+
+```bash
+scripts/repo-python scripts/diff-linked-target.py build/match-linked/GameThreadShutdown \
+  '?ShutdownGameThread@th128@@YGXPAUFrameThreadState@1@@Z' 0x00426430 1233 \
+  > .analysis/game-shutdown-next-review.txt
+```
+
+Prioritize actual value/receiver lifetimes and type views. Do not repeat the
+no-effect reference spelling or add volatile storage, padding or register
+hints. The 20B self-deletion wrapper remains an 18B frontier, and the shared
+timer repair remains open. Keep their consumers unchanged until a qualified
+source candidate exists.
+
+## Completed game-thread creation
 
 `src/GameThreadFactory.cpp` allocates/constructs the real 0x78B frame, clears
 `g_DwwKeyRepeat[0]`, calls D3D9 EvictManagedResources, sets flags/replayMode,
@@ -57,9 +95,9 @@ The full fresh attested shutdown neighborhood is
 `.analysis/game-shutdown-current-span.txt`: complete 1233B shutdown, 109B
 factory, 38B global deletion and 20B self-deletion wrapper. The 20B wrapper
 still has only an 18B manual destroy/delete candidate; its extra PUSH/POP ECX
-has no recovered source explanation. Do not add unused storage. Next useful
-work is the actual 1233B cleanup body and its real provider interfaces, rather
-than more assignment or padding experiments. The timer repair remains open.
+has no recovered source explanation. Do not add unused storage. The full
+cleanup body now has the maintained frontier above; its provider interfaces
+remain useful evidence for subsequent caller closure.
 
 ## Game-thread multiplier repair
 
@@ -103,8 +141,8 @@ its results are historical observations, not edited into passes.
 
 Do not rerun this completed scope for unrelated work. The next source change
 needs its own recursive known-consumer scope, with overlapping contexts built
-once. Use the fresh shutdown span above to develop its actual cleanup body. Timer
-Add remains a private 103/97B frontier; do not repeat its large consumer scope
+once. Use the current shutdown diagnostics above for the next source hypothesis.
+Timer Add remains a private 103/97B frontier; do not repeat its large consumer scope
 until a natural candidate is found.
 
 ## Shot callback family

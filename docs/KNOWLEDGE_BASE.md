@@ -10716,3 +10716,79 @@ Canonical totals: **1545 exact / 122592B**, **1510 authored / 121197B**,
 **1695 mappings / 149 authored frontiers**. The 1233B shutdown body and
 20B self-deletion wrapper remain open; the latter's manual cleanup emits
 18B and does not justify unused stack storage.
+
+
+## Complete game-thread shutdown source and owned-field inventory (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: the complete **1233B** shutdown at
+0x00426430 now has a maintained natural C++ candidate,
+[GameThreadShutdown.cpp](../src/GameThreadShutdown.cpp), and a nonexact
+`game-thread-shutdown` recipe. It has three observed entry calls, no
+external interior reference and a contiguous RET 4 extent. Fresh evidence:
+`.analysis/game-shutdown-current-span.txt`; full relevant callee interfaces:
+`game-shutdown-opaque-interfaces.txt`. Ghidra's extraout-ECX arguments are
+ignored; the source uses observed object pointers and established APIs.
+
+The target contains **124 fields: 79 DIR32 and 45 REL32**. The original PE
+has no base-relocation records, so its absolute-address operands were reviewed
+alongside the complete decoded call inventory; using only PE relocations
+would miss all 79 absolute fields. Reviewed bindings:
+`.analysis/game-shutdown-reviewed-linkages.json` and the canonical recipe.
+No code bytes, physical tail or address field is cropped from comparison.
+
+The source expresses both full disposal and retry retention: scene modes
+10/11 ensure a pause VM at (384,392), mode 12 sets retention bit 2, modes
+4/16 position it at (480,392), and mode 14 caps metadata +0x68 at 9 and sets
+bits 8/1 as observed. Full disposal conditionally destroys replay, then both
+scene owners, pause, GUI, player, bullets, item pool, lasers and sound-test
+state. Retry cleans the GUI, transfers the retained scene pointer, disables
+pause/bullet/replay chains and zeroes the item pool. Both paths then handle
+enemy retention, dispose remaining managers, cut the frame's chains, clear
+the frame global, issue the conditional BGM command, stop buffers and set
+the clear colour/readiness state. Callee implementations remain independently
+classified; this source presence is not runtime or exact credit.
+
+The first private POD-vector trial emits **1255/1233B**, with a GS cookie.
+It also used the incorrectly decoded X literal 192; that source is retained
+as failed evidence and never accepted. The fresh data read proves 384.0f,
+392.0f and 480.0f (`game-shutdown-literals.txt`). Using the existing IbVec3
+constructor gives the target's ordinary **0x10 frame without a GS cookie**;
+no compiler switch, volatile access, padding or register hint is changed.
+
+The first canonical candidate is **1228B / 123 fields**. A genuine generic
+SoundManager command call restores the omitted singleton receiver and
+constant filename: **1240B / 125 fields**, containing all target identities
+and one extra LeaveCriticalSection IAT field. A generic CreateVm call with
+its result consumed gives **1242B / 125 fields**; that alone does not recover
+the API: the nested pause helper is 103/79B with GS, whereas its existing
+full-family context is exact. These rejected hypotheses are separate complete
+contributions, not cropped matches. All nine declared real/string payload
+uses agree with the target in the canonical observations.
+
+Joining the six missing real providers from the already-established
+PauseVmCreation family restores its nested helper's **79/79B diagnostic
+shape** and gives the shutdown **1238/1233B / 125 fields**. The shutdown's
+0x10 frame agrees, all target field identities are present, and the only
+extra identity is LeaveCriticalSection IAT 0x0049A08C: the candidate loads it
+twice instead of retaining one load. Field positions, zero-register lifetime
+(EDI versus target ESI), mode-branch placement, BGM argument selection and
+final byte-flag promotion still differ. The size delta alone is not a measure
+of byte equality. The complete canonical comparator rejects the contribution;
+no shutdown or additional helper credit is claimed.
+
+A subsequent natural pauseVm field-reference trial emits the identical full
+1238B function hash and the same 125 fields. Reference spelling does not
+recover the target's retained slot address; do not repeat that hypothesis.
+The final source/probe/recipe, 24-TU context and receipt are current. Profiles
+of added AnmManager, AnmVmScript, MotherCallbacks, Chain, ThreadInf and
+CleanBatchC come from the established PauseVmCreation context. Existing
+profiles, including EHsc owners and the ordinary O2 SupervisorTime exception,
+are unchanged. All 24 TUs retain /GL.
+
+Evidence prefixes: `.analysis/game-shutdown-{natural,typed-first,generic-sound,
+generic-vm,pause-closure,field-reference}-*`; final complete observations and
+nine literal checks are `game-shutdown-field-reference-fields{,-literals}.json`.
+The maintained source/header/probe affect **one new owner / one context**
+(`game-shutdown-final-scope.json`); no old exact unit was replayed. Current
+canonical totals stay **1545 exact / 122592B**, **1510 authored / 121197B**;
+source presence increases to **1696 mappings / 150 authored frontiers**.
