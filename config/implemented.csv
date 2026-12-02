@@ -1719,3 +1719,5 @@ GdiFont::~GdiFont
 GdiFont::SetFace
 TextImage::DrawOutlinedTextWithHeight
 TextImage::DrawOutlinedText
+D3DThreadInf::RunClock
+D3DClockEntry

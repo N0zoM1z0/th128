@@ -12942,3 +12942,62 @@ compiler profile changed; these notes require diff review only.
   is candidate equivalence, not a target match.
   [Full observation](../.analysis/gdi-rect-members/observation.json),
   [candidate equivalence](../.analysis/gdi-rect-members/candidate-equivalence.json).
+
+## D3D clock thread recovered: 441B exact with the real elapsed-time provider (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **D3DThreadInf::RunClock,
+0x00451340..0x004514E6 / 423B**, and **D3DClockEntry,
+0x004514F0..0x00451501 / 18B**, are canonical exact, **441B** combined.
+One new three-TU family, output `build/match-linked/D3DClock`, compares both
+complete public primary-TU PDB contributions and all **39 fields** with zero
+differences: 37 DIR32 fields in the worker, then one REL32 and one DIR32 in
+the entry. Canonical units are `d3d-clock-run` and `d3d-clock-entry`.
+[Cold replay](../.analysis/d3d-worker-natural/canonical-replay.log),
+[complete results](../.analysis/d3d-worker-natural/canonical-results.json),
+[worker target review](../.analysis/d3d-worker-natural/run-review.txt),
+[entry target review](../.analysis/d3d-worker-natural/entry-span.txt).
+No existing executable input changed, so no unchanged accepted family was
+replayed. The source uses the real, unchanged `SupervisorTime.cpp` with its
+existing default `/O2 /Oy- /GL` profile; its GetElapsedSeconds body inlines
+into the worker. The standalone helper in this new context earns no credit.
+
+The worker directly uses the singleton at **0x004B4D80**. Its reviewed state
+fields are flags **+0x20**, elapsed **+0x24**, previous **+0x2C**, next tick
+**+0x34**, and tick counter **+0x4C**. The packed derived-class header is a
+partial state view, not a constructor/vtable or native object closure claim.
+It sets running bit 2, polls elapsed time under Supervisor critical section
+**index 5**, and resets the next threshold if the clock regresses. Polling
+continues until current time is strictly greater than the threshold; then
+it advances the threshold by **1/60 second** until caught up, increments the
+counter once, and sleeps **13ms**. Stop bit 1 is tested before this polling
+cycle and after Sleep, preserving the target's two-loop structure. The full
+8B period constant matches the attested value at **0x004A66D0**.
+
+The entry calls the worker, writes **one** to the singleton's
+`ThreadInf::stopRequested` field at **+0x0C / 0x004B4D8C**, and returns zero.
+Its final instruction is a plain **RET**. The existing StartWorker owner has
+two reviewed address immediates bound to 0x004514F0; the new probe returns
+that actual callable entry address, preserving the observed escape.
+Future native joining must review the old opaque `CsdWorkerProc(void*)`
+declaration against this body rather than assuming RET 4 from that type.
+The callback boundary/bytes do not establish the original source typedef.
+
+Two failed source models explain the successful shape:
+
+- An instance method retained an ESI receiver and gave **388/423B**, with a
+  **25/18B** entry. Target code has no receiver input and directly addresses
+  the singleton. A natural static worker with explicit singleton accesses
+  gives **425B** and the complete **18B** entry instead.
+- That 425B worker differs only in one floating comparison's instruction
+  shape: `now < previous` loads the memory operand onto x87, then uses
+  `FCOMP`/`TEST AH,0x41`. The equivalent **`previous > now`** form gives the
+  target's `FCOM [previous]`/`TEST AH,5`, removes two bytes, and passes the
+  complete 423B/37-field comparison. No register hint, barrier, padding,
+  instruction embedding or forced calling convention was introduced.
+
+Sources and full private controls are in
+[src/D3DThreadInf.cpp](../src/D3DThreadInf.cpp),
+[src/D3DThreadInf.hpp](../src/D3DThreadInf.hpp),
+`.analysis/d3d-worker-natural/instance-*` and `left-now-*`.
+The original static/member source declaration and broader TU ownership remain
+hypotheses; the complete target-bound codegen claim above is reproducible.

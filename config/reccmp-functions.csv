@@ -1196,6 +1196,8 @@ LsMemStream::ScalarDelete,0x00451140,function
 LsMemStream::CloseDtor,0x00451190,function
 LsInit4B4D80,0x00451280,function
 CsdThreadObj::StartWorker,0x004512F0,function
+D3DThreadInf::RunClock,0x00451340,function
+D3DClockEntry,0x004514F0,function
 LsNoOp451510,0x00451510,function
 GdiFont::GdiFont,0x00451520,function
 GdiFont::~GdiFont,0x00451590,function

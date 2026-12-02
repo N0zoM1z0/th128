@@ -34143,3 +34143,70 @@ linkages = [
   { offset = 449, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0049A02C },
   { offset = 463, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.d3d-clock-run]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadInf.cpp"
+support_sources = ["probes/d3d-clock-context.cpp", "src/SupervisorTime.cpp"]
+output_dir = "build/match-linked/D3DClock"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "D3DClockProbe@0"
+functions = ["D3DThreadInf::RunClock"]
+symbol = "?RunClock@D3DThreadInf@@SAXXZ"
+target_address = 0x00451340
+size = 423
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 32 },
+  { offset = 26, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 32 },
+  { offset = 38, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 44, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 56, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 67, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2192 },
+  { offset = 75, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2365 },
+  { offset = 80, type = "DIR32", symbol = "?g_QpcFrequency@@3T_LARGE_INTEGER@@A", target = 0x004D3988 },
+  { offset = 86, type = "DIR32", symbol = "?g_QpcFrequency@@3T_LARGE_INTEGER@@A", target = 0x004D3988, addend = 4 },
+  { offset = 99, type = "DIR32", symbol = "__imp__QueryPerformanceCounter@4", target = 0x0049A0D4 },
+  { offset = 109, type = "DIR32", symbol = "?g_QpcStart@@3T_LARGE_INTEGER@@A", target = 0x004D3990 },
+  { offset = 119, type = "DIR32", symbol = "?g_QpcStart@@3T_LARGE_INTEGER@@A", target = 0x004D3990, addend = 4 },
+  { offset = 137, type = "DIR32", symbol = "?g_QpcFrequency@@3T_LARGE_INTEGER@@A", target = 0x004D3988 },
+  { offset = 149, type = "DIR32", symbol = "?g_TimeOrigin@@3NA", target = 0x004D59C8 },
+  { offset = 162, type = "DIR32", symbol = "?g_TimeOrigin@@3NA", target = 0x004D59C8 },
+  { offset = 168, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 179, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2192 },
+  { offset = 193, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2365 },
+  { offset = 199, type = "DIR32", symbol = "?g_TimeOrigin@@3NA", target = 0x004D59C8 },
+  { offset = 207, type = "DIR32", symbol = "__imp__timeGetTime@0", target = 0x0049A28C },
+  { offset = 225, type = "DIR32", symbol = "__real@41f0000000000000", target = 0x004A65E8 },
+  { offset = 231, type = "DIR32", symbol = "?g_TimeOrigin@@3NA", target = 0x004D59C8 },
+  { offset = 250, type = "DIR32", symbol = "?g_TimeOrigin@@3NA", target = 0x004D59C8 },
+  { offset = 256, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 266, type = "DIR32", symbol = "__real@408f400000000000", target = 0x004A65E0 },
+  { offset = 285, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2192 },
+  { offset = 293, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2365 },
+  { offset = 303, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 36 },
+  { offset = 309, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 44 },
+  { offset = 324, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 52 },
+  { offset = 332, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 52 },
+  { offset = 340, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 44 },
+  { offset = 359, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x004A66D0 },
+  { offset = 382, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 76 },
+  { offset = 394, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 52 },
+  { offset = 400, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0049A084 },
+  { offset = 406, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 32 },
+]
+
+[units.d3d-clock-entry]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadInf.cpp"
+support_sources = ["probes/d3d-clock-context.cpp", "src/SupervisorTime.cpp"]
+output_dir = "build/match-linked/D3DClock"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "D3DClockProbe@0"
+functions = ["D3DClockEntry"]
+symbol = "?D3DClockEntry@@YAHXZ"
+target_address = 0x004514F0
+size = 18
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?RunClock@D3DThreadInf@@SAXXZ", target = 0x00451340 },
+  { offset = 7, type = "DIR32", symbol = "?g_D3DThread@@3VD3DThreadInf@@A", target = 0x004B4D80, addend = 12 },
+]

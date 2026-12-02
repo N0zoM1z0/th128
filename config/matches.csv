@@ -1114,6 +1114,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00451190,LsMemStream::CloseDtor,49,exact,100.00,LsMemStream_CloseDtor,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00451280,LsInit4B4D80,38,exact,100.00,LsInit4B4D80,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004512F0,CsdThreadObj::StartWorker,70,exact,100.00,clean-small-wave-d-start-worker,linked-pe cold replay exact match (70B)
+0x00451340,D3DThreadInf::RunClock,423,exact,100.00,d3d-clock-run,"Cold pinned VC10 RTM /GL linked-PE comparison: complete 423B public primary-TU PDB contribution, all 37 reviewed DIR32 fields and zero byte differences. Genuine SupervisorTime body retained under its existing profile."
+0x004514F0,D3DClockEntry,18,exact,100.00,d3d-clock-entry,"Cold pinned VC10 RTM /GL linked-PE comparison: complete 18B public primary-TU PDB contribution, both reviewed call/global fields and zero byte differences. Actual callback address escapes through a typed probe result."
 0x00451510,LsNoOp451510,1,exact,100.00,LsNoOp451510,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00451590,GdiFont::~GdiFont,56,exact,100.00,gdi-font-destructor,"Cold pinned VC10 RTM /GL linked-PE comparison: complete 56B public primary-TU PDB contribution, both fields and zero byte differences. All five previously affected exact owners also retained across two build families."
 0x00451600,GdiFont::Recreate,72,exact,100.00,gdi-font-recreate,"Cold pinned VC10 RTM /GL linked-PE replay: complete public primary-TU PDB contribution, both reviewed GDI import fields and zero byte differences."

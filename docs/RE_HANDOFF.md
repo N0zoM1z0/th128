@@ -1,6 +1,26 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after three exact ANM helpers, **125B** combined:
+Updated **2026-12-02** after the D3D clock thread: **423B worker + 18B
+entry = 441B new exact**. Canonical `d3d-clock-run` and `d3d-clock-entry`
+pass one new three-TU cold family, full public ownership and all **39 fields**.
+Evidence: `.analysis/d3d-worker-natural/canonical-results.json` and
+`canonical-replay.log`. No existing executable input changed, so no unchanged
+accepted family was replayed. The real GetElapsedSeconds body is reused.
+
+`src/D3DThreadInf.cpp/.hpp` models the global clock at 0x004B4D80. Static
+singleton access removes the nonexistent receiver; `previous > now` fixes
+the last two x87 bytes. The entry sets stopRequested +0x0C to one, returns
+zero and ends in plain RET. Before a future join with the old StartWorker
+context, review its opaque callback typedef and CRT call path; do not infer
+RET 4 from the old declaration. The header is a partial state view; object
+construction/native product closure remain open. Useful next evidence:
+
+```bash
+cat .analysis/d3d-worker-natural/entry-span.txt
+sed -n '57,68p' src/CleanSmallWaveD.cpp
+```
+
+Recent exact ANM helpers total **125B**:
 paired XY rotation owners **0x0045FA50 / 54B** and **0x0045FA90 / 54B**,
 and quad rollback **0x0045F0F0 / 17B**. The independent `AnmViewPoint`
 and `AnmQuadAllocation` families pass complete primary-TU PDB ownership,

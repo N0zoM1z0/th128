@@ -1636,8 +1636,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004512B0,0x004512BF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004512B0..0x004512BF (16 bytes) ends with ret; then adjacent-start 0x004512C0; WEAK: no call, jump, pointer or vtable reference found"
 0x004512C0,0x004512E6,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x004512C0..0x004512E6 (39 bytes) ends with ret; then padding-then-start 0x004512F0
 0x004512F0,0x00451335,reviewed,high,clean-small-wave-d-start-worker-boundary,0x004512f0:70
-0x00451340,0x004514E6,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00451340..0x004514E6 (423 bytes) ends with ret; then padding-then-start 0x004514F0
-0x004514F0,0x00451501,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx2; descent body 0x004514F0..0x00451501 (18 bytes) ends with ret; then padding-then-start 0x00451510
+0x00451340,0x004514E6,reviewed,high,d3d-clock-run-boundary,Complete attested contiguous 423B span at 0x00451340..0x004514E6; no external interior references; RET then nine INT3 bytes before the reviewed entry wrapper.
+0x004514F0,0x00451501,reviewed,high,d3d-clock-entry-boundary,"Complete attested 18B span at 0x004514F0..0x00451501; CALL, ten-byte store, XOR EAX/EAX and RET; no external interior references. Two address immediates are already bound in the exact StartWorker owner."
 0x00451510,0x00451510,reviewed,high,LsNoOp451510-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451520,0x0045158F,reviewed,high,gdi-font-constructor-boundary,Complete attested contiguous 112B EH constructor; RET 4; no registered entry/interior references; next destructor starts immediately.
 0x00451590,0x004515C7,reviewed,high,gdi-font-destructor-boundary,Previously accepted complete 56B destructor extent at 0x00451590..0x004515C7; cold comparison of the genuine VC10 class and both fields is zero.
