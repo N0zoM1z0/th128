@@ -16,7 +16,7 @@ remain open. Source/probe drafts and the separate ANM VM work are preserved.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md) records **1557 exact / 125801B**, including
-**1522 authored / 124406B**, **1711 mappings / 153 authored frontiers**.
+**1522 authored / 124406B**, **1712 mappings / 154 authored frontiers**.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.
@@ -57,15 +57,19 @@ The 130B memory opener is canonical `pbg-archive-open-memory`, output
 consumers are in `.analysis/archive-memory-natural/canonical-results.json`.
 Neither completed family needs another cold replay without an input change.
 
-The adjacent **ResourceFile::Open**, 0x004511D0 / **173B**, remains unmapped
-and nonexact. It calls FreeResource, including a null argument on LockResource
+The adjacent **ResourceFile::Open**, 0x004511D0 / **173B**, is now a maintained
+**173/173B / 47-difference frontier**, unit `pbg-resource-open`, source
+`src/PbgResourceFile.cpp`, output `build/match-linked/ResourceFile`. It calls FreeResource, including a null argument on LockResource
 failure, and returns byte 1 on every exit. Private cleanup models in
 `.analysis/resource-file-natural/` retain 47 normalized differences: the
 common error block follows the copy block instead of preceding it. Member
 CloseOnFailure, normal-COFF and bool-interface controls did not settle it.
-Do not repeat those forms or convert existing /GL owners. Next inspect the
-error-close interface and genuine caller visibility before another qualified
-source model. Start with:
+The new base-interface cleanup controls also failed: nested cleanup remains
+173B at the wrong field positions; early cleanup remains 172B even with eight
+real caller/provider TUs. See `.analysis/resource-interface-close/` and
+`.analysis/resource-open-callers/`. Do not repeat these cleanup/visibility
+forms or convert existing /GL owners. Next inspect control-flow source shapes
+that can place the shared error block before the copy block. Start with:
 
 ```bash
 cat .analysis/archive-small-current/resource-open-span.txt

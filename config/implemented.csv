@@ -1709,3 +1709,4 @@ th128::CompressScoreData
 Pbg::ReadFromPath
 Pbg::GetPathSize
 Pbg::ResourceFile::OpenFromPath
+Pbg::ResourceFile::Open

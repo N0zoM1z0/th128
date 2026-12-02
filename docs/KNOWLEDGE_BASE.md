@@ -12645,3 +12645,47 @@ units and source/probe/profile snapshots. Canonical evidence is
 `canonical-replay.log`, `canonical-results.json` and the three
 `pbg-*-canonical.json` results. All extents and fields pass without adding
 credit for provider sizes, vtable ownership or native product closure.
+
+## Resource Open maintained as a complete frontier; interface cleanup rejected (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `Pbg::ResourceFile::Open` at
+**0x004511D0..0x0045127C / 173B** now has maintained source in
+`PbgResourceFile.cpp` and canonical frontier unit `pbg-resource-open`.
+Its cold complete public contribution is **173B**, with all **six DIR32 /
+two REL32** identities and **47 fully normalized differences**. The strict
+Oracle rejects exhaustive field positions: memcpy and the final FreeResource
+are at +126/+142 instead of target +144/+160. No exact credit was added.
+
+The source preserves the actual RCDATA type 10 lookup, virtual Close calls,
+resource-to-malloc copy, stream field updates, FreeResource calls and byte-1
+returns on all exits. In particular, LockResource failure passes null to
+FreeResource. The mode argument is unused; the virtual ABI retains RET 8.
+The new two-TU context uses real stream construction and virtual Open, with
+no shared header changes or replay of unrelated accepted families.
+
+Two qualified interface controls did not explain the remaining layout:
+
+- An ordinary inline cleanup helper taking `IFile*`, used by the common
+  nested failure exit, remains 173B with the same eight field positions.
+- Sending the three early failures through that same interface helper still
+  gives the previous **172B** early-return layout, with the first import at
+  +24 rather than +25. The separate LockResource failure retains its own
+  release and close.
+
+A genuine eight-TU caller model also joins the accepted path family, real
+archive/File/FindDatEntry providers, cipher and decoder. The early-return
+resource body remains **172B** there. Caller visibility therefore does not
+resolve that form's prologue and field differences. Existing /GL ownership
+and profiles were retained; these observations do not select a normal-COFF
+original TU.
+
+Evidence is under [resource-interface-close/](../.analysis/resource-interface-close/):
+`nested-source.cpp`, `nested-result.json`, `early-result.json`, their build
+logs, `canonical-build.log`, the strict `canonical-error.txt` rejection and
+`canonical-observations.json` (complete owner, all fields, no unresolved
+identity). [resource-open-callers/](../.analysis/resource-open-callers/)
+retains the genuine caller unit, source, build log and `early-result.json`.
+The prior exact families are unchanged. Next investigate the source control
+flow responsible for the error block preceding the copy block; repeating
+member/base cleanup wrappers or the early-return visibility model is not a
+new hypothesis.

@@ -1631,7 +1631,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451120,0x00451131,reviewed,high,LsResStream_ctor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451140,0x00451187,reviewed,high,LsMemStream_ScalarDelete-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451190,0x004511C0,reviewed,high,LsMemStream_CloseDtor-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x004511D0,0x0045127C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x004511D0..0x0045127C (173 bytes) ends with ret; then padding-then-start 0x00451280
+0x004511D0,0x0045127C,reviewed,high,resource-open-complete-span,"Complete attested 173B span, three RET 8 exits, one vtable reference at 0x004A4964, no registered external interior reference and three following INT3 bytes before 0x00451280."
 0x00451280,0x004512A5,reviewed,high,LsInit4B4D80-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x004512B0,0x004512BF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004512B0..0x004512BF (16 bytes) ends with ret; then adjacent-start 0x004512C0; WEAK: no call, jump, pointer or vtable reference found"
 0x004512C0,0x004512E6,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x004512C0..0x004512E6 (39 bytes) ends with ret; then padding-then-start 0x004512F0

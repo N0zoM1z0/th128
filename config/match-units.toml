@@ -33958,3 +33958,26 @@ linkages = [
   { offset = 13, type = "REL32", symbol = "?ReadFromPath@Pbg@@YAPAEPBD@Z", target = 0x00450380 },
   { offset = 23, type = "REL32", symbol = "?GetPathSize@Pbg@@YAIPBD@Z", target = 0x00450450 },
 ]
+
+[units.pbg-resource-open]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PbgResourceFile.cpp"
+support_sources = ["probes/resource-file-context.cpp"]
+output_dir = "build/match-linked/ResourceFile"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ResourceFileProbe@16"
+functions = ["Pbg::ResourceFile::Open"]
+symbol = "?Open@ResourceFile@Pbg@@UAEEPBD0@Z"
+target_address = 0x004511D0
+size = 173
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "__imp__FindResourceA@12", target = 0x0049A0C0 },
+  { offset = 40, type = "DIR32", symbol = "__imp__LoadResource@8", target = 0x0049A0C4 },
+  { offset = 53, type = "DIR32", symbol = "__imp__LockResource@4", target = 0x0049A0C8 },
+  { offset = 67, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x0049A0CC },
+  { offset = 94, type = "DIR32", symbol = "__imp__SizeofResource@8", target = 0x0049A0D0 },
+  { offset = 105, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 144, type = "REL32", symbol = "_memcpy", target = 0x00486FA0 },
+  { offset = 160, type = "DIR32", symbol = "__imp__FreeResource@4", target = 0x0049A0CC },
+]
