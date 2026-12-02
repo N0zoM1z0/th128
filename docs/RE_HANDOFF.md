@@ -8,19 +8,20 @@ now completed and is rejected below. No compiler, analyzer or replay is running.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1539 exact / 122353B**, including **1504 authored / 120958B**.
-There are **1689 source mappings / 149 authored frontiers**. Native Windows
+**1540 exact / 122388B**, including **1505 authored / 120993B**.
+There are **1690 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
-The latest checkpoint restores **five exact claims / 1073B** after correcting
-four literal identities and one CRT call identity. No historical result was
-rewritten. Only two older claims remain withdrawn: timer Add / **97B** and
+The latest exact advance adds the **35B player shot hit callback** below.
+The preceding checkpoint restored five claims / 1073B after correcting four
+literal identities and one CRT call identity. No historical result was rewritten. Only two older claims remain withdrawn: timer Add / **97B** and
 Increment / **88B**. The gradient 193B owner remains independently restored.
 
 | Owner | Current evidence |
 | --- | --- |
 | `ow18-laser-move-step-a` / `-b` | **231B each exact**; widened 0.0001f literal checked. |
 | `ow18-bullet-accel-step` / `-ex` | **317B / 273B exact**; same literal checked. |
+| `player-shot-clear-height-play-hit`, 0x004401E0 | **35B exact**, two fields; real SoundManager provider and definition-table callback ABI. |
 | `SaAtanF`, 0x0045E040 | **21B exact**, one __CIatan call; renamed from incorrect SaSinF. Compiler-generated origin remains excluded. |
 | `bullet-reflect-bottom`, 0x0040B4F0 | **81B exact**, one field; binary64 448 checked. |
 | `bullet-ex-reflection-step`, 0x0040B550 | **347B exact**, nine fields; all four literals checked. |
@@ -28,6 +29,19 @@ Increment / **88B**. The gradient 193B owner remains independently restored.
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
+
+## New shot callback
+
+`src/PlayerShotHitSound.cpp` clears the shot height at +0x6C and plays SFX 21
+with the global player's position.x at +0xECC. Complete attested span and
+adjacent/reference review, the definition table at 0x004B1CB0 (+0x30 points
+to 0x004401E0), and the 0x0043EC01..0x0043EC10 caller establish the real
+three-argument fastcall interface. Player ECX and position stack arguments
+are unused by this body; shot is EDX and the target returns with RET 4.
+The four-TU canonical /GL context includes real SoundManager and its existing
+probe. The full 35B primary contribution and both fields match; its receipt
+is current. Evidence uses `.analysis/player-shot-hit-*` and
+`player-shot-hit-sound-canonical-*`. Existing shared inputs are unchanged.
 
 ## Completed repairs and remaining timer work
 
@@ -67,8 +81,10 @@ full comparison `vector-free-mode17-observations.json` and instruction diff
 `vector-free-mode17-diff.txt`. Sequential operator assignments and rhs-first
 operator spelling reproduce the member's same 200 differences. Reversing the
 free-function's final addition leaves the 26-difference result unchanged.
-Next inspect mode-17 Y/Z additions and output/start stores against the full
-target export; preserve this improved candidate before another private trial:
+Naming the mode-17 result also retains 26 differences. Implementing operator+
+through a copied left value and operator+= expands the owner to 899B and is
+rejected. Next inspect mode-17 Y/Z additions and output/start stores against
+the full target export; preserve the 26-difference candidate before another trial:
 
 ```bash
 cat .analysis/vector-free-mode17-diff.txt

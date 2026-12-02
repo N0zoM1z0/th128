@@ -33174,3 +33174,20 @@ linkages = [
 "src/AngleMath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/BulletFrameEx.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.player-shot-clear-height-play-hit]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotHitSound.cpp"
+inputs = ["src/PlayerShotHitSound.hpp"]
+support_sources = ["probes/player-shot-hit-sound-context.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp"]
+output_dir = "build/match-linked/PlayerShotHitSound"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ShotSoundProbe@16"
+functions = ["th128::ClearShotHeightAndPlayHit"]
+symbol = "?ClearShotHeightAndPlayHit@th128@@YIHPAUShotSoundPlayer@1@PAUShotSoundShot@1@PBUShotSoundPosition@1@@Z"
+target_address = 0x004401E0
+size = 35
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_ShotSoundPlayer@th128@@3PAUShotSoundPlayer@1@A", target = 0x004B8A80 },
+  { offset = 26, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+]

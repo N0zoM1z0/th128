@@ -10378,3 +10378,42 @@ uses one consistent header definition and completes the cold link.
 
 These experiments do not replace the 26-difference mode17 candidate. No
 shared source, exact ledger, compiler profile or accepted consumer changed.
+
+## Exact player shot height/sound callback and adjacent callback scope (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **0x004401E0..0x00440202 / 35B** is now
+`th128::ClearShotHeightAndPlayHit`, in PlayerShotHitSound.cpp. It clears the
+shot's float height at +0x6C, plays sound ID 21 with global player x at +0xECC,
+and returns zero. The attested definition at **0x004B1CB0** has its +0x30
+callback slot at **0x004B1CE0**, containing 0x004401E0. The complete damage
+caller at **0x0043EC01..0x0043EC10** loads global player into ECX, shot into
+EDX, pushes the position pointer and calls definition +0x30. Together with
+RET 4, this establishes the three-argument fastcall callback; unused ECX and
+position parameters are genuine interface parameters, not invented clobbers.
+Partial class/field names remain reconstruction names.
+
+The canonical four-TU context uses the real SoundManager body and existing
+sound probe, plus an actually exercised callback slot. No shared source or
+compiler profile changes. Complete primary-TU ownership, 35 owned bytes and
+the exhaustive **DIR32 +3 / REL32 +26** field set pass with zero differences.
+The real call is SoundManager::PlaySfxWithPan at 0x004584A0; linking a made-up
+fastcall sound declaration is unnecessary. Target span/caller/table evidence
+is `.analysis/player-small-callback-span.txt`, `player-shot-hit-caller-review.txt`
+and `player-shot-hit-definition-data.txt`. Cold canonical producer log/result:
+`player-shot-hit-sound-canonical-{build.log,comparison.json}`. No previous
+exact unit consumes the new inputs; no whole-game replay was needed.
+
+The adjacent Bullet callback at **0x004091A0..0x004091C7 / 40B** was also
+completely span-reviewed. If pointer 0x004B8954 is nonzero and bits 0 or 2
+of its +0x60 word are set, it returns 1; otherwise it calls 0x00408D50 with
+the incoming ECX manager moved into ESI. The database's function at
+0x004091BE is only the tail of this reviewed 40B owner, with no external
+interior reference. Keep that entire scope; no new source/exact credit is
+assigned to the callback or its unjoined provider here. Evidence:
+`.analysis/bullet-small-callback-span.txt`. The unreferenced 0x0043E210 angle
+wrapper also remains unmapped; its hidden output/float-wrapper origin needs
+separate review before treating it as authored source.
+
+Canonical totals: **1540 exact / 122388B**, including **1505 authored /
+120993B**, **1690 mappings / 149 authored frontiers**. The vector helper's
+26-difference private candidate is retained independently.

@@ -933,6 +933,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E540,PrInputFlags::Get11C0,7,exact,100.00,PrInputFlags_Get11C0,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E550,PrEnemyMgr::Get6B218,12,exact,100.00,PrEnemyMgr_Get6B218,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E560,PrComputeBoxBounds,47,exact,100.00,PrComputeBoxBounds,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x004401E0,th128::ClearShotHeightAndPlayHit,35,exact,100.00,player-shot-clear-height-play-hit,Cold VC10 /GL primary-TU full 35B owner and both exhaustive fields match; callback ABI and table slot reviewed.
 0x00440640,Spinner::Randomize,71,exact,100.00,ow16-randomize-spin,linked-pe cold replay exact match (71B)
 0x00440720,PrPlayerExact::ClearTargetId,52,exact,100.00,PrPlayerExact_ClearTargetId,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407C0,PrBulletHit::AddField18,16,exact,100.00,PrBulletHit_AddField18,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

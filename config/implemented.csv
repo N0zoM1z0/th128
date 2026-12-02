@@ -1687,3 +1687,4 @@ th128::ZcEnemy::GetFloatVarPtr
 th128::ZcEnemy::GetIntVarPtr
 th128::ZcGuiUpdateMeterAnms
 th128::ZcPlayerStopAllOptionAnms
+th128::ClearShotHeightAndPlayHit
