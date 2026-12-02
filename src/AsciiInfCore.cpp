@@ -1,4 +1,6 @@
 #include "AsciiInfCore.hpp"
+#include "SceneSecondaryDraw.hpp"
+#include "AnmManager.hpp"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -55,11 +57,11 @@ int AsciiInfCore::DrawLayer(int targetLayer)
             if (curViewport != e->shadow)
             {
                 curViewport = e->shadow;
-                g_AnmManagerMini->FlushSprites();
+                reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
                 if (curViewport != 0)
                 {
                     g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[0];
-                    g_SupervisorMini.ApplyCurrentViewport();
+                    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
                     g_SupervisorMini.device->vtbl->SetViewport(
                         g_SupervisorMini.device,
                         g_SupervisorMini.currentViewport->d3dViewport);
@@ -68,7 +70,7 @@ int AsciiInfCore::DrawLayer(int targetLayer)
                 else
                 {
                     g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-                    g_SupervisorMini.ApplyCurrentViewport();
+                    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
                     g_SupervisorMini.device->vtbl->SetViewport(
                         g_SupervisorMini.device,
                         g_SupervisorMini.currentViewport->d3dViewport);
@@ -80,9 +82,9 @@ int AsciiInfCore::DrawLayer(int targetLayer)
     }
     if (curViewport != 0)
     {
-        g_AnmManagerMini->FlushSprites();
+        reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
         g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-        g_SupervisorMini.ApplyCurrentViewport();
+        reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
         g_SupervisorMini.device->vtbl->SetViewport(
             g_SupervisorMini.device,
             g_SupervisorMini.currentViewport->d3dViewport);
@@ -168,11 +170,11 @@ float __stdcall AsciiMeasureStringWidth(const char *str, int fontId, float charW
 
 int AsciiInfCore::DrawLayer1()
 {
-    g_AnmManagerMini->FlushSprites();
+    reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
     DrawLayer(1);
-    g_AnmManagerMini->FlushSprites();
+    reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
     g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-    g_SupervisorMini.ApplyCurrentViewport();
+    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
     g_SupervisorMini.device->vtbl->SetViewport(
         g_SupervisorMini.device,
         g_SupervisorMini.currentViewport->d3dViewport);
@@ -316,7 +318,7 @@ void AsciiInfCore::UpdatePopups()
 void AsciiSupervisorMini::SetViewport(int index)
 {
     currentViewport = &viewports[index];
-    ApplyCurrentViewport();
+    reinterpret_cast<th128::SceneRenderCamera *>(currentViewport)->Apply3DView();
     device->vtbl->SetViewport(device, currentViewport->d3dViewport);
     currentViewportIndex = index;
 }

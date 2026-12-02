@@ -10292,7 +10292,8 @@ linkages = []
 [units.ascii-on-draw2]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10307,7 +10308,8 @@ linkages = [
 [units.ascii-measure-string-width]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10340,7 +10342,8 @@ linkages = [
 [units.ascii-draw-layer2]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10355,7 +10358,8 @@ linkages = [
 [units.ascii-draw-int-now]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10380,7 +10384,8 @@ linkages = [
 [units.ascii-set-unk-1c878-7c]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10393,7 +10398,8 @@ linkages = []
 [units.ascii-reset-unk-1c88c]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10406,7 +10412,8 @@ linkages = []
 [units.ascii-noop-403050]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10419,7 +10426,8 @@ linkages = []
 [units.ascii-free-ptr]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10434,7 +10442,8 @@ linkages = [
 [units.ascii-vm-free-extra-internal]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10450,7 +10459,8 @@ linkages = [
 [units.ascii-ret0-self]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10463,7 +10473,8 @@ linkages = []
 [units.ascii-flag-40a-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10476,7 +10487,8 @@ linkages = []
 [units.ascii-noop-4030e0]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10489,7 +10501,8 @@ linkages = []
 [units.ascii-flag-20a-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10502,7 +10515,8 @@ linkages = []
 [units.ascii-flag-30-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10515,7 +10529,8 @@ linkages = []
 [units.ascii-noop-403110]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10528,7 +10543,8 @@ linkages = []
 [units.ascii-flag-40b-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10541,7 +10557,8 @@ linkages = []
 [units.ascii-flag-20b-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10554,7 +10571,8 @@ linkages = []
 [units.ascii-flag-20r-clear]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10567,7 +10585,8 @@ linkages = []
 [units.ascii-noop-403150]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10580,7 +10599,8 @@ linkages = []
 [units.ascii-ret1-self]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10593,7 +10613,8 @@ linkages = []
 [units.ascii-noop-403190]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10606,7 +10627,8 @@ linkages = []
 [units.ascii-timer-reset]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10619,7 +10641,8 @@ linkages = []
 [units.stage-bg-cleanup]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10639,7 +10662,8 @@ linkages = [
 [units.stage-flag-7c-get-bit0]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10652,7 +10676,8 @@ linkages = []
 [units.stage-flag-80-clear-bit0]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -10665,7 +10690,8 @@ linkages = []
 [units.stage-bg-destroy]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -33690,7 +33716,8 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"
@@ -33700,25 +33727,25 @@ target_address = 0x00401970
 size = 340
 linkages = [
   { offset = 79, type = "DIR32", symbol = "?g_AnmManagerMini@@3PAUAsciiAnmManagerMini@@A", target = 0x004D2E50 },
-  { offset = 89, type = "REL32", symbol = "?FlushSprites@AsciiAnmManagerMini@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 89, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
   { offset = 98, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 516 },
   { offset = 104, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
-  { offset = 109, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 109, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
   { offset = 115, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
   { offset = 120, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
   { offset = 144, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
   { offset = 155, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 796 },
   { offset = 161, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
-  { offset = 166, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 166, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
   { offset = 172, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
   { offset = 177, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
   { offset = 201, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
   { offset = 215, type = "REL32", symbol = "?DrawEntry@AsciiInfCore@@QAEXPAUAsciiPopupEntry@@@Z", target = 0x00401AD0 },
   { offset = 253, type = "DIR32", symbol = "?g_AnmManagerMini@@3PAUAsciiAnmManagerMini@@A", target = 0x004D2E50 },
-  { offset = 258, type = "REL32", symbol = "?FlushSprites@AsciiAnmManagerMini@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 258, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
   { offset = 263, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 796 },
   { offset = 269, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
-  { offset = 274, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 274, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
   { offset = 280, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
   { offset = 285, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
   { offset = 315, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
@@ -33728,7 +33755,8 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"
-support_sources = ["probes/ascii-inf-core-context.cpp"]
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/AsciiInfCore"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AsciiInfCoreProbe@84"

@@ -97,7 +97,7 @@ ownership or absence of computed/optimized-away address uses.
 
 | Scope | Current observation and evidence |
 | --- | --- |
-| ASCII layer / immediate format, 0x00401970 / 0x00402610 | New complete 340B / 357B source mappings. Canonical candidates 318B / 358B, 307 / 82 differences; original 26 exact owners retained in the same cold family. `.analysis/ascii-unmapped-update/`; source remains unchanged. |
+| ASCII layer / immediate format, 0x00401970 / 0x00402610 | New complete 340B / 357B source mappings. Canonical candidates 339B / 358B, 252 / 82 differences; all 28 affected exact owners retained across three contexts after real camera/renderer binding. `.analysis/ascii-provider-join/`. DrawEntry owns 2204B code plus 92B jump tables, all within its 2296B extent. |
 | `PrepareFrameReplay`, 0x00442090 | **384/384B**, 22 identities, 21 differences. Three grouping models failed; `.analysis/replay-stage-grouping/`. |
 | `SaveMotherScores`, 0x00443040 | **841/839B**, all 39 identities, 437 differences. Route loop recovered; fixed-block checksum reductions remain. `.analysis/score-save-route/`; later real-codec/loader trials in the knowledge base. |
 | Archive ReadEntry / ReadHeader | **328/328B**, 12 identities, 166 differences / **396/384B**, 14 identities. `.analysis/archive-entry-natural/`, `.analysis/archive-header-natural/`; six header models rejected. |

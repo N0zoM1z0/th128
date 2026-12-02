@@ -12404,3 +12404,53 @@ source copies and `formatted-{observations.json,diff.txt}` retain the joined
 trial. Next inspect DrawEntry's genuine API and address uses, plus the real
 viewport/flush providers, before changing the mapped callers' shared context.
 The untracked AsciiDrawString draft and its probe remain untouched.
+
+## ASCII camera and renderer interfaces corrected (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: the ASCII viewport address is the physical
+`SceneRenderCamera`, not the Supervisor receiver. Target 0x004351F0 already
+has the maintained `SceneRenderCamera::Apply3DView` implementation and a
+reviewed 0x118 layout with D3D viewport at +0xCC. Target 0x0045EF60 likewise
+has the real `AnmManager::FlushSpriteBatch` implementation. AsciiInfCore now
+calls these interfaces through its existing partial views, including its
+indexed viewport setter. No calling-convention annotation was added.
+
+The canonical AsciiInfCore family joins both genuine providers under their
+existing /GL /O2 /Ob1 /Oy- profiles. DrawLayer improves **318 -> 339B**, against
+340B. Its **23 field identities** now all agree: the two extra Supervisor-base
+uses disappear. Full normalized differences fall **307 -> 252**. The remaining
+loop cursor is entry +0x128 instead of the target's entry base; DrawEntry still
+has an opaque ECX/stack call instead of the target's two stack arguments, and
+register-save/indirect-call scheduling differs. The one-byte size gap is not
+a one-byte mismatch. DrawFormattedNow remains **358/357B / five fields /
+82 differences**; its local timer construction order remains open.
+
+The complete affected scope is **31 units / three cold contexts**, including
+**28 existing exact owners / 1755B**, all retained with zero differences.
+The GameThreadFrame frontier remains **1221/1227B**, with all **94 field
+identities**, no unresolved field, and **179 full normalized differences**.
+No exact row or progress total changes. Sources and comparison settings for
+the original camera/renderer families are unchanged; those families are not
+cold-replayed. Selection, strict results, full frontier field observations
+and diffs are in [ascii-provider-join/](../.analysis/ascii-provider-join/):
+`affected.json`, `affected-results.json`, `replay.log`,
+`canonical-observations.json` and `frame-frontier-fields.json`.
+
+A fresh DrawEntry review preserves the full **2296B** extent at
+0x00401AD0..0x004023C7: **2204B code** through RET 8 at 0x00402369, followed by
+**92B of two jump tables**, then eight INT3 bytes before 0x004023D0. The tables
+start at **0x0040236C / eleven entries** and **0x00402398 / twelve entries**;
+all 23 pointers resolve to instruction starts inside this owner. Code-only
+review reports those table-to-code references as external to its shorter
+query range; they are internal to the full owner. The two registered entry
+calls are 0x00401A46 and 0x00402762.
+
+`review_span` cannot decode the table tail as instructions. The retained
+failed full-range query is followed by an attested instruction-range review
+and an attested raw read covering all tables and following padding.
+`draw-entry-table-review.json` checks their targets against the complete
+instruction-start set. This is a split review of one 2296B owner, not a
+2204B acceptance extent. Any future provider comparison must replay both
+dispatch-table address operands and all 23 local DIR32 table entries, as well
+as its other fields. Next recover DrawEntry's real dependency visibility and
+API without introducing an artificial pointer escape or register clobber.
