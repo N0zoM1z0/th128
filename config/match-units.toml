@@ -1244,7 +1244,6 @@ linkages = [
 ]
 
 [units.decrypt-blocks]
-frontier = true # 273/274B; all three CRT call identities remain, with a shifted free call and different local-slot lifetimes
 artifact_kind = "linked-pe"
 source = "src/BlockCipher.cpp"
 inputs = ["src/BlockCipher.hpp", "src/PbgArchive.hpp", "src/PbgFile.hpp", "src/DebugLog.hpp"]

@@ -1,12 +1,13 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The LZSS decoder at 0x00450860 is now
-**443B exact / four fields**, with the natural four-stack-argument interface
-and no unused decoder address escape. The complete affected comparison covers
-**ten owners / three contexts**: six existing exact owners remain exact;
-three related frontiers remain rejected. No profiles or /GL ownership change.
-The compressor at 0x00450560 remains **762B exact / 30 fields** from checkpoint
-**b2b9175**; its separate unchanged context was not rebuilt.
+Updated **2026-12-02**. The archive/replay decryptor at 0x00469A00 is
+now **274B exact / three CRT fields**. A natural in-place output cursor,
+retained block end and ordinary bookkeeping match under unchanged VC10
+profiles and /GL ownership. The complete affected comparison covers
+**ten owners / three contexts**: seven existing exact owners remain exact,
+including the **443B decoder** recovered in **b4d1e8c**; the two archive
+frontiers remain rejected. The **762B compressor** from **b2b9175** has no
+changed input and was not rebuilt.
 
 Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
 Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
@@ -17,14 +18,14 @@ Shutdown source/recipe remain checkpoint 239fdb8: **1233/1233B,
 125/124 fields**, nonexact. Its ignored canonical cache still contains the
 discarded disposal experiment and is stale; rebuild that one unit only with
 a qualified new source change. Canonical replay and the private real-save
-experiment are complete. The decoder/compressor analysis and affected replays
-are complete; ECL/drafts and private state remain preserved.
+experiment are complete. The codec analysis and affected replays are complete;
+ECL/drafts and private state remain preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1548 exact / 123876B**, including **1513 authored / 122481B**.
-There are **1700 source mappings / 151 authored frontiers**. Native Windows
+**1549 exact / 124150B**, including **1514 authored / 122755B**.
+There are **1700 source mappings / 150 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -38,6 +39,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | --- | --- |
 | `th128::CompressScoreData`, 0x00450560 | **762B exact**, all 30 fields and full physical alignment; existing interface/profiles retained. |
 | `Pbg::DecompressLzss`, 0x00450860 | **443B exact**, four fields; scalar/macro source, natural RET 16 without address escape; ten affected owners / three contexts complete. |
+| `DecryptBlocks`, 0x00469A00 | **274B exact**, three CRT call fields; AL key/five stack arguments, retained block end and common RET 20; ten affected owners / three contexts complete. |
 | `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, seven fields; real Contract/Find and PbgWave replacement, ordinary O2. |
 | `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **271/274B**, all three call identities; natural AL key/RET 20, end-pointer lifetime remains different. |
@@ -56,7 +58,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
 
-## Completed LZSS compressor and decoder
+## Completed LZSS and archive decryption
 
 `src/ScoreCompression.cpp` / `score-compress` now matches the complete
 762B target and every **25 DIR32 / five REL32** field. Canonical evidence:
@@ -82,7 +84,7 @@ Details are in the Knowledge Base section “LZSS compressor recovered: 762B exa
 `src/Lzss.cpp` now matches the adjacent decoder's complete **443B** and
 all four fields: malloc at offset 28 and the history global at offsets
 188/382/390. Canonical evidence is
-`.analysis/lzss-decoder-scalar/canonical-lzss-decompress.json`,
+`.analysis/decrypt-blocks-scalar/canonical-lzss-decompress.json`,
 `canonical-results.json` and `canonical.log`; all three current receipts are
 valid. Direct scalar bit macros replace the borrowed-state force-inline
 helper. The unused `g_ProbeDecoder` pointer is removed from the archive probe.
@@ -95,24 +97,43 @@ calls (archive ReadEntry/ReadHeader, replay and score loaders), and no
 registered entry data reference. The private no-escape model already gave
 443B/four fields, but canonical acceptance above supplies exact credit.
 
-Related frontier recipes are repaired from the attested complete spans;
-the two old archive recipes incorrectly named unrelated code/tables, while
-the old decrypt recipe had no fields. Full current observations are
-`.analysis/lzss-decoder-scalar/frontier-fields.json` and its log:
+`src/BlockCipher.cpp` now matches the complete **274B** decryptor and all
+three REL32 fields: malloc at **+72**, memcpy at **+115**, free at **+255**.
+The AL key, five stack arguments and common RET 20 arise naturally under the
+unchanged archive context. Canonical evidence is
+`.analysis/decrypt-blocks-scalar/canonical-decrypt-blocks.json` and the
+current `build/match-linked/BlockCipherInArchive` receipt.
+
+The source initializes the copy length before tail calculation, reuses the
+output cursor for both backward passes, keeps a real block-end pointer and
+shares an ordinary loop index. The block updates are `size -= block`,
+`out = end`, `limit -= block`. Other update orders leave 11 or 16 differing
+bytes despite matching length/fields; their complete private sources/results
+remain under `.analysis/decrypt-blocks-scalar/`. No profiles, ABI declarations,
+padding or compiler hints change.
+
+Fresh target review `.analysis/decrypt-blocks-current-full-span.txt` confirms
+one common return, six direct entry call sites across four caller functions,
+no registered external interior reference, and 14 following INT3 bytes.
+The boundary ledger's old two-return description is corrected.
+
+The related frontier recipes were repaired in the decoder checkpoint from
+complete attested spans; the two old archive recipes named unrelated
+code/tables. Current full observations are
+`.analysis/decrypt-blocks-scalar/remaining-frontier-fields.json` and its log:
 
 | Frontier | Complete candidate / target | Fields |
 | --- | --- | --- |
 | `pbg-archive-read-header` | **396 / 384B** | All **14 / 14** identities, differing offsets/lifetimes. |
 | `pbg-archive-read-entry` | **323 / 328B** | **11 / 12**; no separate cipher-key step (+1) load. |
-| `decrypt-blocks` | **273 / 274B** | All **3 / 3** CRT call identities, shifted free call/locals. |
 
-Next inspect the decoder-adjacent archive/cipher frontiers, starting with the
-small 273/274B decrypt mismatch and its actual AL-key/five-stack-argument
-interface. The next useful read is
-`scripts/repo-python -m json.tool .analysis/lzss-decoder-scalar/frontier-fields.json`.
-A source candidate needs its complete affected comparison; none of these
-three frontier diagnostics grants exact credit. The earlier score encoder
-is a separate 271/274B owner and must not be confused with this decryptor.
+Next inspect ReadHeader's packed-buffer/listing-offset lifetimes and cleanup
+flow. The next useful command is
+`scripts/repo-python scripts/ghidra.py query .analysis/archive-header-next-full-span.txt review_span 0x0044F9A0 0x0044FB1F`.
+The adjacent-game goto-cleanup source is only a hypothesis; establish TH128's
+complete flow before adopting it. A source change needs the full affected
+comparison; these two diagnostics grant no exact credit. The score encoder
+at 0x00469B20 remains a separate **271/274B** frontier.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct

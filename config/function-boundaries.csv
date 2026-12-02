@@ -2131,7 +2131,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004695C0,0x00469936,reviewed,high,ib1-poll-input-raw-boundary,0x004695C0..0x00469936
 0x00469940,0x004699A4,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00469940..0x004699A4 (101 bytes) ends with ret; then padding-then-start 0x004699B0
 0x004699B0,0x004699FC,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004699B0..0x004699FC (77 bytes) ends with ret; then padding-then-start 0x00469A00
-0x00469A00,0x00469B11,reviewed,high,decrypt-blocks-boundary,"Complete 274-byte body with two returns between CC padding; four callers (archive header, directory, entry read, replay)."
+0x00469A00,0x00469B11,reviewed,high,decrypt-blocks-complete-span,"Complete attested 274B body with one common RET 0x14, six direct entry call sites across four caller functions, no registered external interior reference; followed by 14 INT3 bytes before the next function. Corrects the old two-return description."
 0x00469B20,0x00469C31,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x00469B20..0x00469C31 (274 bytes) ends with ret; then padding-then-start 0x00469C40
 0x00469C40,0x00469DFC,reviewed,high,bdesc-exact,start padding; refs callx22; descent body 0x00469C40..0x00469DFC (445 bytes) ends with ret; then padding-then-start 0x00469E00
 0x00469E00,0x00469E90,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00469E00..0x00469E90 (145 bytes) ends with ret; then padding-then-start 0x00469EA0

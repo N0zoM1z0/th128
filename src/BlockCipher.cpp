@@ -6,8 +6,8 @@
 unsigned char *__stdcall DecryptBlocks(unsigned char *data, int size, unsigned char key,
                                        unsigned char step, int block, int limit)
 {
-    int tail = size % block < block / 4 ? size % block : 0;
     int length = size;
+    int tail = size % block < block / 4 ? size % block : 0;
     if (limit <= size)
     {
         length = limit;
@@ -26,25 +26,26 @@ unsigned char *__stdcall DecryptBlocks(unsigned char *data, int size, unsigned c
                 block = size;
             }
             unsigned char *end = out + block;
-            unsigned char *p = end - 1;
-            for (int i = (block + 1) / 2; i > 0; --i)
+            int i;
+            out = end - 1;
+            for (i = (block + 1) / 2; i > 0; --i)
             {
-                *p = *in ^ key;
+                *out = *in ^ key;
                 key += step;
-                p -= 2;
+                out -= 2;
                 ++in;
             }
-            p = end - 2;
-            for (int i = block / 2; i > 0; --i)
+            out = end - 2;
+            for (i = block / 2; i > 0; --i)
             {
-                *p = *in ^ key;
+                *out = *in ^ key;
                 key += step;
-                p -= 2;
+                out -= 2;
                 ++in;
             }
-            limit -= block;
             size -= block;
             out = end;
+            limit -= block;
         }
         free(temp);
     }

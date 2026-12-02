@@ -145,6 +145,11 @@ a 2-bit field at bits 2–3 of `0x004D59A8`; mode 0 is the 640×480
 
 ## Archive reader chain
 
+Historical compiler trials below predate the 2026-12-02 decoder and decryptor
+recoveries. The later sections “LZSS decoder recovered without address escape”
+and “Archive block decryptor recovered” contain their canonical exact results;
+the failed models below remain useful history, not current blockers.
+
 `ReadHeader` (`0x0044F9A0`), `ReadEntry` (`0x0044F7D0`) and `DecryptBlocks`
 (`0x00469A00`) are now real source in one archive link context, so their
 LTCG conventions come from real callers. Open, Close, `~Archive`, the entry
@@ -11210,3 +11215,68 @@ The small decrypt mismatch is a useful next source investigation. Its AL key
 and five stack arguments are original observations, separate from the score
 encoder at 0x00469B20. Exact local codegen does not establish native shared
 history ownership, executable closure or runtime behavior.
+
+
+## Archive block decryptor recovered: 274B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **DecryptBlocks,
+0x00469A00..0x00469B11, 274B**, now passes canonical `decrypt-blocks`:
+complete primary-TU PDB contribution, all **three REL32 CRT call fields**,
+zero byte differences. Evidence:
+[canonical result](../.analysis/decrypt-blocks-scalar/canonical-decrypt-blocks.json),
+`canonical.log` / `canonical-results.json`, and the current
+`build/match-linked/BlockCipherInArchive` receipt. This adds **one authored
+claim / 274B**. The public declaration, five-TU profiles, /GL owners and
+existing normal-COFF DebugLog provider are unchanged.
+
+The natural matching model initializes copy length before tail calculation,
+reuses the actual output cursor for both backward byte passes, retains the
+block-end pointer, and shares an ordinary loop index. At the block boundary
+it updates **size, output cursor, limit**, in that source order. The compiler
+then keeps the live block end in the original slot and reproduces the target
+loop layout/alignment naturally. There is no inserted padding, assembly,
+register hint, unused address escape or ABI change. The read-only TH10
+FileSystem decryptor supplied a cursor/end hypothesis only; all addresses,
+codegen, conventions, extent and acceptance here are TH128-local.
+
+The target still uses signed size/block arithmetic, a short-tail exemption,
+two reverse interleaved output passes and an incrementing byte XOR key.
+Its key enters in **AL**, with **five stack arguments / RET 20** after VC10
+LTCG. Copy length lives in [ebp-4] before allocation and that slot later holds
+the real block end; the temporary allocation remains separately live until
+free. The three exact call fields are **malloc +72**, **memcpy +115** and
+**free +255**, each with zero addend. Source presence or an independently
+matching nominal declaration would not establish this private convention.
+
+[Fresh complete-span review](../.analysis/decrypt-blocks-current-full-span.txt)
+decodes all 274B, with **one common return**, six registered direct entry
+call sites across four callers (archive entry, replay, score and archive
+header), no registered external interior reference, and 14 following INT3
+bytes. The old boundary note claiming two returns is corrected; the extent
+is unchanged. Complete target flow is kept apart from provisional Ghidra names.
+
+The old source yields 273B. A coherent in-place-cursor model with length
+initialized first gives 274B and all three field positions, but **11 bytes**
+still differ at the loop bookkeeping/free register. Moving cursor restoration
+before both count updates gives **16 differing bytes**. Placing it between
+size and limit updates gives the complete zero-difference private replay.
+These three full sources/field inventories/diffs are retained as
+`in-place-cursor-*`, `cursor-first-*` and `cursor-middle-*` under
+`.analysis/decrypt-blocks-scalar/`; their `accepted_exact=false` markers remain.
+Only the subsequent cold canonical comparison supplies exact credit. Baseline
+source/unit/receipt snapshots are retained; no historical result is edited.
+
+The complete affected comparison covers **ten owners / three contexts**.
+Seven existing exact owners remain exact: six archive lifecycle/directory
+owners plus the **443B decoder**. Current decoder evidence is
+`canonical-lzss-decompress.json` under this experiment directory. The two
+remaining archive frontiers stay rejected; their full target/candidate
+fields are in [remaining-frontier-fields.json](../.analysis/decrypt-blocks-scalar/remaining-frontier-fields.json):
+ReadHeader **396/384B, 14/14 identities**, ReadEntry **323/328B, 11/12**, missing
+the separate key.step (+1) load. The compressor's separate context has no
+changed input and is not rebuilt. Native shared data/product closure and
+runtime comparisons remain separate work.
+
+ReadHeader's actual packed-buffer/listing-offset lifetimes and cleanup flow
+are a useful next investigation. The score encoder at 0x00469B20 is a
+separate **271/274B** frontier; decryptor exactness does not restore it.
