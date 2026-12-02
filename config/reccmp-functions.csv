@@ -1744,3 +1744,5 @@ th128::PlayerOptionOrbitState::UpdateWrappedOrbit,0x0043DC10,function
 th128::PlayerOptionPairCopy::operator=,0x0043E480,function
 th128::UpdatePlayerState,0x0043B680,function
 th128::PlayerUpdateCallback,0x0043C260,function
+th128::DrawPlayerState,0x0043C1D0,function
+th128::PlayerDrawCallback,0x0043C270,function

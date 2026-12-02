@@ -53,13 +53,23 @@ including the complete PDB owner and sole call relocation. Evidence:
 `.analysis/player-update/canonical-{build.log,callback-compare.json,observations.json}`.
 Only these two new units were built; accepted shared consumers were unchanged.
 
-The adjacent **0x0043C1D0 / 138B** is the player's drawing path, not cleanup:
-translate the first VM's position, copy it to the second, and draw second
-then first when state != 2. **0x0043C270 / 10B** is its registered adapter.
-This is the next bounded source scope. Reuse the actual `AnmDraw.cpp` provider
-and a generic manager consumer to investigate the private ESI/EAX interfaces.
-Do not change the accepted update callback's header merely for draw declarations.
-Attested review: `.analysis/bomb-state/player-update-entry-span.txt`.
+The adjacent drawing cohort is now maintained in `src/PlayerDraw.cpp`:
+**0x0043C1D0 / 138B** translates VM0, copies it to VM1, and draws VM1 then
+VM0 when state != 2. The new canonical candidate is **137B / seven fields**,
+strictly rejected. Register allocation/scheduling around the manager loads
+remains different. Actual `AnmDraw.cpp` plus a dynamic manager consumer
+naturally yields private ESI player/EAX VM inputs, without ABI hints.
+The registered adapter **0x0043C270 / 10B** is canonical exact, including
+its complete owner and call field. Evidence:
+`.analysis/player-draw/canonical-{build.log,callback-compare.json,observations.json}`.
+The earlier update inputs were unchanged. `PlayerDraw.hpp` keeps the new
+declarations separate. Attested target review:
+`.analysis/bomb-state/player-update-entry-span.txt`.
+
+Next bounded scope is gauge adjustment **0x00427300 / 150B**, already
+reviewed in `.analysis/bomb-state/player-update-related-review.txt`.
+Use actual SoundManager and PopupNotifications providers to investigate the
+observed private call interfaces; do not substitute register declarations.
 
 ## Earlier option source checkpoint
 

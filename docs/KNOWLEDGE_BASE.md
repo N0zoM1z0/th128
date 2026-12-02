@@ -4184,6 +4184,37 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Player draw entry exact; 138B body remains a 137B frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **PlayerDrawCallback,
+0x0043C270..0x0043C279 / 10B**, is canonical exact using the real
+`AnmDraw.cpp` provider and a generic VM/manager consumer. The complete
+primary PDB owner and sole REL32 at +4 replay with zero differences.
+The natural C++ call transfers ECX player to the drawing body's private ESI
+input; no ABI hints, barriers or forced inline controls are used.
+[Canonical result](../.analysis/player-draw/canonical-callback-compare.json).
+Initialization takes the entry at 0x0043A5E1. Its role is drawing; the older
+inventory note's destructor/cleanup alternative is retired. Authored entry
+versus compiler-generated adapter identity remains unresolved.
+
+`DrawPlayerState`, **0x0043C1D0..0x0043C259 / 138B**, now has maintained
+source in `src/PlayerDraw.cpp`. Its canonical complete candidate is
+**137B / seven fields**, strictly rejected with no exact credit. The target
+uses ECX for the first manager load after two vector stores; the candidate
+loads it earlier into EAX and therefore uses a one-byte-shorter absolute
+load. The final VM/manager scheduling also differs. Both naturally use the
+target's private EAX VM argument. Equal interfaces do not prove the body.
+[Complete observations](../.analysis/player-draw/canonical-observations.json),
+[private instruction listing](../.analysis/player-draw/disassembly.txt).
+
+The three binary64 literals are independently read as **128, 192 and 16**;
+keep the two sequential x additions. [Attested reads](../.analysis/bomb-state/player-draw-literals.txt).
+The full 138B target ends in RET followed by six INT3 bytes and has only the
+registered adapter's call reference. Its VM1-before-VM0 order and state != 2
+guard are retained. The new separate header includes the update view without
+changing any accepted input. One new three-TU canonical cold family checks
+both owners; unchanged renderer and update families needed no replay.
+
 ## Player state update recovered; registered 7B callback exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the new maintained
