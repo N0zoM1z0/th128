@@ -25,13 +25,6 @@ __declspec(noinline) CsaAnmVm *CsaAnmManager::GetVmById(int id) {
     return NULL;
 }
 
-__declspec(noinline) void CsaThreadInf::Stop() {
-    if (this->handle != NULL) {
-        WaitForSingleObject(this->handle, 100);
-        CloseHandle(this->handle);
-        this->handle = NULL;
-    }
-}
 
 __declspec(noinline) void __stdcall CsaEnqueueBgmCommand(void *mgr, int cmd, int arg, const char *path) {
     DWORD t1 = GetTickCount();

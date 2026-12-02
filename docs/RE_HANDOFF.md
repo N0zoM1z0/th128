@@ -1,17 +1,17 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. The game-thread setter is repaired: target multiplier
-100.0, corrected source/name/binding, complete 49-owner / five-context cold
-comparison. All 44 retained exact owners pass and the setter's 27B claim is
-restored; four existing frontiers remain rejected. All five receipts are
-current. No compiler/analyzer/replay is running. Interrupted ECL and draft
-work, target, prefix and analyzer project remain preserved.
+Updated **2026-12-02**. Game-thread creation at 0x00426910 is now **109B
+exact / eight fields**. The loader at 0x00434CB0 retains **126B exact /
+sixteen fields** after replacing its partial thread type and simplified Stop
+with the real ThreadInf implementation. The complete affected scope is two
+owners / two cold contexts; both receipts verify. No compiler/analyzer/replay
+is running. Interrupted ECL/draft work and private game state are preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1544 exact / 122483B**, including **1509 authored / 121088B**.
-There are **1694 source mappings / 149 authored frontiers**. Native Windows
+**1545 exact / 122592B**, including **1510 authored / 121197B**.
+There are **1695 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -23,6 +23,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
+| `th128::CreateGameThread`, 0x00426910 | **109B exact**, eight fields; real constructor, loader and Stop in a six-TU context. |
 | `GtSet1CMul100`, 0x00427710 | **27B exact**, two fields and binary64 100.0 payload checked; all five affected contexts complete. |
 | AngleMath + OpusWave07 pi repair | **144 / 153 / 99 / 108 / 108B exact**; correct widened pi/two-pi data; full affected comparison complete. |
 | `ow18-laser-move-step-a` / `-b` | **231B each exact**; widened 0.0001f literal checked. |
@@ -35,6 +36,30 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
+
+## Game-thread creation and next shutdown work
+
+`src/GameThreadFactory.cpp` allocates/constructs the real 0x78B frame, clears
+`g_DwwKeyRepeat[0]`, calls D3D9 EvictManagedResources, sets flags/replayMode,
+publishes the frame and launches the existing startup entry. The factory
+uses ordinary O2 constructor inlining; GuiLaserWave/CleanSmallWaveA retain
+/Ob1, ThreadInf retains its established ordinary O2 profile, and every TU
+retains /GL. No barrier, fake helper, noinline or register annotation is added.
+
+The first private candidate is 107/109B. Real Stop recovers the target
+register interface and 109B; the existing input-array view then recovers the
+virtual-call load/store scheduling. Canonical evidence:
+`.analysis/loader-factory-canonical.py`, its terminal log and per-owner JSON,
+`loader-factory-final-scope.json`; private failed comparisons use
+`game-thread-factory-{first,real-stop,array}-diff.txt`.
+
+The full fresh attested shutdown neighborhood is
+`.analysis/game-shutdown-current-span.txt`: complete 1233B shutdown, 109B
+factory, 38B global deletion and 20B self-deletion wrapper. The 20B wrapper
+still has only an 18B manual destroy/delete candidate; its extra PUSH/POP ECX
+has no recovered source explanation. Do not add unused storage. Next useful
+work is the actual 1233B cleanup body and its real provider interfaces, rather
+than more assignment or padding experiments. The timer repair remains open.
 
 ## Game-thread multiplier repair
 
@@ -78,13 +103,9 @@ its results are historical observations, not edited into passes.
 
 Do not rerun this completed scope for unrelated work. The next source change
 needs its own recursive known-consumer scope, with overlapping contexts built
-once. Priority is a natural shared timer repair: inspect the existing private
-103/97B Add diff before changing shared source or repeating a wide replay.
-
-```bash
-scripts/repo-python scripts/diff-linked-target.py build/wip/ZunTimerAssignment \
-  '?Add@ZunTimer@@QAEXM@Z' 0x0046AA20 97 > .analysis/zun-timer-assignment-diff.txt
-```
+once. Use the fresh shutdown span above to develop its actual cleanup body. Timer
+Add remains a private 103/97B frontier; do not repeat its large consumer scope
+until a natural candidate is found.
 
 ## Shot callback family
 

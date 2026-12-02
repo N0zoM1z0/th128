@@ -10667,3 +10667,52 @@ only the two withdrawn timer thresholds remain inconsistent
 (`.analysis/all-real-literal-binding-repaired-audit.json`). Canonical totals
 return to **1544 exact / 122483B**, **1509 authored / 121088B**. Historical
 results and withdrawal evidence remain unchanged.
+
+
+## Game-thread factory exact through actual thread shutdown (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **CreateGameThread at 0x00426910 is
+109B exact**, including all **eight** address fields. It allocates 0x78B,
+inlines the existing constructor, calls Config::ResetDefaults and memset,
+clears the first input-repeat array item at 0x004D59E8, invokes D3D9
+EvictManagedResources, sets frame flags bit 4 and replayMode +0x74, stores
+frame global 0x004B8954 and launches startup entry 0x00426420. Source:
+[GameThreadFactory.cpp](../src/GameThreadFactory.cpp). Fresh complete target
+and reference evidence: `.analysis/game-shutdown-current-span.txt`; all six
+incoming direct calls hit the entry, with no factory interior reference and
+three following INT3 bytes before 0x00426980.
+
+The initial natural factory is **107/109B**: the loader proc takes ESI and
+the result stays EDI. Linking the actual ThreadInf::Stop restores loader
+proc EDI and result ESI, giving 109B. The scalar input-state view still
+moves the zero store past vtable loads; using the existing `g_DwwKeyRepeat[0]`
+array view restores their observed order. This is an actual existing input
+array, with no fabricated address escape, volatile access, alignment storage,
+barrier or register hint. Private complete comparisons:
+`.analysis/game-thread-factory-{first,real-stop,array}-diff.txt`.
+
+The loader now aliases actual ThreadInf instead of maintaining a second
+partial class. Its typed startEntry/running/stopRequested fields replace
+proc/f10/f0c; the simplified probe Stop (100ms one-shot wait) is removed in
+favor of the maintained 200ms wait/retry/CloseHandle implementation. Its
+canonical **126B / sixteen fields** remain exact, with the call now bound
+to actual ThreadInf::Stop at 0x0046ACF0. An independent supplied ThreadInf
+receiver exercises the real generic operation in the factory probe.
+
+The complete recursive affected scope is **two owners / two cold contexts**,
+with **235B / 24 fields** exact and both receipts current. The factory
+six-TU context uses ordinary O2 constructor inlining, preserves /Ob1 for
+GuiLaserWave and CleanSmallWaveA, and keeps ThreadInf's existing ordinary
+O2 profile. All TUs retain /GL. No other existing exact source context
+consumes the changed loader header/source/probe. Producer/results:
+`.analysis/loader-factory-canonical.py`, its terminal log and per-owner
+JSON/error files; scope: `loader-factory-final-scope.json`.
+
+The source explicitly casts the maintained zero-argument startup entry to
+the launcher's thread-start pointer type. The exact comparison establishes
+the address supplied to the launcher; the original C++ pointer bridge and
+runtime ABI closure remain unproved, as for the existing startup entry.
+Canonical totals: **1545 exact / 122592B**, **1510 authored / 121197B**,
+**1695 mappings / 149 authored frontiers**. The 1233B shutdown body and
+20B self-deletion wrapper remain open; the latter's manual cleanup emits
+18B and does not justify unused stack storage.

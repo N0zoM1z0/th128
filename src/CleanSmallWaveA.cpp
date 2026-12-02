@@ -92,9 +92,9 @@ int CsaStartLoaderThread(unsigned (__stdcall *proc)(void *)) {
         ++g_CsaThreadCsDepth;
     }
     g_CsaLoaderThread.Stop();
-    g_CsaLoaderThread.proc = (void *)proc;
-    g_CsaLoaderThread.f10 = 1;
-    g_CsaLoaderThread.f0c = 0;
+    g_CsaLoaderThread.startEntry = proc;
+    g_CsaLoaderThread.running = 1;
+    g_CsaLoaderThread.stopRequested = 0;
     g_CsaLoaderThread.handle = (HANDLE)_beginthreadex(NULL, 0, proc, NULL, 0, &g_CsaLoaderThread.threadId);
     if (g_CsaFlags & 0x8000) {
         LeaveCriticalSection(&g_CsaThreadCs);

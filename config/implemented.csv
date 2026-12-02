@@ -1692,3 +1692,4 @@ th128::ClearShotTrackedTargetA
 th128::ClearShotTrackedTargetB
 th128::ShotCallbackNoOp
 th128::SetShotVelocityYFromOptionVm
+th128::CreateGameThread

@@ -649,6 +649,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425DD0,GtEnemyTimerMgr::ResetTimerAndLists,98,exact,100.00,gt-enemy-reset-timer-lists,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00425E40,th128::FrameThreadState::FrameThreadState,30,exact,100.00,game-thread-construct,linked-pe cold replay exact match (30B; both complete REL32 call identities)
 0x00426420,th128::GameThreadStartupEntry,5,exact,100.00,game-thread-startup-entry,Cold pinned VC10 RTM /GL replay; complete 5B primary PDB contribution and its REL32 jump to the real startup candidate; zero differences.
+0x00426910,th128::CreateGameThread,109,exact,100.00,game-thread-factory,"Cold VC10 /GL full 109B primary contribution, eight exhaustive fields and zero differences; real constructor, loader and ThreadInf::Stop context."
 0x00426980,GtGameThread::DestroyGlobal,38,exact,100.00,gt-game-thread-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426EA0,GtAnmClear::ClearRet1,35,exact,100.00,gt-anm-clear-ret1,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x00426ED0,th128::GameThreadFrameCallback,7,exact,100.00,gt-game-thread-draw-hook,Cold pinned VC10 RTM /GL replay; complete 7B primary PDB contribution and direct REL32 call identity; zero differences in the real player/frame context. Replaces the old source mapping without duplicate credit.
@@ -833,7 +834,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00434A70,AnmFogState::Enable,54,exact,100.00,anm-fog-enable,"Cold pinned VC10 RTM /GL /Ob1 /Oy- replay; complete 54-byte primary-TU PDB contribution, g_AnmManager DIR32 at +12 and real FlushSpriteBatch REL32 at +17; zero differences."
 0x00434AB0,AnmFogState::Disable,54,exact,100.00,anm-fog-disable,"Cold pinned VC10 RTM /GL /Ob1 /Oy- replay; complete 54-byte primary-TU PDB contribution, g_AnmManager DIR32 at +12 and real FlushSpriteBatch REL32 at +17; zero differences."
 0x00434BC0,CbgCheckReplayVersion,233,exact,100.00,cbg-check-replay-ver,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
-0x00434CB0,CsaStartLoaderThread,126,exact,100.00,csa_start_loader_thread,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00434CB0,CsaStartLoaderThread,126,exact,100.00,csa_start_loader_thread,Cold VC10 /GL complete 126B contribution / sixteen fields exact with actual ThreadInf and real Stop; two-owner affected closure passed.
 0x00434E50,th128::LoadingScreenState::Finish,93,exact,100.00,loading-screen-finish,Cold pinned VC10 RTM /GL replay; complete 93B primary PDB contribution and all eleven address fields; zero differences.
 0x00435370,th128::Zc2StageCamOwner::InitGameCameras,738,exact,100.00,zc2-init-game-cameras,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00435660,th128::Zc2InitMenuCameras,636,exact,100.00,zc2-init-menu-cameras,Exact VC10 /GL linked-PE match via compare-linked-function.py.

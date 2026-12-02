@@ -693,6 +693,7 @@ GtEnemyTimerMgr::ResetTimerAndLists,0x00425DD0,function
 th128::FrameThreadState::FrameThreadState,0x00425E40,function
 th128::RunGameThreadStartup,0x00425E60,function
 th128::GameThreadStartupEntry,0x00426420,function
+th128::CreateGameThread,0x00426910,function
 GtGameThread::DestroyGlobal,0x00426980,function
 GtGameThread::DestroySelf,0x004269B0,function
 th128::RunGameThreadFrame,0x004269D0,function

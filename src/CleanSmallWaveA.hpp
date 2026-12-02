@@ -1,6 +1,7 @@
 #pragma once
 
 #include <windows.h>
+#include "ThreadInf.hpp"
 
 namespace th128 {
 
@@ -54,17 +55,7 @@ struct CsaAnmManager {
     CsaAnmVm *GetVmById(int id);
 };
 
-struct CsaThreadInf {
-    unsigned char pad00[0x04];
-    HANDLE handle;
-    unsigned int threadId;
-    int f0c;
-    int f10;
-    unsigned char pad14[0x04];
-    void *proc;
-
-    void Stop();
-};
+typedef ThreadInf CsaThreadInf;
 
 struct CsaScoreData {
     unsigned char pad00[0x338e];
