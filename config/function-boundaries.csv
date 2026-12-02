@@ -1573,7 +1573,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044F6A0,0x0044F721,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0044F6A0..0x0044F721 (130 bytes) ends with ret; then padding-then-start 0x0044F730; WEAK: no call, jump, pointer or vtable reference found"
 0x0044F730,0x0044F79C,reviewed,high,pbg-archive-close-boundary,Complete 109-byte body between CC padding; no interior references.
 0x0044F7A0,0x0044F7C1,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0044F7A0..0x0044F7C1 (34 bytes) ends with ret; then padding-then-start 0x0044F7D0; WEAK: no call, jump, pointer or vtable reference found"
-0x0044F7D0,0x0044F917,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0044F7D0..0x0044F917 (328 bytes) ends with ret; then padding-then-start 0x0044F920
+0x0044F7D0,0x0044F917,reviewed,high,archive-entry-complete-span,"Complete attested 328B body with three RET 0xC exits; two registered direct entry calls at 0x00469D06 and 0x004503CA, no registered external interior reference; eight following INT3 bytes before 0x0044F920."
 0x0044F920,0x0044F952,reviewed,high,pbw-archive-get-entry-size-boundary,0x0044F920..0x0044F952
 0x0044F960,0x0044F994,reviewed,high,pbw-archive-find-entry-boundary,0x0044F960..0x0044F994
 0x0044F9A0,0x0044FB1F,reviewed,high,archive-header-complete-span,"Complete attested 384B body with three RET 4 exits; one registered direct entry call at 0x0044F631, no registered external interior reference; adjacent next function begins at 0x0044FB20. The old callx2 inventory count is superseded by this complete-span query."

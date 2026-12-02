@@ -11338,6 +11338,87 @@ header mismatch. Canonical receipts remain untouched and current.
 
 A useful next investigation is the adjacent **328B ReadEntry**: the target
 has a found-entry block immediately after its lookup, whereas the current
-323B candidate places it after the common error path and merges the two key
-byte loads. Review its whole span before trying a natural lookup/helper
-organization. Header literal validation and knowledge alone add no exact bytes.
+323B candidate places it after the common error path and computes a shared
+base for two separate key-byte loads. Review its whole span before trying a
+natural lookup/helper organization. Header literal validation and knowledge alone add no exact bytes.
+
+
+## Archive entry frontier: full 328B and twelve field identities (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **Archive::ReadEntry,
+0x0044F7D0..0x0044F917**, now has a complete **328/328B** candidate with all
+**12/12 field identities**. It remains **nonexact**: four early relocation
+positions differ, and the whole normalized comparison has **166 byte
+differences**. No cropped prefix, similarity score or source presence earns
+credit; totals remain **1549 exact / 124150B**. Evidence:
+[complete field/extent comparison](../.analysis/archive-entry-natural/remaining-frontier-fields.json),
+`canonical-pbg-archive-read-entry.err`, `canonical-results.json` and
+`canonical.log` under `.analysis/archive-entry-natural/`.
+
+The natural maintained source computes filename length before initializing
+its cursor/checksum, reduces the byte checksum in place, directly accesses
+the four cipher-table fields, and assigns the result separately in the
+compressed/uncompressed branches. No helper, label, profile, ABI declaration,
+forced-inline annotation or padding is added. Codec/stream provider sources
+and per-TU profiles are unchanged; every LTCG owner retains /GL. These
+operations improve target state and addressing, without claiming the original source spelling is known.
+
+A correction to the earlier interpretation matters: the old 323B candidate
+already performed **both byte loads**. It first formed the table-element
+address with LEA, then loaded key and step through that base. Its eleven
+fields therefore lacked an independent **absolute +1 relocation**, not the
+step-byte read itself. Direct field expressions recover all four absolute
+member fields at **+0/+1/+4/+8**, including the target's indexed addressing.
+The earlier field inventories and results remain untouched; the claim that
+the byte loads were merged is withdrawn.
+
+Eight field positions now also agree; the four moved fields are:
+
+| Field | Target offset | Candidate offset |
+| --- | ---: | ---: |
+| malloc call | 90 | 130 |
+| error-message address | 153 | 71 |
+| DebugPrint call | 158 | 76 |
+| error-path free call | 171 | 89 |
+
+The target puts its found-entry block immediately after lookup, and the
+common error block between data reading and decoding. The candidate places
+the error block before the found block. Entry/size register roles and some
+later registers also differ. Equal complete extents and exhaustive identity
+counts therefore still fail the canonical field-position gate.
+
+[Fresh complete-span review](../.analysis/archive-entry-next-full-span.txt)
+decodes all 328B: three RET 12 exits, two registered direct entry calls
+(**0x00469D06 / 0x004503CA**), no registered external interior reference, and
+eight following INT3 bytes. The nearby 53B standalone lookup has the same
+search algorithm; that supports a helper hypothesis, not original inline
+ownership. [Error-message bytes](../.analysis/archive-entry-natural/error-message-bytes.txt)
+verify all **18 bytes**, including CR/LF/NUL, at **0x004A478C**.
+`literal-identities.json` additionally verifies complete payloads in the
+canonical PE (18-byte error message and two-byte open mode).
+
+Private full-source models/observations remain in this directory:
+`lookup-direct-fields` and `found-label` give identical **327B / 12 fields**;
+`length-before-checksum` also gives 327B with different register roles;
+`branch-result` and `length-before-cursor` give **329B / 12**;
+`reduced-checksum` gives the maintained **328B / 12** frontier;
+`read-decode-phases` produces its identical normalized listing. The first
+model cold-builds five TUs; subsequent trials rebuild only the private primary
+and reuse frozen providers. All private results remain `accepted_exact=false`.
+The unneeded helpers/labels are not adopted. Do not repeat these models
+without new dataflow evidence.
+
+The complete affected cold comparison covers **ten owners / three contexts**:
+eight previous exact claims remain exact (six archive lifecycle/directory
+owners, 274B decryptor and 443B decoder). ReadHeader remains **396/384B /
+14 identities** and is rejected; ReadEntry is rejected as above. Current
+codec evidence is `canonical-decrypt-blocks.json` and
+`canonical-lzss-decompress.json` in this directory. All three receipts are
+current; no unrelated replay, match-ledger addition or progress regeneration
+is needed. Native data/product closure remains separate.
+
+A useful next source hypothesis is the **TH128-local exact decryptor's**
+retained block end, reused backward cursor, and size/cursor/limit update order
+applied to the separate 271/274B score encoder. Read its earlier 291/280/315B
+failed loop models first; this local compiler evidence justifies a new
+candidate, not a repeat of the old loop/count spellings.

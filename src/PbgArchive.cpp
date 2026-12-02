@@ -129,18 +129,27 @@ void *Archive::ReadEntry(const char *entryName, void *destination)
                 }
                 if (file->Seek(entry->offset, FILE_BEGIN) && file->Read(packed, packedSize) != 0)
                 {
-                    unsigned char sum = 0;
+                    int length = strlen(entry->name);
                     const char *cursor = entry->name;
-                    for (int length = strlen(cursor); length != 0; --length)
+                    unsigned char sum = 0;
+                    for (; length != 0; --length)
                     {
                         sum += *cursor++;
                     }
-                    const ArchiveCipherKey &key = g_ArchiveCipherKeys[(unsigned char)(sum % 8)];
-                    DecryptBlocks(packed, packedSize, key.key, key.step, key.block, key.limit);
-                    unsigned char *result = packed;
+                    sum %= 8;
+                    DecryptBlocks(packed, packedSize,
+                                  g_ArchiveCipherKeys[sum].key,
+                                  g_ArchiveCipherKeys[sum].step,
+                                  g_ArchiveCipherKeys[sum].block,
+                                  g_ArchiveCipherKeys[sum].limit);
+                    unsigned char *result;
                     if (packedSize != size)
                     {
                         result = DecompressLzss(packed, packedSize, (unsigned char *)destination, size);
+                    }
+                    else
+                    {
+                        result = packed;
                     }
                     if (packed != destination && packed != NULL)
                     {

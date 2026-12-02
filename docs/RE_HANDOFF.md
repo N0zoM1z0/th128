@@ -1,16 +1,18 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Six private ReadHeader models are rejected
-(**392 / 394 / 396 / 393 / 396 / 396B** versus 384B), all with fourteen
-fields. The maintained 396B source and all canonical receipts stay unchanged.
-The fresh full-span query corrects the old entry-reference count to one;
-its complete two-byte open-mode literal is also verified. No exact credit is
-added. Details and failed commands are in the latest Knowledge Base section.
+Updated **2026-12-02**. ReadEntry now has a complete **328/328B**
+frontier and **12/12 field identities**, with four early field positions and
+**166 normalized bytes** still different. It is explicitly rejected; no exact
+credit is added. The complete affected **ten-owner / three-context** cold
+comparison retains all eight existing exact claims. Current evidence is
+`.analysis/archive-entry-natural/`; all three receipts are current.
 
-Checkpoint **cc9f7a0** recovered the **274B decryptor / three fields**;
-its complete ten-owner / three-context comparison retains seven older exact
-owners, including the **443B decoder** from **b4d1e8c**. The **762B compressor**
-from **b2b9175** has no changed input and remains current.
+Header investigation checkpoint **3a396f7** records six rejected natural
+models (392/394/396/393/396/396B versus 384B), fresh full-span/reference review
+and its complete open-mode literal. Header source stays at **396B**.
+The 274B decryptor from **cc9f7a0**, 443B decoder from **b4d1e8c**, and separate
+762B compressor from **b2b9175** remain exact. The compressor has no changed
+input and was not replayed.
 
 Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
 Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
@@ -87,7 +89,7 @@ Details are in the Knowledge Base section “LZSS compressor recovered: 762B exa
 `src/Lzss.cpp` now matches the adjacent decoder's complete **443B** and
 all four fields: malloc at offset 28 and the history global at offsets
 188/382/390. Canonical evidence is
-`.analysis/decrypt-blocks-scalar/canonical-lzss-decompress.json`,
+`.analysis/archive-entry-natural/canonical-lzss-decompress.json`,
 `canonical-results.json` and `canonical.log`; all three current receipts are
 valid. Direct scalar bit macros replace the borrowed-state force-inline
 helper. The unused `g_ProbeDecoder` pointer is removed from the archive probe.
@@ -104,7 +106,7 @@ registered entry data reference. The private no-escape model already gave
 three REL32 fields: malloc at **+72**, memcpy at **+115**, free at **+255**.
 The AL key, five stack arguments and common RET 20 arise naturally under the
 unchanged archive context. Canonical evidence is
-`.analysis/decrypt-blocks-scalar/canonical-decrypt-blocks.json` and the
+`.analysis/archive-entry-natural/canonical-decrypt-blocks.json` and the
 current `build/match-linked/BlockCipherInArchive` receipt.
 
 The source initializes the copy length before tail calculation, reuses the
@@ -123,28 +125,40 @@ The boundary ledger's old two-return description is corrected.
 The related frontier recipes were repaired in the decoder checkpoint from
 complete attested spans; the two old archive recipes named unrelated
 code/tables. Current full observations are
-`.analysis/decrypt-blocks-scalar/remaining-frontier-fields.json` and its log:
+`.analysis/archive-entry-natural/remaining-frontier-fields.json` and its log:
 
 | Frontier | Complete candidate / target | Fields |
 | --- | --- | --- |
 | `pbg-archive-read-header` | **396 / 384B** | All **14 / 14** identities, differing offsets/lifetimes. |
-| `pbg-archive-read-entry` | **323 / 328B** | **11 / 12**; no separate cipher-key step (+1) load. |
+| `pbg-archive-read-entry` | **328 / 328B** | **12 / 12** identities; four early field positions and 166 bytes differ. |
 
 ReadHeader remains **396/384B**. Its target keeps size in EBX, packed data
 in EDI and offset on the stack; all six tested models fail to recover those
-lifetimes. Current-source callee diagnostics prove that both codec bodies
-already give complete zero-difference observations in this consumer context:
+lifetimes. The pre-entry-update callee diagnostics are preserved in
 `.analysis/archive-header-natural/callee-context-observations.json`.
 Do not repeat the cleanup/early-size/direct-header/offset-assignment models
-without new evidence. Private sources, full field inventories and whole
-listings use the model names in the latest Knowledge Base section.
+without new evidence.
 
-Next inspect **ReadEntry, 0x0044F7D0..0x0044F917**: found-block ordering and
-separate key/step byte loads remain open. The next useful command is
-`scripts/repo-python scripts/ghidra.py query .analysis/archive-entry-next-full-span.txt review_span 0x0044F7D0 0x0044F917`.
-A natural lookup/helper model needs target evidence; no ABI/profile hint is
-justified. The score encoder at 0x00469B20 remains a separate **271/274B**
-frontier.
+ReadEntry now computes length before cursor/checksum initialization, reduces
+sum in place, uses direct table-member access and separate result branches.
+There are no new helpers or labels. The old eleven-field form already read
+both key bytes via a computed base: the missing item was an independent
+absolute +1 field, not a missing/merged byte load. Full field/extent evidence:
+`.analysis/archive-entry-natural/remaining-frontier-fields.json`. Target
+malloc/message/logger/error-free offsets **90/153/158/171** are currently
+**130/71/76/89**; eight other field positions agree. The entry/size registers
+and found/error block order remain different. Do not count this as exact.
+Private helper, found-label, checksum-order, result-branch and read/decode-phase
+models are retained; the final phase model repeats the maintained 328B body.
+The latest Knowledge Base section lists the commands and failures.
+
+Next revisit the separate **271/274B score encoder** using the now-exact
+TH128 decryptor's retained block end, reused backward cursor and
+size/cursor/limit updates as a local source hypothesis. First read the older
+291/280/315B failures in `.analysis/score-cipher-loop/` and the score-persistence
+Knowledge Base section. The next useful command is
+`sed -n '1,125p' src/BlockCipher.cpp src/ScoreCipher.cpp`.
+Do not replay these unchanged archive contexts for encoder-only analysis.
 
 The reset aliases still overlap real tree members: 0x004D0AB0 is
 sentinel.right, and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Correct

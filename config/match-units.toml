@@ -1294,7 +1294,7 @@ linkages = [
 ]
 
 [units.pbg-archive-read-entry]
-frontier = true # 323/328B; 11/12 fields, missing a separate key.step (+1) load; found/error block order and registers differ
+frontier = true # 328/328B; all 12 identities; four early field positions, block order and register roles still differ
 artifact_kind = "linked-pe"
 source = "src/PbgArchive.cpp"
 inputs = ["src/PbgArchive.hpp", "src/PbgFile.hpp", "src/DebugLog.hpp", "src/BlockCipher.hpp"]
