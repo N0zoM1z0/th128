@@ -1,10 +1,14 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Score persistence checkpoint **aaa0ccc** adds two
-complete maintained frontiers: Save **826/839B, 39/39 fields**, encoder
-**271/274B, 3/3 fields**. Both complete canonical comparisons reject the
-extent; both receipts are current and all field identities agree. The full
-filename and CP932 error payload agree. No exact credit is added.
+Updated **2026-12-02**. LZSS node deletion at 0x00450CD0 is newly
+**79B exact / seven fields** with real tree-operation providers and the
+attested ECX-node fastcall interface. Only this new three-TU canonical
+context was cold-built; old exact inputs remain unchanged.
+
+Score persistence checkpoint **aaa0ccc** retains two complete frontiers:
+Save **826/839B, 39/39 fields**, encoder **271/274B, 3/3 fields**. Their
+receipts remain current. Three further private encoder loop models fail
+(291B, 280B, 315B) and are not adopted. No score exact credit is added.
 
 Shutdown source/recipe remain checkpoint 239fdb8: **1233/1233B,
 125/124 fields**, nonexact. Its ignored canonical cache still contains the
@@ -15,8 +19,8 @@ ECL/drafts and private state remain preserved.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1545 exact / 122592B**, including **1510 authored / 121197B**.
-There are **1698 source mappings / 152 authored frontiers**. Native Windows
+**1546 exact / 122671B**, including **1511 authored / 121276B**.
+There are **1699 source mappings / 152 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -28,6 +32,7 @@ remain withdrawn; the private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
+| `LsLzssDeleteNode`, 0x00450CD0 | **79B exact**, all seven fields, real Contract/Find/Replace implementations. |
 | `th128::SaveMotherScores`, 0x00443040 | **826/839B**, all 39 field identities; route-loop registers/positions differ. |
 | `th128::EncryptScoreBlocks`, 0x00469B20 | **271/274B**, all three call identities; natural AL key/RET 20, end-pointer lifetime remains different. |
 | `th128::ShutdownGameThread`, 0x00426430 | **1233/1233B**, 125/124 fields; full extent, nonexact; one extra LeaveCriticalSection IAT load and register/position differences. |
@@ -44,6 +49,32 @@ remain withdrawn; the private Increment candidate does not grant credit.
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
+
+## Current LZSS compression work
+
+`src/LzssTreeErase.cpp` / unit `lzss-delete-node` completes the recursive
+79B helper with the whole tail jump, all four DIR32/three REL32 fields,
+and the original self-call displacement. Canonical evidence is
+`.analysis/lzss-erase/canonical-result.json`; its receipt is current.
+The cdecl private model is 87B; the actual ECX/no-stack interface recovers
+79B without changing any provider. No replay is needed for docs-only work.
+
+The next useful target is the **762B compressor, 0x00450560..0x00450859**.
+A new complete contiguous attested dump retains all 12 bytes omitted by
+Ghidra's sparse body ranges: `.analysis/score-compression-full-span.txt`.
+Its tree dependencies now all have exact owners, including AddString,
+Contract, Replace, FindNext and Delete. Inspect the full serialization,
+tree updates and bit writer before adding the compressor source. Next:
+
+```bash
+rg '^0x00450[5678]' .analysis/score-compression-full-span.txt
+```
+
+The reset globals overlap real tree members: 0x004D0AB0 is sentinel.right,
+and 0x004B8AB4/+4/+8 are node[1].parent/left/right. Reuse one real tree view
+in a future shared native context; separate symbolic aliases do not establish
+data/product closure. The score contexts still retain the reviewed opaque
+compressor boundary. Existing provider headers/sources have not been changed.
 
 ## Current score persistence frontier
 
@@ -67,8 +98,9 @@ RET 20. Its initialization closely follows the target; remaining differences
 include block-length reloads, loop alignment/scheduling and cursor lifetime.
 Target stores a block end separately at [EBP-4], then copies it to the next
 cursor at [EBP-8] at the loop bottom. The 271B candidate advances the cursor
-at block entry. Recover that natural source lifetime next, without artificial
-storage or register constraints. The next useful command is:
+at block entry. Further source work needs new lifetime/caller evidence.
+Independent for counters, guard changes and precomputed pass counts have
+now failed. The retained comparison is:
 
 ```bash
 scripts/repo-python scripts/diff-linked-target.py build/match-linked/ScoreCipher '?EncryptScoreBlocks@th128@@YGPAEPAEHEEHH@Z' 0x00469B20 274

@@ -1165,6 +1165,7 @@ Pbg::DecompressLzss,0x00450860,function
 LsLzssResetVars,0x00450A20,function
 LsLzssInitTree,0x00450A50,function
 th128::Bz2LzssAddString,0x00450A90,function
+LsLzssDeleteNode,0x00450CD0,function
 LsLzssContractNode,0x00450D20,function
 PbwLzssReplaceNode,0x00450D70,function
 LsLzssFindNextNode,0x00450E00,function

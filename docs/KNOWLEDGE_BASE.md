@@ -10954,3 +10954,56 @@ model is adopted. See `score-save-real-checksum-*` and
 `score-save-local-checksum-*`; complete field diagnostics accompany both.
 Do not repeat these models or change the exact checksum provider's profile
 without new target evidence.
+
+## Encoder loop lifetime models rejected (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM / the same five-TU encoder context:
+independent scoped `for` counters with a nonnull outer allocation branch
+give 291/274B. Restoring the observed early failure return gives 280/274B,
+with three fully decoded call fields and the correct identities. Computing
+both pass counts before the first loop gives 315/274B, again with all three
+identities, and increases register pressure. These are complete failed
+models; none is adopted. Source/build/diffs and full field observations for
+the latter two are in `.analysis/score-cipher-loop/`. The maintained
+271B encoder and both canonical score receipts remain unchanged. Do not
+repeat guard/counter-scope/precomputed-count variants without new evidence.
+
+## LZSS recursive node deletion: 79B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **LsLzssDeleteNode, 0x00450CD0,
+79B**, is exact in canonical unit `lzss-delete-node`. The cold three-TU
+context has the new erase owner, a direct generic operation and the real
+LzssStreamHelpers implementation. Existing source/headers/profiles and
+legacy probe caches are unchanged; no old exact consumers need rebuilding.
+All four absolute fields and three external control-transfer fields replay
+with zero byte differences over the complete primary-TU PDB contribution.
+The self-recursive displacement remains an ordinary compared instruction.
+
+The [attested tree review](../.analysis/score-compression-tree-review.txt)
+shows one external entry call plus self recursion, no external interior
+entry and one INT3 after the terminal tail jump. Both the compression call
+at 0x004507B8 and the recursive call put the node index in **ECX**, with no
+stack argument. An ordinary cdecl model is 87B with a stack parameter;
+the accurately declared `__fastcall` interface recovers the whole 79B body.
+The called Contract/Find/Replace functions remain real implementations and
+supply their private ESI/EDX, EAX and EAX/EDX interfaces naturally under /GL.
+No register hint, dummy operation, address escape or fake helper is added.
+
+Deletion returns immediately for a detached node, contracts a missing-child
+node, or finds its predecessor, recursively deletes it and tail-calls node
+replacement. The shared `g_LsTree[0x2001]` physical view covers the target's
+8192-slot window plus sentinel node. Evidence: [canonical result](../.analysis/lzss-erase/canonical-result.json),
+its build log/receipt in `build/match-linked/LzssTreeErase`, and the private
+87B diagnostic `.analysis/lzss-erase/diff.txt`. This adds exactly **one
+79B authored claim**; it does not prove a runnable compressed-save product.
+
+The next compression owner is the complete **0x00450560..0x00450859,
+762B** span. Its Ghidra body omits 12 physical alignment bytes; the new
+[full contiguous review](../.analysis/score-compression-full-span.txt) retains
+them. AddString (567B), Contract (80B), Replace (134B), FindNext (49B) and
+now Delete (79B) already have exact owners. The reset stores also identify
+shared tree fields: 0x004D0AB0 is sentinel[0x2000].right, while
+0x004B8AB4/+4/+8 are node[1].parent/left/right. They must not become
+independent data allocations in a future shared native product. The 762B
+compressor itself remains an opaque boundary in the score context; no source
+or exact credit for it is claimed yet.
