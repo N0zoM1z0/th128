@@ -1,14 +1,14 @@
 #pragma once
 #include "Chain.hpp"
 #include "AnmManager.hpp"
-#include "BulletHelpers.hpp"
+#include "BulletEntryLifecycle.hpp"
 #include "ItemLaserHelpers.hpp"
 namespace th128 {
 struct DebugMenuBulletPool {
     unsigned int flags, unknown004;
     ChainElem *calcElement, *drawElement;
     unsigned char unknown010[0x64 - 0x10];
-    BulletItemMini entries[0x7D1];
+    BulletEntryLifecycle entries[0x7D1];
     AnmResource *resource;
     ~DebugMenuBulletPool();
 };

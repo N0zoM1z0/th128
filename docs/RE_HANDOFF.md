@@ -30,6 +30,21 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest bullet-entry lifetime checkpoint
+
+`src/BulletEntryLifecycle.cpp/.hpp` supplies exact **74B construction**
+at 0x00408120 and **63B destruction** at 0x00408170. Empty special-member
+bodies operate on two real GuiVmStorage members and 17 timer members;
+13 timer-bearing rows have the observed 0x48 stride. Other row fields and
+original type names remain unknown. The flat older BulletItemMini destructor
+remains unbanked with eleven ordinary differences.
+
+`DebugMenuOwnedPools.hpp` now uses the actual entry array. Three cold
+families pass **nine owners / 1256B / 110 fields**, preserving all seven
+accepted consumers and adding only the new **137B** pair. Evidence:
+`.analysis/bullet-item-lifetime/canonical-results.json` and
+`canonical-replay.log`. Shared normal-COFF AnmVm source/profile is unchanged.
+
 ## Latest construction/deletion checkpoint
 
 `src/DebugMenuConstruction.cpp` now supplies the exact **155B constructor**,
@@ -227,12 +242,11 @@ functions at those entries; the successful explicit 130B physical review is
 and classified as compiler-generated.
 
 Construction, destruction and their allocation/deletion consumers now agree
-on the real member model. The next useful scope is the existing **63B bullet
-entry destructor at 0x00408170**, whose actual source is already a provider
-in this family but has no canonical source mapping. Review is complete in
-`.analysis/menu-lifecycle/owned-managers-review.txt`. Use a primary
-BulletHelpers context that preserves the real array-destructor callback; do
-not introduce a fabricated callback body or shorten ownership checks.
+on the real member model, including the bullet entry lifetime. Next inspect
+the bullet-pool factory **0x00408450 / 197B** and global release
+**0x00408540 / 29B**. The existing factory is exact through an older opaque
+entry view; the real pool/entry type can now replace that context. Review
+both target owners before editing, and retain complete callback identities.
 
 The large Update/Draw gaps still need source/caller evidence rather than
 repeating their recorded controls. The unlink C-interface hypothesis remains

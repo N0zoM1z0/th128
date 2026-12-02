@@ -16,6 +16,41 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Bullet entry lifetime from actual members: 137B exact (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: constructor **0x00408120 /
+74B** and destructor **0x00408170 / 63B** reproduce their complete owners
+and all **four REL32 fields**. Both special-member bodies are empty: actual
+VM and timer members generate the target instructions. The changed pool
+header requires seven accepted consumers; three cold families compare
+**nine owners / 1256B / 110 fields**, preserving those seven matches.
+[Canonical comparisons](../.analysis/bullet-item-lifetime/canonical-results.json),
+[cold replay](../.analysis/bullet-item-lifetime/canonical-replay.log).
+
+The attested constructor calls AnmVm construction at +8 and +0x4F0, then
+initializes 13 timer flags at 0x48 stride and four further flags at +0x1148,
++0x1174, +0x1194 and +0x11A8. `BulletEntryLifecycle` models two real
+GuiVmStorage members, 13 timer-bearing rows and those four ZunTimers.
+The row's other fields and original type names remain unknown; its reserved
+bytes express observed layout, not inserted code padding.
+[Constructor and array-callback reference](../.analysis/bullet-item-lifetime/ctor-review.txt).
+
+Reverse member destruction frees/clears +0x99C before +0x4B4, matching all
+63 bytes. The older flat BulletItemMini pointer-cleanup body binds both
+free calls but has eleven ordinary byte differences: the compiler loads
+the second pointer before clearing the first. Actual member ownership fixes
+that scheduling without added statements or compiler controls. The flat
+definition remains unchanged and is not accepted as this owner's source.
+[Flat comparison](../.analysis/bullet-item-lifetime/flat-observations.json),
+[member comparison](../.analysis/bullet-item-lifetime/members-build.log),
+[destructor physical review](../.analysis/menu-lifecycle/owned-managers-review.txt).
+
+`DebugMenuOwnedPools.hpp` now uses this actual entry type for its 2001-entry
+array; size and offsets remain unchanged. Existing construction/deletion
+contexts replace the flat provider with this source. AnmVm remains the same
+normal-COFF provider and all owner profiles are retained. Only the new
+74/63B pair adds exact credit; the seven replayed owners do not.
+
 ## Menu construction and ordinary deletion reconciled (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM: real-member construction **0x00410FA0 /

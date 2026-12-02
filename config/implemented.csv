@@ -1775,3 +1775,5 @@ th128::ReleaseDebugMenuOwner
 th128::DebugMenuLifecycle::~DebugMenuLifecycle
 th128::DebugMenuBulletPool::~DebugMenuBulletPool
 th128::DebugMenuLifecycle::ScalarDeletingDestructor
+th128::BulletEntryLifecycle::BulletEntryLifecycle
+th128::BulletEntryLifecycle::~BulletEntryLifecycle
