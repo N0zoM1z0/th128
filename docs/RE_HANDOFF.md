@@ -56,6 +56,11 @@ Current enemy-frame/composer/pair-step/item candidates are 4438/276/577/945B.
 The world creator's 228B/one-byte frame difference is the old known frontier.
 No unrelated context was replayed, and no compile is running at this checkpoint.
 
+A private local member-pointer call control yields aligned ESP frames but
+**404/373/103B** owners with normal ECX entries; all strict comparisons fail.
+It is not adopted. Evidence: `.analysis/core-motion/member-observations.json`.
+Keep the canonical direct-call probe and the existing profiles.
+
 The separate PlayerUpdateMotion view still declares its update interface;
 joining this real shared provider requires a consistent private type/caller
 model first. Another bounded source of caller evidence is the unmaintained

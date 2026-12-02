@@ -4230,6 +4230,20 @@ leaves the large owners at 360/333B and makes the quantizer 88B; rejected.
 [floorf control](../.analysis/core-motion/floorf-observations.json).
 Original TU/profile identity remains open; no exact credit is inferred.
 
+One further private probe invokes all three methods through ordinary local
+member-function pointers, following the existing core probe's ResetScale
+pattern. With the same source and `/Ob1` profile, VC10 now emits **AND ESP,-64**
+for all three, but keeps normal ECX entry receivers. Complete contributions
+become **404B / 373B / 103B**, still 14/14/5 decoded fields. The quantizer
+adds ESI save/setup/restore around its normal entry; the target instead
+receives ESI directly. ApplyPosition reaches the target length but its zero
+literal field is +346 rather than +345 and complete field acceptance fails.
+All three strict comparisons reject. This demonstrates an address-use effect
+on frame generation, not the target's original pointer usage or ABI. The
+canonical direct-call probe and its 360/333/86B frontiers are unchanged.
+[Member-pointer results](../.analysis/core-motion/member-observations.json),
+[probe source](../.analysis/core-motion/member-context.cpp).
+
 The changed shared source/header and old probe have a complete affected
 scope of **33 owners / 14 contexts**, including **10 accepted owners**.
 Their serial cold build/comparison is recorded in
