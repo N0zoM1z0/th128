@@ -4184,6 +4184,43 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## StageFog addition controls do not change the remaining load order (2026-12-02)
+
+TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`, complete
+`StageFogStep::Step` at `0x004068F0` (735B): the pending derived-value
+constructor control produces **628B**, so complete PDB ownership rejects it
+before field replay. It does not transfer the successful ANM constructed
+vector approach to fog. Source, driver, receipt and result are retained in
+`.analysis/stage-fog-constructed-value/` and
+`build/wip/StageFogConstructedValue/`.
+
+Two separate natural controls preserve 735B and pass all 16 field identities,
+but retain the same **16 byte differences**, at offsets 157..168, 170..171,
+360 and 363. Swapping only `f0 + rhs.f0` in the inline addition body and
+swapping the mode-7/final-mode-17 call operands produce identical owner SHA-256
+`b1aca6914151be6db498a4fa03bd9d5b604567f1e11c84ba04e928e19c08d1f2`.
+Thus ordinary operand reversal is normalized away in these linked contexts.
+Sources, cold-build drivers and full replay results:
+`.analysis/stage-fog-f0-order/` and `.analysis/stage-fog-call-order/`;
+artifact families: `build/wip/StageFogF0Order/` and
+`build/wip/StageFogCallOrder/`. No canonical source or exact claim changed.
+
+A value-parameter helper `AddFogValues(const StageFog &left, StageFog right)`
+used for the two additions involving a start copy also preserves 735B and
+all 16 fields, with precisely the same 16 differences. This does not establish
+the original parameter ABI; it only rules out that isolated copy-timing
+control. Evidence: `.analysis/stage-fog-value-argument/{build.py,result.json}`
+and `build/wip/StageFogValueArgument/`.
+
+A final derived-value control moves `PackRgba()` out of the six-float
+constructor and calls it on the named constructed result before returning.
+It also produces **628B**, rejected on complete owner size; keeping packing
+outside that constructor does not recover the needed expansions. Evidence:
+`.analysis/stage-fog-value-pack/` and `build/wip/StageFogValuePack/`.
+Further operand-spelling controls have little support from these results;
+the unresolved question is which natural source/context changes the first
+load's scheduling while retaining the required inline expansions.
+
 ## BossDead and BossEscape restart eight VM slots (2026-11-30)
 
 TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: both complete 202B

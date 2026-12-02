@@ -1,7 +1,8 @@
 # TH128 reconstruction handoff
 
 Prepared on **2026-12-02**. The operator stopped the reconstruction goal to
-prepare this handoff. No new reconstruction experiment is queued. Current
+prepare this handoff. Reconstruction has since resumed; the StageFog controls
+below are complete, with no build running. Current
 counts and exact bytes come from [PROGRESS.md](PROGRESS.md) and the canonical
 ledgers; this note keeps the restart state and useful next work.
 
@@ -64,7 +65,7 @@ also remain accepted in their two small families.
 | --- | --- |
 | ANM Mode0 / Mode23 corners | Best private parent-getter model: full **1209B / 44 differences**, **1020B / 34 differences**, all remaining gaps are x87 operand order. Source/driver: `.analysis/anm-view-parent-getter/`; diffs: `.analysis/anm-view-typed/parent-getter-Mode{0,23}-diff.txt`. Scalar-add and typed-corner controls did not improve it. |
 | Rotated sprite wrappers / Mode1 | Target Mode1 is **623B**, FSINCOS, RET 4. A consistent private stdcall control reaches both target wrapper lengths (**48B**) but leaves **31 ordinary differences each**, with different corner registers and field positions. Keep frontier status; do not adopt merely for length. `.analysis/anm-mode1-cleanup/`; knowledge checkpoint `dec392c`. |
-| StageFog Step / vector transition | StageFog target **735B**, maintained candidate has 16 raw byte differences at two addition sites. `.analysis/stage-fog-constructed-value/` contains a prepared derived-value control that **has not been compiled**. Best independent vector helper: **783B / 26 differences**, `.analysis/vector-free-mode17/`. |
+| StageFog Step / vector transition | StageFog target **735B**, maintained candidate has 16 raw byte differences at two addition sites. Five completed controls did not improve it: derived construction and separate packing give **628B**; f0 reversal, call reversal and a value-argument helper retain **735B / 16 differences**, including all 16 fields. See the 2026-12-02 StageFog knowledge entry and `.analysis/stage-fog-{constructed-value,f0-order,call-order,value-argument,value-pack}/`. Next investigate source/context affecting load scheduling; avoid repeating these spelling controls. Best independent vector helper: **783B / 26 differences**, `.analysis/vector-free-mode17/`. |
 | OpenPath / archive | Best joined private OpenPath is **442/445B**, 34 resolved identities, 243 differences: `.analysis/open-path-natural/external-failure.cpp`, `distinct-unit.json`, `trial-summary.json`. FileSystem uses `DebugLog46C320`; Archive uses `DebugPrint`. Earlier visibility, logger and label controls are recorded; do not repeat them. |
 | ResourceFile::Open | Canonical frontier `pbg-resource-open`, **173B / 47 differences**. Nested error labels and break loops merge two exits and emit 155B. Sources/evidence: `.analysis/resource-file-natural/`, `.analysis/resource-nested-label/`. Next inspect source flow that places shared failure cleanup before the copy block. |
 | TextImage / GdiFont | Genuine std::string member lifetime is used; destructor/recreation are exact, while constructor, setter and drawing remain frontiers. `_Grow` visibility and extra ESP alignment are open. `.analysis/gdi-font-construction/`; explicit string instantiation and RECT-member controls failed. Alpha blend stays a maintained **645B / 217-difference** frontier. The later private **647B** model recovers frame slots but still differs in 4444 arithmetic and physical alignment: `.analysis/text-blend-natural/sharedpitch-diff.txt`, `handoff-observations.json`. It was not adopted. |
