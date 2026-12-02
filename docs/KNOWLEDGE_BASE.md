@@ -4184,6 +4184,52 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Two real screen-effect contexts do not recover the retained Chain call (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM, `StartBombEffect` target **478B**: adding the
+existing generic `Ow10ScreenEffect::Start` TU with its established profile
+leaves the complete candidate at **532B / 21 fields**, including the expanded
+Chain registration. The activation consumer remains **159B / eight fields /
+zero differences**. Private evidence:
+`.analysis/bomb-effect-callers/{unit,inputs,result}.json` and `relink.py`.
+Only the added OpusWave10 TU was compiled; the primary and five supports
+were copied from the current verified canonical receipt and hash-checked.
+
+A separate natural inline view of the existing generic screen-effect factory
+and full Start body, replacing the manually expanded shake block with
+`Ow10CreateScreenEffect(8, 2, 10, 60, 30, 0)`, instead gives **361B / 17
+fields**. Its allocation/clear expands, but the large Start body remains
+a call; the target's fixed shake setup is absent from this owner. Its
+activation consumer still passes complete 159B/eight-field replay. Evidence:
+`.analysis/bomb-effect-generic/`, including the two genuine source bodies in
+`ScreenEffectInline.hpp`. Only the changed primary TU was compiled, with
+the existing five support objects frozen and hash-checked.
+
+Both controls retain all compiler profiles and `/GL`; neither changes a
+maintained executable input or earns new exact credit. These results rule
+out those two source/context transfers, not all possible original inline
+annotations or TU partitions. Keep the current 532B frontier while resolving
+that evidence; do not add noinline hints or sweep Chain profiles. The separate
+471B updater and its helper at 0x00410A60 provide another concrete source scope.
+
+The attested **0x00410A60..0x00410B4C / 237B** helper review is now retained
+in `.analysis/bomb-state/advance-reset-review.txt`. It has two ordinary entry
+calls, no external interior entry, a contiguous RET extent and adjacent INT3
+padding. It walks **eight groups of ten head pointers**, stepping 12 bytes
+from the manager at 0x004B8938 +0x65A20, and follows each object's next pointer
+at +4. Every visited object receives a timer update at +0x20; objects with
+zero +0x4C also invoke the player's entry at 0x0043DF90 using position +0x10
+and a scaled +0x1C scalar. The helper returns the total visited count.
+
+The random operation is specifically **signed CDQ/IDIV by 5** after the
+already-exact `Rng::GetU32` entry at 0x0046A460, using the generator at
+0x004D2AE0. An unsigned modulo model would change behavior for high-bit-set
+results, not just instruction selection. The source range-helper form is
+unproved. Before implementing this owner, review the 249B player callee at
+0x0043DF90 and read the qword at 0x004A68A8; its scale value has not yet been
+decoded. The 12-byte stride proves the accessed heads, not a complete manager
+layout or ownership of its other words.
+
 ## Bomb activation exact; effect-start source exposes a Chain inlining gap (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `ActivateBombState`,

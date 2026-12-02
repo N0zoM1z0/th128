@@ -50,11 +50,19 @@ current input evidence for constructor/tick/factory as well as activation:
 The real `StartBombEffect` source in the same TU is a maintained frontier:
 target **0x00407A70 / 478B / 20 fields**, candidate **532B / 21 fields**,
 strict size rejection. It expands Chain::CreateAndRegisterCalcImmediate and
-has an extra RegisterCalc field. Next join genuine generic screen-effect
-callers/visibility while retaining existing profiles; avoid noinline hints.
+has an extra RegisterCalc field. Joining the real generic screen-effect Start
+TU leaves 532B/21 fields; a natural inline generic factory/Start view emits
+361B/17 fields and retains the Start call. Neither is adopted; activation
+stays exact in both controls. See `.analysis/bomb-effect-{callers,generic}/`;
+do not repeat these controls or add noinline hints/profile sweeps.
 Evidence: `.analysis/bomb-activate/start-canonical-observations.json` and
 the target/constant reads under `.analysis/bomb-state/start-effect-*`.
 The **471B updater at 0x00407C50** remains a separate open owner.
+Its **237B helper at 0x00410A60** now has a complete review in
+`.analysis/bomb-state/advance-reset-review.txt`: 80 heads at 12-byte strides,
+linked-object timer updates and signed random division by 5. Next useful
+commands are an attested `review 0x0043DF90` for the 249B player callee and
+`read_bytes 8 0x004A68A8` for the still-undecoded scale, before source work.
 
 Latest Bomb factory checkpoint: `CreateBombState`, **0x00407700 / 108B**,
 canonical `bomb-state-factory`, passed one cold family / seven fields with
