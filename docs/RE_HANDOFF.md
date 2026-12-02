@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02** after private OpenPath source/codegen trials. Maintained
-source, recipes and exact ledgers are unchanged. The next task remains
+Updated **2026-12-02** after two ASCII source mappings and private codegen
+trials. ASCII executable source and exact ledgers are unchanged. The next task remains
 **FileSystem::OpenPath**: investigate the path/result lifetimes in the new
 442/445B private model; its logger identity conflict is now resolved privately.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md) records **1553 exact / 125165B**, including
-**1518 authored / 123770B**, **1704 mappings / 150 authored frontiers**.
+**1518 authored / 123770B**, **1706 mappings / 152 authored frontiers**.
 [functions.csv](../config/functions.csv), [matches.csv](../config/matches.csv)
 and [match-units.toml](../config/match-units.toml) are authoritative.
 Native Windows i386 product closure and runtime validation remain open.
@@ -97,6 +97,7 @@ ownership or absence of computed/optimized-away address uses.
 
 | Scope | Current observation and evidence |
 | --- | --- |
+| ASCII layer / immediate format, 0x00401970 / 0x00402610 | New complete 340B / 357B source mappings. Canonical candidates 318B / 358B, 307 / 82 differences; original 26 exact owners retained in the same cold family. `.analysis/ascii-unmapped-update/`; source remains unchanged. |
 | `PrepareFrameReplay`, 0x00442090 | **384/384B**, 22 identities, 21 differences. Three grouping models failed; `.analysis/replay-stage-grouping/`. |
 | `SaveMotherScores`, 0x00443040 | **841/839B**, all 39 identities, 437 differences. Route loop recovered; fixed-block checksum reductions remain. `.analysis/score-save-route/`; later real-codec/loader trials in the knowledge base. |
 | Archive ReadEntry / ReadHeader | **328/328B**, 12 identities, 166 differences / **396/384B**, 14 identities. `.analysis/archive-entry-natural/`, `.analysis/archive-header-natural/`; six header models rejected. |

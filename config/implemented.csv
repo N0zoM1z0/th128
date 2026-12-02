@@ -257,7 +257,9 @@ AsciiInf::SetFontId
 AsciiInf::SetLayer
 AsciiInf::SetScale
 AsciiInf::StopPauseVm
+AsciiInfCore::DrawFormattedNow
 AsciiInfCore::DrawIntNow
+AsciiInfCore::DrawLayer
 AsciiInfCore::DrawLayer2
 AsciiInfCore::OnDraw2
 AsciiInfCore::ResetUnk1C88C

@@ -12291,3 +12291,53 @@ is the rejected 750B trial. No maintained interpolation source, recipe or
 accepted consumer changed. Next retain the named vector temporaries and
 investigate mode-17 result copying separately from the final linear Y/Z adds;
 do not replace the shared operator with either rejected interface.
+
+
+## ASCII layer and immediate-format owners mapped with full frontiers (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: the existing natural implementations in
+`AsciiInfCore.cpp` now map the previously unnamed **DrawLayer,
+0x00401970..0x00401AC3 / 340B**, and **DrawFormattedNow,
+0x00402610..0x00402774 / 357B**. No executable source changed in this checkpoint.
+Fresh direct Ghidra span reviews decode both complete owners, their following
+padding and all registered entry references, with no external interior refs.
+DrawLayer has three registered direct callers and two RET 8 exits;
+DrawFormattedNow has one direct caller, ESI receiver, EDI position and a cdecl
+format/varargs tail. The boundary and origin ledgers already review these rows.
+
+New canonical frontier recipes `ascii-draw-layer` and
+`ascii-draw-formatted-now` retain the existing two-TU AsciiInfCore context and
+profiles. Their complete target inventories contain **17 DIR32 / six REL32**
+and **two DIR32 / three REL32** fields. Every Supervisor field uses the
+existing mini-view base **0x004D2E68**, including its device +8 and viewport
+addends; it is not the different full Supervisor base 0x004D2E60.
+
+The cold canonical family emits **318/340B / 25 candidate fields / 307 full
+normalized byte differences** for DrawLayer and **358/357B / five fields /
+82 differences** for DrawFormattedNow. No field remains unresolved. DrawLayer
+adds two supervisor-base identity uses; DrawFormattedNow retains all five
+identities. Both strict comparisons reject the complete owner sizes. Their
+existing **26 exact owners** pass full canonical comparison against this same
+cold family; no unchanged family is cold-replayed. Counts and generated
+progress record the two source mappings, without adding exact credit.
+
+The formatting difference is concrete: maintained source clears the local
+entry's timer flag before vsprintf, whereas the target clears it after the
+call. The source also calls an opaque DrawEntry with ECX receiver and one
+stack entry; the target pushes receiver and entry. A private three-TU model
+moves entry initialization after formatting and joins a natural member body
+adapted from the preserved AsciiDrawString draft, without its old probe stubs.
+It emits **357B / five fields / 83 differences**, with DrawEntry **2324/2296B**
+and DrawLayer **332/340B**. Initialization ordering improves, but the real
+member selects ESI receiver / EBX entry, changes the caller's saved registers,
+and still fails complete equality. This joined model is not adopted, and
+neither an ABI annotation nor a synthetic register escape is added.
+
+Evidence is under [ascii-unmapped-update/](../.analysis/ascii-unmapped-update/):
+`draw-layer-span.txt`, `formatted-now-span.txt`, `reviewed-units.json`,
+`canonical-observations.json`, the two strict `.err` rejections and
+`retained-exact.json`. `baseline-formatted-*`, `joined-unit.json`, private
+source copies and `formatted-{observations.json,diff.txt}` retain the joined
+trial. Next inspect DrawEntry's genuine API and address uses, plus the real
+viewport/flush providers, before changing the mapped callers' shared context.
+The untracked AsciiDrawString draft and its probe remain untouched.

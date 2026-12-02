@@ -33685,3 +33685,61 @@ linkages = [
   { offset = 469, type = "REL32", symbol = "__chdir", target = 0x00473906 },
   { offset = 486, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.ascii-draw-layer]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiInfCore.cpp"
+support_sources = ["probes/ascii-inf-core-context.cpp"]
+output_dir = "build/match-linked/AsciiInfCore"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiInfCoreProbe@84"
+functions = ["AsciiInfCore::DrawLayer"]
+symbol = "?DrawLayer@AsciiInfCore@@QAEHH@Z"
+target_address = 0x00401970
+size = 340
+linkages = [
+  { offset = 79, type = "DIR32", symbol = "?g_AnmManagerMini@@3PAUAsciiAnmManagerMini@@A", target = 0x004D2E50 },
+  { offset = 89, type = "REL32", symbol = "?FlushSprites@AsciiAnmManagerMini@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 98, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 516 },
+  { offset = 104, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 109, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 115, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 120, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
+  { offset = 144, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
+  { offset = 155, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 796 },
+  { offset = 161, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 166, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 172, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 177, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
+  { offset = 201, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
+  { offset = 215, type = "REL32", symbol = "?DrawEntry@AsciiInfCore@@QAEXPAUAsciiPopupEntry@@@Z", target = 0x00401AD0 },
+  { offset = 253, type = "DIR32", symbol = "?g_AnmManagerMini@@3PAUAsciiAnmManagerMini@@A", target = 0x004D2E50 },
+  { offset = 258, type = "REL32", symbol = "?FlushSprites@AsciiAnmManagerMini@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 263, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 796 },
+  { offset = 269, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 274, type = "REL32", symbol = "?ApplyCurrentViewport@AsciiSupervisorMini@@QAEXXZ", target = 0x004351F0 },
+  { offset = 280, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1356 },
+  { offset = 285, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 8 },
+  { offset = 315, type = "DIR32", symbol = "?g_SupervisorMini@@3UAsciiSupervisorMini@@A", target = 0x004D2E68, addend = 1360 },
+]
+
+[units.ascii-draw-formatted-now]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiInfCore.cpp"
+support_sources = ["probes/ascii-inf-core-context.cpp"]
+output_dir = "build/match-linked/AsciiInfCore"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiInfCoreProbe@84"
+functions = ["AsciiInfCore::DrawFormattedNow"]
+symbol = "?DrawFormattedNow@AsciiInfCore@@QAAXPBUAsciiVec3@@PBDZZ"
+target_address = 0x00402610
+size = 357
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 35, type = "REL32", symbol = "_vsprintf", target = 0x00472A7B },
+  { offset = 274, type = "DIR32", symbol = "?g_DefaultTimeScaleCore@@3MA", target = 0x004B6F58 },
+  { offset = 339, type = "REL32", symbol = "?DrawEntry@AsciiInfCore@@QAEXPAUAsciiPopupEntry@@@Z", target = 0x00401AD0 },
+  { offset = 349, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
