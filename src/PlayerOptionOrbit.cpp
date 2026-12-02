@@ -2,11 +2,14 @@
 #include "AngleMath.hpp"
 #include <math.h>
 namespace th128 {
-void PlayerOptionOrbitPoint::SetPolar(float angle, float radius)
+inline void PlayerOptionOrbitState::PlaceAroundPlayer(float angle, float radius)
 {
-    x = (float)(cos((double)angle) * (double)radius);
-    y = (float)(sin((double)angle) * (double)radius);
+    PlayerOptionOrbitPoint point;
+    point.SetPolar(angle, radius);
+    position.x = g_PlayerOptionOrbit->position.x - (int)(point.x * -128.0);
+    position.y = g_PlayerOptionOrbit->position.y - (int)(point.y * -128.0);
 }
+
 void PlayerOptionOrbitState::UpdateOrbit()
 {
     PlayerOptionOrbitOwner *player = g_PlayerOptionOrbit;
@@ -30,9 +33,34 @@ void PlayerOptionOrbitState::UpdateOrbit()
     }
     float angle = NormalizeAngle(player->optionAngle + orbit[player->focused].angle);
     heading = angle;
-    PlayerOptionOrbitPoint point;
-    point.SetPolar(angle, orbit[player->focused].radius);
-    position.x = g_PlayerOptionOrbit->position.x - (int)(point.x * -128.0);
-    position.y = g_PlayerOptionOrbit->position.y - (int)(point.y * -128.0);
+    PlaceAroundPlayer(angle, orbit[player->focused].radius);
+}
+void PlayerOptionOrbitState::UpdateWrappedOrbit()
+{
+    float radius;
+    if (g_PlayerOptionOrbit->focused == 0)
+        radius = 64.0f;
+    else
+        radius = 24.0f;
+    PlaceAroundPlayer(heading, radius);
+    heading = NormalizeAngle((float)((double)heading + (double)(3.1415927f / 30.0f)));
+    if (position.x < -204 * 128)
+    {
+        wrapFlags |= 1u;
+        needsReset = 1;
+        position.x += 408 * 128;
+    }
+    else if (position.x > 204 * 128)
+    {
+        position.x -= 408 * 128;
+        wrapFlags |= 1u;
+        needsReset = 1;
+    }
+    else
+    {
+        if ((wrapFlags & 1u) != 0)
+            needsReset = 1;
+        wrapFlags &= ~1u;
+    }
 }
 }

@@ -4229,9 +4229,30 @@ Sources, receipts, full owners and observations remain under
 `.analysis/player-option-wrap{,-opaque,-vec3,-placement,-value,-constructor,-member,-getter}/`.
 The member's `private-observations.json` and placement's
 `orbit-replay-result.json` hold complete exhaustive private comparisons.
-None grants exact credit. The 252B member's right-wrap store order is being
-reconciled with the reviewed target in the maintained source; canonical
-comparisons, rather than an equal length, decide the retained result.
+None grants exact credit.
+
+The retained canonical source uses the common placement member and one
+option view for both motions. The polar definition moved to its own /GL TU;
+the callers keep their /GL owner and the attested ordinary declaration.
+Complete cold comparisons cover both affected caller owners and the leaf
+in two families: **495B / 20 fields / four differences**, **252B / ten fields /
+12 differences**, and **38B / two fields / strict size rejection** against
+the 32B leaf. The 252B residuals are stack operands plus right-wrap store
+ordering. An explicit wrapped-X local reverts to 15 differences; that result
+is preserved separately and the earlier source restored, then cold-built
+again. Evidence: `.analysis/player-option-wrap-member/retained-build.log`,
+`retained-observations.json` and the three `*-retained-{result.json,error.txt}`
+files. Earlier canonical/private results were not rewritten. No existing
+exact source consumer changed, and no exact ledger row was added.
+
+A fresh explicit-span review of **0x0043E480..0x0043E496 / 23B** finds a
+second, independent two-word copy/result path: ECX receives the source in
+EDX, then EAX receives an eight-byte copy of the updated receiver. This
+supports a value-returning copy/assignment hypothesis. No registered entry
+reference was found, so original class, scalar type and retention remain
+unproved. Target evidence: `.analysis/bomb-state/player-option-pair-copy-review.txt`.
+A focused value-copy candidate is isolated in `.analysis/player-option-wrap-copy-value/`;
+it must pass complete comparisons before adoption.
 
 ## Ring option turn smoothing recovered; stack layout and polar leaf remain open (2026-12-02)
 

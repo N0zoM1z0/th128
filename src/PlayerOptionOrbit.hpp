@@ -29,7 +29,11 @@ struct PlayerOptionOrbitState {
     float heading;
     unsigned char unknown0AC[0xD0 - 0xAC];
     int index;
+    int needsReset;
+    unsigned int wrapFlags;
     void UpdateOrbit();
+    void UpdateWrappedOrbit();
+    inline void PlaceAroundPlayer(float angle, float radius);
 };
 extern PlayerOptionOrbitOwner *g_PlayerOptionOrbit;
 }

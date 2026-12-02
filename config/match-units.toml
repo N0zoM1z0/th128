@@ -34557,7 +34557,7 @@ support_sources = ["probes/player-option-orbit-context.cpp", "src/AngleMath.cpp"
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/PlayerOptionOrbit"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "PlayerOptionOrbitProbe@8"
+entry = "PlayerOptionWrapProbe@16"
 functions = ["th128::PlayerOptionOrbitState::UpdateOrbit"]
 symbol = "?UpdateOrbit@PlayerOptionOrbitState@th128@@QAEXXZ"
 target_address = 0x0043DD20
@@ -34588,14 +34588,39 @@ linkages = [
 [units.player-option-orbit-polar]
 frontier = true # Natural cos/sin provider; target FSINCOS codegen remains unresolved
 artifact_kind = "linked-pe"
-source = "src/PlayerOptionOrbit.cpp"
-support_sources = ["probes/player-option-orbit-context.cpp", "src/AngleMath.cpp"]
-normal_support_sources = ["src/AngleMath.cpp"]
-output_dir = "build/match-linked/PlayerOptionOrbit"
+source = "src/PlayerOptionOrbitPoint.cpp"
+support_sources = ["probes/player-option-orbit-point-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionOrbitPoint"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "PlayerOptionOrbitProbe@8"
+entry = "PlayerOptionPolarProbe@0"
 functions = ["th128::PlayerOptionOrbitPoint::SetPolar"]
 symbol = "?SetPolar@PlayerOptionOrbitPoint@th128@@QAEXMM@Z"
 target_address = 0x0043E460
 size = 32
 linkages = []
+
+[units.player-option-update-wrapped-orbit]
+frontier = true # Full 252B owner and ten fields; ordinary bytes still differ
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionOrbit.cpp"
+support_sources = ["probes/player-option-orbit-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerOptionOrbit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionWrapProbe@16"
+functions = ["th128::PlayerOptionOrbitState::UpdateWrappedOrbit"]
+symbol = "?UpdateWrappedOrbit@PlayerOptionOrbitState@th128@@QAEXXZ"
+target_address = 0x0043DC10
+size = 252
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_PlayerOptionOrbit@th128@@3PAUPlayerOptionOrbitOwner@1@A", target = 0x004B8A80 },
+  { offset = 22, type = "DIR32", symbol = "__real@42800000", target = 0x004A66EC },
+  { offset = 30, type = "DIR32", symbol = "__real@41c00000", target = 0x004A66E8 },
+  { offset = 61, type = "REL32", symbol = "?SetPolar@PlayerOptionOrbitPoint@th128@@QAEXMM@Z", target = 0x0043E460 },
+  { offset = 70, type = "DIR32", symbol = "__real@c060000000000000", target = 0x004A66E0 },
+  { offset = 79, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 88, type = "DIR32", symbol = "?g_PlayerOptionOrbit@th128@@3PAUPlayerOptionOrbitOwner@1@A", target = 0x004B8A80 },
+  { offset = 104, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 116, type = "DIR32", symbol = "__real@3fbaceea00000000", target = 0x004A66D8 },
+  { offset = 142, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+]

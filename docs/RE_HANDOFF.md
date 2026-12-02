@@ -40,7 +40,31 @@ product closure, runtime behavior or portability.
 
 ## Latest ANM source checkpoint
 
-Latest complete source: ring option updater **0x0043DD20 / 495B** and
+Latest maintained option cohort: **495B orbit / 252B wrapped orbit** in
+`src/PlayerOptionOrbit.cpp`, with complete owners matching the target lengths and all
+**30 address fields replayed**. Ordinary bytes still differ: **four** for
+the orbit's stack operands and **12** for the wrapped stack/store ordering.
+They remain frontier; no exact count increase. The shared placement member
+and unified partial option view improve the former 461B frontier. The polar
+body is now in its own `/GL` TU `src/PlayerOptionOrbitPoint.cpp`: **38B / two
+fields**, strict rejection against target 32B/FSINCOS. Caller /GL ownership
+and the ordinary attested ABI are preserved; original TU identity is open.
+
+Current cold evidence:
+`.analysis/player-option-wrap-member/retained-{build.log,observations.json}`
+and `*-retained-{result.json,error.txt}`. Both affected caller owners and the
+changed leaf recipe were checked; no unrelated exact family was replayed.
+The latest knowledge table records the rejected Vec3/GS, constructor and
+value-return controls, so do not repeat them unchanged.
+
+New independent evidence: the adjacent **0x0043E480 / 23B** copies a receiver
+and a separate eight-byte result, supporting a value-returning assignment
+hypothesis. Its attested review is
+`.analysis/bomb-state/player-option-pair-copy-review.txt`. A focused private
+candidate is `.analysis/player-option-wrap-copy-value/`; inspect its complete
+result and compare both real caller owners before any source promotion.
+
+Earlier source checkpoint: ring option updater **0x0043DD20 / 495B** and
 polar leaf **0x0043E460 / 32B**, `src/PlayerOptionOrbit.cpp`. One new cold
 family yields **461B / 20 fields** and **44B / two fields** respectively;
 both have strict full-size rejection and remain frontier. Exact count stays

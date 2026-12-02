@@ -1740,3 +1740,4 @@ BombItemEmitter::Emit,0x0043DF90,function
 th128::PlayerOptionFocusState::UpdateFocus,0x0043DF20,function
 th128::PlayerOptionOrbitState::UpdateOrbit,0x0043DD20,function
 th128::PlayerOptionOrbitPoint::SetPolar,0x0043E460,function
+th128::PlayerOptionOrbitState::UpdateWrappedOrbit,0x0043DC10,function
