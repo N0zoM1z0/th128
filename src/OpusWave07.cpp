@@ -5,7 +5,7 @@ namespace th128 {
 int Ow7Bullet::ReflectLeftWall() {
     if (posX < -192.0f) {
         if (!(flags & 0x10)) {
-            angle = AddAngles((float)(-angle - 3.141592653589793), 0.0f);
+            angle = AddAngles((float)(-angle - (double)3.1415927f), 0.0f);
             posX = (float)(-384.0 - posX);
         }
         return 1;
@@ -16,7 +16,7 @@ int Ow7Bullet::ReflectLeftWall() {
 int Ow7Bullet::ReflectRightWall() {
     if (posX >= 192.0f) {
         if (!(flags & 0x10)) {
-            angle = AddAngles((float)(-angle - 3.141592653589793), 0.0f);
+            angle = AddAngles((float)(-angle - (double)3.1415927f), 0.0f);
             posX = (float)(384.0 - posX);
         }
         return 1;

@@ -188,6 +188,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0040ACD0,Bullet::AccelStepEx,273,exact,100.00,ow18-bullet-accel-step-ex,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0040ADF0,th128::BulletFrameOwner::StepExFlag8,158,exact,100.00,bullet-ex-angular-acceleration,Complete cold pinned VC10 RTM /GL primary-TU PDB contribution; all five exhaustive linked fields and all 158 owned bytes replay with zero differences.
+0x0040B3D0,Bullet::ReflectLeftWall,108,exact,100.00,ow7-bullet-reflect-left,Cold VC10 complete owner and exhaustive field replay exact; actual widened pi/two-pi payloads checked; 148-owner affected comparison completed.
+0x0040B440,Bullet::ReflectRightWall,108,exact,100.00,ow7-bullet-reflect-right,Cold VC10 complete owner and exhaustive field replay exact; actual widened pi/two-pi payloads checked; 148-owner affected comparison completed.
 0x0040B4F0,th128::BulletFrameOwner::ReflectBottomWall,81,exact,100.00,bullet-reflect-bottom,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B550,th128::BulletFrameOwner::StepExFlag40,347,exact,100.00,bullet-ex-reflection-step,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)
@@ -795,6 +797,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00432BD0,LmGetFloat88,8,exact,100.00,LmGetFloat88,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432C40,ZunTimer::SetCurrentF,64,exact,100.00,zun-timer-set-current-f,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; reviewed game-speed and _ftol2_sse fields replay with zero byte differences.
 0x00432C80,LmTimer::SetFloat,64,exact,100.00,LmTimer_SetFloat,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432CC0,ShortestAngleDifference,99,exact,100.00,shortest-angle-difference,Cold VC10 complete owner and exhaustive field replay exact; actual widened pi/two-pi payloads checked; 148-owner affected comparison completed.
 0x00432D30,LmVec3::DistSq2D,32,exact,100.00,LmVec3_DistSq2D,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432D50,LmVec3::ScaleTo,34,exact,100.00,LmVec3_ScaleTo,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432D80,LmVec3::IsOutsidePlayfield,96,exact,100.00,LmVec3_IsOutsidePlayfield,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
@@ -1431,6 +1434,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0046A5D0,Rng::GetFloat,41,exact,100.00,rng-get-float,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the Rng probe (game flags address escaping as in the game); current receipts; every reviewed field replays with zero byte differences.
 0x0046A600,Rng::GetFloatSigned,47,exact,100.00,rng-get-float-signed,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the Rng probe (game flags address escaping as in the game); current receipts; every reviewed field replays with zero byte differences.
 0x0046A630,Rng::GetAngle,47,exact,100.00,rng-get-angle,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the Rng probe (game flags address escaping as in the game); current receipts; every reviewed field replays with zero byte differences.
+0x0046A660,AddAngles,153,exact,100.00,add-angles,Cold VC10 complete owner and exhaustive field replay exact; actual widened pi/two-pi payloads checked; 148-owner affected comparison completed.
+0x0046A700,NormalizeAngle,144,exact,100.00,normalize-angle,Cold VC10 complete owner and exhaustive field replay exact; actual widened pi/two-pi payloads checked; 148-owner affected comparison completed.
 0x0046A790,Ew1bRotateVec2,94,exact,100.00,engine-wave-1b-rotate-vec2,linked-pe cold replay exact match (94B)
 0x0046A7F0,IsWindowMinimized,16,exact,100.00,engine-util-is-window-minimized,Cold pinned VC10 /GL linked-PE replay; complete 16-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046A800,GetWindowsVersionCode,243,exact,100.00,engine-util-get-windows-version-code,Cold pinned VC10 /GL linked-PE replay; complete 243-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

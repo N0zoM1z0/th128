@@ -10567,3 +10567,42 @@ consumer replay is in flight. Inputs/producer/results:
 and `zun-timer-assignment-observations.json`. Finish the pi scope before a
 shared timer change, and batch any timer source cleanup into its complete
 known-consumer comparison rather than invalidating the live pi receipts.
+
+## Remaining pi owners restored after the complete consumer replay (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **all five remaining pi claims / 612B**
+are restored with explicit binary32-to-double widening. The complete
+normal-COFF owners NormalizeAngle **144B**, AddAngles **153B** and
+ShortestAngleDifference **99B** pass with their exhaustive relocations and
+actual _kPi/_kTwoPi data. The two /GL wall reflections **108B each** pass
+with __real@400921fb60000000, all fields and their complete PDB contributions.
+
+The full recursive affected scope completed **148 owners / 28 cold contexts**:
+**83 retained exact passes, five repaired passes, 60 frontier rejections**.
+No other frontier becomes exact. All **29 literal uses** in successful owners
+have actual candidate/target payload equality; coverage was checked against
+all relevant declared fields, including repeated uses. All 28 build receipts
+verify. Per-TU profiles, /GL ownership and normal support choices are retained.
+The changed sources are only AngleMath.cpp and OpusWave07.cpp; overlapping
+contexts were built once, rather than replaying the whole game.
+
+Evidence is `.analysis/angle-remaining-{groups,results,literals}.json`,
+`angle-remaining-replay.log` and each owner JSON/error result. The three
+Bullet/Player frontiers retain complete diagnostics: frame **1744/1804B /
+61/63 fields**, graze **163/163B / 11 identities / wrong positions**, and
+initial speed **119/116B / four identities**. Their current observations are
+`angle-remaining-frontier-diagnostics.json`; historical epsilon/bounce results
+were not overwritten.
+
+The literal fix matters beyond naming an address: an input equal to binary32
+pi is equal to the target's upper threshold, whereas it exceeds the old full
+binary64 pi threshold and enters the positive wrap branch. The unchanged
+negative bound already had the widened magnitude. This is a static consequence
+of the attested data and compared condition, not a runtime-Oracle claim.
+
+All ten pi claims / 1486B withdrawn by the audit have now been restored across
+the two bounded repair scopes. Current canonical totals: **1544 exact /
+122483B**, including **1509 authored / 121088B**, **1694 mappings / 149 authored
+frontiers**. Only timer Add/Increment / **185B** remain withdrawn. Product
+closure, original TU ownership, runtime validation and the 26-difference
+private vector helper remain separate open work.

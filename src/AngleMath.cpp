@@ -2,9 +2,9 @@
 
 namespace
 {
-// These match the target's double constants at 0x004A6580 and 0x004A6578.
-const double kPi = 3.14159265358979323846;
-const double kTwoPi = 6.28318530717958647692;
+// The target stores binary32 pi/two-pi widened to double at these addresses.
+const double kPi = (double)3.1415927f;
+const double kTwoPi = (double)6.2831855f;
 }
 
 float __stdcall NormalizeAngle(float angle)

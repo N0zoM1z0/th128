@@ -1,32 +1,27 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-02**. Work resumed from the operator handoff. The epsilon
-repair and the atan wrapper repair below have completed their affected cold
-comparisons. The formerly interrupted private typed-vector path trial has
-now completed and is rejected below. The remaining pi repair is in flight:
-`.analysis/angle-remaining-replay.py` cold-builds the 148-owner / 28-context
-recursive scope serially. Source edits and two binding edits are uncommitted;
-all five repaired selectors stay frontier until the whole scope completes.
-Inspect the live process/session and `angle-remaining-replay.log` before
-resuming; do not restart a live replay. Three AngleMath primary COFF owners
-have passed, with their actual widened literal payloads checked.
+Updated **2026-12-02**. The remaining pi repair completed its full affected
+cold comparison: 148 owners / 28 contexts. All five repaired owners are exact
+again, with actual literal payloads checked. No compiler, analyzer or replay
+is running. Target/tool/prefix/project and interrupted ECL/draft work remain
+preserved.
 
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1539 exact / 121871B**, including **1504 authored / 120476B**.
-There are **1694 source mappings / 154 authored frontiers**. Native Windows
+**1544 exact / 122483B**, including **1509 authored / 121088B**.
+There are **1694 source mappings / 149 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
-The pi audit withdrew ten claims / 1486B; five / **874B** are now restored
-with corrected source and literal bindings after the full affected replay.
-The five AngleMath/OpusWave07 claims / **612B** still need repair. Including
-the two timer claims, **seven claims / 797B** currently remain withdrawn.
-Historical results are untouched. Four new shot callbacks add **95B**; the
-original 35B shot callback remains exact in the expanded context.
+All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
+five / **612B** cover the three AngleMath owners and two wall reflections.
+The earlier five / 874B were restored in their four smaller contexts.
+Historical results are untouched. Only the two timer claims / **185B** remain
+withdrawn; the unannotated private Increment candidate does not grant credit.
 
 | Owner | Current evidence |
 | --- | --- |
+| AngleMath + OpusWave07 pi repair | **144 / 153 / 99 / 108 / 108B exact**; correct widened pi/two-pi data; full affected comparison complete. |
 | `ow18-laser-move-step-a` / `-b` | **231B each exact**; widened 0.0001f literal checked. |
 | `ow18-bullet-accel-step` / `-ex` | **317B / 273B exact**; same literal checked. |
 | Shot callback family, 0x0043FFB0..0x00440633 | **11 / 35 / 11 / 5 / 68B exact**; five separate complete owners, six fields, one six-TU context. |
@@ -38,32 +33,37 @@ original 35B shot callback remains exact in the expanded context.
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
 
-## Pi literal repair scope
+## Completed pi repair
 
-Fresh attested reads and a fresh canonical-profile VC10 object prove that
-0x004A6580 is **400921FB60000000** and 0x004A6578 is **401921FB60000000**,
-while AngleMath.cpp emits **400921FB54442D18 / 401921FB54442D18**. The bounded
-manifest audit covers 21 owners referencing these addresses: ten formerly
-exact owners have wrong bindings; seven retained exact owners name the
-correct widened values. This is a binding audit, not a new replay of those
-seven retained owners. Withdrawn units are listed in
-`.analysis/angle-constant-invalid-claims.json`, with compiler bytes in
-`angle-constant-compiler-audit.json` and Ghidra reads in
-`angle-constant-identity-read.txt`.
+Target 0x004A6580 is **400921FB60000000** and 0x004A6578 is
+**401921FB60000000**: binary32 pi/two-pi widened to double. Source now uses
+explicit widening in all six repaired files. The unchanged negative-pi
+literal is the same widened magnitude as the corrected positive kPi.
+CoreMath / OpusWave05 / OpusWave16 / OpusWave17 completed 19 owners / four
+contexts, with 26 literal uses checked, under `.analysis/angle-small-repair-*`.
 
-CoreMath / OpusWave05 / OpusWave16 / OpusWave17 now use explicit widened
-binary32 pi/two-pi. All **19 affected owners / four cold contexts** pass,
-all four receipts verify, and all **26 literal uses** agree with the original
-PE. Scope was checked through recursive input closure. Full evidence is
-`.analysis/angle-small-repair-*`; the five repaired recipes are exact again.
+AngleMath / OpusWave07 then completed **148 owners / 28 contexts**: **83
+retained exact passes, five restored passes, 60 explicit frontier rejections**.
+All **29 literal uses** across successful owners agree with original PE data,
+and all 28 receipts are current. Existing per-TU /GL ownership, flags and
+normal support profiles are unchanged. No whole-game replay was run.
 
-AngleMath and OpusWave07 remain unchanged. Their combined direct source/support
-scope is **148 owners / 28 contexts**, listed in
-`angle-constant-remaining-scope.json`; check recursive closure before editing.
-The updated scope includes all five shot-family consumers of AngleMath.
-Repair the two sources together to avoid replaying overlapping Bullet contexts twice.
-Keep every per-TU /GL profile. The initial six-source scope (162 / 31) remains
-in `angle-constant-affected-{units,by-source}.json` as audit history.
+Evidence: `.analysis/angle-remaining-{groups,results,literals}.json`,
+`angle-remaining-replay.log` and per-owner JSON/error files. The three current
+Bullet/Player frontier sizes and complete field inventories are unchanged
+(`angle-remaining-frontier-diagnostics.json`). Initial withdrawal evidence is
+`angle-constant-{identity-read.txt,compiler-audit.json,invalid-claims.json}`;
+its results are historical observations, not edited into passes.
+
+Do not rerun this completed scope for unrelated work. The next source change
+needs its own recursive known-consumer scope, with overlapping contexts built
+once. Priority is a natural shared timer repair: inspect the existing private
+103/97B Add diff before changing shared source or repeating a wide replay.
+
+```bash
+scripts/repo-python scripts/diff-linked-target.py build/wip/ZunTimerAssignment \
+  '?Add@ZunTimer@@QAEXM@Z' 0x0046AA20 97 > .analysis/zun-timer-assignment-diff.txt
+```
 
 ## Shot callback family
 
@@ -88,8 +88,9 @@ are consumed only by these five recipes.
 Evidence: `.analysis/shot-callback-{neighborhood-span,small-a,small-b,small-c}.txt`,
 `shot-callback-family-{initial,general}-observations.json`, and
 `shot-family-canonical-*`. The family source joins actual AnmManager,
-AngleMath and SoundManager bodies. This does **not** restore the angle
-callee's withdrawn literal identity or prove product/runtime closure.
+AngleMath and SoundManager bodies. The separate AngleMath
+owner comparison now restores its literal identity; these caller matches still
+do not prove product/runtime closure or original TU ownership.
 
 ## Completed repairs and remaining timer work
 
@@ -204,9 +205,9 @@ The two verified archives are:
   older logs, dumps and source snapshots.
 
 Both archives are ignored and are not pushed. Current bullet/epsilon/timer
-inputs, producers and evidence remain directly available. Nine canonical
-cache directories remain: the seven epsilon-scope contexts, EnemyCollision
-and ScreenGradient. Retired cache deletion does not remove accepted ledger
+inputs, producers and evidence remain directly available. At that cleanup, nine canonical
+cache directories remained. The current pi repair has since rebuilt its 28
+required contexts. Retired cache deletion does not remove accepted ledger
 history; regenerate a selected context when needed. Inspect archive contents
 and extract only the needed paths into a scratch directory:
 
