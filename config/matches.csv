@@ -333,6 +333,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004112C0,th128::DebugMenuLoadThread,8,exact,100.00,debug-menu-load-thread,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive REL32 replay, zero byte differences (.analysis/menu-debug/canonical-results.json)."
 0x004112D0,th128::LoadDebugMenuScript,109,exact,100.00,debug-menu-load,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay; all 109 bytes and ten fields, zero differences (.analysis/menu-debug/canonical-load-results.json)."
 0x00411BB0,CbdCb411bb0,5,exact,100.00,debug-menu-calc,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive REL32 replay, zero byte differences (.analysis/menu-debug/canonical-results.json)."
+0x00411BC0,CbdCb411bc0,10,exact,100.00,debug-menu-draw-entry,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive REL32 replay; all ten bytes, zero differences (.analysis/menu-draw/canonical-results.json)."
 0x00411BD0,EffGet0A::Get,3,exact,100.00,eff-get-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411BE0,EffInputStateMini::UpdateRepeatMasks,137,exact,100.00,eff-input-update-repeat-masks,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411C70,EffMode558::SetMode558,30,exact,100.00,eff-mode558-set,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp

@@ -35355,3 +35355,91 @@ linkages = [
   { offset = 80, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x46a970 },
   { offset = 93, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x46a970 },
 ]
+
+[units.debug-menu-draw]
+artifact_kind = "linked-pe"
+output_dir = "build/match-linked/DebugMenuDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+source = "src/DebugMenuDrawing.cpp"
+support_sources = ["probes/debug-menu-draw-context.cpp", "src/CleanBatchD.cpp", "src/AsciiAlignedText.cpp", "probes/ascii-aligned-text-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
+entry = "DebugMenuDrawProbe@32"
+functions = ["th128::DebugMenuDrawing::Draw"]
+symbol = "?Draw@DebugMenuDrawing@th128@@QAEHXZ"
+target_address = 0x4118a0
+size = 780
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 29, type = "DIR32", symbol = "??_C@_09KBPLGEHK@SprtView?6?$AA@", target = 0x4a2314 },
+  { offset = 38, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 61, type = "DIR32", local = true, target = 0x411b9c },
+  { offset = 67, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 73, type = "DIR32", symbol = "__real@42000000", target = 0x4a6618 },
+  { offset = 98, type = "DIR32", symbol = "__real@41800000", target = 0x4a6760 },
+  { offset = 121, type = "DIR32", symbol = "??_C@_0L@OKBLGMCB@Loading?5?$CFs?$AA@", target = 0x4a2320 },
+  { offset = 130, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 136, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 170, type = "DIR32", symbol = "__real@42280000", target = 0x4a6980 },
+  { offset = 176, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 185, type = "DIR32", symbol = "__real@41800000", target = 0x4a6760 },
+  { offset = 219, type = "DIR32", symbol = "??_C@_07NPEDNENG@File?5?$CFs?$AA@", target = 0x4a232c },
+  { offset = 225, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 238, type = "DIR32", symbol = "??_C@_0BA@DOIDIGMK@File?5not?5found?4?$AA@", target = 0x4a2334 },
+  { offset = 244, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 252, type = "DIR32", symbol = "?g_DebugMenuEnemies@th128@@3PAUDebugEnemyManager@1@A", target = 0x4b8948 },
+  { offset = 258, type = "DIR32", symbol = "__real@41d00000", target = 0x4a697c },
+  { offset = 264, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 301, type = "DIR32", symbol = "??_C@_06DMKEJMOH@Ecl?5?$CFs?$AA@", target = 0x4a2344 },
+  { offset = 319, type = "DIR32", symbol = "??_C@_06DJCHBIHB@Ecl?5?$CFd?$AA@", target = 0x4a234c },
+  { offset = 328, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 334, type = "DIR32", symbol = "__real@42100000", target = 0x4a6978 },
+  { offset = 340, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 354, type = "DIR32", symbol = "??_C@_04GMBKPCGK@Quit?$AA@", target = 0x4a2354 },
+  { offset = 363, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 369, type = "DIR32", symbol = "__real@42000000", target = 0x4a6618 },
+  { offset = 375, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 389, type = "DIR32", symbol = "??_C@_01PPODPGHN@?$DO?$AA@", target = 0x4a235c },
+  { offset = 396, type = "DIR32", symbol = "__real@4024000000000000", target = 0x4a6738 },
+  { offset = 405, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+  { offset = 413, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 419, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 451, type = "DIR32", symbol = "__real@43a00000", target = 0x4a67d0 },
+  { offset = 463, type = "DIR32", symbol = "__real@43700000", target = 0x4a693c },
+  { offset = 506, type = "DIR32", symbol = "?g_DebugMenuEnemies@th128@@3PAUDebugEnemyManager@1@A", target = 0x4b8948 },
+  { offset = 512, type = "DIR32", symbol = "__real@43fa0000", target = 0x4a6a04 },
+  { offset = 527, type = "DIR32", symbol = "__real@43700000", target = 0x4a693c },
+  { offset = 533, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 547, type = "DIR32", symbol = "??_C@_08EOJBGHHO@Enemy?5?$CFd?$AA@", target = 0x4a2360 },
+  { offset = 559, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 579, type = "DIR32", symbol = "__real@42000000", target = 0x4a6618 },
+  { offset = 585, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 604, type = "DIR32", symbol = "__real@41800000", target = 0x4a6760 },
+  { offset = 623, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 635, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 644, type = "DIR32", symbol = "??_C@_0O@LKELLPF@Pos?5?$CF?43d?5?$CF?43d?$AA@", target = 0x4a236c },
+  { offset = 653, type = "REL32", symbol = "?CreateAlignedTextF@AsciiAlignedText@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x401900 },
+  { offset = 658, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x4b8920 },
+  { offset = 686, type = "DIR32", symbol = "__real@43a00000", target = 0x4a67d0 },
+  { offset = 698, type = "DIR32", symbol = "__real@43700000", target = 0x4a693c },
+  { offset = 736, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 748, type = "REL32", symbol = "?PixelAlignedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x45f5d0 },
+  { offset = 764, type = "DIR32", local = true, target = 0x411944 },
+  { offset = 768, type = "DIR32", local = true, target = 0x4118e1 },
+  { offset = 772, type = "DIR32", local = true, target = 0x411ae1 },
+  { offset = 776, type = "DIR32", local = true, target = 0x411a98 },
+]
+frontier = true
+
+[units.debug-menu-draw-entry]
+artifact_kind = "linked-pe"
+output_dir = "build/match-linked/DebugMenuDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+source = "src/DebugMenuDrawing.cpp"
+support_sources = ["probes/debug-menu-draw-context.cpp", "src/CleanBatchD.cpp", "src/AsciiAlignedText.cpp", "probes/ascii-aligned-text-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
+entry = "DebugMenuDrawProbe@32"
+functions = ["CbdCb411bc0"]
+symbol = "?CbdCb411bc0@@YIHPAX@Z"
+target_address = 0x411bc0
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?Draw@DebugMenuDrawing@th128@@QAEHXZ", target = 0x4118a0 },
+]

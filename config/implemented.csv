@@ -1768,3 +1768,5 @@ th128::DebugMenu::Update
 th128::DebugMenuLoadThread
 CbdCb411bb0
 th128::LoadDebugMenuScript
+th128::DebugMenuDrawing::Draw
+CbdCb411bc0

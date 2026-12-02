@@ -30,6 +30,23 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest drawing checkpoint
+
+`src/DebugMenuDrawing.cpp/.hpp` adds the full **0x004118A0 / 780B**
+renderer and 58-field target recipe including its owned switch table. It
+emits **688B / 54 observed fields** and remains size-rejected. The registered
+**0x00411BC0 / 10B** adapter passes its complete owner and REL32 binding.
+Evidence: `.analysis/menu-draw/canonical-results.json` and
+`canonical-replay.log`. Only this new 22-TU family was cold-built, with real
+text/ANM providers; existing accepted inputs were unchanged.
+
+The compiler merges marker/coordinate text, color/flags and vector-copy
+paths that the target retains separately. Ascending cases give 808B, early
+returns do not change it, target-order cases give 688B, separate vector
+scopes do not change that. Keep these private snapshots; do not repeat them
+or introduce padding/register constraints. Original class hierarchy and
+native closure remain separate from these source views and exact entries.
+
 ## Latest exact loader checkpoint
 
 `src/DebugMenuLoad.cpp` adds **0x004112D0 / 109B**, complete exact with
@@ -157,17 +174,18 @@ base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
 Do not repeat those controls. Logs/sources are in
 `.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
 
-The next useful scope is **0x004118A0 / 780B**, the menu draw owner
-with its complete physical table; the **0x00411BC0 / 10B** draw callback
-must use the actual body's register contract. The full attested span is now
-`.analysis/menu-debug/draw-span.txt`: 763B instructions, one NOP, four DWORD
-state destinations. The receiver is EBX; text and sprite calls have actual
-AsciiAlignedText/AnmDraw providers. No draw source or exact claim yet. The
-query can be repeated if needed:
+The draw frontier needs source expression or caller evidence to explain the
+partial tail merge; its full target span is `.analysis/menu-debug/draw-span.txt`.
+The next independent scope is the nearby allocation entry **0x00411340 /
+68B** and two **18B** leaves at **0x00411390/0x004113B0**. Review their
+instructions and references before selecting a source shape. The existing
+exact 155B menu constructor and 180B registration routine may provide real
+callee context for the allocation entry:
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-debug/draw-span.txt review_span 0x004118A0 0x00411BAB
+  .analysis/menu-draw/nearby-review.txt review \
+  0x00411340 0x00411390 0x004113B0
 ```
 
 The loader has now been reconstructed with real factory providers. Its

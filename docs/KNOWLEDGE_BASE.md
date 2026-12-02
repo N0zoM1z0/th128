@@ -16,6 +16,50 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Debug-menu draw source and exact callback (2026-12-02)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: the registered draw entry
+**0x00411BC0 / 10B** matches its entire primary PDB owner and sole REL32
+binding to the real drawing source. Its EBX receiver transfer emerges from
+actual AsciiAlignedText and AnmDraw providers. The original authored wrapper
+versus compiler-generated adapter distinction remains provisional.
+[Canonical comparison](../.analysis/menu-draw/canonical-results.json),
+[cold replay](../.analysis/menu-draw/canonical-replay.log),
+[attested callback](../.analysis/menu-debug/draw-entry-span.txt).
+
+`src/DebugMenuDrawing.cpp/.hpp` now maintains the full **0x004118A0 /
+780B** renderer and exhaustive **58-field** target recipe, including all
+four local table destinations. The candidate is **688B / 54 observed fields**
+and fails the complete-size check; these fields are not a passing target
+comparison. The derived source view adds no state to the existing DebugMenu
+layout; the original class hierarchy is not established. Target constants
+and ten strings were read through attested Ghidra before writing source.
+[Strings and constants](../.analysis/menu-debug/draw-data.txt).
+
+The source draws selection/loading/coordinate/enemy-count screens, copies
+the center vector into `vm.secondaryPosition` (+0x458), then submits the
+pixel-aligned sprite when flags +0x7C0 contain bit 1. The enemy count is read
+at manager +0xC0. No shared accepted source/header/profile changed; only the
+new 22-TU drawing family required a cold build.
+
+Bounded controls under `.analysis/menu-draw/` explain the remaining debt:
+
+- Ascending case order emits 808B/60 fields and duplicates the sprite call.
+  Explicit early returns for loading/count screens leave the owner unchanged.
+- Ordering cases by the target's physical blocks (2,1,4,3) produces 688B/54
+  fields. It recovers the loading/selection prefix, but merges the selection
+  marker and coordinate text calls, color reset, flag test and sprite path
+  that the target preserves separately. The target only shares the final
+  sprite submission. This is the maintained natural source frontier.
+- Giving the title and each case separate vector scopes leaves 688B unchanged.
+  Do not repeat these controls or add padding, clobbers or register constraints.
+
+The four snapshots are `initial-*`, `early-return-*`, `physical-order-*` and
+`scoped-vector-*`. The actual same-game AlignedTextDraw debug owners supplied
+return/control-flow hypotheses only; their different addresses and layouts
+were not substituted for this target. Further progress needs evidence for
+source expression/context differences that explain the partial tail merge.
+
 ## Debug-menu draw: complete owned table and next providers (2026-12-02)
 
 Original JP TH128 v1.00a, target-only review: **0x004118A0..0x00411BAB**
