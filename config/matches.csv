@@ -1055,6 +1055,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044F5D0,TaArchive::TaArchive,16,exact,100.00,TaArchive_ctor,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F5E0,Pbg::Archive::~Archive,10,exact,100.00,pbg-archive-destructor,Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete public primary-TU PDB contribution behind the archive probe (logger as normal COFF); current receipts; every reviewed field replays with zero byte differences.
 0x0044F5F0,Pbg::Archive::Open,172,exact,100.00,pbg-archive-open,"Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete public primary-TU PDB contribution behind the archive probe, whose placeholder header reader only supplies a defined private-ESI callee; current receipts; all eleven reviewed fields replay with zero byte differences."
+0x0044F6A0,Pbg::Archive::OpenMemory,130,exact,100.00,pbg-archive-open-memory,Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete 130B linked owner and six fields; zero differences. All 54 affected existing exact claims retained.
 0x0044F730,Pbg::Archive::Close,109,exact,100.00,pbg-archive-close,Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete public primary-TU PDB contribution behind the archive probe (logger as normal COFF); current receipts; every reviewed field replays with zero byte differences.
 0x0044F920,PbwArchive::GetEntrySize,51,exact,100.00,pbw-archive-get-entry-size,compare-linked-function.py --unit pbw-archive-get-entry-size
 0x0044F960,PbwArchive::FindEntry,53,exact,100.00,pbw-archive-find-entry,compare-linked-function.py --unit pbw-archive-find-entry

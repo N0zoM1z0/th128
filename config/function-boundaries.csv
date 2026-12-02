@@ -1570,7 +1570,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044F5D0,0x0044F5DF,reviewed,high,TaArchive_ctor-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F5E0,0x0044F5E9,reviewed,high,pbg-archive-destructor-boundary,Complete 10-byte body between CC padding; address referenced by the archive array teardown.
 0x0044F5F0,0x0044F69B,reviewed,high,pbg-archive-open-boundary,Complete 172-byte body with two returns between CC padding; called from the resource bootstrap at 0x00433B20.
-0x0044F6A0,0x0044F721,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0044F6A0..0x0044F721 (130 bytes) ends with ret; then padding-then-start 0x0044F730; WEAK: no call, jump, pointer or vtable reference found"
+0x0044F6A0,0x0044F721,reviewed,high,archive-memory-complete-span,"Complete attested 130B body, two RET exits and fourteen following INT3 bytes before 0x0044F730; no registered entry or external interior references. Original class/TU identity provisional."
 0x0044F730,0x0044F79C,reviewed,high,pbg-archive-close-boundary,Complete 109-byte body between CC padding; no interior references.
 0x0044F7A0,0x0044F7C1,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0044F7A0..0x0044F7C1 (34 bytes) ends with ret; then padding-then-start 0x0044F7D0; WEAK: no call, jump, pointer or vtable reference found"
 0x0044F7D0,0x0044F917,reviewed,high,archive-entry-complete-span,"Complete attested 328B body with three RET 0xC exits; two registered direct entry calls at 0x00469D06 and 0x004503CA, no registered external interior reference; eight following INT3 bytes before 0x0044F920."

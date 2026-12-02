@@ -43,6 +43,7 @@ public:
 class MemFile : public IFile
 {
 public:
+    MemFile() : size(0), cursor(NULL), data(NULL) {}
     ~MemFile();
 
     void Close();

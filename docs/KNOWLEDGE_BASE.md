@@ -12455,6 +12455,85 @@ dispatch-table address operands and all 23 local DIR32 table entries, as well
 as its other fields. Next recover DrawEntry's real dependency visibility and
 API without introducing an artificial pointer escape or register clobber.
 
+## Archive resource opener: base initialization recovers the 130B owner (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: `Pbg::Archive::OpenMemory`,
+**0x0044F6A0..0x0044F721 / 130B**, is now **canonical exact**, with all
+**one DIR32 / five REL32** identities and zero byte differences. The cold
+receipt-bound `pbg-archive-open-memory` comparison covers its complete public
+primary-TU contribution. All **54 existing affected exact claims** also retain
+complete passes: **55 units / 17 artifact families** in this scoped replay.
+The ledgers now include this additional authored owner.
+
+The finding is constructor ownership: the memory-stream base initializes
+`size`, `cursor` and `data` to zero, then the resource subclass writes its
+vtable. The natural source is
+`MemFile() : size(0), cursor(NULL), data(NULL) {}` and an empty
+`ResourceFile()` constructor. Clearing the inherited fields in the derived
+constructor body instead emits the same 130B owner with the vtable store
+before the field stores, giving **13 normalized differences**. Calling only
+`MemFile()` in the derived initializer list emits **115B** and, in this measured
+VC10 model, does **not** initialize those buffer fields. It is not an
+acceptable substitute for the explicit base initialization.
+
+The original closes the archive, news a 16B resource stream, reads its THA1
+header through the real archive implementation, malloc-copies the filename
+and closes on failure. Its private EAX archive / EBX filename interface and
+AL result arise from ordinary C++ under the preserved archive `/GL /Ob1`
+profile. Both RET exits and the following fourteen INT3 bytes are reviewed;
+there are no registered entry or external interior references. The original
+class and TU names remain provisional.
+
+The class interface was checked before canonical adoption. The base table
+at **0x004A491C** has eight entries; the resource table at **0x004A4964** has
+nine. Slot 8 points to **0x00450F00 / 47B**, which opens a path through the
+read/size helpers at 0x00450380 / 0x00450450, assigns data/size/cursor and
+returns whether data is nonnull. It has **RET 8**, not a one-argument
+ReadWhole interface. `PbgResourceFile.hpp` retains a meaningful two-argument
+`OpenFromPath` declaration; the original overload/inheritance relationship
+is still provisional. Neither that 47B body nor vtable data ownership gets
+new exact credit from the archive opener.
+
+Evidence:
+
+- [open-memory-span.txt](../.analysis/archive-small-current/open-memory-span.txt),
+  [resource-vtable.txt](../.analysis/archive-small-current/resource-vtable.txt),
+  [memory-vtable.txt](../.analysis/archive-small-current/memory-vtable.txt) and
+  [memory-read-whole-span.txt](../.analysis/archive-small-current/memory-read-whole-span.txt)
+  are direct attested target reviews; the last filename predates the corrected
+  interface interpretation.
+- [reviewed-interface-result.json](../.analysis/archive-memory-natural/reviewed-interface-result.json)
+  is the complete private 130B zero-difference result after that interface
+  correction. Older zero-difference code diagnostics used an unreviewed slot-8
+  declaration and are superseded, not canonical acceptance.
+- [affected-canonical.txt](../.analysis/archive-memory-natural/affected-canonical.txt)
+  selects the **54 existing exact claims plus the new owner / 17 artifact
+  families** affected by the shared base constructor and archive source.
+  [canonical-replay.log](../.analysis/archive-memory-natural/canonical-replay.log)
+  records their serial cold build and comparisons; the parsed
+  `canonical-results.json` contains all 55 exact results, and
+  `canonical-result.json` selects the new 130B owner. Unrelated units are not
+  replayed.
+
+The resource Open body itself, **0x004511D0 / 173B**, remains a separate
+unmapped frontier. The complete target review is
+[resource-open-span.txt](../.analysis/archive-small-current/resource-open-span.txt).
+It calls virtual Close, FindResourceA with RCDATA type 10, LoadResource,
+LockResource, SizeofResource, malloc and memcpy, updates the stream cursor,
+and calls **FreeResource**. Its LockResource failure passes the null pointer
+to FreeResource; every exit returns byte 1. The older PbgWave `UnlockResource`
+spelling expands to an empty SDK macro and does not reproduce these calls.
+The natural private 173B models retain all eight identities but place the last
+two fields eighteen bytes early: **47 fully normalized differences** in
+`resource-file-natural/ordered-exits-observations.json`. Shared-goto cleanup
+emits 155B; a bool-interface control also emits 155B; a bounded normal-COFF
+control using the adjacent File/MemFile profile retains the 173B mismatch.
+An ordinary inline CloseOnFailure member also retains 173B, the same eight
+field positions and 47 differences (`cleanup-helper-observations.json`).
+Existing LTCG owners keep /GL. Do not promote these resource-body trials or
+repeat these cleanup/profile changes to compensate for the remaining block
+ordering.
+
 
 ## Glyph drawing maintained with real providers and all physical fields (2026-12-02)
 

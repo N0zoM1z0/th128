@@ -2,6 +2,7 @@
 
 #include "BlockCipher.hpp"
 #include "DebugLog.hpp"
+#include "PbgResourceFile.hpp"
 
 #include <new>
 #include <stdlib.h>
@@ -44,6 +45,30 @@ bool Archive::Open(const char *filename)
             }
         }
         DebugPrint("info : %s not found\r\n", filename);
+        Close();
+    }
+    return false;
+}
+
+bool Archive::OpenMemory(const char *filename)
+{
+    Close();
+    file = new ResourceFile;
+    if (file != NULL)
+    {
+        if (ReadHeader(filename))
+        {
+            char *copy = (char *)malloc(strlen(filename) + 1);
+            if (copy != NULL)
+            {
+                strcpy(copy, filename);
+            }
+            name = copy;
+            if (name != NULL)
+            {
+                return true;
+            }
+        }
         Close();
     }
     return false;

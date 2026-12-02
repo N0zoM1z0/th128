@@ -1152,6 +1152,7 @@ PauseMenu::LeaveTo1C
 PauseMenu::Resume
 Pbg::Archive::Close
 Pbg::Archive::Open
+Pbg::Archive::OpenMemory
 Pbg::Archive::ReadEntry
 Pbg::Archive::ReadHeader
 Pbg::Archive::~Archive

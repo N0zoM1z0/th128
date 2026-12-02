@@ -28,6 +28,7 @@ struct Archive
 
     ~Archive();
     bool Open(const char *filename);
+    bool OpenMemory(const char *filename);
     void Close();
     bool ReadHeader(const char *filename);
     void *ReadEntry(const char *entryName, void *destination);
