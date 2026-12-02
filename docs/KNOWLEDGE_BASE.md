@@ -11665,3 +11665,61 @@ must not be repaired with an ABI annotation, artificial function-pointer
 escape or profile roulette. The current direct loops remain the best Save
 frontier. No unchanged canonical owner is replayed for these private failures
 or this knowledge-only checkpoint; exact counts remain **1550 / 124424B**.
+
+
+## Real score-loader callers still specialize checksum length (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: connecting the actual score loader to the
+read-only checksum implementation does **not** preserve the original stack
+length interface. In this private seven-TU context the loader differs in
+exactly **three opcode bytes**, while the checksum remains **80/82B**.
+The known real direct callers alone therefore do not explain the original
+ABI or recover Save. No canonical source/profile or accepted claim changes.
+
+The [fresh full loader review](../.analysis/score-loader-checksum-current-span.txt)
+decodes **0x00442E80..0x00443039 / 442B**, both RET 4 exits, no registered
+external interior reference, six following INT3 bytes and one registered
+entry call at **0x00442D4F**. Each checksum call has an ordinary ECX receiver
+and one pushed total record length:
+
+| Original call site | Length pushed | Receiver |
+| --- | --- | --- |
+| 0x00442F1F | 0x66C | ECX = current record pointer in EBX |
+| 0x00442F66 | 0x947C | ECX = current record pointer in EBX |
+| 0x00442FA8 | 0x42C | ECX = current record pointer in EBX |
+
+The experimental primary source defines the already declared
+`RswChunkHeader::Checksum(int) const` using the maintained byte-sum algorithm
+and calls it from Save. Actual `ReplayScoreWave.cpp` and its existing probe
+join the five-TU Save context; each TU keeps its established profile and /GL.
+The checksum's real loader calls remain out of line under that caller's
+existing /Ob1 profile. No new ABI annotation, pointer escape, noinline/inline
+hint or synthetic clobber is introduced. The canonical CscScoreBuf provider
+and all original maintained sources remain untouched.
+
+| Complete private contribution | Bytes / target | Fields / target | Full normalized differences |
+| --- | --- | --- | --- |
+| SaveMotherScores | 844 / 839 | 39 / 39 identities | 746 |
+| RswScoreFile::LoadAndParse | 442 / 442 | 9 / 9, positions equal | 3 |
+| RswChunkHeader::Checksum | 80 / 82 | 0 / 0 | 25 |
+| EncryptScoreBlocks | 274 / 274 | 3 / 3, positions equal | 0 |
+
+All actual fields resolve through the existing reviewed symbol/addend
+bindings, with no missing/extra identities; the full filename/error strings
+remain equal. The loader's differences are precisely **+152 / +223 / +289**:
+**0x68 PUSH immediate -> 0xB8 MOV EAX, immediate**, with the same constants,
+ECX receiver and every call-field position. Its remaining complete bytes
+agree. The method receives length in EAX and uses plain RET, as in the
+previous same-TU experiment. Save's entire normalized instruction listing
+equals the earlier `fixed-block-helper` candidate; member typing and these
+additional callers do not recover the fixed reductions.
+
+[Results](../.analysis/score-checksum-real-callers/results.json), `build.py`,
+`build.log`, `inputs.json`, `observe.py` and per-owner field/listing/diff files
+under that directory retain complete actual PDB extents and comparisons over
+the union of actual/target lengths. Save and the method are primary owners;
+the loader and encoder have their own recorded support-object identities.
+All explicitly remain `accepted_exact=false`. These are private rejections,
+not new canonical acceptance or native product closure. Do not repeat this
+joined context without changed executable evidence; source spelling and
+caller count alone do not settle the original TU or interprocedural boundary.

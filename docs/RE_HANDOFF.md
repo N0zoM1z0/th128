@@ -255,6 +255,19 @@ The isolated method's changed register interface is a context observation,
 not evidence for changing the exact checksum provider's profile or ABI.
 Do not add a register annotation or artificial pointer escape to recover RET 4.
 
+That caller review and a seven-TU joined experiment are now complete:
+`.analysis/score-loader-checksum-current-span.txt` confirms all three pushed
+lengths (0x66C / 0x947C / 0x42C), ECX receiver, both RET 4 exits and the full
+442B loader. Linking its real source to a read-only checksum member still
+produces an EAX-length/80B method. The loader retains **442B and all nine field
+positions**, but its three PUSH opcodes become MOV EAX, exactly three byte
+differences. Save is **844B/39 fields/746 differences**, identical after
+normalization to the earlier fixed-block helper; encoder remains 274B/3 fields
+with zero differences. All results in `.analysis/score-checksum-real-callers/`
+are private, with no new exact credit or canonical source/profile changes.
+The real callers alone do not settle the original ABI/TU boundary. Do not
+repeat this context or the loop spellings without new executable evidence.
+
 ## Current shutdown frontier
 
 `src/GameThreadShutdown.cpp` covers the full disposal/retry branches through
