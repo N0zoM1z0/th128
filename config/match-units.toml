@@ -34934,3 +34934,33 @@ linkages = [
   { offset = 116, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 136, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x402ac0 },
 ]
+
+[units.card-effect-calc-callback]
+artifact_kind = "linked-pe"
+source = "src/CardEffectCallbacks.cpp"
+support_sources = ["probes/card-effect-callbacks-context.cpp"]
+output_dir = "build/match-linked/CardEffectCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CardEffectCallbacksProbe@4"
+functions = ["th128::CardEffectCalcCallback"]
+symbol = "?CardEffectCalcCallback@th128@@YIHPAX@Z"
+target_address = 0x4101b0
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?Update@CardEffectCalcView@th128@@QAEHXZ", target = 0x40eaa0 },
+]
+
+[units.card-effect-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/CardEffectCallbacks.cpp"
+support_sources = ["probes/card-effect-callbacks-context.cpp"]
+output_dir = "build/match-linked/CardEffectCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CardEffectCallbacksProbe@4"
+functions = ["th128::CardEffectDrawCallback"]
+symbol = "?CardEffectDrawCallback@th128@@YIHPAX@Z"
+target_address = 0x4101c0
+size = 7
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?AsDrawFreezeHud@th128@@YGHPAUAsFreezeHud@1@@Z", target = 0x40feb0 },
+]

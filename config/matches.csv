@@ -292,6 +292,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0040E930,LwbIceObj::Shutdown,222,exact,100.00,lwb-ice-obj-shutdown,compare-linked-function.py --unit lwb-ice-obj-shutdown
 0x0040EA10,CsdCreateCardEffectMgr,69,exact,100.00,clean-small-wave-d-create-card-effect-mgr,linked-pe cold replay exact match (69B)
 0x0040FEB0,th128::AsDrawFreezeHud,757,exact,100.00,as-draw-freeze-hud,757B linked-pe VC10 /GL exact
+0x004101B0,th128::CardEffectCalcCallback,5,exact,100.00,card-effect-calc-callback,"Canonical VC10 RTM /GL cold two-TU family; complete 5B primary PDB contribution, sole REL32 and all bytes replay with zero differences. .analysis/card-effect-callbacks/canonical-calc-result.json"
+0x004101C0,th128::CardEffectDrawCallback,7,exact,100.00,card-effect-draw-callback,"Canonical VC10 RTM /GL cold two-TU family; complete 7B primary PDB contribution, sole REL32 and all bytes replay with zero differences. .analysis/card-effect-callbacks/canonical-draw-result.json"
 0x00410470,EffClear0A::Clear,7,exact,100.00,eff-clear-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410960,CbjCountIceBits,252,exact,100.00,cbj-count-ice-bits,compare-linked-function.py --unit cbj-count-ice-bits
 0x00410A60,ResetBombTrackedObjects,237,exact,100.00,bomb-tracked-objects-reset,Canonical VC10 /GL cold complete 237B PDB owner and exhaustive seven-field replay; zero differences. .analysis/bomb-emission-bounded/canonical-reset-result.json

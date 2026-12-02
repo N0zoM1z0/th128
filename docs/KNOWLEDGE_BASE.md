@@ -4184,6 +4184,41 @@ prevented the needed expansions and gave 612B/215 instructions, not 735B/254.
 Private log: `.analysis/stage-fog-step-constructor-add.log`; the maintained
 inline operators and their canonical frontier were unchanged.
 
+## Registered card-effect calc/draw adapters: 12B canonical exact (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **CardEffectCalcCallback,
+0x004101B0..0x004101B4 / 5B**, and **CardEffectDrawCallback,
+0x004101C0..0x004101C6 / 7B**, are canonical exact. One new two-TU cold
+family passes both complete primary PDB contributions, the two sole REL32
+fields and all twelve bytes with zero differences. Source:
+`src/CardEffectCallbacks.cpp/.hpp`.
+[Calc result](../.analysis/card-effect-callbacks/canonical-calc-result.json),
+[draw result](../.analysis/card-effect-callbacks/canonical-draw-result.json).
+
+Calculation forwards the ECX context through an ordinary manager member
+interface and tail-jumps to **0x0040EAA0**, field +1. That manager entry saves
+ECX to EBX and its observed epilogues return without stack arguments, with
+integer results. Drawing pushes ECX for the reviewed one-pointer stdcall
+`AsDrawFreezeHud` at **0x0040FEB0**, field +2, then returns its result. The
+757B HUD owner is independently exact. No assembly, extra ABI argument or
+register annotation is involved.
+[Callback extent/neighbor review](../.analysis/freeze-pulse/callback-span.txt),
+[manager interface review](../.analysis/freeze-pulse/manager-interface-review.txt),
+[manager instruction listing](../.analysis/freeze-pulse/manager-complete-disassembly.txt).
+
+The exact registration source `CbeInit40e820` independently binds these two
+addresses at **0x0040E897 / 0x0040E8E7**, using calc priority 0x12 and draw
+priority 0x18. Both entries are genuinely registered. The 5B entry has eleven
+following INT3 bytes; the 7B entry has nine. No registration source or any
+accepted provider was changed, so only the two new units were cold-built.
+
+This establishes the adapters, not the 4540B manager implementation or a
+native joined product. The callable manager class name is provisional and
+its declaration asserts no layout. The existing manager inventory's complete
+4540B owner includes a five-DWORD table and three alignment bytes omitted
+from Ghidra's sparse 4517B body. Its instruction-only listing must not be used
+as a cropped exact comparison or source credit.
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

@@ -38,7 +38,19 @@ relevant sections of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), rather than
 reading the whole journal. Complete exact functions do not establish native
 product closure, runtime behavior or portability.
 
-## Latest freeze pulse checkpoint
+## Latest card-effect callback checkpoint
+
+**0x004101B0 / 5B** calculation and **0x004101C0 / 7B** drawing adapters are
+now canonical exact in `src/CardEffectCallbacks.cpp/.hpp`. One new two-TU
+cold family verifies both complete owners and the two REL32 fields, zero
+differences. Real initialization references are 0x0040E897/0x0040E8E7.
+Evidence: `.analysis/card-effect-callbacks/canonical-{calc,draw}-result.json`
+and `canonical-build.log`. Existing providers and registration source were
+unchanged. The manager's actual ECX context interface and plain returns are
+reviewed; its full 4540B implementation remains unmaintained. No build is
+running at this checkpoint.
+
+## Earlier freeze pulse checkpoint
 
 The 146B real motion caller at **0x004103D0** is now maintained in
 `src/FreezePulse.cpp/.hpp`, unit `freeze-pulse-update`. It advances motion,
@@ -59,9 +71,16 @@ The adjacent **0x004101D0 / 273B** allocates from two ordinary pulse slots,
 copies/clears the ice gauge, initializes motion/timer and creates the world
 VM. **0x004102F0 / 211B** initializes a supplied pulse directly and has no
 registered entry reference. Their complete reviews are
-`.analysis/freeze-pulse/adjacent-review.txt`. Next inspect the registered
-manager callback adapters at **0x004101B0 / 5B** and **0x004101C0 / 7B**;
-the explicit span query is under `.analysis/freeze-pulse/callback-span*`.
+`.analysis/freeze-pulse/adjacent-review.txt`. Both call the unmaintained
+**0x00410590 / 206B** tracked-area creator and retain its result at pulse
++0x38. This is the next useful provider scope before reconstructing the two
+initializers. Read the scalar at 0x004A6B18 through the attested byte reader
+before assigning its source value.
+
+```bash
+scripts/repo-python scripts/ghidra.py query \
+  .analysis/freeze-pulse/tracked-area-create-review.txt review 0x00410590
+```
 
 ## Earlier shared motion checkpoint
 

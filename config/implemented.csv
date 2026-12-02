@@ -1750,3 +1750,5 @@ CoreMotionState::StepPosition
 CoreMotionState::ApplyPosition
 CoreMotionState::QuantizePosition
 th128::FreezePulse::Update
+th128::CardEffectCalcCallback
+th128::CardEffectDrawCallback
