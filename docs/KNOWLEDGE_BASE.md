@@ -11142,3 +11142,71 @@ closure remains a later claim. The natural next target is the adjacent 443B
 decoder; its inherited unused `g_ProbeDecoder` address escape is still an
 unproved hypothesis and must not supply new acceptance credit without target
 evidence or a natural replacement context.
+
+
+## LZSS decoder recovered without address escape: 443B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **Pbg::DecompressLzss,
+0x00450860..0x00450A1A, 443B**, now passes canonical `lzss-decompress`.
+The complete primary-TU PDB contribution and **one REL32 / three DIR32**
+fields replay with zero byte differences. Evidence:
+[canonical result](../.analysis/lzss-decoder-scalar/canonical-lzss-decompress.json),
+`canonical.log` / `canonical-results.json`, and the current
+`build/match-linked/LzssInArchive` receipt. This adds **one authored claim /
+443B**. Profiles, /GL ownership, entry and public declaration are unchanged.
+
+A coherent scalar/macro model replaces the borrowed-state force-inline bit
+helper: unsigned cached byte, bit accumulator/mask and dictionary head,
+ordinary match loop, direct fetch/bit/write macros. It naturally produces
+four stack parameters and **RET 16**, including the original cached-mask
+spill into the dead fourth argument slot. The inherited unused global
+`g_ProbeDecoder` pointer is removed, rather than used to preserve convention.
+The read-only TH10 `src/Decompress.cpp` supplies a source hypothesis only;
+the target, ABI, fields, compiler and acceptance are TH128-local. This
+combined observation does not identify any single spelling as the sole cause.
+
+The target's **8192-byte history at 0x004D0AB8** persists across calls;
+each call starts its write cursor at one. Literals use flag one and eight
+bits; references use flag zero, thirteen offset bits and four length bits
+plus three. Offset zero terminates. A missing destination is malloc'd at
+the supplied output size, with NULL returned on allocation failure. The
+terminal alignment loop only shifts the bit mask until 0x80 or zero; it
+does not fetch/discard more input. This tail differs from the adjacent-game
+hypothesis and is retained from the complete TH128 span. The exact fields
+are malloc at **+28**, history at **+188/+382/+390**, all zero addend.
+
+The fresh attested query
+`.analysis/lzss-decoder-current-full-span.txt` covers all 443B and the next
+five INT3 bytes. It finds four registered direct entry calls (archive
+ReadEntry/ReadHeader, replay loader, score loader), no registered entry data
+reference and no external interior reference. These observations did not
+establish the old unused pointer escape. The private no-escape scalar model
+also gives 443B/four fields, explicitly `accepted_exact=false`; it is kept
+separate from canonical acceptance. Baseline source/probe/unit snapshots and
+old-source diagnostic logs remain under `.analysis/lzss-decoder-scalar/`.
+
+The complete affected scope is **ten owners / three five-TU contexts**:
+archive entry constructor/destructor, Close, Archive destructor, Open and
+ParseArchiveDirectory all remain exact; decoder becomes exact; ReadHeader,
+ReadEntry and DecryptBlocks remain rejected. DebugLog keeps its existing
+normal-COFF provider role; all LTCG owners retain /GL. The compressor's
+separate context has no changed input and was not replayed.
+
+The related frontier field recipes needed repair: ReadHeader's old fourteen
+entries and ReadEntry's eleven entries referred to unrelated code/tables;
+DecryptBlocks had an empty list. Full attested target spans now bind their
+actual **14 / 12 / 3 fields**, including every call and each key-table member
+addend. No historical result is edited and these repairs add no exact credit.
+[Complete current field observations](../.analysis/lzss-decoder-scalar/frontier-fields.json)
+cover the entire candidate PDB contributions and target field inventories:
+
+| Owner | Candidate / target | Remaining observation |
+| --- | --- | --- |
+| ReadHeader, 0x0044F9A0 | **396 / 384B** | **14 / 14** field identities; offsets and register lifetimes differ. |
+| ReadEntry, 0x0044F7D0 | **323 / 328B** | **11 / 12** identities; separate key.step load at addend one is absent. |
+| DecryptBlocks, 0x00469A00 | **273 / 274B** | **3 / 3** CRT calls; free is at candidate +254 versus target +255. |
+
+The small decrypt mismatch is a useful next source investigation. Its AL key
+and five stack arguments are original observations, separate from the score
+encoder at 0x00469B20. Exact local codegen does not establish native shared
+history ownership, executable closure or runtime behavior.

@@ -1,114 +1,122 @@
 #include "PbgArchive.hpp"
-
 #include <stdlib.h>
 
-namespace Pbg
-{
-// Shared 8 KB history; each call restarts its write cursor at 1 and keeps
-// the old contents.
+#define LZSS_OFFSET_BITS 13
+#define LZSS_LENGTH_BITS 4
+#define LZSS_DICTSIZE (1 << LZSS_OFFSET_BITS)
+#define LZSS_DICTSIZE_MASK (LZSS_DICTSIZE - 1)
+#define LZSS_DICTPOS_MOD(pos, amount) (((pos) + (amount)) & LZSS_DICTSIZE_MASK)
+
+#define DECODE_ADVANCE_READ_HEAD \
+    inBitMask >>= 1; \
+    if (inBitMask == 0) \
+        inBitMask = 0x80;
+
+#define DECODE_HANDLE_FETCH \
+    if (inBitMask == 0x80) \
+    { \
+        currByte = *inputCursor; \
+        if (inputCursor - input >= inputSize) \
+            currByte = 0; \
+        else \
+            inputCursor++; \
+    }
+
+#define DECODE_UNPACK_BIT \
+    DECODE_HANDLE_FETCH; \
+    inputBits = currByte & inBitMask; \
+    DECODE_ADVANCE_READ_HEAD;
+
+#define DECODE_UNPACK_BITS(bitCount) \
+    outputBitMask = 1 << ((bitCount) - 1); \
+    inputBits = 0; \
+    while (outputBitMask != 0) \
+    { \
+        DECODE_HANDLE_FETCH; \
+        if ((currByte & inBitMask) != 0) \
+            inputBits |= outputBitMask; \
+        outputBitMask >>= 1; \
+        DECODE_ADVANCE_READ_HEAD; \
+    }
+
+#define DECODE_WRITE_BYTE(data) \
+    *outputCursor++ = (unsigned char)(data); \
+    g_LzssHistory[dictionaryHead] = (unsigned char)(data); \
+    dictionaryHead = LZSS_DICTPOS_MOD(dictionaryHead, 1);
+
+namespace Pbg {
 unsigned char g_LzssHistory[0x2000];
 
-static __forceinline unsigned int ReadBits(unsigned int bit, const unsigned char *packed, int packedSize,
-                                           const unsigned char *&cursor, int &cached,
-                                           unsigned char &mask)
+unsigned char *__stdcall DecompressLzss(const unsigned char *input, int inputSize,
+                              unsigned char *output, unsigned int outputSize)
 {
-    unsigned int result = 0;
-    while (bit != 0)
-    {
-        if (mask == 0x80)
-        {
-            cached = *cursor;
-            if (cursor - packed >= packedSize)
-            {
-                cached = 0;
-            }
-            else
-            {
-                ++cursor;
-            }
-        }
-        if (cached & mask)
-        {
-            result |= bit;
-        }
-        bit >>= 1;
-        mask >>= 1;
-        if (mask == 0)
-        {
-            mask = 0x80;
-        }
-    }
-    return result;
-}
+    unsigned char inBitMask = 0x80;
+    unsigned int currByte = 0;
+    const unsigned char *inputCursor;
+    unsigned char *outputCursor;
+    unsigned int dictionaryHead;
+    unsigned int inputBits;
+    unsigned int outputBitMask;
+    int matchOffset;
+    int matchLength;
+    int i;
 
-unsigned char *__stdcall DecompressLzss(const unsigned char *packed, int packedSize,
-                                        unsigned char *destination, unsigned int size)
-{
-    unsigned char mask = 0x80;
-    int cached = 0;
-    if (destination == NULL)
+    if (output == NULL)
     {
-        destination = (unsigned char *)malloc(size);
-        if (destination == NULL)
-        {
+        output = (unsigned char *)malloc(outputSize);
+        if (output == NULL)
             return NULL;
-        }
     }
-    const unsigned char *cursor = packed;
-    unsigned char *output = destination;
-    unsigned int position = 1;
+
+    inputCursor = input;
+    outputCursor = output;
+    dictionaryHead = 1;
+
     for (;;)
     {
-        if (mask == 0x80)
+        DECODE_UNPACK_BIT;
+        if (inputBits != 0)
         {
-            cached = *cursor;
-            if (cursor - packed >= packedSize)
-            {
-                cached = 0;
-            }
-            else
-            {
-                ++cursor;
-            }
-        }
-        int flag = mask & cached;
-        mask >>= 1;
-        if (mask == 0)
-        {
-            mask = 0x80;
-        }
-        if (flag != 0)
-        {
-            unsigned char value = (unsigned char)ReadBits(0x80, packed, packedSize, cursor, cached, mask);
-            *output++ = value;
-            g_LzssHistory[position] = value;
-            position = (position + 1) & 0x1FFF;
+            DECODE_UNPACK_BITS(8);
+            DECODE_WRITE_BYTE(inputBits);
         }
         else
         {
-            unsigned int reference = ReadBits(0x1000, packed, packedSize, cursor, cached, mask);
-            if (reference == 0)
-            {
+            DECODE_UNPACK_BITS(13);
+            matchOffset = (int)inputBits;
+            if (matchOffset == 0)
                 break;
-            }
-            int length = ReadBits(8, packed, packedSize, cursor, cached, mask);
-            for (int i = 0; i <= length + 2; ++i)
+
+            DECODE_UNPACK_BITS(4);
+            matchLength = (int)inputBits + 2;
+            for (i = 0; i <= matchLength; i++)
             {
-                unsigned char value = g_LzssHistory[(reference + i) & 0x1FFF];
-                *output++ = value;
-                g_LzssHistory[position] = value;
-                position = (position + 1) & 0x1FFF;
+                unsigned int dictionaryValue =
+                    g_LzssHistory[LZSS_DICTPOS_MOD(matchOffset, i)];
+                DECODE_WRITE_BYTE(dictionaryValue);
             }
         }
     }
-    while (mask != 0x80)
+
+    while (inBitMask != 0x80)
     {
-        mask >>= 1;
-        if (mask == 0)
-        {
+        inBitMask >>= 1;
+        if (inBitMask == 0)
             break;
-        }
     }
-    return destination;
+
+    return output;
 }
-}
+
+} // namespace Pbg
+
+#undef DECODE_WRITE_BYTE
+#undef DECODE_UNPACK_BITS
+#undef DECODE_UNPACK_BIT
+#undef DECODE_HANDLE_FETCH
+#undef DECODE_ADVANCE_READ_HEAD
+#undef LZSS_DICTPOS_MOD
+#undef LZSS_DICTSIZE_MASK
+#undef LZSS_DICTSIZE
+#undef LZSS_LENGTH_BITS
+#undef LZSS_OFFSET_BITS

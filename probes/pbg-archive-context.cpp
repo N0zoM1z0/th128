@@ -33,11 +33,6 @@ static void *ProbeScoreLike(ProbeBlobHeader *header, unsigned char *destination)
     return Pbg::DecompressLzss(header->reserved + 0x18, header->packedSize, destination, header->size);
 }
 
-// Hypothesis: the decoder's address escapes in the original, which keeps it
-// a plain __stdcall function (all four arguments on the stack).
-typedef unsigned char *(__stdcall *ProbeDecoder)(const unsigned char *, int, unsigned char *, unsigned int);
-ProbeDecoder g_ProbeDecoder = Pbg::DecompressLzss;
-
 extern "C" void __stdcall PbgArchiveProbe(Pbg::ArchiveEntry **a, Pbg::ArchiveEntry **b, int count)
 {
     ProbeReplayLike((ProbeBlobHeader *)a, (unsigned char *)b, (unsigned char *)*a);
