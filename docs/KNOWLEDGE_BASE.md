@@ -11997,3 +11997,73 @@ Continue with the adjacent, already-declared **RibReplayMgr::LoadReplay,
 `.analysis/replay-loader-natural/full-span.txt` (five entry calls, no registered
 external interior reference, two following INT3 bytes). Its decompiler output
 is provisional and omits AL cipher keys; use the attested instructions.
+
+
+## Replay loader reconstructed: complete 494B frontier (2026-12-02)
+
+TH128 JP v1.00a / VC10 RTM: **RibReplayMgr::LoadReplay,
+0x00441E20..0x0044200D**, now has maintained source in `src/ReplayLoad.cpp`.
+The complete candidate is **495/494B, 25/25 identities, 321 normalized byte
+differences**. Strict `rib-replay-load` rejects the complete owner size;
+there is no new exact credit. The [current five-TU receipt](../build/match-linked/ReplayLoad/linked.receipt.json)
+and [complete private observations](../.analysis/replay-loader-natural/first-observations/results.json)
+cover all actual bytes and all seven DIR32 / eighteen REL32 fields. The whole
+10B `replay/%s` format equals the attested target payload at 0x004A3998.
+
+The [fresh complete span](../.analysis/replay-loader-natural/full-span.txt)
+has five registered entry calls, no registered external interior reference and
+two following INT3 bytes. The source keeps the existing member declaration;
+original EBX receiver, ECX filename and plain RET are natural LTCG observations.
+The two explicit return values are -1/0. Ghidra's void return and omitted AL
+cipher keys are incorrect hypotheses: the instructions set AL to **0x5E/0x7D**
+with steps **0xE7/0x36**, block sizes **0x800/0x80** and packed-size limits.
+
+The loader copies the filename to manager +0x3B4. Normal disk replay changes
+to app-data, formats the replay path, checks existence/stream-open, reads the
+0x24 header and validates magic/version. The flag-0x20 embedded path trusts its
+header and points inside that allocation. Both paths allocate unpacked data
+at manager +0x39C, decrypt twice, decompress and set data-header +0x1C. Stage
+traversal begins at unpacked +0x70, reads signed stage indices, installs the
+three slot pointers, places the second buffer after frameCount*6 bytes and
+advances by 0x90+dataSize. Stage counts >=17 use six; negative counts skip
+the loop. Only the separately allocated disk packed buffer is freed here.
+Both success and failure restore the game directory. Existing partial physical
+views are reused; filename capacity and original type/TU names remain unproved.
+
+The new context uses the established replay-initializer profile, real
+FileSystem/DecryptBlocks/LZSS providers under their existing /GL profiles, and
+a probe with runtime settings and genuine loader/provider operations. It adds
+no address escape, register/inline hint, artificial callee or compiler-profile
+change. Debug logging remains its declared opaque boundary. The six observed
+provider bodies retain complete zero-difference diagnostics: **274B/3 fields**,
+**443B/4**, **145B/14**, **185B/17**, **77B/4** and **49B/6**. These private
+support results do not add canonical credit or prove native product closure.
+No existing shared source/header or old canonical recipe changes.
+
+The remaining differences are the normal-file success/error block order and
+OpenPath's calling convention in this linked context. The [full original
+OpenPath review](../.analysis/replay-loader-natural/open-path-full-span.txt)
+confirms three stack arguments and RET 12 at 0x00469C40. With the real /GL body
+here, C2 passes the filename in EAX, emitting MOV EAX,ESI where the target
+pushes ESI; the extra byte shifts subsequent fields and bytes. This is not a
+one-byte-difference claim. Visibility/ABI ownership remains unresolved.
+
+Two rejected private models remain under `.analysis/replay-loader-natural/`:
+`joined-error-boundary` reuses the existing reviewed RswLoadFile boundary,
+producing **494B/25 fields/66 differences**, but its opaque out-size address
+increases the frame to 0x10C from target 0x108; the error block still differs.
+`read-packed-label` with real FileSystem produces the first candidate's
+identical complete 495B listing. Neither is adopted. Do not force the ABI
+with an unreferenced function pointer, change provider ownership/flags, reuse
+stack slots manually or add dummy operations. Investigate actual caller or
+address-use evidence before another interprocedural model.
+
+The initial raw-backed-only field extraction missed three BSS directory
+operands. Virtual-section membership and the attested instructions recover
+all 25; they are present in the canonical manifest. Current strict rejection:
+`.analysis/replay-loader-natural/canonical-result.err`. The initial source,
+receipt, failed models, full inventories and logs are preserved separately.
+Tracking now records **1704 source mappings / 151 authored frontiers**;
+exact totals remain **1552 / 124671B**, including **1517 authored / 123276B**.
+Only this new context and bounded private experiments are built, serially on
+one CPU at low priority. Existing source inputs need no consumer replay.

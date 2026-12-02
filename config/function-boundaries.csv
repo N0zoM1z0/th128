@@ -1398,7 +1398,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004414E0,0x0044159D,reviewed,high,ow5-replay-draw-slow-rate-boundary,target-exact
 0x004415A0,0x0044161D,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x004415A0..0x0044161D (126 bytes) ends with ret; then padding-then-start 0x00441620
 0x00441620,0x00441E10,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00441620..0x00441E10 (2033 bytes) ends with ret; then padding-then-start 0x00441E20; 1 filler hole(s)
-0x00441E20,0x0044200D,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00441E20..0x0044200D (494 bytes) ends with ret; then padding-then-start 0x00442010
+0x00441E20,0x0044200D,reviewed,high,replay-load-full-span,"Attested complete 494B; five registered direct entry calls, no external interior reference, two following INT3 bytes. EBX receiver/ECX filename, -1/0 result, two GS-protected RET exits; all 25 fields reviewed."
 0x00442010,0x00442016,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00442010..0x00442016 (7 bytes) ends with jmp; then padding-then-start 0x00442020
 0x00442020,0x00442029,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00442020..0x00442029 (10 bytes) ends with ret; then padding-then-start 0x00442030
 0x00442030,0x0044206A,reviewed,high,PrReplayMgr_GetFastForwardStepB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

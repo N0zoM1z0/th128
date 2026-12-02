@@ -15,7 +15,10 @@ in the same two scheduling regions. Its rebuilt five-TU context retains
 zero-difference diagnostics for all four real providers, including the newly
 exact setter. Three operation-grouping models now fail to improve it; see
 `.analysis/replay-stage-grouping/`. Current work is the adjacent 494B replay
-loader. The 137B allocator checkpoint remains **086cc8e**.
+loader, now implemented as a **495/494B / 25-identity frontier**. Its normal
+error layout and OpenPath ABI remain different; all six actual provider bodies
+retain zero-difference diagnostics. The 137B allocator checkpoint remains
+**086cc8e**.
 
 Save remains a complete **841/839B, 39/39-identity frontier**, with 437 full
 normalized differences; its route loop is recovered. The ten-TU real-codec
@@ -41,7 +44,7 @@ ECL/drafts and private state remain preserved.
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
 **1552 exact / 124671B**, including **1517 authored / 123276B**.
-There are **1703 source mappings / 150 authored frontiers**. Native Windows
+There are **1704 source mappings / 151 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
 All ten pi claims / 1486B withdrawn by the data audit are restored. The latest
@@ -249,6 +252,10 @@ diagnostics; no maintained source or canonical receipt changes. Do not repeat
 these models, the equivalent early return, or copy/division variants.
 
 Current work: **RibReplayMgr::LoadReplay, 0x00441E20..0x0044200D, 494B**.
+`src/ReplayLoad.cpp` and `rib-replay-load` now map it as a complete
+**495/494B, 25/25-identity, 321-difference frontier**. The five-TU receipt is
+current; strict comparison rejects its owner size. Six real provider bodies
+retain full zero-difference diagnostics without separate canonical credit.
 The fresh attested span has five entry calls, no registered external interior
 reference and two following INT3 bytes. The existing declaration supplies the
 API; target EBX is the receiver, ECX the filename, and EAX returns -1/0. The
@@ -256,16 +263,28 @@ decompiler misses AL keys 0x5E/0x7D and calls the integer result void. Follow
 instructions when reconstructing normal-file validation versus embedded data,
 two cipher passes, unpacked stage traversal and buffer ownership.
 
+Current full observations are `.analysis/replay-loader-natural/first-observations/`.
+The ordinary error block is ordered differently. Actual OpenPath specializes
+its filename to EAX in this /GL context, where the target uses three stack
+arguments. Its fresh complete 445B review confirms stack inputs and RET 12.
+Using the existing opaque RswLoadFile boundary yields 494B/25 fields/66
+differences, but grows the frame to 0x10C and keeps the wrong error order.
+A separate read-packed label with real FileSystem gives the identical initial
+495B body. These private models are preserved and unadopted.
+
 The next useful reads are:
 
 ```bash
-cat .analysis/replay-loader-natural/full-span.txt
-cat src/ReplayInitBatch.hpp
+cat .analysis/replay-loader-natural/first-observations/replay-load-diff.txt
+cat .analysis/replay-loader-natural/open-path-full-span.txt
 ```
 
-Keep a new loader implementation isolated; existing shared headers/providers
-need no source change. Preserve existing per-provider profiles and ordinary
-opaque boundaries; no register hints, fabricated callees or forced inlining.
+Investigate actual caller/address-use and visibility evidence. Do not repeat
+those control-flow/boundary models, change /GL ownership, introduce artificial
+function-pointer escapes or manually overlap locals to change the frame.
+The adopted loader keeps the real FileSystem API and its established profile.
+No old shared source/header or canonical input changes; no wider Pr, score,
+archive or initializer replay is needed. Product/runtime closure remains open.
 
 ## Score persistence: encoder exact, Save frontier
 

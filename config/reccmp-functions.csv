@@ -1702,3 +1702,4 @@ th128::EclRunStack::Push,0x00470780,function
 EclStack::Pop,0x004707D0,function
 EclStack::AllocFrame,0x00470830,function
 EclStack::FreeFrame,0x00470870,function
+RibReplayMgr::LoadReplay,0x00441E20,function

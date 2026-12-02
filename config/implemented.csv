@@ -1251,6 +1251,7 @@ ResetViewTransitionTimer
 ResolveAnmVmId
 RestoreSupervisorSurfaces
 RibReplayMgr::Initialize
+RibReplayMgr::LoadReplay
 Rng::Below
 Rng::GetAngle
 Rng::GetFloat
