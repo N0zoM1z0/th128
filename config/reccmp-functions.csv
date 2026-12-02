@@ -1771,3 +1771,5 @@ CbdCb411bb0,0x00411BB0,function
 th128::LoadDebugMenuScript,0x004112D0,function
 th128::DebugMenuDrawing::Draw,0x004118A0,function
 CbdCb411bc0,0x00411BC0,function
+th128::CreateDebugMenuOwner,0x00411340,function
+th128::ReleaseDebugMenuOwner,0x004113B0,function

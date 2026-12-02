@@ -35443,3 +35443,38 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?Draw@DebugMenuDrawing@th128@@QAEHXZ", target = 0x4118a0 },
 ]
+
+[units.debug-menu-create]
+artifact_kind = "linked-pe"
+source = "src/DebugMenuAllocation.cpp"
+support_sources = ["probes/debug-menu-allocation-context.cpp", "src/OpusWave05.cpp", "probes/opus-wave05-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchD.cpp"]
+output_dir = "build/match-linked/DebugMenuAllocation"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "DebugMenuAllocationProbe@20"
+functions = ["th128::CreateDebugMenuOwner"]
+symbol = "?CreateDebugMenuOwner@th128@@YAPAUOw5MenuOwner@1@XZ"
+target_address = 0x411340
+size = 68
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x47296c },
+  { offset = 21, type = "REL32", symbol = "??0Ow5MenuOwner@th128@@QAE@XZ", target = 0x410fa0 },
+  { offset = 33, type = "REL32", symbol = "?CbdReg411040@@YGHPAUCbdChainOwner@@@Z", target = 0x411040 },
+  { offset = 47, type = "REL32", symbol = "?DestroyDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z", target = 0x411100 },
+  { offset = 53, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
+]
+
+[units.debug-menu-release]
+artifact_kind = "linked-pe"
+source = "src/DebugMenuAllocation.cpp"
+support_sources = ["probes/debug-menu-allocation-context.cpp", "src/OpusWave05.cpp", "probes/opus-wave05-context.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchD.cpp"]
+output_dir = "build/match-linked/DebugMenuAllocation"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "DebugMenuAllocationProbe@20"
+functions = ["th128::ReleaseDebugMenuOwner"]
+symbol = "?ReleaseDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z"
+target_address = 0x4113b0
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?DestroyDebugMenuOwner@th128@@YGXPAUOw5MenuOwner@1@@Z", target = 0x411100 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
+]

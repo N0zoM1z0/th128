@@ -30,6 +30,23 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest allocation/release checkpoint
+
+`src/DebugMenuAllocation.cpp/.hpp` adds exact allocation **0x00411340 /
+68B** and nullable release **0x004113B0 / 18B**: complete owners and seven
+REL32 fields pass. Both are unreferenced with medium boundary confidence.
+One new seven-TU cold family retains actual existing constructor and
+registration providers. Its generic caller exposes the real registration
+pointer, preserving the observed stack ABI; the earlier direct-only context
+emitted 69B with a private EBX registration receiver. No existing accepted
+input changed. Evidence: `.analysis/menu-allocation/canonical-results.json`
+and `canonical-replay.log`.
+
+The 437B destruction body remains an opaque observed stack-receiver API.
+The neighboring 0x00411390 / 18B deleting-helper hypothesis is uncredited;
+do not manufacture its pointer return. Original retention/class hierarchy
+and native product closure remain separate from exact comparisons.
+
 ## Latest drawing checkpoint
 
 `src/DebugMenuDrawing.cpp/.hpp` adds the full **0x004118A0 / 780B**
@@ -176,16 +193,20 @@ Do not repeat those controls. Logs/sources are in
 
 The draw frontier needs source expression or caller evidence to explain the
 partial tail merge; its full target span is `.analysis/menu-debug/draw-span.txt`.
-The next independent scope is the nearby allocation entry **0x00411340 /
-68B** and two **18B** leaves at **0x00411390/0x004113B0**. Review their
-instructions and references before selecting a source shape. The existing
-exact 155B menu constructor and 180B registration routine may provide real
-callee context for the allocation entry:
+The nearby allocation/release entries are now exact. The database had no
+functions at those entries; the successful explicit 130B physical review is
+`.analysis/menu-draw/nearby-span.txt`. Keep 0x00411390 uncredited.
+
+The next useful dependency is the real **0x00411100 / 437B destructor**,
+already fully reviewed in `.analysis/menu-debug/loader-review.txt`. It cuts
+both chains under supervisor locks, destroys GUI/player/bullet/enemy/item/text
+objects, frees VM extra data, clears the menu global and destroys ThreadInf.
+Use real member/provider and unwind evidence before choosing its source type;
+the current free API declaration only models the observed call boundary.
 
 ```bash
 scripts/repo-python scripts/ghidra.py query \
-  .analysis/menu-draw/nearby-review.txt review \
-  0x00411340 0x00411390 0x004113B0
+  .analysis/menu-allocation/destructor-review.txt review 0x00411100
 ```
 
 The loader has now been reconstructed with real factory providers. Its

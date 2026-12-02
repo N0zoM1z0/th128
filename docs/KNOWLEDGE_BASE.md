@@ -16,6 +16,40 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Debug-menu allocation/release: 86B exact and registration ABI (2026-12-02)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: allocation **0x00411340 /
+68B** and nullable release **0x004113B0 / 18B** reproduce complete primary
+PDB owners and all **seven REL32 fields**, zero differences. Their physical
+extents are delimited by RET and twelve/fourteen INT3 bytes. Both remain
+unreferenced with medium boundary confidence; exact codegen does not settle
+original retention or class hierarchy.
+[Canonical full comparisons](../.analysis/menu-allocation/canonical-results.json),
+[cold replay](../.analysis/menu-allocation/canonical-replay.log),
+[attested instructions and padding](../.analysis/menu-draw/nearby-span.txt).
+
+The factory allocates 0x7C4 bytes, invokes the existing constructor and
+registration providers, and destroys/frees the owner when registration
+fails. The release wrapper checks null, calls the destruction boundary at
+0x00411100, then operator delete. Its stack receiver and RET 4 are observed;
+`DestroyDebugMenuOwner` is an API declaration for that boundary, not a new
+implementation or a claim about the original member declaration.
+
+A first real-provider context emitted 69B: LTCG moved registration's receiver
+into EBX, removed its stack argument, and inserted an ESI save around the
+constructor. The generic probe now exposes the actual registration function
+pointer through a caller output. This preserves its observed stdcall API,
+gives the factory's target ESI allocation, and yields exact 68B. No provider
+was replaced with a clobber stub; no profile or register hint changed.
+`initial-*` and `registration-abi-build.log` retain the two private results.
+
+Only the new seven-TU family was cold-built. Existing constructor and
+registration recipes/headers were unchanged. The 18B fragment at
+**0x00411390** destroys/frees an ESI receiver and returns its former address;
+a compiler-generated deleting helper is a hypothesis. It is not maintained
+or credited: do not invent a pointer return merely to force its bytes.
+The next useful dependency is the real **437B destruction body at 0x00411100**.
+
 ## Debug-menu draw source and exact callback (2026-12-02)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: the registered draw entry
