@@ -10417,3 +10417,39 @@ separate review before treating it as authored source.
 Canonical totals: **1540 exact / 122388B**, including **1505 authored /
 120993B**, **1690 mappings / 149 authored frontiers**. The vector helper's
 26-difference private candidate is retained independently.
+
+## Pi/two-pi literal identity invalidates ten earlier claims (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: fresh attested data reads and original PE
+bytes at **0x004A6580 / 0x004A6578** are **400921FB60000000 /
+401921FB60000000**, widened binary32 pi/two-pi. A fresh canonical-profile
+normal COFF build of unchanged AngleMath.cpp emits **400921FB54442D18 /
+401921FB54442D18** for _kPi/_kTwoPi instead. Those are different data values,
+even where exhaustive relocation replay gives identical code bytes.
+
+The bounded manifest audit finds 21 owners referencing these two addresses.
+Ten prior exact claims / **1486B** are withdrawn: normalize-angle **144B**,
+add-angles **153B**, shortest-angle-difference **99B**,
+core-math-shortest-angle-diff2 **99B**, ow5-angle-diff **99B**,
+ow7-bullet-reflect-left/right **108B each**, ow16-rand-angle **66B**, and
+ow17-start-ring-effect-red/green **306B / 304B**. Seven retained exact owners
+already name the correct widened bit patterns; their code is not re-replayed
+by this audit. The remaining four selectors were frontiers already. The
+negative-pi field names in these manifests already use the widened bits.
+
+Private evidence: `.analysis/angle-constant-identity-read.{txt,log}`,
+`angle-constant-audit-build.log`, `angle-constant-compiler-audit.json` and
+`angle-constant-invalid-claims.json`. Historical results are unchanged.
+Only status/recipe frontier metadata and ledgers change at this checkpoint;
+source remains unchanged until its affected cold comparisons can run.
+The six source/support dependency sets are saved in
+`angle-constant-affected-by-source.json` (union **162 owners / 31 contexts**).
+This direct-source closure is a starting scope, not a recursive-header claim.
+CoreMath / OpusWave05 / OpusWave16 / OpusWave17 give four smaller repair
+contexts; shared AngleMath and OpusWave07 are separate larger scopes.
+
+Canonical totals after withdrawal: **1530 exact / 120902B**, including
+**1495 authored / 119507B**, **1690 mappings / 159 authored frontiers**.
+Together with timer Add/Increment, twelve claims / 1671B remain withdrawn.
+The new 35B shot callback and independent codegen claims for callers of angle
+helpers are retained; their call identity does not prove the callee's data.

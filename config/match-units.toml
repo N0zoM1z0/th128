@@ -1866,6 +1866,7 @@ relocations = [
 
 # Angle helpers: normal-COFF codegen context.
 [units.normalize-angle]
+frontier = true
 artifact_kind = "coff"
 source = "src/AngleMath.cpp"
 inputs = ["src/AngleMath.hpp"]
@@ -1882,6 +1883,7 @@ relocations = [
 ]
 
 [units.add-angles]
+frontier = true
 artifact_kind = "coff"
 source = "src/AngleMath.cpp"
 inputs = ["src/AngleMath.hpp"]
@@ -2778,6 +2780,7 @@ size = 104
 relocations = []
 
 [units.shortest-angle-difference]
+frontier = true
 artifact_kind = "coff"
 source = "src/AngleMath.cpp"
 inputs = ["src/AngleMath.hpp"]
@@ -4285,6 +4288,7 @@ size = 27
 linkages = []
 
 [units.core-math-shortest-angle-diff2]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/CoreMath.cpp"
 inputs = ["src/CoreMath.hpp", "src/Chain.hpp", "src/ZunMath.hpp", "src/GameErrorContext.hpp"]
@@ -26427,6 +26431,7 @@ linkages = [
 ]
 
 [units.ow5-angle-diff]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave05.cpp"
 inputs = ["src/OpusWave05.hpp"]
@@ -26541,6 +26546,7 @@ linkages = [
 ]
 
 [units.ow7-bullet-reflect-left]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave07.cpp"
 inputs = ["src/OpusWave07.hpp"]
@@ -26560,6 +26566,7 @@ linkages = [
 ]
 
 [units.ow7-bullet-reflect-right]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave07.cpp"
 inputs = ["src/OpusWave07.hpp"]
@@ -27424,6 +27431,7 @@ linkages = [
 ]
 
 [units.ow16-rand-angle]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave16.cpp"
 inputs = ["src/OpusWave16.hpp"]
@@ -27466,6 +27474,7 @@ linkages = [
 ]
 
 [units.ow17-start-ring-effect-red]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave17.cpp"
 inputs = ["src/OpusWave17.hpp"]
@@ -27490,6 +27499,7 @@ linkages = [
 ]
 
 [units.ow17-start-ring-effect-green]
+frontier = true
 artifact_kind = "linked-pe"
 source = "src/OpusWave17.cpp"
 inputs = ["src/OpusWave17.hpp"]

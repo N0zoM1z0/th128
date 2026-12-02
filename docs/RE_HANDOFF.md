@@ -8,14 +8,15 @@ now completed and is rejected below. No compiler, analyzer or replay is running.
 ## Authoritative state
 
 [PROGRESS.md](PROGRESS.md), generated from the canonical ledgers, records
-**1540 exact / 122388B**, including **1505 authored / 120993B**.
-There are **1690 source mappings / 149 authored frontiers**. Native Windows
+**1530 exact / 120902B**, including **1495 authored / 119507B**.
+There are **1690 source mappings / 159 authored frontiers**. Native Windows
 i386 product closure and runtime validation remain open.
 
-The latest exact advance adds the **35B player shot hit callback** below.
-The preceding checkpoint restored five claims / 1073B after correcting four
-literal identities and one CRT call identity. No historical result was rewritten. Only two older claims remain withdrawn: timer Add / **97B** and
-Increment / **88B**. The gradient 193B owner remains independently restored.
+The latest audit withdraws **10 angle claims / 1486B**: target pi and two-pi
+are widened binary32 values, but those sources/recipes use full binary64
+precision. Historical results remain untouched. The preceding 35B player shot
+callback remains exact. Including the two timer claims, **12 claims / 1671B**
+currently remain withdrawn. Repair scope and evidence are below.
 
 | Owner | Current evidence |
 | --- | --- |
@@ -29,6 +30,27 @@ Increment / **88B**. The gradient 193B owner remains independently restored.
 | `bullet-ex-initial-speed`, 0x0040AB10 | 119/116B, four identities; frontier. |
 | `bullet-frame-update`, 0x00408640 | 1744/1804B, 61/63 fields; frontier, full jump table remains owned. |
 | `player-graze-register`, 0x0043E090 | 163/163B, 11 identities; field positions differ. |
+
+## Pi literal repair scope
+
+Fresh attested reads and a fresh canonical-profile VC10 object prove that
+0x004A6580 is **400921FB60000000** and 0x004A6578 is **401921FB60000000**,
+while AngleMath.cpp emits **400921FB54442D18 / 401921FB54442D18**. The bounded
+manifest audit covers 21 owners referencing these addresses: ten formerly
+exact owners have wrong bindings; seven retained exact owners name the
+correct widened values. This is a binding audit, not a new replay of those
+seven retained owners. Withdrawn units are listed in
+`.analysis/angle-constant-invalid-claims.json`, with compiler bytes in
+`angle-constant-compiler-audit.json` and Ghidra reads in
+`angle-constant-identity-read.txt`.
+
+Source is deliberately unchanged at this audit checkpoint. Six source files
+need repair. Direct source/support closure is **162 owners / 31 contexts**,
+recorded in `angle-constant-affected-{units,by-source}.json`; check recursive
+input closure before using those lists for a source change. CoreMath,
+OpusWave05, OpusWave16 and OpusWave17 can be repaired in four small contexts;
+AngleMath and OpusWave07 require their own larger affected scopes. Do not
+restore a row merely because its address-replayed instructions match.
 
 ## New shot callback
 
