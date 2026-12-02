@@ -3,96 +3,140 @@
 #include "LzssTreeErase.hpp"
 #include "BigZeroCall2.hpp"
 #include <stdlib.h>
-#include <stdio.h>
+
+#define LZSS_OFFSET_BITS 13
+#define LZSS_LENGTH_BITS 4
+#define LZSS_DICTSIZE (1 << LZSS_OFFSET_BITS)
+#define LZSS_BREAKEVEN 3
+#define LZSS_LOOKAHEAD_MAX ((1 << LZSS_LENGTH_BITS) + LZSS_BREAKEVEN - 1)
+#define LZSS_DICTSIZE_MASK (LZSS_DICTSIZE - 1)
+#define LZSS_DICTPOS_MOD(pos, amount) (((pos) + (amount)) & LZSS_DICTSIZE_MASK)
+
+#define ENCODE_ADVANCE_WRITE_HEAD \
+    outputBitMask >>= 1; \
+    if (outputBitMask == 0) \
+    { \
+        *outputCursor++ = (unsigned char)outputBits; \
+        outputBits = 0; \
+        outputBitMask = 0x80; \
+    }
+
+#define ENCODE_PACK_BIT(bit) \
+    if (bit) \
+        outputBits |= outputBitMask; \
+    ENCODE_ADVANCE_WRITE_HEAD;
+
+#define ENCODE_PACK_BITS(bitCount, writeOneIf) \
+    bitfieldMask = 1 << ((bitCount) - 1); \
+    while (bitfieldMask != 0) \
+    { \
+        if (writeOneIf) \
+            outputBits |= outputBitMask; \
+        ENCODE_ADVANCE_WRITE_HEAD; \
+        bitfieldMask >>= 1; \
+    }
 
 namespace th128 {
-namespace {
-inline int ReadScoreByte(const unsigned char *start, int size, const unsigned char *&cursor) {
-    if (cursor - start >= size)
-        return EOF;
-    return *cursor++;
-}
-inline void WriteScoreBit(int value, unsigned char *&cursor, int &cached, unsigned char &mask) {
-    if (value)
-        cached |= mask;
-    mask >>= 1;
-    if (mask == 0) {
-        *cursor++ = (unsigned char)cached;
-        cached = 0;
-        mask = 0x80;
-    }
-}
-// Evaluate the source expression for each emitted bit, as the target does.
-#define WriteScoreBits(first, value, cursor, cached, mask) \
-    do { \
-        unsigned int scoreBit = (first); \
-        while (scoreBit != 0) { \
-            WriteScoreBit((value) & scoreBit, cursor, cached, mask); \
-            scoreBit >>= 1; \
-        } \
-    } while (0)
 
-}
-
-unsigned char *__stdcall CompressScoreData(const unsigned char *data, int size,
-                                          unsigned int *packedSize) {
-    unsigned char mask = 0x80;
-    int cached = 0;
-    unsigned char *packed = (unsigned char *)malloc(size * 2);
-    if (packed == NULL)
+unsigned char *__stdcall CompressScoreData(const unsigned char *input, int inputSize,
+                                      unsigned int *outputSize)
+{
+    unsigned char outputBitMask = 0x80;
+    unsigned int outputBits = 0;
+    unsigned char *output = (unsigned char *)malloc(inputSize * 2);
+    if (output == NULL)
         return NULL;
-    unsigned char *out = packed;
-    const unsigned char *in = data;
-    *packedSize = 0;
+
+    const unsigned char *inputCursor = input;
+    unsigned char *outputCursor = output;
+    *outputSize = 0;
     LsLzssInitTree();
-    int buffered;
-    int position = 1;
-    for (buffered = 0; buffered < 18; ++buffered) {
-        int value = ReadScoreByte(data, size, in);
-        if (value == EOF)
+
+    unsigned int dictionaryHead = 1;
+    int i;
+    int dictionaryValue;
+    for (i = 0; i < LZSS_LOOKAHEAD_MAX; i++)
+    {
+        if (inputCursor - input >= inputSize)
+            dictionaryValue = -1;
+        else
+            dictionaryValue = *inputCursor++;
+
+        if (dictionaryValue == -1)
             break;
-        g_LsRingBuf[buffered + 1] = (unsigned char)value;
+        g_LsRingBuf[dictionaryHead + i] = (unsigned char)dictionaryValue;
     }
-    int available = buffered;
-    g_LsTree[0x2000].right = 1;
-    g_LsTree[1].parent = 0x2000;
-    g_LsTree[1].right = 0;
-    g_LsTree[1].left = 0;
+
+    int maxMatchLength = i;
+    g_LsTree[0x2000].right = dictionaryHead;
+    g_LsTree[dictionaryHead].parent = 0x2000;
+    g_LsTree[dictionaryHead].right = 0;
+    g_LsTree[dictionaryHead].left = 0;
     int matchLength = 0;
-    int matchPosition = 0;
-    while (available > 0) {
-        if (matchLength > available)
-            matchLength = available;
-        int count;
-        if (matchLength <= 2) {
-            WriteScoreBit(1, out, cached, mask);
-            WriteScoreBits(0x80, g_LsRingBuf[position], out, cached, mask);
-            count = 1;
-        } else {
-            WriteScoreBit(0, out, cached, mask);
-            WriteScoreBits(0x1000, matchPosition, out, cached, mask);
-            WriteScoreBits(8, matchLength - 3, out, cached, mask);
-            count = matchLength;
+    int matchOffset = 0;
+    unsigned int bitfieldMask;
+
+    while (maxMatchLength > 0)
+    {
+        if (matchLength > maxMatchLength)
+            matchLength = maxMatchLength;
+
+        int bytesToCopyToDictionary;
+        if (matchLength <= 2)
+        {
+            bytesToCopyToDictionary = 1;
+            ENCODE_PACK_BIT(1);
+            ENCODE_PACK_BITS(8,
+                             (bitfieldMask & g_LsRingBuf[dictionaryHead]) != 0);
         }
-        if (count > 0) {
-            do {
-                int next = (position + 18) & 0x1FFF;
-                LsLzssDeleteNode(next);
-                int value = ReadScoreByte(data, size, in);
-                if (value == EOF)
-                    --available;
-                else
-                    g_LsRingBuf[next] = (unsigned char)value;
-                position = (position + 1) & 0x1FFF;
-                if (available != 0)
-                    matchLength = Bz2LzssAddString(position, &matchPosition);
-            } while (--count != 0);
+        else
+        {
+            ENCODE_PACK_BIT(0);
+            ENCODE_PACK_BITS(LZSS_OFFSET_BITS,
+                             (bitfieldMask & matchOffset) != 0);
+            ENCODE_PACK_BITS(LZSS_LENGTH_BITS,
+                             (bitfieldMask & (matchLength - LZSS_BREAKEVEN)) != 0);
+            bytesToCopyToDictionary = matchLength;
+        }
+
+        for (i = 0; i < bytesToCopyToDictionary; i++)
+        {
+            LsLzssDeleteNode(LZSS_DICTPOS_MOD(dictionaryHead, LZSS_LOOKAHEAD_MAX));
+
+            if (inputCursor - input >= inputSize)
+                dictionaryValue = -1;
+            else
+                dictionaryValue = *inputCursor++;
+
+            if (dictionaryValue == -1)
+                maxMatchLength--;
+            else
+                g_LsRingBuf[
+                    LZSS_DICTPOS_MOD(dictionaryHead, LZSS_LOOKAHEAD_MAX)] =
+                    (unsigned char)dictionaryValue;
+
+            dictionaryHead = LZSS_DICTPOS_MOD(dictionaryHead, 1);
+            if (maxMatchLength != 0)
+                matchLength = Bz2LzssAddString(dictionaryHead, &matchOffset);
         }
     }
-    WriteScoreBit(0, out, cached, mask);
-    WriteScoreBits(0x1000, 0, out, cached, mask);
-    *packedSize = out - packed;
-    return packed;
+
+    ENCODE_PACK_BIT(0);
+    ENCODE_PACK_BITS(LZSS_OFFSET_BITS, false);
+
+    *outputSize = (int)(outputCursor - output);
+    return output;
 }
-#undef WriteScoreBits
+
 } // namespace th128
+
+#undef ENCODE_PACK_BITS
+#undef ENCODE_PACK_BIT
+#undef ENCODE_ADVANCE_WRITE_HEAD
+#undef LZSS_DICTPOS_MOD
+#undef LZSS_DICTSIZE_MASK
+#undef LZSS_LOOKAHEAD_MAX
+#undef LZSS_BREAKEVEN
+#undef LZSS_DICTSIZE
+#undef LZSS_LENGTH_BITS
+#undef LZSS_OFFSET_BITS

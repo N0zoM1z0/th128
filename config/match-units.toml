@@ -33522,7 +33522,6 @@ linkages = [
 ]
 
 [units.score-compress]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScoreCompression.cpp"
 inputs = ["src/ScorePersistence.hpp", "src/LzssStreamHelpers.hpp", "src/LzssTreeErase.hpp", "src/BigZeroCall2.hpp"]

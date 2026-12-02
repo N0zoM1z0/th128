@@ -11100,3 +11100,45 @@ remaining register lifetime/slot differences. Do not repeat it without new
 source or caller evidence. Private producer/result: `real-save-build.py`,
 `real-save-build.log`, `real-save-diff.txt`, `real-save-fields.json` and
 `real-save-normalized.json` under `.analysis/score-compression/`.
+
+## LZSS compressor recovered: 762B exact (2026-12-02)
+
+TH128 Japanese v1.00a / VC10 RTM: **th128::CompressScoreData,
+0x00450560, 762B**, now passes canonical `score-compress`: one complete
+primary-TU PDB contribution, **25 DIR32 / five REL32 fields**, and zero
+byte differences, including all 12 physical alignment bytes. The six-TU
+context, per-provider profiles, /GL ownership, entry and reviewed bindings
+are unchanged. Only ScoreCompression.cpp changes; the declared consumer
+scope is this one canonical owner/context. Evidence: [canonical result](../.analysis/score-compression-legacy-shape/canonical-result.json)
+and `canonical-build.log` / current `build/match-linked/ScoreCompression`
+receipt. This adds **one authored claim / 762B**.
+
+The read-only TH10 `src/Lzss.cpp` supplied a source-organization hypothesis:
+unsigned scalar bit cache and dictionary head, direct bit-writing macros,
+explicit bounded byte reads and a shared ordinary loop index. Every size,
+address, interface and acceptance result above is TH128-local; no adjacent
+compiler/profile or exact result is used. This coherent model removes the
+extra early EDI zero, retains the input cursor in EDI and matches the target's
+stack slots, branches and alignment. It replaces the borrowed-state inline
+helpers and separate counter model of the historical 773B frontier. No
+register hint, dummy clobber, forced inline annotation or padding is added.
+The combined matching model does not isolate one spelling as the sole cause.
+
+Both signed and unsigned output-length pointer variants produce complete
+762B/30-field zero-difference private replays. Thus those observations do
+not distinguish the original pointee signedness. The maintained unsigned
+interface is retained, avoiding changes/replays to Save/encoder consumers;
+the canonical proof uses that unchanged interface. Private hypotheses and
+full observations live in `.analysis/score-compression-legacy-shape/`:
+`signed-source.cpp`, `private-full-replay.json`,
+`unsigned-output-full-replay.json`. Their `accepted_exact=false` markers
+remain historical compiler diagnostics; acceptance comes from the canonical
+receipt/source/target-bound result above.
+
+The old source, recipe and receipt are retained as `baseline773-*` snapshots
+in that private directory. The earlier 773B/five-retained-claim results and
+ten-TU real-Save comparison are not rewritten. Native shared data/product
+closure remains a later claim. The natural next target is the adjacent 443B
+decoder; its inherited unused `g_ProbeDecoder` address escape is still an
+unproved hypothesis and must not supply new acceptance credit without target
+evidence or a natural replacement context.
