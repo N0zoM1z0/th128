@@ -16,7 +16,7 @@ extern "C" int __stdcall EnemyDropHelpersProbe(
     DropFlag30 *f30, DropObj17C *o17c, DropDerefOuter *dr,
     DropFlag14 *f14, DropState *st, DropArea *ar, DropEnemyCore *ec,
     DropEclFile *ef, DropGuiMini *gm, DropObj50 *obj50, DropObj5CC *obj5cc,
-    DropZero354A *za, DropZero354B *zb, DropZero354C *zc, DropZero374 *z374,
+    DropZero354A *za, DropZero354B *zb, DropZero354C *zc,
     const DropVec3 *v3, const char *name, int a, int b, float fa, float fb)
 {
     int acc = 0;
@@ -42,7 +42,7 @@ extern "C" int __stdcall EnemyDropHelpersProbe(
     Drop4B8934::SetFlag4();
 
     obj50->SetVec3(v3); obj50->SetF68(fa); obj50->SetF70(fa); obj50->SetF74(fa); obj50->Clear80();
-    new (za) DropZero354A(); new (zb) DropZero354B(); new (zc) DropZero354C(); new (z374) DropZero374();
+    new (za) DropZero354A(); new (zb) DropZero354B(); new (zc) DropZero354C();
     obj5cc->SetVec3(v3); obj5cc->SetF5DC(fa);
     return acc;
 }

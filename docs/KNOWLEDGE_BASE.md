@@ -10818,6 +10818,21 @@ world-head helper uses EDI and a register result pointer, unlike the target
 EBX and stack result pointer. This provider join does not match either
 caller or callee, and does not close the native ANM allocator.
 
+### Infinite-laser packet constructor in its real caller
+
+JP v1.00a / VC10 RTM `/GL`: `0x00414F50` is the constructor of
+`th128::EnemyLaserInfinitePacket`. Its only reviewed caller is dispatcher
+`0x25B` at `0x0041B6F9`. It clears the `0x374`-byte packet and sets `speed`
+at `+0x2C` to `8.0f`. In that real caller VC10 uses ESI for the packet
+and emits the original **28B**, with the `_memset` call at field `+9` and
+`8.0f` pool reference at `+15`. The former `DropZero374` placeholder was
+removed. The retained `drop-zero-374-ctor` unit now cold-replays in the
+`EnemyExtension` context with zero differences. All 66 affected exact
+units passed scoped cold replay. This is an ownership correction, not
+additional exact credit; the dispatcher itself still emits
+**18,748/18,784B**. See
+`.analysis/enemy-extension-opcodes/infinite-owner-canonical/`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

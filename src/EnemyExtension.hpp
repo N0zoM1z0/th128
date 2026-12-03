@@ -60,7 +60,7 @@ struct EnemyLaserInfinitePacket {
     float distance;
     unsigned int type, color, flags;
     EnemyShooterCommand commands[18];
-    void Initialize();
+    EnemyLaserInfinitePacket();
 };
 struct EnemyLaserCurvePacket {
     EnemyShooterPosition start;

@@ -268,7 +268,7 @@ __declspec(noinline) void EnemyShooterPosition::SetPolar(float angle, float dist
     x = (float)(cos((double)angle) * distance);
     y = (float)(sin((double)angle) * distance);
 }
-__declspec(noinline) void EnemyLaserInfinitePacket::Initialize()
+__declspec(noinline) EnemyLaserInfinitePacket::EnemyLaserInfinitePacket()
 {
     memset(this, 0, sizeof(*this));
     speed = 8.0f;
@@ -1847,7 +1847,6 @@ case 0x25a:
 case 0x25b:
 {
     EnemyLaserInfinitePacket packet;
-    packet.Initialize();   // 0x00414F50, natural ctor
     const int id = ReadEnemyIntArg(0, this);
     const EnemyShooter &shooter = shooters[id];
     memcpy(packet.commands, shooter.commands, sizeof(packet.commands));

@@ -523,7 +523,7 @@ DropObj50::SetF74,0x00414EF0,function
 DropObj50::Clear80,0x00414F00,function
 DropZero354A::DropZero354A,0x00414F10,function
 DropZero354B::DropZero354B,0x00414F30,function
-DropZero374::DropZero374,0x00414F50,function
+th128::EnemyLaserInfinitePacket::EnemyLaserInfinitePacket,0x00414F50,function
 DropObj5CC::SetVec3,0x00414F70,function
 DropObj5CC::SetF5DC,0x00414F90,function
 DropZero354C::DropZero354C,0x00414FA0,function

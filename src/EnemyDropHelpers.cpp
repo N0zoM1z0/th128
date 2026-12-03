@@ -184,11 +184,5 @@ DropZero354A::DropZero354A() { memset(this, 0, sizeof(DropZero354A)); }
 DropZero354B::DropZero354B() { memset(this, 0, sizeof(DropZero354B)); }
 DropZero354C::DropZero354C() { memset(this, 0, sizeof(DropZero354C)); }
 
-DropZero374::DropZero374()
-{
-    memset(this, 0, sizeof(DropZero374));
-    f2C = 8.0f;
-}
-
 void DropObj5CC::SetVec3(const DropVec3 *v) { pos5CC = *v; }
 void DropObj5CC::SetF5DC(float v) { f5DC = v; }

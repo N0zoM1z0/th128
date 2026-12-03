@@ -517,7 +517,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414F00,DropObj50::Clear80,11,exact,100.00,drop-obj50-clear80,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414F10,DropZero354A::DropZero354A,19,exact,100.00,drop-zero-354a-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414F30,DropZero354B::DropZero354B,19,exact,100.00,drop-zero-354b-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
-0x00414F50,DropZero374::DropZero374,28,exact,100.00,drop-zero-374-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
+0x00414F50,th128::EnemyLaserInfinitePacket::EnemyLaserInfinitePacket,28,exact,100.00,drop-zero-374-ctor,Cold replay in the enemy dispatcher context; 28 bytes and two reviewed fields.
 0x00414F70,DropObj5CC::SetVec3,27,exact,100.00,drop-obj5cc-set-vec3,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414F90,DropObj5CC::SetF5DC,16,exact,100.00,drop-obj5cc-set-f5dc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414FA0,DropZero354C::DropZero354C,19,exact,100.00,drop-zero-354c-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp

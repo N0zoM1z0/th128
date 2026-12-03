@@ -220,16 +220,6 @@ struct DropZero354A { unsigned char data[0x354]; DropZero354A(); };
 struct DropZero354B { unsigned char data[0x354]; DropZero354B(); };
 struct DropZero354C { unsigned char data[0x354]; DropZero354C(); };
 
-struct DropZero374
-{
-    unsigned char pad00[0x2C];
-    float f2C;                                  // +0x2C
-    unsigned char pad30[0x374 - 0x30];
-
-    DropZero374();
-};
-typedef char DropZero374SizeCheck[(sizeof(DropZero374) == 0x374) ? 1 : -1];
-
 struct DropObj5CC
 {
     unsigned char pad000[0x5CC];
