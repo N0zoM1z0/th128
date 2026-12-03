@@ -1677,6 +1677,7 @@ th128::SaNoOp4575C0
 th128::SaRequestSoundStop
 th128::SaShutdownSoundThreads
 th128::SaAtanF
+th128::SaSfxLoadThread
 th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
 th128::SceneCalcCallback

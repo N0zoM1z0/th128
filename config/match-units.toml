@@ -8408,6 +8408,33 @@ linkages = [
   { offset = 163, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
 
+[units.sound-effect-preload-thread]
+artifact_kind = "linked-pe"
+source = "src/SoundEffectPreload.cpp"
+inputs = ["src/SoundEffectSlot.hpp", "src/SoundAnmHelpers.hpp", "src/SoundManager.hpp", "src/GameErrorContext.hpp"]
+support_sources = ["src/GameErrorContext.cpp", "probes/sound-effect-preload-context.cpp"]
+support_profiles = { "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/SoundEffectPreload"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SoundEffectPreloadProbe@8"
+functions = ["th128::SaSfxLoadThread"]
+symbol = "?SaSfxLoadThread@th128@@YAXXZ"
+target_address = 0x00457A30
+size = 107
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SaSoundState@th128@@3HA", target = 0x004DAEB0 },
+  { offset = 15, type = "DIR32", symbol = "?g_SfxFilenames@th128@@3PAPBDA", target = 0x004B1858 },
+  { offset = 25, type = "REL32", symbol = "?OpenPath@FileSystem@@YGPAEPBDPAHH@Z", target = 0x00469C40 },
+  { offset = 32, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68, addend = 8360 },
+  { offset = 48, type = "DIR32", symbol = "?g_SaSoundState@th128@@3HA", target = 0x004DAEB0 },
+  { offset = 57, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0049A084 },
+  { offset = 70, type = "DIR32", symbol = "?g_SaSoundState@th128@@3HA", target = 0x004DAEB0 },
+  { offset = 82, type = "DIR32", symbol = "?g_SfxFilenames@th128@@3PAPBDA", target = 0x004B1858 },
+  { offset = 88, type = "DIR32", symbol = "??_C@_0DH@FPNCNHFM@error?5?3?5Sound?5?$IDt?$ID?$EA?$IDC?$ID?$IL?$IC?$KK?$JD?G?$IC?$NN?$IN?$JO?$IC?$NP@", target = 0x004A5744 },
+  { offset = 93, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 98, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
+]
+
 [units.sound-effect-load-slot]
 artifact_kind = "linked-pe"
 source = "src/SoundEffectSlot.cpp"

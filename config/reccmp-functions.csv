@@ -1388,6 +1388,7 @@ th128::SaNoOp4575C0,0x004575C0,function
 th128::SaInitSoundThread,0x004575D0,function
 th128::SaRequestSoundStop,0x00457620,function
 th128::SaShutdownSoundThreads,0x00457630,function
+th128::SaSfxLoadThread,0x00457A30,function
 th128::SaStartSfxThread,0x00457AA0,function
 SmwSoundMgr::Shutdown,0x00457AD0,function
 CcwFindRiffChunk,0x00457BF0,function

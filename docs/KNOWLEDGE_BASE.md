@@ -15859,15 +15859,20 @@ not changed.
 [Target](../.analysis/supervisor-registration/sound-table-pair.txt),
 [cold replay](../.analysis/supervisor-registration/slot-canonical.log).
 
-## Registration provider frontiers
+## Sound-effect preload thread
 
-The SFX preload thread at 0x00457A30 emits 107B with the live error
-logger and all eleven field positions. The failure filename reload and
-push use ECX instead of EAX (two ordinary byte differences); explicit
-locals and a shared failure block leave both differences. The caller
-retains the retail no-argument thread entry cast. No thread exact credit.
+The 107B SFX preload thread at 0x00457A30 and its eleven linked fields
+now match in VC10 RTM `/GL /Ob1`. Reusing the inline slot-loader method
+recovers the EAX reload/push on the failure path. Direct buffer stores,
+explicit locals and a shared failure block emitted ECX instead. The
+37B outlined slot loader still matches with the shared inline method.
+The thread keeps the retail no-argument entry. Neither recipe changes
+the `OpenPath` provider or its exact status.
 [Target](../.analysis/supervisor-registration/sfx-thread.txt),
-[controls](../.analysis/supervisor-registration/sfx-failure-block.log).
+[failed control](../.analysis/supervisor-registration/sfx-failure-block.log),
+[two cold replays](../.analysis/supervisor-registration/sfx-family-canonical.log).
+
+## Renderer initialization frontier
 
 The renderer initializer at 0x00464320 is 490B. In the private VC10 RTM
 trial indexing the renderer's embedded vertices directly and retaining
