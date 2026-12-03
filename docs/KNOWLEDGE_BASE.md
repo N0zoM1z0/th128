@@ -16034,3 +16034,31 @@ review. This is not strict replay or exact credit.
 [Span](../.analysis/supervisor-registration/target.txt),
 [call site](../.analysis/supervisor-device-leaves/shutdown-caller.txt),
 [instruction comparison](../.analysis/supervisor-device-leaves/shutdown.diff).
+
+## Direct3D creation and sound-test teardown leaves
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 46B entry at `0x004552F0`
+imports `Direct3DCreate9(32)` directly and stores the result to `0x004D2E6C`.
+The VC10 D3D header declaration produces a 45B call-via-thunk build;
+using the actual DLL import declaration gives the target's indirect IAT
+call. The real variadic Fatal provider retains the EDI error-context input.
+The initial device setup inlines this operation; no incoming reference to
+this out-of-line copy was found.
+[Span](../.analysis/supervisor-frame-leaves/timer-target.txt),
+[cold replay](../.analysis/supervisor-frame-leaves/d3d-init-canonical.log).
+
+The 27B sound-test singleton shutdown at `0x00443BE0` checks `0x004B8A90`,
+calls the real destructor, then deallocates the same pointer. Explicit
+lifetime separation retains EBX across both calls; the destructor clears
+the global itself. The existing destructor recipe is unchanged.
+[Span](../.analysis/supervisor-frame-leaves/sound-test-delete-target.txt),
+[cold replay](../.analysis/supervisor-frame-leaves/sound-test-delete-canonical.log).
+
+The 125B no-lock clock at `0x00455270` is distinct from the matched 266B
+lock-taking clock. It converts `timeGetTime()` to seconds before comparing
+with the shared origin. The private 130B body has equivalent x87 operations
+but an aligned ESP frame, not the target's EBP slots. Packing the local
+counter aggregate did not change that codegen. The post-Present wrapper
+at `0x004547B0` similarly has the expected four linkage identities but
+emits 38B instead of 31B with the two real providers: the target's single
+ECX stack slot becomes an aligned frame. Neither is exact.
