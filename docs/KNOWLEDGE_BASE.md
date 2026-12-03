@@ -10195,6 +10195,30 @@ and the enemy extension hook) and the separate enemy frame and laser
 factory rebuilds. Their frontier comparisons are not exact claims. No
 changes to the unrelated dirty `probes/ecl-vm-run-context.cpp`.
 
+### Async allocator exact with the real CallSub argument convention
+
+JP v1.00a / VC10 RTM `/GL`: `th128::EclRunVm::SpawnAsyncContext`
+(`0x00470220`) now passes the full 145B PDB comparison, all four REL32
+fields, and zero differences. Keeping the operand write cursor within
+`CallSub`'s nonempty argument loop restores the callee's destination ECX
+and index EAX at the allocation callsite. The call still uses the real
+677B target owner; its maintained 698B candidate is not exact. The raw
+integer-result store and explicit rolling-mask trials reduced or moved
+some local differences but did not certify that owner. Evidence:
+`.analysis/ecl-run-continuation/promoted-ecl-run-spawn-async.result.json`,
+`call-sub-target.txt`, `call-sub-cursors/` and `call-sub-rotating-mask/`.
+`promoted-affected.log` records **13 exact units passed**: the allocator,
+constructor, int getter and ten existing downstream exact owners. The
+fresh enemy-frame and laser-factory extent comparisons still reject.
+
+For `Run`, the 93-byte selector resolves to the same 64 groups, but the
+physical sharing differs. Target cases 59, 72–74 and 84 use the case-54
+integer push tail, while case 61 has its own. The candidate formerly joined
+59/61. The private `run-push-tails/` trial moves sharing closer but also
+moves parts of cases 42 and 54 away from their target positions (7,081B
+versus the maintained 7,109B); do not promote it on size or grouping alone.
+See `run-target-tables.txt` and `cases-comparison.txt`.
+
 ## Enemy extension dispatcher ownership and waits (2026-12-01)
 
 The original JP target's 18,784B owner at 0x00417FF0 now has a complete

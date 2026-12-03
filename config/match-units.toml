@@ -22865,7 +22865,6 @@ size = 116
 linkages = []
 
 [units.ecl-run-spawn-async]
-frontier = true
 artifact_kind = "linked-pe"
 inputs = ["src/EclVmRun.hpp"]
 support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }

@@ -229,45 +229,49 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
         EclRunPushRaw4(&target->stack, savedBp);
         dstOff = 16;
     }
-    int *dstPtr = (int *)(target->stack.data + dstOff);
-    for (int i = argStartIndex + 1; i < curInstr->paramCount; ++i) {
-        unsigned char srcType = curInstr->bargs[byteOff];
-        if (srcType == 'f' || srcType == 'g') {
-            float val = curInstr->fargs[(byteOff + 4) >> 2];
-            if ((curInstr->paramMask & (1 << i)) != 0) {
-                val = GetFloatVar(val);
-            }
-            if (curInstr->bargs[byteOff + 1] == 'f') {
-                *(float *)dstPtr = val;
-            } else {
-                *dstPtr = (int)val;
-            }
-        } else {
-            int val = curInstr->iargs[(byteOff + 4) >> 2];
-            if ((curInstr->paramMask & (1 << i)) != 0) {
-                if (val >= 0) {
-                    val = *(int *)((unsigned char *)&stack + stack.bp + val);
-                } else if (val == -1) {
-                    if (stack.sp - 4 >= 0) {
-                        stack.sp -= 4;
-                        val = *(int *)&stack.data[stack.sp];
-                        stack.sp -= 4;
-                        if (stack.data[stack.sp] == 'f') {
-                            val = (int)(*(float *)&val);
-                        }
-                    }
+    int i = argStartIndex + 1;
+    if (i < curInstr->paramCount) {
+        int *dstPtr = (int *)(target->stack.data + dstOff);
+        do {
+            unsigned char srcType = curInstr->bargs[byteOff];
+            if (srcType == 'f' || srcType == 'g') {
+                float val = curInstr->fargs[(byteOff + 4) >> 2];
+                if ((curInstr->paramMask & (1 << i)) != 0) {
+                    val = GetFloatVar(val);
+                }
+                if (curInstr->bargs[byteOff + 1] == 'f') {
+                    *(float *)dstPtr = val;
                 } else {
-                    val = owner->GetIntVar(val);
+                    *dstPtr = (int)val;
+                }
+            } else {
+                int val = curInstr->iargs[(byteOff + 4) >> 2];
+                if ((curInstr->paramMask & (1 << i)) != 0) {
+                    if (val >= 0) {
+                        val = *(int *)((unsigned char *)&stack + stack.bp + val);
+                    } else if (val == -1) {
+                        if (stack.sp - 4 >= 0) {
+                            stack.sp -= 4;
+                            val = *(int *)&stack.data[stack.sp];
+                            stack.sp -= 4;
+                            if (stack.data[stack.sp] == 'f') {
+                                val = (int)(*(float *)&val);
+                            }
+                        }
+                    } else {
+                        val = owner->GetIntVar(val);
+                    }
+                }
+                if (curInstr->bargs[byteOff + 1] == 'f') {
+                    *(float *)dstPtr = (float)val;
+                } else {
+                    *dstPtr = val;
                 }
             }
-            if (curInstr->bargs[byteOff + 1] == 'f') {
-                *(float *)dstPtr = (float)val;
-            } else {
-                *dstPtr = val;
-            }
-        }
-        ++dstPtr;
-        byteOff += 8;
+            ++dstPtr;
+            byteOff += 8;
+            ++i;
+        } while (i < curInstr->paramCount);
     }
 
     int newSp = target->stack.sp;
@@ -290,8 +294,12 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
 
     EclRunContext *prevActive = owner->activeContext;
     owner->activeContext = target;
-    owner->JumpToSub((const char *)&curInstr->iargs[1]);
-    if (owner->activeContext->curInstr == NULL) {
+    EclRunVm *vm = owner;
+    EclRunInstr *entry = vm->resource->FindSub((const char *)&curInstr->iargs[1]);
+    vm->activeContext->curInstr = entry;
+    EclRunContext *active = vm->activeContext;
+    active->time = 0.0f;
+    if (active->curInstr == NULL) {
         EclRunSubNotFoundLog((const char *)&curInstr->iargs[1]);
         curInstr = NULL;
         return -1;

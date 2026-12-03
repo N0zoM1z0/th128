@@ -1699,6 +1699,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004700A0,EclContext::GetFloatVar,148,exact,100.00,ecl-context-get-float-var,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470170,EclContext::GetFloatArgPtr,89,exact,100.00,ecl-context-get-float-arg-ptr,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004701D0,EclContext::GetFloatArg1Ptr,73,exact,100.00,ecl-context-get-float-arg1-ptr,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00470220,th128::EclRunVm::SpawnAsyncContext,145,exact,100.00,ecl-run-spawn-async,Cold pinned VC10 RTM /GL real runner context; full PDB extent and four REL32 fields with zero differences.
 0x004702C0,EclVm::FindAsyncContext,36,exact,100.00,ecl-vm-find-async-context,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004702F0,EclVm::StopAsyncContexts,31,exact,100.00,ecl-vm-stop-async-contexts,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470310,NormalizeAngleDiff,99,exact,100.00,ecl-normalize-angle-diff,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
