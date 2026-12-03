@@ -7782,13 +7782,13 @@ linkages = [
 ]
 
 [units.anm-draw-reset-buffers]
-frontier = true
 artifact_kind = "linked-pe"
-source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+source = "src/AnmResetBuffers.cpp"
+inputs = ["src/AnmDraw.hpp", "src/AnmManager.hpp"]
+support_sources = ["probes/anm-reset-buffers-context.cpp"]
+output_dir = "build/match-linked/AnmResetBuffers"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmResetBuffersProbe@0"
 functions = ["AnmDrawLeaf::ResetBuffers"]
 symbol = "?ResetBuffers@AnmDrawLeaf@@YGXXZ"
 target_address = 0x0045EF20

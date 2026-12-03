@@ -15932,3 +15932,16 @@ real wave-file reopen provider; the legacy `CSoundStream::Resume`
 and independent DirectSound recipes are unchanged.
 [Resume span](../.analysis/sound-bgm-owners/resume-target.txt),
 [cold replay](../.analysis/sound-bgm-owners/resume-view-canonical.log).
+
+## Animation draw-buffer reset
+
+TH128 JP v1.00a, 0x0045EF20: cold VC10 RTM `/GL /Ob1` reproduces
+the complete 56B and manager address field. Clear each count before
+resetting that batch's cursor and start in a chained assignment. This
+gives VC10 the early shared EDX zero and the right ordering; clearing
+both counts together or flattening two generic batch resets still
+emits 56B with different instructions. The canonical leaf now lives in
+`src/AnmResetBuffers.cpp`; legacy render/frame consumers of
+`AnmDraw.cpp` are unchanged.
+[Target](../.analysis/anm-reset-buffers/target.txt),
+[cold replay](../.analysis/anm-reset-buffers/canonical.log).
