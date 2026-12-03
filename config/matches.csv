@@ -532,6 +532,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041DE90,EmSlotsObj::SetSlotF0C,11,exact,100.00,em-slots-set-f0c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041E0C0,th128::ReadEnemyIntArg,16,exact,100.00,enemy-script-read-int-arg,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0041E110,th128::ReadEnemyFloatArg,14,exact,100.00,enemy-script-read-float-arg,Cold VC10 RTM /GL complete owner and one linked REL32 tail transfer; zero differences.
+0x0041E120,th128::ReadEnemyFloatArgPtr,98,exact,100.00,enemy-script-read-float-arg-ptr,Cold VC10 RTM /GL complete owner and two linked REL32 fields; zero differences.
 0x0041E190,EclArgEnemyView::DecodeInt,49,exact,100.00,ecl-enemy-decode-int,linked-pe cold replay exact match (49B)
 0x0041E1D0,EclArgEnemyView::DecodeFloat,57,exact,100.00,ecl-enemy-decode-float,linked-pe cold replay exact match (57B)
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

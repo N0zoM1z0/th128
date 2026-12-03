@@ -2,7 +2,7 @@
 
 The reconstruction is incomplete. Recent local source checkpoints match the
 bullet-pool update and both chain callbacks, two enemy interpolator velocity
-setters, and the enemy script int/float operand forwarders.
+setters, and three enemy script operand readers.
 
 ## Start here
 
@@ -91,9 +91,9 @@ nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit bullet-pool-
 
 ## Enemy script and volley follow-up
 
-`enemy-script-read-int-arg` (16B at 0x0041E0C0) and
-`enemy-script-read-float-arg` (14B at 0x0041E110) are exact in
-`src/EnemyScriptArgs.cpp`. The integer destination helper at 0x0041E0D0 has a
+`src/EnemyScriptArgs.cpp` has exact int (16B at 0x0041E0C0) and float
+(14B at 0x0041E110) value readers and the float destination reader
+(98B at 0x0041E120). The integer destination helper at 0x0041E0D0 has a
 private 61B candidate with two ordinary differences; see
 `.analysis/nearby-leaves/` and the knowledge note. The 147B volley at 0x0040A8F0 remains a private
 151B candidate; `.analysis/bullet-ex-followup/NEXT.md` records the result.

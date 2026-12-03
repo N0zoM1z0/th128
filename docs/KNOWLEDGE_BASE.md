@@ -15188,6 +15188,15 @@ both complete wrapper comparisons; it does not replace either provider's
 separate canonical match.
 [Both wrappers](../.analysis/nearby-leaves/enemy-script-both-canonical.log).
 
+`ReadEnemyFloatArgPtr` at 0x0041E120 also matches its complete 98B. The
+parameter mask gates lookup: an immediate yields null; a nonnegative float
+converts to a byte offset in the active frame stack; a negative one converts
+to an ID for the VM's virtual float-pointer resolver. Two REL32 calls at
++50/+78 bind to `__ftol2_sse` (0x0048FAC0). This destination path does not
+use the float value getter's stack-pop case.
+[Target](../.analysis/nearby-leaves/args-followup.txt),
+[three-owner cold replay](../.analysis/nearby-leaves/enemy-script-dest-canonical.log).
+
 The adjacent integer destination helper at 0x0041E0D0 returns null for an
 immediate operand, otherwise resolves a stack byte offset or a virtual enemy
 variable pointer. A private positive-mask model emits 61B with two ordinary
