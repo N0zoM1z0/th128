@@ -15450,3 +15450,16 @@ old `AsciiRet0::Self` mapping at the same address; only the second adds
 [A](../.analysis/anm-reset-bind/player-storage/a-span.txt),
 [B](../.analysis/anm-reset-bind/player-storage/b-span.txt),
 [cold replay](../.analysis/anm-reset-bind/player-storage/items-canonical.log).
+
+## GUI dialog VM presence check (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 49B owner at
+0x0043A3C0 tests the active dialog at GUI +0x5A1C and its VM ID at +0x6C.
+It clears a stale ID and returns 0 for either a missing dialog or a failed
+lookup. A local `AnmId` value puts the argument in EAX before the stack
+push; passing the member directly uses ECX. The zero-result branch before
+the success return also lets VC10 reuse EAX to clear the ID instead of
+emitting a 32-bit immediate store. Both globals and the shared
+`AnmManager::GetVmById` call are accounted for.
+[Target](../.analysis/anm-reset-bind/player-storage/setup-span.txt),
+[cold replay](../.analysis/anm-reset-bind/dialog-vm/canonical.log).

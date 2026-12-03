@@ -951,6 +951,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043A340,SpPlayer::ResetAllOptFlags,54,exact,100.00,SpPlayer_ResetAllOptFlags,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A380,Player::SetFlagBit1,19,exact,100.00,tw1-set-bit1-b,linked-pe-exact
 0x0043A3A0,AnmHelpers::IsVmAlive6C,32,exact,100.00,ow13-is-vm-alive-6c,linked-pe cold replay exact match (32B)
+0x0043A3C0,th128::HasGuiDialogNameVm,49,exact,100.00,gui-dialog-has-name-vm,Cold VC10 RTM /GL complete owner and three linked fields; zero differences.
 0x0043A520,SpFlag10::SpFlag10,7,exact,100.00,SpFlag10_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A530,SpFlagC8::SpFlagC8,10,exact,100.00,SpFlagC8_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A540,SpFlag5C::SpFlag5C,7,exact,100.00,SpFlag5C_ctor,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe

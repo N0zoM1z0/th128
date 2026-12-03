@@ -1559,6 +1559,7 @@ th128::DestroyEndingLifetimeOwner
 th128::DrawAsciiLayer0
 th128::DrawAsciiLayer1
 th128::DrawAsciiLayer2
+th128::HasGuiDialogNameVm
 th128::DrawGui
 th128::DrawGuiOverlay
 th128::DrawSceneLayer
