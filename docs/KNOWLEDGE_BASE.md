@@ -10778,6 +10778,33 @@ credit from this diagnostic. Evidence: `.analysis/owner-44e9a0/`
 `combined-corrected-observations.json`) and
 `.analysis/enemy-collision-caller-code.txt`.
 
+### Bullet move-to: the interpolator returns a vector by value
+
+JP v1.00a / VC10 RTM `/GL`: the 409B move-to owner `0x0040B7D0` has
+**zero differences in a private relocation replay**, five fields at
+`+0x75/+0xDE/+0x132/+0x16B/+0x18C`. It is not yet a canonical exact unit.
+The maintained interpolation ABI takes an explicit output pointer. With
+that interface, the caller has a 442B contribution with a /GS cookie and
+two check calls, even if the output local is a `ZunVec3`. Returning an
+`IbVec3` by value instead recovers the target hidden output in EBX and
+interpolator in EDI. The vector subtraction operator and whole-triplet
+assignment recover the target subtraction/store schedule. A component-wise
+form gives 413B with all five field identities but different offsets.
+The final zero is **velocity.z**: ESI has already moved forward by `0xF9C`
+when the instruction writes `[ESI-0x5B0]` (original bullet `+0x9EC`).
+
+In the same live-motion link, binding the real ANM scalar interpolation
+`0x0040CCF0` and the real EX-step callees gives frame update **1,812/1,804B**
+with **63/63 fields**. The EX call sequence through `ZunTimer::Add` now
+has target spacing, uniformly 20 bytes early. Separately joining the
+real scalar reset at `0x0040CEA0` yields **3,804/3,680B, 84/85 fields** for
+the EX interpreter. To promote move-to, carry the value return through
+ANM and enemy consumers and cold-replay the affected contexts, not the
+whole ledger. Evidence: `.analysis/owner-44e9a0/value-transition/`
+(`z-register-observations.json`, `diagnostic-diff.json`),
+`.analysis/owner-44e9a0/motion-live/` and
+`.analysis/bullet-ex-final-steps-review.txt`.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
