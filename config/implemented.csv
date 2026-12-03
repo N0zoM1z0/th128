@@ -1677,6 +1677,8 @@ th128::Ow23MotherInit
 th128::Ow20CurveInterval::Sample
 th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserTwoVm::Slot03
+th128::Ow20LaserTwoVm::Slot04
+th128::SampleCurveAt
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
 th128::PlayerStorage::VectorConstructorIterator

@@ -10833,6 +10833,31 @@ registers remain unresolved. The initializer still emits **1,564B**.
 Evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 (`sample-{origin,backward}-target.txt`, `sampler-vectors/`, `sampler-canonical/`).
 
+### Curve frame update gives the samplers a real second caller
+
+JP v1.00a / VC10 RTM `/GL`: curve slot 4 (`0x0042F7F0`) revisits EX
+commands while a step requests a rescan, then regenerates the trail.
+`0x004304F0` walks the 60-byte interval chain using `[start, end)`;
+its first nonnegative sample uses the independent sampler and subsequent
+samples use the backward sampler. The same frame owner tests visibility
+and checks player collision once accumulated segment length reaches 16.
+The offscreen loop calls the polar helper even though its bounds tests
+read the sample, not the transformed temporary.
+
+Cold contributions are **1,533/1,411B** (36/38 linked fields) and
+**116/118B** (2/2). The first keeps the real player box and ANM update
+providers but still differs in timer scheduling, branch sharing and register
+lifetimes. The selector's plain source emits caller cleanup; `__stdcall`
+trials emitted **122B** with `RET 20`, not the target's `RET 24`. Parameter
+reordering did not move the promoted position input back to the stack.
+The curve factory and initializer remain **248/244B** and **1,564/1,570B**.
+All nine exact header consumers pass; neither new owner is exact. The
+physical frame-slot view is not a runnable vtable reconstruction.
+
+Private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
+(`curve-update-target.txt`, `sample-at-target.txt`, `live-update/canonical/`,
+`live-update/frame-replay/`, `live-update/selector-trial.log`).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

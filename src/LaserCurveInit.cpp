@@ -334,4 +334,197 @@ void Ow20CurveInterval::SampleFromPrevious(const ZunVec3 *previous, ZunVec3 *out
     }
 }
 
+namespace {
+// The per-frame slots beyond the constructed prefix are still a physical view.
+typedef int (__thiscall *FlagStep)(Ow20LaserTwoVm *);
+struct CurveFrameSlots {
+    void *unknown00[8];
+    int (__thiscall *cancelBox)(Ow20LaserTwoVm *, const ZunVec3 *, const ZunVec3 *, float, int, int);
+    void *unknown24[4];
+    FlagStep stepOne, stepFour, stepEight;
+    FlagStep stepTen[3];
+    FlagStep stepForty, stepThousand;
+    void *unknown54[2];
+    FlagStep stepHundred;
+};
+
+inline const CurveFrameSlots *FrameSlots(const Ow20LaserTwoVm *laser)
+{
+    return *reinterpret_cast<const CurveFrameSlots *const *>(laser);
+}
+
+inline void CountDown(LfbTimer &timer)
+{
+    timer.prev = timer.cur;
+    const float speed = *timer.scale;
+    if (speed > 0.99 && speed < 1.01f)
+    {
+        timer.curF = (float)(timer.curF - 1.0);
+    }
+    else
+    {
+        const float delta = (float)(speed * 1.0);
+        timer.curF -= delta;
+    }
+    timer.cur = (int)timer.curF;
+}
+
+inline void CountUp(LfbTimer &timer)
+{
+    timer.prev = timer.cur;
+    const float speed = *timer.scale;
+    if (speed > 0.99 && speed < 1.01f)
+    {
+        ++timer.cur;
+        timer.curF = (float)(timer.curF + 1.0);
+    }
+    else
+    {
+        const float current = speed + timer.curF;
+        timer.curF = current;
+        timer.cur = (int)current;
+    }
+}
+}
+
+// 0x004304F0: pick the interval that owns time, then select the sampler.
+void SampleCurveAt(const Ow20CurveInterval *interval, float *speed, float *angle,
+    ZunVec3 *point, const ZunVec3 *previous, float previousSpeed, float previousAngle,
+    float time, int havePrevious)
+{
+    for (; interval != 0; interval = interval->next)
+    {
+        if (!(interval->start <= time && time < interval->end))
+            continue;
+        if (havePrevious == 0)
+            interval->Sample(point, speed, angle, time);
+        else
+            interval->SampleFromPrevious(previous, point, speed, angle, previousSpeed, previousAngle, time);
+        break;
+    }
+}
+
+// 0x0042F7F0: run pending EX steps, update the trail, and test its segments.
+int Ow20LaserTwoVm::Slot04()
+{
+    unsigned int &active = *reinterpret_cast<unsigned int *>(pad598);
+    int rescan;
+    do
+    {
+        Slot01();
+        if (active == 0)
+            break;
+        rescan = 0;
+        if (active & 1U) rescan = FrameSlots(this)->stepOne(this);
+        if (active & 4U) rescan += FrameSlots(this)->stepFour(this);
+        if (active & 8U) rescan += FrameSlots(this)->stepEight(this);
+        if (active & 0x10U)
+        {
+            const int mode = *reinterpret_cast<const int *>(subs[4].unknown28 + 4);
+            switch (mode)
+            {
+            case 0: rescan += FrameSlots(this)->stepTen[0](this); break;
+            case 1: rescan += FrameSlots(this)->stepTen[1](this); break;
+            case 2: rescan += FrameSlots(this)->stepTen[2](this); break;
+            }
+        }
+        if (active & 0x40U) rescan += FrameSlots(this)->stepForty(this);
+        if (active & 0x1000U) rescan += FrameSlots(this)->stepThousand(this);
+        if (active & 0x100U) rescan += FrameSlots(this)->stepHundred(this);
+        if (active & 0x80000000U)
+        {
+            LfbTimer &delay = subs[5].timer;
+            if (delay.cur <= 0)
+            {
+                active ^= 0x80000000U;
+                ++rescan;
+            }
+            else
+            {
+                CountDown(delay);
+            }
+        }
+        if (f5b4 != 0)
+            --f5b4;
+    } while (rescan != 0);
+
+    int havePrevious = 0;
+    // The standalone sampler ignores the previous sample. Start with a valid
+    // pointer rather than loading before the buffer on the first iteration.
+    const Ow20CurveSample *previous = samples;
+    for (int i = 0; i < state.curveParameter; ++i)
+    {
+        Ow20CurveSample &sample = samples[i];
+        const float time = timer3c.curF - i;
+        if (time >= 0.0f)
+        {
+            SampleCurveAt(&intervals, &sample.speed, &sample.angle, &sample.position,
+                &previous->position, previous->speed, previous->angle, time, havePrevious);
+            havePrevious = 1;
+        }
+        else
+        {
+            memcpy(&sample.position, &state.start, sizeof(sample.position));
+            memcpy(&sample.velocity, &scriptMotionDefaults, sizeof(sample.velocity));
+            sample.angle = state.angle;
+            sample.speed = state.speed;
+        }
+        previous = &sample;
+    }
+
+    if (timer5a0.cur <= 0 && !(active & 0x100U))
+    {
+        int i;
+        for (i = 0; i < state.curveParameter; ++i)
+        {
+            ZunVec3 center;
+            center.z = 0.0f;
+            center.SetPolarXY(subs[0].angle, subs[0].length);
+            center += subs[0].position;
+            const ZunVec3 &p = samples[i].position;
+            const float width = subs[0].width;
+            if (p.x + width <= -192.0 || p.x - width >= 192.0 ||
+                p.y + width <= 0.0 || p.y - width >= 448.0)
+                continue;
+            break;
+        }
+        if (i >= state.curveParameter)
+            return 1;
+    }
+    else
+    {
+        CountDown(timer5a0);
+    }
+
+    float lengthSoFar = 0.0f;
+    int grazed = 0;
+    for (int i = 0; i < state.curveParameter - 1; ++i)
+    {
+        const Ow20CurveSample &sample = samples[i];
+        ZunVec3 center;
+        center.z = 0.0f;
+        center.SetPolarXY(sample.angle, (float)(sample.speed * 0.5));
+        center += sample.position;
+        lengthSoFar += sample.speed;
+        if (!(lengthSoFar >= 16.0f))
+            continue;
+        const CoreFloat3 p = { center.x, center.y, center.z };
+        const float halfWidth = (float)(subs[0].width * 0.5);
+        const int result = g_EnemyFramePlayer->CollideBox(&p, sample.angle, halfWidth, sample.speed);
+        if (result == 1)
+        {
+            const ZunVec3 extent = { 32.0f, 32.0f, 0.0f };
+            FrameSlots(this)->cancelBox(this, &g_EnemyFramePlayer->position, &extent, 0.0f, 0, 1);
+        }
+        else if (result == 2 && !grazed && timer28.cur % 3 == 0)
+        {
+            grazed = 1;
+        }
+    }
+    vm1.Update();
+    CountUp(timer28);
+    CountUp(timer3c);
+    return 0;
+}
+
 } // namespace th128
