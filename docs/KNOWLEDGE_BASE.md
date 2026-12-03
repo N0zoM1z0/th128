@@ -15305,3 +15305,20 @@ providers remain in their independent families. Matching the calc entry
 does not make the 360B popup update exact.
 [Calc target](../.analysis/leaf-next-review.txt),
 [joint replay](../.analysis/ascii-chain-entry/callbacks.canonical.log).
+
+## ASCII singleton release (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM: `ReleaseAsciiInf` at 0x00401560 matches its
+complete 28B and three linked fields. It retains the nullable singleton in
+ESI, calls the existing ASCII destructor owner (`EbcMainMgr::~EbcMainMgr` at
+0x004012A0) with a stack receiver, and cdecl `operator delete` frees the same
+pointer. The destructor, not this wrapper, clears the singleton. The bounded
+release owner has no registered incoming or interior reference.
+[Target](../.analysis/ascii-leaf-span.txt),
+[cold replay](../.analysis/ascii-release/canonical-replay.log).
+
+The source uses explicit destruction of the non-null object and then raw
+operator delete, not a handcrafted deleting destructor. The linked family
+includes the maintained destructor body at its existing `/GL /EHsc` profile
+without the historical synthetic destructor probe. This does not migrate
+its separate 583B canonical owner or settle the 18B helper at 0x00401540.

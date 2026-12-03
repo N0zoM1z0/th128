@@ -1641,6 +1641,7 @@ th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr
 th128::ReadEnemyIntArg
 th128::RegisterPlayerGraze
+th128::ReleaseAsciiInf
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame
 th128::RunGameThreadStartup
