@@ -16230,3 +16230,17 @@ color and timer stores differently. Neither this body nor its
 keep-state wrappers have exact credit.
 [Span](../.analysis/anm-interrupt-update/keep-state-target.txt),
 [private build](../.analysis/anm-interrupt-update/keep-state-build.log).
+
+## World render-list update uses the full scratch capacity
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 229B world update
+at `0x00466AF0` now matches all twelve linked fields. Reserving a
+tail slot for all 33 render groups, while initializing only the
+31 world groups, changes the frame reservation from 0x84 to
+0x8C and resolves the only ordinary byte difference. The
+temporary table is sized from the real manager's render-list
+array. The isolated source calls real CleanupVm and Update
+providers; the shared manager source and the exact UI update
+recipe were not changed.
+[Span](../.analysis/anm-world-update/target.txt),
+[cold replay](../.analysis/anm-world-update/canonical.log).

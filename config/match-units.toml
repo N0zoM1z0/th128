@@ -7090,16 +7090,15 @@ linkages = [
 ]
 
 [units.anm-manager-update-world-vms]
-frontier = true
 artifact_kind = "linked-pe"
-source = "src/AnmManager.cpp"
+source = "src/AnmWorldUpdate.cpp"
 inputs = ["src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]
-support_sources = ["src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmCore"
+support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "probes/anm-world-update-context.cpp"]
+output_dir = "build/match-linked/AnmWorldUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmWorldUpdateProbe@8"
 functions = ["AnmManager::UpdateWorldVms"]
-symbol = "?UpdateWorldVms@AnmManager@@QAEHXZ"
+symbol = "?UpdateWorldAnimationLists@th128@@YAHPAUAnmManager@@@Z"
 target_address = 0x00466AF0
 size = 229
 linkages = [

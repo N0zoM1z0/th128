@@ -267,6 +267,9 @@ The four ID-based position/angle setters match in
 share `build/match-linked/AnmBindHelpers`; replay the individual
 `anm-helpers-bind-*` units rather than the whole helpers source.
 The separate keep-state binding path at `0x004596F0` remains open.
+World VM update at `0x00466AF0` now matches with a 33-group scratch
+table; replay `--unit anm-manager-update-world-vms`. The UI update
+and broad ANM core context are unchanged.
 
 ## Other maintained frontiers
 
