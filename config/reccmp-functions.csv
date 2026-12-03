@@ -1465,6 +1465,7 @@ th128::SubtractAnmRgb,0x0045DF50,function
 th128::ScaleAnmRgb,0x0045DF70,function
 th128::AnmRgbValue::operator+,0x0045DFB0,function
 AnmVmEffect10Vertex::SetPolarForUpdate,0x0045E010,function
+AnmInterp<int>::GetDuration,0x0045E030,function
 th128::SaAtanF,0x0045E040,function
 AnmVm::SetSecondaryScaleTransition,0x0045E080,function
 AnmInterp<ZunVec2>::SetDuration,0x0045E110,function

@@ -16113,3 +16113,13 @@ destination. No incoming reference establishes whether the original
 was a source wrapper or a generated entry; no authored credit.
 [Span](../.analysis/anm-readiness/render-state-peer-target.txt),
 [cold replay](../.analysis/anm-readiness/render-state-peer-canonical.log).
+
+The separate 4B scalar duration read at `0x0045E030` matches the
+existing `AnmInterp<int>::GetDuration` specialization in the
+unchanged VC10 RTM `/GL` family. It is not the previously matched
+float entry at `0x0045DB10`; the two source specializations have
+distinct PDB contributions and the same member offset. There is no
+known incoming reference to confirm the source scalar type at
+`0x0045E030`.
+[Span](../.analysis/anm-readiness/anm-polar-nearby.txt),
+[cold replay](../.analysis/anm-readiness/get-duration-canonical.log).

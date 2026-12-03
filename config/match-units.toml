@@ -6322,6 +6322,20 @@ target_address = 0x0045DB10
 size = 4
 linkages = []
 
+[units.anm-interp-int-get-duration]
+artifact_kind = "linked-pe"
+source = "src/AnmInterp.cpp"
+inputs = ["src/AnmInterp.hpp", "src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/AngleMath.hpp"]
+support_sources = ["src/AnmVmTransitions.cpp", "src/ZunTimer.cpp", "probes/anm-interp-context.cpp"]
+output_dir = "build/match-linked/AnmInterp"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmInterpProbe@112"
+functions = ["AnmInterp<int>::GetDuration"]
+symbol = "?GetDuration@?$AnmInterp@H@@QBEHXZ"
+target_address = 0x0045E030
+size = 4
+linkages = []
+
 [units.anm-interp-vec2-get-duration]
 artifact_kind = "linked-pe"
 source = "src/AnmInterp.cpp"
