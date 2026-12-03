@@ -6061,6 +6061,22 @@ target_address = 0x00467DB0
 size = 53
 linkages = []
 
+[units.title-find-child-id]
+artifact_kind = "linked-pe"
+source = "src/TitleChildLookup.cpp"
+inputs = ["src/OpusWave14.hpp", "src/AnmHelpers.hpp", "src/AnmManager.hpp"]
+support_sources = ["src/AnmHelpers.cpp", "src/AnmManager.cpp", "probes/title-child-lookup-context.cpp"]
+output_dir = "build/match-linked/TitleChildLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleChildProbe@16"
+functions = ["th128::FindTitleChildId"]
+symbol = "?FindTitleChildId@th128@@YGPAIHPAUOw14TitleMenu@1@PAIH@Z"
+target_address = 0x00444F80
+size = 21
+linkages = [
+  { offset = 12, type = "REL32", symbol = "?FindChildIdByIdPtr@AnmHelpers@@YGPAIPAIPAUAnmId@@H@Z", target = 0x00467DF0 },
+]
+
 [units.anm-helpers-find-child-id-by-id-ptr]
 artifact_kind = "linked-pe"
 source = "src/AnmHelpers.cpp"

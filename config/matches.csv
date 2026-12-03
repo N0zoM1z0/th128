@@ -1118,6 +1118,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444D80,TaTitleMgrExact::SetSubStateAndResetTimer,82,exact,100.00,TaTitleMgrExact_SetSubStateAndResetTimer,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444E10,TitleMenu::StopAndClearVm,32,exact,100.00,ow14-stop-clear-title-vm,linked-pe cold replay exact match (32B)
 0x00444E70,TitleMenu::StopVm,14,exact,100.00,ow14-stop-title-vm,linked-pe cold replay exact match (14B)
+0x00444F80,th128::FindTitleChildId,21,exact,100.00,title-find-child-id,Cold pinned VC10 RTM /GL replay; complete 21-byte primary-TU PDB contribution and child lookup call field with zero differences.
 0x00444FA0,TitleMenu::SetChildVisible,99,exact,100.00,ow6-title-set-child-visible,linked-pe cold replay exact match (99B)
 0x00445010,TitleMenu::ClearChildVisible,99,exact,100.00,ow6-title-clear-child-visible,linked-pe cold replay exact match (99B)
 0x00445080,TitleMenu::IsVmAlive,26,exact,100.00,ow14-is-title-vm-alive,linked-pe cold replay exact match (26B)

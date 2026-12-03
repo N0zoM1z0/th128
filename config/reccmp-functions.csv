@@ -1163,6 +1163,7 @@ ModeOwner::SetMode,0x00444D20,function
 TaTitleMgrExact::SetSubStateAndResetTimer,0x00444D80,function
 TitleMenu::StopAndClearVm,0x00444E10,function
 TitleMenu::StopVm,0x00444E70,function
+th128::FindTitleChildId,0x00444F80,function
 TitleMenu::SetChildVisible,0x00444FA0,function
 TitleMenu::ClearChildVisible,0x00445010,function
 TitleMenu::IsVmAlive,0x00445080,function

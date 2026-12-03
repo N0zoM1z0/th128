@@ -16135,3 +16135,16 @@ The full wrapper and its REL32 match; the interpreter itself remains
 a frontier, and its recipe was not changed.
 [Span](../.analysis/anm-readiness/frame-seek-target.txt),
 [cold replay](../.analysis/anm-readiness/frame-seek-canonical.log).
+
+## Title menu child-ID lookup
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 21B title wrapper at
+`0x00444F80` passes the address of an ANM ID slot at menu +0x2C8
+to the real `FindChildIdByIdPtr` and returns the caller's output
+address. The slot-first source model restores EAX menu and ECX
+index; reversing the first two source parameters changes only the SIB
+byte of the slot address. EDI carries the script argument unchanged.
+Neither the title menu layout nor the existing helper recipe changed.
+[Span](../.analysis/anm-readiness/title-child-target.txt),
+[private callee inputs](../.analysis/anm-readiness/anm-child-helper-target.txt),
+[cold replay](../.analysis/anm-readiness/title-child-canonical.log).

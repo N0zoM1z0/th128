@@ -1868,3 +1868,4 @@ th128::AnmVec2Value::operator+
 AnmDrawLeaf::ApplyStatePeer
 AnmInterp<int>::GetDuration
 th128::SeekAnmFrame
+th128::FindTitleChildId
