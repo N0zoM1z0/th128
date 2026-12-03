@@ -16009,3 +16009,28 @@ diagnostic; they still do not receive separate exact credit.
 [Delete span](../.analysis/supervisor-device-leaves/chain-delete-target.txt),
 [pair EH review](../.analysis/supervisor-device-leaves/chain-pair-eh-audit.log),
 [cold replay](../.analysis/supervisor-device-leaves/chain-delete-canonical.log).
+
+## Single animation VM draw wrapper
+
+TH128 JP v1.00a, 0x00467760: the 21B wrapper and two linked fields
+are exact again in VC10 RTM `/GL /Ob1`. A runtime-manager call to the
+real AnmVm::Draw preserves the callee's stack manager and private EAX
+VM input. Returning the wrapper's callback preserves its stdcall
+stack VM on entry. The old synthetic renderer has not been restored;
+the original helper TU and Draw's independent frontier are unchanged.
+[Span](../.analysis/anm-single-draw/target.txt),
+[cold replay](../.analysis/anm-single-draw/canonical.log).
+
+## Supervisor shutdown body frontier
+
+The 475B Shutdown at 0x00433CC0 has a 466B private candidate using
+the real sound update/enqueue, archive and loader providers. The
+target takes its receiver in EAX and saves EBX at entry; the candidate
+takes it in EBX and delays saves until after draining sound. It also
+materializes an early shared zero and uses the VM pointer directly
+for extra-data cleanup rather than retaining the field address.
+DirectInput release order and GDI font cleanup agree in the instruction
+review. This is not strict replay or exact credit.
+[Span](../.analysis/supervisor-registration/target.txt),
+[call site](../.analysis/supervisor-device-leaves/shutdown-caller.txt),
+[instruction comparison](../.analysis/supervisor-device-leaves/shutdown.diff).

@@ -5778,14 +5778,13 @@ linkages = [
 ]
 
 [units.anm-helpers-draw-single-vm]
-frontier = true
 artifact_kind = "linked-pe"
-source = "src/AnmHelpers.cpp"
-inputs = ["src/AnmHelpers.hpp", "src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp"]
-support_sources = ["src/AnmManager.cpp", "probes/anm-helpers-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmHelpers"
+source = "src/AnmDrawSingleVm.cpp"
+inputs = ["src/AnmHelpers.hpp", "src/AnmManager.hpp", "src/AnmVm.hpp"]
+support_sources = ["probes/anm-draw-single-vm-context.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/AnmDrawSingleVm"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmHelpersProbe@64"
+entry = "DrawSingleVmProbe@8"
 functions = ["AnmHelpers::DrawSingleVm"]
 symbol = "?DrawSingleVm@AnmHelpers@@YGXPAUAnmVm@@@Z"
 target_address = 0x00467760
