@@ -10483,6 +10483,36 @@ candidate extent/field inventory and case report, `scoped-replay.log`
 for the exact regressions and `*.err` for the expected frontier
 rejections.
 
+### Enemy transition triplets and ANM ID callers
+
+The linear move arms `0x12D/0x12F` copy the default tangent vector twice;
+`0x145/0x146` first resolve two tangent vectors with explicit zero Z.
+Both copy the current position and selected target as full XYZ values
+before restarting the transition timer. The position reset in `0x147`
+also copies its complete default position. Raw vector copies preserve the
+integer-move treatment of the float payloads rather than independently
+loading their lanes into x87. Operand evaluation order is unchanged.
+
+JP v1.00a / VC10 RTM, cold dispatcher: `0x12D/0x12F` moves from 271B
+to **315/307B**, and `0x145/0x146` from 310B to **376/375B**. Their two
+timer callsites now both emit; the actual ANM helper's private calling
+interface still needs to be joined. The maintained `PlayerOptions.cpp`
+and `AnmHelpers.cpp` units are now present for the indicator creation,
+ID resolution and deletion calls. In this context the corresponding
+provider extents are 172/175B, 21/21B and 70/70B; equal extents do not
+certify those support contributions. The 11B virtual entry remains
+independently exact.
+
+The dispatcher is **18,676/18,784B**, frame **0x490/0x470**,
+**519/522 direct** and **13/13 indirect** calls. The extent Oracle still
+rejects it. See `.analysis/enemy-extension-opcodes/motion-canonical/`
+for the cold result and case-by-case comparison. Moving the two shared
+spawn tails into the earlier source cases left the complete private
+emission byte-identical, so it was not retained
+(`motion-and-spawn/relink.log` versus `motion-vectors/relink.log`).
+Relocating the shared ANM finalization label in source did not restore
+the target's physical `0x103`/ `0x112` split either.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

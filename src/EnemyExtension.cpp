@@ -700,11 +700,9 @@ case 0x147:
     relative.pos.x = absolute.pos.x + relative.pos.x;
     relative.pos.y = absolute.pos.y + relative.pos.y;
     relative.pos.z = absolute.pos.z + relative.pos.z;
-    absolute.pos.x = scriptMotionDefaults.x;
-    absolute.pos.y = scriptMotionDefaults.y;
+    absolute.pos = scriptMotionDefaults;
     absolute.speed = 0.0f;
     relative.speed = 0.0f;
-    absolute.pos.z = scriptMotionDefaults.z;
     absolute.vel = scriptMotionDefaults;
     relative.vel = scriptMotionDefaults;
     absolute.flags &= ~3U;
@@ -756,66 +754,68 @@ case 0x13d:
 case 0x12d:
 case 0x12f:
 {
-    CoreMotionState &motion = opcode == 0x12d ? relative : absolute;
-    AnmVmVectorTransition &transition = opcode == 0x12d ? relativePosition : absolutePosition;
+    CoreMotionState *motion = &relative;
+    AnmVmVectorTransition *transition;
+    if (opcode == 0x12d)
+        transition = &relativePosition;
+    else
+    {
+        motion = &absolute;
+        transition = &absolutePosition;
+    }
     const float x = vm->activeContext->GetFloatArg(2);
     const float y = vm->activeContext->GetFloatArg(3);
     if (ReadEnemyIntArg(0, this) <= 0)
     {
-        transition.duration = 0;
+        transition->duration = 0;
         break;
     }
     // The second resolution is real; an operand can consume the ECL stack.
-    transition.duration = ReadEnemyIntArg(0, this);
-    transition.values[6] = scriptMotionDefaults.x;
-    transition.values[7] = scriptMotionDefaults.y;
-    transition.values[8] = scriptMotionDefaults.z;
-    transition.values[9] = scriptMotionDefaults.x;
-    transition.values[10] = scriptMotionDefaults.y;
-    transition.values[11] = scriptMotionDefaults.z;
-    transition.mode = ReadEnemyIntArg(1, this);
-    transition.values[0] = motion.pos.x;
-    transition.values[1] = motion.pos.y;
-    transition.values[2] = motion.pos.z;
-    const float targetY = unchangedMotionThreshold < y ? y : motion.pos.y;
-    const float targetX = x > unchangedMotionThreshold ? x : motion.pos.x;
-    transition.values[3] = targetX;
-    transition.values[4] = targetY;
-    transition.values[5] = 0.0f;
-    ResetEnemyPositionTimer(&transition);
-    motion.flags &= ~3U;
+    transition->duration = ReadEnemyIntArg(0, this);
+    memcpy(transition->values + 6, &scriptMotionDefaults, sizeof(CoreFloat3));
+    memcpy(transition->values + 9, &scriptMotionDefaults, sizeof(CoreFloat3));
+    transition->mode = ReadEnemyIntArg(1, this);
+    memcpy(transition->values, &motion->pos, sizeof(CoreFloat3));
+    const float targetY = unchangedMotionThreshold < y ? y : motion->pos.y;
+    const float targetX = x > unchangedMotionThreshold ? x : motion->pos.x;
+    const CoreFloat3 goal = { targetX, targetY, 0.0f };
+    memcpy(transition->values + 3, &goal, sizeof(goal));
+    ResetEnemyPositionTimer(transition);
+    motion->flags &= ~3U;
     break;
 }
 
 case 0x145:
 case 0x146:
 {
-    CoreMotionState &motion = opcode == 0x145 ? relative : absolute;
-    AnmVmVectorTransition &transition = opcode == 0x145 ? relativePosition : absolutePosition;
+    CoreMotionState *motion = &relative;
+    AnmVmVectorTransition *transition;
+    if (opcode == 0x145)
+        transition = &relativePosition;
+    else
+    {
+        motion = &absolute;
+        transition = &absolutePosition;
+    }
     const float x = vm->activeContext->GetFloatArg(3);
     const float y = vm->activeContext->GetFloatArg(4);
     const float startTangentX = vm->activeContext->GetFloatArg(1);
     const float startTangentY = vm->activeContext->GetFloatArg(2);
+    const CoreFloat3 startTangent = { startTangentX, startTangentY, 0.0f };
     const float endTangentX = vm->activeContext->GetFloatArg(5);
     const float endTangentY = vm->activeContext->GetFloatArg(6);
-    transition.duration = ReadEnemyIntArg(0, this);
-    transition.values[6] = startTangentX;
-    transition.values[7] = startTangentY;
-    transition.values[8] = 0.0f;
-    transition.values[9] = endTangentX;
-    transition.values[10] = endTangentY;
-    transition.values[11] = 0.0f;
-    transition.mode = 8;
-    transition.values[0] = motion.pos.x;
-    transition.values[1] = motion.pos.y;
-    transition.values[2] = motion.pos.z;
-    const float targetY = unchangedMotionThreshold < y ? y : motion.pos.y;
-    const float targetX = x > unchangedMotionThreshold ? x : motion.pos.x;
-    transition.values[3] = targetX;
-    transition.values[4] = targetY;
-    transition.values[5] = 0.0f;
-    ResetEnemyPositionTimer(&transition);
-    motion.flags &= ~3U;
+    const CoreFloat3 endTangent = { endTangentX, endTangentY, 0.0f };
+    transition->duration = ReadEnemyIntArg(0, this);
+    memcpy(transition->values + 6, &startTangent, sizeof(startTangent));
+    memcpy(transition->values + 9, &endTangent, sizeof(endTangent));
+    transition->mode = 8;
+    memcpy(transition->values, &motion->pos, sizeof(CoreFloat3));
+    const float targetY = unchangedMotionThreshold < y ? y : motion->pos.y;
+    const float targetX = x > unchangedMotionThreshold ? x : motion->pos.x;
+    const CoreFloat3 goal = { targetX, targetY, 0.0f };
+    memcpy(transition->values + 3, &goal, sizeof(goal));
+    ResetEnemyPositionTimer(transition);
+    motion->flags &= ~3U;
     break;
 }
 
