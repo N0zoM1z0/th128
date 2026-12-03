@@ -10635,7 +10635,13 @@ consumer frontiers were rebuilt and checked; no new exact credit. Evidence:
 `.analysis/enemy-extension-opcodes/spawn-canonical/` (`case-sizes.txt`,
 `owner.json`, `owner-sizes.txt` and the Oracle logs). Next: recover the real
 viewport call's ESI receiver/EBX index before tuning the projection arm's
-register choices; the current family only links an address for that call.
+register choices; the maintained family only links an address for that call.
+A private link with the real viewport and Apply3DView owners specializes
+both arguments away: it emits a 58B viewport body instead of 62B and
+830 rather than 831 dispatcher fields. The attested xrefs show only one
+out-of-line viewport call, but multiple callers of Apply3DView. Check for
+natural inlined viewport callers before changing the link family; do not
+add a dummy dynamic caller. Evidence: `.analysis/enemy-extension-opcodes/viewport-provider/`.
 
 ### Enemy animation finalization and stack-lifetime controls
 
