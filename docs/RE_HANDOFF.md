@@ -252,6 +252,12 @@ context is unchanged. The adjacent 16B XY add matches in its own
 `--unit anm-vec2-add-value` context; game versus vector-header origin
 is unresolved. See `.analysis/anm-vector-helpers/`.
 
+The frame-change wrapper at `0x0044F5B0` matches with the real Update
+provider; the 13,604B interpreter is not certified by this match.
+Replay `--unit anm-seek-frame` for the wrapper. The separate 5B render
+state tail entry and 4B scalar duration getter match; see
+`.analysis/anm-readiness/`.
+
 ## Other maintained frontiers
 
 - Debug-menu Update: **1201/1228B**, three merged zero leaves. Draw:

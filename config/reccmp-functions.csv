@@ -1199,6 +1199,7 @@ TaObj04::GetPlus7,0x0044F570,function
 TaAnmMgr::GetSlot4E90C0,0x0044F580,function
 TaNoOp44F590,0x0044F590,function
 PbwGetTime64,0x0044F5A0,function
+th128::SeekAnmFrame,0x0044F5B0,function
 TaArchive::TaArchive,0x0044F5D0,function
 Pbg::Archive::~Archive,0x0044F5E0,function
 Pbg::Archive::Open,0x0044F5F0,function

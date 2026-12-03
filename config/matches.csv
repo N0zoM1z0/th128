@@ -1153,6 +1153,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044F580,TaAnmMgr::GetSlot4E90C0,8,exact,100.00,TaAnmMgr_GetSlot4E90C0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F590,TaNoOp44F590,1,exact,100.00,TaNoOp44F590,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F5A0,PbwGetTime64,10,exact,100.00,pbw-get-time64,compare-linked-function.py --unit pbw-get-time64
+0x0044F5B0,th128::SeekAnmFrame,31,exact,100.00,anm-seek-frame,Cold pinned VC10 RTM /GL replay; complete 31-byte primary-TU PDB contribution and tail-jump field with zero differences.
 0x0044F5D0,TaArchive::TaArchive,16,exact,100.00,TaArchive_ctor,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F5E0,Pbg::Archive::~Archive,10,exact,100.00,pbg-archive-destructor,Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete public primary-TU PDB contribution behind the archive probe (logger as normal COFF); current receipts; every reviewed field replays with zero byte differences.
 0x0044F5F0,Pbg::Archive::Open,172,exact,100.00,pbg-archive-open,"Cold pinned VC10 /GL /Ob1 /Oy- /EHsc complete public primary-TU PDB contribution behind the archive probe, whose placeholder header reader only supplies a defined private-ESI callee; current receipts; all eleven reviewed fields replay with zero byte differences."

@@ -16123,3 +16123,15 @@ known incoming reference to confirm the source scalar type at
 `0x0045E030`.
 [Span](../.analysis/anm-readiness/anm-polar-nearby.txt),
 [cold replay](../.analysis/anm-readiness/get-duration-canonical.log).
+
+## ANM frame change with callback
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the standalone 31B
+wrapper at `0x0044F5B0` calls the optional VM callback with the
+sign-extended frame, stores the 16-bit frame at +0x3F8 and tail-calls
+the update interpreter. The real `AnmVm::Update` provider restores
+the receiver transfer from ESI to ECX while the frame survives in DI.
+The full wrapper and its REL32 match; the interpreter itself remains
+a frontier, and its recipe was not changed.
+[Span](../.analysis/anm-readiness/frame-seek-target.txt),
+[cold replay](../.analysis/anm-readiness/frame-seek-canonical.log).

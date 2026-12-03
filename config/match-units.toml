@@ -1002,6 +1002,22 @@ target_address = 0x0045EF60
 size = 213
 relocations = []
 
+[units.anm-seek-frame]
+artifact_kind = "linked-pe"
+source = "src/AnmSeekFrame.cpp"
+inputs = ["src/AnmVm.hpp"]
+support_sources = ["src/AnmVmScript.cpp", "probes/anm-seek-frame-context.cpp"]
+output_dir = "build/match-linked/AnmSeekFrame"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmSeekProbe@8"
+functions = ["th128::SeekAnmFrame"]
+symbol = "?SeekAnmFrame@th128@@YGHPAUAnmVm@@F@Z"
+target_address = 0x0044F5B0
+size = 31
+linkages = [
+  { offset = 27, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+]
+
 [units.anm-apply-state-peer]
 artifact_kind = "linked-pe"
 source = "src/AnmApplyStatePeer.cpp"
