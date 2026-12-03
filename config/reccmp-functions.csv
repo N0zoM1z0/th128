@@ -592,6 +592,8 @@ GmMoveObj::Get18,0x0041F090,function
 GmMoveObj::ClearFlag1,0x0041F0A0,function
 GmMoveObj::ClearFlags01,0x0041F0B0,function
 GmCopyVec3::CopyFrom,0x0041F0C0,function
+th128::EnemyEffectResource::CreateScreenEffect,0x0041F0E0,function
+th128::EnemyEffectResource::CreateSpatialEffect,0x0041F1B0,function
 th128::PlayerOptionResource::CreateIndicatorVm,0x0041F2A0,function
 GmMoveObj::Get08,0x0041F350,function
 GmNoOp41F360,0x0041F360,function

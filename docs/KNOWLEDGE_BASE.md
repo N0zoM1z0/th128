@@ -10417,6 +10417,40 @@ owners passed. See `.analysis/enemy-extension-opcodes/real-operand-arg0/`
 for `canonical-observations.json`, `canonical-blocks.txt`, `cold-replay.log`
 and the three frontier comparisons.
 
+### The two world-list effect factories
+
+Enemy ECL opcodes `0x107` and `0x111` call two distinct ANM resource
+members at `0x0041F0E0` and `0x0041F1B0`. Both take the resource in
+ECX, position in EAX, and a hidden result pointer plus script index on
+the stack; both return with RET8. Under supervisor lock 9, each increments
+the resource's active count, allocates a VM, sets state bit 2 and layer 9,
+binds its script, registers at the world-list head, and copies out the
+returned ID. A null position starts at XYZ zero. The 201B owner copies
+a nonnull point directly; the 225B owner adds binary64 128 then 192 to
+X and 16 to Y, preserving Z. The ordered pair of X additions is retained.
+
+JP v1.00a / VC10 RTM, cold `EnemyExtension` family: **198/201B** and
+**222/225B**, with all eleven and fourteen target field identities
+represented in the candidate inventories. The dispatcher now calls the
+real `DropEnemyMgr::FindEnemyById` and `SpawnEnemy` as well as both
+effect factories. The effect entries reproduce their private input and
+hidden-result stack split. The inner `BindVmScript` call does not move
+ESI into EAX, and head registration puts the VM in EDI instead of EBX.
+These call-boundary differences affect both complete extents; neither
+factory is exact. Using a raw position copy avoids the spurious x87
+loads in the first factory.
+
+The new dispatcher context is **18,376/18,784B**; frame is closer at
+**0x490/0x470**, despite the shorter body. The exact wrapper passes;
+the four frontier extent checks still reject. Evidence:
+`.analysis/enemy-extension-opcodes/effect-providers/` (target literals,
+`canonical-observations.json`, `canonical-providers.asm`, and the
+cold replay and frontier comparisons). A separate `atan2f` wrapper
+trial using the standard C++ calling convention produced a 22B wrapper
+with RET instead of the target's 34B aligned frame with RET8; do not
+use it as the target linkage. See `position-destinations/` for the
+attested wrapper extent and private trial.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

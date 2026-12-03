@@ -1,6 +1,7 @@
 #include "EnemyExtension.hpp"
 #include "AngleMath.hpp"
 #include "AnmHelpers.hpp"
+#include "AnmManager.hpp"
 #include "AsciiInfCore.hpp"
 #include "CardInfActions.hpp"
 #include "CleanWaveA.hpp"
@@ -105,7 +106,6 @@ extern "C" __declspec(dllimport) EspVec3 * __stdcall D3DXVec3Project(EspVec3 *, 
 extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
 extern void ShootEnemyVolley(EnemyShooter *);                    // 0x0040A8F0
 extern EnemyExtensionLaser *FindEnemyLaser(int);                 // 0x00414FC0
-extern EnemyExtensionActor *FindExtensionEnemy(int);             // 0x00414D10
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
@@ -122,6 +122,11 @@ const double kFullTurn = (double)6.2831854820251465f;
 const double kFixedShooterOriginThreshold = (double)0.9f;
 const double kRankMidpoint = 1024.0;
 const double kRankSpanReciprocal = 1.0 / 2048.0;
+
+__forceinline EnemyExtensionActor *FindExtensionEnemy(int id)
+{
+    return reinterpret_cast<EnemyExtensionActor *>(DropEnemyMgr::FindEnemyById(id));
+}
 
 __forceinline const EnemyFrameData *Args(const EnemyExtensionData *owner)
 {
@@ -182,6 +187,52 @@ __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
     GmSetDoubleWrapped1C(reinterpret_cast<GmMoveObj *>(motion), angle);
 }
 } // namespace
+
+__declspec(noinline) AnmId EnemyEffectResource::CreateScreenEffect(const CoreFloat3 *point, int script)
+{
+    g_Supervisor.EnterCriticalSection(9);
+    ++activeVmCount;
+    AnmVm *vm = AllocateAnmVm();
+    vm->stateFlags |= 2U;
+    vm->scriptState = 9;
+    if (point == 0)
+    {
+        const ZunVec3 origin = { 0.0f, 0.0f, 0.0f };
+        vm->position = origin;
+    }
+    else
+    {
+        memcpy(&vm->position, point, sizeof(vm->position));
+    }
+    BindVmScript(vm, script);
+    const AnmId id = { vm->RegisterWorldVmAtHead().id };
+    g_Supervisor.LeaveCriticalSection(9);
+    return id;
+}
+
+__declspec(noinline) AnmId EnemyEffectResource::CreateSpatialEffect(const CoreFloat3 *point, int script)
+{
+    g_Supervisor.EnterCriticalSection(9);
+    ++activeVmCount;
+    AnmVm *vm = AllocateAnmVm();
+    vm->stateFlags |= 2U;
+    vm->scriptState = 9;
+    if (point == 0)
+    {
+        const ZunVec3 origin = { 0.0f, 0.0f, 0.0f };
+        vm->position = origin;
+    }
+    else
+    {
+        vm->position.x = (float)((double)point->x + 128.0 + 192.0);
+        vm->position.y = (float)((double)point->y + 16.0);
+        vm->position.z = point->z;
+    }
+    BindVmScript(vm, script);
+    const AnmId id = { vm->RegisterWorldVmAtHead().id };
+    g_Supervisor.LeaveCriticalSection(9);
+    return id;
+}
 
 __declspec(noinline) void EnemyShooterPosition::SetPolar(float angle, float distance)
 {
