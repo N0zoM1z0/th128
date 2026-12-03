@@ -10672,6 +10672,32 @@ Two private controls in the same link were not retained:
   `FreeList` call still has only an address binding in this family.
   `.analysis/enemy-extension-opcodes/jump-provider/`.
 
+### Packed control-bit writes in the enemy dispatcher
+
+JP v1.00a / VC10 RTM `/GL`: the writes in `0x144`, `0x210`, `0x1BC`,
+`0x1BE`, and `0x1C1` are one-bit assignments. The typed bitfields retain
+both the word offsets and the existing whole-word masks used elsewhere.
+VC10 now emits the target XOR/mask/XOR updates; the cold physical spans
+are **34, 31, 34, 74, and 31 bytes**, respectively, matching the five
+span lengths. The stable EAX/ECX setup and common exit still differ.
+The complete dispatcher is **18,360/18,784B**, with 831 candidate fields;
+the 11B hook cold-compared exact. The laser and Bullet EX contexts were
+rebuilt and remain frontier. Evidence: `.analysis/enemy-extension-opcodes/packed-canonical/`.
+
+The focused lifetime controls separate two previous effects: scoping
+only the relative and absolute spawn packets together in the source
+(i.e. each in its own case block, with the other packets unchanged)
+lets the spell buffer reuse the spawn slot, removing `0x40` from the
+frame **without** losing calls. It leaves the slots in the wrong order
+and gives frame `0x450/0x470`; not retained. Adding the real FreeList
+provider beside the outlined sub-jump preserves the 132B `0x265` span
+and recovers its EAX FreeList input, but does not recover the ECX name
+input to `JumpToSub`; see `jump-real-free-list/`. A genuine outlined
+stdcall angle helper restores the second output-pointer call in `0x208`,
+but VC10 hoists that pointer call ahead of the pure arithmetic and
+produces **122/108B** for the arm; see `point-angle/`. Neither private
+link was promoted.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

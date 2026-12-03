@@ -46,7 +46,13 @@ struct EnemyExtensionNode {
 struct EnemyExtensionManager {
     unsigned char unknown00[0x5C];
     EclRunVm *bosses[8];
-    unsigned int flags7C;
+    union {
+        unsigned int flags7C;
+        struct {
+            unsigned int flag0 : 1;
+            unsigned int : 31;
+        } stateBits;
+    };
     PlayerOptionResource *animationResources[8];
     ZunTimer age;                         // +0xA0
     EclRunResource *resource;             // +0xB4
@@ -495,14 +501,13 @@ case 0x102:
     break;
 case 0x144:
 {
-    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
-    flags = (flags & ~0x00100000U) | (enabled << 20);
+    motionBits.mirrorMotion = ReadEnemyIntArg(0, this);
     break;
 }
 case 0x210:
 {
-    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
-    g_EnemyExtensionManager->flags7C = (g_EnemyExtensionManager->flags7C & ~1U) | enabled;
+    const unsigned int enabled = ReadEnemyIntArg(0, this);
+    g_EnemyExtensionManager->stateBits.flag0 = enabled;
     break;
 }
 case 0x1c4:
@@ -1785,8 +1790,7 @@ case 0x1bb:
     break;
 case 0x1bc:
 {
-    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
-    flags = (flags & ~0x10000000U) | (enabled << 28);
+    motionBits.flag28 = ReadEnemyIntArg(0, this);
     break;
 }
 
@@ -2048,8 +2052,7 @@ case 0x1bd:
     break;
 case 0x1be:
 {
-    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
-    flags = (flags & ~0x20000000U) | (enabled << 29);
+    motionBits.flag29 = ReadEnemyIntArg(0, this);
     const int value = ReadEnemyIntArg(1, this);
     const int script = directionScript;
     flags &= ~0x40000000U;
@@ -2106,8 +2109,7 @@ case 0x20f:
     break;
 case 0x1c1:
 {
-    const unsigned int value = ReadEnemyIntArg(0, this);
-    flags2 = (flags2 & ~1U) | (value & 1U);
+    extraBits.flag0 = ReadEnemyIntArg(0, this);
     break;
 }
 case 0x1c2:

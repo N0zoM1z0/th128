@@ -118,7 +118,24 @@ struct EnemyExtensionData {
     int deathScript, deathResource, flashTicks, unknown3E98, hitSound;
     ZunTimer damageProtection, collisionProtection;
     unsigned char unknown3EC8[0x1C];
-    unsigned int flags, flags2;
+    union {
+        unsigned int flags;
+        struct {
+            unsigned int : 20;
+            unsigned int mirrorMotion : 1;
+            unsigned int : 7;
+            unsigned int flag28 : 1;
+            unsigned int flag29 : 1;
+            unsigned int : 2;
+        } motionBits;
+    };
+    union {
+        unsigned int flags2;
+        struct {
+            unsigned int flag0 : 1;
+            unsigned int : 31;
+        } extraBits;
+    };
     int field3EEC, field3EF0, bossSlot;
     float pointBlankRadiusSquared;
     unsigned char unknown3EFC[0x80];
