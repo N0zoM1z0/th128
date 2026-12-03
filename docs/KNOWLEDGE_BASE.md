@@ -15883,6 +15883,12 @@ An independent array cursor emitted 378B; copying positions first still
 changes the prefix. None is a strict pass.
 [Span](../.analysis/supervisor-registration/renderer-init.txt),
 [490B trial](../.analysis/supervisor-registration/renderer-uv-columns.asm).
+A later variant with the first position copy between the two top-row V
+stores reduces ordinary differences to 17. It recovers the early X load
+but still publishes the copied position before writing the last zero UV
+field. Reordering the complete positional copy or using a snapshot or
+`memcpy` did not resolve the remaining scheduling difference.
+[Closest trial](../.analysis/supervisor-registration/renderer-corner-between-top-v.asm).
 
 ## Streaming BGM reopen by pathname
 
@@ -15916,3 +15922,13 @@ volume and starting looped playback. The wrapper's independent
 recipe and the legacy Play body in `DirectSoundStream.cpp` are unchanged.
 [Play span](../.analysis/sound-bgm-owners/play-target.txt),
 [cold replay](../.analysis/sound-bgm-owners/stream-play-canonical.log).
+
+DirectSound resume at 0x0046D420 matches the complete 77B and one call
+field in VC10 RTM `/GL /Ob1`. Capture buffer zero before updating the
+playing flag, but use priority and flags directly in the COM call.
+Capturing both call arguments in locals emits 82B with an EAX receiver
+copied to saved ESI. The matching source uses a separate view with the
+real wave-file reopen provider; the legacy `CSoundStream::Resume`
+and independent DirectSound recipes are unchanged.
+[Resume span](../.analysis/sound-bgm-owners/resume-target.txt),
+[cold replay](../.analysis/sound-bgm-owners/resume-view-canonical.log).

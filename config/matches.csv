@@ -1626,6 +1626,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046D290,CSoundView::SetVolume,122,exact,100.00,csound-set-volume,Cold pinned VC10 /GL linked-PE replay; complete 122-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D310,CSoundStream::Stop,130,exact,100.00,ds-sound-stop,"Cold VC10 /GL linked-PE replay (130B, 1 field, 0 diffs)."
 0x0046D3A0,CSoundView::Pause,117,exact,100.00,csound-pause,Cold pinned VC10 /GL linked-PE replay; complete 117-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0046D420,th128::SoundResumeView::ResumePaused,77,exact,100.00,sound-stream-resume,Cold VC10 RTM /GL complete owner and one linked call; zero differences.
 0x0046D470,CSoundView::Reset,52,exact,100.00,csound-reset,Cold pinned VC10 /GL linked-PE replay; complete 52-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D4B0,CSoundView::IsSoundPlaying,85,exact,100.00,csound-is-sound-playing,Cold pinned VC10 /GL linked-PE replay; complete 85-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D510,DswStreamingSound::DswStreamingSound,50,exact,100.00,dsw-streaming-sound-ctor,compare-linked-function.py --unit dsw-streaming-sound-ctor

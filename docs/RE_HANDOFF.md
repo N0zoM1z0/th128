@@ -1,9 +1,8 @@
 # TH128 reconstruction handoff
 
 The reconstruction is incomplete. Recent local checkpoints match the
-Supervisor archive loader and registration initializer, and the
-sound-effect slot reader and preload thread. Exact totals come from
-the ledgers.
+BGM reopen/play wrappers and the DirectSound play/resume owners.
+Exact totals come from the ledgers.
 
 ## Start here
 
@@ -206,7 +205,8 @@ is unchanged. See `.analysis/mother-scene-frame/` and
 The archive bootstrap (171B at 0x00433B20) and registration initializer
 (231B at 0x00433BD0) now match. The preload thread (107B at 0x00457A30)
 and slot reader replay together after changes to `SoundEffectSlot.hpp`.
-The renderer initializer (490B) still differs in its UV setup. See
+The renderer initializer (490B) is down to 17 ordinary byte differences:
+the first position copy still precedes the last zero UV store. See
 `.analysis/supervisor-registration/` before trying new controls.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
@@ -218,6 +218,15 @@ For the last affected mesh owner only:
 taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
   --unit scene-mesh-create-overlay-vm
 ```
+
+## Streaming sound
+
+The BGM reopen-by-name (69B) and selected playback (44B) wrappers, and
+DirectSound Play (139B) and Resume (77B), are exact in their own recipes.
+Track lookup at 0x00457C40 remains 205/223B; the real ReopenTrack provider
+inlines ResetFile in the minimal streaming context, so its older exact
+recipe is retained. See `.analysis/sound-bgm-owners/` before changing
+the shared sound providers.
 
 ## Other maintained frontiers
 

@@ -29562,6 +29562,23 @@ linkages = [
   { offset = 38, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
 
+[units.sound-stream-resume]
+artifact_kind = "linked-pe"
+source = "src/SoundStreamResume.cpp"
+inputs = ["src/SoundStreamResume.hpp", "src/DirectSoundStream.hpp"]
+support_sources = ["src/DirectSoundStream.cpp", "probes/sound-resume-context.cpp"]
+support_profiles = { "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/SoundStreamResume"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SoundResumeViewProbe@16"
+functions = ["th128::SoundResumeView::ResumePaused"]
+symbol = "?ResumePaused@SoundResumeView@th128@@QAEJXZ"
+target_address = 0x0046D420
+size = 77
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?ReopenTrack@CWaveFileStream@@QAEJPAUBgmTrackInfoStream@@K@Z", target = 0x0046DAD0 },
+]
+
 [units.sound-stream-play]
 artifact_kind = "linked-pe"
 source = "src/SoundStreamPlay.cpp"

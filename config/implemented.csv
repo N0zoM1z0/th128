@@ -370,6 +370,7 @@ CSoundView::Reset
 CSoundView::RestoreBuffer
 CSoundView::SetVolume
 th128::SoundPlayView::Play
+th128::SoundResumeView::ResumePaused
 CSoundView::UpdateFadeHigh
 CSoundView::UpdateFadeIn
 CSoundView::UpdateFadeLow

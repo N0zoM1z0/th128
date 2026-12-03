@@ -1734,6 +1734,7 @@ th128::SoundPlayView::Play,0x0046D200,function
 CSoundView::SetVolume,0x0046D290,function
 CSoundStream::Stop,0x0046D310,function
 CSoundView::Pause,0x0046D3A0,function
+th128::SoundResumeView::ResumePaused,0x0046D420,function
 CSoundView::Reset,0x0046D470,function
 CSoundView::IsSoundPlaying,0x0046D4B0,function
 DswStreamingSound::DswStreamingSound,0x0046D510,function
