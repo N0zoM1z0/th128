@@ -15761,3 +15761,23 @@ are not credited by this comparison.
 [initializer](../.analysis/mother-scene-frame/loader-init.txt),
 [other copy](../.analysis/mother-scene-frame/loader-dtor-neighbors.txt),
 [comparison](../.analysis/mother-scene-frame/loader-lifetime-exact.log).
+
+## Supervisor chain calc: window mode and private dispatcher call
+
+TH128 JP v1.00a, 0x00433650: the complete 169B fastcall callback and all
+eleven linked fields match in pinned VC10 RTM `/GL /Ob1`. A flag bit
+followed by a two-bit window mode reproduces the original packed update.
+Returning the dispatcher result on the non-1 path reproduces the
+zero-displacement conditional branch and ordinary return. With only the
+fixed unlock index visible, the dispatcher specialized the call context
+and the callback lost its EAX receiver move (167B). Retaining the real
+general-index unlock in the probe restores the 169B shape without a
+calling-convention override.
+
+The prior sound queue draft is retained verbatim as a real support
+provider, not replaced by an empty function or awarded exact credit.
+The actual replay emits a 1324B sound update and a 723B scene dispatcher;
+neither matches its own target. The older chain registration recipe
+still uses its historical interface and was not modified.
+[Target](../.analysis/mother-scene-frame/caller.txt),
+[cold replay](../.analysis/mother-scene-frame/calc-canonical.log).

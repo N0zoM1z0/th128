@@ -909,6 +909,7 @@ LmObj558::Set558,0x00433600,function
 LmObj558::GetFlag200Bit4,0x00433610,function
 LmNoOp433620,0x00433620,function
 th128::DestroyLoadingScreenThreadInPlace,0x00433630,function
+th128::SupervisorSceneCalc,0x00433650,function
 LfcPauseDrawTargetA,0x00433850,function
 LfcPauseDrawTargetB,0x004338F0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
@@ -940,6 +941,7 @@ AnmSpriteViewport::Set2DView,0x00435090,function
 th128::SceneRenderCamera::Apply3DView,0x004351F0,function
 th128::Zc2StageCamOwner::InitGameCameras,0x00435370,function
 th128::Zc2InitMenuCameras,0x00435660,function
+th128::SupervisorSceneTransition::Apply,0x004358E0,function
 th128::SceneScriptMesh::CreateVm,0x00435BC0,function
 th128::SceneMeshPeerView::CreateOverlayVm,0x00435C70,function
 RestoreSupervisorSurfaces,0x00435D20,function
@@ -1389,6 +1391,7 @@ SoundManager::PlaySfx,0x00458410,function
 SoundManager::PlaySfxWithPan,0x004584A0,function
 SoundManager::SetSfxPan,0x00458550,function
 SoundManager::StopSfx,0x00458590,function
+SubSoundManager::Update,0x00458620,function
 th128::Zc12PlaySfxChannel,0x00458B70,function
 CbdBgmThreadProc,0x00458F30,function
 SoundManager::EnqueueBgmCommand,0x00458FF0,function

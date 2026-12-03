@@ -1,0 +1,242 @@
+#include "SoundUpdateBatch.hpp"
+
+SubSupervisor g_SubSup;
+SubSoundManager g_SubSoundMgr;
+
+int SubSoundManager::Update() {
+    if (g_SubSup.supFlags & 0x8000) {
+        EnterCriticalSection(&g_SubSup.soundCs);
+        ++g_SubSup.soundCsDepth;
+    }
+
+    if (g_SubSoundMgr.threadActive == 0) {
+        if (g_SubSup.supFlags & 0x8000) {
+            LeaveCriticalSection(&g_SubSup.soundCs);
+            --g_SubSup.soundCsDepth;
+        }
+        return 0;
+    }
+
+    SubSoundCmd *cmd = &g_SubSoundMgr.cmds[0];
+    int repeat;
+    do {
+        repeat = 0;
+        switch (cmd->type) {
+        case 8:
+            if (g_SubSoundMgr.bgm != 0) {
+                g_SubSoundMgr.bgm->SetVolume(g_SubSoundMgr.bgmVol);
+            }
+            goto dequeue;
+        case 1:
+            if (g_SubSup.flags208 & 0x10) {
+                if (cmd->state != 0) {
+                    goto inc_state;
+                }
+                g_SubSoundMgr.StopBgm();
+                SubLoadBgm(cmd->name, cmd->param);
+                repeat = 1;
+            } else {
+                SubLoadBgm(cmd->name, cmd->param);
+                repeat = 1;
+            }
+            goto dequeue;
+        case 2:
+            if ((g_SubSup.flags208 & 0x10) && cmd->param >= 0) {
+                if (cmd->state == 0) {
+                    if (SubCheck4580c0() != 0) {
+                        goto dequeue;
+                    }
+                } else if (cmd->state == 2) {
+                    if (g_SubSoundMgr.bgm != 0 && g_SubSoundMgr.bgm->Sub46d8b0() < 0) {
+                        goto dequeue;
+                    }
+                } else if (cmd->state == 5) {
+                    SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
+                    int pos = bgm->Sub46d1a0();
+                    int flag = (bgm->stream->info->field1c != 0) ? 1 : 0;
+                    cmd->param = flag;
+                    if (g_SubSoundMgr.bgm->Sub46ce90(pos, flag) < 0) {
+                        goto dequeue;
+                    }
+                } else if (cmd->state == 7) {
+                    g_SubSoundMgr.bgm->Sub46d200();
+                } else if (cmd->state >= 20) {
+                    goto dequeue;
+                }
+                ++cmd->state;
+                goto after_switch;
+            } else {
+                SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
+                if (bgm == 0) {
+                    goto dequeue;
+                }
+                if (cmd->state == 0) {
+                    bgm->Sub46d310(0);
+                } else if (cmd->state == 1) {
+                    if (bgm->field78 != 0) {
+                        goto after_switch;
+                    }
+                    bgm->Sub46cca0();
+                } else if (cmd->state == 2) {
+                    const char *name = (cmd->param >= 0) ? g_SubSoundMgr.bgmNames[cmd->param] : cmd->name;
+                    int idx = SubFindTrack(&g_SubSoundMgr, name);
+                    g_SubSoundMgr.bgm->stream->Open(&g_SubSoundMgr.trackTable[idx], 0);
+                } else if (cmd->state == 3) {
+                    int pos = bgm->Sub46d1a0();
+                    bgm->Sub46d8b0();
+                    int flag = (g_SubSoundMgr.bgm->stream->info->field1c != 0) ? 1 : 0;
+                    cmd->param = flag;
+                    if (g_SubSoundMgr.bgm->Sub46ce90(pos, flag) < 0) {
+                        goto dequeue;
+                    }
+                } else if (cmd->state == 4) {
+                    bgm->Sub46d200();
+                } else if (cmd->state >= 7) {
+                    goto dequeue;
+                }
+                ++cmd->state;
+                goto after_switch;
+            }
+        case 4:
+            if (g_SubSoundMgr.bgm == 0) {
+                goto dequeue;
+            }
+            if (cmd->state == 0) {
+                g_SubSoundMgr.bgm->Sub46d310(1);
+                goto inc_state;
+            }
+            if (cmd->state == 1) {
+                if (g_SubSoundMgr.threadHandle == 0) {
+                    goto dequeue;
+                }
+                PostThreadMessageA(g_SubSoundMgr.threadId, 0x12, 0, 0);
+                goto inc_state;
+            }
+            if (cmd->state == 2) {
+                if (WaitForSingleObject(g_SubSoundMgr.threadHandle, 0x100) != 0) {
+                    PostThreadMessageA(g_SubSoundMgr.threadId, 0x12, 0, 0);
+                    --cmd->state;
+                } else {
+                    g_SubSoundMgr.threadHandle = 0;
+                }
+                goto inc_state;
+            }
+            if (cmd->state == 3) {
+                CloseHandle(g_SubSoundMgr.threadHandle);
+                CloseHandle(g_SubSoundMgr.bgmEvent);
+                g_SubSoundMgr.threadHandle = 0;
+                if (g_SubSoundMgr.bgm != 0) {
+                    delete g_SubSoundMgr.bgm;
+                }
+                g_SubSoundMgr.bgm = 0;
+                goto inc_state;
+            }
+            if (cmd->state == 10) {
+                goto dequeue;
+            }
+            goto inc_state;
+        case 3:
+            if (g_SubSoundMgr.bgm == 0) {
+                goto dequeue;
+            }
+            if (cmd->state == 0) {
+                g_SubSoundMgr.bgm->Sub46d310(1);
+                goto inc_state;
+            }
+            if (cmd->state == 1) {
+                goto dequeue;
+            }
+            goto inc_state;
+        case 5: {
+            SubDebugLog("Sound : Fade Out Stage %d\r\n", cmd->param);
+            float secs = (float)cmd->param;
+            SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
+            if (bgm != 0) {
+                bgm->fadeFlag = 1;
+                int frames = (int)((double)secs * 60.0);
+                bgm->fadeCur = frames;
+                bgm->fadeMax = frames;
+            }
+            goto dequeue;
+        }
+        case 6:
+            if (g_SubSup.bgmEnabled != 1) {
+                goto dequeue;
+            }
+            if (g_SubSoundMgr.bgm->field78 != 0) {
+                goto after_switch;
+            }
+            g_SubSoundMgr.bgm->Sub46d3a0();
+            goto dequeue;
+        case 7:
+            if (g_SubSup.bgmEnabled != 1) {
+                goto dequeue;
+            }
+            if (g_SubSoundMgr.bgm->field78 != 0) {
+                goto after_switch;
+            }
+            g_SubSoundMgr.bgm->Sub46d420();
+            goto dequeue;
+        default:
+            goto after_switch;
+        }
+
+    inc_state:
+        ++cmd->state;
+        break;
+
+    dequeue:
+        for (int i = 0; i < 31; ++i) {
+            if (cmd->type == 0) {
+                break;
+            }
+            *cmd = cmd[1];
+            ++cmd;
+        }
+    } while (repeat != 0);
+
+    after_switch:
+
+    if (g_SubSup.sfxEnabled != 0) {
+        for (int i = 0; i < 12; ++i) {
+            int id = g_SubSoundMgr.sfxQueueId[i];
+            if (id < 0) {
+                break;
+            }
+            int cnt = g_SubSoundMgr.sfxQueueCount[i];
+            g_SubSoundMgr.sfxQueueId[i] = -1;
+            if (cnt < 0) {
+                SubSfxSlot *slot = &g_SubSoundMgr.sfxSlots[id];
+                slot->playing = 0;
+                if (slot->buf != 0) {
+                    DWORD status;
+                    slot->buf->vtbl->GetStatus(slot->buf, &status);
+                    slot->playing = status & 1;
+                    slot->buf->vtbl->Stop(slot->buf);
+                }
+                g_SubSoundMgr.sfxQueueCount[i] = 0;
+            } else {
+                int sum = 0;
+                if (cnt > 0) {
+                    int *p = g_SubSoundMgr.sfxQueuePan[i];
+                    int n = cnt;
+                    do {
+                        sum += *p++;
+                        --n;
+                    } while (n != 0);
+                    if (cnt > 0) {
+                        sum /= cnt;
+                    }
+                }
+                g_SubSoundMgr.sfxQueueCount[i] = 0;
+                g_SubSoundMgr.sfxSlots[id].Play(sum);
+            }
+        }
+    }
+
+    if (g_SubSup.supFlags & 0x8000) {
+        LeaveCriticalSection(&g_SubSup.soundCs);
+        --g_SubSup.soundCsDepth;
+    }
+    return g_SubSoundMgr.cmds[0].type;
+}

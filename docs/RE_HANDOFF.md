@@ -190,12 +190,13 @@ a contiguous three-ID array. The startup addresses have separate primary
 PDB owners; their original source relationship remains unresolved.
 The Finish context is unchanged. See `.analysis/loader-neighbors/`.
 
-Next Supervisor frontier: 0x004358E0, a 723B scene transition with two
-jump tables and an index table. A private same-size candidate recovers
-the case layout, but receiver/replay register allocation and early-exit
-code differ. See `.analysis/supervisor-camera-setup/`. The 375B
-`Apply3DView` still differs at the right.y multiplication; operand
-commutation did not change the emitted instructions.
+The 169B scene calc callback at 0x00433650 now matches. Its maintained
+723B dispatcher at 0x004358E0 still differs in register allocation and
+early exits; both jump tables and the index table belong to that
+frontier. The 1324/1356B sound queue provider is also uncredited.
+Replay `--unit supervisor-scene-calc` after changing either provider.
+See `.analysis/mother-scene-frame/` and `.analysis/supervisor-camera-setup/`.
+The 375B `Apply3DView` still differs at the right.y multiplication.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70

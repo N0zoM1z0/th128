@@ -8264,6 +8264,32 @@ linkages = [
   { offset = 757, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
 ]
 
+[units.supervisor-scene-calc]
+artifact_kind = "linked-pe"
+source = "src/SupervisorSceneCalc.cpp"
+inputs = ["src/SoundUpdateBatch.hpp", "src/SupervisorPauseHelpers.hpp"]
+support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp"]
+output_dir = "build/match-linked/SupervisorSceneCalc"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SupervisorSceneCalcProbe@4"
+functions = ["th128::SupervisorSceneCalc"]
+symbol = "?SupervisorSceneCalc@th128@@YIHPAX@Z"
+target_address = 0x00433650
+size = 169
+linkages = [
+  { offset = 32, type = "DIR32", symbol = "?g_Sp4D33C0@@3HA", target = 0x004D33C0 },
+  { offset = 41, type = "REL32", symbol = "?Update@SubSoundManager@@QAEHXZ", target = 0x00458620 },
+  { offset = 46, type = "REL32", symbol = "?UpdateBgmFade@th128@@YAXXZ", target = 0x00436100 },
+  { offset = 51, type = "REL32", symbol = "?Ib1PollInputMain@th128@@YAIXZ", target = 0x00468E20 },
+  { offset = 56, type = "REL32", symbol = "?ProcessPendingAnms@AnmManager@@SAHXZ", target = 0x00465E50 },
+  { offset = 72, type = "DIR32", symbol = "?g_WindowModeCooldown@th128@@3HA", target = 0x004D59AC },
+  { offset = 82, type = "DIR32", symbol = "?g_WindowModeCooldown@th128@@3HA", target = 0x004D59AC },
+  { offset = 92, type = "DIR32", symbol = "?g_EndingPressedInput@th128@@3IA", target = 0x004DB004 },
+  { offset = 103, type = "DIR32", symbol = "?g_SupervisorWindowFlags@th128@@3USupervisorWindowFlags@1@A", target = 0x004D59A8 },
+  { offset = 126, type = "DIR32", symbol = "?g_SupervisorWindowFlags@th128@@3USupervisorWindowFlags@1@A", target = 0x004D59A8 },
+  { offset = 158, type = "REL32", symbol = "?Apply@SupervisorSceneTransition@th128@@QAEHXZ", target = 0x004358E0 },
+]
+
 [units.supervisor-release-trace]
 artifact_kind = "linked-pe"
 source = "src/SupervisorTrace.cpp"

@@ -1316,6 +1316,7 @@ SoundManager::SetBgmFadeOut
 SoundManager::SetSfxPan
 SoundManager::SoundManager
 SoundManager::StopSfx
+SubSoundManager::Update
 SpAnmMgr::ReleaseSurf
 SpAnmMgr::ResetByte8C
 SpAnmMgr::ResetByte8D
@@ -1705,6 +1706,8 @@ th128::StartSceneFlash30
 th128::StepEnemyFramePair
 th128::SupervisorLocks::DeleteLocks
 th128::SupervisorLocks::InitializeLocks
+th128::SupervisorSceneCalc
+th128::SupervisorSceneTransition::Apply
 th128::Tc1UpdateDigitSprites
 th128::TickEndingState
 th128::TimedBulletMove::MoveAndResetTimer
