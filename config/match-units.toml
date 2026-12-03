@@ -6061,6 +6061,38 @@ target_address = 0x00467DB0
 size = 53
 linkages = []
 
+[units.title-update-vm-interrupt-2]
+artifact_kind = "linked-pe"
+source = "src/TitleVmInterrupt.cpp"
+inputs = ["src/OpusWave14.hpp", "src/AnmManager.hpp", "src/AnmVm.hpp"]
+support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "probes/title-vm-interrupt-context.cpp"]
+output_dir = "build/match-linked/TitleVmInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleVmInterruptProbe@16"
+functions = ["th128::UpdateTitleVmWithInterrupt2"]
+symbol = "?UpdateTitleVmWithInterrupt2@th128@@YAXHPAUOw14TitleMenu@1@@Z"
+target_address = 0x00444E30
+size = 21
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+]
+
+[units.title-update-vm-interrupt-3]
+artifact_kind = "linked-pe"
+source = "src/TitleVmInterrupt.cpp"
+inputs = ["src/OpusWave14.hpp", "src/AnmManager.hpp", "src/AnmVm.hpp"]
+support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "probes/title-vm-interrupt-context.cpp"]
+output_dir = "build/match-linked/TitleVmInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleVmInterruptProbe@16"
+functions = ["th128::UpdateTitleVmWithInterrupt3"]
+symbol = "?UpdateTitleVmWithInterrupt3@th128@@YAXHPAUOw14TitleMenu@1@@Z"
+target_address = 0x00444E50
+size = 21
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+]
+
 [units.title-find-child-id]
 artifact_kind = "linked-pe"
 source = "src/TitleChildLookup.cpp"

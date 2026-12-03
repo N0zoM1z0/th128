@@ -256,7 +256,9 @@ The frame-change wrapper at `0x0044F5B0` matches with the real Update
 provider; the 13,604B interpreter is not certified by this match.
 Replay `--unit anm-seek-frame` for the wrapper. The separate 5B render
 state tail entry and 4B scalar duration getter match; see
-`.analysis/anm-readiness/`.
+`.analysis/anm-readiness/`. The title child lookup and frame-2/3
+interrupt wrappers also match; replay `--unit title-find-child-id` or
+`--source src/TitleVmInterrupt.cpp` for the respective owners.
 
 ## Other maintained frontiers
 

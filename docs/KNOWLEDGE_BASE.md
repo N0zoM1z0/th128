@@ -16148,3 +16148,12 @@ Neither the title menu layout nor the existing helper recipe changed.
 [Span](../.analysis/anm-readiness/title-child-target.txt),
 [private callee inputs](../.analysis/anm-readiness/anm-child-helper-target.txt),
 [cold replay](../.analysis/anm-readiness/title-child-canonical.log).
+
+The adjacent title VM interrupt entries `0x00444E30` and `0x00444E50`
+are separate 21B owners. They pass immediate frames 2 and 3 to
+`SetInterruptAndUpdate`, not the older `StopVmById` provider. The
+real ANM manager and interpreter with a third, runtime interrupt
+preserve the shared callee's BX frame and stack ID. Matching the
+two wrappers does not certify the manager update or interpreter.
+[Spans](../.analysis/anm-readiness/title-interrupts-target.txt),
+[cold replay](../.analysis/anm-readiness/title-interrupt-canonical.log).
