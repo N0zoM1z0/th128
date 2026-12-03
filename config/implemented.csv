@@ -1029,6 +1029,7 @@ LaserInfiniteInf::Slot01
 LaserLineInf::Slot00
 LaserOneVm::LaserOneVm
 LaserThreeVm::LaserThreeVm
+LaserInfinite::LaserInfinite
 LaserTwoVm::LaserTwoVm
 LfaEclVm::Reset
 LfbCancelAllLasers

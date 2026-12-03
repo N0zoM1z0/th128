@@ -75,6 +75,7 @@ extern "C" int __stdcall OpusWave20Probe(int a, int b) {
     g_LfbSink += (int)new Ow20LaserOneVm();
     g_LfbSink += (int)new Ow20LaserTwoVm();
     g_LfbSink += (int)new Ow20LaserThreeVm();
+    g_LfbSink += (int)new Ow20LaserInfinite();
 
     g_LfbSink += LfbCancelAllLasers();
     g_LfbSink += LfbCancelAllLasers();

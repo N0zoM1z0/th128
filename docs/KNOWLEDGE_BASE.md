@@ -10698,6 +10698,24 @@ but VC10 hoists that pointer call ahead of the pure arithmetic and
 produces **122/108B** for the arm; see `point-angle/`. Neither private
 link was promoted.
 
+### Infinite laser construction: fourth factory destination exact
+
+JP v1.00a / VC10 RTM `/GL`: the factory's mode-1 constructor at
+`0x0042A550` takes its object in EAX, calls the laser base constructor,
+installs the infinite-laser vtable, clears 0x374 bytes at `+0x5C0`, and
+sets speed at `+0x5EC` to `8.0f`. The cleared state ends at `+0x933`;
+`+0x934` is not part of the clear. The two embedded ANM VM constructors
+use `+0x938` and `+0xE20` in a 0x1308-byte object. The single direct
+caller is the allocation arm of the laser factory (`0x0042A472`).
+
+`ow20-laser-infinite-ctor` cold-compared the full **73B**, six fields,
+zero differences, alongside cold replay of the three sibling
+constructors. Evidence: `.analysis/enemy-extension-opcodes/infinite-ctor/`
+(`review.txt`, `state-data.txt`, `canonical.log`, `exact.json`). The
+four constructor bodies now have independent exact evidence. Their
+common real layout still needs to replace the factory's older type views;
+this match does not certify the vtable slots, the factory or its callers.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
