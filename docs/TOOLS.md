@@ -45,12 +45,11 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-Private WIP caches may have been retired after their measurements were saved.
-Sources, MAPs, logs, response files and historical receipts remain; accepted
-canonical build caches are retained. Some retired binaries and temporary
-staging snapshots are in the local compressed archives listed under
-[retained state](RE_HANDOFF.md#preserved-work-and-storage-cleanup). Inspect
-that record before restoring a selected artifact or rebuilding its context.
+Private WIP and older canonical caches may have been archived after their
+measurements were saved. Recent handoff contexts remain in `build/`; other
+objects, executables, MAPs and receipts are available from the local archives
+listed under [storage and recovery](RE_HANDOFF.md#storage-and-recovery).
+Inspect that record before restoring a selected family or rebuilding it.
 A receipt cannot replay a missing binary, and a restored historical build
 must still satisfy its source/tool receipt before it supplies exact evidence.
 Storage and prose cleanup alone require diff review, not a cold replay.
@@ -95,8 +94,11 @@ CPU, one analysis worker and a 768 MiB heap.
 
 ## Ghidra
 
-Ghidra query addresses take a `0x` prefix, and `xrefs_to`/`xrefs_from`
-take a reference limit before the addresses. `ghidra.py architecture`
+Ghidra query addresses take a `0x` prefix. `review_span START END` uses an
+inclusive end address, not a byte count; use it for complete physical extents
+and entries missing from the database. `read_bytes COUNT ADDRESS...` takes a
+byte count, while `xrefs_to`/`xrefs_from` take a reference limit before the
+addresses. `ghidra.py architecture`
 writes the call-edge, global, string and metrics CSVs under
 `.analysis/architecture/` that `function-context.py` reads.
 

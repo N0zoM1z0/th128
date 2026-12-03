@@ -1,20 +1,28 @@
 # TH128 reconstruction handoff
 
-Updated **2026-12-03**. Reconstruction goal remains active: original JP
-v1.00a exact codegen first. Current totals are generated in
-[PROGRESS.md](PROGRESS.md); canonical ledgers and recipes are authoritative.
+Prepared **2026-12-03** for transfer to another agent. The reconstruction is
+incomplete. No reconstruction/build job is running after this cleanup.
 
-## Session recovery and resource limits
+## Start here
 
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
-[Oracles](ORACLES.md), [shared tools](SHARED_TOOLS.md), then inspect:
+[Oracles](ORACLES.md) and [shared tools](SHARED_TOOLS.md). Inspect the worktree
+before applying the saved experiment:
 
 ```bash
 git status --short --branch
 git diff --stat
 ```
 
-Before target-dependent work, once per session:
+The last source checkpoint is **`16dcc6c`**, pushed and remote-verified.
+It replaces the bullet factory/startup comparison contexts with actual member
+ownership. Later cleanup/documentation commits do not add exact credit.
+[PROGRESS.md](PROGRESS.md) is generated from the canonical ledgers: the current
+snapshot is **1605 exact functions / 130044B**. Source presence, private
+candidate passes and successful commands do not add canonical exact credit.
+
+A new agent must run these once before target-dependent work; the previous
+agent's completed preflight is not a new session's preflight:
 
 ```bash
 scripts/repo-python scripts/verify-target.py
@@ -24,318 +32,146 @@ scripts/repo-python scripts/verify-toolchain.py --check
 
 Only target: ignored `resources/th128.exe`, **752640B**, SHA-256
 `ba515750ece845b56640fe440592fc39ebb7bdd1ed87c541b67a19b148e767d4`.
-Use VC10 RTM **cl 16.00.30319.01 / link 10.00.30319.01**, `/GL`, repository
-Python and attested direct `scripts/ghidra.py`. Keep Wine/compiler and Ghidra
-serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
-Keep this game's prefix/project/cache isolated. The current continuous
-session already completed its preflights.
+Use VC10 RTM **cl 16.00.30319.01 / link 10.00.30319.01**, retain `/GL`
+ownership and use attested `scripts/ghidra.py` for analysis. Keep compiler and
+Ghidra serial, one CPU at nice 10; Ghidra uses a 768 MiB heap. Preserve this
+game's Wine prefix, analyzer project and Java cache.
 
-## Latest actual pool construction checkpoint
+## Verified source checkpoint
 
-`src/DebugPoolConstruction.cpp/.hpp` now supplies the exact **197B factory**
-at 0x00408450 and **247B startup** at 0x004081C0 over the real pool and entry
-members. IDs `eba-create-bullet-mgr` and `ow22-bullet-manager-init` are retained;
-their primary sources/symbols now name this implementation. The old definitions
-remain for unchanged consumers; neither migrated recipe uses the old fake probe.
+`DebugPoolConstruction.cpp/.hpp` supplies the complete **197B factory** at
+0x00408450 and **247B startup** at 0x004081C0. Recipe IDs
+`eba-create-bullet-mgr` and `ow22-bullet-manager-init` are retained with new
+source/symbols. Both use the real pool/entry model and direct ChainElem
+registration; their migrated contexts do not use the old fabricated probe.
 
-Five cold families pass **13 owners / 1758B / 138 fields**, preserving every
-accepted owner. These two owners were already exact, so totals do not increase.
+The affected **13 owners / 1758B / 138 fields**, five cold families, all
+pass. This preserves existing exact credit rather than counting 444B twice.
 Evidence: `.analysis/bullet-pool-construction/canonical-results.json`,
-`canonical-replay.log` and `final-context-replay.log`. The final probe calls
-startup before receiver destruction; only its two owners were rebuilt after
-that correction. The other 11 cold receipts remain current.
+`canonical-replay.log` and `final-context-replay.log`. The latter rebuilt only
+the two owners affected by the final probe lifetime correction.
 
-The +0x10 cursor and +0xA2A entry state are typed, with pool size/offsets
-unchanged. Direct ChainElem creation/registration gives the complete startup
-and naturally selects its EDI receiver. Both owners share the existing factory
-TU profile; original partition remains unknown. The 19B helper remains a
-31B generated candidate, including after explicit null-check then delete.
-Do not repeat that control or the recorded 265B cross-TU inline context.
+Menu construction/destruction, bullet-entry lifetime, both pool destructors
+and both global release entries are also exact in their respective recipes.
+Older definitions remain for unchanged consumers; they are not the migrated
+owners' canonical primary sources. Original TU partition and native product
+closure remain unresolved.
 
-## Latest global-release checkpoint
+The **19B helper at 0x00408520 is unaccepted**. Actual construction context
+still emits a 31B generated deleting helper. Explicit null-check then delete
+also leaves it at 31B. Those controls are recorded in the knowledge base;
+do not repeat them unchanged or author a pointer-return imitation.
 
-`src/DebugPoolRelease.cpp/.hpp` adds exact **29B bullet release** at
-0x00408540 and **29B item release** at 0x004285F0, using cached real pool
-pointers and explicit destruction/deallocation. One new sixteen-TU cold
-family passes **58B / six fields**; existing accepted inputs are unchanged.
-Ordinary delete expressions emit 28B and remain rejected. Evidence:
-`.analysis/pool-global-release/canonical-results.json` and
-`canonical-replay.log`.
+## Unfinished bullet-pool experiment
 
-The nearby 19B bullet helper is still unaccepted: ordinary delete alone
-emits a generic 31B flags-testing helper. Review actual factory context;
-do not author a pointer-return helper to imitate generated code.
+The interrupted experiment is preserved locally, outside the published source
+state. `src/BulletFrame.hpp` was restored to the committed version; the three
+new source/probe files are in a verified recovery patch and source snapshots.
+No pool-update/callback recipe or mapping was added to the canonical ledgers.
 
-## Latest bullet-entry lifetime checkpoint
+| Owner | Target | Latest private result |
+| --- | --- | --- |
+| Pool update, 0x00408D50 | 281B, six fields | 281B, all fields pass, 14 ordinary differences |
+| Calc callback, 0x004091A0 | 40B, two fields | Complete private zero-difference pass; not banked |
 
-`src/BulletEntryLifecycle.cpp/.hpp` supplies exact **74B construction**
-at 0x00408120 and **63B destruction** at 0x00408170. Empty special-member
-bodies operate on two real GuiVmStorage members and 17 timer members;
-13 timer-bearing rows have the observed 0x48 stride. Other row fields and
-original type names remain unknown. The flat older BulletItemMini destructor
-remains unbanked with eleven ordinary differences.
+Read `.analysis/bullet-pool-frame/observations.json`, `build.log` and the two
+`*-disassembly.txt` files first. The remaining update differences are at
++0x37..+0x42 (pointer/counter setup order) and +0xE1/+0xE3 (scaled timer FPU
+operand order). The first candidate was 287B/35B. Advancing the pointer before
+decrementing the loop count and exposing the real callback pointer gave
+281B/40B; reversing the addition spelling did not fix the FPU operand order.
 
-`DebugMenuOwnedPools.hpp` now uses the actual entry array. Three cold
-families pass **nine owners / 1256B / 110 fields**, preserving all seven
-accepted consumers and adding only the new **137B** pair. Evidence:
-`.analysis/bullet-item-lifetime/canonical-results.json` and
-`canonical-replay.log`. Shared normal-COFF AnmVm source/profile is unchanged.
+The source models 2000 active slots plus the sentinel, six head/tail lists,
++A30 next pointer, +A40 layer, +0x5C active count and the +0x1184 age timer.
+It uses the real BulletFrame Update provider, which remains a separate
+1804B frontier. The pool's running timer has independently read widened
+0.99f / float 1.01 / double 1.0 payloads; no shared timer source was changed.
 
-## Latest construction/deletion checkpoint
-
-`src/DebugMenuConstruction.cpp` now supplies the exact **155B constructor**,
-**68B factory**, **18B nullable release** and naturally emitted **18B scalar
-deleting destructor** on the real DebugMenuLifecycle member model. The old
-DebugMenuAllocation source/header/probe and opaque destructor API are retired.
-The `ow5-menu-owner-ctor`, `debug-menu-create`, `debug-menu-release` unit IDs
-are retained with their new source/symbol/context. The new
-`debug-menu-scalar-delete` owner is compiler-generated, not authored credit.
-
-Two cold families pass **seven owners / 1119B / 106 fields**, preserving all
-six accepted owners. This includes all three destruction owners affected by
-the shared header declaration. Evidence: `.analysis/menu-construction/`
-`canonical-results.json` and `canonical-replay.log`. The VM provider is normal
-COFF based on its existing exact lane/ECX entry; menu owners retain `/GL`.
-Original TU partition remains unknown. The unused older Ow5 definition is
-kept for unchanged OpusWave05 consumers and is no longer constructor authority.
-
-## Latest exact destruction checkpoint
-
-`src/DebugMenuLifecycle.cpp/.hpp` and `DebugMenuOwnedPools.hpp` add complete
-exact **437B menu destruction** and **220B bullet-pool destruction**, and
-replace the **203B item-pool** comparison with actual entry ownership.
-One new fifteen-TU cold family passes **860B / 93 fields**. New exact credit
-is **657B**; the already exact item owner is not counted twice. Evidence:
-`.analysis/menu-lifecycle/canonical-results.json` and `canonical-replay.log`.
-The `item-manager-dtor` unit ID is retained with its new source/symbol/context.
-
-Real ThreadInf/GuiVmStorage members generate the unwind state and final
-vtable/Stop naturally. Explicit cached pointers match global destruction;
-real BulletItemMini/IlItemEntry arrays generate the vector cleanup. A C
-fastcall unlink boundary gives the target's omitted array-owner unwind frames;
-original language linkage is a source hypothesis. All failed controls and
-that distinction are recorded in the latest knowledge entry. No fake provider
-bodies or register hints were added, and existing shared inputs were unchanged.
-
-## Earlier allocation/release context
-
-Checkpoint `8c5a4a9` matched the 68/18B pair through the old Ow5 constructor
-and an opaque stack-receiver destruction interface. Those source/probe files
-are now retired in favor of ordinary new/delete over the real member model
-above. Historical logs remain in `.analysis/menu-allocation/`. The former
-0x00411390 helper hypothesis is now reproduced by compiler emission, with no
-handwritten pointer return.
-
-## Latest drawing checkpoint
-
-`src/DebugMenuDrawing.cpp/.hpp` adds the full **0x004118A0 / 780B**
-renderer and 58-field target recipe including its owned switch table. It
-emits **688B / 54 observed fields** and remains size-rejected. The registered
-**0x00411BC0 / 10B** adapter passes its complete owner and REL32 binding.
-Evidence: `.analysis/menu-draw/canonical-results.json` and
-`canonical-replay.log`. Only this new 22-TU family was cold-built, with real
-text/ANM providers; existing accepted inputs were unchanged.
-
-The compiler merges marker/coordinate text, color/flags and vector-copy
-paths that the target retains separately. Ascending cases give 808B, early
-returns do not change it, target-order cases give 688B, separate vector
-scopes do not change that. Keep these private snapshots; do not repeat them
-or introduce padding/register constraints. Original class hierarchy and
-native closure remain separate from these source views and exact entries.
-
-## Latest exact loader checkpoint
-
-`src/DebugMenuLoad.cpp` adds **0x004112D0 / 109B**, complete exact with
-all ten address fields. One new 27-TU cold family retains actual EhBatchA,
-GuiConstruction, cursor and existing menu providers; no placeholder bodies
-were introduced. Evidence: `.analysis/menu-debug/canonical-load-results.json`
-and `canonical-load-replay.log`. Previous accepted inputs were unchanged.
-The target saved-EDI behavior emerges naturally. Text/enemy factories remain
-opaque call boundaries; exact loader bytes do not establish product closure.
-
-## Latest debug-menu checkpoint
-
-`src/DebugMenu.cpp/.hpp` maintains the real **0x004113D0 / 1228B**
-debug ECL menu update. It emits **1201B** with 77 observed fields and remains
-frontier; the size check rejects it before exhaustive field acceptance.
-The registered calc adapter **0x00411BB0 / 5B** and load-thread entry
-**0x004112C0 / 8B** pass their complete owners and both REL32 identities.
-Evidence: `.analysis/menu-debug/canonical-results.json` and
-`canonical-compare.log`, using the unchanged `canonical-replay.log` cold
-build. Only this new 24-TU family was cold-built, serially on one CPU;
-previous accepted inputs were unchanged.
-
-The 27-byte deficit corresponds to merged cursor zero leaves. Dynamic mode
-and returned-value consumers were checked; do not repeat these controls or
-add barriers/padding. Actual ThreadInf and AnmVm offsets are guarded in the
-new header. The thread entry uses observed plain-RET cdecl and an explicit
-cast at Start; native entry-contract closure remains open. The loader body
-at **0x004112D0 / 109B** is now exact in its own family above. The
-neighboring **0x00411100 / 437B** is destruction, not loading. Full target evidence and private source
-controls are under `.analysis/menu-debug/`; useful findings are in the
-latest [knowledge entry](KNOWLEDGE_BASE.md#debug-ecl-menu-typed-source-and-two-exact-entries-2026-12-02).
-
-## Latest actor-control checkpoint
-
-`src/ActorControl.cpp/.hpp` adds exact player chain-enable/rebuild entry
-**0x00410F80 / 31B**, all bytes and two address fields passing. Its ten-TU
-family uses real PlayerOptions/ANM providers with the existing support
-profiles and dynamic legacy probe. Rebuild itself remains frontier.
-Enemy clear **0x00410EA0 / 222B** is now maintained using actual resource,
-VM and Chain types, but its +7 global field differs from target +8. It stays
-frontier; source counter/index controls are recorded in the latest knowledge
-entry. Evidence: `.analysis/actor-control/canonical-results.json` and
-`canonical-replay.log`. Only these two new owners were cold-built.
-
-The 31B entry's real caller is unmaintained **0x004113D0 / 1228B**, not the
-maintained game-frame owner at 0x004269D0. Existing frame/shutdown partial
-clear declarations were not changed or joined speculatively. Enemy-clear
-physical extent includes seven alignment bytes omitted from the 215B sparse
-body. Target reviews are under `.analysis/effect-motion/`.
-
-## Earlier exact scope: motion adapter and point distance
-
-`src/EffectMotionHelpers.cpp/.hpp` adds canonical exact **0x00410BF0 /
-16B** motion adapter and **0x00410D50 / 32B** point squared distance.
-One new three-TU family with real CoreMathHelpers passes **48B / two fields**,
-zero differences; no existing executable input changed. Evidence:
-`.analysis/effect-motion/canonical-results.json` and `canonical-replay.log`.
-Both remain unreferenced with medium boundary confidence; original type and
-retention are not settled. The step provider's codegen frontier remains
-separate. **0x00410D80 / 32B** is a confirmed FSINCOS polar member, already
-covered by the known natural-source limitation; do not repeat flag controls.
-
-## Earlier exact scope: tracked-area pool and lists
-
-Four owners in `src/FreezeTrackedArea.cpp/.hpp` are canonical exact:
-Initialize **0x00410480 / 114B**, Clear **0x00410500 / 138B**, Create
-**0x00410590 / 206B**, InsertIntoLists **0x00410660 / 126B**. One new
-four-TU cold family passes **584B / 15 fields**, including all six Create
-alignment bytes. Evidence: `.analysis/tracked-area/canonical-results.json`
-and `canonical-replay.log`. Checkpoint `ed9ae4c` was pushed and remote main
-was verified at that checkpoint.
-
-The shared 0x50-byte BombTrackedObject now names its node/active/phase timer
-and state. The full 0x68-byte area adds two VM IDs, counter and second node.
-Pulse +0x38 is a typed area pointer. The five affected existing contexts were
-cold-built: reset/emission remain exact (**486B / ten fields**), while
-advance/pulse/player update remain frontiers (**447/146/2744B**).
-Evidence: `.analysis/tracked-area/affected-{scope,results}.json` and
-`affected-replay.log`. Later changes did not touch these accepted inputs.
-
-## Maintained adjacent source frontiers
-
-- `src/FreezePulseStart.cpp/.hpp`: allocating start **0x004101D0 / 273B**
-  and direct start **0x004102F0 / 211B** emit those complete lengths with
-  **13/nine fields**, but exhaustive field positions differ. Allocation
-  copies/clears the ice gauge and scans two slots; direct initialization
-  does neither. Both use radius **50.0f**, real area/animation/sound providers.
-  Three affected owners in two families were compared, including unchanged
-  146B/nine-field Update. Checkpoint `320f06c` was pushed and verified.
-  Evidence: `.analysis/freeze-pulse-start/affected-{scope,results}.json` and
-  `canonical-replay.log`.
-- `src/FreezeMaskGrid.cpp/.hpp`: AddMask **0x004106E0 / 308B** and
-  ClearMask **0x00410820 / 312B** now have complete source/recipes. One new
-  two-TU family now emits complete **308/312B**, all **16 address fields**
-  pass, but **60/67 ordinary differences** remain. Direct row/column matrix
-  expressions plus float phase and unsigned row clipping supersede the old
-  303/307B source. First ordinary difference +0x7E: target keeps destination
-  base in EDI; candidate keeps source index there. Evidence:
-  `.analysis/freeze-mask-matrix/canonical-results.json` and
-  `canonical-replay.log`. No shared provider/header/profile changed.
-- `src/FreezePulse.cpp`: Update **0x004103D0 / 146B**, nine fields,
-  still rejected by field positions. Real motion/reset providers are present.
-  Generic manager/reset-entry/live-interrupt controls did not improve it.
-  `ZunTimer::Increment`'s earlier 0.99 double-literal debt remains separate;
-  do not infer native product closure from these diagnostic contexts.
-
-Useful failed controls and target reviews are in the latest sections of
-[KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). Start helper outlining gave an 8B
-wrapper; explicit bodies retain full entries. Local-manager caching leaves
-the allocator hash unchanged and grows direct Start to 212B. Mask unsigned
-row storage, 2D/flat indexing, countdown and shared-row controls all failed;
-do not repeat them unchanged or invent padding/register constraints.
-
-## Next useful work
-
-The current mask and start gaps need evidence for original vector/clipping
-views or caller context. Actual manager **0x0040EAA0** is a complete
-**4540B** owner (three alignment bytes plus five DWORD table entries beyond
-Ghidra's sparse 4517B body); its calc/draw adapters at 0x004101B0/0x004101C0
-are independently exact **5B/7B**. Its full body is not maintained.
-
-The corrected older mask source has now been adapted into the current view:
-all fields pass, but 60/67 ordinary differences remain. Explicit carry-row
-base emits 323/327B; index-term reordering leaves both owner hashes unchanged.
-Do not repeat those controls. Logs/sources are in
-`.analysis/freeze-mask-existing/` and `.analysis/freeze-mask-matrix/`.
-
-The draw frontier needs source expression or caller evidence to explain the
-partial tail merge; its full target span is `.analysis/menu-debug/draw-span.txt`.
-The nearby allocation/release entries are now exact. The database had no
-functions at those entries; the successful explicit 130B physical review is
-`.analysis/menu-draw/nearby-span.txt`. The 0x00411390 helper is now exact
-and classified as compiler-generated.
-
-Construction, destruction and their allocation/deletion consumers now agree
-on the real member model, including the bullet entry lifetime and both
-global releases. Factory/startup now use the same real type. Next maintain
-the complete **281B pool update at 0x00408D50** and its registered **40B calc
-adapter at 0x004091A0**, then inspect the adjacent 416B/387B owners and 29B
-draw adapter. The full calc-adapter boundary is already attested in
-`.analysis/bullet-small-callback-span.txt`; the database entry at 0x004091BE
-is only its tail. The new `.analysis/bullet-pool-frame/owner-review.txt`
-reviews the other four entries. Keep complete bodies and physical tails.
-The constructor context alone did not settle the 19B deletion fragment.
-
-The large Update/Draw gaps still need source/caller evidence rather than
-repeating their recorded controls. The unlink C-interface hypothesis remains
-scoped to the observed no-unwind contract, not original linkage recovery.
-
-The loader has now been reconstructed with real factory providers. Its
-thread callback retains the plain-RET ABI observation; native entry closure
-remains separate from exact comparison.
-
-The new enemy clear still differs in loop register allocation and one
-hoisted chain load. Its countdown gives 219B, increasing loop 222B, and
-array indexing is byte-identical to the iterator. Keep the untracked older
-OpusWave03 draft unchanged; do not repeat these controls without fresh type
-or caller evidence.
-
-Use [functions.csv](../config/functions.csv),
-[matches.csv](../config/matches.csv) and
-[match-units.toml](../config/match-units.toml) for current per-owner state.
-Older motion, player, option, vector, ANM, archive and TextImage frontiers
-and rejected controls are recorded in the knowledge base. Their historical
-sizes/counts are snapshots, not current exact authority.
-
-Compare complete changed owners, all fields and known consumers. The
-`--source` selector only finds primary owners; inspect support/header inputs
-as well. No broad replay is needed for prose or unchanged accepted inputs.
-
-## Preserved work, local evidence and checkpoints
-
-The dirty `probes/ecl-vm-run-context.cpp` and **186 untracked source/probe
-drafts** remain unchanged; hashes of all 187 original work files were checked
-against `.analysis/core-motion/preserved-work.json`. Do not stage or discard
-them as part of an unrelated checkpoint.
-
-Private logs, builds, target/compiler inputs and analyzer state are ignored
-and are **not pushed**. Canonical recipes allow selective regeneration on a
-machine with the original private target and pinned tools. Historical caches
-were archived at the operator's request; inspect only a needed subset:
+To resume the saved source after inspection:
 
 ```bash
-tar -tzf .analysis/archive/wip-retired-handoff-2026-12-02.tar.gz
-tar -xzf .analysis/archive/wip-retired-handoff-2026-12-02.tar.gz \
-  --keep-old-files --wildcards 'build/wip/AnmPositionValue/*'
+git apply --check .analysis/handoff-2026-12-03/bullet-pool-frame-wip.patch
+git apply .analysis/handoff-2026-12-03/bullet-pool-frame-wip.patch
 ```
 
-Older archives: `.analysis/archive/analysis-retired-2026-12-02.tar.xz` and
-`build-retired-2026-12-02.tar.xz`; extract needed members into
-`.analysis/restored/`. Cleanup records remain under `.analysis/handoff-final/`
-and `.analysis/{handoff-cleanup,cleanup}-2026-12-02.txt`.
-Never `git clean -fdx` or prune useful Git history. Commit as
-`gpt-6.1-sol: <English summary>`, push progress and verify remote state
-separately. Successful commands/source presence confer no exact credit;
-exact owners do not establish a runnable native game or portability.
+The four original files are also under
+`.analysis/handoff-2026-12-03/source-snapshot/`; `WIP-RECOVERY.txt` records the
+base commit, patch hash and commands. After a meaningful source edit, build
+only this private context:
+
+```bash
+nice -n 10 scripts/repo-python .analysis/bullet-pool-frame/build.py
+```
+
+Before accepting a shared BulletFrame header change, finish
+`.analysis/bullet-pool-frame/affected-scope.json`: **six existing owners / four
+families**, including three accepted owners (158B angular acceleration, 81B
+bottom reflection and 347B reflection step). The pending affected replay was
+not run before handoff. Restoring the committed header leaves the published
+source state unchanged.
+
+Target evidence is in `.analysis/bullet-pool-frame/`: `update-span.txt`,
+`callback-spans.txt`, `owner-review.txt`, `timer-constants.txt` and
+`draw-constants.txt`. Preserve the full 281B physical extent, including nine
+internal alignment bytes; Ghidra's sparse body contains only 272B. The
+callback database entry at 0x004091BE is only the tail of the full 40B owner.
+Adjacent renderers are 416B at 0x00408E70 and 387B at 0x00409010; the draw
+adapter is 29B at 0x004091D0. Their source has not been added. Drawing uses
+x + 128 + 192, y + 16 and float pi/2, not an assumed adjacent-game viewport.
+
+## Other maintained frontiers
+
+- Debug-menu Update: **1201/1228B**, three merged zero leaves. Draw:
+  **688/780B**, merged text/transform paths. Prior source-order controls failed;
+  see `.analysis/menu-debug/` and `.analysis/menu-draw/` before new experiments.
+- FreezeMask Add/Clear: **308/312B**, all 16 fields pass, but **60/67 ordinary
+  differences** remain. Sources and failed controls are in
+  `.analysis/freeze-mask-matrix/` and the knowledge base.
+- FreezePulse allocating/direct Start and Update remain frontiers. Their
+  complete scopes and failures are recorded in `.analysis/freeze-pulse-start/`
+  and `.analysis/freeze-pulse/`.
+- Shared `ZunTimer.cpp` still has the documented lower-threshold debt and
+  legacy noinline/volatile controls. Private natural timer trials are not
+  canonical replacements. Repair shared inputs only with their complete known
+  consumer scope; do not copy those controls into new source.
+
+The [knowledge base](KNOWLEDGE_BASE.md) retains older findings and failed
+approaches as dated snapshots. Canonical recipes/ledgers define current
+per-owner status. Exact functions do not establish a runnable native game or
+portability. `--source` selects primary owners only; include affected support
+and header consumers explicitly.
+
+## Storage and recovery
+
+Cleanup retained the recent menu/pool contexts and four BulletFrame-related
+canonical caches. Other generated contexts, the private pool prototype binary
+and all `build/wip` outputs were moved into:
+
+`.analysis/archive/retired-builds-handoff-2026-12-03.tar.xz`
+
+The original tar was compared in full against the files before deletion;
+the XZ conversion is checked against that verified tar's complete payload.
+Generated build storage fell from about 294 MiB to 40 MiB; the archive is
+15.4 MiB, for about **239 MiB net reclaimed**.
+The archive and private source/evidence are ignored and **not pushed**.
+This recovery procedure assumes the same workspace; a fresh clone needs the
+private target, tools and any desired local patch/archive transferred separately.
+
+```bash
+tar -tJf .analysis/archive/retired-builds-handoff-2026-12-03.tar.xz
+tar -xJf .analysis/archive/retired-builds-handoff-2026-12-03.tar.xz \
+  --keep-old-files build/match-linked/BulletPoolFrame
+```
+
+Storage accounting, archive hash and member/path lists are under
+`.analysis/handoff-2026-12-03/`. Older archives remain in `.analysis/archive/`;
+inspect their member lists and extract only a needed family. A historical
+receipt grants no credit unless its executable inputs and comparison settings
+still match. Missing caches require a selective rebuild, not a whole-game replay.
+
+The target, `.tools/`, game-specific prefixes, Ghidra project and
+`.analysis/factory-runtime/` Java state are preserved. The original dirty
+`probes/ecl-vm-run-context.cpp` and **186 untracked source/probe drafts** also
+remain unchanged; their hashes are in `.analysis/core-motion/preserved-work.json`.
+Never `git clean -fdx` or prune useful Git history. Documentation/storage
+cleanup needs diff review only; do not run compiler/analyzer/full CI for it.

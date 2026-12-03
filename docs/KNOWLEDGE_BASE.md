@@ -8,13 +8,42 @@ sizes and affected scopes describe their checkpoint. Use the current
 present status; later findings supersede earlier hypotheses.
 
 Historical private artifacts were pruned at the operator's request on
-2026-11-26. Further cleanup on 2026-12-02 archives older experiments and
-redundant builds under the ignored local `.analysis/archive/` directory.
-Use [the handoff cleanup section](RE_HANDOFF.md#preserved-work-and-storage-cleanup)
+2026-11-26. Further cleanup on 2026-12-02 and 2026-12-03 archives older
+experiments and redundant builds under the ignored local `.analysis/archive/` directory.
+Use [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
 for retained inputs and restoration instructions. Historical private paths
 may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
+
+## Pool update experiment saved for handoff (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM `/GL`: the latest private pool update
+**0x00408D50 / 281B** passes all **six fields** but retains **14 ordinary
+differences**, at +0x37..+0x42 and +0xE1/+0xE3. Its full 281B includes nine
+alignment bytes absent from the sparse Ghidra body. The registered calc
+adapter **0x004091A0 / 40B**, including both fields, privately reproduces all
+bytes after exposing its actual callback pointer through the probe API.
+Neither owner is registered or banked in the canonical ledgers.
+[Private full comparisons](../.analysis/bullet-pool-frame/observations.json),
+[target physical span](../.analysis/bullet-pool-frame/update-span.txt).
+
+The first candidate was 287B/35B. Pointer advancement before loop-count
+decrement fixes the counter code shape; callback address escape retains the
+standard fastcall entry. Reversing the scaled-time addition spelling does
+not fix the remaining FPU operand order. Target data independently confirms
+double widened from 0.99f, float 1.01 and double 1.0. Adjacent drawing uses
+x + 128 + 192, y + 16 and float pi/2; do not infer a 32-pixel X inset.
+[Timer payloads](../.analysis/bullet-pool-frame/timer-constants.txt),
+[drawing payloads](../.analysis/bullet-pool-frame/draw-constants.txt).
+
+At the operator's handoff request, all four edited/new source files were
+saved as a cleanly applicable patch and byte-checked snapshots under
+`.analysis/handoff-2026-12-03/`. Published source was restored; no pending
+shared-header changes or new exact claims remain. Resuming the proposed
+BulletFrame links/layer fields requires the six-owner/four-family affected
+scope, including three accepted owners. The [handoff](RE_HANDOFF.md) has the
+recovery commands and local archive locations.
 
 ## Bullet pool factory and startup use actual ownership (2026-12-03)
 
