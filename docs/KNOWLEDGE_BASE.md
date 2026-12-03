@@ -10858,6 +10858,30 @@ Private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 (`curve-update-target.txt`, `sample-at-target.txt`, `live-update/canonical/`,
 `live-update/frame-replay/`, `live-update/selector-trial.log`).
 
+### Curve EX appends and samples complete interval records
+
+JP v1.00a / VC10 RTM `/GL`: the curve EX owner `0x004308D0` rejects
+an already-active command even if it is asynchronous. Commands 4 and 8
+append a 60-byte node; `AppendNode` first closes the preceding interval,
+then the newly shortened endpoint supplies the next origin, angle and speed.
+A nonnegative duration adds a second, constant-motion successor. Both paths
+end the chain at `999999.0f`. Command `0x2000` reads volley flags from the
+following command's second integer operand, not into the distance field.
+
+Cold EX is **2,168/1,976B**, with the target's 8-byte stack realignment,
+`0x39C` frame and **22 direct + 1 indirect** callsites. The two inline switch
+tables are owned: five relocated destinations and a 16-byte remap. Of the
+38 target fields, the candidate lacks one occurrence of the end literal
+because VC10 shares the two tails. Source helpers for interval setup
+produced a smaller **1,916B** candidate but outlined the target's four
+sampler calls; the direct version preserves them. These additional genuine
+calls did not change either sampler's contribution or recover 64-byte
+alignment. Frame slot 4 now emits **1,519B** with all nine indirect sites.
+Neither owner is exact, and the other curve virtual slots remain incomplete.
+
+Private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
+`live-update/{ex-target.txt,ex-data.txt,ex-direct-trial.log,ex-canonical/}`.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

@@ -1,8 +1,11 @@
 #include "OpusWave20.hpp"
 #include "AngleMath.hpp"
 #include "AnmResource.hpp"
+#include "BulletLaunchViews.hpp"
 #include "GuiLaserWave.hpp"
+#include "ItemLaserHelpers.hpp"
 #include "SoundManager.hpp"
+#include "UpdateTimer.hpp"
 #include <math.h>
 #include <stdlib.h>
 
@@ -338,7 +341,8 @@ namespace {
 // The per-frame slots beyond the constructed prefix are still a physical view.
 typedef int (__thiscall *FlagStep)(Ow20LaserTwoVm *);
 struct CurveFrameSlots {
-    void *unknown00[8];
+    void *unknown00[7];
+    int (__thiscall *cancel)(Ow20LaserTwoVm *, int, int);
     int (__thiscall *cancelBox)(Ow20LaserTwoVm *, const ZunVec3 *, const ZunVec3 *, float, int, int);
     void *unknown24[4];
     FlagStep stepOne, stepFour, stepEight;
@@ -421,13 +425,17 @@ int Ow20LaserTwoVm::Slot04()
         if (active & 0x10U)
         {
             const int mode = *reinterpret_cast<const int *>(subs[4].unknown28 + 4);
+            FlagStep step;
             switch (mode)
             {
-            case 0: rescan += FrameSlots(this)->stepTen[0](this); break;
-            case 1: rescan += FrameSlots(this)->stepTen[1](this); break;
-            case 2: rescan += FrameSlots(this)->stepTen[2](this); break;
+            case 0: step = FrameSlots(this)->stepTen[0]; break;
+            case 1: step = FrameSlots(this)->stepTen[1]; break;
+            case 2: step = FrameSlots(this)->stepTen[2]; break;
+            default: goto afterTurn;
             }
+            rescan += step(this);
         }
+afterTurn:
         if (active & 0x40U) rescan += FrameSlots(this)->stepForty(this);
         if (active & 0x1000U) rescan += FrameSlots(this)->stepThousand(this);
         if (active & 0x100U) rescan += FrameSlots(this)->stepHundred(this);
@@ -525,6 +533,215 @@ int Ow20LaserTwoVm::Slot04()
     CountUp(timer28);
     CountUp(timer3c);
     return 0;
+}
+
+namespace {
+inline void StoreCurveWord(float &field, int value)
+{
+    memcpy(&field, &value, sizeof(value));
+}
+}
+
+// 0x004308D0: consume synchronous and asynchronous curve-laser EX commands.
+void Ow20LaserTwoVm::Slot01()
+{
+    unsigned int &active = *reinterpret_cast<unsigned int *>(pad598);
+    while (commandIndex594 < 18)
+    {
+        const int index = commandIndex594;
+        EnemyShooterCommand &command = state.commands[index];
+        const unsigned int type = command.type;
+        if (type == 0 || (command.asyncFlag == 0 && active != 0) || (type & active))
+            break;
+        switch (type)
+        {
+        case 1:
+            active |= 1U;
+            SetUpdateTimerCurrent(reinterpret_cast<ZunTimer *>(&subs[0].timer), 0);
+            ++commandIndex594;
+            subs[1].length = 0.0f;
+            break;
+        case 4:
+        {
+            IlCurveObj *curve = reinterpret_cast<IlCurveObj *>(this);
+            Ow20CurveInterval *interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode((float)command.operand[1]));
+            interval->motion = 1;
+            const Ow20CurveInterval *previous = interval->previous;
+            previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);
+            interval->origin.z = 0.0f;
+            interval->direction.SetPolarXY(interval->angle, 1.0f);
+            interval->direction.z = 0.0f;
+            interval->acceleration = command.r;
+            interval->accelerationAngle = command.s;
+            if (command.operand[0] >= 0)
+            {
+                const float end = (float)((double)command.operand[1] + command.operand[0]);
+                interval->end = end;
+                interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode(end));
+                interval->motion = 0;
+                const Ow20CurveInterval *previous = interval->previous;
+                previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);
+                interval->origin.z = 0.0f;
+                interval->direction.SetPolarXY(interval->angle, 1.0f);
+                interval->direction.z = 0.0f;
+            }
+            interval->end = 999999.0f;
+            ++commandIndex594;
+            break;
+        }
+        case 8:
+        {
+            IlCurveObj *curve = reinterpret_cast<IlCurveObj *>(this);
+            Ow20CurveInterval *interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode((float)command.operand[1]));
+            interval->motion = 2;
+            const Ow20CurveInterval *previous = interval->previous;
+            previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);
+            interval->origin.z = 0.0f;
+            interval->direction.SetPolarXY(interval->angle, 1.0f);
+            interval->direction.z = 0.0f;
+            interval->acceleration = command.r;
+            interval->accelerationAngle = command.s;
+            if (command.operand[0] >= 0)
+            {
+                const float end = (float)((double)command.operand[1] + command.operand[0]);
+                interval->end = end;
+                interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode(end));
+                interval->motion = 0;
+                const Ow20CurveInterval *previous = interval->previous;
+                previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);
+                interval->origin.z = 0.0f;
+                interval->direction.SetPolarXY(interval->angle, 1.0f);
+                interval->direction.z = 0.0f;
+            }
+            interval->end = 999999.0f;
+            ++commandIndex594;
+            break;
+        }
+        case 0x10:
+            active |= type;
+            subs[4].position.y = command.r;
+            subs[4].position.x = command.s > -999.0 ? command.s : subs[0].speed;
+            SetUpdateTimerCurrent(reinterpret_cast<ZunTimer *>(&subs[3].timer), 0);
+            StoreCurveWord(subs[4].width, command.operand[0]);
+            StoreCurveWord(subs[4].speed, command.operand[1]);
+            *reinterpret_cast<int *>(&subs[4].unknown28[0]) = 0;
+            ++commandIndex594;
+            *reinterpret_cast<int *>(&subs[4].unknown28[4]) = command.operand[2];
+            break;
+        case 0x40:
+            if (command.operand[0] > 0)
+            {
+                active |= type;
+                subs[5].position.x = command.r > 0.0f ? command.r : subs[0].speed;
+                --command.operand[0];
+                StoreCurveWord(subs[5].speed, command.operand[0]);
+                StoreCurveWord(subs[5].width, 0);
+                ++commandIndex594;
+                *reinterpret_cast<int *>(&subs[5].unknown28[0]) = command.operand[1];
+            }
+            else
+            {
+                ++commandIndex594;
+            }
+            break;
+        case 0x80:
+            f5b4 = command.operand[0];
+            ++commandIndex594;
+            break;
+        case 0x100:
+            active |= type;
+            subs[11].timer.SetInt(command.operand[0]);
+            ++commandIndex594;
+            StoreCurveWord(subs[12].width, command.operand[1]);
+            break;
+        case 0x200:
+        {
+            AnmResource *resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
+            const int script = g_BulletLaunchTypes[command.operand[0]].mainScript + command.operand[1];
+            vm0.ResetForReuse();
+            *reinterpret_cast<unsigned short *>(vm0.unknown4CC + 4) = 0x1010;
+            resource->BindVmScript(&vm0, script);
+            ++commandIndex594;
+            break;
+        }
+        case 0x400:
+            ++commandIndex594;
+            state0C = 3;
+            break;
+        case 0x800:
+            g_SoundManager.PlaySfxWithPan(command.operand[0], subs[0].position.x);
+            ++commandIndex594;
+            break;
+        case 0x1000:
+            active |= type;
+            subs[6].timer.SetInt(command.operand[0]);
+            ++commandIndex594;
+            break;
+        case 0x2000:
+        {
+            EnemyShooter shooter;
+            memset(&shooter, 0, sizeof(shooter));
+            shooter.field374 = -1;
+            reinterpret_cast<ZunVec3 *>(&shooter.position)->SetPolarXY(subs[0].angle, subs[0].length);
+            const unsigned int packed = command.operand[0];
+            const unsigned int cancel = packed & 0x80000000U;
+            shooter.position.x += subs[0].position.x;
+            shooter.type = (packed >> 16) & 0xFF;
+            shooter.position.y += subs[0].position.y;
+            shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
+            shooter.color = (packed >> 8) & 0xFF;
+            shooter.position.z = 0.0f;
+            shooter.speed1 = command.r;
+            shooter.ways = (short)command.operand[1];
+            shooter.speed2 = command.s;
+            ++commandIndex594;
+            const EnemyShooterCommand &lookahead = state.commands[index + 1];
+            shooter.flags36C = lookahead.operand[1];
+            shooter.angle1 = lookahead.r;
+            shooter.field378 = packed & 0xFF;
+            shooter.layers = (short)lookahead.operand[0];
+            shooter.angle2 = lookahead.s;
+            memcpy(shooter.commands, state.commands, sizeof(shooter.commands));
+            ShootEnemyVolley(&shooter);
+            ++commandIndex594;
+            if (cancel != 0)
+            {
+                FrameSlots(this)->cancel(this, 0, 0);
+                ++commandIndex594;
+            }
+            break;
+        }
+        case 0x8000:
+            subs[0].id = command.operand[0];
+            commandIndex594 = index + 1;
+            break;
+        case 0x10000:
+            commandIndex594 = command.operand[0];
+            break;
+        case 0x100000:
+            if (command.operand[0] != 0)
+                vm0.flags = (vm0.flags & ~0xC0U) | 0x20U;
+            else
+                vm0.flags &= ~0xE0U;
+            ++commandIndex594;
+            break;
+        case 0x80000000U:
+            if (command.operand[0] > 0)
+            {
+                active |= type;
+                subs[5].timer.SetInt(command.operand[0]);
+                ++commandIndex594;
+            }
+            else
+            {
+                commandIndex594 = index + 1;
+            }
+            break;
+        default:
+            ++commandIndex594;
+            break;
+        }
+    }
 }
 
 } // namespace th128
