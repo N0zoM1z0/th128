@@ -1287,6 +1287,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00453980,LsComPair::GetAddr08,4,exact,100.00,LsComPair_GetAddr08,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453990,LsComPair::Release04,23,exact,100.00,LsComPair_Release04,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004539B0,LsComPair::Release08,23,exact,100.00,LsComPair_Release08,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
+0x00454360,th128::DeleteChain,135,exact,100.00,supervisor-chain-delete,Cold VC10 RTM /GL complete owner and all eight linked fields; zero differences.
 0x004543F0,LsDelete464240,18,exact,100.00,LsDelete464240,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00454410,LsDeleteRaw,12,exact,100.00,LsDeleteRaw,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00454420,WindowProc,420,exact,100.00,window-proc,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; every relocation replayed against reviewed user32 import slots and five game globals; zero byte differences.

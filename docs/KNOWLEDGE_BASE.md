@@ -15996,4 +15996,16 @@ exact rows were claimed for those bodies.
 [Span](../.analysis/supervisor-device-leaves/nearby.txt),
 [unwind target](../.analysis/supervisor-device-leaves/chain-unwinds.txt),
 [EH review](../.analysis/supervisor-device-leaves/chain-eh-audit.log),
-[cold replay](../.analysis/supervisor-device-leaves/chain-canonical.log).
+[initial cold replay](../.analysis/supervisor-device-leaves/chain-canonical.log).
+
+The owning deletion entry at 0x00454360 now matches 135B and eight fields.
+It invokes the same destructor, deallocates a caller-checked nonnull
+object and returns the prior pointer value. Using the VC10 `<new>`
+declaration of `operator delete` avoids an extra 7B EH state reset;
+the ordinary delete-expression trial added a redundant null branch.
+The 124B entry was replayed in the same updated family. Both generated
+handlers and both pairs of unwind actions also agree in a separate
+diagnostic; they still do not receive separate exact credit.
+[Delete span](../.analysis/supervisor-device-leaves/chain-delete-target.txt),
+[pair EH review](../.analysis/supervisor-device-leaves/chain-pair-eh-audit.log),
+[cold replay](../.analysis/supervisor-device-leaves/chain-delete-canonical.log).

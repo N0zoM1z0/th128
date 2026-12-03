@@ -1131,6 +1131,7 @@ LsSurfaceGlobal::Get114
 LsSurfaceGlobal::Get120
 LsSurfaceGlobal::IsValid11C
 th128::DestroyChainInPlace
+th128::DeleteChain
 LsZero0Twice::ZeroTwice
 LsZeroSurfacePixels
 LwaCardInf::Shutdown

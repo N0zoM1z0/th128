@@ -1341,6 +1341,7 @@ LsComPair::Get04,0x00453970,function
 LsComPair::GetAddr08,0x00453980,function
 LsComPair::Release04,0x00453990,function
 LsComPair::Release08,0x004539B0,function
+th128::DeleteChain,0x00454360,function
 LsDelete464240,0x004543F0,function
 LsDeleteRaw,0x00454410,function
 WindowProc,0x00454420,function

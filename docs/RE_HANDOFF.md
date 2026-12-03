@@ -211,10 +211,11 @@ the first position copy still precedes the last zero UV store. See
 
 The draw-buffer reset (56B at 0x0045EF20) and shutdown log flush
 (102B at 0x004535E0) now match. Replay only `--unit anm-draw-reset-buffers`
-or `--unit game-error-flush-log` for those leaf contexts. The 124B Chain
-shutdown entry at 0x00453520 now matches under `--unit supervisor-chain-shutdown`;
-both EH unwind actions were reviewed separately. The 371B surface-copy body
-remains open.
+or `--unit game-error-flush-log` for those leaf contexts. Both Chain
+shutdown entries (124B at 0x00453520 and 135B at 0x00454360) match.
+Replay `--source src/SupervisorChainShutdown.cpp` for the pair. Each
+EH handler and its two unwind actions were reviewed separately.
+The 371B surface-copy body remains open.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70
