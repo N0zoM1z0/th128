@@ -2004,6 +2004,31 @@ linkages = [
   { offset = 77, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
 
+[units.menu-anm-create-vm]
+artifact_kind = "linked-pe"
+source = "src/MenuAnmResource.cpp"
+support_sources = ["probes/menu-anm-resource-context.cpp", "src/AnmVmUpdateWrapper.cpp", "src/AnmVmScript.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/MenuAnmResource"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuAnmResourceProbe@12"
+functions = ["th128::MenuAnmResource::CreateMenuVm"]
+symbol = "?CreateMenuVm@MenuAnmResource@th128@@QAE?AUAnmId@@H@Z"
+target_address = 0x0043A0B0
+size = 181
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 29, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 35, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 41, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 52, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 109, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 120, type = "REL32", symbol = "?RegisterUiVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466E60 },
+  { offset = 141, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 154, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 160, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 166, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+]
+
 [units.time-forward-local-calendar]
 artifact_kind = "linked-pe"
 source = "src/TimeForwarders.cpp"

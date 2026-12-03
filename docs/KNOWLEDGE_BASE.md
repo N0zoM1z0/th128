@@ -15572,3 +15572,21 @@ source spelling (including possible inline CRT header ownership)
 is unresolved; the reproduced bodies do not count the CRT callees.
 [Target](../.analysis/player-orbit-leaves/player-menu-calls.txt),
 [cold replay](../.analysis/time-forwarders/canonical.log).
+
+## Menu UI animation creation (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 181B owner at
+0x0043A0B0 matches all eleven linked fields. Under supervisor lock 9 it
+increments the resource count, allocates a VM, sets bit 1 and zeroes
+position, binds the script, and registers at the UI list tail. It clears
+VM mode bits 0xC0 and returns the ID by value. There are ten reviewed
+incoming calls and no external interior references.
+
+Initializing the returned `AnmId` from the registration's `.id`
+before clearing the flags reproduces the result-storage and unlock order.
+Reading an integer first and wrapping it after the flag update also emitted
+181B, but picked ESI rather than EDI for the destination and moved the
+second lock-test field. The resource view keeps the ordinary source
+member and does not credit the allocation or registration callees.
+[Target](../.analysis/time-forwarders/menu-vm/target.txt),
+[cold replay](../.analysis/time-forwarders/menu-vm/canonical.log).

@@ -1704,6 +1704,7 @@ th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
 th128::UpdateOrbitingPlayerOption
 th128::UpdateWrappedPlayerOption
+th128::MenuAnmResource::CreateMenuVm
 th128::MenuCursorOperators::operator!=
 th128::MenuCursorOperators::operator<
 th128::MenuCursorOperators::operator+=
