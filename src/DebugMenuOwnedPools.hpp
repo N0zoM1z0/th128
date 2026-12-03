@@ -7,10 +7,13 @@ namespace th128 {
 struct DebugMenuBulletPool {
     unsigned int flags, unknown004;
     ChainElem *calcElement, *drawElement;
-    unsigned char unknown010[0x64 - 0x10];
+    BulletEntryLifecycle *nextBullet;
+    unsigned char unknown014[0x64 - 0x14];
     BulletEntryLifecycle entries[0x7D1];
     AnmResource *resource;
+    DebugMenuBulletPool();
     ~DebugMenuBulletPool();
+    int Initialize();
 };
 struct DebugMenuItemPool {
     unsigned int flags, unknown004;

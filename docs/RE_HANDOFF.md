@@ -30,6 +30,28 @@ serial, one CPU at nice 10; Ghidra uses 768 MiB and one active processor.
 Keep this game's prefix/project/cache isolated. The current continuous
 session already completed its preflights.
 
+## Latest actual pool construction checkpoint
+
+`src/DebugPoolConstruction.cpp/.hpp` now supplies the exact **197B factory**
+at 0x00408450 and **247B startup** at 0x004081C0 over the real pool and entry
+members. IDs `eba-create-bullet-mgr` and `ow22-bullet-manager-init` are retained;
+their primary sources/symbols now name this implementation. The old definitions
+remain for unchanged consumers; neither migrated recipe uses the old fake probe.
+
+Five cold families pass **13 owners / 1758B / 138 fields**, preserving every
+accepted owner. These two owners were already exact, so totals do not increase.
+Evidence: `.analysis/bullet-pool-construction/canonical-results.json`,
+`canonical-replay.log` and `final-context-replay.log`. The final probe calls
+startup before receiver destruction; only its two owners were rebuilt after
+that correction. The other 11 cold receipts remain current.
+
+The +0x10 cursor and +0xA2A entry state are typed, with pool size/offsets
+unchanged. Direct ChainElem creation/registration gives the complete startup
+and naturally selects its EDI receiver. Both owners share the existing factory
+TU profile; original partition remains unknown. The 19B helper remains a
+31B generated candidate, including after explicit null-check then delete.
+Do not repeat that control or the recorded 265B cross-TU inline context.
+
 ## Latest global-release checkpoint
 
 `src/DebugPoolRelease.cpp/.hpp` adds exact **29B bullet release** at
@@ -257,13 +279,14 @@ and classified as compiler-generated.
 
 Construction, destruction and their allocation/deletion consumers now agree
 on the real member model, including the bullet entry lifetime and both
-global releases. The next scope is the bullet-pool factory **0x00408450 /
-197B**, still exact through an older opaque entry view and placeholder probe.
-The real pool/entry type can now replace that context. Attested review is
-`.analysis/bullet-item-lifetime/pool-consumers-review.txt`; preserve its full
-197B, EH handler, constructor/destructor callback identities and EDI startup
-receiver. Actual startup already exists in OpusWave22. The 19B deletion
-fragment at 0x00408520 may need this factory context to specialize its flags.
+global releases. Factory/startup now use the same real type. Next maintain
+the complete **281B pool update at 0x00408D50** and its registered **40B calc
+adapter at 0x004091A0**, then inspect the adjacent 416B/387B owners and 29B
+draw adapter. The full calc-adapter boundary is already attested in
+`.analysis/bullet-small-callback-span.txt`; the database entry at 0x004091BE
+is only its tail. The new `.analysis/bullet-pool-frame/owner-review.txt`
+reviews the other four entries. Keep complete bodies and physical tails.
+The constructor context alone did not settle the 19B deletion fragment.
 
 The large Update/Draw gaps still need source/caller evidence rather than
 repeating their recorded controls. The unlink C-interface hypothesis remains

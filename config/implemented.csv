@@ -320,7 +320,7 @@ BulletGetTypeField00
 BulletGetTypeField104
 BulletGetTypeField108
 BulletItemMini::ResetTimersAndClearFlag0
-BulletManager::Initialize
+th128::DebugMenuBulletPool::Initialize
 BulletManager::Reset
 BulletManagerMini::GetAnm
 BulletNoOp1
@@ -592,7 +592,7 @@ DswSoundManager::CreateStreamingFromMemory
 DswStreamingSound::DswStreamingSound
 DswWaveFile::ReopenTrack
 EaseTransition
-EbaCreateBulletMgr
+th128::CreateDebugBulletPool
 EbaCreateLaserMgr
 EbaCreatePlayer
 EbaCreateReplayA

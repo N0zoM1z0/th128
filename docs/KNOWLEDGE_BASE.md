@@ -16,6 +16,54 @@ may require selective extraction; a fresh clone needs regeneration from the
 canonical recipe and its private original target. Historical measurements
 below remain snapshots, not current acceptance authority.
 
+## Bullet pool factory and startup use actual ownership (2026-12-03)
+
+Original JP TH128 v1.00a / VC10 RTM: **0x00408450 / 197B** factory and
+**0x004081C0 / 247B** startup now reproduce **444B / 22 fields** through
+`DebugPoolConstruction.cpp`, actual BulletEntryLifecycle members and actual
+ChainElem creation/registration. The complete affected scope passes **13
+owners / 1758B / 138 fields**, five cold families. All 13 were already exact;
+this replaces their old contexts and adds no duplicate function/byte credit.
+[Canonical comparisons](../.analysis/bullet-pool-construction/canonical-results.json),
+[affected replay](../.analysis/bullet-pool-construction/canonical-replay.log),
+[final probe replay](../.analysis/bullet-pool-construction/final-context-replay.log).
+
+The pool's +0x10 is now a typed entry cursor. Startup sets the last entry's
++0xA2A state to six, giving outer +0x8A780E, then registers calc/draw at
+priorities 0x18/0x20. Factory construction invokes all 2001 entry constructors
+before clearing the complete 0x8A7FA0-byte pool and assigning its global.
+Ordinary new/delete and the actual startup produce the target's EDI startup
+receiver and EAX destruction receiver without authored ABI adapters.
+[Factory physical review](../.analysis/bullet-item-lifetime/pool-consumers-review.txt),
+[startup physical review](../.analysis/bullet-pool-construction/startup-review.txt).
+
+Factory and startup now share one `/GL` TU under the existing factory
+`/Ob1 /Oy- /EHsc` profile. Original TU partition remains unknown. Direct
+ChainElem allocation, inline SetCallback and RegisterCalc/RegisterDraw express
+the full observed initialization. The probe calls real resource/log/register
+APIs with dynamic arguments to retain their observed interfaces. It invokes
+startup before destroying its receiver; only the two owners in this new
+context needed another cold build for that final probe correction. The other
+11 cold receipts remain current.
+
+The `eba-create-bullet-mgr` and `ow22-bullet-manager-init` IDs are retained,
+with new primary source/symbols. Older EhBatchA/Ow22 definitions remain for
+unchanged consumers; neither migrated recipe uses the fabricated EhBatchA
+probe. The normal-COFF AnmVm provider and established support profiles remain
+in the new 25-TU context. Runtime/product closure is separate from these
+complete codegen comparisons.
+
+Useful rejected controls are retained privately: cross-TU startup inlining
+gave factory **265B / 17 fields**; moving startup into the factory TU but
+retaining short registration helpers gave **192B / 76B** factory/startup.
+Direct registration plus generic API callers gives **197B / 247B**. The
+generated deletion helper remains **31B**, versus the target's 19B. Explicit
+null-check then delete in global release preserves 29B there but does not
+specialize this helper; that control was reverted. Keep the 19B fragment
+unaccepted and do not repeat these unchanged controls.
+[Private observations](../.analysis/bullet-pool-construction/observations.json),
+[conditional-delete control](../.analysis/bullet-pool-construction/conditional-delete-observations.json).
+
 ## Global pool release: two real 29B owners exact (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL /EHsc`: bullet release
