@@ -1433,6 +1433,7 @@ SoundManager::SoundManager,0x004591D0,function
 th128::Zc8AnmSetSprite,0x00459220,function
 AnmResource::BindVmScript,0x004593B0,function
 AnmResource::BindVmAtPosition,0x004594C0,function
+th128::BindVmScriptKeepState,0x004596F0,function
 CbgLoadMapFile,0x00459820,function
 AnmVm::ResolveFloatOperand,0x00459900,function
 AnmVm::ResolveIntegerOperand,0x00459B50,function
@@ -1631,7 +1632,10 @@ AnmHelpers::SetVmGamePosition2,0x00467AD0,function
 AnmHelpers::BindVmScriptByIdPtr,0x00467B00,function
 AnmHelpers::BindVmOwnResource,0x00467B30,function
 AnmHelpers::BindVmResource,0x00467B40,function
+th128::BindOwnResourceKeepingState,0x00467B50,function
+th128::BindResourceKeepingState,0x00467B60,function
 AnmHelpers::BindVmResourceByIdPtr,0x00467B70,function
+th128::BindIdKeepingState,0x00467BA0,function
 th128::SaClearD3DTexture,0x00467BD0,function
 AdcwClearTextureBlackOpaque,0x00467C60,function
 AnmHelpers::FindChildIdFromVm,0x00467D70,function

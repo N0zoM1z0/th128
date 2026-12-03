@@ -1879,3 +1879,7 @@ th128::SetVmPositionByHandle
 th128::SetVmZAngleByHandle
 th128::SetVmPositionByHandlePeer
 th128::SetVmGamePositionByHandle
+th128::BindVmScriptKeepState
+th128::BindOwnResourceKeepingState
+th128::BindResourceKeepingState
+th128::BindIdKeepingState

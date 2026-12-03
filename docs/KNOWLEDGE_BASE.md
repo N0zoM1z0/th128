@@ -16226,10 +16226,16 @@ perform `ResetForReuse` like the ordinary script bind. The first
 natural VC10 `/GL /Ob1` candidate emits 291B with the four expected
 field identities but omits the EBP/aligned frame and EBX save, uses
 two immediate timer sentinels instead of sharing EDI, and schedules
-color and timer stores differently. Neither this body nor its
-keep-state wrappers have exact credit.
-[Span](../.analysis/anm-interrupt-update/keep-state-target.txt),
-[private build](../.analysis/anm-interrupt-update/keep-state-build.log).
+color and timer stores differently. Strict comparison still
+rejects the body on extent. With this real provider, the 16B,
+5B and 41B wrappers at `0x00467B50`/`0x00467B60`/`0x00467BA0`
+match all five linked fields. The ID wrapper needs a normal stdcall
+stack argument; cdecl tail-calls instead of using the target's
+call-and-return sequence. The 5B tail entry has unresolved origin.
+[Body span](../.analysis/anm-interrupt-update/keep-state-target.txt),
+[wrapper spans](../.analysis/anm-interrupt-update/keep-state-wrapper-target.txt),
+[wrapper replay](../.analysis/anm-interrupt-update/keep-wrapper-canonical.log),
+[body rejection](../.analysis/anm-interrupt-update/keep-state-frontier-reject.log).
 
 ## World render-list update uses the full scratch capacity
 

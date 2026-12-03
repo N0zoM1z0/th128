@@ -1529,7 +1529,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00467B00,AnmHelpers::BindVmScriptByIdPtr,39,exact,100.00,anm-helpers-bind-script-by-id,Cold pinned VC10 RTM /GL replay; complete 39-byte primary-TU PDB contribution and three linked fields with zero differences.
 0x00467B30,AnmHelpers::BindVmOwnResource,16,exact,100.00,anm-helpers-bind-own-resource,Cold pinned VC10 RTM /GL replay; complete 16-byte primary-TU PDB contribution and one linked field with zero differences.
 0x00467B40,AnmHelpers::BindVmResource,5,exact,100.00,anm-helpers-bind-resource-tail,Cold pinned VC10 RTM /GL replay; complete 5-byte primary-TU PDB contribution and one linked field with zero differences.
+0x00467B50,th128::BindOwnResourceKeepingState,16,exact,100.00,anm-bind-own-resource-keep-state,Cold pinned VC10 RTM /GL replay; complete 16-byte primary-TU PDB contribution and one linked field with zero differences.
+0x00467B60,th128::BindResourceKeepingState,5,exact,100.00,anm-bind-resource-keep-state-tail,Cold pinned VC10 RTM /GL replay; complete 5-byte primary-TU PDB contribution and one linked field with zero differences.
 0x00467B70,AnmHelpers::BindVmResourceByIdPtr,36,exact,100.00,anm-helpers-bind-resource-by-id,Cold pinned VC10 RTM /GL replay; complete 36-byte primary-TU PDB contribution and three linked fields with zero differences.
+0x00467BA0,th128::BindIdKeepingState,41,exact,100.00,anm-bind-id-keep-state,Cold pinned VC10 RTM /GL replay; complete 41-byte primary-TU PDB contribution and three linked fields with zero differences.
 0x00467BD0,th128::SaClearD3DTexture,133,exact,100.00,SaClearD3DTexture,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
 0x00467C60,AdcwClearTextureBlackOpaque,272,exact,100.00,adcw_clear_texture_black_opaque,build/match-linked/AnmDrawChainWave/adcw_clear_texture_black_opaque.json
 0x00467D70,AnmHelpers::FindChildIdFromVm,57,exact,100.00,anm-helpers-find-child-id-from-vm,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 57-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

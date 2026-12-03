@@ -266,7 +266,9 @@ The four ID-based position/angle setters match in
 `--source src/AnmPositionSetters.cpp`. The four binding wrappers
 share `build/match-linked/AnmBindHelpers`; replay the individual
 `anm-helpers-bind-*` units rather than the whole helpers source.
-The separate keep-state binding path at `0x004596F0` remains open.
+Keep-state binding at `0x004596F0` remains a 291/300B frontier.
+Its three wrappers match; `--source src/AnmBindKeepState.cpp` replays
+all three without claiming the provider.
 World VM update at `0x00466AF0` now matches with a 33-group scratch
 table; replay `--unit anm-manager-update-world-vms`. The UI update
 and broad ANM core context are unchanged.
