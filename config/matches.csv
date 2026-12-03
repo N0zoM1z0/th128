@@ -535,6 +535,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041E120,th128::ReadEnemyFloatArgPtr,98,exact,100.00,enemy-script-read-float-arg-ptr,Cold VC10 RTM /GL complete owner and two linked REL32 fields; zero differences.
 0x0041E190,EclArgEnemyView::DecodeInt,49,exact,100.00,ecl-enemy-decode-int,linked-pe cold replay exact match (49B)
 0x0041E1D0,EclArgEnemyView::DecodeFloat,57,exact,100.00,ecl-enemy-decode-float,linked-pe cold replay exact match (57B)
+0x0041E210,EmEnemyMgr::FindNearest,121,exact,100.00,em-enemy-mgr-find-nearest,Cold VC10 RTM /GL complete owner and global DIR32 field; zero differences.
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041E460,th128::EnemyVmBank::RestartBossDead,202,exact,100.00,ecl-bank-restart-boss-dead,linked-pe cold replay exact match (202B)
 0x0041E530,th128::EnemyVmBank::RestartBossEscape,202,exact,100.00,ecl-bank-restart-boss-escape,linked-pe cold replay exact match (202B)

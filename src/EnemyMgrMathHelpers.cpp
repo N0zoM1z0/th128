@@ -228,9 +228,9 @@ EmEnemyObj *__stdcall EmEnemyMgr::FindNearest(const EmVec2 *pos, float maxDist)
         EmListNode *next = n->next;
         if ((e->flags50AC & 0x21U) == 0 && (e->flags50AC & 0x18000000U) == 0)
         {
-            float dx = pos->x - e->pos.x;
-            float dy = pos->y - e->pos.y;
-            float d2 = dx * dx + dy * dy;
+            // Round the squared distance, not the two coordinate differences.
+            const float d2 = (pos->x - e->pos.x) * (pos->x - e->pos.x) +
+                             (pos->y - e->pos.y) * (pos->y - e->pos.y);
             if (d2 < bestSq)
             {
                 bestSq = d2;

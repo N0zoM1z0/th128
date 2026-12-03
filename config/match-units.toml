@@ -14932,6 +14932,21 @@ target_address = 0x0041E450
 size = 1
 linkages = []
 
+[units.em-enemy-mgr-find-nearest]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-math-helpers-context.cpp"]
+output_dir = "build/match-linked/EnemyMgrMathHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrMathHelpersProbe@64"
+functions = ["EmEnemyMgr::FindNearest"]
+symbol = "?FindNearest@EmEnemyMgr@@SGPAUEmEnemyObj@@PBUEmVec2@@M@Z"
+target_address = 0x0041E210
+size = 121
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_EmEnemyMgr@@3PAUEmEnemyMgr@@A", target = 0x004B8948 },
+]
+
 [units.em-interp2d-set-start]
 artifact_kind = "linked-pe"
 source = "src/EnemyMgrMathHelpers.cpp"

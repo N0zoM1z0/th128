@@ -15205,3 +15205,26 @@ reassociation, a named offset, and the existing stack-base spelling did not
 change that order. Direct forwarding to `GetIntArg0Ptr` emitted 58B. None of
 these pointer variants was added to the ledgers.
 [Near comparison](../.analysis/nearby-leaves/pointer-positive-mask/args-pointer-result.json).
+
+## Nearest eligible enemy search (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EmEnemyMgr::FindNearest`
+(0x0041E210..0x0041E288) matches all 121B and the DIR32 at +8 to
+`g_EmEnemyMgr` (0x004B8948). It walks the +0xB8 list, excludes flags
+0x21 and 0x18000000, and updates the result only on a strictly smaller
+squared distance. The initial threshold is the squared radius.
+[Target review](../.analysis/nearby-leaves/args-tail.txt),
+[complete comparison](../.analysis/nearby-leaves/nearest-canonical.json).
+
+A single squared-distance expression leaves the coordinate differences in
+x87 until the sum is stored. The old two float locals materialize extra
+rounding and emit 133B; explicit double locals still emit 129B. The new
+source recovers the target's 121B without changing the toolchain profile.
+Cold replay passed all 35 affected exact owners in three families;
+debug-menu Update remains a frontier.
+[Replay](../.analysis/nearby-leaves/nearest-replay.log).
+
+The same cold family emits a 4B `EmInterp2D::SetMode` candidate, but its
+receiver/value are EAX/ECX rather than ECX/EAX at 0x0041ED60. That span has no
+known caller and remains unaccepted.
+[Attested span](../.analysis/nearby-leaves/interp-mode-span.txt).

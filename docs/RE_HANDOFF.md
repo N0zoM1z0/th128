@@ -2,7 +2,7 @@
 
 The reconstruction is incomplete. Recent local source checkpoints match the
 bullet-pool update and both chain callbacks, two enemy interpolator velocity
-setters, and three enemy script operand readers.
+setters, the nearest-enemy search, and three enemy script operand readers.
 
 ## Start here
 

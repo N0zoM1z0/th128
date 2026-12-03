@@ -707,6 +707,7 @@ EmEnemyMgr::DamageInCircle2
 EmEnemyMgr::DamageInColumn
 EmEnemyMgr::EmEnemyMgr
 EmEnemyMgr::EnableBoth
+EmEnemyMgr::FindNearest
 EmFloat28::Get28
 EmFloat28::Get2C
 EmFloat28::Set2C
