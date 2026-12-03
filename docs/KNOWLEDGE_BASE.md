@@ -10177,6 +10177,42 @@ Full enemy-hook source reconstruction remains outstanding. Start with these
 verified receiver/return/EH facts and the complete opcode selector before
 writing its large switch.
 
+### Extension spawn and motion subgraphs
+
+The two-level table must distinguish aliases from fall-through prefixes. On
+JP 1.00a, `0x100` and `0x118` share `0x0041807D` directly. In contrast,
+`0x109` enters at `0x0041806D` and checks `g[0x004B8948]->field5C` before
+falling into their body. The same distinct gate occurs for `0x10A` → `0x101`,
+`0x10F` → `0x10E`, `0x10B` → `0x104`, and `0x10C` → `0x105`. Do not put
+those gate opcodes on the same case label as the unconditional path.
+The first body zeroes the full `EspSpawnData` (`0x54` bytes); the inline
+name starts at instruction `+0x14` and the trailing value list is addressed
+using signed `(firstWord + 4) / 4`. It decodes float parameters 1 and 2
+before integer parameters 3, 4 and 5, which populate `hp`, `field0C` and
+`field10` respectively. It copies all twelve words from enemy-data `+0x23C`
+and takes `field50` from the backing enemy object's `+0x11C0`. Flag
+`0x08000000` selects the 3D projection path rather than just adding XY
+relative to the current position. Evidence: `0x0041806D..0x00418355` and the
+[spawn receiver definitions](../src/EnemySpawn.hpp).
+
+| Opcodes | Binding and ordering evidence |
+| --- | --- |
+| `0x12C/12E` | `0x00419091`: ordered threshold checks at `0x004A6C40` control XY replacement in relative/absolute motion. Clear the lower two motion bits, publish the summed current position, then call `ComposePosition`. |
+| `0x13C/13D` | `0x00419146`: add XYZ offsets and call `ComposePosition`; no threshold check or bit clear. |
+| `0x12D/12F` | `0x004191BD`: decode target XY before testing duration. A positive duration is **resolved a second time**, not reused: resolving an ECL operand can pop a stack value. Nonpositive duration clears only the interpolation duration. The positive path copies the shared vector into both tangents, decodes mode, sets thresholded XY goals and zero Z, resets the embedded timer, then clears the motion bits. |
+| `0x145/146` | `0x004192F0`: Hermite; float operands resolve in order `3,4,1,2,5,6`, then duration `0`. No duration pretest; mode is `8`. The XY goals use the same ordered threshold as the regular interpolation. |
+| `0x141/143` and `0x147` | `0x00419C60/6B` select two additional `EmInterp2D` slots at enemy-data `+0x428/+0x464`; the third pair configured by `0x141/143` starts from the motion record's `+0x28/+0x2C` ellipse values. `0x147` merges absolute position into relative and cancels all eight motion interpolations, including these durations at `+0x45C/+0x498`. This does not prove where the extra pair is stepped; do not add a frame tick on that assumption. |
+
+The physical-label crosswalk is local at
+`.analysis/enemy-extension-opcodes/physical-blocks.tsv`; its ranges do not
+claim isolated case ownership because tails are shared. The first position
+cases have an uncompiled draft next to it. The comparison literal's value
+still needs an attested read, and neither the draft nor this table earns any
+source mapping or exact credit. Existing provider entries are
+`ComposePosition` (`0x00416030`), `ReadEnemyIntArg` (`0x0041E0C0`), and the
+vector transition timer reset (`0x00406F80`). The recovery sources are the
+private full-owner code and table queries linked above.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
