@@ -15896,3 +15896,13 @@ does not replace the existing ReopenTrack owner or certify the
 223B track lookup.
 [Target](../.analysis/sound-bgm-owners/target.txt),
 [cold replay](../.analysis/sound-bgm-owners/reopen-canonical.log).
+
+The BGM play/track setter at 0x004581E0 also matches in VC10 RTM
+`/GL /Ob1` (44B, one linked call). Separate null and HRESULT checks
+give the early failure return with a backward error branch; a
+combined short-circuit condition emits 44B with a different layout.
+The real `CSoundStream::Play` body sets up the target EAX receiver.
+It remains 132/139B in this linked context and is not certified by
+its caller. No direct incoming reference was found for the wrapper.
+[Target](../.analysis/sound-bgm-owners/tail.txt),
+[cold replay](../.analysis/sound-bgm-owners/play-canonical.log).

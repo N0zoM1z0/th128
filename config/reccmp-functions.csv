@@ -1396,6 +1396,7 @@ SmwSoundMgr::FindTrackIndex,0x00457C40,function
 th128::SoundEffectSlotView::LoadSoundEffectSlot,0x00457D20,function
 th128::SaLoadBgmTable,0x00457D50,function
 th128::SmwSoundMgr::OpenBgmByName,0x00457E70,function
+th128::BgmPlaySelectedView::PlaySelected,0x004581E0,function
 WfSoundManager::StopStreamingBgm,0x00458210,function
 th128::Zc9SoundResetAndVolume,0x004582B0,function
 SoundManager::PlaySfx,0x00458410,function

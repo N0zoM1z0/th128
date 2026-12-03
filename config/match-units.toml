@@ -29562,6 +29562,23 @@ linkages = [
   { offset = 38, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
 
+[units.bgm-play-selected]
+artifact_kind = "linked-pe"
+source = "src/BgmPlaySelected.cpp"
+inputs = ["src/BgmPlaySelected.hpp", "src/DirectSoundStream.hpp"]
+support_sources = ["src/DirectSoundStream.cpp", "probes/bgm-play-selected-context.cpp"]
+output_dir = "build/match-linked/BgmPlaySelected"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+support_profiles = { "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+entry = "BgmPlaySelectedProbe@12"
+functions = ["th128::BgmPlaySelectedView::PlaySelected"]
+symbol = "?PlaySelected@BgmPlaySelectedView@th128@@QAEHH@Z"
+target_address = 0x004581E0
+size = 44
+linkages = [
+  { offset = 21, type = "REL32", symbol = "?Play@CSoundStream@@QAEJXZ", target = 0x0046D200 },
+]
+
 [units.bgm-reopen-by-name]
 artifact_kind = "linked-pe"
 source = "src/BgmReopenByName.cpp"
