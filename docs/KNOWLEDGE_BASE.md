@@ -16299,3 +16299,19 @@ object. The 56B peer at `0x00442E40` additionally deallocates
 the object and returns its address; its origin and body remain open.
 [Span](../.analysis/core-leaves/score-file-target.txt),
 [cold replay](../.analysis/core-leaves/score-file-canonical.log).
+
+## Replay header resets embedded options before clearing itself
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the complete 26B
+constructor at `0x004425A0` calls the real config defaults
+initializer on its +0x18 subobject, then zeroes the entire
+0x70-byte data header. Both calls match, including the
+apparently redundant defaults call. The source checks the
+size and member offset; the replay initialization family
+and config defaults recipe are unchanged. The separate 63B
+stage constructor at `0x004425F0` still differs only in the
+stack cleanup placement; chaining the self assignments did
+not move it.
+[Header span](../.analysis/core-leaves/replay-header-target.txt),
+[cold replay](../.analysis/core-leaves/replay-header-canonical.log),
+[stage trial](../.analysis/core-leaves/replay-chained.log).

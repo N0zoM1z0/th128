@@ -26301,6 +26301,23 @@ linkages = [
   { offset = 451, type = "REL32", symbol = "?Read@SiwWaveFile@th128@@QAEJPAEKPAK@Z", target = 0x0046DC90 },
   { offset = 508, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
 ]
+[units.replay-data-header-ctor]
+artifact_kind = "linked-pe"
+source = "src/ReplayDataHeader.cpp"
+inputs = ["src/ReplayDataHeader.hpp", "src/GuiLaserWave.hpp"]
+support_sources = ["src/GuiLaserWave.cpp", "probes/replay-data-header-context.cpp"]
+output_dir = "build/match-linked/ReplayDataHeader"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "ReplayDataHeaderProbe@0"
+functions = ["th128::ReplayDataHeader::ReplayDataHeader"]
+symbol = "??0ReplayDataHeader@th128@@QAE@XZ"
+target_address = 0x004425A0
+size = 26
+linkages = [
+  { offset = 5, type = "REL32", symbol = "?ResetDefaults@GlwConfig@th128@@QAEXXZ", target = 0x004277C0 },
+  { offset = 15, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+]
+
 [units.score-file-release-buffers]
 artifact_kind = "linked-pe"
 source = "src/ScoreFileCleanup.cpp"

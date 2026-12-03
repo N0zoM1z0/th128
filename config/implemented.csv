@@ -1888,3 +1888,4 @@ th128::DrawLayer31
 AnmHelpers::BindVmResource2
 th128::DestroyScoreManager
 th128::ReleaseScoreFileBuffers
+th128::ReplayDataHeader::ReplayDataHeader
