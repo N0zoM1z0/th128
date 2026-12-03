@@ -544,6 +544,8 @@ Enemy::CancelNearbyBullets,0x0041E9B0,function
 th128::StepEnemyFramePair,0x0041EB00,function
 EmInterp2D::SetStart,0x0041ED70,function
 EmInterp2D::SetEnd,0x0041ED80,function
+EmInterp2D::SetVel0Global,0x0041ED90,function
+EmInterp2D::SetVel1Global,0x0041EDB0,function
 EmInterp2D::SetDuration,0x0041EDD0,function
 EmInterp2D::ResetTimer,0x0041EDE0,function
 EmInterp2D::GetDuration,0x0041EE20,function

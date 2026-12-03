@@ -538,6 +538,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0041E9B0,Enemy::CancelNearbyBullets,134,exact,100.00,ow2-enemy-cancel-nearby-bullets,linked-pe cold replay exact match (134B)
 0x0041ED70,EmInterp2D::SetStart,11,exact,100.00,em-interp2d-set-start,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041ED80,EmInterp2D::SetEnd,12,exact,100.00,em-interp2d-set-end,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041ED90,EmInterp2D::SetVel0Global,19,exact,100.00,em-interp2d-set-vel0-global,Cold VC10 RTM /GL complete owner and two linked DIR32 fields; zero differences.
+0x0041EDB0,EmInterp2D::SetVel1Global,19,exact,100.00,em-interp2d-set-vel1-global,Cold VC10 RTM /GL complete owner and two linked DIR32 fields; zero differences.
 0x0041EDD0,EmInterp2D::SetDuration,4,exact,100.00,em-interp2d-set-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EDE0,EmInterp2D::ResetTimer,52,exact,100.00,em-interp2d-reset-timer,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE20,EmInterp2D::GetDuration,4,exact,100.00,em-interp2d-get-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

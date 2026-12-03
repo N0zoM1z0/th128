@@ -15148,3 +15148,22 @@ The remaining differences include the head-pointer spill and angle/scale
 x87 scheduling. Direct angle assignment followed by the dirty-bit store
 emitted 402B, not a match. Do not crop or mask these differences. `AnmVm::Draw`
 and the single-layer renderer at 0x00409010 are distinct unresolved owners.
+
+## Interpolator global velocity copies (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EmInterp2D::SetVel0Global`
+(0x0041ED90) and `SetVel1Global` (0x0041EDB0) match their complete 19B
+owners. Each has two DIR32 fields at +2/+11, to the same global at
+0x004D2E60 with addends 0 and 4. Seven paired calls in the enemy script
+dispatcher reach these entries separately; neither has an interior entry.
+[Target review](../.analysis/nearby-leaves/reviews.txt),
+[affected replay](../.analysis/nearby-leaves/interp-replay.log).
+
+The target alternates load and store for each component. Existing aggregate
+assignment reads both components before storing; scalar float assignment
+has the right order and field offsets but uses x87 (eight byte differences).
+Two component-wise representation copies retain the float layout and recover
+the target's integer loads/stores without float conversion. This does not
+identify the original source spelling or make the dispatcher exact.
+The cold replay passed all 34 affected exact owners (1,244B, 33 fields) in
+three families; the separate debug-menu Update frontier remains 1201/1228B.
