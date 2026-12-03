@@ -187,8 +187,9 @@ The 14B loader stop and both 45B Supervisor lock-lifecycle routines
 match. The neighbouring loading-screen startup bodies (267B at
 0x00434D40 and 0x00434EB0) agree with each other after call replay.
 The private startup candidate is 264B with different C-ID reload and
-register scheduling; the 92B cancel candidate stores state too early.
-Both remain frontiers. See `.analysis/loader-neighbors/`.
+register scheduling and remains a frontier. The 92B cancel function
+is exact with the three VM IDs modeled as a contiguous array.
+See `.analysis/loader-neighbors/`.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70

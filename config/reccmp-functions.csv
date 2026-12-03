@@ -930,6 +930,7 @@ CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
 th128::LoadingScreenThreadView::StopLoader,0x00434D30,function
 th128::LoadingScreenState::Finish,0x00434E50,function
+th128::LoadingScreenCancelView::Cancel,0x00434FC0,function
 th128::SupervisorLocks::InitializeLocks,0x00435030,function
 th128::SupervisorLocks::DeleteLocks,0x00435060,function
 AnmSpriteViewport::Set2DView,0x00435090,function

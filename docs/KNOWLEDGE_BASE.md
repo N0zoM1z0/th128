@@ -15689,7 +15689,12 @@ and [peer](../.analysis/loader-neighbors/variants.txt),
 
 The 92B cancel entry at 0x00434FC0 sends interrupt 2 then clears three
 VM IDs and sets state 2, while the existing Finish owner sends interrupt
-1 and uses state 0. The natural candidate reaches 92B but schedules the
-state store before the three global clears. Inline stop, clear or state
-helpers and source reordering did not move it. No exact credit for
-these candidates. [Trial](../.analysis/loader-neighbors/cancel/base.asm).
+1 and uses state 0. VC10 schedules the state store too early when the
+IDs are declared as separate globals; helper boundaries and source
+reordering did not change that. Declaring the observed contiguous IDs
+as an array lets the indexed clear unroll into the required order.
+The complete 92B and eleven address fields now match, including the
+array addends 4 and 8. The Finish recipe is unchanged, and the two
+267B startup owners remain uncredited.
+[Separate-global control](../.analysis/loader-neighbors/cancel/base.asm),
+[cold replay](../.analysis/loader-neighbors/cancel/canonical.log).
