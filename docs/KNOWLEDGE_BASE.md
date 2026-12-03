@@ -10833,6 +10833,31 @@ additional exact credit; the dispatcher itself still emits
 **18,748/18,784B**. See
 `.analysis/enemy-extension-opcodes/infinite-owner-canonical/`.
 
+### Enemy dispatcher spawn lifetimes, mesh providers and box dimensions
+
+JP v1.00a / VC10 RTM `/GL`: case-local `EspSpawnData` lets the compiler
+reuse its slot for the decoded spell name without the explicit union or
+lost operand reads in the earlier experiments. The frame is now
+**0x450/0x470**. The reuse is correct; the slots are not: the shared
+spawn/name slot is `+0x84` instead of `+0x3F4`, and laser packets still
+start at `+0xDC` instead of `+0x7C`. `0x101` retains its 362B span and both
+independent inline reads. `0x105` still emits an extra operand decode.
+
+`0x264` now writes its two dimensions before the ANM lookup, recovering
+**66B** and all four call-field offsets. The stack offsets and some
+instruction ordering differ, and its cancel provider is not joined yet.
+`0x20E` writes the X phase before Y and emits the target `FLDZ` comparison.
+With the real destroy and mesh constructor bodies it emits **196/181B**;
+VC10 specializes the two constant dimensions and still emits both EH-state
+resets. The dispatcher also links the real viewport and signed-angle
+providers. The projection case `0x100/0x118` emits **731/729B**, but the
+viewport's private arguments are specialized away and its ABI still differs.
+
+The complete cold candidate is **18,704/18,784B**, 155 table entries and
+834 fields. The independent hook and infinite-packet constructor still
+pass. See `.analysis/enemy-extension-opcodes/stage-bounds-canonical/`,
+`spawn-all-case-local/`, `mesh-live-owners/`, and `box-size-direct/`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

@@ -380,7 +380,6 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
 {
     EclRunInstr *const instruction = vm->activeContext->curInstr;
     const short opcode = instruction->opcode;
-    EspSpawnData spawn;
     EclArgEnemyView *const spawnArgs = reinterpret_cast<EclArgEnemyView *>(this);
     int nameWords;
     int animationSlot;
@@ -399,6 +398,7 @@ case 0x100:
 case 0x118:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
+    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     const float baseX = current.pos.x;
     if (!(flags & 0x08000000U))
@@ -437,6 +437,7 @@ case 0x10a:
 case 0x101:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
+    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
@@ -457,7 +458,9 @@ case 0x10f:
         break;
     // fall through
 case 0x10e:
+{
     nameWords = (instruction->iargs[0] + 4) / 4;
+    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + g_SpawnCameraOffset.x;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + g_SpawnCameraOffset.y;
@@ -470,6 +473,7 @@ case 0x10e:
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
     break;
+}
 
 case 0x10b:
     if (g_EnemyExtensionManager->bosses[0] != 0)
@@ -478,6 +482,7 @@ case 0x10b:
 case 0x104:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
+    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     const float baseX = current.pos.x;
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
@@ -499,6 +504,7 @@ case 0x10c:
 case 0x105:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
+    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
@@ -1994,10 +2000,10 @@ case 0x200:
 }
 case 0x264:
 {
-    const float x = ReadEnemyFloatArg(0, this);
-    const float y = ReadEnemyFloatArg(1, this);
+    EmVec2 size;
+    size.x = ReadEnemyFloatArg(0, this);
+    size.y = ReadEnemyFloatArg(1, this);
     AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
-    const EmVec2 size = { x, y };
     CancelEnemyBulletsInRotatedBox(&current.pos, &size, main->unknown02C);
     break;
 }
@@ -2126,8 +2132,8 @@ case 0x20e:
     meshRadiusGoal = ReadEnemyFloatArg(0, this);
     meshRadius = 16.0f;
     meshColor = ReadEnemyIntArg(1, this);
-    meshPhaseX = meshPhaseY = NormalizeAngle(0.0f);
-    if (0.0f < meshRadiusGoal)
+    meshPhaseY = meshPhaseX = NormalizeAngle(0.0f);
+    if (meshRadiusGoal > 0.0f)
         mesh = reinterpret_cast<EnemyFrameMesh *>(new SceneScriptMesh(17, 17));
     break;
 case 0x20f:
