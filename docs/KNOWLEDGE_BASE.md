@@ -15500,3 +15500,16 @@ the result pointer in EAX). No declared address fields or reviewed target
 references to the five spans. Original class name and inlining relationships
 remain unknown. [Span](../.analysis/player-orbit-leaves/target.txt),
 [six-owner cold replay](../.analysis/player-orbit-leaves/canonical.log).
+
+The 16B owner at 0x0043E4F0 also matches as an ordinary member returning
+`AnmId` by value. Player +0x8864 is options at +0x87B4 plus the
+primary VM at +0xB0; index stride is 0xE4. The older `ReadOpt54`
+output-pointer view is not the ABI proof. LTCG gives EAX the result slot,
+EDX the player, and ECX the index without ABI annotations.
+[Cold replay](../.analysis/player-orbit-leaves/numeric/vm-canonical.log).
+
+The adjacent 0x0043E210/0x0043E440 angle helpers narrow the CRT
+`__CIatan2` result to float in an aligned frame. Natural direct
+`atan2f` candidates for the value-object and scalar returns emit 28/24B
+against 35/31B, respectively. They remain uncredited.
+[Trial](../.analysis/player-orbit-leaves/numeric/c-float.log).

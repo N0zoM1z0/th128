@@ -1773,6 +1773,7 @@ th128::PlayerOptionPairCopy::operator-
 th128::PlayerOptionPairCopy::operator*
 th128::PlayerOptionPairCopy::UnscalePercent
 th128::PlayerOptionPairCopy::operator+
+th128::PlayerOptionVmView::GetOptionPrimaryVm
 th128::UpdatePlayerState
 th128::PlayerUpdateCallback
 th128::DrawPlayerState

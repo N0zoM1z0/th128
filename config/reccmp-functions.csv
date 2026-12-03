@@ -1036,6 +1036,7 @@ th128::PlayerSubItemB::PlayerSubItemB,0x0043E430,function
 PrObj74::Get74,0x0043E4A0,function
 PrPlayerExact::GetOptPtr,0x0043E4B0,function
 PrPlayerExact::GetOptFloat4C,0x0043E4D0,function
+th128::PlayerOptionVmView::GetOptionPrimaryVm,0x0043E4F0,function
 PrInputFlags::IsFlag3EE4Set,0x0043E500,function
 PrInputFlags::IsFlag50ACSet,0x0043E520,function
 PrInputFlags::Get11C0,0x0043E540,function

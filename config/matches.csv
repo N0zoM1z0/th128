@@ -994,6 +994,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E4A0,PrObj74::Get74,4,exact,100.00,PrObj74_Get74,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E4B0,PrPlayerExact::GetOptPtr,20,exact,100.00,PrPlayerExact_GetOptPtr,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E4D0,PrPlayerExact::GetOptFloat4C,20,exact,100.00,PrPlayerExact_GetOptFloat4C,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E4F0,th128::PlayerOptionVmView::GetOptionPrimaryVm,16,exact,100.00,player-option-get-primary-vm,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043E500,PrInputFlags::IsFlag3EE4Set,26,exact,100.00,PrInputFlags_IsFlag3EE4Set,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E520,PrInputFlags::IsFlag50ACSet,26,exact,100.00,PrInputFlags_IsFlag50ACSet,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E540,PrInputFlags::Get11C0,7,exact,100.00,PrInputFlags_Get11C0,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

@@ -35020,6 +35020,19 @@ linkages = [
   { offset = 142, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
 ]
 
+[units.player-option-get-primary-vm]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionVm.cpp"
+support_sources = ["probes/player-option-vm-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionVm"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionVmProbe@12"
+functions = ["th128::PlayerOptionVmView::GetOptionPrimaryVm"]
+symbol = "?GetOptionPrimaryVm@PlayerOptionVmView@th128@@QBE?AUAnmId@@H@Z"
+target_address = 0x0043E4F0
+size = 16
+linkages = []
+
 [units.player-option-pair-copy]
 artifact_kind = "linked-pe"
 source = "src/PlayerOptionPairCopy.cpp"
