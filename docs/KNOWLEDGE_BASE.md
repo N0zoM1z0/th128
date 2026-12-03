@@ -16250,3 +16250,15 @@ providers; the shared manager source and the exact UI update
 recipe were not changed.
 [Span](../.analysis/anm-world-update/target.txt),
 [cold replay](../.analysis/anm-world-update/canonical.log).
+
+## Layer 20 clears screen shake before drawing
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the address-taken 46B
+callback at `0x004668C0` matches all four linked fields. It
+clears global shake X/Y and the singleton manager's view offsets;
+the draw itself uses the callback's manager argument. Keeping
+a real runtime-group draw in the probe prevents specialization
+of the group-20 call. The constructor's callback context and
+the other draw groups were not changed.
+[Span and constructor reference](../.analysis/anm-frame-callbacks/setup-reset-target.txt),
+[cold replay](../.analysis/anm-frame-callbacks/layer20-canonical.log).

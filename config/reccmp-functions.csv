@@ -1588,6 +1588,7 @@ AnmManager::DrawLayer26,0x00466880,function
 AnmManager::DrawLayer25,0x00466890,function
 AnmManager::DrawLayer23,0x004668A0,function
 AnmManager::DrawLayer22,0x004668B0,function
+th128::DrawLayer20,0x004668C0,function
 AnmManager::DrawLayer21,0x004668F0,function
 AnmManager::DrawLayer24,0x00466980,function
 AnmManager::DrawLayer32,0x00466A60,function

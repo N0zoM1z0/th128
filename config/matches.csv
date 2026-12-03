@@ -1491,6 +1491,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00466890,AnmManager::DrawLayer25,15,exact,100.00,anm-manager-draw-layer-25,Cold pinned VC10 RTM /GL /Ob1 /Oy- current-input linked-PE replay; complete 15-byte primary-TU PDB contribution and its real DrawVmGroup REL32 identity; zero byte differences with maintained rectangle callees.
 0x004668A0,AnmManager::DrawLayer23,15,exact,100.00,anm-manager-draw-layer-23,Cold pinned VC10 RTM /GL /Ob1 /Oy- current-input linked-PE replay; complete 15-byte primary-TU PDB contribution and its real DrawVmGroup REL32 identity; zero byte differences with maintained rectangle callees.
 0x004668B0,AnmManager::DrawLayer22,15,exact,100.00,anm-manager-draw-layer-22,Cold pinned VC10 RTM /GL /Ob1 /Oy- current-input linked-PE replay; complete 15-byte primary-TU PDB contribution and its real DrawVmGroup REL32 identity; zero byte differences with maintained rectangle callees.
+0x004668C0,th128::DrawLayer20,46,exact,100.00,anm-manager-draw-layer-20,Cold pinned VC10 RTM /GL replay; complete 46-byte primary-TU PDB contribution and four linked fields with zero differences.
 0x004668F0,AnmManager::DrawLayer21,138,exact,100.00,anm-mgr-draw-layer21,build/probe-ltcg/AnmMgrWave2
 0x00466980,AnmManager::DrawLayer24,133,exact,100.00,anm-mgr-draw-layer24,build/probe-ltcg/AnmMgrWave2
 0x00466A60,AnmManager::DrawLayer32,133,exact,100.00,anm-mgr-draw-layer32,build/probe-ltcg/AnmMgrWave2

@@ -271,7 +271,9 @@ Its three wrappers match; `--source src/AnmBindKeepState.cpp` replays
 all three without claiming the provider.
 World VM update at `0x00466AF0` now matches with a 33-group scratch
 table; replay `--unit anm-manager-update-world-vms`. The UI update
-and broad ANM core context are unchanged.
+and broad ANM core context are unchanged. Draw callback 20 now
+matches after clearing both the screen shake and singleton view offsets;
+replay `--unit anm-manager-draw-layer-20`.
 
 ## Other maintained frontiers
 
