@@ -877,6 +877,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00433700,th128::DrawSceneFrameStart,329,exact,100.00,supervisor-draw-scene-start,Cold VC10 RTM /GL complete owner and all fifteen linked fields; zero differences.
 0x00433850,LfcPauseDrawTargetA,159,exact,100.00,low-fpu-wave-c-pause-draw-target-a,linked-pe cold replay exact match (159B)
 0x004338F0,LfcPauseDrawTargetB,159,exact,100.00,low-fpu-wave-c-pause-draw-target-b,linked-pe cold replay exact match (159B)
+0x00433990,th128::ClearSceneCompositeTarget,90,exact,100.00,supervisor-clear-scene-composite,Cold VC10 RTM /GL complete owner and all 7 linked fields; zero differences.
+0x004339F0,th128::ResetSceneViewOffset,33,exact,100.00,supervisor-reset-scene-view-offset,Cold VC10 RTM /GL complete owner and all 4 linked fields; zero differences.
+0x00433A20,th128::DrawSceneCompositeFirst,96,exact,100.00,supervisor-draw-scene-composite-first,Cold VC10 RTM /GL complete owner and all 10 linked fields; zero differences.
+0x00433A80,th128::DrawSceneCompositeSecond,96,exact,100.00,supervisor-draw-scene-composite-second,Cold VC10 RTM /GL complete owner and all 10 linked fields; zero differences.
+0x00433AE0,th128::DrawSceneCompositeFinal,60,exact,100.00,supervisor-draw-scene-composite-final,Cold VC10 RTM /GL complete owner and all 7 linked fields; zero differences.
 0x00433EA0,SpAnmVmDel::DeleteSelf,41,exact,100.00,SpAnmVmDel_DeleteSelf,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00433F80,MpwRegisterSupervisorChains,742,exact,100.00,mpw_register_supervisor_chains,build/match-linked/MotherPauseWave/mpw_register_supervisor_chains.json
 0x00434270,WriteSupervisorScreenshot,352,exact,100.00,supervisor-write-screenshot,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 352-byte primary-TU PDB contribution and all 34 reviewed absolute/relative fields reproduce with zero byte differences. The real capture/writer/FileSystem bodies remain in the linked context.

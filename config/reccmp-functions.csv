@@ -913,6 +913,11 @@ th128::SupervisorSceneCalc,0x00433650,function
 th128::DrawSceneFrameStart,0x00433700,function
 LfcPauseDrawTargetA,0x00433850,function
 LfcPauseDrawTargetB,0x004338F0,function
+th128::ClearSceneCompositeTarget,0x00433990,function
+th128::ResetSceneViewOffset,0x004339F0,function
+th128::DrawSceneCompositeFirst,0x00433A20,function
+th128::DrawSceneCompositeSecond,0x00433A80,function
+th128::DrawSceneCompositeFinal,0x00433AE0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
 th128::ExitMotherScenes,0x00433ED0,function
 MpwRegisterSupervisorChains,0x00433F80,function

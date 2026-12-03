@@ -190,10 +190,12 @@ a contiguous three-ID array. The startup addresses have separate primary
 PDB owners; their original source relationship remains unresolved.
 The Finish context is unchanged. See `.analysis/loader-neighbors/`.
 
-The scene calc callback (169B at 0x00433650) and first draw callback
-(329B at 0x00433700) match. The 723B dispatcher still differs in register
-allocation and early exits; the 1324/1356B sound queue provider is
-uncredited. The 375B `Apply3DView` still differs at the right.y
+The scene calc callback (169B at 0x00433650), first draw callback
+(329B at 0x00433700), and five later draw callbacks (375B from
+0x00433990 through 0x00433B1B) match. Replay the latter with
+`--source src/SupervisorDrawSceneTail.cpp`. The 723B dispatcher still
+differs in register allocation and early exits; the 1324/1356B sound
+queue provider is uncredited. The 375B `Apply3DView` still differs at the right.y
 multiplication. Include `--unit supervisor-scene-calc` when changing its
 dispatcher or sound provider, and `--unit supervisor-draw-scene-start`
 when changing the camera provider. The older chain registration recipe

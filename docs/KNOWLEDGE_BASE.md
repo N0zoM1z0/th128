@@ -15797,3 +15797,23 @@ and a 321B owner. The exact callback does not certify the camera.
 [Target](../.analysis/mother-scene-frame/draw0.txt),
 [321B trial](../.analysis/mother-scene-frame/draw.asm),
 [cold replay](../.analysis/mother-scene-frame/draw-canonical.log).
+
+## Supervisor composite and view-offset callbacks
+
+TH128 JP v1.00a, pinned VC10 RTM `/GL /Ob1`: five separately
+registered callbacks at 0x00433990, 0x004339F0, 0x00433A20, 0x00433A80
+and 0x00433AE0 match in one cold family (375B, 38 linked fields).
+The context keeps the real animation draw/group/flush providers
+callable with runtime manager, VM and layer inputs.
+
+The 96B pair uses distinct VM slots, queue groups 29/30, and optional
+no-argument hooks. The indirect calls establish that the slots
+0x004B8A78 and 0x004B8A74 are function pointers, not counters; earlier
+startup recipes that only clear these slots retain their existing
+contexts. The 60B final callback restores VM color after drawing.
+The 33B callback flushes and clears offsets in the Supervisor's
+default camera, not the manager's current offsets. The existing
+registration and independent provider recipes were not modified.
+[Target spans](../.analysis/mother-scene-frame/draw-tail.txt),
+[incoming references](../.analysis/mother-scene-frame/draw-tail-refs.txt),
+[cold replay](../.analysis/mother-scene-frame/draw-tail-canonical.log).
