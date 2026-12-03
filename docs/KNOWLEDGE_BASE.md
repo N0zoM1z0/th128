@@ -16214,3 +16214,19 @@ The shared `AnmHelpers.cpp` context was not changed.
 [Spans](../.analysis/anm-interrupt-update/position-target.txt),
 [constants](../.analysis/anm-interrupt-update/position-constants.txt),
 [cold replay](../.analysis/anm-interrupt-update/position-canonical.log).
+
+## Keep-state binding frontier
+
+TH128 JP v1.00a, `0x004596F0`, 300B: this entry takes a script
+index in EAX, VM in ECX and resource in EDX. It rejects a null
+script or active finalization, undoes an X flip, resets only the
+observed timer and transition fields, binds both script pointers,
+then calls Update and increments the active-VM count. It does not
+perform `ResetForReuse` like the ordinary script bind. The first
+natural VC10 `/GL /Ob1` candidate emits 291B with the four expected
+field identities but omits the EBP/aligned frame and EBX save, uses
+two immediate timer sentinels instead of sharing EDI, and schedules
+color and timer stores differently. Neither this body nor its
+keep-state wrappers have exact credit.
+[Span](../.analysis/anm-interrupt-update/keep-state-target.txt),
+[private build](../.analysis/anm-interrupt-update/keep-state-build.log).
