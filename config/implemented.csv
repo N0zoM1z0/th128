@@ -1306,6 +1306,7 @@ ShortestAngleDifference
 ShortestAngleDifference2
 SiwSound::FillBufferWithSound
 SmwSoundMgr::FindTrackIndex
+th128::SmwSoundMgr::OpenBgmByName
 SmwSoundMgr::Shutdown
 SoundDebugLog
 SoundManager::EnqueueBgmCommand

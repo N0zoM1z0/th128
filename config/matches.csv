@@ -1334,6 +1334,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00457BF0,CcwFindRiffChunk,74,exact,100.00,ccw_find_riff_chunk,build/match-linked/CleanCoreWave/ccw_find_riff_chunk.json
 0x00457D20,th128::SoundEffectSlotView::LoadSoundEffectSlot,37,exact,100.00,sound-effect-load-slot,Cold VC10 RTM /GL complete owner and one linked field; zero differences.
 0x00457D50,th128::SaLoadBgmTable,37,exact,100.00,SaLoadBgmTable,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
+0x00457E70,th128::SmwSoundMgr::OpenBgmByName,69,exact,100.00,bgm-reopen-by-name,Cold VC10 RTM /GL complete owner and eight linked fields; zero differences.
 0x00458210,WfSoundManager::StopStreamingBgm,154,exact,100.00,wf_stop_streaming_bgm,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004582B0,th128::Zc9SoundResetAndVolume,351,exact,100.00,zc9-sound-reset-and-volume,Exact VC10 LTCG match via ZeroCallMedium9Probe@48
 0x00458410,SoundManager::PlaySfx,136,exact,100.00,sound-manager-play-sfx,Cold pinned VC10 /GL linked-PE replay; complete 136-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

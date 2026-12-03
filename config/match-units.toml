@@ -29562,6 +29562,30 @@ linkages = [
   { offset = 38, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
 
+[units.bgm-reopen-by-name]
+artifact_kind = "linked-pe"
+source = "src/BgmReopenByName.cpp"
+inputs = ["src/DirectSoundStream.hpp", "src/SoundManager.hpp", "src/SoundMgrWave.hpp"]
+support_sources = ["src/BgmTrackLookup.cpp", "src/DirectSoundStream.cpp", "probes/bgm-reopen-by-name-context.cpp"]
+output_dir = "build/match-linked/BgmReopenByName"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+support_profiles = { "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+entry = "BgmReopenByNameProbe@20"
+functions = ["th128::SmwSoundMgr::OpenBgmByName"]
+symbol = "?OpenBgmByName@SmwSoundMgr@th128@@QAEHPBD@Z"
+target_address = 0x00457E70
+size = 69
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68, addend = 21548 },
+  { offset = 15, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68 },
+  { offset = 20, type = "REL32", symbol = "?FindTrackIndex@SmwSoundMgr@th128@@QAEHPBD@Z", target = 0x00457C40 },
+  { offset = 26, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68, addend = 21548 },
+  { offset = 40, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68, addend = 6532 },
+  { offset = 47, type = "REL32", symbol = "?ReopenTrack@CWaveFileStream@@QAEJPAUBgmTrackInfoStream@@K@Z", target = 0x0046DAD0 },
+  { offset = 53, type = "DIR32", symbol = "??_C@_0BJ@LAANLBOP@Streming?5BGM?5Reopen?5?$CFd?$AN?6?$AA@", target = 0x004A5804 },
+  { offset = 58, type = "REL32", symbol = "?SoundDebugLog@@YAXPBDZZ", target = 0x004591A0 },
+]
+
 [units.bgm-track-lookup]
 artifact_kind = "linked-pe"
 frontier = true

@@ -15883,3 +15883,16 @@ An independent array cursor emitted 378B; copying positions first still
 changes the prefix. None is a strict pass.
 [Span](../.analysis/supervisor-registration/renderer-init.txt),
 [490B trial](../.analysis/supervisor-registration/renderer-uv-columns.asm).
+
+## Streaming BGM reopen by pathname
+
+TH128 JP v1.00a, 0x00457E70: VC10 RTM `/GL /Ob1` now matches the
+69B owner and eight fields, including the log literal and both manager
+field addends. The real `CWaveFileStream::ReopenTrack` provider in
+`DirectSoundStream.cpp` gives the target ECX/EAX inputs with seek
+offset on the stack. Linking the older Dsw view with its unresolved
+file helpers emitted 74B and used ESI/EDI instead. This comparison
+does not replace the existing ReopenTrack owner or certify the
+223B track lookup.
+[Target](../.analysis/sound-bgm-owners/target.txt),
+[cold replay](../.analysis/sound-bgm-owners/reopen-canonical.log).
