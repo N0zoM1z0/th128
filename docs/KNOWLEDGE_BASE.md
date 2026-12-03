@@ -15781,3 +15781,19 @@ neither matches its own target. The older chain registration recipe
 still uses its historical interface and was not modified.
 [Target](../.analysis/mother-scene-frame/caller.txt),
 [cold replay](../.analysis/mother-scene-frame/calc-canonical.log).
+
+## Supervisor first draw callback
+
+TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen
+fields match in VC10 RTM `/GL /Ob1` with the real `Apply3DView` body
+and its private EDI receiver. The offscreen path clears the existing
+target white, switches render target, and clears the viewport rectangle;
+otherwise it clears the current target in full. Both clear color and
+depth. The callback then resets the animation render cache and selects
+camera 1. Resetting the vertex-format byte after the adjacent cache
+pairs gives the target's three word stores and single byte store.
+Placing it with the neighboring bytes emitted a coalesced dword store
+and a 321B owner. The exact callback does not certify the camera.
+[Target](../.analysis/mother-scene-frame/draw0.txt),
+[321B trial](../.analysis/mother-scene-frame/draw.asm),
+[cold replay](../.analysis/mother-scene-frame/draw-canonical.log).

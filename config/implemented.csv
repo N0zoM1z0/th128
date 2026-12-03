@@ -1707,6 +1707,7 @@ th128::StepEnemyFramePair
 th128::SupervisorLocks::DeleteLocks
 th128::SupervisorLocks::InitializeLocks
 th128::SupervisorSceneCalc
+th128::DrawSceneFrameStart
 th128::SupervisorSceneTransition::Apply
 th128::Tc1UpdateDigitSprites
 th128::TickEndingState

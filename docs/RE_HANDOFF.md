@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match both
-loading-screen startup entries, cancellation, and the Supervisor release
-trace. Exact totals come from the ledgers.
+The reconstruction is incomplete. Recent local checkpoints match the
+Supervisor calc and first draw callbacks and an in-place global loader
+destruction entry. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -190,13 +190,15 @@ a contiguous three-ID array. The startup addresses have separate primary
 PDB owners; their original source relationship remains unresolved.
 The Finish context is unchanged. See `.analysis/loader-neighbors/`.
 
-The 169B scene calc callback at 0x00433650 now matches. Its maintained
-723B dispatcher at 0x004358E0 still differs in register allocation and
-early exits; both jump tables and the index table belong to that
-frontier. The 1324/1356B sound queue provider is also uncredited.
-Replay `--unit supervisor-scene-calc` after changing either provider.
-See `.analysis/mother-scene-frame/` and `.analysis/supervisor-camera-setup/`.
-The 375B `Apply3DView` still differs at the right.y multiplication.
+The scene calc callback (169B at 0x00433650) and first draw callback
+(329B at 0x00433700) match. The 723B dispatcher still differs in register
+allocation and early exits; the 1324/1356B sound queue provider is
+uncredited. The 375B `Apply3DView` still differs at the right.y
+multiplication. Include `--unit supervisor-scene-calc` when changing its
+dispatcher or sound provider, and `--unit supervisor-draw-scene-start`
+when changing the camera provider. The older chain registration recipe
+is unchanged. See `.analysis/mother-scene-frame/` and
+`.analysis/supervisor-camera-setup/`.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70

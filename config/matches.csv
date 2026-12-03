@@ -874,6 +874,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00433620,LmNoOp433620,1,exact,100.00,LmNoOp433620,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00433630,th128::DestroyLoadingScreenThreadInPlace,23,exact,100.00,loading-screen-destroy-thread-in-place,Cold VC10 RTM /GL complete owner and all four linked fields; zero differences.
 0x00433650,th128::SupervisorSceneCalc,169,exact,100.00,supervisor-scene-calc,Cold VC10 RTM /GL complete owner and all eleven linked fields; zero differences.
+0x00433700,th128::DrawSceneFrameStart,329,exact,100.00,supervisor-draw-scene-start,Cold VC10 RTM /GL complete owner and all fifteen linked fields; zero differences.
 0x00433850,LfcPauseDrawTargetA,159,exact,100.00,low-fpu-wave-c-pause-draw-target-a,linked-pe cold replay exact match (159B)
 0x004338F0,LfcPauseDrawTargetB,159,exact,100.00,low-fpu-wave-c-pause-draw-target-b,linked-pe cold replay exact match (159B)
 0x00433EA0,SpAnmVmDel::DeleteSelf,41,exact,100.00,SpAnmVmDel_DeleteSelf,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe

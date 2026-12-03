@@ -910,6 +910,7 @@ LmObj558::GetFlag200Bit4,0x00433610,function
 LmNoOp433620,0x00433620,function
 th128::DestroyLoadingScreenThreadInPlace,0x00433630,function
 th128::SupervisorSceneCalc,0x00433650,function
+th128::DrawSceneFrameStart,0x00433700,function
 LfcPauseDrawTargetA,0x00433850,function
 LfcPauseDrawTargetB,0x004338F0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
