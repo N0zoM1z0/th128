@@ -125,7 +125,7 @@ __declspec(noinline) int CancelBulletImmediately(BulletFrameOwner *bullet)
         const Zc11Float3 movement = {
             (float)(step.x * 10.0), (float)(step.y * 10.0), (float)(step.z * 10.0)
         };
-        Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect), &movement, &g_Zc11CamPos, 30, 6);
+        Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect), &g_Zc11CamPos, &movement, 30, 6);
     }
     SetBulletCommandTimer(bullet->age, 0);
     return 1;
