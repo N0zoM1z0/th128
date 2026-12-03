@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match the
-player option arithmetic, fixed-point conversion, VM ID getter and three
-update wrappers. Exact totals come from the ledgers.
+The reconstruction is incomplete. Recent local checkpoints match menu
+UI animation creation, depth-write/render-state helpers and the two
+64-bit time forwarders. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -161,6 +161,25 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
 
 The aligned-frame angle leaves and the two reversed ADDs in the 61B
 integer operand destination remain private, not exact.
+
+## Menu UI animation and render state
+
+`menu-anm-create-vm` (181B at 0x0043A0B0) matches. Initializing the
+returned ID before clearing VM mode bits is significant. Allocation and
+UI-tail registration remain frontier callees. The latter is still
+118/124B even with the real menu caller and with inline sequence or
+ID-assignment grouping. See `.analysis/anm-list-register/`.
+
+The two 54B depth-write toggles and 45B generic render-state wrapper
+are exact. Their context includes a genuine dynamic-manager sprite flush
+to avoid singleton specialization. The CRT `localtime64` and `gmtime64`
+archive identities were corrected by replaying both call fields; only the
+two separate 10B application forwarders add codegen credit.
+
+```bash
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --unit menu-anm-create-vm --source src/AnmDepthWriteState.cpp
+```
 
 ## Other maintained frontiers
 

@@ -15607,3 +15607,12 @@ preserves ESI for the flush and yields 54/54/45B with both linked fields
 per owner. The existing fog and flush recipes were not changed.
 [Target](../.analysis/menu-leaves/target.txt),
 [cold replay](../.analysis/menu-leaves/canonical.log).
+
+The UI-tail registration callee remains 118B in the new menu family
+against 124B at 0x00466E60. The target tests the stored sequence after
+incrementing it; the candidate uses the increment's flags and a
+constant store on wrap. The inline append, sequence and ID-assignment
+controls still emit 118B. Keep this separate from the caller's proof.
+[Target](../.analysis/anm-list-register/target.txt),
+[menu build](../.analysis/anm-list-register/menu-context.asm),
+[inline trials](../.analysis/anm-list-register/list-probe.log).
