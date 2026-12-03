@@ -15523,3 +15523,12 @@ result-pointer move absent from the target. Exact full-extent replay
 binds the scale and both CRT call sites.
 [Constant](../.analysis/player-orbit-leaves/numeric/scale-constant.txt),
 [cold replay](../.analysis/player-orbit-leaves/numeric/fixed-canonical.log).
+
+Three 8B owners at 0x0043DC00, 0x0043DD10 and 0x0043DF10 call the
+corresponding wrapped-orbit, orbit and focus updates then return status
+zero. Their typed wrappers preserve the LTO receiver naturally and
+match each direct call identity. No registered incoming references were
+found; their original dispatch role is not proven. The wrapped-orbit
+and orbit providers remain frontier owners.
+[Target](../.analysis/player-orbit-leaves/orbit-neighbors.txt),
+[cold replay](../.analysis/player-orbit-leaves/dispatch/canonical.log).

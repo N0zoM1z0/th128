@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match the ANM
-reset/bind wrapper, generated player array iterator and element constructors,
-and GUI dialog VM presence check. Exact totals come from the ledgers.
+The reconstruction is incomplete. Recent local checkpoints match the
+player option arithmetic, fixed-point conversion, VM ID getter and three
+update wrappers. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -145,6 +145,22 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
   --unit player-storage-item-a-ctor --unit player-storage-item-b-ctor \
   --unit gui-dialog-has-name-vm
 ```
+
+## Player option work
+
+Five integer pair operations match in the `PlayerOptionPairCopy` family.
+The fixed-point converter and primary VM ID getter match in separate
+recipes under `.analysis/player-orbit-leaves/`. The three 8B option
+update wrappers match with their real callees; the 252B wrapped-orbit
+and 495B orbit bodies do not. Next relevant replay:
+
+```bash
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --source src/PlayerOptionDispatch.cpp
+```
+
+The aligned-frame angle leaves and the two reversed ADDs in the 61B
+integer operand destination remain private, not exact.
 
 ## Other maintained frontiers
 

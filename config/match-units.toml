@@ -34927,6 +34927,54 @@ linkages = [
   { offset = 188, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
 
+[units.player-option-dispatch-wrapped]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionDispatch.cpp"
+support_sources = ["src/PlayerOptionOrbit.cpp", "src/PlayerOptionOrbitPoint.cpp", "src/PlayerOptionFocus.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp", "probes/player-option-dispatch-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerOptionDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionDispatchProbe@12"
+functions = ["th128::UpdateWrappedPlayerOption"]
+symbol = "?UpdateWrappedPlayerOption@th128@@YAHPAUPlayerOptionOrbitState@1@@Z"
+target_address = 0x0043DC00
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?UpdateWrappedOrbit@PlayerOptionOrbitState@th128@@QAEXXZ", target = 0x0043DC10 },
+]
+
+[units.player-option-dispatch-orbit]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionDispatch.cpp"
+support_sources = ["src/PlayerOptionOrbit.cpp", "src/PlayerOptionOrbitPoint.cpp", "src/PlayerOptionFocus.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp", "probes/player-option-dispatch-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerOptionDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionDispatchProbe@12"
+functions = ["th128::UpdateOrbitingPlayerOption"]
+symbol = "?UpdateOrbitingPlayerOption@th128@@YAHPAUPlayerOptionOrbitState@1@@Z"
+target_address = 0x0043DD10
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?UpdateOrbit@PlayerOptionOrbitState@th128@@QAEXXZ", target = 0x0043DD20 },
+]
+
+[units.player-option-dispatch-focus]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionDispatch.cpp"
+support_sources = ["src/PlayerOptionOrbit.cpp", "src/PlayerOptionOrbitPoint.cpp", "src/PlayerOptionFocus.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp", "probes/player-option-dispatch-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/PlayerOptionDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionDispatchProbe@12"
+functions = ["th128::UpdateFocusedPlayerOption"]
+symbol = "?UpdateFocusedPlayerOption@th128@@YAHPAUPlayerOptionFocusState@1@@Z"
+target_address = 0x0043DF10
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?UpdateFocus@PlayerOptionFocusState@th128@@QAEXXZ", target = 0x0043DF20 },
+]
+
 [units.player-option-update-focus]
 artifact_kind = "linked-pe"
 source = "src/PlayerOptionFocus.cpp"

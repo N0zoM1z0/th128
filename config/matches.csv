@@ -968,6 +968,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043C410,th128::EnemyFramePlayer::CollideRectangle,350,exact,100.00,enemy-collision-rectangle,Cold VC10 RTM /GL /Ob1 complete 350B PDB owner; all five fields replay with zero byte differences; both literal payloads checked. .analysis/enemy-rectangle-replay-enemy-collision-rectangle.json; .analysis/enemy-rectangle-canonical-literals.json
+0x0043DC00,th128::UpdateWrappedPlayerOption,8,exact,100.00,player-option-dispatch-wrapped,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
+0x0043DD10,th128::UpdateOrbitingPlayerOption,8,exact,100.00,player-option-dispatch-orbit,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
+0x0043DF10,th128::UpdateFocusedPlayerOption,8,exact,100.00,player-option-dispatch-focus,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0043DF20,th128::PlayerOptionFocusState::UpdateFocus,108,exact,100.00,player-option-update-focus,Canonical VC10 /GL cold full 108B PDB owner and exhaustive three-field replay; zero differences. .analysis/player-option-focus-assignment/canonical-replay.log
 0x0043DF90,BombItemEmitter::Emit,249,exact,100.00,bomb-player-emission,Canonical VC10 /GL cold full 249B PDB owner and exhaustive three-field replay; zero differences. .analysis/bomb-emission-bounded/canonical-emission-result.json
 0x0043E140,PrIncGrazeClamped,19,exact,100.00,PrIncGrazeClamped,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

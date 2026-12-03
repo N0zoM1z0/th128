@@ -1771,6 +1771,9 @@ StartBombEffect,0x00407A70,function
 ResetBombTrackedObjects,0x00410A60,function
 AdvanceBombEffect,0x00407C50,function
 BombItemEmitter::Emit,0x0043DF90,function
+th128::UpdateWrappedPlayerOption,0x0043DC00,function
+th128::UpdateOrbitingPlayerOption,0x0043DD10,function
+th128::UpdateFocusedPlayerOption,0x0043DF10,function
 th128::PlayerOptionFocusState::UpdateFocus,0x0043DF20,function
 th128::PlayerOptionOrbitState::UpdateOrbit,0x0043DD20,function
 th128::PlayerOptionOrbitPoint::SetPolar,0x0043E460,function
