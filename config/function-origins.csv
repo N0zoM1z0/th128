@@ -2094,7 +2094,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467F70,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00467F90,authored_game,,authored,medium,game-band-origin-sweep
 0x00467FB0,authored_game,,authored,medium,game-band-origin-sweep
-0x00467FD0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00467FD0,unknown,,review,unknown,unreferenced-anm-bind-tail-jump
 0x00467FE0,authored_game,,authored,medium,game-band-origin-sweep
 0x00468000,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00468010,authored_game,,authored,high,game-band-origin-sweep

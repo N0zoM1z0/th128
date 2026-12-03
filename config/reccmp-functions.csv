@@ -1650,6 +1650,7 @@ AnmHelpers::SetVmRotZ,0x00467ED0,function
 AnmHelpers::SetVmColorByIdPtr,0x00467F70,function
 AnmHelpers::SetVmRotY2,0x00467F90,function
 AnmHelpers::SetVmRotX2,0x00467FB0,function
+AnmHelpers::BindVmResource2,0x00467FD0,function
 AnmHelpers::SetVmRotZ2,0x00467FE0,function
 AnmHelpers::AnmVmIdEquals,0x00468000,function
 AllocateAnmVm,0x00468010,function

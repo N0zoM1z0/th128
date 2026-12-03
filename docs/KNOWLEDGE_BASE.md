@@ -16192,11 +16192,14 @@ separate context. Reusing the real manager and interpreter keeps
 the ID lookup and file-binding callees outlined and passes the
 runtime resource and script index in the target registers. The
 plain 5B tail jump has no reviewed source identity; the guarded
-16B wrapper is distinct. The peer tail at `0x00467FD0` was not
-credited by reusing the 5B body. Earlier helper and binding recipes
-are unchanged.
+16B wrapper is distinct. The peer tail at `0x00467FD0` now also
+matches with its own existing `BindVmResource2` contribution.
+The two 5B owners have distinct PDB addresses in the same link;
+both have unresolved original source identity. All five replay
+after changes to this probe. The broader helper context is unchanged.
 [Spans](../.analysis/anm-interrupt-update/bind-target.txt),
-[cold replay](../.analysis/anm-interrupt-update/bind-canonical.log).
+[peer span](../.analysis/anm-interrupt-update/bind-tail-peer.txt),
+[cold replay](../.analysis/anm-interrupt-update/bind-with-peer-canonical.log).
 
 ## ANM position setters by ID
 

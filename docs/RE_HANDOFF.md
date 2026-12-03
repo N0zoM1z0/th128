@@ -263,8 +263,8 @@ The 128B manager interrupt/update body now has its own
 `--unit anm-manager-set-interrupt-and-update` recipe; the real
 interpreter is a provider, not a matched body in that recipe.
 The four ID-based position/angle setters match in
-`--source src/AnmPositionSetters.cpp`. The four binding wrappers
-share `build/match-linked/AnmBindHelpers`; replay the individual
+`--source src/AnmPositionSetters.cpp`. The five ordinary binding
+wrappers share `build/match-linked/AnmBindHelpers`; replay the
 `anm-helpers-bind-*` units rather than the whole helpers source.
 Keep-state binding at `0x004596F0` remains a 291/300B frontier.
 Its three wrappers match; `--source src/AnmBindKeepState.cpp` replays
