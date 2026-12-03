@@ -10822,9 +10822,11 @@ and seventeen owned DWORD destinations. Its idle-demo boot (threshold
 1,800 title ticks), delayed BGM publication, mode handlers and timer tail
 are now maintained in `src/TitleFrame.cpp`. Its 97 target fields exclude
 four manager object displacements that the raw Capstone inventory counted
-as addresses. The cold candidate is **1,176B, 101 fields** and retains all
-seventeen table entries. Three extra references come from the four-lane
-constant BGM copy. The primary `src/TitleMusicRoom.cpp`
+as addresses. The initial **1,176B, 101-field** candidate used a four-lane
+constant BGM copy. An ordinary byte-copy do/while and the observed mode-arm
+ordering now emit the full **1,180B and 97 fields**. Only 23 field offsets and
+types coincide; the strict comparison still rejects the dispatcher.
+The adapter survives the affected cold replay. The primary `src/TitleMusicRoom.cpp`
 candidate is **2,356/2,480B, 86/87**, with the whole four-entry table but
 without the target aligned layout. The earlier 2,460B private link forced a
 public root with `/INCLUDE`; that is not the canonical call path.
@@ -10837,7 +10839,7 @@ fields, 122 differences in that link). The real title-registration context
 still yields a 383B move-to contribution with an unaligned frame. Do not
 promote the diagnostic by forcing symbol inclusion. Evidence:
 `.analysis/owner-44e9a0/{template-step/move-step-diff.json,
-template-step/vector-provider-diff.json,title-entry/canonical.log}`.
+template-step/vector-provider-diff.json,title-entry/bgm-canonical.log}`.
 
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 

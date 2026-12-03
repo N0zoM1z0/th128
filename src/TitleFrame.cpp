@@ -122,7 +122,14 @@ __declspec(noinline) int TitleFrameView::Update()
     if ((startupFlags & 1) && ++pendingMusicFrames >= 5)
     {
         char track[256];
-        strcpy(track, "bgm/th128_07.wav");
+        const char *path = "bgm/th128_07.wav";
+        int i = 0;
+        char c;
+        do
+        {
+            c = path[i];
+            track[i++] = c;
+        } while (c != '\0');
         char *ext = strrchr(track, '.');
         ext[1] = 'w';
         ext[2] = 'a';
@@ -199,28 +206,28 @@ __declspec(noinline) int TitleFrameView::Update()
         draw->flags |= 2U;
         UpdateTitleMode1(this);
         break;
+    case 3: UpdateTitleMode3(this); break;
+    case 4: UpdateTitleMode4(this); break;
     case 2:
         g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1U) | 2U;
     case 9:
     case 12:
         Ow8BgmRestart();
         break;
-    case 3: UpdateTitleMode3(this); break;
-    case 4: UpdateTitleMode4(this); break;
     case 5: UpdateTitleMode5(this); break;
     case 8: UpdateTitleMode8(this); break;
+    case 13: UpdateTitleMusicRoom(this); break;
+    case 16: UpdateTitleMode16(this); break;
     case 10: UpdateTitleMode10(this); break;
+    case 15: UpdateTitleMode15(this); break;
     case 11:
 mode11:
         UpdateTitleMode11(this);
         break;
-    case 13: UpdateTitleMusicRoom(this); break;
     case 14:
 mode14:
         UpdateTitleMode14(this);
         break;
-    case 15: UpdateTitleMode15(this); break;
-    case 16: UpdateTitleMode16(this); break;
     }
     TickTitleTimer(timer);
     return 1;
