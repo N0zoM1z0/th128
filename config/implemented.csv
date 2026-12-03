@@ -261,6 +261,7 @@ AsciiInfCore::DrawEntry
 AsciiInfCore::DrawFormattedNow
 AsciiInfCore::DrawIntNow
 AsciiInfCore::DrawLayer
+AsciiInfCore::DrawLayer1
 AsciiInfCore::DrawLayer2
 AsciiInfCore::OnDraw2
 AsciiInfCore::ResetUnk1C88C

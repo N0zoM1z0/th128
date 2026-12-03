@@ -15273,3 +15273,20 @@ arithmetic and `__CIsqrt` call but no aligned frame. The `sqrtf`, widened
 alignment hint to bridge it. The shared-source replay passed **37 exact
 owners / 1413B / 34 fields** in three families; debug-menu Update remains a
 frontier.
+
+## ASCII layer-1 draw and viewport restoration (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: the maintained
+`AsciiInfCore::DrawLayer1` at 0x00402590 matches its complete **104B** and all
+11 linked fields in the existing `AsciiInfCore` family. It flushes sprites,
+draws layer 1, flushes again, applies camera slot 1, submits its D3D viewport,
+and records the viewport index. The DIR32 address fields use the existing
+Supervisor view base and independently reviewed member addends.
+[Target review](../.analysis/ascii-chain-entry/callee.txt),
+[canonical comparison](../.analysis/ascii-chain-entry/draw-layer1.canonical.json).
+
+No source or context changed to accept the helper. The 7B chain entry at
+0x004015D0 passes ECX on the stack to that helper, returning its result, and
+startup stores the callback at 0x004011D0. The existing member `OnDraw0`
+candidate inlines the helper and emits 97B, so that entry is not yet exact.
+[Callback span](../.analysis/ascii-chain-entry/target.txt).

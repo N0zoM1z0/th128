@@ -9,6 +9,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004017F0,th128::AsciiNumberText::CreateCommaNumber,270,exact,100.00,ascii-number-with-commas,"Cold pinned VC10 RTM linked-PE comparison; complete 270B primary PDB contribution and all twelve fields, including the real CreateText call, replayed with zero differences. Evidence: .analysis/pending/ascii-number-with-commas.result.json."
 0x00401900,AsciiAlignedText::CreateAlignedTextF,108,exact,100.00,ascii-create-aligned-text-format,linked-pe cold replay exact match (108B)
 0x004023D0,AsciiMeasureStringWidth,440,exact,100.00,ascii-measure-string-width,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00402590,AsciiInfCore::DrawLayer1,104,exact,100.00,ascii-draw-layer1,Cold VC10 RTM /GL complete owner and 11 linked fields; zero differences.
 0x00402600,AsciiInfCore::DrawLayer2,14,exact,100.00,ascii-draw-layer2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402780,AsciiInfCore::DrawIntNow,267,exact,100.00,ascii-draw-int-now,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402A00,AsciiInf::FindEntryByIdPtr,72,exact,100.00,ascii-find-entry-by-id-ptr,exact VC10 /GL linked-PE match via replay-exact-units.py
