@@ -551,8 +551,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EE30,EmInterp2D::ClearDuration,8,exact,100.00,em-interp2d-clear-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE40,TransitionProgress<IbVec2>::EvalProgress,44,exact,100.00,transition-progress-vec2,linked-pe cold replay exact match (44B)
 0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
+0x0041EF40,EmVec2DistSq,32,exact,100.00,em-vec2-dist-sq,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFB0,EmShort41E::Get,8,exact,100.00,em-short-41e-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041EFC0,EmField5C::Set5C,16,exact,100.00,em-field5c-set,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x0041EFD0,EmGet4B4D30,6,exact,100.00,em-get-4b4d30,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFE0,EmFloat28::Get28,4,exact,100.00,em-float28-get28,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFF0,EmFloat28::Get2C,4,exact,100.00,em-float28-get2c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

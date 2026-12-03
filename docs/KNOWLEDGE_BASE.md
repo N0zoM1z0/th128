@@ -15250,3 +15250,26 @@ The shared source's cold replay passed **61 exact owners / 2814B / 163
 fields** in nine affected families. Debug-menu Update (1201/1228B) and the
 game-thread frame (1221/1227B) remain frontiers.
 [Scope and replay](../.analysis/cursor-set/affected-replay.log).
+
+## Enemy squared distance and state-field setter (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EmVec2DistSq` at 0x0041EF40
+matches all 32B and `EmField5C::Set5C` at 0x0041EFC0 matches all 16B; neither
+has linked fields. The squared-distance span is unreferenced but is bounded by
+adjacent, complete owners. The state setter has a direct caller at 0x0041BF0C.
+[Attested span](../.analysis/enemy-vector-leaves/spans.txt),
+[cold replay](../.analysis/enemy-vector-leaves/affected-replay.log).
+
+As in nearest-enemy search, one squared-distance expression avoids rounding
+the coordinate differences separately. The opposite subtraction direction
+kept the 32B size but changed four instruction bytes. The setter compares
+against the old value, stores the new value in either case, and clears +0x64
+only on change. Branch-local assignments let VC10 keep the comparison flags
+across the common store; a saved boolean emitted 21B.
+
+The adjacent norm at 0x0041EF70 remains private: 43/52B with the scalar
+arithmetic and `__CIsqrt` call but no aligned frame. The `sqrtf`, widened
+`sqrt`, and named-double controls all produced that 43B result. Do not add an
+alignment hint to bridge it. The shared-source replay passed **37 exact
+owners / 1413B / 34 fields** in three families; debug-menu Update remains a
+frontier.

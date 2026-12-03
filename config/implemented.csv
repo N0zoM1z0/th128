@@ -709,6 +709,7 @@ EmEnemyMgr::DamageInColumn
 EmEnemyMgr::EmEnemyMgr
 EmEnemyMgr::EnableBoth
 EmEnemyMgr::FindNearest
+EmField5C::Set5C
 EmFloat28::Get28
 EmFloat28::Get2C
 EmFloat28::Set2C
@@ -735,6 +736,7 @@ EmSlotsObj::SetSlotF0C
 EmSub1098B::DestroySelf
 EmSub1098B::EmSub1098B
 EmSub1098B::~EmSub1098B
+EmVec2DistSq
 EndClear0::Clear
 EndGet04::Get
 EndGet0::Get

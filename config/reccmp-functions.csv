@@ -557,8 +557,10 @@ EmInterp2D::GetDuration,0x0041EE20,function
 EmInterp2D::ClearDuration,0x0041EE30,function
 TransitionProgress<IbVec2>::EvalProgress,0x0041EE40,function
 AngleMath::Difference,0x0041EE90,function
+EmVec2DistSq,0x0041EF40,function
 EmGet4D33CC,0x0041EF60,function
 EmShort41E::Get,0x0041EFB0,function
+EmField5C::Set5C,0x0041EFC0,function
 EmGet4B4D30,0x0041EFD0,function
 EmFloat28::Get28,0x0041EFE0,function
 EmFloat28::Get2C,0x0041EFF0,function

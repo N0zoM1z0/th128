@@ -307,9 +307,8 @@ float __stdcall EmAngleDiff(float a, float b)
 
 float EmVec2DistSq(const EmVec2 *a, const EmVec2 *b)
 {
-    float dx = b->x - a->x;
-    float dy = b->y - a->y;
-    return dx * dx + dy * dy;
+    return (a->x - b->x) * (a->x - b->x) +
+           (a->y - b->y) * (a->y - b->y);
 }
 
 int EmGet4D33CC() { return g_Em4D33CC; }
@@ -317,11 +316,14 @@ int EmShort41E::Get() { return v; }
 
 void EmField5C::Set5C(int v)
 {
-    int prev = field5C;
-    field5C = v;
-    if (prev != v)
+    if (field5C != v)
     {
+        field5C = v;
         field64 = 0;
+    }
+    else
+    {
+        field5C = v;
     }
 }
 

@@ -15072,6 +15072,32 @@ target_address = 0x0041EE30
 size = 8
 linkages = []
 
+[units.em-vec2-dist-sq]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-math-helpers-context.cpp"]
+output_dir = "build/match-linked/EnemyMgrMathHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrMathHelpersProbe@64"
+functions = ["EmVec2DistSq"]
+symbol = "?EmVec2DistSq@@YAMPBUEmVec2@@0@Z"
+target_address = 0x0041EF40
+size = 32
+linkages = []
+
+[units.em-field5c-set]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-math-helpers-context.cpp"]
+output_dir = "build/match-linked/EnemyMgrMathHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrMathHelpersProbe@64"
+functions = ["EmField5C::Set5C"]
+symbol = "?Set5C@EmField5C@@QAEXH@Z"
+target_address = 0x0041EFC0
+size = 16
+linkages = []
+
 [units.em-get-4d33cc]
 artifact_kind = "linked-pe"
 source = "src/EnemyMgrMathHelpers.cpp"
