@@ -15513,3 +15513,13 @@ The adjacent 0x0043E210/0x0043E440 angle helpers narrow the CRT
 `atan2f` candidates for the value-object and scalar returns emit 28/24B
 against 35/31B, respectively. They remain uncredited.
 [Trial](../.analysis/player-orbit-leaves/numeric/c-float.log).
+
+The 31B float-to-fixed helper at 0x0043E240 scales each component by
+binary64 128.0 then truncates via the ordinary `__ftol2_sse` conversions.
+An output-first C++ reference helper yields the target's EDI output and
+ESI input; the VM-independent member and input-first controls picked the
+reverse allocation. The value-return control emitted 33B and a final
+result-pointer move absent from the target. Exact full-extent replay
+binds the scale and both CRT call sites.
+[Constant](../.analysis/player-orbit-leaves/numeric/scale-constant.txt),
+[cold replay](../.analysis/player-orbit-leaves/numeric/fixed-canonical.log).

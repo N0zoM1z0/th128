@@ -1016,6 +1016,7 @@ th128::RegisterPlayerGraze,0x0043E090,function
 PrIncGrazeClamped,0x0043E140,function
 Angle::operator+,0x0043E160,function
 PrAngleDiffA,0x0043E180,function
+th128::ToFixedOptionPosition,0x0043E240,function
 PrGet4B4CC8Div4B4D38,0x0043E260,function
 PrVec3::DistSq2DA,0x0043E270,function
 PrWord418::Get418,0x0043E290,function
