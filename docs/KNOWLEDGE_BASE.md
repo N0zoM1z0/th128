@@ -15845,3 +15845,36 @@ are cleared here. Neither this match nor the legacy registration replay
 certifies the preload, renderer-init or shutdown bodies.
 [Cold replay](../.analysis/supervisor-registration/init-canonical.log),
 [253B trial](../.analysis/supervisor-registration/InitializeRegisteredSupervisor.asm).
+
+## Sound-effect slot loader
+
+TH128 JP v1.00a, 0x00457D20: one VC10 RTM `/GL` direct caller gives
+a natural member the observed filename in EAX and manager/index on
+the stack. The complete 37B body and one `OpenPath` call field match.
+Free stdcall variants with all three source parameters reached 37B but
+swapped the physical stack reads and sometimes the SIB base/index.
+No incoming reference to this body was found in the target; its source
+class identity remains provisional. The adjacent BGM-table recipe was
+not changed.
+[Target](../.analysis/supervisor-registration/sound-table-pair.txt),
+[cold replay](../.analysis/supervisor-registration/slot-canonical.log).
+
+## Registration provider frontiers
+
+The SFX preload thread at 0x00457A30 emits 107B with the live error
+logger and all eleven field positions. The failure filename reload and
+push use ECX instead of EAX (two ordinary byte differences); explicit
+locals and a shared failure block leave both differences. The caller
+retains the retail no-argument thread entry cast. No thread exact credit.
+[Target](../.analysis/supervisor-registration/sfx-thread.txt),
+[controls](../.analysis/supervisor-registration/sfx-failure-block.log).
+
+The renderer initializer at 0x00464320 is 490B. In the private VC10 RTM
+trial indexing the renderer's embedded vertices directly and retaining
+the creation-device pointer give a 490B candidate with the target's
+register and stack layout from the positional copies onward. The first
+position read is too late and the x87 UV-store scheduling differs.
+An independent array cursor emitted 378B; copying positions first still
+changes the prefix. None is a strict pass.
+[Span](../.analysis/supervisor-registration/renderer-init.txt),
+[490B trial](../.analysis/supervisor-registration/renderer-uv-columns.asm).

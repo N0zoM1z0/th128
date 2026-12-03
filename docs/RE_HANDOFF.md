@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
 The reconstruction is incomplete. Recent local checkpoints match the
-Supervisor calc and first draw callbacks and an in-place global loader
-destruction entry. Exact totals come from the ledgers.
+Supervisor archive loader and registration initializer, and the
+sound-effect slot reader. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -201,6 +201,12 @@ dispatcher or sound provider, and `--unit supervisor-draw-scene-start`
 when changing the camera provider. The older chain registration recipe
 is unchanged. See `.analysis/mother-scene-frame/` and
 `.analysis/supervisor-camera-setup/`.
+
+The archive bootstrap (171B at 0x00433B20) and registration initializer
+(231B at 0x00433BD0) now match. The preload thread (107B) differs in
+two register-encoding bytes; the renderer initializer (490B) still
+differs in its UV setup. Neither is exact. See
+`.analysis/supervisor-registration/` before trying new controls.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70

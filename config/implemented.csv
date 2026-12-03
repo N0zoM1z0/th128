@@ -1671,6 +1671,7 @@ th128::SaClearD3DTexture
 th128::SaHitTestQuad
 th128::SaInitSoundThread
 th128::SaInputPad::SaInputPad
+th128::SoundEffectSlotView::LoadSoundEffectSlot
 th128::SaLoadBgmTable
 th128::SaNoOp4575C0
 th128::SaRequestSoundStop

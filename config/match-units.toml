@@ -8408,6 +8408,22 @@ linkages = [
   { offset = 163, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
 
+[units.sound-effect-load-slot]
+artifact_kind = "linked-pe"
+source = "src/SoundEffectSlot.cpp"
+inputs = ["src/SoundEffectSlot.hpp", "src/FileSystem.hpp"]
+support_sources = ["probes/sound-effect-slot-context.cpp"]
+output_dir = "build/match-linked/SoundEffectSlot"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SoundEffectSlotProbe@12"
+functions = ["th128::SoundEffectSlotView::LoadSoundEffectSlot"]
+symbol = "?LoadSoundEffectSlot@SoundEffectSlotView@th128@@QAEHHPBD@Z"
+target_address = 0x00457D20
+size = 37
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?OpenPath@FileSystem@@YGPAEPBDPAHH@Z", target = 0x00469C40 },
+]
+
 [units.supervisor-register-init]
 artifact_kind = "linked-pe"
 source = "src/SupervisorRegisterInit.cpp"
