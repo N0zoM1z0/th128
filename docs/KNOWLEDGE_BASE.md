@@ -16168,3 +16168,17 @@ then reloads the same resource slot; VC10 folds those loads in the
 the real screen-effect callback emits a 31B generated destructor
 that still tests its deletion flag, with or without inlining.
 [Diagnostics](../.analysis/anm-readiness/).
+
+## Exact manager interrupt/update body
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: `SetInterruptAndUpdate`
+at `0x004674F0` now matches all 128 bytes and four linked fields
+without a source rewrite. In the minimal real-interpreter context,
+a singleton-only ID lookup specialized away the global receiver
+load and changed loop alignment (115B). Calling the same
+`GetVmById` on a runtime manager preserves its EDX input and
+yields the target's seven-byte loop alignment as compiler output.
+The wrapper, the older ANM core family and the Update frontier
+are unchanged.
+[Span](../.analysis/anm-interrupt-update/target.txt),
+[cold replay](../.analysis/anm-interrupt-update/canonical.log).

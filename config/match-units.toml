@@ -2313,14 +2313,13 @@ relocations = [
 ]
 
 [units.anm-manager-set-interrupt-and-update]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmManager.cpp"
 inputs = ["src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]
-support_sources = ["src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmCore"
+support_sources = ["src/AnmVmScript.cpp", "probes/anm-interrupt-update-context.cpp"]
+output_dir = "build/match-linked/AnmInterruptUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmInterruptUpdateProbe@16"
 functions = ["AnmManager::SetInterruptAndUpdate"]
 symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z"
 target_address = 0x004674F0

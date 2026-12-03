@@ -259,6 +259,9 @@ state tail entry and 4B scalar duration getter match; see
 `.analysis/anm-readiness/`. The title child lookup and frame-2/3
 interrupt wrappers also match; replay `--unit title-find-child-id` or
 `--source src/TitleVmInterrupt.cpp` for the respective owners.
+The 128B manager interrupt/update body now has its own
+`--unit anm-manager-set-interrupt-and-update` recipe; the real
+interpreter is a provider, not a matched body in that recipe.
 
 ## Other maintained frontiers
 
