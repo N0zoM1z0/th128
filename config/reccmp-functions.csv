@@ -908,6 +908,7 @@ LmPauseAllChains,0x004335D0,function
 LmObj558::Set558,0x00433600,function
 LmObj558::GetFlag200Bit4,0x00433610,function
 LmNoOp433620,0x00433620,function
+th128::DestroyLoadingScreenThreadInPlace,0x00433630,function
 LfcPauseDrawTargetA,0x00433850,function
 LfcPauseDrawTargetB,0x004338F0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function

@@ -15746,3 +15746,18 @@ and the right.x product. Reversing the written target.x sum did not
 change that result; vector sum helpers returning by value widened the
 owner to 411B. No shared source or exact ledger changed.
 [Diagnostics](../.analysis/scene-camera-operand/).
+
+## Global loader in-place destruction
+
+TH128 JP v1.00a, 0x00433630. Calling the qualified `ThreadInf` destructor
+on `g_FrameLoader` with the real VC10 RTM `/GL` provider restores the base
+vtable and calls `Stop`. The complete primary owner (23B, four fields)
+replays exactly. No incoming reference was found. The same destruction
+sequence at 0x00499B40 is the referenced `atexit` callback from
+0x00499990. This does not prove the origin of the unreferenced copy, so
+0x00433630 is withheld from authored totals. The callback and initializer
+are not credited by this comparison.
+[Target](../.analysis/mother-scene-frame/nearby.txt),
+[initializer](../.analysis/mother-scene-frame/loader-init.txt),
+[other copy](../.analysis/mother-scene-frame/loader-dtor-neighbors.txt),
+[comparison](../.analysis/mother-scene-frame/loader-lifetime-exact.log).

@@ -1639,6 +1639,7 @@ th128::LoadingScreenStartupView::Start
 th128::LoadingScreenStartupView::StartPeer
 th128::LoadingScreenState::Finish
 th128::LoadingScreenThreadView::StopLoader
+th128::DestroyLoadingScreenThreadInPlace
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
 th128::MotherLifecycle::~MotherLifecycle

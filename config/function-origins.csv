@@ -1139,7 +1139,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00433600,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00433610,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00433620,authored_game,,authored,medium,game-band-origin-sweep-new-rows
-0x00433630,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00433630,unknown,Supervisor,review,unknown,loader-destruction-twin-origin-review
 0x00433650,authored_game,,authored,high,game-band-origin-sweep
 0x00433700,authored_game,,authored,high,game-band-origin-sweep
 0x00433850,authored_game,,authored,high,game-band-origin-sweep
