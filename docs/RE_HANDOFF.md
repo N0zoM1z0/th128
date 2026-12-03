@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. The latest local source checkpoints add
-exact bullet-pool update and both chain callbacks. Start with the full-list
-renderer frontier, the single-layer renderer, or the individual bullet update.
+The reconstruction is incomplete. Recent local source checkpoints match the
+bullet-pool update and both chain callbacks, two enemy interpolator velocity
+setters, and the enemy script integer-operand forwarder.
 
 ## Start here
 
@@ -88,6 +88,15 @@ VM in EAX and manager on the stack. Preserve the physical loop alignment.
 ```bash
 nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit bullet-pool-draw-callback
 ```
+
+## Enemy script and volley follow-up
+
+`enemy-script-read-int-arg` (16B at 0x0041E0C0) is exact in
+`src/EnemyScriptArgs.cpp`. Next inspect the float forwarder at 0x0041E110 or
+the integer destination helper at 0x0041E0D0. The latter has a private
+61B candidate with two ordinary differences; see `.analysis/nearby-leaves/`
+and the knowledge note. The 147B volley at 0x0040A8F0 remains a private
+151B candidate; `.analysis/bullet-ex-followup/NEXT.md` records the result.
 
 ## Other maintained frontiers
 

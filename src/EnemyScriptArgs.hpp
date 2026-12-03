@@ -1,0 +1,6 @@
+#pragma once
+
+namespace th128 {
+struct EnemyFrameData;
+int ReadEnemyIntArg(int index, const EnemyFrameData *enemy);
+}

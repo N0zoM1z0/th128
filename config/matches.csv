@@ -530,6 +530,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041DE30,Enemy::SetTimeInterrupt,30,exact,100.00,tw1-set-interrupt,linked-pe-exact
 0x0041DE50,ZcaDropOwner::SetDrop,56,exact,100.00,zca-set-enemy-drop,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0041DE90,EmSlotsObj::SetSlotF0C,11,exact,100.00,em-slots-set-f0c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x0041E0C0,th128::ReadEnemyIntArg,16,exact,100.00,enemy-script-read-int-arg,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0041E190,EclArgEnemyView::DecodeInt,49,exact,100.00,ecl-enemy-decode-int,linked-pe cold replay exact match (49B)
 0x0041E1D0,EclArgEnemyView::DecodeFloat,57,exact,100.00,ecl-enemy-decode-float,linked-pe cold replay exact match (57B)
 0x0041E450,EmNoOp41E450,1,exact,100.00,em-noop-41e450,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

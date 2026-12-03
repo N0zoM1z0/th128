@@ -15167,3 +15167,24 @@ the target's integer loads/stores without float conversion. This does not
 identify the original source spelling or make the dispatcher exact.
 The cold replay passed all 34 affected exact owners (1,244B, 33 fields) in
 three families; the separate debug-menu Update frontier remains 1201/1228B.
+
+## Enemy script integer operand forwarding (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `ReadEnemyIntArg` at
+0x0041E0C0 matches all 16B. The wrapper loads the enemy VM at +0x3F7C, then
+its active context at +4. The only address field is the REL32 at +11 to the
+real `EclRunContext::GetIntArg` (0x0046FED0). A normal C++ helper with index
+first gives the observed EAX enemy / ECX index in the linked context; the
+first enemy-first form had a different register allocation. No explicit
+register convention was added.
+[Target review](../.analysis/nearby-leaves/reviews.txt),
+[cold replay](../.analysis/nearby-leaves/enemy-script-arg-canonical.log).
+
+The adjacent integer destination helper at 0x0041E0D0 returns null for an
+immediate operand, otherwise resolves a stack byte offset or a virtual enemy
+variable pointer. A private positive-mask model emits 61B with two ordinary
+differences (+35/+37): the two address adds are reversed. Plain addition
+reassociation, a named offset, and the existing stack-base spelling did not
+change that order. Direct forwarding to `GetIntArg0Ptr` emitted 58B. None of
+these pointer variants was added to the ledgers.
+[Near comparison](../.analysis/nearby-leaves/pointer-positive-mask/args-pointer-result.json).
