@@ -1878,7 +1878,7 @@ case 0x263:
     packet.flags |= 1U;
     packet.distance = shooter.distance;
     packet.field374 = shooter.field374;
-    packet.color = shooter.laserValues350[0];   // target overwrites the +0x20 word
+    packet.curveParameter = shooter.laserValues350[0];
     packet.sound = shooter.sound;
     GlwLaserMgr::Spawn(2, &packet);
     break;

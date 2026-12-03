@@ -64,8 +64,9 @@ struct EnemyLaserInfinitePacket {
 };
 struct EnemyLaserCurvePacket {
     EnemyShooterPosition start;
-    float angle, value340, speed, unknown18;
-    unsigned int type, color;
+    float angle, value340, speed;
+    unsigned int type, color;             // +0x18 / +0x1C, independent VM selectors
+    int curveParameter;                   // +0x20
     float distance;
     unsigned int flags;
     EnemyShooterCommand commands[18];
@@ -87,6 +88,7 @@ typedef char EnemyLaserCurveSize[sizeof(EnemyLaserCurvePacket) == 0x354 ? 1 : -1
 typedef char EnemyLaserSpecialSize[sizeof(EnemyLaserSpecialPacket) == 0x354 ? 1 : -1];
 typedef char EnemyLaserLineEx[offsetof(EnemyLaserLinePacket, commands) == 0x34 ? 1 : -1];
 typedef char EnemyLaserInfiniteEx[offsetof(EnemyLaserInfinitePacket, commands) == 0x5C ? 1 : -1];
+typedef char EnemyLaserCurveParameterOffset[offsetof(EnemyLaserCurvePacket, curveParameter) == 0x20 ? 1 : -1];
 typedef char EnemyLaserCurveEx[offsetof(EnemyLaserCurvePacket, commands) == 0x2C ? 1 : -1];
 typedef char EnemyLaserSpecialEx[offsetof(EnemyLaserSpecialPacket, commands) == 0x3C ? 1 : -1];
 

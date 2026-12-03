@@ -10716,6 +10716,35 @@ four constructor bodies now have independent exact evidence. Their
 common real layout still needs to replace the factory's older type views;
 this match does not certify the vtable slots, the factory or its callers.
 
+### Curve laser packet and real factory slot
+
+JP v1.00a: dispatcher opcode `0x263` passes independent words for type
+(`+0x18`), color (`+0x1C`), and curve sample count (`+0x20`). Recover the
+first two offsets from the stores at `0x0041BB96/9D` with the outstanding
+x87 argument push; `0x0041BC01` stores the third after the call has popped
+that argument. The curve initializer at `0x0042F100` confirms the split:
+it copies 0x354 bytes to `this+0x5C0`, uses the first two words for two
+ANM scripts, and allocates 56 and 32 bytes per sample from the third.
+The old source put type in the color lane and overwrote shooter color
+with the count. The corrected packet preserves both selectors and the
+EX block starts at the original `+0x2C`. The complete cold dispatcher
+remains **18,360/18,784B** and `0x263` remains **388/422B**; the hook is
+still exact and the separate laser/Bullet EX frontier comparisons still
+reject. See `.analysis/enemy-extension-opcodes/curve-canonical/`.
+
+The four read-only vtable dumps confirm that `+0x0C` is the packet
+initializer and all four overrides end with `RET 4`. `0x004A2BB4` has
+24 slots, with `LaserDataInf::Slot00` in the first slot, **not** a
+destructor. The current LTCG constructor view `LfbLaserBase` uses a
+virtual destructor for its placeholder vtable, while `LaserDataInf`
+models the slot list but includes fields beyond the shared base. Do
+not cast between those views to claim a native factory; unify the
+shared footprint and slot order ahead of constructor integration.
+The 1,570B curve initializer uses **prepared** binding at `0x004595F0`
+for its first VM and **resetting** binding at `0x004593B0` for its second.
+See `.analysis/enemy-extension-opcodes/laser-factory/` (`vtables.txt`,
+`base-vtable.txt`, `slot03-tails.txt`, `curve-init.txt`, `CURVE_INIT.md`).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
