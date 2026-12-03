@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match menu
-UI animation creation, depth-write/render-state helpers and the two
-64-bit time forwarders. Exact totals come from the ledgers.
+The reconstruction is incomplete. Recent local checkpoints match the
+loader stop, Supervisor lock lifecycle, vector cross product and overlay
+mesh VM factory. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -179,6 +179,25 @@ two separate 10B application forwarders add codegen credit.
 ```bash
 taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
   --unit menu-anm-create-vm --source src/AnmDepthWriteState.cpp
+```
+
+## Supervisor and loading screen
+
+The 14B loader stop and both 45B Supervisor lock-lifecycle routines
+match. The neighbouring loading-screen startup bodies (267B at
+0x00434D40 and 0x00434EB0) agree with each other after call replay.
+The private startup candidate is 264B with different C-ID reload and
+register scheduling; the 92B cancel candidate stores state too early.
+Both remain frontiers. See `.analysis/loader-neighbors/`.
+
+The 74B vector cross product at 0x00435E70 matches without resolving
+D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70
+(168B) separately matches script 85/state 30 setup.
+For the last affected mesh owner only:
+
+```bash
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --unit scene-mesh-create-overlay-vm
 ```
 
 ## Other maintained frontiers

@@ -15674,3 +15674,22 @@ existing 166B recipe is unchanged; the original relationship between
 the two source classes is not proven.
 [Target](../.analysis/supervisor-leaves/mesh-peer/target.txt),
 [cold replay](../.analysis/supervisor-leaves/mesh-peer/canonical.log).
+
+### Loading-screen lifecycle follow-up
+
+The two 267B startup bodies at 0x00434D40 and 0x00434EB0 have the same
+instructions and address bindings after moving REL32 fields. They create
+scripts 0–2 in state 23 and copy the supplied position into resolvable
+VMs. Capturing each creation into an explicit local `AnmId` recovers
+the stack-slot reads and gives 264B. The candidate retains the third
+ID in EBX instead of reloading the global; the final lookup/position
+copy still differs. [Spans](../.analysis/loader-neighbors/target.txt)
+and [peer](../.analysis/loader-neighbors/variants.txt),
+[trial](../.analysis/loader-neighbors/scalar-Start.asm).
+
+The 92B cancel entry at 0x00434FC0 sends interrupt 2 then clears three
+VM IDs and sets state 2, while the existing Finish owner sends interrupt
+1 and uses state 0. The natural candidate reaches 92B but schedules the
+state store before the three global clears. Inline stop, clear or state
+helpers and source reordering did not move it. No exact credit for
+these candidates. [Trial](../.analysis/loader-neighbors/cancel/base.asm).
