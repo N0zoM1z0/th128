@@ -2004,6 +2004,75 @@ linkages = [
   { offset = 77, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
 
+[units.menu-cursor-operator-not-equal]
+artifact_kind = "linked-pe"
+source = "src/MenuCursorOperators.cpp"
+support_sources = ["src/MenuCursor.cpp", "probes/menu-cursor-operators-context.cpp"]
+output_dir = "build/match-linked/MenuCursorOperators"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuCursorOperatorsProbe@12"
+functions = ["th128::MenuCursorOperators::operator!="]
+symbol = "??9MenuCursorOperators@th128@@QBEHH@Z"
+target_address = 0x00439E10
+size = 17
+linkages = []
+
+[units.menu-cursor-operator-less]
+artifact_kind = "linked-pe"
+source = "src/MenuCursorOperators.cpp"
+support_sources = ["src/MenuCursor.cpp", "probes/menu-cursor-operators-context.cpp"]
+output_dir = "build/match-linked/MenuCursorOperators"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuCursorOperatorsProbe@12"
+functions = ["th128::MenuCursorOperators::operator<"]
+symbol = "??MMenuCursorOperators@th128@@QBEHH@Z"
+target_address = 0x00439E30
+size = 17
+linkages = []
+
+[units.menu-cursor-operator-advance]
+artifact_kind = "linked-pe"
+source = "src/MenuCursorOperators.cpp"
+support_sources = ["src/MenuCursor.cpp", "probes/menu-cursor-operators-context.cpp"]
+output_dir = "build/match-linked/MenuCursorOperators"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuCursorOperatorsProbe@12"
+functions = ["th128::MenuCursorOperators::operator+="]
+symbol = "??YMenuCursorOperators@th128@@QAEHH@Z"
+target_address = 0x00439E50
+size = 16
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+]
+
+[units.menu-cursor-operator-retreat]
+artifact_kind = "linked-pe"
+source = "src/MenuCursorOperators.cpp"
+support_sources = ["src/MenuCursor.cpp", "probes/menu-cursor-operators-context.cpp"]
+output_dir = "build/match-linked/MenuCursorOperators"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuCursorOperatorsProbe@12"
+functions = ["th128::MenuCursorOperators::operator-="]
+symbol = "??ZMenuCursorOperators@th128@@QAEHH@Z"
+target_address = 0x00439E60
+size = 18
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+]
+
+[units.menu-cursor-operator-equal]
+artifact_kind = "linked-pe"
+source = "src/MenuCursorOperators.cpp"
+support_sources = ["src/MenuCursor.cpp", "probes/menu-cursor-operators-context.cpp"]
+output_dir = "build/match-linked/MenuCursorOperators"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "MenuCursorOperatorsProbe@12"
+functions = ["th128::MenuCursorOperators::operator=="]
+symbol = "??8MenuCursorOperators@th128@@QBEHH@Z"
+target_address = 0x0043A050
+size = 17
+linkages = []
+
 [units.menu-cursor-move]
 artifact_kind = "linked-pe"
 source = "src/MenuCursor.cpp"

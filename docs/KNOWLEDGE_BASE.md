@@ -15532,3 +15532,19 @@ found; their original dispatch role is not proven. The wrapped-orbit
 and orbit providers remain frontier owners.
 [Target](../.analysis/player-orbit-leaves/orbit-neighbors.txt),
 [cold replay](../.analysis/player-orbit-leaves/dispatch/canonical.log).
+
+## Menu cursor step and comparison helpers (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 16B and 18B
+owners at 0x00439E50 and 0x00439E60 forward positive or negated steps to
+the same `MenuCursor::Move` at 0x0046A970. LTCG naturally receives the
+delta in EAX and cursor on the stack before calling the EAX-receiver Move.
+The already exact Move source and recipe are unchanged.
+
+The 17B owners at 0x00439E10, 0x00439E30 and 0x0043A050 implement
+not-equal, signed less-than and equal on the first word. They match in
+the same typed cursor view; grouping those unreferenced comparisons
+with the two step operators is a source hypothesis, not xref evidence.
+All five owners (85B) and both linked calls replay with zero differences.
+[Target](../.analysis/player-orbit-leaves/menu/target.txt),
+[cold replay](../.analysis/player-orbit-leaves/menu/canonical.log).

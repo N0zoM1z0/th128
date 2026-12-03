@@ -1702,6 +1702,11 @@ th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
 th128::UpdateOrbitingPlayerOption
 th128::UpdateWrappedPlayerOption
+th128::MenuCursorOperators::operator!=
+th128::MenuCursorOperators::operator<
+th128::MenuCursorOperators::operator+=
+th128::MenuCursorOperators::operator-=
+th128::MenuCursorOperators::operator==
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV
 th128::Zc10KillEnemiesInBox

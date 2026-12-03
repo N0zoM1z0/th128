@@ -934,6 +934,10 @@ address,name,size,status,match_percent,unit,evidence
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
 0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)
 0x004391E0,PauseMenu::LeaveTo1C,129,exact,100.00,ow21-pause-leave-1c,linked-pe cold replay exact match (129B)
+0x00439E10,th128::MenuCursorOperators::operator!=,17,exact,100.00,menu-cursor-operator-not-equal,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
+0x00439E30,th128::MenuCursorOperators::operator<,17,exact,100.00,menu-cursor-operator-less,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
+0x00439E50,th128::MenuCursorOperators::operator+=,16,exact,100.00,menu-cursor-operator-advance,Cold VC10 RTM /GL complete owner with one linked call field and zero differences.
+0x00439E60,th128::MenuCursorOperators::operator-=,18,exact,100.00,menu-cursor-operator-retreat,Cold VC10 RTM /GL complete owner with one linked call field and zero differences.
 0x00439E80,AnmHelpers::StopVmInterrupt6,16,exact,100.00,ow13-stop-vm-interrupt6,linked-pe cold replay exact match (16B)
 0x00439E90,SpArrayD4::Push90,20,exact,100.00,SpArrayD4_Push90,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439EB0,Bgm::Unpause,22,exact,100.00,ow8-bgm-unpause,linked-pe cold replay exact match (22B)
@@ -942,6 +946,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00439F30,Bgm::Pause,22,exact,100.00,ow8-bgm-pause,linked-pe cold replay exact match (22B)
 0x00439F50,SpCaptureMgr::AllocSlot,102,exact,100.00,SpCaptureMgr_AllocSlot,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439FC0,SpVm428::GetSub428Field04,10,exact,100.00,SpVm428_GetSub428Field04,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043A050,th128::MenuCursorOperators::operator==,17,exact,100.00,menu-cursor-operator-equal,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043A070,SpGameThread::Get14,9,exact,100.00,SpGameThread_Get14,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A080,SpGameThread::IsNode08Flag1,27,exact,100.00,SpGameThread_IsNode08Flag1,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A180,th128::Zc3PlayerStartAllOptionAnms,398,exact,100.00,zc3-player-start-all-option-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
