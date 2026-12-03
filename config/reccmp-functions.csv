@@ -1730,6 +1730,7 @@ CSoundView::RestoreBuffer,0x0046D0C0,function
 CSoundView::GetFreeBuffer,0x0046D130,function
 CSoundView::GetBuffer0,0x0046D1A0,function
 CSoundView::Get3DBufferInterface,0x0046D1C0,function
+th128::SoundPlayView::Play,0x0046D200,function
 CSoundView::SetVolume,0x0046D290,function
 CSoundStream::Stop,0x0046D310,function
 CSoundView::Pause,0x0046D3A0,function

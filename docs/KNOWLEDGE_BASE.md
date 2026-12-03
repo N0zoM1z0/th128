@@ -15901,8 +15901,18 @@ The BGM play/track setter at 0x004581E0 also matches in VC10 RTM
 `/GL /Ob1` (44B, one linked call). Separate null and HRESULT checks
 give the early failure return with a backward error branch; a
 combined short-circuit condition emits 44B with a different layout.
-The real `CSoundStream::Play` body sets up the target EAX receiver.
-It remains 132/139B in this linked context and is not certified by
-its caller. No direct incoming reference was found for the wrapper.
+The real `CSoundStream::Play` body sets up the target EAX receiver
+but emits 132B in this wrapper context. No direct incoming reference
+was found for the wrapper.
 [Target](../.analysis/sound-bgm-owners/tail.txt),
 [cold replay](../.analysis/sound-bgm-owners/play-canonical.log).
+
+The Play owner itself now matches all 139B and five calls in its own
+VC10 RTM `/GL` comparison. Joining the exact sound-I/O fill provider with
+the exact control methods, and retaining runtime repeat and volume
+inputs, restores the target buffer-fill and SetVolume argument loads.
+A restored buffer is filled and the stream reset before setting the
+volume and starting looped playback. The wrapper's independent
+recipe and the legacy Play body in `DirectSoundStream.cpp` are unchanged.
+[Play span](../.analysis/sound-bgm-owners/play-target.txt),
+[cold replay](../.analysis/sound-bgm-owners/stream-play-canonical.log).
