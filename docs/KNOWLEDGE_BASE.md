@@ -10684,6 +10684,25 @@ scalar reset are still unresolved edges. Evidence: `.analysis/bullet-ex-dispatch
 (`target.asm`, `tables.txt`, `erase.asm`, `canonical.log`,
 `canonical-observations.json`). No new exact credit.
 
+### Live operand reads recover four Bullet EX fields
+
+JP v1.00a / VC10 RTM: EX opcode 0x200 rereads the type operand after
+the animation reset and before the prepared and shadow binds. Retaining
+the table entry across those calls lost four indexed data references.
+The 0x2000 volley reads type and signed color from separate packed byte
+lanes; the volley and enemy-spawn position triplets copy as raw words.
+Angle checks read the stored float operand, and the aimed-turn sum
+rounds after adding the operand, without an earlier float spill.
+
+The two-real-caller EX owner now emits **3,808/3,680B, 84/85 fields**:
+all 54 DIR32 and 30/31 REL32. Both tables and selectors still occupy the
+144B tail. The physical turn paths still merge one normalization call,
+the frame still lacks the target's alignment, and no whole owner is
+newly exact. The independent 11B extension hook cold-compared unchanged.
+Shoot-one retains 2,196B and all 73 fields, but fails the field gate.
+Evidence: `.analysis/bullet-ex-dispatch/live-operands{.log,-observations.json}`
+and the recorded `ex-turn-wide/` source trial.
+
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 
 JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at

@@ -76,7 +76,7 @@ __forceinline float AimFromBullet(const ZunVec3 &position)
     return Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&position));
 }
 
-__forceinline float ResolveCommandAngle(const BulletFrameOwner &bullet, float angle)
+__forceinline float ResolveCommandAngle(const BulletFrameOwner &bullet, const float &angle)
 {
     if ((double)angle <= -990.0)
         return bullet.heading;
@@ -177,8 +177,11 @@ void BulletFrameOwner::ProcessExInstructions()
                 commands.turnAngle = ResolveCommandAngle(*this, command.r);
                 break;
             case 1:
-                commands.turnAngle = NormalizeAngle(AimFromBullet(commands.savedPosition) + command.r);
+            {
+                const double aim = AimFromBullet(commands.savedPosition);
+                commands.turnAngle = NormalizeAngle((float)(aim + command.r));
                 break;
+            }
             case 2:
                 commands.turnAngle = NormalizeAngle(commands.savedHeading + command.r);
                 break;
@@ -214,23 +217,25 @@ void BulletFrameOwner::ProcessExInstructions()
             BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(unknown11AC);
             identity.type = (short)command.operand[0];
             identity.color = (short)(command.operand[1] & 0x7FFF);
-            const BulletLaunchType &selected = g_BulletLaunchTypes[command.operand[0]];
-            hitbox.y = selected.hitboxRadius;
-            hitbox.x = hitbox.y;
-            *reinterpret_cast<float *>(unknownA00) = selected.shapeScale;
+            const float radius = g_BulletLaunchTypes[command.operand[0]].hitboxRadius;
+            hitbox.y = radius;
+            hitbox.x = radius;
+            *reinterpret_cast<float *>(unknownA00) = g_BulletLaunchTypes[command.operand[0]].shapeScale;
             identity.info = &g_BulletLaunchTypes[identity.type];
             layer = identity.info->layer;
             animation.ResetForReuse();
             animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
             animation.unknown4E4 = reinterpret_cast<unsigned int>(this);
-            BindPreparedBulletAnimation(ActiveBulletResource(), selected.mainScript, &animation);
+            BindPreparedBulletAnimation(ActiveBulletResource(),
+                g_BulletLaunchTypes[command.operand[0]].mainScript, &animation);
             flags |= 0x10U;
             shadow.ResetForReuse();
             shadow.flags &= ~1U;
-            if (selected.shadowScript != 0)
+            if (g_BulletLaunchTypes[command.operand[0]].shadowScript != 0)
             {
                 shadow.flags |= 1U;
-                BindPreparedBulletAnimation(ActiveBulletResource(), selected.shadowScript, &shadow);
+                BindPreparedBulletAnimation(ActiveBulletResource(),
+                    g_BulletLaunchTypes[command.operand[0]].shadowScript, &shadow);
             }
             switch (g_BulletLaunchTypes[identity.type].spriteMode)
             {
@@ -271,15 +276,14 @@ void BulletFrameOwner::ProcessExInstructions()
             memset(&shooter, 0, sizeof(shooter));
             shooter.angle1 = command.r;
             shooter.angle2 = command.s;
-            shooter.position.x = position.x;
-            shooter.position.y = position.y;
-            shooter.position.z = position.z;
+            memcpy(&shooter.position, &position, sizeof(shooter.position));
             const unsigned int packed = command.operand[0];
-            const bool erase = (packed & 0x80000000U) != 0;
-            shooter.type = (packed >> 16) & 0xFF;
+            const unsigned int erase = packed & 0x80000000U;
+            const unsigned char *components = reinterpret_cast<const unsigned char *>(&command.operand[0]);
+            shooter.type = components[2];
             shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
             shooter.field378 = packed & 0xFF;
-            shooter.color = (signed char)(packed >> 8);
+            shooter.color = (signed char)components[1];
             shooter.ways = (short)command.operand[1];
             cursor = index + 1;
             const EnemyShooterCommand &motion = descriptors[index + 1];
@@ -383,9 +387,7 @@ void BulletFrameOwner::ProcessExInstructions()
         {
             EspSpawnData spawn;
             memset(&spawn, 0, sizeof(spawn));
-            spawn.pos.x = position.x;
-            spawn.pos.y = position.y;
-            spawn.pos.z = position.z;
+            memcpy(&spawn.pos, &position, sizeof(spawn.pos));
             spawn.hp = 10000;
             memcpy(spawn.extra, command.operand, sizeof(command.operand));
             memcpy(spawn.extra + 4, &command.r, 4 * sizeof(float));
