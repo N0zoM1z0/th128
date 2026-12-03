@@ -1534,6 +1534,7 @@ th128::BulletFrameOwner::StepExFlag1
 th128::BulletFrameOwner::StepExFlag40
 th128::BulletFrameOwner::StepExFlag8
 th128::BulletFrameOwner::Update
+th128::BulletPoolFrame::Update
 th128::Bz2LzssAddString
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
@@ -1618,6 +1619,7 @@ th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
 th128::Ow10ShakeBCalc
+th128::Ow22BulletCalc
 th128::Ow23MotherCalc
 th128::Ow23MotherDraw
 th128::Ow23MotherInit

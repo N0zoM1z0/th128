@@ -19,9 +19,13 @@ struct BulletFrameOwner {
     unsigned int exFlags;                            // +A20
     unsigned char unknownA24[6];
     unsigned short state;                            // +A2A
-    unsigned char unknownA2C[0x0C];
+    unsigned int unknownA2C;
+    BulletFrameOwner *nextInLayer;                    // +A30
+    unsigned int unknownA34;
     int exSound;                                     // +A38
-    unsigned char unknownA3C[0xD5C - 0xA3C];
+    unsigned int unknownA3C;
+    int layer;                                       // +A40
+    unsigned char unknownA44[0xD5C - 0xA44];
     ZunTimer initialSpeedTimer;                       // +D5C
     unsigned char unknownD70[0xDEC - 0xD70];
     ZunTimer angularTimer;                            // +DEC
@@ -58,6 +62,8 @@ struct BulletFrameOwner {
 typedef char BulletFrameShadowOffset[(offsetof(BulletFrameOwner, shadow) == 0x4F0) ? 1 : -1];
 typedef char BulletFramePositionOffset[(offsetof(BulletFrameOwner, position) == 0x9D8) ? 1 : -1];
 typedef char BulletFrameStateOffset[(offsetof(BulletFrameOwner, state) == 0xA2A) ? 1 : -1];
+typedef char BulletFrameNextOffset[(offsetof(BulletFrameOwner, nextInLayer) == 0xA30) ? 1 : -1];
+typedef char BulletFrameLayerOffset[(offsetof(BulletFrameOwner, layer) == 0xA40) ? 1 : -1];
 typedef char BulletInitialSpeedTimerOffset[(offsetof(BulletFrameOwner, initialSpeedTimer) == 0xD5C) ? 1 : -1];
 typedef char BulletAngularTimerOffset[(offsetof(BulletFrameOwner, angularTimer) == 0xDEC) ? 1 : -1];
 typedef char BulletAngularAccelerationOffset[(offsetof(BulletFrameOwner, angularAcceleration) == 0xE00) ? 1 : -1];

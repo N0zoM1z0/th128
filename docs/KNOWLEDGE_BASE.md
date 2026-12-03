@@ -15085,3 +15085,37 @@ not establish absence of an entry, its jump destination or destructor
 identity. A future investigation must use attested `review_span` on the
 explicit range before drawing those conclusions. No reconstruction or
 exact claim was made for that address during this handoff.
+
+## Bullet-pool update and calc callback (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `BulletPoolFrame::Update`
+(0x00408D50, 281B, six fields) and `Ow22BulletCalc` (0x004091A0, 40B, two
+fields) match complete linked extents. The update includes nine bytes of
+loop alignment omitted by the sparse Ghidra body. The database labels the
+callback's last ten bytes as a separate entry; startup takes the address of
+the full callback. The callback takes its ordinary fastcall argument in ECX
+and LTCG lowers the call to the pool member to an ESI receiver.
+[Target spans and constants](../.analysis/bullet-pool-frame/),
+[update](../.analysis/bullet-pool-frame/bullet-pool-update.canonical.json),
+[calc](../.analysis/bullet-pool-frame/bullet-pool-calc.canonical.json).
+
+The key source shape was an ascending slot count **and** a separately
+advanced entry pointer. VC10 lowers it to a decrement while scheduling the
+biased timer pointer before the count store. An explicit countdown retained
+12 mismatches in that setup; indexed array traversal emitted 275B and a
+sentinel-pointer comparison emitted 269B. For the scaled tick, update the
+float member with `+=` and then convert that member to `int`. This matches
+the original x87 load/add order and rounded float value. Reversing the
+operands of a float temporary did not. No shared timer code changed.
+
+The loop skips empty slots, optionally calls the real individual-bullet
+update, rebuilds six ordered lists, and increments the active count and age.
+Slot 2000 is the allocation sentinel, not a normal iteration. The
+individual update and original lifetime/frame TU partition remain open;
+this is not a native product-closure claim.
+
+The selective cold run rebuilt five families and checked eight owners. The
+five exact owners (two added, three retained) total 907B and 23 linked fields.
+The three existing frontiers still reject: individual update 1744/1804B,
+initial-speed 119/116B, and player graze 163B with a field-position mismatch.
+[Complete affected results](../.analysis/bullet-pool-frame/canonical-results.json).

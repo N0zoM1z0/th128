@@ -1,25 +1,24 @@
 # TH128 reconstruction handoff
 
-Prepared **2026-12-03** for transfer to another agent. The reconstruction is
-incomplete. No reconstruction/build job is running after this cleanup.
+The reconstruction is incomplete. The latest local source checkpoint adds
+exact bullet-pool update and calc callback owners. Start with the adjacent
+renderers or the individual bullet-frame frontier.
 
 ## Start here
 
 Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
 [Oracles](ORACLES.md) and [shared tools](SHARED_TOOLS.md). Inspect the worktree
-before applying the saved experiment:
+before editing:
 
 ```bash
 git status --short --branch
 git diff --stat
 ```
 
-The last source checkpoint is **`16dcc6c`**, pushed and remote-verified.
-It replaces the bullet factory/startup comparison contexts with actual member
-ownership. Later cleanup/documentation commits do not add exact credit.
-[PROGRESS.md](PROGRESS.md) is generated from the canonical ledgers: the current
-snapshot is **1605 exact functions / 130044B**. Source presence, private
-candidate passes and successful commands do not add canonical exact credit.
+[PROGRESS.md](PROGRESS.md) is generated from the canonical ledgers. Source
+presence, private candidate passes and successful commands do not add canonical
+exact credit. The previous factory/startup source checkpoint `16dcc6c` was
+pushed and remote-verified; do not infer remote state for newer local commits.
 
 A new agent must run these once before target-dependent work; the previous
 agent's completed preflight is not a new session's preflight:
@@ -62,62 +61,28 @@ still emits a 31B generated deleting helper. Explicit null-check then delete
 also leaves it at 31B. Those controls are recorded in the knowledge base;
 do not repeat them unchanged or author a pointer-return imitation.
 
-## Unfinished bullet-pool experiment
+## Bullet-pool frame work
 
-The interrupted experiment is preserved locally, outside the published source
-state. `src/BulletFrame.hpp` was restored to the committed version; the three
-new source/probe files are in a verified recovery patch and source snapshots.
-No pool-update/callback recipe or mapping was added to the canonical ledgers.
+`src/BulletPoolFrame.cpp` has exact owners `bullet-pool-update` (281B at
+0x00408D50) and `bullet-pool-calc` (40B at 0x004091A0). The old recovery patch
+is historical; do not reapply it. Read the knowledge note and local evidence
+in `.analysis/bullet-pool-frame/`. The shared `BulletFrame.hpp` consumers are
+listed in `affected-scope.json`. The individual 1804B `bullet-frame-update`
+remains a frontier even though its caller is exact.
 
-| Owner | Target | Latest private result |
-| --- | --- | --- |
-| Pool update, 0x00408D50 | 281B, six fields | 281B, all fields pass, 14 ordinary differences |
-| Calc callback, 0x004091A0 | 40B, two fields | Complete private zero-difference pass; not banked |
-
-Read `.analysis/bullet-pool-frame/observations.json`, `build.log` and the two
-`*-disassembly.txt` files first. The remaining update differences are at
-+0x37..+0x42 (pointer/counter setup order) and +0xE1/+0xE3 (scaled timer FPU
-operand order). The first candidate was 287B/35B. Advancing the pointer before
-decrementing the loop count and exposing the real callback pointer gave
-281B/40B; reversing the addition spelling did not fix the FPU operand order.
-
-The source models 2000 active slots plus the sentinel, six head/tail lists,
-+A30 next pointer, +A40 layer, +0x5C active count and the +0x1184 age timer.
-It uses the real BulletFrame Update provider, which remains a separate
-1804B frontier. The pool's running timer has independently read widened
-0.99f / float 1.01 / double 1.0 payloads; no shared timer source was changed.
-
-To resume the saved source after inspection:
+For work confined to the two pool-frame owners:
 
 ```bash
-git apply --check .analysis/handoff-2026-12-03/bullet-pool-frame-wip.patch
-git apply .analysis/handoff-2026-12-03/bullet-pool-frame-wip.patch
+nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --unit bullet-pool-update --unit bullet-pool-calc
 ```
 
-The four original files are also under
-`.analysis/handoff-2026-12-03/source-snapshot/`; `WIP-RECOVERY.txt` records the
-base commit, patch hash and commands. After a meaningful source edit, build
-only this private context:
-
-```bash
-nice -n 10 scripts/repo-python .analysis/bullet-pool-frame/build.py
-```
-
-Before accepting a shared BulletFrame header change, finish
-`.analysis/bullet-pool-frame/affected-scope.json`: **six existing owners / four
-families**, including three accepted owners (158B angular acceleration, 81B
-bottom reflection and 347B reflection step). The pending affected replay was
-not run before handoff. Restoring the committed header leaves the published
-source state unchanged.
-
-Target evidence is in `.analysis/bullet-pool-frame/`: `update-span.txt`,
-`callback-spans.txt`, `owner-review.txt`, `timer-constants.txt` and
-`draw-constants.txt`. Preserve the full 281B physical extent, including nine
-internal alignment bytes; Ghidra's sparse body contains only 272B. The
-callback database entry at 0x004091BE is only the tail of the full 40B owner.
 Adjacent renderers are 416B at 0x00408E70 and 387B at 0x00409010; the draw
-adapter is 29B at 0x004091D0. Their source has not been added. Drawing uses
-x + 128 + 192, y + 16 and float pi/2, not an assumed adjacent-game viewport.
+callback is 29B at 0x004091D0. See `owner-review.txt`, `callback-spans.txt`
+and `draw-constants.txt` in `.analysis/bullet-pool-frame/`. Both renderers
+use x + 128 + 192, y + 16 and float pi/2, and call the real `AnmVm::Draw`
+frontier with the VM in EAX and manager on the stack. Preserve the physical
+loop alignment bytes and review the complete caller ABI.
 
 ## Other maintained frontiers
 
