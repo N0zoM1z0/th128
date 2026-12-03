@@ -10472,6 +10472,31 @@ Private evidence: `.analysis/enemy-extension-opcodes/rank-count-canonical/`
 (`replay.log`, `case-diagnostic.txt`), `rank-pair-writes/case-sizes.txt`,
 and `arg0-flat-address/address-trial.log`.
 
+### Absolute spawn keeps its own decodes when EX records use their indexes
+
+JP v1.00a / VC10 RTM `/GL`, dispatcher `0x00417FF0`: in `0x101`,
+resolve the next operand's context and mask after decoding HP, before
+storing HP. This keeps both independent inline reads and restores the
+**362B** span. Without this ordering, a change in other opcodes can fold
+both reads into the relative-spawn path. `0x104/0x105` now put the shared
+placement tail in the `0x104` arm; `0x105` still duplicates the fourth
+operand's decode. Their current spans are **351/356B** and **134/101B**.
+
+Use separate shooter and command indexes for `0x1FD` and `0x219`, rather
+than forming a command reference before the getters. Both emit the target
+spans (**156B**, **241B**) and all 20 getter call offsets and identities.
+The longer case also recovers the separate `(commandIndex + 0x1C) * 0x2C`
+address computation for its third float store. This is evidence of the
+compiler's address reassociation, not an extra command or a new field.
+
+Cold dispatcher: **18,520/18,784B**, 834 candidate fields, **522/522** direct
+and **13/13** indirect calls, frame `0x490/0x470`. Aggregate counts still
+hide displaced and differently bound sites. The 11B hook passes; the
+complete dispatcher remains nonexact. The other cold consumers are the
+bullet EX, laser factory, and curve-laser families. See private
+`.analysis/enemy-extension-opcodes/spawn-ex-canonical/` (`replay.log`,
+`focused-fields.txt`) and `spawn-mask-order-plus-flagged/`.
+
 ### Real operand providers and the private EAX/ECX interface
 
 With only address anchors, the dispatcher passes the enemy and operand

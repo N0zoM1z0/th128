@@ -160,9 +160,9 @@ __forceinline int *ReadEnemyIntArg0Ptr(const EnemyExtensionData *owner)
 {
     return ReadEnemyIntArg0Ptr(Args(owner));
 }
-__forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int value)
+__forceinline int DecodeInlineSpawnIntIf(EclRunContext *context, bool indirect, int value)
 {
-    if ((context->curInstr->paramMask & (1 << index)) != 0)
+    if (indirect)
     {
         if (value >= 0)
         {
@@ -193,6 +193,10 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
         }
     }
     return value;
+}
+__forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int value)
+{
+    return DecodeInlineSpawnIntIf(context, (context->curInstr->paramMask & (1 << index)) != 0, value);
 }
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
 {
@@ -375,7 +379,6 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     EspSpawnData spawn;
     EclArgEnemyView *const spawnArgs = reinterpret_cast<EclArgEnemyView *>(this);
     int nameWords;
-    int singleSpawnHp;
     int animationSlot;
     AnmId *selectedAnimation;
     CoreMotionState *ellipseMotion;
@@ -428,17 +431,22 @@ case 0x10a:
         break;
     // fall through
 case 0x101:
+{
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
-    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    const int hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    EclRunContext *const fieldContext = vm->activeContext;
+    const bool indirect = (fieldContext->curInstr->paramMask & (1 << 4)) != 0;
+    spawn.hp = hp;
+    spawn.field0C = DecodeInlineSpawnIntIf(fieldContext, indirect, instruction->iargs[nameWords + 3]);
     spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
     break;
+}
 
 case 0x10f:
     if (g_EnemyExtensionManager->bosses[0] != 0)
@@ -471,10 +479,7 @@ case 0x104:
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
-    singleSpawnHp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-}
-FinishFlaggedSpawn:
-    spawn.hp = singleSpawnHp;
+    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
     spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
     spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
@@ -482,17 +487,26 @@ FinishFlaggedSpawn:
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
     break;
+}
 case 0x10c:
     if (g_EnemyExtensionManager->bosses[0] != 0)
         break;
     // fall through
 case 0x105:
+{
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
-    singleSpawnHp = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
-    goto FinishFlaggedSpawn;
+    spawn.hp = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
+    spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
+    spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.flag20 = 1;
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
+}
 
 case 0x102:
     animationResourceIndex = ReadEnemyIntArg(0, this);
@@ -1635,30 +1649,30 @@ case 0x1fc:
 }
 case 0x1fd:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    EnemyShooterCommand &command = shooter.commands[ReadEnemyIntArg(1, this)];
-    command.asyncFlag = ReadEnemyIntArg(2, this);
-    command.type = ReadEnemyIntArg(3, this);
-    command.operand[0] = ReadEnemyIntArg(4, this);
-    command.operand[1] = ReadEnemyIntArg(5, this);
-    command.r = ReadEnemyFloatArg(6, this);
-    command.s = ReadEnemyFloatArg(7, this);
+    const int shooterIndex = ReadEnemyIntArg(0, this);
+    const int commandIndex = ReadEnemyIntArg(1, this);
+    shooters[shooterIndex].commands[commandIndex].asyncFlag = ReadEnemyIntArg(2, this);
+    shooters[shooterIndex].commands[commandIndex].type = ReadEnemyIntArg(3, this);
+    shooters[shooterIndex].commands[commandIndex].operand[0] = ReadEnemyIntArg(4, this);
+    shooters[shooterIndex].commands[commandIndex].operand[1] = ReadEnemyIntArg(5, this);
+    shooters[shooterIndex].commands[commandIndex].r = ReadEnemyFloatArg(6, this);
+    shooters[shooterIndex].commands[commandIndex].s = ReadEnemyFloatArg(7, this);
     break;
 }
 case 0x219:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    EnemyShooterCommand &command = shooter.commands[ReadEnemyIntArg(1, this)];
-    command.asyncFlag = ReadEnemyIntArg(2, this);
-    command.type = ReadEnemyIntArg(3, this);
-    command.operand[0] = ReadEnemyIntArg(4, this);
-    command.operand[1] = ReadEnemyIntArg(5, this);
-    command.operand[2] = ReadEnemyIntArg(6, this);
-    command.operand[3] = ReadEnemyIntArg(7, this);
-    command.r = ReadEnemyFloatArg(8, this);
-    command.s = ReadEnemyFloatArg(9, this);
-    command.a = ReadEnemyFloatArg(10, this);
-    command.b = ReadEnemyFloatArg(11, this);
+    const int shooterIndex = ReadEnemyIntArg(0, this);
+    const int commandIndex = ReadEnemyIntArg(1, this);
+    shooters[shooterIndex].commands[commandIndex].asyncFlag = ReadEnemyIntArg(2, this);
+    shooters[shooterIndex].commands[commandIndex].type = ReadEnemyIntArg(3, this);
+    shooters[shooterIndex].commands[commandIndex].operand[0] = ReadEnemyIntArg(4, this);
+    shooters[shooterIndex].commands[commandIndex].operand[1] = ReadEnemyIntArg(5, this);
+    shooters[shooterIndex].commands[commandIndex].operand[2] = ReadEnemyIntArg(6, this);
+    shooters[shooterIndex].commands[commandIndex].operand[3] = ReadEnemyIntArg(7, this);
+    shooters[shooterIndex].commands[commandIndex].r = ReadEnemyFloatArg(8, this);
+    shooters[shooterIndex].commands[commandIndex].s = ReadEnemyFloatArg(9, this);
+    shooters[shooterIndex].commands[commandIndex].a = ReadEnemyFloatArg(10, this);
+    shooters[shooterIndex].commands[commandIndex].b = ReadEnemyFloatArg(11, this);
     break;
 }
 case 0x21a:
