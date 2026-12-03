@@ -1549,6 +1549,8 @@ th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
 th128::AsciiStartup::ScalarDeletingDestructor
 th128::AwardGuiStageBonus
+th128::BindPreparedBulletAnimation
+th128::BulletFrameOwner::ProcessExInstructions
 th128::BulletFrameOwner::ReflectBottomWall
 th128::BulletFrameOwner::StepExFlag1
 th128::BulletFrameOwner::StepExFlag40
@@ -1559,6 +1561,7 @@ th128::BulletPoolFrame::Update
 th128::Bz2LzssAddString
 th128::CalcAsciiFrame
 th128::CalcAsciiPopups
+th128::CancelBulletImmediately
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
@@ -1718,6 +1721,7 @@ th128::SceneSecondaryDrawCallback
 ScreenshotDebugLog
 th128::SetStageValueTimer
 th128::ShootEnemyVolley
+th128::ShootSingleEnemyBullet
 th128::ShowNumericPopup
 th128::StageFogStep::Step
 th128::StartGuiDialog

@@ -37798,13 +37798,233 @@ linkages = [
   { offset = 25, type = "REL32", symbol = "?Draw@BulletPoolFrame@th128@@QAEHXZ", target = 0x00408E70 },
 ]
 
+[units.bullet-shoot-single]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletCommands.cpp"
+support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp", "src/BulletFrame.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmBindPrepared.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallBatchA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/CardIceHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletCommands"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyExtensionProbe@4"
+functions = ["th128::ShootSingleEnemyBullet"]
+symbol = "?ShootSingleEnemyBullet@th128@@YGHPAUEnemyExtensionBullets@1@PAUEnemyShooter@1@HHM@Z"
+target_address = 0x004091F0
+size = 2196
+linkages = [
+  { offset = 308, type = "DIR32", local = true, target = 0x00409A38 },
+  { offset = 360, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 372, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 386, type = "DIR32", symbol = "__real@bff0000000000000", target = 0x004A68E8 },
+  { offset = 426, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 448, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 490, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 512, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A6580 },
+  { offset = 529, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 567, type = "DIR32", symbol = "?g_BulletLaunchRng@th128@@3URng@@A", target = 0x004D2AE0 },
+  { offset = 578, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
+  { offset = 594, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 600, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A6790 },
+  { offset = 634, type = "DIR32", symbol = "?g_BulletLaunchRng@th128@@3URng@@A", target = 0x004D2AE0 },
+  { offset = 645, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
+  { offset = 661, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 667, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A6790 },
+  { offset = 707, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 718, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 748, type = "DIR32", symbol = "?g_BulletLaunchRng@th128@@3URng@@A", target = 0x004D2AE0 },
+  { offset = 759, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
+  { offset = 775, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 781, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A6790 },
+  { offset = 786, type = "DIR32", symbol = "?g_BulletLaunchRng@th128@@3URng@@A", target = 0x004D2AE0 },
+  { offset = 821, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
+  { offset = 837, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
+  { offset = 843, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x004A6790 },
+  { offset = 896, type = "REL32", symbol = "?AddAngles@th128@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 976, type = "REL32", symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z", target = 0x0040D110 },
+  { offset = 1018, type = "DIR32", symbol = "__real@3dcccccd", target = 0x004A6AA0 },
+  { offset = 1039, type = "DIR32", symbol = "?g_Ow7Player@th128@@3PAUOw7Player@1@A", target = 0x004B8A80 },
+  { offset = 1139, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 1315, type = "REL32", symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z", target = 0x0040D110 },
+  { offset = 1372, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 1382, type = "DIR32", symbol = "?ZcaGetBulletParam16@@YIHPAUZcaBullet@@H@Z", target = 0x0040CCB0 },
+  { offset = 1411, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0 },
+  { offset = 1416, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 1430, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 1457, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 284, target = 0x004B24D0 },
+  { offset = 1466, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 1489, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 284, target = 0x004B24D0 },
+  { offset = 1500, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 1513, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0 },
+  { offset = 1533, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 272, target = 0x004B24D0 },
+  { offset = 1549, type = "DIR32", local = true, target = 0x00409A5C },
+  { offset = 1574, type = "DIR32", symbol = "?g_BulletLaunchSpriteByColor@th128@@3PAHA", target = 0x004B4C30 },
+  { offset = 1643, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 16, target = 0x004B24D0 },
+  { offset = 1702, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 268, target = 0x004B24D0 },
+  { offset = 1744, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 260, target = 0x004B24D0 },
+  { offset = 1779, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 264, target = 0x004B24D0 },
+  { offset = 1920, type = "DIR32", symbol = "__real@4010000000000000", target = 0x004A6680 },
+  { offset = 2034, type = "REL32", symbol = "?ProcessExInstructions@BulletFrameOwner@th128@@QAEXXZ", target = 0x00409A90 },
+  { offset = 2042, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 2062, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 2120, type = "DIR32", local = true, target = 0x00409328 },
+  { offset = 2124, type = "DIR32", local = true, target = 0x00409328 },
+  { offset = 2128, type = "DIR32", local = true, target = 0x00409395 },
+  { offset = 2132, type = "DIR32", local = true, target = 0x004093A1 },
+  { offset = 2136, type = "DIR32", local = true, target = 0x004093D5 },
+  { offset = 2140, type = "DIR32", local = true, target = 0x004093E1 },
+  { offset = 2144, type = "DIR32", local = true, target = 0x00409423 },
+  { offset = 2148, type = "DIR32", local = true, target = 0x00409466 },
+  { offset = 2152, type = "DIR32", local = true, target = 0x004094D8 },
+  { offset = 2156, type = "DIR32", local = true, target = 0x00409801 },
+  { offset = 2160, type = "DIR32", local = true, target = 0x00409810 },
+  { offset = 2164, type = "DIR32", local = true, target = 0x00409822 },
+  { offset = 2168, type = "DIR32", local = true, target = 0x0040982E },
+  { offset = 2172, type = "DIR32", local = true, target = 0x0040983A },
+  { offset = 2176, type = "DIR32", local = true, target = 0x0040988C },
+  { offset = 2180, type = "DIR32", local = true, target = 0x00409846 },
+  { offset = 2184, type = "DIR32", local = true, target = 0x00409867 },
+  { offset = 2188, type = "DIR32", local = true, target = 0x00409873 },
+  { offset = 2192, type = "DIR32", local = true, target = 0x0040987F },
+]
+
+[units.bullet-ex-process-commands]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletCommands.cpp"
+support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp", "src/BulletFrame.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmBindPrepared.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallBatchA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/CardIceHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletCommands"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyExtensionProbe@4"
+functions = ["th128::BulletFrameOwner::ProcessExInstructions"]
+symbol = "?ProcessExInstructions@BulletFrameOwner@th128@@QAEXXZ"
+target_address = 0x00409A90
+size = 3680
+data_spans = [{ offset = 3560, size = 64 }]
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 58, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A6718 },
+  { offset = 66, type = "DIR32", symbol = "__real@408ef00000000000", target = 0x004A6AD0 },
+  { offset = 184, type = "DIR32", local = true, target = 0x0040A878 },
+  { offset = 191, type = "DIR32", local = true, target = 0x0040A860 },
+  { offset = 217, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 292, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 324, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 366, type = "REL32", symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z", target = 0x0040D110 },
+  { offset = 398, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 446, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 484, type = "DIR32", local = true, target = 0x0040A8B8 },
+  { offset = 544, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 593, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 612, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 649, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 684, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x004A6A30 },
+  { offset = 729, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 873, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 966, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 260, target = 0x004B24D0 },
+  { offset = 1004, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 264, target = 0x004B24D0 },
+  { offset = 1029, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0 },
+  { offset = 1052, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 1062, type = "DIR32", symbol = "?ZcaGetBulletParam16@@YIHPAUZcaBullet@@H@Z", target = 0x0040CCB0 },
+  { offset = 1079, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 1094, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0 },
+  { offset = 1102, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 1116, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 1144, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 284, target = 0x004B24D0 },
+  { offset = 1153, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 1177, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 284, target = 0x004B24D0 },
+  { offset = 1188, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 1207, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 272, target = 0x004B24D0 },
+  { offset = 1223, type = "DIR32", local = true, target = 0x0040A8C8 },
+  { offset = 1259, type = "DIR32", symbol = "?g_BulletLaunchSpriteByColor@th128@@3PAHA", target = 0x004B4C30 },
+  { offset = 1337, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", addend = 16, target = 0x004B24D0 },
+  { offset = 1403, type = "REL32", symbol = "?SetInterrupt2@CardAnmVmMini@@QAEXXZ", target = 0x0040D0A0 },
+  { offset = 1472, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 1528, type = "REL32", symbol = "?CancelBulletImmediately@th128@@YAHPAUBulletFrameOwner@1@@Z", target = 0x0040BE50 },
+  { offset = 1614, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+  { offset = 1642, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 1860, type = "REL32", symbol = "?ShootEnemyVolley@th128@@YAHPAUEnemyShooter@1@@Z", target = 0x0040A8F0 },
+  { offset = 1884, type = "REL32", symbol = "?CancelBulletImmediately@th128@@YAHPAUBulletFrameOwner@1@@Z", target = 0x0040BE50 },
+  { offset = 2161, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 2265, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", target = 0x004D2E54 },
+  { offset = 2276, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", addend = 4, target = 0x004D2E54 },
+  { offset = 2287, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", addend = 8, target = 0x004D2E54 },
+  { offset = 2298, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", target = 0x004D2E54 },
+  { offset = 2309, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", addend = 4, target = 0x004D2E54 },
+  { offset = 2320, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", addend = 8, target = 0x004D2E54 },
+  { offset = 2394, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 2487, type = "REL32", symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z", target = 0x0040D110 },
+  { offset = 2570, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 2639, type = "DIR32", symbol = "__real@408f380000000000", target = 0x004A6C08 },
+  { offset = 2656, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 2664, type = "REL32", symbol = "?AddAngles@th128@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 2694, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A6718 },
+  { offset = 2743, type = "REL32", symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z", target = 0x0040D110 },
+  { offset = 2909, type = "REL32", symbol = "?ResetBulletScaleTransition@th128@@YAXPAUAnmVmScalarTransition@@@Z", target = 0x0040CEA0 },
+  { offset = 2992, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 3062, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 3311, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 3380, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 3498, type = "REL32", symbol = "?SpawnEnemy@th128@@YGPAUEspEnemy@1@PBDPAUEspSpawnData@1@@Z", target = 0x00414FF0 },
+  { offset = 3526, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 3536, type = "DIR32", local = true, target = 0x00409B53 },
+  { offset = 3540, type = "DIR32", local = true, target = 0x00409B7A },
+  { offset = 3544, type = "DIR32", local = true, target = 0x00409C27 },
+  { offset = 3548, type = "DIR32", local = true, target = 0x00409C5D },
+  { offset = 3552, type = "DIR32", local = true, target = 0x00409D9D },
+  { offset = 3556, type = "DIR32", local = true, target = 0x00409DD5 },
+  { offset = 3624, type = "DIR32", local = true, target = 0x00409C78 },
+  { offset = 3628, type = "DIR32", local = true, target = 0x00409CD6 },
+  { offset = 3632, type = "DIR32", local = true, target = 0x00409D00 },
+  { offset = 3636, type = "DIR32", local = true, target = 0x00409D25 },
+  { offset = 3640, type = "DIR32", local = true, target = 0x00409F5B },
+  { offset = 3644, type = "DIR32", local = true, target = 0x00409F71 },
+  { offset = 3648, type = "DIR32", local = true, target = 0x00409F87 },
+  { offset = 3652, type = "DIR32", local = true, target = 0x00409F93 },
+  { offset = 3656, type = "DIR32", local = true, target = 0x00409F9F },
+  { offset = 3660, type = "DIR32", local = true, target = 0x00409FAB },
+  { offset = 3664, type = "DIR32", local = true, target = 0x00409FB7 },
+  { offset = 3668, type = "DIR32", local = true, target = 0x00409FD5 },
+  { offset = 3672, type = "DIR32", local = true, target = 0x00409FE1 },
+  { offset = 3676, type = "DIR32", local = true, target = 0x00409FED },
+]
+
+[units.bullet-ex-cancel-immediately]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletCommands.cpp"
+support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp", "src/BulletFrame.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/AnmBindPrepared.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallBatchA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/CardIceHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletCommands"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyExtensionProbe@4"
+functions = ["th128::CancelBulletImmediately"]
+symbol = "?CancelBulletImmediately@th128@@YAHPAUBulletFrameOwner@1@@Z"
+target_address = 0x0040BE50
+size = 366
+linkages = [
+  { offset = 131, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 159, type = "REL32", symbol = "?Create@EnemyWorldAnimationResource@th128@@QAE?AUAnmId@@HHPBUCoreFloat3@@@Z", target = 0x00407EC0 },
+  { offset = 165, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 175, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 195, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 209, type = "DIR32", symbol = "?g_Zc11CamPos@@3UZc11Float3@@A", target = 0x004D2E54 },
+  { offset = 243, type = "DIR32", symbol = "__real@4024000000000000", target = 0x004A6738 },
+  { offset = 269, type = "REL32", symbol = "?Zc11InitBulletTimer@@YGXPAUZc11BulletObj@@PBUZc11Float3@@1HE@Z", target = 0x0040D1A0 },
+  { offset = 320, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]
+
 [units.enemy-extension-dispatch]
 frontier = true # Full owner is sized; its linkage declaration is not yet complete.
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37819,8 +38039,9 @@ linkages = []
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37837,8 +38058,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37865,8 +38087,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37893,8 +38116,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37954,8 +38178,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/BulletCommands.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemySpawn.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/PlayerOptions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/OpusWave07.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/BulletCommands.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmBindPrepared.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/Rng.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallBatchA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/CardIceHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZeroCallMedium11.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"] }
+normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]

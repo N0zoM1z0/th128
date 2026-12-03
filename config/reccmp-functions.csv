@@ -214,6 +214,8 @@ th128::BulletPoolFrame::Update,0x00408D50,function
 th128::BulletPoolFrame::Draw,0x00408E70,function
 th128::Ow22BulletCalc,0x004091A0,function
 th128::Ow22BulletDraw,0x004091D0,function
+th128::ShootSingleEnemyBullet,0x004091F0,function
+th128::BulletFrameOwner::ProcessExInstructions,0x00409A90,function
 th128::ShootEnemyVolley,0x0040A8F0,function
 th128::BulletFrameOwner::StepExFlag1,0x0040AB10,function
 Bullet::AccelStep,0x0040AB90,function
@@ -225,6 +227,7 @@ th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
 th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
 th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
+th128::CancelBulletImmediately,0x0040BE50,function
 Bullet::StartCancel,0x0040BFC0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
@@ -1444,6 +1447,7 @@ SoundManager::SoundManager,0x004591D0,function
 th128::Zc8AnmSetSprite,0x00459220,function
 AnmResource::BindVmScript,0x004593B0,function
 AnmResource::BindVmAtPosition,0x004594C0,function
+th128::BindPreparedBulletAnimation,0x004595F0,function
 th128::BindVmScriptKeepState,0x004596F0,function
 CbgLoadMapFile,0x00459820,function
 AnmVm::ResolveFloatOperand,0x00459900,function

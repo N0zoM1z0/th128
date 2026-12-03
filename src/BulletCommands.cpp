@@ -1,0 +1,613 @@
+#include "BulletLaunchViews.hpp"
+#include "AnmManager.hpp"
+#include "AngleMath.hpp"
+#include "CardIceHelpers.hpp"
+#include "EnemyDeath.hpp"
+#include "EnemySpawn.hpp"
+#include "OpusWave07.hpp"
+#include "Rng.hpp"
+#include "SoundManager.hpp"
+#include "UpdateTimer.hpp"
+#include "ZeroCallBatchA.hpp"
+#include "ZeroCallMedium11.hpp"
+
+#include <string.h>
+
+namespace th128 {
+
+// The scalar reset at 0x0040CEA0 is internal to the ANM source today.
+void ResetBulletScaleTransition(AnmVmScalarTransition *transition);
+
+namespace {
+struct BulletCommandState {
+    float initialSpeedClock;                 // +D8C
+    unsigned char unknownD90[0x14];
+    ZunTimer accelTimer;                     // +DA4
+    float accelSpeed, accelAngle;
+    unsigned char unknownDC0[0x0C];
+    ZunVec3 acceleration;
+    int accelDuration;
+    unsigned char unknownDDC[0x58];
+    ZunTimer turnTimer;                      // +E34
+    float turnSpeed, turnAngle;
+    unsigned char unknownE50[0x18];
+    int turnDuration, turnRepeat, turnCount, turnMode, turnBasis;
+    unsigned char unknownE7C[0xC4];
+    int frameCounter, frameInterval, frameLimit; // +F40
+    unsigned char unknownF4C[0x50];
+    ZunTimer moveToTimer;                    // +F9C
+    float moveToInitialSpeed;
+    unsigned char unknownFB4[0x10];
+    ZunVec3 moveToTarget;
+    int moveToDuration, moveToMode;
+    unsigned char unknownFD8[0x0C];
+    ZunTimer timedMoveTimer;                 // +FE4
+    float timedMoveSpeed, timedMoveAngle;
+    unsigned char unknown1000[0x0C];
+    ZunVec3 timedMovement;
+    int timedMoveDuration;
+    unsigned char unknown101C[0x10];
+    ZunTimer speedToTimer;                   // +102C
+    float speedToAcceleration, speedToAngle;
+    unsigned char unknown1048[0x0C];
+    ZunVec3 speedToVector;
+    int speedToDuration;
+    unsigned char unknown1064[0x10];
+    ZunTimer delayTimer;                     // +1074
+    unsigned char unknown1088[0x20];
+    int delayMode;
+    unsigned char unknown10AC[0x24];
+    float savedSpeed, savedHeading;           // +10D0
+    ZunVec3 savedPosition;
+    unsigned char unknown10E4[0x24];
+    AnmVmVectorTransition moveToTransition;   // +1108
+};
+typedef char BulletCommandStateSize[sizeof(BulletCommandState) == 0x1154 - 0xD8C ? 1 : -1];
+typedef char BulletCommandMoveOffset[offsetof(BulletCommandState, moveToTimer) == 0xF9C - 0xD8C ? 1 : -1];
+typedef char BulletCommandDelayOffset[offsetof(BulletCommandState, delayMode) == 0x10A8 - 0xD8C ? 1 : -1];
+
+__forceinline AnmResource *ActiveBulletResource()
+{
+    return reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
+}
+
+__forceinline float AimFromBullet(const ZunVec3 &position)
+{
+    return Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&position));
+}
+
+__forceinline float ResolveCommandAngle(const BulletFrameOwner &bullet, float angle)
+{
+    if ((double)angle <= -990.0)
+        return bullet.heading;
+    if ((double)angle >= 990.0)
+        return AimFromBullet(bullet.position);
+    return angle;
+}
+
+__forceinline void SetBulletCommandTimer(ZunTimer &timer, int value)
+{
+    timer.Initialize();
+    timer.current = value;
+    timer.previous = value - 1;
+    timer.currentF = (float)value;
+}
+
+__forceinline void SetBulletPolar(ZunVec3 &out, float angle, float speed)
+{
+    reinterpret_cast<BulletPolarVelocity *>(&out)->SetPolar(angle, speed);
+}
+
+__forceinline void InterruptBulletVm(AnmVm &vm, short interrupt)
+{
+    if (vm.stopCallback != NULL)
+        vm.stopCallback(&vm, interrupt);
+    vm.currentFrame = interrupt;
+}
+}
+
+__declspec(noinline) int CancelBulletImmediately(BulletFrameOwner *bullet)
+{
+    if (bullet->state != 2 && bullet->state != 1)
+        return 0;
+    bullet->state = 3;
+    InterruptBulletVm(bullet->animation, 1);
+    if (bullet->shadow.flags & 1U)
+        InterruptBulletVm(bullet->shadow, 1);
+    if (bullet->cancelScript >= 0)
+    {
+        AnmId id = reinterpret_cast<EnemyWorldAnimationResource *>(ActiveBulletResource())->Create(
+            23, bullet->cancelScript, reinterpret_cast<const CoreFloat3 *>(&bullet->position));
+        AnmVm *effect = g_AnmManager->GetVmById(id);
+        const Zc11Float3 step = {
+            bullet->velocity.x * g_TimeScale, bullet->velocity.y * g_TimeScale, bullet->velocity.z * g_TimeScale
+        };
+        const Zc11Float3 movement = {
+            (float)(step.x * 10.0), (float)(step.y * 10.0), (float)(step.z * 10.0)
+        };
+        Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect), &movement, &g_Zc11CamPos, 30, 6);
+    }
+    SetBulletCommandTimer(bullet->age, 0);
+    return 1;
+}
+
+void BulletFrameOwner::ProcessExInstructions()
+{
+    BulletCommandState &commands = *reinterpret_cast<BulletCommandState *>(&unknownD70[0x1C]);
+    EnemyShooterCommand *descriptors = reinterpret_cast<EnemyShooterCommand *>(unknownA44);
+    int &cursor = reinterpret_cast<int &>(unknownA3C);
+    while (cursor < 18)
+    {
+        const int index = cursor;
+        const EnemyShooterCommand &command = descriptors[index];
+        const unsigned int type = command.type;
+        if (type == 0 || (command.asyncFlag == 0 && (exFlags & ~0x100U) != 0) || (type & exFlags) != 0)
+            return;
+
+        switch (type)
+        {
+        case 1:
+            exFlags |= 1U;
+            SetUpdateTimerCurrent(&initialSpeedTimer, 0);
+            commands.initialSpeedClock = 0.0f;
+            break;
+        case 4:
+            exFlags |= 4U;
+            commands.accelSpeed = command.r;
+            commands.accelAngle = ResolveCommandAngle(*this, command.s);
+            SetUpdateTimerCurrent(&commands.accelTimer, 0);
+            commands.accelDuration = command.operand[0];
+            SetBulletPolar(commands.acceleration, commands.accelAngle, commands.accelSpeed);
+            goto PlayCommandSound;
+        case 8:
+            exFlags |= 8U;
+            angularAcceleration = command.r;
+            angularVelocity = command.s;
+            SetUpdateTimerCurrent(&angularTimer, 0);
+            angularDuration = command.operand[0];
+        PlayCommandSound:
+            if (cursor != 0 && exSound >= 0)
+                g_SoundManager.PlaySfx(exSound);
+            break;
+        case 0x10:
+            exFlags |= type;
+            switch (command.operand[3])
+            {
+            case 0:
+                commands.turnAngle = ResolveCommandAngle(*this, command.r);
+                break;
+            case 1:
+                commands.turnAngle = NormalizeAngle(AimFromBullet(commands.savedPosition) + command.r);
+                break;
+            case 2:
+                commands.turnAngle = NormalizeAngle(commands.savedHeading + command.r);
+                break;
+            case 3:
+                commands.turnAngle = command.r;
+                break;
+            }
+            commands.turnSpeed = (double)command.s > -999.0 ? command.s : speed;
+            SetUpdateTimerCurrent(&commands.turnTimer, 0);
+            commands.turnDuration = command.operand[0];
+            commands.turnRepeat = command.operand[1];
+            commands.turnCount = 0;
+            commands.turnMode = command.operand[2];
+            commands.turnBasis = command.operand[3];
+            break;
+        case 0x40:
+            exFlags |= type;
+            bounceSpeed = command.r;
+            bounceLimit = command.operand[0];
+            bounceCount = 0;
+            bounceMask = command.operand[1];
+            break;
+        case 0x80:
+            cooldown = command.operand[0];
+            break;
+        case 0x100:
+            exFlags |= type;
+            SetBulletCommandTimer(commands.delayTimer, command.operand[0]);
+            commands.delayMode = command.operand[1];
+            break;
+        case 0x200:
+        {
+            BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(unknown11AC);
+            identity.type = (short)command.operand[0];
+            identity.color = (short)(command.operand[1] & 0x7FFF);
+            const BulletLaunchType &selected = g_BulletLaunchTypes[command.operand[0]];
+            hitbox.y = selected.hitboxRadius;
+            hitbox.x = hitbox.y;
+            *reinterpret_cast<float *>(unknownA00) = selected.shapeScale;
+            identity.info = &g_BulletLaunchTypes[identity.type];
+            layer = identity.info->layer;
+            animation.ResetForReuse();
+            animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
+            animation.unknown4E4 = reinterpret_cast<unsigned int>(this);
+            BindPreparedBulletAnimation(ActiveBulletResource(), selected.mainScript, &animation);
+            flags |= 0x10U;
+            shadow.ResetForReuse();
+            shadow.flags &= ~1U;
+            if (selected.shadowScript != 0)
+            {
+                shadow.flags |= 1U;
+                BindPreparedBulletAnimation(ActiveBulletResource(), selected.shadowScript, &shadow);
+            }
+            switch (g_BulletLaunchTypes[identity.type].spriteMode)
+            {
+            case 0: cancelScript = identity.color * 2 + 4; break;
+            case 1: cancelScript = g_BulletLaunchSpriteByColor[identity.color]; break;
+            case 2: cancelScript = -1; goto UseFixedSprite;
+            case 3: cancelScript = 16; break;
+            case 4: cancelScript = 6; break;
+            case 5: cancelScript = 12; break;
+            case 6: cancelScript = g_BulletLaunchTypes[identity.type].colorSprites[identity.color * 4]; goto UseFixedSprite;
+            case 7: cancelScript = 0x177; goto UseFixedSprite;
+            case 8: cancelScript = 0x173; goto UseFixedSprite;
+            case 9:
+                cancelScript = 0x17D;
+            UseFixedSprite:
+                flags |= 0x10U;
+                break;
+            }
+            if (command.operand[1] & 0x8000)
+                reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt2();
+            break;
+        }
+        case 0x400:
+            CancelBulletImmediately(this);
+            break;
+        case 0x800:
+            g_SoundManager.PlaySfxWithPan(command.operand[0], position.x);
+            break;
+        case 0x1000:
+            exFlags |= 0x1000U;
+            commands.frameInterval = command.operand[0];
+            commands.frameCounter = 0;
+            commands.frameLimit = command.operand[1];
+            break;
+        case 0x2000:
+        {
+            EnemyShooter shooter;
+            memset(&shooter, 0, sizeof(shooter));
+            shooter.angle1 = command.r;
+            shooter.angle2 = command.s;
+            shooter.position.x = position.x;
+            shooter.position.y = position.y;
+            shooter.position.z = position.z;
+            const unsigned int packed = command.operand[0];
+            const bool erase = (packed & 0x80000000U) != 0;
+            shooter.type = (packed >> 16) & 0xFF;
+            shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
+            shooter.field378 = packed & 0xFF;
+            shooter.color = (signed char)(packed >> 8);
+            shooter.ways = (short)command.operand[1];
+            cursor = index + 1;
+            const EnemyShooterCommand &motion = descriptors[index + 1];
+            shooter.layers = (short)motion.operand[0];
+            shooter.speed1 = motion.r;
+            memcpy(&shooter.distance, &motion.operand[1], sizeof(shooter.distance));
+            shooter.speed2 = motion.s;
+            shooter.field374 = -1;
+            memcpy(shooter.commands, descriptors, sizeof(shooter.commands));
+            ShootEnemyVolley(&shooter);
+            ++cursor;
+            if (!erase)
+                continue;
+            CancelBulletImmediately(this);
+            break;
+        }
+        case 0x8000:
+            *reinterpret_cast<int *>(&unknownA00[4]) = command.operand[0];
+            cursor = index + 1;
+            continue;
+        case 0x10000:
+            cursor = command.operand[0];
+            continue;
+        case 0x20000:
+        {
+            exFlags |= 0x20000U;
+            commands.moveToTarget.x = command.r;
+            commands.moveToTarget.y = command.s;
+            if (command.operand[1] & 0x100)
+                commands.moveToTarget += position;
+            commands.moveToInitialSpeed = speed;
+            commands.moveToTarget.z = 0.0f;
+            commands.moveToDuration = command.operand[0];
+            commands.moveToMode = command.operand[1] & 0xFF;
+            SetBulletCommandTimer(commands.moveToTimer, 0);
+            AnmVmVectorTransition &transition = commands.moveToTransition;
+            memcpy(transition.values, &position, sizeof(position));
+            memcpy(transition.values + 3, &commands.moveToTarget, sizeof(commands.moveToTarget));
+            memcpy(transition.values + 6, &g_Zc11CamPos, sizeof(g_Zc11CamPos));
+            memcpy(transition.values + 9, &g_Zc11CamPos, sizeof(g_Zc11CamPos));
+            transition.duration = command.operand[0];
+            transition.mode = command.operand[1] & 0xFF;
+            SetBulletCommandTimer(transition.timer, 0);
+            break;
+        }
+        case 0x40000:
+            if ((double)command.r >= 990.0)
+            {
+                const float offset = (float)((double)command.r - 999.0);
+                heading = AddAngles(AimFromBullet(position), offset);
+            }
+            else if ((double)command.r >= -990.0)
+                heading = command.r;
+            if ((double)command.s >= -990.0)
+                speed = command.s;
+            SetBulletPolar(velocity, heading, speed);
+            break;
+        case 0x80000:
+            exFlags |= type;
+            SetBulletPolar(commands.timedMovement, command.r, command.s);
+            commands.timedMovement.z = 0.0f;
+            commands.timedMoveAngle = command.r;
+            commands.timedMoveSpeed = command.s;
+            commands.timedMoveDuration = command.operand[0];
+            SetBulletCommandTimer(commands.timedMoveTimer, 0);
+            break;
+        case 0x100000:
+            if (command.operand[0] != 0)
+                animation.flags = (animation.flags & ~0xC0U) | 0x20U;
+            else
+                animation.flags &= ~0xE0U;
+            break;
+        case 0x200000:
+            exFlags |= 0x200000U;
+            commands.speedToAcceleration = (command.r - speed) / command.operand[0];
+            commands.speedToAngle = ResolveCommandAngle(*this, command.s);
+            SetBulletCommandTimer(commands.speedToTimer, 0);
+            commands.speedToDuration = command.operand[0];
+            SetBulletPolar(commands.speedToVector, commands.speedToAngle, commands.speedToAcceleration);
+            goto PlayCommandSound;
+        case 0x400000:
+            exFlags |= type;
+            scaleTransition.values[0] = command.r;
+            scaleTransition.values[1] = command.s;
+            scaleTransition.values[2] = 0.0f;
+            scaleTransition.values[3] = 0.0f;
+            scaleTransition.duration = command.operand[0];
+            scaleTransition.mode = command.operand[1];
+            ResetBulletScaleTransition(&scaleTransition);
+            flags |= 0x40U;
+            break;
+        case 0x800000:
+            commands.savedHeading = heading;
+            commands.savedPosition.x = position.x;
+            commands.savedPosition.y = position.y;
+            commands.savedSpeed = speed;
+            commands.savedPosition.z = position.z;
+            cursor = index + 1;
+            continue;
+        case 0x1000000:
+        {
+            EspSpawnData spawn;
+            memset(&spawn, 0, sizeof(spawn));
+            spawn.pos.x = position.x;
+            spawn.pos.y = position.y;
+            spawn.pos.z = position.z;
+            spawn.hp = 10000;
+            memcpy(spawn.extra, command.operand, sizeof(command.operand));
+            memcpy(spawn.extra + 4, &command.r, 4 * sizeof(float));
+            SpawnEnemy(command.text, &spawn);
+            break;
+        }
+        case 0x80000000U:
+            if (command.operand[0] > 0)
+            {
+                exFlags |= type;
+                SetBulletCommandTimer(timeout, command.operand[0]);
+            }
+            break;
+        }
+        ++cursor;
+    }
+}
+
+extern Rng g_BulletLaunchRng;
+
+static __forceinline float LaunchRandomOffset(float span)
+{
+    const float unit = (float)((float)g_BulletLaunchRng.GetU32() * (1.0 / 4294967296.0));
+    return unit * span;
+}
+
+int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShooter *shooter,
+    int way, int layer, float aim)
+{
+    BulletPoolFrame *pool = reinterpret_cast<BulletPoolFrame *>(manager);
+    BulletFrameOwner *bullet = pool->cursor;
+    int checked = 0;
+    for (; checked < 2000; ++checked)
+    {
+        if (bullet->state == 0)
+            break;
+        ++bullet;
+        if (bullet->state == 6)
+            bullet = pool->entries;
+    }
+    if (checked >= 2000)
+        return 1;
+
+    float speed = shooter->speed1;
+    if (shooter->layers > 1)
+        speed -= (shooter->speed1 - shooter->speed2) * layer / (shooter->layers - 1);
+
+    const double halfTurn = (double)3.1415927410125732f;
+    const double fullTurn = (double)6.2831854820251465f;
+    float angle = 0.0f;
+    switch (shooter->aimMode)
+    {
+    case 0:
+    case 1:
+        if (shooter->ways & 1)
+            angle = (float)(((way + 1) / 2) * shooter->angle2 + 0.0);
+        else
+            angle = (float)((way / 2) * shooter->angle2 + shooter->angle2 * 0.5 + 0.0);
+        if (way & 1)
+            angle = (float)(angle * -1.0);
+        if (shooter->aimMode == 0)
+            angle += aim;
+        angle = shooter->angle1 + angle;
+        break;
+    case 2:
+        angle = (float)(aim + 0.0);
+        // Fall through: the centered ring uses the supplied aim only in mode 2.
+    case 3:
+        angle = (float)((way * fullTurn) / shooter->ways + angle);
+        angle += shooter->angle2 * layer + shooter->angle1;
+        break;
+    case 4:
+        angle = (float)(aim + 0.0);
+        // Fall through: modes 4 and 5 add a half-step offset to the ring.
+    case 5:
+        angle = (float)(halfTurn / shooter->ways + angle);
+        angle = (float)((way * fullTurn) / shooter->ways + angle);
+        angle += shooter->angle2 * layer + shooter->angle1;
+        break;
+    case 6:
+        angle = shooter->angle2 + LaunchRandomOffset(shooter->angle1 - shooter->angle2);
+        break;
+    case 7:
+        speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
+        angle = (float)((way * fullTurn) / shooter->ways + 0.0);
+        angle += shooter->angle2 * layer + shooter->angle1;
+        break;
+    case 8:
+        angle = shooter->angle2 + LaunchRandomOffset(shooter->angle1 - shooter->angle2);
+        speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
+        break;
+    }
+
+    bullet->speed = speed;
+    bullet->heading = AddAngles(angle, 0.0f);
+    bullet->position.x = shooter->position.x;
+    bullet->position.y = shooter->position.y;
+    bullet->position.z = shooter->position.z;
+    if (shooter->distance != 0.0f)
+    {
+        BulletPolarVelocity offset;
+        offset.SetPolar(bullet->heading, shooter->distance);
+        bullet->position.x = offset.x + bullet->position.x;
+        bullet->position.y += offset.y;
+    }
+    bullet->position.z = 0.1f;
+    const float cancelRadiusSquared = *reinterpret_cast<const float *>(&pool->unknown060);
+    if (cancelRadiusSquared > 0.0f)
+    {
+        const double dy = bullet->position.y - g_Ow7Player->pos.y;
+        const double dx = bullet->position.x - g_Ow7Player->pos.x;
+        const float distanceSquared = (float)(dx * dx + dy * dy);
+        if (cancelRadiusSquared > distanceSquared)
+            return -1;
+    }
+
+    bullet->flags |= 1U;
+    bullet->state = 1;
+    bullet->age.Initialize();
+    bullet->age.currentF = 0.0f;
+    bullet->age.current = 0;
+    bullet->age.previous = -1;
+    bullet->lifetime.Initialize();
+    bullet->lifetime.currentF = 0.0f;
+    bullet->lifetime.previous = -1;
+    bullet->lifetime.current = 0;
+    bullet->scale = 1.0f;
+    bullet->cooldown = 0;
+    bullet->scaleTransition.duration = 0;
+    reinterpret_cast<BulletPolarVelocity *>(&bullet->velocity)->SetPolar(angle, speed);
+
+    bullet->exFlags = shooter->flags36C;
+    BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(bullet->unknown11AC);
+    identity.color = (short)shooter->color;
+    identity.type = (short)shooter->type;
+    bullet->unknownA34 = 0;
+    bullet->flags = (bullet->flags & ~0xCU) | 2U;
+
+    bullet->animation.ResetForReuse();
+    bullet->animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
+    bullet->animation.unknown4E4 = reinterpret_cast<unsigned int>(bullet);
+    BindPreparedBulletAnimation(pool->resource, g_BulletLaunchTypes[shooter->type].mainScript, &bullet->animation);
+    bullet->flags |= 0x10U;
+    bullet->shadow.ResetForReuse();
+    bullet->shadow.flags &= ~1U;
+    if (g_BulletLaunchTypes[shooter->type].shadowScript != 0)
+    {
+        bullet->shadow.flags |= 1U;
+        BulletPoolFrame *current = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager);
+        BindPreparedBulletAnimation(current->resource, g_BulletLaunchTypes[shooter->type].shadowScript, &bullet->shadow);
+    }
+    identity.info = &g_BulletLaunchTypes[shooter->type];
+
+    switch (g_BulletLaunchTypes[shooter->type].spriteMode)
+    {
+    case 0:
+        bullet->cancelScript = shooter->color * 2 + 4;
+        break;
+    case 1:
+        bullet->cancelScript = g_BulletLaunchSpriteByColor[shooter->color];
+        break;
+    case 2:
+        bullet->cancelScript = -1;
+        goto UseFixedSprite;
+    case 3:
+        bullet->cancelScript = 16;
+        break;
+    case 4:
+        bullet->cancelScript = 6;
+        break;
+    case 6:
+        bullet->cancelScript = g_BulletLaunchTypes[identity.type].colorSprites[shooter->color * 4];
+        goto UseFixedSprite;
+    case 7:
+        bullet->cancelScript = 0x177;
+        goto UseFixedSprite;
+    case 8:
+        bullet->cancelScript = 0x173;
+        goto UseFixedSprite;
+    case 9:
+        bullet->cancelScript = 0x17D;
+    UseFixedSprite:
+        bullet->flags |= 0x10U;
+        break;
+    }
+
+    bullet->layer = g_BulletLaunchTypes[shooter->type].layer;
+    bullet->exSound = shooter->field374;
+    bullet->boundsGrace = 5;
+    const float radius = g_BulletLaunchTypes[shooter->type].hitboxRadius;
+    bullet->hitbox.y = radius;
+    bullet->hitbox.x = radius;
+    *reinterpret_cast<float *>(bullet->unknownA00) = g_BulletLaunchTypes[shooter->type].shapeScale;
+    memcpy(bullet->unknownA24, &shooter->flags36C, sizeof(shooter->flags36C));
+    bullet->exFlags = 0;
+    bullet->unknownA3C = shooter->field378;
+    const EnemyShooterCommand &firstCommand = shooter->commands[bullet->unknownA3C];
+    memcpy(bullet->unknownA44, shooter->commands, sizeof(shooter->commands));
+    if (firstCommand.type == 2)
+    {
+        InterruptBulletVm(bullet->animation, (short)(firstCommand.operand[0] + 7));
+        bullet->state = 2;
+        const ZunVec3 movement = {
+            (float)(bullet->velocity.x * 4.0), (float)(bullet->velocity.y * 4.0), (float)(bullet->velocity.z * 4.0)
+        };
+        bullet->position.x -= movement.x;
+        bullet->position.y -= movement.y;
+        bullet->position.z -= movement.z;
+        ++bullet->unknownA3C;
+    }
+    else
+    {
+        InterruptBulletVm(bullet->animation, 2);
+    }
+
+    bullet->ProcessExInstructions();
+    bullet->animation.Update();
+    if (bullet->shadow.flags & 1U)
+        bullet->shadow.Update();
+    ++bullet;
+    pool->cursor = bullet->state == 6 ? pool->entries : bullet;
+    return 0;
+}
+
+} // namespace th128

@@ -10642,6 +10642,48 @@ fivefold unroll; it was not retained. See `.analysis/enemy-extension-opcodes/sho
 particularly `scan-threshold/observations.json` and `target-field-observations.json`.
 This is private compiler evidence, not an exact claim.
 
+### Live bullet EX command interpreter and cancel path
+
+JP TH128 v1.00a / VC10 RTM: `src/BulletCommands.cpp` now connects the
+real shoot-one and bullet-frame callers to the 3,680B EX dispatcher at
+`0x00409A90`. Records are 44B, 18 per bullet. The cursor stops on command
+zero, an already-active flag, or a synchronous command with an active
+non-delay flag (bit 0x100 is exempt from that last check). Command 0x2000
+reads a second record for speed/layers/distance, advances the source cursor
+before calling the real volley, copies the whole EX block to the new shooter,
+then advances again; its packed high bit invokes immediate cancellation.
+0x200 rebinds animations through the prepared binder, including the target's
+mode-5 sprite 12 (not in the shoot-one switch). The separate 0x1000000 command
+passes a 0x54-byte spawn packet with 10000 HP and copied integer/float args.
+
+The EX owner has 3,536B of instructions/alignment and a 144B switch tail:
+six DWORDs, a 64-byte selector, four turn-mode DWORDs, and ten sprite-mode
+DWORDs. All 85 target fields (54 DIR32, 31 REL32) are recorded; the integer
+0x400000 flag is not an address. The maintained two-caller context emits
+**3,840/3,680B, 80/85 fields**, frame **0x3E0/0x3E4**, with alignment still
+absent. The two logical polar/setup tails are present, but the norm-angle
+arms fold one call and five DIR32 fields are missing. The receiver remains
+the actual bullet member. A private explicit polar-tail trial grew to
+3,868B; not retained.
+
+`CancelBulletImmediately` at 0x0040BE50 switches states 1/2 to 3, interrupts
+the prepared VMs, optionally emits an effect from the bullet-pool resource,
+and resets age. It calls real `AnmManager::GetVmById` directly, not the
+ID-pointer wrapper. The initial private wrapper variant was 338B; the
+maintained direct-call version is **349/366B**, with 8/9 fields. Timer
+movement is scaled in two steps. The separate 0x0040BFC0 state-5 owner is
+unchanged.
+
+Canonical one-scope replay: `enemy-extension-hook` passes all 11 bytes and
+its linked jump; the full dispatcher remains **18,520/18,784B**. The second
+primary scope includes both real EX callers and verifies the owned extents of
+EX, cancel, and shoot-one. Shoot-one is **2,196/2,196B, 73/73 fields** there,
+but the exhaustive-field gate rejects it. The prepared binder is **242/246B**
+in that link. Do not infer native closure: the XY FSINCOS clone and shared
+scalar reset are still unresolved edges. Evidence: `.analysis/bullet-ex-dispatch/`
+(`target.asm`, `tables.txt`, `erase.asm`, `canonical.log`,
+`canonical-observations.json`). No new exact credit.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
