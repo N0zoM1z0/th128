@@ -10612,6 +10612,31 @@ Evidence: `.analysis/enemy-extension-opcodes/volley-canonical/` for
 the complete candidate fields, case spans, and scoped replay. The
 11B entry still passes with zero differences.
 
+### Enemy ECL spawn operand and tail placement
+
+JP v1.00a / VC10 RTM `/GL`: relative spawn `0x100/0x118` leaves Z
+zeroed by the packet clear except after projection, where it must erase
+projected Z. Absolute spawn `0x101` reads the last operand and its mask
+before joining branches of the relative spawn's last integer decode, not
+at the start of the whole decode. `0x105` calls the outlined HP decoder
+and branches back to the flagged packet's HP store in `0x104`.
+
+Direct calls to the two typed decoders remove the extra float round trips
+introduced by our forwarding wrappers. Expressing the inline integer
+reader as an update of the operand preserves the raw word on underflow,
+and gives the compiler a natural partial tail to fold. The `0x100/118`
+and `0x101` physical spans are now **706/729B** and **376/362B**;
+`0x10E` is **554/560B**. The `0x104/0x105` combined span is **457/457B**,
+but the shared tail still lands in the wrong physical arm.
+
+Cold dispatcher **18,376/18,784B**, still frame **0x490/0x470** and
+519/522 direct calls. The 11B hook remains exact. Factory and Bullet EX
+consumer frontiers were rebuilt and checked; no new exact credit. Evidence:
+`.analysis/enemy-extension-opcodes/spawn-canonical/` (`case-sizes.txt`,
+`owner.json`, `owner-sizes.txt` and the Oracle logs). Next: recover the real
+viewport call's ESI receiver/EBX index before tuning the projection arm's
+register choices; the current family only links an address for that call.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

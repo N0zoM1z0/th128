@@ -35,7 +35,7 @@ belong in `config/matches.csv`.
 
 | Owner | Current evidence and next useful step |
 | --- | --- |
-| Enemy extension ECL `0x00417FF0` | **18,520/18,784B**; frame `0x490/0x470`. Continue spawn/rank tails and folded float destinations. The 11B hook is exact independently. `.analysis/enemy-extension-opcodes/NEXT.md` |
+| Enemy extension ECL `0x00417FF0` | **18,376/18,784B**; frame `0x490/0x470`. Spawn operand decoders now fold part of the correct tail. Continue the real viewport call, rank tails and folded float destinations. The 11B hook is exact independently. `.analysis/enemy-extension-opcodes/NEXT.md` |
 | ANM interpreter `0x00459D90` | **13,768/13,604B**, 434/436 fields in the maintained scroll context. Continue the separate allocation and resource-bind sites. `.analysis/anm-interpreter-dispatch/NEXT.md` |
 | Generic ECL runner `0x0046E100` | **7,109/7,453B**, 180/180 fields but mismatched layout. `CallSub` is **698/677B**; keep the independently exact async allocator ABI. `.analysis/ecl-run-continuation/NEXT.md` |
 | Bullet EX `0x00409A90` and frame `0x00408640` | Canonical EX **3,808/3,680B**, 84/85; private live scalar-reset context **3,804B**. Private frame **1,812/1,804B**, 63/63. Delay edge is exact independently. Move-to has a 409B private zero-diff trial, but the genuine title-registration link emits 383B. Do not force an address escape to accept it. `.analysis/bullet-ex-dispatch/NEXT.md`, `.analysis/owner-44e9a0/NEXT.md` |

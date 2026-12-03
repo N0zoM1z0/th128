@@ -154,39 +154,39 @@ __forceinline int *ReadEnemyIntArg0Ptr(const EnemyExtensionData *owner)
 {
     return ReadEnemyIntArg0Ptr(Args(owner));
 }
-__forceinline float ReadEnemySpawnFloat(EnemyExtensionData *owner, int index, float value)
-{
-    return reinterpret_cast<EclArgEnemyView *>(owner)->DecodeFloat(index, value);
-}
-__forceinline int ReadEnemySpawnInt(EnemyExtensionData *owner, int index, int value)
-{
-    return reinterpret_cast<EclArgEnemyView *>(owner)->DecodeInt(index, value);
-}
 __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int value)
 {
-    if (!(context->curInstr->paramMask & (1 << index)))
-        return value;
-    EclRunStack &stack = context->stack;
-    if (value >= 0)
-        return *reinterpret_cast<const int *>(stack.data + stack.bp + value);
-    if (value == -1)
+    if ((context->curInstr->paramMask & (1 << index)) != 0)
     {
-        if (stack.sp - 4 >= 0)
+        if (value >= 0)
         {
-            stack.sp -= 4;
-            const int word = *reinterpret_cast<const int *>(stack.data + stack.sp);
-            stack.sp -= 4;
-            if (stack.data[stack.sp] == 'f')
-            {
-                float floating;
-                memcpy(&floating, &word, sizeof(floating));
-                return (int)floating;
-            }
-            return word;
+            EclRunStack *stack = &context->stack;
+            const unsigned char *frame = stack->data + stack->bp;
+            value = *reinterpret_cast<const int *>(frame + value);
         }
-        return value;
+        else if (value == -1)
+        {
+            int top = context->stack.sp - 4;
+            if (top >= 0)
+            {
+                context->stack.sp = top;
+                memcpy(&value, context->stack.data + top, sizeof(value));
+                top -= 4;
+                context->stack.sp = top;
+                if (context->stack.data[top] == 'f')
+                {
+                    float floating;
+                    memcpy(&floating, &value, sizeof(floating));
+                    value = (int)floating;
+                }
+            }
+        }
+        else
+        {
+            value = context->owner->GetIntVar(value);
+        }
     }
-    return context->owner->GetIntVar(value);
+    return value;
 }
 __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
 {
@@ -354,7 +354,9 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     EclRunInstr *const instruction = vm->activeContext->curInstr;
     const short opcode = instruction->opcode;
     EspSpawnData spawn;
+    EclArgEnemyView *const spawnArgs = reinterpret_cast<EclArgEnemyView *>(this);
     int nameWords;
+    int singleSpawnHp;
     int animationSlot;
     AnmId *selectedAnimation;
     CoreMotionState *ellipseMotion;
@@ -377,58 +379,32 @@ case 0x118:
     const float baseX = current.pos.x;
     if (!(flags & 0x08000000U))
     {
-        spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+        spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
         const float baseY = current.pos.y;
-        spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
+        spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
     }
     else
     {
         EspVec3 world;
-        world.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+        world.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
         const float baseY = current.pos.y;
-        world.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
+        world.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
         world.z = current.pos.z;
         g_SupervisorMini.SetViewport(0);
         D3DXVec3Project(&spawn.pos, &world, &g_SpawnViewport, &g_SpawnProjection,
             &g_SpawnView, &g_GlobalMatrix4x4);
         spawn.pos.x = (float)(spawn.pos.x - 224.0);
         spawn.pos.y = (float)(spawn.pos.y - 16.0);
+        spawn.pos.z = 0.0f;
     }
-    spawn.pos.z = 0.0f;
     spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    EclRunContext *context = vm->activeContext;
-    int offset = instruction->iargs[nameWords + 3];
-    if ((context->curInstr->paramMask & 0x10) != 0)
-    {
-        if (offset >= 0)
-        {
-            offset = *reinterpret_cast<const int *>(context->stack.data + context->stack.bp + offset);
-        }
-        else if (offset != -1)
-        {
-            offset = context->owner->GetIntVar(offset);
-        }
-        else
-        {
-            EclRunStack &stack = context->stack;
-            int top = stack.sp - 4;
-            if (top >= 0)
-            {
-                stack.sp = top;
-                memcpy(&offset, stack.data + top, sizeof(offset));
-                top -= 4;
-                stack.sp = top;
-                if (stack.data[top] == 'f')
-                {
-                    float floating;
-                    memcpy(&floating, &offset, sizeof(floating));
-                    offset = (int)floating;
-                }
-            }
-        }
-    }
-    spawn.field0C = offset;
-    goto SpawnDecodeLast2D;
+    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    // The absolute spawn joins this last operand's decode after its own mask test.
+    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
 }
 case 0x10a:
     if (g_EnemyExtensionManager->bosses[0] != 0)
@@ -437,11 +413,10 @@ case 0x10a:
 case 0x101:
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]);
-    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]);
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
     spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
     spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
-SpawnDecodeLast2D:
     spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
@@ -455,9 +430,9 @@ case 0x10f:
 case 0x10e:
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + g_SpawnCameraOffset.x;
-    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + g_SpawnCameraOffset.y;
-    spawn.pos.z = ReadEnemySpawnFloat(this, 3, instruction->fargs[nameWords + 2]);
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + g_SpawnCameraOffset.x;
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + g_SpawnCameraOffset.y;
+    spawn.pos.z = spawnArgs->DecodeFloat(3, instruction->fargs[nameWords + 2]);
     spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
     spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 6, instruction->iargs[nameWords + 5]);
@@ -476,12 +451,20 @@ case 0x104:
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
     const float baseX = current.pos.x;
-    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
-    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
-    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    goto SpawnFinishSingleFlag;
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
+    singleSpawnHp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
 }
+FinishFlaggedSpawn:
+    spawn.hp = singleSpawnHp;
+    spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
+    spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.flag20 = 1;
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
 case 0x10c:
     if (g_EnemyExtensionManager->bosses[0] != 0)
         break;
@@ -489,17 +472,10 @@ case 0x10c:
 case 0x105:
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]);
-    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]);
-    spawn.hp = ReadEnemySpawnInt(this, 3, instruction->iargs[nameWords + 2]);
-SpawnFinishSingleFlag:
-    spawn.field0C = ReadEnemySpawnInt(this, 4, instruction->iargs[nameWords + 3]);
-    spawn.field10 = ReadEnemySpawnInt(this, 5, instruction->iargs[nameWords + 4]);
-    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
-    spawn.flag20 = 1;
-    spawn.field50 = ExtensionActor(vm)->id;
-    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
-    break;
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
+    singleSpawnHp = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
+    goto FinishFlaggedSpawn;
 
 case 0x102:
     animationResourceIndex = ReadEnemyIntArg(0, this);
