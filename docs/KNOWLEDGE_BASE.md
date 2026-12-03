@@ -10802,6 +10802,22 @@ exact comparison. The independent 11B hook passes. Private evidence:
 `.analysis/enemy-extension-opcodes/volley-position-canonical/` and the
 separate `volley-start-indexed/` and `position-output-values/` trials.
 
+Taking the shooter destination after computing the position from named
+origin/offset references restores the **262B** volley span and all five
+linkage field positions. The per-case diagnostic still finds 55 ordinary
+byte differences before the common exit, chiefly the fallback x87 schedule
+and the vector scratch slot (`+0x74` vs `+0x6C`). Reversing the two addends
+does not change the emitted schedule. The cold dispatcher is now
+**18,748/18,784B** with the same `0x490` frame; see
+`.analysis/enemy-extension-opcodes/late-volley-bind-canonical/`.
+
+The dispatcher link now uses the maintained VM reset and update sources to
+emit `BindVmScript` and `RegisterWorldVmAtHead`. The screen/spatial effects
+emit **200/201B** and **224/225B**, with their 11 and 14 fields. The live
+world-head helper uses EDI and a register result pointer, unlike the target
+EBX and stack result pointer. This provider join does not match either
+caller or callee, and does not close the native ANM allocator.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

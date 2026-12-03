@@ -1413,7 +1413,28 @@ case 0x1ff:
 case 0x1f5:
 {
     const int id = ReadEnemyIntArg(0, this);
-    SetLaserStartPoint(shooters[id].position, *this, id);
+    if (shooterOrigins[id].z > kFixedShooterOriginThreshold)
+    {
+        const EnemyShooterPosition &origin = shooterOrigins[id];
+        const EnemyShooterPosition &offset = shooterOffsets[id];
+        const EnemyShooterPosition point = {
+            offset.x + origin.x,
+            offset.y + origin.y,
+            offset.z + origin.z
+        };
+        memcpy(&shooters[id].position, &point, sizeof(point));
+        shooters[id].position.z = 0.0f;
+    }
+    else
+    {
+        const EnemyShooterPosition &offset = shooterOffsets[id];
+        const EnemyShooterPosition point = {
+            offset.x + current.pos.x,
+            offset.y + current.pos.y,
+            offset.z + current.pos.z
+        };
+        memcpy(&shooters[id].position, &point, sizeof(point));
+    }
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
     ShootEnemyVolley(&shooters[id]);
     g_EnemyBulletManager->cancelRadiusSquared = 0.0f;
