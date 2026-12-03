@@ -10792,6 +10792,26 @@ remaining method declarations do not certify its vtable or native closure.
 Evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 (`member-copy/`, `canonical/`) and attested `.analysis/enemy-extension-opcodes/laser-factory/CURVE_INIT.md`.
 
+### Curve initializer: stop callback and raw position schedule
+
+JP v1.00a / VC10 RTM `/GL`: the two VMs share stop callback/event/update
+logic, followed by distinct mode flag assignments. Expressing the
+shared operation inline keeps the VM access based on ESI and recovers
+separate physical flag updates. Position copies between packet and
+motion are raw three-word copies, not x87 loads and stores. Cold
+initializer **1,564/1,570B**, 28 fields and the same 19 calls. Only six
+field offset/type pairs agree, so the six-byte size gap is not a byte
+mismatch count. Through the first polar call, every call starts within
+two bytes of the target. Factory remains **248/244B**; both samplers
+still reject. `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/vm-tuning-canonical/`.
+
+A private direct head-field copy plus converting the initial timer
+before storing it recovers the absolute head stores and reaches
+**1,571B**. It also leaves only six correct field positions; the
+allocation and sample-loop schedules move independently. Keep that
+trial separate until the per-block layout improves. Evidence:
+`curve-owner/component-tuning/{head-and-tick.asm,call-anchors.txt}`.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

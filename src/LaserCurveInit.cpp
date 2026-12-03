@@ -26,6 +26,15 @@ int __fastcall ResolveCurveAnmFile(AnmVm *vm, int)
     return reinterpret_cast<const Ow20LaserTwoVm *>(vm->unknown4E4)->vmColor5BC + 0x234;
 }
 
+inline void StopEmbeddedAnimation(AnmVm *vm)
+{
+    if (vm->stopCallback != 0)
+        vm->stopCallback(vm, 2);
+    vm->currentFrame = 2;
+    vm->Update();
+    vm->flags = (vm->flags & ~0xC0U) | 0x20U;
+}
+
 inline void CopyCurveInterval(Ow20CurveInterval *out, const Ow20CurveInterval *in)
 {
     out->next = in->next;
@@ -53,41 +62,28 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     vm0.anmFileResolver = ResolveCurveAnmFile;
     vm0.unknown4E4 = reinterpret_cast<unsigned int>(this);
     BindPreparedBulletAnimation(LaserAnimationResource(), vmType5B8 + 0x11F, &vm0);
-    if (vm0.stopCallback != 0)
-        vm0.stopCallback(&vm0, 2);
-    vm0.currentFrame = 2;
-    vm0.Update();
-    vm0.flags = (vm0.flags & ~0xC0U) | 0x20U;
-    vm0.flags = (vm0.flags & 0xE18FFFFFU) | 0x01800000U;
-
-    AnmResource *resource = LaserAnimationResource();
+    StopEmbeddedAnimation(&vm0);
     const int color = state.color;
+    AnmResource *resource = LaserAnimationResource();
+    vm0.flags = (vm0.flags & 0xE18FFFFFU) | 0x01800000U;
     vm1.ResetForReuse();
     *reinterpret_cast<unsigned short *>(vm1.unknown4CC + 4) = 0x1010;
     resource->BindVmScript(&vm1, color + 0x38);
-    if (vm1.stopCallback != 0)
-        vm1.stopCallback(&vm1, 2);
-    vm1.currentFrame = 2;
-    vm1.Update();
-    vm1.flags = (vm1.flags & ~0xC0U) | 0x20U;
+    StopEmbeddedAnimation(&vm1);
     const int count = state.curveParameter;
     vm1.flags = (vm1.flags & 0xE1FFFFFFU) | 0x01000000U;
     vertices = malloc(count * 56);
     samples = static_cast<Ow20CurveSample *>(malloc(count * sizeof(Ow20CurveSample)));
 
     LfbLaserSub &motion = subs[0];
-    motion.position.x = state.start.x;
-    motion.position.y = state.start.y;
-    motion.position.z = state.start.z;
+    memcpy(&motion.position, &state.start, sizeof(motion.position));
     if (state.distance != 0.0f)
     {
         ZunVec3 offset;
         offset.SetPolarXY(state.angle, state.distance);
         motion.position.x += offset.x;
         motion.position.y += offset.y;
-        state.start.x = motion.position.x;
-        state.start.y = motion.position.y;
-        state.start.z = motion.position.z;
+        memcpy(&state.start, &motion.position, sizeof(state.start));
         state.distance = 0.0f;
     }
     motion.width = state.value340;
