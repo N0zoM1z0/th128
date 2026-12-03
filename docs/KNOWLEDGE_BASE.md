@@ -15294,4 +15294,14 @@ VC10 RTM `/Ob1` for both the callback and its real layer-1 provider.
 Keeping the provider at default `/Ob2` still inlined it. The provider's
 earlier 104B match remains in its unchanged canonical family.
 [Callback span](../.analysis/ascii-chain-entry/target.txt),
-[callback cold replay](../.analysis/ascii-chain-entry/callback.canonical.log).
+[initial callback replay](../.analysis/ascii-chain-entry/callback.canonical.log).
+
+The calc entry at 0x004015A0 matches all **29B** in the joint
+`AsciiChainCallbacks` family. It preserves the receiver across the real
+style reset and popup update, then increments the frame count at +0x1C890
+and returns 1. Both calls are exhaustively replayed (+6 to 0x00402D70 and
++12 to 0x00402890). The same cold link preserves the 7B draw entry; their
+providers remain in their independent families. Matching the calc entry
+does not make the 360B popup update exact.
+[Calc target](../.analysis/leaf-next-review.txt),
+[joint replay](../.analysis/ascii-chain-entry/callbacks.canonical.log).

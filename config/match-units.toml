@@ -10292,13 +10292,29 @@ linkages = []
 
 # AsciiInf core and StageBg cleanup batch: VC10 /GL linked-PE exact units.
 
+[units.ascii-chain-calc]
+artifact_kind = "linked-pe"
+source = "src/AsciiChainCallbacks.cpp"
+support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-callbacks-context.cpp"]
+output_dir = "build/match-linked/AsciiChainCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiChainCallbacksProbe@12"
+functions = ["th128::CalcAsciiPopups"]
+symbol = "?CalcAsciiPopups@th128@@YIHPAX@Z"
+target_address = 0x004015A0
+size = 29
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?ResetStyle@AsciiInf@@QAEXXZ", target = 0x00402D70 },
+  { offset = 12, type = "REL32", symbol = "?UpdatePopups@AsciiInfCore@@QAEXXZ", target = 0x00402890 },
+]
+
 [units.ascii-chain-draw-layer1]
 artifact_kind = "linked-pe"
-source = "src/AsciiChainDraw.cpp"
-support_sources = ["src/AsciiInfCore.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-draw-context.cpp"]
-output_dir = "build/match-linked/AsciiChainDraw"
+source = "src/AsciiChainCallbacks.cpp"
+support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-callbacks-context.cpp"]
+output_dir = "build/match-linked/AsciiChainCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AsciiChainDrawProbe@8"
+entry = "AsciiChainCallbacksProbe@12"
 functions = ["th128::DrawAsciiLayer1"]
 symbol = "?DrawAsciiLayer1@th128@@YIHPAX@Z"
 target_address = 0x004015D0

@@ -2,7 +2,7 @@
 
 The reconstruction is incomplete. Recent local checkpoints match the menu
 cursor clamp, enemy squared distance and state-field setter, and the ASCII
-layer-1 draw helper and chain callback.
+layer-1 draw helper and both registered chain callbacks.
 
 ## Start here
 
@@ -101,11 +101,11 @@ private 61B candidate with two ordinary differences; see
 ## ASCII layer-1 draw
 
 `ascii-draw-layer1` (104B at 0x00402590) is exact in the unchanged
-`AsciiInfCore` family. `ascii-chain-draw-layer1` (7B at 0x004015D0) is exact
-in the separate `AsciiChainDraw` family with the real ChainCallback
-signature. Do not replace that recipe with the historical inlined member
-`OnDraw0` candidate. The calc callback at 0x004015A0 and its popup update
-callee at 0x00402890 are unresolved.
+`AsciiInfCore` family. `ascii-chain-draw-layer1` (7B at 0x004015D0)
+and `ascii-chain-calc` (29B at 0x004015A0) are exact in the separate
+`AsciiChainCallbacks` family with real ChainCallback signatures. Do not
+replace the draw recipe with the historical inlined member `OnDraw0`.
+The calc callback's popup update callee at 0x00402890 is still unresolved.
 
 ## Other maintained frontiers
 
