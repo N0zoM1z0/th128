@@ -16262,3 +16262,16 @@ of the group-20 call. The constructor's callback context and
 the other draw groups were not changed.
 [Span and constructor reference](../.analysis/anm-frame-callbacks/setup-reset-target.txt),
 [cold replay](../.analysis/anm-frame-callbacks/layer20-canonical.log).
+
+Layer 31 at `0x00466A10` is also an address-taken callback.
+The full 74B and seven fields match when the probe uses the real
+viewport, flush and group-draw providers with runtime inputs.
+The source sets the primary viewport, reloads the active viewport
+for the COM call, publishes ID 1 and draws group 31. Neither
+the separate `Set2DView` frontier nor legacy draw recipes changed.
+Layer 4 (`0x00466710`, 126B) still schedules the fog-global clear
+after vtable lookup and pushes; the target clears it before
+the vtable lookup. An explicit local device did not change that.
+[Layer 31 span](../.analysis/anm-frame-callbacks/layer-peer-target.txt),
+[cold replay](../.analysis/anm-frame-callbacks/layer31-canonical.log),
+[layer 4 trial](../.analysis/anm-frame-callbacks/fog-before-dispatch.log).

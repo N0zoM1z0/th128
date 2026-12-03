@@ -27078,6 +27078,28 @@ linkages = [
   { offset = 213, type = "DIR32", symbol = "?g_SfwShakeY@th128@@3MA", target = 0x004D3388 },
   { offset = 231, type = "DIR32", symbol = "?g_SfwShakeY@th128@@3MA", target = 0x004D3388 },
 ]
+[units.anm-manager-draw-layer-31]
+artifact_kind = "linked-pe"
+source = "src/AnmDrawLayer31.cpp"
+inputs = ["src/AnmManager.hpp", "src/AnmViewport.hpp", "src/Supervisor.hpp"]
+support_sources = ["src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmViewport.cpp", "probes/anm-layer31-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLayer31"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmLayer31Probe@16"
+functions = ["th128::DrawLayer31"]
+symbol = "?DrawLayer31@th128@@YIHPAUAnmManager@@@Z"
+target_address = 0x00466A10
+size = 74
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_AnmPrimaryViewport@th128@@3UAnmSpriteViewport@@A", target = 0x004D3184 },
+  { offset = 11, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 16, type = "REL32", symbol = "?Set2DView@AnmSpriteViewport@@QAEXXZ", target = 0x00435090 },
+  { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 27, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 58, type = "DIR32", symbol = "?g_AnmViewportId@th128@@3HA", target = 0x004D33B8 },
+  { offset = 67, type = "REL32", symbol = "?DrawVmGroup@AnmManager@@QAEHI@Z", target = 0x00466CE0 },
+]
+
 [units.anm-manager-draw-layer-20]
 artifact_kind = "linked-pe"
 source = "src/AnmDrawLayer20.cpp"

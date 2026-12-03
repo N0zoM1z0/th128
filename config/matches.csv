@@ -1494,6 +1494,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004668C0,th128::DrawLayer20,46,exact,100.00,anm-manager-draw-layer-20,Cold pinned VC10 RTM /GL replay; complete 46-byte primary-TU PDB contribution and four linked fields with zero differences.
 0x004668F0,AnmManager::DrawLayer21,138,exact,100.00,anm-mgr-draw-layer21,build/probe-ltcg/AnmMgrWave2
 0x00466980,AnmManager::DrawLayer24,133,exact,100.00,anm-mgr-draw-layer24,build/probe-ltcg/AnmMgrWave2
+0x00466A10,th128::DrawLayer31,74,exact,100.00,anm-manager-draw-layer-31,Cold pinned VC10 RTM /GL replay; complete 74-byte primary-TU PDB contribution and all seven linked fields with zero differences.
 0x00466A60,AnmManager::DrawLayer32,133,exact,100.00,anm-mgr-draw-layer32,build/probe-ltcg/AnmMgrWave2
 0x00466AF0,AnmManager::UpdateWorldVms,229,exact,100.00,anm-manager-update-world-vms,Cold pinned VC10 RTM /GL replay; complete 229-byte primary-TU PDB contribution and all twelve linked fields with zero differences.
 0x00466BE0,AnmManager::UpdateUiVms,246,exact,100.00,anm-manager-update-ui-vms,"Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 246-byte primary-TU PDB contribution; all 11 reviewed address fields replayed, including two CleanupVm calls and one AnmVm::Update call; zero byte differences."

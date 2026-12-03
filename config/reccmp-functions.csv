@@ -1591,6 +1591,7 @@ AnmManager::DrawLayer22,0x004668B0,function
 th128::DrawLayer20,0x004668C0,function
 AnmManager::DrawLayer21,0x004668F0,function
 AnmManager::DrawLayer24,0x00466980,function
+th128::DrawLayer31,0x00466A10,function
 AnmManager::DrawLayer32,0x00466A60,function
 AnmManager::UpdateWorldVms,0x00466AF0,function
 AnmManager::UpdateUiVms,0x00466BE0,function

@@ -1884,3 +1884,4 @@ th128::BindOwnResourceKeepingState
 th128::BindResourceKeepingState
 th128::BindIdKeepingState
 th128::DrawLayer20
+th128::DrawLayer31
