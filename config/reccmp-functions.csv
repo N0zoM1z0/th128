@@ -448,7 +448,7 @@ EclGet68::Get,0x00414270,function
 EclSet4B8930Field60,0x004142A0,function
 EclClear1000A::Clear,0x004142C0,function
 EclClear1000B::Clear,0x004142D0,function
-ZcaResetEnemySub,0x004142E0,function
+th128::EclRunContext::EclRunContext,0x004142E0,function
 SptInf::Slot00,0x00414360,function
 EclArgVmView::DecodeInt,0x00414430,function
 EclArgVmView::DecodeFloat,0x00414460,function
@@ -1806,6 +1806,7 @@ EclStack::GetPtr,0x0046DE10,function
 EclStack::GetSp,0x0046DE20,function
 EclStack::SetSp,0x0046DE30,function
 EclVm::GetResource,0x0046DE40,function
+th128::EclRunContext::CallSub,0x0046DE50,function
 th128::EclRunContext::Run,0x0046E100,function
 th128::EclRunVm::RunAllContexts,0x0046FE20,function
 th128::EclRunContext::GetIntArg,0x0046FED0,function
@@ -1815,6 +1816,7 @@ EclContext::GetFloatVar,0x004700A0,function
 th128::EclRunContext::GetIntArg0Ptr,0x00470140,function
 EclContext::GetFloatArgPtr,0x00470170,function
 EclContext::GetFloatArg1Ptr,0x004701D0,function
+th128::EclRunVm::SpawnAsyncContext,0x00470220,function
 EclVm::FindAsyncContext,0x004702C0,function
 EclVm::StopAsyncContexts,0x004702F0,function
 NormalizeAngleDiff,0x00470310,function

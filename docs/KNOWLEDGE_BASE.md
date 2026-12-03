@@ -10157,6 +10157,44 @@ its frame, nor the 85B rotation, so it was not retained. Diagnostic producer:
 `.analysis/ecl-large-operand-context-build.log`; complete observations:
 `.analysis/ecl-large-operand-context-observations.json`.
 
+### Real ECL context construction and async insertion
+
+`0x004142E0` is the ECL context constructor: the async allocator calls
+it on an allocated 0x11A4-byte context and uses its EAX result. It clears
+the stack cursor and frame base, clears the low timer-initialized bit
+for eight interpolators, and zeros their durations. The maintained C++
+constructor in `src/EclVmRun.cpp` passes the complete 116B comparison
+with zero differences and no linked fields in the real runner context.
+It supersedes the old `ZcaResetEnemySub` free-function claim at the
+same address and does not count twice.
+
+The 145B allocator `0x00470220` now uses the real constructor and inserts
+the new async node using the main node as the previous link. Expressing
+insertion through that link pointer keeps the target's short node member
+accesses. The cold extent is **145/145B**; all four linked fields replay,
+and the Oracle reports just **two differences** at +0x80 and +0x83.
+The target puts the new context in ECX and the argument index in EAX
+for `CallSub`; the candidate swaps the two. Reordering the source
+parameters of `CallSub` did not change the private convention. Do not
+claim the allocator exact or rename its source ABI to force a result.
+
+Opcode 16 resolves the variable-form ID before accessing the owner,
+while the immediate form bypasses resolution. Both spawn calls now
+emit. Opcode 20 captures the found context before resolving the value
+operand, as in the target. The runner is **7,109/7,453B** with all
+**180 address fields** (114 REL32, 66 DIR32); direct callee counts agree,
+but the address placements, full extent and alignment still reject.
+The scheduler is 163/163B and still fails exhaustive field comparison.
+
+JP v1.00a / VC10 RTM evidence: `.analysis/ecl-run-continuation/`,
+including `context-ctor.txt`, `context-providers.txt`,
+`ecl-run-context-ctor.result.json`, `ecl-run-spawn-async.result.json`
+and `canonical-main-fields.json`. `affected.log` records ten unchanged
+exact consumers (operand readers, rectangle collision, bullet paths,
+and the enemy extension hook) and the separate enemy frame and laser
+factory rebuilds. Their frontier comparisons are not exact claims. No
+changes to the unrelated dirty `probes/ecl-vm-run-context.cpp`.
+
 ## Enemy extension dispatcher ownership and waits (2026-12-01)
 
 The original JP target's 18,784B owner at 0x00417FF0 now has a complete

@@ -1510,7 +1510,6 @@ ZcaDropOwner::SetDrop
 ZcaGetBulletParam16
 ZcaGetBulletParam32
 ZcaReplaySlot::ZcaReplaySlot
-ZcaResetEnemySub
 ZunTimer::Add
 ZunTimer::Increment
 ZunTimer::Rewind
@@ -1577,11 +1576,14 @@ th128::DrawGuiOverlay
 th128::DrawSceneLayer
 th128::DrawSceneRingLine
 th128::DrawSceneSecondary
+th128::EclRunContext::CallSub
+th128::EclRunContext::EclRunContext
 th128::EclRunContext::GetIntArg
 th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunContext::Run
 th128::EclRunStack::Push
 th128::EclRunVm::RunAllContexts
+th128::EclRunVm::SpawnAsyncContext
 th128::EmitAllEnemyDrops
 th128::EndingCalcCallback
 th128::EndingImageLoadThread

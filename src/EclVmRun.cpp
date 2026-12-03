@@ -97,6 +97,17 @@ __declspec(noinline) void __stdcall EclRunRotateVec2(EclRunVec2 *out, const EclR
     out->x = nx;
 }
 
+__declspec(noinline) EclRunContext::EclRunContext() {
+    stack.sp = 0;
+    stack.bp = 0;
+    for (int i = 0; i < 8; ++i) {
+        interps[i].timer[4] &= ~1; // interpolator timer flags
+    }
+    for (int i = 0; i < 8; ++i) {
+        interps[i].duration = 0;
+    }
+}
+
 int EclRunContext::GetIntVar(int id) {
     if (id >= 0) {
         return *(int *)EclRunLocalPtr(&stack, id);
@@ -319,12 +330,14 @@ int EclRunContext::Run(float deltaTime) {
                 owner->StopAsyncContexts();
                 break;
             case 16: {
-                int id = curInstr->iargs[(unsigned int)(curInstr->iargs[0] + 4) >> 2];
+                const unsigned int operandOffset = static_cast<unsigned int>(curInstr->iargs[0]) + 4;
+                const int id = curInstr->iargs[operandOffset >> 2];
                 if ((curInstr->paramMask & 2) != 0) {
-                    owner->SpawnAsyncContext(GetIntVar(id), 1);
-                } else {
-                    owner->SpawnAsyncContext(id, 1);
+                    const int asyncId = GetIntVar(id);
+                    owner->SpawnAsyncContext(asyncId, 1);
+                    break;
                 }
+                owner->SpawnAsyncContext(id, 1);
                 break;
             }
             case 17: {
@@ -351,7 +364,8 @@ int EclRunContext::Run(float deltaTime) {
             case 20: {
                 EclRunNode *n = owner->FindAsyncContext(GetIntArg(0));
                 if (n != NULL) {
-                    n->ctx->unk1018 = GetIntArg(1);
+                    EclRunContext *context = n->ctx;
+                    context->unk1018 = GetIntArg(1);
                 }
                 break;
             }
@@ -814,9 +828,18 @@ __declspec(noinline) int EclRunVm::RunAllContexts(float deltaTime) {
     return 0;
 }
 
+static __forceinline void InsertEclContextAfter(EclRunNode *previous, EclRunNode *node) {
+    if (previous->next != NULL) {
+        node->next = previous->next;
+        previous->next->prev = node;
+    }
+    previous->next = node;
+    node->prev = previous;
+}
+
 int EclRunVm::SpawnAsyncContext(int asyncId, int argStartIndex) {
-    EclRunContext *ctx = new EclRunContext();
-    EclRunNode *node = new EclRunNode();
+    EclRunContext *ctx = new EclRunContext;
+    EclRunNode *node = new EclRunNode;
     ctx->time = 0.0f;
     ctx->asyncId = asyncId;
     ctx->owner = this;
@@ -826,12 +849,7 @@ int EclRunVm::SpawnAsyncContext(int asyncId, int argStartIndex) {
     node->ctx = ctx;
     node->next = NULL;
     node->prev = NULL;
-    if (listHead.next != NULL) {
-        node->next = listHead.next;
-        listHead.next->prev = node;
-    }
-    listHead.next = node;
-    node->prev = &listHead;
+    InsertEclContextAfter(&listHead, node);
 
     return activeContext->CallSub(ctx, argStartIndex);
 }

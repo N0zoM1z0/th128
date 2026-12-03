@@ -22849,6 +22849,42 @@ linkages = [
   { offset = 78, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
 
+[units.ecl-run-context-ctor]
+artifact_kind = "linked-pe"
+inputs = ["src/EclVmRun.hpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+source = "src/EclVmRun.cpp"
+support_sources = ["probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/EclRunMainCaller"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclRunCallerProbe@8"
+functions = ["th128::EclRunContext::EclRunContext"]
+symbol = "??0EclRunContext@th128@@QAE@XZ"
+target_address = 0x004142E0
+size = 116
+linkages = []
+
+[units.ecl-run-spawn-async]
+frontier = true
+artifact_kind = "linked-pe"
+inputs = ["src/EclVmRun.hpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+source = "src/EclVmRun.cpp"
+support_sources = ["probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/EclRunMainCaller"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclRunCallerProbe@8"
+functions = ["th128::EclRunVm::SpawnAsyncContext"]
+symbol = "?SpawnAsyncContext@EclRunVm@th128@@QAEHHH@Z"
+target_address = 0x00470220
+size = 145
+linkages = [
+  { offset = 10, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 22, type = "REL32", symbol = "??0EclRunContext@th128@@QAE@XZ", target = 0x004142E0 },
+  { offset = 35, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 136, type = "REL32", symbol = "?CallSub@EclRunContext@th128@@QAEHPAU12@H@Z", target = 0x0046DE50 },
+]
+
 [units.ecl-run-get-int-arg]
 artifact_kind = "linked-pe"
 inputs = ["src/EclVmRun.hpp"]
@@ -23846,20 +23882,6 @@ linkages = [
   { offset = 107, type = "DIR32", symbol = "?g_ZcaStageTable@@3PAUZcaStageInfo@@A", target = 0x004B1A30 },
   { offset = 112, type = "DIR32", symbol = "?g_ZcaStagePtr@@3PAUZcaStageInfo@@A", target = 0x004B8A98 },
 ]
-
-[units.zca-reset-enemy-sub]
-artifact_kind = "linked-pe"
-source = "src/ZeroCallBatchA.cpp"
-inputs = ["src/ZeroCallBatchA.hpp"]
-support_sources = ["probes/zero-call-batch-a-context.cpp"]
-output_dir = "build/match-linked/ZeroCallBatchA"
-profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
-entry = "ZeroCallBatchAProbe@8"
-functions = ["ZcaResetEnemySub"]
-symbol = "?ZcaResetEnemySub@@YAXPAUZcaEnemySub@@@Z"
-target_address = 0x004142E0
-size = 116
-linkages = []
 
 [units.zca-set-enemy-drop]
 artifact_kind = "linked-pe"
@@ -33374,6 +33396,28 @@ linkages = [
 "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+
+[units.ecl-run-call-sub]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EclVmRun.cpp"
+inputs = ["src/EclVmRun.hpp"]
+support_sources = ["probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclRunMainCaller"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclRunCallerProbe@8"
+functions = ["th128::EclRunContext::CallSub"]
+symbol = "?CallSub@EclRunContext@th128@@QAEHPAU12@H@Z"
+target_address = 0x0046DE50
+size = 677
+linkages = [
+  { offset = 223, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 300, type = "REL32", symbol = "?GetFloatVar@EclRunContext@th128@@QAEMM@Z", target = 0x004700A0 },
+  { offset = 328, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 606, type = "REL32", symbol = "?FindSub@EclRunResource@th128@@QAEPAUEclRunInstr@2@PBD@Z", target = 0x00470610 },
+  { offset = 637, type = "REL32", symbol = "?EclRunSubNotFoundLog@th128@@YAXPBDZZ", target = 0x0046DDE0 },
+]
 
 [units.ecl-run-main]
 frontier = true
