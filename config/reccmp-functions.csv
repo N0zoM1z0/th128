@@ -940,6 +940,7 @@ th128::SceneScriptMesh::CreateVm,0x00435BC0,function
 RestoreSupervisorSurfaces,0x00435D20,function
 SpReleaseAllSurfaces,0x00435E00,function
 SpSyncStageInfoPtr,0x00435E50,function
+th128::CrossProduct,0x00435E70,function
 AnmViewportTan,0x00435EC0,function
 SpSupervisor::UnlockCritSec,0x00435F00,function
 SpSupervisor::LockCritSec,0x00435F30,function

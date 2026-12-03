@@ -901,6 +901,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00435D20,RestoreSupervisorSurfaces,217,exact,100.00,supervisor-restore-surfaces,"Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 217-byte public primary-TU PDB contribution and all three real BindVmScript REL32 fields at +72/+160/+182 reproduce with zero byte differences. The fallback struct copy, all COM calls and RET 4 remain in the owned comparison."
 0x00435E00,SpReleaseAllSurfaces,80,exact,100.00,SpReleaseAllSurfaces,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435E50,SpSyncStageInfoPtr,27,exact,100.00,SpSyncStageInfoPtr,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x00435E70,th128::CrossProduct,74,exact,100.00,vector-cross-to-output,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences; origin review unchanged.
 0x00435EC0,AnmViewportTan,31,exact,100.00,anm-viewport-tangent,Cold pinned VC10 RTM /GL /Ob1 /Oy- complete linked-PE replay; all 31 primary-TU PDB contribution bytes and the one real __CItan REL32 identity at +13 reproduce with zero differences. Compiler/header origin remains excluded from authored totals.
 0x00435F00,SpSupervisor::UnlockCritSec,37,exact,100.00,SpSupervisor_UnlockCritSec,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435F30,SpSupervisor::LockCritSec,37,exact,100.00,SpSupervisor_LockCritSec,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe

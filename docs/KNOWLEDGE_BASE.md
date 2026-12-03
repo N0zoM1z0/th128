@@ -15645,3 +15645,16 @@ and consumers are unchanged.
 [Spans](../.analysis/supervisor-leaves/target.txt),
 [IAT](../.analysis/supervisor-leaves/iat.txt),
 [cold replay](../.analysis/supervisor-leaves/canonical.log).
+
+## Aliasing-safe vector cross product (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 74B entry at
+0x00435E70 matches a natural three-component cross product. Compute
+into a local vector before assigning to the output so it can alias an
+input. LTCG places output in EAX, left in EDX, and right in ECX. The
+target has no reviewed incoming or interior references and no linked
+fields. This verifies codegen, not whether the source came from
+`D3DXVec3Cross` in a header or a game vector helper; the origin stays
+under review and is not counted as authored.
+[Target](../.analysis/supervisor-leaves/vector-cross.txt),
+[cold replay](../.analysis/supervisor-leaves/cross/canonical.log).

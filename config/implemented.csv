@@ -1555,6 +1555,7 @@ th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
 th128::CollectEnemyFrameDamage
+th128::CrossProduct
 th128::CullSceneObject
 th128::DamageShot::CollectHit
 th128::DestroyEndingLifetimeOwner
