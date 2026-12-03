@@ -1861,3 +1861,5 @@ th128::DestroyDebugItems
 InitializeDirect3D
 th128::DestroySoundTest
 th128::DestroyScreenEffect
+th128::SubtractAnmRgb
+th128::ScaleAnmRgb

@@ -1460,6 +1460,8 @@ AnmInterpHelpers::Vec2Scale,0x0045DE70,function
 AnmInterpHelpers::ShortestAngleDifference3,0x0045DEA0,function
 AnmInterpHelpers::AngleScaleNorm,0x0045DF10,function
 AnmInterpHelpers::AngleAddNorm,0x0045DF30,function
+th128::SubtractAnmRgb,0x0045DF50,function
+th128::ScaleAnmRgb,0x0045DF70,function
 AnmVmEffect10Vertex::SetPolarForUpdate,0x0045E010,function
 th128::SaAtanF,0x0045E040,function
 AnmVm::SetSecondaryScaleTransition,0x0045E080,function

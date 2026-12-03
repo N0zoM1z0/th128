@@ -29675,6 +29675,38 @@ linkages = [
   { offset = 61, type = "REL32", symbol = "?Start@Ow10ScreenEffect@th128@@QAEXHHHHHH@Z", target = 0x00457360 },
 ]
 
+[units.anm-rgb-subtract-value]
+artifact_kind = "linked-pe"
+source = "src/AnmRgbArithmetic.cpp"
+inputs = ["src/AnmRgbArithmetic.hpp"]
+support_sources = ["probes/anm-rgb-arithmetic-context.cpp"]
+output_dir = "build/match-linked/AnmRgbArithmetic"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmRgbArithmeticProbe@16"
+functions = ["th128::SubtractAnmRgb"]
+symbol = "?SubtractAnmRgb@th128@@YG?AUAnmRgbValue@1@ABU21@0@Z"
+target_address = 0x0045DF50
+size = 27
+linkages = []
+
+[units.anm-rgb-scale-value]
+artifact_kind = "linked-pe"
+source = "src/AnmRgbArithmetic.cpp"
+inputs = ["src/AnmRgbArithmetic.hpp"]
+support_sources = ["probes/anm-rgb-arithmetic-context.cpp"]
+output_dir = "build/match-linked/AnmRgbArithmetic"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmRgbArithmeticProbe@16"
+functions = ["th128::ScaleAnmRgb"]
+symbol = "?ScaleAnmRgb@th128@@YG?AUAnmRgbValue@1@ABU21@M@Z"
+target_address = 0x0045DF70
+size = 51
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 27, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 38, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+]
+
 [units.screen-effect-destroy]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectShutdown.cpp"

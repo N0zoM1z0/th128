@@ -242,6 +242,14 @@ the shared sound providers. The sound-test singleton deletion at
 Its destructor recipe is unchanged; replay `--unit sound-test-destroy-global`
 for the new owner.
 
+## ANM arithmetic
+
+The signed RGB subtraction and scale at `0x0045DF50`/`0x0045DF70`
+match using constructed result values. Replay
+`--source src/AnmRgbArithmetic.cpp` for this pair. The older AnmInterp
+context is unchanged. RGB and XY addition still differ in input register
+allocation; see `.analysis/anm-vector-helpers/`.
+
 ## Other maintained frontiers
 
 - Debug-menu Update: **1201/1228B**, three merged zero leaves. Draw:

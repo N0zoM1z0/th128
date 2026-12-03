@@ -16075,3 +16075,21 @@ and returns the original pointer; neither the compiler origin nor the
 body of that neighbor is certified.
 [Span](../.analysis/supervisor-frame-leaves/screen-delete-target.txt),
 [cold replay](../.analysis/supervisor-frame-leaves/screen-delete-canonical.log).
+
+## ANM RGB arithmetic needs a constructed result value
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: returning a three-int RGB
+value by construction recovers the 27B signed subtraction at
+`0x0045DF50` and the 51B scale at `0x0045DF70`, including all three
+`__ftol2_sse` calls. The output-pointer candidate for subtraction
+stored green too early; the direct scale stores prevented x87 from
+preparing the next component before publishing the previous cast.
+The value model matches both schedules, but neither entry has a
+reviewed caller that proves its original signature. The existing
+AnmInterp output-pointer helpers are unchanged.
+
+The 27B RGB add and 16B float XY add remain open: the by-value
+variants still interchange the input registers in the addition.
+[Subtraction span](../.analysis/anm-vector-helpers/rgb-sub-target.txt),
+[scale span](../.analysis/anm-vector-helpers/rgb-scale-target.txt),
+[cold replay](../.analysis/anm-vector-helpers/rgb-canonical.log).
