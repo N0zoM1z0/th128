@@ -15702,3 +15702,13 @@ The complete 92B and eleven address fields now match, including the
 array addends 4 and 8. The Finish recipe is unchanged.
 [Separate-global control](../.analysis/loader-neighbors/cancel/base.asm),
 [cold replay](../.analysis/loader-neighbors/cancel/canonical.log).
+
+## Supervisor retail trace (2026-12-03)
+
+The 1B owner at 0x004360F0 matches a disabled variadic trace in pinned
+VC10 RTM `/GL`. Its callers provide the screenshot filename and the
+`scene %d -> %d` transition arguments. This maps the already named
+`ScreenshotDebugLog` in the screenshot recipe to an actual owner;
+that caller's link inputs were not changed.
+[Target and callers](../.analysis/supervisor-camera-setup/trace-body.txt),
+[cold replay](../.analysis/supervisor-camera-setup/trace-canonical.log).

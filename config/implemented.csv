@@ -1695,6 +1695,7 @@ th128::SceneRingPoint::SetPolar
 th128::SceneScriptMesh::CreateVm
 th128::SceneScriptMesh::SceneScriptMesh
 th128::SceneSecondaryDrawCallback
+ScreenshotDebugLog
 th128::SetStageValueTimer
 th128::ShowNumericPopup
 th128::StageFogStep::Step

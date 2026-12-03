@@ -930,6 +930,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004360C0,SpAnmMgr::ResetByte8D,13,exact,100.00,SpAnmMgr_ResetByte8D,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004360D0,SpAnmMgr::ResetField88,16,exact,100.00,SpAnmMgr_ResetField88,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004360E0,SpAnmMgr::ResetField94,16,exact,100.00,SpAnmMgr_ResetField94,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x004360F0,ScreenshotDebugLog,1,exact,100.00,supervisor-release-trace,Cold VC10 RTM /GL complete primary PDB owner with zero fields and zero differences.
 0x00436200,SpObj10::GetField10,4,exact,100.00,SpObj10_GetField10,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436240,SpGuiMgr::Get5A1C,12,exact,100.00,SpGuiMgr_Get5A1C,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436280,SpFpsCounter::GetSlowdownPct,41,exact,100.00,SpFpsCounter_GetSlowdownPct,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
