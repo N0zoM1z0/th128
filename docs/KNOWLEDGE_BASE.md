@@ -10841,6 +10841,29 @@ promote the diagnostic by forcing symbol inclusion. Evidence:
 `.analysis/owner-44e9a0/{template-step/move-step-diff.json,
 template-step/vector-provider-diff.json,title-entry/bgm-canonical.log}`.
 
+## Title replay-save mode and preview lifetimes
+
+JP v1.00a / VC10 RTM: title mode 15 at `0x0044DF00` is **1,480B** with a
+five-DWORD dispatch tail at `0x0044E4B4`. It loads 25 preview replays, edits
+an eight-character player name on a 13-column keyboard, writes and reloads
+the selected slot, and releases previews before zeroing the full 100-pointer
+array. The real save-confirmation path calls the nullable delete entry
+`0x004411B0` before the save body `0x00441620`.
+
+The private `real-drop/` candidate is **1,400B, 71/75 fields** after making
+character/space writes and the preview destructor/delete paths distinct.
+The repeat-input reloads still fold; a state-reset call is duplicated.
+In that link the real replay-loader consumer at `0x004410F0` is **196/177B**,
+and the existing `Rw1ReplayManager` destructor view of `0x00440E80` is
+**373/373B, 37/38 fields** with a different receiver and slot cleanup tail.
+The same private link turns the title callback into a 5B jump, not its
+canonical 10B body. No source mappings or exact claims are added here.
+
+Sources, logs, and target review: `.analysis/owner-44e9a0/replay-select/`.
+`real-drop/` is the measured source; `handoff/TitleReplaySaveMode.cpp` is a
+newer unbuilt draft with a separate caller patch. The maintained title
+sources and their cold receipts remain at the prior checkpoint.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
