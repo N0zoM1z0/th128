@@ -7,14 +7,12 @@ sizes and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
-Historical private artifacts were pruned at the operator's request on
-2026-11-26. Further cleanup on 2026-12-02 and 2026-12-03 archives older
-experiments and redundant builds under the ignored local `.analysis/archive/` directory.
-Use [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
-for retained inputs and restoration instructions. Historical private paths
-may require selective extraction; a fresh clone needs regeneration from the
-canonical recipe and its private original target. Historical measurements
-below remain snapshots, not current acceptance authority.
+Older private experiments and redundant builds are archived locally under
+`.analysis/archive/`. The latest handoff removed regenerable WIP objects,
+executables, PDBs, and MAPs; references to those build paths require a rebuild,
+not necessarily an archive restore. See [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
+for the retained evidence and recovery options. Historical measurements remain
+snapshots, not current acceptance authority.
 
 ## Pool update experiment saved for handoff (2026-12-03)
 
@@ -16311,7 +16309,41 @@ size and member offset; the replay initialization family
 and config defaults recipe are unchanged. The separate 63B
 stage constructor at `0x004425F0` still differs only in the
 stack cleanup placement; chaining the self assignments did
-not move it.
+not move it. Reversing the first two pointer stores also left
+that schedule unchanged; using the return of `memset` as a typed
+object pointer added register differences.
 [Header span](../.analysis/core-leaves/replay-header-target.txt),
 [cold replay](../.analysis/core-leaves/replay-header-canonical.log),
-[stage trial](../.analysis/core-leaves/replay-chained.log).
+[stage trials](../.analysis/core-leaves/).
+
+## Latest uncredited text, log and ECL leaf controls
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: taking the addresses of both
+real texture writers in a small text probe restores the standard
+fastcall inputs to `RenderAnmSpriteText` (`0x00466130`). The body
+now emits 210B with nine linked fields. In both branches it moves
+EBX to EDX before moving EDI to ECX; the target reverses those
+moves. Switching the logical order of the text and texture source
+parameters did not change the result. The private `DrawTextAt`
+body still emits 142B rather than 132B and spills width across
+`vsprintf` rather than keeping it in EDI. The probe's unresolved
+CRT anchor does not establish a call identity.
+[Render span](../.analysis/anm-text-small/render-target.txt),
+[writer control](../.analysis/anm-text-small/writer.log),
+[text-first control](../.analysis/anm-text-small/text-first.log).
+
+The unreferenced log reset at `0x0046C280` clears the shared buffer
+and fatal byte, resets the cursor, and returns the buffer. The
+`GameErrorContext` model emits 23B vs. 28B: VC10 shares the loaded
+buffer address between the cursor store and return instead of
+using the target's separate immediates. The existing log-flush
+match is unrelated. [Span](../.analysis/core-leaves/log-reset-target.txt),
+[private build](../.analysis/core-leaves/log-reset-build.log).
+
+The bounded `EclVm::JumpToSub` probe with a separate real `FindSub`
+call still emits 28B with ten ordinary differences. It pushes the
+name from EAX before loading the resource; the target loads the
+resource first and pushes ECX. The active-context reloads also
+use different scratch registers. No source, ledger, or dirty ECL
+run-probe changes resulted. [Span](../.analysis/core-leaves/ecl-jump-target.txt),
+[private build](../.analysis/core-leaves/ecl-jump-build.log).

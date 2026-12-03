@@ -45,14 +45,14 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-Private WIP and older canonical caches may have been archived after their
-measurements were saved. Recent handoff contexts remain in `build/`; other
-objects, executables, MAPs and receipts are available from the local archives
-listed under [storage and recovery](RE_HANDOFF.md#storage-and-recovery).
-Inspect that record before restoring a selected family or rebuilding it.
-A receipt cannot replay a missing binary, and a restored historical build
-must still satisfy its source/tool receipt before it supplies exact evidence.
-Storage and prose cleanup alone require diff review, not a cold replay.
+Private WIP logs and rebuild scripts are kept separately from generated
+objects, executables, PDBs, and MAPs. The handoff may remove those generated
+files under `build/wip/` without archiving them. Rebuild the private base
+context before attempting a relink that reuses its objects. Missing canonical
+contexts can be cold-rebuilt by unit; older local archives are listed under
+[storage and recovery](RE_HANDOFF.md#storage-and-recovery). Restored artifacts
+must still satisfy their source/tool receipts. Storage and prose cleanup alone
+require diff review, not a cold replay.
 
 ## Local tool selection
 

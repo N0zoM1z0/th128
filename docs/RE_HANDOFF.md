@@ -1,329 +1,116 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match the
-Chain shutdown entry, ANM draw-buffer reset and shutdown error-log flush.
-Exact totals come from the ledgers.
+The project is not 100% exact and does not yet produce a verified native game.
+[PROGRESS.md](PROGRESS.md) is generated from the canonical ledgers. A source
+mapping, a private candidate match, or an exact caller does not certify a
+callee or the whole executable.
 
 ## Start here
 
-Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
-[Oracles](ORACLES.md) and [shared tools](SHARED_TOOLS.md). Inspect the worktree
-before editing:
+1. Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md),
+   [Oracles](ORACLES.md), and [shared tools](SHARED_TOOLS.md).
+2. Inspect the worktree and history before editing. The existing local changes
+   to `probes/ecl-vm-run-context.cpp` and the untracked source/probe drafts are
+   working material, not cleanup candidates. Use the current refs to see what
+   is local; `origin/main` is a locally recorded remote-tracking ref.
 
-```bash
-git status --short --branch
-git diff --stat
-```
+   ```bash
+   git status --short --branch
+   git diff --stat
+   git log -8 --oneline --decorate
+   git rev-list --left-right --count origin/main...HEAD
+   ```
 
-[PROGRESS.md](PROGRESS.md) is generated from the canonical ledgers. Source
-presence, private candidate passes and successful commands do not add canonical
-exact credit. The previous factory/startup source checkpoint `16dcc6c` was
-pushed and remote-verified; do not infer remote state for newer local commits.
+3. Run the one-time preflight for the new session before target-dependent work:
 
-A new agent must run these once before target-dependent work; the previous
-agent's completed preflight is not a new session's preflight:
+   ```bash
+   scripts/repo-python scripts/verify-target.py
+   scripts/repo-python scripts/validate-tracking.py --require-target
+   scripts/repo-python scripts/verify-toolchain.py --check
+   ```
 
-```bash
-scripts/repo-python scripts/verify-target.py
-scripts/repo-python scripts/validate-tracking.py --require-target
-scripts/repo-python scripts/verify-toolchain.py --check
-```
-
-Only target: ignored `resources/th128.exe`, **752640B**, SHA-256
+The only target is the original Japanese TH12.8 v1.00a at ignored
+`resources/th128.exe`, 752,640 bytes, SHA-256
 `ba515750ece845b56640fe440592fc39ebb7bdd1ed87c541b67a19b148e767d4`.
-Use VC10 RTM **cl 16.00.30319.01 / link 10.00.30319.01**, retain `/GL`
-ownership and use attested `scripts/ghidra.py` for analysis. Keep compiler and
-Ghidra serial, one CPU at nice 10; Ghidra uses a 768 MiB heap. Preserve this
-game's Wine prefix, analyzer project and Java cache.
+Use VC10 RTM (`cl 16.00.30319.01`, `link 10.00.30319.01`), keep established
+`/GL` ownership, and query the saved project through `scripts/ghidra.py`.
+Run compiler and Ghidra jobs serially with `taskset -c 0 nice -n 10`;
+the Ghidra configuration uses a 768 MiB heap.
 
-## Verified source checkpoint
+## Current frontiers
 
-`DebugPoolConstruction.cpp/.hpp` supplies the complete **197B factory** at
-0x00408450 and **247B startup** at 0x004081C0. Recipe IDs
-`eba-create-bullet-mgr` and `ow22-bullet-manager-init` are retained with new
-source/symbols. Both use the real pool/entry model and direct ChainElem
-registration; their migrated contexts do not use the old fabricated probe.
+Sizes below are **candidate / target** unless otherwise noted. All entries
+here are nonexact. See the linked evidence before repeating a trial.
 
-The affected **13 owners / 1758B / 138 fields**, five cold families, all
-pass. This preserves existing exact credit rather than counting 444B twice.
-Evidence: `.analysis/bullet-pool-construction/canonical-results.json`,
-`canonical-replay.log` and `final-context-replay.log`. The latter rebuilt only
-the two owners affected by the final probe lifetime correction.
+| Owner | Current finding and next useful check |
+| --- | --- |
+| Keep-state ANM bind, `0x004596F0` | **291/300B**. Four linkage identities are known; the target uses an aligned frame, saves EBX, and shares the timer sentinel in EDI. The three wrappers are exact independently. Inspect `src/AnmBindKeepState.cpp` and `.analysis/anm-interrupt-update/keep-state-target.txt`; compare `--unit anm-bind-script-keep-state` and replay the three exact wrappers after a provider edit. |
+| ANM layer 4, `0x00466710` | **126/126B**. In the small real-viewport context, the fog clear lands after COM vtable lookup instead of before it. An explicit local device did not change that. See `.analysis/anm-frame-callbacks/fog-before-dispatch.log`. Layers 20 and 31 are exact; this does not certify `Set2DView`. |
+| ANM text bridge, `0x00466130` | **210/210B** in the private writer-address context. Texture/text register moves are reversed in both writer calls. The plain and centered text wrappers are separate frontiers. Start with `.analysis/anm-text-small/writer.log` and `render-target.txt`; do not rerun the broad `AnmText` family just to reproduce the private trial. |
+| UI-tail VM registration, `0x00466E60` | **118/124B**. Stored sequence retest/wrap is unresolved even with the real menu caller. See `.analysis/anm-list-register/`; the exact 181B menu factory does not certify this callee. |
+| Replay stage constructor, `0x004425F0` | **63/63B**. The stack cleanup for `memset` occurs one store too early. Chaining self assignments and reversing their source order failed. See `.analysis/core-leaves/replay-owner-first.log`. This is not the exact 26B data-header constructor. |
+| ECL jump-to-sub, `0x004708A0` | **28/28B** in `.analysis/core-leaves/ecl-jump-build.log`. The minimal real `FindSub` call still pushes the name from EAX instead of ECX and uses different scratch registers for the two active-context reloads. Do not modify the pre-existing dirty ECL run probe to chase this isolated leaf. |
+| Supervisor shutdown and surface copies | Shutdown `0x00433CC0`: **466/475B**, differing receiver/save schedule and extra-data-address lifetime. Surface copies `0x004537D0`: target **371B**; the private variants are 369B and 388B. See `.analysis/supervisor-device-leaves/`. The two Chain shutdown entries are exact and separate. |
+| Supervisor renderer and timing | Renderer init `0x00464320`: **490/490B**, 17 differences in UV/position publication (`.analysis/supervisor-registration/`). Unlocked timer `0x00455270`: **130/125B**, extra aligned frame (`.analysis/supervisor-frame-leaves/`). |
+| Supervisor scene and audio | The 723B scene dispatcher has register and early-exit differences; include its tables and destinations, not just the instruction bytes. `Apply3DView` differs in one x87 component. Sound queue update remains 1324/1356B; BGM track lookup remains 205/223B. See `.analysis/supervisor-camera-setup/`, `.analysis/mother-scene-frame/`, and `.analysis/sound-bgm-owners/`. |
+| Bullet pool and volley | Pool update/calc and draw callback are exact. `bullet-pool-draw` (416B) and the single-layer renderer (387B target) are not; preserve physical loop alignment. The volley `0x0040A8F0` is **151/147B**. See `.analysis/bullet-pool-frame/`, `.analysis/bullet-pool-draw/`, and `.analysis/bullet-ex-followup/NEXT.md`. |
+| VM reset, player and ASCII | VM reset `0x00402EA0` has a private 345B trial with x87/timer/state differences. Player constructor `0x0043A400` is **284/284B** with exception-state and timer differences. ASCII popup update `0x00402890` is **333/360B** in the maintained diagnostic. See `.analysis/anm-reset-bind/` and `.analysis/ascii-popup-update/NEXT.md`. |
 
-Menu construction/destruction, bullet-entry lifetime, both pool destructors
-and both global release entries are also exact in their respective recipes.
-Older definitions remain for unchanged consumers; they are not the migrated
-owners' canonical primary sources. Original TU partition and native product
-closure remain unresolved.
+Other reviewed frontiers (DebugMenu, freeze mask/pulse, timer threshold, enemy
+integer destinations, and option orbits) are indexed by address in the
+[knowledge base](KNOWLEDGE_BASE.md). Its dated entries are historical, not a
+replacement for the current ledgers. The older debug-pool construction and
+bullet-pool recovery patches are historical; do not reapply them.
 
-The **19B helper at 0x00408520 is unaccepted**. Actual construction context
-still emits a 31B generated deleting helper. Explicit null-check then delete
-also leaves it at 31B. Those controls are recorded in the knowledge base;
-do not repeat them unchanged or author a pointer-return imitation.
+## Replay only affected owners
 
-## Bullet-pool frame work
+Use `config/match-units.toml` for recipe IDs and executable inputs, and
+`config/matches.csv` for exact claims. Name frontiers explicitly with `--unit`.
+`--source` selects exact **primary** owners; explicitly include consumers if a
+header, support provider, or shared probe changes. A source change needs the
+whole owned extent and every linked field, including tables, tails and direct
+consumer impacts. Do not replace genuine providers with stubs to force ABI
+matches.
 
-`src/BulletPoolFrame.cpp` has exact owners `bullet-pool-update` (281B at
-0x00408D50) and `bullet-pool-calc` (40B at 0x004091A0). The old recovery patch
-is historical; do not reapply it. Read the knowledge note and local evidence
-in `.analysis/bullet-pool-frame/`. The shared `BulletFrame.hpp` consumers are
-listed in `affected-scope.json`. The individual 1804B `bullet-frame-update`
-remains a frontier even though its caller is exact.
-
-For work confined to the two pool-frame owners:
-
-```bash
-nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --unit bullet-pool-update --unit bullet-pool-calc
-```
-
-`src/BulletPoolDraw.cpp` has the exact `bullet-pool-draw-callback` (29B at
-0x004091D0). Its real callee `bullet-pool-draw` (416B at 0x00408E70) is a
-frontier in the same family. The single-layer renderer (387B at 0x00409010)
-is a separate owner. Target evidence: `owner-review.txt`, `callback-spans.txt`
-and `draw-constants.txt` in `.analysis/bullet-pool-frame/`. Both renderers
-use x + 128 + 192, y + 16 and float pi/2; their target VM draw calls pass the
-VM in EAX and manager on the stack. Preserve the physical loop alignment.
-
-```bash
-nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit bullet-pool-draw-callback
-```
-
-## Enemy script and volley follow-up
-
-`src/EnemyScriptArgs.cpp` has exact int (16B at 0x0041E0C0) and float
-(14B at 0x0041E110) value readers and the float destination reader
-(98B at 0x0041E120). The integer destination helper at 0x0041E0D0 has a
-private 61B candidate with two ordinary differences; see
-`.analysis/nearby-leaves/` and the knowledge note. The 147B volley at 0x0040A8F0 remains a private
-151B candidate; `.analysis/bullet-ex-followup/NEXT.md` records the result.
-
-## ASCII startup and callbacks
-
-`ascii-startup` (482B at 0x004010B0) matches all 21 linked fields and
-registers the four exact `AsciiChainCallbacks` entries. The layer-0 entry
-had a false CRT signature with its only call masked. `ascii-release-global`
-(28B at 0x00401560) and `ascii-draw-layer1` (104B at 0x00402590) also
-match in their own families. The resource-side sprite binding fixes
-argument scheduling in startup; do not substitute the VM-member alias.
-Evidence: `.analysis/ascii-startup/` and the knowledge base.
-
-`ascii-startup-factory` (69B at 0x004014F0) and its generated
-`ascii-startup-scalar-delete` (18B at 0x00401540) both match. Their family
-uses normal COFF for the VM constructor; startup keeps a separate LTCG
-reset context. The original vtable holds `GetStructSize`, not the
-destructor. Adjacent frontiers: popup update at 0x00402890 (360B; see
-`.analysis/ascii-popup-update/NEXT.md`) and consolidation of the 140B
-constructor / 583B destructor into the startup class. Existing exact
-recipes for both are unaffected. For edits to the startup layout:
+For example, after an edit to the keep-state binding family, cold-replay its
+exact wrappers, then measure the frontier against the same rebuilt artifact:
 
 ```bash
 taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --unit ascii-startup --unit ascii-startup-factory --unit ascii-startup-scalar-delete
+  --source src/AnmBindKeepState.cpp
+scripts/repo-python scripts/compare-linked-function.py --unit anm-bind-script-keep-state
 ```
 
-## ANM and player storage
+Run the frontier comparison separately: the replay runner stops at the first
+failure, and a size rejection of the provider does not invalidate passing
+wrapper comparisons.
 
-`anm-reset-and-bind` (34B at 0x00403000) matches, but its VM reset callee
-(345B at 0x00402EA0) does not. Private field-complete trials match the
-size and the save/memset prefix; review the remaining x87 and state-store
-scheduling before changing shared `AnmVm.cpp`. Evidence and source trials:
-`.analysis/anm-reset-bind/`. A change there needs the known consumer scope.
+| Changed family | Focused selectors / consumers |
+| --- | --- |
+| World ANM update; layer callbacks | `--unit anm-manager-update-world-vms`, `--unit anm-manager-draw-layer-20`, `--unit anm-manager-draw-layer-31` as applicable. The UI update has a separate recipe. |
+| ANM position or RGB arithmetic | `--source src/AnmPositionSetters.cpp` or `--source src/AnmRgbArithmetic.cpp`. These are independent of the broad `AnmHelpers` and `AnmInterp` contexts respectively. |
+| Ordinary ANM binding probe | All five units: `anm-helpers-bind-script-by-id`, `anm-helpers-bind-own-resource`, `anm-helpers-bind-resource-tail`, `anm-helpers-bind-resource-tail-peer`, `anm-helpers-bind-resource-by-id`. Both 5B tails have independent PDB contributions; their original source relationship is unresolved. |
+| Supervisor dispatcher, sound, or camera provider | Include `supervisor-scene-calc` for dispatcher/sound and `supervisor-draw-scene-start` for the camera. The draw-tail callbacks replay with `--source src/SupervisorDrawSceneTail.cpp`. |
+| Supervisor shutdown leaves and sound slots | `--source src/SupervisorChainShutdown.cpp` for both Chain bodies. Changes to `SoundEffectSlot.hpp` affect both `sound-effect-load-slot` and `sound-effect-preload-thread`. |
+| ASCII startup layout or bullet-pool frame | Include `ascii-startup`, `ascii-startup-factory`, and `ascii-startup-scalar-delete` for the startup layout. Pool update/calc: `bullet-pool-update` and `bullet-pool-calc`; consult `.analysis/bullet-pool-frame/affected-scope.json` for the shared header. |
+| Replay header and score cleanup | `replay-data-header-ctor`, `score-file-release-buffers`, or `score-manager-destroy` as applicable; their older provider recipes are independent. |
 
-`player-storage-vector-ctor` (32B at 0x00403160) is compiler-generated,
-using the two exact empty element constructors at 0x004030C0 / 0x0043E430.
-The old 0x004030C0 ASCII self alias was migrated, not counted twice.
-The 284B player constructor at 0x0043A400 has an equal-sized candidate
-but differs in exception-state scheduling and alignment.
-
-`gui-dialog-has-name-vm` (49B at 0x0043A3C0) matches in its own family.
-To recheck only the new helpers without changing their dependencies:
-
-```bash
-taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --unit anm-reset-and-bind --unit player-storage-vector-ctor \
-  --unit player-storage-item-a-ctor --unit player-storage-item-b-ctor \
-  --unit gui-dialog-has-name-vm
-```
-
-## Player option work
-
-Five integer pair operations match in the `PlayerOptionPairCopy` family.
-The fixed-point converter and primary VM ID getter match in separate
-recipes under `.analysis/player-orbit-leaves/`. The three 8B option
-update wrappers match with their real callees; the 252B wrapped-orbit
-and 495B orbit bodies do not. Next relevant replay:
-
-```bash
-taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/PlayerOptionDispatch.cpp
-```
-
-The aligned-frame angle leaves and the two reversed ADDs in the 61B
-integer operand destination remain private, not exact.
-
-## Menu UI animation and render state
-
-`menu-anm-create-vm` (181B at 0x0043A0B0) matches. Initializing the
-returned ID before clearing VM mode bits is significant. Allocation and
-UI-tail registration remain frontier callees. The latter is still
-118/124B even with the real menu caller and with inline sequence or
-ID-assignment grouping. See `.analysis/anm-list-register/`.
-
-The two 54B depth-write toggles and 45B generic render-state wrapper
-are exact. Their context includes a genuine dynamic-manager sprite flush
-to avoid singleton specialization. The CRT `localtime64` and `gmtime64`
-archive identities were corrected by replaying both call fields; only the
-two separate 10B application forwarders add codegen credit.
-
-```bash
-taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --unit menu-anm-create-vm --source src/AnmDepthWriteState.cpp
-```
-
-## Supervisor and loading screen
-
-The loader stop, both Supervisor lock-lifecycle routines, and the 1B
-retail scene/screenshot trace at 0x004360F0 match. The two 267B
-loading-screen startup entries and the 92B cancel function match using
-a contiguous three-ID array. The startup addresses have separate primary
-PDB owners; their original source relationship remains unresolved.
-The Finish context is unchanged. See `.analysis/loader-neighbors/`.
-
-The scene calc callback (169B at 0x00433650), first draw callback
-(329B at 0x00433700), and five later draw callbacks (375B from
-0x00433990 through 0x00433B1B) match. Replay the latter with
-`--source src/SupervisorDrawSceneTail.cpp`. The 723B dispatcher still
-differs in register allocation and early exits; the 1324/1356B sound
-queue provider is uncredited. The 375B `Apply3DView` still differs at the right.y
-multiplication. Include `--unit supervisor-scene-calc` when changing its
-dispatcher or sound provider, and `--unit supervisor-draw-scene-start`
-when changing the camera provider. The older chain registration recipe
-is unchanged. See `.analysis/mother-scene-frame/` and
-`.analysis/supervisor-camera-setup/`.
-
-The archive bootstrap (171B at 0x00433B20) and registration initializer
-(231B at 0x00433BD0) now match. The preload thread (107B at 0x00457A30)
-and slot reader replay together after changes to `SoundEffectSlot.hpp`.
-The renderer initializer (490B) is down to 17 ordinary byte differences:
-the first position copy still precedes the last zero UV store. See
-`.analysis/supervisor-registration/` before trying new controls.
-
-The draw-buffer reset (56B at 0x0045EF20) and shutdown log flush
-(102B at 0x004535E0) now match. Replay only `--unit anm-draw-reset-buffers`
-or `--unit game-error-flush-log` for those leaf contexts. Both Chain
-shutdown entries (124B at 0x00453520 and 135B at 0x00454360) match.
-Replay `--source src/SupervisorChainShutdown.cpp` for the pair. Each
-EH handler and its two unwind actions were reviewed separately.
-The 371B surface-copy body remains open. The isolated 46B Direct3D 9
-factory at `0x004552F0` matches; replay `--unit supervisor-direct3d-initialize`.
-The no-lock clock at `0x00455270` is still open (130/125B with extra
-stack alignment in the candidate). See `.analysis/supervisor-frame-leaves/`.
-
-The 74B vector cross product at 0x00435E70 matches without resolving
-D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70
-(168B) separately matches script 85/state 30 setup.
-For the last affected mesh owner only:
-
-```bash
-taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
-  --unit scene-mesh-create-overlay-vm
-```
-
-## Streaming sound
-
-The BGM reopen-by-name (69B) and selected playback (44B) wrappers, and
-DirectSound Play (139B) and Resume (77B), are exact in their own recipes.
-Track lookup at 0x00457C40 remains 205/223B; the real ReopenTrack provider
-inlines ResetFile in the minimal streaming context, so its older exact
-recipe is retained. See `.analysis/sound-bgm-owners/` before changing
-the shared sound providers. The sound-test singleton deletion at
-`0x00443BE0` matches using the real destructor and explicit `operator delete`.
-Its destructor recipe is unchanged; replay `--unit sound-test-destroy-global`
-for the new owner.
-
-## ANM arithmetic
-
-The signed RGB subtraction, scale and addition at
-`0x0045DF50`/`0x0045DF70`/`0x0045DFB0` match using constructed result
-values, with a const member operator for addition. Replay
-`--source src/AnmRgbArithmetic.cpp` for all three. The older AnmInterp
-context is unchanged. The adjacent 16B XY add matches in its own
-`--unit anm-vec2-add-value` context; game versus vector-header origin
-is unresolved. See `.analysis/anm-vector-helpers/`.
-
-The frame-change wrapper at `0x0044F5B0` matches with the real Update
-provider; the 13,604B interpreter is not certified by this match.
-Replay `--unit anm-seek-frame` for the wrapper. The separate 5B render
-state tail entry and 4B scalar duration getter match; see
-`.analysis/anm-readiness/`. The title child lookup and frame-2/3
-interrupt wrappers also match; replay `--unit title-find-child-id` or
-`--source src/TitleVmInterrupt.cpp` for the respective owners.
-The 128B manager interrupt/update body now has its own
-`--unit anm-manager-set-interrupt-and-update` recipe; the real
-interpreter is a provider, not a matched body in that recipe.
-The four ID-based position/angle setters match in
-`--source src/AnmPositionSetters.cpp`. The five ordinary binding
-wrappers share `build/match-linked/AnmBindHelpers`; replay the
-`anm-helpers-bind-*` units rather than the whole helpers source.
-Keep-state binding at `0x004596F0` remains a 291/300B frontier.
-Its three wrappers match; `--source src/AnmBindKeepState.cpp` replays
-all three without claiming the provider.
-World VM update at `0x00466AF0` now matches with a 33-group scratch
-table; replay `--unit anm-manager-update-world-vms`. The UI update
-and broad ANM core context are unchanged. Draw callback 20 now
-matches after clearing both the screen shake and singleton view offsets;
-replay `--unit anm-manager-draw-layer-20`. Layer 31 establishes the
-primary viewport and matches separately (`--unit anm-manager-draw-layer-31`).
-Layer 4 is still open at 126B; its fog-disable sequence differs.
-
-## Replay header and score cleanup
-
-The buffer release at `0x00442D60` and manager deletion at
-`0x00443670` match. Replay `--unit score-file-release-buffers` or
-`--unit score-manager-destroy`; neither changes the existing score
-loader or destructor recipe. Their deleting peers remain open.
-The 26B replay data-header constructor at `0x004425A0` matches;
-replay `--unit replay-data-header-ctor`. The stage constructor still
-has a stack-cleanup scheduling difference.
-
-## Other maintained frontiers
-
-- Debug-menu Update: **1201/1228B**, three merged zero leaves. Draw:
-  **688/780B**, merged text/transform paths. Prior source-order controls failed;
-  see `.analysis/menu-debug/` and `.analysis/menu-draw/` before new experiments.
-- FreezeMask Add/Clear: **308/312B**, all 16 fields pass, but **60/67 ordinary
-  differences** remain. Sources and failed controls are in
-  `.analysis/freeze-mask-matrix/` and the knowledge base.
-- FreezePulse allocating/direct Start and Update remain frontiers. Their
-  complete scopes and failures are recorded in `.analysis/freeze-pulse-start/`
-  and `.analysis/freeze-pulse/`.
-- Shared `ZunTimer.cpp` still has the documented lower-threshold debt and
-  legacy noinline/volatile controls. Private natural timer trials are not
-  canonical replacements. Repair shared inputs only with their complete known
-  consumer scope; do not copy those controls into new source.
-
-The [knowledge base](KNOWLEDGE_BASE.md) retains older findings and failed
-approaches as dated snapshots. Canonical recipes/ledgers define current
-per-owner status. Exact functions do not establish a runnable native game or
-portability. `--source` selects primary owners only; include affected support
-and header consumers explicitly.
+Commit coherent verified changes as `gpt-6.1-sol: <English summary>`. Update
+progress only when its ledger inputs change. Ordinary documentation or storage
+cleanup requires diff review, not a compile, analyzer run, or full CI.
 
 ## Storage and recovery
 
-Cleanup retained the recent menu/pool contexts and four BulletFrame-related
-canonical caches. Other generated contexts, the private pool prototype binary
-and all `build/wip` outputs were moved into:
+The latest handoff cleanup removed only generated `.obj`, `.exe`, `.pdb`, and
+`.map` files under `build/wip/` (1,659 files, about **101 MiB** reclaimed).
+WIP logs, JSON, rebuild recipes, and experiment sources remain. The canonical
+`build/match-linked/` cache was not touched; older missing canonical caches
+still need selective restoration or replay. A private relink that needs a
+removed support object must first rebuild that experiment's base context.
 
-`.analysis/archive/retired-builds-handoff-2026-12-03.tar.xz`
-
-The original tar was compared in full against the files before deletion;
-the XZ conversion is checked against that verified tar's complete payload.
-Generated build storage fell from about 294 MiB to 40 MiB; the archive is
-15.4 MiB, for about **239 MiB net reclaimed**.
-The archive and private source/evidence are ignored and **not pushed**.
-This recovery procedure assumes the same workspace; a fresh clone needs the
-private target, tools and any desired local patch/archive transferred separately.
+Older artifacts, including private experiments that are not in Git, are in
+`.analysis/archive/`. For example, inspect the previous handoff archive
+before restoring only the family you need:
 
 ```bash
 tar -tJf .analysis/archive/retired-builds-handoff-2026-12-03.tar.xz
@@ -331,15 +118,14 @@ tar -xJf .analysis/archive/retired-builds-handoff-2026-12-03.tar.xz \
   --keep-old-files build/match-linked/BulletPoolFrame
 ```
 
-Storage accounting, archive hash and member/path lists are under
-`.analysis/handoff-2026-12-03/`. Older archives remain in `.analysis/archive/`;
-inspect their member lists and extract only a needed family. A historical
-receipt grants no credit unless its executable inputs and comparison settings
-still match. Missing caches require a selective rebuild, not a whole-game replay.
+Previous storage accounting and archive hashes are under
+`.analysis/handoff-2026-12-03/`. Archives and `.analysis` evidence are ignored,
+not pushed; a new clone needs its own authorized target, tools, and any local
+drafts or archives it needs. Historical receipts cannot certify missing
+binaries or changed executable inputs.
 
-The target, `.tools/`, game-specific prefixes, Ghidra project and
-`.analysis/factory-runtime/` Java state are preserved. The original dirty
-`probes/ecl-vm-run-context.cpp` and **186 untracked source/probe drafts** also
-remain unchanged; their hashes are in `.analysis/core-motion/preserved-work.json`.
-Never `git clean -fdx` or prune useful Git history. Documentation/storage
-cleanup needs diff review only; do not run compiler/analyzer/full CI for it.
+Do not delete the target, `.tools/`, game-specific Wine prefixes,
+`ghidra-project/`, or `.analysis/factory-runtime/`. The preserved-work manifest
+`.analysis/core-motion/preserved-work.json` covers original tracked and
+untracked work, including the dirty ECL probe. Always inspect actual Git
+status for the current untracked set. Never run `git clean -fdx`.
