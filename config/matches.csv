@@ -7,6 +7,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004014F0,th128::CreateAsciiStartup,69,exact,100.00,ascii-startup-factory,Cold VC10 RTM /GL complete owner and five linked fields; zero differences.
 0x00401540,th128::AsciiStartup::ScalarDeletingDestructor,18,exact,100.00,ascii-startup-scalar-delete,Cold VC10 RTM /GL compiler-generated owner and two linked fields; zero differences.
 0x00401560,th128::ReleaseAsciiInf,28,exact,100.00,ascii-release-global,Cold VC10 RTM /GL complete owner and three linked fields; zero differences.
+0x00401580,th128::CalcAsciiFrame,25,exact,100.00,ascii-calc-frame,Cold VC10 RTM /GL complete owner and two linked fields; zero differences.
 0x004015A0,th128::CalcAsciiPopups,29,exact,100.00,ascii-chain-calc,Cold VC10 RTM /GL complete owner and both linked REL32 fields; zero differences.
 0x004015C0,th128::DrawAsciiLayer0,9,exact,100.00,ascii-chain-draw-layer0,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x004015D0,th128::DrawAsciiLayer1,7,exact,100.00,ascii-chain-draw-layer1,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.

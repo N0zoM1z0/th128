@@ -10385,6 +10385,22 @@ linkages = [
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
 
+[units.ascii-calc-frame]
+artifact_kind = "linked-pe"
+source = "src/AsciiCoreCalcBody.cpp"
+support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-core-calc-body-context.cpp"]
+output_dir = "build/match-linked/AsciiCoreCalcBody"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiFrameBodyProbe@4"
+functions = ["th128::CalcAsciiFrame"]
+symbol = "?CalcAsciiFrame@th128@@YAHPAVAsciiInfCore@@@Z"
+target_address = 0x00401580
+size = 25
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?ResetStyle@AsciiInf@@QAEXXZ", target = 0x00402D70 },
+  { offset = 9, type = "REL32", symbol = "?UpdatePopups@AsciiInfCore@@QAEXXZ", target = 0x00402890 },
+]
+
 [units.ascii-chain-calc]
 artifact_kind = "linked-pe"
 source = "src/AsciiChainCallbacks.cpp"

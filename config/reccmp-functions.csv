@@ -7,6 +7,7 @@ EbcMainMgr::~EbcMainMgr,0x004012A0,function
 th128::CreateAsciiStartup,0x004014F0,function
 th128::AsciiStartup::ScalarDeletingDestructor,0x00401540,function
 th128::ReleaseAsciiInf,0x00401560,function
+th128::CalcAsciiFrame,0x00401580,function
 th128::CalcAsciiPopups,0x004015A0,function
 th128::DrawAsciiLayer0,0x004015C0,function
 th128::DrawAsciiLayer1,0x004015D0,function

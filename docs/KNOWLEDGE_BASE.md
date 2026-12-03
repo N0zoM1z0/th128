@@ -15399,3 +15399,15 @@ updates the index. The target has a direct caller at 0x00418144.
 [Span](../.analysis/ascii-startup/nearby-leaves.txt),
 [cold replay](../.analysis/ascii-startup/viewport-canonical.log).
 The camera callee remains a frontier.
+
+## Outlined ASCII calc body (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 25B owner at
+0x00401580 matches with a direct typed caller. LTCG selects a private ESI
+receiver without ABI annotations. It resets the style, updates popups,
+and adds the success value (1) to the frame count. The separately exact
+29B entry at 0x004015A0 is the one registered in the chain; the 25B owner
+has no reviewed incoming reference. The original source relationship
+between the two is not proven, and the popup updater remains inexact.
+[Span](../.analysis/ascii-startup/calc-body-span.txt),
+[cold replay](../.analysis/ascii-startup/calc-body-canonical.log).
