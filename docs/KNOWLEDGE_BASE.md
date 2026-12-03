@@ -10744,21 +10744,39 @@ so carry the actual caller context when replaying. Evidence:
 `delay-canonical.log`, `delay-primary-order/diagnostic-differences.json`
 and the previously attested function and literal queries.
 
-### Camera argument loss in the live bullet-frame link
+### Music Room callers restore the bullet view-transition ABI
 
-JP v1.00a / VC10 RTM: in the private live EX/edge/turn context, inlining
-both vector-scale steps and adding the real player collision providers
-makes the 1,804B frame candidate **1,740B, 61/63 fields**. The direct-call
-identity counts now agree. The two missing DIR32 uses are both the camera
-pointer passed to `Zc11InitBulletTimer`: this partial link specializes the
-input because the supplied callers pass the same global. Two attested call
-sites in the unmapped **2,480B** owner `0x0044E9A0` instead pass a VM's
-`+0x458` position in EDX. Reconstruct that real caller rather than inventing
-an address escape. `CancelBulletsForDialog` at `0x0040C9F0` is a separate
-411B sweep of active pool entries; the **398B / 9/10 field** private trial
-uses the same constant camera argument and cannot repair specialization.
-Evidence: `.analysis/bullet-ex-dispatch/{bullet-timer-remaining-callers.asm,
-frame-inline-live-collision/turn-live-observations.json,dialog-sweep/observations.json}`.
+JP v1.00a / VC10 RTM: title mode `0x0044E9A0` (2,480B) owns the four-state
+Music Room update. Its sole incoming call pushes the title owner at
+`0x00445B14` and calls at `0x00445B15`; the callee owns the four DWORDs at
+`0x0044F340` as well as the instructions. It reads `musiccmt.txt`, parses
+an `@` filename followed by a title and eight lines, builds two list
+labels per tick, reveals commentary, and moves existing labels when the
+selection changes. The save byte at `+0x338E + currentTrack` gates the
+unheard-track prompt; the playback branch at `0x0044F233` explicitly writes
+`+0x338E` without a track index.
+
+At `0x0044ECAF` and `0x0044F064`, EDX points to the live VM `+0x458`
+triplet and ECX points to the desired stack triplet. `Zc11InitBulletTimer`
+copies EDX into `+0xA4` and ECX into `+0xB0`; the corresponding three bullet
+calls put `&g_Zc11CamPos` in **EDX**, not ECX. The private combined link
+restores the full two-pointer helper, both camera fields in frame update
+(**1,836/1,804B, 63/63**), and the camera field in immediate cancel
+(**358/366B, 9/9**). Earlier sizes 1,740B and 349B used a specialized
+callee, so neither demonstrated the original argument order. The dialog
+sweep at `0x0040C9F0` uses the same constant and cannot repair specialization.
+
+The Music Room source trial owns **2,460/2,480B, 86/87 fields** including
+all 40 direct-call identities and the four destinations. Live `AnmLoading`
+callers restore the `musiccmt.txt` operand at the cross-TU `OpenPath` call;
+`CardIceHelpers.cpp` under `/Ob1` preserves the two standalone interrupt
+calls. The one missing DIR32 is the second repeat-input read: the partial
+link caches the byte in BL across `MenuCursor::Move`. The shared timer
+reset also lands after case 2 instead of at the end of case 0. No exact
+credit from this diagnostic. Evidence: `.analysis/owner-44e9a0/`
+(`code-review.txt`, `caller-edge.txt`, `data.txt`, `target-fields.json`,
+`combined-corrected-observations.json`) and
+`.analysis/enemy-collision-caller-code.txt`.
 
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
