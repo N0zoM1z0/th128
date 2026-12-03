@@ -15979,11 +15979,21 @@ the new minimal link.
 [Span](../.analysis/supervisor-device-leaves/surface-target.txt),
 [minimal context](../.analysis/supervisor-device-leaves/copies-address.log).
 
-The 124B entry at 0x00453520 stops the loader, sets the Chain shutdown
-flag, runs calc, and cuts the calc and draw lists. It then clears the
-draw sentinel's three callback fields before the calc sentinel's,
-consistent with reverse member destruction. It owns an EH frame
-through 0x004990E3, unlike the 46B `Chain::Release` owner. Review the
-two unwind actions before writing a destructor; no caller or new exact
-claim was established here.
-[Span](../.analysis/supervisor-device-leaves/nearby.txt).
+## Chain in-place destruction
+
+TH128 JP v1.00a, 0x00453520: 124B and all seven linked fields match in
+a cold VC10 RTM `/GL /EHsc` comparison. Inlining a destructor that calls
+the real `Chain::Release` shuts down the loader and lists; C++ then
+destroys the draw and calc sentinels in reverse order. Direct probe
+invocation loads the Chain argument into EBX before the loader stop;
+returning the wrapper address with an independent Stop call produced
+124B with that load after Stop. The shared Chain definitions are unchanged.
+
+The EH handler at 0x004990E3 is verified as the selected compiler static.
+A separate diagnostic compares the handler, two-state FuncInfo map and
+both complete unwind actions to the ChainElem destructor; no separate
+exact rows were claimed for those bodies.
+[Span](../.analysis/supervisor-device-leaves/nearby.txt),
+[unwind target](../.analysis/supervisor-device-leaves/chain-unwinds.txt),
+[EH review](../.analysis/supervisor-device-leaves/chain-eh-audit.log),
+[cold replay](../.analysis/supervisor-device-leaves/chain-canonical.log).

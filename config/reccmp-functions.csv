@@ -1325,6 +1325,7 @@ LsStdString::SetEos,0x004534A0,function
 LsStdString::Tidy,0x004534B0,function
 LsStdString::ResetEmpty,0x004534F0,function
 LsNoOp453510,0x00453510,function
+th128::DestroyChainInPlace,0x00453520,function
 LsZero0Twice::ZeroTwice,0x004535A0,function
 LsNoOp4535B0,0x004535B0,function
 LsResetLogBuf,0x004535C0,function

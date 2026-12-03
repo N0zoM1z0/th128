@@ -1272,6 +1272,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004534B0,LsStdString::Tidy,61,exact,100.00,LsStdString_Tidy,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004534F0,LsStdString::ResetEmpty,18,exact,100.00,LsStdString_ResetEmpty,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453510,LsNoOp453510,1,exact,100.00,LsNoOp453510,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
+0x00453520,th128::DestroyChainInPlace,124,exact,100.00,supervisor-chain-shutdown,Cold VC10 RTM /GL complete owner and all seven linked fields; zero differences.
 0x004535A0,LsZero0Twice::ZeroTwice,13,exact,100.00,LsZero0Twice_ZeroTwice,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004535B0,LsNoOp4535B0,1,exact,100.00,LsNoOp4535B0,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004535C0,LsResetLogBuf,18,exact,100.00,LsResetLogBuf,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
