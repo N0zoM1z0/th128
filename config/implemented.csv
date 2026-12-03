@@ -664,6 +664,7 @@ EffCirclesOverlap2D
 EffClear0A::Clear
 EffClear0B::Clear
 EffCopyVec3::CopyFrom
+EffCursorMini::ClampSet
 EffCursorMini::GetValue
 EffCursorMini::ResetMenu
 EffCursorMini::SavePrevious

@@ -15228,3 +15228,25 @@ The same cold family emits a 4B `EmInterp2D::SetMode` candidate, but its
 receiver/value are EAX/ECX rather than ECX/EAX at 0x0041ED60. That span has no
 known caller and remains unaccepted.
 [Attested span](../.analysis/nearby-leaves/interp-mode-span.txt).
+
+## Menu cursor clamp setter (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EffCursorMini::ClampSet`
+(0x00411CE0) matches all 33B with no linked fields. Zero count accepts the
+requested index unchanged; nonzero count clamps at either end. The nine
+reviewed calls pass the cursor in EDX and the requested index in ECX. Calls
+include a dynamic selection saved separately and the name-entry index 0x5A.
+[Target span and xrefs](../.analysis/cursor-set/callers.txt),
+[call sites](../.analysis/cursor-set/other-calls.txt),
+[canonical result](../.analysis/cursor-set/canonical.json).
+
+Caching count in a working local and decrementing it for the upper bound
+recovers EAX as the count/result register, including the separate zero-count
+return path. The old body, early assignment-returns without the local, and
+simple reversal of the count guard all emit 30B. Neither the ABI spelling nor
+the established probe had to change.
+
+The shared source's cold replay passed **61 exact owners / 2814B / 163
+fields** in nine affected families. Debug-menu Update (1201/1228B) and the
+game-thread frame (1221/1227B) remain frontiers.
+[Scope and replay](../.analysis/cursor-set/affected-replay.log).

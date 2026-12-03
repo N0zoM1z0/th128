@@ -352,6 +352,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00411CA0,EffInputStateMini::TestTrigger,13,exact,100.00,eff-input-test-trigger,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411CB0,EffInputStateMini::TestTriggerOrRepeat,19,exact,100.00,eff-input-test-trigger-or-repeat,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411CD0,EffCursorMini::SavePrevious,6,exact,100.00,eff-cursor-save-previous,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00411CE0,EffCursorMini::ClampSet,33,exact,100.00,eff-cursor-clamp-set,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x00411D10,EffCursorMini::SetFieldD0,7,exact,100.00,eff-cursor-set-field-d0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D40,EffCursorMini::SetCount,4,exact,100.00,eff-cursor-set-count,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D50,EffCursorMini::GetValue,3,exact,100.00,eff-cursor-get-value,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp

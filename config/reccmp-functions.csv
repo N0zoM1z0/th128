@@ -344,6 +344,7 @@ EffInputStateMini::GetConfirmMask,0x00411C90,function
 EffInputStateMini::TestTrigger,0x00411CA0,function
 EffInputStateMini::TestTriggerOrRepeat,0x00411CB0,function
 EffCursorMini::SavePrevious,0x00411CD0,function
+EffCursorMini::ClampSet,0x00411CE0,function
 EffCursorMini::SetFieldD0,0x00411D10,function
 EffCursorMini::SetCount,0x00411D40,function
 EffCursorMini::GetValue,0x00411D50,function

@@ -285,18 +285,12 @@ void EffCursorMini::SavePrevious() { previous = value; }
 
 int EffCursorMini::ClampSet(int v)
 {
-    if (count == 0)
-    {
-        value = v;
-        return v;
+    int limit = count;
+    if (limit != 0) {
+        if (v >= limit) return value = --limit;
+        return value = (v < 0 ? 0 : v);
     }
-    if (v >= count)
-    {
-        value = count - 1;
-        return value;
-    }
-    value = (v < 0) ? 0 : v;
-    return value;
+    return value = v;
 }
 
 void EffCursorMini::SetFieldD0(int v) { fieldD0 = v; }

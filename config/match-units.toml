@@ -13178,6 +13178,19 @@ target_address = 0x00411CD0
 size = 6
 linkages = []
 
+[units.eff-cursor-clamp-set]
+artifact_kind = "linked-pe"
+source = "src/EffectBitmapHelpers.cpp"
+support_sources = ["probes/effect-bitmap-helpers-context.cpp"]
+output_dir = "build/match-linked/EffectBitmapHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EffectBitmapHelpersProbe@116"
+functions = ["EffCursorMini::ClampSet"]
+symbol = "?ClampSet@EffCursorMini@@QAEHH@Z"
+target_address = 0x00411CE0
+size = 33
+linkages = []
+
 [units.eff-cursor-set-field-d0]
 artifact_kind = "linked-pe"
 source = "src/EffectBitmapHelpers.cpp"
