@@ -1551,6 +1551,7 @@ th128::CollectEnemyFrameDamage
 th128::CullSceneObject
 th128::DamageShot::CollectHit
 th128::DestroyEndingLifetimeOwner
+th128::DrawAsciiLayer1
 th128::DrawGui
 th128::DrawGuiOverlay
 th128::DrawSceneLayer

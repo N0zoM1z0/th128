@@ -3,6 +3,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00401010,LfcAbilityMgr::LfcAbilityMgr,140,exact,100.00,low-fpu-wave-c-ability-mgr-ctor,linked-pe cold replay exact match (140B)
 0x004010A0,AsciiEntry::ClearFlag0,10,exact,100.00,ascii-entry-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004012A0,EbcMainMgr::~EbcMainMgr,583,exact,100.00,ebc-main-mgr-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchC
+0x004015D0,th128::DrawAsciiLayer1,7,exact,100.00,ascii-chain-draw-layer1,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x004015E0,AsciiInfCore::OnDraw2,14,exact,100.00,ascii-on-draw2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004015F0,AsciiInf::CreateText,407,exact,100.00,ascii-create-text,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 407-byte primary PDB contribution and all 1 address fields replayed with zero differences; .analysis/card-callbacks-ascii-results.json."
 0x00401790,AsciiInf::CreateTextF,85,exact,100.00,ascii-create-text-format,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 85-byte primary PDB contribution and all 4 address fields replayed with zero differences; .analysis/card-callbacks-ascii-results.json."

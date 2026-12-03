@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local source checkpoints match the
-bullet-pool update and both chain callbacks, two enemy interpolator velocity
-setters, the nearest-enemy search, and three enemy script operand readers.
+The reconstruction is incomplete. Recent local checkpoints match the menu
+cursor clamp, enemy squared distance and state-field setter, and the ASCII
+layer-1 draw helper and chain callback.
 
 ## Start here
 
@@ -97,6 +97,15 @@ nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit bullet-pool-
 private 61B candidate with two ordinary differences; see
 `.analysis/nearby-leaves/` and the knowledge note. The 147B volley at 0x0040A8F0 remains a private
 151B candidate; `.analysis/bullet-ex-followup/NEXT.md` records the result.
+
+## ASCII layer-1 draw
+
+`ascii-draw-layer1` (104B at 0x00402590) is exact in the unchanged
+`AsciiInfCore` family. `ascii-chain-draw-layer1` (7B at 0x004015D0) is exact
+in the separate `AsciiChainDraw` family with the real ChainCallback
+signature. Do not replace that recipe with the historical inlined member
+`OnDraw0` candidate. The calc callback at 0x004015A0 and its popup update
+callee at 0x00402890 are unresolved.
 
 ## Other maintained frontiers
 

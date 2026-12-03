@@ -15286,7 +15286,12 @@ Supervisor view base and independently reviewed member addends.
 [canonical comparison](../.analysis/ascii-chain-entry/draw-layer1.canonical.json).
 
 No source or context changed to accept the helper. The 7B chain entry at
-0x004015D0 passes ECX on the stack to that helper, returning its result, and
-startup stores the callback at 0x004011D0. The existing member `OnDraw0`
-candidate inlines the helper and emits 97B, so that entry is not yet exact.
-[Callback span](../.analysis/ascii-chain-entry/target.txt).
+0x004015D0 passes ECX on the stack to that helper and returns its result;
+startup stores the callback at 0x004011D0. The historical member
+`OnDraw0` candidate inlines the helper and emits 97B. A separate
+`DrawAsciiLayer1` with the real ChainCallback signature is exact under
+VC10 RTM `/Ob1` for both the callback and its real layer-1 provider.
+Keeping the provider at default `/Ob2` still inlined it. The provider's
+earlier 104B match remains in its unchanged canonical family.
+[Callback span](../.analysis/ascii-chain-entry/target.txt),
+[callback cold replay](../.analysis/ascii-chain-entry/callback.canonical.log).
