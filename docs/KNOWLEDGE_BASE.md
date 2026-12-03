@@ -10868,19 +10868,31 @@ A nonnegative duration adds a second, constant-motion successor. Both paths
 end the chain at `999999.0f`. Command `0x2000` reads volley flags from the
 following command's second integer operand, not into the distance field.
 
-Cold EX is **2,168/1,976B**, with the target's 8-byte stack realignment,
-`0x39C` frame and **22 direct + 1 indirect** callsites. The two inline switch
-tables are owned: five relocated destinations and a 16-byte remap. Of the
-38 target fields, the candidate lacks one occurrence of the end literal
-because VC10 shares the two tails. Source helpers for interval setup
-produced a smaller **1,916B** candidate but outlined the target's four
-sampler calls; the direct version preserves them. These additional genuine
-calls did not change either sampler's contribution or recover 64-byte
-alignment. Frame slot 4 now emits **1,519B** with all nine indirect sites.
-Neither owner is exact, and the other curve virtual slots remain incomplete.
+Cold EX is **2,036/1,976B**, with 8-byte stack realignment, the `0x39C`
+frame and **22 direct + 1 indirect** callsites. Reading the paired descriptor
+relative to the current record, rather than indexing the array again, saves
+132 bytes and aligns the first timer-set and node-append fields. Separating
+the three command gates loses that gain. The two inline switch tables are
+owned: five relocated destinations and a 16-byte remap. Of the 38 target
+fields, the candidate lacks one occurrence of the end literal because VC10
+shares the two tails. Source helpers for interval setup produced a smaller
+**1,916B** candidate but outlined the target's four sampler calls; the direct
+version preserves them. The genuine EX calls did not change either
+sampler's contribution or recover 64-byte alignment. Frame slot 4 emits
+**1,519B** with all nine indirect sites. Neither owner is exact.
+
+The **1,065B** curve box cancel (`0x004313D0`, slot 8) is a second factory
+context. It tests each sample, spawns the cancel ANM for every third hit,
+shifts the time origin past leading hits, then builds one mode-2 packet for
+each later surviving run of at least four samples. The packet borrows the
+interval head from the parent. The target inlines the type-2 allocation,
+constructor, list insertion and virtual init. A private call to general
+`Spawn` gives **851B / 15 fields**; spelling that construction path in place
+gives **953B / 17 fields**, against 18 target fields. The draft is not installed
+in the incomplete curve vtable.
 
 Private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
-`live-update/{ex-target.txt,ex-data.txt,ex-direct-trial.log,ex-canonical/}`.
+`live-update/{ex-target.txt,ex-command-trial.log,lookahead-canonical/,split-target.txt,split-direct.log}`.
 
 ### Real shoot-one path and prepared ANM binding
 

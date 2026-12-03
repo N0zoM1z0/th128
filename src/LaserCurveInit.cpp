@@ -695,7 +695,7 @@ void Ow20LaserTwoVm::Slot01()
             shooter.ways = (short)command.operand[1];
             shooter.speed2 = command.s;
             ++commandIndex594;
-            const EnemyShooterCommand &lookahead = state.commands[index + 1];
+            const EnemyShooterCommand &lookahead = *(&command + 1);
             shooter.flags36C = lookahead.operand[1];
             shooter.angle1 = lookahead.r;
             shooter.field378 = packed & 0xFF;
