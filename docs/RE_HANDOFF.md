@@ -186,9 +186,10 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
 The 14B loader stop and both 45B Supervisor lock-lifecycle routines
 match. The neighbouring loading-screen startup bodies (267B at
 0x00434D40 and 0x00434EB0) agree with each other after call replay.
-The private startup candidate is 264B with different C-ID reload and
-register scheduling and remains a frontier. The 92B cancel function
-is exact with the three VM IDs modeled as a contiguous array.
+Both 267B startup entries and the 92B cancel function match using
+the contiguous three-ID array. The two startup addresses were replayed
+as separate primary PDB owners; their original source relationship and
+incoming references remain unresolved. The Finish context is unchanged.
 See `.analysis/loader-neighbors/`.
 
 The 74B vector cross product at 0x00435E70 matches without resolving

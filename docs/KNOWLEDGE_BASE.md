@@ -15681,11 +15681,16 @@ The two 267B startup bodies at 0x00434D40 and 0x00434EB0 have the same
 instructions and address bindings after moving REL32 fields. They create
 scripts 0–2 in state 23 and copy the supplied position into resolvable
 VMs. Capturing each creation into an explicit local `AnmId` recovers
-the stack-slot reads and gives 264B. The candidate retains the third
-ID in EBX instead of reloading the global; the final lookup/position
-copy still differs. [Spans](../.analysis/loader-neighbors/target.txt)
+the stack-slot reads. Separate globals still emitted 264B and kept
+the third ID in EBX. With the contiguous array, VC10 reloads it and
+matches all thirteen linked fields per owner. Two independently emitted
+bodies pass in one cold family; a shared inline implementation instead
+emitted one body and two 5B jumps. The original source relationship
+is unresolved, so neither entry is treated as the other's address alias.
+[Spans](../.analysis/loader-neighbors/target.txt)
 and [peer](../.analysis/loader-neighbors/variants.txt),
-[trial](../.analysis/loader-neighbors/scalar-Start.asm).
+[separate-global trial](../.analysis/loader-neighbors/scalar-Start.asm),
+[cold replay](../.analysis/loader-neighbors/twins-canonical.log).
 
 The 92B cancel entry at 0x00434FC0 sends interrupt 2 then clears three
 VM IDs and sets state 2, while the existing Finish owner sends interrupt
@@ -15694,7 +15699,6 @@ IDs are declared as separate globals; helper boundaries and source
 reordering did not change that. Declaring the observed contiguous IDs
 as an array lets the indexed clear unroll into the required order.
 The complete 92B and eleven address fields now match, including the
-array addends 4 and 8. The Finish recipe is unchanged, and the two
-267B startup owners remain uncredited.
+array addends 4 and 8. The Finish recipe is unchanged.
 [Separate-global control](../.analysis/loader-neighbors/cancel/base.asm),
 [cold replay](../.analysis/loader-neighbors/cancel/canonical.log).

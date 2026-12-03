@@ -1635,6 +1635,8 @@ th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadEndingImage
 th128::LoadEndingImageFromGlobal
 th128::LoadingScreenCancelView::Cancel
+th128::LoadingScreenStartupView::Start
+th128::LoadingScreenStartupView::StartPeer
 th128::LoadingScreenState::Finish
 th128::LoadingScreenThreadView::StopLoader
 th128::MergeJoystickInput
