@@ -10637,6 +10637,35 @@ consumer frontiers were rebuilt and checked; no new exact credit. Evidence:
 viewport call's ESI receiver/EBX index before tuning the projection arm's
 register choices; the current family only links an address for that call.
 
+### Enemy animation finalization and stack-lifetime controls
+
+JP v1.00a / VC10 RTM `/GL`: opcodes `0x10D` and `0x112` enter the
+animation finalization physically in `0x103` at `0x00418A2F`.
+Expressing that shared logic as an inline operation and invoking it in
+all three arms recovers the target's placement. Load the layer before
+the script operand is read; compute the `+7` state for the creation
+call. Cold spans are **211/210B**, **76/76B**, and **97/97B** for
+`0x103`, `0x10D`, and `0x112`. They are spans, not exact matches:
+`0x103` still keeps the ID pointer in ESI across the call where the
+target calculates it again. The whole owner remains **18,376/18,784B**
+with 831 candidate fields; the hook passed and the affected laser and
+Bullet EX families were checked. Evidence:
+`.analysis/enemy-extension-opcodes/animation-canonical/`.
+
+Two private controls in the same link were not retained:
+
+- Narrowing all three unflagged spawn packet lifetimes reduces the frame
+  from `0x490` to `0x450` (target `0x470`), but `0x101` then overfolds to
+  **136/362B**, losing two physical virtual reads and two conversion
+  calls. `.analysis/enemy-extension-opcodes/spawn-lifetimes/`.
+- Outlining the real `EclRunVm::JumpToSub` in its sole target caller
+  restores the call in `0x265` and its **132/132B** physical span. The
+  provider at `0x004708A0` stays **28/28B**, with the real FindSub field
+  at +8, but the name arrives in EAX rather than ECX, and the two
+  active-context reloads have different scratch registers. The separate
+  `FreeList` call still has only an address binding in this family.
+  `.analysis/enemy-extension-opcodes/jump-provider/`.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

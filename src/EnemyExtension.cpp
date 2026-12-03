@@ -188,6 +188,19 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
     }
     return value;
 }
+__forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
+{
+    AnmId *id = &owner->animations[slot];
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(id);
+    if (slot == 0)
+    {
+        owner->width = animation->uvScrollY * animation->scaleY;
+        owner->height = animation->uvScrollX * animation->scaleX;
+    }
+    if (owner->flags & 0x20U)
+        AnmHelpers::ClearVisibleBitByIdPtr(id);
+}
+
 __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
 {
     GmSetDoubleWrapped1C(reinterpret_cast<GmMoveObj *>(motion), angle);
@@ -515,14 +528,16 @@ case 0x103:
         break;
 
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
-    const int initialState = layer + 7;
-    *selectedAnimation = resource->CreateIndicatorVm(ReadEnemyIntArg(1, this), initialState);
+    const int enemyLayer = layer;
+    const int animationScript = ReadEnemyIntArg(1, this);
+    animations[animationSlot] = resource->CreateIndicatorVm(animationScript, enemyLayer + 7);
     if (animationSlot == 0)
     {
         boundAnimationScript = ReadEnemyIntArg(1, this);
         boundAnimationResource = animationResourceIndex;
     }
-    goto FinalizeEnemyAnimation;
+    FinishEnemyAnimation(this, animationSlot);
+    break;
 }
 case 0x115:
 {
@@ -668,7 +683,8 @@ case 0x10d:
     AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
     *selectedAnimation = g_EnemyExtensionManager->animationResources[animationResourceIndex]
         ->CreateIndicatorVm(directionScript + 5, 8);
-    goto FinalizeEnemyAnimation;
+    FinishEnemyAnimation(this, animationSlot);
+    break;
 case 0x112:
 {
     animationSlot = ReadEnemyIntArg(0, this);
@@ -677,17 +693,7 @@ case 0x112:
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
     const int adjustment = ReadEnemyIntArg(1, this);
     *selectedAnimation = resource->CreateIndicatorVm(directionScript + 5 + adjustment, 8);
-}
-FinalizeEnemyAnimation:
-{
-    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(selectedAnimation);
-    if (animationSlot == 0)
-    {
-        width = animation->uvScrollY * animation->scaleY;
-        height = animation->uvScrollX * animation->scaleX;
-    }
-    if (flags & 0x20U)
-        AnmHelpers::ClearVisibleBitByIdPtr(selectedAnimation);
+    FinishEnemyAnimation(this, animationSlot);
     break;
 }
 case 0x113:
