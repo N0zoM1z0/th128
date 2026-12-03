@@ -15817,3 +15817,16 @@ registration and independent provider recipes were not modified.
 [Target spans](../.analysis/mother-scene-frame/draw-tail.txt),
 [incoming references](../.analysis/mother-scene-frame/draw-tail-refs.txt),
 [cold replay](../.analysis/mother-scene-frame/draw-tail-canonical.log).
+
+## Supervisor archive bootstrap
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: 0x00433B20 matches all
+171B and fifteen linked fields. It opens `th128.dat` and loads
+`th128_0100a.ver` from the archive. The null-first version check
+places the diagnostic push before the success epilogue; spelling the
+success case first emits a different 171B body. The real Archive and
+Fatal providers retain their private EAX/EBX and EDI inputs. This does
+not qualify the `FileSystem::OpenPath` callee or the registration
+initializer at 0x00433BD0.
+[Target](../.analysis/supervisor-registration/target.txt),
+[cold replay](../.analysis/supervisor-registration/archive-canonical.log).

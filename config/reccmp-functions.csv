@@ -918,6 +918,7 @@ th128::ResetSceneViewOffset,0x004339F0,function
 th128::DrawSceneCompositeFirst,0x00433A20,function
 th128::DrawSceneCompositeSecond,0x00433A80,function
 th128::DrawSceneCompositeFinal,0x00433AE0,function
+th128::LoadSupervisorDataArchive,0x00433B20,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
 th128::ExitMotherScenes,0x00433ED0,function
 MpwRegisterSupervisorChains,0x00433F80,function

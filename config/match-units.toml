@@ -8377,6 +8377,37 @@ linkages = [
   { offset = 49, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
 ]
 
+[units.supervisor-load-data-archive]
+artifact_kind = "linked-pe"
+source = "src/SupervisorDataArchive.cpp"
+inputs = ["src/FileSystem.hpp", "src/GameErrorContext.hpp", "src/PbgArchive.hpp"]
+support_sources = ["src/PbgArchive.cpp", "src/GameErrorContext.cpp", "probes/supervisor-data-archive-context.cpp"]
+support_profiles = { "src/PbgArchive.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/SupervisorDataArchive"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SupervisorDataArchiveProbe@12"
+functions = ["th128::LoadSupervisorDataArchive"]
+symbol = "?LoadSupervisorDataArchive@th128@@YAHXZ"
+target_address = 0x00433B20
+size = 171
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 22, type = "DIR32", symbol = "??_C@_09FCCNBPFL@th128?4dat?$AA@", target = 0x004A2EA4 },
+  { offset = 27, type = "DIR32", symbol = "?g_SupervisorDataArchive@th128@@3UArchive@Pbg@@A", target = 0x004DB6D0 },
+  { offset = 32, type = "REL32", symbol = "?Open@Archive@Pbg@@QAE_NPBD@Z", target = 0x0044F5F0 },
+  { offset = 54, type = "DIR32", symbol = "??_C@_0BB@JNONOIHB@th128_?$CF?44x?$CFc?4ver?$AA@", target = 0x004A2EB0 },
+  { offset = 60, type = "REL32", symbol = "_sprintf", target = 0x00472B63 },
+  { offset = 84, type = "REL32", symbol = "?OpenPath@FileSystem@@YGPAEPBDPAHH@Z", target = 0x00469C40 },
+  { offset = 95, type = "DIR32", symbol = "?g_SupervisorDataVersion@th128@@3PAEA", target = 0x004D380C },
+  { offset = 101, type = "DIR32", symbol = "?g_SupervisorDataVersionSize@th128@@3HA", target = 0x004D3808 },
+  { offset = 110, type = "DIR32", symbol = "??_C@_0CH@JOOHKJHB@error?5?3?5?$IDf?$IB?$FL?$ID?$FO?$IC?L?$IDo?$IB?$FL?$IDW?$ID?$IH?$ID?$JD?$IC?$KK?$II?a?$IC?$KC@", target = 0x004A2EC4 },
+  { offset = 126, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 135, type = "DIR32", symbol = "??_C@_0CH@IIJLCHCI@error?5?3?5?$IDf?$IB?$FL?$ID?$FO?$IDt?$ID?$EA?$IDC?$ID?$IL?$IC?$KK?$JB?$LG?$IN?$NN?$IC?$LF?$IC?$NM@", target = 0x004A2EEC },
+  { offset = 140, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 145, type = "REL32", symbol = "?Fatal@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A320 },
+  { offset = 163, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
 [units.supervisor-draw-scene-start]
 artifact_kind = "linked-pe"
 source = "src/SupervisorDrawSceneStart.cpp"
