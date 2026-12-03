@@ -10217,7 +10217,7 @@ private full-owner code and table queries linked above.
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL /EHsc`: the maintained
 [extension switch](../src/EnemyExtension.cpp) now covers all **175**
-nondefault opcodes. A cold producer emits **17,868 / 18,784 B**, with the
+nondefault opcodes. The initial cold producer emitted **17,868 / 18,784 B**, with the
 same default-opcode set and both five-DWORD secondary tables. The main
 selector is 360B on both sides, but its DWORD table has 153 candidate
 entries versus 155 in the target. The candidate frame is 0x4A8 versus
@@ -10264,6 +10264,40 @@ receiver layout reconciliation, and the card-name scratch width remain
 frontiers. To repeat just this family, build
 `--unit enemy-extension-hook --unit enemy-extension-dispatch`, then compare
 the wrapper and dispatcher separately.
+
+### Rank selectors restore both distinct dispatch slots
+
+The latest cold candidate is **18,060 / 18,784 B** with **155 main DWORD
+entries**, the complete 360-byte selector, and both five-DWORD tables.
+Direct calls are **521/522**, indirect **12/13**, and the 0x4A8 frame
+still differs from 0x470. This restores the physical entry counts, not
+the selector bytes, case destinations or external linkages.
+
+The previous ternaries flattened the different rank families. The
+natural labelled tails now share the 3-way and 5-way assignment branches
+only at the observed target join points. In particular, shooter speeds
+resolve the second operand in a shared tail after storing the first
+speed; the integer shooter counts share a different final store path. The below-threshold 0x1AD and 0x1B0 paths read argument zero,
+not argument one. Operand lookup can consume the VM stack, so do not
+precompute all branch values or resolve the destination afterwards.
+
+The restored code emits **190** enemy integer getters and **10** integer
+destination calls (matching the target counts), while the float value
+getter is 82/80 and the float destination getter 15/17. Remaining
+differences include a folded vector-timer reset and the caller's inline
+`atan2f` versus the target's out-of-line compiler wrapper. The complete
+Oracle still rejects the dispatcher size. The actual hook passed again
+in its only affected producer. Evidence:
+`.analysis/enemy-extension-opcodes/rank-tails/{canonical-replay.log,canonical-dispatch.err,canonical-observations.json}`.
+
+Provider review at `.analysis/enemy-extension-opcodes/provider-review.txt`
+identifies `0x00417670` as a global manager-list operation (one stack
+argument and RET4), not an embedded enemy method. `0x00414DB0` writes a
+GUI row/column pair using row EAX, column EDX, and float/value on the stack.
+`0x0041F0E0` and `0x0041F1B0` are distinct resource members with the same
+two stack arguments; both allocate/register a real VM under the observed
+resource lock. Reconcile these declaration views before probing the
+dispatcher's real provider context.
 
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 

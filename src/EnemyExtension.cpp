@@ -208,6 +208,11 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     int animationSlot;
     AnmId *selectedAnimation;
     CoreMotionState *ellipseMotion;
+    EnemyShooter *selectedShooter;
+    float firstSpeed;
+    int secondSpeedIndex;
+    int firstCount;
+    int secondCountIndex;
     switch (opcode)
     {
 case 0x109:
@@ -1152,16 +1157,10 @@ case 0x1b4:
     break;
 }
 case 0x1b0:
-{
-    // The target's lower path includes a compare against -512, but it does
-    // not branch there. It resolves integer arg 0 as BOTH destination and value.
-    const int index = g_Rank >= 512 ? 2 : 0;
-    int *destination = ReadEnemyIntArg0Ptr(this);
-    *destination = ReadEnemyIntArg(index, this);
-    break;
-}
+    if (g_Rank >= 512)
+        goto RankIntUpper;
+    goto RankIntLower;
 case 0x1b1:
-{
     if (g_Rank >= 600)
     {
         int *destination = ReadEnemyIntArg0Ptr(this);
@@ -1174,6 +1173,7 @@ case 0x1b1:
     }
     else if (g_Rank >= -200)
     {
+RankIntUpper:
         int *destination = ReadEnemyIntArg0Ptr(this);
         *destination = ReadEnemyIntArg(2, this);
     }
@@ -1184,11 +1184,11 @@ case 0x1b1:
     }
     else
     {
+RankIntLower:
         int *destination = ReadEnemyIntArg0Ptr(this);
         *destination = ReadEnemyIntArg(0, this);
     }
     break;
-}
 case 0x1b2:
 {
     const int start = ReadEnemyIntArg(1, this);
@@ -1295,12 +1295,14 @@ case 0x1f8:
     break;
 }
 case 0x1f9:
-{
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.speed1 = ReadEnemyFloatArg(1, this);
-    shooter.speed2 = ReadEnemyFloatArg(2, this);
+    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
+RankSpeedLow:
+    firstSpeed = ReadEnemyFloatArg(1, this);
+    secondSpeedIndex = 2;
+RankSpeedStore:
+    selectedShooter->speed1 = firstSpeed;
+    selectedShooter->speed2 = ReadEnemyFloatArg(secondSpeedIndex, this);
     break;
-}
 case 0x1fa:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
@@ -1327,17 +1329,41 @@ case 0x20a:
     break;
 }
 case 0x202:
+    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
+    if (g_Rank >= 512)
+        goto RankSpeedHigh;
+    if (g_Rank < -512)
+        goto RankSpeedLow;
+    goto RankSpeedMiddle;
 case 0x203:
-{
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    const int rank = g_Rank;
-    const int first = opcode == 0x202 ?
-        (rank >= 512 ? 5 : rank >= -512 ? 3 : 1) :
-        (rank >= 600 ? 9 : rank >= 200 ? 7 : rank >= -200 ? 5 : rank >= -600 ? 3 : 1);
-    shooter.speed1 = ReadEnemyFloatArg(first, this);
-    shooter.speed2 = ReadEnemyFloatArg(first + 1, this);
-    break;
-}
+    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
+    if (g_Rank >= 600)
+    {
+        firstSpeed = ReadEnemyFloatArg(9, this);
+        secondSpeedIndex = 10;
+    }
+    else if (g_Rank >= 200)
+    {
+        firstSpeed = ReadEnemyFloatArg(7, this);
+        secondSpeedIndex = 8;
+    }
+    else if (g_Rank >= -200)
+    {
+RankSpeedHigh:
+        firstSpeed = ReadEnemyFloatArg(5, this);
+        secondSpeedIndex = 6;
+    }
+    else if (g_Rank >= -600)
+    {
+RankSpeedMiddle:
+        firstSpeed = ReadEnemyFloatArg(3, this);
+        secondSpeedIndex = 4;
+    }
+    else
+    {
+        goto RankSpeedLow;
+    }
+    goto RankSpeedStore;
 case 0x204:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
@@ -1350,17 +1376,54 @@ case 0x204:
     break;
 }
 case 0x205:
-case 0x206:
-{
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    const int rank = g_Rank;
-    const int first = opcode == 0x205 ?
-        (rank >= 512 ? 5 : rank >= -512 ? 3 : 1) :
-        (rank >= 600 ? 9 : rank >= 200 ? 7 : rank >= -200 ? 5 : rank >= -600 ? 3 : 1);
-    shooter.ways = (short)ReadEnemyIntArg(first, this);
-    shooter.layers = (short)ReadEnemyIntArg(first + 1, this);
+    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
+    if (g_Rank >= 512)
+    {
+        selectedShooter->ways = (short)ReadEnemyIntArg(5, this);
+        selectedShooter->layers = (short)ReadEnemyIntArg(6, this);
+    }
+    else if (g_Rank >= -512)
+    {
+RankCountMiddle:
+        firstCount = ReadEnemyIntArg(3, this);
+        secondCountIndex = 4;
+RankCountStore:
+        selectedShooter->ways = (short)firstCount;
+        selectedShooter->layers = (short)ReadEnemyIntArg(secondCountIndex, this);
+    }
+    else
+    {
+RankCountLow:
+        selectedShooter->ways = (short)ReadEnemyIntArg(1, this);
+        selectedShooter->layers = (short)ReadEnemyIntArg(2, this);
+    }
     break;
-}
+case 0x206:
+    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
+    if (g_Rank >= 600)
+    {
+        firstCount = ReadEnemyIntArg(9, this);
+        secondCountIndex = 10;
+    }
+    else if (g_Rank >= 200)
+    {
+        firstCount = ReadEnemyIntArg(7, this);
+        secondCountIndex = 8;
+    }
+    else if (g_Rank >= -200)
+    {
+        firstCount = ReadEnemyIntArg(5, this);
+        secondCountIndex = 6;
+    }
+    else if (g_Rank >= -600)
+    {
+        goto RankCountMiddle;
+    }
+    else
+    {
+        goto RankCountLow;
+    }
+    goto RankCountStore;
 case 0x207:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
@@ -1752,20 +1815,38 @@ case 0x1a8:
     g_BossGaugeSettings.Set5C(ReadEnemyIntArg(0, this));
     break;
 case 0x1ad:
-{
-    const int index = g_Rank >= 512 ? 2 : 0;
-    float *destination = ReadEnemyFloatArgPtr(0, this);
-    *destination = ReadEnemyFloatArg(index, this);
-    break;
-}
+    if (g_Rank >= 512)
+        goto RankFloatUpper;
+    goto RankFloatLower;
 case 0x1ae:
-{
-    const int rank = g_Rank;
-    const int index = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
-    float *destination = ReadEnemyFloatArgPtr(0, this);
-    *destination = ReadEnemyFloatArg(index, this);
+    if (g_Rank >= 600)
+    {
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(4, this);
+    }
+    else if (g_Rank >= 200)
+    {
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(3, this);
+    }
+    else if (g_Rank >= -200)
+    {
+RankFloatUpper:
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(2, this);
+    }
+    else if (g_Rank >= -400)
+    {
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(1, this);
+    }
+    else
+    {
+RankFloatLower:
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(0, this);
+    }
     break;
-}
 case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
