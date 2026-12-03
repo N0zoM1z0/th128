@@ -16101,3 +16101,15 @@ D3DX-compatible operator, so the body matches without authored credit.
 [scale span](../.analysis/anm-vector-helpers/rgb-scale-target.txt),
 [addition span](../.analysis/anm-vector-helpers/rgb-add-target.txt),
 [cold replay](../.analysis/anm-vector-helpers/rgb-with-add-canonical.log).
+
+## Unreferenced render-state tail entry
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the separate five-byte tail
+entry at `0x0045E910` jumps to `AnmDrawLeaf::ApplyState`
+(`0x0045E770`). A plain forwarder with the real `src/AnmDraw.cpp`
+provider reproduces the whole entry and its single REL32. Its
+proximity to the preceding jump table does not make it a table
+destination. No incoming reference establishes whether the original
+was a source wrapper or a generated entry; no authored credit.
+[Span](../.analysis/anm-readiness/render-state-peer-target.txt),
+[cold replay](../.analysis/anm-readiness/render-state-peer-canonical.log).

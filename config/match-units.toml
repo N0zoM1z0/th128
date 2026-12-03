@@ -1002,6 +1002,22 @@ target_address = 0x0045EF60
 size = 213
 relocations = []
 
+[units.anm-apply-state-peer]
+artifact_kind = "linked-pe"
+source = "src/AnmApplyStatePeer.cpp"
+inputs = ["src/AnmDraw.hpp"]
+support_sources = ["src/AnmDraw.cpp", "probes/anm-apply-state-peer-context.cpp"]
+output_dir = "build/match-linked/AnmApplyStatePeer"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmApplyStatePeerProbe@8"
+functions = ["AnmDrawLeaf::ApplyStatePeer"]
+symbol = "?ApplyStatePeer@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z"
+target_address = 0x0045E910
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+]
+
 [units.anm-renderer-apply-vm-state]
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"

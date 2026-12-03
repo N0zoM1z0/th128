@@ -1495,6 +1495,7 @@ AnmInterp<int>::ResetTimer,0x0045E680,function
 AnmVm::SetEffectState,0x0045E6C0,function
 AnmInterpHelpers::BlendColorChannel,0x0045E750,function
 AnmDrawLeaf::ApplyState,0x0045E770,function
+AnmDrawLeaf::ApplyStatePeer,0x0045E910,function
 AnmDrawLeaf::SubmitSprite,0x0045E920,function
 AnmDrawLeaf::ResetBuffers,0x0045EF20,function
 FlushAnmSpriteBatch,0x0045EF60,function

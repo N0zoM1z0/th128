@@ -1865,3 +1865,4 @@ th128::SubtractAnmRgb
 th128::ScaleAnmRgb
 th128::AnmRgbValue::operator+
 th128::AnmVec2Value::operator+
+AnmDrawLeaf::ApplyStatePeer
