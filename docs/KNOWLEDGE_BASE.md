@@ -15967,3 +15967,23 @@ places failure before success and has nine ordinary differences;
 negated conditions and nested checks leave this unchanged.
 [Target](../.analysis/bgm-heard-neighbor/target.txt),
 [strict rejection](../.analysis/bgm-heard-neighbor/canonical.log).
+
+## Supervisor shutdown neighbors
+
+The 371B surface-copy owner at 0x004537D0 still needs its original frame
+shape. A smaller context with the real dynamic sprite flush emits
+388B with aligned ESP, both with a direct caller and when returning
+the callback address. The historical broader 369B result is not
+replaced. Do not infer either a source regression or a pass from
+the new minimal link.
+[Span](../.analysis/supervisor-device-leaves/surface-target.txt),
+[minimal context](../.analysis/supervisor-device-leaves/copies-address.log).
+
+The 124B entry at 0x00453520 stops the loader, sets the Chain shutdown
+flag, runs calc, and cuts the calc and draw lists. It then clears the
+draw sentinel's three callback fields before the calc sentinel's,
+consistent with reverse member destruction. It owns an EH frame
+through 0x004990E3, unlike the 46B `Chain::Release` owner. Review the
+two unwind actions before writing a destructor; no caller or new exact
+claim was established here.
+[Span](../.analysis/supervisor-device-leaves/nearby.txt).

@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
 The reconstruction is incomplete. Recent local checkpoints match the
-BGM reopen/play wrappers and the DirectSound play/resume owners.
-Exact totals come from the ledgers.
+ANM draw-buffer reset and the shutdown error-log flush. Exact totals
+come from the ledgers.
 
 ## Start here
 
@@ -208,6 +208,11 @@ and slot reader replay together after changes to `SoundEffectSlot.hpp`.
 The renderer initializer (490B) is down to 17 ordinary byte differences:
 the first position copy still precedes the last zero UV store. See
 `.analysis/supervisor-registration/` before trying new controls.
+
+The draw-buffer reset (56B at 0x0045EF20) and shutdown log flush
+(102B at 0x004535E0) now match. Replay only `--unit anm-draw-reset-buffers`
+or `--unit game-error-flush-log` for those leaf contexts. The 371B
+surface-copy body and 124B Chain shutdown entry remain open.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70
