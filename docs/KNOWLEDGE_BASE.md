@@ -15712,3 +15712,37 @@ VC10 RTM `/GL`. Its callers provide the screenshot filename and the
 that caller's link inputs were not changed.
 [Target and callers](../.analysis/supervisor-camera-setup/trace-body.txt),
 [cold replay](../.analysis/supervisor-camera-setup/trace-canonical.log).
+
+## Supervisor scene transition: two target jump tables (2026-12-03)
+
+TH128 JP v1.00a, 0x004358E0–0x00435BB2 (723B, inclusive).
+The first table starts at 0x00435B4C and indexes new scene IDs 0–17.
+For new scene 4, the second switch uses old scene minus one to index
+15 bytes at 0x00435BA4, then indexes four destinations at 0x00435B94.
+The sole direct caller supplies the receiver in EAX. Default completion
+returns 1; the two exit paths return 4 and 5. Both call the outlined
+critical-section release with index 5; the ordinary tail releases inline.
+
+A private VC10 RTM `/GL /Ob1` candidate with nested switches emits all
+723B, but keeps the receiver in ESI and only saves EDI in the replay
+restart case. The target saves both at entry, keeps the receiver in EDI
+and uses ESI for the replay flag. The first exit loads 4 directly instead
+of deriving it from the lock index. Same size is not exact evidence;
+the three table references and all 22 table destinations also need
+strict replay. The candidate used the real lock/stage-info provider but
+not the complete lifetime/factory family.
+[Span](../.analysis/supervisor-camera-setup/target.txt),
+[tables](../.analysis/supervisor-camera-setup/tables.txt),
+[candidate](../.analysis/supervisor-camera-setup/candidate.asm).
+
+## Camera cross-product operand control (2026-12-03)
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`, 0x004351F0, 375B and fourteen
+fields. Reversing the right.y subtrahend operands or spelling the
+temporary as component stores gives the same four ordinary differences
+as the maintained source (offsets 0x118, 0x119, 0x11B, 0x11C).
+The pointer-output helper instead changes the initial target.x addition
+and the right.x product. Reversing the written target.x sum did not
+change that result; vector sum helpers returning by value widened the
+owner to 411B. No shared source or exact ledger changed.
+[Diagnostics](../.analysis/scene-camera-operand/).

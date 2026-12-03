@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match the
-loader stop, Supervisor lock lifecycle, vector cross product and overlay
-mesh VM factory. Exact totals come from the ledgers.
+The reconstruction is incomplete. Recent local checkpoints match both
+loading-screen startup entries, cancellation, and the Supervisor release
+trace. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -183,14 +183,19 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
 
 ## Supervisor and loading screen
 
-The 14B loader stop and both 45B Supervisor lock-lifecycle routines
-match. The neighbouring loading-screen startup bodies (267B at
-0x00434D40 and 0x00434EB0) agree with each other after call replay.
-Both 267B startup entries and the 92B cancel function match using
-the contiguous three-ID array. The two startup addresses were replayed
-as separate primary PDB owners; their original source relationship and
-incoming references remain unresolved. The Finish context is unchanged.
-See `.analysis/loader-neighbors/`.
+The loader stop, both Supervisor lock-lifecycle routines, and the 1B
+retail scene/screenshot trace at 0x004360F0 match. The two 267B
+loading-screen startup entries and the 92B cancel function match using
+a contiguous three-ID array. The startup addresses have separate primary
+PDB owners; their original source relationship remains unresolved.
+The Finish context is unchanged. See `.analysis/loader-neighbors/`.
+
+Next Supervisor frontier: 0x004358E0, a 723B scene transition with two
+jump tables and an index table. A private same-size candidate recovers
+the case layout, but receiver/replay register allocation and early-exit
+code differ. See `.analysis/supervisor-camera-setup/`. The 375B
+`Apply3DView` still differs at the right.y multiplication; operand
+commutation did not change the emitted instructions.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70
