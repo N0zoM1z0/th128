@@ -2490,7 +2490,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004735E5,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00473636,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00473657,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
-0x004738DF,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x004738DF,library,MsvcCRT,exclude,high,vc10-time-wrapper-rel32-review
 0x00473906,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00473A2F,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00473A61,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
@@ -2664,7 +2664,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047B6CC,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047B753,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047B794,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
-0x0047B9CD,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x0047B9CD,library,MsvcCRT,exclude,high,vc10-time-wrapper-rel32-review
 0x0047B9F4,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047BA21,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047BA4E,library,MsvcCRT,exclude,high,vc10-crt-archive-scan

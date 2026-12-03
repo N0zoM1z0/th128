@@ -15548,3 +15548,18 @@ with the two step operators is a source hypothesis, not xref evidence.
 All five owners (85B) and both linked calls replay with zero differences.
 [Target](../.analysis/player-orbit-leaves/menu/target.txt),
 [cold replay](../.analysis/player-orbit-leaves/menu/canonical.log).
+
+## Distinguishing the CRT time wrappers (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `libcmt.lib`: 0x004738DF is
+`__localtime64` from `loctim64.obj`; 0x0047B9CD is `__gmtime64`
+from `gmtime64.obj`. After masking calls, both 39B bodies collide
+with `__localtime32` from `localtim.obj`. Both call
+`___getgmtimebuf` first, so checking that field alone cannot identify
+either wrapper. The second calls bind to `__localtime64_s` (0x00473657)
+and `__gmtime64_s` (0x0047B794). Full coverage including both REL32 fields
+matches the corresponding pinned archive members. This corrects library
+identity without adding authored exact credit.
+[Local](../.analysis/time-forwarders/localtime-callee.txt),
+[UTC](../.analysis/time-forwarders/gmtime-callee.txt),
+[archive replay](../.analysis/time-forwarders/verified-archive.txt).
