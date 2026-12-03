@@ -1623,6 +1623,10 @@ AnmHelpers::ClearVisibleBitByIdPtr,0x004678B0,function
 AnmHelpers::SetChildVisibleByScript,0x004678F0,function
 AnmHelpers::ClearChildVisibleByScript,0x00467950,function
 AnmHelpers::DeleteVmByIdPtr,0x004679B0,function
+th128::SetVmPositionByHandle,0x00467A00,function
+th128::SetVmZAngleByHandle,0x00467A30,function
+th128::SetVmPositionByHandlePeer,0x00467A60,function
+th128::SetVmGamePositionByHandle,0x00467A90,function
 AnmHelpers::SetVmGamePosition2,0x00467AD0,function
 AnmHelpers::BindVmScriptByIdPtr,0x00467B00,function
 AnmHelpers::BindVmOwnResource,0x00467B30,function

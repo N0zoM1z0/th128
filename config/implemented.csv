@@ -1875,3 +1875,7 @@ AnmHelpers::BindVmScriptByIdPtr
 AnmHelpers::BindVmOwnResource
 AnmHelpers::BindVmResource
 AnmHelpers::BindVmResourceByIdPtr
+th128::SetVmPositionByHandle
+th128::SetVmZAngleByHandle
+th128::SetVmPositionByHandlePeer
+th128::SetVmGamePositionByHandle

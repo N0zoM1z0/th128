@@ -16197,3 +16197,20 @@ credited by reusing the 5B body. Earlier helper and binding recipes
 are unchanged.
 [Spans](../.analysis/anm-interrupt-update/bind-target.txt),
 [cold replay](../.analysis/anm-interrupt-update/bind-canonical.log).
+
+## ANM position setters by ID
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: four full position/angle
+entries at `0x00467A00`, `0x00467A30`, `0x00467A60` and
+`0x00467A90` match, 191B and eleven fields total. An explicit
+scalar-to-ID aggregate snapshot lets the compiler reuse EAX for
+the ID load. A whole-vector assignment retains the correct
+ECX/EDX scratch sequence; individual coordinate writes do not.
+The game-coordinate variant retains the three double literals
+(128, 192 and 16). The two 45B raw-position entries match
+separate PDB contributions; only the first has reviewed callers.
+The original relationship between the copies remains unresolved.
+The shared `AnmHelpers.cpp` context was not changed.
+[Spans](../.analysis/anm-interrupt-update/position-target.txt),
+[constants](../.analysis/anm-interrupt-update/position-constants.txt),
+[cold replay](../.analysis/anm-interrupt-update/position-canonical.log).
