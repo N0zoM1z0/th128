@@ -15563,3 +15563,12 @@ identity without adding authored exact credit.
 [Local](../.analysis/time-forwarders/localtime-callee.txt),
 [UTC](../.analysis/time-forwarders/gmtime-callee.txt),
 [archive replay](../.analysis/time-forwarders/verified-archive.txt).
+
+The two separate 10B forwarders at 0x0043A040 and 0x0043A170 match
+through the normal VC10 `localtime` and `time` declarations. Their
+single linked calls bind to `__localtime64` and `__time64`,
+respectively, with a private EAX timestamp pointer. Their original
+source spelling (including possible inline CRT header ownership)
+is unresolved; the reproduced bodies do not count the CRT callees.
+[Target](../.analysis/player-orbit-leaves/player-menu-calls.txt),
+[cold replay](../.analysis/time-forwarders/canonical.log).

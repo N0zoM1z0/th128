@@ -946,9 +946,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00439F30,Bgm::Pause,22,exact,100.00,ow8-bgm-pause,linked-pe cold replay exact match (22B)
 0x00439F50,SpCaptureMgr::AllocSlot,102,exact,100.00,SpCaptureMgr_AllocSlot,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00439FC0,SpVm428::GetSub428Field04,10,exact,100.00,SpVm428_GetSub428Field04,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043A040,th128::GetLocalCalendarTime,10,exact,100.00,time-forward-local-calendar,Cold VC10 RTM /GL complete owner and one linked call field; zero differences.
 0x0043A050,th128::MenuCursorOperators::operator==,17,exact,100.00,menu-cursor-operator-equal,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043A070,SpGameThread::Get14,9,exact,100.00,SpGameThread_Get14,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A080,SpGameThread::IsNode08Flag1,27,exact,100.00,SpGameThread_IsNode08Flag1,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043A170,th128::GetCalendarTime,10,exact,100.00,time-forward-calendar,Cold VC10 RTM /GL complete owner and one linked call field; zero differences.
 0x0043A180,th128::Zc3PlayerStartAllOptionAnms,398,exact,100.00,zc3-player-start-all-option-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0043A310,SpPlayer::GetPosED8,11,exact,100.00,SpPlayer_GetPosED8,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A320,SpPlayer::GetPosEF0,11,exact,100.00,SpPlayer_GetPosEF0,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
