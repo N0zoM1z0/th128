@@ -15945,3 +15945,25 @@ emits 56B with different instructions. The canonical leaf now lives in
 `AnmDraw.cpp` are unchanged.
 [Target](../.analysis/anm-reset-buffers/target.txt),
 [cold replay](../.analysis/anm-reset-buffers/canonical.log).
+
+## Shutdown error-log flush
+
+TH128 JP v1.00a, 0x004535E0: all 102B and twelve fields match with
+VC10 RTM `/GL /Ob1`. An empty log is detected by comparing cursor with
+buffer. The nonempty path appends the separator, displays a message box
+only when fatal is set, then measures and writes the full text through
+the real FileSystem provider. The length scan is written as `strlen`
+and compiled inline. The replay covers the context-base,
+cursor and fatal addends, the actual MessageBoxA IAT entry, and both
+reviewed callees.
+[Target](../.analysis/supervisor-device-leaves/nearby.txt),
+[cold replay](../.analysis/supervisor-device-leaves/log-canonical.log).
+
+## BGM setting check frontier
+
+The BGM setting check at 0x00434950 is source-present as
+`SpCheck4D304B`, not exact. It accepts values 2 and 1. The 20B candidate
+places failure before success and has nine ordinary differences;
+negated conditions and nested checks leave this unchanged.
+[Target](../.analysis/bgm-heard-neighbor/target.txt),
+[strict rejection](../.analysis/bgm-heard-neighbor/canonical.log).

@@ -928,6 +928,7 @@ CaptureSupervisorScreenshot,0x004343D0,function
 MpwSupervisor::LoadConfig,0x004345E0,function
 Bgm::PlayFile,0x00434880,function
 Bgm::PlayHeard,0x00434900,function
+SpCheck4D304B,0x00434950,function
 Bgm::PlayAndMarkHeard,0x00434970,function
 Bgm::Restart,0x004349F0,function
 Bgm::FadeOut,0x00434A20,function
@@ -1327,6 +1328,7 @@ LsNoOp453510,0x00453510,function
 LsZero0Twice::ZeroTwice,0x004535A0,function
 LsNoOp4535B0,0x004535B0,function
 LsResetLogBuf,0x004535C0,function
+FlushGameErrorLog,0x004535E0,function
 LsPair08::SetBothAndZero8,0x00453650,function
 LsResetBuf20AC,0x00453660,function
 LsBuf20AC::GetCurSlot,0x00453680,function

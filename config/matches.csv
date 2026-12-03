@@ -1275,6 +1275,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004535A0,LsZero0Twice::ZeroTwice,13,exact,100.00,LsZero0Twice_ZeroTwice,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004535B0,LsNoOp4535B0,1,exact,100.00,LsNoOp4535B0,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004535C0,LsResetLogBuf,18,exact,100.00,LsResetLogBuf,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
+0x004535E0,FlushGameErrorLog,102,exact,100.00,game-error-flush-log,Cold VC10 RTM /GL complete owner and all twelve linked fields; zero differences.
 0x00453650,LsPair08::SetBothAndZero8,13,exact,100.00,LsPair08_SetBothAndZero8,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453660,LsResetBuf20AC,26,exact,100.00,LsResetBuf20AC,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453680,LsBuf20AC::GetCurSlot,17,exact,100.00,LsBuf20AC_GetCurSlot,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe

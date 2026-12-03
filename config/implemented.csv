@@ -1110,6 +1110,7 @@ LsPair08::SetBothAndZero8
 LsResStream::LsResStream
 LsResetBuf20AC
 LsResetLogBuf
+FlushGameErrorLog
 LsSet4D2E6C
 LsShowCursorWrap
 LsStdString::DataA
@@ -1332,6 +1333,7 @@ SpAnmMgr::ResetByte93
 SpAnmMgr::ResetField88
 SpAnmMgr::ResetField94
 SpAnmVmDel::DeleteSelf
+SpCheck4D304B
 SpArrayD4::Push90
 SpCaptureMgr::AllocSlot
 SpComHolder::Release0C
