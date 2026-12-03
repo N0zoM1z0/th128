@@ -1634,6 +1634,7 @@ th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadEndingImage
 th128::LoadEndingImageFromGlobal
 th128::LoadingScreenState::Finish
+th128::LoadingScreenThreadView::StopLoader
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
 th128::MotherLifecycle::~MotherLifecycle

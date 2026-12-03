@@ -891,6 +891,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00434B70,th128::FlushAndSetRenderState,45,exact,100.00,anm-flush-before-render-state,Cold VC10 RTM /GL complete owner and both linked fields; zero differences.
 0x00434BC0,CbgCheckReplayVersion,233,exact,100.00,cbg-check-replay-ver,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00434CB0,CsaStartLoaderThread,126,exact,100.00,csa_start_loader_thread,Cold VC10 /GL complete 126B contribution / sixteen fields exact with actual ThreadInf and real Stop; two-owner affected closure passed.
+0x00434D30,th128::LoadingScreenThreadView::StopLoader,14,exact,100.00,loading-screen-stop-loader,Cold VC10 RTM /GL complete owner and linked ThreadInf::Stop call; zero differences.
 0x00434E50,th128::LoadingScreenState::Finish,93,exact,100.00,loading-screen-finish,Cold pinned VC10 RTM /GL replay; complete 93B primary PDB contribution and all eleven address fields; zero differences.
 0x00435370,th128::Zc2StageCamOwner::InitGameCameras,738,exact,100.00,zc2-init-game-cameras,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00435660,th128::Zc2InitMenuCameras,636,exact,100.00,zc2-init-menu-cameras,Exact VC10 /GL linked-PE match via compare-linked-function.py.

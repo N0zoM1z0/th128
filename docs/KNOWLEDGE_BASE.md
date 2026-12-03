@@ -15616,3 +15616,14 @@ controls still emit 118B. Keep this separate from the caller's proof.
 [Target](../.analysis/anm-list-register/target.txt),
 [menu build](../.analysis/anm-list-register/menu-context.asm),
 [inline trials](../.analysis/anm-list-register/list-probe.log).
+
+## Loading-screen thread stop (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 14B entry at
+0x00434D30 takes the embedded loader thread at receiver +0x7F0 and calls
+`ThreadInf::Stop` at 0x0046ACF0. In the loading-screen view, this is
+consistent with the documented Supervisor thread at +0x7F8. The
+remaining source above the thread is opaque; no incoming reference to
+this wrapper was found. Full owned extent and the linked call match.
+[Target](../.analysis/loader-neighbors/target.txt),
+[cold replay](../.analysis/loader-neighbors/stop-canonical.log).

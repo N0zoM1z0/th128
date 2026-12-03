@@ -928,6 +928,7 @@ th128::AnmDepthWriteState::DisableDepthWrite,0x00434B30,function
 th128::FlushAndSetRenderState,0x00434B70,function
 CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
+th128::LoadingScreenThreadView::StopLoader,0x00434D30,function
 th128::LoadingScreenState::Finish,0x00434E50,function
 AnmSpriteViewport::Set2DView,0x00435090,function
 th128::SceneRenderCamera::Apply3DView,0x004351F0,function
