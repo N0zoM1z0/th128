@@ -6426,6 +6426,20 @@ target_address = 0x0045DE70
 size = 26
 linkages = []
 
+[units.anm-vec2-add-value]
+artifact_kind = "linked-pe"
+source = "src/AnmVec2Arithmetic.cpp"
+inputs = ["src/AnmVec2Arithmetic.hpp"]
+support_sources = ["probes/anm-vec2-arithmetic-context.cpp"]
+output_dir = "build/match-linked/AnmVec2Arithmetic"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmVec2ArithmeticProbe@12"
+functions = ["th128::AnmVec2Value::operator+"]
+symbol = "??HAnmVec2Value@th128@@QBE?AU01@ABU01@@Z"
+target_address = 0x0045DE90
+size = 16
+linkages = []
+
 [units.anm-interp-shortest-angle-diff3]
 artifact_kind = "linked-pe"
 source = "src/AnmInterp.cpp"

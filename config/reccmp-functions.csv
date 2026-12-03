@@ -1457,6 +1457,7 @@ AnmInterp<float>::ClearDuration,0x0045DE20,function
 AnmInterp<ZunVec2>::EvalProgress,0x0045DE30,function
 AnmInterpHelpers::Vec2Sub,0x0045DE60,function
 AnmInterpHelpers::Vec2Scale,0x0045DE70,function
+th128::AnmVec2Value::operator+,0x0045DE90,function
 AnmInterpHelpers::ShortestAngleDifference3,0x0045DEA0,function
 AnmInterpHelpers::AngleScaleNorm,0x0045DF10,function
 AnmInterpHelpers::AngleAddNorm,0x0045DF30,function

@@ -1869,7 +1869,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045DE30,authored_game,,authored,high,game-band-origin-sweep
 0x0045DE60,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x0045DE70,unknown,D3DX9Candidate,review,unknown,d3dx-header-candidate-review
-0x0045DE90,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x0045DE90,unknown,D3DX9Candidate,review,unknown,d3dx-header-candidate-review
 0x0045DEA0,authored_game,,authored,medium,game-band-origin-sweep
 0x0045DF10,authored_game,,authored,high,game-band-origin-sweep
 0x0045DF30,authored_game,,authored,high,game-band-origin-sweep

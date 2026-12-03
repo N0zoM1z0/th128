@@ -16092,7 +16092,11 @@ The 27B RGB add at `0x0045DFB0` also matches when expressed as a
 const member operator. The free function by-value variant exchanged
 the two input registers; the receiver in ECX restores the target's
 register allocation without prescribing the private ABI. The 16B
-float XY add has the same candidate shape, with origin still to review.
+float XY add at `0x0045DE90` matches with an independent const member
+operator, too. No caller distinguishes authored Vec2 from an outlined
+D3DX-compatible operator, so the body matches without authored credit.
+[XY addition span](../.analysis/anm-vector-helpers/vec2-add-target.txt),
+[XY cold replay](../.analysis/anm-vector-helpers/vec2-add-canonical.log).
 [Subtraction span](../.analysis/anm-vector-helpers/rgb-sub-target.txt),
 [scale span](../.analysis/anm-vector-helpers/rgb-scale-target.txt),
 [addition span](../.analysis/anm-vector-helpers/rgb-add-target.txt),

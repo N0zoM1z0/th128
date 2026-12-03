@@ -248,8 +248,9 @@ The signed RGB subtraction, scale and addition at
 `0x0045DF50`/`0x0045DF70`/`0x0045DFB0` match using constructed result
 values, with a const member operator for addition. Replay
 `--source src/AnmRgbArithmetic.cpp` for all three. The older AnmInterp
-context is unchanged. The adjacent XY add has the same matching member
-shape in a private probe; see `.analysis/anm-vector-helpers/`.
+context is unchanged. The adjacent 16B XY add matches in its own
+`--unit anm-vec2-add-value` context; game versus vector-header origin
+is unresolved. See `.analysis/anm-vector-helpers/`.
 
 ## Other maintained frontiers
 
