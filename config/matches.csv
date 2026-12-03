@@ -33,6 +33,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00402C00,AnmVmSetScale2,26,exact,100.00,anm-vm-set-scale2,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the AnmVm setter probe context; current receipts; no fields; zero byte differences.
 0x00402C20,AnmVmSetScale,26,exact,100.00,anm-vm-set-scale,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the AnmVm setter probe context; current receipts; no fields; zero byte differences.
 0x00402C40,ZunTimer::operator<,18,exact,100.00,zun-timer-less,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
+0x00402C60,AsciiSupervisorMini::SetViewport,62,exact,100.00,ascii-set-viewport,Cold VC10 RTM /GL complete owner and one linked REL32 field to the camera transform; zero differences.
 0x00402CA0,AsciiSetIntCell,3,exact,100.00,ascii-set-int-cell,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402CB0,AsciiInf::NoOp1,1,exact,100.00,ascii-noop1,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402CC0,AsciiInf::SetColor,7,exact,100.00,ascii-set-color,exact VC10 /GL linked-PE match via replay-exact-units.py

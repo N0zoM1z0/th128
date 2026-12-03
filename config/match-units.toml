@@ -10480,6 +10480,22 @@ linkages = [
   { offset = 436, type = "DIR32", local = true, target = 0x004024FC },
 ]
 
+[units.ascii-set-viewport]
+artifact_kind = "linked-pe"
+source = "src/AsciiInfCore.cpp"
+support_sources = ["probes/ascii-inf-core-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/AsciiInfCore"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiInfCoreProbe@84"
+functions = ["AsciiSupervisorMini::SetViewport"]
+symbol = "?SetViewport@AsciiSupervisorMini@@QAEXH@Z"
+target_address = 0x00402C60
+size = 62
+linkages = [
+  { offset = 23, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
+]
+
 [units.ascii-draw-layer1]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfCore.cpp"

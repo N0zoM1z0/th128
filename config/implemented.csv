@@ -276,6 +276,7 @@ AsciiNoOp403190
 AsciiRet0::Self
 AsciiRet1::Self
 AsciiSetIntCell
+AsciiSupervisorMini::SetViewport
 AsciiTimerMini::Reset
 AsciiZero24A::Zero
 AsciiZero24B::Zero

@@ -15387,3 +15387,15 @@ does not migrate either existing canonical constructor/destructor recipe.
 [vtable](../.analysis/ascii-startup/vtable.txt),
 [factory/helper cold replay](../.analysis/ascii-startup/factory/factory-canonical.log),
 [startup recheck](../.analysis/ascii-startup/factory/startup-review.log).
+
+## Supervisor viewport selection (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM: the existing `AsciiSupervisorMini::SetViewport`
+matches the full 62B at 0x00402C60 without changing source or its linked
+context. LTCG keeps supervisor in ESI and index in EBX. The owner caches
+the selected 0x118-byte slot, calls the camera transform at 0x004351F0
+(REL32 +23), passes the cached slot's viewport at +0xCC to D3D, then
+updates the index. The target has a direct caller at 0x00418144.
+[Span](../.analysis/ascii-startup/nearby-leaves.txt),
+[cold replay](../.analysis/ascii-startup/viewport-canonical.log).
+The camera callee remains a frontier.

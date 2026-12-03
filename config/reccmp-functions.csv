@@ -37,6 +37,7 @@ AsciiAnmVmMini::BindSprite,0x00402B90,function
 AnmVmSetScale2,0x00402C00,function
 AnmVmSetScale,0x00402C20,function
 ZunTimer::operator<,0x00402C40,function
+AsciiSupervisorMini::SetViewport,0x00402C60,function
 AsciiSetIntCell,0x00402CA0,function
 AsciiInf::NoOp1,0x00402CB0,function
 AsciiInf::SetColor,0x00402CC0,function
