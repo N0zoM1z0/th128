@@ -10785,6 +10785,23 @@ compiler-owned call target: **24/34B**, correct RET8 but no aligned frame.
 Private evidence: `.analysis/enemy-extension-opcodes/laser-start-canonical/`,
 `laser-start-{indexed,copy}/`, and `position-atan-stdcall/wrapper.log`.
 
+### Volley origin and position-output lifetimes
+
+JP v1.00a / VC10 RTM `/GL`: the volley case `0x1F5` uses the indexed
+three-word start-vector operation already used by the four laser packets.
+The two origin paths and the fixed-origin Z clear now emit over **243/262B**.
+For `0x1C8`, reuse the float value and output-pointer locals across the
+X and Y writes. VC10 now retains both destination lookups in that arm and
+all four in the nullable `0x11B` arm, instead of folding the nonnull path.
+Their spans are **79/77B** and **127/121B**; the target shares the final
+float store, whereas the candidate still emits separate stores/exits.
+
+The cold dispatcher is **18,732/18,784B**, with 836 fields, 524/522 direct
+and 13/13 indirect calls. The frame is still `0x490/0x470`; this is not an
+exact comparison. The independent 11B hook passes. Private evidence:
+`.analysis/enemy-extension-opcodes/volley-position-canonical/` and the
+separate `volley-start-indexed/` and `position-output-values/` trials.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

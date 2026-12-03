@@ -1413,22 +1413,9 @@ case 0x1ff:
 case 0x1f5:
 {
     const int id = ReadEnemyIntArg(0, this);
-    EnemyShooter &shooter = shooters[id];
-    const EnemyShooterPosition &offset = shooterOffsets[id];
-    const EnemyShooterPosition &origin = shooterOrigins[id];
-    if (origin.z > kFixedShooterOriginThreshold)
-    {
-        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, offset.z + origin.z };
-        shooter.position = point;
-        shooter.position.z = 0.0f;
-    }
-    else
-    {
-        const EnemyShooterPosition point = { offset.x + current.pos.x, offset.y + current.pos.y, offset.z + current.pos.z };
-        shooter.position = point;
-    }
+    SetLaserStartPoint(shooters[id].position, *this, id);
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
-    ShootEnemyVolley(&shooter);
+    ShootEnemyVolley(&shooters[id]);
     g_EnemyBulletManager->cancelRadiusSquared = 0.0f;
     break;
 }
@@ -2143,10 +2130,12 @@ case 0x1c7:
 case 0x1c8:
 {
     EnemyExtensionActor *actor = FindExtensionEnemy(ReadEnemyIntArg(2, this));
-    const float x = actor->data.current.pos.x;
-    *ReadEnemyFloatArgPtr(0, this) = x;
-    const float y = actor->data.current.pos.y;
-    *ReadEnemyFloatArgPtr(1, this) = y;
+    float value = actor->data.current.pos.x;
+    float *out = ReadEnemyFloatArgPtr(0, this);
+    *out = value;
+    value = actor->data.current.pos.y;
+    out = ReadEnemyFloatArgPtr(1, this);
+    *out = value;
     break;
 }
 case 0x1c9:
