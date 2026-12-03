@@ -2,6 +2,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00401000,GetGameManagerField4,9,exact,100.00,ascii-get-game-manager-field4,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00401010,LfcAbilityMgr::LfcAbilityMgr,140,exact,100.00,low-fpu-wave-c-ability-mgr-ctor,linked-pe cold replay exact match (140B)
 0x004010A0,AsciiEntry::ClearFlag0,10,exact,100.00,ascii-entry-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004010B0,th128::AsciiStartup::Initialize,482,exact,100.00,ascii-startup,Cold VC10 RTM /GL complete owner and all 21 linked fields; zero differences.
 0x004012A0,EbcMainMgr::~EbcMainMgr,583,exact,100.00,ebc-main-mgr-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchC
 0x00401560,th128::ReleaseAsciiInf,28,exact,100.00,ascii-release-global,Cold VC10 RTM /GL complete owner and three linked fields; zero differences.
 0x004015A0,th128::CalcAsciiPopups,29,exact,100.00,ascii-chain-calc,Cold VC10 RTM /GL complete owner and both linked REL32 fields; zero differences.

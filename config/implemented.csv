@@ -1534,6 +1534,7 @@ th128::AlignedSoundTest::DrawHook
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
 th128::AsciiNumberText::CreateCommaNumber
+th128::AsciiStartup::Initialize
 th128::AwardGuiStageBonus
 th128::BulletFrameOwner::ReflectBottomWall
 th128::BulletFrameOwner::StepExFlag1

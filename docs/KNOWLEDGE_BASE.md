@@ -15346,3 +15346,27 @@ real `DrawAsciiLayer2(void *)` ChainCallback instead of the older member
 context. Its 14B and the call to `DrawLayer(2)` remain exact; this is a
 migration, not additional byte credit. All four callbacks cold-replay
 in one family. [Replay](../.analysis/ascii-startup/callbacks-canonical.log).
+
+## ASCII startup and resource-side sprite binding (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 482B owner at
+0x004010B0 loads slot 2 (`ascii.anm`), registers one calc and three draw
+callbacks, and resets/binds the two embedded VMs with sprite IDs 0 and 0x62.
+All 21 address fields, including the four callback operands, match.
+The two string payloads at 0x004A1EB0 and 0x004A1EBC were separately
+compared against the linked literals through their NULs.
+[Target extent and calls](../.analysis/ascii-chain-entry/callee.txt),
+[resource bytes](../.analysis/ascii-startup/resources.txt),
+[cold replay](../.analysis/ascii-startup/startup-canonical.log).
+
+Set each element's callback and argument before updating its flags. With
+local VM pointers and the resource kept across each reset, the free
+`Zc8AnmSetSprite` and VM-member `BindAnmFile` contexts both emit 482B but
+swap the EAX/EDX argument setup before both sprite calls. A resource-member
+`SetSprite(vm, id)` reproduces the schedule naturally, unlike the modeled
+VM-member `SetSprite` (479B, stack sprite index). The scoped resource view
+does not replace the existing 396B canonical sprite owner or certify the
+345B VM reset. The separate 69B factory at 0x004014F0 remains uncredited;
+it constructs a 0x1C8A8-byte manager, calls this startup and releases the
+object on initialization failure.
+[Factory span](../.analysis/ascii-startup/factory-span.txt).

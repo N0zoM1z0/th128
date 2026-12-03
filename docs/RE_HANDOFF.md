@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match the menu
-cursor clamp, enemy squared distance and state-field setter, and the ASCII
-layer-1 draw helper and both registered chain callbacks.
+The reconstruction is incomplete. Recent local checkpoints match ASCII
+startup, its singleton release wrapper and all four registered chain
+callbacks, and correct the layer-0 callback's old CRT classification.
 
 ## Start here
 
@@ -98,14 +98,25 @@ private 61B candidate with two ordinary differences; see
 `.analysis/nearby-leaves/` and the knowledge note. The 147B volley at 0x0040A8F0 remains a private
 151B candidate; `.analysis/bullet-ex-followup/NEXT.md` records the result.
 
-## ASCII layer-1 draw
+## ASCII startup and callbacks
 
-`ascii-draw-layer1` (104B at 0x00402590) is exact in the unchanged
-`AsciiInfCore` family. `ascii-chain-draw-layer1` (7B at 0x004015D0)
-and `ascii-chain-calc` (29B at 0x004015A0) are exact in the separate
-`AsciiChainCallbacks` family with real ChainCallback signatures. Do not
-replace the draw recipe with the historical inlined member `OnDraw0`.
-The calc callback's popup update callee at 0x00402890 is still unresolved.
+`ascii-startup` (482B at 0x004010B0) matches all 21 linked fields and
+registers the four exact `AsciiChainCallbacks` entries. The layer-0 entry
+had a false CRT signature with its only call masked. `ascii-release-global`
+(28B at 0x00401560) and `ascii-draw-layer1` (104B at 0x00402590) also
+match in their own families. The resource-side sprite binding fixes
+argument scheduling in startup; do not substitute the VM-member alias.
+Evidence: `.analysis/ascii-startup/` and the knowledge base.
+
+Next adjacent frontiers: the factory at 0x004014F0 (69B; target span in
+`.analysis/ascii-startup/factory-span.txt`), the helper at 0x00401540 (18B),
+and the popup update at 0x00402890 (360B; see
+`.analysis/ascii-popup-update/NEXT.md`). The exact startup and calc
+callback don't confer callee credit. To replay startup alone:
+
+```bash
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit ascii-startup
+```
 
 ## Other maintained frontiers
 
