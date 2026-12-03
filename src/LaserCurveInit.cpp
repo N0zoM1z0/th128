@@ -35,6 +35,20 @@ inline void StopEmbeddedAnimation(AnmVm *vm)
     vm->flags = (vm->flags & ~0xC0U) | 0x20U;
 }
 
+inline void ScalePosition(ZunVec3 &point, float value)
+{
+    point.x *= value;
+    point.y *= value;
+    point.z *= value;
+}
+
+inline void SubtractPosition(ZunVec3 &point, const ZunVec3 &offset)
+{
+    point.x -= offset.x;
+    point.y -= offset.y;
+    point.z -= offset.z;
+}
+
 inline void CopyCurveInterval(Ow20CurveInterval *out, const Ow20CurveInterval *in)
 {
     out->next = in->next;
@@ -173,44 +187,13 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
 void Ow20CurveInterval::Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAngle, float time) const
 {
     const float elapsed = time - start;
-    if (motion == 0)
+    switch (motion)
     {
-        out->x = origin.x + speed * elapsed * direction.x;
-        out->y = origin.y + speed * elapsed * direction.y;
-        out->z = origin.z + speed * elapsed * direction.z;
-        *sampleSpeed = speed;
-        *sampleAngle = angle;
-    }
-    else if (motion == 1)
-    {
-        if (accelerationAngle < -990.0)
-        {
-            const double distance = (elapsed + 1.0) * (speed + speed + elapsed * acceleration) * 0.5;
-            out->x = (float)(origin.x + direction.x * distance);
-            out->y = (float)(origin.y + direction.y * distance);
-            out->z = (float)(origin.z + direction.z * distance);
-            *sampleSpeed = speed + elapsed * acceleration;
-            *sampleAngle = angle;
-        }
-        else
-        {
-            const ZunVec3 initial = origin;
-            ZunVec3 velocity = { 0.0f, 0.0f, 0.0f };
-            ZunVec3 change = { 0.0f, 0.0f, 0.0f };
-            velocity.SetPolarXY(angle, speed);
-            change.SetPolarXY(accelerationAngle, acceleration);
-            velocity += change;
-            out->x = initial.x + elapsed * velocity.x;
-            out->y = initial.y + elapsed * velocity.y;
-            out->z = initial.z + elapsed * velocity.z;
-            *sampleSpeed = (float)sqrt((double)velocity.x * velocity.x + (double)velocity.y * velocity.y);
-            *sampleAngle = (float)atan2((double)velocity.y, (double)velocity.x);
-        }
-    }
-    else if (motion == 2)
+    case 2:
     {
         ZunVec3 point = origin;
-        ZunVec3 velocity = { 0.0f, 0.0f, 0.0f };
+        ZunVec3 velocity;
+        velocity.z = 0.0f;
         float heading = angle;
         float currentSpeed = speed;
         const int whole = (int)elapsed;
@@ -222,12 +205,59 @@ void Ow20CurveInterval::Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAn
             point += velocity;
         }
         velocity.SetPolarXY(heading, currentSpeed);
-        const float fraction = elapsed - (float)floor((double)elapsed);
-        out->x = point.x + velocity.x * fraction;
-        out->y = point.y + velocity.y * fraction;
-        out->z = point.z + velocity.z * fraction;
+        const double elapsedWide = elapsed;
+        const float integral = (float)floor(elapsedWide);
+        const float fraction = (float)(elapsedWide - integral);
+        ScalePosition(velocity, fraction);
+        point += velocity;
+        *out = point;
         *sampleSpeed = currentSpeed;
         *sampleAngle = heading;
+        break;
+    }
+    case 1:
+    {
+        if (accelerationAngle < -990.0)
+        {
+            const float twiceMeanSpeed = speed + speed + elapsed * acceleration;
+            ZunVec3 offset = direction;
+            ScalePosition(offset, twiceMeanSpeed);
+            ScalePosition(offset, (float)(elapsed + 1.0));
+            ScalePosition(offset, 0.5f);
+            offset += origin;
+            *out = offset;
+            *sampleSpeed = speed + elapsed * acceleration;
+            *sampleAngle = angle;
+        }
+        else
+        {
+            const ZunVec3 initial = origin;
+            ZunVec3 velocity, change;
+            velocity.z = change.z = 0.0f;
+            velocity.SetPolarXY(angle, speed);
+            change.SetPolarXY(accelerationAngle, acceleration);
+            velocity += change;
+            ZunVec3 offset = velocity;
+            ScalePosition(offset, elapsed);
+            offset += initial;
+            *out = offset;
+            const float magnitudeSquared = velocity.x * velocity.x + velocity.y * velocity.y;
+            *sampleSpeed = sqrtf(magnitudeSquared);
+            *sampleAngle = atan2f(velocity.y, velocity.x);
+        }
+        break;
+    }
+    case 0:
+    {
+        ZunVec3 offset = direction;
+        ScalePosition(offset, elapsed);
+        ScalePosition(offset, speed);
+        offset += origin;
+        *out = offset;
+        *sampleSpeed = speed;
+        *sampleAngle = angle;
+        break;
+    }
     }
 }
 
@@ -236,54 +266,71 @@ void Ow20CurveInterval::SampleFromPrevious(const ZunVec3 *previous, ZunVec3 *out
     float *sampleSpeed, float *sampleAngle, float previousSpeed, float previousAngle,
     float time) const
 {
-    if (motion == 0)
+    switch (motion)
     {
-        out->x = previous->x - speed * direction.x;
-        out->y = previous->y - speed * direction.y;
-        out->z = previous->z - speed * direction.z;
-        *sampleSpeed = speed;
-        *sampleAngle = angle;
+    case 2:
+    {
+        ZunVec3 velocity;
+        velocity.z = 0.0f;
+        velocity.SetPolarXY(previousAngle, previousSpeed);
+        const double timeWide = time;
+        const float integral = (float)floor(timeWide);
+        const float fraction = (float)(timeWide - integral);
+        ZunVec3 offset = velocity;
+        ScalePosition(offset, fraction);
+        ZunVec3 point = *previous;
+        SubtractPosition(point, offset);
+        *out = point;
+        *sampleSpeed = previousSpeed - acceleration;
+        *sampleAngle = NormalizeAngle(previousAngle - accelerationAngle);
+        velocity.SetPolarXY(*sampleAngle, *sampleSpeed);
+        const float remainder = (float)(1.0 - time + integral);
+        ScalePosition(velocity, remainder);
+        point = *out;
+        SubtractPosition(point, velocity);
+        *out = point;
+        break;
     }
-    else if (motion == 1)
+    case 1:
     {
         if (accelerationAngle < -990.0)
         {
             const float step = previousSpeed - acceleration;
-            out->x = previous->x - step * direction.x;
-            out->y = previous->y - step * direction.y;
-            out->z = previous->z - step * direction.z;
+            ZunVec3 offset = direction;
+            ScalePosition(offset, step);
+            ZunVec3 point = *previous;
+            SubtractPosition(point, offset);
+            *out = point;
             *sampleSpeed = speed - acceleration;
             *sampleAngle = previousAngle;
         }
         else
         {
-            ZunVec3 velocity = { 0.0f, 0.0f, 0.0f };
-            ZunVec3 change = { 0.0f, 0.0f, 0.0f };
+            ZunVec3 velocity, change;
+            velocity.z = change.z = 0.0f;
             velocity.SetPolarXY(previousAngle, -previousSpeed);
             change.SetPolarXY(accelerationAngle, -acceleration);
             velocity += change;
-            *out = *previous;
-            *out += velocity;
-            *sampleSpeed = (float)sqrt((double)velocity.x * velocity.x + (double)velocity.y * velocity.y);
-            *sampleAngle = (float)atan2((double)velocity.y, (double)velocity.x);
+            ZunVec3 point = *previous;
+            point += velocity;
+            *out = point;
+            const float magnitudeSquared = velocity.x * velocity.x + velocity.y * velocity.y;
+            *sampleSpeed = sqrtf(magnitudeSquared);
+            *sampleAngle = atan2f(velocity.y, velocity.x);
         }
+        break;
     }
-    else if (motion == 2)
+    case 0:
     {
-        ZunVec3 velocity = { 0.0f, 0.0f, 0.0f };
-        velocity.SetPolarXY(previousAngle, previousSpeed);
-        const double integral = floor((double)time);
-        const float fraction = time - (float)integral;
-        out->x = previous->x - fraction * velocity.x;
-        out->y = previous->y - fraction * velocity.y;
-        out->z = previous->z - fraction * velocity.z;
-        *sampleSpeed = previousSpeed - acceleration;
-        *sampleAngle = NormalizeAngle(previousAngle - accelerationAngle);
-        velocity.SetPolarXY(*sampleAngle, *sampleSpeed);
-        const float remainder = (float)(1.0 - time + integral);
-        out->x -= remainder * velocity.x;
-        out->y -= remainder * velocity.y;
-        out->z -= remainder * velocity.z;
+        ZunVec3 offset = direction;
+        ScalePosition(offset, speed);
+        ZunVec3 point = *previous;
+        SubtractPosition(point, offset);
+        *out = point;
+        *sampleSpeed = speed;
+        *sampleAngle = angle;
+        break;
+    }
     }
 }
 

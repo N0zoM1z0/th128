@@ -10812,6 +10812,27 @@ allocation and sample-loop schedules move independently. Keep that
 trial separate until the per-block layout improves. Evidence:
 `curve-owner/component-tuning/{head-and-tick.asm,call-anchors.txt}`.
 
+### Curve samplers: materialize the observed float vector stages
+
+JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate
+vector products before adding or subtracting position. The timed
+branch rounds `floor` back to float, then subtracts it from the widened
+original time. The vector-acceleration branch rounds the squared
+magnitude to float before `sqrtf`. Each polar temporary needs only its
+Z initialized because the polar helper writes X and Y. The mode switch
+emits the target's compare order and physically places mode 2 first.
+
+Mutating named vector temporaries, instead of returning a series of
+vectors by value, retains those rounding boundaries without adding a
+security cookie under the maintained compiler profile. Returning vectors
+by value did add a cookie; a private `/GS-` control removed it but did
+not recover the layout and was not adopted. Cold samplers are now
+**975/1,051B** and **905/842B** with **12/12** and **9/9** fields,
+respectively. Their 64-byte target stack alignment and private input
+registers remain unresolved. The initializer still emits **1,564B**.
+Evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
+(`sample-{origin,backward}-target.txt`, `sampler-vectors/`, `sampler-canonical/`).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
