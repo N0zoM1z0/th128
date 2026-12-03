@@ -382,8 +382,6 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     EnemyShooter *selectedShooter;
     float firstSpeed;
     int secondSpeedIndex;
-    int firstCount;
-    int secondCountIndex;
     switch (opcode)
     {
 case 0x109:
@@ -1560,54 +1558,57 @@ case 0x204:
     break;
 }
 case 0x205:
-    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
-    if (g_Rank >= 512)
+{
+    const int id = ReadEnemyIntArg(0, this);
+    const int rank = g_Rank;
+    if (rank >= 512)
     {
-        selectedShooter->ways = (short)ReadEnemyIntArg(5, this);
-        selectedShooter->layers = (short)ReadEnemyIntArg(6, this);
+        shooters[id].ways = (short)ReadEnemyIntArg(5, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(6, this);
     }
-    else if (g_Rank >= -512)
+    else if (rank >= -512)
     {
-RankCountMiddle:
-        firstCount = ReadEnemyIntArg(3, this);
-        secondCountIndex = 4;
-RankCountStore:
-        selectedShooter->ways = (short)firstCount;
-        selectedShooter->layers = (short)ReadEnemyIntArg(secondCountIndex, this);
+        shooters[id].ways = (short)ReadEnemyIntArg(3, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(4, this);
     }
     else
     {
-RankCountLow:
-        selectedShooter->ways = (short)ReadEnemyIntArg(1, this);
-        selectedShooter->layers = (short)ReadEnemyIntArg(2, this);
+        shooters[id].ways = (short)ReadEnemyIntArg(1, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(2, this);
     }
     break;
+}
 case 0x206:
-    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
-    if (g_Rank >= 600)
+{
+    const int id = ReadEnemyIntArg(0, this);
+    const int rank = g_Rank;
+    if (rank >= 600)
     {
-        firstCount = ReadEnemyIntArg(9, this);
-        secondCountIndex = 10;
+        shooters[id].ways = (short)ReadEnemyIntArg(9, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(10, this);
     }
-    else if (g_Rank >= 200)
+    else if (rank >= 200)
     {
-        firstCount = ReadEnemyIntArg(7, this);
-        secondCountIndex = 8;
+        shooters[id].ways = (short)ReadEnemyIntArg(7, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(8, this);
     }
-    else if (g_Rank >= -200)
+    else if (rank >= -200)
     {
-        firstCount = ReadEnemyIntArg(5, this);
-        secondCountIndex = 6;
+        shooters[id].ways = (short)ReadEnemyIntArg(5, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(6, this);
     }
-    else if (g_Rank >= -600)
+    else if (rank >= -600)
     {
-        goto RankCountMiddle;
+        shooters[id].ways = (short)ReadEnemyIntArg(3, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(4, this);
     }
     else
     {
-        goto RankCountLow;
+        shooters[id].ways = (short)ReadEnemyIntArg(1, this);
+        shooters[id].layers = (short)ReadEnemyIntArg(2, this);
     }
-    goto RankCountStore;
+    break;
+}
 case 0x207:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];

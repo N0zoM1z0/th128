@@ -10448,6 +10448,30 @@ dispatcher and script-group retirement still fail the full extent check.
 The 11-byte virtual entry replays exactly. See
 `.analysis/enemy-extension-opcodes/case-layout/canonical-observations.json`,
 `cold-replay.log`, and the two frontier errors in that directory.
+### Rank-count opcodes share tails after indexed writes
+
+JP v1.00a / VC10 RTM `/GL`, enemy extension dispatcher `0x00417FF0`:
+retain the shooter index and assign both count fields directly in each
+threshold arm of `0x205/0x206`. VC10 then keeps the scaled index in ESI,
+produces the seven and four integer reads at the target's per-case offsets,
+and branches back into `0x205` from `0x206`. The latter shares the target's
+lower-threshold branch and the middle arm's second-store tail. A shared
+pointer or manual result labels put these blocks in the wrong case.
+
+The two physical spans are now **174/174B** and **121/121B**, with all
+13 external fields at their per-case positions. The ordinary bytes still
+differ (including the order of the EAX and ECX setups). Whole dispatcher:
+**18,408/18,784B**, 521/522 direct and 13/13 indirect calls, frame
+`0x490/0x470`. The 11B virtual hook still passes its complete cold comparison.
+Applying the same duplication to the speed arms recovered all 522 direct
+calls, but also folded 240B and two indirect reads out of spawn case `0x101`;
+that cross-case change was not retained. Four natural frame/slot address expressions for the
+61B integer destination helper leave its two ADD operand differences unchanged.
+
+Private evidence: `.analysis/enemy-extension-opcodes/rank-count-canonical/`
+(`replay.log`, `case-diagnostic.txt`), `rank-pair-writes/case-sizes.txt`,
+and `arg0-flat-address/address-trial.log`.
+
 ### Real operand providers and the private EAX/ECX interface
 
 With only address anchors, the dispatcher passes the enemy and operand
