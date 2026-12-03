@@ -1085,6 +1085,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442880,PrScoreFile::InitScoreFile,164,exact,100.00,PrScoreFile_InitScoreFile,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442930,th128::Zc4InitRouteScores,674,exact,100.00,zc4-init-route-scores,exact
 0x00442CB0,RswScoreFile::RswScoreFile,172,exact,100.00,rsw-score-file-ctor,build/match-linked/ReplayScoreWave/rsw-score-file-ctor.json
+0x00442D60,th128::ReleaseScoreFileBuffers,45,exact,100.00,score-file-release-buffers,Cold pinned VC10 RTM /GL replay; complete 45-byte primary-TU PDB contribution and both linked free calls with zero differences.
 0x00442D90,EbaCreateScoreMgr,95,exact,100.00,eba-create-score-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00442DF0,CsdDestroyScoreGlobal,76,exact,100.00,clean-small-wave-d-destroy-score-global,linked-pe cold replay exact match (76B)
 0x00442E80,RswScoreFile::LoadAndParse,442,exact,100.00,rsw-score-file-load-and-parse,build/match-linked/ReplayScoreWave/rsw-score-file-load-and-parse.json

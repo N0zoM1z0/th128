@@ -277,6 +277,13 @@ replay `--unit anm-manager-draw-layer-20`. Layer 31 establishes the
 primary viewport and matches separately (`--unit anm-manager-draw-layer-31`).
 Layer 4 is still open at 126B; its fog-disable sequence differs.
 
+## Score cleanup
+
+The buffer release at `0x00442D60` and manager deletion at
+`0x00443670` match. Replay `--unit score-file-release-buffers` or
+`--unit score-manager-destroy`; neither changes the existing score
+loader or destructor recipe. Their deleting peers remain open.
+
 ## Other maintained frontiers
 
 - Debug-menu Update: **1201/1228B**, three merged zero leaves. Draw:

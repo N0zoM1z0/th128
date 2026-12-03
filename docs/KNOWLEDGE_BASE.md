@@ -16290,3 +16290,12 @@ and returns the original pointer; it is not covered by the
 wrapper comparison.
 [Spans](../.analysis/core-leaves/score-dtor-target.txt),
 [cold replay](../.analysis/core-leaves/score-dtor-canonical.log).
+
+The adjacent score-file path at `0x00442D60` matches as a
+separate 45B cleanup of the raw and unpacked buffers using
+`RswScoreFile`'s two leading members. Each buffer is freed
+and cleared only if non-null; there is no deletion of the score
+object. The 56B peer at `0x00442E40` additionally deallocates
+the object and returns its address; its origin and body remain open.
+[Span](../.analysis/core-leaves/score-file-target.txt),
+[cold replay](../.analysis/core-leaves/score-file-canonical.log).

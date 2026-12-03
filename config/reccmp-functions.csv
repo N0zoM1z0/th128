@@ -1128,6 +1128,7 @@ CscScoreBuf::CalcChecksum,0x00442820,function
 PrScoreFile::InitScoreFile,0x00442880,function
 th128::Zc4InitRouteScores,0x00442930,function
 RswScoreFile::RswScoreFile,0x00442CB0,function
+th128::ReleaseScoreFileBuffers,0x00442D60,function
 EbaCreateScoreMgr,0x00442D90,function
 CsdDestroyScoreGlobal,0x00442DF0,function
 RswScoreFile::LoadAndParse,0x00442E80,function
