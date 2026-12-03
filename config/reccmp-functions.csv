@@ -1624,6 +1624,10 @@ AnmHelpers::SetChildVisibleByScript,0x004678F0,function
 AnmHelpers::ClearChildVisibleByScript,0x00467950,function
 AnmHelpers::DeleteVmByIdPtr,0x004679B0,function
 AnmHelpers::SetVmGamePosition2,0x00467AD0,function
+AnmHelpers::BindVmScriptByIdPtr,0x00467B00,function
+AnmHelpers::BindVmOwnResource,0x00467B30,function
+AnmHelpers::BindVmResource,0x00467B40,function
+AnmHelpers::BindVmResourceByIdPtr,0x00467B70,function
 th128::SaClearD3DTexture,0x00467BD0,function
 AdcwClearTextureBlackOpaque,0x00467C60,function
 AnmHelpers::FindChildIdFromVm,0x00467D70,function

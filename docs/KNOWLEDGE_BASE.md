@@ -16182,3 +16182,18 @@ The wrapper, the older ANM core family and the Update frontier
 are unchanged.
 [Span](../.analysis/anm-interrupt-update/target.txt),
 [cold replay](../.analysis/anm-interrupt-update/canonical.log).
+
+## ANM script binding wrappers
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: four existing helpers
+at `0x00467B00` (39B), `0x00467B30` (16B), `0x00467B40` (5B)
+and `0x00467B70` (36B) match all eight linked fields in a
+separate context. Reusing the real manager and interpreter keeps
+the ID lookup and file-binding callees outlined and passes the
+runtime resource and script index in the target registers. The
+plain 5B tail jump has no reviewed source identity; the guarded
+16B wrapper is distinct. The peer tail at `0x00467FD0` was not
+credited by reusing the 5B body. Earlier helper and binding recipes
+are unchanged.
+[Spans](../.analysis/anm-interrupt-update/bind-target.txt),
+[cold replay](../.analysis/anm-interrupt-update/bind-canonical.log).
