@@ -15590,3 +15590,20 @@ second lock-test field. The resource view keeps the ordinary source
 member and does not credit the allocation or registration callees.
 [Target](../.analysis/time-forwarders/menu-vm/target.txt),
 [cold replay](../.analysis/time-forwarders/menu-vm/canonical.log).
+
+## Depth-write and render-state helpers (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: 0x00434AF0 and
+0x00434B30 are 54B peers of the existing fog helpers. The device is at
++8 and the cached `D3DRS_ZWRITEENABLE` value at +0x994 (after fog at
++0x990). They return `D3D_OK` without a flush when the cached state
+already agrees; otherwise they flush the sprite batch, update the cache
+and return the device result. The generic 45B helper at 0x00434B70
+flushes and forwards the supplied state and value, without touching the cache.
+
+With only singleton callers LTCG specializes the flush receiver away
+(46/46/37B). Including a real dynamic-manager flush in the same family
+preserves ESI for the flush and yields 54/54/45B with both linked fields
+per owner. The existing fog and flush recipes were not changed.
+[Target](../.analysis/menu-leaves/target.txt),
+[cold replay](../.analysis/menu-leaves/canonical.log).

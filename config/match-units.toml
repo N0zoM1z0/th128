@@ -7490,6 +7490,54 @@ target_address = 0x004630F0
 size = 108
 linkages = []
 
+[units.anm-depth-write-enable]
+artifact_kind = "linked-pe"
+source = "src/AnmDepthWriteState.cpp"
+support_sources = ["src/AnmManager.cpp", "probes/anm-depth-write-state-context.cpp"]
+output_dir = "build/match-linked/AnmDepthWriteState"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDepthWriteStateProbe@20"
+functions = ["th128::AnmDepthWriteState::EnableDepthWrite"]
+symbol = "?EnableDepthWrite@AnmDepthWriteState@th128@@QAEJXZ"
+target_address = 0x00434AF0
+size = 54
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 17, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+]
+
+[units.anm-depth-write-disable]
+artifact_kind = "linked-pe"
+source = "src/AnmDepthWriteState.cpp"
+support_sources = ["src/AnmManager.cpp", "probes/anm-depth-write-state-context.cpp"]
+output_dir = "build/match-linked/AnmDepthWriteState"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDepthWriteStateProbe@20"
+functions = ["th128::AnmDepthWriteState::DisableDepthWrite"]
+symbol = "?DisableDepthWrite@AnmDepthWriteState@th128@@QAEJXZ"
+target_address = 0x00434B30
+size = 54
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 17, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+]
+
+[units.anm-flush-before-render-state]
+artifact_kind = "linked-pe"
+source = "src/AnmDepthWriteState.cpp"
+support_sources = ["src/AnmManager.cpp", "probes/anm-depth-write-state-context.cpp"]
+output_dir = "build/match-linked/AnmDepthWriteState"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDepthWriteStateProbe@20"
+functions = ["th128::FlushAndSetRenderState"]
+symbol = "?FlushAndSetRenderState@th128@@YGJPAUAnmDepthWriteState@1@W4_D3DRENDERSTATETYPE@@K@Z"
+target_address = 0x00434B70
+size = 45
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 11, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+]
+
 [units.anm-fog-enable]
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"

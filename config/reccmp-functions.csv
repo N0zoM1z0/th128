@@ -923,6 +923,9 @@ Bgm::Restart,0x004349F0,function
 Bgm::FadeOut,0x00434A20,function
 AnmFogState::Enable,0x00434A70,function
 AnmFogState::Disable,0x00434AB0,function
+th128::AnmDepthWriteState::EnableDepthWrite,0x00434AF0,function
+th128::AnmDepthWriteState::DisableDepthWrite,0x00434B30,function
+th128::FlushAndSetRenderState,0x00434B70,function
 CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
 th128::LoadingScreenState::Finish,0x00434E50,function

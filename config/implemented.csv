@@ -1534,6 +1534,8 @@ th128::AlignedSoundTest::Draw
 th128::AlignedSoundTest::DrawHook
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
+th128::AnmDepthWriteState::DisableDepthWrite
+th128::AnmDepthWriteState::EnableDepthWrite
 th128::AnmSpriteVm::ResetAndBind
 th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
@@ -1596,6 +1598,7 @@ th128::FinishEnemyFrameDeath
 th128::FrameThreadState::FrameThreadState
 th128::GameThreadFrameCallback
 th128::GameThreadStartupEntry
+th128::FlushAndSetRenderState
 th128::GetCalendarTime
 th128::GetGuiRoundedValue
 th128::GetLocalCalendarTime
