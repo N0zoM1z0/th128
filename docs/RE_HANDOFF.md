@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. The latest local source checkpoint adds
-exact bullet-pool update and calc callback owners. Start with the adjacent
-renderers or the individual bullet-frame frontier.
+The reconstruction is incomplete. The latest local source checkpoints add
+exact bullet-pool update and both chain callbacks. Start with the full-list
+renderer frontier, the single-layer renderer, or the individual bullet update.
 
 ## Start here
 
@@ -77,12 +77,17 @@ nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
   --unit bullet-pool-update --unit bullet-pool-calc
 ```
 
-Adjacent renderers are 416B at 0x00408E70 and 387B at 0x00409010; the draw
-callback is 29B at 0x004091D0. See `owner-review.txt`, `callback-spans.txt`
+`src/BulletPoolDraw.cpp` has the exact `bullet-pool-draw-callback` (29B at
+0x004091D0). Its real callee `bullet-pool-draw` (416B at 0x00408E70) is a
+frontier in the same family. The single-layer renderer (387B at 0x00409010)
+is a separate owner. Target evidence: `owner-review.txt`, `callback-spans.txt`
 and `draw-constants.txt` in `.analysis/bullet-pool-frame/`. Both renderers
-use x + 128 + 192, y + 16 and float pi/2, and call the real `AnmVm::Draw`
-frontier with the VM in EAX and manager on the stack. Preserve the physical
-loop alignment bytes and review the complete caller ABI.
+use x + 128 + 192, y + 16 and float pi/2; their target VM draw calls pass the
+VM in EAX and manager on the stack. Preserve the physical loop alignment.
+
+```bash
+nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit bullet-pool-draw-callback
+```
 
 ## Other maintained frontiers
 

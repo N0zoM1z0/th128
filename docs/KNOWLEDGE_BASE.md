@@ -15119,3 +15119,32 @@ five exact owners (two added, three retained) total 907B and 23 linked fields.
 The three existing frontiers still reject: individual update 1744/1804B,
 initial-speed 119/116B, and player graze 163B with a field-position mismatch.
 [Complete affected results](../.analysis/bullet-pool-frame/canonical-results.json).
+
+## Bullet draw callback and full-list renderer (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `Ow22BulletDraw` at
+0x004091D0 matches its full 29B and both linked fields. It returns 1 when the
+game-thread bit 2 is set, otherwise tail-jumps to the real full-list renderer.
+The callback receives the pool in ECX; the compiler passes it to the renderer
+in EAX. The selective cold replay also preserves the 281B update and 40B calc
+callback after the draw member declaration was added to their shared header.
+[Cold replay](../.analysis/bullet-pool-draw/canonical-replay.log).
+
+`BulletPoolFrame::Draw` enters the frontier at **416/416B**, with the 14
+expected field identities. Its last two fields are one byte early (candidate
++365 and +374, target +366 and +375), so strict comparison rejects it. Each
+layer draws a visible shadow before the main VM, translates the secondary
+position, optionally applies heading + pi/2, and applies a uniform secondary
+scale when bullet flag 0x40 is set. Keep the six alignment bytes omitted by
+the sparse Ghidra body as well as the decoded instructions.
+[Full renderer comparison](../.analysis/bullet-pool-draw/canonical-renderer.json).
+
+With only constant-global manager callers, LTCG elides the manager argument
+from the real `AnmVm::Draw`. Adding the real `AnmManager::DrawVmGroup` caller
+with a dynamic receiver recovers the stack argument. Using one outlined
+bullet-VM helper left a 289B candidate; duplicating the shadow and main flows
+and sharing only the inline setters recovers the target's two call sites.
+The remaining differences include the head-pointer spill and angle/scale
+x87 scheduling. Direct angle assignment followed by the dirty-bit store
+emitted 402B, not a match. Do not crop or mask these differences. `AnmVm::Draw`
+and the single-layer renderer at 0x00409010 are distinct unresolved owners.

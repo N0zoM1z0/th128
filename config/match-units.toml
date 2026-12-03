@@ -35814,3 +35814,48 @@ linkages = [
 "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/CardIceHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/BulletHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+
+[units.bullet-pool-draw]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletPoolDraw.cpp"
+output_dir = "build/match-linked/BulletPoolDraw"
+support_sources = ["src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+entry = "BulletPoolDrawProbe@16"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+symbol = "?Draw@BulletPoolFrame@th128@@QAEHXZ"
+target_address = 0x00408E70
+size = 416
+functions = ["th128::BulletPoolFrame::Draw"]
+linkages = [
+  { offset = 69, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 75, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 93, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 129, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A66F0 },
+  { offset = 150, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 210, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 222, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+  { offset = 234, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 240, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 258, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 294, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x004A66F0 },
+  { offset = 315, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 366, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 375, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+]
+
+[units.bullet-pool-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/BulletPoolDraw.cpp"
+output_dir = "build/match-linked/BulletPoolDraw"
+support_sources = ["src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+entry = "BulletPoolDrawProbe@16"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+symbol = "?Ow22BulletDraw@th128@@YIHPAX@Z"
+target_address = 0x004091D0
+size = 29
+functions = ["th128::Ow22BulletDraw"]
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_GtGameThread@@3PAUGtGameThread@@A", target = 0x004B8954 },
+  { offset = 25, type = "REL32", symbol = "?Draw@BulletPoolFrame@th128@@QAEHXZ", target = 0x00408E70 },
+]

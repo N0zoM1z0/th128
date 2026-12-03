@@ -16,6 +16,7 @@ struct BulletPoolFrame {
     AnmResource *resource;
 
     int Update();
+    int Draw();
 };
 typedef char BulletPoolHeadsOffset[(offsetof(BulletPoolFrame, heads) == 0x14) ? 1 : -1];
 typedef char BulletPoolTailsOffset[(offsetof(BulletPoolFrame, tails) == 0x2C) ? 1 : -1];
@@ -23,4 +24,5 @@ typedef char BulletPoolCountOffset[(offsetof(BulletPoolFrame, activeCount) == 0x
 typedef char BulletPoolEntriesOffset[(offsetof(BulletPoolFrame, entries) == 0x64) ? 1 : -1];
 typedef char BulletPoolFrameSize[(sizeof(BulletPoolFrame) == 0x8A7FA0) ? 1 : -1];
 int __fastcall Ow22BulletCalc(void *arg);
+int __fastcall Ow22BulletDraw(void *arg);
 }
