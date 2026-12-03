@@ -15441,4 +15441,12 @@ but removes a misclassified entry from the authored denominator.
 The caller at 0x0043A400 remains a frontier. The candidate is also 284B,
 but emits an extra exception-state update before the third VM constructor
 and different alignment around the two timer-array loops. Equal total
-length does not establish the caller or either element constructor.
+length does not establish the caller. Both empty element constructors
+are separately exact in the same typed construction context. The only
+reviewed address references to 0x004030C0 and 0x0043E430 are the two
+iterator arguments at 0x0043A48D and 0x0043A4A1. The first replaces the
+old `AsciiRet0::Self` mapping at the same address; only the second adds
+3B of credit.
+[A](../.analysis/anm-reset-bind/player-storage/a-span.txt),
+[B](../.analysis/anm-reset-bind/player-storage/b-span.txt),
+[cold replay](../.analysis/anm-reset-bind/player-storage/items-canonical.log).

@@ -273,7 +273,6 @@ AsciiNoOp4030E0
 AsciiNoOp403110
 AsciiNoOp403150
 AsciiNoOp403190
-AsciiRet0::Self
 AsciiRet1::Self
 AsciiSetIntCell
 AsciiSupervisorMini::SetViewport
@@ -1644,6 +1643,8 @@ th128::Ow23MotherInit
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
 th128::PlayerStorage::VectorConstructorIterator
+th128::PlayerSubItemA::PlayerSubItemA
+th128::PlayerSubItemB::PlayerSubItemB
 th128::PrepareFrameReplay
 th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr

@@ -63,7 +63,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00403060,AsciiFreePtr,8,exact,100.00,ascii-free-ptr,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403070,AsciiAnmVmCore::FreeExtraInternal,30,exact,100.00,ascii-vm-free-extra-internal,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403090,th128::GuiVmStorage::~GuiVmStorage,34,exact,100.00,gui-vm-storage-dtor,Cold linked-PE complete 34B owner and free-call field replay with zero differences.
-0x004030C0,AsciiRet0::Self,3,exact,100.00,ascii-ret0-self,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004030C0,th128::PlayerSubItemA::PlayerSubItemA,3,exact,100.00,player-storage-item-a-ctor,Cold VC10 RTM /GL complete A element constructor owner; zero differences.
 0x004030D0,AsciiFlag40A::Clear,5,exact,100.00,ascii-flag-40a-clear,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004030E0,AsciiNoOp4030E0,1,exact,100.00,ascii-noop-4030e0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004030F0,AsciiFlag20A::Clear,5,exact,100.00,ascii-flag-20a-clear,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -983,6 +983,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E3F0,PrSet4B4D34,6,exact,100.00,PrSet4B4D34,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E400,PrObj38::Get38,4,exact,100.00,PrObj38_Get38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E410,PrGet4B4CF4,6,exact,100.00,PrGet4B4CF4,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E430,th128::PlayerSubItemB::PlayerSubItemB,3,exact,100.00,player-storage-item-b-ctor,Cold VC10 RTM /GL complete B element constructor owner; zero differences.
 0x0043E480,th128::PlayerOptionPairCopy::operator=,23,exact,100.00,player-option-pair-copy,"Canonical VC10 /GL cold complete 23B primary PDB owner, exhaustive empty field set and zero byte differences. .analysis/player-option-pair-copy/canonical-replay.log"
 0x0043E4A0,PrObj74::Get74,4,exact,100.00,PrObj74_Get74,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E4B0,PrPlayerExact::GetOptPtr,20,exact,100.00,PrPlayerExact_GetOptPtr,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

@@ -68,7 +68,7 @@ AsciiNoOp403050,0x00403050,function
 AsciiFreePtr,0x00403060,function
 AsciiAnmVmCore::FreeExtraInternal,0x00403070,function
 th128::GuiVmStorage::~GuiVmStorage,0x00403090,function
-AsciiRet0::Self,0x004030C0,function
+th128::PlayerSubItemA::PlayerSubItemA,0x004030C0,function
 AsciiFlag40A::Clear,0x004030D0,function
 AsciiNoOp4030E0,0x004030E0,function
 AsciiFlag20A::Clear,0x004030F0,function
@@ -1026,6 +1026,7 @@ PrSet4B4D38,0x0043E3E0,function
 PrSet4B4D34,0x0043E3F0,function
 PrObj38::Get38,0x0043E400,function
 PrGet4B4CF4,0x0043E410,function
+th128::PlayerSubItemB::PlayerSubItemB,0x0043E430,function
 PrObj74::Get74,0x0043E4A0,function
 PrPlayerExact::GetOptPtr,0x0043E4B0,function
 PrPlayerExact::GetOptFloat4C,0x0043E4D0,function
