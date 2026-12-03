@@ -542,6 +542,8 @@ EmEnemyMgr::DamageInCircle,0x00417C30,function
 EmEnemyMgr::DamageInColumn,0x00417D20,function
 th128::Zc10KillEnemiesInBox,0x00417DF0,function
 EmEnemyMgr::DamageInCircle2,0x00417EF0,function
+th128::EnemyExtensionActor::OnSubHook,0x00417FE0,function
+th128::EnemyExtensionData::Dispatch,0x00417FF0,function
 th128::ZcEnemy::GetIntVarPtr,0x0041D140,function
 Enemy::GetFloatVar,0x0041D2C0,function
 th128::ZcEnemy::GetFloatVarPtr,0x0041DC20,function

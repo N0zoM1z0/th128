@@ -1,0 +1,1909 @@
+#include "EnemyExtension.hpp"
+#include "AngleMath.hpp"
+#include "AnmHelpers.hpp"
+#include "AsciiInfCore.hpp"
+#include "CardInfActions.hpp"
+#include "CleanWaveA.hpp"
+#include "EclArgDecode.hpp"
+#include "EnemyDeath.hpp"
+#include "EnemyScriptArgs.hpp"
+#include "EnemySpawn.hpp"
+#include "GuiDialogConstruction.hpp"
+#include "GuiMathHelpers.hpp"
+#include "LaserMotherHelpers.hpp"
+#include "LowFpuWaveA.hpp"
+#include "LowFpuWaveB.hpp"
+#include "MotionPopupHelpers.hpp"
+#include "OpusWave04.hpp"
+#include "OpusWave10.hpp"
+#include "OpusWave16.hpp"
+#include "PlayerOptions.hpp"
+#include "SceneMeshConstruction.hpp"
+#include "SoundManager.hpp"
+#include "StageValueHelpers.hpp"
+#include "Supervisor.hpp"
+#include "TinyWave01.hpp"
+#include "UpdateTimer.hpp"
+#include <d3d9.h>
+#include <math.h>
+#include <string.h>
+
+// Original JP 1.00a: the full 0x00417FF0 enemy ECL extension switch.
+// Linked frontier only. Some providers still have logical declarations
+// without joined native definitions.
+namespace th128 {
+struct EnemyEffectResource : AnmResource {
+    AnmId CreateSpatialEffect(const CoreFloat3 *point, int script);
+    AnmId CreateScreenEffect(const CoreFloat3 *point, int script);
+};
+struct EnemyExtensionManager {
+    unsigned char unknown00[0x5C];
+    EclRunVm *bosses[8];
+    unsigned int flags7C;
+    PlayerOptionResource *animationResources[13];
+};
+struct EnemyProjectionMatrix { float elements[4][4]; };
+struct EnemyExtensionBullets {
+    unsigned char unknown00[0x60];
+    float cancelRadiusSquared;
+};
+struct EnemyExtensionStageEffects {
+    unsigned char unknown00[0x20];
+    AnmId vmId;
+    unsigned char unknown24[0x58];
+    unsigned int flags;
+};
+struct EnemyExtensionGameMode {
+    unsigned char unknown00[0x74];
+    int replay;
+};
+struct EnemyExtensionLaser;
+struct EnemyExtensionLaserVtable {
+    void *unknown00[2];
+    void (__thiscall *changeState)(EnemyExtensionLaser *, int);
+    void *unknown0C[4];
+    int (__thiscall *cancel)(EnemyExtensionLaser *, int, int);
+};
+struct EnemyExtensionLaser {
+    EnemyExtensionLaserVtable *vtable;
+    unsigned char unknown04[0x4C];
+    DropVec3 position;
+    unsigned char unknown5C[0x0C];
+    float angle, unknown6C, field70, speed;
+    unsigned char unknown78[8];
+    int id;
+    unsigned char unknown84[0x558];
+    float field5DC;
+};
+extern EnemyExtensionManager *g_EnemyExtensionManager;           // 0x004B8948
+extern EnemyExtensionBullets *g_EnemyBulletManager;               // 0x004B8930
+extern EnemyExtensionStageEffects *g_EnemyStageEffects;           // 0x004B8934
+extern EnemyExtensionGameMode *g_EnemyGameMode;                   // 0x004B8954
+extern int g_Difficulty, g_Rank;                                 // 0x004B4D0C / 0x004B4D30
+extern D3DVIEWPORT9 g_SpawnViewport;                              // 0x004D3138
+extern EnemyProjectionMatrix g_SpawnProjection, g_SpawnView;     // 0x004D30F8 / 0x004D30B8
+extern EnemyProjectionMatrix g_GlobalMatrix4x4;                  // 0x004B4F10
+extern EnemyShooterPosition g_SpawnCameraOffset;                  // 0x004D306C
+extern CoreFloat3 scriptMotionDefaults;                          // 0x004D2E54
+extern EmField5C g_BossGaugeSettings;                             // 0x004B4CC0
+extern int (__thiscall *g_EnemyAfterScriptTable[])(EnemyExtensionData *); // 0x004B1E54
+extern int (__thiscall *g_EnemyDamageTable[])(EnemyExtensionData *);      // 0x004D2E18
+extern void (__thiscall *g_EnemyCollisionTable[])(EnemyExtensionData *);  // 0x004D2E1C
+
+extern "C" __declspec(dllimport) EspVec3 * __stdcall D3DXVec3Project(EspVec3 *, const EspVec3 *,
+    const D3DVIEWPORT9 *, const EnemyProjectionMatrix *, const EnemyProjectionMatrix *,
+    const EnemyProjectionMatrix *);
+extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
+extern void ShootEnemyVolley(EnemyShooter *);                    // 0x0040A8F0
+extern void ConfigureBossGauge(int, int, float, int);              // 0x00414DB0
+extern EnemyExtensionLaser *FindEnemyLaser(int);                 // 0x00414FC0
+extern EnemyExtensionActor *FindExtensionEnemy(int);             // 0x00414D10
+extern void CancelBulletsForDialog();                            // 0x0040C9F0
+extern void UpdateBossesAfterDialog();                           // 0x004174F0
+extern void FinishRecordedStage();                              // 0x00438030
+extern int CreateEnemyLaserPacket(int, const void *);            // 0x0042A400
+extern int __stdcall CancelEnemyBulletsInCircle(const CoreFloat3 *, float); // 0x0040C190
+extern int __stdcall CancelEnemyBulletsInCirclePeer(const CoreFloat3 *, float); // 0x0040C3A0
+extern int __stdcall CancelEnemyBulletsInRotatedBox(const CoreFloat3 *, const EmVec2 *, float); // 0x0040C5B0
+int *ReadEnemyIntArg0Ptr(const EnemyFrameData *owner);
+
+namespace {
+const double unchangedMotionThreshold = -999999.0;
+const double kQuarterTurn = (double)1.5707963705062866f;
+const double kHalfTurn = (double)3.1415927410125732f;
+const double kFullTurn = (double)6.2831854820251465f;
+const double kFixedShooterOriginThreshold = (double)0.9f;
+const double kRankMidpoint = 1024.0;
+const double kRankSpanReciprocal = 1.0 / 2048.0;
+
+__forceinline const EnemyFrameData *Args(const EnemyExtensionData *owner)
+{
+    return reinterpret_cast<const EnemyFrameData *>(owner);
+}
+__forceinline int ReadEnemyIntArg(int index, const EnemyExtensionData *owner)
+{
+    return ReadEnemyIntArg(index, Args(owner));
+}
+__forceinline float ReadEnemyFloatArg(int index, const EnemyExtensionData *owner)
+{
+    return ReadEnemyFloatArg(index, Args(owner));
+}
+__forceinline float *ReadEnemyFloatArgPtr(int index, const EnemyExtensionData *owner)
+{
+    return ReadEnemyFloatArgPtr(index, Args(owner));
+}
+__forceinline int *ReadEnemyIntArg0Ptr(const EnemyExtensionData *owner)
+{
+    return ReadEnemyIntArg0Ptr(Args(owner));
+}
+__forceinline float ReadEnemySpawnFloat(EnemyExtensionData *owner, int index, float value)
+{
+    return reinterpret_cast<EclArgEnemyView *>(owner)->DecodeFloat(index, value);
+}
+__forceinline int ReadEnemySpawnInt(EnemyExtensionData *owner, int index, int value)
+{
+    return reinterpret_cast<EclArgEnemyView *>(owner)->DecodeInt(index, value);
+}
+__forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int value)
+{
+    if (!(context->curInstr->paramMask & (1 << index)))
+        return value;
+    EclRunStack &stack = context->stack;
+    if (value >= 0)
+        return *reinterpret_cast<const int *>(stack.data + stack.bp + value);
+    if (value == -1)
+    {
+        if (stack.sp - 4 >= 0)
+        {
+            stack.sp -= 4;
+            const int word = *reinterpret_cast<const int *>(stack.data + stack.sp);
+            stack.sp -= 4;
+            if (stack.data[stack.sp] == 'f')
+            {
+                float floating;
+                memcpy(&floating, &word, sizeof(floating));
+                return (int)floating;
+            }
+            return word;
+        }
+        return value;
+    }
+    return context->owner->GetIntVar(value);
+}
+__forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
+{
+    GmSetDoubleWrapped1C(reinterpret_cast<GmMoveObj *>(motion), angle);
+}
+} // namespace
+
+__declspec(noinline) void EnemyShooterPosition::SetPolar(float angle, float distance)
+{
+    x = (float)(cos((double)angle) * distance);
+    y = (float)(sin((double)angle) * distance);
+}
+__declspec(noinline) void EnemyLaserInfinitePacket::Initialize()
+{
+    memset(this, 0, sizeof(*this));
+    speed = 8.0f;
+}
+__forceinline EnemyShooterPosition EnemyExtensionData::LaserStartPoint(int id) const
+{
+    const EnemyShooterPosition &offset = shooterOffsets[id];
+    const EnemyShooterPosition &origin = shooterOrigins[id];
+    if (origin.z > kFixedShooterOriginThreshold)
+    {
+        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, 0.0f };
+        return point;
+    }
+    const EnemyShooterPosition point = { offset.x + current.pos.x, offset.y + current.pos.y, offset.z + current.pos.z };
+    return point;
+}
+
+__declspec(noinline) int EnemyExtensionData::Dispatch()
+{
+    EclRunInstr *const instruction = vm->activeContext->curInstr;
+    const short opcode = instruction->opcode;
+    EspSpawnData spawn;
+    int nameWords;
+    int animationSlot;
+    AnmId *selectedAnimation;
+    CoreMotionState *ellipseMotion;
+    switch (opcode)
+    {
+case 0x109:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x100:
+case 0x118:
+{
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    const float baseX = current.pos.x;
+    if (!(flags & 0x08000000U))
+    {
+        spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+        const float baseY = current.pos.y;
+        spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
+    }
+    else
+    {
+        EspVec3 world;
+        world.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+        const float baseY = current.pos.y;
+        world.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
+        world.z = current.pos.z;
+        g_SupervisorMini.SetViewport(0);
+        D3DXVec3Project(&spawn.pos, &world, &g_SpawnViewport, &g_SpawnProjection,
+            &g_SpawnView, &g_GlobalMatrix4x4);
+        spawn.pos.x = (float)(spawn.pos.x - 224.0);
+        spawn.pos.y = (float)(spawn.pos.y - 16.0);
+    }
+    spawn.pos.z = 0.0f;
+    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    goto SpawnDecodeLast2D;
+}
+case 0x10a:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x101:
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]);
+    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]);
+    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+SpawnDecodeLast2D:
+    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
+
+case 0x10f:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x10e:
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + g_SpawnCameraOffset.x;
+    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + g_SpawnCameraOffset.y;
+    spawn.pos.z = ReadEnemySpawnFloat(this, 3, instruction->fargs[nameWords + 2]);
+    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 6, instruction->iargs[nameWords + 5]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.flag27 |= 1;
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
+
+case 0x10b:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x104:
+{
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    const float baseX = current.pos.x;
+    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]) + baseX;
+    const float baseY = current.pos.y;
+    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]) + baseY;
+    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    goto SpawnFinishSingleFlag;
+}
+case 0x10c:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x105:
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.pos.x = ReadEnemySpawnFloat(this, 1, instruction->fargs[nameWords]);
+    spawn.pos.y = ReadEnemySpawnFloat(this, 2, instruction->fargs[nameWords + 1]);
+    spawn.hp = ReadEnemySpawnInt(this, 3, instruction->iargs[nameWords + 2]);
+SpawnFinishSingleFlag:
+    spawn.field0C = ReadEnemySpawnInt(this, 4, instruction->iargs[nameWords + 3]);
+    spawn.field10 = ReadEnemySpawnInt(this, 5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
+    spawn.flag20 = 1;
+    spawn.field50 = ExtensionActor(vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    break;
+
+case 0x102:
+    animationResourceIndex = ReadEnemyIntArg(0, this);
+    break;
+case 0x144:
+{
+    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
+    flags = (flags & ~0x00100000U) | (enabled << 20);
+    break;
+}
+case 0x210:
+{
+    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
+    g_EnemyExtensionManager->flags7C = (g_EnemyExtensionManager->flags7C & ~1U) | enabled;
+    break;
+}
+case 0x1c4:
+    layer = ReadEnemyIntArg(0, this);
+    break;
+case 0x1c5:
+    hitSound = ReadEnemyIntArg(0, this);
+    break;
+case 0x217:
+{
+    const int score = ReadEnemyIntArg(0, this);
+    CardInfActions::AddScore(score);
+    ShowNumericPopup(reinterpret_cast<const ZunVec3 *>(&current.pos), score, -1);
+    break;
+}
+case 0x103:
+{
+    animationSlot = ReadEnemyIntArg(0, this);
+    const int script = ReadEnemyIntArg(1, this);
+    selectedAnimation = &animations[animationSlot];
+    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
+    if (script < 0)
+        break;
+
+    PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
+    const int initialState = layer + 7;
+    *selectedAnimation = resource->CreateIndicatorVm(ReadEnemyIntArg(1, this), initialState);
+    if (animationSlot == 0)
+    {
+        boundAnimationScript = ReadEnemyIntArg(1, this);
+        boundAnimationResource = animationResourceIndex;
+    }
+    goto FinalizeEnemyAnimation;
+}
+case 0x115:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&animations[slot]);
+    const float angle = vm->activeContext->GetFloatArg(1);
+    if (animation != 0)
+    {
+        animation->flags |= 4U;
+        animation->unknown02C = angle;
+    }
+    break;
+}
+case 0x116:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&animations[slot]);
+    const float x = vm->activeContext->GetFloatArg(1);
+    const float y = vm->activeContext->GetFloatArg(2);
+    if (animation != 0)
+    {
+        animation->flags |= 8U;
+        animation->scaleX = x;
+        animation->scaleY = y;
+    }
+    break;
+}
+case 0x117:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    animationOffsets[slot].x = vm->activeContext->GetFloatArg(1);
+    animationOffsets[slot].y = vm->activeContext->GetFloatArg(2);
+    animationOffsets[slot].z = 0.0f;
+    break;
+}
+case 0x11a:
+    field3E90 = ReadEnemyIntArg(0, this);
+    field3E8C = ReadEnemyIntArg(1, this);
+    break;
+case 0x119:
+{
+    const int parent = ReadEnemyIntArg(1, this);
+    animationParents[ReadEnemyIntArg(0, this)] = parent;
+    break;
+}
+case 0x107:
+    if (flags & 0x08000000U)
+    {
+        EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
+        resource->CreateSpatialEffect(&current.pos, ReadEnemyIntArg(1, this));
+    }
+    else
+    {
+        EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
+        resource->CreateScreenEffect(&current.pos, ReadEnemyIntArg(1, this));
+    }
+    break;
+case 0x110:
+    if (flags & 0x08000000U)
+    {
+        AnmResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
+        resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
+    }
+    else
+    {
+        EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
+        resource->Create(9, ReadEnemyIntArg(1, this), &current.pos);
+    }
+    break;
+case 0x108:
+{
+    PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
+    resource->CreateIndicatorVm(ReadEnemyIntArg(1, this), 9);
+    break;
+}
+case 0x111:
+{
+    AnmId id;
+    if (flags & 0x08000000U)
+    {
+        EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
+        id = resource->CreateSpatialEffect(&current.pos, ReadEnemyIntArg(1, this));
+    }
+    else
+    {
+        EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
+        id = resource->CreateScreenEffect(&current.pos, ReadEnemyIntArg(1, this));
+    }
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&id);
+    const ZunVec3 *position = reinterpret_cast<const ZunVec3 *>(&current.pos);
+    if (!(flags & 0x08000000U))
+        position = reinterpret_cast<const ZunVec3 *>(GetStageScreenPoint(position));
+    // Bind the separate EndVmMini::SetPos464 provider, not a field-store stub.
+    reinterpret_cast<EndVmMini *>(animation)->SetPos464(reinterpret_cast<const EndVec3 *>(position));
+    animation->unknown02C = vm->activeContext->GetFloatArg(2);
+    animation->flags |= 4U;
+    break;
+}
+case 0x106:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    const int script = ReadEnemyIntArg(1, this);
+    AnmId &id = animations[slot];
+    AnmHelpers::DeleteVmByIdPtr(&id);
+    PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
+    id = resource->CreateIndicatorVm(script, layer + 7);
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&id);
+    if (slot == 0)
+    {
+        width = animation->uvScrollY * animation->scaleY;
+        height = animation->uvScrollX * animation->scaleX;
+    }
+    if (flags & 0x20U)
+        AnmHelpers::ClearVisibleBitByIdPtr(&id);
+    if (slot == 0)
+    {
+        flags |= 0x00200000U;
+        directionScript = script;
+        direction = 0;
+        boundAnimationScript = script;
+        boundAnimationResource = animationResourceIndex;
+    }
+    break;
+}
+case 0x114:
+{
+    AnmId &id = animations[0];
+    AnmHelpers::DeleteVmByIdPtr(&id);
+    PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
+    const AnmId newId = resource->CreateIndicatorVm(directionScript, 8);
+    const int script = directionScript;
+    const int resourceIndex = animationResourceIndex;
+    flags &= ~0x00200000U;
+    id = newId;
+    direction = 0;
+    boundAnimationScript = script;
+    boundAnimationResource = resourceIndex;
+    break;
+}
+case 0x10d:
+    animationSlot = ReadEnemyIntArg(0, this);
+    selectedAnimation = &animations[animationSlot];
+    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
+    *selectedAnimation = g_EnemyExtensionManager->animationResources[animationResourceIndex]
+        ->CreateIndicatorVm(directionScript + 5, 8);
+    goto FinalizeEnemyAnimation;
+case 0x112:
+{
+    animationSlot = ReadEnemyIntArg(0, this);
+    selectedAnimation = &animations[animationSlot];
+    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
+    PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
+    const int adjustment = ReadEnemyIntArg(1, this);
+    *selectedAnimation = resource->CreateIndicatorVm(directionScript + 5 + adjustment, 8);
+}
+FinalizeEnemyAnimation:
+{
+    AnmVm *animation = AnmHelpers::ResolveVmIdPtr(selectedAnimation);
+    if (animationSlot == 0)
+    {
+        width = animation->uvScrollY * animation->scaleY;
+        height = animation->uvScrollX * animation->scaleX;
+    }
+    if (flags & 0x20U)
+        AnmHelpers::ClearVisibleBitByIdPtr(selectedAnimation);
+    break;
+}
+case 0x113:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    const int interrupt = ReadEnemyIntArg(1, this);
+    g_AnmManager->StopVmById(animations[slot], (short)interrupt);
+    break;
+}
+
+case 0x147:
+    relative.pos.x = absolute.pos.x + relative.pos.x;
+    relative.pos.y = absolute.pos.y + relative.pos.y;
+    relative.pos.z = absolute.pos.z + relative.pos.z;
+    absolute.pos.x = scriptMotionDefaults.x;
+    absolute.pos.y = scriptMotionDefaults.y;
+    absolute.speed = 0.0f;
+    relative.speed = 0.0f;
+    absolute.pos.z = scriptMotionDefaults.z;
+    absolute.vel = scriptMotionDefaults;
+    relative.vel = scriptMotionDefaults;
+    absolute.flags &= ~3U;
+    relative.flags &= ~3U;
+    absolute.flags &= ~2U;
+    relative.flags &= ~2U;
+    relativePosition.duration = 0;
+    absolutePosition.duration = 0;
+    relativePolar.duration = 0;
+    absolutePolar.duration = 0;
+    relativeOrbit.duration = 0;
+    absoluteOrbit.duration = 0;
+    relativeEllipse.duration = 0;
+    absoluteEllipse.duration = 0;
+    break;
+
+case 0x12c:
+case 0x12e:
+{
+    CoreMotionState &motion = opcode == 0x12c ? relative : absolute;
+    const float x = vm->activeContext->GetFloatArg(0);
+    const float y = vm->activeContext->GetFloatArg(1);
+    if (unchangedMotionThreshold < x)
+        motion.pos.x = x;
+    if (y > unchangedMotionThreshold)
+        motion.pos.y = y;
+    motion.flags &= ~3U;
+    current.pos.x = absolute.pos.x + relative.pos.x;
+    current.pos.y = absolute.pos.y + relative.pos.y;
+    current.pos.z = absolute.pos.z + relative.pos.z;
+    ComposePosition();
+    break;
+}
+
+case 0x13c:
+case 0x13d:
+{
+    CoreMotionState &motion = opcode == 0x13c ? relative : absolute;
+    const float x = vm->activeContext->GetFloatArg(0);
+    const float y = vm->activeContext->GetFloatArg(1);
+    const float z = vm->activeContext->GetFloatArg(2);
+    motion.pos.x = motion.pos.x + x;
+    motion.pos.y = y + motion.pos.y;
+    motion.pos.z = z + motion.pos.z;
+    ComposePosition();
+    break;
+}
+
+case 0x12d:
+case 0x12f:
+{
+    CoreMotionState &motion = opcode == 0x12d ? relative : absolute;
+    AnmVmVectorTransition &transition = opcode == 0x12d ? relativePosition : absolutePosition;
+    const float x = vm->activeContext->GetFloatArg(2);
+    const float y = vm->activeContext->GetFloatArg(3);
+    if (ReadEnemyIntArg(0, this) <= 0)
+    {
+        transition.duration = 0;
+        break;
+    }
+    // The second resolution is real; an operand can consume the ECL stack.
+    transition.duration = ReadEnemyIntArg(0, this);
+    transition.values[6] = scriptMotionDefaults.x;
+    transition.values[7] = scriptMotionDefaults.y;
+    transition.values[8] = scriptMotionDefaults.z;
+    transition.values[9] = scriptMotionDefaults.x;
+    transition.values[10] = scriptMotionDefaults.y;
+    transition.values[11] = scriptMotionDefaults.z;
+    transition.mode = ReadEnemyIntArg(1, this);
+    transition.values[0] = motion.pos.x;
+    transition.values[1] = motion.pos.y;
+    transition.values[2] = motion.pos.z;
+    const float targetY = unchangedMotionThreshold < y ? y : motion.pos.y;
+    const float targetX = x > unchangedMotionThreshold ? x : motion.pos.x;
+    transition.values[3] = targetX;
+    transition.values[4] = targetY;
+    transition.values[5] = 0.0f;
+    ResetEnemyPositionTimer(&transition);
+    motion.flags &= ~3U;
+    break;
+}
+
+case 0x145:
+case 0x146:
+{
+    CoreMotionState &motion = opcode == 0x145 ? relative : absolute;
+    AnmVmVectorTransition &transition = opcode == 0x145 ? relativePosition : absolutePosition;
+    const float x = vm->activeContext->GetFloatArg(3);
+    const float y = vm->activeContext->GetFloatArg(4);
+    const float startTangentX = vm->activeContext->GetFloatArg(1);
+    const float startTangentY = vm->activeContext->GetFloatArg(2);
+    const float endTangentX = vm->activeContext->GetFloatArg(5);
+    const float endTangentY = vm->activeContext->GetFloatArg(6);
+    transition.duration = ReadEnemyIntArg(0, this);
+    transition.values[6] = startTangentX;
+    transition.values[7] = startTangentY;
+    transition.values[8] = 0.0f;
+    transition.values[9] = endTangentX;
+    transition.values[10] = endTangentY;
+    transition.values[11] = 0.0f;
+    transition.mode = 8;
+    transition.values[0] = motion.pos.x;
+    transition.values[1] = motion.pos.y;
+    transition.values[2] = motion.pos.z;
+    const float targetY = unchangedMotionThreshold < y ? y : motion.pos.y;
+    const float targetX = x > unchangedMotionThreshold ? x : motion.pos.x;
+    transition.values[3] = targetX;
+    transition.values[4] = targetY;
+    transition.values[5] = 0.0f;
+    ResetEnemyPositionTimer(&transition);
+    motion.flags &= ~3U;
+    break;
+}
+
+case 0x130:
+case 0x132:
+case 0x148:
+case 0x14a:
+{
+    CoreMotionState &motion = (opcode == 0x130 || opcode == 0x148) ? relative : absolute;
+    float angle = vm->activeContext->GetFloatArg(0);
+    const float speed = vm->activeContext->GetFloatArg(1);
+    if (angle > unchangedMotionThreshold)
+    {
+        if ((flags & 0x100000U) && (instruction->opcode == 0x130 || instruction->opcode == 0x132))
+        {
+            angle = NormalizeAngle((float)(angle - kQuarterTurn));
+            angle = NormalizeAngle((float)(kQuarterTurn - angle));
+        }
+        WrappedMotionAngle(&motion, angle);
+    }
+    motion.flags &= ~3U;
+    if (speed > unchangedMotionThreshold)
+        motion.speed = speed;
+    break;
+}
+
+case 0x131:
+case 0x133:
+case 0x149:
+case 0x14b:
+{
+    const bool useRelative = opcode == 0x131 || opcode == 0x149;
+    CoreMotionState &motion = useRelative ? relative : absolute;
+    EmInterp2D &transition = useRelative ? relativePolar : absolutePolar;
+    const float angle = vm->activeContext->GetFloatArg(2);
+    const float speed = vm->activeContext->GetFloatArg(3);
+    if (ReadEnemyIntArg(0, this) <= 0)
+    {
+        transition.duration = 0;
+        break;
+    }
+    transition.mode = ReadEnemyIntArg(1, this);
+    EmVec2 goal;
+    if (transition.mode != 7)
+    {
+        goal.x = motion.angle;
+        if (angle > unchangedMotionThreshold)
+        {
+            goal.x = angle;
+            if ((flags & 0x100000U) && (instruction->opcode == 0x131 || instruction->opcode == 0x133))
+            {
+                goal.x = NormalizeAngle((float)(goal.x - kQuarterTurn));
+                goal.x = NormalizeAngle((float)(kQuarterTurn - goal.x));
+            }
+        }
+        goal.y = speed > unchangedMotionThreshold ? speed : motion.speed;
+    }
+    else
+    {
+        goal.x = unchangedMotionThreshold < angle ? angle : 0.0f;
+        goal.y = speed > unchangedMotionThreshold ? speed : 0.0f;
+    }
+
+    EmVec2 start = { motion.angle, motion.speed };
+    const float difference = start.x - goal.x;
+    if (fabs((double)difference) >= kHalfTurn)
+    {
+        if (goal.x > start.x)
+            start.x = (float)(start.x + kFullTurn);
+        else
+            goal.x = (float)(goal.x + kFullTurn);
+    }
+    transition.duration = ReadEnemyIntArg(0, this);
+    transition.SetVel0Global();
+    transition.SetVel1Global();
+    transition.start = start;
+    transition.end = goal;
+    transition.ResetTimer();
+    motion.flags &= ~3U;
+    break;
+}
+
+case 0x134:
+case 0x136:
+{
+    CoreMotionState &motion = opcode == 0x134 ? relative : absolute;
+    const float angle = vm->activeContext->GetFloatArg(0);
+    const float speed = vm->activeContext->GetFloatArg(1);
+    const float radius = vm->activeContext->GetFloatArg(2);
+    const float radialSpeed = vm->activeContext->GetFloatArg(3);
+    if (!(motion.flags & 1U))
+        motion.vel = motion.pos;
+    if (unchangedMotionThreshold < angle)
+        WrappedMotionAngle(&motion, angle);
+    if (speed > unchangedMotionThreshold)
+        motion.speed = speed;
+    if (radius > unchangedMotionThreshold)
+        motion.radius = radius;
+    if (radialSpeed > unchangedMotionThreshold)
+        motion.radiusVel = radialSpeed;
+    motion.flags |= 1U;
+    motion.ApplyPosition();
+    ComposePosition();
+    break;
+}
+
+case 0x135:
+case 0x137:
+{
+    const bool useRelative = opcode == 0x135;
+    CoreMotionState &motion = useRelative ? relative : absolute;
+    EmInterp2D &polar = useRelative ? relativePolar : absolutePolar;
+    EmInterp2D &orbit = useRelative ? relativeOrbit : absoluteOrbit;
+    const float speed = vm->activeContext->GetFloatArg(2);
+    const float radius = vm->activeContext->GetFloatArg(3);
+    const float radiusVel = vm->activeContext->GetFloatArg(4);
+
+    const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
+    const EmVec2 polarEnd = { 0.0f, chosenSpeed };
+    const EmVec2 polarStart = { chosenSpeed, motion.speed };
+    const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
+    const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
+    const EmVec2 orbitEnd = { endRadius, endRadiusVel };
+    const EmVec2 orbitStart = { motion.radius, motion.radiusVel };
+    const int duration = ReadEnemyIntArg(0, this);
+    const int mode = ReadEnemyIntArg(1, this);
+    if (duration <= 0)
+    {
+        polar.duration = 0;
+        orbit.duration = 0;
+        break;
+    }
+
+    polar.duration = duration;
+    polar.SetVel0Global();
+    polar.SetVel1Global();
+    polar.mode = mode;
+    polar.start = polarStart;
+    polar.end = polarEnd;
+    polar.ResetTimer();
+
+    orbit.duration = duration;
+    orbit.SetVel0Global();
+    orbit.SetVel1Global();
+    orbit.mode = mode;
+    orbit.start = orbitStart;
+    orbit.end = orbitEnd;
+    orbit.ResetTimer();
+
+    motion.flags |= 1U;
+    motion.ApplyPosition();
+    ComposePosition();
+    break;
+}
+
+case 0x13e:
+case 0x13f:
+{
+    CoreMotionState &motion = opcode == 0x13e ? relative : absolute;
+    const float x = vm->activeContext->GetFloatArg(0);
+    const float y = vm->activeContext->GetFloatArg(1);
+    if (unchangedMotionThreshold < x)
+        motion.vel.x = x;
+    if (y > unchangedMotionThreshold)
+        motion.vel.y = y;
+    motion.ApplyPosition();
+    ComposePosition();
+}
+// Falls through without changing the instruction. The following test therefore
+// selects absolute motion for BOTH 0x13e and 0x13f on their second pass.
+case 0x140:
+case 0x142:
+{
+    CoreMotionState &motion = instruction->opcode == 0x140 ? relative : absolute;
+    const float angle = vm->activeContext->GetFloatArg(0);
+    const float speed = vm->activeContext->GetFloatArg(1);
+    const float radius = vm->activeContext->GetFloatArg(2);
+    const float radialSpeed = vm->activeContext->GetFloatArg(3);
+    const float ellipseAngle = ReadEnemyFloatArg(4, this);
+    const float ellipseScale = ReadEnemyFloatArg(5, this);
+    if (!(motion.flags & 1U))
+        motion.vel = motion.pos;
+    if (unchangedMotionThreshold < angle)
+        WrappedMotionAngle(&motion, angle);
+    if (speed > unchangedMotionThreshold)
+        motion.speed = speed;
+    if (radius > unchangedMotionThreshold)
+        motion.radius = radius;
+    if (radialSpeed > unchangedMotionThreshold)
+        motion.radiusVel = radialSpeed;
+    if (ellipseAngle > unchangedMotionThreshold)
+        motion.ellipseAngle = NormalizeAngle(ellipseAngle);
+    if (ellipseScale > unchangedMotionThreshold)
+        motion.ellipseScaleY = ellipseScale;
+    ellipseMotion = &motion;
+}
+ApplyEllipsePosition:
+    ellipseMotion->flags |= 3U;
+    ellipseMotion->ApplyPosition();
+    ComposePosition();
+    break;
+
+case 0x141:
+case 0x143:
+{
+    const bool useRelative = opcode == 0x141;
+    CoreMotionState &motion = useRelative ? relative : absolute;
+    EmInterp2D &polar = useRelative ? relativePolar : absolutePolar;
+    EmInterp2D &orbit = useRelative ? relativeOrbit : absoluteOrbit;
+    EmInterp2D &ellipse = useRelative ? relativeEllipse : absoluteEllipse;
+    const float speed = ReadEnemyFloatArg(2, this);
+    const float radius = ReadEnemyFloatArg(3, this);
+    const float radiusVel = ReadEnemyFloatArg(4, this);
+    const float ellipseAngle = ReadEnemyFloatArg(5, this);
+    const float ellipseScale = ReadEnemyFloatArg(6, this);
+
+    const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
+    const EmVec2 polarEnd = { 0.0f, chosenSpeed };
+    const EmVec2 polarStart = { chosenSpeed, motion.speed };
+    const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
+    const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
+    const EmVec2 orbitEnd = { endRadius, endRadiusVel };
+    const EmVec2 orbitStart = { motion.radius, motion.radiusVel };
+    const float endEllipseScale = ellipseScale > unchangedMotionThreshold ? ellipseScale : motion.ellipseScaleY;
+    const float endEllipseAngle = ellipseAngle > unchangedMotionThreshold ? ellipseAngle : motion.ellipseAngle;
+    const EmVec2 ellipseEnd = { endEllipseAngle, endEllipseScale };
+    const EmVec2 ellipseStart = { motion.ellipseAngle, motion.ellipseScaleY };
+    const int duration = ReadEnemyIntArg(0, this);
+    const int mode = ReadEnemyIntArg(1, this);
+
+    if (duration <= 0)
+    {
+        polar.duration = 0;
+        orbit.duration = 0;
+        ellipse.duration = 0;
+        break;
+    }
+
+    polar.duration = duration;
+    polar.SetVel0Global();
+    polar.SetVel1Global();
+    polar.mode = mode;
+    polar.start = polarStart;
+    polar.end = polarEnd;
+    polar.ResetTimer();
+
+    orbit.duration = duration;
+    orbit.SetVel0Global();
+    orbit.SetVel1Global();
+    orbit.mode = mode;
+    orbit.start = orbitStart;
+    orbit.end = orbitEnd;
+    orbit.ResetTimer();
+
+    ellipse.duration = duration;
+    ellipse.SetVel0Global();
+    ellipse.SetVel1Global();
+    ellipse.mode = mode;
+    ellipse.start = ellipseStart;
+    ellipse.end = ellipseEnd;
+    ellipse.ResetTimer();
+
+    motion.vel = motion.pos;
+    ellipseMotion = &motion;
+    goto ApplyEllipsePosition;
+}
+
+case 0x138:
+case 0x139:
+{
+    CoreMotionState &motion = opcode == 0x138 ? relative : absolute;
+    EmInterp2D &steering = opcode == 0x138 ? relativePolar : absolutePolar;
+    float angle;
+    const double xMargin = boundsWidth * 0.25;
+    if (boundsCenterX - xMargin > current.pos.x)
+    {
+        angle = (float)(Ow16RandAngle() / 3.0);
+    }
+    else if (current.pos.x > boundsCenterX + xMargin)
+    {
+        angle = NormalizeAngle((float)(Ow16RandAngle() / 3.0 + kHalfTurn));
+    }
+    else if (g_EnemyFramePlayer->position.x > current.pos.x)
+    {
+        angle = (float)(Ow16RandAngle() * 0.25);
+        if (g_Ow16Rng.GetU16() % 3 == 0)
+            angle = (float)(angle + kHalfTurn);
+    }
+    else
+    {
+        angle = (float)(Ow16RandAngle() * 0.25);
+        if (g_Ow16Rng.GetU16() % 3 != 0)
+            angle = (float)(angle + kHalfTurn);
+    }
+
+    const double yMargin = boundsHeight * 0.25;
+    if (boundsCenterY - yMargin > current.pos.y)
+        angle = (float)fabs(angle);
+    else if (current.pos.y > boundsCenterY + yMargin)
+        angle = (float)-fabs(angle);
+
+    if (fabs((float)(angle + kQuarterTurn)) < (double)0.05f)
+    {
+        angle = angle < -kQuarterTurn ? -1.6207963228225708f : -1.5207964181900024f;
+    }
+    else if (fabs((float)(angle - kQuarterTurn)) < 0.05)
+    {
+        angle = kQuarterTurn > angle ? 1.5207964181900024f : 1.6207963228225708f;
+    }
+
+    steering.mode = ReadEnemyIntArg(1, this);
+    const EmVec2 end = { angle, 0.0f };
+    const EmVec2 start = { angle, ReadEnemyFloatArg(2, this) };
+    steering.duration = ReadEnemyIntArg(0, this);
+    steering.SetVel0Global();
+    steering.SetVel1Global();
+    steering.start = start;
+    steering.end = end;
+    steering.ResetTimer();
+    motion.flags &= ~3U;
+    break;
+}
+
+case 0x13a:
+    relative.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
+    break;
+case 0x13b:
+    absolute.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
+    break;
+case 0x14c:
+    relative.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
+    break;
+case 0x14d:
+    absolute.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
+    break;
+case 0x194:
+    flags |= 0x40000U;
+    boundsCenterX = ReadEnemyFloatArg(0, this);
+    boundsCenterY = ReadEnemyFloatArg(1, this);
+    boundsWidth = ReadEnemyFloatArg(2, this);
+    boundsHeight = ReadEnemyFloatArg(3, this);
+    break;
+case 0x195:
+    flags &= ~0x40000U;
+    break;
+case 0x1aa:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    pointBlankRadiusSquared = radius * radius;
+    break;
+}
+case 0x1ce:
+    field3F9C = ReadEnemyIntArg(0, this);
+    break;
+case 0x1ab:
+{
+    const int hpSnapshot = hp.field04;
+    const int gauge = ReadEnemyIntArg(2, this);
+    const float ratio = ReadEnemyFloatArg(1, this) / hpSnapshot;
+    const int start = ReadEnemyIntArg(0, this);
+    ConfigureBossGauge(bossSlot, start, ratio, gauge);
+    break;
+}
+case 0x211:
+    afterScript = g_EnemyAfterScriptTable[ReadEnemyIntArg(0, this)];
+    afterScriptMode = 0;
+    break;
+case 0x218:
+    afterScript = g_EnemyAfterScriptTable[ReadEnemyIntArg(0, this)];
+    afterScriptMode = 1;
+    break;
+case 0x212:
+    damage = g_EnemyDamageTable[ReadEnemyIntArg(0, this)];
+    break;
+case 0x213:
+    collision = g_EnemyCollisionTable[ReadEnemyIntArg(0, this)];
+    break;
+case 0x216:
+    g_EnemyAfterScriptTable[ReadEnemyIntArg(0, this)](this);
+    break;
+case 0x190:
+    hitbox[0] = ReadEnemyFloatArg(0, this);
+    hitbox[1] = ReadEnemyFloatArg(1, this);
+    break;
+case 0x191:
+    hitbox[2] = ReadEnemyFloatArg(0, this);
+    hitbox[3] = ReadEnemyFloatArg(1, this);
+    break;
+case 0x192:
+    flags |= ReadEnemyIntArg(0, this);
+    if (flags & 0x20U)
+        for (int i = 0; i < 16; ++i)
+            AnmHelpers::ClearVisibleBitByIdPtr(&animations[i]);
+    break;
+case 0x193:
+    flags &= ~ReadEnemyIntArg(0, this);
+    if (!(flags & 0x20U))
+        for (int i = 0; i < 16; ++i)
+            AnmHelpers::SetVisibleBitByIdPtr(&animations[i]);
+    break;
+case 0x196:
+    drops.ClearCounts();
+    break;
+case 0x197:
+{
+    const int index = ReadEnemyIntArg(0, this);
+    reinterpret_cast<int *>(&drops)[index] = ReadEnemyIntArg(1, this);
+    break;
+}
+case 0x198:
+{
+    const float x = ReadEnemyFloatArg(0, this);
+    const float y = ReadEnemyFloatArg(1, this);
+    drops.radiusX = x;
+    drops.radiusY = y;
+    break;
+}
+case 0x199:
+    EmitAllEnemyDrops(&drops, reinterpret_cast<const EnemyDropPosition *>(&current.pos));
+    break;
+case 0x19a:
+    drops.mainItem = ReadEnemyIntArg(0, this);
+    break;
+case 0x19b:
+{
+    const int value = ReadEnemyIntArg(0, this);
+    hp.hp = value;
+    hp.field04 = value;
+    hp.field08 = value;
+    if (flags & 0x01000000U)
+        flags |= 0x80000000U;
+    hp.rawHp = value * 7;
+    break;
+}
+case 0x19c:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    EnemyExtensionManager *manager = g_EnemyExtensionManager;
+    manager->flags7C &= ~1U;
+    if (slot < 0)
+    {
+        if (flags & 0x01000000U)
+            manager->bosses[bossSlot] = 0;
+        flags &= ~0x01000000U;
+    }
+    else
+    {
+        flags |= 0x01000000U;
+        manager->bosses[slot] = vm;
+        bossSlot = slot;
+    }
+    break;
+}
+case 0x19f:
+    SetUpdateTimerCurrent(&damageProtection, ReadEnemyIntArg(0, this));
+    break;
+case 0x1b9:
+    SetUpdateTimerCurrent(&collisionProtection, ReadEnemyIntArg(0, this));
+    break;
+case 0x1c3:
+    ResetBossSub(ReadEnemyIntArg(0, this));
+    break;
+
+case 0x1b3:
+{
+    const int easy = ReadEnemyIntArg(1, this);
+    const int normal = ReadEnemyIntArg(2, this);
+    const int hard = ReadEnemyIntArg(3, this);
+    const int higher = ReadEnemyIntArg(4, this);
+    switch (g_Difficulty)
+    {
+    case 0: *ReadEnemyIntArg0Ptr(this) = easy; break;
+    case 1: *ReadEnemyIntArg0Ptr(this) = normal; break;
+    case 2: *ReadEnemyIntArg0Ptr(this) = hard; break;
+    case 3:
+    case 4: *ReadEnemyIntArg0Ptr(this) = higher; break;
+    }
+    break;
+}
+case 0x1b4:
+{
+    const float easy = ReadEnemyFloatArg(1, this);
+    const float normal = ReadEnemyFloatArg(2, this);
+    const float hard = ReadEnemyFloatArg(3, this);
+    const float higher = ReadEnemyFloatArg(4, this);
+    switch (g_Difficulty)
+    {
+    case 0: *ReadEnemyFloatArgPtr(0, this) = easy; break;
+    case 1: *ReadEnemyFloatArgPtr(0, this) = normal; break;
+    case 2: *ReadEnemyFloatArgPtr(0, this) = hard; break;
+    case 3:
+    case 4: *ReadEnemyFloatArgPtr(0, this) = higher; break;
+    }
+    break;
+}
+case 0x1b0:
+{
+    // The target's lower path includes a compare against -512, but it does
+    // not branch there. It resolves integer arg 0 as BOTH destination and value.
+    const int index = g_Rank >= 512 ? 2 : 0;
+    int *destination = ReadEnemyIntArg0Ptr(this);
+    *destination = ReadEnemyIntArg(index, this);
+    break;
+}
+case 0x1b1:
+{
+    if (g_Rank >= 600)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(4, this);
+    }
+    else if (g_Rank >= 200)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(3, this);
+    }
+    else if (g_Rank >= -200)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(2, this);
+    }
+    else if (g_Rank >= -400)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(1, this);
+    }
+    else
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(0, this);
+    }
+    break;
+}
+case 0x1b2:
+{
+    const int start = ReadEnemyIntArg(1, this);
+    const int end = ReadEnemyIntArg(2, this);
+    const int value = start + ((end - start) * (g_Rank + 1024)) / 2048;
+    *ReadEnemyIntArg0Ptr(this) = value;
+    break;
+}
+
+case 0x1f4:
+{
+    const int id = ReadEnemyIntArg(0, this);
+    EnemyShooter &shooter = shooters[id];
+    memset(&shooter, 0, sizeof(shooter));
+    shooter.angle1 = 0.0f;
+    shooter.ways = 1;
+    shooter.layers = 1;
+    shooter.sound = 22;
+    shooter.speed1 = 2.0f;
+    shooter.field374 = 40;
+    shooter.flags36C = 0x23U;
+    shooterOffsets[id].x = 0.0f;
+    shooterOffsets[id].y = 0.0f;
+    shooterOrigins[id].x = 0.0f;
+    shooterOrigins[id].y = 0.0f;
+    shooterOrigins[id].z = 0.0f;
+    break;
+}
+case 0x1ff:
+{
+    const int destination = ReadEnemyIntArg(0, this);
+    const int source = ReadEnemyIntArg(1, this);
+    shooters[destination] = shooters[source];
+    shooterOffsets[destination] = shooterOffsets[source];
+    shooterOrigins[destination] = shooterOrigins[source];
+    break;
+}
+case 0x1f5:
+{
+    const int id = ReadEnemyIntArg(0, this);
+    EnemyShooter &shooter = shooters[id];
+    const EnemyShooterPosition &offset = shooterOffsets[id];
+    const EnemyShooterPosition &origin = shooterOrigins[id];
+    if (origin.z > kFixedShooterOriginThreshold)
+    {
+        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, offset.z + origin.z };
+        shooter.position = point;
+        shooter.position.z = 0.0f;
+    }
+    else
+    {
+        const EnemyShooterPosition point = { offset.x + current.pos.x, offset.y + current.pos.y, offset.z + current.pos.z };
+        shooter.position = point;
+    }
+    g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
+    ShootEnemyVolley(&shooter);
+    g_EnemyBulletManager->cancelRadiusSquared = 0.0f;
+    break;
+}
+case 0x1f6:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.type = ReadEnemyIntArg(1, this);
+    shooter.color = ReadEnemyIntArg(2, this);
+    break;
+}
+case 0x1f7:
+{
+    EnemyShooterPosition &offset = shooterOffsets[ReadEnemyIntArg(0, this)];
+    offset.x = ReadEnemyFloatArg(1, this);
+    offset.y = ReadEnemyFloatArg(2, this);
+    break;
+}
+case 0x20b:
+{
+    const int id = ReadEnemyIntArg(0, this);
+    const float first = ReadEnemyFloatArg(1, this);
+    const float second = ReadEnemyFloatArg(2, this);
+    EnemyShooterPosition offset;
+    offset.SetPolar(first, second);
+    shooterOffsets[id].x = offset.x;
+    shooterOffsets[id].y = offset.y;
+    break;
+}
+case 0x20c:
+{
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].distance = ReadEnemyFloatArg(1, this);
+    break;
+}
+case 0x20d:
+{
+    EnemyShooterPosition &origin = shooterOrigins[ReadEnemyIntArg(0, this)];
+    origin.x = ReadEnemyFloatArg(1, this);
+    origin.y = ReadEnemyFloatArg(2, this);
+    origin.z = origin.x < -990.0 ? 0.0f : 1.0f;
+    break;
+}
+case 0x1f8:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.angle1 = ReadEnemyFloatArg(1, this);
+    shooter.angle2 = ReadEnemyFloatArg(2, this);
+    break;
+}
+case 0x1f9:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.speed1 = ReadEnemyFloatArg(1, this);
+    shooter.speed2 = ReadEnemyFloatArg(2, this);
+    break;
+}
+case 0x1fa:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.ways = (short)ReadEnemyIntArg(1, this);
+    shooter.layers = (short)ReadEnemyIntArg(2, this);
+    break;
+}
+case 0x209:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int first = g_Difficulty == 0 ? 1 : g_Difficulty == 1 ? 2 : g_Difficulty == 2 ? 3 : 4;
+    shooter.speed1 = ReadEnemyFloatArg(first, this);
+    const int second = g_Difficulty == 0 ? 5 : g_Difficulty == 1 ? 6 : g_Difficulty == 2 ? 7 : 8;
+    shooter.speed2 = ReadEnemyFloatArg(second, this);
+    break;
+}
+case 0x20a:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int first = g_Difficulty == 0 ? 1 : g_Difficulty == 1 ? 2 : g_Difficulty == 2 ? 3 : 4;
+    shooter.ways = (short)ReadEnemyIntArg(first, this);
+    const int second = g_Difficulty == 0 ? 5 : g_Difficulty == 1 ? 6 : g_Difficulty == 2 ? 7 : 8;
+    shooter.layers = (short)ReadEnemyIntArg(second, this);
+    break;
+}
+case 0x202:
+case 0x203:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int rank = g_Rank;
+    const int first = opcode == 0x202 ?
+        (rank >= 512 ? 5 : rank >= -512 ? 3 : 1) :
+        (rank >= 600 ? 9 : rank >= 200 ? 7 : rank >= -200 ? 5 : rank >= -600 ? 3 : 1);
+    shooter.speed1 = ReadEnemyFloatArg(first, this);
+    shooter.speed2 = ReadEnemyFloatArg(first + 1, this);
+    break;
+}
+case 0x204:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const float start1 = ReadEnemyFloatArg(1, this);
+    const float start2 = ReadEnemyFloatArg(2, this);
+    const float end1 = ReadEnemyFloatArg(3, this);
+    const float end2 = ReadEnemyFloatArg(4, this);
+    shooter.speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    shooter.speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    break;
+}
+case 0x205:
+case 0x206:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int rank = g_Rank;
+    const int first = opcode == 0x205 ?
+        (rank >= 512 ? 5 : rank >= -512 ? 3 : 1) :
+        (rank >= 600 ? 9 : rank >= 200 ? 7 : rank >= -200 ? 5 : rank >= -600 ? 3 : 1);
+    shooter.ways = (short)ReadEnemyIntArg(first, this);
+    shooter.layers = (short)ReadEnemyIntArg(first + 1, this);
+    break;
+}
+case 0x207:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int start1 = ReadEnemyIntArg(1, this);
+    const int start2 = ReadEnemyIntArg(2, this);
+    const int end1 = ReadEnemyIntArg(3, this);
+    const int end2 = ReadEnemyIntArg(4, this);
+    shooter.ways = (short)(start1 + ((end1 - start1) * (g_Rank + 1024)) / 2048);
+    shooter.layers = (short)(start2 + ((end2 - start2) * (g_Rank + 1024)) / 2048);
+    break;
+}
+case 0x1fb:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.aimMode = (unsigned short)ReadEnemyIntArg(1, this);
+    break;
+}
+case 0x1fc:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.sound = ReadEnemyIntArg(1, this);
+    shooter.field374 = ReadEnemyIntArg(2, this);
+    break;
+}
+case 0x1fd:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    EnemyShooterCommand &command = shooter.commands[ReadEnemyIntArg(1, this)];
+    command.asyncFlag = ReadEnemyIntArg(2, this);
+    command.type = ReadEnemyIntArg(3, this);
+    command.operand[0] = ReadEnemyIntArg(4, this);
+    command.operand[1] = ReadEnemyIntArg(5, this);
+    command.r = ReadEnemyFloatArg(6, this);
+    command.s = ReadEnemyFloatArg(7, this);
+    break;
+}
+case 0x219:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    EnemyShooterCommand &command = shooter.commands[ReadEnemyIntArg(1, this)];
+    command.asyncFlag = ReadEnemyIntArg(2, this);
+    command.type = ReadEnemyIntArg(3, this);
+    command.operand[0] = ReadEnemyIntArg(4, this);
+    command.operand[1] = ReadEnemyIntArg(5, this);
+    command.operand[2] = ReadEnemyIntArg(6, this);
+    command.operand[3] = ReadEnemyIntArg(7, this);
+    command.r = ReadEnemyFloatArg(8, this);
+    command.s = ReadEnemyFloatArg(9, this);
+    command.a = ReadEnemyFloatArg(10, this);
+    command.b = ReadEnemyFloatArg(11, this);
+    break;
+}
+case 0x21a:
+{
+    const int shooter = ReadEnemyIntArg(0, this);
+    const char *text = reinterpret_cast<const char *>(instruction) + 0x1c;
+    const int command = ReadEnemyIntArg(1, this);
+    shooters[shooter].commands[command].text = text;
+    break;
+}
+case 0x258:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.position.x = ReadEnemyFloatArg(1, this);
+    shooter.position.y = ReadEnemyFloatArg(2, this);
+    shooter.position.z = ReadEnemyFloatArg(3, this);
+    shooter.laserValue340 = ReadEnemyFloatArg(4, this);
+    break;
+}
+case 0x259:
+{
+    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    shooter.laserValues350[0] = ReadEnemyIntArg(1, this);
+    shooter.laserValues350[1] = ReadEnemyIntArg(2, this);
+    shooter.laserValues350[2] = ReadEnemyIntArg(3, this);
+    shooter.laserValues350[3] = ReadEnemyIntArg(4, this);
+    shooter.laserValues350[4] = ReadEnemyIntArg(5, this);
+    break;
+}
+
+case 0x19e:
+{
+    const int time = ReadEnemyIntArg(2, this);
+    const int hpThreshold = ReadEnemyIntArg(1, this);
+    const int slot = ReadEnemyIntArg(0, this);
+    EnemyExtensionActor *actor = ExtensionActor(vm);
+    ExtensionInterrupts(actor)[slot].hp = hpThreshold;
+    if (hpThreshold >= 0)
+        Tw1SetInterrupt(reinterpret_cast<Tw1Enemy *>(actor), slot, time,
+            reinterpret_cast<int>(reinterpret_cast<const char *>(instruction) + 0x20));
+    break;
+}
+case 0x1a5:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    ExtensionInterrupts(vm)[slot].timeSub = reinterpret_cast<const char *>(instruction) + 0x18;
+    break;
+}
+case 0x1cf:
+    scriptName3F98 = reinterpret_cast<const char *>(instruction) + 0x14;
+    break;
+case 0x1fe:
+    CancelBulletsForDialog();                // 0x0040C9F0
+    LmLaserMgr::CancelAll(1, 0);
+    break;
+case 0x1a0:
+{
+    const float x = current.pos.x;
+    g_SoundManager.PlaySfxWithPan(ReadEnemyIntArg(0, this), x);
+    break;
+}
+case 0x1a1:
+{
+    const int param24 = ReadEnemyIntArg(2, this);
+    const int param20 = ReadEnemyIntArg(1, this);
+    const int duration = ReadEnemyIntArg(0, this);
+    Ow10CreateScreenEffect(1, duration, param20, param24, 0, 75);
+    break;
+}
+case 0x1a2:
+    StartGuiDialog(ReadEnemyIntArg(0, this));
+    CancelBulletsForDialog();
+    LmLaserMgr::CancelAll(0, 0);
+    // fall through
+case 0x1a9:
+    UpdateBossesAfterDialog();               // 0x004174F0
+    break;
+case 0x1a3:
+    if (g_DropGui->activeObj != 0 && DropGuiMini::GetActiveObjField17C() == 0)
+        return -1;
+    break;
+case 0x1a4:
+    if (g_EnemyExtensionManager->bosses[0] || g_EnemyExtensionManager->bosses[1] || g_EnemyExtensionManager->bosses[2])
+        return -1;
+    break;
+case 0x1a6:
+case 0x1ac:
+case 0x1b5:
+case 0x1b6:
+case 0x1b7:
+{
+    // This target stack slot is shared with the spawn packet. The original
+    // string declaration is still provisional; the consumer stores 0x40 bytes.
+    char decodedCardName[0x40];
+    const unsigned char *name = reinterpret_cast<const unsigned char *>(instruction) + 0x20;
+    unsigned char key = 0x77;
+    unsigned char step = 7;
+    for (int i = 0; i < instruction->iargs[3]; ++i)
+    {
+        decodedCardName[i] = name[i] ^ key;
+        key += step;
+        step += 0x10;
+    }
+    int card = vm->activeContext->GetIntArg(0);
+    switch (instruction->opcode)
+    {
+    case 0x1b5: card += g_Difficulty; break;
+    case 0x1b6: card += g_Difficulty - 1; break;
+    case 0x1b7: card += g_Difficulty - 2; break;
+    }
+    vm->activeContext->GetIntArg(2);          // resolution can pop the VM stack
+    CardInfActions::Start(card, decodedCardName, vm->activeContext->GetIntArg(1));
+    hp.flags14 |= 1U;
+    hp.rawHp = hp.hp * 7;
+}
+// fall through
+case 0x19d:
+    SetUpdateTimerCurrent(&age, 0);
+    break;
+case 0x1a7:
+    CardInfActions::Finish();
+    hp.flags14 &= ~1U;
+    break;
+case 0x1ba:
+    g_EnemyStageEffects->flags |= 0x10U;
+    break;
+case 0x1bb:
+    g_EnemyStageEffects->flags |= 0x20U;
+    AnmHelpers::DeleteVmByIdPtr(&g_EnemyStageEffects->vmId);
+    break;
+case 0x1bc:
+{
+    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
+    flags = (flags & ~0x10000000U) | (enabled << 28);
+    break;
+}
+
+case 0x25a:
+{
+    EnemyLaserLinePacket packet;
+    memset(&packet, 0, sizeof(packet));
+    const int id = ReadEnemyIntArg(0, this);
+    const EnemyShooter &shooter = shooters[id];
+    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    packet.start = LaserStartPoint(id);
+    packet.type = shooter.type;
+    packet.color = shooter.color;
+    packet.angle = NormalizeAngle(shooter.angle1);
+    packet.speed = shooter.speed1;
+    packet.flags |= 1U;
+    packet.shooterX = shooter.position.x;
+    packet.field374 = shooter.field374;
+    packet.shooterY = shooter.position.y;
+    packet.sound = shooter.sound;
+    packet.shooterZ = shooter.position.z;
+    packet.value340 = shooter.laserValue340;
+    packet.distance = shooter.distance;
+    CreateEnemyLaserPacket(0, &packet);
+    break;
+}
+case 0x25b:
+{
+    EnemyLaserInfinitePacket packet;
+    packet.Initialize();   // 0x00414F50, natural ctor
+    const int id = ReadEnemyIntArg(0, this);
+    const EnemyShooter &shooter = shooters[id];
+    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    packet.start = LaserStartPoint(id);
+    packet.type = shooter.type;
+    packet.color = shooter.color;
+    packet.angle = NormalizeAngle(shooter.angle1);
+    packet.speed = shooter.speed1;
+    packet.shooterX = shooter.position.x;
+    packet.shooterY = shooter.position.y;
+    packet.parameter350[0] = shooter.laserValues350[0];
+    packet.parameter350[1] = shooter.laserValues350[1];
+    packet.parameter350[2] = shooter.laserValues350[2];
+    packet.parameter350[3] = shooter.laserValues350[3];
+    packet.value340 = shooter.laserValue340;
+    packet.field374 = shooter.field374;
+    packet.distance = shooter.distance;
+    packet.flags = shooter.laserValues350[4] | 2U;
+    packet.sound = shooter.sound;
+    packet.id = ReadEnemyIntArg(1, this);
+    CreateEnemyLaserPacket(1, &packet);
+    break;
+}
+case 0x266:
+{
+    EnemyLaserSpecialPacket packet;
+    memset(&packet, 0, sizeof(packet));
+    const int id = ReadEnemyIntArg(0, this);
+    const EnemyShooter &shooter = shooters[id];
+    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    packet.start = LaserStartPoint(id);
+    packet.color = shooter.color;
+    packet.angle = NormalizeAngle(shooter.angle1);
+    packet.value340 = shooter.laserValue340;
+    packet.shooterZ = shooter.position.z;
+    packet.parameter350 = shooter.laserValues350[0];
+    packet.distance = shooter.distance;
+    packet.id = ReadEnemyIntArg(1, this);
+    CreateEnemyLaserPacket(3, &packet);
+    break;
+}
+case 0x263:
+{
+    EnemyLaserCurvePacket packet;
+    memset(&packet, 0, sizeof(packet));
+    const int id = ReadEnemyIntArg(0, this);
+    const EnemyShooter &shooter = shooters[id];
+    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    packet.start = LaserStartPoint(id);
+    packet.type = shooter.type;
+    packet.color = shooter.color;
+    packet.angle = NormalizeAngle(shooter.angle1);
+    packet.speed = shooter.speed1;
+    packet.value340 = shooter.laserValue340;
+    packet.flags |= 1U;
+    packet.distance = shooter.distance;
+    packet.field374 = shooter.field374;
+    packet.color = shooter.laserValues350[0];   // target overwrites the +0x20 word
+    packet.sound = shooter.sound;
+    CreateEnemyLaserPacket(2, &packet);
+    break;
+}
+case 0x262:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    while (laser != 0)
+    {
+        laser->vtable->cancel(laser, 0, 0);
+        laser->id = 0;
+        laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    }
+    break;
+}
+case 0x25c:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    const float x = ReadEnemyFloatArg(1, this);
+    const float y = ReadEnemyFloatArg(2, this);
+    if (laser != 0)
+    {
+        const DropVec3 point = { x, y, 0.0f };
+        laser->position = point;
+    }
+    break;
+}
+case 0x25d:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    const float x = ReadEnemyFloatArg(1, this);
+    const float y = ReadEnemyFloatArg(2, this);
+    if (laser != 0)
+    {
+        const DropVec3 point = { x, y, 0.0f };
+        reinterpret_cast<DropObj5CC *>(laser)->SetVec3(&point);
+    }
+    break;
+}
+case 0x25e:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    if (laser != 0)
+        laser->speed = ReadEnemyFloatArg(1, this);
+    break;
+}
+case 0x25f:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    if (laser != 0)
+        laser->field70 = ReadEnemyFloatArg(1, this);
+    break;
+}
+case 0x260:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    if (laser != 0)
+        laser->angle = ReadEnemyFloatArg(1, this);
+    break;
+}
+case 0x261:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    if (laser != 0)
+        laser->field5DC = ReadEnemyFloatArg(1, this);
+    break;
+}
+case 0x267:
+{
+    EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
+    if (laser != 0)
+    {
+        EnemyExtensionLaserVtable *vtable = laser->vtable;
+        const int value = ReadEnemyIntArg(1, this);
+        vtable->changeState(laser, value);
+    }
+    break;
+}
+case 0x200:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    CancelEnemyBulletsInCircle(&current.pos, radius);
+    LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&current.pos), radius, 1, 1);
+    break;
+}
+case 0x264:
+{
+    const float x = ReadEnemyFloatArg(0, this);
+    const float y = ReadEnemyFloatArg(1, this);
+    AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
+    const EmVec2 size = { x, y };
+    CancelEnemyBulletsInRotatedBox(&current.pos, &size, main->unknown02C);
+    break;
+}
+case 0x201:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    CancelEnemyBulletsInCircle(&current.pos, radius);
+    LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&current.pos), radius, 0, 1);
+    break;
+}
+case 0x214:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    CancelEnemyBulletsInCirclePeer(&current.pos, radius);
+    LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&current.pos), radius, 1, 1);
+    break;
+}
+case 0x215:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    CancelEnemyBulletsInCirclePeer(&current.pos, radius);
+    LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&current.pos), radius, 0, 1);
+    break;
+}
+case 0x1a8:
+    g_BossGaugeSettings.Set5C(ReadEnemyIntArg(0, this));
+    break;
+case 0x1ad:
+{
+    const int index = g_Rank >= 512 ? 2 : 0;
+    float *destination = ReadEnemyFloatArgPtr(0, this);
+    *destination = ReadEnemyFloatArg(index, this);
+    break;
+}
+case 0x1ae:
+{
+    const int rank = g_Rank;
+    const int index = rank >= 600 ? 4 : rank >= 200 ? 3 : rank >= -200 ? 2 : rank >= -400 ? 1 : 0;
+    float *destination = ReadEnemyFloatArgPtr(0, this);
+    *destination = ReadEnemyFloatArg(index, this);
+    break;
+}
+case 0x1af:
+{
+    const float start = ReadEnemyFloatArg(1, this);
+    const float end = ReadEnemyFloatArg(2, this);
+    const float result = (float)(start + ((double)end - start) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    *ReadEnemyFloatArgPtr(0, this) = result;
+    break;
+}
+
+case 0x1bd:
+    LfbCancelAllLasers();
+    break;
+case 0x1be:
+{
+    const unsigned int enabled = ReadEnemyIntArg(0, this) & 1U;
+    flags = (flags & ~0x20000000U) | (enabled << 29);
+    const int value = ReadEnemyIntArg(1, this);
+    const int script = directionScript;
+    flags &= ~0x40000000U;
+    field3EEC = value;
+    field3EF0 = script;
+    break;
+}
+case 0x1bf:
+    g_TimeScale = ReadEnemyFloatArg(0, this);
+    break;
+case 0x208:
+{
+    const double playerX = g_EnemyFramePlayer->position.x;
+    const double playerY = g_EnemyFramePlayer->position.y;
+    const float dx = (float)(playerX - ReadEnemyFloatArg(1, this));
+    const float dy = (float)(playerY - ReadEnemyFloatArg(2, this));
+    const float angle = atan2f(dy, dx);
+    *ReadEnemyFloatArgPtr(0, this) = angle;
+    break;
+}
+case 0x1c0:
+{
+    const int easy = ReadEnemyIntArg(0, this);
+    const int normal = ReadEnemyIntArg(1, this);
+    const int hard = ReadEnemyIntArg(2, this);
+    const int higher = ReadEnemyIntArg(3, this);
+    const float amount = (float)(g_Difficulty == 0 ? easy : g_Difficulty == 1 ? normal : g_Difficulty == 2 ? hard : higher);
+    vm->activeContext->time -= amount;
+    break;
+}
+case 0x20e:
+    if (mesh != 0)
+        StageBgMini::Destroy(reinterpret_cast<StageBgMini *>(mesh));
+    mesh = 0;
+    meshRadiusGoal = ReadEnemyFloatArg(0, this);
+    meshRadius = 16.0f;
+    meshColor = ReadEnemyIntArg(1, this);
+    meshPhaseX = meshPhaseY = NormalizeAngle(0.0f);
+    if (0.0f < meshRadiusGoal)
+        mesh = reinterpret_cast<EnemyFrameMesh *>(new SceneScriptMesh(17, 17));
+    break;
+case 0x20f:
+    CwaBgJumpToLabel(ReadEnemyIntArg(0, this));
+    break;
+case 0x1c1:
+{
+    const unsigned int value = ReadEnemyIntArg(0, this);
+    flags2 = (flags2 & ~1U) | (value & 1U);
+    break;
+}
+case 0x1c2:
+    unknown234 = ReadEnemyIntArg(0, this);
+    break;
+case 0x1c7:
+{
+    const int found = DropEnemyMgr::HasEnemyId(ReadEnemyIntArg(1, this));
+    *ReadEnemyIntArg0Ptr(this) = found;
+    break;
+}
+case 0x1c8:
+{
+    EnemyExtensionActor *actor = FindExtensionEnemy(ReadEnemyIntArg(2, this));
+    const float x = actor->data.current.pos.x;
+    *ReadEnemyFloatArgPtr(0, this) = x;
+    const float y = actor->data.current.pos.y;
+    *ReadEnemyFloatArgPtr(1, this) = y;
+    break;
+}
+case 0x1c9:
+    if (g_EnemyGameMode->replay == 0)
+        FinishRecordedStage();             // 0x00438030
+    else
+        Ow4EndReplayPlayback();               // 0x00437050
+    g_TimeScale = 1.0f;
+    break;
+case 0x265:
+{
+    const int slot = ReadEnemyIntArg(0, this);
+    for (int i = 0; i < 3; ++i)
+    {
+        if (i == bossSlot)
+            continue;
+        EclRunVm *boss = g_EnemyExtensionManager->bosses[i];
+        if (boss == 0)
+            continue;
+        const EnemyExtensionInterrupt &interrupt = ExtensionInterrupts(boss)[slot];
+        if (interrupt.hp < 0 || interrupt.hpSub == 0)
+            continue;
+        reinterpret_cast<EclHostClean *>(boss)->FreeList();
+        boss = g_EnemyExtensionManager->bosses[i];
+        reinterpret_cast<LfaEclVm *>(boss)->Reset();
+        boss = g_EnemyExtensionManager->bosses[i];
+        boss->JumpToSub(ExtensionInterrupts(boss)[slot].hpSub);
+    }
+    break;
+}
+case 0x11b:
+{
+    EnemyExtensionActor *actor = FindExtensionEnemy(ReadEnemyIntArg(2, this));
+    if (actor != 0)
+    {
+        const float x = actor->data.current.pos.x;
+        *ReadEnemyFloatArgPtr(0, this) = x;
+        const float y = actor->data.current.pos.y;
+        *ReadEnemyFloatArgPtr(1, this) = y;
+    }
+    else
+    {
+        const float x = current.pos.x;
+        *ReadEnemyFloatArgPtr(0, this) = x;
+        const float y = current.pos.y;
+        *ReadEnemyFloatArgPtr(1, this) = y;
+    }
+    break;
+}
+
+    }
+    return 0;
+}
+
+int EnemyExtensionActor::OnSubHook()
+{
+    return data.Dispatch();
+}
+}

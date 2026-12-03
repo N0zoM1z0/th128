@@ -37739,3 +37739,35 @@ linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_GtGameThread@@3PAUGtGameThread@@A", target = 0x004B8954 },
   { offset = 25, type = "REL32", symbol = "?Draw@BulletPoolFrame@th128@@QAEHXZ", target = 0x00408E70 },
 ]
+
+[units.enemy-extension-dispatch]
+frontier = true # Full owner is sized; its linkage declaration is not yet complete.
+artifact_kind = "linked-pe"
+source = "src/EnemyExtension.cpp"
+inputs = ["src/EnemyExtension.hpp"]
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp"]
+output_dir = "build/match-linked/EnemyExtension"
+entry = "EnemyExtensionProbe@4"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+functions = ["th128::EnemyExtensionData::Dispatch"]
+symbol = "?Dispatch@EnemyExtensionData@th128@@QAEHXZ"
+target_address = 0x00417FF0
+size = 18784
+data_spans = [{ offset = 18384, size = 360 }]
+linkages = []
+
+[units.enemy-extension-hook]
+artifact_kind = "linked-pe"
+source = "src/EnemyExtension.cpp"
+inputs = ["src/EnemyExtension.hpp"]
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp"]
+output_dir = "build/match-linked/EnemyExtension"
+entry = "EnemyExtensionProbe@4"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+functions = ["th128::EnemyExtensionActor::OnSubHook"]
+symbol = "?OnSubHook@EnemyExtensionActor@th128@@UAEHXZ"
+target_address = 0x00417FE0
+size = 11
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?Dispatch@EnemyExtensionData@th128@@QAEHXZ", target = 0x00417FF0 },
+]

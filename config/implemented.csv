@@ -1591,6 +1591,8 @@ th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
 th128::EnemyDropPosition::CreateItem
 th128::EnemyDropPosition::Emit
+th128::EnemyExtensionActor::OnSubHook
+th128::EnemyExtensionData::Dispatch
 th128::EnemyFrameAnimationResource::Create
 th128::EnemyFrameData::ComposePosition
 th128::EnemyFrameData::Update

@@ -10213,6 +10213,58 @@ source mapping or exact credit. Existing provider entries are
 vector transition timer reset (`0x00406F80`). The recovery sources are the
 private full-owner code and table queries linked above.
 
+### Complete extension switch candidate and exact virtual entry
+
+JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL /EHsc`: the maintained
+[extension switch](../src/EnemyExtension.cpp) now covers all **175**
+nondefault opcodes. A cold producer emits **17,868 / 18,784 B**, with the
+same default-opcode set and both five-DWORD secondary tables. The main
+selector is 360B on both sides, but its DWORD table has 153 candidate
+entries versus 155 in the target. The candidate frame is 0x4A8 versus
+0x470, with 506 direct and 12 indirect calls versus 522 and 13. These are
+complete-owner diagnostics, not exact replay: the Oracle rejects the
+extent, and the main unit does not yet declare all target fields.
+
+The separate 11B virtual entry at `0x00417FE0` is exact. Its sole observed
+incoming reference is the first slot at `0x004A2704`; the full body adds
+0x11C8 to ECX and tail-jumps to the actual C++ dispatch member. Cold replay
+binds the REL32 at +7 to `0x00417FF0`, with zero byte differences. This
+does not certify the rest of the vtable or the dispatcher's code.
+
+- The enemy data has sixteen 0x380-byte shooter descriptors at +0x4A0,
+  with independent 16-element vector arrays at +0x3CA0 and +0x3D60.
+  Opcode 0x1FF copies the descriptor and both vectors. Opcodes 0x219 and
+  0x21A distinguish the 0x2C command record's numeric operands from its
+  text pointer. The fixed-origin branch tests the origin selector against
+  widened `0.9f`, not an integer flag.
+- Laser opcodes 0x25A/25B/263/266 invoke one 244B factory
+  (`0x0042A400`) with modes 0/1/2/3. The command array lives at packet
+  +0x34/+0x5C/+0x2C/+0x3C respectively. Mode 1 has an explicit 0x374B
+  initializer; the three others zero 0x354B each. Do not collapse these
+  layouts into the shooter descriptor. The full factory owns its own
+  four-DWORD table, distinct from the dispatch tables.
+- Position and polar commands use the ordered “unchanged” threshold
+  `-999999.0`. Steering 0x138/139 has two different vertical snap tests:
+  the negative-side angle uses widened binary32 0.05, the positive side
+  uses binary64 0.05. The literal query independently confirms
+  the rank interpolation constants 1024.0 and 1/2048.
+- A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
+  forwarding, spawn integer decoding and laser origin selection that are
+  inside the target dispatch paths. Inlining those operations restores
+  those call boundaries without changing the compiler profile or adding
+  artificial work. The next useful comparison is to identify the first
+  merged case and the missing calls using the full candidate field list,
+  rather than trying to tune the frame size in isolation.
+
+Evidence: `.analysis/enemy-extension-opcodes/` contains
+`steering-literals.txt`, `hook-entry-review.txt`, `canonical-build.log`,
+`hook.result.json`, `dispatch.err`, and `dispatch-observations.json`.
+The source is not yet a native product: unjoined callee interfaces,
+receiver layout reconciliation, and the card-name scratch width remain
+frontiers. To repeat just this family, build
+`--unit enemy-extension-hook --unit enemy-extension-dispatch`, then compare
+the wrapper and dispatcher separately.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
