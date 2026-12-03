@@ -10328,6 +10328,45 @@ linkages = [
   { offset = 472, type = "REL32", symbol = "?SetSprite@AnmSpriteResourceView@th128@@QAEHPAUZc8AnmVm@2@H@Z", target = 0x00459220 },
 ]
 
+[units.ascii-startup-factory]
+artifact_kind = "linked-pe"
+source = "src/AsciiStartupFactory.cpp"
+support_sources = ["src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/AnmManager.cpp", "src/AsciiChainCallbacks.cpp", "src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmVm.cpp", "src/AnmSpriteResourceView.cpp", "src/AsciiStartup.cpp", "src/AsciiStartupLifetime.cpp", "probes/ascii-startup-factory-context.cpp", "src/AsciiStartupConstructor.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+normal_support_sources = ["src/AnmVm.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmSpriteResourceView.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiStartupLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/AsciiStartupFactory"
+entry = "AsciiFactoryProbe@0"
+functions = ["th128::CreateAsciiStartup"]
+symbol = "?CreateAsciiStartup@th128@@YAPAUAsciiStartup@1@XZ"
+target_address = 0x004014F0
+size = 69
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 21, type = "REL32", symbol = "??0AsciiStartup@th128@@QAE@XZ", target = 0x00401010 },
+  { offset = 34, type = "REL32", symbol = "?Initialize@AsciiStartup@th128@@QAEHXZ", target = 0x004010B0 },
+  { offset = 48, type = "REL32", symbol = "??1AsciiStartup@th128@@QAE@XZ", target = 0x004012A0 },
+  { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+[units.ascii-startup-scalar-delete]
+artifact_kind = "linked-pe"
+source = "src/AsciiStartupFactory.cpp"
+support_sources = ["src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/AnmManager.cpp", "src/AsciiChainCallbacks.cpp", "src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmVm.cpp", "src/AnmSpriteResourceView.cpp", "src/AsciiStartup.cpp", "src/AsciiStartupLifetime.cpp", "probes/ascii-startup-factory-context.cpp", "src/AsciiStartupConstructor.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+normal_support_sources = ["src/AnmVm.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmSpriteResourceView.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiStartupLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/AsciiStartupFactory"
+entry = "AsciiFactoryProbe@0"
+functions = ["th128::AsciiStartup::ScalarDeletingDestructor"]
+symbol = "??_GAsciiStartup@th128@@QAEPAXI@Z"
+target_address = 0x00401540
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1AsciiStartup@th128@@QAE@XZ", target = 0x004012A0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
 [units.ascii-release-global]
 artifact_kind = "linked-pe"
 source = "src/AsciiInfRelease.cpp"

@@ -5,7 +5,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004010B0,authored_game,,authored,high,game-band-origin-sweep
 0x004012A0,authored_game,AsciiInf,authored,high,game-band-origin-sweep
 0x004014F0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
-0x00401540,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00401540,compiler_generated,AsciiInf,exclude,high,ascii-startup-scalar-delete-codegen
 0x00401560,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00401580,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004015A0,authored_game,,authored,high,game-band-origin-sweep

@@ -108,14 +108,18 @@ match in their own families. The resource-side sprite binding fixes
 argument scheduling in startup; do not substitute the VM-member alias.
 Evidence: `.analysis/ascii-startup/` and the knowledge base.
 
-Next adjacent frontiers: the factory at 0x004014F0 (69B; target span in
-`.analysis/ascii-startup/factory-span.txt`), the helper at 0x00401540 (18B),
-and the popup update at 0x00402890 (360B; see
-`.analysis/ascii-popup-update/NEXT.md`). The exact startup and calc
-callback don't confer callee credit. To replay startup alone:
+`ascii-startup-factory` (69B at 0x004014F0) and its generated
+`ascii-startup-scalar-delete` (18B at 0x00401540) both match. Their family
+uses normal COFF for the VM constructor; startup keeps a separate LTCG
+reset context. The original vtable holds `GetStructSize`, not the
+destructor. Adjacent frontiers: popup update at 0x00402890 (360B; see
+`.analysis/ascii-popup-update/NEXT.md`) and consolidation of the 140B
+constructor / 583B destructor into the startup class. Existing exact
+recipes for both are unaffected. For edits to the startup layout:
 
 ```bash
-taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py --unit ascii-startup
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --unit ascii-startup --unit ascii-startup-factory --unit ascii-startup-scalar-delete
 ```
 
 ## Other maintained frontiers

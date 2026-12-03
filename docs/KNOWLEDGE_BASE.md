@@ -15366,7 +15366,24 @@ swap the EAX/EDX argument setup before both sprite calls. A resource-member
 `SetSprite(vm, id)` reproduces the schedule naturally, unlike the modeled
 VM-member `SetSprite` (479B, stack sprite index). The scoped resource view
 does not replace the existing 396B canonical sprite owner or certify the
-345B VM reset. The separate 69B factory at 0x004014F0 remains uncredited;
-it constructs a 0x1C8A8-byte manager, calls this startup and releases the
-object on initialization failure.
-[Factory span](../.analysis/ascii-startup/factory-span.txt).
+345B VM reset.
+
+## ASCII factory and generated scalar delete (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM: the 69B factory at 0x004014F0 matches all five
+call fields. It allocates a 0x1C8A8-byte ASCII manager, calls its initializer
+and deletes a non-null object if initialization fails. The target vtable
+at 0x004A1F3C contains `GetStructSize` at 0x00402A50, not a virtual
+destructor; the virtual-destructor control emitted an indirect delete.
+
+The source's ordinary nonvirtual `delete ascii` also emits the exact
+unreferenced 18B scalar deleting destructor at 0x00401540. This is a
+compiler-generated owner, not another authored function. Linking the
+ordinary COFF `AnmVm` constructor keeps the caller's private receiver in
+ESI; the all-LTCG VM context took 71B because it borrowed EDI. The 482B
+startup still matches in its separate LTCG reset context. This checkpoint
+does not migrate either existing canonical constructor/destructor recipe.
+[Factory](../.analysis/ascii-startup/factory-span.txt),
+[vtable](../.analysis/ascii-startup/vtable.txt),
+[factory/helper cold replay](../.analysis/ascii-startup/factory/factory-canonical.log),
+[startup recheck](../.analysis/ascii-startup/factory/startup-review.log).
