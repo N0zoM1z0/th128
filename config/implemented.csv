@@ -1714,6 +1714,7 @@ th128::DrawSceneCompositeFirst
 th128::DrawSceneCompositeSecond
 th128::DrawSceneCompositeFinal
 th128::LoadSupervisorDataArchive
+th128::InitializeRegisteredSupervisor
 th128::SupervisorSceneTransition::Apply
 th128::Tc1UpdateDigitSprites
 th128::TickEndingState

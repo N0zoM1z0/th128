@@ -15830,3 +15830,18 @@ not qualify the `FileSystem::OpenPath` callee or the registration
 initializer at 0x00433BD0.
 [Target](../.analysis/supervisor-registration/target.txt),
 [cold replay](../.analysis/supervisor-registration/archive-canonical.log).
+
+## Supervisor registration initialization
+
+0x00433BD0 matches all 231B and 27 linked fields in TH128 JP v1.00a
+with VC10 RTM `/GL /Ob1` and the real normal-COFF AnmVm constructor.
+This callback loads the archive, initializes timing and cameras, starts
+the sound preload thread, initializes the renderer and fonts, and creates
+three composite VMs. Keeping each constructed pointer in a local before
+publishing it gives the three single global stores. Direct `global = new`
+assignments or the placement-allocation trial emit 253B and duplicate
+stores on the null paths. Both optional compositor function pointers
+are cleared here. Neither this match nor the legacy registration replay
+certifies the preload, renderer-init or shutdown bodies.
+[Cold replay](../.analysis/supervisor-registration/init-canonical.log),
+[253B trial](../.analysis/supervisor-registration/InitializeRegisteredSupervisor.asm).
