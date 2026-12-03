@@ -9949,6 +9949,34 @@ link contexts. All 105 complete cold comparisons passed. Their bounded replay is
 `.analysis/anm-update-large-affected-replay.log`; the selected owners are
 `.analysis/anm-update-large-affected-units.json`. No full-game replay is needed.
 
+### Child IDs, wait handling and geometry in the ANM interpreter
+
+Opcodes 96/97 pass the produced `AnmId` into lookup and write the child's
+alternate X/Y without a null branch. Negative ANM indices take the default
+resource directly. A wait scan with no matching or fallback marker shares
+the timer hold without setting the wait bit; frame-end has no separate
+script-pointer exit. Texture scroll is published before wrapping and the
+ordered Y comparisons leave an unordered value alone.
+
+Geometry mode 9 closes its strip from the first vertex pair after the
+`count-1` loop. Modes 13/14 have their own setup, `count` loop and no
+seam copy. The initial/parent coordinate addition order and binary64
+positive-zero Z add are visible in the target. This restores both Z
+literal uses, but it is not a byte match.
+
+JP v1.00a / VC10 RTM, cold `anm-vm-update-frame`: **13,768/13,604B**
+and **434/436** address fields (DIR32 151/150, REL32 283/286), with
+frame **0xC4/0xEC**. The remaining folded allocation calls are immediately
+after operand resolution at target `0x0045B743`, `0x0045B79A` and
+`0x0045B7F1`; each allocates 56 bytes per resolved count in its own
+geometry case. The comparison rejects the complete candidate extent.
+All **139 existing exact units across 48 directly affected contexts**
+passed with zero differences. The current extent, full linked field
+inventory and call deltas are in
+`.analysis/anm-interpreter-dispatch/canonical-scroll-observations.json`.
+Scope and verification: `affected-exact-units.txt`, `affected-build.log`
+and `affected-results.txt` in the same directory.
+
 ## Distinct large ECL dispatchers (2026-12-01)
 
 The next large ECL targets are separate owners, not alternate boundaries for
