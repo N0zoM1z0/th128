@@ -15627,3 +15627,21 @@ remaining source above the thread is opaque; no incoming reference to
 this wrapper was found. Full owned extent and the linked call match.
 [Target](../.analysis/loader-neighbors/target.txt),
 [cold replay](../.analysis/loader-neighbors/stop-canonical.log).
+
+## Supervisor critical-section lifecycle (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: both 45B entries
+at 0x00435030 and 0x00435060 toggle bit 0x8000 before walking twelve
+0x18-byte sections. Their IAT slots identify `InitializeCriticalSection`
+and `DeleteCriticalSection` respectively. The view's flags and array at
++0x590/+0x810 agree with Supervisor +0x598/+0x818 relative to its
+earlier base.
+
+An indexed C++ loop strength-reduces to an ESI pointer and EDI countdown
+and reproduces the physical two-byte loop alignment. The pointer/count
+control also emitted 45B but swapped ESI and EDI; the do-while pointer
+form also matched the observed allocation. The earlier Supervisor layouts
+and consumers are unchanged.
+[Spans](../.analysis/supervisor-leaves/target.txt),
+[IAT](../.analysis/supervisor-leaves/iat.txt),
+[cold replay](../.analysis/supervisor-leaves/canonical.log).
