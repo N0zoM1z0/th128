@@ -978,8 +978,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E290,PrWord418::Get418,8,exact,100.00,PrWord418_Get418,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E2A0,PrTimer::IsTickMultiple,33,exact,100.00,PrTimer_IsTickMultiple,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E2D0,PrIVec2::ToVec3Scaled,26,exact,100.00,PrIVec2_ToVec3Scaled,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E2F0,th128::PlayerOptionPairCopy::operator+=,23,exact,100.00,player-option-pair-add-assign,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043E310,PrIVec2::IsNonZero,20,exact,100.00,PrIVec2_IsNonZero,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E330,th128::PlayerOptionPairCopy::operator-,18,exact,100.00,player-option-pair-subtract,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
+0x0043E350,th128::PlayerOptionPairCopy::operator*,19,exact,100.00,player-option-pair-scale,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
+0x0043E370,th128::PlayerOptionPairCopy::UnscalePercent,49,exact,100.00,player-option-pair-unscale-percent,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043E3B0,PrIVec2::Set,6,exact,100.00,PrIVec2_Set,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E3C0,th128::PlayerOptionPairCopy::operator+,18,exact,100.00,player-option-pair-add,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043E3E0,PrSet4B4D38,6,exact,100.00,PrSet4B4D38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E3F0,PrSet4B4D34,6,exact,100.00,PrSet4B4D34,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E400,PrObj38::Get38,4,exact,100.00,PrObj38_Get38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

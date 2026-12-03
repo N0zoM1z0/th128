@@ -35026,11 +35026,76 @@ source = "src/PlayerOptionPairCopy.cpp"
 support_sources = ["probes/player-option-pair-copy-context.cpp"]
 output_dir = "build/match-linked/PlayerOptionPairCopy"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "PlayerOptionPairCopyProbe@24"
+entry = "PlayerOptionMathProbe@20"
 functions = ["th128::PlayerOptionPairCopy::operator="]
 symbol = "??4PlayerOptionPairCopy@th128@@QAE?AU01@ABU01@@Z"
 target_address = 0x0043E480
 size = 23
+linkages = []
+
+[units.player-option-pair-add-assign]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionMathProbe@20"
+functions = ["th128::PlayerOptionPairCopy::operator+="]
+symbol = "??YPlayerOptionPairCopy@th128@@QAE?AU01@ABU01@@Z"
+target_address = 0x0043E2F0
+size = 23
+linkages = []
+
+[units.player-option-pair-subtract]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionMathProbe@20"
+functions = ["th128::PlayerOptionPairCopy::operator-"]
+symbol = "??GPlayerOptionPairCopy@th128@@QBE?AU01@ABU01@@Z"
+target_address = 0x0043E330
+size = 18
+linkages = []
+
+[units.player-option-pair-scale]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionMathProbe@20"
+functions = ["th128::PlayerOptionPairCopy::operator*"]
+symbol = "??DPlayerOptionPairCopy@th128@@QBE?AU01@H@Z"
+target_address = 0x0043E350
+size = 19
+linkages = []
+
+[units.player-option-pair-unscale-percent]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionMathProbe@20"
+functions = ["th128::PlayerOptionPairCopy::UnscalePercent"]
+symbol = "?UnscalePercent@PlayerOptionPairCopy@th128@@QBE?AU12@XZ"
+target_address = 0x0043E370
+size = 49
+linkages = []
+
+[units.player-option-pair-add]
+artifact_kind = "linked-pe"
+source = "src/PlayerOptionPairCopy.cpp"
+support_sources = ["probes/player-option-pair-copy-context.cpp"]
+output_dir = "build/match-linked/PlayerOptionPairCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerOptionMathProbe@20"
+functions = ["th128::PlayerOptionPairCopy::operator+"]
+symbol = "??HPlayerOptionPairCopy@th128@@QBE?AU01@ABU01@@Z"
+target_address = 0x0043E3C0
+size = 18
 linkages = []
 
 [units.player-update-state]

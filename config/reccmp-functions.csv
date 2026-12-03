@@ -1021,8 +1021,13 @@ PrVec3::DistSq2DA,0x0043E270,function
 PrWord418::Get418,0x0043E290,function
 PrTimer::IsTickMultiple,0x0043E2A0,function
 PrIVec2::ToVec3Scaled,0x0043E2D0,function
+th128::PlayerOptionPairCopy::operator+=,0x0043E2F0,function
 PrIVec2::IsNonZero,0x0043E310,function
+th128::PlayerOptionPairCopy::operator-,0x0043E330,function
+th128::PlayerOptionPairCopy::operator*,0x0043E350,function
+th128::PlayerOptionPairCopy::UnscalePercent,0x0043E370,function
 PrIVec2::Set,0x0043E3B0,function
+th128::PlayerOptionPairCopy::operator+,0x0043E3C0,function
 PrSet4B4D38,0x0043E3E0,function
 PrSet4B4D34,0x0043E3F0,function
 PrObj38::Get38,0x0043E400,function

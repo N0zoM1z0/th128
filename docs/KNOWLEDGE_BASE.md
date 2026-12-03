@@ -15482,3 +15482,21 @@ remove a real destructor to drop the extra state update.
 [EH thunk](../.analysis/anm-reset-bind/player-storage/eh-thunk.txt),
 [descriptor bytes](../.analysis/anm-reset-bind/player-storage/eh-data.txt),
 [composition trial](../.analysis/anm-reset-bind/player-storage/composition/owner.asm).
+
+## Player integer option coordinate arithmetic (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the five owners at
+0x0043E2F0, 0x0043E330, 0x0043E350, 0x0043E370 and 0x0043E3C0
+match 127B in total. The existing value-returning assignment still
+matches in the shared caller family. These are signed pair operations:
+in-place addition followed by a value return, pure subtraction,
+scalar multiplication, componentwise truncating division by 100, and
+pure addition. The nearby older `PrIVec2` output-pointer shapes were
+not used as ABI evidence.
+
+Natural value returns let LTCG choose the hidden result independently for
+each method (EAX for the binary operators; ECX for division, which returns
+the result pointer in EAX). No declared address fields or reviewed target
+references to the five spans. Original class name and inlining relationships
+remain unknown. [Span](../.analysis/player-orbit-leaves/target.txt),
+[six-owner cold replay](../.analysis/player-orbit-leaves/canonical.log).
