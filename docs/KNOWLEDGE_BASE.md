@@ -10612,6 +10612,36 @@ Evidence: `.analysis/enemy-extension-opcodes/volley-canonical/` for
 the complete candidate fields, case spans, and scoped replay. The
 11B entry still passes with zero differences.
 
+### Real shoot-one path and prepared ANM binding
+
+JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
+owns 2,120B of instructions/alignment and 9- and 10-DWORD tables. It
+checks up to 2,000 pool slots (state 6 wraps), returns 1 on exhaustion,
+and returns -1 on point-blank rejection before activating the slot.
+Success copies the 0x318-byte EX command block, handles initial command
+2, calls EX processing at `0x00409A90`, updates the two animations as
+applicable, and advances the cursor. EX processing is not the frame
+movement owner at `0x00408640`.
+
+The resource/script/VM inputs to `0x004595F0` arrive in EAX/ECX/ESI.
+This prepared binding **does not reset the VM or secondary scales on
+success**: shoot-one resets first and installs its `0x0040CCB0` ANM
+resolver before binding. The usual resetting bind at `0x004593B0` would
+lose that state. Invalid/finalizing resources instead zero the whole VM.
+Nine direct callsites include three laser paths, so this distinction also
+matters to the laser factory context.
+
+In the private real-volley relink, using `>= 2000` for the scan's
+post-loop limit recovers the **2,196B** extent (previously 2,180B) and
+retains all **73 fields** (59 DIR32, 14 REL32), but only 21 field positions
+agree. Both switch tails are present. The volley is **141/147B**, prepared
+binding **242/246B**, dispatcher **18,520/18,784B**. Shoot-one puts the
+shooter in EAX instead of taking all five arguments on the stack. Polar
+and EX calls still lack real providers. The `do while` trial lost the
+fivefold unroll; it was not retained. See `.analysis/enemy-extension-opcodes/shoot-one/`,
+particularly `scan-threshold/observations.json` and `target-field-observations.json`.
+This is private compiler evidence, not an exact claim.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
