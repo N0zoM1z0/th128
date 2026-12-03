@@ -10745,6 +10745,28 @@ for its first VM and **resetting** binding at `0x004593B0` for its second.
 See `.analysis/enemy-extension-opcodes/laser-factory/` (`vtables.txt`,
 `base-vtable.txt`, `slot03-tails.txt`, `curve-init.txt`, `CURVE_INIT.md`).
 
+### Concrete backing storage for the beam and curve factory modes
+
+JP v1.00a / VC10 RTM: mode 3's 0x1E00-byte beam has a saved width at
+`+0xDFC` and two 512-float arrays at `+0xE00` and `+0x1600`. Its
+initializer fills the first in 64 groups of eight; the update writes
+the second and reads both. Mode 2's 0x1328-byte curve has the 32-byte
+sample buffer pointer at `+0x12E4`, the vertex buffer pointer at
+`+0x12E8`, and the embedded 60-byte interval record at `+0x12EC`.
+Without those tails, replacing the factory's placeholders with the
+maintained constructor types under-allocates modes 2 and 3, even when
+both constructor **bodies** match.
+
+After modeling those fields, all four independent constructors still
+cold-compared exact. A private live link using all four real ctor bodies
+and a single snapshot of the old tail recovers the 244B factory extent,
+all allocation sizes, and its 14 fields. Only the four table offsets
+match; the factory still takes the packet on the stack instead of EDI.
+Reversing the source argument order did not change this. The live
+trial is not the canonical factory. Evidence:
+`.analysis/enemy-extension-opcodes/laser-factory/` (`beam-tail-hypotheses.c`,
+`curve-init.txt`, `live-constructors/{typed-tail,packet-first,layout-canonical.log}`).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
