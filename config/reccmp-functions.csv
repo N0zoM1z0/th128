@@ -538,6 +538,7 @@ CbnEnemy::~CbnEnemy,0x00415EC0,function
 th128::EnemyFrameData::ComposePosition,0x00416030,function
 th128::EnemyFrameData::Update,0x00416160,function
 th128::FinishEnemyFrameDeath,0x00417370,function
+th128::RetireEnemyScriptGroup,0x00417670,function
 EmEnemyMgr::DamageInCircle,0x00417C30,function
 EmEnemyMgr::DamageInColumn,0x00417D20,function
 th128::Zc10KillEnemiesInBox,0x00417DF0,function

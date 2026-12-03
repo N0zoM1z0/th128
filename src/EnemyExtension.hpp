@@ -99,7 +99,7 @@ struct EnemyExtensionData {
     int animationParents[14];                          // +1E0
     unsigned char unknown218[8];
     int animationResourceIndex, boundAnimationResource, boundAnimationScript;
-    int directionScript, direction, unknown234, layer;
+    int directionScript, direction, scriptGroup, layer;
     int spawnDefaults[12];                             // +23C
     ZunTimer age, age2;
     unsigned char unknown294[0x0C];
@@ -115,7 +115,7 @@ struct EnemyExtensionData {
     EclHp hp;
     DropArea drops;                                    // +3E54
     unsigned char unknown3E88[4];
-    int field3E8C, field3E90, flashTicks, unknown3E98, hitSound;
+    int deathScript, deathResource, flashTicks, unknown3E98, hitSound;
     ZunTimer damageProtection, collisionProtection;
     unsigned char unknown3EC8[0x1C];
     unsigned int flags, flags2;
@@ -127,7 +127,7 @@ struct EnemyExtensionData {
     float meshRadiusGoal, meshRadius;
     unsigned int meshColor;
     float meshPhaseX, meshPhaseY;
-    const char *scriptName3F98;
+    const char *deathSub;
     int field3F9C;
     int (__thiscall *afterScript)(EnemyExtensionData *);
     int afterScriptMode;
@@ -135,7 +135,6 @@ struct EnemyExtensionData {
     void (__thiscall *collision)(EnemyExtensionData *);
 
     int Dispatch();
-    void ResetBossSub(int index);                     // 0x00417670
     void ComposePosition();
     EnemyShooterPosition LaserStartPoint(int id) const;
 };

@@ -10299,6 +10299,38 @@ two stack arguments; both allocate/register a real VM under the observed
 resource lock. Reconcile these declaration views before probing the
 dispatcher's real provider context.
 
+### Global script-group retirement and boss gauge
+
+The `0x1C3` command now calls the maintained 385B group-retirement owner at
+`0x00417670`. Its receiver is the global enemy manager, not the enemy that
+issued the command. The list starts at manager +0xB8; +0xA0 is the age
+timer, so the animation resource array at +0x80 only has eight slots.
+The scan caches each next node, filters flags and group, optionally starts
+a death animation, frees both pieces of each async context node, then
+resets and selects the death sub **without executing it**. The retire bit
+is 0x04000000. The manager timer advances even if the list is empty.
+
+JP v1.00a / VC10 RTM: the initial provider was **370/385B** with anchors
+for world animation, VM reset and sub lookup. The rebuilt context uses their
+real sources and reaches **380/385B**, correctly returning with RET4 and
+retaining all eleven target field identities. Its 0x0C local frame versus
+0x10, prologue register saves, private world-animation ABI, inner-loop
+cleanup and slow-timer addition order still differ. The complete Oracle
+rejects its extent. Field inventory and readable diagnostic:
+`.analysis/enemy-extension-opcodes/script-group/real-providers-fields.json`
+and `real-providers.asm`.
+
+The main dispatcher now invokes the real `DropGuiMini::SetEntry` after
+reading the payload, ratio and column in target order. Its 36/44B support
+emission has the wrong private register/stack split and is not an
+independent exact claim. The main owner is **18,040/18,784B**, with frame
+**0x4A0/0x470**, **522/522 direct** and **12/13 indirect** calls.
+The selector and DWORD tables are included in the owner; call counts alone
+do not establish relocations or case identity. The independent exact
+virtual entry passes again. Evidence: `dispatch-real-providers.json`,
+`real-providers-replay.log` and both `*.real-providers.err` files in the
+same directory.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

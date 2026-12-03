@@ -36,12 +36,21 @@ struct EnemyEffectResource : AnmResource {
     AnmId CreateSpatialEffect(const CoreFloat3 *point, int script);
     AnmId CreateScreenEffect(const CoreFloat3 *point, int script);
 };
+struct EnemyExtensionNode {
+    EnemyExtensionActor *actor;
+    EnemyExtensionNode *next;
+};
 struct EnemyExtensionManager {
     unsigned char unknown00[0x5C];
     EclRunVm *bosses[8];
     unsigned int flags7C;
-    PlayerOptionResource *animationResources[13];
+    PlayerOptionResource *animationResources[8];
+    ZunTimer age;                         // +0xA0
+    EclRunResource *resource;             // +0xB4
+    EnemyExtensionNode *first;           // +0xB8
 };
+typedef char EnemyExtensionManagerAge[offsetof(EnemyExtensionManager, age) == 0xA0 ? 1 : -1];
+typedef char EnemyExtensionManagerList[offsetof(EnemyExtensionManager, first) == 0xB8 ? 1 : -1];
 struct EnemyProjectionMatrix { float elements[4][4]; };
 struct EnemyExtensionBullets {
     unsigned char unknown00[0x60];
@@ -95,7 +104,6 @@ extern "C" __declspec(dllimport) EspVec3 * __stdcall D3DXVec3Project(EspVec3 *, 
     const EnemyProjectionMatrix *);
 extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
 extern void ShootEnemyVolley(EnemyShooter *);                    // 0x0040A8F0
-extern void ConfigureBossGauge(int, int, float, int);              // 0x00414DB0
 extern EnemyExtensionLaser *FindEnemyLaser(int);                 // 0x00414FC0
 extern EnemyExtensionActor *FindExtensionEnemy(int);             // 0x00414D10
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
@@ -197,6 +205,65 @@ __forceinline EnemyShooterPosition EnemyExtensionData::LaserStartPoint(int id) c
     }
     const EnemyShooterPosition point = { offset.x + current.pos.x, offset.y + current.pos.y, offset.z + current.pos.z };
     return point;
+}
+
+// Opcode 0x1C3's global list pass at 0x00417670. It schedules the death
+// sub, but does not execute it here.
+__declspec(noinline) void __stdcall RetireEnemyScriptGroup(int group)
+{
+    EnemyExtensionManager *manager = g_EnemyExtensionManager;
+    EnemyExtensionNode *node = manager->first;
+    while (node != 0)
+    {
+        EnemyExtensionNode *next = node->next;
+        EnemyExtensionActor *actor = node->actor;
+        EnemyExtensionData &data = actor->data;
+        const unsigned int flags = data.flags;
+        if (!((flags & 0xA0U) || (flags & 0x01800400U)) || (flags & 0x100U))
+        {
+            if (data.scriptGroup == group)
+            {
+                if (data.deathScript >= 0)
+                {
+                    EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(
+                        g_EnemyExtensionManager->animationResources[data.deathResource]);
+                    resource->Create(4, data.deathScript, &data.current.pos);
+                }
+                if (data.deathSub != 0)
+                {
+                    EclRunNode *context = actor->listHead.next;
+                    while (context != 0)
+                    {
+                        EclRunNode *nextContext = context->next;
+                        operator delete(context->ctx);
+                        operator delete(context);
+                        context = nextContext;
+                    }
+                    reinterpret_cast<LfaEclVm *>(actor)->Reset();
+                    SptResourceInf *resource = reinterpret_cast<SptResourceInf *>(actor->resource);
+                    EclInstr *instruction = resource->FindSub(data.deathSub);
+                    actor->activeContext->curInstr = reinterpret_cast<EclRunInstr *>(instruction);
+                    actor->activeContext->time = 0.0f;
+                    data.deathSub = 0;
+                }
+                data.flags |= 0x04000000U;
+            }
+        }
+        node = next;
+    }
+
+    ZunTimer &timer = manager->age;
+    timer.previous = timer.current;
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f)
+    {
+        ++timer.current;
+        timer.currentF = (float)(1.0 + timer.currentF);
+    }
+    else
+    {
+        timer.currentF = *timer.gameSpeed + timer.currentF;
+        timer.current = (int)timer.currentF;
+    }
 }
 
 __declspec(noinline) int EnemyExtensionData::Dispatch()
@@ -402,8 +469,8 @@ case 0x117:
     break;
 }
 case 0x11a:
-    field3E90 = ReadEnemyIntArg(0, this);
-    field3E8C = ReadEnemyIntArg(1, this);
+    deathResource = ReadEnemyIntArg(0, this);
+    deathScript = ReadEnemyIntArg(1, this);
     break;
 case 0x119:
 {
@@ -1021,7 +1088,7 @@ case 0x1ab:
     const int gauge = ReadEnemyIntArg(2, this);
     const float ratio = ReadEnemyFloatArg(1, this) / hpSnapshot;
     const int start = ReadEnemyIntArg(0, this);
-    ConfigureBossGauge(bossSlot, start, ratio, gauge);
+    DropGuiMini::SetEntry(bossSlot, start, ratio, gauge);
     break;
 }
 case 0x211:
@@ -1121,7 +1188,7 @@ case 0x1b9:
     SetUpdateTimerCurrent(&collisionProtection, ReadEnemyIntArg(0, this));
     break;
 case 0x1c3:
-    ResetBossSub(ReadEnemyIntArg(0, this));
+    RetireEnemyScriptGroup(ReadEnemyIntArg(0, this));
     break;
 
 case 0x1b3:
@@ -1523,7 +1590,7 @@ case 0x1a5:
     break;
 }
 case 0x1cf:
-    scriptName3F98 = reinterpret_cast<const char *>(instruction) + 0x14;
+    deathSub = reinterpret_cast<const char *>(instruction) + 0x14;
     break;
 case 0x1fe:
     CancelBulletsForDialog();                // 0x0040C9F0
@@ -1914,7 +1981,7 @@ case 0x1c1:
     break;
 }
 case 0x1c2:
-    unknown234 = ReadEnemyIntArg(0, this);
+    scriptGroup = ReadEnemyIntArg(0, this);
     break;
 case 0x1c7:
 {
