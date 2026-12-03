@@ -227,6 +227,7 @@ th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
 th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
 th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
+th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
 Bullet::StartCancel,0x0040BFC0,function
 ZcaGetBulletParam16,0x0040CCB0,function

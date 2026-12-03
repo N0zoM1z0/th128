@@ -10726,6 +10726,24 @@ candidate. These are private results, not an exact claim. Evidence:
 `.analysis/bullet-ex-dispatch/{NEXT.md,step-100.asm,step-100-tail-and-literals.txt}`
 and the `delay-root-view/` and `delay-scratch-axis/` diagnostics.
 
+### Bullet delay edge owner exact in the real pool context
+
+JP TH128 v1.00a / VC10 RTM `/GL`: capturing the two normalized offset
+components and two heading components as local floats before computing
+cross and dot products recovers the target's four x87 schedules. Reuse
+the spent heading lane for the first extremum after projection. Reversing
+multiplication operands alone did not alter the schedule. The natural
+source is `src/BulletDelayStep.cpp`. Cold primary context
+`bullet-ex-delay-edge` passes the **complete 1,038B PDB owner, 28 address
+fields and zero differences** with real frame and pool callers.
+
+This does not prove either adjacent polar clone or the full frame update.
+In a different private EX/turn link the same delay body emits 1,027B,
+so carry the actual caller context when replaying. Evidence:
+`.analysis/bullet-ex-dispatch/delay-canonical.result.json`,
+`delay-canonical.log`, `delay-primary-order/diagnostic-differences.json`
+and the previously attested function and literal queries.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

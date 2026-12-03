@@ -219,6 +219,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040B550,th128::BulletFrameOwner::StepExFlag40,347,exact,100.00,bullet-ex-reflection-step,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)
 0x0040B970,th128::TimedBulletMove::MoveAndResetTimer,206,exact,100.00,bullet-move-reset-timer,linked-pe cold replay exact match (206B)
+0x0040BA40,th128::BulletFrameOwner::StepExFlag100,1038,exact,100.00,bullet-ex-delay-edge,Cold VC10 RTM /GL real bullet-frame and pool context; complete primary extent and all 28 linked fields replay with zero differences.
 0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
 0x0040CCB0,ZcaGetBulletParam16,56,exact,100.00,zca-get-bullet-param16,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x0040CE50,CardScalarInterp::SetStart,5,exact,100.00,card-scalar-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py

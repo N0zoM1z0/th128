@@ -1553,6 +1553,7 @@ th128::BindPreparedBulletAnimation
 th128::BulletFrameOwner::ProcessExInstructions
 th128::BulletFrameOwner::ReflectBottomWall
 th128::BulletFrameOwner::StepExFlag1
+th128::BulletFrameOwner::StepExFlag100
 th128::BulletFrameOwner::StepExFlag40
 th128::BulletFrameOwner::StepExFlag8
 th128::BulletFrameOwner::Update
