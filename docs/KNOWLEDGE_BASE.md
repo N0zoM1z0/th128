@@ -15658,3 +15658,19 @@ fields. This verifies codegen, not whether the source came from
 under review and is not counted as authored.
 [Target](../.analysis/supervisor-leaves/vector-cross.txt),
 [cold replay](../.analysis/supervisor-leaves/cross/canonical.log).
+
+## Scene mesh VM peer (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: 0x00435C70 matches
+all 168B and five linked fields. Unlike the adjacent 166B factory
+(script 82/state 29), this calls script 85/state 30 and writes the row
+count and strip flags before testing whether the count exceeds two.
+For a short strip it still clears the mode bits in the fallback branch.
+Both paths allocate two vertices per row; only the long strip runs
+the per-vertex Z/RHW/color initialization.
+
+The local typed ID reproduces EBX result storage and EDI rows. The
+existing 166B recipe is unchanged; the original relationship between
+the two source classes is not proven.
+[Target](../.analysis/supervisor-leaves/mesh-peer/target.txt),
+[cold replay](../.analysis/supervisor-leaves/mesh-peer/canonical.log).

@@ -937,6 +937,7 @@ th128::SceneRenderCamera::Apply3DView,0x004351F0,function
 th128::Zc2StageCamOwner::InitGameCameras,0x00435370,function
 th128::Zc2InitMenuCameras,0x00435660,function
 th128::SceneScriptMesh::CreateVm,0x00435BC0,function
+th128::SceneMeshPeerView::CreateOverlayVm,0x00435C70,function
 RestoreSupervisorSurfaces,0x00435D20,function
 SpReleaseAllSurfaces,0x00435E00,function
 SpSyncStageInfoPtr,0x00435E50,function

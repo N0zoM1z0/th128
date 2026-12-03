@@ -1684,6 +1684,7 @@ th128::SceneFlashOwner::Initialize
 th128::SceneFlashOwner::LoadStd
 th128::SceneFlashOwner::~SceneFlashOwner
 th128::SceneMesh::SetRectangle
+th128::SceneMeshPeerView::CreateOverlayVm
 th128::SceneRenderCamera::Apply3DView
 th128::SceneRingEffectDraw
 th128::SceneRingEffectUpdate
