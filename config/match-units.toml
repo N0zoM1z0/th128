@@ -29675,6 +29675,23 @@ linkages = [
   { offset = 61, type = "REL32", symbol = "?Start@Ow10ScreenEffect@th128@@QAEXHHHHHH@Z", target = 0x00457360 },
 ]
 
+[units.screen-effect-destroy]
+artifact_kind = "linked-pe"
+source = "src/ScreenEffectShutdown.cpp"
+inputs = ["src/LifecycleWaveB.hpp"]
+support_sources = ["src/LifecycleWaveB.cpp", "probes/screen-effect-shutdown-context.cpp"]
+output_dir = "build/match-linked/ScreenEffectShutdown"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "ScreenEffectShutdownProbe@4"
+functions = ["th128::DestroyScreenEffect"]
+symbol = "?DestroyScreenEffect@th128@@YAXPAULwbSimpleChainOwner@1@@Z"
+target_address = 0x00457300
+size = 19
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??1LwbSimpleChainOwner@th128@@QAE@XZ", target = 0x004574F0 },
+  { offset = 13, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
 [units.screen-effect-reset-timer]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectFactory.cpp"

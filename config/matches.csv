@@ -1325,6 +1325,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00457110,th128::Ow10ShakeBCalc,352,exact,100.00,screen-shake-b-calc,linked-pe cold replay exact match (352B)
 0x00457270,ScreenEffect::OnDeleted,27,exact,100.00,ow12-screen-effect-deleted,linked-pe cold replay exact match (27B)
 0x004572B0,ScreenEffect::Create,79,exact,100.00,screen-effect-create,linked-pe cold replay exact match (79B)
+0x00457300,th128::DestroyScreenEffect,19,exact,100.00,screen-effect-destroy,Cold pinned VC10 RTM /GL replay; complete 19-byte primary-TU PDB contribution and both linked calls with zero differences.
 0x00457320,ScreenEffect::ResetTimer,59,exact,100.00,screen-effect-reset-timer,linked-pe cold replay exact match (59B)
 0x00457360,ScreenEffect::Start,400,exact,100.00,ow10-screen-effect-start,linked-pe cold replay exact match (400B)
 0x004574F0,LwbSimpleChainOwner::~LwbSimpleChainOwner,166,exact,100.00,lwb-simple-chain-dtor,compare-linked-function.py --unit lwb-simple-chain-dtor

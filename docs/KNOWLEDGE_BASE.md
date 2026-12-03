@@ -16062,3 +16062,16 @@ counter aggregate did not change that codegen. The post-Present wrapper
 at `0x004547B0` similarly has the expected four linkage identities but
 emits 38B instead of 31B with the two real providers: the target's single
 ECX stack slot becomes an aligned frame. Neither is exact.
+
+## Screen-effect destruction wrapper
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the full 19B entry at
+`0x00457300` matches both calls. With the real `LwbSimpleChainOwner`
+destructor and separate deallocation, a direct probe call naturally
+carries the pointer in ESI and copies it to EAX for the destructor call.
+No incoming reference was found to the wrapper. The 19B neighbor at
+`0x00457290` also calls the destructor and delete but has no null check
+and returns the original pointer; neither the compiler origin nor the
+body of that neighbor is certified.
+[Span](../.analysis/supervisor-frame-leaves/screen-delete-target.txt),
+[cold replay](../.analysis/supervisor-frame-leaves/screen-delete-canonical.log).

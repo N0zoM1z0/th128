@@ -1860,3 +1860,4 @@ th128::DestroyDebugBullets
 th128::DestroyDebugItems
 InitializeDirect3D
 th128::DestroySoundTest
+th128::DestroyScreenEffect
