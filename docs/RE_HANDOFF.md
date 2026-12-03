@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
-The reconstruction is incomplete. Recent local checkpoints match ASCII
-startup, its singleton release wrapper and all four registered chain
-callbacks, and correct the layer-0 callback's old CRT classification.
+The reconstruction is incomplete. Recent local checkpoints match the ANM
+reset/bind wrapper, generated player array iterator and element constructors,
+and GUI dialog VM presence check. Exact totals come from the ledgers.
 
 ## Start here
 
@@ -120,6 +120,30 @@ recipes for both are unaffected. For edits to the startup layout:
 ```bash
 taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
   --unit ascii-startup --unit ascii-startup-factory --unit ascii-startup-scalar-delete
+```
+
+## ANM and player storage
+
+`anm-reset-and-bind` (34B at 0x00403000) matches, but its VM reset callee
+(345B at 0x00402EA0) does not. Private field-complete trials match the
+size and the save/memset prefix; review the remaining x87 and state-store
+scheduling before changing shared `AnmVm.cpp`. Evidence and source trials:
+`.analysis/anm-reset-bind/`. A change there needs the known consumer scope.
+
+`player-storage-vector-ctor` (32B at 0x00403160) is compiler-generated,
+using the two exact empty element constructors at 0x004030C0 / 0x0043E430.
+The old 0x004030C0 ASCII self alias was migrated, not counted twice.
+The 284B player constructor at 0x0043A400 has an equal-sized candidate
+but differs in exception-state scheduling and alignment.
+
+`gui-dialog-has-name-vm` (49B at 0x0043A3C0) matches in its own family.
+To recheck only the new helpers without changing their dependencies:
+
+```bash
+taskset -c 0 nice -n 10 scripts/repo-python scripts/replay-exact-units.py \
+  --unit anm-reset-and-bind --unit player-storage-vector-ctor \
+  --unit player-storage-item-a-ctor --unit player-storage-item-b-ctor \
+  --unit gui-dialog-has-name-vm
 ```
 
 ## Other maintained frontiers

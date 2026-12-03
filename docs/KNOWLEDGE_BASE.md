@@ -15463,3 +15463,22 @@ emitting a 32-bit immediate store. Both globals and the shared
 `AnmManager::GetVmById` call are accounted for.
 [Target](../.analysis/anm-reset-bind/player-storage/setup-span.txt),
 [cold replay](../.analysis/anm-reset-bind/dialog-vm/canonical.log).
+
+### VM reset and player construction frontiers
+
+The 345B VM reset explicitly restores identity-matrix zeroes, transition
+durations, both linked-list sentinels, and state bits after clearing the
+whole VM. A field-complete candidate with an inline matrix helper reaches
+345B with the same local frame and pre-`memset` saves, but the reloads,
+flag and timer stores still differ. No source or ledger change to the
+reset owner. [Target](../.analysis/anm-reset-bind/reset-target.txt),
+[inline trial](../.analysis/anm-reset-bind/reset-inline.log).
+
+The target player constructor's EH descriptor has three unwind actions;
+the third cleans the VM at +0x9E4 via the existing VM destructor at
+0x00403090. Replacing inheritance with a VM member in the candidate
+storage wrapper does not change the emitted 284B constructor. Do not
+remove a real destructor to drop the extra state update.
+[EH thunk](../.analysis/anm-reset-bind/player-storage/eh-thunk.txt),
+[descriptor bytes](../.analysis/anm-reset-bind/player-storage/eh-data.txt),
+[composition trial](../.analysis/anm-reset-bind/player-storage/composition/owner.asm).
