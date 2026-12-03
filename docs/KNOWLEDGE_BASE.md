@@ -10513,6 +10513,43 @@ emission byte-identical, so it was not retained
 Relocating the shared ANM finalization label in source did not restore
 the target's physical `0x103`/ `0x112` split either.
 
+### Laser lookups, volley firing and difficulty delay
+
+Nine laser lookups now call the existing `EmItemMgrMini::FindById`, which
+receives the ID in ECX in the extension link. The `0x25C` and `0x25D`
+arms resolve X and Y straight into their triplet before testing the
+lookup result, and add zero Z only on the nonnull path. Their physical
+blocks now measure **90/90B** and **80/80B**. Stack-slot and register
+choices still differ; those spans are not independent exact owners.
+
+The `0x1C0` difficulty delay converts the selected integer into a rounded
+float before subtracting. Converting each selected operand inside its own
+branch yields the target's FILD / FSTP / FSUB sequence rather than the
+previous FISUB, which skips single-precision rounding for large integers.
+The new block is **128/126B** and still has its own final store, unlike the
+target's shared store. A trial combining difficulty 0/1/2 into a single
+unsigned clamp in the unrelated `0x209` and `0x20A` arms was equivalent in
+value but diverged in physical layout, and was not retained.
+
+The 147B `ShootEnemyVolley` at `0x0040A8F0` serves opcode `0x1F5`.
+It resolves the aim once, visits signed layer and way counts, stops
+only on shoot-one return 1, and plays the flagged panned sound even
+after exhaustion. With real aim and sound providers and the caller,
+VC10 RTM emits **140/147B**, passes the shooter in ESI, and retains all
+four linked field identities. Its aim operand is in EAX rather than
+ECX, it lacks the aligned frame, and the 2,196B shoot-one body is not a
+real provider yet. The /Ob2 trial of the manager/math and sound TUs
+inlined real target call boundaries; /Ob1 in this family preserves
+them without changing their existing exact contexts.
+
+JP v1.00a / VC10 RTM, cold dispatcher: **18,520/18,784B**, frame
+**0x490/0x470**, **519/522 direct** and **13/13 indirect** calls.
+The shorter total reflects removal of redundant coordinate and delay
+paths, not an exactness regression claim. The full extent still rejects.
+Evidence: `.analysis/enemy-extension-opcodes/volley-canonical/` for
+the complete candidate fields, case spans, and scoped replay. The
+11B entry still passes with zero differences.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

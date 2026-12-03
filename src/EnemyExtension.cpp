@@ -17,6 +17,7 @@
 #include "LowFpuWaveB.hpp"
 #include "MotionPopupHelpers.hpp"
 #include "OpusWave04.hpp"
+#include "OpusWave07.hpp"
 #include "OpusWave10.hpp"
 #include "OpusWave16.hpp"
 #include "PlayerOptions.hpp"
@@ -105,8 +106,8 @@ extern "C" __declspec(dllimport) EspVec3 * __stdcall D3DXVec3Project(EspVec3 *, 
     const D3DVIEWPORT9 *, const EnemyProjectionMatrix *, const EnemyProjectionMatrix *,
     const EnemyProjectionMatrix *);
 extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
-extern void ShootEnemyVolley(EnemyShooter *);                    // 0x0040A8F0
-extern EnemyExtensionLaser *FindEnemyLaser(int);                 // 0x00414FC0
+int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *pool, EnemyShooter *shooter,
+    int way, int layer, float aim);                             // 0x004091F0
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
@@ -126,6 +127,11 @@ const double kRankSpanReciprocal = 1.0 / 2048.0;
 __forceinline EnemyExtensionActor *FindExtensionEnemy(int id)
 {
     return reinterpret_cast<EnemyExtensionActor *>(DropEnemyMgr::FindEnemyById(id));
+}
+
+__forceinline EnemyExtensionLaser *FindEnemyLaser(int id)
+{
+    return reinterpret_cast<EnemyExtensionLaser *>(EmItemMgrMini::FindById(id));
 }
 
 __forceinline const EnemyFrameData *Args(const EnemyExtensionData *owner)
@@ -244,6 +250,26 @@ __declspec(noinline) void EnemyLaserInfinitePacket::Initialize()
     memset(this, 0, sizeof(*this));
     speed = 8.0f;
 }
+__declspec(noinline) int ShootEnemyVolley(EnemyShooter *shooter)
+{
+    EnemyExtensionBullets *pool = g_EnemyBulletManager;
+    const float aim = Ow7AngleFromPointToPlayer(
+        reinterpret_cast<const Ow7Vec2 *>(&shooter->position));
+    for (int layer = 0; layer < shooter->layers; ++layer)
+    {
+        for (int way = 0; way < shooter->ways; ++way)
+        {
+            const int result = ShootSingleEnemyBullet(pool, shooter, way, layer, aim);
+            if (result != 0 && result == 1)
+                goto PlayVolleySound;
+        }
+    }
+PlayVolleySound:
+    if ((shooter->flags36C & 0x20U) != 0)
+        g_SoundManager.PlaySfxWithPan(shooter->sound, shooter->position.x);
+    return 0;
+}
+
 static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     const EnemyExtensionData &enemy, int id)
 {
@@ -1885,11 +1911,12 @@ case 0x262:
 case 0x25c:
 {
     EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
-    const float x = ReadEnemyFloatArg(1, this);
-    const float y = ReadEnemyFloatArg(2, this);
+    DropVec3 point;
+    point.x = ReadEnemyFloatArg(1, this);
+    point.y = ReadEnemyFloatArg(2, this);
     if (laser != 0)
     {
-        const DropVec3 point = { x, y, 0.0f };
+        point.z = 0.0f;
         laser->position = point;
     }
     break;
@@ -1897,11 +1924,12 @@ case 0x25c:
 case 0x25d:
 {
     EnemyExtensionLaser *laser = FindEnemyLaser(ReadEnemyIntArg(0, this));
-    const float x = ReadEnemyFloatArg(1, this);
-    const float y = ReadEnemyFloatArg(2, this);
+    DropVec3 point;
+    point.x = ReadEnemyFloatArg(1, this);
+    point.y = ReadEnemyFloatArg(2, this);
     if (laser != 0)
     {
-        const DropVec3 point = { x, y, 0.0f };
+        point.z = 0.0f;
         reinterpret_cast<DropObj5CC *>(laser)->SetVec3(&point);
     }
     break;
@@ -2066,8 +2094,18 @@ case 0x1c0:
     const int normal = ReadEnemyIntArg(1, this);
     const int hard = ReadEnemyIntArg(2, this);
     const int higher = ReadEnemyIntArg(3, this);
-    const float amount = (float)(g_Difficulty == 0 ? easy : g_Difficulty == 1 ? normal : g_Difficulty == 2 ? hard : higher);
-    vm->activeContext->time -= amount;
+    const int difficulty = g_Difficulty;
+    float amount;
+    if (difficulty == 0)
+        amount = (float)easy;
+    else if (difficulty == 1)
+        amount = (float)normal;
+    else if (difficulty == 2)
+        amount = (float)hard;
+    else
+        amount = (float)higher;
+    EclRunContext *context = vm->activeContext;
+    context->time -= amount;
     break;
 }
 case 0x20e:
