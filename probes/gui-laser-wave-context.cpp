@@ -53,11 +53,6 @@ __declspec(noinline) void __stdcall GlwGuiUpdateMeterAnms(GlwPopupMgr *gui) {
     g_Sink += (int)gui + (int)t;
 }
 __declspec(noinline) GlwLaserElem::~GlwLaserElem() { g_Sink += (int)this; }
-__declspec(noinline) GlwLaserType0::GlwLaserType0() { id80 = 0; g_Sink += (int)this; }
-__declspec(noinline) GlwLaserType1::GlwLaserType1() { id80 = 1; g_Sink += (int)this; }
-__declspec(noinline) GlwLaserType2::GlwLaserType2() { id80 = 2; g_Sink += (int)this; }
-__declspec(noinline) GlwLaserType3::GlwLaserType3() { id80 = 3; g_Sink += (int)this; }
-
 } // namespace th128
 
 extern "C" int __stdcall GuiLaserWaveProbe(int selector, int arg) {
@@ -69,7 +64,6 @@ extern "C" int __stdcall GuiLaserWaveProbe(int selector, int arg) {
     if (selector == 4) { GlwAddMotivGauge(arg); return g_Sink; }
     if (selector == 5) { ((GlwConfig *)arg)->ResetDefaults(); return g_Sink; }
     if (selector == 6) { ((GlwLaserItemMgr *)arg)->~GlwLaserItemMgr(); return g_Sink; }
-    if (selector == 7) return GlwLaserMgr::Spawn(arg, (void *)(arg + 4));
     if (selector == 8) { ((GlwLaserInfinite *)arg)->Slot01(); return g_Sink; }
     if (selector == 9) { GlwPlaySfx(arg); return g_Sink; }
     return 0;

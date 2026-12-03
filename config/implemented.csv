@@ -1674,6 +1674,9 @@ th128::Ow22BulletDraw
 th128::Ow23MotherCalc
 th128::Ow23MotherDraw
 th128::Ow23MotherInit
+th128::Ow20CurveInterval::Sample
+th128::Ow20CurveInterval::SampleFromPrevious
+th128::Ow20LaserTwoVm::Slot03
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
 th128::PlayerStorage::VectorConstructorIterator

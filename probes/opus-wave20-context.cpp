@@ -20,10 +20,6 @@ __declspec(noinline) void LfbTimer::Increment() {
     this->cur = (int)this->curF;
 }
 
-__declspec(noinline) LfbLaserBase::~LfbLaserBase() {
-    g_LfbSink += f5b4;
-}
-
 __declspec(noinline) static void LfbClobber(int x) {
     Sleep((DWORD)x);
 }

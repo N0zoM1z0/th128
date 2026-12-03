@@ -1,8 +1,8 @@
 #pragma once
 
 #include "LowFpuWaveB.hpp"
-#include "LaserMotherHelpers.hpp"
-#include "ZunMath.hpp"
+#include "EnemyExtension.hpp"
+#include "AnmVm.hpp"
 #include <string.h>
 
 namespace th128 {
@@ -40,7 +40,10 @@ struct Ow20LaserOneVm : LfbLaserBase {
     float stripOffsets[512]; // +0x1600
 
     Ow20LaserOneVm();
-    virtual ~Ow20LaserOneVm();
+    virtual void Slot00(float distance, float *point);
+    virtual void Slot01();
+    virtual void Slot02(int argument);
+    virtual int Slot03(const void *packet);
 };
 struct Ow20CurveSample {
     ZunVec3 position;
@@ -50,16 +53,45 @@ struct Ow20CurveSample {
 };
 typedef char Ow20CurveSampleSize[sizeof(Ow20CurveSample) == 0x20 ? 1 : -1];
 
+struct Ow20CurveInterval {
+    Ow20CurveInterval *next, *previous;
+    float start, end;
+    int motion;
+    ZunVec3 direction, origin;
+    float angle, speed, acceleration, accelerationAngle;
+
+    void Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAngle, float time) const;
+    void SampleFromPrevious(const ZunVec3 *previous, ZunVec3 *out, float *sampleSpeed,
+        float *sampleAngle, float previousSpeed, float previousAngle, float time) const;
+};
+typedef char Ow20CurveIntervalSize[sizeof(Ow20CurveInterval) == 0x3C ? 1 : -1];
+
+struct Ow20CurveState : EnemyLaserCurvePacket {
+    Ow20CurveState() { memset(this, 0, sizeof(*this)); }
+
+    const Ow20CurveInterval *BorrowedIntervals() const {
+        return reinterpret_cast<const Ow20CurveInterval *>(unknown34C);
+    }
+    void ClearBorrowedIntervals() { unknown34C = 0; }
+    float InitialTime() const {
+        float time;
+        memcpy(&time, &unknown350, sizeof(time));
+        return time;
+    }
+};
+
 struct Ow20LaserTwoVm : LfbLaserBase {
-    Ow20LaserState state;   // +0x5C0
-    Ow20AnmVm vm0;          // +0x914
-    Ow20AnmVm vm1;          // +0xDFC
+    Ow20CurveState state;   // +0x5C0
+    AnmVm vm0;             // +0x914
+    AnmVm vm1;             // +0xDFC
     Ow20CurveSample *samples; // +0x12E4
-    void *vertices;           // +0x12E8
-    LmCurveNode intervals;    // +0x12EC
+    void *vertices;            // +0x12E8
+    Ow20CurveInterval intervals; // +0x12EC
 
     Ow20LaserTwoVm();
-    virtual ~Ow20LaserTwoVm();
+    virtual void Slot00(float distance, float *point);
+    virtual void Slot01();
+    virtual int Slot03(const void *packet);
 };
 struct Ow20LaserThreeVm : LfbLaserBase {
     Ow20LaserState state;   // +0x5C0
@@ -68,7 +100,9 @@ struct Ow20LaserThreeVm : LfbLaserBase {
     Ow20AnmVm vm2;          // +0x12E4
 
     Ow20LaserThreeVm();
-    virtual ~Ow20LaserThreeVm();
+    virtual void Slot00(float distance, float *point);
+    virtual void Slot01();
+    virtual int Slot03(const void *packet);
 };
 
 struct Ow20LaserInfinite : LfbLaserBase {
@@ -78,7 +112,9 @@ struct Ow20LaserInfinite : LfbLaserBase {
     Ow20AnmVm vm1;          // +0xE20
 
     Ow20LaserInfinite();
-    virtual ~Ow20LaserInfinite();
+    virtual void Slot00(float distance, float *point);
+    virtual void Slot01();
+    virtual int Slot03(const void *packet);
 };
 typedef char Ow20LaserOneVmSize[sizeof(Ow20LaserOneVm) == 0x1E00 ? 1 : -1];
 typedef char Ow20LaserTwoVmSize[sizeof(Ow20LaserTwoVm) == 0x1328 ? 1 : -1];

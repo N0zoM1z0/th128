@@ -1,4 +1,5 @@
 #include "GuiLaserWave.hpp"
+#include "OpusWave20.hpp"
 
 #include <stdlib.h>
 #include <string.h>
@@ -128,29 +129,31 @@ int GlwLaserMgr::Spawn(int type, void *initArg) {
     if (mgr->nextId5d8 < 0x10000) {
         mgr->nextId5d8 = 0x10000;
     }
-    GlwLaserBase *laser;
+    LfbLaserBase *laser;
     switch (type) {
     case 0:
-        laser = new GlwLaserType0();
+        laser = new Ow20LaserThreeVm();
         break;
     case 1:
-        laser = new GlwLaserType1();
+        laser = new Ow20LaserInfinite();
         break;
     case 3:
-        laser = new GlwLaserType2(); // one animation VM, 0x1E00 bytes
+        laser = new Ow20LaserOneVm();
         break;
     case 2:
-        laser = new GlwLaserType3(); // two animation VMs, 0x1328 bytes
+        laser = new Ow20LaserTwoVm();
         break;
     default:
         return mgr->nextId5d8;
     }
-    laser->id80 = mgr->nextId5d8;
-    laser->prev4 = mgr->tail5d0;
-    mgr->tail5d0->next8 = laser;
+    laser->subs[0].id = mgr->nextId5d8;
+    // The manager's older view supplies pointer storage, not the vtable.
+    LfbLaserBase *tail = reinterpret_cast<LfbLaserBase *>(mgr->tail5d0);
+    laser->prev04 = tail;
+    tail->next08 = laser;
     ++mgr->count5d4;
-    mgr->tail5d0 = laser;
-    laser->Init(initArg);
+    mgr->tail5d0 = reinterpret_cast<GlwLaserBase *>(laser);
+    laser->Slot03(initArg);
     return mgr->nextId5d8;
 }
 

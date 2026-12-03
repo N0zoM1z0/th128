@@ -1,6 +1,7 @@
 #pragma once
 
 #include <windows.h>
+#include "ZunMath.hpp"
 
 namespace th128 {
 
@@ -93,23 +94,32 @@ struct LfbGui {
 };
 
 struct LfbLaserSub {
-    unsigned char pad00[0x34];
+    ZunVec3 position;
+    ZunVec3 velocity;
+    float angle, length, width, speed;
+    unsigned char unknown28[0x08];
+    int id;
     LfbTimer timer;
 };
 
 struct LfbLaserBase {
-    virtual ~LfbLaserBase();
-    unsigned char pad04[0x04];
+    virtual void Slot00(float distance, float *point);
+    virtual void Slot01();
+    virtual void Slot02(int argument);
+    virtual int Slot03(const void *packet);
+    LfbLaserBase *prev04;
     LfbLaserBase *next08;
-    unsigned char pad0c[0x08];
+    int state0C, type10;
     LfbTimer timer14;
     LfbTimer timer28;
     LfbTimer timer3c;
     LfbLaserSub subs[18];
-    unsigned char pad560[0x40];
+    unsigned char pad560[0x34];
+    int commandIndex594;
+    unsigned char pad598[0x08];
     LfbTimer timer5a0;
     int f5b4;
-    unsigned char pad5b8[0x08];
+    int vmType5B8, vmColor5BC;
 
     LfbLaserBase();
 };

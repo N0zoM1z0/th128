@@ -878,8 +878,11 @@ LaserA::MoveStep,0x0042BA20,function
 LmRet0_42C170,0x0042C170,function
 LmRet0_42DB90,0x0042DB90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
+th128::Ow20LaserTwoVm::Slot03,0x0042F100,function
 LmCopyCurveNode,0x0042F730,function
 LmLaserCurve::Cleanup,0x0042F790,function
+th128::Ow20CurveInterval::Sample,0x0042FD80,function
+th128::Ow20CurveInterval::SampleFromPrevious,0x004301A0,function
 LaserB::MoveStep,0x004312A0,function
 Laser::TickFade,0x00431390,function
 LmLaserLine::GetSubPlus234,0x00432010,function

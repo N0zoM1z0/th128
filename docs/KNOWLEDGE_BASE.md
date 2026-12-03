@@ -10767,6 +10767,31 @@ trial is not the canonical factory. Evidence:
 `.analysis/enemy-extension-opcodes/laser-factory/` (`beam-tail-hypotheses.c`,
 `curve-init.txt`, `live-constructors/{typed-tail,packet-first,layout-canonical.log}`).
 
+### Live curve initialization and its interval samplers
+
+JP v1.00a / VC10 RTM `/GL`: `src/LaserCurveInit.cpp` reconstructs the
+curve initializer (`0x0042F100`) in its real factory link. It uses the
+actual `AnmVm` for both embedded VMs, copies the optional 60-byte interval
+chain, and seeds the samples before stepping from newer to older points.
+The two sampler owners (`0x0042FD80` and `0x004301A0`) distinguish straight
+motion, acceleration along a fixed direction or along a second direction,
+and turning motion. The acceleration-angle sentinel is double **-990.0**;
+the default interval ends at **999999.0f**. The borrowed-chain path sets
+`+0x594` to 99, not `+0x5B4`.
+
+A private whole-owner link recovered all 19 direct/indirect callsites.
+Typed assignment of each interval field recovered the two expanded copy
+paths: **1,543/1,570B** versus **1,371B** with aggregate `rep movsd` copies.
+The maintained cold link reproduces 1,543B, 28 fields and 17 direct plus
+two indirect callsites. The genuine factory emits **248/244B**, 14 fields;
+it still does not have the target's EDI packet input. The samplers are
+further away (**685/1,051B**, **618/842B**) and still need
+the other genuine callers, argument scheduling and x87 review. The old
+constructor stubs are no longer used by the reconstructed factory; the
+remaining method declarations do not certify its vtable or native closure.
+Evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
+(`member-copy/`, `canonical/`) and attested `.analysis/enemy-extension-opcodes/laser-factory/CURVE_INIT.md`.
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
