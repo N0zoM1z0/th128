@@ -313,7 +313,38 @@ case 0x118:
     }
     spawn.pos.z = 0.0f;
     spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    EclRunContext *context = vm->activeContext;
+    int offset = instruction->iargs[nameWords + 3];
+    if ((context->curInstr->paramMask & 0x10) != 0)
+    {
+        if (offset >= 0)
+        {
+            offset = *reinterpret_cast<const int *>(context->stack.data + context->stack.bp + offset);
+        }
+        else if (offset != -1)
+        {
+            offset = context->owner->GetIntVar(offset);
+        }
+        else
+        {
+            EclRunStack &stack = context->stack;
+            int top = stack.sp - 4;
+            if (top >= 0)
+            {
+                stack.sp = top;
+                memcpy(&offset, stack.data + top, sizeof(offset));
+                top -= 4;
+                stack.sp = top;
+                if (stack.data[top] == 'f')
+                {
+                    float floating;
+                    memcpy(&floating, &offset, sizeof(floating));
+                    offset = (int)floating;
+                }
+            }
+        }
+    }
+    spawn.field0C = offset;
     goto SpawnDecodeLast2D;
 }
 case 0x10a:
@@ -1379,10 +1410,22 @@ case 0x1fa:
 }
 case 0x209:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    const int first = g_Difficulty == 0 ? 1 : g_Difficulty == 1 ? 2 : g_Difficulty == 2 ? 3 : 4;
-    shooter.speed1 = ReadEnemyFloatArg(first, this);
-    const int second = g_Difficulty == 0 ? 5 : g_Difficulty == 1 ? 6 : g_Difficulty == 2 ? 7 : 8;
+    const int id = ReadEnemyIntArg(0, this);
+    const int firstRank = g_Difficulty;
+    int first;
+    if (firstRank == 0 || firstRank == 1)
+        first = firstRank + 1;
+    else
+        first = firstRank == 2 ? 3 : 4;
+    const float firstSpeed = ReadEnemyFloatArg(first, this);
+    EnemyShooter &shooter = shooters[id];
+    shooter.speed1 = firstSpeed;
+    const int secondRank = g_Difficulty;
+    int second;
+    if (secondRank == 0 || secondRank == 1)
+        second = secondRank + 5;
+    else
+        second = secondRank == 2 ? 7 : 8;
     shooter.speed2 = ReadEnemyFloatArg(second, this);
     break;
 }
@@ -1398,10 +1441,18 @@ case 0x20a:
 case 0x202:
     selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
     if (g_Rank >= 512)
-        goto RankSpeedHigh;
+    {
+RankSpeedHigh:
+        firstSpeed = ReadEnemyFloatArg(5, this);
+        secondSpeedIndex = 6;
+        goto RankSpeedStore;
+    }
     if (g_Rank < -512)
         goto RankSpeedLow;
-    goto RankSpeedMiddle;
+RankSpeedMiddle:
+    firstSpeed = ReadEnemyFloatArg(3, this);
+    secondSpeedIndex = 4;
+    goto RankSpeedStore;
 case 0x203:
     selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
     if (g_Rank >= 600)
@@ -1416,15 +1467,11 @@ case 0x203:
     }
     else if (g_Rank >= -200)
     {
-RankSpeedHigh:
-        firstSpeed = ReadEnemyFloatArg(5, this);
-        secondSpeedIndex = 6;
+        goto RankSpeedHigh;
     }
     else if (g_Rank >= -600)
     {
-RankSpeedMiddle:
-        firstSpeed = ReadEnemyFloatArg(3, this);
-        secondSpeedIndex = 4;
+        goto RankSpeedMiddle;
     }
     else
     {
@@ -1883,8 +1930,18 @@ case 0x1a8:
     break;
 case 0x1ad:
     if (g_Rank >= 512)
-        goto RankFloatUpper;
-    goto RankFloatLower;
+    {
+RankFloatUpper:
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(2, this);
+        break;
+    }
+RankFloatLower:
+    {
+        float *destination = ReadEnemyFloatArgPtr(0, this);
+        *destination = ReadEnemyFloatArg(0, this);
+        break;
+    }
 case 0x1ae:
     if (g_Rank >= 600)
     {
@@ -1898,9 +1955,7 @@ case 0x1ae:
     }
     else if (g_Rank >= -200)
     {
-RankFloatUpper:
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(2, this);
+        goto RankFloatUpper;
     }
     else if (g_Rank >= -400)
     {
@@ -1909,9 +1964,7 @@ RankFloatUpper:
     }
     else
     {
-RankFloatLower:
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(0, this);
+        goto RankFloatLower;
     }
     break;
 case 0x1af:

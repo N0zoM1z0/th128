@@ -10331,6 +10331,36 @@ virtual entry passes again. Evidence: `dispatch-real-providers.json`,
 `real-providers-replay.log` and both `*.real-providers.err` files in the
 same directory.
 
+### Spawn and rank physical callsites
+
+The `0x100/0x118` and `0x101` spawn entries each have two separate
+inline integer operand reads. Only the fifth operand and the spawn call
+share a tail. The previous candidate folded the two second-operand
+virtual calls into one. Keeping the second operand of `0x100/0x118`
+explicit recovers the missing virtual call (now **13/13**). VC10 still
+places the shared fifth-operand tail after `0x101` rather than before it,
+and its argument registers differ. A negative inline stack-pop operand
+leaves the literal unchanged if the stack is empty; it is not a null
+pointer or a failed spawn.
+
+`0x209` selects the two operand indices around separate global difficulty
+reads. `0x202/0x203` and `0x1AD/0x1AE` share the lower-rank result paths,
+including destination-before-value resolution for the float result.
+Consecutive output writes in `0x11B` still share one destination call
+that the original does not share. A private trial of a single generic
+float output label reduced the pointer-call count further (14 versus
+target 17); it was not retained.
+
+JP v1.00a / VC10 RTM, canonical cold `EnemyExtension` family:
+**18,024/18,784B**, **521/522 direct calls**, **13/13 indirect calls**,
+and **81/80** float-value / **15/17** float-destination calls. The
+dispatcher and script-group retirement still fail the full extent check.
+The 11-byte virtual entry replays exactly. See
+`.analysis/enemy-extension-opcodes/case-layout/canonical-observations.json`,
+`cold-replay.log`, and the two frontier errors in that directory.
+The integer and float operand calls still use the public stack ABI in
+this context; their real providers are the next useful linked change.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
