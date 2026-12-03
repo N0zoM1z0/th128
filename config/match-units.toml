@@ -473,6 +473,20 @@ relocations = [
   { offset = 95, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
 ]
 
+[units.player-storage-vector-ctor]
+artifact_kind = "linked-pe"
+source = "src/PlayerStorage.cpp"
+support_sources = ["src/AnmVm.cpp", "src/PlayerStorageMembers.cpp", "probes/player-storage-context.cpp"]
+normal_support_sources = ["src/AnmVm.cpp"]
+output_dir = "build/match-linked/PlayerStorage"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/MT", "/Gy", "/Isrc", "/GL", "/EHsc"]
+entry = "PlayerStorageProbe@4"
+functions = ["th128::PlayerStorage::VectorConstructorIterator"]
+symbol = "??_H@YGXPAXIHP6EPAX0@Z@Z"
+target_address = 0x00403160
+size = 32
+linkages = []
+
 [units.anm-reset-and-bind]
 artifact_kind = "linked-pe"
 source = "src/AnmResetBind.cpp"

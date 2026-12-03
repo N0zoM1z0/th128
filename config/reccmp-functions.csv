@@ -78,6 +78,7 @@ AsciiFlag40B::Clear,0x00403120,function
 AsciiFlag20B::Clear,0x00403130,function
 AsciiFlag20R::Clear,0x00403140,function
 AsciiNoOp403150,0x00403150,function
+th128::PlayerStorage::VectorConstructorIterator,0x00403160,function
 AsciiRet1::Self,0x00403180,function
 AsciiNoOp403190,0x00403190,function
 AnmVm::AnmVm,0x004031A0,function

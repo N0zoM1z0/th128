@@ -1643,6 +1643,7 @@ th128::Ow23MotherDraw
 th128::Ow23MotherInit
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
+th128::PlayerStorage::VectorConstructorIterator
 th128::PrepareFrameReplay
 th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr

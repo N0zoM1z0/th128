@@ -15424,3 +15424,21 @@ at 0x00402EA0 remains a frontier; in this family it emits 191B against
 345B in the target. The caller's exactness does not extend to that body.
 [Target](../.analysis/anm-reset-bind/target.txt),
 [cold replay](../.analysis/anm-reset-bind/canonical.log).
+
+## Player array constructor iterator (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL /EHsc`: the full 32B
+owner at 0x00403160, including the physical 4B loop-alignment instruction,
+is the compiler-generated `??_H` vector constructor iterator. The
+player constructor calls it twice per group, passing a different element
+constructor for each array of seven 8B elements. The cold recipe uses two
+real C++ array members, not a handwritten loop. This adds exact bytes
+but removes a misclassified entry from the authored denominator.
+[Target](../.analysis/anm-reset-bind/vector-iterator.txt),
+[caller](../.analysis/anm-reset-bind/vector-caller.txt),
+[cold replay](../.analysis/anm-reset-bind/player-storage/iterator-canonical.log).
+
+The caller at 0x0043A400 remains a frontier. The candidate is also 284B,
+but emits an extra exception-state update before the third VM constructor
+and different alignment around the two timer-array loops. Equal total
+length does not establish the caller or either element constructor.

@@ -73,6 +73,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00403130,AsciiFlag20B::Clear,5,exact,100.00,ascii-flag-20b-clear,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403140,AsciiFlag20R::Clear,7,exact,100.00,ascii-flag-20r-clear,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403150,AsciiNoOp403150,1,exact,100.00,ascii-noop-403150,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00403160,th128::PlayerStorage::VectorConstructorIterator,32,exact,100.00,player-storage-vector-ctor,Cold VC10 RTM /GL complete compiler-generated owner; no linked fields and zero differences.
 0x00403180,AsciiRet1::Self,3,exact,100.00,ascii-ret1-self,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00403190,AsciiNoOp403190,1,exact,100.00,ascii-noop-403190,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004031A0,AnmVm::AnmVm,116,exact,100.00,anm-vm-constructor,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; the memset relocation replayed against the library-confirmed _memset; zero byte differences.
