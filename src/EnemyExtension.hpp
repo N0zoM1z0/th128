@@ -136,7 +136,6 @@ struct EnemyExtensionData {
 
     int Dispatch();
     void ComposePosition();
-    EnemyShooterPosition LaserStartPoint(int id) const;
 };
 struct EnemyExtensionActor : EclRunVm {
     void *afterDeath;

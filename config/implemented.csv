@@ -1616,6 +1616,7 @@ th128::FlushAndSetRenderState
 th128::GetCalendarTime
 th128::GetGuiRoundedValue
 th128::GetLocalCalendarTime
+th128::GlwLaserMgr::Spawn
 th128::GuiDialogObject::GuiDialogObject
 th128::GuiDialogScriptState::Tick
 th128::GuiDialogState::Destroy

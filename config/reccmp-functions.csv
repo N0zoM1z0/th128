@@ -857,6 +857,7 @@ IlLaserMgr::IlLaserMgr,0x00429E70,function
 CbeInit429ea0,0x00429EA0,function
 LwaLaserMgr::~LwaLaserMgr,0x00429FB0,function
 IlLaserMgr::DrawHook,0x0042A3E0,function
+th128::GlwLaserMgr::Spawn,0x0042A400,function
 LaserThreeVm::LaserThreeVm,0x0042A500,function
 LaserOneVm::LaserOneVm,0x0042A5A0,function
 LaserTwoVm::LaserTwoVm,0x0042A5E0,function

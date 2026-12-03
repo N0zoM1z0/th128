@@ -136,11 +136,11 @@ int GlwLaserMgr::Spawn(int type, void *initArg) {
     case 1:
         laser = new GlwLaserType1();
         break;
-    case 2:
-        laser = new GlwLaserType2();
-        break;
     case 3:
-        laser = new GlwLaserType3();
+        laser = new GlwLaserType2(); // one animation VM, 0x1E00 bytes
+        break;
+    case 2:
+        laser = new GlwLaserType3(); // two animation VMs, 0x1328 bytes
         break;
     default:
         return mgr->nextId5d8;

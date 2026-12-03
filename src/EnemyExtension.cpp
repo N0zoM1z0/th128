@@ -11,6 +11,7 @@
 #include "EnemySpawn.hpp"
 #include "GuiDialogConstruction.hpp"
 #include "GuiMathHelpers.hpp"
+#include "GuiLaserWave.hpp"
 #include "LaserMotherHelpers.hpp"
 #include "LowFpuWaveA.hpp"
 #include "LowFpuWaveB.hpp"
@@ -109,7 +110,6 @@ extern EnemyExtensionLaser *FindEnemyLaser(int);                 // 0x00414FC0
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
-extern int CreateEnemyLaserPacket(int, const void *);            // 0x0042A400
 extern int __stdcall CancelEnemyBulletsInCircle(const CoreFloat3 *, float); // 0x0040C190
 extern int __stdcall CancelEnemyBulletsInCirclePeer(const CoreFloat3 *, float); // 0x0040C3A0
 extern int __stdcall CancelEnemyBulletsInRotatedBox(const CoreFloat3 *, const EmVec2 *, float); // 0x0040C5B0
@@ -244,17 +244,24 @@ __declspec(noinline) void EnemyLaserInfinitePacket::Initialize()
     memset(this, 0, sizeof(*this));
     speed = 8.0f;
 }
-__forceinline EnemyShooterPosition EnemyExtensionData::LaserStartPoint(int id) const
+static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
+    const EnemyExtensionData &enemy, int id)
 {
-    const EnemyShooterPosition &offset = shooterOffsets[id];
-    const EnemyShooterPosition &origin = shooterOrigins[id];
+    const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+    const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
     if (origin.z > kFixedShooterOriginThreshold)
     {
-        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, 0.0f };
-        return point;
+        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, offset.z + origin.z };
+        destination = point;
+        destination.z = 0.0f;
     }
-    const EnemyShooterPosition point = { offset.x + current.pos.x, offset.y + current.pos.y, offset.z + current.pos.z };
-    return point;
+    else
+    {
+        const EnemyShooterPosition point = {
+            offset.x + enemy.current.pos.x, offset.y + enemy.current.pos.y, offset.z + enemy.current.pos.z
+        };
+        destination = point;
+    }
 }
 
 // Opcode 0x1C3's global list pass at 0x00417670. It schedules the death
@@ -1782,7 +1789,7 @@ case 0x25a:
     const int id = ReadEnemyIntArg(0, this);
     const EnemyShooter &shooter = shooters[id];
     memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
-    packet.start = LaserStartPoint(id);
+    SetLaserStartPoint(packet.start, *this, id);
     packet.type = shooter.type;
     packet.color = shooter.color;
     packet.angle = NormalizeAngle(shooter.angle1);
@@ -1795,7 +1802,7 @@ case 0x25a:
     packet.shooterZ = shooter.position.z;
     packet.value340 = shooter.laserValue340;
     packet.distance = shooter.distance;
-    CreateEnemyLaserPacket(0, &packet);
+    GlwLaserMgr::Spawn(0, &packet);
     break;
 }
 case 0x25b:
@@ -1805,7 +1812,7 @@ case 0x25b:
     const int id = ReadEnemyIntArg(0, this);
     const EnemyShooter &shooter = shooters[id];
     memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
-    packet.start = LaserStartPoint(id);
+    SetLaserStartPoint(packet.start, *this, id);
     packet.type = shooter.type;
     packet.color = shooter.color;
     packet.angle = NormalizeAngle(shooter.angle1);
@@ -1822,7 +1829,7 @@ case 0x25b:
     packet.flags = shooter.laserValues350[4] | 2U;
     packet.sound = shooter.sound;
     packet.id = ReadEnemyIntArg(1, this);
-    CreateEnemyLaserPacket(1, &packet);
+    GlwLaserMgr::Spawn(1, &packet);
     break;
 }
 case 0x266:
@@ -1832,7 +1839,7 @@ case 0x266:
     const int id = ReadEnemyIntArg(0, this);
     const EnemyShooter &shooter = shooters[id];
     memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
-    packet.start = LaserStartPoint(id);
+    SetLaserStartPoint(packet.start, *this, id);
     packet.color = shooter.color;
     packet.angle = NormalizeAngle(shooter.angle1);
     packet.value340 = shooter.laserValue340;
@@ -1840,7 +1847,7 @@ case 0x266:
     packet.parameter350 = shooter.laserValues350[0];
     packet.distance = shooter.distance;
     packet.id = ReadEnemyIntArg(1, this);
-    CreateEnemyLaserPacket(3, &packet);
+    GlwLaserMgr::Spawn(3, &packet);
     break;
 }
 case 0x263:
@@ -1850,7 +1857,7 @@ case 0x263:
     const int id = ReadEnemyIntArg(0, this);
     const EnemyShooter &shooter = shooters[id];
     memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
-    packet.start = LaserStartPoint(id);
+    SetLaserStartPoint(packet.start, *this, id);
     packet.type = shooter.type;
     packet.color = shooter.color;
     packet.angle = NormalizeAngle(shooter.angle1);
@@ -1861,7 +1868,7 @@ case 0x263:
     packet.field374 = shooter.field374;
     packet.color = shooter.laserValues350[0];   // target overwrites the +0x20 word
     packet.sound = shooter.sound;
-    CreateEnemyLaserPacket(2, &packet);
+    GlwLaserMgr::Spawn(2, &packet);
     break;
 }
 case 0x262:

@@ -10451,6 +10451,38 @@ with RET instead of the target's 34B aligned frame with RET8; do not
 use it as the target linkage. See `position-destinations/` for the
 attested wrapper extent and private trial.
 
+### Laser packets and the manager factory
+
+The four laser-creation opcodes now resolve through the existing
+`GlwLaserMgr::Spawn` at `0x0042A400`, not an address-only declaration.
+Mode 0 allocates 0x17CC bytes; mode 1, 0x1308; mode 2 (curve), **0x1328**;
+mode 3 (special), **0x1E00**. The previous factory source reversed 2 and 3.
+The target rejects a count of 256 before advancing its ID, floors the
+next ID at 0x10000, links the new laser at the tail, then invokes vtable
++0x0C with the packet. Its complete 244B owner includes a two-byte
+alignment instruction and the four-DWORD switch table. The target uses
+ECX for the type and EDI for the packet.
+
+The four opcode arms now publish their XYZ sum within each origin branch
+and then zero Z for a fixed origin, instead of returning a common
+coordinate result. The current VC10 RTM /GL emission reduces those
+four physical block gaps from **289B to 144B** in total (the matching
+opcodes are `0x25A`, `0x25B`, `0x266`, and `0x263`). This measures
+block spans, not normalized byte equality. The dispatcher is
+**18,520/18,784B**, and the factory is **260/244B** with all fourteen
+linked fields enumerated. The latter still uses a stack packet and
+calls constructor declarations rather than the real constructor family.
+No dummy constructor probe participates in the dispatcher or factory
+candidate. The five affected exact units (including the ECL virtual
+entry) all passed.
+
+JP v1.00a target review: `.analysis/enemy-extension-opcodes/laser-factory/`,
+including `factory-review.txt`, `factory-tail.txt` and
+`constructors.txt`. Cold evidence: `canonical/` for the complete
+candidate extent/field inventory and case report, `scoped-replay.log`
+for the exact regressions and `*.err` for the expected frontier
+rejections.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
