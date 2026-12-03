@@ -10695,8 +10695,8 @@ Angle checks read the stored float operand, and the aimed-turn sum
 rounds after adding the operand, without an earlier float spill.
 
 The two-real-caller EX owner now emits **3,808/3,680B, 84/85 fields**:
-all 54 DIR32 and 30/31 REL32. Both tables and selectors still occupy the
-144B tail. The physical turn paths still merge one normalization call,
+all 54 DIR32 and 30/31 REL32. The three tables and selector still occupy
+the complete 144B tail. The physical turn paths still merge one normalization call,
 the frame still lacks the target's alignment, and no whole owner is
 newly exact. The independent 11B extension hook cold-compared unchanged.
 Shoot-one retains 2,196B and all 73 fields, but fails the field gate.
@@ -10743,6 +10743,22 @@ so carry the actual caller context when replaying. Evidence:
 `.analysis/bullet-ex-dispatch/delay-canonical.result.json`,
 `delay-canonical.log`, `delay-primary-order/diagnostic-differences.json`
 and the previously attested function and literal queries.
+
+### Camera argument loss in the live bullet-frame link
+
+JP v1.00a / VC10 RTM: in the private live EX/edge/turn context, inlining
+both vector-scale steps and adding the real player collision providers
+makes the 1,804B frame candidate **1,740B, 61/63 fields**. The direct-call
+identity counts now agree. The two missing DIR32 uses are both the camera
+pointer passed to `Zc11InitBulletTimer`: this partial link specializes the
+input because the supplied callers pass the same global. Two attested call
+sites in the unmapped **2,480B** owner `0x0044E9A0` instead pass a VM's
+`+0x458` position in EDX. Reconstruct that real caller rather than inventing
+an address escape. `CancelBulletsForDialog` at `0x0040C9F0` is a separate
+411B sweep of active pool entries; the **398B / 9/10 field** private trial
+uses the same constant camera argument and cannot repair specialization.
+Evidence: `.analysis/bullet-ex-dispatch/{bullet-timer-remaining-callers.asm,
+frame-inline-live-collision/turn-live-observations.json,dialog-sweep/observations.json}`.
 
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
