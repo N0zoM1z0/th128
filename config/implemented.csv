@@ -1863,3 +1863,4 @@ th128::DestroySoundTest
 th128::DestroyScreenEffect
 th128::SubtractAnmRgb
 th128::ScaleAnmRgb
+th128::AnmRgbValue::operator+

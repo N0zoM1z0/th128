@@ -16088,8 +16088,12 @@ The value model matches both schedules, but neither entry has a
 reviewed caller that proves its original signature. The existing
 AnmInterp output-pointer helpers are unchanged.
 
-The 27B RGB add and 16B float XY add remain open: the by-value
-variants still interchange the input registers in the addition.
+The 27B RGB add at `0x0045DFB0` also matches when expressed as a
+const member operator. The free function by-value variant exchanged
+the two input registers; the receiver in ECX restores the target's
+register allocation without prescribing the private ABI. The 16B
+float XY add has the same candidate shape, with origin still to review.
 [Subtraction span](../.analysis/anm-vector-helpers/rgb-sub-target.txt),
 [scale span](../.analysis/anm-vector-helpers/rgb-scale-target.txt),
-[cold replay](../.analysis/anm-vector-helpers/rgb-canonical.log).
+[addition span](../.analysis/anm-vector-helpers/rgb-add-target.txt),
+[cold replay](../.analysis/anm-vector-helpers/rgb-with-add-canonical.log).

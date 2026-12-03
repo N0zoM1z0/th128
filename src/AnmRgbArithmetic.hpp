@@ -9,6 +9,7 @@ struct AnmRgbValue
     int b;
 
     AnmRgbValue(int r, int g, int b) : r(r), g(g), b(b) {}
+    AnmRgbValue operator+(const AnmRgbValue &other) const;
 };
 
 AnmRgbValue __stdcall SubtractAnmRgb(const AnmRgbValue &a, const AnmRgbValue &b);

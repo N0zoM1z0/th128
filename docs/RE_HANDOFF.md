@@ -244,11 +244,12 @@ for the new owner.
 
 ## ANM arithmetic
 
-The signed RGB subtraction and scale at `0x0045DF50`/`0x0045DF70`
-match using constructed result values. Replay
-`--source src/AnmRgbArithmetic.cpp` for this pair. The older AnmInterp
-context is unchanged. RGB and XY addition still differ in input register
-allocation; see `.analysis/anm-vector-helpers/`.
+The signed RGB subtraction, scale and addition at
+`0x0045DF50`/`0x0045DF70`/`0x0045DFB0` match using constructed result
+values, with a const member operator for addition. Replay
+`--source src/AnmRgbArithmetic.cpp` for all three. The older AnmInterp
+context is unchanged. The adjacent XY add has the same matching member
+shape in a private probe; see `.analysis/anm-vector-helpers/`.
 
 ## Other maintained frontiers
 
