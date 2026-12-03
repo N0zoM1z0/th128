@@ -10316,7 +10316,7 @@ source = "src/AsciiChainCallbacks.cpp"
 support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-callbacks-context.cpp"]
 output_dir = "build/match-linked/AsciiChainCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AsciiChainCallbacksProbe@12"
+entry = "AsciiChainCallbacksProbe@16"
 functions = ["th128::CalcAsciiPopups"]
 symbol = "?CalcAsciiPopups@th128@@YIHPAX@Z"
 target_address = 0x004015A0
@@ -10326,13 +10326,28 @@ linkages = [
   { offset = 12, type = "REL32", symbol = "?UpdatePopups@AsciiInfCore@@QAEXXZ", target = 0x00402890 },
 ]
 
+[units.ascii-chain-draw-layer0]
+artifact_kind = "linked-pe"
+source = "src/AsciiChainCallbacks.cpp"
+support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-callbacks-context.cpp"]
+output_dir = "build/match-linked/AsciiChainCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiChainCallbacksProbe@16"
+functions = ["th128::DrawAsciiLayer0"]
+symbol = "?DrawAsciiLayer0@th128@@YIHPAX@Z"
+target_address = 0x004015C0
+size = 9
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawLayer@AsciiInfCore@@QAEHH@Z", target = 0x00401970 },
+]
+
 [units.ascii-chain-draw-layer1]
 artifact_kind = "linked-pe"
 source = "src/AsciiChainCallbacks.cpp"
 support_sources = ["src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "probes/ascii-chain-callbacks-context.cpp"]
 output_dir = "build/match-linked/AsciiChainCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AsciiChainCallbacksProbe@12"
+entry = "AsciiChainCallbacksProbe@16"
 functions = ["th128::DrawAsciiLayer1"]
 symbol = "?DrawAsciiLayer1@th128@@YIHPAX@Z"
 target_address = 0x004015D0

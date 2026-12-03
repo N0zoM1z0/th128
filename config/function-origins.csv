@@ -9,7 +9,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401560,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00401580,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004015A0,authored_game,,authored,high,game-band-origin-sweep
-0x004015C0,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x004015C0,authored_game,AsciiInf,authored,high,ascii-chain-zero-draw-target-registration
 0x004015D0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004015E0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004015F0,authored_game,,authored,high,game-band-origin-sweep

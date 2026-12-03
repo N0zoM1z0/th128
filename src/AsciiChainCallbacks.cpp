@@ -12,6 +12,11 @@ int __fastcall CalcAsciiPopups(void *arg)
     return 1;
 }
 
+int __fastcall DrawAsciiLayer0(void *arg)
+{
+    return static_cast<AsciiInfCore *>(arg)->DrawLayer(0);
+}
+
 int __fastcall DrawAsciiLayer1(void *arg)
 {
     return static_cast<AsciiInfCore *>(arg)->DrawLayer1();

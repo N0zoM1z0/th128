@@ -15322,3 +15322,20 @@ operator delete, not a handcrafted deleting destructor. The linked family
 includes the maintained destructor body at its existing `/GL /EHsc` profile
 without the historical synthetic destructor probe. This does not migrate
 its separate 583B canonical owner or settle the 18B helper at 0x00401540.
+
+## ASCII layer-zero origin and callback (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: 0x004015C0 is an authored
+ASCII draw-chain callback, not a CRT task wait. Startup stores its address
+at 0x0040117F and registers draw priority 0x4A; the callback passes layer 0
+and the receiver to the game `AsciiInfCore::DrawLayer` at 0x00401970. The
+previous archive classification matched nine bytes with its only call
+field masked (0/1 REL32 bindings verified); that mapping was incorrect.
+[Span and registration ref](../.analysis/ascii-startup/layer-zero-span.txt),
+[startup review](../.analysis/ascii-chain-entry/callee.txt).
+
+The 9B `DrawAsciiLayer0` matches the full owner including REL32 +4. The
+three-owner cold replay also retains both other reconstructed ASCII chain
+callbacks in the same family. No library byte or unresolved provider was
+counted as part of the callback's owner.
+[Cold replay](../.analysis/ascii-startup/layer-zero-canonical.log).
