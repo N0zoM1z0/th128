@@ -14,15 +14,15 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Confirmed authored code bytes | 435,730 |
 | Classified exclusions | 1,271 |
 | Reviewed, origin indeterminate | 0 |
-| Source-present mappings | 1,861 |
-| Source-present with authored origin | 1,819 |
+| Source-present mappings | 1,862 |
+| Source-present with authored origin | 1,820 |
 | Source-present origin review pending | 18 |
 | Source-present origin indeterminate | 0 |
 | Authored source-present exact backlog | 177 |
-| Canonical exact functions | 1,683 |
-| Canonical exact codegen bytes | 135,578 |
-| Canonical exact functions with authored origin | 1,642 |
-| Canonical exact authored bytes | 133,979 |
+| Canonical exact functions | 1,684 |
+| Canonical exact codegen bytes | 135,605 |
+| Canonical exact functions with authored origin | 1,643 |
+| Canonical exact authored bytes | 134,006 |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,

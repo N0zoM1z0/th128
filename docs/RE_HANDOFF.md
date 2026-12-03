@@ -237,7 +237,10 @@ DirectSound Play (139B) and Resume (77B), are exact in their own recipes.
 Track lookup at 0x00457C40 remains 205/223B; the real ReopenTrack provider
 inlines ResetFile in the minimal streaming context, so its older exact
 recipe is retained. See `.analysis/sound-bgm-owners/` before changing
-the shared sound providers.
+the shared sound providers. The sound-test singleton deletion at
+`0x00443BE0` matches using the real destructor and explicit `operator delete`.
+Its destructor recipe is unchanged; replay `--unit sound-test-destroy-global`
+for the new owner.
 
 ## Other maintained frontiers
 

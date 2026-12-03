@@ -1139,6 +1139,7 @@ CsdCreateScoreMgr,0x00443600,function
 th128::AlignedSoundTest::Draw,0x00443810,function
 th128::AlignedSoundTest::DrawHook,0x00443900,function
 McwSoundTest::~McwSoundTest,0x00443A60,function
+th128::DestroySoundTest,0x00443BE0,function
 th128::ShowNumericPopup,0x00444010,function
 TaAnmVm::SetFloat60Flag3,0x004440F0,function
 TaAnmVm::SetFloat468,0x00444110,function
