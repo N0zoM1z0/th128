@@ -10684,6 +10684,29 @@ scalar reset are still unresolved edges. Evidence: `.analysis/bullet-ex-dispatch
 (`target.asm`, `tables.txt`, `erase.asm`, `canonical.log`,
 `canonical-observations.json`). No new exact credit.
 
+### Bullet delay edge check: exact extent, unresolved x87 schedule
+
+JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at
+`0x0040BA40` decrements the delay, then tests the bullet's heading against
+four viewport corners when the edge-direction option is set and the sprite
+is out of bounds. The flag clears on expiry or when the forward corner
+projections do not span both sides of the heading. This is distinct from
+EX dispatch and from the timeout bit `0x80000000`. The direction helper
+is the XY polar clone at `0x0040CF80`, not `0x0040D110`.
+
+In a private relink using the real bullet-frame caller, two ordinary
+projection reductions recover unrolling, the 0x38 frame and both cookie
+checks. Rooting the delay view at the whole bullet recovers the EDI
+receiver and mode access at `+0x10A8`. The body is now **1,038/1,038B**
+with all **28 field positions/types**. Diagnostic relocation replay leaves
+**18 stack-slot bytes** (the two extrema exchanged). Reusing the spent
+heading-vector lane for one accumulator removes those differences but
+changes four x87 dot-product schedules, leaving **16 instruction bytes**.
+Reversing the reductions' scalar declaration order did not change the
+candidate. These are private results, not an exact claim. Evidence:
+`.analysis/bullet-ex-dispatch/{NEXT.md,step-100.asm,step-100-tail-and-literals.txt}`
+and the `delay-root-view/` and `delay-scratch-axis/` diagnostics.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B
