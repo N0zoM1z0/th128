@@ -215,7 +215,10 @@ or `--unit game-error-flush-log` for those leaf contexts. Both Chain
 shutdown entries (124B at 0x00453520 and 135B at 0x00454360) match.
 Replay `--source src/SupervisorChainShutdown.cpp` for the pair. Each
 EH handler and its two unwind actions were reviewed separately.
-The 371B surface-copy body remains open.
+The 371B surface-copy body remains open. The isolated 46B Direct3D 9
+factory at `0x004552F0` matches; replay `--unit supervisor-direct3d-initialize`.
+The no-lock clock at `0x00455270` is still open (130/125B with extra
+stack alignment in the candidate). See `.analysis/supervisor-frame-leaves/`.
 
 The 74B vector cross product at 0x00435E70 matches without resolving
 D3DX-header versus game origin. The overlay mesh VM factory at 0x00435C70

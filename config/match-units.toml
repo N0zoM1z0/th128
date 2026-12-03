@@ -3328,6 +3328,27 @@ linkages = [
   { offset = 10, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
 ]
 
+[units.supervisor-direct3d-initialize]
+artifact_kind = "linked-pe"
+source = "src/Direct3DInitialization.cpp"
+inputs = ["src/GameErrorContext.hpp"]
+support_sources = ["src/GameErrorContext.cpp", "probes/direct3d-initialization-context.cpp"]
+support_profiles = { "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/Direct3DInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "Direct3DInitializationProbe@8"
+functions = ["InitializeDirect3D"]
+symbol = "?InitializeDirect3D@@YAHXZ"
+target_address = 0x004552F0
+size = 46
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__imp__Direct3DCreate9@4", target = 0x0049A298 },
+  { offset = 9, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x004D2E6C },
+  { offset = 19, type = "DIR32", symbol = "??_C@_0DA@CACLHFAM@Direct3D?5?$IDI?$IDu?$IDW?$IDF?$IDN?$IDg?$IC?M?$IJ?$LN?$IM?L?$IC?$KJ?$IN?l?$JA@", target = 0x004A4E78 },
+  { offset = 24, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 29, type = "REL32", symbol = "?Fatal@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A320 },
+]
+
 [units.supervisor-get-elapsed-seconds]
 artifact_kind = "linked-pe"
 source = "src/SupervisorTime.cpp"

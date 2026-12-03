@@ -1858,3 +1858,4 @@ th128::BulletEntryLifecycle::BulletEntryLifecycle
 th128::BulletEntryLifecycle::~BulletEntryLifecycle
 th128::DestroyDebugBullets
 th128::DestroyDebugItems
+InitializeDirect3D

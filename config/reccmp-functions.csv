@@ -1355,6 +1355,7 @@ RunVsyncFrame,0x00454E50,function
 SupervisorFrame::PresentWithSleep,0x00454F70,function
 SupervisorFrame::HandleScreenshot,0x004550B0,function
 GetElapsedSeconds,0x00455160,function
+InitializeDirect3D,0x004552F0,function
 CreateGameWindow,0x00455320,function
 InitializeSupervisorRenderState,0x00455A70,function
 LsDisableImeDll,0x00455DA0,function
