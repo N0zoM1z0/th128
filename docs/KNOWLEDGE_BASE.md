@@ -16278,3 +16278,15 @@ the vtable lookup. An explicit local device did not change that.
 [Layer 31 span](../.analysis/anm-frame-callbacks/layer-peer-target.txt),
 [cold replay](../.analysis/anm-frame-callbacks/layer31-canonical.log),
 [layer 4 trial](../.analysis/anm-frame-callbacks/fog-before-dispatch.log).
+
+## Score manager deletion wrapper
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 18B wrapper
+at `0x00443670` checks the manager in ESI, calls the real
+`EbcScoreMgr` destructor with a stack receiver and deallocates
+it. The destructor remains in its existing `/EHsc` profile.
+The preceding 18B entry at `0x00443650` has no null check
+and returns the original pointer; it is not covered by the
+wrapper comparison.
+[Spans](../.analysis/core-leaves/score-dtor-target.txt),
+[cold replay](../.analysis/core-leaves/score-dtor-canonical.log).

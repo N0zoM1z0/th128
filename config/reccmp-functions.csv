@@ -1136,6 +1136,7 @@ CbbScoreMgr::CbbScoreMgr,0x004433A0,function
 CbdReg443430,0x00443430,function
 EbcScoreMgr::~EbcScoreMgr,0x004434F0,function
 CsdCreateScoreMgr,0x00443600,function
+th128::DestroyScoreManager,0x00443670,function
 th128::AlignedSoundTest::Draw,0x00443810,function
 th128::AlignedSoundTest::DrawHook,0x00443900,function
 McwSoundTest::~McwSoundTest,0x00443A60,function

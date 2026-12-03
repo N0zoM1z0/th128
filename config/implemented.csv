@@ -1886,3 +1886,4 @@ th128::BindIdKeepingState
 th128::DrawLayer20
 th128::DrawLayer31
 AnmHelpers::BindVmResource2
+th128::DestroyScoreManager

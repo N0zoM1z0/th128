@@ -1092,6 +1092,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00443430,CbdReg443430,180,exact,100.00,cbd-reg-443430,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x004434F0,EbcScoreMgr::~EbcScoreMgr,259,exact,100.00,ebc-score-mgr-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchC
 0x00443600,CsdCreateScoreMgr,68,exact,100.00,clean-small-wave-d-create-score-mgr,linked-pe cold replay exact match (68B)
+0x00443670,th128::DestroyScoreManager,18,exact,100.00,score-manager-destroy,Cold pinned VC10 RTM /GL replay; complete 18-byte primary-TU PDB contribution and both linked calls with zero differences.
 0x00443810,th128::AlignedSoundTest::Draw,220,exact,100.00,aligned-sound-test-draw,linked-pe cold replay exact match (220B)
 0x00443900,th128::AlignedSoundTest::DrawHook,10,exact,100.00,aligned-sound-test-draw-hook,linked-pe cold replay exact match (10B)
 0x00443A60,McwSoundTest::~McwSoundTest,209,exact,100.00,mcw_sound_test_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

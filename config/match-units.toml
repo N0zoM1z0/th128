@@ -26301,6 +26301,24 @@ linkages = [
   { offset = 451, type = "REL32", symbol = "?Read@SiwWaveFile@th128@@QAEJPAEKPAK@Z", target = 0x0046DC90 },
   { offset = 508, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
 ]
+[units.score-manager-destroy]
+artifact_kind = "linked-pe"
+source = "src/ScoreManagerShutdown.cpp"
+inputs = ["src/EhBatchC.hpp"]
+support_sources = ["src/EhBatchC.cpp", "probes/score-manager-shutdown-context.cpp"]
+support_profiles = { "src/EhBatchC.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"] }
+output_dir = "build/match-linked/ScoreManagerShutdown"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ScoreManagerShutdownProbe@4"
+functions = ["th128::DestroyScoreManager"]
+symbol = "?DestroyScoreManager@th128@@YAXPAUEbcScoreMgr@@@Z"
+target_address = 0x00443670
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "??1EbcScoreMgr@@QAE@XZ", target = 0x004434F0 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
 [units.sound-test-destroy-global]
 artifact_kind = "linked-pe"
 source = "src/SoundTestShutdown.cpp"
