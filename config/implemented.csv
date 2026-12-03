@@ -263,7 +263,6 @@ AsciiInfCore::DrawIntNow
 AsciiInfCore::DrawLayer
 AsciiInfCore::DrawLayer1
 AsciiInfCore::DrawLayer2
-AsciiInfCore::OnDraw2
 AsciiInfCore::ResetUnk1C88C
 AsciiInfCore::SetUnk1C878_7C
 AsciiListNode::Init
@@ -1554,6 +1553,7 @@ th128::DamageShot::CollectHit
 th128::DestroyEndingLifetimeOwner
 th128::DrawAsciiLayer0
 th128::DrawAsciiLayer1
+th128::DrawAsciiLayer2
 th128::DrawGui
 th128::DrawGuiOverlay
 th128::DrawSceneLayer

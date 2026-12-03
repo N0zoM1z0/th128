@@ -7,7 +7,7 @@ th128::ReleaseAsciiInf,0x00401560,function
 th128::CalcAsciiPopups,0x004015A0,function
 th128::DrawAsciiLayer0,0x004015C0,function
 th128::DrawAsciiLayer1,0x004015D0,function
-AsciiInfCore::OnDraw2,0x004015E0,function
+th128::DrawAsciiLayer2,0x004015E0,function
 AsciiInf::CreateText,0x004015F0,function
 AsciiInf::CreateTextF,0x00401790,function
 th128::AsciiNumberText::CreateCommaNumber,0x004017F0,function

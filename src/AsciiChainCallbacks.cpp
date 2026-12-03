@@ -21,4 +21,10 @@ int __fastcall DrawAsciiLayer1(void *arg)
 {
     return static_cast<AsciiInfCore *>(arg)->DrawLayer1();
 }
+
+int __fastcall DrawAsciiLayer2(void *arg)
+{
+    static_cast<AsciiInfCore *>(arg)->DrawLayer(2);
+    return 1;
+}
 }

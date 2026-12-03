@@ -15339,3 +15339,10 @@ three-owner cold replay also retains both other reconstructed ASCII chain
 callbacks in the same family. No library byte or unresolved provider was
 counted as part of the callback's owner.
 [Cold replay](../.analysis/ascii-startup/layer-zero-canonical.log).
+
+The layer-2 entry at 0x004015E0 is registered in the same startup at
+0x0040122A (draw priority 0x37). The `ascii-on-draw2` recipe now uses the
+real `DrawAsciiLayer2(void *)` ChainCallback instead of the older member
+context. Its 14B and the call to `DrawLayer(2)` remain exact; this is a
+migration, not additional byte credit. All four callbacks cold-replay
+in one family. [Replay](../.analysis/ascii-startup/callbacks-canonical.log).
