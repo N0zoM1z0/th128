@@ -10800,8 +10800,11 @@ has target spacing, uniformly 20 bytes early. Separately joining the
 real scalar reset at `0x0040CEA0` yields **3,804/3,680B, 84/85 fields** for
 the EX interpreter. To promote move-to, carry the value return through
 ANM and enemy consumers and cold-replay the affected contexts, not the
-whole ledger. Evidence: `.analysis/owner-44e9a0/value-transition/`
-(`z-register-observations.json`, `diagnostic-diff.json`),
+whole ledger. The narrower real pool/frame trial hoists stack alignment
+into frame Update, leaving a 385B move-to contribution. Merely removing the
+pool and rooting `BulletFrameProbe` still emits 385B; do not use that context
+for promotion. Evidence: `.analysis/owner-44e9a0/value-transition/`
+(`z-register-observations.json`, `diagnostic-diff.json`, `frame-root.log`),
 `.analysis/owner-44e9a0/motion-live/` and
 `.analysis/bullet-ex-final-steps-review.txt`.
 
