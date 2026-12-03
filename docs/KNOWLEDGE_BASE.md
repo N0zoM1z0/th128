@@ -16157,3 +16157,14 @@ preserve the shared callee's BX frame and stack ID. Matching the
 two wrappers does not certify the manager update or interpreter.
 [Spans](../.analysis/anm-readiness/title-interrupts-target.txt),
 [cold replay](../.analysis/anm-readiness/title-interrupt-canonical.log).
+
+Three nearby controls remain uncredited. The 4B interpolation mode
+stores at `0x0045E120`/`0x0045E420`/`0x0045E650` take ECX as receiver
+and EAX as value. The existing member, a probe using real integer
+operand resolution, and a free setter all emit the reverse register
+assignment. The 54B texture-readiness check at `0x0045DFD0` tests
+then reloads the same resource slot; VC10 folds those loads in the
+50B maintained shape. For the 19B deleting helper at `0x00457290`,
+the real screen-effect callback emits a 31B generated destructor
+that still tests its deletion flag, with or without inlining.
+[Diagnostics](../.analysis/anm-readiness/).
