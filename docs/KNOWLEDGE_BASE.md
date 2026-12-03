@@ -10765,6 +10765,26 @@ four constructor bodies now have independent exact evidence. Their
 common real layout still needs to replace the factory's older type views;
 this match does not certify the vtable slots, the factory or its callers.
 
+### Indexed start vectors restore both packet-position paths
+
+JP v1.00a / VC10 RTM `/GL`: use the shooter index for the component
+reads in `SetLaserStartPoint` and copy each branch's rounded three-word
+vector into the packet. A preformed offset/origin reference made VC10
+merge the X/Y copies after the branch. The target copies X/Y in each arm
+and, for a fixed origin, writes the summed Z before clearing it.
+
+The four cold packet-construction spans `0x25A`, `0x25B`, `0x266`, `0x263`
+are **436/445B**, **497/500B**, **398/394B**, and **421/422B**. The typed
+assignment control gives 492B for `0x25B` instead of 497B. The dispatcher
+now emits **18,656/18,784B** without losing the independent absolute spawn
+or the two indexed EX cases; it has 834 fields, **522/522** direct and
+**13/13** indirect calls. The frame and factory ABI remain different. The
+11B hook passes. An ordinary `__stdcall` atan2 wrapper did not restore the
+compiler-owned call target: **24/34B**, correct RET8 but no aligned frame.
+
+Private evidence: `.analysis/enemy-extension-opcodes/laser-start-canonical/`,
+`laser-start-{indexed,copy}/`, and `position-atan-stdcall/wrapper.log`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

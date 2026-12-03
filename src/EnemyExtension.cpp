@@ -296,20 +296,24 @@ PlayVolleySound:
 static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     const EnemyExtensionData &enemy, int id)
 {
-    const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-    const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
-    if (origin.z > kFixedShooterOriginThreshold)
+    if (enemy.shooterOrigins[id].z > kFixedShooterOriginThreshold)
     {
-        const EnemyShooterPosition point = { offset.x + origin.x, offset.y + origin.y, offset.z + origin.z };
-        destination = point;
+        const EnemyShooterPosition point = {
+            enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x,
+            enemy.shooterOffsets[id].y + enemy.shooterOrigins[id].y,
+            enemy.shooterOffsets[id].z + enemy.shooterOrigins[id].z
+        };
+        memcpy(&destination, &point, sizeof(point));
         destination.z = 0.0f;
     }
     else
     {
         const EnemyShooterPosition point = {
-            offset.x + enemy.current.pos.x, offset.y + enemy.current.pos.y, offset.z + enemy.current.pos.z
+            enemy.shooterOffsets[id].x + enemy.current.pos.x,
+            enemy.shooterOffsets[id].y + enemy.current.pos.y,
+            enemy.shooterOffsets[id].z + enemy.current.pos.z
         };
-        destination = point;
+        memcpy(&destination, &point, sizeof(point));
     }
 }
 
