@@ -61,6 +61,7 @@ AsciiZero24A::Zero,0x00402E70,function
 AsciiZero24B::Zero,0x00402E80,function
 AsciiListNode::Init,0x00402E90,function
 AnmVm::ResetForReuse,0x00402EA0,function
+th128::AnmSpriteVm::ResetAndBind,0x00403000,function
 AsciiInfCore::SetUnk1C878_7C,0x00403030,function
 AsciiInfCore::ResetUnk1C88C,0x00403040,function
 AsciiNoOp403050,0x00403050,function

@@ -1535,6 +1535,7 @@ th128::AlignedSoundTest::Draw
 th128::AlignedSoundTest::DrawHook
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
+th128::AnmSpriteVm::ResetAndBind
 th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
 th128::AsciiStartup::ScalarDeletingDestructor

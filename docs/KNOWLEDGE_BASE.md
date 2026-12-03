@@ -15411,3 +15411,16 @@ has no reviewed incoming reference. The original source relationship
 between the two is not proven, and the popup updater remains inexact.
 [Span](../.analysis/ascii-startup/calc-body-span.txt),
 [cold replay](../.analysis/ascii-startup/calc-body-canonical.log).
+
+## Reset and bind an ANM sprite (2026-12-03)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: the 34B owner at
+0x00403000 matches as an ordinary C++ member with a typed caller. LTCG
+passes VM in EAX, resource in EDI and the sprite index on the stack.
+The method resets the VM, assigns the resource at +0x42C, and returns
+the resource-side sprite binding result. Neither incoming nor interior
+references were found in the reviewed target span. The reset callee
+at 0x00402EA0 remains a frontier; in this family it emits 191B against
+345B in the target. The caller's exactness does not extend to that body.
+[Target](../.analysis/anm-reset-bind/target.txt),
+[cold replay](../.analysis/anm-reset-bind/canonical.log).
