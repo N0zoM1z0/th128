@@ -10358,8 +10358,36 @@ dispatcher and script-group retirement still fail the full extent check.
 The 11-byte virtual entry replays exactly. See
 `.analysis/enemy-extension-opcodes/case-layout/canonical-observations.json`,
 `cold-replay.log`, and the two frontier errors in that directory.
-The integer and float operand calls still use the public stack ABI in
-this context; their real providers are the next useful linked change.
+### Real operand providers and the private EAX/ECX interface
+
+With only address anchors, the dispatcher passes the enemy and operand
+index on the stack. Adding the maintained `EnemyScriptArgs` and ECL VM TUs
+without a boundary instead inlines the small wrappers into hundreds of
+calls to `EclRunContext::Get*Arg`; that trial grew to 19,864B. Keeping the
+three operand helpers out of line restores the observed private interface:
+EAX is the embedded enemy-data pointer and ECX is the operand index. This
+uses normal C++ declarations and VC10 LTCG's own calling-convention choice.
+The three previously exact operand owners still pass their own replays.
+
+The real integer destination helper at `0x0041E0D0` does not pop the ECL
+stack. A masked nonnegative ID addresses the current frame's byte slot,
+a negative ID calls the VM's virtual destination getter, and an immediate
+returns null. The complete 61B canonical comparison has no linked fields
+and just two differences at +0x23 and +0x25: the independent additions
+of the frame base and ID are emitted in reverse order. This is not exact.
+
+JP v1.00a / VC10 RTM: the dispatcher is now **18,516/18,784B** (268B
+short), with frame **0x498/0x470**, **518/522 direct calls**, **13/13
+indirect calls**, and 155/155 main DWORD table entries. Its integer value
+and destination calls now number 190/190 and 10/10. Float value and
+destination calls are 81/80 and 13/17. `0x1B4` now emits all four
+destination calls; `0x208` reuses the `0x1AF` float result path, and
+`0x1C8` shares both calls with `0x11B`. The target shares only the final
+float store. `0x208` also still calls `__CIatan2` inline instead of the
+separate CRT float wrapper. The cold replay of the four affected exact
+owners passed. See `.analysis/enemy-extension-opcodes/real-operand-arg0/`
+for `canonical-observations.json`, `canonical-blocks.txt`, `cold-replay.log`
+and the three frontier comparisons.
 
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 

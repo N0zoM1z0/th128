@@ -1672,6 +1672,7 @@ th128::PrepareFrameReplay
 th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr
 th128::ReadEnemyIntArg
+th128::ReadEnemyIntArg0Ptr
 th128::RegisterPlayerGraze
 th128::ReleaseAsciiInf
 th128::ResetFramePlayerState

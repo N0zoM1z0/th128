@@ -113,7 +113,6 @@ extern int CreateEnemyLaserPacket(int, const void *);            // 0x0042A400
 extern int __stdcall CancelEnemyBulletsInCircle(const CoreFloat3 *, float); // 0x0040C190
 extern int __stdcall CancelEnemyBulletsInCirclePeer(const CoreFloat3 *, float); // 0x0040C3A0
 extern int __stdcall CancelEnemyBulletsInRotatedBox(const CoreFloat3 *, const EmVec2 *, float); // 0x0040C5B0
-int *ReadEnemyIntArg0Ptr(const EnemyFrameData *owner);
 
 namespace {
 const double unchangedMotionThreshold = -999999.0;

@@ -22801,6 +22801,21 @@ linkages = [
   { offset = 11, type = "REL32", symbol = "?GetIntArg@EclRunContext@th128@@QAEHH@Z", target = 0x0046FED0 },
 ]
 
+[units.enemy-script-read-int-arg0-ptr]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/EnemyScriptArgs.cpp"
+support_sources = ["probes/enemy-script-args-context.cpp", "src/EclVmRun.cpp", "probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EnemyScriptArgs"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyScriptArgsProbe@20"
+functions = ["th128::ReadEnemyIntArg0Ptr"]
+symbol = "?ReadEnemyIntArg0Ptr@th128@@YAPAHPBUEnemyFrameData@1@@Z"
+target_address = 0x0041E0D0
+size = 61
+linkages = []
+
 [units.enemy-script-read-float-arg]
 artifact_kind = "linked-pe"
 source = "src/EnemyScriptArgs.cpp"
@@ -37745,8 +37760,8 @@ frontier = true # Full owner is sized; its linkage declaration is not yet comple
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37761,8 +37776,8 @@ linkages = []
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -37779,8 +37794,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
-support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp"]
-support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LowFpuWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclVmRun.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EclRunMath.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EnemyExtension"
 entry = "EnemyExtensionProbe@4"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]

@@ -552,6 +552,7 @@ Enemy::SetTimeInterrupt,0x0041DE30,function
 ZcaDropOwner::SetDrop,0x0041DE50,function
 EmSlotsObj::SetSlotF0C,0x0041DE90,function
 th128::ReadEnemyIntArg,0x0041E0C0,function
+th128::ReadEnemyIntArg0Ptr,0x0041E0D0,function
 th128::ReadEnemyFloatArg,0x0041E110,function
 th128::ReadEnemyFloatArgPtr,0x0041E120,function
 EclArgEnemyView::DecodeInt,0x0041E190,function
