@@ -487,6 +487,7 @@ CbdReg444240
 CbdUpdateMeterA
 CbdUpdateMeterB
 CbeCreate41f8c0
+CbeCb445c80
 CbeInit40e820
 CbeInit411e50
 CbeInit429ea0
@@ -1744,6 +1745,7 @@ th128::SupervisorSceneTransition::Apply
 th128::Tc1UpdateDigitSprites
 th128::TickEndingState
 th128::TimedBulletMove::MoveAndResetTimer
+th128::TitleFrameView::Update
 th128::TitleInf::Create
 th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
@@ -1752,6 +1754,7 @@ th128::UpdateBgmFade
 th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
 th128::UpdateOrbitingPlayerOption
+th128::UpdateTitleMusicRoom
 th128::UpdateWrappedPlayerOption
 th128::MenuAnmResource::CreateMenuVm
 th128::MenuCursorOperators::operator!=

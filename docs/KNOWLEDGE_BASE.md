@@ -10808,6 +10808,37 @@ for promotion. Evidence: `.analysis/owner-44e9a0/value-transition/`
 `.analysis/owner-44e9a0/motion-live/` and
 `.analysis/bullet-ex-final-steps-review.txt`.
 
+### Title frame scheduler, callback and Music Room context
+
+JP v1.00a / VC10 RTM: the **10B** title calculation adapter at `0x00445C80`
+is exact, with one REL32 to `0x00445770`. `CbeInit445330` writes its
+address into the real chain entry at `0x00445375`. A link that merely used
+the callback as `/ENTRY` tail-jumped in 5B; including the actual registrar
+restores the EBX save/call/restore. The cold Oracle result is
+`.analysis/owner-44e9a0/title-entry/title-frame-callback.final.json`.
+
+The 1,180B dispatcher has 1,110B of code, two physical alignment bytes,
+and seventeen owned DWORD destinations. Its idle-demo boot (threshold
+1,800 title ticks), delayed BGM publication, mode handlers and timer tail
+are now maintained in `src/TitleFrame.cpp`. Its 97 target fields exclude
+four manager object displacements that the raw Capstone inventory counted
+as addresses. The cold candidate is **1,176B, 101 fields** and retains all
+seventeen table entries. Three extra references come from the four-lane
+constant BGM copy. The primary `src/TitleMusicRoom.cpp`
+candidate is **2,356/2,480B, 86/87**, with the whole four-entry table but
+without the target aligned layout. The earlier 2,460B private link forced a
+public root with `/INCLUDE`; that is not the canonical call path.
+
+The existing template `TransitionStep<IbVec3>::Step` is another maintained
+view of the 783B vector provider. A direct call to it gives the move-to
+step **409B, five fields, zero private replay differences**, without any
+shared ANM interface edit. The provider itself remains nonexact (783B, four
+fields, 122 differences in that link). The real title-registration context
+still yields a 383B move-to contribution with an unaligned frame. Do not
+promote the diagnostic by forcing symbol inclusion. Evidence:
+`.analysis/owner-44e9a0/{template-step/move-step-diff.json,
+template-step/vector-provider-diff.json,title-entry/canonical.log}`.
+
 ## Ending interpreter reset lifetime refinement (2026-12-01)
 
 For original JP TH128 v1.00a with pinned VC10 RTM /GL, the complete 1,696B

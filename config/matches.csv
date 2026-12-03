@@ -1142,6 +1142,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004456C0,th128::TitleInf::Create,106,exact,100.00,title-create,linked-pe cold replay exact match (106B)
 0x00445730,TaTitleMgrExact::DestroyGlobal,28,exact,100.00,TaTitleMgrExact_DestroyGlobal,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445750,TaTitleMgrExact::DestroySelf,18,exact,100.00,TaTitleMgrExact_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00445C80,CbeCb445c80,10,exact,100.00,title-frame-callback,"Cold pinned VC10 RTM /GL through the real title registrar and frame body; complete 10B primary PDB contribution, one REL32, zero differences."
 0x00447BA0,Tb1UpdateOptionsVolume,3712,exact,100.00,tb1-update-options-volume,linked-pe VC10 /GL exact 3712B
 0x00448D90,th128::Tc1UpdateDigitSprites,2394,exact,100.00,tc1-update-digit-sprites,exact linked VC10 /GL match in TwoCallBatch1 (2394B)
 0x004496F0,CblSwapKey,199,exact,100.00,cbl-swap-key,compare-linked-function.py --unit cbl-swap-key
