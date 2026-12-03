@@ -21583,13 +21583,29 @@ support_sources = ["probes/enemy-script-args-context.cpp", "src/EclVmRun.cpp", "
 support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EnemyScriptArgs"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "EnemyScriptArgsProbe@12"
+entry = "EnemyScriptArgsProbe@16"
 functions = ["th128::ReadEnemyIntArg"]
 symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z"
 target_address = 0x0041E0C0
 size = 16
 linkages = [
   { offset = 11, type = "REL32", symbol = "?GetIntArg@EclRunContext@th128@@QAEHH@Z", target = 0x0046FED0 },
+]
+
+[units.enemy-script-read-float-arg]
+artifact_kind = "linked-pe"
+source = "src/EnemyScriptArgs.cpp"
+support_sources = ["probes/enemy-script-args-context.cpp", "src/EclVmRun.cpp", "probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EnemyScriptArgs"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyScriptArgsProbe@16"
+functions = ["th128::ReadEnemyFloatArg"]
+symbol = "?ReadEnemyFloatArg@th128@@YAMHPBUEnemyFrameData@1@@Z"
+target_address = 0x0041E110
+size = 14
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?GetFloatArg@EclRunContext@th128@@QAEMH@Z", target = 0x0046FF70 },
 ]
 
 [units.ecl-run-get-int-arg]

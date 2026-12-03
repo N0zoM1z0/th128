@@ -15168,7 +15168,7 @@ identify the original source spelling or make the dispatcher exact.
 The cold replay passed all 34 affected exact owners (1,244B, 33 fields) in
 three families; the separate debug-menu Update frontier remains 1201/1228B.
 
-## Enemy script integer operand forwarding (2026-12-03)
+## Enemy script operand forwarding (2026-12-03)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `ReadEnemyIntArg` at
 0x0041E0C0 matches all 16B. The wrapper loads the enemy VM at +0x3F7C, then
@@ -15178,7 +15178,15 @@ first gives the observed EAX enemy / ECX index in the linked context; the
 first enemy-first form had a different register allocation. No explicit
 register convention was added.
 [Target review](../.analysis/nearby-leaves/reviews.txt),
-[cold replay](../.analysis/nearby-leaves/enemy-script-arg-canonical.log).
+[initial cold replay](../.analysis/nearby-leaves/enemy-script-arg-canonical.log).
+
+The companion `ReadEnemyFloatArg` at 0x0041E110 matches its complete 14B and
+REL32 at +10. Unlike the integer wrapper's call and return, the float wrapper
+keeps the index in ECX and tail-jumps with the active context in EAX to the real
+`EclRunContext::GetFloatArg` at 0x0046FF70. The shared family rebuild preserves
+both complete wrapper comparisons; it does not replace either provider's
+separate canonical match.
+[Both wrappers](../.analysis/nearby-leaves/enemy-script-both-canonical.log).
 
 The adjacent integer destination helper at 0x0041E0D0 returns null for an
 immediate operand, otherwise resolves a stack byte offset or a virtual enemy
