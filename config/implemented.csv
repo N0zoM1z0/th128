@@ -1682,6 +1682,7 @@ th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
 th128::Ow10ShakeBCalc
 th128::Ow2CancelBullet
+th128::Ow4EndReplayPlayback
 th128::Ow22BulletCalc
 th128::Ow22BulletDraw
 th128::Ow23MotherCalc

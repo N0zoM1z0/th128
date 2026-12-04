@@ -563,9 +563,32 @@ int GuiDialogScriptState::ExecuteScript() {
                 break;
             }
             if (g_GtGameThread->isReplay != 0 &&
-                (reinterpret_cast<const unsigned char *>(g_RibReplayMgr->dataHeader)[10] & 1))
-                goto endReplay;
-            if (RouteEnding(g_RibGameState.stageNum)) {
+                (reinterpret_cast<const unsigned char *>(g_RibReplayMgr->dataHeader)[10] & 1)) {
+            endReplay:
+                Ow4EndReplayPlayback();
+                break;
+            }
+            if (!RouteEnding(g_RibGameState.stageNum)) {
+                if (g_RibGameState.stageNum == 16) {
+                    GuiStageState *gui = g_GuiStageState;
+                    gui->flags |= 0x10;
+                    const int bonus = (g_RibGameState.fieldA4 / 100 + 250) * 40000;
+                    CardInfActions::AddScore(bonus);
+                    gui->unknown5A38 += bonus;
+                    if (g_RibReplayMgr->mode == 1)
+                        goto endReplay;
+                    AddRouteClear();
+                    gui->flags |= 8;
+                    gui->field5A3C = 0;
+                    g_GdCurStageInfo = reinterpret_cast<GdStageInfo40 *>(g_Ow3ExtraStageNames);
+                    SetShownStage(23);
+                } else {
+                    g_FrameEffectMode.SetMode558(12);
+                    ZcaAdvanceStage(dialog.cursor.value);
+                }
+                break;
+            }
+            {
                 GuiStageState *gui = g_GuiStageState;
                 gui->flags |= 0x10;
                 int bonus = (g_RibGameState.field1c / 100 - (g_RibGameState.field1c / 100) % 10) * 100;
@@ -586,27 +609,8 @@ int GuiDialogScriptState::ExecuteScript() {
                 g_RibGameState.stageNum = g_RibGameState.route + 17;
                 g_GdCurStageInfo = &g_GdStageTable[g_RibGameState.stageNum];
                 g_Ow3GameModeShown = g_RibGameState.stageNum;
-            } else if (g_RibGameState.stageNum == 16) {
-                GuiStageState *gui = g_GuiStageState;
-                gui->flags |= 0x10;
-                const int bonus = (g_RibGameState.fieldA4 / 100 + 250) * 40000;
-                CardInfActions::AddScore(bonus);
-                gui->unknown5A38 += bonus;
-                if (g_RibReplayMgr->mode == 1)
-                    goto endReplay;
-                AddRouteClear();
-                gui->flags |= 8;
-                gui->field5A3C = 0;
-                g_GdCurStageInfo = reinterpret_cast<GdStageInfo40 *>(g_Ow3ExtraStageNames);
-                SetShownStage(23);
-            } else {
-                g_FrameEffectMode.SetMode558(12);
-                ZcaAdvanceStage(dialog.cursor.value);
+                break;
             }
-            break;
-        endReplay:
-            Ow4EndReplayPlayback();
-            break;
         }
         case 0x16:
             if (RouteEnding(g_RibGameState.stageNum))

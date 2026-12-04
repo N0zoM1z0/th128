@@ -1025,6 +1025,7 @@ SpRet0_436590,0x00436590,function
 SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
+th128::Ow4EndReplayPlayback,0x00437050,function
 PauseMenu::Resume,0x004371B0,function
 th128::BeginDialogueResultScreen,0x00438170,function
 PauseMenu::LeaveTo15,0x004382D0,function

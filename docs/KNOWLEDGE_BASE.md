@@ -18212,3 +18212,28 @@ minus one extra reload on the loop backedge. The result and capture consumers
 reproduce their previous strict failures, not new exact regressions.
 [Scoped replay](../.analysis/gui-script-executor/child-scoped-cold.log),
 [field positions](../.analysis/gui-script-executor/child-canonical-balance.txt).
+
+## Replay-end route and menu VM output slot
+
+TH128 JP v1.00a / VC10 RTM `/GL`: stage 16 belongs before the route-ending
+rank switch in dialogue opcode `0x15`. The varied real `SetMode558` caller
+recovers EAX (effect) and ECX (mode) at the stage-advance site. The executor
+now cold-emits the complete **6204-byte** extent and **320/322 fields**;
+the strict comparison rejects the linkage set. The backward jumps to the
+shared replay exit are still laid out differently.
+[Cold executor fields](../.analysis/gui-script-executor/route-canonical-balance.txt).
+
+The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
+menu mode 2, resets both timer lanes, captures menu VM script 75, and
+creates status script 101 in the GUI resource before stopping sound and
+changing input mode. These are separate from the dialogue result route's
+BGM and mode 23. The real by-value menu-provider cold link yields
+**344/342 B** with all 24 reference identities by count; both result reads
+use `[ebp-4]` where the target uses the returned EAX pointer. An explicit
+output-pointer trial reusing the same slot reaches **342 B / 24 fields**
+with 22 positions and a 300-byte common prefix after replaying those
+positioned fields. Its timing-save schedule still differs, and its menu
+provider does not preserve the existing complete 181-byte exact match.
+Keep the previously exact by-value provider until that dependency closes.
+[Replay owner attestation](../.analysis/gui-script-executor/result-providers.txt),
+[output-slot diagnostics](../.analysis/gui-dialog-result/explicit-reuse-measure.txt).

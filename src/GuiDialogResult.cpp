@@ -3,6 +3,7 @@
 #include "GameThreadHelpers.hpp"
 #include "LowFpuWaveB.hpp"
 #include "MenuAnmResource.hpp"
+#include "OpusWave04.hpp"
 #include "OpusWave08.hpp"
 #include "ReplayInitBatch.hpp"
 #include "SupervisorPauseHelpers.hpp"
@@ -15,7 +16,8 @@ struct DialogueResultMenu {
     unsigned char unknown08[8];
     ZunTimer timer10;
     ZunTimer timer24;
-    unsigned char unknown38[0x1EC - 0x38];
+    unsigned char unknown38[0x1E8 - 0x38];
+    AnmId replayStatusVm;
     AnmId resultVm;
     unsigned int unknown1F0;
     int active;
@@ -28,7 +30,8 @@ struct DialogueResultMenu {
 
 typedef char ResultMenuTimers[(offsetof(DialogueResultMenu, timer10) == 0x10 &&
                               offsetof(DialogueResultMenu, timer24) == 0x24) ? 1 : -1];
-typedef char ResultMenuFields[(offsetof(DialogueResultMenu, resultVm) == 0x1EC &&
+typedef char ResultMenuFields[(offsetof(DialogueResultMenu, replayStatusVm) == 0x1E8 &&
+                              offsetof(DialogueResultMenu, resultVm) == 0x1EC &&
                               offsetof(DialogueResultMenu, savedTimeScale) == 0x2D8 &&
                               sizeof(DialogueResultMenu) == 0x2E0) ? 1 : -1];
 
@@ -84,5 +87,37 @@ void BeginDialogueResultScreen()
     g_TimeScale = 1.0f;
     menu->savedInputMode = g_Gt4D59E8;
     g_Gt4D59E8 = 1;
+}
+
+// 0x00437050: enter the replay-end menu and freeze the gameplay scene.
+void Ow4EndReplayPlayback()
+{
+    DialogueResultMenu *menu = reinterpret_cast<DialogueResultMenu *>(g_SpPauseMgr);
+    menu->mode = 2;
+    ResetResultTimer(menu->timer10);
+    ResetResultTimer(menu->timer24);
+    g_GtGameThread->flags60 |= 0x10;
+
+    const AnmId &frame = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75);
+    menu->resultVm = frame;
+    AnmVm *vm = g_AnmManager->GetVmById(frame);
+    const AnmFileEntry &sprite = *vm->anmFileEntry;
+    reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
+        sprite.textureIndex, (int)sprite.left, (int)sprite.top,
+        (int)sprite.spriteWidth, (int)sprite.spriteHeight);
+
+    AnmResource *resource = g_GuiStageState->resource;
+    menu->resource = resource;
+    const AnmId &status = static_cast<MenuAnmResource *>(resource)->CreateMenuVm(101);
+    menu->replayStatusVm = status;
+    g_AnmManager->StopVmById(status, 3);
+    GtStopAllSoundBuffers();
+    g_SoundManager.EnqueueBgmCommand(6, 0, "Pause");
+
+    menu->savedTimeScale = g_TimeScale;
+    const int inputMode = g_Gt4D59E8;
+    g_TimeScale = 1.0f;
+    menu->savedInputMode = inputMode;
+    g_Gt4D59E8 = 0;
 }
 } // namespace th128
