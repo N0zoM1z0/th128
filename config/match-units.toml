@@ -38808,6 +38808,7 @@ linkages = [
   { offset = 9542, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z", target = 0x0041E0C0 },
   { offset = 9554, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
   { offset = 9568, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z", target = 0x0041E0C0 },
+  { offset = 9574, type = "REL32", symbol = "?RetireEnemyScriptGroup@th128@@YGXH@Z", target = 0x00417670 },
   { offset = 9591, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z", target = 0x0041E0C0 },
   { offset = 9605, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z", target = 0x0041E0C0 },
   { offset = 9621, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHHPBUEnemyFrameData@1@@Z", target = 0x0041E0C0 },

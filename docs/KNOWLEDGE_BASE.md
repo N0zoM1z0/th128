@@ -10468,6 +10468,19 @@ does not certify the rest of the vtable or the dispatcher's code.
   from 315 to the target's **307 B**. This does not match the case's ordinary
   bytes or certify the whole dispatcher.
   [Call review](../.analysis/enemy-extension-opcodes/dispatch-field-review/motion-call-attestation.txt).
+- Opcode `0x1C3` passes the resolved integer to the real script-group
+  retirement entry (`0x00417670`). Its cold body is **380/385 B**: it
+  preserves the death-animation receiver and mode but saves two registers
+  only for nonempty traversal and combines the duplicate delete cleanup.
+  Linking the real pinned CRT delete object or splitting the retirement
+  body into a separate TU leaves both differences. The adjacent exact
+  boss-dialog owner uses separate cleanup in the same cold link.
+  [Retirement controls](../.analysis/enemy-extension-opcodes/retire-cold-current/NEXT.md).
+  The shared world-animation creator is still **228/228 B / 14 positioned
+  fields**, differing only at the local frame allocation byte (+5,
+  `0x0C` vs `0x10`). Direct result initialization and grouped publication
+  change other bytes; hoisting the null vector leaves +5 unchanged.
+  [Full-body diagnostics](../.analysis/enemy-extension-opcodes/world-animation-result-slot/measure.txt).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
