@@ -11415,6 +11415,24 @@ and staging the layer-speed branch did not improve the whole comparison.
 [Local block comparison](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-block.txt),
 [scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-cold.log).
 
+### Enemy extension dispatch owns four table ranges and 270 operand reads
+
+TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
+`0x00417FF0` includes 155 branch destinations at `0x0041C554`, a 360-byte
+selector at `0x0041C7C0`, and two five-entry branch tables at `0x0041C928`
+and `0x0041C93C`. The latter belong to difficulty cases `0x1B3` and
+`0x1B4`; their entries are local DIR32 fields, not selector bytes. All 165
+DWORDs point at target instruction starts. The reviewed recipe now also
+binds 190 integer and 80 float operand calls to their separately exact
+`ReadEnemyIntArg` and `ReadEnemyFloatArg` providers.
+
+These 439 fields are a partial declaration. The current cold contribution
+is **18,688/18,784 B**, with 833 decoded fields; only 137 of the reviewed
+fields share candidate offset and type, and only two getter calls also have
+the correct symbol at those offsets. Use getter identity plus opcode, not
+position alone, to align cases before changing control flow. No exact credit.
+[Attested ranges and call inventory](../.analysis/enemy-extension-opcodes/dispatch-field-review/).
+
 ### Proximity cancellation supplies two real prepared-bind calls
 
 The 384-byte owner at `0x0040A990` changes a live bullet to type 25/color 0,
