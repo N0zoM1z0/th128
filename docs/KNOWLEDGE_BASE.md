@@ -7356,6 +7356,37 @@ was cold-built; unchanged timer consumers needed no replay. After a source
 edit use `flock .analysis/wine-build.lock scripts/repo-python scripts/replay-exact-units.py --unit gui-dialog-tick`.
 
 
+## Dialogue script executor: physical tables and two clock paths
+
+JP 1.00a / VC10 RTM `/GL`, `0x004231F0`: the owner is **6,204 B**,
+not Ghidra's 6,011 defined instruction bytes. Its post-RET tail begins
+with three alignment bytes, followed by four pointer tables: opcode
+(31 entries), choice state (4), portrait variant (4), and route-bonus
+multiplier (5). All 44 entries name reviewed instruction starts. The
+other omissions in the sparse listing are a three-byte LEA filler and
+an 11-byte region containing a short jump and alignment. The physical
+instruction region through the start of the tables is 6,028 bytes.
+See the [target inventory and table attestation](../.analysis/gui-script-executor/).
+
+The resolved name VM at dialogue `+0x6C` selects the choice FSM instead
+of the timed script. That path advances the integer state age at `+0x70`.
+The script record is a little-endian time word, opcode byte and payload
+length byte, with the next record at `script + 4 + length`. Script clock
+`+0x18` normally advances at the bottom. Opcode `0x0B` runs the distinct
+`+0x2C` wait timer and returns zero without consuming an incomplete wait;
+opcode zero clears dialogue progress and returns **-1**, not zero. The
+33-byte exact wrapper interprets any nonzero result as completion and
+maintains a third timer (`+4`). Do not collapse these timers or route the
+real `0x00421CAA` caller through the wrapper.
+
+The 169 direct external control fields include 42 VM interrupts, 26 VM
+lookups, 13 position sets, nine text draws and seven cookie checks. Some
+lookup failure paths clear the ID but still use the resolved pointer, so
+inserting an extra null guard would change the target path. The result
+screen provider at `0x00438170` is a separate 338 B owner with no input
+arguments; replay termination instead calls `0x00437050`. This review
+binds control roles, not a source-complete or exact interpreter.
+
 ## GUI value helpers: 32B exact distance, 38B quantization frontier (2026-11-30)
 
 For original Japanese TH128 v1.00a and pinned VC10 RTM
