@@ -31,16 +31,19 @@ a second producer for a context already being replayed.
 
 ## Checkpoint status
 
-Check these first. The two replay selections are disjoint; use the actual
-logs and current receipts rather than assuming a recorded PID is still live.
+Use the actual logs and current receipts rather than assuming a recorded PID
+is still live. For the active line-frame scope:
 
 ```bash
-for p in .analysis/exact-near-owners/cache-store .analysis/bullet-ex-dispatch/prepared-binder; do
-  printf '\n%s\n' "$p"
-  grep -E '^(scope build|PASS|DONE|error:|cold replay passed:)' "$p/scoped-cold.log" | tail -12
-done
+grep -E '^(scope build|PASS exact|DONE|BUILD-FAIL)' .analysis/laser-line-frame/scoped-cold.log | tail -18
 ```
 
+- **Line laser frame `0x0042BB10`:** source frontier **1,309/1,330 B**,
+  **40/41** fields, aligned frame `0x14/0x24`. The direct virtual form
+  recovers 155 raw bytes of the EX dispatch, not the full owner. All 12
+  previously exact consumers of `OpusWave20.hpp` passed cold; the same
+  replay continues through the affected frontiers. Use the
+  [line evidence and resume notes](../.analysis/laser-line-frame/NEXT.md).
 - **External texture cache `0x00465680`:** promoted **231 B / 13 fields**,
   zero differences. The affected replay passed all 96 existing exact units
   and checked 50 frontiers across 31 contexts. See the
@@ -66,7 +69,7 @@ entire old variant TUs. Unreviewed fields and provider ABIs remain unresolved.
 | Enemy extension `0x00417FF0` | **18,672/18,784 B**, frame `0x450/0x470`, **668** reviewed target fields. `0x1B3` recovers the int writeback shared with `0x1B2`; `0x208` recovers real float pushes privately but not the wrapper frame or shared FSTP. Align opcodes and real providers, not coincident offsets. `.analysis/enemy-extension-opcodes/dispatch-field-review/NEXT.md` |
 | ANM interpreter `0x00459D90` | **13,772/13,604 B**, **434/458** linked fields. The private typed/symbolic draft is **13,796 B / 456 fields**; geometry paths still merge three allocation calls into one. The child-spawn draft is **274/266 B**. Maintain the exact Effect 10 draw callback when testing Start, Update, or shared layouts. `.analysis/anm-interpreter-dispatch/effect10/NEXT.md` |
 | Bullet shoot-one `0x004091F0` and EX `0x00409A90` | **2,196/2,196 B** and **3,808/3,680 B**. Shoot-one still passes the shooter in the wrong place and has 21 of 73 field positions. Follow the real volley, prepared binder, and reset-cancel graph before changing ABI. `.analysis/bullet-ex-dispatch/NEXT.md` and `.analysis/bullet-ex-followup/NEXT.md` |
-| Laser launch and frame | `LaserLaunch.cpp` has both real slot-3 callers: line **766/823 B** and infinite **487/540 B**. Slot-4 owners are `0x0042BB10` (1,330 B) and `0x0042D770` (852 B); neither has source. The latter owns four phase entries at `0x0042DAB4` after its RET and two alignment bytes. Keep those DWORDs out of instruction decoding. Continue real slot-8 collision/cancel ABI and frame integration. `.analysis/bullet-ex-dispatch/prepared-binder/NEXT.md` |
+| Laser launch and frame | `LaserLaunch.cpp` has both real slot-3 callers: line **766/823 B** and infinite **487/540 B**. The line frame is a frontier; keep its EX prefix while fixing the countdown, polar receiver and scratch frame. Infinite slot 4 (`0x0042D770`, 852 B) has no source. It owns four phase entries at `0x0042DAB4` after its RET and two alignment bytes. Keep those DWORDs out of instruction decoding. `.analysis/bullet-ex-dispatch/prepared-binder/NEXT.md` |
 | Curve laser | Init `0x0042F100` **1,559/1,570 B**, frame `0x0042F7F0` **1,513/1,411 B**, draw `0x00430570` **862/863 B** as measured. The raw velocity seed, wider time guard and two-cursor experiments are distinct. Preserve the measured 58-byte draw-tail result, not its frame-shrinking source variant. See `raw-seed-canonical/NEXT.md`, `frame-time-canonical/NEXT.md` and `draw-tail-cursor/NEXT.md` under `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`. |
 | Generic ECL runner `0x0046E100` | **7,109/7,453 B**, all 180 fields but wrong aligned frame. `CallSub` **698/677 B**; protect exact 145-byte `SpawnAsyncContext`. `.analysis/ecl-run-continuation/NEXT.md` |
 | Ending, texture repair and title | Ending **1,696/1,696 B**, first shifted timer-set field at candidate +610 / target +609; constructor 714 B with four ordinary differences. Transparent repair **1,774 B**, 68 ordinary differences; preserve the 41-byte 8332 helper. Music Room **2,356/2,480 B** and replay-save draft **1,400/1,480 B**. See `.analysis/exact-near-owners/{ending-ctor,anm-repair,anm-finalize-peer}-NEXT.md` and `.analysis/owner-44e9a0/NEXT.md`. |

@@ -105,6 +105,7 @@ struct Ow20LaserThreeVm : LfbLaserBase {
     virtual void Slot00(float distance, float *point);
     virtual void Slot01();
     virtual int Slot03(const void *packet);
+    virtual int Slot04();
 };
 
 struct Ow20LaserInfinite : LfbLaserBase {
