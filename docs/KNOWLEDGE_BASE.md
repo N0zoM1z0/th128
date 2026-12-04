@@ -1498,25 +1498,21 @@ A controlled cold build using a pointer-width integer address sum in
 versus integer wraparound does not explain this loop shape.
 Integer-address probe (`.analysis/anm-load-integer-address-probe.py`),
 observations (`.analysis/anm-load-integer-address-final-observations.txt`).
-The texture cache has the full 231-byte extent and all 13 address fields
-replay, but raw SIB bytes at `+0xC4/+0xCE` are `0x0A` instead of target
-`0x11`: `[edx+ecx+disp]` vs `[ecx+edx+disp]`. Equivalent addresses still
-fail exact comparison. Typed/index-first and byte-offset accessors did not
-change those bytes and were removed. The source retains direct typed stores;
-no address normalization or padding was added.
-Strict cache frontier (`.analysis/anm-cache-texture-final-frontier.json`),
-cache diagnostic (`.analysis/anm-cache-texture-conditional-diff.txt`),
-rejected byte-offset accessor (`.analysis/anm-cache-texture-byte-offset-diff.txt`).
+The earlier texture-cache candidate replayed all 13 fields but reversed
+the SIB operands at `+0xC4/+0xCE` (`0x0A` instead of `0x11`). Computing
+the record's byte offset before adding the texture array base, while still
+loading the base separately for each store, fixes both bytes. The cold
+`AnmLoading` comparison of the working-tree change passes **231 B /
+13 fields / zero differences**. Promotion still requires the affected
+consumer audit in [the cache handoff](../.analysis/exact-near-owners/cache-store/NEXT.md).
+The older failed byte-offset control used a different access shape.
+The retained [current controls](../.analysis/exact-near-owners/cache-store/trials.log)
+include both passing offset-first variants and the rejected cursor variant.
 
-The affected scope is 161 exact units in 12 compilation contexts, including
-the Chain, ThreadInf and CoreMath consumers of the logging declaration.
-The current preload, loader-primary constructor and Chain families already
-had fresh cold builds; the other nine contexts were rebuilt for the changed
-inputs. See the final replay (`.analysis/anm-loading-final-replay.log`) and
-selected units (`.analysis/anm-loading-final-affected-units.json`): all
-161 current-input comparisons passed. The current world-update frontier
-also retains only its frame-size byte difference at `+8`
-(strict replay (`.analysis/anm-world-after-loading.json`)).
+The earlier logging-declaration checkpoint passed 161 exact units in 12
+contexts, including Chain, ThreadInf and CoreMath. It is not the scope for
+the texture-cache change. The world-update frontier differed only at its
+frame-size byte `+8` at that earlier checkpoint.
 
 The next-stage target review also settles that resource `+0x124`, currently
 named `isInvalid`, is a **one-based finalization cursor**, not a boolean.
@@ -9964,16 +9960,18 @@ seam copy. The initial/parent coordinate addition order and binary64
 positive-zero Z add are visible in the target. This restores both Z
 literal uses, but it is not a byte match.
 
-JP v1.00a / VC10 RTM, cold `anm-vm-update-frame`: **13,768/13,604B**
-and **434/436** address fields (DIR32 151/150, REL32 283/286), with
+At the scroll checkpoint, JP v1.00a / VC10 RTM cold
+`anm-vm-update-frame` emitted **13,768/13,604 B** with the then-reviewed
+**434/436** address fields (DIR32 151/150, REL32 283/286), and
 frame **0xC4/0xEC**. The remaining folded allocation calls are immediately
 after operand resolution at target `0x0045B743`, `0x0045B79A` and
 `0x0045B7F1`; each allocates 56 bytes per resolved count in its own
 geometry case. The comparison rejects the complete candidate extent.
 All **139 existing exact units across 48 directly affected contexts**
-passed with zero differences. The current extent, full linked field
-inventory and call deltas are in
-`.analysis/anm-interpreter-dispatch/canonical-scroll-observations.json`.
+passed with zero differences. The historical extent and call deltas are
+in `.analysis/anm-interpreter-dispatch/canonical-scroll-observations.json`.
+The current cold owner has **13,772/13,604 B** and **434/458** fields;
+the target inventory now includes 22 more reviewed absolute operands.
 Scope and verification: `affected-exact-units.txt`, `affected-build.log`
 and `affected-results.txt` in the same directory.
 
@@ -11120,11 +11118,11 @@ reject. See `.analysis/enemy-extension-opcodes/curve-canonical/`.
 The four read-only vtable dumps confirm that `+0x0C` is the packet
 initializer and all four overrides end with `RET 4`. `0x004A2BB4` has
 24 slots, with `LaserDataInf::Slot00` in the first slot, **not** a
-destructor. The current LTCG constructor view `LfbLaserBase` uses a
-virtual destructor for its placeholder vtable, while `LaserDataInf`
-models the slot list but includes fields beyond the shared base. Do
-not cast between those views to claim a native factory; unify the
-shared footprint and slot order ahead of constructor integration.
+destructor. The maintained `LfbLaserBase` now declares the shared first
+four slots without a virtual destructor. `LaserDataInf` models the full
+slot list but includes fields beyond the shared prefix; the views are
+not interchangeable whole objects. Reconstructing individual slots or
+matching constructor bodies does not certify a native factory vtable.
 The 1,570B curve initializer uses **prepared** binding at `0x004595F0`
 for its first VM and **resetting** binding at `0x004593B0` for its second.
 See `.analysis/enemy-extension-opcodes/laser-factory/` (`vtables.txt`,
