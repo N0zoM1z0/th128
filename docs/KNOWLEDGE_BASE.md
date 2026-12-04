@@ -17725,6 +17725,17 @@ The complete comparison rejects the local destinations; no exact credit.
 [Canonical summary](../.analysis/exact-near-owners/anm-repair-canonical-summary.txt),
 [packed-case comparison](../.analysis/exact-near-owners/anm-repair-packed-diff.txt).
 
+Reading the `TextureColor8332` bitfields directly in the inline accumulator
+restores the repair owner's `0x50` frame and moves the two incorrect table
+entries to `+0x34C/+0x4F4`, three bytes early each. The total extent, nine
+field positions and format map still agree. The separate 41-byte accumulator
+still passes strict comparison. The 1,774-byte repair owner remains inexact:
+the comparator rejects the table destinations, and its stack slots and loop
+scheduling still differ. Copying the whole 8332 pixel before testing alpha
+regresses to an `0x60` frame and 1,810 bytes.
+[Cold shape](../.analysis/exact-near-owners/anm-repair-8332-fields-cold-shape.txt),
+[scoped replay](../.analysis/exact-near-owners/anm-repair-8332-fields-cold.log).
+
 The four-element array alternative reaches frame 0x50 but loses the early
 ESI/EDI saves and moves the byte-map field back to +87. Using a byte pointer
 for the signed vertical stride emits identical code to the retained form;

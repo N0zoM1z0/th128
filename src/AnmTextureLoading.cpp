@@ -121,10 +121,9 @@ inline void __stdcall AccumulateTextureColor8332(
 {
     if (pixel->alpha != 0)
     {
-        unsigned short value = *reinterpret_cast<const unsigned short *>(pixel);
-        sums[0] += (value >> 5) & 7;
-        sums[1] += (value >> 2) & 7;
-        sums[2] += value & 3;
+        sums[0] += pixel->red;
+        sums[1] += pixel->green;
+        sums[2] += pixel->blue;
         ++*count;
     }
 }
