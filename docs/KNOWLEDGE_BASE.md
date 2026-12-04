@@ -18182,5 +18182,18 @@ manager pointer across the lookup rather than reloading it for allocation.
 Neither is exact. This same provider graph moves the large executor to
 **6216/6204 B**, with the same three missing absolute loads as before, so
 matching a nearby helper's extent alone does not solve the parent owner.
-[Private result comparison](../.analysis/gui-dialog-result/abi-measure.txt),
+The [scoped cold build](../.analysis/gui-dialog-result/canonical-cold.log)
+reproduces both owner measurements. The strict oracle rejects the result's
+field offsets and the capture's PDB extent.
+[Cold comparison details](../.analysis/gui-dialog-result/canonical-measure.txt),
 [executor operand delta](../.analysis/gui-script-executor/result-provider-balance.txt).
+
+Ordering the executor's source cases by attested code entry restores the
+physical order of all 31 primary switch destinations (zero of 465 pairwise
+order differences, down from 158). A low-byte view of the direction input
+then restores the second memory test, taking `Direction` to **6212 B /
+320 fields**. The two animation-manager reloads are still absent. The
+`Lookup` control reaches **6204 B** but moves the choice table ahead of the
+primary table. Relative order, absolute positions, and exactness are
+separate. [Layout comparison](../.analysis/gui-script-executor/layout-owner-balance.txt),
+[direction comparison](../.analysis/gui-script-executor/direction-owner-balance.txt).

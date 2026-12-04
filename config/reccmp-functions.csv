@@ -1026,6 +1026,7 @@ SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::AsDrawNameEntry,0x00436890,function
 PauseMenu::Resume,0x004371B0,function
+th128::BeginDialogueResultScreen,0x00438170,function
 PauseMenu::LeaveTo15,0x004382D0,function
 PauseMenu::LeaveTo1C,0x004391E0,function
 th128::MenuCursorOperators::operator!=,0x00439E10,function
@@ -1040,6 +1041,7 @@ SpResumeAllSoundBuffers,0x00439EF0,function
 Bgm::Pause,0x00439F30,function
 SpCaptureMgr::AllocSlot,0x00439F50,function
 SpVm428::GetSub428Field04,0x00439FC0,function
+th128::ReserveMenuVmCapture,0x00439FD0,function
 th128::GetLocalCalendarTime,0x0043A040,function
 th128::MenuCursorOperators::operator==,0x0043A050,function
 SpGameThread::Get14,0x0043A070,function

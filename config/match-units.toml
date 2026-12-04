@@ -40425,3 +40425,66 @@ linkages = [
   { offset = 6196, type = "DIR32", local = true, target = 0x00424739 },
   { offset = 6200, type = "DIR32", local = true, target = 0x00424758 },
 ]
+
+[units.gui-dialog-result-screen]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GuiDialogResult.cpp"
+support_sources = ["src/GuiDialogExecute.cpp", "src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+output_dir = "build/match-linked/GuiDialogResult"
+entry = "DialogueResultProbe@36"
+functions = ["th128::BeginDialogueResultScreen"]
+symbol = "?BeginDialogueResultScreen@th128@@YAXXZ"
+target_address = 0x00438170
+size = 338
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_SpPauseMgr@@3PAUSpPauseMgr@@A", target = 0x004B8A7C },
+  { offset = 14, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0 },
+  { offset = 19, type = "REL32", symbol = "?AccumulatePlayTime@LfbPlayTimeObj@th128@@QAEXXZ", target = 0x00427420 },
+  { offset = 25, type = "DIR32", symbol = "?g_PrGameThread@@3PAUPrGameThread@@A", target = 0x004B8954 },
+  { offset = 36, type = "DIR32", symbol = "?g_Sp4D33F8@@3IA", target = 0x004D33F8 },
+  { offset = 56, type = "DIR32", symbol = "?g_Sp4D33C0@@3HA", target = 0x004D33C0 },
+  { offset = 82, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 167, type = "DIR32", symbol = "?g_GuiDialogResource@th128@@3PAUAnmResource@@A", target = 0x004D33F0 },
+  { offset = 178, type = "REL32", symbol = "?CreateMenuVm@MenuAnmResource@th128@@QAE?AUAnmId@@H@Z", target = 0x0043A0B0 },
+  { offset = 192, type = "REL32", symbol = "?ReserveMenuVmCapture@th128@@YGXUAnmId@@@Z", target = 0x00439FD0 },
+  { offset = 198, type = "DIR32", symbol = "?g_GuiStageState@th128@@3PAUGuiStageState@1@A", target = 0x004B8950 },
+  { offset = 209, type = "DIR32", symbol = "??_C@_0BB@EAIMFIJA@bgm?1th128_08?4wav?$AA@", target = 0x004A3738 },
+  { offset = 221, type = "REL32", symbol = "?Ow8PlayBgmFile@th128@@YGHHPBD@Z", target = 0x00434880 },
+  { offset = 227, type = "DIR32", symbol = "?g_Ow8SoundFlags@th128@@3IA", target = 0x004D3068 },
+  { offset = 238, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A2FAC },
+  { offset = 243, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 248, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 256, type = "DIR32", symbol = "??_C@_05JLNEMJLN@dummy?$AA@", target = 0x004A2FAC },
+  { offset = 261, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 266, type = "REL32", symbol = "?EnqueueBgmCommand@SoundManager@@QAEXHHPBD@Z", target = 0x00458FF0 },
+  { offset = 272, type = "DIR32", symbol = "?g_Ow8ScoreFile@th128@@3PAUOw8ScoreFile@1@A", target = 0x004B8A88 },
+  { offset = 296, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 308, type = "DIR32", symbol = "?g_Gt4D59E8@@3HA", target = 0x004D59E8 },
+  { offset = 317, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 329, type = "DIR32", symbol = "?g_Gt4D59E8@@3HA", target = 0x004D59E8 },
+]
+
+[units.gui-dialog-menu-vm-capture]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/GuiDialogResult.cpp"
+support_sources = ["src/GuiDialogExecute.cpp", "src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp"]
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+output_dir = "build/match-linked/GuiDialogResult"
+entry = "DialogueResultProbe@36"
+functions = ["th128::ReserveMenuVmCapture"]
+symbol = "?ReserveMenuVmCapture@th128@@YGXUAnmId@@@Z"
+target_address = 0x00439FD0
+size = 103
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 17, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 43, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 52, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 61, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 70, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 87, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 92, type = "REL32", symbol = "?AllocSlot@SpCaptureMgr@@QAEHHHHHHH@Z", target = 0x00439F50 },
+]

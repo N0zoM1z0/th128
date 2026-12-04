@@ -1558,6 +1558,7 @@ th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
 th128::AsciiStartup::ScalarDeletingDestructor
 th128::AwardGuiStageBonus
+th128::BeginDialogueResultScreen
 th128::BindPreparedBulletAnimation
 th128::BulletFrameOwner::ProcessExInstructions
 th128::BulletFrameOwner::ReflectBottomWall
@@ -1708,6 +1709,7 @@ th128::ReadEnemyIntArg
 th128::ReadEnemyIntArg0Ptr
 th128::RegisterPlayerGraze
 th128::ReleaseAsciiInf
+th128::ReserveMenuVmCapture
 th128::ResetFramePlayerState
 th128::RunGameThreadFrame
 th128::RunGameThreadStartup

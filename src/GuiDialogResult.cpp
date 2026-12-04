@@ -1,0 +1,96 @@
+#include "GuiDialogConstruction.hpp"
+#include "GuiStageCleanup.hpp"
+#include "GameThreadHelpers.hpp"
+#include "LowFpuWaveB.hpp"
+#include "MenuAnmResource.hpp"
+#include "OpusWave08.hpp"
+#include "PlayerReplayHelpers.hpp"
+#include "ReplayInitBatch.hpp"
+#include "SupervisorPauseHelpers.hpp"
+
+namespace th128 {
+namespace {
+struct DialogueResultMenu {
+    unsigned int flags;
+    int mode;
+    unsigned char unknown08[8];
+    ZunTimer timer10;
+    ZunTimer timer24;
+    unsigned char unknown38[0x1EC - 0x38];
+    AnmId resultVm;
+    unsigned int unknown1F0;
+    int active;
+    unsigned char unknown1F8[8];
+    int savedInputMode;
+    unsigned char unknown204[0x2D8 - 0x204];
+    float savedTimeScale;
+    AnmResource *resource;
+};
+
+typedef char ResultMenuTimers[(offsetof(DialogueResultMenu, timer10) == 0x10 &&
+                              offsetof(DialogueResultMenu, timer24) == 0x24) ? 1 : -1];
+typedef char ResultMenuFields[(offsetof(DialogueResultMenu, resultVm) == 0x1EC &&
+                              offsetof(DialogueResultMenu, savedTimeScale) == 0x2D8 &&
+                              sizeof(DialogueResultMenu) == 0x2E0) ? 1 : -1];
+
+struct DialogueResultGame {
+    unsigned char unknown00[0x60];
+    unsigned int flags;
+    unsigned char unknown64[0x10];
+    int replayMode;
+};
+
+inline void ResetResultTimer(ZunTimer &timer)
+{
+    timer.Initialize();
+    timer.currentF = 0.0f;
+    timer.current = 0;
+    timer.previous = -1;
+}
+}
+
+// 0x00439FD0: use the menu VM's sprite rectangle to reserve a capture slot.
+void __stdcall ReserveMenuVmCapture(AnmId id)
+{
+    AnmVm *vm = g_AnmManager->GetVmById(id);
+    if (vm == NULL)
+        id.id = 0;
+    const AnmFileEntry *sprite = vm->anmFileEntry;
+    const int texture = sprite->textureIndex;
+    reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
+        texture, (int)sprite->left, (int)sprite->top,
+        (int)sprite->spriteWidth, (int)sprite->spriteHeight);
+}
+
+// 0x00438170: enter the dialogue result screen, or return from a replay.
+void BeginDialogueResultScreen()
+{
+    DialogueResultMenu *menu = reinterpret_cast<DialogueResultMenu *>(g_SpPauseMgr);
+    reinterpret_cast<LfbPlayTimeObj &>(g_RibGameState).AccumulatePlayTime();
+    DialogueResultGame *game = reinterpret_cast<DialogueResultGame *>(g_PrGameThread);
+    if (game->replayMode == 1) {
+        g_Sp4D33C0 = (g_Sp4D33F8 & 0x2000U) ? 2 : 4;
+        return;
+    }
+
+    menu->mode = 0x17;
+    ResetResultTimer(menu->timer10);
+    ResetResultTimer(menu->timer24);
+    game->flags |= 0x10;
+    const AnmId id = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(0x4B);
+    menu->resultVm = id;
+    ReserveMenuVmCapture(id);
+    menu->resource = g_GuiStageState->resource;
+
+    Ow8PlayBgmFile(0, "bgm/th128_08.wav");
+    if (g_Ow8SoundFlags & 0x10)
+        g_SoundManager.EnqueueBgmCommand(4, 0, "dummy");
+    g_SoundManager.EnqueueBgmCommand(2, 0, "dummy");
+    g_Ow8ScoreFile->bgmHeard[9] = 1;
+    menu->active = 1;
+    menu->savedTimeScale = g_TimeScale;
+    g_TimeScale = 1.0f;
+    menu->savedInputMode = g_Gt4D59E8;
+    g_Gt4D59E8 = 1;
+}
+} // namespace th128
