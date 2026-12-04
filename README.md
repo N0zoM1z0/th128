@@ -73,13 +73,12 @@ current blockers and useful failed approaches. The candidate inventory is not
 proven complete; the native Windows product is not yet linked or
 runtime-validated.
 
-Local unfinished experiments and archived build caches are described in the
-handoff's [storage and recovery](docs/RE_HANDOFF.md#storage-and-recovery)
-section. Private candidate passes are separate from the canonical exact ledger.
+See the handoff's [storage and recovery](docs/RE_HANDOFF.md#storage-and-recovery)
+section for retained local experiments and private material that is not carried
+by Git. Private candidate passes are separate from the canonical exact ledger.
 
-Only rebuild and compare affected complete owners and their dependencies.
-Create coherent local checkpoints with the required format
-`gpt-6.1-sol: <English summary>` and preserve existing dirty/untracked work.
+Follow [AGENTS.md](AGENTS.md) for scoped comparisons, local checkpoints,
+and preservation of existing dirty/untracked work.
 `config/build.toml` records open whole-product questions; exact functions do
 not establish that graph.
 

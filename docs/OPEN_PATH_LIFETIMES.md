@@ -1,7 +1,8 @@
 # OpenPath lifetime experiments
 
-For TH128 JP v1.00a / VC10 RTM, the 442/445B OpenPath model remains the
-best retained shared-exit candidate. Recompiling its primary with consistent
+These are private experiments for TH128 JP v1.00a / VC10 RTM, not current
+acceptance evidence. The 442/445B OpenPath model was the preferred shared-exit
+candidate in this comparison. Recompiling its primary with consistent
 archive declarations reproduced all 34 resolved address fields and 243
 normalized byte differences. This is a complete PDB contribution diagnostic,
 not an exact claim. See the [knowledge entry](KNOWLEDGE_BASE.md#openpath-shared-exits-reduce-the-complete-candidate-to-442b-2026-12-02)
@@ -19,7 +20,9 @@ objects. Source, input hashes, complete field observations and the full diff
 are retained under `.analysis/open-path-natural/` as `path-dataflow.cpp`,
 `path-dataflow-consistent-{inputs,observations}.json`,
 `path-dataflow-consistent-diff.txt` and `restored-442-{inputs,observations}.json`.
-The working primary and linked outputs have been restored to the 442B model.
+At the end of this trial the private working files were restored to the
+442B model. Check the [handoff](RE_HANDOFF.md#storage-and-recovery) before
+assuming that its generated outputs are still present.
 
 Earlier screening trials in this continuation used a temporary archive header
 with an extra inline member in only some TUs. Those trials are not qualified

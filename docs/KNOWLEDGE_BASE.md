@@ -1,9 +1,9 @@
 # TH128 working knowledge
 
 Verified findings, blockers and failed approaches worth avoiding.
-Facts here are TH128-local unless marked as a hypothesis. Sections are
-chronological snapshots: old counts, source-presence statements, candidate
-sizes and affected scopes describe their checkpoint. Use the current
+Facts here are TH128-local unless marked as a hypothesis. Sections include
+historical snapshots: old counts, source-presence statements, candidate sizes
+and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
@@ -948,23 +948,21 @@ widened to double, not the exact negation of `kPi`; `AddAngles` keeps its
 initial sum in the x87 register and rounds through the float slot only when a
 wrap adjustment is needed. Both owners replay with zero byte differences.
 
-`ZunTimer::Increment` (`0x00402AC0`, 39 call sites) is exact as an 88-byte
-out-of-line linked-PE member. It uses three DIR32 constant relocations and one
-REL32 `__ftol2_sse` call. Inside the speed window it does `current++;
-currentF += 1.0;`; otherwise `currentF += *gameSpeed; current = (int)currentF;`.
-The body was moved from the header-inline definition to `src/ZunTimer.cpp`
-with `__declspec(noinline)` so the real transition helpers retain their
-original call boundary.
+`ZunTimer::Increment` (`0x00402AC0`, 88B) and `ZunTimer::Add`
+(`0x0046AA20`, 97B) are **not canonical exact**. The old comparisons bound
+binary64 `0.99` to `0x004A6698`, which actually stores binary32 `0.99f`
+widened to double (`3fefae1480000000`). The wrong constant changes the
+branch at equality. Keep the out-of-line `Increment` call boundary used by
+transition helpers; a corrected private trial matched its 88-byte body
+but has not passed the maintained consumer scope.
 
-`ZunTimer::Add` (`0x0046AA20`) now replays as an exact 97-byte LTCG
-contribution. Its four reviewed DIR32/REL32 fields bind the two floating-point
-constants and both `_ftol2_sse` calls; the complete PDB-owned function has
-zero byte differences. The natural C++ implementation preserves the
-target's game-speed tolerance: use an unscaled increment inside `(0.99, 1.01)`,
-otherwise scale by `*gameSpeed`; both branches store the accumulated
-`currentF` before converting it to `current`. The explicit volatile access
-also preserves the aliasing case where `gameSpeed` points at another timer's
-`currentF`. Canonical unit `zun-timer-add`.
+The target's fast `Increment` path advances `current` and `currentF` by
+one; otherwise it adds the game speed and converts the rounded result.
+`Add` applies the multiplier only outside the same speed window and
+stores the updated `currentF` before conversion in both arms. The earlier
+volatile-based trial matched the store schedule with the wrong literal;
+it is not a natural, accepted repair. Units `zun-timer-increment` and
+`zun-timer-add` remain frontiers.
 
 `MenuCursor::Move` (`0x0046A970`, 99 call sites) is exact on the first
 try as a plain member: LTCG gives it the original's `EAX` receiver from a
@@ -9999,9 +9997,9 @@ one interpreter. Direct hash-attested review:
   wrapper at `0x00417FE0`. The generic context runner's draft does not
   reconstruct this large game-command body.
 
-Only the generic runner now has a maintained source-present frontier mapping
-(`ecl-run-main`); the enemy extension body remains unmapped. These observations
-supply no exact or native-product credit.
+At this checkpoint only the generic runner had a maintained mapping
+(`ecl-run-main`). The enemy extension now has a maintained frontier in
+`src/EnemyExtension.cpp` (`enemy-extension-dispatch`). Neither is exact.
 
 The clean generic-runner context uses a minimal caller of real `RunAllContexts`
 and compiles the maintained runner, [ECL math providers](../src/EclRunMath.cpp)
