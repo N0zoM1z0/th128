@@ -10450,6 +10450,15 @@ does not certify the rest of the vtable or the dispatcher's code.
   and does not match the complete dispatcher. See
   [field review](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/field-attestation.txt)
   and [private link](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/relink.log).
+- The dispatcher's instruction-context float reads are distinct from its
+  `ReadEnemyFloatArg` calls. All **36** direct calls to `0x0046FF70` use the
+  active ECL context as receiver and take the operand index in ECX; the
+  Hermite arms preserve the order `3,4,1,2,5,6`. The canonical caller binds
+  `EclRunContext::GetFloatArg`, a separate source view of the already exact
+  182-byte `EclContext::GetFloatArg` target. The review also binds nine
+  `_memset` and nine `__ftol2_sse` calls to their pinned CRT entries, not to
+  new authored functions. See the
+  [51 new call fields](../.analysis/enemy-extension-opcodes/dispatch-field-review/ecl-crt-call-review.txt).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
