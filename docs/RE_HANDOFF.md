@@ -49,6 +49,7 @@ rather than overwriting a maintained TU with an old copy.
 | Title frame `0x00445770` and Music Room `0x0044E9A0` | **1,180/1,180B**, 97/97 fields but only 23 matching offset/type pairs; Music Room **2,356/2,480B**, 86/87. The 10B title callback is exact. Latest cold results: `.analysis/owner-44e9a0/title-entry/bgm-canonical.log`. |
 | Title replay-save mode `0x0044DF00` | Private **1,400/1,480B**, 71/75 fields. Preview factory `0x004410F0` **196/177B**; existing replay destructor view `0x00440E80` **373/373B**, 37/38 fields, nonexact. Continue the genuine replay lifetime and input-read paths. `.analysis/owner-44e9a0/replay-select/NEXT.md` |
 | Ending interpreter `0x00413A20` | **1,696/1,696B**, 88 fields, first field-placement difference in wait opcode 6 (+610/+609); the timer tail now agrees. The 714B state constructor still differs in the first ANM ID forwarding. Compare `.analysis/exact-near-owners/{ending-timer-canonical-diff,ending-wait-blocks}.txt` before changing either owner. |
+| ANM transparent-pixel repair `0x004645F0` | **1,774/1,774B**, all nine field positions and the format-byte map now agree. The 4444 and 8332 table destinations are still early by 5 and 13 bytes; frame `0x58/0x50`. Start with `.analysis/exact-near-owners/anm-repair-packed-diff.txt`; the 8888 loop has the right length, and the other three need different row/column and packing lifetimes. |
 
 To inspect a retained exact comparison without compiling, use the relevant
 unit. For generic ECL or title work, respectively:

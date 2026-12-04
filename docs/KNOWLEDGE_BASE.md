@@ -17712,3 +17712,25 @@ Using the real rank getter in `0x204` restores two reads via two calls
 that are absent in the target. Do not retain that or add a volatile load.
 [Indexed counts](../.analysis/enemy-extension-opcodes/rank-indexed-counts/cases.asm),
 [getter trial](../.analysis/enemy-extension-opcodes/rank-speed-accessor/cases.asm).
+
+## ANM transparent-pixel repair: preserve the per-texel accumulator
+
+TH128 JP v1.00a / VC10 RTM `/GL`, `0x004645F0`: grouping neighbor count
+and RGB totals in `NeighborColorSum` restores the three pre-COM register
+saves, cookie and surface-description positions, and the byte-map reference
+at +89. The complete 1,774-byte contribution has all nine field positions
+and the 30-byte format map correct. The 4444/8332 entries still land at
++0x34A/+0x4EA instead of +0x34F/+0x4F7, and the frame is 0x58 vs 0x50.
+The complete comparison rejects the local destinations; no exact credit.
+[Canonical summary](../.analysis/exact-near-owners/anm-repair-canonical-summary.txt),
+[packed-case comparison](../.analysis/exact-near-owners/anm-repair-packed-diff.txt).
+
+The four-element array alternative reaches frame 0x50 but loses the early
+ESI/EDI saves and moves the byte-map field back to +87. Using a byte pointer
+for the signed vertical stride emits identical code to the retained form;
+copying the packed destination texel before editing channels moves two
+field positions away from the target. The retained accumulator is local
+per texel and does not change the four separately exact neighbor helpers.
+All 15 affected exact units passed across TextureLoading, Finalization and
+HelpInf. [Scoped cold replay](../.analysis/exact-near-owners/anm-repair-cold.log),
+[frontier results](../.analysis/exact-near-owners/anm-repair-frontiers.log).

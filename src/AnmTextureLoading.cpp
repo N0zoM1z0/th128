@@ -138,7 +138,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     surface->GetDesc(&desc);
     D3DLOCKED_RECT locked;
     surface->LockRect(&locked, 0, 0);
-    unsigned int sums[3];
+    struct NeighborColorSum
+    {
+        unsigned int sums[3];
+        unsigned int count;
+    };
     switch (desc.Format)
     {
     case D3DFMT_UNKNOWN:
@@ -152,27 +156,28 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
             {
                 if (pixel->alpha == 0)
                 {
-                    sums[0] = sums[1] = sums[2] = 0;
-                    unsigned int count = 0;
+                    NeighborColorSum channels;
+                    channels.sums[0] = channels.sums[1] = channels.sums[2] = 0;
+                    channels.count = 0;
                     if (x > 0)
-                        AnmHelpers::AccumulateTextureColor8888(sums, pixel - 1, &count);
+                        AnmHelpers::AccumulateTextureColor8888(channels.sums, pixel - 1, &channels.count);
                     if (x < desc.Width - 1)
-                        AnmHelpers::AccumulateTextureColor8888(sums, pixel + 1, &count);
+                        AnmHelpers::AccumulateTextureColor8888(channels.sums, pixel + 1, &channels.count);
                     if (y > 0)
-                        AnmHelpers::AccumulateTextureColor8888(sums,
-                            pixel - locked.Pitch / 4, &count);
+                        AnmHelpers::AccumulateTextureColor8888(channels.sums,
+                            pixel - locked.Pitch / 4, &channels.count);
                     if (y < desc.Height - 1)
-                        AnmHelpers::AccumulateTextureColor8888(sums,
-                            pixel + locked.Pitch / 4, &count);
-                    if (count > 1)
+                        AnmHelpers::AccumulateTextureColor8888(channels.sums,
+                            pixel + locked.Pitch / 4, &channels.count);
+                    if (channels.count > 1)
                     {
-                        sums[0] /= count;
-                        sums[1] /= count;
-                        sums[2] /= count;
+                        channels.sums[0] /= channels.count;
+                        channels.sums[1] /= channels.count;
+                        channels.sums[2] /= channels.count;
                     }
-                    pixel->red = static_cast<unsigned char>(sums[0]);
-                    pixel->green = static_cast<unsigned char>(sums[1]);
-                    pixel->blue = static_cast<unsigned char>(sums[2]);
+                    pixel->red = static_cast<unsigned char>(channels.sums[0]);
+                    pixel->green = static_cast<unsigned char>(channels.sums[1]);
+                    pixel->blue = static_cast<unsigned char>(channels.sums[2]);
                 }
             }
         }
@@ -188,27 +193,30 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
             {
                 if (pixel->alpha == 0)
                 {
-                    sums[0] = sums[1] = sums[2] = 0;
-                    unsigned int count = 0;
+                    NeighborColorSum channels;
+                    channels.sums[0] = channels.sums[1] = channels.sums[2] = 0;
+                    channels.count = 0;
                     if (x > 0)
-                        AnmHelpers::AccumulateTextureColor1555(sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
+                        AnmHelpers::AccumulateTextureColor1555(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel - 1), &channels.count);
                     if (x < desc.Width - 1)
-                        AnmHelpers::AccumulateTextureColor1555(sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);
+                        AnmHelpers::AccumulateTextureColor1555(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel + 1), &channels.count);
                     if (y > 0)
-                        AnmHelpers::AccumulateTextureColor1555(sums,
-                            reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &count);
+                        AnmHelpers::AccumulateTextureColor1555(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &channels.count);
                     if (y < desc.Height - 1)
-                        AnmHelpers::AccumulateTextureColor1555(sums,
-                            reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &count);
-                    if (count > 1)
+                        AnmHelpers::AccumulateTextureColor1555(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &channels.count);
+                    if (channels.count > 1)
                     {
-                        sums[0] /= count;
-                        sums[1] /= count;
-                        sums[2] /= count;
+                        channels.sums[0] /= channels.count;
+                        channels.sums[1] /= channels.count;
+                        channels.sums[2] /= channels.count;
                     }
-                    pixel->red = static_cast<unsigned char>(sums[0]);
-                    pixel->green = static_cast<unsigned char>(sums[1]);
-                    pixel->blue = static_cast<unsigned char>(sums[2]);
+                    pixel->red = static_cast<unsigned char>(channels.sums[0]);
+                    pixel->green = static_cast<unsigned char>(channels.sums[1]);
+                    pixel->blue = static_cast<unsigned char>(channels.sums[2]);
                 }
             }
         }
@@ -224,27 +232,30 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
             {
                 if (pixel->alpha == 0)
                 {
-                    sums[0] = sums[1] = sums[2] = 0;
-                    unsigned int count = 0;
+                    NeighborColorSum channels;
+                    channels.sums[0] = channels.sums[1] = channels.sums[2] = 0;
+                    channels.count = 0;
                     if (x > 0)
-                        AnmHelpers::AccumulateTextureColor4444(sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
+                        AnmHelpers::AccumulateTextureColor4444(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel - 1), &channels.count);
                     if (x < desc.Width - 1)
-                        AnmHelpers::AccumulateTextureColor4444(sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);
+                        AnmHelpers::AccumulateTextureColor4444(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel + 1), &channels.count);
                     if (y > 0)
-                        AnmHelpers::AccumulateTextureColor4444(sums,
-                            reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &count);
+                        AnmHelpers::AccumulateTextureColor4444(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &channels.count);
                     if (y < desc.Height - 1)
-                        AnmHelpers::AccumulateTextureColor4444(sums,
-                            reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &count);
-                    if (count > 1)
+                        AnmHelpers::AccumulateTextureColor4444(channels.sums,
+                            reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &channels.count);
+                    if (channels.count > 1)
                     {
-                        sums[0] /= count;
-                        sums[1] /= count;
-                        sums[2] /= count;
+                        channels.sums[0] /= channels.count;
+                        channels.sums[1] /= channels.count;
+                        channels.sums[2] /= channels.count;
                     }
-                    pixel->red = static_cast<unsigned char>(sums[0]);
-                    pixel->green = static_cast<unsigned char>(sums[1]);
-                    pixel->blue = static_cast<unsigned char>(sums[2]);
+                    pixel->red = static_cast<unsigned char>(channels.sums[0]);
+                    pixel->green = static_cast<unsigned char>(channels.sums[1]);
+                    pixel->blue = static_cast<unsigned char>(channels.sums[2]);
                 }
             }
         }
@@ -260,27 +271,28 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
             {
                 if (pixel->alpha == 0)
                 {
-                    sums[0] = sums[1] = sums[2] = 0;
-                    unsigned int count = 0;
+                    NeighborColorSum channels;
+                    channels.sums[0] = channels.sums[1] = channels.sums[2] = 0;
+                    channels.count = 0;
                     if (x > 0)
-                        AnmHelpers::AccumulateTextureColor8332(sums, pixel - 1, &count);
+                        AnmHelpers::AccumulateTextureColor8332(channels.sums, pixel - 1, &channels.count);
                     if (x < desc.Width - 1)
-                        AnmHelpers::AccumulateTextureColor8332(sums, pixel + 1, &count);
+                        AnmHelpers::AccumulateTextureColor8332(channels.sums, pixel + 1, &channels.count);
                     if (y > 0)
-                        AnmHelpers::AccumulateTextureColor8332(sums,
-                            pixel - locked.Pitch / 2, &count);
+                        AnmHelpers::AccumulateTextureColor8332(channels.sums,
+                            pixel - locked.Pitch / 2, &channels.count);
                     if (y < desc.Height - 1)
-                        AnmHelpers::AccumulateTextureColor8332(sums,
-                            pixel + locked.Pitch / 2, &count);
-                    if (count > 1)
+                        AnmHelpers::AccumulateTextureColor8332(channels.sums,
+                            pixel + locked.Pitch / 2, &channels.count);
+                    if (channels.count > 1)
                     {
-                        sums[0] /= count;
-                        sums[1] /= count;
-                        sums[2] /= count;
+                        channels.sums[0] /= channels.count;
+                        channels.sums[1] /= channels.count;
+                        channels.sums[2] /= channels.count;
                     }
-                    pixel->red = static_cast<unsigned char>(sums[0]);
-                    pixel->green = static_cast<unsigned char>(sums[1]);
-                    pixel->blue = static_cast<unsigned char>(sums[2]);
+                    pixel->red = static_cast<unsigned char>(channels.sums[0]);
+                    pixel->green = static_cast<unsigned char>(channels.sums[1]);
+                    pixel->blue = static_cast<unsigned char>(channels.sums[2]);
                 }
             }
         }
