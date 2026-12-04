@@ -11435,6 +11435,19 @@ the correct symbol at those offsets. Use getter identity plus opcode, not
 position alone, to align cases before changing control flow. No exact credit.
 [Attested ranges and call inventory](../.analysis/enemy-extension-opcodes/dispatch-field-review/).
 
+The integer difficulty table now reaches the `0x1B2` writeback for both
+higher difficulty slots, as at `0x0041C132` in the target. The fourth decoded
+value remains live in ESI across the inner switch, and the `0x1B0..0x1B2`
+group follows the float interpolation case `0x1AF`. For the 131-byte
+`0x1B3` block, aligned address/control operands improve **11 → 13** and
+ordinary differences **38 → 26**. The complete dispatcher emits
+**18,672/18,784 B** with 833 candidate fields; it still fails on extent.
+All four existing exact owners in the same compilation context pass.
+The float store is shared with `0x11B` on the target; explicit float value
+and pointer variants add spills or address setup and fail to share FSTP.
+[Block evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-difficulty-local.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-tail-scoped-cold.log).
+
 ### Proximity cancellation supplies two real prepared-bind calls
 
 The 384-byte owner at `0x0040A990` changes a live bullet to type 25/color 0,

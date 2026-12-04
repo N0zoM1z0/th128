@@ -513,6 +513,7 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     EnemyShooter *selectedShooter;
     float firstSpeed;
     int secondSpeedIndex;
+    int rankIntegerResult;
     switch (opcode)
     {
 case 0x109:
@@ -1442,14 +1443,14 @@ case 0x1b3:
     const int easy = ReadEnemyIntArg(1, this);
     const int normal = ReadEnemyIntArg(2, this);
     const int hard = ReadEnemyIntArg(3, this);
-    const int higher = ReadEnemyIntArg(4, this);
+    rankIntegerResult = ReadEnemyIntArg(4, this);
     switch (g_Difficulty)
     {
     case 0: *ReadEnemyIntArg0Ptr(this) = easy; break;
     case 1: *ReadEnemyIntArg0Ptr(this) = normal; break;
     case 2: *ReadEnemyIntArg0Ptr(this) = hard; break;
     case 3:
-    case 4: *ReadEnemyIntArg0Ptr(this) = higher; break;
+    case 4: goto StoreRankInteger;
     }
     break;
 }
@@ -1469,48 +1470,6 @@ case 0x1b4:
     }
     break;
 }
-case 0x1b0:
-    if (g_Rank >= 512)
-        goto RankIntUpper;
-    goto RankIntLower;
-case 0x1b1:
-    if (g_Rank >= 600)
-    {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(4, this);
-    }
-    else if (g_Rank >= 200)
-    {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(3, this);
-    }
-    else if (g_Rank >= -200)
-    {
-RankIntUpper:
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(2, this);
-    }
-    else if (g_Rank >= -400)
-    {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(1, this);
-    }
-    else
-    {
-RankIntLower:
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(0, this);
-    }
-    break;
-case 0x1b2:
-{
-    const int start = ReadEnemyIntArg(1, this);
-    const int end = ReadEnemyIntArg(2, this);
-    const int value = start + ((end - start) * (g_Rank + 1024)) / 2048;
-    *ReadEnemyIntArg0Ptr(this) = value;
-    break;
-}
-
 case 0x1f4:
 {
     const int id = ReadEnemyIntArg(0, this);
@@ -2202,6 +2161,50 @@ case 0x1af:
     *ReadEnemyFloatArgPtr(0, this) = result;
     break;
 }
+
+case 0x1b0:
+    if (g_Rank >= 512)
+        goto RankIntUpper;
+    goto RankIntLower;
+case 0x1b1:
+    if (g_Rank >= 600)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(4, this);
+    }
+    else if (g_Rank >= 200)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(3, this);
+    }
+    else if (g_Rank >= -200)
+    {
+RankIntUpper:
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(2, this);
+    }
+    else if (g_Rank >= -400)
+    {
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(1, this);
+    }
+    else
+    {
+RankIntLower:
+        int *destination = ReadEnemyIntArg0Ptr(this);
+        *destination = ReadEnemyIntArg(0, this);
+    }
+    break;
+case 0x1b2:
+{
+    const int start = ReadEnemyIntArg(1, this);
+    const int end = ReadEnemyIntArg(2, this);
+    rankIntegerResult = start + ((end - start) * (g_Rank + 1024)) / 2048;
+    goto StoreRankInteger;
+}
+StoreRankInteger:
+    *ReadEnemyIntArg0Ptr(this) = rankIntegerResult;
+    break;
 
 case 0x1bd:
     LfbCancelAllLasers();
