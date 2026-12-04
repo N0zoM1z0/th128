@@ -48,6 +48,7 @@ rather than overwriting a maintained TU with an old copy.
 | Bullet EX `0x00409A90` and frame `0x00408640` | Canonical EX **3,808/3,680B**, 84/85; private live scalar-reset context **3,804B**. Private frame **1,812/1,804B**, 63/63. Delay edge is exact independently. Move-to has a 409B private zero-diff trial, but the genuine title-registration link emits 383B. Do not force an address escape to accept it. `.analysis/bullet-ex-dispatch/NEXT.md`, `.analysis/owner-44e9a0/NEXT.md` |
 | Title frame `0x00445770` and Music Room `0x0044E9A0` | **1,180/1,180B**, 97/97 fields but only 23 matching offset/type pairs; Music Room **2,356/2,480B**, 86/87. The 10B title callback is exact. Latest cold results: `.analysis/owner-44e9a0/title-entry/bgm-canonical.log`. |
 | Title replay-save mode `0x0044DF00` | Private **1,400/1,480B**, 71/75 fields. Preview factory `0x004410F0` **196/177B**; existing replay destructor view `0x00440E80` **373/373B**, 37/38 fields, nonexact. Continue the genuine replay lifetime and input-read paths. `.analysis/owner-44e9a0/replay-select/NEXT.md` |
+| Ending interpreter `0x00413A20` | **1,696/1,696B**, 88 fields, first field-placement difference in wait opcode 6 (+610/+609); the timer tail now agrees. The 714B state constructor still differs in the first ANM ID forwarding. Compare `.analysis/exact-near-owners/{ending-timer-canonical-diff,ending-wait-blocks}.txt` before changing either owner. |
 
 To inspect a retained exact comparison without compiling, use the relevant
 unit. For generic ECL or title work, respectively:

@@ -204,12 +204,14 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
         state->instruction = Next(state->instruction);
     }
     ZunTimer &timer = state->instructionTimer;
-    timer.previous = timer.current;
-    if (*timer.gameSpeed > 0.9900000095367431640625 && *timer.gameSpeed < 1.01f) {
-        ++timer.current;
-        timer.currentF = (float)(timer.currentF + 1.0);
+    int current = timer.current;
+    const float *speed = timer.gameSpeed;
+    timer.previous = current;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        timer.current = ++current;
+        timer.currentF = (float)(1.0 + timer.currentF);
     } else {
-        const float next = timer.currentF + *timer.gameSpeed;
+        const float next = *speed + timer.currentF;
         timer.currentF = next;
         timer.current = (int)next;
     }
