@@ -879,9 +879,11 @@ LfbCancelAllLasers,0x0042A740,function
 LmLaserMgr::CancelInCircle,0x0042A7C0,function
 LmLaserMgr::CancelAll,0x0042A820,function
 LmLaserMgr::CheckAll30,0x0042A850,function
+th128::Ow20LaserThreeVm::Slot03,0x0042A890,function
 ZcaGetBulletParam32,0x0042ABD0,function
 LaserA::MoveStep,0x0042BA20,function
 LmRet0_42C170,0x0042C170,function
+th128::Ow20LaserInfinite::Slot03,0x0042D550,function
 LmRet0_42DB90,0x0042DB90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
 th128::Ow20LaserTwoVm::Slot03,0x0042F100,function

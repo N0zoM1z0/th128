@@ -11152,6 +11152,27 @@ trial is not the canonical factory. Evidence:
 `.analysis/enemy-extension-opcodes/laser-factory/` (`beam-tail-hypotheses.c`,
 `curve-init.txt`, `live-constructors/{typed-tail,packet-first,layout-canonical.log}`).
 
+### Line and infinite laser launch use the same prepared binder
+
+JP v1.00a / VC10 RTM `/GL`: the mode-0 initializer (`0x0042A890`, 823 B,
+19 fields) is slot 3 of `Ow20LaserThreeVm` at `0x004A2C28`; the mode-1
+initializer (`0x0042D550`, 540 B, 13 fields) is slot 3 of
+`Ow20LaserInfinite` at `0x004A2CF8`. `src/LaserLaunch.cpp` copies each full
+packet to its embedded state. Both paths install the real `0x0042ABD0`
+resolver and owner into VM0 before the prepared bind, then use the resetting
+binder for the second VM. The line path binds a third VM without the stop
+event, resets its launch timers, and initializes position and polar velocity.
+The infinite path sets width to 2.0f and takes the motion ID from its packet.
+Both retain the XY-only polar provider; they do not clear Z during the
+optional position offset.
+
+Cold `LaserLaunch` comparison: **766/823 B** for line and **487/540 B**
+for infinite, both strict extent rejects. The real factory link recovers
+all target call identities, including the two prepared binds, but does
+not give the binder an aligned frame. The line candidate repeats the
+scale address where the target keeps one binding live across all three
+timers. See the [target field review and scoped comparison](../.analysis/bullet-ex-dispatch/prepared-binder/).
+
 ### Live curve initialization and its interval samplers
 
 JP v1.00a / VC10 RTM `/GL`: `src/LaserCurveInit.cpp` reconstructs the
