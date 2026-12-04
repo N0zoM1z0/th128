@@ -118,8 +118,6 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *pool, EnemyShooter *
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
-extern int __stdcall CancelEnemyBulletsInCircle(const CoreFloat3 *, float); // 0x0040C190
-extern int __stdcall CancelEnemyBulletsInCirclePeer(const CoreFloat3 *, float); // 0x0040C3A0
 
 namespace {
 const double unchangedMotionThreshold = -999999.0;

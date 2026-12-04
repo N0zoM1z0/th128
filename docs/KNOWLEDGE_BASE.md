@@ -10884,6 +10884,23 @@ emits **385/385B**, but its second manager load is at field `+102` instead
 of `+113` and ordinary bytes differ. Evidence:
 `.analysis/enemy-extension-opcodes/box-cancel-{owner,canonical}/`.
 
+### Circle cancellation shares the bullet state-4 transition
+
+JP v1.00a / VC10 RTM `/GL`: `0x0040C190` and `0x0040C3A0` scan active
+bullets against a circle expanded by half the X hitbox. Only `0x0040C3A0`
+checks cooldown. Both use the same VM interrupts, optional cancel effect,
+half-speed drift and age reset as `0x0040C5B0`. The dispatcher now calls
+both implementations rather than address-only declarations.
+
+The canonical circle owners emit **466/515B** and **478/528B**. Each has
+all nine linkage identities, but only two fields at their target offsets.
+The rotated-box owner stays **594/640B**. The independent 28B packet
+constructor and 11B hook replay exactly with the new callees. In the
+canonical dispatcher, `0x10D` still duplicates the animation finalizer;
+its 76B shared-tail shape in the private caller link depends on the link
+context and is not exactness evidence. See
+`.analysis/enemy-extension-opcodes/circle-cancel-{canonical,owners}/`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

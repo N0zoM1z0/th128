@@ -230,6 +230,8 @@ th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
 Bullet::StartCancel,0x0040BFC0,function
+th128::CancelEnemyBulletsInCircle,0x0040C190,function
+th128::CancelEnemyBulletsInCirclePeer,0x0040C3A0,function
 th128::CancelEnemyBulletsInRotatedBox,0x0040C5B0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function

@@ -1566,6 +1566,8 @@ th128::Bz2LzssAddString
 th128::CalcAsciiFrame
 th128::CalcAsciiPopups
 th128::CancelBulletImmediately
+th128::CancelEnemyBulletsInCircle
+th128::CancelEnemyBulletsInCirclePeer
 th128::CancelEnemyBulletsInRotatedBox
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
