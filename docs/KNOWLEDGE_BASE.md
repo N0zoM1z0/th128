@@ -1483,14 +1483,16 @@ belonged to a support object. The canonical constructor unit now follows
 the actual primary contribution, without additional exact credit.
 Constructor replay (`.analysis/anm-inline-ctor-final-exact.json`).
 
-Two loading owners remain frontiers. `LoadAnm` is 511 vs 515 bytes: the
-compiler rotates the target's loop-top null test into its backedge check.
-Initializing `textureIndex` before allocation and inlining the constructor
-fixed the earlier local lifetime and call differences. Rewriting the traversal as an explicit
-infinite loop did not retain the missing physical test.
-Current loader diagnostic (`.analysis/anm-load-slot-explicit-loop-diff.txt`).
-The strict unit also rejects its short primary contribution before comparing
-fields (extent rejection (`.analysis/anm-load-slot-final-frontier.stderr`)).
+`LoadAnm` is still **511/515 B**: the compiler rotates the target's
+loop-top null test into its backedge check. All 22 target linkage operands
+are reviewed: the initial 16 retain their offsets; the cache call, corrupt
+archive diagnostic and later cookie checks are four bytes early. The four
+string operands were also checked through their NUL terminators. An outer
+header-success branch, nested cache-success branch, and a common source
+error exit all retain the same short candidate. The strict comparison
+still rejects extent before comparing fields.
+[Current target and binding review](../.analysis/exact-near-owners/cache-store/load-anm-attested-fields.txt),
+[branch controls](../.analysis/exact-near-owners/cache-store/load-anm-trials.log).
 A controlled cold build using a pointer-width integer address sum in
 `NextAnmEntry` still emits the same 511-byte candidate; pointer arithmetic
 versus integer wraparound does not explain this loop shape.
