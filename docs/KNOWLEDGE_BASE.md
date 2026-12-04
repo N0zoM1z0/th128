@@ -17736,6 +17736,16 @@ regresses to an `0x60` frame and 1,810 bytes.
 [Cold shape](../.analysis/exact-near-owners/anm-repair-8332-fields-cold-shape.txt),
 [scoped replay](../.analysis/exact-near-owners/anm-repair-8332-fields-cold.log).
 
+Using the bitfields for 1555 and 4444 too restores all five table
+entries, including `+0x34F` and `+0x4F7`. Sharing the row and column
+counters across formats reduces the remaining ordinary differences from
+123 to 115. The cold comparator replays all nine fields for the complete
+1,774-byte owner; the remaining differences are mostly stack slots, plus
+loop-tail stores and the 8332 row setup. The separate packed accumulators
+remain exact, but the repair owner does not.
+[Strict comparison](../.analysis/exact-near-owners/anm-repair-packed-layout-canonical.json),
+[scoped replay](../.analysis/exact-near-owners/anm-repair-packed-layout-cold.log).
+
 The four-element array alternative reaches frame 0x50 but loses the early
 ESI/EDI saves and moves the byte-map field back to +87. Using a byte pointer
 for the signed vertical stride emits identical code to the retained form;

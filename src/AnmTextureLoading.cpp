@@ -93,12 +93,12 @@ inline void __stdcall AccumulateTextureColor8888(
 inline void __stdcall AccumulateTextureColor1555(
     unsigned int *sums, const unsigned short *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if ((value & 0x8000) != 0)
+    const TextureColor1555 &color = *reinterpret_cast<const TextureColor1555 *>(pixel);
+    if (color.alpha != 0)
     {
-        sums[0] += (value >> 10) & 31;
-        sums[1] += (value >> 5) & 31;
-        sums[2] += value & 31;
+        sums[0] += color.red;
+        sums[1] += color.green;
+        sums[2] += color.blue;
         ++*count;
     }
 }
@@ -106,12 +106,12 @@ inline void __stdcall AccumulateTextureColor1555(
 inline void __stdcall AccumulateTextureColor4444(
     unsigned int *sums, const unsigned short *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if ((value & 0xF000) != 0)
+    const TextureColor4444 &color = *reinterpret_cast<const TextureColor4444 *>(pixel);
+    if (color.alpha != 0)
     {
-        sums[0] += (value >> 8) & 15;
-        sums[1] += (value >> 4) & 15;
-        sums[2] += value & 15;
+        sums[0] += color.red;
+        sums[1] += color.green;
+        sums[2] += color.blue;
         ++*count;
     }
 }
@@ -142,16 +142,17 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
         unsigned int sums[3];
         unsigned int count;
     };
+    unsigned int x, y;
     switch (desc.Format)
     {
     case D3DFMT_UNKNOWN:
     case D3DFMT_A8R8G8B8:
     {
-        for (unsigned int y = 0; y < desc.Height; ++y)
+        for (y = 0; y < desc.Height; ++y)
         {
             TextureColor8888 *pixel = reinterpret_cast<TextureColor8888 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (unsigned int x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++x, ++pixel)
             {
                 if (pixel->alpha == 0)
                 {
@@ -184,11 +185,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A1R5G5B5:
     {
-        for (unsigned int y = 0; y < desc.Height; ++y)
+        for (y = 0; y < desc.Height; ++y)
         {
             TextureColor1555 *pixel = reinterpret_cast<TextureColor1555 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (unsigned int x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++x, ++pixel)
             {
                 if (pixel->alpha == 0)
                 {
@@ -223,11 +224,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A4R4G4B4:
     {
-        for (unsigned int y = 0; y < desc.Height; ++y)
+        for (y = 0; y < desc.Height; ++y)
         {
             TextureColor4444 *pixel = reinterpret_cast<TextureColor4444 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (unsigned int x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++x, ++pixel)
             {
                 if (pixel->alpha == 0)
                 {
@@ -262,11 +263,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A8R3G3B2:
     {
-        for (unsigned int y = 0; y < desc.Height; ++y)
+        for (y = 0; y < desc.Height; ++y)
         {
             TextureColor8332 *pixel = reinterpret_cast<TextureColor8332 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (unsigned int x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++x, ++pixel)
             {
                 if (pixel->alpha == 0)
                 {
