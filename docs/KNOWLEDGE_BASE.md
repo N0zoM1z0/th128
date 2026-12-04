@@ -11403,6 +11403,22 @@ and staging the layer-speed branch did not improve the whole comparison.
 [Local block comparison](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-block.txt),
 [scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-cold.log).
 
+### Proximity cancellation supplies two real prepared-bind calls
+
+The 384-byte owner at `0x0040A990` changes a live bullet to type 25/color 0,
+reads the mutable launch record, and resets and binds the main and optional
+shadow VMs. Its sole caller is `Ow2Enemy::CancelNearbyBullets`, which is
+address-taken in slot 3 at `0x004B1E60` of the five-entry after-script table.
+The enemy extension interpreter reads that table in opcodes 0x211, 0x216
+and 0x218. This is a real registration path for the caller's ECX boundary;
+the old probe's pointer escape is not a substitute for reconstructing it.
+
+The complete owner has 25 reviewed fields, including its seven-entry sprite
+switch. A private VC10 RTM `/GL` relink with the genuine caller and VM reset
+restores both ESI reset calls and emits 392/384 B. The caller in that link
+still emits 144/134 B, and the prepared binder stays 242/246 B. No exact
+credit. [Target, fields and relink evidence](../.analysis/bullet-ex-dispatch/cancel-type25/NEXT.md).
+
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 
 JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at
