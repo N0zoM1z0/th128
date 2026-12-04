@@ -29,7 +29,7 @@ RTM (`cl 16.00.30319.01`, `link 10.00.30319.01`), and direct target-attested
 with `taskset -c 0 nice -n 10`; the Ghidra heap is 768 MiB. Do not start
 a second producer for a context already being replayed.
 
-## In-flight checkpoints
+## Checkpoint status
 
 Check these first. The two replay selections are disjoint; use the actual
 logs and current receipts rather than assuming a recorded PID is still live.
@@ -50,14 +50,13 @@ done
   promote it; do not rerun passing contexts unnecessarily. `LoadAnm`
   remains **511/515 B**, 16 of 22 fields at their target positions; its
   optimized backedge still removes the physical loop-top null test.
-- **Prepared binder `0x004595F0`:** uncommitted `src/AnmBindPrepared.cpp`
-  and the `bullet-bind-prepared-animation` recipe recover the low-word
-  file ID transfer, preserving EDI and the EDX zero. The cold candidate is
-  **233/246 B**, with four fields but the wrong prologue; the verified
-  87-byte subspan is not an exact owner. Four existing exact consumers in
-  `EnemyExtension` passed. Check `.analysis/bullet-ex-dispatch/prepared-binder/NEXT.md`
-  and the remaining laser contexts before checkpointing. The separately
-  cold-built `LaserLaunch` recipe also uses the new binder.
+- **Prepared binder `0x004595F0`:** the low-word file ID transfer and
+  the `bullet-bind-prepared-animation` frontier are checkpointed. Four
+  existing exact units passed and 23 frontiers were compared across nine
+  affected contexts, including `LaserLaunch`. The candidate is **233/246 B**,
+  with four fields but the wrong prologue; its 87-byte matching subspan
+  is not an exact owner. See the
+  [audit](../.analysis/bullet-ex-dispatch/prepared-binder/handoff-replay-audit.txt).
 
 ## Next hard owners
 
