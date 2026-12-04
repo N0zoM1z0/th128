@@ -152,7 +152,7 @@ struct AnmVm
     unsigned int stateFlags;                // +0x4B4, bit 6 set by reset
     unsigned char unknown4B8[4];
     int (__fastcall *extraDataUpdateCallback)(AnmVm *); // +0x4BC
-    void (__fastcall *extraDataDrawCallback)(AnmVm *);   // +0x4C0
+    int (__fastcall *extraDataDrawCallback)(AnmVm *);  // +0x4C0
     void (__fastcall *onDestroyCallback)(AnmVm *);       // +0x4C4
     void (__fastcall *stopCallback)(AnmVm *, int);       // +0x4C8
     unsigned char unknown4CC[0x4DC - 0x4CC];
@@ -168,7 +168,7 @@ struct AnmVm
     AnmId RegisterUiVmAtHead();
     int BindAnmFile(AnmResource *resource, int fileIndex);
     void SetEffectState(unsigned int duration, unsigned int mode, unsigned char parameter0, unsigned char parameter1);
-    void StartEffect10();
+    int StartEffect10();
     void SetColorTransition(
         const unsigned char *current,
         const unsigned char *target,

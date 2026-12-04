@@ -21,14 +21,14 @@ struct SceneEffectMeshNode : SceneEffectLink {
     int unknown0C, unknown10;
     SceneScriptMesh *mesh;
     int (__fastcall *update)(AnmVm *);
-    void (__fastcall *draw)(AnmVm *);
+    int (__fastcall *draw)(AnmVm *);
 };
 struct SceneEffectDefinition {
     short scriptIndex;
     short unknown02;
     int (__fastcall *initialize)(AnmVm *, void *);
     int (__fastcall *update)(AnmVm *);
-    void (__fastcall *draw)(AnmVm *);
+    int (__fastcall *draw)(AnmVm *);
     void (__fastcall *destroy)(AnmVm *);
     void (__fastcall *stop)(AnmVm *, int);
     AnmId Create(void *context) const;

@@ -165,6 +165,8 @@ typedef char AnmVmRendererBatchPointerOffset[
     (offsetof(AnmVmRendererState, batchVertices) == 0x8696F4) ? 1 : -1
 ];
 
+extern Rng g_AnmEffectRng; // 0x004D2AE0
+
 namespace
 {
     const float kEffect10Pi = 3.1415927410125732421875f;
@@ -187,8 +189,7 @@ namespace
     {
         // The target converts the shared unsigned RNG value to [0, 1), then
         // subtracts one. This is deliberately not the symmetric signed RNG.
-        Rng *generator = reinterpret_cast<Rng *>(0x004D2AE0);
-        const unsigned int value = generator->GetU32();
+        const unsigned int value = g_AnmEffectRng.GetU32();
         return (float)((double)value * (1.0 / 4294967296.0) - 1.0);
     }
 
@@ -1758,10 +1759,14 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
 
         data->particleRadius[i] += data->particleRadialSpeed[i];
         vertex->SetPolar(angle, data->particleRadius[i]);
-        // Preserve the target's per-vertex left-to-right additions.
-        vertex->x = vertex->x + vm->position.x + vm->secondaryPosition.x;
-        vertex->y = vertex->y + vm->secondaryPosition.y + vm->position.y;
-        vertex->z = vertex->z + vm->position.z + vm->secondaryPosition.z;
+        const ZunVec3 center = {
+            vm->position.x + vm->secondaryPosition.x,
+            vm->secondaryPosition.y + vm->position.y,
+            vm->position.z + vm->secondaryPosition.z,
+        };
+        vertex->x += center.x;
+        vertex->y += center.y;
+        vertex->z += center.z;
 
         angle += kEffect10AngleStep;
     }
@@ -1770,18 +1775,18 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
     return 0;
 }
 
-void __fastcall DrawAnmVmEffect10(AnmVm *vm)
-{
-    AnmVmEffect10Data *data = (AnmVmEffect10Data *)vm->extraData;
-    if (data != 0)
-    {
-        // The leading 0x1C bytes are the center vertex; vertices[32] are
-        // the perimeter, so the fan consumes the whole data block.
-        DrawAnmVmVertices(vm, data, 33);
-    }
+namespace AnmDrawLeaf {
+int __stdcall TriangleFan(AnmVm *vm, AnmManager *manager, const void *vertices, int vertexCount);
 }
 
-void AnmVm::StartEffect10()
+int __fastcall DrawAnmVmEffect10(AnmVm *vm)
+{
+    // The leading 0x1C bytes are the center vertex, followed by the perimeter.
+    AnmDrawLeaf::TriangleFan(vm, g_AnmManager, vm->extraData, 33);
+    return 0;
+}
+
+int AnmVm::StartEffect10()
 {
     if (extraData != 0)
     {
@@ -1795,48 +1800,58 @@ void AnmVm::StartEffect10()
     extraDataUpdateCallback = UpdateAnmVmEffect10;
     extraDataDrawCallback = DrawAnmVmEffect10;
 
-    data->uvDeltaU = NextNegativeVmRandom() * (1.0f / 120.0f);
-    data->uvDeltaV = NextNegativeVmRandom() * (1.0f / 120.0f);
+    data->uvDeltaU = NextNegativeVmRandom() * (double)(1.0f / 120.0f);
+    data->uvDeltaV = NextNegativeVmRandom() * (double)(1.0f / 120.0f);
 
-    data->centerX = secondaryPosition.x + position.x;
-    data->centerY = position.y + secondaryPosition.y;
-    data->centerZ = position.z + secondaryPosition.z;
+    float angle = -kEffect10Pi;
+    ZunVec3 center = {
+        secondaryPosition.x + position.x,
+        position.y + secondaryPosition.y,
+        position.z + secondaryPosition.z,
+    };
+    memcpy(data, &center, sizeof(center));
     data->centerW = 1.0f;
     data->uvBaseU = 0.5f;
     data->uvBaseV = 0.5f;
 
-    float angle = -kEffect10Pi;
-    float radialSpeed = NextNegativeVmRandom() * kEffect10RadialSpeedLimit;
+    float radialSpeed = NextNegativeVmRandom() * (double)kEffect10RadialSpeedLimit;
 
     for (unsigned int i = 0; i != 31; ++i)
     {
+        if (angle >= (double)kEffect10Pi)
+            angle = (float)(angle - (double)(2.0f * kEffect10Pi));
         AnmVmEffect10Vertex *vertex = &data->vertices[i];
         vertex->reciprocalW = 1.0f;
 
         AnmVmEffect10Vertex uvPosition;
         uvPosition.SetPolar(angle, 0.5f);
-        vertex->u = uvPosition.x + 0.5f;
-        vertex->v = uvPosition.y + 0.5f;
+        vertex->u = uvPosition.x + 0.5;
+        vertex->v = uvPosition.y + 0.5;
         vertex->z = 0.0f;
 
-        data->particleRadius[i] =
-            NextNegativeVmRandom() * 8.0f + 80.0f;
+        float radiusOffset = (float)(NextNegativeVmRandom() * 8.0);
+        data->particleRadius[i] = (float)(radiusOffset + 80.0);
         data->particleRadialSpeed[i] = radialSpeed;
 
-        radialSpeed += NextNegativeVmRandom() * (1.0f / 30.0f);
-        if (radialSpeed > kEffect10RadialSpeedLimit)
-        {
-            radialSpeed = kEffect10RadialSpeedLimit;
-        }
-        else if (radialSpeed < -kEffect10RadialSpeedLimit)
+        const float speedDelta = (float)(NextNegativeVmRandom() * (double)(1.0f / 30.0f));
+        radialSpeed += speedDelta;
+        if (radialSpeed < -kEffect10RadialSpeedLimit)
         {
             radialSpeed = -kEffect10RadialSpeedLimit;
         }
+        else if (radialSpeed > kEffect10RadialSpeedLimit)
+        {
+            radialSpeed = kEffect10RadialSpeedLimit;
+        }
 
         vertex->SetPolar(angle, data->particleRadius[i]);
-        vertex->x += data->centerX;
-        vertex->y += data->centerY;
-        vertex->z += data->centerZ;
+        center.x = secondaryPosition.x + position.x;
+        center.y = position.y + secondaryPosition.y;
+        center.z = position.z + secondaryPosition.z;
+        vertex->x += center.x;
+        vertex->y += center.y;
+        vertex->z += center.z;
         angle += kEffect10AngleStep;
     }
+    return 0;
 }

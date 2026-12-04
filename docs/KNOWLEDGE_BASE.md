@@ -9983,10 +9983,12 @@ passes the VM in EAX and `extraData` plus 33 vertices on the stack to
 `TriangleFan`, and returns zero. `StartEffect10` is the only observed
 reference: it publishes the callback to VM +0x4C0. The explicit target span
 ends at `0x004636FA`, before five INT3 bytes. The real interpreter
-registration context replays both linked fields and all 27 bytes. This
-comparison alone does not finish the affected exact replay for the shared
-callback declaration. See `.analysis/anm-interpreter-dispatch/effect10/`:
-`draw-target-span.txt`, `target-review.txt`, `effect10-affected-cold.log`.
+registration context passes the complete **27 B / two fields** with zero
+differences. All 409 existing exact consumers in 135 affected contexts cold
+passed, using the restored-texture receipts for three rebuilt contexts.
+Only the draw callback is promoted. Evidence:
+[final strict comparison](../.analysis/anm-interpreter-dispatch/effect10/draw-final-current.json),
+[affected receipt audit](../.analysis/anm-interpreter-dispatch/effect10/effect10-affected-final-audit.txt).
 
 The 764-byte initializer uses the shared world RNG, rounds each scaled
 radius or speed delta before its next addition, wraps the angle at widened

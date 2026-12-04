@@ -32,8 +32,9 @@ and query through `scripts/ghidra.py`. Run heavy jobs serially with
 ## Where to resume
 
 All sizes are candidate/target unless noted. Recent exact gains include
-adaptive presentation (`1fb811b`), the immediate ANM triangle strip and
-fan (297 and 242 bytes), and the mode-4/5 sprite entries (40 and 48 bytes).
+the Effect 10 draw callback (27 bytes, all 409 affected exact consumers
+passed) and the immediate ANM triangle strip and fan (297 and 242 bytes).
+Effect 10 Start and Update remain **754/764 B** and **586/561 B**.
 Private source copies are tied to their experiment's baseline; reapply a
 focused change to current source rather than overwriting a maintained TU
 with an old copy.
