@@ -10459,6 +10459,15 @@ does not certify the rest of the vtable or the dispatcher's code.
   `_memset` and nine `__ftol2_sse` calls to their pinned CRT entries, not to
   new authored functions. See the
   [51 new call fields](../.analysis/enemy-extension-opcodes/dispatch-field-review/ecl-crt-call-review.txt).
+- The position family now records all six direct calls to the ESI-receiver
+  `EnemyFrameData::ComposePosition`, all four EAX-receiver `ApplyPosition`
+  calls, both vector timer resets, and the three stdcall double-angle wraps.
+  The manifest binds the actual Compose and ANM timer owners, not the
+  dispatcher's current stand-in declarations. The narrow real timer link
+  emits all 52 bytes with its single game-speed field and moves 0x12D/12F
+  from 315 to the target's **307 B**. This does not match the case's ordinary
+  bytes or certify the whole dispatcher.
+  [Call review](../.analysis/enemy-extension-opcodes/dispatch-field-review/motion-call-attestation.txt).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
