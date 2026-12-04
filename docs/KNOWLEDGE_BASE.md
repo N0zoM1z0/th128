@@ -18158,3 +18158,29 @@ exact credit applies only to the entry. [Cold replay](../.analysis/exact-near-ow
 
 The strip signature change also passed all 178 previously exact consumers
 of `AnmDraw.cpp` across 44 scoped contexts. [Replay logs](../.analysis/exact-near-owners/anm-strip-replay/).
+
+## Dialogue result transition: varying callers recover the menu VM and BGM ABIs
+
+TH128 JP v1.00a / VC10 RTM `/GL`: executor opcode `0x15` calls the
+338-byte, no-argument result transition at `0x00438170`. It accounts play
+time before splitting on replay mode. The replay path writes scene 2/4;
+the live path enters menu mode 23, creates script 75, saves the VM ID,
+registers its capture, starts `bgm/th128_08.wav`, and saves scale and
+input mode. The 103-byte capture helper (`0x00439FD0`) has two menu callers.
+It passes the VM resource file ID, texture index, and four rectangle
+coordinates converted by `__ftol2_sse` to the existing capture allocator.
+[Result attestation](../.analysis/gui-script-executor/result-providers.txt),
+[capture attestation](../.analysis/gui-dialog-result/post-create.txt).
+
+The actual dialogue caller alone lets LTCG specialize away arguments of
+`CreateMenuVm`, `Ow8PlayBgmFile`, and `AllocSlot`. Routing their genuine
+APIs through varied inputs gives a private result link of **338/338 B**
+with 25/25 reference identities by count but only 13 positions. The result
+still shrink-wraps EBX into the non-replay path. The capture gives
+**101/103 B** with seven of eight fields: it retains the first animation
+manager pointer across the lookup rather than reloading it for allocation.
+Neither is exact. This same provider graph moves the large executor to
+**6216/6204 B**, with the same three missing absolute loads as before, so
+matching a nearby helper's extent alone does not solve the parent owner.
+[Private result comparison](../.analysis/gui-dialog-result/abi-measure.txt),
+[executor operand delta](../.analysis/gui-script-executor/result-provider-balance.txt).
