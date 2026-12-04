@@ -18197,3 +18197,18 @@ then restores the second memory test, taking `Direction` to **6212 B /
 primary table. Relative order, absolute positions, and exactness are
 separate. [Layout comparison](../.analysis/gui-script-executor/layout-owner-balance.txt),
 [direction comparison](../.analysis/gui-script-executor/direction-owner-balance.txt).
+
+The maintained executor now consumes `FindChildIdByIdPtr`'s actual return:
+`0x0D` reads the returned handle, and `0x0E` passes the returned output
+pointer directly to `BindVmScriptByIdPtr`. The three expression paths
+again push the script before the finder and call Bind immediately after
+it. The source also writes the selected text extent on either outcome and
+uses the existing game-thread view for the replay gates. In the complete
+real-provider cold link this gives **6176/6204 B, 320/322 fields**, frame
+`0xBC/0xB4`. Two expression call pairs are positioned, but the complete
+PDB contribution still fails the extent gate. The net deficit of two
+manager loads is three missing case-local loads (`0x0F`, `0x10`, `0x19`)
+minus one extra reload on the loop backedge. The result and capture consumers
+reproduce their previous strict failures, not new exact regressions.
+[Scoped replay](../.analysis/gui-script-executor/child-scoped-cold.log),
+[field positions](../.analysis/gui-script-executor/child-canonical-balance.txt).

@@ -40093,10 +40093,10 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/GuiDialogExecute.cpp"
-support_sources = ["src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp"]
+support_sources = ["src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/GuiDialogResult.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 output_dir = "build/match-linked/GuiDialogExecute"
-entry = "GuiDialogTickProbe@8"
+entry = "DialogueResultProbe@36"
 functions = ["th128::GuiDialogScriptState::ExecuteScript"]
 symbol = "?ExecuteScript@GuiDialogScriptState@th128@@QAEHXZ"
 target_address = 0x004231F0
@@ -40324,7 +40324,7 @@ linkages = [
   { offset = 4964, type = "REL32", symbol = "?ZcPlayerStopAllOptionAnms@th128@@YAXXZ", target = 0x0041FE20 },
   { offset = 4970, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 144 },
   { offset = 4978, type = "REL32", symbol = "?BeginDialogueResultScreen@th128@@YAXXZ", target = 0x00438170 },
-  { offset = 4989, type = "DIR32", symbol = "?g_RibPlayerData@@3PAURibPlayerData@@A", target = 0x004B8954 },
+  { offset = 4989, type = "DIR32", symbol = "?g_GtGameThread@@3PAUGtGameThread@@A", target = 0x004B8954 },
   { offset = 5001, type = "DIR32", symbol = "?g_RibReplayMgr@@3PAURibReplayMgr@@A", target = 0x004B8A84 },
   { offset = 5015, type = "REL32", symbol = "?Ow4EndReplayPlayback@th128@@YAXXZ", target = 0x00437050 },
   { offset = 5025, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 84 },
@@ -40367,7 +40367,7 @@ linkages = [
   { offset = 5695, type = "DIR32", symbol = "__real@40000000", target = 0x004A682C },
   { offset = 5704, type = "REL32", symbol = "?Ow8BgmFadeOut@th128@@YGHM@Z", target = 0x00434A20 },
   { offset = 5721, type = "REL32", symbol = "?Ow8BgmFadeOut@th128@@YGHM@Z", target = 0x00434A20 },
-  { offset = 5756, type = "DIR32", symbol = "?g_RibPlayerData@@3PAURibPlayerData@@A", target = 0x004B8954 },
+  { offset = 5756, type = "DIR32", symbol = "?g_GtGameThread@@3PAUGtGameThread@@A", target = 0x004B8954 },
   { offset = 5769, type = "DIR32", symbol = "?g_GuiStageState@th128@@3PAUGuiStageState@1@A", target = 0x004B8950 },
   { offset = 5794, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
   { offset = 5883, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A6698 },
@@ -40442,7 +40442,7 @@ linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_SpPauseMgr@@3PAUSpPauseMgr@@A", target = 0x004B8A7C },
   { offset = 14, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0 },
   { offset = 19, type = "REL32", symbol = "?AccumulatePlayTime@LfbPlayTimeObj@th128@@QAEXXZ", target = 0x00427420 },
-  { offset = 25, type = "DIR32", symbol = "?g_PrGameThread@@3PAUPrGameThread@@A", target = 0x004B8954 },
+  { offset = 25, type = "DIR32", symbol = "?g_GtGameThread@@3PAUGtGameThread@@A", target = 0x004B8954 },
   { offset = 36, type = "DIR32", symbol = "?g_Sp4D33F8@@3IA", target = 0x004D33F8 },
   { offset = 56, type = "DIR32", symbol = "?g_Sp4D33C0@@3HA", target = 0x004D33C0 },
   { offset = 82, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },

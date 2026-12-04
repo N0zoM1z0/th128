@@ -4,7 +4,6 @@
 #include "LowFpuWaveB.hpp"
 #include "MenuAnmResource.hpp"
 #include "OpusWave08.hpp"
-#include "PlayerReplayHelpers.hpp"
 #include "ReplayInitBatch.hpp"
 #include "SupervisorPauseHelpers.hpp"
 
@@ -33,13 +32,6 @@ typedef char ResultMenuFields[(offsetof(DialogueResultMenu, resultVm) == 0x1EC &
                               offsetof(DialogueResultMenu, savedTimeScale) == 0x2D8 &&
                               sizeof(DialogueResultMenu) == 0x2E0) ? 1 : -1];
 
-struct DialogueResultGame {
-    unsigned char unknown00[0x60];
-    unsigned int flags;
-    unsigned char unknown64[0x10];
-    int replayMode;
-};
-
 inline void ResetResultTimer(ZunTimer &timer)
 {
     timer.Initialize();
@@ -67,8 +59,8 @@ void BeginDialogueResultScreen()
 {
     DialogueResultMenu *menu = reinterpret_cast<DialogueResultMenu *>(g_SpPauseMgr);
     reinterpret_cast<LfbPlayTimeObj &>(g_RibGameState).AccumulatePlayTime();
-    DialogueResultGame *game = reinterpret_cast<DialogueResultGame *>(g_PrGameThread);
-    if (game->replayMode == 1) {
+    GtGameThread *game = g_GtGameThread;
+    if (game->isReplay == 1) {
         g_Sp4D33C0 = (g_Sp4D33F8 & 0x2000U) ? 2 : 4;
         return;
     }
@@ -76,7 +68,7 @@ void BeginDialogueResultScreen()
     menu->mode = 0x17;
     ResetResultTimer(menu->timer10);
     ResetResultTimer(menu->timer24);
-    game->flags |= 0x10;
+    game->flags60 |= 0x10;
     const AnmId id = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(0x4B);
     menu->resultVm = id;
     ReserveMenuVmCapture(id);
