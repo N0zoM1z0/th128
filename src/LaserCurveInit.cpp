@@ -129,9 +129,7 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     for (int i = 0; i < state.curveParameter; ++i)
     {
         samples[i].position = motion.position;
-        samples[i].velocity.x = scriptMotionDefaults.x;
-        samples[i].velocity.y = scriptMotionDefaults.y;
-        samples[i].velocity.z = scriptMotionDefaults.z;
+        memcpy(&samples[i].velocity, &scriptMotionDefaults, sizeof(samples[i].velocity));
         samples[i].angle = state.angle;
         samples[i].speed = state.speed;
     }

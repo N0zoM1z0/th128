@@ -11193,6 +11193,18 @@ allocation and sample-loop schedules move independently. Keep that
 trial separate until the per-block layout improves. Evidence:
 `curve-owner/component-tuning/{head-and-tick.asm,call-anchors.txt}`.
 
+The sample seed loop also copies the default velocity as three raw words,
+just as the frame owner's re-seed path does. Using `memcpy` restores the
+three integer loads with addends 0, 4 and 8. In the 38-byte copy block,
+only the receiver and two SIB encodings differ after aligning the block and
+accounting for those fields. The block starts one byte early; the complete
+initializer emits **1,559/1,570 B**, all 28 fields, and seven matching field
+positions (previously six). The complete extent still rejects. Explicit
+prior-sample snapshots and cursors make the parent larger and lose the
+unaltered frame; neither is retained.
+[Scoped replay](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/raw-seed-scoped-cold.log),
+[local block comparison](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/component-tuning/raw-seed-block.txt).
+
 ### Curve strip draw: separate the angle and polar call boundaries
 
 TH128 JP v1.00a / VC10 RTM `/GL`: slot 5 (`0x00430570`) takes ECX
