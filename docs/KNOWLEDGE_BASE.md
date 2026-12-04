@@ -11008,7 +11008,19 @@ lookup/store sequence from nearly identical source; naming the resource,
 sub name, context or zero tick did not change the 440B trial. See
 `.analysis/enemy-extension-opcodes/box-retire-direct/` and
 `.analysis/ecl-run-continuation/real-scheduler-callers/boss-cleanup-span.txt`.
-No new exact claim.
+No new exact claim for that retirement function.
+
+The adjacent query `th128::QueryActorsInBox` (`0x004179C0`) is **613B exact**
+with 14 reviewed fields in the JP v1.00a / VC10 RTM dispatcher context.
+It counts eligible hit-circle overlaps and separately sums the per-actor
+contact value for every geometric hit. It also sets the supplied flag when
+an actor's sprite rectangle overlaps that of boss slot 0, using 0.75-scaled
+widths and heights. The target resolves six animation IDs: an initial
+existence test, an entry test and separate dimensions for the actor and boss.
+The live link uses the existing `AnmManager::GetVmById`, rotated-circle test
+and real rectangle provider; neither a cached VM nor an address stub stands
+in for the repeated lookups. Evidence:
+`.analysis/enemy-extension-opcodes/box-query-clean/{canonical.log,enemy-extension-query-actors-in-box.result.json}`.
 
 ### The ANM pool allocator and reuse reset match in the same real context
 

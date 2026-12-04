@@ -536,6 +536,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00415A60,EmRet1_415A60,6,exact,100.00,em-ret1-415a60,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415EC0,CbnEnemy::~CbnEnemy,344,exact,100.00,cbn-enemy-dtor,compare-linked-function.py --unit cbn-enemy-dtor
 0x004174F0,th128::UpdateBossesAfterDialog,374,exact,100.00,enemy-extension-update-bosses-after-dialog,Cold VC10 RTM /GL complete 374-byte contribution and all twelve address fields replayed with zero differences.
+0x004179C0,th128::QueryActorsInBox,613,exact,100.00,enemy-extension-query-actors-in-box,Cold pinned VC10 RTM /GL full 613-byte primary-TU contribution and all fourteen address fields replayed with zero differences.
 0x00417C30,EmEnemyMgr::DamageInCircle,232,exact,100.00,em-enemy-mgr-damage-circle,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00417D20,EmEnemyMgr::DamageInColumn,203,exact,100.00,em-enemy-mgr-damage-column,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00417DF0,th128::Zc10KillEnemiesInBox,256,exact,100.00,zc10-kill-enemies-in-box,Exact VC10 LTCG match via ZeroCallMedium10Probe@56

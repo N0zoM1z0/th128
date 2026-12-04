@@ -10,6 +10,7 @@
 #include "EnemyDeath.hpp"
 #include "EnemyScriptArgs.hpp"
 #include "EnemySpawn.hpp"
+#include "EngineWave1B.hpp"
 #include "GuiDialogConstruction.hpp"
 #include "GuiMathHelpers.hpp"
 #include "GuiLaserWave.hpp"
@@ -17,6 +18,7 @@
 #include "LowFpuWaveA.hpp"
 #include "LowFpuWaveB.hpp"
 #include "MotionPopupHelpers.hpp"
+#include "OpusWave02.hpp"
 #include "OpusWave04.hpp"
 #include "OpusWave07.hpp"
 #include "OpusWave10.hpp"
@@ -45,7 +47,9 @@ struct EnemyExtensionNode {
     EnemyExtensionNode *next;
 };
 struct EnemyExtensionManager {
-    unsigned char unknown00[0x5C];
+    unsigned char unknown00[0x20];
+    int contactValue;                     // +0x20
+    unsigned char unknown24[0x5C - 0x24];
     EclRunVm *bosses[8];
     union {
         unsigned int flags7C;
@@ -429,6 +433,72 @@ __declspec(noinline) void UpdateBossesAfterDialog()
         timer.currentF = value;
         timer.current = (int)value;
     }
+}
+
+static __forceinline AnmVm *GetEnemyAnimation(AnmManager *anm, EnemyExtensionData &enemy)
+{
+    AnmVm *vm = anm->GetVmById(enemy.animations[0]);
+    if (vm == 0)
+        enemy.animations[0].id = 0;
+    return vm;
+}
+
+// 0x004179C0: count eligible circle overlaps and sum contact values.
+__declspec(noinline) int __stdcall QueryActorsInBox(EnemyExtensionManager *manager,
+    const Ew1bVec2 *center, const Ew1bVec2 *size, float angle, int *bossOverlap)
+{
+    EnemyExtensionNode *node = manager->first;
+    int count = 0;
+    manager->contactValue = 0;
+    while (node != 0)
+    {
+        EnemyExtensionNode *next = node->next;
+        EnemyExtensionActor *actor = node->actor;
+        EnemyExtensionData &enemy = actor->data;
+        const double spriteScale = 0.75;
+        if (!(enemy.flags & 0x20U) && *bossOverlap == 0 && !(enemy.flags & 0x01000000U))
+        {
+            AnmManager *anm = g_AnmManager;
+            if (GetEnemyAnimation(anm, enemy) != 0)
+            {
+                if (GetEnemyAnimation(anm, enemy)->anmFileEntry != 0 &&
+                    g_EnemyExtensionManager->bosses[0] != 0)
+                {
+                    EnemyExtensionManager *global = g_EnemyExtensionManager;
+                    const AnmFileEntry *enemyHeight = GetEnemyAnimation(anm, enemy)->anmFileEntry;
+                    const AnmFileEntry *enemyWidth = GetEnemyAnimation(anm, enemy)->anmFileEntry;
+                    EnemyExtensionData &boss = ExtensionActor(global->bosses[0])->data;
+                    const AnmFileEntry *bossHeight = GetEnemyAnimation(anm, boss)->anmFileEntry;
+                    EnemyExtensionData &bossForWidth = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data;
+                    const AnmFileEntry *bossWidth = GetEnemyAnimation(g_AnmManager, bossForWidth)->anmFileEntry;
+                    const CoreFloat3 &bossPosition = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
+                    if (Ow2RectsOverlap(bossPosition.x, bossPosition.y,
+                                        (float)(bossWidth->spriteWidth * spriteScale),
+                                        (float)(bossHeight->spriteHeight * spriteScale),
+                                        enemy.current.pos.x, enemy.current.pos.y,
+                                        (float)(enemyWidth->spriteWidth * spriteScale),
+                                        (float)(enemyHeight->spriteHeight * spriteScale)))
+                    {
+                        *bossOverlap = 1;
+                    }
+                }
+            }
+        }
+        if (Ew1bCircleIntersectsRotatedRect(center->x, center->y, size->x, size->y, angle,
+                                            enemy.current.pos.x, enemy.current.pos.y, enemy.hitbox[0]))
+        {
+            const unsigned int flags = enemy.flags;
+            if (!(flags & 0x02000000U) &&
+                ((!(flags & 0xA0U) && !(flags & 0x01802400U)) ||
+                 ((flags & 0x100U) && !(flags & 0x2000U))))
+            {
+                ++count;
+            }
+            manager->contactValue += enemy.field3F9C;
+        }
+        node = next;
+    }
+    return count;
 }
 
 __declspec(noinline) int EnemyExtensionData::Dispatch()

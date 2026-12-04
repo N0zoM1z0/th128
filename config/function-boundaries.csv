@@ -666,7 +666,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004174F0,0x00417665,reviewed,high,enemy-extension-update-bosses-after-dialog-boundary,Complete 374-byte owner through RET; two calls and no external interior references; padding before 0x00417670.
 0x00417670,0x004177F0,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00417670..0x004177F0 (385 bytes) ends with ret; then padding-then-start 0x00417800
 0x00417800,0x004179B7,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00417800..0x004179B7 (440 bytes) ends with ret; then padding-then-start 0x004179C0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
-0x004179C0,0x00417C24,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004179C0..0x00417C24 (613 bytes) ends with ret; then padding-then-start 0x00417C30; WEAK: no call, jump, pointer or vtable reference found"
+0x004179C0,0x00417C24,reviewed,medium,enemy-extension-query-actors-in-box-boundary,"Direct hash-attested 613-byte span, through both RET 0x14 exits and cold ANM rectangle tail. No observed external entry or interior references; padding before 0x00417C30."
 0x00417C30,0x00417D17,reviewed,high,em-enemy-mgr-damage-circle-boundary,Verified exact VC10 /GL linked-pe extent
 0x00417D20,0x00417DEA,reviewed,high,em-enemy-mgr-damage-column-boundary,Verified exact VC10 /GL linked-pe extent
 0x00417DF0,0x00417EEF,reviewed,high,zc10-kill-enemies-in-box-boundary,0x00417DF0..0x00417EEF (256 bytes)

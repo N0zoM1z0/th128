@@ -1746,6 +1746,7 @@ th128::SupervisorSceneCalc
 th128::DrawSceneFrameStart
 th128::ClearSceneCompositeTarget
 th128::ResetSceneViewOffset
+th128::QueryActorsInBox
 th128::RetireEnemyScriptGroup
 th128::DrawSceneCompositeFirst
 th128::DrawSceneCompositeSecond
