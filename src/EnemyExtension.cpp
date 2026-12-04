@@ -116,7 +116,6 @@ extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
 int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *pool, EnemyShooter *shooter,
     int way, int layer, float aim);                             // 0x004091F0
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
-extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
 
 namespace {
@@ -371,6 +370,64 @@ __declspec(noinline) void __stdcall RetireEnemyScriptGroup(int group)
     {
         timer.currentF = *timer.gameSpeed + timer.currentF;
         timer.current = (int)timer.currentF;
+    }
+}
+
+// 0x004174F0: retire actors left by the dialog and run their pending death sub.
+__declspec(noinline) void UpdateBossesAfterDialog()
+{
+    EnemyExtensionManager *manager = g_EnemyExtensionManager;
+    for (EnemyExtensionNode *node = manager->first; node != 0; )
+    {
+        EnemyExtensionNode *next = node->next;
+        EnemyExtensionActor *actor = node->actor;
+        EnemyExtensionData &data = actor->data;
+        const unsigned int flags = data.flags;
+        if (!((flags & 0xA0U) || (flags & 0x01800400U)) || (flags & 0x100U))
+        {
+            if (data.deathScript >= 0)
+            {
+                EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(
+                    g_EnemyExtensionManager->animationResources[data.deathResource]);
+                resource->Create(4, data.deathScript, &data.current.pos);
+            }
+            if (data.deathSub != 0)
+            {
+                EclRunNode *context = actor->listHead.next;
+                while (context != 0)
+                {
+                    EclRunNode *nextContext = context->next;
+                    operator delete(context->ctx);
+                    operator delete(context);
+                    context = nextContext;
+                }
+                reinterpret_cast<LfaEclVm *>(actor)->Reset();
+                SptResourceInf *resource = reinterpret_cast<SptResourceInf *>(actor->resource);
+                EclInstr *instruction = resource->FindSub(data.deathSub);
+                actor->activeContext->curInstr = reinterpret_cast<EclRunInstr *>(instruction);
+                actor->activeContext->time = 0.0f;
+                actor->RunAllContexts(0.0f);
+                data.deathSub = 0;
+            }
+            data.flags |= 0x04000000U;
+        }
+        node = next;
+    }
+
+    ZunTimer &timer = manager->age;
+    int current = timer.current;
+    const float *speed = timer.gameSpeed;
+    timer.previous = current;
+    if (*speed > (double)0.99f && *speed < 1.01f)
+    {
+        timer.current = ++current;
+        timer.currentF = (float)(1.0 + timer.currentF);
+    }
+    else
+    {
+        float value = *speed + timer.currentF;
+        timer.currentF = value;
+        timer.current = (int)value;
     }
 }
 

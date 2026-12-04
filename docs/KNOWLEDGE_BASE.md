@@ -10054,7 +10054,28 @@ The independent primary-math mirror is a diagnostic under
 `.analysis/ecl-main-large-provider-unit.json`. It does not confer new exact
 credit for helper owners already counted through other source models.
 
-The final ECL candidate is **7,141B / 179 fields** versus target
+A later scheduler-caller review identifies `0x004446D0` as the standalone
+Spt Test update, not the gameplay debug menu. Its worker (`0x00444510`)
+calls `0x00444520`, which formats the selected filename into a `MAX_PATH`
+buffer, replaces the live VM and file buffer, calls the shared reader, and
+loads a fresh script registry. A VC10 RTM `/GL` draft emits an 8B worker and
+an **891/937B** update. The loader emits **272/274B** with the real reader
+in the private link, but that link specializes away the two zero arguments;
+with the reader external it emits **275B** and restores the three stack
+arguments. Neither variant is exact. Evidence:
+`.analysis/ecl-run-continuation/real-scheduler-callers/loader-variants.log`.
+
+The scalar interpolator at `0x0040CCF0` is shared by the ECL runner, ANM
+texture-offset update, and bullet frame update (six attested direct calls).
+Reloading the duration after the timer tick and rounding mode 7's sum
+before both the store and return gives **333/332B** and four fields in
+`scalar-shared/`. This still uses a second 736B easing table instead of
+ANM's already exact 728B provider. The target's Hermite terms round the
+weights before multiplying, not the products. Reconcile the single owner
+and the easing/timer call identities before promoting across these contexts.
+Evidence: `.analysis/ecl-run-continuation/scalar-shared/{target-span.txt,measure.log}`.
+
+The earlier cold ECL candidate was **7,141B / 179 fields** versus target
 7,453B / 180 fields: 113 versus 114 REL32 calls, and 66 DIR32 fields on
 both sides. The only call-count disagreement is two versus three async-spawn
 sites. The full 64-DWORD table and 93-byte selector are included. The strict
@@ -10953,29 +10974,64 @@ full dispatcher is **18,688/18,784B**; `0x101` retains its two independent
 inline reads. Evidence: `.analysis/enemy-extension-opcodes/spawn-shared-local-canonical/`.
 No new exact match.
 
-### ANM allocator: private 200-byte match isolates the constructor ABI
+### Dialog retirement runs the pending death sub
 
-JP v1.00a / VC10 RTM: `AllocateAnmVm` (`0x00468010`) needs the occupied
-pool branch first. In the live ANM interpreter link this recovers EBX as
-the saved result and all three reset sites, including both heap paths.
-The candidate is **200/200B** with all six linkage positions and identities.
-With the constructor compiled in the existing natural normal-COFF profile,
-the remaining receiver changes from ESI to ECX and the complete private
-contribution has **zero byte differences**. The usual all-LTCG provider
-pair differs at only `+0x68`. Neither experiment is canonical yet.
+`th128::UpdateBossesAfterDialog` (`0x004174F0`) is **374B exact**, with all
+12 fields replayed in the original JP v1.00a / VC10 RTM `/GL` dispatcher
+context. It walks the eligible enemy list, plays configured death animations,
+resets each pending death sub, and calls `RunAllContexts(0.0f)` before
+clearing the pending name. This distinguishes it from the nearby script-group
+retirement, which installs the death sub without running it here.
 
-The related `AnmVm::ResetForReuse` (`0x00402EA0`) really writes the full
-identity matrix, clears the listed transition durations, and rebuilds both
-list links after the bulk clear. Restoring these operations gives **345/345B**
-with the correct memset field. Copying the saved position lanes as raw bits
-recovers the 16-byte frame, but **220 ordinary byte differences** remain.
-The private provider changes leave the ANM interpreter at **13,768/13,604B**.
+The last six byte differences were the reversed x87 memory operands in the
+scaled age advance. Keeping the current tick and the speed pointer in named
+locals recovered the original load/add order. The cold comparison also
+passed the existing 28B packet constructor and 11B dispatcher hook. The
+dispatcher itself remains **18,688/18,784B**. Evidence:
+`.analysis/enemy-extension-opcodes/boss-dialog-live/canonical.log` and
+`.analysis/ecl-run-continuation/real-scheduler-callers/boss-dialog-span.txt`.
 
-Evidence: `.analysis/enemy-extension-opcodes/anm-allocate-live/` (attested
-`target.txt` and `reset-target.txt`, live relinks, `normal-ctor-compare.log`).
-Before promotion, establish a maintained context for the real constructor
-and reset, then scope replay to their affected consumers. Do not count the
-private match or infer original TU boundaries from the split experiment.
+The other scheduler caller at `0x00417800` tests eligible enemy hit circles
+against a rotated box. It uses a manager receiver in ESI and returns the
+number hit. A match plays the configured death animation unless bit 5
+suppresses it. With a pending death sub it resets manager age, frees the
+async list, resets the VM and immediately runs the death sub; without one
+it sets the retirement bit. Unlike dialog and script-group retirement, this
+owner calls the out-of-line `EclHostClean::FreeList`.
+
+The private VC10 RTM `/GL` trial with that real call boundary and direct
+position components emits **440/440B** with all eight fields in place;
+11 ordinary differences remain around `FindSub` and the active-context
+stores. The 470B inline trial lost the ESI receiver and introduced two
+inline delete calls. The matching sibling at `0x004174F0` emits the target
+lookup/store sequence from nearly identical source; naming the resource,
+sub name, context or zero tick did not change the 440B trial. See
+`.analysis/enemy-extension-opcodes/box-retire-direct/` and
+`.analysis/ecl-run-continuation/real-scheduler-callers/boss-cleanup-span.txt`.
+No new exact claim.
+
+### The ANM pool allocator and reuse reset match in the same real context
+
+JP v1.00a / VC10 RTM: `AllocateAnmVm` (`0x00468010`, **200B / six fields**)
+and `AnmVm::ResetForReuse` (`0x00402EA0`, **345B / one field**) both pass
+complete cold linked comparisons with zero differences. Each unit makes its
+own function the primary PDB contribution and links the other real provider.
+The 116B constructor remains independently exact as normal COFF.
+
+Putting the occupied pool path first restores EBX as the allocator's result
+and all three reset calls. Linking the normal-COFF constructor supplies the
+ECX receiver at `+0x67`; the all-LTCG trial used ESI instead. The reset
+preserves the entire position and script state, publishes the full identity
+matrix, and rebuilds the script timer, transitions, flags and list links.
+Inline matrix, timer and list operations restore the schedule; restoring
+script state before the scales with a whole-vector copy resolves the last
+15 byte differences. Splitting the vector copy into XY and Z did not help.
+
+The constructor now lives in `src/AnmVmCtor.cpp`; this maintained split
+does not prove the original TU partition. Evidence:
+`.analysis/enemy-extension-opcodes/anm-allocate-live/` (attested spans,
+`reset-whole-state.log`, `canonical-allocator-and-reset.log`, and scoped
+consumer replay). These leaves do not make the ANM interpreter exact.
 
 ### Curve laser packet and real factory slot
 

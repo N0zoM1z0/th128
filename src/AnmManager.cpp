@@ -50,26 +50,27 @@ AnmVm *AllocateAnmVm()
     int index = manager->nextVmPoolIndex;
     AnmVm *vm = &manager->vmPool[index];
 
-    if (manager->vmPoolUsed[index] == 0)
-    {
-        manager->vmPoolUsed[index] = 1;
-    }
-    else
+    if (manager->vmPoolUsed[index] != 0)
     {
         index = (index + 1) % 0x1000;
         manager->nextVmPoolIndex = index;
         vm = &manager->vmPool[index];
 
-        if (manager->vmPoolUsed[index] == 0)
+        if (manager->vmPoolUsed[index] != 0)
+        {
+            AnmVm *heapVm = new AnmVm;
+            vm = heapVm;
+            heapVm->ResetForReuse();
+        }
+        else
         {
             vm->ResetForReuse();
             manager->vmPoolUsed[manager->nextVmPoolIndex] = 1;
         }
-        else
-        {
-            vm = new AnmVm;
-            vm->ResetForReuse();
-        }
+    }
+    else
+    {
+        manager->vmPoolUsed[index] = 1;
     }
 
     manager->nextVmPoolIndex = (manager->nextVmPoolIndex + 1) % 0x1000;

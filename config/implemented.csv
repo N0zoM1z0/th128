@@ -1762,6 +1762,7 @@ th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
 th128::ToFixedOptionPosition
 th128::UpdateBgmFade
+th128::UpdateBossesAfterDialog
 th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
 th128::UpdateOrbitingPlayerOption
