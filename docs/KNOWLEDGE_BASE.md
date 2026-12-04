@@ -10439,6 +10439,17 @@ does not certify the rest of the vtable or the dispatcher's code.
   the negative-side angle uses widened binary32 0.05, the positive side
   uses binary64 0.05. The literal query independently confirms
   the rank interpolation constants 1024.0 and 1/2048.
+- The **646-byte steering block** at `0x00419F9E` has 32 reviewed fields.
+  The four horizontal outcomes call the signed-angle helper; the two
+  in-bounds paths each load `0x004D2AE0` into ESI and call `GetU16` after
+  rounding the scaled angle. The other four target `GetU16` calls are in
+  `0x0046A5A0`, which takes a variable generator. A private link including
+  that independent caller shape restores both ESI loads, moves the
+  interpolation receiver to EDI and spills the motion pointer to `+0x10`.
+  This grows the steering block from **613 to 635 B** but shifts other cases
+  and does not match the complete dispatcher. See
+  [field review](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/field-attestation.txt)
+  and [private link](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/relink.log).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
