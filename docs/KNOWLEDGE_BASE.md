@@ -18237,3 +18237,23 @@ provider does not preserve the existing complete 181-byte exact match.
 Keep the previously exact by-value provider until that dependency closes.
 [Replay owner attestation](../.analysis/gui-script-executor/result-providers.txt),
 [output-slot diagnostics](../.analysis/gui-dialog-result/explicit-reuse-measure.txt).
+
+## Enemy ECL extension: replay/failure branch and the restart call
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `0x1C9` reads game-thread `+0x74`,
+calls normal failure (`0x00438030`) for zero or replay end (`0x00437050`)
+otherwise, and writes game scale 1 on **both** paths. In the existing
+18,672-byte dispatcher, the 48-byte block already has separate stores.
+Joining the actual two menu bodies in a private narrow link keeps all
+833 decoded fields, the 0x450 frame and the case sizes. The five operands
+in the block are positioned, and both jumps reach the common return, but
+its owner-relative offsets differ. This is not exact credit.
+
+The wider provider link also changes unrelated ANM/spawn/laser cases and
+yields 18,528 bytes / 831 fields; spelling two source assignments gives the
+same output. Don't widen the maintained context for a local branch alone.
+Five attested `REL32` fields are now declared, covering the two menu calls
+and `0x265`'s real FreeList, Reset and JumpToSub. The maintained link still
+inlines JumpToSub; its physical target is `0x004708A0`, not FindSub.
+[Target and private case review](../.analysis/enemy-extension-opcodes/dispatch-field-review/replay-and-restart-attestation.txt),
+[narrow real-provider link](../.analysis/enemy-extension-opcodes/replay-thin/link.log).
