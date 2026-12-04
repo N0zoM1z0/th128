@@ -10896,10 +10896,25 @@ The canonical circle owners emit **466/515B** and **478/528B**. Each has
 all nine linkage identities, but only two fields at their target offsets.
 The rotated-box owner stays **594/640B**. The independent 28B packet
 constructor and 11B hook replay exactly with the new callees. In the
-canonical dispatcher, `0x10D` still duplicates the animation finalizer;
+initial canonical order, `0x10D` still duplicated the animation finalizer;
 its 76B shared-tail shape in the private caller link depends on the link
 context and is not exactness evidence. See
 `.analysis/enemy-extension-opcodes/circle-cancel-{canonical,owners}/`.
+
+### Dispatcher object order restores animation tail sharing
+
+JP v1.00a / VC10 RTM `/GL`: relinking the **same compiled objects** with
+`BulletCancel` next to `EnemyExtension` restores the shared finalizer in
+`0x103`. The old order duplicated it in `0x10D`. A cold build confirms
+`0x103` at **211/210B** and `0x106`, `0x108`, `0x10D` and `0x112` at their
+target spans. The main contribution is **18,704/18,784B**, not exact.
+The 28B constructor and 11B hook still pass. This establishes an LTCG
+ordering effect, not the original complete object order.
+
+The move leaves old numbered `.obj` files in the build directory. Private
+relinks must enumerate the verified receipt's objects rather than glob
+that directory. See `.analysis/enemy-extension-opcodes/circle-adjacent-canonical/`
+and `circle-cancel-owners/order.log`.
 
 ### Curve laser packet and real factory slot
 
