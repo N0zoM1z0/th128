@@ -11173,6 +11173,17 @@ not give the binder an aligned frame. The line candidate repeats the
 scale address where the target keeps one binding live across all three
 timers. See the [target field review and scoped comparison](../.analysis/bullet-ex-dispatch/prepared-binder/).
 
+Their separate slot-4 frame owners are `0x0042BB10` (1,330 B) and
+`0x0042D770` (852 B). The line frame drains active EX effects via slots
+13–20 before its movement and collision; its motion `+0x28` float, seeded
+by the initializer, accumulates travel separately from the segment length.
+The infinite frame has 834 instruction bytes, two alignment bytes and a
+four-entry phase table at `0x0042DAB4`. States 2, 3, 4 and 5 point to
+hold, delay, grow and shrink respectively; grow can fall through to hold
+and hold to shrink. The four apparent interior xrefs from a code-only
+review all originate in the owned table, not in other functions. Neither
+frame body has authored source yet. [Code and table review](../.analysis/bullet-ex-dispatch/prepared-binder/infinite-frame-table-attestation.txt).
+
 ### Live curve initialization and its interval samplers
 
 JP v1.00a / VC10 RTM `/GL`: `src/LaserCurveInit.cpp` reconstructs the
