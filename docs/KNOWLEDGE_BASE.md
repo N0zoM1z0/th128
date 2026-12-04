@@ -10936,6 +10936,23 @@ The cold dispatcher is **18,720/18,784B**; the independent constructor
 and hook pass. See `.analysis/enemy-extension-opcodes/rank-free-list-canonical/`
 and `jump-native-resource/resource-cold.log`.
 
+### Flagged enemy spawn shares the HP-store tail
+
+JP v1.00a / VC10 RTM `/GL`: the absolute and relative flagged opcodes
+now share one `EspSpawnData` and join after HP resolution, as in the target.
+The absolute `0x105` block is **101/101B** with `_memset`, both float
+reads, and its HP read at all four target field offsets. It no longer
+repeats the next operand decode. The relative `0x104` block is **353/356B**.
+
+With the relative entry first in source, VC10 places the shared tail in
+`0x105`; placing the absolute entry first instead keeps it in `0x104`. The
+physical blocks are still reversed from the target. The absolute block has
+12 other byte differences before the join displacement, including a
+swapped instruction/index register pair and a displaced packet slot. The
+full dispatcher is **18,688/18,784B**; `0x101` retains its two independent
+inline reads. Evidence: `.analysis/enemy-extension-opcodes/spawn-shared-local-canonical/`.
+No new exact match.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

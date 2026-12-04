@@ -473,6 +473,21 @@ case 0x10e:
     break;
 }
 
+{
+    EspSpawnData spawn;
+    int hpOperand;
+case 0x10c:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x105:
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
+    hpOperand = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
+    goto FinishFlaggedSpawn;
+
 case 0x10b:
     if (g_EnemyExtensionManager->bosses[0] != 0)
         break;
@@ -480,33 +495,16 @@ case 0x10b:
 case 0x104:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
-    EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
     const float baseX = current.pos.x;
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
-    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
-    spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
-    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
-    spawn.flag20 = 1;
-    spawn.field50 = ExtensionActor(vm)->id;
-    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
-    break;
+    hpOperand = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
 }
-case 0x10c:
-    if (g_EnemyExtensionManager->bosses[0] != 0)
-        break;
-    // fall through
-case 0x105:
-{
-    nameWords = (instruction->iargs[0] + 4) / 4;
-    EspSpawnData spawn;
-    memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
-    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
-    spawn.hp = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
+FinishFlaggedSpawn:
+    // Both flagged forms join here, after resolving the HP operand.
+    spawn.hp = hpOperand;
     spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
     spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
