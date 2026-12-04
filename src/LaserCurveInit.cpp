@@ -564,14 +564,16 @@ afterTurn:
     // The standalone sampler ignores the previous sample. Start with a valid
     // pointer rather than loading before the buffer on the first iteration.
     const Ow20CurveSample *previous = samples;
-    for (int i = 0; i < state.curveParameter; ++i)
+    Ow20CurveSample *current = samples;
+    for (int i = 0; i < state.curveParameter; ++i, ++current)
     {
-        Ow20CurveSample &sample = samples[i];
-        const float time = timer3c.curF - i;
-        if (time >= 0.0f)
+        Ow20CurveSample &sample = *current;
+        // Test the elapsed time before narrowing the sampler argument.
+        const double sampleTime = (double)timer3c.curF - i;
+        if (sampleTime >= 0.0f)
         {
             SampleCurveAt(&intervals, &sample.speed, &sample.angle, &sample.position,
-                &previous->position, previous->speed, previous->angle, time, havePrevious);
+                &previous->position, previous->speed, previous->angle, (float)sampleTime, havePrevious);
             havePrevious = 1;
         }
         else

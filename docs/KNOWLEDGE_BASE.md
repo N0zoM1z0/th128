@@ -11207,6 +11207,20 @@ unaltered frame; neither is retained.
 [Scoped replay](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/raw-seed-scoped-cold.log),
 [local block comparison](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/component-tuning/raw-seed-block.txt).
 
+### Curve frame tests the sample time before rounding
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `Ow20LaserTwoVm::Slot04`
+(`0x0042F7F0`) tests the x87 time difference before narrowing the sampler
+argument. A wider expression with a float-zero guard recovers the eight
+instructions from `FLD` through the successful `FSTP`. Advancing one
+current-sample cursor keeps that block at **22/20 B** without reading before
+the buffer. The complete frame owner is **1,513/1,411 B**, down from 1,519;
+36/38 fields, still rejected on extent. The two missing fields are the
+slow timer arms' double `1.0` multipliers, folded even when written as an
+ordinary timed subtract with an integer or float amount. Explicit selector
+fastcall keeps `RET 0x14` rather than `0x18`. Neither control is retained.
+[Guard and scoped evidence](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/frame-time-canonical/).
+
 ### Curve strip draw: separate the angle and polar call boundaries
 
 TH128 JP v1.00a / VC10 RTM `/GL`: slot 5 (`0x00430570`) takes ECX
