@@ -17800,6 +17800,18 @@ All 15 affected exact units passed across TextureLoading, Finalization and
 HelpInf. [Scoped cold replay](../.analysis/exact-near-owners/anm-repair-cold.log),
 [frontier results](../.analysis/exact-near-owners/anm-repair-frontiers.log).
 
+Separating the neighbor count and RGB sums in the 8888, 1555 and 4444 cases
+recovers the target blue spill in all three and the green spill in 8888.
+A distinct row counter shared by 4444 and 8332 also recovers their row
+multiply shape. The cold VC10 RTM `/GL` comparison stays at **1,774 bytes,
+nine replayed fields, and both switch tables**, with **68** ordinary
+differences instead of 108. Most are stack displacements; none earns exact
+credit. Splitting the count in 8332 as well, or giving the last two cases
+independent row counters, regresses the full comparison. All 15 affected
+exact units passed.
+[Strict comparison](../.analysis/exact-near-owners/anm-repair-separated-colors-canonical.json),
+[scoped replay](../.analysis/exact-near-owners/anm-repair-separated-colors-cold.log).
+
 ### Near-owner controls in retained LTCG contexts
 
 For JP 1.00a / VC10 RTM, the complete-sized copies of the enemy integer
