@@ -17843,6 +17843,18 @@ exact units passed.
 [Strict comparison](../.analysis/exact-near-owners/anm-repair-separated-colors-canonical.json),
 [scoped replay](../.analysis/exact-near-owners/anm-repair-separated-colors-cold.log).
 
+Putting `count` before `sums` in the local 8332 accumulator recovered eight
+blue spill operands (68 → 60 differences), but the cold TextureLoading link
+changed the separately exact 8332 helper from 41 to 43 bytes. The helper
+then took the pixel in ECX rather than EAX and reloaded the packed word for
+each channel. Reordering source parameters did not restore the body. A
+by-value pixel snapshot restored all 41 helper bytes in a private relink,
+but moved two fields in the repair owner and changed its loop layout. The
+member reorder was reverted; the 60-difference candidate is private.
+[Cold failure](../.analysis/exact-near-owners/anm-repair-count-first-cold.log),
+[helper diff](../.analysis/exact-near-owners/anm-repair-count-first-8332-diff.txt),
+[private controls](../.analysis/exact-near-owners/anm-repair-count-first-8332-abi.log).
+
 ### Near-owner controls in retained LTCG contexts
 
 For JP 1.00a / VC10 RTM, the complete-sized copies of the enemy integer
