@@ -11470,7 +11470,12 @@ projection import and arguments, callback-table bases, motion-default
 addends, and typed literals found as live public bindings. The EH check
 binds the prologue operand, not an exact claim on the separate thunk. The
 83 additions do not prove the data tables or the dispatcher exact.
-[Data and EH evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/data-and-eh-attestation.txt),
+A fourth tranche binds 27 more direct calls: 13 float and three integer
+spawn decodes, plus all 11 calls to the exact `NormalizeAngle` body.
+Their per-opcode roles agree with the live provider link; the recipe now
+has **668** fields and the dispatcher still fails extent.
+[Decode and angle call review](../.analysis/enemy-extension-opcodes/dispatch-field-review/decode-angle-call-attestation.txt),
+[data and EH evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/data-and-eh-attestation.txt),
 [provider evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/rank-and-provider-attestation.txt),
 [block evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-difficulty-local.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-tail-scoped-cold.log).
