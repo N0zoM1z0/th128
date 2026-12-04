@@ -17734,3 +17734,19 @@ per texel and does not change the four separately exact neighbor helpers.
 All 15 affected exact units passed across TextureLoading, Finalization and
 HelpInf. [Scoped cold replay](../.analysis/exact-near-owners/anm-repair-cold.log),
 [frontier results](../.analysis/exact-near-owners/anm-repair-frontiers.log).
+
+### Near-owner controls in retained LTCG contexts
+
+For JP 1.00a / VC10 RTM, the complete-sized copies of the enemy integer
+output resolver (`0x0041E0D0`), ANM external cache (`0x00465680`) and scene
+camera (`0x004351F0`) show the same 2, 2 and 4 ordinary byte differences
+in the existing caller families, respectively. This is a retained-artifact
+diagnostic, not alternate-context exact proof. Trying the unsigned byte
+index, base-first addressing and inline slot accessor does not move the
+resolver's two additions. On `FinalizeNextEntry` the integer processed
+flag recovers the full-width zero/test but gives 906/1000B without stack
+alignment; explicit dimension staging alone leaves 903B. Keep these
+experiments private rather than switching profiles or changing type
+alignment without additional target evidence.
+[Context comparison](../.analysis/exact-near-owners/live-context-near-summary.txt),
+[finalizer controls](../.analysis/exact-near-owners/anm-finalization-trials.log).
