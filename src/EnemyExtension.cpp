@@ -1578,13 +1578,13 @@ case 0x203:
     goto RankSpeedStore;
 case 0x204:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int id = ReadEnemyIntArg(0, this);
     const float start1 = ReadEnemyFloatArg(1, this);
     const float start2 = ReadEnemyFloatArg(2, this);
     const float end1 = ReadEnemyFloatArg(3, this);
     const float end2 = ReadEnemyFloatArg(4, this);
-    shooter.speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
-    shooter.speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
     break;
 }
 case 0x205:

@@ -10916,6 +10916,26 @@ relinks must enumerate the verified receipt's objects rather than glob
 that directory. See `.analysis/enemy-extension-opcodes/circle-adjacent-canonical/`
 and `circle-cancel-owners/order.log`.
 
+### Deferred shooter indexing and the live ECL free-list boundary
+
+JP v1.00a / VC10 RTM `/GL`: `0x204` now keeps the shooter index through
+the four speed reads and forms the destination only when storing. Its
+**170/180B** block has all five call identities at the target field
+positions. The arithmetic still differs: VC10 keeps a single rank load
+across both writes; the target reads rank separately for each.
+
+The dispatcher also links the real `EclHostClean::FreeList` at `0x00414500`.
+The live 45B support contribution agrees after both delete fields are
+rebound, independently of its existing canonical exact unit. The remaining
+`0x265` mismatch is in the subroutine restart: the maintained link inlines
+it. A private outlined trial using the real sub lookup emits **28/28B**
+for `0x004708A0`, but uses EAX rather than ECX for the sub name and leaves
+`0x265` at **135/132B**. Neither gets new exact credit.
+
+The cold dispatcher is **18,720/18,784B**; the independent constructor
+and hook pass. See `.analysis/enemy-extension-opcodes/rank-free-list-canonical/`
+and `jump-native-resource/resource-cold.log`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type
