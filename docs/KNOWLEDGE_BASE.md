@@ -11413,11 +11413,21 @@ The enemy extension interpreter reads that table in opcodes 0x211, 0x216
 and 0x218. This is a real registration path for the caller's ECX boundary;
 the old probe's pointer escape is not a substitute for reconstructing it.
 
-The complete owner has 25 reviewed fields, including its seven-entry sprite
-switch. A private VC10 RTM `/GL` relink with the genuine caller and VM reset
-restores both ESI reset calls and emits 392/384 B. The caller in that link
-still emits 144/134 B, and the prepared binder stays 242/246 B. No exact
-credit. [Target, fields and relink evidence](../.analysis/bullet-ex-dispatch/cancel-type25/NEXT.md).
+The maintained `bullet-proximity-cancel` frontier cold-links the genuine
+caller, VM reset and prepared binder: **392/384 B**, all 25 fields present,
+20 at target offsets. Both ESI reset calls agree; the single ESI restore
+before the sprite switch still expands into per-case restores. The shorter
+probe context emits its caller at 144/134 B and the binder at 242/246 B.
+
+In a separate private link, reconstructing all four callbacks binds the
+actual five-slot table from the full enemy interpreter. All three table
+references are resolved; the 153-byte block has the same instruction
+boundaries but 30 ordinary byte differences after aligning the block and
+excluding address operands. The full dispatcher emits **18,708/18,784 B** in
+that context. The live table restores ECX in `CancelNearbyBullets` but not
+its unaligned frame (145/134 B). The existing exact caller recipe remains
+unchanged; neither new link earns exact credit.
+[Target and comparison evidence](../.analysis/bullet-ex-dispatch/cancel-type25/NEXT.md).
 
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 

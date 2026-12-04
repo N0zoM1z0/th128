@@ -38154,6 +38154,47 @@ linkages = [
   { offset = 2192, type = "DIR32", local = true, target = 0x0040987F },
 ]
 
+[units.bullet-proximity-cancel]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletProximityCancel.cpp"
+support_sources = ["probes/bullet-proximity-cancel-context.cpp", "src/OpusWave02.cpp", "src/AnmBindPrepared.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmCtor.cpp", "src/AnmVmScript.cpp", "src/ZeroCallBatchA.cpp"]
+normal_support_sources = ["src/AnmVmCtor.cpp"]
+output_dir = "build/match-linked/BulletProximityCancel"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletProximityCancelProbe@4"
+functions = ["th128::Ow2CancelBullet"]
+symbol = "?Ow2CancelBullet@th128@@YAXPAUOw2Bullet@1@@Z"
+target_address = 0x0040A990
+size = 384
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7460 },
+  { offset = 44, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7464 },
+  { offset = 54, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7200 },
+  { offset = 66, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7468 },
+  { offset = 77, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 82, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 92, type = "DIR32", symbol = "?ZcaGetBulletParam16@@YIHPAUZcaBullet@@H@Z", target = 0x0040CCB0 },
+  { offset = 104, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7200 },
+  { offset = 115, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 129, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 142, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7484 },
+  { offset = 157, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 172, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7484 },
+  { offset = 183, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 188, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 7472 },
+  { offset = 205, type = "DIR32", local = true, target = 0x0040AAF4 },
+  { offset = 240, type = "DIR32", symbol = "?g_BulletLaunchSpriteByColor@th128@@3PAHA", target = 0x004B4C30 },
+  { offset = 338, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0, addend = 16 },
+  { offset = 356, type = "DIR32", local = true, target = 0x0040AA61 },
+  { offset = 360, type = "DIR32", local = true, target = 0x0040AA76 },
+  { offset = 364, type = "DIR32", local = true, target = 0x0040AA8E },
+  { offset = 368, type = "DIR32", local = true, target = 0x0040AA9F },
+  { offset = 372, type = "DIR32", local = true, target = 0x0040AAAD },
+  { offset = 376, type = "DIR32", local = true, target = 0x0040AABB },
+  { offset = 380, type = "DIR32", local = true, target = 0x0040AAC9 },
+]
+
 [units.bullet-ex-process-commands]
 frontier = true
 artifact_kind = "linked-pe"

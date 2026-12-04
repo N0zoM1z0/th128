@@ -217,6 +217,7 @@ th128::Ow22BulletDraw,0x004091D0,function
 th128::ShootSingleEnemyBullet,0x004091F0,function
 th128::BulletFrameOwner::ProcessExInstructions,0x00409A90,function
 th128::ShootEnemyVolley,0x0040A8F0,function
+th128::Ow2CancelBullet,0x0040A990,function
 th128::BulletFrameOwner::StepExFlag1,0x0040AB10,function
 Bullet::AccelStep,0x0040AB90,function
 Bullet::AccelStepEx,0x0040ACD0,function
