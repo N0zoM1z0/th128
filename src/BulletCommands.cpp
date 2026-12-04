@@ -483,9 +483,7 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
 
     bullet->speed = speed;
     bullet->heading = AddAngles(angle, 0.0f);
-    bullet->position.x = shooter->position.x;
-    bullet->position.y = shooter->position.y;
-    bullet->position.z = shooter->position.z;
+    memcpy(&bullet->position, &shooter->position, sizeof(bullet->position));
     if (shooter->distance != 0.0f)
     {
         BulletPolarVelocity offset;
@@ -494,13 +492,15 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
         bullet->position.y += offset.y;
     }
     bullet->position.z = 0.1f;
-    const float cancelRadiusSquared = *reinterpret_cast<const float *>(&pool->unknown060);
+    const float &cancelRadiusSquared = *reinterpret_cast<const float *>(&pool->unknown060);
     if (cancelRadiusSquared > 0.0f)
     {
-        const double dy = bullet->position.y - g_Ow7Player->pos.y;
-        const double dx = bullet->position.x - g_Ow7Player->pos.x;
+        const Ow7Player *player = g_Ow7Player;
+        const double dy = bullet->position.y - player->pos.y;
+        const double dx = bullet->position.x - player->pos.x;
+        const float thresholdSquared = cancelRadiusSquared;
         const float distanceSquared = (float)(dx * dx + dy * dy);
-        if (cancelRadiusSquared > distanceSquared)
+        if (thresholdSquared > distanceSquared)
             return -1;
     }
 

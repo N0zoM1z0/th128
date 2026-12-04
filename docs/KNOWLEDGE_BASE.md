@@ -11389,6 +11389,20 @@ Shoot-one retains 2,196B and all 73 fields, but fails the field gate.
 Evidence: `.analysis/bullet-ex-dispatch/live-operands{.log,-observations.json}`
 and the recorded `ex-turn-wide/` source trial.
 
+### Shoot-one copies raw XYZ and rereads the point-blank radius
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `ShootSingleEnemyBullet` (`0x004091F0`)
+copies the three position lanes as integer words, loads the player pointer
+once, and compares against a fresh pool-radius load after forming the XY
+deltas. The 85-byte compare/reject block now differs locally at only the
+two scratch displacements and the `RET` immediate, apart from the reviewed
+player-pointer field. The complete 2,196-byte function is not exact:
+21 of 73 field positions match, and the current link passes the shooter in
+EAX rather than on the stack. Explicit five-slot batching, counting down,
+and staging the layer-speed branch did not improve the whole comparison.
+[Local block comparison](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-block.txt),
+[scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-cold.log).
+
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 
 JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at
