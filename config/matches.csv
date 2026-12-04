@@ -1453,11 +1453,15 @@ address,name,size,status,match_percent,unit,evidence
 0x0045FA10,AnmDrawLeaf::UnrotatedSprite,55,exact,100.00,anm-sprite-unrotated,"Cold pinned VC10 /GL linked comparison: complete 55B public primary-TU PDB contribution, all six reviewed address fields, zero byte differences. All 179 prior affected claims retained across 45 cold families."
 0x0045FA50,SetRotatedAnmViewPoint(ZunVec2*),54,exact,100.00,anm-view-point-rotate-2d,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
 0x0045FA90,SetRotatedAnmViewPoint(ZunVec3*),54,exact,100.00,anm-view-point-rotate-xy,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
+0x00460240,AnmDrawLeaf::ProjectedSprite,40,exact,100.00,anm-projected-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and both linked calls with zero differences.
+0x00460B50,AnmDrawLeaf::WorldMatrixBatchSprite,48,exact,100.00,anm-world-matrix-batch-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and all six linked fields with zero differences.
 0x00461370,th128::Zc10BuildRibbonU,248,exact,100.00,zc10-build-ribbon-u,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461470,th128::Zc10BuildRibbonV,248,exact,100.00,zc10-build-ribbon-v,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461570,AnmVm::FillVertexColors,34,exact,100.00,tw1-fill-vertex-colors,linked-pe-exact
+0x004615A0,AnmDrawLeaf::TriangleStrip,297,exact,100.00,anm-vm-draw-triangle-strip,Cold pinned VC10 RTM /GL complete 297-byte primary-TU contribution and all eleven linked fields with zero differences.
 0x00461760,AdcwAnmManager::DrawTriangleStrip2D,335,exact,100.00,adcw_draw_triangle_strip_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_strip_2d.json
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
+0x00461A00,AnmDrawLeaf::TriangleFan,242,exact,100.00,anm-renderer-draw-vm-vertices,Cold pinned VC10 RTM /GL complete 242-byte primary-TU contribution and all ten linked fields with zero differences.
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
 0x004630F0,GetAnmVmDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
 0x00463750,AmcAnmManager::AmcAnmManager,2763,exact,100.00,amc-anm-manager-ctor,Cold pinned VC10 /GL /EHsc linked-PE replay; complete 2763-byte primary-TU PDB contribution; all 129 reviewed fields replay with zero byte differences.

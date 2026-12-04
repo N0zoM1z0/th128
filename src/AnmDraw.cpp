@@ -18,7 +18,7 @@ namespace AnmDrawLeaf
     int __stdcall FogSprite(AnmVm *, AnmManager *);                // 0x00460270
     int __stdcall WorldFogSprite(AnmVm *, AnmManager *);           // 0x00460B80
     int __stdcall WorldMatrixSprite(AnmVm *, AnmManager *);        // 0x00460DD0
-    int __stdcall TriangleStrip(AnmVm *, AnmManager *, const void *, int); // 0x004615A0
+    int __stdcall TriangleStrip(AnmManager *, AnmVm *, const void *, int); // 0x004615A0
     int __stdcall TriangleFan(AnmVm *, AnmManager *, const void *, int);   // 0x00461A00
     void __stdcall Circle(AnmManager *, float, float, float, float, int, unsigned int, unsigned int); // 0x00462A00
     void __stdcall Line(AnmManager *, float, float, float, float, int, unsigned int); // 0x00462D60
@@ -556,7 +556,7 @@ int AnmVm::Draw(AnmManager *manager)
     case 12:
     case 13:
     case 14:
-        return AnmDrawLeaf::TriangleStrip(vm, manager, vm->extraData,
+        return AnmDrawLeaf::TriangleStrip(manager, vm, vm->extraData,
             vm->integerVariables[0] * 2);
     case 11:
         return AnmDrawLeaf::TriangleFan(vm, manager, vm->extraData,

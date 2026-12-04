@@ -31,18 +31,19 @@ and query through `scripts/ghidra.py`. Run heavy jobs serially with
 
 ## Where to resume
 
-All sizes are candidate/target unless noted. The recent accepted source
-checkpoints are `25aedce` (ANM pool allocation/reuse and dialog retirement)
-and `eecceed` (rotated-box query). `d757af0` records later alignment and easing
-experiments without accepting more functions. Private source copies are tied
-to their experiment's baseline; reapply a focused change to current source
-rather than overwriting a maintained TU with an old copy.
+All sizes are candidate/target unless noted. Recent exact gains include
+adaptive presentation (`1fb811b`), the immediate ANM triangle strip and
+fan (297 and 242 bytes), and the mode-4/5 sprite entries (40 and 48 bytes).
+Private source copies are tied to their experiment's baseline; reapply a
+focused change to current source rather than overwriting a maintained TU
+with an old copy.
 
 | Owner | Current evidence and next useful step |
 | --- | --- |
 | Enemy extension ECL `0x00417FF0` | **18,688/18,784B**; frame `0x450/0x470`. `0x105` shares the HP-store tail and has all four call offsets; physical order and stack slot still differ. `0x204` has all five getter offsets. The live free-list provider matches its 45B body, but the restart in `0x265` still inlines. The 374B dialog retirement owner, 28B packet constructor and 11B hook pass. The adjacent box query `0x004179C0` passes **613B / 14 fields**. The retirement peer `0x00417800` is **440/440B** privately, with 11 ordinary differences. `.analysis/enemy-extension-opcodes/NEXT.md` |
 | Curve laser initialization `0x0042F100` | **1,564/1,570B** in the maintained live factory link, 28 fields and 19 callsites, but only six matching field positions/types. Compare the private `head-and-tick` result and continue the head-record/timer and sample-loop schedules. `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/vm-tuning-canonical/measure.log` |
 | Curve frame `0x0042F7F0`, selector `0x004304F0`, EX `0x004308D0` | **1,519/1,411B**, **116/118B**, and **2,036/1,976B**. Keep the adjacent-record EX load; work on the node-setup live ranges and private sampler ABI. The slot-8 box-split draft is **953/1,065B** with the real type-2 construction path, not yet in the vtable. See `live-update/lookahead-canonical/replay.log` and `live-update/split-direct.log` under the curve owner. |
+| Curve draw `0x00430570` and ANM dispatcher `0x00461B00` | The strip, fan and projected/world-matrix batch entries match; the large renderers do not. The curve's private virtual link restores ECX `this` and emits **839/863B**, with all 39 fields but wrong placement. The world matrix builder is **385/385B** privately in the larger draw root, with one copy-setup scheduling difference; it is **405/385B** in the batch-entry comparison root. See `.analysis/exact-near-owners/{curve-draw,anm-draw,anm-world-render}-NEXT.md`. |
 | ANM interpreter `0x00459D90` | **13,768/13,604B**, 434/436 fields. The real allocator (200B) and reuse reset (345B) now match both independently and in this mixed-profile link. The child-spawn draft is **274/266B**; resolve the registration ABIs. The affected exact units passed scoped replay; see `.analysis/enemy-extension-opcodes/anm-allocate-live/reset-scoped-cold.log`. Continue in `.analysis/anm-interpreter-dispatch/allocate-runtime/`. |
 | Generic ECL runner `0x0046E100` | **7,109/7,453B**, all 180 fields but wrong layout and an unaligned `0x134` frame (target aligned `0x130`). Joining the known gameplay and Spt Test caller drafts did not fix alignment. `CallSub` is **698/677B**; protect the exact 145B async allocator. The shared scalar provider `0x0040CCF0` remains nonexact (**326/332B** in a private ANM trial). `.analysis/ecl-run-continuation/NEXT.md` |
 | Bullet EX `0x00409A90` and frame `0x00408640` | Canonical EX **3,808/3,680B**, 84/85; private live scalar-reset context **3,804B**. Private frame **1,812/1,804B**, 63/63. Delay edge is exact independently. Move-to has a 409B private zero-diff trial, but the genuine title-registration link emits 383B. Do not force an address escape to accept it. `.analysis/bullet-ex-dispatch/NEXT.md`, `.analysis/owner-44e9a0/NEXT.md` |

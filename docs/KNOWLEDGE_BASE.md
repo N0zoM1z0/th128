@@ -17762,3 +17762,57 @@ The 29-byte registered callback passed its complete cold replay. A trial
 with the larger ANM dispatcher using alpha-byte tests did not change the
 pool cursor's allocation. [Cold callback replay](../.analysis/exact-near-owners/bullet-pool-setters-cold.log),
 [setter diagnostics](../.analysis/exact-near-owners/bullet-pool-v4.log).
+
+## Immediate triangle strip: visibility guards and private argument order
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `AnmDrawLeaf::TriangleStrip` (`0x004615A0`)
+replays all 297 bytes and eleven linked fields exactly in the real
+`AnmVm::Draw` caller chain. Separate enabled, visible and alpha guards
+recover the early failure return. The source takes the manager before the
+VM; LTCG then keeps the target's manager in ECX and VM in EAX. The same-size
+VM-first trial swapped those registers and scheduled the alpha load
+incorrectly. Keep the initial texture/FVF checks on the passed manager and
+the last texture-stage cache on the global manager; those are distinct
+accesses in the target. [Canonical recipe](../config/match-units.toml),
+[cold leaf replay](../.analysis/exact-near-owners/anm-strip-canonical.log).
+
+The adjacent `AnmDrawLeaf::TriangleFan` (`0x00461A00`) replays 242 bytes and
+all ten fields with zero differences. Unlike the strip, it takes the VM
+before the manager: the real dispatcher link then gives EAX and EBX,
+respectively. It applies VM state before binding the texture, flushes the
+global batch, disables Z writes and restores the diffuse texture arguments
+before drawing the fan. The older effect-10 helper in `AnmVmEffects.cpp`
+is not the exact implementation. The effect-10 caller with the real fan
+still has an extra null guard and lacked the observed zero return; its
+callback type and registration are a separate frontier.
+[Strict comparison](../.analysis/exact-near-owners/anm-fan-current.json).
+
+## World-matrix batch sprite
+
+TH128 JP v1.00a / VC10 RTM `/GL`: the mode-5 helper at `0x00460B50`
+matches all 48 bytes and six linked fields. It passes the manager to the
+matrix builder on the stack, keeps the VM in EBX across that call, returns
+the live sprite submit result, and restores reciprocal W for vertices 3
+through 0. The matrix builder copies the cached transform, applies its
+conditional scale/rotation rebuild, then adds position before copying to
+the manager. Neither the matrix builder nor the sprite submitter receives
+exact credit from the caller match. [Attested span](../.analysis/exact-near-owners/anm-world-batch-span.txt),
+[cold replay](../.analysis/exact-near-owners/anm-world-batch-scaled-canonical.log).
+The matrix builder reaches 385 bytes in the private `AnmDraw` root, with
+only the copy-setup instruction order differing. The same source emits an
+aligned 405-byte body in the smaller batch-entry comparison root, where
+the 48-byte caller still matches. These results are not interchangeable.
+
+## Projected sprite entry
+
+TH128 JP v1.00a / VC10 RTM `/GL`: the mode-4 `ProjectedSprite` at
+`0x00460240` matches all 40 bytes and both calls in the ANM core link.
+The same real projection builder and submitter in the smaller bullet
+context yield 37 bytes because the wrapper omits its single stack slot.
+The builder projects both the VM origin and the camera reference, rejects
+out-of-range depth, and rotates the extents before writing the shared quad.
+Its natural trig does not reproduce the target's two `FSINCOS` sequences;
+exact credit applies only to the entry. [Cold replay](../.analysis/exact-near-owners/anm-projected-wrapper-canonical.log).
+
+The strip signature change also passed all 178 previously exact consumers
+of `AnmDraw.cpp` across 44 scoped contexts. [Replay logs](../.analysis/exact-near-owners/anm-strip-replay/).

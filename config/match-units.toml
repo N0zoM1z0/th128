@@ -1083,17 +1083,28 @@ linkages = [
 ]
 
 [units.anm-renderer-draw-vm-vertices]
-frontier = true # Binds the VM's animation texture and draws a transformed immediate-mode vertex list.
-artifact_kind = "coff"
-source = "src/AnmVmEffects.cpp"
-inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]
-object = "build/match/AnmVmEffects.obj"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
-functions = ["DrawAnmVmVertices"]
-symbol = "?DrawAnmVmVertices@@YAXPAUAnmVm@@PBXI@Z"
+artifact_kind = "linked-pe"
+source = "src/AnmTriangleFan.cpp"
+support_sources = ["src/AnmTriangleStrip.cpp", "src/BulletPoolDraw.cpp", "src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+output_dir = "build/match-linked/AnmTriangleFan"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletPoolDrawProbe@16"
+functions = ["AnmDrawLeaf::TriangleFan"]
+symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z"
 target_address = 0x00461A00
 size = 242
-relocations = []
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 33, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 63, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 94, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 114, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 119, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 124, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 155, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 177, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 209, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]
 
 [units.anm-vm-set-color-transition]
 artifact_kind = "linked-pe"
@@ -7868,7 +7879,7 @@ linkages = [
   { offset = 377, type = "REL32", symbol = "?Enable@AnmFogState@@QAEJXZ", target = 0x00434A70 },
   { offset = 385, type = "REL32", symbol = "?WorldMatrixSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460DD0 },
   { offset = 390, type = "REL32", symbol = "?Disable@AnmFogState@@QAEJXZ", target = 0x00434AB0 },
-  { offset = 427, type = "REL32", symbol = "?TriangleStrip@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z", target = 0x004615A0 },
+  { offset = 427, type = "REL32", symbol = "?TriangleStrip@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z", target = 0x004615A0 },
   { offset = 462, type = "REL32", symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z", target = 0x00461A00 },
   { offset = 503, type = "REL32", symbol = "?UnrotatedSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045FA10 },
   { offset = 545, type = "REL32", symbol = "?AlternateRotatedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045FD70 },
@@ -7928,6 +7939,88 @@ symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z"
 target_address = 0x004630F0
 size = 108
 linkages = []
+
+[units.anm-vm-draw-triangle-strip]
+artifact_kind = "linked-pe"
+source = "src/AnmTriangleStrip.cpp"
+support_sources = ["src/BulletPoolDraw.cpp", "src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+output_dir = "build/match-linked/AnmTriangleStrip"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletPoolDrawProbe@16"
+functions = ["AnmDrawLeaf::TriangleStrip"]
+symbol = "?TriangleStrip@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z"
+target_address = 0x004615A0
+size = 297
+linkages = [
+  { offset = 51, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 82, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 110, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 131, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 153, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 184, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 189, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 203, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 225, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 247, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 262, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]
+
+[units.anm-world-matrix-batch-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmWorldQuad.cpp"
+support_sources = ["src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/BulletPoolDraw.cpp", "src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+output_dir = "build/match-linked/AnmWorldQuad"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletPoolDrawProbe@16"
+functions = ["AnmDrawLeaf::WorldMatrixBatchSprite"]
+symbol = "?WorldMatrixBatchSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
+target_address = 0x00460B50
+size = 48
+linkages = [
+  { offset = 5, type = "REL32", symbol = "?BuildWorldSpriteMatrix@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x004609C0 },
+  { offset = 16, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 24, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 96 },
+  { offset = 31, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 68 },
+  { offset = 37, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 40 },
+  { offset = 43, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 12 },
+]
+
+[units.anm-build-world-sprite-matrix]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnmWorldQuad.cpp"
+support_sources = ["src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/BulletPoolDraw.cpp", "src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
+output_dir = "build/match-linked/AnmWorldQuad"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletPoolDrawProbe@16"
+functions = ["AnmDrawLeaf::BuildWorldSpriteMatrix"]
+symbol = "?BuildWorldSpriteMatrix@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
+target_address = 0x004609C0
+size = 385
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 100, type = "DIR32", symbol = "__imp__D3DXMatrixMultiply@12", target = 0x0049A2BC },
+  { offset = 146, type = "DIR32", symbol = "__imp__D3DXMatrixRotationX@8", target = 0x0049A2C0 },
+  { offset = 191, type = "DIR32", symbol = "__imp__D3DXMatrixRotationY@8", target = 0x0049A2E0 },
+  { offset = 236, type = "DIR32", symbol = "__imp__D3DXMatrixRotationZ@8", target = 0x0049A2B4 },
+  { offset = 375, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.anm-projected-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmProjectedSprite.cpp"
+support_sources = ["src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp"]
+output_dir = "build/match-linked/AnmProjectedSprite"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmCoreProbe@48"
+functions = ["AnmDrawLeaf::ProjectedSprite"]
+symbol = "?ProjectedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
+target_address = 0x00460240
+size = 40
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?BuildProjectedSprite@AnmDrawLeaf@@YIHPAUAnmVm@@@Z", target = 0x0045FDA0 },
+  { offset = 31, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+]
 
 [units.anm-depth-write-enable]
 artifact_kind = "linked-pe"
