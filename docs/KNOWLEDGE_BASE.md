@@ -10953,6 +10953,30 @@ full dispatcher is **18,688/18,784B**; `0x101` retains its two independent
 inline reads. Evidence: `.analysis/enemy-extension-opcodes/spawn-shared-local-canonical/`.
 No new exact match.
 
+### ANM allocator: private 200-byte match isolates the constructor ABI
+
+JP v1.00a / VC10 RTM: `AllocateAnmVm` (`0x00468010`) needs the occupied
+pool branch first. In the live ANM interpreter link this recovers EBX as
+the saved result and all three reset sites, including both heap paths.
+The candidate is **200/200B** with all six linkage positions and identities.
+With the constructor compiled in the existing natural normal-COFF profile,
+the remaining receiver changes from ESI to ECX and the complete private
+contribution has **zero byte differences**. The usual all-LTCG provider
+pair differs at only `+0x68`. Neither experiment is canonical yet.
+
+The related `AnmVm::ResetForReuse` (`0x00402EA0`) really writes the full
+identity matrix, clears the listed transition durations, and rebuilds both
+list links after the bulk clear. Restoring these operations gives **345/345B**
+with the correct memset field. Copying the saved position lanes as raw bits
+recovers the 16-byte frame, but **220 ordinary byte differences** remain.
+The private provider changes leave the ANM interpreter at **13,768/13,604B**.
+
+Evidence: `.analysis/enemy-extension-opcodes/anm-allocate-live/` (attested
+`target.txt` and `reset-target.txt`, live relinks, `normal-ctor-compare.log`).
+Before promotion, establish a maintained context for the real constructor
+and reset, then scope replay to their affected consumers. Do not count the
+private match or infer original TU boundaries from the split experiment.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type
