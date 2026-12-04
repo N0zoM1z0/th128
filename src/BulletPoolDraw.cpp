@@ -7,14 +7,15 @@ namespace th128 {
 namespace {
 inline void SetDrawAngle(AnmVm &vm, float angle)
 {
-    vm.flags |= 4U;
     vm.unknown02C = angle;
+    vm.flags |= 4U;
 }
 
-inline void SetDrawScale(AnmVm &vm, float x, float y)
+inline void SetDrawScale(AnmVm &vm, const float &scale)
 {
+    const float y = scale;
+    vm.scale2X = scale;
     vm.flags |= 8U;
-    vm.scale2X = x;
     vm.scale2Y = y;
 }
 
@@ -37,8 +38,7 @@ int BulletPoolFrame::Draw()
                     SetDrawAngle(entry->shadow, AddAngles(entry->heading, 1.57079632679f));
                 }
                 if (entry->flags & 0x40U) {
-                    const float scale = entry->scale;
-                    SetDrawScale(entry->shadow, scale, scale);
+                    SetDrawScale(entry->shadow, entry->scale);
                 }
                 entry->shadow.Draw(g_AnmManager);
             }
@@ -48,8 +48,7 @@ int BulletPoolFrame::Draw()
                 SetDrawAngle(entry->animation, AddAngles(entry->heading, 1.57079632679f));
             }
             if (entry->flags & 0x40U) {
-                const float scale = entry->scale;
-                SetDrawScale(entry->animation, scale, scale);
+                SetDrawScale(entry->animation, entry->scale);
             }
             entry->animation.Draw(g_AnmManager);
         }

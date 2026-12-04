@@ -17750,3 +17750,15 @@ experiments private rather than switching profiles or changing type
 alignment without additional target evidence.
 [Context comparison](../.analysis/exact-near-owners/live-context-near-summary.txt),
 [finalizer controls](../.analysis/exact-near-owners/anm-finalization-trials.log).
+
+## Bullet-pool draw: direct rotation result and two scale reads
+
+TH128 JP v1.00a / VC10 RTM `/GL`: changing the inline setters in
+`BulletPoolFrame::Draw` (`0x00408E70`) removes the angle store/reload and
+recovers the target's two scale loads in both VM paths. The 416-byte owner
+still has a stack-spilled layer cursor and twelve of fourteen field
+positions; neither the full renderer nor its single-layer peer is exact.
+The 29-byte registered callback passed its complete cold replay. A trial
+with the larger ANM dispatcher using alpha-byte tests did not change the
+pool cursor's allocation. [Cold callback replay](../.analysis/exact-near-owners/bullet-pool-setters-cold.log),
+[setter diagnostics](../.analysis/exact-near-owners/bullet-pool-v4.log).
