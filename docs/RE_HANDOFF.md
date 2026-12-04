@@ -41,15 +41,13 @@ for p in .analysis/exact-near-owners/cache-store .analysis/bullet-ex-dispatch/pr
 done
 ```
 
-- **External texture cache `0x00465680`:** uncommitted `src/AnmLoading.cpp`
-  fixes the two SIB encodings. The cold `AnmLoading` comparison passes all
-  **231 B and 13 fields** with zero differences. This is still a frontier
-  pending validation of the full affected replay (96 existing exact units,
-  31 contexts including frontier-only contexts). Follow
-  `.analysis/exact-near-owners/cache-store/NEXT.md` to audit the replay and
-  promote it; do not rerun passing contexts unnecessarily. `LoadAnm`
-  remains **511/515 B**, 16 of 22 fields at their target positions; its
-  optimized backedge still removes the physical loop-top null test.
+- **External texture cache `0x00465680`:** promoted **231 B / 13 fields**,
+  zero differences. The affected replay passed all 96 existing exact units
+  and checked 50 frontiers across 31 contexts. See the
+  [audit](../.analysis/exact-near-owners/cache-store/handoff-replay-audit.txt).
+  Do not rerun these passing contexts unless their inputs change. The
+  caller `LoadAnm` remains **511/515 B**, with 16 of 22 fields positioned;
+  its optimized backedge removes the physical loop-top null test.
 - **Prepared binder `0x004595F0`:** the low-word file ID transfer and
   the `bullet-bind-prepared-animation` frontier are checkpointed. Four
   existing exact units passed and 23 frontiers were compared across nine
@@ -92,10 +90,9 @@ reclaiming **155.69 MiB**. Each trial still has its source variant; recent
 and explicitly retained diagnostics were not selected. The actual removal
 list and verified owner observations are under
 `.analysis/handoff-2026-12-04-followup/`. Older cleanup lists remain under
-`.analysis/handoff-2026-12-04/`. The follow-up directory also has an
-`in-flight-source.patch` with its base commit, for reference if transferring
-the two pending changes. Do not apply it on top of the current dirty tree.
-Rebuild a pruned private producer before
+`.analysis/handoff-2026-12-04/`. The follow-up directory also retains a
+pre-checkpoint patch for historical reference; the binder and cache
+changes are now committed. Rebuild a pruned private producer before
 using its binary; a diagnostic log is not an artifact.
 
 No canonical `build/match*` outputs, experiment sources, textual evidence,

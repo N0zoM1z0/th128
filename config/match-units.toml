@@ -7362,7 +7362,6 @@ linkages = [
 ]
 
 [units.anm-resource-cache-external-texture]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmLoading.cpp"
 inputs = ["src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]

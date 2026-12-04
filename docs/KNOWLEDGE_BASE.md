@@ -1501,10 +1501,11 @@ observations (`.analysis/anm-load-integer-address-final-observations.txt`).
 The earlier texture-cache candidate replayed all 13 fields but reversed
 the SIB operands at `+0xC4/+0xCE` (`0x0A` instead of `0x11`). Computing
 the record's byte offset before adding the texture array base, while still
-loading the base separately for each store, fixes both bytes. The cold
-`AnmLoading` comparison of the working-tree change passes **231 B /
-13 fields / zero differences**. Promotion still requires the affected
-consumer audit in [the cache handoff](../.analysis/exact-near-owners/cache-store/NEXT.md).
+loading the base separately for each store, fixes both bytes. The
+canonical cold `AnmLoading` comparison passes **231 B / 13 fields /
+zero differences**. The cache is promoted after all 96 existing exact
+consumers passed across the scoped build graph. See the
+[complete audit](../.analysis/exact-near-owners/cache-store/handoff-replay-audit.txt).
 The older failed byte-offset control used a different access shape.
 The retained [current controls](../.analysis/exact-near-owners/cache-store/trials.log)
 include both passing offset-first variants and the rejected cursor variant.

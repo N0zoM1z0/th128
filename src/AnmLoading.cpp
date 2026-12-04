@@ -107,8 +107,11 @@ int AnmResource::CacheExternalTexture(const AnmArchiveEntry *entry, int textureI
             g_GameErrorContext.Fatal("\x83\x65\x83\x4e\x83\x58\x83\x60\x83\x83\x20\x25\x73\x20\x82\xaa\x93\xc7\x82\xdd\x8d\x9e\x82\xdf\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8e\xb8\x82\xed\x82\xea\x82\xc4\x82\xe9\x82\xa9\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x0d\x0a", name);
             return -1;
         }
-        textures[textureIndex].rawDataSize = dataSize;
-        textures[textureIndex].rawData = data;
+        const size_t byteOffset = textureIndex * sizeof(AnmTextureEntry);
+        reinterpret_cast<AnmTextureEntry *>(
+            byteOffset + reinterpret_cast<unsigned char *>(textures))->rawDataSize = dataSize;
+        reinterpret_cast<AnmTextureEntry *>(
+            byteOffset + reinterpret_cast<unsigned char *>(textures))->rawData = data;
     }
     return 1;
 }
