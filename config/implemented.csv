@@ -1636,6 +1636,7 @@ th128::GetGuiRoundedValue
 th128::GetLocalCalendarTime
 th128::GlwLaserMgr::Spawn
 th128::GuiDialogObject::GuiDialogObject
+th128::GuiDialogScriptState::ExecuteScript
 th128::GuiDialogScriptState::Tick
 th128::GuiDialogState::Destroy
 th128::GuiDialogTrace

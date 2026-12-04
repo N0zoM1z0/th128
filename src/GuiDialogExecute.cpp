@@ -1,0 +1,613 @@
+// 0x004231F0: run timed dialogue records or the active choice menu.
+// The physical owner includes the four trailing switch tables.
+#include "GuiDialogTick.hpp"
+#include "GuiDialogConstruction.hpp"
+#include "GuiDialogHelpers.hpp"
+#include "GuiScriptEvents.hpp"
+#include "GuiStageCleanup.hpp"
+#include "AnmHelpers.hpp"
+#include "AnmText.hpp"
+#include "EnemyFrame.hpp"
+#include "ReplayInitBatch.hpp"
+#include "LowFpuWaveB.hpp"
+#include "GameThreadHelpers.hpp"
+#include "EffectBitmapHelpers.hpp"
+#include "CardInfActions.hpp"
+#include "OpusWave03.hpp"
+#include "OpusWave04.hpp"
+#include "OpusWave08.hpp"
+#include "SoundManager.hpp"
+#include "TinyWave01.hpp"
+#include "UpdateTimer.hpp"
+#include "ZeroCallBatchA.hpp"
+#include "ZeroCallMedium.hpp"
+#include "ZeroCallMedium8.hpp"
+#include <stdlib.h>
+#include <string.h>
+
+namespace th128 {
+void __stdcall SetVmPositionByHandle(AnmId *handle, const ZunVec3 &position);
+extern EffMode558 g_FrameEffectMode;
+void BeginDialogueResultScreen();       // 0x00438170; no-argument result provider
+extern int g_DialogPlayerPortrait;      // 0x004B6FD4
+extern int g_DialogEnemyPortraits[];    // 0x004B6FD8
+extern int g_DialogFaceChildren[2];    // 0x004B7028
+extern int g_DialogFaceSprites[2];     // 0x004B7040
+extern int g_DialogBaseExpressionChildren[][3]; // 0x004B7050
+extern int g_DialogBaseExpressions[][3];        // 0x004B7120
+extern int g_DialogAltExpressionsA[3];         // 0x004B71EC
+extern int g_DialogAltChildrenA[3];            // 0x004B71F8
+extern int g_DialogAltExpressionsB[3];         // 0x004B7204
+extern int g_DialogAltChildrenB[3];            // 0x004B7210
+
+namespace {
+struct DialogInstruction {
+    unsigned short time;
+    unsigned char opcode;
+    unsigned char operandSize;
+
+    int Int(int index = 0) const {
+        int value;
+        memcpy(&value, Text() + index * sizeof(value), sizeof(value));
+        return value;
+    }
+    float Float(int index = 0) const {
+        float value;
+        memcpy(&value, Text() + index * sizeof(value), sizeof(value));
+        return value;
+    }
+    const char *Text() const { return reinterpret_cast<const char *>(this + 1); }
+};
+typedef char DialogInstructionSize[sizeof(DialogInstruction) == 4 ? 1 : -1];
+
+const unsigned int kAdvanceButtons = 0x80201;
+
+inline AnmVm *Resolve(AnmManager *manager, AnmId &id) {
+    AnmVm *vm = manager->GetVmById(id);
+    if (vm == NULL)
+        id.id = 0;
+    return vm;
+}
+
+__forceinline AnmVm *FindChoiceLabel(AnmManager *manager, AnmId &id, int script) {
+    AnmVm *vm = Resolve(manager, id);
+    for (AnmVmListNode *node = &vm->childNode; node != NULL; node = node->next) {
+        if (node->vm->anmScriptIndex == script)
+            return node->vm;
+    }
+    return NULL;
+}
+
+inline void ChangeSprite(AnmVm *vm, int index) {
+    Zc8AnmSetSprite(reinterpret_cast<Zc8AnmVm *>(vm),
+        reinterpret_cast<Zc8AnmLoaded *>(vm->resource), index);
+}
+
+inline AnmTextVmView *TextVm(AnmVm *vm) {
+    return reinterpret_cast<AnmTextVmView *>(vm);
+}
+
+inline COLORREF TextColor(GuiDialogObject &dialog) {
+    return reinterpret_cast<const COLORREF *>(&dialog.field190)[dialog.field18C];
+}
+
+inline int TextFont(GuiDialogObject &dialog) { return 4 + ((dialog.flags >> 1) & 1); }
+inline int EffectIndex(GuiDialogObject &dialog) { return dialog.field18C + 2 * ((dialog.flags >> 2) & 3); }
+
+inline const ZunVec3 &TextAnchor(GuiDialogObject &dialog) {
+    return *reinterpret_cast<const ZunVec3 *>(&dialog.field19C);
+}
+inline const GuiDialogPosition &PortraitAnchor(GuiDialogObject &dialog) {
+    return (&dialog.position158)[dialog.field18C];
+}
+
+__forceinline void MoveTextLine(GuiDialogObject &dialog, int line) {
+    if (dialog.field18C > 0) {
+        ZunVec3 shifted = TextAnchor(dialog);
+        shifted.x = (float)(dialog.field19C - (dialog.position1A0.z + 30.0));
+        SetVmPositionByHandle(&dialog.vmIds[5], shifted);
+        SetVmPositionByHandle(&dialog.vmIds[7], shifted);
+        SetVmPositionByHandle(&dialog.vmIds[6], shifted);
+        SetVmPositionByHandle(&dialog.vmIds[8], shifted);
+    } else {
+        SetVmPositionByHandle(&dialog.vmIds[line], TextAnchor(dialog));
+    }
+}
+
+inline void ResetTextSequence(GuiDialogObject &dialog) {
+    dialog.field184 = 0;
+    dialog.field188 = 0;
+}
+
+// This resource is separately observed at enemy manager +0x8C.
+inline AnmResource *PortraitResource() {
+    const unsigned char *manager = reinterpret_cast<const unsigned char *>(g_EnemyFrameManager);
+    return *reinterpret_cast<AnmResource *const *>(manager + 0x8C);
+}
+
+__forceinline bool RouteEnding(int stage) {
+    return stage == 3 || stage == 5 || stage == 8 || stage == 10 || stage == 13 || stage == 15;
+}
+
+__forceinline void AddRouteClear() {
+    int &clears = reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_Ow3ScoreFile) + 0x660)
+        [g_RibGameState.route * 0x19B + g_RibGameState.rank];
+    if (clears < 99999)
+        ++clears;
+}
+
+inline void SetShownStage(int stage) {
+    g_RibGameState.stageNum = stage;
+    g_Ow3GameModeShown = stage;
+}
+}
+
+int GuiDialogScriptState::ExecuteScript() {
+    GuiDialogObject &dialog = reinterpret_cast<GuiDialogObject &>(*this);
+    AnmId *id = dialog.vmIds;
+    if (dialog.field17C > 0)
+        --dialog.field17C;
+
+    if (Resolve(g_AnmManager, dialog.nameVm) != NULL) {
+        switch (dialog.unknown074) {
+        case 0:
+            if (dialog.unknown070 == 41) {
+                reinterpret_cast<LfbPlayTimeObj &>(g_RibGameState).AccumulatePlayTime();
+                dialog.unknown074 = 1;
+                dialog.cursor.count = 3;
+                dialog.cursor.wraps = 0;
+                dialog.cursor.value = dialog.cursor.count == 0 || dialog.cursor.count >= 3 ? 2 : dialog.cursor.count - 1;
+                AnmManager *manager = g_AnmManager;
+                if (g_RibGameState.stageNum == 1) {
+                    AnmVm *first = FindChoiceLabel(manager, dialog.nameVm, 0xA7);
+                    if (first->resource != NULL)
+                        ChangeSprite(first, 0x70);
+                    AnmVm *second = FindChoiceLabel(manager, dialog.nameVm, 0xA8);
+                    if (second->resource != NULL)
+                        ChangeSprite(second, 0x71);
+                } else if (g_RibGameState.stageNum == 6) {
+                    AnmVm *first = FindChoiceLabel(manager, dialog.nameVm, 0xA7);
+                    if (first->resource != NULL)
+                        ChangeSprite(first, 0x6F);
+                    AnmVm *second = FindChoiceLabel(manager, dialog.nameVm, 0xA8);
+                    if (second->resource != NULL)
+                        ChangeSprite(second, 0x71);
+                } else if (g_RibGameState.stageNum == 11) {
+                    AnmVm *first = FindChoiceLabel(manager, dialog.nameVm, 0xA7);
+                    if (first->resource != NULL)
+                        ChangeSprite(first, 0x6F);
+                    AnmVm *second = FindChoiceLabel(manager, dialog.nameVm, 0xA8);
+                    if (second->resource != NULL)
+                        ChangeSprite(second, 0x70);
+                }
+            }
+            break;
+        case 1:
+        case 2:
+            if ((int)dialog.unknown070 >= 8) {
+                dialog.cursor.previous = dialog.cursor.value;
+                if (g_GdInput21C & 0x10) {
+                    dialog.cursor.value = dialog.cursor.count >= 0 ? 0 : dialog.cursor.count - 1;
+                    dialog.unknown074 = 2;
+                }
+                if (g_GdInput21C & 0x20) {
+                    dialog.cursor.value = dialog.cursor.count == 0 || dialog.cursor.count >= 2 ? 1 : dialog.cursor.count - 1;
+                    dialog.unknown074 = 2;
+                }
+                if (dialog.cursor.previous != dialog.cursor.value) {
+                    g_AnmManager->StopVmById(dialog.nameVm, (short)(dialog.cursor.value + 7));
+                    dialog.unknown070 = 0;
+                    g_SoundManager.PlaySfx(10);
+                }
+            }
+            if (dialog.unknown074 == 2 && (g_GdInput21C & kAdvanceButtons)) {
+                g_AnmManager->StopVmById(dialog.nameVm, (short)(dialog.cursor.value + 9));
+                dialog.unknown070 = 0;
+                dialog.unknown074 = 3;
+                g_SoundManager.PlaySfx(7);
+            }
+            break;
+        case 3:
+            if ((int)dialog.unknown070 >= 40) {
+                g_AnmManager->StopVmById(dialog.nameVm, 1);
+                dialog.nameVm.id = 0;
+                GtTimestampObj::Save(reinterpret_cast<GtTimestampObj *>(&g_RibGameState));
+            }
+            break;
+        }
+        ++dialog.unknown070;
+        return 0;
+    }
+
+    if ((g_GdInput21C & 0x200) || (g_GdInput21C & 1))
+        dialog.flags |= 0x10;
+    if ((dialog.flags & 1) && (dialog.flags & 0x10) &&
+        (((g_GdInput210 & 0x200) && (unsigned int)g_GdHold18C[9] >= 20) ||
+         ((g_GdInput210 & 1) && (unsigned int)g_GdHold18C[0] >= 20)))
+        SetUpdateTimerCurrent(&dialog.timer018, reinterpret_cast<const DialogInstruction *>(dialog.script)->time);
+
+    while (reinterpret_cast<const DialogInstruction *>(dialog.script)->time <= dialog.timer018.current) {
+        const DialogInstruction &cmd = *reinterpret_cast<const DialogInstruction *>(dialog.script);
+        AnmVm *lastSpeakerLine;
+        switch (cmd.opcode) {
+        case 0x00:
+            if (g_GuiDialogProgress != 0)
+                g_GuiDialogProgressCounter = 0;
+            g_GuiDialogProgress = 0;
+            return -1;
+        case 0x01:
+            id[0] = g_EnemyFramePlayer->resource->CreateVm(NULL, g_DialogPlayerPortrait, 23, 0);
+            break;
+        case 0x02:
+            switch (cmd.Int()) {
+            case 0:
+                id[1] = PortraitResource()->CreateVm(NULL, g_DialogEnemyPortraits[g_RibGameState.stageNum], 23, 0);
+                dialog.unknown1AC = 0;
+                break;
+            case 1:
+                id[1] = PortraitResource()->CreateVm(NULL, 24, 23, 0);
+                dialog.unknown1AC = 0;
+                break;
+            case 2:
+                id[2] = PortraitResource()->CreateVm(NULL, 28, 23, 0);
+                dialog.unknown1AC = 1;
+                break;
+            case 3:
+                id[3] = PortraitResource()->CreateVm(NULL, 32, 23, 0);
+                dialog.unknown1AC = 2;
+                break;
+            }
+            break;
+        case 0x03:
+            id[4] = g_GuiStageState->resource->CreateVm(NULL, 54, 23, 0);
+            break;
+        case 0x04:
+            g_AnmManager->StopVmById(id[0], 1);
+            id[0].id = 0;
+            break;
+        case 0x05:
+            g_AnmManager->StopVmById(id[1], 1);
+            id[1].id = 0;
+            g_AnmManager->StopVmById(id[2], 1);
+            id[2].id = 0;
+            g_AnmManager->StopVmById(id[3], 1);
+            id[3].id = 0;
+            g_AnmManager->StopVmById(id[9], 1);
+            break;
+        case 0x06:
+            g_AnmManager->StopVmById(id[5], 1);
+            g_AnmManager->StopVmById(id[6], 1);
+            g_AnmManager->StopVmById(id[7], 1);
+            g_AnmManager->StopVmById(id[8], 1);
+            AnmHelpers::DeleteVmByIdPtr(&dialog.effectVm);
+            break;
+        case 0x07: {
+            g_AnmManager->StopVmById(id[1], 3);
+            g_AnmManager->StopVmById(id[2], 3);
+            g_AnmManager->StopVmById(id[3], 3);
+            g_AnmManager->StopVmById(id[0], 2);
+            g_AnmManager->StopVmById(id[4], 2);
+            AnmManager *manager = g_AnmManager;
+            dialog.field18C = 0;
+            Resolve(manager, id[5])->alternatePosition.y = 0.0f;
+            Resolve(manager, id[6])->alternatePosition.y = 0.0f;
+            Resolve(manager, id[7])->alternatePosition.y = 0.0f;
+            lastSpeakerLine = Resolve(manager, id[8]);
+        }
+        finishSpeakerLine:
+            lastSpeakerLine->alternatePosition.y = 0.0f;
+            dialog.flags &= ~2u;
+            ResetTextSequence(dialog);
+            break;
+        case 0x08: {
+            g_AnmManager->StopVmById(id[0], 3);
+            g_AnmManager->StopVmById(id[1], 2);
+            g_AnmManager->StopVmById(id[2], 2);
+            g_AnmManager->StopVmById(id[3], 2);
+            g_AnmManager->StopVmById(id[4], 3);
+            AnmManager *manager = g_AnmManager;
+            dialog.field18C = 1;
+            Resolve(manager, id[5])->alternatePosition.y = 0.0f;
+            Resolve(manager, id[6])->alternatePosition.y = 0.0f;
+            Resolve(manager, id[7])->alternatePosition.y = 0.0f;
+            lastSpeakerLine = manager->GetVmById(id[8]);
+            if (lastSpeakerLine != NULL)
+                goto finishSpeakerLine;
+            id[8].id = 0;
+            lastSpeakerLine->alternatePosition.y = 0.0f;
+            dialog.flags &= ~2u;
+            ResetTextSequence(dialog);
+            break;
+        }
+        case 0x09: {
+            g_AnmManager->StopVmById(id[1], 8);
+            g_AnmManager->StopVmById(id[0], 8);
+            g_AnmManager->StopVmById(id[4], 8);
+            dialog.field18C = 2;
+            SetVmPositionByHandle(&id[5], dialog.position170);
+            SetVmPositionByHandle(&id[6], PortraitAnchor(dialog));
+            Resolve(g_AnmManager, id[5])->alternatePosition.y = 0.0f;
+            Resolve(g_AnmManager, id[6])->alternatePosition.y = 0.0f;
+            SetVmPositionByHandle(&id[7], PortraitAnchor(dialog));
+            SetVmPositionByHandle(&id[8], PortraitAnchor(dialog));
+            Resolve(g_AnmManager, id[7])->alternatePosition.y = 0.0f;
+            Resolve(g_AnmManager, id[8])->alternatePosition.y = 0.0f;
+            dialog.flags |= 2;
+            ResetTextSequence(dialog);
+            break;
+        }
+        case 0x0A:
+            dialog.flags = (dialog.flags & ~1u) | (cmd.Text()[0] & 1u);
+            break;
+        case 0x0B:
+            if (dialog.timer02C.current <= 0)
+                SetUpdateTimerCurrent(&dialog.timer02C, cmd.Int());
+            dialog.timer02C.Add(-1.0f);
+            if ((g_GdInput21C & kAdvanceButtons) || dialog.timer02C.current <= 0) {
+                g_SoundManager.PlaySfx(0);
+                SetUpdateTimerCurrent(&dialog.timer02C, 0);
+                ResetTextSequence(dialog);
+            } else {
+                if (!(dialog.flags & 1) || !(dialog.flags & 0x10) ||
+                    ((unsigned int)GdGetHold18C(9) < 20 && (unsigned int)GdGetHold18C(0) < 20))
+                    return 0;
+                SetUpdateTimerCurrent(&dialog.timer02C, 0);
+                ResetTextSequence(dialog);
+            }
+            break;
+        case 0x0C:
+            dialog.field17C = 1;
+            break;
+        case 0x0D:
+            for (int i = 0; i < 2; ++i) {
+                const int sprite = g_DialogFaceSprites[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+                unsigned int child;
+                AnmHelpers::FindChildIdByIdPtr(&child, id, g_DialogFaceChildren[i]);
+                AnmId handle = {child};
+                AnmVm *vm = g_AnmManager->GetVmById(handle);
+                if (vm != NULL)
+                    ChangeSprite(vm, sprite);
+            }
+            break;
+        case 0x0E: {
+            const int *offsets = g_DialogBaseExpressions[g_RibGameState.stageNum];
+            if (dialog.unknown1AC == 0) {
+                const int *children = g_DialogBaseExpressionChildren[g_RibGameState.stageNum];
+                for (int i = 0; i < 3; ++i) {
+                    if (offsets[i] >= 0) {
+                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + offsets[i];
+                        AnmId child;
+                        AnmHelpers::FindChildIdByIdPtr(&child.id, &id[1 + dialog.unknown1AC], children[i]);
+                        AnmHelpers::BindVmScriptByIdPtr(&child, script);
+                    }
+                }
+            } else if (dialog.unknown1AC == 1) {
+                for (int i = 0; i < 3; ++i) {
+                    if (offsets[i] >= 0) {
+                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + g_DialogAltExpressionsA[i];
+                        AnmId child;
+                        AnmHelpers::FindChildIdByIdPtr(&child.id, &id[1 + dialog.unknown1AC], g_DialogAltChildrenA[i]);
+                        AnmHelpers::BindVmScriptByIdPtr(&child, script);
+                    }
+                }
+            } else if (dialog.unknown1AC == 2) {
+                for (int i = 0; i < 3; ++i) {
+                    if (offsets[i] >= 0) {
+                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + g_DialogAltExpressionsB[i];
+                        AnmId child;
+                        AnmHelpers::FindChildIdByIdPtr(&child.id, &id[1 + dialog.unknown1AC], g_DialogAltChildrenB[i]);
+                        AnmHelpers::BindVmScriptByIdPtr(&child, script);
+                    }
+                }
+            }
+            break;
+        }
+        case 0x0F: {
+            AnmVm *vm = Resolve(g_AnmManager, id[5]);
+            const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
+            TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+            g_AnmManager->StopVmById(id[5], 2);
+            break;
+        }
+        case 0x10: {
+            AnmVm *vm = Resolve(g_AnmManager, id[6]);
+            const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
+            TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+            g_AnmManager->StopVmById(id[6], 2);
+            break;
+        }
+        case 0x11: {
+            const char *custom;
+            AnmId *customId;
+            int customX, customSpacing;
+            GuiDialogVmState &effect = reinterpret_cast<GuiDialogVmState &>(dialog);
+            if (dialog.field184 == 0) {
+                if (dialog.field188 == 0) {
+                    effect.CreateEffect(EffectIndex(dialog), dialog.field19C, dialog.position1A0.x, dialog.position1A0.z);
+                    dialog.position1A0.z = 0.0f;
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[5]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[6]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[7]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[8]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    dialog.field188 = 1;
+                    g_AnmManager->StopVmById(id[5], 3);
+                    g_AnmManager->StopVmById(id[6], 3);
+                    g_AnmManager->StopVmById(id[7], 3);
+                    g_AnmManager->StopVmById(id[8], 3);
+                }
+                const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
+                if (*text == '|') {
+                    customX = atoi(text + 1);
+                    const char *spacing = strchr(text + 1, ',') + 1;
+                    customSpacing = atoi(spacing);
+                    custom = strchr(spacing, ',') + 1;
+                    customId = &id[7];
+                } else {
+                    const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
+                    if (width > dialog.position1A0.z)
+                        dialog.position1A0.z = width;
+                    effect.SetEffectValue(dialog.position1A0.z, EffectIndex(dialog));
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[5]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    MoveTextLine(dialog, 5);
+                    g_AnmManager->StopVmById(id[5], 2);
+                    ++dialog.field184;
+                    break;
+                }
+            } else {
+                const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
+                if (*text == '|') {
+                    customX = atoi(text + 1);
+                    const char *spacing = strchr(text + 1, ',') + 1;
+                    customSpacing = atoi(spacing);
+                    custom = strchr(spacing, ',') + 1;
+                    customId = &id[8];
+                } else {
+                    const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
+                    if (width > dialog.position1A0.z)
+                        dialog.position1A0.z = width;
+                    effect.SetEffectValue(dialog.position1A0.z, EffectIndex(dialog));
+                    TextVm(AnmHelpers::ResolveVmIdPtr(&id[6]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    MoveTextLine(dialog, 6);
+                    g_AnmManager->StopVmById(id[6], 2);
+                    ResetTextSequence(dialog);
+                    break;
+                }
+            }
+            TextVm(AnmHelpers::ResolveVmIdPtr(customId))->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
+            SetVmPositionByHandle(customId, TextAnchor(dialog));
+            g_AnmManager->StopVmById(*customId, 2);
+            break;
+        }
+        case 0x12:
+            AnmHelpers::DeleteVmByIdPtr(&dialog.effectVm);
+            g_AnmManager->StopVmById(id[5], 3);
+            g_AnmManager->StopVmById(id[6], 3);
+            g_AnmManager->StopVmById(id[7], 3);
+            g_AnmManager->StopVmById(id[8], 3);
+            break;
+        case 0x13:
+            Ow8BgmPlayHeard(1, *reinterpret_cast<const int *>(g_GdCurStageInfo->data + 0x20));
+            g_GuiStageState->rows[0].resource->CreateVm(NULL, 4, 23, 0);
+            break;
+        case 0x14: {
+            int scripts[17] = {0, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 16};
+            if (dialog.unknown1AC == 0)
+                id[9] = PortraitResource()->CreateVm(NULL, scripts[g_RibGameState.stageNum], 23, 0);
+            else
+                id[9] = PortraitResource()->CreateVm(NULL, dialog.unknown1AC + 33, 23, 0);
+            break;
+        }
+        case 0x15: {
+            AwardGuiStageBonus();
+            ZcPlayerStopAllOptionAnms();
+            if (g_RibGameState.flags & 0x10) {
+                BeginDialogueResultScreen();
+                break;
+            }
+            if (*reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(g_RibPlayerData) + 0x74) != 0 &&
+                (reinterpret_cast<const unsigned char *>(g_RibReplayMgr->dataHeader)[10] & 1))
+                goto endReplay;
+            if (RouteEnding(g_RibGameState.stageNum)) {
+                GuiStageState *gui = g_GuiStageState;
+                gui->flags |= 0x10;
+                int bonus = (g_RibGameState.field1c / 100 - (g_RibGameState.field1c / 100) % 10) * 100;
+                switch (g_RibGameState.rank) {
+                case 0: bonus += (g_RibGameState.fieldA4 / 100) * 5000; break;
+                case 1: bonus += (g_RibGameState.fieldA4 / 100) * 10000; break;
+                case 2: bonus += (g_RibGameState.fieldA4 / 100) * 20000; break;
+                case 3: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
+                case 4: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
+                }
+                CardInfActions::AddScore(bonus);
+                gui->unknown5A38 += bonus;
+                if (g_RibReplayMgr->mode == 1)
+                    goto endReplay;
+                gui->flags |= 8;
+                gui->field5A3C = 0;
+                AddRouteClear();
+                g_RibGameState.stageNum = g_RibGameState.route + 17;
+                g_GdCurStageInfo = &g_GdStageTable[g_RibGameState.stageNum];
+                g_Ow3GameModeShown = g_RibGameState.stageNum;
+            } else if (g_RibGameState.stageNum == 16) {
+                GuiStageState *gui = g_GuiStageState;
+                gui->flags |= 0x10;
+                const int bonus = (g_RibGameState.fieldA4 / 100 + 250) * 40000;
+                CardInfActions::AddScore(bonus);
+                gui->unknown5A38 += bonus;
+                if (g_RibReplayMgr->mode == 1)
+                    goto endReplay;
+                AddRouteClear();
+                gui->flags |= 8;
+                gui->field5A3C = 0;
+                g_GdCurStageInfo = reinterpret_cast<GdStageInfo40 *>(g_Ow3ExtraStageNames);
+                SetShownStage(23);
+            } else {
+                g_FrameEffectMode.SetMode558(12);
+                ZcaAdvanceStage(dialog.cursor.value);
+            }
+            break;
+        endReplay:
+            Ow4EndReplayPlayback();
+            break;
+        }
+        case 0x16:
+            if (RouteEnding(g_RibGameState.stageNum))
+                Ow8BgmFadeOut(2.0f);
+            else
+                Ow8BgmFadeOut(8.0f);
+            break;
+        case 0x17:
+            g_AnmManager->StopVmById(id[0], 7);
+            break;
+        case 0x18:
+            g_AnmManager->StopVmById(id[1], 7);
+            g_AnmManager->StopVmById(id[2], 7);
+            g_AnmManager->StopVmById(id[3], 7);
+            break;
+        case 0x19: {
+            AnmManager *manager = g_AnmManager;
+            Resolve(manager, id[5])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+            Resolve(manager, id[6])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+            Resolve(manager, id[7])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+            Resolve(manager, id[8])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+            break;
+        }
+        case 0x1A:
+            dialog.flags |= 2;
+            break;
+        case 0x1B:
+            Ow8BgmFadeOut(cmd.Float());
+            break;
+        case 0x1C:
+            dialog.field19C = cmd.Float();
+            dialog.position1A0.x = cmd.Float(1);
+            break;
+        case 0x1D:
+            dialog.flags = (dialog.flags & ~0xCu) | ((static_cast<unsigned int>(cmd.Int()) << 2) & 0xCu);
+            break;
+        case 0x1E:
+            if (*reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(g_RibPlayerData) + 0x74) == 0) {
+                dialog.nameVm = g_GuiStageState->resource->CreateVm(NULL, 0xA9, 23, 0);
+                dialog.unknown070 = 0;
+                dialog.cursor.value = dialog.cursor.count >= 0 ? 0 : dialog.cursor.count - 1;
+                dialog.unknown074 = 0;
+            }
+            break;
+        }
+        const DialogInstruction *next = reinterpret_cast<const DialogInstruction *>(dialog.script);
+        dialog.script += sizeof(*next) + next->operandSize;
+    }
+
+    ZunTimer &clock = dialog.timer018;
+    clock.previous = clock.current;
+    if (*clock.gameSpeed > (double)0.99f && *clock.gameSpeed < 1.01f) {
+        ++clock.current;
+        clock.currentF = (float)(clock.currentF + 1.0);
+    } else {
+        float current = *clock.gameSpeed + clock.currentF;
+        clock.currentF = current;
+        clock.current = (int)current;
+    }
+    return 0;
+}
+} // namespace th128

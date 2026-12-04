@@ -7384,8 +7384,16 @@ lookups, 13 position sets, nine text draws and seven cookie checks. Some
 lookup failure paths clear the ID but still use the resolved pointer, so
 inserting an extra null guard would change the target path. The result
 screen provider at `0x00438170` is a separate 338 B owner with no input
-arguments; replay termination instead calls `0x00437050`. This review
-binds control roles, not a source-complete or exact interpreter.
+arguments; replay termination instead calls `0x00437050`.
+
+`src/GuiDialogExecute.cpp` is a source frontier. The cold real-provider
+link emits **6,212/6,204 B**, **321/322 fields**, and a `0xBC/0xB4` frame.
+It shares one rich text draw tail and one replay exit; the speaker mode
+paths keep all 26 actual VM lookups. It still merges portrait variants
+0/1's separate CreateVm sites. The strict oracle rejects the extent. A
+private guarded do/while control moves the script dispatch before the
+choice switch and the timer exit back to the end. Recover that layout
+without losing real call sites; see the [frontier notes](../.analysis/gui-script-executor/NEXT.md).
 
 ## GUI value helpers: 32B exact distance, 38B quantization frontier (2026-11-30)
 
