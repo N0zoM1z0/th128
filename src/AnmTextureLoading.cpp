@@ -152,7 +152,7 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
         {
             TextureColor8888 *pixel = reinterpret_cast<TextureColor8888 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -189,7 +189,7 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
         {
             TextureColor1555 *pixel = reinterpret_cast<TextureColor1555 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -228,7 +228,7 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
         {
             TextureColor4444 *pixel = reinterpret_cast<TextureColor4444 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -267,7 +267,7 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
         {
             TextureColor8332 *pixel = reinterpret_cast<TextureColor8332 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++x, ++pixel)
+            for (x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {

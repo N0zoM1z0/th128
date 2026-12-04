@@ -154,6 +154,94 @@ AnmResource *AnmResource::FinalizeNextEntry()
     }
 }
 
+// Resolve one explicit archive entry, with independent texture, sprite and script bases.
+int __fastcall FinalizeExplicitAnmEntry(int scriptBase, AnmResource *resource,
+    int textureIndex, int spriteIndex, const AnmArchiveEntry *entry)
+{
+    if (entry == 0)
+    {
+        g_GameErrorContext.Fatal("\x83\x41\x83\x6a\x83\x81\x82\xaa\x93\xc7\x82\xdd\x8d\x9e\x82\xdf\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8e\xb8\x82\xed\x82\xea\x82\xc4\x82\xe9\x82\xa9\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x0d\x0a");
+        return -1;
+    }
+    if (entry->version != 7)
+    {
+        g_GameErrorContext.Fatal("\x83\x41\x83\x6a\x83\x81\x82\xcc\x83\x6f\x81\x5b\x83\x57\x83\x87\x83\x93\x82\xaa\x88\xe1\x82\xa2\x82\xdc\x82\xb7\x0d\x0a");
+        return -1;
+    }
+    if (entry->hasEmbeddedTexture == 0)
+    {
+        const char *name = reinterpret_cast<const char *>(entry) + entry->nameOffset;
+        if (name[0] == '@')
+        {
+            if (name[1] == 'R')
+            {
+                resource->textures[textureIndex].CreateRenderTarget();
+            }
+            else
+            {
+                resource->textureMemoryBytes += resource->textures[textureIndex].CreateEmptyTexture(
+                    entry->width, entry->height, entry->format);
+            }
+        }
+        else
+        {
+            const int size = resource->textures[textureIndex].LoadExternalTexture(
+                entry->format, entry->width, entry->height, entry->offsetX, entry->offsetY);
+            if (size < 0)
+            {
+                g_GameErrorContext.Fatal("\x83\x65\x83\x4e\x83\x58\x83\x60\x83\x83\x20\x25\x73\x20\x82\xaa\x8d\xec\x90\xac\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8e\xb8\x82\xed\x82\xea\x82\xc4\x82\xe9\x82\xa9\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x0d\x0a", name);
+                return -1;
+            }
+            resource->textureMemoryBytes += size;
+        }
+    }
+    else
+    {
+        const AnmEmbeddedTexture *data = reinterpret_cast<const AnmEmbeddedTexture *>(
+            reinterpret_cast<const unsigned char *>(entry) + entry->textureOffset);
+        const int size = resource->textures[textureIndex].LoadEmbeddedTexture(
+            data, entry->format, entry->width, entry->height);
+        if (size < 0)
+        {
+            g_GameErrorContext.Fatal("\x83\x65\x83\x4e\x83\x58\x83\x60\x83\x83\x82\xaa\x8d\xec\x90\xac\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8e\xb8\x82\xed\x82\xea\x82\xc4\x82\xe9\x82\xa9\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x0d\x0a");
+            return -1;
+        }
+        resource->textureMemoryBytes += size;
+    }
+
+    AnmD3DSurfaceDesc desc;
+    reinterpret_cast<AnmD3DTextureSurfaceView *>(resource->textures[textureIndex].texture)->GetLevelDesc(0, &desc);
+    const unsigned int *offset = reinterpret_cast<const unsigned int *>(entry + 1);
+    for (int i = 0; i < entry->spriteCount; ++i, ++offset)
+    {
+        const AnmArchiveSprite *raw = reinterpret_cast<const AnmArchiveSprite *>(
+            reinterpret_cast<const unsigned char *>(entry) + *offset);
+        AnmFileEntry sprite;
+        sprite.texture = &resource->textures[textureIndex].texture;
+        sprite.fileId = resource->fileId;
+        sprite.textureIndex = textureIndex;
+        const float width = static_cast<float>(desc.Width);
+        const float height = static_cast<float>(desc.Height);
+        sprite.scaleX = width / entry->width;
+        sprite.scaleY = height / entry->height;
+        sprite.left = raw->x * sprite.scaleX;
+        sprite.top = raw->y * sprite.scaleY;
+        sprite.right = (raw->width + raw->x) * sprite.scaleX;
+        sprite.bottom = (raw->height + raw->y) * sprite.scaleY;
+        sprite.textureWidth = width;
+        sprite.textureHeight = height;
+        resource->SetSprite(spriteIndex, &sprite);
+        ++spriteIndex;
+    }
+
+    const AnmArchiveScript *script = reinterpret_cast<const AnmArchiveScript *>(offset);
+    for (int i = 0; i < entry->scriptCount; ++i)
+    {
+        resource->scriptOffsets[scriptBase + i] = reinterpret_cast<unsigned int>(entry) + script[i].offset;
+    }
+    return 1;
+}
+
 int AnmManager::ProcessPendingAnms()
 {
     AnmManager *manager = g_AnmManager;

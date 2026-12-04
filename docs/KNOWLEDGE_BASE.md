@@ -17713,6 +17713,24 @@ that are absent in the target. Do not retain that or add a volatile load.
 [Indexed counts](../.analysis/enemy-extension-opcodes/rank-indexed-counts/cases.asm),
 [getter trial](../.analysis/enemy-extension-opcodes/rank-speed-accessor/cases.asm).
 
+## ANM explicit-entry finalization is separate from the deferred cursor
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `0x00465B60` takes the script base in
+ECX, the resource in EDX, and the texture index, sprite index and archive
+entry on the stack. It resolves that entry and returns `1` on success or
+`-1` on error without updating the deferred cursor. Its embedded path is
+the second target call to `LoadEmbeddedTexture`; adding the real caller
+alone does not fix the callee's arithmetic and epilogue differences. The
+comparison manifest also records all 22 reviewed fields of the separate
+1,000-byte deferred finalizer at `0x00465770`.
+
+Staging the two converted level-zero dimensions before computing the
+scale produces the complete 746-byte extent with 18 fields, but the
+`0x8C`/`0x90` frame and the field positions still differ. No exact credit.
+[Attested span](../.analysis/exact-near-owners/anm-finalize-peer-span.txt),
+[private controls](../.analysis/exact-near-owners/anm-finalize-peer-NEXT.md),
+[scoped replay](../.analysis/exact-near-owners/anm-finalize-peer-cold.log).
+
 ## ANM transparent-pixel repair: preserve the per-texel accumulator
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `0x004645F0`: grouping neighbor count
@@ -17745,6 +17763,9 @@ loop-tail stores and the 8332 row setup. The separate packed accumulators
 remain exact, but the repair owner does not.
 [Strict comparison](../.analysis/exact-near-owners/anm-repair-packed-layout-canonical.json),
 [scoped replay](../.analysis/exact-near-owners/anm-repair-packed-layout-cold.log).
+Advancing the texel cursor before the column restores store order at the
+bottom of the three spilling loops. The full comparison leaves 108 ordinary
+differences. [Cursor comparison](../.analysis/exact-near-owners/anm-repair-cursor-canonical.json).
 
 The four-element array alternative reaches frame 0x50 but loses the early
 ESI/EDI saves and moves the byte-map field back to +87. Using a byte pointer

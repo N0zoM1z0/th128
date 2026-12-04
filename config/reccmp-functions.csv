@@ -1588,6 +1588,7 @@ AnmManager::LoadAnm,0x004653F0,function
 AnmManager::PreloadAnm,0x00465600,function
 AnmResource::CacheExternalTexture,0x00465680,function
 AnmResource::FinalizeNextEntry,0x00465770,function
+FinalizeExplicitAnmEntry,0x00465B60,function
 AnmManager::ProcessPendingAnms,0x00465E50,function
 AnmManager::AreAllAnmsLoaded,0x00465EE0,function
 AnmManager::ReleaseAnm,0x00465F20,function

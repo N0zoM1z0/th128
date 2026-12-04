@@ -795,6 +795,7 @@ FileSystem::OpenWriteStream
 FileSystem::ReadStream
 FileSystem::WriteDataToFile
 FileSystem::WriteStream
+FinalizeExplicitAnmEntry
 FillTransparentTextColors
 FindChainNodeByOwner
 FindTextImageFormat
