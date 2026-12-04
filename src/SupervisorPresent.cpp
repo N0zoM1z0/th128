@@ -27,11 +27,11 @@ namespace
 void SupervisorFrame::PresentAdaptive()
 {
     currentTime = GetElapsedSeconds();
-    estimatedSleepMilliseconds = (int)((lastPresentTime + 1.0 / 60.0 - currentTime) * 1000.0 - 2.5);
-    if (sleepProfiles[sleepProfileIndex].sleepMilliseconds >= estimatedSleepMilliseconds)
+    const int estimate = (int)((lastPresentTime + 1.0 / 60.0 - currentTime) * 1000.0 - 2.5);
+    estimatedSleepMilliseconds = estimate;
+    if (sleepProfiles[sleepProfileIndex].sleepMilliseconds >= estimate)
     {
-        sleepProfiles[sleepProfileIndex].sleepMilliseconds =
-            estimatedSleepMilliseconds < 0 ? 0 : estimatedSleepMilliseconds;
+        sleepProfiles[sleepProfileIndex].sleepMilliseconds = estimate < 0 ? 0 : estimate;
         sleepProfiles[sleepProfileIndex].stableFrameCount = 0;
     }
     else

@@ -17666,3 +17666,49 @@ resource first and pushes ECX. The active-context reloads also
 use different scratch registers. No source, ledger, or dirty ECL
 run-probe changes resulted. [Span](../.analysis/core-leaves/ecl-jump-target.txt),
 [private build](../.analysis/core-leaves/ecl-jump-build.log).
+
+## Adaptive Present: retain the unclamped sample separately
+
+TH128 JP v1.00a, VC10 RTM `/GL`: `SupervisorFrame::PresentAdaptive`
+(`0x00454940`) now matches all **653 bytes and 39 linked fields**. Keep the
+unclamped sample in a local `estimate`, copy it to the object, and use the
+local for the profile test and clamp. The later object-member clamp remains
+separate. This makes the conditional mask's register hold the saturated
+result, instead of overwriting the estimator's EAX value at +90/+92.
+Windows `max`, `std::max`, and clamping through a reference to the profile
+field did not give this schedule. No timing thresholds or call bindings
+changed. The other two Present methods and all eleven directly affected
+exact consumers passed. [Canonical Present replay](../.analysis/exact-near-owners/present-cold-replay.log),
+[direct exact consumers](../.analysis/exact-near-owners/present-consumers.log).
+
+## Ending interpreter: recover the fractional tick tail
+
+TH128 JP v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
+keep the current tick and speed pointer before updating `previous`, and
+stage the next fractional tick before converting it. This restores the
+`FLD [EBX+0x20]; FADD [ECX]` sequence at `0x00414054` and removes the four
+ordinary differences in the cold tick tail. The whole owner is still
+**1,696B / 88 linked fields**, with the 18-entry tail table retained; the
+first field-placement slip remains wait opcode 6, at +610 vs +609. It
+gets no exact credit. [Scoped replay](../.analysis/exact-near-owners/ending-timer-cold.log),
+[full diagnostic](../.analysis/exact-near-owners/ending-timer-canonical-diff.txt).
+
+The wait arms need different lifetimes, not a shared predicate change:
+the target keeps the post-decrement count in EDI across both key-hold
+calls and initializes the reset zero only after the remainder check.
+Snapshotting both counts before testing input gives 1,716B; moving the
+sound path behind a label with an explicit remaining count gives 1,712B.
+Neither is retained. [Wait blocks](../.analysis/exact-near-owners/ending-wait-blocks.txt),
+[variants](../.analysis/exact-near-owners/ending-wait-trials.log).
+
+### Enemy extension: paired interpolation reloads rank
+
+Both `0x204` (speeds) and `0x207` (counts) reload rank between the two
+stores in the target's `0x00417FF0` dispatcher.
+The maintained VC10 link shares the load in both arms, so this is not
+specific to x87. Deferring the `0x207` shooter addressing until after the
+five reads moves the private arm to 168/176B but leaves one rank load.
+Using the real rank getter in `0x204` restores two reads via two calls
+that are absent in the target. Do not retain that or add a volatile load.
+[Indexed counts](../.analysis/enemy-extension-opcodes/rank-indexed-counts/cases.asm),
+[getter trial](../.analysis/enemy-extension-opcodes/rank-speed-accessor/cases.asm).
