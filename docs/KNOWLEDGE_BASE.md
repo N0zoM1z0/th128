@@ -10075,6 +10075,14 @@ weights before multiplying, not the products. Reconcile the single owner
 and the easing/timer call identities before promoting across these contexts.
 Evidence: `.analysis/ecl-run-continuation/scalar-shared/{target-span.txt,measure.log}`.
 
+In the real ANM easing context, rounding the ratio and all four Hermite
+weights yields a **326/332B** scalar owner; it calls the correct existing
+`EaseTransition`. Exposing that easing body under the existing public
+C++ symbol resolves the formerly separate declaration and privately
+reproduces **all 728B and 35 fields** of the canonical anonymous owner,
+including the local jump table. The scalar and public easing trials are
+not installed. Evidence: `.analysis/anm-interpreter-dispatch/scalar-live/`.
+
 The earlier cold ECL candidate was **7,141B / 179 fields** versus target
 7,453B / 180 fields: 113 versus 114 REL32 calls, and 66 DIR32 fields on
 both sides. The only call-count disagreement is two versus three async-spawn
@@ -10904,6 +10912,21 @@ choices; `0x10D` no longer shares the finalizer. The retirement helper now
 emits **385/385B**, but its second manager load is at field `+102` instead
 of `+113` and ordinary bytes differ. Evidence:
 `.analysis/enemy-extension-opcodes/box-cancel-{owner,canonical}/`.
+
+A later VC10 RTM trial keeps the half extents wide and reuses the dead
+center parameters for the rounded corner differences, as in the target.
+This gives **467/542B** for the circle test but breaks three independent
+geometry matches: rotate **85/94B**, point-in-rectangle **195/218B**, and
+circle containment **205/228B**. A separate geometry TU gives the same
+regression. In both cases the probe aligns its stack; the shrunk callees
+stop doing so. The unchanged rotation instruction sequence now uses the
+parameter slot and a frame local instead of the aligned pair of slots.
+This is a whole-link alignment interaction, not evidence of a different
+rotation formula. Restoring the original source passed all eight affected
+exact units. Evidence: `.analysis/enemy-extension-opcodes/geometry-param-corners/`
+and `geometry-split/measure.log`. The rotation's only reviewed callers are
+the in-place Enemy Calc call and ECL opcode 90; use those real call paths
+rather than forcing stack alignment in a source probe.
 
 ### Circle cancellation shares the bullet state-4 transition
 
