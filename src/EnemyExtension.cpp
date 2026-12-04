@@ -1094,7 +1094,7 @@ case 0x137:
 
     const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
     const EmVec2 polarEnd = { 0.0f, chosenSpeed };
-    const EmVec2 polarStart = { chosenSpeed, motion.speed };
+    const EmVec2 polarStart = { 0.0f, motion.speed };
     const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
     const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
     const EmVec2 orbitEnd = { endRadius, endRadiusVel };
@@ -1193,7 +1193,7 @@ case 0x143:
 
     const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
     const EmVec2 polarEnd = { 0.0f, chosenSpeed };
-    const EmVec2 polarStart = { chosenSpeed, motion.speed };
+    const EmVec2 polarStart = { 0.0f, motion.speed };
     const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
     const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
     const EmVec2 orbitEnd = { endRadius, endRadiusVel };
