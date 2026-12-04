@@ -11462,8 +11462,14 @@ and pointer variants add spills or address setup and fail to share FSTP.
 The frontier declaration now has **558 reviewed fields**: another 95
 call operands (including 27 typed output-argument lookups) and all ten
 `g_Difficulty` and 14 `g_Rank` loads. Per-site operands agree with the target
-instructions and provider evidence; the full field set is still incomplete.
-[Field evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/rank-and-provider-attestation.txt),
+instructions and provider evidence. A third tranche brings the reviewed
+count to **641**: the owner-qualified EH pointer at +9, both cookie loads,
+projection import and arguments, callback-table bases, motion-default
+addends, and typed literals found as live public bindings. The EH check
+binds the prologue operand, not an exact claim on the separate thunk. The
+83 additions do not prove the data tables or the dispatcher exact.
+[Data and EH evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/data-and-eh-attestation.txt),
+[provider evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/rank-and-provider-attestation.txt),
 [block evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-difficulty-local.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-tail-scoped-cold.log).
 
