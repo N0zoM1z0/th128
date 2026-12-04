@@ -10858,6 +10858,32 @@ The complete cold candidate is **18,704/18,784B**, 155 table entries and
 pass. See `.analysis/enemy-extension-opcodes/stage-bounds-canonical/`,
 `spawn-all-case-local/`, `mesh-live-owners/`, and `box-size-direct/`.
 
+### Rotated-box bullet cancellation from enemy opcode 0x264
+
+JP v1.00a / VC10 RTM `/GL`: `src/BulletCancel.cpp` now supplies the real
+`0x0040C5B0` call. The target scans 2,000 bullets, selecting states 1/2
+with no cooldown. It checks the rotated box and the 384×448 playfield,
+interrupts the main and enabled shadow VMs, optionally creates the cancel
+animation, advances position by half the time-scaled velocity, and enters
+state 4 with a reset age timer. The input has three components: opcode
+`0x264` writes X/Y and the provider copies all three lanes as raw bounds
+metadata. The two geometry checks consume only X/Y.
+
+The genuine dispatcher link emits **594/640B** for cancellation. All 13
+fields are present, but only one is at its target offset with the right
+type and identity. The compiler biases the bullet cursor around position Y
+rather than the main VM callback. The existing overlap test in
+`src/EngineWave1B.cpp` is now mapped to `0x0046B640` (two side bands and
+four corner tests, nine reviewed calls). It emits **495/542B** in its
+canonical math context and **452/542B** as a dispatcher support. Neither
+owner is exact.
+
+The dispatcher retains the 66B `0x264` span but changes ANM private-ABI
+choices; `0x10D` no longer shares the finalizer. The retirement helper now
+emits **385/385B**, but its second manager load is at field `+102` instead
+of `+113` and ordinary bytes differ. Evidence:
+`.analysis/enemy-extension-opcodes/box-cancel-{owner,canonical}/`.
+
 ### Curve laser packet and real factory slot
 
 JP v1.00a: dispatcher opcode `0x263` passes independent words for type

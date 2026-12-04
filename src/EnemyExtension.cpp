@@ -3,6 +3,7 @@
 #include "AnmHelpers.hpp"
 #include "AnmManager.hpp"
 #include "AsciiInfCore.hpp"
+#include "BulletCancel.hpp"
 #include "CardInfActions.hpp"
 #include "CleanWaveA.hpp"
 #include "EclArgDecode.hpp"
@@ -119,7 +120,6 @@ extern void UpdateBossesAfterDialog();                           // 0x004174F0
 extern void FinishRecordedStage();                              // 0x00438030
 extern int __stdcall CancelEnemyBulletsInCircle(const CoreFloat3 *, float); // 0x0040C190
 extern int __stdcall CancelEnemyBulletsInCirclePeer(const CoreFloat3 *, float); // 0x0040C3A0
-extern int __stdcall CancelEnemyBulletsInRotatedBox(const CoreFloat3 *, const EmVec2 *, float); // 0x0040C5B0
 
 namespace {
 const double unchangedMotionThreshold = -999999.0;
@@ -2000,7 +2000,8 @@ case 0x200:
 }
 case 0x264:
 {
-    EmVec2 size;
+    // The original initializes X and Y only; the callee copies the third lane as bytes.
+    CoreFloat3 size;
     size.x = ReadEnemyFloatArg(0, this);
     size.y = ReadEnemyFloatArg(1, this);
     AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);

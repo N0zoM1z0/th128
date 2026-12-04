@@ -780,6 +780,7 @@ Ew1aRng::GetU32AndSkip2
 Ew1aSumBytes
 Ew1bAdvanceAngle
 Ew1bCircleInsideRotatedRect
+Ew1bCircleIntersectsRotatedRect
 Ew1bPointInRotatedRect
 Ew1bRotateVec2
 FileSystem::CloseStream
@@ -1565,6 +1566,7 @@ th128::Bz2LzssAddString
 th128::CalcAsciiFrame
 th128::CalcAsciiPopups
 th128::CancelBulletImmediately
+th128::CancelEnemyBulletsInRotatedBox
 th128::Cb1InputState::Update
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw

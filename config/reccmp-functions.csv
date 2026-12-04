@@ -230,6 +230,7 @@ th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
 Bullet::StartCancel,0x0040BFC0,function
+th128::CancelEnemyBulletsInRotatedBox,0x0040C5B0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
 CardScalarInterp::SetStart,0x0040CE50,function
@@ -1758,6 +1759,7 @@ CoreMotionState::UpdateVelocity,0x0046AE00,function
 EaseTransition,0x0046B190,function
 Ew1bPointInRotatedRect,0x0046B470,function
 th128::SaHitTestQuad,0x0046B550,function
+Ew1bCircleIntersectsRotatedRect,0x0046B640,function
 Ew1bCircleInsideRotatedRect,0x0046B860,function
 LineEquationFromPoints,0x0046BF00,function
 Vec2LengthSq,0x0046C0C0,function
