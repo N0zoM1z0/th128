@@ -9975,6 +9975,37 @@ inventory and call deltas are in
 Scope and verification: `affected-exact-units.txt`, `affected-build.log`
 and `affected-results.txt` in the same directory.
 
+### Effect 10: callback ABI and particle translation
+
+For JP v1.00a / VC10 RTM `/GL`, the 27-byte draw callback at
+`0x004636E0` receives the VM in ECX, loads the shared manager into EBX,
+passes the VM in EAX and `extraData` plus 33 vertices on the stack to
+`TriangleFan`, and returns zero. `StartEffect10` is the only observed
+reference: it publishes the callback to VM +0x4C0. The explicit target span
+ends at `0x004636FA`, before five INT3 bytes. The real interpreter
+registration context replays both linked fields and all 27 bytes. This
+comparison alone does not finish the affected exact replay for the shared
+callback declaration. See `.analysis/anm-interpreter-dispatch/effect10/`:
+`draw-target-span.txt`, `target-review.txt`, `effect10-affected-cold.log`.
+
+The 764-byte initializer uses the shared world RNG, rounds each scaled
+radius or speed delta before its next addition, wraps the angle at widened
+float pi, and clamps negative speed first. Its natural typed-return candidate
+emits **754 bytes / 46 fields**, with only two field positions and identities
+matching. The 561-byte update first rounds a three-component translation
+vector and then adds it to each vertex; three successive x87 additions to
+the vertex are not equivalent. The corrected update emits **586 bytes /
+three fields**, not exact. Start and Update both call the polar leaf at
+`0x00463700`; the VM interpreter uses the other polar copy, `0x0045E010`.
+Evidence: `start-literals.txt`, `{start,update}-canonical-diff.txt` in the
+same directory.
+
+A private three-float polar temporary and explicit perimeter cursor recover
+Start's EBX receiver and every referenced EBP-local displacement. They emit
+**761/764 bytes**, still with a `0x30/0x2C` frame and the wrong polar receiver
+register. The two-float temporary uses a `0x28` frame and relocates the
+center scratch. These are controls, not additional exact claims.
+
 ## Distinct large ECL dispatchers (2026-12-01)
 
 The next large ECL targets are separate owners, not alternate boundaries for
