@@ -11445,7 +11445,12 @@ ordinary differences **38 → 26**. The complete dispatcher emits
 All four existing exact owners in the same compilation context pass.
 The float store is shared with `0x11B` on the target; explicit float value
 and pointer variants add spills or address setup and fail to share FSTP.
-[Block evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-difficulty-local.txt),
+The frontier declaration now has **558 reviewed fields**: another 95
+call operands (including 27 typed output-argument lookups) and all ten
+`g_Difficulty` and 14 `g_Rank` loads. Per-site operands agree with the target
+instructions and provider evidence; the full field set is still incomplete.
+[Field evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/rank-and-provider-attestation.txt),
+[block evidence](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-difficulty-local.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/dispatch-field-review/int-tail-scoped-cold.log).
 
 ### Proximity cancellation supplies two real prepared-bind calls
