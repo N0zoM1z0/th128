@@ -11180,8 +11180,42 @@ The infinite frame has 834 instruction bytes, two alignment bytes and a
 four-entry phase table at `0x0042DAB4`. States 2, 3, 4 and 5 point to
 hold, delay, grow and shrink respectively; grow can fall through to hold
 and hold to shrink. The four apparent interior xrefs from a code-only
-review all originate in the owned table, not in other functions. Neither
-frame body has authored source yet. [Code and table review](../.analysis/bullet-ex-dispatch/prepared-binder/infinite-frame-table-attestation.txt).
+review all originate in the owned table, not in other functions.
+[Code and table review](../.analysis/bullet-ex-dispatch/prepared-binder/infinite-frame-table-attestation.txt).
+
+### Line laser frame: the growth threshold and travel cap are distinct
+
+JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner
+has 24 absolute fields and 17 external calls. Before translation it either
+extends the current length toward packet `+0x10`, or advances the travel
+accumulator and translates the origin by rounded velocity-times-scale.
+The latter path tests the independent distance cap at packet `+0x18`.
+When capped, the remaining length is rounded once and published to both
+the current length and the growth threshold; nonpositive remainder exits
+before collision or VM updates.
+
+The bounds check needs both the origin and the far endpoint outside. It
+starts when the launch timer reaches zero. Collision is independent of
+that timer: length must exceed 16 and width must exceed 3. The box starts
+at one-tenth of the visible length and covers four-fifths of it. Its width
+is `width * 0.5` below 32, otherwise `width - (16 + width) * 0.5`. A hit
+uses slot 8 (`0x0042C180`) with player position, `(32,32,0)`, angle zero,
+zero and one. A graze checks the modulo-three phase before ticking the
+graze timer, which this owner does not tick on other results. All three
+VM positions in the object are used, but VM1 is only updated when travel
+is zero. The slot-8 cancellation body is a separate owner.
+
+The first cold trial had the target's aligned prologue class and all 17
+external call identities, but its size was 1,331 B with a `0x14` frame,
+not `0x24`. Literal comparisons of the timer's scale pointer and a float
+width comparison gave 1,319 B / 39 fields and recovered both occurrences
+of each scale threshold and the second binary32 32.0 operand. It still
+hoists the speed-times-scale multiplication across the grow/move split
+and privately passes the polar receiver in ESI, not ECX. The original
+polar helper writes only XY; its callers' Z scratch is not observed by
+the reviewed bounds and box providers. See the [line listing](../.analysis/bullet-ex-dispatch/prepared-binder/line-frame-span.txt)
+and [diagnostics](../.analysis/laser-line-frame/). These measurements are
+frontier evidence, not an exact result.
 
 ### Live curve initialization and its interval samplers
 
