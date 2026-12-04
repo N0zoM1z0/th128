@@ -38617,7 +38617,92 @@ functions = ["th128::Ow20LaserTwoVm::Slot03"]
 symbol = "?Slot03@Ow20LaserTwoVm@th128@@UAEHPBX@Z"
 target_address = 0x0042F100
 size = 1570
-linkages = []
+linkages = [
+  { offset = 80, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 92, type = "DIR32", symbol = "?g_GlwLaserMgr@th128@@3PAUGlwLaserMgr@1@A", target = 0x004B8A60 },
+  { offset = 102, type = "DIR32", symbol = "?ResolveCurveAnmFile@?A0x5a817f7b@th128@@YIHPAUAnmVm@@H@Z", target = 0x00432010 },
+  { offset = 125, type = "REL32", symbol = "?BindPreparedBulletAnimation@th128@@YAXPAUAnmResource@@HPAUAnmVm@@@Z", target = 0x004595F0 },
+  { offset = 155, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 167, type = "DIR32", symbol = "?g_GlwLaserMgr@th128@@3PAUGlwLaserMgr@1@A", target = 0x004B8A60 },
+  { offset = 232, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 255, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 293, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 367, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 385, type = "REL32", symbol = "_malloc", target = 0x00472F6F },
+  { offset = 463, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 569, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 624, type = "DIR32", symbol = "?scriptMotionDefaults@th128@@3UCoreFloat3@@A", target = 0x004D2E54 },
+  { offset = 634, type = "DIR32", symbol = "?scriptMotionDefaults@th128@@3UCoreFloat3@@A", target = 0x004D2E54, addend = 4 },
+  { offset = 647, type = "DIR32", symbol = "?scriptMotionDefaults@th128@@3UCoreFloat3@@A", target = 0x004D2E54, addend = 8 },
+  { offset = 734, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 748, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 936, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 1094, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 1126, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 1155, type = "DIR32", symbol = "__real@497423f0", target = 0x004A6A98 },
+  { offset = 1338, type = "REL32", symbol = "?Sample@Ow20CurveInterval@th128@@QBEXPAUZunVec3@@PAM1M@Z", target = 0x0042FD80 },
+  { offset = 1374, type = "REL32", symbol = "?SampleFromPrevious@Ow20CurveInterval@th128@@QBEXPBUZunVec3@@PAU3@PAM2MMM@Z", target = 0x004301A0 },
+  { offset = 1444, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 1456, type = "DIR32", symbol = "__real@41f00000", target = 0x004A66F8 },
+  { offset = 1501, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+  { offset = 1537, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+]
+
+[units.laser-curve-draw]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserCurveInit.cpp"
+support_sources = ["src/EnemyExtension.cpp","probes/enemy-extension-context.cpp","src/EclArgDecode.cpp","src/EnemyDropHelpers.cpp","src/EnemyDeath.cpp","src/EclVmHelpers.cpp","src/LowFpuWaveA.cpp","src/EnemyScriptArgs.cpp","src/EclVmRun.cpp","src/EclRunMath.cpp","src/ZunTimer.cpp","src/EnemySpawn.cpp","src/AnmManager.cpp","src/AnmVmScript.cpp","src/PlayerOptions.cpp","src/AnmHelpers.cpp","src/EnemyMgrMathHelpers.cpp","src/OpusWave07.cpp","src/SoundManager.cpp","src/GuiLaserWave.cpp","src/OpusWave20.cpp","src/LowFpuWaveB.cpp","src/AnmVmCtor.cpp", "src/AnmVm.cpp","src/AnmBindPrepared.cpp","src/LaserPoint.cpp","src/AngleMath.cpp", "src/EnemyCollision.cpp", "src/ItemLaserHelpers.cpp", "src/AnmDraw.cpp", "src/AnmTriangleStrip.cpp"]
+support_profiles = { "src/EnemyDeath.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EclVmHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/LowFpuWaveA.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/EnemyScriptArgs.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EclVmRun.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EclRunMath.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/ZunTimer.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EnemySpawn.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmManager.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmVmScript.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EnemyExtension.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL","/EHsc"], "src/PlayerOptions.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/AnmHelpers.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/EnemyMgrMathHelpers.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL","/Ob1"], "src/OpusWave07.cpp" = ["/TP","/O2","/Ob1","/Oy-","/Gy","/MT","/Isrc","/GL"], "src/SoundManager.cpp" = ["/TP","/O2","/Oy-","/Gy","/MT","/Isrc","/GL","/Ob1"], "src/OpusWave20.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/LowFpuWaveB.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/GuiLaserWave.cpp" = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"], "src/EnemyCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmTriangleStrip.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+normal_support_sources = ["src/AngleMath.cpp", "src/LaserPoint.cpp"]
+output_dir = "build/match-linked/LaserCurveDraw"
+profile = ["/TP","/MT","/O2","/Gy","/GF","/Oi","/DNDEBUG","/Isrc","/GL","/Ob1","/Oy-"]
+entry = "EnemyExtensionProbe@4"
+functions = ["th128::Ow20LaserTwoVm::Slot05"]
+symbol = "?Slot05@Ow20LaserTwoVm@th128@@UAEHXZ"
+target_address = 0x00430570
+size = 863
+linkages = [
+  { offset = 54, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 112, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 125, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 139, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 160, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A6580 },
+  { offset = 179, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 207, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 233, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 239, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 254, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 272, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 292, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 313, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 341, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 347, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 358, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 402, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 429, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 442, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 456, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 477, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A6580 },
+  { offset = 496, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 524, type = "DIR32", symbol = "__real@401921fb60000000", target = 0x004A6578 },
+  { offset = 550, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 556, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 571, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 589, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 610, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 631, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 663, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 669, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 681, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 747, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 762, type = "REL32", symbol = "?TriangleStrip@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z", target = 0x004615A0 },
+  { offset = 785, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 802, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 809, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 824, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 850, type = "REL32", symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z", target = 0x00461B00 },
+]
 
 [units.laser-curve-sample]
 frontier = true
@@ -38633,7 +38718,20 @@ functions = ["th128::Ow20CurveInterval::Sample"]
 symbol = "?Sample@Ow20CurveInterval@th128@@QBEXPAUZunVec3@@PAM1M@Z"
 target_address = 0x0042FD80
 size = 1051
-linkages = []
+linkages = [
+  { offset = 90, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 123, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 147, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 228, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 246, type = "REL32", symbol = "_floor", target = 0x0048FDF0 },
+  { offset = 387, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A6718 },
+  { offset = 456, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 508, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 669, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 694, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 850, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
+  { offset = 876, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
 
 [units.laser-curve-sample-from-previous]
 frontier = true
@@ -38649,7 +38747,17 @@ functions = ["th128::Ow20CurveInterval::SampleFromPrevious"]
 symbol = "?SampleFromPrevious@Ow20CurveInterval@th128@@QBEXPBUZunVec3@@PAU3@PAM2MMM@Z"
 target_address = 0x004301A0
 size = 842
-linkages = []
+linkages = [
+  { offset = 65, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 83, type = "REL32", symbol = "_floor", target = 0x0048FDF0 },
+  { offset = 223, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 257, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 372, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A6718 },
+  { offset = 533, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 560, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 681, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
+  { offset = 707, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
 
 [units.laser-curve-update]
 frontier = true

@@ -93,6 +93,7 @@ struct Ow20LaserTwoVm : LfbLaserBase {
     virtual void Slot01();
     virtual int Slot03(const void *packet);
     virtual int Slot04();
+    virtual int Slot05();
 };
 struct Ow20LaserThreeVm : LfbLaserBase {
     Ow20LaserState state;   // +0x5C0

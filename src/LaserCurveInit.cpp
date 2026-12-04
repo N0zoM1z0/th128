@@ -1,5 +1,6 @@
 #include "OpusWave20.hpp"
 #include "AngleMath.hpp"
+#include "AnmDraw.hpp"
 #include "AnmResource.hpp"
 #include "BulletLaunchViews.hpp"
 #include "GuiLaserWave.hpp"
@@ -9,11 +10,28 @@
 #include <math.h>
 #include <stdlib.h>
 
+namespace AnmDrawLeaf {
+int __stdcall TriangleStrip(AnmManager *manager, AnmVm *vm, const void *vertices, int vertexCount);
+}
+
 namespace th128 {
 extern CoreFloat3 scriptMotionDefaults;
 void BindPreparedBulletAnimation(AnmResource *, int, AnmVm *);
 
 namespace {
+struct CurveStripVertex
+{
+    ZunVec3 position;
+    float rhw;
+    unsigned int color;
+    float u, v;
+};
+typedef char CurveStripVertexSize[(sizeof(CurveStripVertex) == 0x1c) ? 1 : -1];
+
+const double kHalfPi = (double)1.5707963267948966f;
+const double kPi = (double)3.1415926535897932f;
+const double kTwoPi = (double)6.2831853071795865f;
+
 struct LaserResourceView {
     unsigned char unknown00[0x5F4];
     AnmResource *resource;
@@ -183,6 +201,94 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     if (state.sound >= 0)
         g_SoundManager.PlaySfxWithPan(state.sound, 0.0f);
     timer28.SetInt(0);
+    return 0;
+}
+
+// 0x00430570: draw the sampled strip, then the endpoint VM when its timer allows it.
+int Ow20LaserTwoVm::Slot05()
+{
+    float u = 0.0f;
+    CurveStripVertex *vertices = static_cast<CurveStripVertex *>(this->vertices);
+    const Ow20CurveSample *sample = this->samples;
+    int i = 0;
+    int count = this->state.curveParameter;
+    if (count > 0) do
+    {
+        vertices[0].color = 0xFFFFFFFFU;
+        vertices[0].rhw = 1.0f;
+        vertices[0].u = u;
+        vertices[0].v = this->vm0.textureRect[0][1];
+        float blended0;
+        if (i == 0)
+            blended0 = (float)(sample->angle + kHalfPi);
+        else
+        {
+            const float angle = NormalizeAngle((float)(sample->angle + kHalfPi));
+            const float previous = NormalizeAngle((float)(sample[-1].angle + kHalfPi));
+            float delta;
+            if (previous - angle > kPi)
+                delta = (float)(previous - (angle + kTwoPi));
+            else if (angle - previous > kPi)
+                delta = (float)(previous - (angle - kTwoPi));
+            else
+                delta = previous - angle;
+            const float half = (float)(NormalizeAngle(delta) * 0.5);
+            blended0 = angle + NormalizeAngle(half);
+        }
+        const float direction0 = NormalizeAngle(blended0);
+        const float radius0 = (float)(this->state.value340 * 0.5);
+        vertices[0].position.SetPolarXY(direction0, radius0);
+        vertices[0].position.x += sample->position.x;
+        vertices[0].position.y += sample->position.y;
+        vertices[0].position.x = (float)(vertices[0].position.x + 128.0 + 192.0);
+        vertices[0].position.y = (float)(vertices[0].position.y + 16.0);
+        vertices[0].position.z = 0.0f;
+
+        vertices[1].color = 0xFFFFFFFFU;
+        vertices[1].rhw = 1.0f;
+        vertices[1].u = u;
+        vertices[1].v = this->vm0.textureRect[1][1];
+        float blended1;
+        if (i == 0)
+            blended1 = (float)(sample->angle - kHalfPi);
+        else
+        {
+            const float angle = NormalizeAngle((float)(sample->angle - kHalfPi));
+            const float previous = NormalizeAngle((float)(sample[-1].angle - kHalfPi));
+            float delta;
+            if (previous - angle > kPi)
+                delta = (float)(previous - (angle + kTwoPi));
+            else if (angle - previous > kPi)
+                delta = (float)(previous - (angle - kTwoPi));
+            else
+                delta = previous - angle;
+            const float half = (float)(NormalizeAngle(delta) * 0.5);
+            blended1 = angle + NormalizeAngle(half);
+        }
+        const float direction1 = NormalizeAngle(blended1);
+        const float radius1 = (float)(this->state.value340 * 0.5);
+        vertices[1].position.SetPolarXY(direction1, radius1);
+        vertices[1].position.x += sample->position.x;
+        vertices[1].position.y += sample->position.y;
+        vertices[1].position.x = (float)(vertices[1].position.x + 128.0 + 192.0);
+        vertices[1].position.y = (float)(vertices[1].position.y + 16.0);
+        vertices[1].position.z = 0.0f;
+        ++sample;
+        vertices += 2;
+        count = this->state.curveParameter;
+        ++i;
+        u = (float)(1.0 / (count - 1) + u);
+    } while (i < count);
+    AnmDrawLeaf::TriangleStrip(g_AnmManager, &this->vm0, this->vertices,
+        this->state.curveParameter * 2);
+    if (this->state.curveParameter >= this->timer3c.cur)
+    {
+        const ZunVec3 &last = this->samples[this->state.curveParameter - 1].position;
+        this->vm1.secondaryPosition.x = (float)(last.x + 128.0 + 192.0);
+        this->vm1.secondaryPosition.y = (float)(last.y + 16.0);
+        this->vm1.secondaryPosition.z = last.z;
+        this->vm1.Draw(g_AnmManager);
+    }
     return 0;
 }
 

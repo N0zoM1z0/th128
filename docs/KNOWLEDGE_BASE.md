@@ -11162,6 +11162,29 @@ allocation and sample-loop schedules move independently. Keep that
 trial separate until the per-block layout improves. Evidence:
 `curve-owner/component-tuning/{head-and-tick.asm,call-anchors.txt}`.
 
+### Curve strip draw: separate the angle and polar call boundaries
+
+TH128 JP v1.00a / VC10 RTM `/GL`: slot 5 (`0x00430570`) takes ECX
+`this`, builds two strip vertices per sample, and draws the endpoint VM
+only when its timer permits. The first sample bypasses previous-heading
+blending. The strip width comes from packet `value340`; the first VM
+supplies the two V coordinates.
+
+The maintained factory link (`laser-curve-draw`) emits 862/863 bytes,
+the target `0x14` frame, and all 39 reviewed field identities, with only
+three matching offset/type positions. The PE's slot 5 points to this
+actual body; this does not establish the rest of the vtable. The
+linked context uses the independently exact normal-COFF `NormalizeAngle`
+and the real C++ polar method across a normal-COFF boundary. Linking the
+polar source under `/GL` instead still calls it twice but aligns the
+private draw frame and grows the earlier loop draft from 836B to 912B.
+A `noinline` polar control keeps the alignment and size. Neither the draw
+body nor the C++ polar implementation is exact. The adjacent initializer and both sampler manifests now bind their
+28, 12 and 9 reviewed fields respectively.
+[Target review](../.analysis/exact-near-owners/curve-draw-span.txt),
+[controls](../.analysis/exact-near-owners/curve-draw-NEXT.md),
+[affected replay](../.analysis/exact-near-owners/curve-draw-canonical-affected.log).
+
 ### Curve samplers: materialize the observed float vector stages
 
 JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate

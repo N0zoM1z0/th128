@@ -1689,6 +1689,7 @@ th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserTwoVm::Slot01
 th128::Ow20LaserTwoVm::Slot03
 th128::Ow20LaserTwoVm::Slot04
+th128::Ow20LaserTwoVm::Slot05
 th128::SampleCurveAt
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerStageResetState::RebuildOptions
