@@ -11303,6 +11303,25 @@ translation and grow operands, cancellation arguments, and sprite scale
 setup. This is not an exact owner. [Source and comparison notes](../.analysis/laser-infinite-frame/NEXT.md),
 [aligned differences](../.analysis/laser-infinite-frame-phase/aligned-diff.txt).
 
+### Infinite laser box cancel: surviving runs become line lasers
+
+JP v1.00a / VC10 RTM scope: `0x0042DBA0..0x0042E1FF` owns **1,632 code
+bytes**, no table, and **32 reviewed fields** (16 REL32 and 16 DIR32).
+The pinned vtable has the owner at slot 8 (`0x004A2D0C`). ECX is the
+receiver; the five stack arguments are center, extent, float angle, an
+unread argument and the protection gate. Both returns pop `0x14`. The
+frame's slot-8 call is not the separate two-argument cancellation path.
+
+A 256-byte map records hits at the midpoints of 16-unit intervals.
+The owner advances both a rotated box-space sample and a world-space
+position. Effects depend on VM type and packet color. If the initial
+run survives, it remains on the infinite laser; later runs are emitted
+as **line** lasers, with the manager's ID increment, tail insertion and
+virtual initializer inlined. No hits leaves the original unchanged.
+[Target fields and private source](../.analysis/laser-infinite-cancel-box/NEXT.md).
+The body has not passed the linked Oracle; no maintained mapping or
+exact credit is added.
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner
