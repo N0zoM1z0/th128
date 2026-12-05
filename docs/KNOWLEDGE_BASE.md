@@ -19539,3 +19539,24 @@ the duplicated pop. Using the out-of-TU `EclRunStack::Pop` for just this
 last absolute operand still adds the two mesh EH stores. None is retained.
 [Result form](../.analysis/enemy-extension-opcodes/absolute-pop-cold/last-after-relative-head.txt),
 [cursor and real Pop](../.analysis/enemy-extension-opcodes/absolute-pop-cold/last-negative-head.txt).
+
+### The world-first animation arm matches before the raw factory call
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: putting the clear-bit world path
+first in `0x110` agrees for its first 73 bytes, including four positioned
+fields and the branch to the common zero return. The raw `CreateVm` call
+still has the wrong argument setup, leaving **129/130 B**. Adding the real
+`AnmResource.cpp` and `GuiScriptEvents.cpp` objects gives **130 B** but
+still passes state in EDI and resource in EAX, eliding the fourth formal.
+The GUI effect and stage-bonus calls use flags zero too. This link keeps
+neither the world-path ABI nor the neighboring `0x10D`/mesh shapes.
+[Target](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/animation-target-current.txt),
+[first-path comparison](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/animation-caller-audit.txt),
+[complete diagnostic](../.analysis/enemy-extension-opcodes/animation-110-resource-real-caller/whole-switch.txt).
+
+A scalar returned ID with direct script/resource bindings reaches **104 B**
+for `0x114`. It moves the curve packet by eight stack bytes and lengthens
+all four laser paths. Do not interpret the lower equal-span residual as
+an improvement: those enlarged cases are excluded from that tally. Neither
+source control is maintained.
+[Scalar binding layout](../.analysis/enemy-extension-opcodes/opcode-animation-114-direct-binding/whole-switch.txt).
