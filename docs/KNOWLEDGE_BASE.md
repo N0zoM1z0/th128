@@ -19052,3 +19052,61 @@ also match by destination role, including `0x1B3`'s two jumps into
 `0x1B2`. The largest equal-length residual is `0x101`: a different
 mask-test and tail entry shift more than half its subsequent bytes. Equal
 spans are not exact acceptance; the complete owner still rejects on extent.
+
+### A pan-argument spill changes a distant branch before final packing
+
+For TH128 JP 1.00a `Dispatch` with VC10 RTM `/GL`, retaining the raw
+shooter index in `0x1FB/1FC/258/259` recovers **48/64/100/118 B** and
+all **16** positioned getter fields; only common-exit displacements
+remain. But the same [private owner](../.analysis/enemy-extension-opcodes/indexed-shooters-direct-four/whole-switch.txt)
+widens the `0x265` exit by three bytes. Using the actor's X directly in
+`0x1A0` removes eight bytes and restores the short `0x265` exit. It is
+not itself a match: the getter moves before the x87 store and both call
+fields shift.
+
+Read-only traces at `EncLengthenBranches` (C2 RVA `0x13ED9E`) distinguish
+this from final displacement. At owner-end offset `0x44D9`, the indexed
+control sees **+131**, so the two-byte jump widens; a later check sees
+**+121** with the five-byte encoding retained. With direct pan, the
+same short branch instead checks **+115**, then **+121**, and stays
+short. Both traced owners are [byte-identical to their untraced links](../.analysis/c2-vc10-rtm/indexed-shooters-pan-branch-artifact-audit.txt).
+Neither the final span nor the final displacement predicts the encoding.
+[Indexed trace](../.analysis/c2-vc10-rtm/indexed-shooters-direct-four-gdb.log),
+[pan trace](../.analysis/c2-vc10-rtm/indexed-shooters-direct-pan-gdb.log).
+
+`0x101`'s two explicit mask tests recover a **316 B** prefix with five
+correctly positioned fields and 24 remaining ordinary differences; the
+separate final operand is still joined at the wrong entry. Changing both
+`0x100/118` and `0x101` final tests to direct masks shares the flag
+test's successor instead of the three destinations in the target; their
+spans become **752/729 B** and **348/362 B**. The conditional-expression
+and `if/else` spellings emit the same local code. Keep this control private.
+[Prefix audit](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-mask-head/prefix-audit.txt),
+[paired-mask layout](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-paired-final-test/whole-switch.txt).
+
+### Observed provider boundaries separate register assignment from source shape
+
+The two genuine additional `SetPolar` calls preserve the private ESI
+receiver. Moving only that implementation out of the LTCG pool restores
+the target's ECX receiver in `0x20B`: **101/101 B**, four positioned
+fields and one common-exit displacement byte. The 38 B normal-COFF
+callee still uses two CRT trig calls versus the target's 32 B `FSINCOS`
+body. This tests the boundary, not original TU provenance or callee
+exactness. Separately, linking the actual three-store `Tw1SetInterrupt`
+body, instead of the unresolved fallback, puts the four inputs in
+ESI/EDX/EDI/ECX and restores `0x19E` at **83 B**. Its instruction-pointer
+spill offset and two exits still differ. The gauge `0x1AB` stdcall
+control removes caller stack cleanup but still passes the gauge in EDX
+instead of the column. [Polar caller audit](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-coff-boundary/cohort-audit.txt),
+[callee comparison](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-coff-boundary/callee-audit.txt),
+[attested interrupt and gauge providers](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-providers/target-providers.txt).
+
+Combining the indexed cases, separate motion selections, spawn-mask head
+and normal polar boundary gives **18,820/18,784 B**, **838/838** aggregate
+fields and **134 B** of absolute case-span residual, with the `0x265`
+short jump intact. Adding the real viewport and interrupt providers restores
+the prologue's missing save of `this` (at `+0x18`, not target `+0x28`) and
+`0x19E`, but lengthens the `0x100/118` arm from 734 to 740 B (target 729).
+The remaining local bytes and provider ownership are unresolved; no source
+or exact ledger change. [Combined owner](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-direct/whole-switch.txt),
+[camera/interrupt control](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-camera/residual-review.txt).

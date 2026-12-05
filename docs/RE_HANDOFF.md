@@ -69,6 +69,13 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    The [scoped audit](../.analysis/enemy-extension-opcodes/indexed-shooters-cold/scoped-audit.txt)
    verifies seven contexts and 25 affected units: four exact passes and
    21 expected frontier rejections. Do not replay these inputs unchanged.
+10. Post-`93596c5` [private layout controls](KNOWLEDGE_BASE.md#a-pan-argument-spill-changes-a-distant-branch-before-final-packing)
+   restore four more shooter spans and show why changing the `0x1A0` pan
+   spill changes the distant `0x265` jump width. A [combined private link](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-direct/whole-switch.txt)
+   reduces absolute case-span residual from 166 to 134 B at unchanged
+   **18,820/18,784 B** and **838/838** fields. It is not canonical and
+   does not close `Dispatch`. The `0x101` final-operand tail and camera
+   prefix should be compared together; do not adopt the paired-mask control.
 
 ## Next technical decisions
 
@@ -102,11 +109,12 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   restores six shooter and one reset span. The largest remaining coupled
   issues are the shared setter receiver reloads and the EDI laser packet
   ABI; the new flex trace finds both parameter moves competing for ECX.
-  For `0x20B`, the two additional real `SetPolar` callers are the
-  [turn/accelerate callbacks](../.analysis/bullet-ex-dispatch/cancel-type25/after-script-callbacks-code.txt)
-  at `0x0041E860/0x0041EA40`. A [shared-provider trial](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-callers/prepare.py)
-  is prepared, not built. Check its full layout after the current scoped
-  replay rather than introducing a synthetic receiver. For the game-state prefix, the
+  For `0x20B`, the two actual `SetPolar` callers at `0x0041E860/0x0041EA40`
+  do not change the in-pool ESI receiver. The [normal provider control](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-coff-boundary/cohort-audit.txt)
+  restores ECX and all four caller positions with one exit byte left, but
+  has no original TU proof. The real viewport and interrupt establish
+  receiver registers and the `this` spill in the combined link, not the
+  target spill slots. For the game-state prefix, the
   [state-field audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt)
   puts `0x204/207` within one exit byte each after correct field replay;
   the same audit finds no local differences in `0x1A8`. `0x111` still has
