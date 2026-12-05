@@ -1272,10 +1272,12 @@ case 0x138:
 case 0x139:
 {
     CoreMotionState &motion = opcode == 0x138 ? relative : absolute;
-    EmInterp2D &steering = opcode == 0x138 ? relativePolar : absolutePolar;
+    EmInterp2D *steering = &relativePolar;
+    if (opcode != 0x138)
+        steering = &absolutePolar;
     float angle;
     const double xMargin = boundsWidth * 0.25;
-    if (boundsCenterX - xMargin > current.pos.x)
+    if (current.pos.x < boundsCenterX - xMargin)
     {
         angle = (float)(Ow16RandAngle() / 3.0);
     }
@@ -1283,7 +1285,7 @@ case 0x139:
     {
         angle = NormalizeAngle((float)(Ow16RandAngle() / 3.0 + kHalfTurn));
     }
-    else if (g_EnemyFramePlayer->position.x > current.pos.x)
+    else if (current.pos.x < g_EnemyFramePlayer->position.x)
     {
         angle = (float)(Ow16RandAngle() * 0.25);
         if (g_Ow16Rng.GetU16() % 3 == 0)
@@ -1297,7 +1299,7 @@ case 0x139:
     }
 
     const double yMargin = boundsHeight * 0.25;
-    if (boundsCenterY - yMargin > current.pos.y)
+    if (current.pos.y < boundsCenterY - yMargin)
         angle = (float)fabs(angle);
     else if (current.pos.y > boundsCenterY + yMargin)
         angle = (float)-fabs(angle);
@@ -1311,15 +1313,19 @@ case 0x139:
         angle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
     }
 
-    steering.mode = ReadEnemyIntArg(1, this);
-    const EmVec2 end = { angle, 0.0f };
-    const EmVec2 start = { angle, ReadEnemyFloatArg(2, this) };
-    steering.duration = ReadEnemyIntArg(0, this);
-    steering.SetVel0Global();
-    steering.SetVel1Global();
-    steering.start = start;
-    steering.end = end;
-    steering.ResetTimer();
+    steering->mode = ReadEnemyIntArg(1, this);
+    EmVec2 end;
+    end.x = angle;
+    end.y = 0.0f;
+    EmVec2 start;
+    start.x = angle;
+    start.y = ReadEnemyFloatArg(2, this);
+    steering->duration = ReadEnemyIntArg(0, this);
+    steering->SetVel0Global();
+    steering->SetVel1Global();
+    steering->start = start;
+    steering->end = end;
+    steering->ResetTimer();
     motion.flags &= ~3U;
     break;
 }
