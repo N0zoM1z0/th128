@@ -610,13 +610,12 @@ __declspec(noinline) float __stdcall EnemyAngleFromDelta(float y, float x)
 __declspec(noinline) int EnemyExtensionData::Dispatch()
 {
     EclRunInstr *const instruction = vm->activeContext->curInstr;
-    const short opcode = instruction->opcode;
     EclArgEnemyView *const spawnArgs = reinterpret_cast<EclArgEnemyView *>(this);
     int nameWords;
     int animationSlot;
     AnmId *selectedAnimation;
     int rankIntegerResult;
-    switch (opcode)
+    switch (instruction->opcode)
     {
 case 0x109:
     if (g_EnemyExtensionManager->bosses[0] != 0)
@@ -992,7 +991,7 @@ case 0x147:
 case 0x12c:
 case 0x12e:
 {
-    CoreMotionState &motion = opcode == 0x12c ? relative : absolute;
+    CoreMotionState &motion = instruction->opcode == 0x12c ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
     const float y = vm->activeContext->GetFloatArg(1);
     if (-999999.0 < x)
@@ -1008,7 +1007,7 @@ case 0x12e:
 case 0x13c:
 case 0x13d:
 {
-    CoreMotionState &motion = opcode == 0x13c ? relative : absolute;
+    CoreMotionState &motion = instruction->opcode == 0x13c ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
     const float y = vm->activeContext->GetFloatArg(1);
     const float z = vm->activeContext->GetFloatArg(2);
@@ -1024,7 +1023,7 @@ case 0x12f:
 {
     CoreMotionState *motion = &relative;
     AnmVmVectorTransition *transition;
-    if (opcode == 0x12d)
+    if (instruction->opcode == 0x12d)
         transition = &relativePosition;
     else
     {
@@ -1058,7 +1057,7 @@ case 0x146:
 {
     CoreMotionState *motion = &relative;
     AnmVmVectorTransition *transition;
-    if (opcode == 0x145)
+    if (instruction->opcode == 0x145)
         transition = &relativePosition;
     else
     {
@@ -1092,7 +1091,7 @@ case 0x132:
 case 0x148:
 case 0x14a:
 {
-    CoreMotionState &motion = (opcode == 0x130 || opcode == 0x148) ? relative : absolute;
+    CoreMotionState &motion = (instruction->opcode == 0x130 || instruction->opcode == 0x148) ? relative : absolute;
     float angle = vm->activeContext->GetFloatArg(0);
     const float speed = vm->activeContext->GetFloatArg(1);
     if (angle > -999999.0)
@@ -1176,7 +1175,7 @@ case 0x14b:
 case 0x134:
 case 0x136:
 {
-    CoreMotionState &motion = opcode == 0x134 ? relative : absolute;
+    CoreMotionState &motion = instruction->opcode == 0x134 ? relative : absolute;
     const float angle = vm->activeContext->GetFloatArg(0);
     const float speed = vm->activeContext->GetFloatArg(1);
     const float radius = vm->activeContext->GetFloatArg(2);
@@ -1200,7 +1199,7 @@ case 0x136:
 case 0x135:
 case 0x137:
 {
-    const bool useRelative = opcode == 0x135;
+    const bool useRelative = instruction->opcode == 0x135;
     CoreMotionState &motion = useRelative ? relative : absolute;
     EmInterp2D &polar = useRelative ? relativePolar : absolutePolar;
     EmInterp2D &orbit = useRelative ? relativeOrbit : absoluteOrbit;
@@ -1249,7 +1248,7 @@ case 0x137:
 case 0x13e:
 case 0x13f:
 {
-    CoreMotionState &motion = opcode == 0x13e ? relative : absolute;
+    CoreMotionState &motion = instruction->opcode == 0x13e ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
     const float y = vm->activeContext->GetFloatArg(1);
     if (-999999.0 < x)
@@ -1394,9 +1393,9 @@ case 0x1aa:
 case 0x138:
 case 0x139:
 {
-    CoreMotionState &motion = opcode == 0x138 ? relative : absolute;
+    CoreMotionState &motion = instruction->opcode == 0x138 ? relative : absolute;
     EmInterp2D *steering = &relativePolar;
-    if (opcode != 0x138)
+    if (instruction->opcode != 0x138)
         steering = &absolutePolar;
     float angle;
     const double xMargin = boundsWidth * 0.25;
