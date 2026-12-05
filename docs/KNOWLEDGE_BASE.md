@@ -19228,3 +19228,37 @@ show that branch-scoped vector references recover conditional/alternate
 entry and join positions in all four packet arms, including 25A's 445 B
 span. The depth test moves nine bytes in the controls, and ordinary
 bytes still differ. Those source shapes are not the canonical link.
+
+### The scheduler reverses one laser copy/compare pair
+
+In JP 1.00a `Dispatch`, `REP MOVSD` precedes the x87 depth compare in
+`0x25A/25B/266`; only `0x263` issues `FCOMP` first. The canonical VC10
+RTM `/GL` reconstruction has the opposite choice for `0x25A` and `0x263`.
+[Attested target](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/laser-target.txt),
+[candidate offsets](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/laser-schedule-coordinates.txt).
+
+Hardware stops on either side of C2 `Schedule` (RVAs `0x5B34B/0x5B350`)
+see the same incoming copy tuple at getter-relative index 10 in all four
+arms. It moves to index 9 in three arms, before the depth load and compare;
+in `0x25A` it moves to index 13, after them. The traced and stock links
+have byte-identical 18,788 B dispatcher and 244 B factory contributions.
+This shows that the differing order can arise from the scheduler without
+an earlier difference in that tuple sequence; it does not establish the
+original source order.
+[Trace](../.analysis/c2-vc10-rtm/laser-factory-abi-cold-laser-schedule-gdb.log),
+[raw owner equality](../.analysis/c2-vc10-rtm/laser-factory-abi-cold-laser-schedule-artifact-audit.txt).
+The Wine wrapper already acquires `heavy-tool.lock`; taking it outside
+`trace-link.py` stalls the wrapper before GDB can connect.
+
+A named `fixedOrigin` before the copy creates an extra boolean branch and
+adds ten bytes to each packet case. Naming it after the copy, or reusing
+`AddShooterOffset` for the moving origin, restores all four case lengths
+but still puts the compare on the wrong side of the copy in every arm.
+A single `EnemyShooter` reference across packet population makes the four
+spans 10–23 bytes too short; sharing the offset reference across the origin
+branches shortens them further. Vector assignment and the three-word copy
+with the same shooter reference have the same case lengths and instruction
+coordinates. Keep the maintained owner unchanged. The useful constraint
+is the pair of **copies and compares together**: the first three target
+arms reuse the copy count register for the scaled depth address, and
+`0x263` uses EAX for that address before the copy.

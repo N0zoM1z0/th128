@@ -44,15 +44,12 @@ performed for these checkpoints.
 
 ## Useful next checks
 
-- **Laser origin scheduling:** the [field/branch coordinate audit](../.analysis/enemy-extension-opcodes/interrupt-polar-packet-branches-normal-anm-ctor/laser-field-deltas.txt)
-  covers all four packet cases. The branch-scoped reference control gets
-  the target branch arms, joins and all call positions; the depth
-  comparison still moves nine bytes
-  relative to the `REP MOVSD`. The staged, not-yet-run `laser-schedule`
-  trace brackets `Schedule` at C2 RVAs `0x5B34B` and `0x5B350`. The
-  prepared controls in
-  `.analysis/enemy-extension-opcodes/laser-factory-abi-cold/prepare-position-order.py`
-  vary the depth snapshot and reuse the actual volley vector sum.
+- **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
+  locate the copy/compare reversal in C2 `Schedule`. The target issues
+  `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
+  only in `0x25A`. Moving a source boolean around the copy did not fix
+  it. Keep branch and call coordinates while recovering the scaled depth
+  address and x87 operand order. No source or ledger change in this pass.
 - **Spawn and steering:** `0x101` should share only the last operand
   paths with `0x100/118`. [Watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
   distinguish the useful `FgTryTailMerge` rewiring from the unwanted
@@ -70,17 +67,7 @@ performed for these checkpoints.
   [dialogue executor](../.analysis/gui-script-executor/NEXT.md), and
   [bullet EX / prepared binder](../.analysis/bullet-ex-dispatch/prepared-binder/NEXT.md).
 
-The pending narrow scheduler probe is:
-
-```bash
-env -u WINEPREFIX -u TH128_WINEPREFIX TH128_TRACE_FLOW=laser-schedule \
-  taskset -c 0 nice -n 19 scripts/repo-python \
-  .analysis/c2-vc10-rtm/trace-link.py laser-factory-abi-cold 49408
-```
-
-Compare its linked dispatcher to the ordinary cold owner before using
-any trace as evidence. Before new target-dependent work, run once per
-session:
+Before new target-dependent work, run once per session:
 
 ```bash
 scripts/repo-python scripts/verify-target.py
