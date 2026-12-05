@@ -207,7 +207,8 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
     return DecodeInlineSpawnIntIf(context, (context->curInstr->paramMask & (1 << index)) != 0, value);
 }
 
-// The flagged relative form resolves HP before joining the absolute form's store.
+// Return frame reads and variable lookups directly. The camera spawn and
+// flagged relative spawn resolve their operands before the packet store.
 __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int value)
 {
     if ((context->curInstr->paramMask & (1 << index)) != 0)
@@ -679,9 +680,9 @@ case 0x10e:
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + camera.pos.x;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + camera.pos.y;
     spawn.pos.z = spawnArgs->DecodeFloat(3, instruction->fargs[nameWords + 2]);
-    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
-    spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
-    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 6, instruction->iargs[nameWords + 5]);
+    spawn.hp = DecodeSpawnIntResult(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
+    spawn.field0C = DecodeSpawnIntResult(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    spawn.field10 = DecodeSpawnIntResult(vm->activeContext, 6, instruction->iargs[nameWords + 5]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.flag27 |= 1;
     spawn.field50 = ExtensionActor(vm)->id;

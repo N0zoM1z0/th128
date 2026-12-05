@@ -19,23 +19,23 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The current [canonical cold link](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/cold-whole-switch.txt)
+  The current [canonical cold link](../.analysis/enemy-extension-opcodes/camera-mask-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
-  all 360 selector bytes, all 155 entries in target order, and 98 B of
-  absolute case-span residual. The oracle rejects the complete extent.
-  This is not just four differing bytes. The four laser calls now carry
-  packet EDI, but the [residual inventory](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/residual-review.txt)
-  still finds position and code differences. Keep the short `0x265` exit
-  and the separate positioned `0x20B` and `0x19E` calls.
-- **The affected replay is complete.** The [audit](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/scoped-audit.txt)
-  covers only the 11 contexts / 29 units that consume `GuiLaserWave.cpp`:
-  eight retained exact matches, one new exact factory match, and 20
-  expected frontier rejections. Do not replay these unchanged inputs.
+  all 360 selector bytes, all 155 entries in target order, and 102 B of
+  absolute case-span residual. The complete extent still rejects. This
+  is not just four differing bytes. The camera spawn (`0x10E`) now has
+  **560/560 B and 10 positioned fields**, with 40 ordinary differences
+  [remaining](../.analysis/enemy-extension-opcodes/camera-mask-cold/residual-review.txt).
+  Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
+- **The affected replay is complete.** The [camera-spawn replay](../.analysis/enemy-extension-opcodes/camera-mask-cold/replay.log)
+  covered the 7 contexts / 25 units that consume `EnemyExtension.cpp`:
+  five retained exact owners, including the laser factory, and 20
+  expected frontier rejections. No exact ledger changes.
 
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/laser-factory-abi-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/camera-mask-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -49,13 +49,15 @@ performed for these checkpoints.
   `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
   only in `0x25A`. Moving a source boolean around the copy did not fix
   it. Keep branch and call coordinates while recovering the scaled depth
-  address and x87 operand order. No source or ledger change in this pass.
+  address and x87 operand order.
 - **Spawn and steering:** `0x101` should share only the last operand
   paths with `0x100/118`. [Watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
   distinguish the useful `FgTryTailMerge` rewiring from the unwanted
   `FgDoCommonTailMerge` of the first two decodes. The viewport ESI/EBX
   control leaves spill/layout differences. The seven steering receiver
-  reloads and the `0x1C8` Y spill remain separate open problems.
+  reloads and the `0x1C8` Y spill remain separate open problems. The [seven-pair audit](../.analysis/enemy-extension-opcodes/camera-mask-cold/steering-receivers.txt)
+  shows that the target reloads EAX after every `SetVel0Global`, not just
+  in `0x141/143`; the current seven pairs have no intervening move.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer

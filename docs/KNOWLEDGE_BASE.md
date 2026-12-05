@@ -19262,3 +19262,27 @@ coordinates. Keep the maintained owner unchanged. The useful constraint
 is the pair of **copies and compares together**: the first three target
 arms reuse the copy count register for the scaled depth address, and
 `0x263` uses EAX for that address before the copy.
+
+### Camera spawn keeps its operand tests and late lookup
+
+For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
+integer decoder as the flagged relative spawn for camera opcode `0x10E`.
+The candidate now emits the three byte-mask `TEST`s (`0x10/20/40`), rather
+than shifts, and puts the third variable lookup after the main spawn
+exit, with its result joining at the packet store. The cold span is
+**560/560 B** (was 568 B); all **10** linked fields are in place, but
+**40** ordinary bytes still differ after mapping the common exit. The
+remaining differences include pop-stack arithmetic and spill order, the
+saved instruction pointer slot, and the third lookup's load/push order.
+[Attested arm](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/dispatch-large-arms-target.txt),
+[cold residuals](../.analysis/enemy-extension-opcodes/camera-mask-cold/residual-review.txt).
+
+Explicit masked ternaries alone folded the third result into multiple
+packet stores (**577 B**). Naming the popped float before the tag check
+or using the stack member directly gave **570 B** and **569 B**. Writing
+`+ (-4)` did not change the subtract encoding. The retained change does
+not alter the complete dispatcher's 18,788 B extent or its 838 observed
+linked fields. It adds 12 B of distant loop alignment in the grouped
+`0x1A6/1AC/1B5/1B6/1B7` span; do not remove it with source padding.
+[Whole switch](../.analysis/enemy-extension-opcodes/camera-mask-cold/cold-whole-switch.txt).
+No new exact credit.
