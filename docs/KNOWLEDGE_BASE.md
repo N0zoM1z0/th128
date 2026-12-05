@@ -18299,3 +18299,24 @@ and `0x265`'s real FreeList, Reset and JumpToSub. The maintained link still
 inlines JumpToSub; its physical target is `0x004708A0`, not FindSub.
 [Target and private case review](../.analysis/enemy-extension-opcodes/dispatch-field-review/replay-and-restart-attestation.txt),
 [narrow real-provider link](../.analysis/enemy-extension-opcodes/replay-thin/link.log).
+
+## Enemy position composition: vector output references
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `EnemyFrameData::ComposePosition`
+(`0x00416030`) matches its complete **300-byte** primary PDB contribution.
+The strict cold comparison replays the real `StepPosition` call at +92 and
+the double 0.5 field at +120, with zero differences. The motion caller
+preserves ESI for the frame while `StepPosition` receives EAX. This verifies
+ComposePosition, not the separate StepPosition or ApplyPosition owners.
+[Strict result](../.analysis/enemy-extension-opcodes/motion-compose/canonical-after-ledger.json).
+
+The target consumes grouped vector differences both before stepping and
+after the clamp. In the real dispatch link, direct component stores gave
+282 bytes and already positioned both fields. Grouped by-value helpers
+restored the 300-byte extent and instruction sequence but left 19 ordinary
+stack-offset differences (`0x24` vs `0x1C` frame). The actual output-reference
+form preserves the same reads and stores without the hidden structure-return
+slots. Both the real dispatcher graph and the bounded motion probe reproduced
+the complete body; the maintained context is the smaller motion probe.
+[Private full-span attestation](../.analysis/enemy-extension-opcodes/motion-compose/out-vec-attestation.txt),
+[variant comparisons](../.analysis/enemy-extension-opcodes/motion-compose/out-measure.txt).

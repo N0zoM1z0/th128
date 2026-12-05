@@ -14,6 +14,17 @@ extern "C" __declspec(dllimport) CoreFloat3 *__stdcall D3DXVec3Normalize(
 
 namespace th128 {
 namespace {
+inline void SumPosition(CoreFloat3 &out, const CoreFloat3 &lhs, const CoreFloat3 &rhs) {
+    out.x = lhs.x + rhs.x;
+    out.y = lhs.y + rhs.y;
+    out.z = lhs.z + rhs.z;
+}
+
+inline void PositionDifference(CoreFloat3 &out, const CoreFloat3 &lhs, const CoreFloat3 &rhs) {
+    const CoreFloat3 delta = {lhs.x - rhs.x, lhs.y - rhs.y, lhs.z - rhs.z};
+    out = delta;
+}
+
 inline AnmVm *ResolveAnimation(AnmId &id) {
     AnmVm *animation = g_AnmManager->GetVmById(id);
     if (animation == NULL) id.id = 0;
@@ -50,14 +61,8 @@ AnmId EnemyFrameAnimationResource::Create(const ZunVec3 *position,
 
 __declspec(noinline) void EnemyFrameData::ComposePosition() {
     CoreFloat3 sum;
-    sum.x = relative.pos.x + absolute.pos.x;
-    sum.y = relative.pos.y + absolute.pos.y;
-    sum.z = relative.pos.z + absolute.pos.z;
-    CoreFloat3 delta;
-    delta.x = sum.x - current.pos.x;
-    delta.y = sum.y - current.pos.y;
-    delta.z = sum.z - current.pos.z;
-    current.vel = delta;
+    SumPosition(sum, relative.pos, absolute.pos);
+    PositionDifference(current.vel, sum, current.pos);
     current.StepPosition();
     if (flags & 0x40000U) {
         const double halfWidth = (double)boundsWidth * 0.5;
@@ -70,9 +75,7 @@ __declspec(noinline) void EnemyFrameData::ComposePosition() {
             current.pos.y = (float)((double)boundsCenterY - halfHeight);
         else if ((double)current.pos.y > (double)boundsCenterY + halfHeight)
             current.pos.y = (float)((double)boundsCenterY + halfHeight);
-        relative.pos.x = current.pos.x - absolute.pos.x;
-        relative.pos.y = current.pos.y - absolute.pos.y;
-        relative.pos.z = current.pos.z - absolute.pos.z;
+        PositionDifference(relative.pos, current.pos, absolute.pos);
     }
 }
 

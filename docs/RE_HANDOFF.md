@@ -59,6 +59,12 @@ grep -E '^(scope build|PASS exact|DONE|BUILD-FAIL)' .analysis/laser-line-frame/s
   is not an exact owner. See the
   [audit](../.analysis/bullet-ex-dispatch/prepared-binder/handoff-replay-audit.txt).
 
+- **Enemy position composition `0x00416030`:** strict cold match of **300 B**
+  and both fields. Grouped output references reproduce the rounded vector
+  stores. The [affected replay](../.analysis/enemy-extension-opcodes/motion-compose/scoped-cold.log)
+  passed all seven exact `EnemyFrame.cpp` consumers; the 17 frontiers still
+  reject. StepPosition and ApplyPosition remain separate frontiers.
+
 ## Next hard owners
 
 Sizes are candidate/target. Reapply focused changes to current source, not
