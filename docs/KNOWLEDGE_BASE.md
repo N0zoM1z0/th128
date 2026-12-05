@@ -10481,6 +10481,15 @@ does not certify the rest of the vtable or the dispatcher's code.
   `0x0C` vs `0x10`). Direct result initialization and grouped publication
   change other bytes; hoisting the null vector leaves +5 unchanged.
   [Full-body diagnostics](../.analysis/enemy-extension-opcodes/world-animation-result-slot/measure.txt).
+- The spawn and animation cases now record 15 reviewed calls to six real
+  providers. `0x101` joins the terminal operand decode inside `0x100/118`,
+  so the four source `SpawnEnemy` expressions produce three physical calls.
+  An explicit shared packet and last-operand label moved the common code
+  into `0x101` instead (560/729 B and 527/362 B); keep the existing route.
+  The field review also distinguishes the screen/spatial allocation owners
+  from the world-tail and indicator creators.
+  [Target call and input review](../.analysis/enemy-extension-opcodes/dispatch-field-review/spawn-resource-call-attestation.txt),
+  [shared-packet control](../.analysis/enemy-extension-opcodes/spawn-shared-regular-tail/cases.asm).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
