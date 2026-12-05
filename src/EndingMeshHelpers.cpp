@@ -128,7 +128,7 @@ void EndCopyFloat(float *dst, const float *src)
     *dst = *src;
 }
 
-void EndVmMini::SetPos464(const EndVec3 *pos)
+__declspec(noinline) void EndVmMini::SetPos464(const EndVec3 *pos)
 {
     pos464 = *pos;
 }
