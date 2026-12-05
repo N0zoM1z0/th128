@@ -18339,3 +18339,29 @@ slots. Both the real dispatcher graph and the bounded motion probe reproduced
 the complete body; the maintained context is the smaller motion probe.
 [Private full-span attestation](../.analysis/enemy-extension-opcodes/motion-compose/out-vec-attestation.txt),
 [variant comparisons](../.analysis/enemy-extension-opcodes/motion-compose/out-measure.txt).
+
+## Enemy dispatcher: complete direct-call inventory and effect coordinates
+
+TH128 JP v1.00a / VC10 RTM `/GL`, `0x00417FF0`: all **522** external
+relative calls are now declared. The three remaining nonliteral data
+operands are the projection setup's ESI supervisor, the dialogue wait's
+GUI pointer (`+0x5A1C`), and the EAX receiver for the boss-gauge setter.
+The compiler still specializes away the two receivers in the maintained
+link. The manifest has **806** fields; 32 target literal operands are still
+outside it. Extent remains **18,704/18,784 B**; no exact credit.
+[Call coordinates and remaining data](../.analysis/enemy-extension-opcodes/dispatch-field-review/).
+
+For `0x107` and `0x111`, a **clear** `0x08000000` selects `0x0041F1B0`,
+which adds 128 then 192 to X and 16 to Y. A set bit selects the raw
+position creator at `0x0041F0E0`. The maintained method names
+`CreateSpatialEffect` and `CreateScreenEffect` are misleading here; bind
+the bodies by their arithmetic. `0x111` separately rereads the flag
+before passing either the converted or raw position to the VM setter.
+The private link with the corrected branches and two real point
+providers positions all fields in both cases; `0x111` is **191/191 B**
+with 16 ordinary differences and a checked common exit. `GetStageScreenPoint`
+is 69 B with three named constants, but six unnamed references to its
+local point and guard preclude strict acceptance. `SetPos464` keeps its
+27-byte match when outlined; without that it inlines in this context.
+[Target review](../.analysis/enemy-extension-opcodes/effect-coordinate-branch/providers.txt),
+[case measurements](../.analysis/enemy-extension-opcodes/effect-position-corrected/measure.txt).
