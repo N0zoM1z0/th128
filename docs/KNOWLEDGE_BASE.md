@@ -11091,11 +11091,29 @@ independent inline reads. `0x105` still emits an extra operand decode.
 **66B** and all four call-field offsets. The stack offsets and some
 instruction ordering differ, and its cancel provider is not joined yet.
 `0x20E` writes the X phase before Y and emits the target `FLDZ` comparison.
-With the real destroy and mesh constructor bodies it emits **196/181B**;
-VC10 specializes the two constant dimensions and still emits both EH-state
-resets. The dispatcher also links the real viewport and signed-angle
-providers. The projection case `0x100/0x118` emits **731/729B**, but the
-viewport's private arguments are specialized away and its ABI still differs.
+The real `SceneEffectDefinition::Create` supplies the observed 16×16 call
+beside the dispatcher's 17×17 call. The normal `/GL` link now passes columns
+in EAX and rows on the stack, keeps the object in ESI, and positions all
+seven case fields. Cold **203/181 B** versus the previous **196/181 B**:
+the extra EH resets remain, but the constructor call and allocation
+registers are recovered. The full dispatcher is **18,744/18,784 B**, still
+**835/838** fields. The [cold audit](../.analysis/enemy-extension-opcodes/mesh-real-factory-default-link/scoped-audit.txt)
+covers the nine changed recipe selectors in one producer (four prior exact
+passes; five frontiers). No source or ledger changes.
+
+Outlining `0x265`'s real `JumpToSub` together with that factory privately
+removes both EH resets in `0x20E`. The latter becomes **181/181 B**, all
+seven fields and 14 ordinary differences; the 18,684-B dispatcher still
+fails the full extent. Co-owning the jump with `FindSub` changes neither
+that wrapper's EAX-vs-ECX name input nor the caller. The mesh constructor
+stays **269/274 B** when linked to the actual VC10 `malloc.obj`; changing
+its surface guard to `if/else` shortens it to 268 B but does not separate
+the cleanups. [Private comparisons](../.analysis/enemy-extension-opcodes/mesh-real-factory/case-compare.txt),
+[constructor controls](../.analysis/enemy-extension-opcodes/mesh-constructor-branch/relink.log).
+
+The dispatcher also links the real viewport and signed-angle providers.
+The projection case `0x100/0x118` emits **731/729B**, but the viewport's
+private arguments are specialized away and its ABI still differs.
 
 The complete cold candidate is **18,704/18,784B**, 155 table entries and
 834 fields. The independent hook and infinite-packet constructor still
