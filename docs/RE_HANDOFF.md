@@ -113,9 +113,9 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   receiver field without the prior global register flip. Real providers
   establish ESI/EBX again but leave the projection 12 bytes too long.
   The [indexed successor](KNOWLEDGE_BASE.md#indexed-shooter-fields-and-motion-resets-recover-whole-layout-distances)
-  restores six shooter and one reset span. The largest remaining coupled
-  issues are the shared setter receiver reloads and the EDI laser packet
-  ABI; the new flex trace finds both parameter moves competing for ECX.
+  restores six shooter and one reset span. The steering receiver reloads
+  are still unresolved; the EDI packet convention now has a working
+  private source and compiler explanation.
   The [new provider boundary](KNOWLEDGE_BASE.md#the-final-flow-pass-determines-how-much-of-the-absolute-spawn-is-shared)
   keeps `0x20B`'s ECX receiver and four positioned fields; the separate
   `EnemyShooterPolar.cpp` callee is still nonexact and TU provenance is
@@ -128,20 +128,27 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   two result-slot differences and two context-load register bytes. Preserve
   the [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
   and the already exact position composition and dispatcher siblings.
-- **Spawn fold:** The [C2 snapshots](../.analysis/c2-vc10-rtm/indexed-shooters-spawn-tail-audit.txt)
-  bracket both depths of sharing between initial late flow and the return
-  from final flow. A useful next probe samples the tuple chain immediately
-  after `FgDoLateFlowOpts(2)` at RVA `0x13BA6C`, before `FgCodeMotion`.
-  The [next source controls](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/prepare-next.py)
-  stage the `0x10E` masked values and a one-coordinate `0x1C8` snapshot.
+- **Laser provider:** The [per-arm finish](KNOWLEDGE_BASE.md#per-arm-laser-completion-selects-edi-before-c2-merges-the-factory-tail)
+  and normal-COFF ANM constructor recover all **244 B / 14 fields** of
+  `Spawn` in a private support context. `Dispatch` is **18,788/18,784 B**
+  with 98 B of case-span residual in that link. The next narrow relink is
+  `interrupt-polar-packet-branches/relink-ctors.py --normal-anm-ctor --factory-small`
+  under `.analysis/enemy-extension-opcodes/`: verify factory-primary
+  ownership and compare all 14 fields before a single affected cold run.
+  `prepare-origin.py` stages position-scheduling controls. Heavy jobs are
+  serial; defer them while host memory PSI full avg10 is elevated.
+- **Spawn fold:** [C2 watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
+  isolate `FgTryTailMerge` for the desired last-operand sharing and
+  `FgDoCommonTailMerge` for the unwanted first-operand fold. The narrow-mask
+  and explicit-frame controls do not recover the three original entries.
+  The tested `0x10E` and one-coordinate `0x1C8` snapshots regressed;
+  the canonical x87 exit remains as before.
 - **Field identities:** The [latest inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolates two unresolved transition-timer references and five anonymous
-  angles. The first private trial binds the existing `AnmVmScript.cpp`
-  timer reset across its two owners without changing its logic:
-  `TH128_TRIAL_REPLACE_SUPPORT=.analysis/enemy-extension-opcodes/interrupt-polar-transition-provider/AnmVmScript.cpp`
-  with `relink-dispatch.py` and the `interrupt-polar-transition-provider`
-  directory. Compare both dispatcher call islands and the exact 52 B
-  provider before changing any existing ledger bindings.
+  angles. Their private providers resolve the identities and the
+  [52 B timer body](../.analysis/enemy-extension-opcodes/interrupt-polar-transition-provider/reset-callee-audit.txt),
+  but not every caller field position. Leave the shared sources unchanged
+  while working on packet origin and tail layout.
 - **Other large owners:** ANM [interpreter and Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md)
   (complete target manifest **458** fields; the old **436** is partial),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),

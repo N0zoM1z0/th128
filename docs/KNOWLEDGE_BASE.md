@@ -19128,9 +19128,19 @@ initial `FgDoLateFlowOpts`. By the return from `dop2_FinalFlowOpts`
 The less merged candidate loses just the third `0x101` conversion site;
 the relative-head control loses all three `0x101` conversion sites. Both
 absolute coordinate decoders survive. Call totals alone miss the depth
-of the merge. Probe inside that final-flow interval, not just after
-packing. [Relative-head result](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-relative-head-tests/whole-switch.txt),
+of the merge. [Relative-head result](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-relative-head-tests/whole-switch.txt),
 [explicit entries](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-three-entries/whole-switch.txt).
+
+[Paired C2 watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
+separate two mechanisms inside `FgDoLateFlowOpts(2)`: canonical rewires the
+third `0x101` conversion in `FgTryTailMerge` (first mutation C2 RVA
+`0x107C81`), while the relative-head control frees the first conversion in
+`FgDoCommonTailMerge` (caller return RVA `0x110465`). [Snapshots before
+and after that pass](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-late-audit.txt)
+show that `FgCodeMotion` doesn't remove any of these calls. Trying a
+byte-width mask or spelling the frame lookup as a separate branch instead
+loses two other fields or duplicates the third decode. The desired three
+last-operand entries are still not recovered.
 
 The [new canonical primary](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/cold-whole-switch.txt)
 retains the separate `0x101` first two decodes, the indexed shooter writes,
@@ -19164,5 +19174,43 @@ count, not placement. The two `0x00406F80` calls still use the
 `ResetEnemyPositionTimer` fallback even though the real 52-byte
 `ResetTransitionTimer` is present from `AnmVmScript.cpp`. Five widened
 pi operands still point at anonymous pools rather than the reviewed
-`_kPi`/`_kTwoPi` data. A previously verified normal-COFF angle control
-binds them; keep this separate from resolving the transition ABI.
+`_kPi`/`_kTwoPi` data. The [named-angle control](../.analysis/enemy-extension-opcodes/interrupt-polar-angle-provider/five-angle-fields.txt)
+recovers all five identities and the actual binary64 values without
+moving a field. The [real timer control](../.analysis/enemy-extension-opcodes/interrupt-polar-transition-provider/reset-callee-audit.txt)
+recovers both EAX inputs, the `0x12D/12F` 307 B span, and the timer's 52 B
+body plus the `g_TimeScale` field. `0x145/146` is still seven bytes short;
+inverting its predicate or jumping to an explicit relative setup doesn't
+move that block to its original late position. Keep these bindings private
+until there is reason to replay the shared producers' wider dependencies.
+
+### Per-arm laser completion selects EDI before C2 merges the factory tail
+
+For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper
+from each actual allocation arm of `GlwLaserMgr::Spawn` (`0x0042A400`)
+instead of after the switch. The compiler still emits one completion and
+virtual initialization call. In the [matched C2 traces](../.analysis/c2-vc10-rtm/interrupt-polar-laser-param-trace-audit.txt),
+`MdmFlexParams` sees the mode and packet compete for ECX in the shared
+source tail. With per-arm completion the packet's pre-merge move wants
+EDI (register code 8), while the mode still wants ECX (2). The maps change
+from `0x1 → 0x5` to `0x1 → 0x51 → 0x55`. Both the dispatcher and factory
+in each traced link are byte-identical to their ordinary links.
+[Shared tail](../.analysis/c2-vc10-rtm/interrupt-polar-cold-abi-packet-gdb.log),
+[per-arm finish](../.analysis/c2-vc10-rtm/interrupt-polar-packet-branches-abi-packet-gdb.log).
+
+With four real constructors but LTCG `AnmVm::AnmVm`, the curve constructor
+instead takes EDI and passes ESI to both ANM constructors. That leaves the
+factory packet in EBX. Linking the same `AnmVmCtor.cpp` as normal COFF keeps
+its observed ECX boundary: the curve constructor now takes EAX, and the
+factory again takes packet EDI. The [complete private field audit](../.analysis/enemy-extension-opcodes/interrupt-polar-packet-branches-normal-anm-ctor/complete-private-fields.txt)
+finds **244 B / 14 fields** for the factory, **62 B / five fields** for the
+curve constructor and **116 B / one field** for the ANM constructor, all
+matching their target extents and fields. This link owns the factory in a
+support object, not the canonical primary; no new exact ledger entry.
+
+In the same [dispatcher trial](../.analysis/enemy-extension-opcodes/interrupt-polar-packet-branches-normal-anm-ctor/whole-switch.txt),
+all four callsites pass the packet in EDI. `0x25B/266/263` have target
+spans, `0x25A` is one byte long, and `0x265` keeps its short jump. The
+owner is **18,788/18,784 B** with **838/838** aggregate fields, zero entry
+inversions, and **98 B** of absolute case-span residual. The origin-vector
+scheduling still leaves substantial ordinary differences within the four
+laser cases; an equal factory does not close its caller.
