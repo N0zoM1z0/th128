@@ -41,14 +41,13 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    The [scoped cold replay](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/scoped-cold.log)
    finished all seven contexts (four existing exact passes, 21 frontier
    rejections). Do not replay the same inputs unchanged.
-6. The pending flagged-spawn finisher removes the last four physical
-   entry inversions in the [canonical primary cold link](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/cold-whole-switch.txt).
+6. The flagged-spawn finisher removes the last four physical entry
+   inversions in the [canonical primary cold link](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/cold-whole-switch.txt).
    `0x105` joins at the HP store in `0x104`, and the `0x265` call plus the
    `0x20E` EH layout survive. The owner is still **18,676/18,784 B**,
-   **835/838** fields and frame **`0x450/0x470`**. Check the running
-   [affected cold replay](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/scoped-cold.log)
-   before editing source or starting another build; it covers only these
-   same 25 units in seven contexts. No exact credit from the private link.
+   **835/838** fields and frame **`0x450/0x470`**. The [affected cold audit](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/scoped-audit.txt)
+   covers seven contexts and 25 units: four existing exact passes, 21
+   frontier rejections. Do not replay those inputs unchanged.
 
 ## Next technical decisions
 
@@ -61,10 +60,11 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
 - **Matched-frame private control.** The [paired GS traces](KNOWLEDGE_BASE.md#card-name-buffer-class-explains-the-reversed-large-stack-slots)
   explain the slot reversal. A `0x80` card-name buffer plus the real
   `0x208` call boundary gives frame `0x470`, laser `+0x7C`, card/spawn
-  `+0x3F4`; the wrapper still differs. The best follow-up with a reused
-  `0x1AF` value is **18,640/18,784 B**, **836/838** fields. Use that
-  private control for output-tail work; do not change the pending source
-  while its scoped cold replay runs. [C2 inline decision traces](KNOWLEDGE_BASE.md#flagged-spawn-order-and-the-hp-store-join-are-separate-decisions)
+  `+0x3F4`; the wrapper still differs. The [best private control](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/case-diff.txt)
+  is **18,664/18,784 B**, **836/838** fields. It recovers the three rank
+  speed spans, all seven positions in `0x104` and the short `0x265` exit.
+  Use it for output-tail work and recheck the wrapper before advancing
+  the canonical source. [C2 inline decision traces](KNOWLEDGE_BASE.md#flagged-spawn-order-and-the-hp-store-join-are-separate-decisions)
   separately explain the `0x265` call disappearing in the duplicated-tail
   control.
 - The real viewport receiver and camera control recovers the setter's

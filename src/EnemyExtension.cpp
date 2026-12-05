@@ -195,6 +195,41 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
 {
     return DecodeInlineSpawnIntIf(context, (context->curInstr->paramMask & (1 << index)) != 0, value);
 }
+
+// The flagged relative form resolves HP before joining the absolute form's store.
+__forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int value)
+{
+    if ((context->curInstr->paramMask & (1 << index)) != 0)
+    {
+        EclRunStack &stack = context->stack;
+        if (value >= 0)
+        {
+            const unsigned char *frame = stack.data + stack.bp;
+            return *reinterpret_cast<const int *>(frame + value);
+        }
+        if (value == -1)
+        {
+            int top = stack.sp - 4;
+            if (top >= 0)
+            {
+                stack.sp = top;
+                memcpy(&value, stack.data + top, sizeof(value));
+                top -= 4;
+                stack.sp = top;
+                if (stack.data[top] == 'f')
+                {
+                    float floating;
+                    memcpy(&floating, &value, sizeof(floating));
+                    value = (int)floating;
+                }
+            }
+            return value;
+        }
+        return context->owner->GetIntVar(value);
+    }
+    return value;
+}
+
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
 {
     AnmId *id = &owner->animations[slot];
@@ -526,6 +561,18 @@ __forceinline void EnemyExtensionData::ComposePosition()
     reinterpret_cast<EnemyFrameData *>(this)->ComposePosition();
 }
 
+__forceinline void SpawnFlaggedEnemy(EnemyExtensionData *owner, EclArgEnemyView *spawnArgs,
+                                     const EclRunInstr *instruction, int nameWords, EspSpawnData &spawn, int hpOperand)
+{
+    spawn.hp = hpOperand;
+    spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
+    spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
+    memcpy(spawn.extra, owner->spawnDefaults, sizeof(spawn.extra));
+    spawn.flag20 = 1;
+    spawn.field50 = ExtensionActor(owner->vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+}
+
 __declspec(noinline) int EnemyExtensionData::Dispatch()
 {
     EclRunInstr *const instruction = vm->activeContext->curInstr;
@@ -626,44 +673,36 @@ case 0x10e:
     break;
 }
 
-{
-    EspSpawnData spawn;
-    int hpOperand;
-case 0x10c:
-    if (g_EnemyExtensionManager->bosses[0] != 0)
-        break;
-    // fall through
-case 0x105:
-    nameWords = (instruction->iargs[0] + 4) / 4;
-    memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
-    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
-    hpOperand = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
-    goto FinishFlaggedSpawn;
-
 case 0x10b:
     if (g_EnemyExtensionManager->bosses[0] != 0)
         break;
     // fall through
 case 0x104:
 {
+    EspSpawnData spawn;
     nameWords = (instruction->iargs[0] + 4) / 4;
     memset(&spawn, 0, sizeof(spawn));
     const float baseX = current.pos.x;
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
-    hpOperand = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    const int hpOperand = DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn, hpOperand);
+    break;
 }
-FinishFlaggedSpawn:
-    // Both flagged forms join here, after resolving the HP operand.
-    spawn.hp = hpOperand;
-    spawn.field0C = spawnArgs->DecodeInt(4, instruction->iargs[nameWords + 3]);
-    spawn.field10 = spawnArgs->DecodeInt(5, instruction->iargs[nameWords + 4]);
-    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
-    spawn.flag20 = 1;
-    spawn.field50 = ExtensionActor(vm)->id;
-    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+case 0x10c:
+    if (g_EnemyExtensionManager->bosses[0] != 0)
+        break;
+    // fall through
+case 0x105:
+{
+    EspSpawnData spawn;
+    nameWords = (instruction->iargs[0] + 4) / 4;
+    memset(&spawn, 0, sizeof(spawn));
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
+    const int hpOperand = spawnArgs->DecodeInt(3, instruction->iargs[nameWords + 2]);
+    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn, hpOperand);
     break;
 }
 

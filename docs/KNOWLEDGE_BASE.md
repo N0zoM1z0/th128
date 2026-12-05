@@ -18862,5 +18862,20 @@ with its own destination call, whole owner **18,640/18,784 B**, **836/838**
 fields. All four positioned fields and all remaining ordinary bytes in the
 **101 B** `0x105` diagnostic now agree. `0x1B4` still lacks one getter;
 adding pointer locals or direct returns to its nested switch is byte-neutral.
-The frame candidate stays private while the finisher's affected cold scope
-replays. [Case diagnostics](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-1af-value/case-diff.txt).
+[Case diagnostics](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-1af-value/case-diff.txt).
+
+On that graph the separate `0x1F9/202/203` paired speed assignments now
+cross-jump without explicit labels. All three spans match (64, 103 and
+134 B), with all eleven relative field positions and identities; only
+six jump displacement bytes differ. This also shortens `0x265` to its
+132 B extent and preserves all seven fields, with the name-register
+choice and exit displacement still wrong. Keeping HP pop accesses
+relative to `context` (rather than prebinding `context->stack`) puts
+`0x104` at **356 B** with all seven fields positioned; 29 ordinary bytes
+remain. `0x105` still has zero case-local differences after its four
+fields are replayed diagnostically. Best whole private control:
+**18,664/18,784 B**, **836/838** fields, frame **`0x470`**, no switch
+entry inversions. Neither this nor any one case justifies exact credit.
+[Rank-field comparison](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-rank-pairs/rank-speed-fields.txt),
+[HP-context comparison](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/case-diff.txt),
+[whole switch](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/whole-switch.txt).
