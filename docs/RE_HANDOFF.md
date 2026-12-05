@@ -30,21 +30,31 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    finds `0x111` at **191/191 B**, all **12** fields positioned, and five
    ordinary differences. Neither the case diagnostic nor the independently
    exact stage point (**69 B / nine fields**, `bf441fd`) closes dispatch.
+4. The steering-order checkpoint's only source change is in
+   `src/EnemyExtension.cpp`. Its [scoped cold replay](../.analysis/enemy-extension-opcodes/layout-steering/scoped-cold.log)
+   covers 25 units in seven affected contexts: four existing exact passes
+   and 21 frontier rejections. Do not rebuild this scope unchanged.
 
 ## Next technical decisions
 
-- **Dispatcher `0x00417FF0`:** use the
-  [owner-first baseline field balance](../.analysis/enemy-extension-opcodes/operand-owner-first/current-field-balance.txt)
-  and [rank-load inventory](../.analysis/enemy-extension-opcodes/operand-owner-first/rank-absolute-loads.txt).
-  The owner-first baseline misses the post-store rank reload in both
-  `0x204` and `0x207`; this is separate from `0x202/203`'s shared-store
-  layout. A grouped-operand draft is in
-  `.analysis/enemy-extension-opcodes/rank-operand-pairs/`; it is not an
-  accepted build. In `0x111`, the remaining differences are two result
-  slots, two context-load register bytes and the common-exit displacement. The
-  [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
-  and `0x265`'s private jump ABI are independent. Preserve the already exact
-  position composition and existing dispatcher siblings.
+- **Dispatcher `0x00417FF0`:** the cold [switch audit](../.analysis/enemy-extension-opcodes/layout-steering/cold-whole-switch.txt)
+  keeps the 360 selector bytes and 155 slot identities, removes seven of
+  eleven physical-order inversions by moving `0x138/139`, and leaves the
+  owner at **18,728/18,784 B** and **835/838** fields. Do not trade away
+  the flagged-spawn shared tail to remove the four remaining inversions.
+- **Trace allocation and shared exits before changing source.** The
+  [VC10 C2 findings](KNOWLEDGE_BASE.md#enemy-dispatch-vc10-c2-layout-and-encoding)
+  explain `0x265`'s branch growth and the two major stack colors. The real
+  viewport receiver and camera trial recovers the setter's ESI/EBX
+  handoff but swaps the dispatch-wide receiver and instruction registers
+  and overmerges spawn tails. Keep it private. Next isolate the
+  original spawn packet/EX operand lifetimes and the `0x11B` exit cohort.
+- The [rank-load inventory](../.analysis/enemy-extension-opcodes/operand-owner-first/rank-absolute-loads.txt)
+  still shows the missing post-store reloads in `0x204/207`; grouped operands
+  did not recover either. `0x111` still has two result-slot differences,
+  two context-load register bytes and its common-exit displacement. Preserve
+  the [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
+  and the already exact position composition and dispatcher siblings.
 - **Other large owners:** ANM [interpreter and Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md)
   (complete target manifest **458** fields; the old **436** is partial),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),

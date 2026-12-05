@@ -1268,6 +1268,34 @@ case 0x143:
     goto ApplyEllipsePosition;
 }
 
+case 0x13a:
+    relative.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
+    break;
+case 0x13b:
+    absolute.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
+    break;
+case 0x14c:
+    relative.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
+    break;
+case 0x14d:
+    absolute.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
+    break;
+case 0x194:
+    flags |= 0x40000U;
+    boundsCenterX = ReadEnemyFloatArg(0, this);
+    boundsCenterY = ReadEnemyFloatArg(1, this);
+    boundsWidth = ReadEnemyFloatArg(2, this);
+    boundsHeight = ReadEnemyFloatArg(3, this);
+    break;
+case 0x195:
+    flags &= ~0x40000U;
+    break;
+case 0x1aa:
+{
+    const float radius = ReadEnemyFloatArg(0, this);
+    pointBlankRadiusSquared = radius * radius;
+    break;
+}
 case 0x138:
 case 0x139:
 {
@@ -1330,34 +1358,6 @@ case 0x139:
     break;
 }
 
-case 0x13a:
-    relative.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
-    break;
-case 0x13b:
-    absolute.pos = ExtensionActor(g_EnemyExtensionManager->bosses[0])->data.current.pos;
-    break;
-case 0x14c:
-    relative.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
-    break;
-case 0x14d:
-    absolute.pos = FindExtensionEnemy(ReadEnemyIntArg(0, this))->data.current.pos;
-    break;
-case 0x194:
-    flags |= 0x40000U;
-    boundsCenterX = ReadEnemyFloatArg(0, this);
-    boundsCenterY = ReadEnemyFloatArg(1, this);
-    boundsWidth = ReadEnemyFloatArg(2, this);
-    boundsHeight = ReadEnemyFloatArg(3, this);
-    break;
-case 0x195:
-    flags &= ~0x40000U;
-    break;
-case 0x1aa:
-{
-    const float radius = ReadEnemyFloatArg(0, this);
-    pointBlankRadiusSquared = radius * radius;
-    break;
-}
 case 0x1ce:
     field3F9C = ReadEnemyIntArg(0, this);
     break;

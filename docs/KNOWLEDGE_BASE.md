@@ -18626,3 +18626,76 @@ retains the standalone 27-byte body but inlines the call site, growing
 `0x111` to 210 B and leaving only 834 fields in the full dispatcher.
 [Primary case audit](../.analysis/enemy-extension-opcodes/stage-point-and-setter/cold-case-audit.txt),
 [scoped audit](../.analysis/enemy-extension-opcodes/stage-point-and-setter/scoped-audit.txt).
+
+## Enemy dispatch: VC10 C2 layout and encoding
+
+JP 1.00a, `0x00417FF0`, VC10 RTM x86 `/GL`. The 360 selector bytes, all
+155 physical entry groups and each table slot's opcode identity already
+agree. This does **not** compare the absolute local destinations. Moving
+`0x138/139` after `0x1AA` corrects seven of eleven inverted entry pairs
+without changing case spans, per-case call identities, frame or extent:
+**18,728/18,784 B, `0x450/0x470`, 835/838 fields**, still an extent reject.
+Reordering the flagged spawns as well gives zero entry-order inversions,
+but C2 moves their shared tail from `0x104` into `0x105`: 238/356 and
+223/101 B, versus 353/356 and 101/101 B before. Keep only the steering order.
+[Whole-switch A/B](../.analysis/enemy-extension-opcodes/layout-round1-order.txt),
+[cold audit of the switch](../.analysis/enemy-extension-opcodes/layout-steering/cold-whole-switch.txt).
+
+**The `0x265` jump difference is decided in C2, before PE layout.** The
+[pinned backend's public PDB](https://msdl.microsoft.com/download/symbols/c2.pdb/4258DC773C644E789F464F819C3C6E81B/c2.pdb)
+matches RSDS GUID `4258DC77-3C64-4E78-9F46-4F819C3C6E81` and age 11;
+private PDB SHA-256 `4b0b9dab462f35c1c3f09ed0284f1534ce409fbf433f6af651271dea255a8180`.
+The pinned DLL has `EncEmitFunc` call `MdPrepAdjustBranchLength`,
+`EncSetOffsets` and `EncLengthenBranches`. Read-only hardware breakpoints
+on the last pass, selected by `EmitFunction`'s decorated owner, record:
+
+| Dispatch input | C2 displacement and instruction size over successive passes | Final jump to zero exit |
+| --- | --- | --- |
+| Steering order | `+128 / 2`, `+131 / 5`, `+127 / 5` | near `+127` |
+| Split speed-success/reject flags clear in `0x130/132/148/14A` | `+105 / 2`, `+105 / 2`, `+101 / 2` | short `+101` |
+| Original | no compiler trace | short `+121` |
+
+The split changes `0x11B` from 127 to 101 B and shares the final x87 store
+from five incoming jumps, but folds away two expected float-destination
+calls across the owner. The explicit shared-store and early-return controls
+also fail to preserve the calls; none is maintained. Compare the whole
+exit cohort before testing the private ECL jump ABI again.
+[Branch traces (baseline)](../.analysis/c2-vc10-rtm/layout-steering-gdb.log),
+[split](../.analysis/c2-vc10-rtm/layout-motion-split-gdb.log),
+[traced and uninstrumented owner equality](../.analysis/c2-vc10-rtm/trace-artifact-audit.txt).
+Joining the real outlined `JumpToSub` and Spt sub lookup in the split
+context gives `0x265` **132/132 B**, all **seven** proven call/data fields
+at the right per-case offsets, and five remaining bytes: four from using
+EAX rather than ECX for the name, one from the still-shorter following
+`0x11B`. The 28-byte jump body has the same linkage but still takes the
+name in EAX. This is a private diagnostic, not a complete dispatcher match.
+[Case replay](../.analysis/enemy-extension-opcodes/layout-jump-exit-cohort/case-265-audit.txt).
+
+**The two packet stack colors are already shared; their order is wrong.**
+The `StackPacking` / `ColorStackElements` trace for the maintained C2 input
+puts four laser packets into one `0x374`-byte color (87 refs, GS class 3)
+and all four spawn declarations plus the spell name into one `0x54`-byte
+color (52 refs, GS class 3). `StkColorCmp` orders by buffer class and then
+integer `1000 * references / size`; lexical declaration order is not the
+sort key. Anchored `memset` and constructor sites place the colors at
+switch-ESP `+0xDC` (laser) and `+0x84` (spawn/name), versus `+0x7C` and
+`+0x3F4` in the target. The target's source types and color weights remain
+unknown. A natural single spawn scratch spanning the spawn cases changes
+some mask/store scheduling but leaves both colors in their existing places
+and the whole frame and extent unchanged. Do not inflate reference counts
+or add an artificial scratch union.
+[Color trace](../.analysis/c2-vc10-rtm/layout-steering-colors-gdb.log),
+[backend sort](../.analysis/c2-vc10-rtm/color-order-dis.txt).
+
+**Real provider visibility can swap dispatch-wide registers.** Routing the
+observed inlined ASCII draw paths through `SetViewport` recovers a live
+index (ESI) but still specializes the receiver. Adding the actual frame-start
+callback as a receiver makes the projection arm load `g_SupervisorMini`
+into ESI, but leaves the index in EDI. Including the real camera provider
+selects ESI/EBX for the setter, as in the target, and restores its 62-byte
+extent. It also switches the dispatch-wide `this` from EBX to EDI and the
+instruction from EDI to EBX, then folds most of `0x101` into `0x100/118`
+(97/362 B). Whole result **18,292 B / 832 fields**. The callback is no
+longer exact-sized (325/329 B); `/Ob2` on that callback alone gives the
+same result. None of these link graphs is maintained or credited.
+[Real receiver and camera trial](../.analysis/enemy-extension-opcodes/layout-real-viewport-receiver-camera/whole-switch.txt).
