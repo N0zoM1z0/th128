@@ -19438,3 +19438,13 @@ but makes `0x101` **373/362 B** and shortens `0x10E` and `0x104` by 44 and
 two regular spawn spans. Neither is suitable for integration.
 [Result-tail trials](../.analysis/enemy-extension-opcodes/absolute-pop-cold/final-result-trials.log),
 [common-packet trials](../.analysis/enemy-extension-opcodes/absolute-pop-cold/scoped-join-trials.log).
+
+Using the result decoder for only one of the first two relative operands
+keeps both absolute decodes distinct. Without the world snapshot, the
+relative span is 728 B (HP) or 727 B (field), and each leaves one ordinary
+byte in the 316 B absolute prefix. With the snapshot, either variant
+removes that byte too, with the same five positioned fields and both
+virtual calls. The relative spans grow to 741/740 B and the absolute arm
+still enters the wrong final mask branch. These are unmerged controls.
+[Single-decoder audit](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-int-single-head.txt),
+[world-snapshot audit](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-world-int-single-head.txt).
