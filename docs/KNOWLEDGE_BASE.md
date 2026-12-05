@@ -19564,6 +19564,10 @@ reference. Adding arbitrary zero-flag consumers is not a substitute for
 recovering the original optimization boundary.
 [Callsites](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/create-vm-callers.txt),
 [argument setup audit](../.analysis/enemy-extension-opcodes/animation-world-first-cold/create-vm-flag-defs.txt).
+A wider relink with the real dialogue executor, card start, popup and
+music-room contexts as well as the GUI effects still elides the flag
+argument and retains the earlier `0x10D` and `0x20E` regressions.
+[Cohort layout](../.analysis/enemy-extension-opcodes/animation-110-resource-real-cohort/cases.asm).
 
 A scalar returned ID with direct script/resource bindings reaches **104 B**
 for `0x114`. It moves the curve packet by eight stack bytes and lengthens
@@ -19605,3 +19609,15 @@ reaches **371 B** but duplicates the start of the pop and displaces the
 relative paths; pop-first merges to **354 B** with the sign test on the
 wrong side of the transfer. Neither reproduces the target's three joins.
 [Case and operand audit](../.analysis/enemy-extension-opcodes/last-mask-stage/local-byte-audit.txt).
+
+The two last-pop `MOV EDI` tuples already have exchanged base/index
+registers immediately after `GlobalRegAlloc`, before `CodegenUpdate`.
+The same tuples reach `Schedule` unchanged: relative `[ECX+EAX+8]`,
+absolute `[EAX+ECX+8]`. The traced and stock **18,820 B** result controls
+match across the full owner and all **838** linked fields. Thus scheduling
+and SIB emission do not introduce this reversal. The same trace also
+reads the lowered destination register sets for all 14 setter calls:
+**`0xC`**, ECX/EDX and not EAX. The preservation extends to the call
+operands, not merely the summaries on the callee graph nodes. Why the
+target retains the moves is still open.
+[Phase and register-set audit](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-last-sib-phase-summary.txt).

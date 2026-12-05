@@ -58,7 +58,10 @@ performed for these checkpoints.
   three commuted base/index encodings in `0x10E`, one in `0x104`, and three
   reloads from the `+0x14` instead of `+0x18` instruction slot. The two
   regular spawn arms still share the last operand's whole mask branch
-  rather than its three destinations.
+  rather than its three destinations. In the result-form control,
+  [both pop loads already have opposite SIB roles after register allocation](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-last-sib-phase-summary.txt).
+  Inspect address formation before allocation; changing evaluation order
+  of the mask or the spelling of the pointer sum did not help.
 - **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
   locate the copy/compare reversal in C2 `Schedule`. The target issues
   `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
@@ -75,7 +78,8 @@ performed for these checkpoints.
   The `_instruction` slot and `0x1C8` Y spill remain open. In the
   [steering trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary),
   a memory reload survives register allocation but `MscClean` forwards it
-  to a self-copy and removes it. The target keeps all seven reloads.
+  to a self-copy and removes it. All 14 lowered setter calls exclude EAX
+  from their destination sets. The target keeps all seven reloads.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer
