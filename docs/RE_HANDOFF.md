@@ -54,17 +54,23 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    confirms four existing exact passes and 21 frontier rejections. The
    primary owner agrees byte-for-byte with the private control and still
    rejects on extent. Do not replay these inputs unchanged.
+8. The shared-exit and game-state candidate now cold-links at
+   [**18,692/18,784 B**](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
+   **840/838** fields, frame **`0x470`**, zero switch-order inversions.
+   `0x204/207` now reload rank, `0x1A8` supplies the setter receiver, and
+   both position paths retain their getter calls. The primary comparison
+   still rejects on extent. The [affected cold audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/scoped-audit.txt)
+   finished seven contexts and 25 units: four exact passes and 21 expected
+   frontier rejections. Do not replay these inputs unchanged.
 
 ## Next technical decisions
 
-- **Shared x87 exit.** The [private split-rank control](../.analysis/enemy-extension-opcodes/matched-frame-split-rank-direct/tail-inventory.txt)
-  replaces the epilogue's `FSTP ST0` from `0x130/132/148/14A` with the
-  shared `FSTP [EAX]`. With branch-local fallback outputs and the direct
-  `0x1AF` result, `0x130/132/148/14A`, `0x1AF`, `0x1B4`, `0x208` and
-  `0x11B` have target spans. `0x1C8` still cross-jumps into `0x11B` and
-  loses its second call. Keep this control private until that tradeoff
-  is resolved. `0x265`'s short exit displacement agrees there, but its
-  name register is still wrong.
+- **Shared x87 exit.** The new candidate preserves both `0x1C8` getters
+  and all four in `0x11B`. The [watchpoint evidence](KNOWLEDGE_BASE.md#typed-y-output-and-one-game-state-owner-remove-two-cross-owner-tradeoffs)
+  identifies the earlier loss in `FgTryTailMerge`. Widening the `0x1C8`
+  Y temporary avoids that merge without changing the final float value;
+  the wider spill still differs from the original. The `0x265` short exit
+  and private name-register assignment remain independent comparisons.
 - **Matched-frame candidate.** The [paired GS traces](KNOWLEDGE_BASE.md#card-name-buffer-class-explains-the-reversed-large-stack-slots)
   explain the slot reversal. A `0x80` card-name buffer plus the real
   `0x208` call boundary gives frame `0x470`, laser `+0x7C`, card/spawn
@@ -78,11 +84,20 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   ESI/EBX handoff but swaps the dispatch-wide receiver and instruction
   registers and overmerges spawn tails. The typed spawn register block is
   byte-neutral. Keep those controls private; neither restores the frame.
-- The [cold getter inventory](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-getter-roles.txt)
-  isolates extra calls in `0x209/20A` from `0x202/203`'s misplaced shared
-  tails. Grouped operands did not recover the [post-store rank reloads](../.analysis/enemy-extension-opcodes/operand-owner-first/rank-absolute-loads.txt)
-  in `0x204/207`. `0x111` retains two result-slot differences, two
-  context-load register bytes and its common-exit displacement. Preserve
+- [Whole-owner getter counts](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/getter-counts.txt)
+  now agree for all 17 float destinations and ten integer destinations.
+  Of the value reads, `0x209` has one extra float getter and `0x20A` two
+  extra integer getters. [C2's final-flow `FgCodeMotion`](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/tail-copy-next.md)
+  has a 20-byte copy budget under `Speed` (2 otherwise). The original getter tails
+  include a float round trip or integer zero extension absent in this
+  candidate. Check the [bounded trace](../.analysis/c2-vc10-rtm/shared-exit-state-cold-rank-motion-gdb.log)
+  for the actual getter counts and a byte-identical conventional link
+  before attributing the extra calls to this pass. The
+  laser packet ABI and viewport receiver still need work. The
+  [state-field audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt)
+  puts `0x204/207` within one exit byte each after correct field replay;
+  the same audit finds no local differences in `0x1A8`. `0x111` still has
+  two result-slot differences and two context-load register bytes. Preserve
   the [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
   and the already exact position composition and dispatcher siblings.
 - **Other large owners:** ANM [interpreter and Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md)

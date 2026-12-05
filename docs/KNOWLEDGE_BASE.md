@@ -18918,3 +18918,41 @@ is not promoted; constructor availability alone is insufficient for EDI.
 [Real-constructor relink](../.analysis/enemy-extension-opcodes/matched-frame-real-laser-ctors/relink.log),
 [C2 trace](../.analysis/c2-vc10-rtm/matched-frame-real-laser-ctors-abi-gdb.log),
 [traced/untraced owner equality](../.analysis/c2-vc10-rtm/real-laser-parameter-artifact-audit.txt).
+
+### Typed Y output and one game-state owner remove two cross-owner tradeoffs
+
+JP 1.00a / VC10 RTM `/GL`, dispatcher `0x00417FF0`. A bounded hardware
+watchpoint follows the second float-destination call tuple between the
+`0x1C8` and `0x11B` enemy lookups. It is rewired by `FgTryTailMerge` in
+`dop2_FinalFlowOpts` (first store at C2 RVA `0x107A6C`) and is no longer
+in the `0x1C8` segment after that pass. Rotating `0x1C8` after `0x11B`
+changes which arm loses the tail; it does not recover both and breaks
+physical order. A binary64 temporary for the `0x1C8` Y sample prevents
+the fold without changing the stored binary32 coordinate. Both getter
+lists survive at their target positions, and `0x1AF` and `0x208` have no
+ordinary differences in that local control. The `0x1C8` Y spill still uses
+a qword and a different slot. Both instrumented owners equal their
+uninstrumented links byte-for-byte.
+[Original watch](../.analysis/c2-vc10-rtm/matched-frame-split-rank-direct-watch-gdb.log),
+[widened Y watch](../.analysis/c2-vc10-rtm/matched-frame-split-1c8-double-y-watch-gdb.log),
+[case comparison](../.analysis/enemy-extension-opcodes/matched-frame-split-1c8-double-y/exit-fields.txt).
+
+The rank publisher evidence places rank at `0x004B4D30`; difficulty is
+`0x004B4D0C`, and the `0x1A8` setter receiver is `0x004B4CC0`.
+Modeling all three from the game-state prefix at `0x004B4CC0`, rather
+than as independent direct symbols, makes C2 reload rank after the first
+indexed store in **both** `0x204/207`. Keeping the raw shooter index live
+through operand resolution in `0x207` restores its late address
+formation. The two physical spans (**180 B**, **176 B**) and all 16 field
+positions agree, leaving one shared-exit displacement byte each. The
+`0x1A8` receiver and all three fields also agree locally. The dispatcher
+manifest rebinds 25 existing fields to the base symbol with addends
+`0`, `0x4C` or `0x70`; no physical field offset or resolved target
+address changes. The canonical whole owner is **18,692/18,784 B**,
+**840/838** fields, frame **`0x470`**. Across the 97 cases with target
+extents in both checkpoints, [a paired diagnostic](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/equal-case-audit.txt)
+finds 51 fewer ordinary or unpaired bytes, including branch displacements.
+The complete owner still rejects on extent.
+[Three-case state audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt),
+[whole switch](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
+[manifest rebinding](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/manifest-rebinding.txt).

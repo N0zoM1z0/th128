@@ -103,13 +103,21 @@ extern EnemyExtensionManager *g_EnemyExtensionManager;           // 0x004B8948
 extern EnemyExtensionBullets *g_EnemyBulletManager;               // 0x004B8930
 extern EnemyExtensionStageEffects *g_EnemyStageEffects;           // 0x004B8934
 extern EnemyExtensionGameMode *g_EnemyGameMode;                   // 0x004B8954
-extern int g_Difficulty, g_Rank;                                 // 0x004B4D0C / 0x004B4D30
+// Game-state prefix at 0x004B4CC0. Both operands share this object.
+struct EnemyStageRankState {
+    unsigned char prefix[0x4C];
+    int difficulty;
+    unsigned char toRank[0x20];
+    int rank;
+};
+typedef char EnemyStageDifficultyOffset[offsetof(EnemyStageRankState, difficulty) == 0x4C ? 1 : -1];
+typedef char EnemyStageRankOffset[offsetof(EnemyStageRankState, rank) == 0x70 ? 1 : -1];
+extern EnemyStageRankState g_EnemyStageRankState;
 extern D3DVIEWPORT9 g_SpawnViewport;                              // 0x004D3138
 extern EnemyProjectionMatrix g_SpawnProjection, g_SpawnView;     // 0x004D30F8 / 0x004D30B8
 extern EnemyProjectionMatrix g_GlobalMatrix4x4;                  // 0x004B4F10
 extern EnemyShooterPosition g_SpawnCameraOffset;                  // 0x004D306C
 extern CoreFloat3 scriptMotionDefaults;                          // 0x004D2E54
-extern EmField5C g_BossGaugeSettings;                             // 0x004B4CC0
 extern int (__thiscall *g_EnemyAfterScriptTable[])(EnemyExtensionData *); // 0x004B1E54
 extern int (__thiscall *g_EnemyDamageTable[])(EnemyExtensionData *);      // 0x004D2E18
 extern void (__thiscall *g_EnemyCollisionTable[])(EnemyExtensionData *);  // 0x004D2E1C
@@ -1063,9 +1071,15 @@ case 0x14a:
         }
         WrappedMotionAngle(&motion, angle);
     }
-    motion.flags &= ~3U;
     if (speed > -999999.0)
+    {
+        motion.flags &= ~3U;
         motion.speed = speed;
+    }
+    else
+    {
+        motion.flags &= ~3U;
+    }
     break;
 }
 
@@ -1518,7 +1532,7 @@ case 0x1b3:
     const int normal = ReadEnemyIntArg(2, this);
     const int hard = ReadEnemyIntArg(3, this);
     rankIntegerResult = ReadEnemyIntArg(4, this);
-    switch (g_Difficulty)
+    switch (g_EnemyStageRankState.difficulty)
     {
     case 0: *ReadEnemyIntArg0Ptr(this) = easy; break;
     case 1: *ReadEnemyIntArg0Ptr(this) = normal; break;
@@ -1534,7 +1548,7 @@ case 0x1b4:
     const float normal = ReadEnemyFloatArg(2, this);
     const float hard = ReadEnemyFloatArg(3, this);
     const float higher = ReadEnemyFloatArg(4, this);
-    switch (g_Difficulty)
+    switch (g_EnemyStageRankState.difficulty)
     {
     case 0: *ReadEnemyFloatArgPtr(0, this) = easy; break;
     case 1: *ReadEnemyFloatArgPtr(0, this) = normal; break;
@@ -1659,7 +1673,7 @@ case 0x1fa:
 case 0x209:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int firstRank = g_Difficulty;
+    const int firstRank = g_EnemyStageRankState.difficulty;
     int first;
     if (firstRank == 0 || firstRank == 1)
         first = firstRank + 1;
@@ -1668,7 +1682,7 @@ case 0x209:
     const float firstSpeed = ReadEnemyFloatArg(first, this);
     EnemyShooter &shooter = shooters[id];
     shooter.speed1 = firstSpeed;
-    const int secondRank = g_Difficulty;
+    const int secondRank = g_EnemyStageRankState.difficulty;
     int second;
     if (secondRank == 0 || secondRank == 1)
         second = secondRank + 5;
@@ -1680,16 +1694,16 @@ case 0x209:
 case 0x20a:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    const int first = g_Difficulty == 0 ? 1 : g_Difficulty == 1 ? 2 : g_Difficulty == 2 ? 3 : 4;
+    const int first = g_EnemyStageRankState.difficulty == 0 ? 1 : g_EnemyStageRankState.difficulty == 1 ? 2 : g_EnemyStageRankState.difficulty == 2 ? 3 : 4;
     shooter.ways = (short)ReadEnemyIntArg(first, this);
-    const int second = g_Difficulty == 0 ? 5 : g_Difficulty == 1 ? 6 : g_Difficulty == 2 ? 7 : 8;
+    const int second = g_EnemyStageRankState.difficulty == 0 ? 5 : g_EnemyStageRankState.difficulty == 1 ? 6 : g_EnemyStageRankState.difficulty == 2 ? 7 : 8;
     shooter.layers = (short)ReadEnemyIntArg(second, this);
     break;
 }
 case 0x202:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 512)
     {
         shooters[id].speed1 = ReadEnemyFloatArg(5, this);
@@ -1710,7 +1724,7 @@ case 0x202:
 case 0x203:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 600)
     {
         shooters[id].speed1 = ReadEnemyFloatArg(9, this);
@@ -1745,14 +1759,14 @@ case 0x204:
     const float start2 = ReadEnemyFloatArg(2, this);
     const float end1 = ReadEnemyFloatArg(3, this);
     const float end2 = ReadEnemyFloatArg(4, this);
-    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + 1024.0) * (1.0 / 2048.0));
-    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + 1024.0) * (1.0 / 2048.0));
+    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
+    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
     break;
 }
 case 0x205:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 512)
     {
         shooters[id].ways = (short)ReadEnemyIntArg(5, this);
@@ -1773,7 +1787,7 @@ case 0x205:
 case 0x206:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 600)
     {
         shooters[id].ways = (short)ReadEnemyIntArg(9, this);
@@ -1803,13 +1817,13 @@ case 0x206:
 }
 case 0x207:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
+    const int id = ReadEnemyIntArg(0, this);
     const int start1 = ReadEnemyIntArg(1, this);
     const int start2 = ReadEnemyIntArg(2, this);
     const int end1 = ReadEnemyIntArg(3, this);
     const int end2 = ReadEnemyIntArg(4, this);
-    shooter.ways = (short)(start1 + ((end1 - start1) * (g_Rank + 1024)) / 2048);
-    shooter.layers = (short)(start2 + ((end2 - start2) * (g_Rank + 1024)) / 2048);
+    shooters[id].ways = (short)(start1 + ((end1 - start1) * (g_EnemyStageRankState.rank + 1024)) / 2048);
+    shooters[id].layers = (short)(start2 + ((end2 - start2) * (g_EnemyStageRankState.rank + 1024)) / 2048);
     break;
 }
 case 0x1fb:
@@ -1957,9 +1971,9 @@ case 0x1b7:
     int card = vm->activeContext->GetIntArg(0);
     switch (instruction->opcode)
     {
-    case 0x1b5: card += g_Difficulty; break;
-    case 0x1b6: card += g_Difficulty - 1; break;
-    case 0x1b7: card += g_Difficulty - 2; break;
+    case 0x1b5: card += g_EnemyStageRankState.difficulty; break;
+    case 0x1b6: card += g_EnemyStageRankState.difficulty - 1; break;
+    case 0x1b7: card += g_EnemyStageRankState.difficulty - 2; break;
     }
     vm->activeContext->GetIntArg(2);          // resolution can pop the VM stack
     CardInfActions::Start(card, decodedCardName, vm->activeContext->GetIntArg(1));
@@ -2190,11 +2204,11 @@ case 0x215:
     break;
 }
 case 0x1a8:
-    g_BossGaugeSettings.Set5C(ReadEnemyIntArg(0, this));
+    reinterpret_cast<EmField5C &>(g_EnemyStageRankState).Set5C(ReadEnemyIntArg(0, this));
     break;
 case 0x1ad:
 {
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 512)
     {
         float *out = ReadEnemyFloatArgPtr(0, this);
@@ -2213,7 +2227,7 @@ case 0x1ad:
 }
 case 0x1ae:
 {
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 600)
     {
         float *out = ReadEnemyFloatArgPtr(0, this);
@@ -2245,16 +2259,15 @@ case 0x1ae:
 case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
-    float value = ReadEnemyFloatArg(2, this);
-    value = (float)(start + ((double)value - start) * (g_Rank + 1024.0) * (1.0 / 2048.0));
-    float *out = ReadEnemyFloatArgPtr(0, this);
-    *out = value;
+    const float end = ReadEnemyFloatArg(2, this);
+    const float result = (float)(start + ((double)end - start) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
+    *ReadEnemyFloatArgPtr(0, this) = result;
     break;
 }
 
 case 0x1b0:
 {
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 512)
     {
         int *out = ReadEnemyIntArg0Ptr(this);
@@ -2273,7 +2286,7 @@ case 0x1b0:
 }
 case 0x1b1:
 {
-    const int rank = g_Rank;
+    const int rank = g_EnemyStageRankState.rank;
     if (rank >= 600)
     {
         int *out = ReadEnemyIntArg0Ptr(this);
@@ -2306,7 +2319,7 @@ case 0x1b2:
 {
     const int start = ReadEnemyIntArg(1, this);
     const int end = ReadEnemyIntArg(2, this);
-    rankIntegerResult = start + ((end - start) * (g_Rank + 1024)) / 2048;
+    rankIntegerResult = start + ((end - start) * (g_EnemyStageRankState.rank + 1024)) / 2048;
     goto StoreRankInteger;
 }
 StoreRankInteger:
@@ -2345,7 +2358,7 @@ case 0x1c0:
     const int normal = ReadEnemyIntArg(1, this);
     const int hard = ReadEnemyIntArg(2, this);
     const int higher = ReadEnemyIntArg(3, this);
-    const int difficulty = g_Difficulty;
+    const int difficulty = g_EnemyStageRankState.difficulty;
     float amount;
     if (difficulty == 0)
         amount = (float)easy;
@@ -2393,9 +2406,10 @@ case 0x1c8:
     float value = actor->data.current.pos.x;
     float *out = ReadEnemyFloatArgPtr(0, this);
     *out = value;
-    value = actor->data.current.pos.y;
+    // Keep this output separate from the nullable position path under LTCG.
+    const double y = actor->data.current.pos.y;
     out = ReadEnemyFloatArgPtr(1, this);
-    *out = value;
+    *out = static_cast<float>(y);
     break;
 }
 case 0x1c9:
@@ -2438,10 +2452,12 @@ case 0x11b:
     }
     else
     {
-        const float x = current.pos.x;
-        *ReadEnemyFloatArgPtr(0, this) = x;
-        const float y = current.pos.y;
-        *ReadEnemyFloatArgPtr(1, this) = y;
+        float value = current.pos.x;
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = value;
+        value = current.pos.y;
+        out = ReadEnemyFloatArgPtr(1, this);
+        *out = value;
     }
     break;
 }
