@@ -60,8 +60,9 @@ performed for these checkpoints.
 - **Spawn and steering:** `0x101` should share only the last operand
   paths with `0x100/118`. [Watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
   distinguish the useful `FgTryTailMerge` rewiring from the unwanted
-  `FgDoCommonTailMerge` of the first two decodes. The viewport ESI/EBX
-  control leaves spill/layout differences. The seven steering receiver
+  `FgDoCommonTailMerge` of the first two decodes. The [viewport controls](KNOWLEDGE_BASE.md#the-viewports-dynamic-caller-and-camera-provider-fix-different-parts-of-its-abi)
+  recover the setter's ESI/EBX ABI but leave `_instruction` at `ESP+0x14`.
+  The seven steering receiver
   reloads and the `0x1C8` Y spill remain separate open problems. Both
   setters publish an [EAX-preserving summary](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary)
   in the candidate, while the target reloads EAX after every `SetVel0Global`.

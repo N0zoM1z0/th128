@@ -19388,3 +19388,35 @@ some of the `+0x14/+0x18` slots. That same slot swap appears in at least
 saved spawn instruction, so it is not just an interpolator-local issue.
 [Steering coordinates](../.analysis/enemy-extension-opcodes/pop-eh-cold/steering-tail-audit.txt),
 [slot audit](../.analysis/enemy-extension-opcodes/pop-eh-cold/stack-slot-cohorts.txt).
+The follow-up read watchpoints did not capture the 14 call-scratch reads;
+that negative trace does not prove the summaries go unused.
+
+### The viewport's dynamic caller and camera provider fix different parts of its ABI
+
+JP 1.00a `Dispatch` / VC10 RTM `/GL`: adding only the real `Apply3DView`
+provider leaves `SetViewport(0)` specialized to a constant index (55 B
+becomes 57 B). Adding only the existing typed viewport probe restores
+index multiplication, but chooses EDI for the index (60 B). Adding both
+preserves the target's ESI receiver, EBX index, and complete 62-byte body
+with the `Apply3DView` edge at +23. This is a private control: the only
+[reviewed direct target caller](../.analysis/enemy-extension-opcodes/viewport-provider/xrefs.txt)
+is the spawn arm, and the typed probe is not game source. The call is still
+13 bytes earlier than the target within `0x100/118`, whose linked span is
+740/729 B (stock 734/729 B).
+[Provider isolation](../.analysis/enemy-extension-opcodes/absolute-pop-cold/viewport-provider-audit.txt).
+
+The two stack-color traces reproduce their respective stock owners, including
+encoded fields. The typed context adds `_this$GSCopy` to the `ESP+0x18` color,
+but `_instruction` stays in `ESP+0x14`; its reference count changes from 9 to
+10 without moving it. So the viewport call ABI alone does not fix the slot
+swap. [Base trace](../.analysis/c2-vc10-rtm/absolute-pop-cold-slots-gdb.log),
+[typed trace](../.analysis/c2-vc10-rtm/absolute-known-viewport-slots-gdb.log),
+[complete owner checks](../.analysis/enemy-extension-opcodes/absolute-pop-cold/trace-owner-check.txt).
+
+For the regular spawn tails, testing the mask separately with a frame/lookup
+return path and an inlined pop cursor yields **729/729 B** for `0x100/118`,
+but makes `0x101` **373/362 B** and shortens `0x10E` and `0x104` by 44 and
+43 bytes. Both explicit common-packet controls move large blocks between the
+two regular spawn spans. Neither is suitable for integration.
+[Result-tail trials](../.analysis/enemy-extension-opcodes/absolute-pop-cold/final-result-trials.log),
+[common-packet trials](../.analysis/enemy-extension-opcodes/absolute-pop-cold/scoped-join-trials.log).
