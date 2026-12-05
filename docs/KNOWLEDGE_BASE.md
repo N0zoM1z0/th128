@@ -5122,6 +5122,19 @@ canonical direct-call probe and its 360/333/86B frontiers are unchanged.
 [Member-pointer results](../.analysis/core-motion/member-observations.json),
 [probe source](../.analysis/core-motion/member-context.cpp).
 
+All seven target `AND ESP,-64` prologues lead to `_floor` and spill its
+result to binary32. The eighth direct caller, `UpdatePostPresentReplay`,
+keeps the result on x87 and has no 64-byte prologue. The seven are the
+three motion owners, both curve interval samplers, the `floorf` wrapper
+and ANM mode-0 view corners. Correlation is not a stack ABI: with the
+same receipt-verified motion object the real pinned `_floor_pentium4_.obj`
+and default fallback produce the same three bodies as the anchored link,
+including all 14/14/5 field identities and positions. Explicitly outlining
+all three motion functions in the real dispatcher link also leaves them
+360/333/86 B. The member-pointer alignment still comes with the wrong
+receiver ABI. [Call inventory and A/B](../.analysis/core-motion/real-floor/),
+[outline control](../.analysis/enemy-extension-opcodes/motion-explicit-boundaries/measure.txt).
+
 The changed shared source/header and old probe have a complete affected
 scope of **33 owners / 14 contexts**, including **10 accepted owners**.
 Their serial cold build/comparison is recorded in
@@ -10447,10 +10460,19 @@ does not certify the rest of the vtable or the dispatcher's code.
   `0x0046A5A0`, which takes a variable generator. A private link including
   that independent caller shape restores both ESI loads, moves the
   interpolation receiver to EDI and spills the motion pointer to `+0x10`.
-  This grows the steering block from **613 to 635 B** but shifts other cases
-  and does not match the complete dispatcher. See
-  [field review](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/field-attestation.txt)
-  and [private link](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/relink.log).
+  That link grows the block from 613 to 635 B. On the current dispatcher,
+  initializing the steering pointer to the relative interpolator and
+  explicitly overriding it, rather than doing two parallel ternaries,
+  keeps the two target tests separate. With ordered X/Y/player comparisons
+  the private block is **644/646 B** and all 51 selector bytes match. The
+  following 473 bytes match after 24 named fields and two payload-only
+  anonymous pi references are aligned. The absent EAX reload before
+  `SetVel1Global` accounts for the two-byte extent difference; the rest
+  of the tail has 25 ordinary differences before the common exit. The
+  full private owner is 18,736 B / 835 fields with four diagnostic sibling
+  passes. The modeled RNG caller and the unnamed pi data are not a
+  maintained exact context. [Full case diagnostic](../.analysis/enemy-extension-opcodes/steering-default-shared-compare/measure.txt),
+  [target field review](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/field-attestation.txt).
 - The dispatcher's instruction-context float reads are distinct from its
   `ReadEnemyFloatArg` calls. All **36** direct calls to `0x0046FF70` use the
   active ECL context as receiver and take the operand index in ECX; the
@@ -10474,8 +10496,11 @@ does not certify the rest of the vtable or the dispatcher's code.
   preserves the death-animation receiver and mode but saves two registers
   only for nonempty traversal and combines the duplicate delete cleanup.
   Linking the real pinned CRT delete object or splitting the retirement
-  body into a separate TU leaves both differences. The adjacent exact
-  boss-dialog owner uses separate cleanup in the same cold link.
+  body into a separate TU leaves both differences. Typed deletes of the
+  real trivial context/list-node types plus the explicit clock locals
+  reproduce the same 380-byte body, not the target's separate cleanup.
+  The adjacent exact boss-dialog owner uses separate cleanup in the same
+  cold link.
   [Retirement controls](../.analysis/enemy-extension-opcodes/retire-cold-current/NEXT.md).
   The shared world-animation creator is still **228/228 B / 14 positioned
   fields**, differing only at the local frame allocation byte (+5,
@@ -11323,8 +11348,13 @@ as **line** lasers, with the manager's ID increment, tail insertion and
 virtual initializer inlined. No hits leaves the original unchanged.
 [Target fields and private link](../.analysis/laser-infinite-cancel-box/NEXT.md):
 **1,535/1,632 B**, **33/32 fields**, one positioned by exact identity.
-The body has not passed the linked Oracle; no maintained mapping or
-exact credit is added.
+A private loop-head spelling plus a shared low/middle effect lookup
+restores the single manager load and lookup call, but shortens the
+owner to **1,489 B** and still has 33 fields (extra literals). Slot 4
+remains at 852 B and 51 ordinary differences. The grouped survivor-offset
+and member-scale trial instead emits **1,559 B** for slot 8 and **860 B**
+for slot 4. Neither control passes the Oracle or changes the maintained
+graph. [Loop-head diagnostic](../.analysis/laser-infinite-cancel-box-loop-head/relink.log).
 
 Line slot 8 (`0x0042C180`, **1,773 B**, **34 fields**) uses the same
 midpoint sampler but a different split policy. All hits mark byte `+0x7C`.
