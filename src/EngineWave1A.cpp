@@ -1,4 +1,5 @@
 #include "EngineWave1A.hpp"
+#include "Rng.hpp"
 
 #include <stdlib.h>
 #include <string.h>
@@ -112,14 +113,15 @@ unsigned char *Ew1aEncryptBlocks(unsigned char *data, int size, unsigned char ke
 }
 
 unsigned int Ew1aRng::GetU32AndSkip2() {
+    Rng *rng = reinterpret_cast<Rng *>(this);
     union {
         unsigned int u32[2];
         unsigned short u16[4];
     } v;
-    v.u16[0] = GetU16();
-    v.u16[1] = GetU16();
-    v.u16[2] = GetU16();
-    v.u16[3] = GetU16();
+    v.u16[0] = rng->GetU16();
+    v.u16[1] = rng->GetU16();
+    v.u16[2] = rng->GetU16();
+    v.u16[3] = rng->GetU16();
     return v.u32[0];
 }
 

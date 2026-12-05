@@ -10470,9 +10470,14 @@ does not certify the rest of the vtable or the dispatcher's code.
   `SetVel1Global` accounts for the two-byte extent difference; the rest
   of the tail has 25 ordinary differences before the common exit. The
   full private owner is 18,736 B / 835 fields with four diagnostic sibling
-  passes. The modeled RNG caller and the unnamed pi data are not a
-  maintained exact context. [Full case diagnostic](../.analysis/enemy-extension-opcodes/steering-default-shared-compare/measure.txt),
-  [target field review](../.analysis/enemy-extension-opcodes/steering-polymorphic-rng/field-attestation.txt).
+  passes. Replacing the modeled caller with `Ew1aRng::GetU32AndSkip2`
+  leaves the compared steering bytes and field roles unchanged. Its
+  `EngineWave1A` owner now calls the real `Rng::GetU16`: both affected
+  exact units pass cold (**45 B / four fields** and **13 B / no fields**).
+  The same receipt's 105-byte RNG support matches all eight fields and
+  ordinary bytes. The dispatcher producer remains unchanged; the unnamed
+  pi data still prevent complete matching. [Full case diagnostic](../.analysis/enemy-extension-opcodes/steering-default-shared-compare/measure.txt),
+  [canonical caller audit](../.analysis/enemy-extension-opcodes/steering-real-rng-caller/engine-canonical-audit.txt).
 - The dispatcher's instruction-context float reads are distinct from its
   `ReadEnemyFloatArg` calls. All **36** direct calls to `0x0046FF70` use the
   active ECL context as receiver and take the operand index in ECX; the

@@ -1,5 +1,9 @@
 #include "EngineWave1A.hpp"
 
+// Preserve the escaping game-flag address of the real RNG caller graph.
+extern unsigned int g_GameFlags;
+unsigned int *g_ProbeFlagsAddress = &g_GameFlags;
+
 namespace th128 {
 
 Ew1aAnmManager *g_Ew1aAnmManager = NULL;
@@ -15,13 +19,6 @@ __declspec(noinline) void Ew1aAnmVm::ResetForReuse() {
     int a = *(int *)this;
     Sleep(1);
     g_Sink += a + (int)this;
-}
-
-__declspec(noinline) unsigned short Ew1aRng::GetU16() {
-    int a = *(int *)this;
-    Sleep(1);
-    g_Sink += a + (int)this;
-    return (unsigned short)g_Sink;
 }
 
 static void *volatile g_Keep[] = {

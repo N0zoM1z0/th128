@@ -27297,7 +27297,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/EngineWave1A.cpp"
 inputs = ["src/EngineWave1A.hpp"]
-support_sources = ["probes/engine-wave1-a-context.cpp"]
+support_sources = ["probes/engine-wave1-a-context.cpp", "src/Rng.cpp"]
+support_profiles = { "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EngineWave1A"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
 entry = "EngineWave1AProbe@8"
@@ -27306,17 +27307,18 @@ symbol = "?GetU32AndSkip2@Ew1aRng@th128@@QAEIXZ"
 target_address = 0x0046A5A0
 size = 45
 linkages = [
-  { offset = 10, type = "REL32", symbol = "?GetU16@Ew1aRng@th128@@QAEGXZ", target = 0x0046A3F0 },
-  { offset = 19, type = "REL32", symbol = "?GetU16@Ew1aRng@th128@@QAEGXZ", target = 0x0046A3F0 },
-  { offset = 28, type = "REL32", symbol = "?GetU16@Ew1aRng@th128@@QAEGXZ", target = 0x0046A3F0 },
-  { offset = 33, type = "REL32", symbol = "?GetU16@Ew1aRng@th128@@QAEGXZ", target = 0x0046A3F0 },
+  { offset = 10, type = "REL32", symbol = "?GetU16@Rng@@QAEGXZ", target = 0x0046A3F0 },
+  { offset = 19, type = "REL32", symbol = "?GetU16@Rng@@QAEGXZ", target = 0x0046A3F0 },
+  { offset = 28, type = "REL32", symbol = "?GetU16@Rng@@QAEGXZ", target = 0x0046A3F0 },
+  { offset = 33, type = "REL32", symbol = "?GetU16@Rng@@QAEGXZ", target = 0x0046A3F0 },
 ]
 
 [units.engine-wave-1a-sum-bytes]
 artifact_kind = "linked-pe"
 source = "src/EngineWave1A.cpp"
 inputs = ["src/EngineWave1A.hpp"]
-support_sources = ["probes/engine-wave1-a-context.cpp"]
+support_sources = ["probes/engine-wave1-a-context.cpp", "src/Rng.cpp"]
+support_profiles = { "src/Rng.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/EngineWave1A"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
 entry = "EngineWave1AProbe@8"

@@ -51,7 +51,6 @@ struct Ew1aChain {
 };
 
 struct Ew1aRng {
-    unsigned short GetU16();
     unsigned int GetU32AndSkip2();
 };
 
