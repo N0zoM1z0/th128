@@ -11335,7 +11335,10 @@ run and subtracts the removed tail from its growth target. Later runs
 clone the full `0x354`-byte line packet and spawn only above 24 units.
 The world step's Z lane is zero in both owners: the apparent reload of
 negative rotation follows a zero store through that same stack slot
-while ESP is eight bytes lower. [Line target and draft](../.analysis/laser-line-cancel-box/NEXT.md).
+while ESP is eight bytes lower. The private line link measures
+**1,713/1,773 B**, 34 fields by count but only three positioned. It
+verifies the actual virtual slot; it still duplicates the shared effect
+lookup and has `0x4BC/0x4D4` scratch. [Comparison and draft](../.analysis/laser-line-cancel-box/NEXT.md).
 
 ### Line laser frame: the growth threshold and travel cap are distinct
 
