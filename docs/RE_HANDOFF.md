@@ -34,13 +34,21 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    and stack-color traces. The [cold switch audit](../.analysis/enemy-extension-opcodes/layout-steering/cold-whole-switch.txt)
    keeps all 360 selector bytes and 155 slot identities. Do not trade away
    the flagged-spawn shared tail to remove the four remaining inversions.
-5. The rank-ladder source recovers all four physical spans and 24 fields
+5. `bb8d38c` recovers all four physical rank-ladder spans and 24 fields
    in `0x1AD/1AE/1B0/1B1`. In the [primary cold link](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-local-replay.txt),
    only ten common-exit displacements differ inside those cases. The
    dispatcher is **18,676/18,784 B**, **835/838** fields, still nonexact.
    The [scoped cold replay](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/scoped-cold.log)
    finished all seven contexts (four existing exact passes, 21 frontier
    rejections). Do not replay the same inputs unchanged.
+6. The pending flagged-spawn finisher removes the last four physical
+   entry inversions in the [canonical primary cold link](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/cold-whole-switch.txt).
+   `0x105` joins at the HP store in `0x104`, and the `0x265` call plus the
+   `0x20E` EH layout survive. The owner is still **18,676/18,784 B**,
+   **835/838** fields and frame **`0x450/0x470`**. Check the running
+   [affected cold replay](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/scoped-cold.log)
+   before editing source or starting another build; it covers only these
+   same 25 units in seven contexts. No exact credit from the private link.
 
 ## Next technical decisions
 
@@ -50,6 +58,15 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   not in x87 mapping. The fallback-out control gets **16/17** float-output
   calls but folds away `0x1C8`'s second call. The rank-ladder baseline
   outlines `0x265` correctly but retains the wrong EAX name and near jump.
+- **Matched-frame private control.** The [paired GS traces](KNOWLEDGE_BASE.md#card-name-buffer-class-explains-the-reversed-large-stack-slots)
+  explain the slot reversal. A `0x80` card-name buffer plus the real
+  `0x208` call boundary gives frame `0x470`, laser `+0x7C`, card/spawn
+  `+0x3F4`; the wrapper still differs. The best follow-up with a reused
+  `0x1AF` value is **18,640/18,784 B**, **836/838** fields. Use that
+  private control for output-tail work; do not change the pending source
+  while its scoped cold replay runs. [C2 inline decision traces](KNOWLEDGE_BASE.md#flagged-spawn-order-and-the-hp-store-join-are-separate-decisions)
+  separately explain the `0x265` call disappearing in the duplicated-tail
+  control.
 - The real viewport receiver and camera control recovers the setter's
   ESI/EBX handoff but swaps the dispatch-wide receiver and instruction
   registers and overmerges spawn tails. The typed spawn register block is

@@ -18768,3 +18768,99 @@ against both clamp bounds; the two reloads in `0x204/207` alone do not
 justify changing rank to `volatile`.
 [Typed packet control](../.analysis/enemy-extension-opcodes/flow-rank-typed-spawn-vars/owner.json),
 [rank publisher disassembly](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/rank-write-context.txt).
+
+### Flagged spawn order and the HP-store join are separate decisions
+
+JP 1.00a, `EnemyExtensionData::Dispatch`, VC10 RTM `/GL` with the cold
+rank-ladder support objects. Duplicating the two natural spawn bodies in
+the target order, rather than moving the explicit common label, lets C2
+keep the shared tail in `0x104` while removing **all four** remaining
+physical entry-order inversions. A common packet and per-case packets
+both yield **351/356 B** and **108/101 B** for `0x104/105`. The latter
+folds after the HP store, not on it: the target `0x105` jumps to the
+`0x104` HP store with HP in EAX and the instruction already in EDI.
+[Private per-case disassembly](../.analysis/enemy-extension-opcodes/spawn-flow-duplicate-locals/cases.asm).
+
+Returning the integer operand separately on the frame and virtual paths
+recovers the join *at* the HP store and the target `0x105` span. In the
+same link, however, `0x265` inlines `JumpToSub` (**173/132 B**), and C2
+emits two extra EH-state stores in `0x20E` (**203/181 B**). The frame
+remains **`0x450/0x470`**. Moving the explicit shared label back into the
+same source order instead lodges the tail in `0x105`. These controls
+are not source promotions.
+[Return-path control](../.analysis/enemy-extension-opcodes/spawn-flow-hp-guarded-pop/cases.asm),
+[explicit-label control](../.analysis/enemy-extension-opcodes/spawn-flow-direct-hp-shared/case-sizes.txt).
+
+**The remote call flips at C2's callsite decision.** Paired hardware
+breakpoint traces in `ShouldInlineCallTuple` return 0 for the rank-ladder
+baseline and 1 for the guarded HP-return control at `Dispatch → JumpToSub`.
+The guarded control then reaches `ShouldInlineInlinee` and returns 1 there
+as well. The callee estimate is 27 in both traces, and its complete 28 B
+out-of-line body is unchanged. Both traced dispatcher owners are
+byte-identical to their respective untraced links. This rules out late
+branch encoding and a changed callee as the cause of the call disappearing;
+it does not yet identify the particular call-graph cost term.
+[Baseline trace](../.analysis/c2-vc10-rtm/flow-rank-output-ladders-inline-gdb.log),
+[guarded HP trace](../.analysis/c2-vc10-rtm/spawn-flow-hp-guarded-pop-inline-gdb.log),
+[owner equality](../.analysis/c2-vc10-rtm/spawn-inline-artifact-audit.txt).
+
+Using a single inline `SpawnFlaggedEnemy` finisher with the guarded HP
+result preserves the zero inversions, the HP-store join and the outlined
+`0x265` call together. The private link has **354/356 B** and **101/101 B**
+for `0x104/105`; `0x20E` is back to **181/181 B**. `0x105` keeps all four
+positioned fields and has six remaining ordinary differences (previously
+ten). `0x104` loses one positioned field despite recovering the join
+location. The whole owner still has **18,676/18,784 B**, **835/838** fields
+and a **`0x450/0x470`** frame. Factoring the shared physical stack-pop helper
+as well shrinks this improvement and changes `0x101`; keep that control
+private. [Full-layout diagnostic](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/private-whole-switch.txt),
+[case comparison](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/private-case-diff.txt).
+
+Neither a difficulty scalar clamp nor a switch-return helper explains
+the target `0x209/20A` ladders. The clamp recovers the total integer and
+float getter counts but shortens the cases to **88/151 B** and **96/143 B**.
+A switch-return helper reaches 838 aggregate fields while *increasing*
+both getter counts; it is not an exhaustive field match. Carrying a
+scaled shooter offset separately from the first speed still moves the
+`0x202/203` tails and shrinks `0x1F9` to **26/64 B**. Do not infer the
+common-store graph from aggregate extent or field count.
+[Clamp control](../.analysis/enemy-extension-opcodes/difficulty-scalar-offset/relink.log),
+[switch helper](../.analysis/enemy-extension-opcodes/difficulty-switch-result/relink.log),
+[rank-speed offset control](../.analysis/enemy-extension-opcodes/rank-flow-layout-value/case-sizes.txt).
+
+### Card-name buffer class explains the reversed large stack slots
+
+JP 1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch` at `0x00417FF0`.
+`AddStackElement` inserts records by increasing size before
+`colorElemental` merges their lifetimes; a joining GS buffer overwrites
+its color's class. The current `0x40` card name creates a class-5 color,
+then an `0x54` spawn packet overwrites it with class 3. The `0x374` laser
+color is also class 3. Simply moving the card declaration out of its case
+separates its color and grows the frame to `0x490`; moving it before the
+card labels, factoring the card arm, or linking the real card-start object
+leaves the shared packet in its old position.
+[Placement trace](../.analysis/c2-vc10-rtm/spawn-flow-finisher-guarded-classes-gdb.log),
+[real card-start link](../.analysis/enemy-extension-opcodes/spawn-finisher-real-card/relink.log).
+
+The target's shared card/spawn slot starts at switch ESP `+0x3F4`, the
+laser slot ends at `+0x3F0`, and the cookie is at `+0x478`. A `0x80` card
+buffer is consistent with that space and reverses the color update: class
+3 becomes class 5 when `_decodedCardName` joins. The private buffer-only
+control swaps the large slots to `+0x3FC`/`+0x84` and yields frame `0x478`,
+all eight bytes above target. Restoring an out-of-line stack-FPU `atan2`
+call in `0x208` removes eight bytes from the low locals: frame **`0x470`**,
+laser **`+0x7C`**, card/spawn **`+0x3F4`**. The traced and untraced complete
+owners agree. This supports the `0x80` capacity hypothesis; it does not
+independently expose the original array declaration. The outlined wrapper
+is still **24/34 B**, so do not promote it as an exact owner.
+[New class trace](../.analysis/c2-vc10-rtm/spawn-finisher-card-128-atan-boundary-classes-gdb.log),
+[owner equality](../.analysis/c2-vc10-rtm/matched-frame-color-class-artifact-audit.txt).
+
+With the matched frame held, reusing the interpolated-value temporary in
+`0x1AF` separates the `0x208` getter from the earlier tail: **110/108 B**
+with its own destination call, whole owner **18,640/18,784 B**, **836/838**
+fields. All four positioned fields and all remaining ordinary bytes in the
+**101 B** `0x105` diagnostic now agree. `0x1B4` still lacks one getter;
+adding pointer locals or direct returns to its nested switch is byte-neutral.
+The frame candidate stays private while the finisher's affected cold scope
+replays. [Case diagnostics](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-1af-value/case-diff.txt).
