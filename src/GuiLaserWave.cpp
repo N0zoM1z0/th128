@@ -120,32 +120,8 @@ GlwLaserItemMgr::~GlwLaserItemMgr() {
     g_GlwLaserItemMgr = NULL;
 }
 
-int GlwLaserMgr::Spawn(int type, void *initArg) {
-    GlwLaserMgr *mgr = g_GlwLaserMgr;
-    if (mgr->count5d4 >= 0x100) {
-        return 0;
-    }
-    ++mgr->nextId5d8;
-    if (mgr->nextId5d8 < 0x10000) {
-        mgr->nextId5d8 = 0x10000;
-    }
-    LfbLaserBase *laser;
-    switch (type) {
-    case 0:
-        laser = new Ow20LaserThreeVm();
-        break;
-    case 1:
-        laser = new Ow20LaserInfinite();
-        break;
-    case 3:
-        laser = new Ow20LaserOneVm();
-        break;
-    case 2:
-        laser = new Ow20LaserTwoVm();
-        break;
-    default:
-        return mgr->nextId5d8;
-    }
+static __forceinline int FinishLaserSpawn(GlwLaserMgr *mgr, LfbLaserBase *laser, void *initArg)
+{
     laser->subs[0].id = mgr->nextId5d8;
     // The manager's older view supplies pointer storage, not the vtable.
     LfbLaserBase *tail = reinterpret_cast<LfbLaserBase *>(mgr->tail5d0);
@@ -155,6 +131,31 @@ int GlwLaserMgr::Spawn(int type, void *initArg) {
     mgr->tail5d0 = reinterpret_cast<GlwLaserBase *>(laser);
     laser->Slot03(initArg);
     return mgr->nextId5d8;
+}
+
+int GlwLaserMgr::Spawn(int type, void *initArg) {
+    GlwLaserMgr *mgr = g_GlwLaserMgr;
+    if (mgr->count5d4 >= 0x100) {
+        return 0;
+    }
+    ++mgr->nextId5d8;
+    if (mgr->nextId5d8 < 0x10000) {
+        mgr->nextId5d8 = 0x10000;
+    }
+    // Each allocation completes the same insertion and virtual initialization.
+    // VC10 merges those tails after selecting the packet's register.
+    switch (type) {
+    case 0:
+        return FinishLaserSpawn(mgr, new Ow20LaserThreeVm(), initArg);
+    case 1:
+        return FinishLaserSpawn(mgr, new Ow20LaserInfinite(), initArg);
+    case 3:
+        return FinishLaserSpawn(mgr, new Ow20LaserOneVm(), initArg);
+    case 2:
+        return FinishLaserSpawn(mgr, new Ow20LaserTwoVm(), initArg);
+    default:
+        return mgr->nextId5d8;
+    }
 }
 
 void GlwLaserInfinite::Slot01() {

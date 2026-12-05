@@ -7,12 +7,12 @@ and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
-Older private experiments and redundant builds are archived locally under
-`.analysis/archive/`. The latest handoff removed regenerable WIP objects,
-executables, PDBs, and MAPs; references to those build paths require a rebuild,
-not necessarily an archive restore. See [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
-for the retained evidence and recovery options. Historical measurements remain
-snapshots, not current acceptance authority.
+Older private experiments are archived locally under `.analysis/archive/`.
+The latest cleanup pruned linked executables, PDBs and primary objects
+from retired WIP trials, retaining their MAPs, source and text evidence.
+See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
+inventory. Historical measurements are snapshots, not current acceptance
+authority.
 
 ## Pool update experiment saved for handoff (2026-12-03)
 
@@ -19214,3 +19214,17 @@ owner is **18,788/18,784 B** with **838/838** aggregate fields, zero entry
 inversions, and **98 B** of absolute case-span residual. The origin-vector
 scheduling still leaves substantial ordinary differences within the four
 laser cases; an equal factory does not close its caller.
+
+The later canonical factory replay promotes `enemy-laser-spawn-packet`:
+[244 B and 14 fields](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json),
+zero differences, with the factory as the primary PDB contribution. The
+[affected replay](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/scoped-audit.txt)
+retained eight prior matches across 11 contexts and 29 units. The
+[canonical dispatcher](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/cold-private-audit.txt)
+repeats the private 18,788 B extent and field positions and agrees in
+non-field bytes, but still fails the target-extent gate. These are separate
+results. The [origin controls](../.analysis/enemy-extension-opcodes/interrupt-polar-packet-branches-normal-anm-ctor/laser-field-deltas.txt)
+show that branch-scoped vector references recover conditional/alternate
+entry and join positions in all four packet arms, including 25A's 445 B
+span. The depth test moves nine bytes in the controls, and ordinary
+bytes still differ. Those source shapes are not the canonical link.

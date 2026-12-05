@@ -824,6 +824,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00429EA0,CbeInit429ea0,257,exact,100.00,cbe-init-429ea0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00429FB0,LwaLaserMgr::~LwaLaserMgr,238,exact,100.00,lwa-laser-mgr-dtor,compare-linked-function.py --unit lwa-laser-mgr-dtor
 0x0042A3E0,IlLaserMgr::DrawHook,22,exact,100.00,IlLaserMgr_DrawHook,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
+0x0042A400,th128::GlwLaserMgr::Spawn,244,exact,100.00,enemy-laser-spawn-packet,Cold VC10 RTM /GL exact over the complete 244-byte primary PDB contribution and all 14 linked fields.
 0x0042A500,LaserThreeVm::LaserThreeVm,73,exact,100.00,ow20-laser-three-vm-ctor,linked-pe cold replay exact match (73B)
 0x0042A550,LaserInfinite::LaserInfinite,73,exact,100.00,ow20-laser-infinite-ctor,Cold VC10 RTM /GL exact over the complete 73B primary PDB contribution and all six linked fields.
 0x0042A5A0,LaserOneVm::LaserOneVm,51,exact,100.00,ow20-laser-one-vm-ctor,linked-pe cold replay exact match (51B)
