@@ -10749,7 +10749,26 @@ stack. A masked nonnegative ID addresses the current frame's byte slot,
 a negative ID calls the VM's virtual destination getter, and an immediate
 returns null. The complete 61B canonical comparison has no linked fields
 and just two differences at +0x23 and +0x25: the independent additions
-of the frame base and ID are emitted in reverse order. This is not exact.
+of the frame base and ID are emitted in reverse order. Spelling either
+pointer addition first leaves the same two differences; forwarding to the
+real context getter instead emits 58 B. Converting all four accessors into
+members privately adds three wrong integer reads and reverses the integer
+accessor's incoming registers, despite bringing the full field count to
+838. Do not adopt that member profile for its count.
+[Address controls](../.analysis/enemy-extension-opcodes/operand-id-first/relink.log),
+[member field balance](../.analysis/enemy-extension-opcodes/operand-member-view/role-balance.txt).
+Passing the enemy first in the three two-argument free accessors is a
+stronger source hypothesis: the natural private VC10 API keeps EAX as
+receiver and ECX as index but schedules the index first at call sites.
+All three complete getter bodies retain zero diagnostic differences. The
+18,744-byte dispatcher's case sizes and all 835 field coordinates stay
+unchanged, while 59 of the 85 equal-size cases improve and none regress
+(525 fewer ordinary or unaligned differences in those cases). `0x20F`
+now differs only at two bytes of its common-exit displacement; `0x20E`
+gains ten bytes and steering gains 21 in their overlapping comparisons.
+The source API and manifest symbols are **not yet changed** in the
+maintained tree; replay the three exact accessors and all affected
+consumers before adoption. [Owner-first comparison](../.analysis/enemy-extension-opcodes/operand-owner-first/measure.txt).
 
 JP v1.00a / VC10 RTM: the dispatcher is now **18,516/18,784B** (268B
 short), with frame **0x498/0x470**, **518/522 direct calls**, **13/13
@@ -11110,6 +11129,16 @@ stays **269/274 B** when linked to the actual VC10 `malloc.obj`; changing
 its surface guard to `if/else` shortens it to 268 B but does not separate
 the cleanups. [Private comparisons](../.analysis/enemy-extension-opcodes/mesh-real-factory/case-compare.txt),
 [constructor controls](../.analysis/enemy-extension-opcodes/mesh-constructor-branch/relink.log).
+
+For adjacent `0x20F`, joining the real stage label jump changes the case
+from **23/21 B** to **21/21 B** and recovers EDX for the label and both
+call field positions. Six ordinary bytes differ: four from the reversed
+initial argument setup and two from the final relative jump. Its 118-byte
+supporting body has both target fields and zero ordinary differences in
+this diagnostic. This does not change the whole dispatcher's extent or
+exact ledger. The [cold nine-unit audit](../.analysis/enemy-extension-opcodes/bg-label-live/scoped-audit.txt)
+passes the four previously exact units and rejects the five frontiers.
+[Case comparison](../.analysis/enemy-extension-opcodes/bg-label-live/label-case-measure.txt).
 
 The dispatcher also links the real viewport and signed-angle providers.
 The projection case `0x100/0x118` emits **731/729B**, but the viewport's
