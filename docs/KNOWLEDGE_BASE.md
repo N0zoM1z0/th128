@@ -19108,5 +19108,61 @@ short jump intact. Adding the real viewport and interrupt providers restores
 the prologue's missing save of `this` (at `+0x18`, not target `+0x28`) and
 `0x19E`, but lengthens the `0x100/118` arm from 734 to 740 B (target 729).
 The remaining local bytes and provider ownership are unresolved; no source
-or exact ledger change. [Combined owner](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-direct/whole-switch.txt),
+or exact ledger change in that control. [Combined owner](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-direct/whole-switch.txt),
 [camera/interrupt control](../.analysis/enemy-extension-opcodes/indexed-shooters-cohort2-camera/residual-review.txt).
+
+### The final flow pass determines how much of the absolute spawn is shared
+
+TH128 JP 1.00a `Dispatch`, VC10 RTM `/GL`. The relative spawn's first two
+mask tests can recover EAX results and preserve the ESI word index, but
+copying the absolute path's decoder then overmerges the entire decode.
+Both the early-return and direct-mask relative-head spellings emit a
+**97/362 B** `0x101`. Conversely, explicit literal/frame/negative entries
+place the common code in the absolute case (**598/729 B** relative,
+**490/362 B** absolute). Neither repairs the target's third-operand join.
+
+The [byte-verified C2 phase comparison](../.analysis/c2-vc10-rtm/indexed-shooters-spawn-tail-audit.txt)
+shows five direct `SpawnEnemy` tuples after `dop2_CodegenUpdate` and after
+initial `FgDoLateFlowOpts`. By the return from `dop2_FinalFlowOpts`
+(`EmitFunction` RVA `0x1267EA`), three survive in **both** candidates.
+The less merged candidate loses just the third `0x101` conversion site;
+the relative-head control loses all three `0x101` conversion sites. Both
+absolute coordinate decoders survive. Call totals alone miss the depth
+of the merge. Probe inside that final-flow interval, not just after
+packing. [Relative-head result](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-relative-head-tests/whole-switch.txt),
+[explicit entries](../.analysis/enemy-extension-opcodes/indexed-shooters-spawn-three-entries/whole-switch.txt).
+
+The [new canonical primary](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/cold-whole-switch.txt)
+retains the separate `0x101` first two decodes, the indexed shooter writes,
+independent motion selections, the normal-COFF polar boundary, and the
+maintained `TinyWave01.cpp` interrupt provider. It emits **18,812/18,784 B**,
+**838/838** aggregate fields, frame **`0x470`**, zero entry inversions, and
+**124 B** of absolute case-span residual. The [cold/private comparison](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/cold-private-audit.txt)
+verifies identical positions/types of all fields and identical non-field
+bytes, not equality to the target. The complete private `Tw1SetInterrupt`
+contribution agrees with all 30 target bytes without fields; no new ledger
+entry. `0x19E` has one spill-slot byte left plus its exits, and `0x20B`
+only the exit displacement. The `0x265` jump stays short.
+
+The canonical `0x101` prefix retains five positioned fields across 316 B
+with 24 ordinary differences. The new `0x262` seven-byte increase is the
+compiler's loop alignment `LEA ESP,[ESP]` before its unchanged body, not an
+extra operation. `EncLengthenBranches` passes the offset modulo 16 to
+[`AlignmentWins`](../.analysis/c2-vc10-rtm/alignment-wins-dis.txt): a
+remainder above eight unconditionally wins, otherwise it checks how many
+instructions fit before the boundary. The cold loop starts at remainder
+nine before alignment; the target starts at five and its first six
+instructions, through the virtual call, occupy 11 bytes. This accounts for
+why a distant size change can add seven bytes here without any source
+change in `0x262`. [Prefix and branch/field audit](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/spawn-prefix-and-loop-pad.txt).
+Do not insert padding to cancel it; recover the preceding layout.
+
+The equal aggregate field count conceals seven identity gaps. The
+[external-identity inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
+recognizes **662/669** external fields plus **169/169** local fields by
+count, not placement. The two `0x00406F80` calls still use the
+`ResetEnemyPositionTimer` fallback even though the real 52-byte
+`ResetTransitionTimer` is present from `AnmVmScript.cpp`. Five widened
+pi operands still point at anonymous pools rather than the reviewed
+`_kPi`/`_kTwoPi` data. A previously verified normal-COFF angle control
+binds them; keep this separate from resolving the transition ABI.

@@ -76,6 +76,13 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    **18,820/18,784 B** and **838/838** fields. It is not canonical and
    does not close `Dispatch`. The `0x101` final-operand tail and camera
    prefix should be compared together; do not adopt the paired-mask control.
+11. The new [interrupt/polar cold primary](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/cold-whole-switch.txt)
+    is **18,812/18,784 B**, **838/838** fields, frame `0x470`, zero order
+    inversions, and 124 B of absolute case-span residual. The canonical
+    comparator still rejects the dispatcher on extent. The
+    [affected cold audit](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/scoped-audit.txt)
+    verifies seven contexts and 25 affected units: four exact passes and
+    21 expected frontier rejections. Do not replay these inputs unchanged.
 
 ## Next technical decisions
 
@@ -109,18 +116,32 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   restores six shooter and one reset span. The largest remaining coupled
   issues are the shared setter receiver reloads and the EDI laser packet
   ABI; the new flex trace finds both parameter moves competing for ECX.
-  For `0x20B`, the two actual `SetPolar` callers at `0x0041E860/0x0041EA40`
-  do not change the in-pool ESI receiver. The [normal provider control](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-coff-boundary/cohort-audit.txt)
-  restores ECX and all four caller positions with one exit byte left, but
-  has no original TU proof. The real viewport and interrupt establish
-  receiver registers and the `this` spill in the combined link, not the
-  target spill slots. For the game-state prefix, the
+  The [new provider boundary](KNOWLEDGE_BASE.md#the-final-flow-pass-determines-how-much-of-the-absolute-spawn-is-shared)
+  keeps `0x20B`'s ECX receiver and four positioned fields; the separate
+  `EnemyShooterPolar.cpp` callee is still nonexact and TU provenance is
+  unknown. The real interrupt restores all four `0x19E` registers. The
+  real viewport control establishes the `this` spill but not the target
+  spill slots; it remains private. For the game-state prefix, the
   [state-field audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt)
   puts `0x204/207` within one exit byte each after correct field replay;
   the same audit finds no local differences in `0x1A8`. `0x111` still has
   two result-slot differences and two context-load register bytes. Preserve
   the [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
   and the already exact position composition and dispatcher siblings.
+- **Spawn fold:** The [C2 snapshots](../.analysis/c2-vc10-rtm/indexed-shooters-spawn-tail-audit.txt)
+  bracket both depths of sharing between initial late flow and the return
+  from final flow. A useful next probe samples the tuple chain immediately
+  after `FgDoLateFlowOpts(2)` at RVA `0x13BA6C`, before `FgCodeMotion`.
+  The [next source controls](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/prepare-next.py)
+  stage the `0x10E` masked values and a one-coordinate `0x1C8` snapshot.
+- **Field identities:** The [latest inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
+  isolates two unresolved transition-timer references and five anonymous
+  angles. The first private trial binds the existing `AnmVmScript.cpp`
+  timer reset across its two owners without changing its logic:
+  `TH128_TRIAL_REPLACE_SUPPORT=.analysis/enemy-extension-opcodes/interrupt-polar-transition-provider/AnmVmScript.cpp`
+  with `relink-dispatch.py` and the `interrupt-polar-transition-provider`
+  directory. Compare both dispatcher call islands and the exact 52 B
+  provider before changing any existing ledger bindings.
 - **Other large owners:** ANM [interpreter and Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md)
   (complete target manifest **458** fields; the old **436** is partial),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),

@@ -318,11 +318,6 @@ __declspec(noinline) AnmId EnemyEffectResource::CreateSpatialEffect(const CoreFl
     return id;
 }
 
-__declspec(noinline) void EnemyShooterPosition::SetPolar(float angle, float distance)
-{
-    x = (float)(cos((double)angle) * distance);
-    y = (float)(sin((double)angle) * distance);
-}
 __declspec(noinline) EnemyLaserInfinitePacket::EnemyLaserInfinitePacket()
 {
     memset(this, 0, sizeof(*this));
@@ -654,11 +649,16 @@ case 0x101:
     memset(&spawn, 0, sizeof(spawn));
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
-    const int hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    EclRunContext *const hpContext = vm->activeContext;
+    const int rawHp = instruction->iargs[nameWords + 2];
+    const int hp = (hpContext->curInstr->paramMask & (1U << 3))
+        ? DecodeInlineSpawnIntIf(hpContext, true, rawHp) : rawHp;
     EclRunContext *const fieldContext = vm->activeContext;
-    const bool indirect = (fieldContext->curInstr->paramMask & (1 << 4)) != 0;
+    const unsigned int mask = fieldContext->curInstr->paramMask;
     spawn.hp = hp;
-    spawn.field0C = DecodeInlineSpawnIntIf(fieldContext, indirect, instruction->iargs[nameWords + 3]);
+    const int rawField = instruction->iargs[nameWords + 3];
+    spawn.field0C = (mask & (1U << 4))
+        ? DecodeInlineSpawnIntIf(fieldContext, true, rawField) : rawField;
     spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
@@ -1096,9 +1096,10 @@ case 0x133:
 case 0x149:
 case 0x14b:
 {
-    const bool useRelative = opcode == 0x131 || opcode == 0x149;
-    CoreMotionState &motion = useRelative ? relative : absolute;
-    EmInterp2D &transition = useRelative ? relativePolar : absolutePolar;
+    CoreMotionState &motion = (instruction->opcode == 0x131 || instruction->opcode == 0x149)
+        ? relative : absolute;
+    EmInterp2D &transition = (instruction->opcode == 0x131 || instruction->opcode == 0x149)
+        ? relativePolar : absolutePolar;
     const float angle = vm->activeContext->GetFloatArg(2);
     const float speed = vm->activeContext->GetFloatArg(3);
     if (ReadEnemyIntArg(0, this) <= 0)
@@ -1865,15 +1866,15 @@ case 0x207:
 }
 case 0x1fb:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.aimMode = (unsigned short)ReadEnemyIntArg(1, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].aimMode = (unsigned short)ReadEnemyIntArg(1, this);
     break;
 }
 case 0x1fc:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.sound = ReadEnemyIntArg(1, this);
-    shooter.field374 = ReadEnemyIntArg(2, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].sound = ReadEnemyIntArg(1, this);
+    shooters[id].field374 = ReadEnemyIntArg(2, this);
     break;
 }
 case 0x1fd:
@@ -1914,21 +1915,21 @@ case 0x21a:
 }
 case 0x258:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.position.x = ReadEnemyFloatArg(1, this);
-    shooter.position.y = ReadEnemyFloatArg(2, this);
-    shooter.position.z = ReadEnemyFloatArg(3, this);
-    shooter.laserValue340 = ReadEnemyFloatArg(4, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].position.x = ReadEnemyFloatArg(1, this);
+    shooters[id].position.y = ReadEnemyFloatArg(2, this);
+    shooters[id].position.z = ReadEnemyFloatArg(3, this);
+    shooters[id].laserValue340 = ReadEnemyFloatArg(4, this);
     break;
 }
 case 0x259:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.laserValues350[0] = ReadEnemyIntArg(1, this);
-    shooter.laserValues350[1] = ReadEnemyIntArg(2, this);
-    shooter.laserValues350[2] = ReadEnemyIntArg(3, this);
-    shooter.laserValues350[3] = ReadEnemyIntArg(4, this);
-    shooter.laserValues350[4] = ReadEnemyIntArg(5, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].laserValues350[0] = ReadEnemyIntArg(1, this);
+    shooters[id].laserValues350[1] = ReadEnemyIntArg(2, this);
+    shooters[id].laserValues350[2] = ReadEnemyIntArg(3, this);
+    shooters[id].laserValues350[3] = ReadEnemyIntArg(4, this);
+    shooters[id].laserValues350[4] = ReadEnemyIntArg(5, this);
     break;
 }
 
