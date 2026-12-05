@@ -10490,6 +10490,16 @@ does not certify the rest of the vtable or the dispatcher's code.
   from the world-tail and indicator creators.
   [Target call and input review](../.analysis/enemy-extension-opcodes/dispatch-field-review/spawn-resource-call-attestation.txt),
   [shared-packet control](../.analysis/enemy-extension-opcodes/spawn-shared-regular-tail/cases.asm).
+- The volley, laser factory, and five cancel routes now have 15 more
+  reviewed call fields. The four laser factory sites carry packet EDI,
+  distinct from the current stack-input candidate. The volley call takes
+  ESI; for its `0x1F5` caller a by-value offset sum restores the x87 load
+  order, reducing ordinary case differences from **55 to 15** without
+  changing the 262-byte span. The remaining vector scratch slots are
+  displaced. Widening aim inside the separate volley owner creates a
+  146-byte, still unaligned result with a qword store, not a 147-byte match.
+  [Target calls](../.analysis/enemy-extension-opcodes/dispatch-field-review/fire-cancel-call-attestation.txt),
+  [case comparison](../.analysis/enemy-extension-opcodes/volley-offset-return/compare.txt).
 - A smaller private candidate was **16,592B**, but `/Ob1` outlined argument
   forwarding, spawn integer decoding and laser origin selection that are
   inside the target dispatch paths. Inlining those operations restores
