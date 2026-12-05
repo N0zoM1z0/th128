@@ -42,6 +42,12 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   [Artifact parity](../.analysis/enemy-extension-opcodes/tag-offset-cold/dispatcher-private-parity.txt)
   verifies the maintained dispatcher against its private trial, including
   the full contribution and linked field inventory. No exact ledger changes.
+- **Curve initializer `0x0042F100`:** direct assignment of the embedded
+  interval head moves the allocation call from 28 to three bytes early.
+  The clone loop agrees for 118/123 B after that call field, without branch
+  masking. The whole **1,559/1,570 B** owner is still a frontier. Its
+  [four affected contexts](../.analysis/enemy-extension-opcodes/curve-tail-cold/scoped-replay.log)
+  retain the exact factory; no new exact entries.
 
 ```bash
 git status --short --branch

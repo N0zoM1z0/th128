@@ -11612,6 +11612,24 @@ unaltered frame; neither is retained.
 [Scoped replay](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/raw-seed-scoped-cold.log),
 [local block comparison](../.analysis/enemy-extension-opcodes/laser-factory/curve-owner/component-tuning/raw-seed-block.txt).
 
+Assigning the embedded borrowed-interval head directly keeps the full
+initializer at **1,559/1,570 B** but places the linked `operator new` call
+at **+0x3a4**, three bytes before target instead of 28. At that alignment
+**118 of 123 bytes** of the clone-loop region agree after replaying only
+that call, without masking branches. All five differences encode the
+borrowed-source cursor (EBX versus target EDI). The allocated nodes still
+use the existing memberwise copy. The complete initializer still rejects
+strict replay.
+
+The four contexts consuming `src/LaserCurveInit.cpp` were cold replayed;
+the 244 B factory is exact with 14 fields and nine frontiers still reject.
+The cold initializer reproduces all 1,559 private bytes and 28 fields.
+The anonymous callback's decorated hash changes with the source path;
+its complete 18 B contribution and the encoded address agree.
+[Loop comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-direct-head-loop.txt),
+[cold/private parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-direct-head-cold-parity.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/scoped-replay.log).
+
 ### Curve frame tests the sample time before rounding
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `Ow20LaserTwoVm::Slot04`

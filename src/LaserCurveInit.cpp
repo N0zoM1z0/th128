@@ -147,9 +147,19 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     timer3c.cur = (int)initialTime;
     timer3c.prev = timer3c.cur - 1;
 
-    if (state.BorrowedIntervals() != 0)
+    if (const Ow20CurveInterval *head = state.BorrowedIntervals())
     {
-        CopyCurveInterval(&intervals, state.BorrowedIntervals());
+        intervals.next = head->next;
+        intervals.previous = head->previous;
+        intervals.start = head->start;
+        intervals.end = head->end;
+        intervals.motion = head->motion;
+        intervals.direction = head->direction;
+        intervals.origin = head->origin;
+        intervals.angle = head->angle;
+        intervals.speed = head->speed;
+        intervals.acceleration = head->acceleration;
+        intervals.accelerationAngle = head->accelerationAngle;
         Ow20CurveInterval *dest = &intervals;
         for (const Ow20CurveInterval *src = state.BorrowedIntervals(); src != 0; src = src->next)
         {
