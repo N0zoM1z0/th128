@@ -19326,6 +19326,24 @@ exact siblings pass their own comparisons. Reversing the additions does
 not change this owner.
 [Strict extent and field results](../.analysis/enemy-extension-opcodes/tag-offset-cold/laser-balanced-strict.txt).
 
+The maintained `0x263` packet tail already agrees for **107 bytes** from
+`+0x136` through the `Spawn` call after replaying its field. Five earlier
+bytes differ between the origin join and `NormalizeAngle`. Reordering
+color/type or copying the eight-byte selector pair does not reduce those
+five. The origin-reference variant changes register allocation in that
+same packet tail, despite leaving its C++ statements alone.
+[Suffix audit](../.analysis/enemy-extension-opcodes/curve-tail-cold/curve-suffix-audit.txt).
+
+Isolating the origin-reference change to `0x263` loses the correct copy
+order. Adding any one sibling laser arm to the control still loses it.
+The all-arm and isolated links have the same first 42 opcode/mode/count
+records at entry to `Schedule`, with copy and compare at indices 10 and
+13. `Schedule` places them at 13 and 11 in the all-arm version, but at
+9 and 13 in the isolated version. This bounds the order change to
+scheduling; the trace did not compare operand dependencies. Both traced
+links reproduce the raw dispatcher and 244 B factory owners.
+[Trace and stock comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/curve-sibling-trace-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
