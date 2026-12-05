@@ -19,9 +19,9 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [world-first cold link](../.analysis/enemy-extension-opcodes/animation-world-first-cold/cold-whole-switch.txt)
+  The [tag-offset cold link](../.analysis/enemy-extension-opcodes/tag-offset-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
-  all 360 selector bytes, all 155 entries in target order, and 104 B of
+  all 360 selector bytes, all 155 entries in target order, and 92 B of
   absolute case-span residual. The full comparison still rejects. Reading
   the opcode directly recovers the EAX/ECX split and leaves two stack-slot
   differences in the first 114 B of `0x141/143`, down from 18.
@@ -30,21 +30,23 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   that case changed. The raw factory path still leaves `0x110` at 129/130 B.
   The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
   leaves two ordinary differences in `0x112` with all five fields in
-  position. The [316 B `0x101` prefix](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/spawn-head-audit.txt)
-  still has two SIB differences and all five positioned fields; its final
-  operand joins at the wrong entry. `0x10E`, `0x104` and `0x20E` are
-  unchanged. Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [world-first replay](../.analysis/enemy-extension-opcodes/animation-world-first-cold/replay.log)
+  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/tag-offset-cold/cold-local-101-byte-audit.txt)
+  agree after replaying its five call fields. Its three backward jumps
+  retain the exact displacements to the literal, frame and negative
+  entries in `0x100/118`, whose body still differs at 725/729 B. This is
+  not a whole-function match. `0x10E`, `0x104` and `0x20E` keep their
+  spans. Keep the short `0x265` exit and separate `0x20B`/`0x19E` calls.
+- **The affected replay is complete.** The [tag-offset replay](../.analysis/enemy-extension-opcodes/tag-offset-cold/replay.log)
   covered all 7 contexts / 25 units consuming `EnemyExtension.cpp`: five
   exact owners pass and 20 frontiers remain rejected.
-  [Artifact parity](../.analysis/enemy-extension-opcodes/animation-world-first-cold/dispatcher-private-parity.txt)
+  [Artifact parity](../.analysis/enemy-extension-opcodes/tag-offset-cold/dispatcher-private-parity.txt)
   verifies the maintained dispatcher against its private trial, including
   the full contribution and linked field inventory. No exact ledger changes.
 
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/animation-world-first-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/tag-offset-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -56,22 +58,17 @@ performed for these checkpoints.
 - **Spawn operands:** the [local tagged pop](KNOWLEDGE_BASE.md#local-tagged-payload-keeps-the-spawn-gains-without-the-mesh-eh-stores)
   avoids the remote EH regression. Its remaining spawn differences are
   three commuted base/index encodings in `0x10E`, one in `0x104`, and three
-  reloads from the `+0x14` instead of `+0x18` instruction slot. The two
-  regular spawn arms still share the last operand's whole mask branch
-  rather than its three destinations. In the result-form control,
-  [both pop loads already have opposite SIB roles after register allocation](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-last-sib-phase-summary.txt).
-  Inspect address formation before allocation; changing evaluation order
-  of the mask or the spelling of the pointer sum did not help.
+  reloads from the `+0x14` instead of `+0x18` instruction slot. The
+  [separate payload and tag offsets](KNOWLEDGE_BASE.md#separate-payload-and-tag-offsets-recover-the-three-shared-spawn-entries)
+  recover all three shared destinations. Preserve the complete `0x101`
+  bytes while fixing the `0x100/118` projection and shared decode.
 - **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
   locate the copy/compare reversal in C2 `Schedule`. The target issues
   `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
   only in `0x25A`. Moving a source boolean around the copy did not fix
   it. Keep branch and call coordinates while recovering the scaled depth
   address and x87 operand order.
-- **Spawn and steering:** `0x101` should share only the last operand
-  paths with `0x100/118`. [Watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
-  distinguish the useful `FgTryTailMerge` rewiring from the unwanted
-  `FgDoCommonTailMerge` of the first two decodes. The [viewport controls](KNOWLEDGE_BASE.md#the-viewports-dynamic-caller-and-camera-provider-fix-different-parts-of-its-abi)
+- **Viewport and steering:** the [viewport controls](KNOWLEDGE_BASE.md#the-viewports-dynamic-caller-and-camera-provider-fix-different-parts-of-its-abi)
   recover the setter's ESI/EBX ABI through real rendering callers. The
   projected world-coordinate control aligns all seven early call fields
   but still has a 24 B case-span excess. Neither variant is maintained.

@@ -263,6 +263,43 @@ __forceinline int DecodeIndirectSpawnInt(EclRunContext *context, int value)
     return context->owner->GetIntVar(value);
 }
 
+__forceinline void PopLastSpawnCursorInt(EclRunStack &stack, int &out)
+{
+    const int payloadOffset = stack.sp - 4;
+    if (payloadOffset < 0)
+        return;
+
+    const int tagOffset = payloadOffset - 4;
+    stack.sp = payloadOffset;
+    union {
+        int word;
+        float floating;
+    } payload;
+    memcpy(&payload.word, &stack.data[tagOffset + 4], sizeof(payload.word));
+    stack.sp = tagOffset;
+    out = stack.data[tagOffset] == 'f' ? static_cast<int>(payload.floating) : payload.word;
+}
+
+__forceinline int DecodeLastSpawnCursorInt(EclRunContext *context, int index, int value)
+{
+    if ((context->curInstr->paramMask & (1 << index)) != 0)
+    {
+        if (value >= 0)
+        {
+            EclRunStack *stack = &context->stack;
+            const unsigned char *frame = stack->data + stack->bp;
+            return *reinterpret_cast<const int *>(frame + value);
+        }
+        if (value == -1)
+        {
+            PopLastSpawnCursorInt(context->stack, value);
+            return value;
+        }
+        return context->owner->GetIntVar(value);
+    }
+    return value;
+}
+
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
 {
     AnmId *id = &owner->animations[slot];
@@ -650,10 +687,10 @@ case 0x118:
         spawn.pos.y = (float)(spawn.pos.y - 16.0);
         spawn.pos.z = 0.0f;
     }
-    spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    spawn.hp = DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
     spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
     // The absolute spawn joins this last operand's decode after its own mask test.
-    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    spawn.field10 = DecodeLastSpawnCursorInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
@@ -680,7 +717,7 @@ case 0x101:
     const int rawField = instruction->iargs[nameWords + 3];
     spawn.field0C = (mask & (1U << 4))
         ? DecodeIndirectSpawnInt(fieldContext, rawField) : rawField;
-    spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    spawn.field10 = DecodeLastSpawnCursorInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
