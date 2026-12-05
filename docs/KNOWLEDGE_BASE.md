@@ -11255,6 +11255,16 @@ That jump's extra two bytes of distance come from `0x110` (-1 B) and
 [field positions](../.analysis/enemy-extension-opcodes/animation-10d-cold/animation-fields-current.txt),
 [edge accounting](../.analysis/enemy-extension-opcodes/animation-10d-cold/animation-finalizer-edge.txt).
 
+In a private link with the real `AnmResource.cpp`, spelling `0x110` with
+its world-coordinate path first restores the target's physical order and
+all eight fields in a 130-byte span, with 19 remaining ordinary bytes.
+Linking that provider also regresses `0x10D` from 76 to 138 B, so it is not
+retained. The source-order change without the provider leaves `0x110` at
+129 B. Returning a scalar ID in `0x114` recovers 104 B but changes the
+surrounding arms. Neither control closes the finalizer jump.
+[Real provider control](../.analysis/enemy-extension-opcodes/animation-110-resource-world-first/residual-review.txt),
+[scalar control](../.analysis/enemy-extension-opcodes/animation-114-scalar/residual-review.txt).
+
 The [cold owner](../.analysis/enemy-extension-opcodes/animation-10d-cold/dispatcher-private-parity.txt)
 reproduces all 18,788 private candidate bytes. The [paired diagnostic](../.analysis/enemy-extension-opcodes/absolute-pop-cold/animation-10d-resource-private-audit.txt)
 finds 62 raw changes in four case groups, with all 155 coordinates and
@@ -19290,7 +19300,12 @@ with the same shooter reference have the same case lengths and instruction
 coordinates. Keep the maintained owner unchanged. The useful constraint
 is the pair of **copies and compares together**: the first three target
 arms reuse the copy count register for the scaled depth address, and
-`0x263` uses EAX for that address before the copy.
+`0x263` uses EAX for that address before the copy. Capturing the scalar
+`0x263` depth before or after the copy gives byte-identical controls,
+with the stock copy/compare order. Reusing the captured depth in the
+fixed-origin sum makes `FCOM` precede the copy but shortens the arm to
+402 B and no longer emits the target's `FCOMP`.
+[Depth snapshot control](../.analysis/enemy-extension-opcodes/animation-10d-cold/laser-depth-audit.txt).
 
 ### Camera spawn keeps its operand tests and late lookup
 
@@ -19421,6 +19436,19 @@ A second [phase-order trace](../.analysis/enemy-extension-opcodes/absolute-pop-c
 shows both summaries are present before `Lower`, not just before emission.
 The read watchpoints still did not capture the 14 call-scratch reads;
 that negative trace does not prove the summaries go unused.
+
+There is one `MOV` tuple between the setters in all seven pairs after
+`dop2_CodegenUpdate`, and none at the entry to `Schedule`. A watchpoint on
+the fourth pair sees `MdmFixOpcodeForMemToReg` unlink the tuple at C2 RVA
+`0x158A02`, inside `MscClean` in `dop2_PreEncode`. This path requires the
+source and destination to have the same register descriptor. The omitted
+receiver move is already a self-copy after allocation; `Schedule` is not
+removing a stack reload. Both traced images preserve the 18,788-byte
+caller and the two 19-byte setters. Moving the setter definitions into
+the caller's TU still leaves `0x141/143` at 650/668 B.
+[Three phase snapshots](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receivers-artifact-audit.txt),
+[edge watch](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receiver-watch-audit.txt),
+[cleanup predicate](../.analysis/c2-vc10-rtm/steering-copy-cleanup-dis.txt).
 
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 
