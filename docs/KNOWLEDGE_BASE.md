@@ -19339,3 +19339,52 @@ before `Schedule`. In each case the trace link's whole dispatcher is
 byte-identical to its stock link. This narrows the regression to after EH
 numbering and before that late-flow entry; it does not identify the pass
 that retains the resets or infer the target's original TU partition.
+
+### Absolute spawn keeps the direct mask and tagged operand body separate
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: in the two independent `0x101`
+operand tests, resolve the indirect values with the local tagged pop.
+Keep the tests and the intervening packet store at their original
+call sites. This reduces the 316-byte prefix from 24 to **two** ordinary
+byte differences (reversed SIB base and index on the payload reads),
+with all five positioned fields and both virtual calls intact. The
+[full private A/B audit](../.analysis/enemy-extension-opcodes/pop-eh-cold/absolute-pop-private-audit.txt)
+finds exactly 22 changed ordinary bytes, all in `0x101`, with all 155 case
+coordinates and 838 field positions/types and candidate symbol sets
+unchanged. The physical `0x101` span is still **352/362 B**. Its last
+operand still jumps to the relative arm's mask branch, not to the three
+individual literal/frame/negative paths.
+
+Sharing the helper with the mask-taking camera and flagged paths regresses
+`0x10E` to 564 B and `0x104` to 351 B, even with the old signed-mask and
+frame-pointer expressions. Using the result decoder for the third operand
+in both regular spawn arms restores the literal and frame entries but
+still emits a separate negative prelude (**403/362 B** in the unfactored
+control). Do not trade the two aligned heads for that tail shape.
+[Prefix and transfers](../.analysis/enemy-extension-opcodes/pop-eh-cold/spawn-head-audit.txt),
+[operand-boundary trials](../.analysis/enemy-extension-opcodes/pop-eh-cold/spawn-indirect-boundary.log).
+
+### Steering velocity setters publish an EAX-preserving register summary
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: `MscRecordInterProcRegInfo` writes
+callee summaries for both `SetVel0Global` and `SetVel1Global` **before**
+the dispatcher is emitted. The integer mask is `0xC` for each: ECX/EDX
+written, EAX absent. A read-only trace preserves the whole dispatcher and
+both 19-byte setter owners byte-for-byte. In the target, all seven call
+pairs reload EAX after the first setter even though both target bodies
+preserve EAX. The candidate reuses it in all seven pairs. The trace proves
+the candidate's summary is available; it does not establish why the target
+caller acts conservatively.
+[Register summaries](../.analysis/c2-vc10-rtm/pop-eh-cold-steering-reginfo-gdb.log),
+[owner checks](../.analysis/enemy-extension-opcodes/pop-eh-cold/steering-reginfo-artifact-audit.txt),
+[target callsites](../.analysis/enemy-extension-opcodes/camera-mask-cold/steering-receivers.txt).
+
+In `0x141/143`, the first eight call positions agree. The remaining call
+positions fall behind by the accumulated receiver moves: four stack
+reloads and one register move account for all 18 bytes of the size gap.
+This is not an 18-byte diff: the prefix still permutes AX/CX/DX and swaps
+some of the `+0x14/+0x18` slots. That same slot swap appears in at least
+21 positioned instructions across other equal-sized cases, including the
+saved spawn instruction, so it is not just an interpolator-local issue.
+[Steering coordinates](../.analysis/enemy-extension-opcodes/pop-eh-cold/steering-tail-audit.txt),
+[slot audit](../.analysis/enemy-extension-opcodes/pop-eh-cold/stack-slot-cohorts.txt).
