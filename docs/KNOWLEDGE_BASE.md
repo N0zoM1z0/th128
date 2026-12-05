@@ -10495,6 +10495,32 @@ does not certify the rest of the vtable or the dispatcher's code.
   [Canonical caller audit](../.analysis/enemy-extension-opcodes/steering-real-rng-caller/engine-canonical-audit.txt),
   [named pi diagnostic](../.analysis/enemy-extension-opcodes/steering-canonical-pi/measure.txt),
   [vector-copy control](../.analysis/enemy-extension-opcodes/steering-vector-copy/measure.txt).
+- Cold steering integration retains all four prior exact owners across
+  [seven affected contexts](../.analysis/enemy-extension-opcodes/steering-canonical/scoped-audit.txt).
+  All seven target pairs of `SetVel0Global` and `SetVel1Global` reload the
+  EAX receiver between calls (five 2-byte loads, two 4-byte loads). The
+  current LTCG link elides all seven despite the target's and candidate's
+  19-byte setter bodies both preserving EAX. Thus the steering reload
+  is not a local two-byte anomaly. A genuine aggregate copy moves each
+  setter's second field from +11 to +8 but leaves the dispatcher extent,
+  field count and reload omissions unchanged.
+  [Call-pair inventory](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt),
+  [aggregate control](../.analysis/enemy-extension-opcodes/steering-aggregate-setters/measure.txt).
+- Putting `0x208`'s natural float `atan2` wrapper first in a separate TU
+  with the verified viewport tangent profile restores the wrapper call
+  at case +82, but the helper remains **24/34 B** and the case **91/108 B**.
+  It still shares the destination getter instead of just the final store.
+  The different 31-byte `AnmViewportTan` remains exact, so matching its
+  declaration and profile alone does not explain stack alignment.
+  [Wrapper and real caller diagnostic](../.analysis/enemy-extension-opcodes/atan2-source-owner/compare.txt).
+- For `0x265`, rechecking the retained real FreeList/FindSub link shows
+  **7/7 positioned fields** and eight ordinary differences before the
+  final jump. Its **135/132 B** gap is the near rather than short common
+  exit, not a larger loop. The eight differences are the entry argument
+  setup and the boss/name register swap at `JumpToSub`. Keep the existing
+  loop shape while resolving the helper's ECX name input; do not rewrite
+  the manager iteration to chase three bytes.
+  [Positioned case diagnostic](../.analysis/enemy-extension-opcodes/jump-native-resource/positioned-case.txt).
 - The dispatcher's instruction-context float reads are distinct from its
   `ReadEnemyFloatArg` calls. All **36** direct calls to `0x0046FF70` use the
   active ECL context as receiver and take the operand index in ECX; the
@@ -11351,7 +11377,14 @@ differences. **51 ordinary differences** remain in angle/flag order,
 x87 translation and grow operands, and sprite scale setup. Returning the
 translated triplet by value worsens the extent to 876 B; the real ANM
 scale setters stay outlined (864 B, two calls not in target).
-[Private complete comparison](../.analysis/laser-infinite-cancel-box/frame-measure.txt).
+With the real slot-8 context held fixed, explicit component sums and a
+swapped growth multiply emit the same 852-byte comparison with the same
+51 differences. Snapshotting the boss flags before storing the angle
+instead emits 860 B with an extra float spill and only six correctly
+positioned fields. Neither is a source improvement.
+[Private complete comparison](../.analysis/laser-infinite-cancel-box/frame-measure.txt),
+[arithmetic control](../.analysis/laser-infinite-cancel-box-arithmetic/relink.log),
+[flag snapshot](../.analysis/laser-infinite-cancel-box-flag-snapshot/angle-schedule.txt).
 
 ### Infinite laser box cancel: surviving runs become line lasers
 
