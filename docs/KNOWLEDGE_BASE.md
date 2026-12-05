@@ -10775,6 +10775,16 @@ The source API and manifest symbols are **not yet changed** in the
 maintained tree; replay the three exact accessors and all affected
 consumers before adoption. [Owner-first comparison](../.analysis/enemy-extension-opcodes/operand-owner-first/measure.txt).
 
+In the owner-first link, retaining a shooter byte offset through the
+`0x202/203` rank buckets restores three of four field positions in each
+case, but moves the shared store out of `0x1F9`. Direct first-speed stores
+remove the extra float spill and get `0x202/203` to **113/103 B** and
+**136/134 B**, still with the misplaced tail. A separate normal speed
+case gives **64/64 B** and all three fields at `0x1F9`, but its 26 byte
+differences and two duplicate reader calls are not an improvement to the
+full owner. Keep these layouts as controls, not a maintained split.
+[Rank case comparison](../.analysis/enemy-extension-opcodes/rank-speed-per-bucket/rank-comparison.txt).
+
 JP v1.00a / VC10 RTM: the dispatcher is now **18,516/18,784B** (268B
 short), with frame **0x498/0x470**, **518/522 direct calls**, **13/13
 indirect calls**, and 155/155 main DWORD table entries. Its integer value
@@ -18596,3 +18606,15 @@ later inline-cache checkpoint binds them in its own exact context.
 27-byte match when outlined; without that it inlines in this context.
 [Target review](../.analysis/enemy-extension-opcodes/effect-coordinate-branch/providers.txt),
 [case measurements](../.analysis/enemy-extension-opcodes/effect-position-corrected/measure.txt).
+
+Against the cold owner-first dispatcher, the real cache alone improves
+`0x111` from 196 to 192 B and positions 10 of 12 fields. Joining the real
+outlined setter yields **191/191 B**, all **12** fields and **five**
+ordinary differences: two hidden-result stack offsets, two registers in
+the final ECL context load and one common-exit displacement byte. The
+complete owner is still **18,728/18,784 B**, 835 fields. Both support bodies
+match diagnostically and all four existing dispatcher siblings retain
+zero differences. Do not adopt the private outlining change without
+replaying the actual setter consumers.
+[Case/field balance](../.analysis/enemy-extension-opcodes/stage-point-live/cases-verify.txt),
+[five differences](../.analysis/enemy-extension-opcodes/stage-point-live/effect-tail-differences.txt).
