@@ -11293,6 +11293,16 @@ and hold to shrink. The four apparent interior xrefs from a code-only
 review all originate in the owned table, not in other functions.
 [Code and table review](../.analysis/bullet-ex-dispatch/prepared-binder/infinite-frame-table-attestation.txt).
 
+The private infinite-frame draft binds the actual slot +0x10. Direct
+phase-timer accesses, with the cast isolated to each real timer-setter
+call, recover **852/852 B**, all **28** field identities and positions,
+and the four exact phase destinations. The initial 844-byte form hoisted
+the timer address across the switch. The complete 852-byte comparison
+still has **69 ordinary differences** in the angle/flag order, x87
+translation and grow operands, cancellation arguments, and sprite scale
+setup. This is not an exact owner. [Source and comparison notes](../.analysis/laser-infinite-frame/NEXT.md),
+[aligned differences](../.analysis/laser-infinite-frame-phase/aligned-diff.txt).
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner
