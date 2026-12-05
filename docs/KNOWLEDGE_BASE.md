@@ -11488,10 +11488,26 @@ each later surviving run of at least four samples. The packet borrows the
 interval head from the parent. The target inlines the type-2 allocation,
 constructor, list insertion and virtual init. A private call to general
 `Spawn` gives **851B / 15 fields**; spelling that construction path in place
-gives **953B / 17 fields**, against 18 target fields. The draft is not installed
-in the incomplete curve vtable.
+gave **953B / 17 fields**, against 18 target fields. The new draft binds the
+actual `Ow20LaserTwoVm` vtable slot +0x20 and preserves `RET 0x14`
+(the direct nonvirtual probe removed the unused fourth argument). It uses
+live `vmColor5BC` for the cancel script and copies the time offset and
+interval pointer only for surviving runs. This is **996B / 17 fields**
+in the narrow link, **980B / 18 fields** beside the real dispatcher.
+Neither matches the target frame (`EBP-0x380` versus aligned `ESP-0x38C`).
+[Slot and field evidence](../.analysis/enemy-extension-opcodes/curve-box-virtual/slot-and-fields.txt).
+The maintained curve vtable is unchanged.
 
-Private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
+The current factory at `0x0042A400` is **248/244B**. The target has no
+EBP frame; allowing omission and linking the real base and subclasses
+brings a private factory to **244/244B**, but only the initial manager
+field is positioned. The type-2 constructor still takes EDI rather than
+EAX and the packet stays on the stack. Joining the curve split body as a
+second real constructor caller does not fix either ABI and moves the
+dispatcher from **18,704B** to **18,560B**. Do not adopt the wider graph on
+size alone. [Factory replay controls](../.analysis/enemy-extension-opcodes/laser-spawn-current/).
+
+Earlier private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 `live-update/{ex-target.txt,ex-command-trial.log,lookahead-canonical/,split-target.txt,split-direct.log}`.
 
 ### Real shoot-one path and prepared ANM binding
