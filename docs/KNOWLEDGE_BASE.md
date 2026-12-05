@@ -19311,3 +19311,31 @@ matches locally at 181 B. An early guard, named mesh result, and explicit
 successful return all left the 203 B arm unchanged. Keep the native-pop
 change private until the EH regression is understood. No exact ledger
 entry changes.
+
+### Local tagged payload keeps the spawn gains without the mesh EH stores
+
+On JP 1.00a `Dispatch` with the pinned VC10 RTM `/GL` context, expressing
+that same integer pop as a local tagged-payload operation retains the
+four `0x10E` and three `0x104` residual bytes **and** the locally matching
+181-byte `0x20E`. The union reads the payload before advancing to the tag,
+and VC10 retains the spill before the tag-dependent branch. Only float-tagged
+values are converted. The [private A/B audit](../.analysis/enemy-extension-opcodes/camera-mask-cold/pop-union-private-audit.txt)
+compares the full 18,788-byte owners: 155 unchanged case coordinates,
+838 unchanged field positions, types and candidate symbol sets, and 52
+changed ordinary bytes confined to the two spawn arms. Compared with the
+target, their local ordinary residual drops from 57 to seven. Copying
+into a float only in the conversion arm gives 31 residual bytes instead.
+Sharing this variant with the separate regular-spawn decoder perturbs
+`0x101` (**400/362 B**); it is not equivalent codegen.
+
+The [early trace](../.analysis/c2-vc10-rtm/mesh-eh-early-artifact-audit.txt)
+compares the stock source, the out-of-TU `Pop`, and the local union links.
+All emit the same two numbered EH actions around `new` (`0`, then `-1`)
+at the exit from `EhStateNumbering`. The same constructor-neighborhood
+opcode sequence is present at that boundary. In the [later trace](../.analysis/c2-vc10-rtm/mesh-eh-late-artifact-audit.txt),
+the stock and out-of-TU `Pop` links already have distinct post-constructor
+move sequences at entry to `FgDoLateFlowOpts(2)`; those remain distinct
+before `Schedule`. In each case the trace link's whole dispatcher is
+byte-identical to its stock link. This narrows the regression to after EH
+numbering and before that late-flow entry; it does not identify the pass
+that retains the resets or infer the target's original TU partition.
