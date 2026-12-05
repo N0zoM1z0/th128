@@ -19621,3 +19621,34 @@ reads the lowered destination register sets for all 14 setter calls:
 operands, not merely the summaries on the callee graph nodes. Why the
 target retains the moves is still open.
 [Phase and register-set audit](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-last-sib-phase-summary.txt).
+
+The preceding stages separate address selection from displacement folding.
+The two pop-load records survive `AddrModes`, which replaces their
+single-child, zero-displacement operands with two-child forms. Both
+still have zero displacement after `Lower` and `Globregs`. Write
+watchpoints catch the `+8` fold in `CmdDoFoldDef` at C2 RVA `0x67A3B`,
+called through `FoldTooCheapDefs` inside `Color`. The trace preserves the
+complete private image's dispatcher bytes and field identities.
+[Address formation](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-lower-tracked-audit.txt),
+[displacement watches](../.analysis/enemy-extension-opcodes/animation-world-first-cold/spawn-globregs-watch-audit.txt).
+
+### Separate payload and tag offsets recover the three shared spawn entries
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: keeping `payloadOffset` for the
+bounds test and first stack store, then deriving `tagOffset` for the
+second store and tag read, lets the two regular arms share the entire
+last operand's three paths. The relative arm uses a direct-result HP
+decoder so it does not share either of the absolute arm's first two pops.
+The resulting **362 B** `0x101` equals the target after replaying five
+call fields; all three backwards branch displacements are identical
+without masking, to the literal, frame and negative entries in `0x100/118`.
+This does not prove those continuations or the whole dispatcher exact.
+[Byte and destination audit](../.analysis/enemy-extension-opcodes/tag-offset-cold/local-101-byte-audit.txt).
+
+Reading the tag four bytes before the same payload pointer instead grew
+`0x101` to 410 B. Calculating the tag offset before guarding the payload
+retained the joins but changed two branch displacement bytes. The selected
+form preserves the camera, flagged and mesh spans and the short `0x265`
+exit. `0x100/118` remains **725/729 B**; absolute case-span residual falls
+from 104 to 92 B. The full **18,788 B** contribution still needs work.
+[Private layout](../.analysis/enemy-extension-opcodes/tag-offset-payload-state/whole-switch.txt).
