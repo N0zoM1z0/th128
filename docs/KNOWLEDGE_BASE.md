@@ -11297,11 +11297,14 @@ The private infinite-frame draft binds the actual slot +0x10. Direct
 phase-timer accesses, with the cast isolated to each real timer-setter
 call, recover **852/852 B**, all **28** field identities and positions,
 and the four exact phase destinations. The initial 844-byte form hoisted
-the timer address across the switch. The complete 852-byte comparison
-still has **69 ordinary differences** in the angle/flag order, x87
-translation and grow operands, cancellation arguments, and sprite scale
-setup. This is not an exact owner. [Source and comparison notes](../.analysis/laser-infinite-frame/NEXT.md),
-[aligned differences](../.analysis/laser-infinite-frame-phase/aligned-diff.txt).
+the timer address across the switch. Replacing the vtable view with the
+real virtual slot-8 declaration and linking its private body preserves
+all 28 field positions and removes the 18 cancellation-argument byte
+differences. **51 ordinary differences** remain in angle/flag order,
+x87 translation and grow operands, and sprite scale setup. Returning the
+translated triplet by value worsens the extent to 876 B; the real ANM
+scale setters stay outlined (864 B, two calls not in target).
+[Private complete comparison](../.analysis/laser-infinite-cancel-box/frame-measure.txt).
 
 ### Infinite laser box cancel: surviving runs become line lasers
 
@@ -11318,9 +11321,21 @@ position. Effects depend on VM type and packet color. If the initial
 run survives, it remains on the infinite laser; later runs are emitted
 as **line** lasers, with the manager's ID increment, tail insertion and
 virtual initializer inlined. No hits leaves the original unchanged.
-[Target fields and private source](../.analysis/laser-infinite-cancel-box/NEXT.md).
+[Target fields and private link](../.analysis/laser-infinite-cancel-box/NEXT.md):
+**1,535/1,632 B**, **33/32 fields**, one positioned by exact identity.
 The body has not passed the linked Oracle; no maintained mapping or
 exact credit is added.
+
+Line slot 8 (`0x0042C180`, **1,773 B**, **34 fields**) uses the same
+midpoint sampler but a different split policy. All hits mark byte `+0x7C`.
+Leading hits advance the original origin and reduce its current length;
+above 24 the new length also becomes its growth target and the removed
+distance is stored at `+0x78`. A later hole clips the first surviving
+run and subtracts the removed tail from its growth target. Later runs
+clone the full `0x354`-byte line packet and spawn only above 24 units.
+The world step's Z lane is zero in both owners: the apparent reload of
+negative rotation follows a zero store through that same stack slot
+while ESP is eight bytes lower. [Line target and draft](../.analysis/laser-line-cancel-box/NEXT.md).
 
 ### Line laser frame: the growth threshold and travel cap are distinct
 
