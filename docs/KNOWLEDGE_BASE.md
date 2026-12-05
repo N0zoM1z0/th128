@@ -951,8 +951,9 @@ wrap adjustment is needed. Both owners replay with zero byte differences.
 `ZunTimer::Increment` (`0x00402AC0`, 88B) and `ZunTimer::Add`
 (`0x0046AA20`, 97B) are **not canonical exact**. The old comparisons bound
 binary64 `0.99` to `0x004A6698`, which actually stores binary32 `0.99f`
-widened to double (`3fefae1480000000`). The wrong constant changes the
-branch at equality. Keep the out-of-line `Increment` call boundary used by
+widened to double (`3fefae1480000000`). Both timer manifests now bind that
+target value; the maintained C++ still needs repair. The wrong constant
+changes the branch at equality. Keep the out-of-line `Increment` call boundary used by
 transition helpers; a corrected private trial matched its 88-byte body
 but has not passed the maintained consumer scope.
 
