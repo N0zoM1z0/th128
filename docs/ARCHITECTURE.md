@@ -54,7 +54,7 @@ Source families for navigation:
 | Source family | Scope and status |
 | --- | --- |
 | `ReplayLoad.cpp`, `FileSystem.cpp`, `PbgArchive.cpp` | The replay loader is exact; OpenPath and archive reads are not. FileSystem uses `DebugLog46C320` (0x0046C320), while Archive uses `DebugPrint` (0x0044FD30). The [OpenPath lifetime trials](OPEN_PATH_LIFETIMES.md) describe a private joined model. |
-| `EnemyFrame.cpp/.hpp`, `EclRunMath.cpp` | Enemy frame, position composition and pair interpolation remain frontiers. Enemy frame and ANM share the maintained, nonexact `InterpolateVector` implementation in `AnmVmScript.cpp`. |
+| `EnemyFrame.cpp/.hpp`, `EnemyFrameMotion.cpp`, `EclRunMath.cpp` | The enemy frame and dispatcher share one exact position-composition owner. The frame update, pair interpolation and ANM-shared `InterpolateVector` in `AnmVmScript.cpp` remain frontiers. |
 | `EnemyExtension.cpp/.hpp`, `BulletCancel.cpp` | The 18,784B target dispatcher and bullet-cancellation owners remain frontiers; dialog retirement and the 613B rotated-box enemy query are exact. |
 | `EclVmRun.cpp/.hpp` | The 7,453B target interpreter, scheduler and `CallSub` remain frontiers. The 150B integer-argument getter and 145B async allocator are exact in the real caller context. |
 | `AnmVmScript.cpp`, `AnmManager.cpp`, `AnmVm.cpp`, `AnmVmCtor.cpp` | The 13,604B target ANM interpreter remains a frontier. Pool allocation, reuse reset, and the separately compiled VM constructor are exact. |

@@ -1,4 +1,5 @@
 #include "EnemyExtension.hpp"
+#include "EnemyFrame.hpp"
 #include "AngleMath.hpp"
 #include "AnmHelpers.hpp"
 #include "AnmManager.hpp"
@@ -499,6 +500,23 @@ __declspec(noinline) int __stdcall QueryActorsInBox(EnemyExtensionManager *manag
         node = next;
     }
     return count;
+}
+
+// Both views describe the same embedded enemy data. The composition owner
+// uses only the three motion records, the clamp bounds, and the flags.
+typedef char SharedEnemyCompositionLayout[
+    offsetof(EnemyExtensionData, current) == offsetof(EnemyFrameData, current) &&
+    offsetof(EnemyExtensionData, relative) == offsetof(EnemyFrameData, relative) &&
+    offsetof(EnemyExtensionData, absolute) == offsetof(EnemyFrameData, absolute) &&
+    offsetof(EnemyExtensionData, boundsCenterX) == offsetof(EnemyFrameData, boundsCenterX) &&
+    offsetof(EnemyExtensionData, boundsCenterY) == offsetof(EnemyFrameData, boundsCenterY) &&
+    offsetof(EnemyExtensionData, boundsWidth) == offsetof(EnemyFrameData, boundsWidth) &&
+    offsetof(EnemyExtensionData, boundsHeight) == offsetof(EnemyFrameData, boundsHeight) &&
+    offsetof(EnemyExtensionData, flags) == offsetof(EnemyFrameData, flags) ? 1 : -1];
+
+__forceinline void EnemyExtensionData::ComposePosition()
+{
+    reinterpret_cast<EnemyFrameData *>(this)->ComposePosition();
 }
 
 __declspec(noinline) int EnemyExtensionData::Dispatch()

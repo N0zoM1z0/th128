@@ -60,10 +60,11 @@ grep -E '^(scope build|PASS exact|DONE|BUILD-FAIL)' .analysis/laser-line-frame/s
   [audit](../.analysis/bullet-ex-dispatch/prepared-binder/handoff-replay-audit.txt).
 
 - **Enemy position composition `0x00416030`:** strict cold match of **300 B**
-  and both fields. Grouped output references reproduce the rounded vector
-  stores. The [affected replay](../.analysis/enemy-extension-opcodes/motion-compose/scoped-cold.log)
-  passed all seven exact `EnemyFrame.cpp` consumers; the 17 frontiers still
-  reject. StepPosition and ApplyPosition remain separate frontiers.
+  and both fields. The shared definition now lives in `EnemyFrameMotion.cpp`.
+  The [split replay](../.analysis/enemy-extension-opcodes/motion-publish-real-compose/split-audit.txt)
+  passed all 12 affected exact units and checked 38 still-rejected frontiers
+  across 20 contexts. The dispatcher now calls the real 300B owner at all
+  six sites. StepPosition and ApplyPosition remain separate frontiers.
 
 ## Next hard owners
 
@@ -72,11 +73,11 @@ entire old variant TUs. Unreviewed fields and provider ABIs remain unresolved.
 
 | Owner | Evidence and next decision |
 | --- | --- |
-| Enemy extension `0x00417FF0` | Cold **18,704/18,784 B**, frame `0x450/0x470`, **754** reviewed target fields. The grouped sum recovers the **181-byte layout size** for `0x12C/12E`; [affected replay](../.analysis/enemy-extension-opcodes/position-grouped-sum/scoped-cold.log) passed four existing exact owners and compared 21 still-rejected frontiers. The position-family call fields now bind the real Compose, Apply, reset and double-angle-wrap owners; the maintained recipe still has stand-ins for some of them. The private steering link restores both ESI RNG loads and **635/646 B**, but moves unrelated cases. `.analysis/enemy-extension-opcodes/dispatch-field-review/NEXT.md` |
+| Enemy extension `0x00417FF0` | Cold **18,704/18,784 B**, frame `0x450/0x470`, **833** candidate fields versus **838** inventoried and declared target fields. Compose and Apply use their real providers; timer reset and angle wrap still use stand-ins. The next source change is the [private source follow-up](../.analysis/enemy-extension-opcodes/dispatch-motion-literals-effect/NEXT.md): correct `0x107/111` position creator selection, group the by-value motion/volley sums, and bind the five literal families. The target’s pi/two-pi names have a [separate private proof](../.analysis/enemy-extension-opcodes/dispatch-shared-angle-constants/constant-measure.txt); do not widen the scope to shared AngleMath for the source follow-up. |
 | ANM interpreter `0x00459D90` | **13,772/13,604 B**, **434/458** linked fields. The private typed/symbolic draft is **13,796 B / 456 fields**; geometry paths still merge three allocation calls into one. The child-spawn draft is **274/266 B**. Maintain the exact Effect 10 draw callback when testing Start, Update, or shared layouts. `.analysis/anm-interpreter-dispatch/effect10/NEXT.md` |
 | Bullet shoot-one `0x004091F0` and EX `0x00409A90` | **2,196/2,196 B** and **3,808/3,680 B**. Shoot-one still passes the shooter in the wrong place and has 21 of 73 field positions. Follow the real volley, prepared binder, and reset-cancel graph before changing ABI. `.analysis/bullet-ex-dispatch/NEXT.md` and `.analysis/bullet-ex-followup/NEXT.md` |
 | Laser launch and frame | `LaserLaunch.cpp` has both real slot-3 callers: line **766/823 B** and infinite **487/540 B**. The line frame is a frontier; keep its EX prefix while fixing the countdown, polar receiver and scratch frame. Infinite slot 4 (`0x0042D770`, 852 B) has no source. It owns four phase entries at `0x0042DAB4` after its RET and two alignment bytes. Keep those DWORDs out of instruction decoding. `.analysis/bullet-ex-dispatch/prepared-binder/NEXT.md` |
-| Curve laser | Init `0x0042F100` **1,559/1,570 B**, frame `0x0042F7F0` **1,513/1,411 B**, draw `0x00430570` **862/863 B** as measured. The raw velocity seed, wider time guard and two-cursor experiments are distinct. Preserve the measured 58-byte draw-tail result, not its frame-shrinking source variant. See `raw-seed-canonical/NEXT.md`, `frame-time-canonical/NEXT.md` and `draw-tail-cursor/NEXT.md` under `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`. |
+| Curve laser | Init `0x0042F100` **1,559/1,570 B**, frame `0x0042F7F0` **1,513/1,411 B**, draw `0x00430570` **862/863 B**. Preserve the measured 58-byte draw tail, not its frame-shrinking source variant. The [private curve box cancel](../.analysis/enemy-extension-opcodes/curve-box-virtual/slot-and-fields.txt) has the real slot-8 declaration and **980/1,065 B**, all 18 fields by identity but the wrong frame and positions. Adding it to the factory link does not recover EDI packet passing; leave that graph private. |
 | Generic ECL runner `0x0046E100` | **7,109/7,453 B**, all 180 fields but wrong aligned frame. `CallSub` **698/677 B**; protect exact 145-byte `SpawnAsyncContext`. `.analysis/ecl-run-continuation/NEXT.md` |
 | Dialogue executor `0x004231F0` | Cold **6,204/6,204 B**, **320/322** fields. Stage 16 precedes the rank table and the real `SetMode558` caller uses EAX/ECX. Three missing manager loads are offset by an extra backedge load; strict field-set reject. `.analysis/gui-script-executor/NEXT.md` |
 | Replay end, dialogue result and capture | Cold replay end `0x00437050`: **344/342 B**, **24/24 fields by count**. Result still **338/338 B** with displaced fields; capture **101/103 B**. An explicit out slot reaches 342 B with 22 positions but breaks the existing exact menu provider; do not substitute it. `.analysis/gui-dialog-result/NEXT.md` |
