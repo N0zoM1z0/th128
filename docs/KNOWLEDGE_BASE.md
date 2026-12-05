@@ -19652,3 +19652,30 @@ form preserves the camera, flagged and mesh spans and the short `0x265`
 exit. `0x100/118` remains **725/729 B**; absolute case-span residual falls
 from 104 to 92 B. The full **18,788 B** contribution still needs work.
 [Private layout](../.analysis/enemy-extension-opcodes/tag-offset-payload-state/whole-switch.txt).
+
+### Genuine viewport callers align all relative-spawn fields
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: scene projection with separate X/Y
+base reads and the same direct-result decoder for all three relative
+integers yields **729/729 B** in `0x100/118` in a private link with genuine
+ASCII viewport callers and `Apply3DView`. All **18** linked fields agree
+in identity, addend and position. **Six ordinary bytes** remain, besides
+one mapped exit displacement: four X/Y spill displacements, the HP tag
+load's commuted SIB, and the instruction-pointer reload at the spawn call.
+The saved receiver reload now agrees. The 114 bytes from the shared frame
+entry through the common packet copy match after replaying the conversion
+call alone. The full **362 B** `0x101`, including all three backward jumps,
+still matches after only the five call replays.
+[Relative instructions and sibling checks](../.analysis/enemy-extension-opcodes/tag-offset-cold/relative-six-audit.txt),
+[absolute audit](../.analysis/enemy-extension-opcodes/absolute-known-viewport-draw-tag-world-bases-common-pop/local-101.txt).
+
+This is not maintained source or exact credit: without the rendering
+context the same source emits **723 B** for relative spawn. Changing only
+the maintained final pop to the in-place version instead expands `0x101`
+to **396 B**. The private **18,788 B** owner still rejects against
+**18,784 B**, though the four exact dispatcher-context siblings agree.
+The separately linked genuine ASCII caller control preserves all 22
+exact owners of the ASCII context, including the rendering callers and
+62 B viewport setter; that does not verify its other consumer contexts.
+[Control and assembly inventory](../.analysis/enemy-extension-opcodes/tag-offset-cold/combined-projection-and-moving-origin.log),
+[ASCII context results](../.analysis/enemy-extension-opcodes/tag-offset-cold/ascii-genuine-callers.log).

@@ -68,11 +68,12 @@ performed for these checkpoints.
   only in `0x25A`. Moving a source boolean around the copy did not fix
   it. Keep branch and call coordinates while recovering the scaled depth
   address and x87 operand order.
-- **Viewport and steering:** the [viewport controls](KNOWLEDGE_BASE.md#the-viewports-dynamic-caller-and-camera-provider-fix-different-parts-of-its-abi)
-  recover the setter's ESI/EBX ABI through real rendering callers. The
-  projected world-coordinate control aligns all seven early call fields
-  but still has a 24 B case-span excess. Neither variant is maintained.
-  The `_instruction` slot and `0x1C8` Y spill remain open. In the
+- **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
+  aligns all 18 fields in the **729 B** relative spawn arm, leaving six
+  ordinary byte differences plus one mapped exit displacement. The shared
+  frame/negative/literal paths agree for 114 B, and `0x101` remains locally
+  equal. Do not substitute that link for the maintained context. The saved
+  instruction slot and `0x1C8` Y spill remain open. In the
   [steering trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary),
   a memory reload survives register allocation but `MscClean` forwards it
   to a self-copy and removes it. All 14 lowered setter calls exclude EAX
