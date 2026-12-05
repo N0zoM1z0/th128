@@ -124,13 +124,8 @@ extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void FinishRecordedStage();                              // 0x00438030
 
 namespace {
-const double unchangedMotionThreshold = -999999.0;
-const double kQuarterTurn = (double)1.5707963705062866f;
 const double kHalfTurn = (double)3.1415927410125732f;
 const double kFullTurn = (double)6.2831854820251465f;
-const double kFixedShooterOriginThreshold = (double)0.9f;
-const double kRankMidpoint = 1024.0;
-const double kRankSpanReciprocal = 1.0 / 2048.0;
 
 __forceinline EnemyExtensionActor *FindExtensionEnemy(int id)
 {
@@ -211,6 +206,18 @@ __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
     }
     if (owner->flags & 0x20U)
         AnmHelpers::ClearVisibleBitByIdPtr(id);
+}
+
+inline CoreFloat3 AddMotionPositions(const CoreFloat3 &a, const CoreFloat3 &b)
+{
+    const CoreFloat3 result = {a.x + b.x, a.y + b.y, a.z + b.z};
+    return result;
+}
+
+inline EnemyShooterPosition AddShooterOffset(const EnemyShooterPosition &offset, const CoreFloat3 &origin)
+{
+    const EnemyShooterPosition p = {offset.x + origin.x, offset.y + origin.y, offset.z + origin.z};
+    return p;
 }
 
 __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
@@ -298,7 +305,7 @@ PlayVolleySound:
 static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     const EnemyExtensionData &enemy, int id)
 {
-    if (enemy.shooterOrigins[id].z > kFixedShooterOriginThreshold)
+    if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition point = {
             enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x,
@@ -753,7 +760,7 @@ case 0x119:
     break;
 }
 case 0x107:
-    if (flags & 0x08000000U)
+    if (!(flags & 0x08000000U))
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
         resource->CreateSpatialEffect(&current.pos, ReadEnemyIntArg(1, this));
@@ -785,18 +792,21 @@ case 0x108:
 case 0x111:
 {
     AnmId id;
-    if (flags & 0x08000000U)
+    const CoreFloat3 *worldPosition;
+    if (!(flags & 0x08000000U))
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
-        id = resource->CreateSpatialEffect(&current.pos, ReadEnemyIntArg(1, this));
+        worldPosition = &current.pos;
+        id = resource->CreateSpatialEffect(worldPosition, ReadEnemyIntArg(1, this));
     }
     else
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
-        id = resource->CreateScreenEffect(&current.pos, ReadEnemyIntArg(1, this));
+        worldPosition = &current.pos;
+        id = resource->CreateScreenEffect(worldPosition, ReadEnemyIntArg(1, this));
     }
     AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&id);
-    const ZunVec3 *position = reinterpret_cast<const ZunVec3 *>(&current.pos);
+    const ZunVec3 *position = reinterpret_cast<const ZunVec3 *>(worldPosition);
     if (!(flags & 0x08000000U))
         position = reinterpret_cast<const ZunVec3 *>(GetStageScreenPoint(position));
     // Bind the separate EndVmMini::SetPos464 provider, not a field-store stub.
@@ -902,17 +912,12 @@ case 0x12e:
     CoreMotionState &motion = opcode == 0x12c ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
     const float y = vm->activeContext->GetFloatArg(1);
-    if (unchangedMotionThreshold < x)
+    if (-999999.0 < x)
         motion.pos.x = x;
-    if (y > unchangedMotionThreshold)
+    if (y > -999999.0)
         motion.pos.y = y;
     motion.flags &= ~3U;
-    const CoreFloat3 position = {
-        absolute.pos.x + relative.pos.x,
-        absolute.pos.y + relative.pos.y,
-        absolute.pos.z + relative.pos.z
-    };
-    current.pos = position;
+    current.pos = AddMotionPositions(absolute.pos, relative.pos);
     ComposePosition();
     break;
 }
@@ -956,8 +961,8 @@ case 0x12f:
     memcpy(transition->values + 9, &scriptMotionDefaults, sizeof(CoreFloat3));
     transition->mode = ReadEnemyIntArg(1, this);
     memcpy(transition->values, &motion->pos, sizeof(CoreFloat3));
-    const float targetY = unchangedMotionThreshold < y ? y : motion->pos.y;
-    const float targetX = x > unchangedMotionThreshold ? x : motion->pos.x;
+    const float targetY = -999999.0 < y ? y : motion->pos.y;
+    const float targetX = x > -999999.0 ? x : motion->pos.x;
     const CoreFloat3 goal = { targetX, targetY, 0.0f };
     memcpy(transition->values + 3, &goal, sizeof(goal));
     ResetEnemyPositionTimer(transition);
@@ -990,8 +995,8 @@ case 0x146:
     memcpy(transition->values + 9, &endTangent, sizeof(endTangent));
     transition->mode = 8;
     memcpy(transition->values, &motion->pos, sizeof(CoreFloat3));
-    const float targetY = unchangedMotionThreshold < y ? y : motion->pos.y;
-    const float targetX = x > unchangedMotionThreshold ? x : motion->pos.x;
+    const float targetY = -999999.0 < y ? y : motion->pos.y;
+    const float targetX = x > -999999.0 ? x : motion->pos.x;
     const CoreFloat3 goal = { targetX, targetY, 0.0f };
     memcpy(transition->values + 3, &goal, sizeof(goal));
     ResetEnemyPositionTimer(transition);
@@ -1007,17 +1012,17 @@ case 0x14a:
     CoreMotionState &motion = (opcode == 0x130 || opcode == 0x148) ? relative : absolute;
     float angle = vm->activeContext->GetFloatArg(0);
     const float speed = vm->activeContext->GetFloatArg(1);
-    if (angle > unchangedMotionThreshold)
+    if (angle > -999999.0)
     {
         if ((flags & 0x100000U) && (instruction->opcode == 0x130 || instruction->opcode == 0x132))
         {
-            angle = NormalizeAngle((float)(angle - kQuarterTurn));
-            angle = NormalizeAngle((float)(kQuarterTurn - angle));
+            angle = NormalizeAngle((float)(angle - static_cast<double>(1.5707963705062866f)));
+            angle = NormalizeAngle((float)(static_cast<double>(1.5707963705062866f) - angle));
         }
         WrappedMotionAngle(&motion, angle);
     }
     motion.flags &= ~3U;
-    if (speed > unchangedMotionThreshold)
+    if (speed > -999999.0)
         motion.speed = speed;
     break;
 }
@@ -1042,21 +1047,21 @@ case 0x14b:
     if (transition.mode != 7)
     {
         goal.x = motion.angle;
-        if (angle > unchangedMotionThreshold)
+        if (angle > -999999.0)
         {
             goal.x = angle;
             if ((flags & 0x100000U) && (instruction->opcode == 0x131 || instruction->opcode == 0x133))
             {
-                goal.x = NormalizeAngle((float)(goal.x - kQuarterTurn));
-                goal.x = NormalizeAngle((float)(kQuarterTurn - goal.x));
+                goal.x = NormalizeAngle((float)(goal.x - static_cast<double>(1.5707963705062866f)));
+                goal.x = NormalizeAngle((float)(static_cast<double>(1.5707963705062866f) - goal.x));
             }
         }
-        goal.y = speed > unchangedMotionThreshold ? speed : motion.speed;
+        goal.y = speed > -999999.0 ? speed : motion.speed;
     }
     else
     {
-        goal.x = unchangedMotionThreshold < angle ? angle : 0.0f;
-        goal.y = speed > unchangedMotionThreshold ? speed : 0.0f;
+        goal.x = -999999.0 < angle ? angle : 0.0f;
+        goal.y = speed > -999999.0 ? speed : 0.0f;
     }
 
     EmVec2 start = { motion.angle, motion.speed };
@@ -1088,13 +1093,13 @@ case 0x136:
     const float radialSpeed = vm->activeContext->GetFloatArg(3);
     if (!(motion.flags & 1U))
         motion.vel = motion.pos;
-    if (unchangedMotionThreshold < angle)
+    if (-999999.0 < angle)
         WrappedMotionAngle(&motion, angle);
-    if (speed > unchangedMotionThreshold)
+    if (speed > -999999.0)
         motion.speed = speed;
-    if (radius > unchangedMotionThreshold)
+    if (radius > -999999.0)
         motion.radius = radius;
-    if (radialSpeed > unchangedMotionThreshold)
+    if (radialSpeed > -999999.0)
         motion.radiusVel = radialSpeed;
     motion.flags |= 1U;
     motion.ApplyPosition();
@@ -1113,11 +1118,11 @@ case 0x137:
     const float radius = vm->activeContext->GetFloatArg(3);
     const float radiusVel = vm->activeContext->GetFloatArg(4);
 
-    const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
+    const float chosenSpeed = -999999.0 < speed ? speed : motion.speed;
     const EmVec2 polarEnd = { 0.0f, chosenSpeed };
     const EmVec2 polarStart = { 0.0f, motion.speed };
-    const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
-    const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
+    const float endRadiusVel = radiusVel > -999999.0 ? radiusVel : motion.radiusVel;
+    const float endRadius = radius > -999999.0 ? radius : motion.radius;
     const EmVec2 orbitEnd = { endRadius, endRadiusVel };
     const EmVec2 orbitStart = { motion.radius, motion.radiusVel };
     const int duration = ReadEnemyIntArg(0, this);
@@ -1157,9 +1162,9 @@ case 0x13f:
     CoreMotionState &motion = opcode == 0x13e ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
     const float y = vm->activeContext->GetFloatArg(1);
-    if (unchangedMotionThreshold < x)
+    if (-999999.0 < x)
         motion.vel.x = x;
-    if (y > unchangedMotionThreshold)
+    if (y > -999999.0)
         motion.vel.y = y;
     motion.ApplyPosition();
     ComposePosition();
@@ -1178,17 +1183,17 @@ case 0x142:
     const float ellipseScale = ReadEnemyFloatArg(5, this);
     if (!(motion.flags & 1U))
         motion.vel = motion.pos;
-    if (unchangedMotionThreshold < angle)
+    if (-999999.0 < angle)
         WrappedMotionAngle(&motion, angle);
-    if (speed > unchangedMotionThreshold)
+    if (speed > -999999.0)
         motion.speed = speed;
-    if (radius > unchangedMotionThreshold)
+    if (radius > -999999.0)
         motion.radius = radius;
-    if (radialSpeed > unchangedMotionThreshold)
+    if (radialSpeed > -999999.0)
         motion.radiusVel = radialSpeed;
-    if (ellipseAngle > unchangedMotionThreshold)
+    if (ellipseAngle > -999999.0)
         motion.ellipseAngle = NormalizeAngle(ellipseAngle);
-    if (ellipseScale > unchangedMotionThreshold)
+    if (ellipseScale > -999999.0)
         motion.ellipseScaleY = ellipseScale;
     ellipseMotion = &motion;
 }
@@ -1212,15 +1217,15 @@ case 0x143:
     const float ellipseAngle = ReadEnemyFloatArg(5, this);
     const float ellipseScale = ReadEnemyFloatArg(6, this);
 
-    const float chosenSpeed = unchangedMotionThreshold < speed ? speed : motion.speed;
+    const float chosenSpeed = -999999.0 < speed ? speed : motion.speed;
     const EmVec2 polarEnd = { 0.0f, chosenSpeed };
     const EmVec2 polarStart = { 0.0f, motion.speed };
-    const float endRadiusVel = radiusVel > unchangedMotionThreshold ? radiusVel : motion.radiusVel;
-    const float endRadius = radius > unchangedMotionThreshold ? radius : motion.radius;
+    const float endRadiusVel = radiusVel > -999999.0 ? radiusVel : motion.radiusVel;
+    const float endRadius = radius > -999999.0 ? radius : motion.radius;
     const EmVec2 orbitEnd = { endRadius, endRadiusVel };
     const EmVec2 orbitStart = { motion.radius, motion.radiusVel };
-    const float endEllipseScale = ellipseScale > unchangedMotionThreshold ? ellipseScale : motion.ellipseScaleY;
-    const float endEllipseAngle = ellipseAngle > unchangedMotionThreshold ? ellipseAngle : motion.ellipseAngle;
+    const float endEllipseScale = ellipseScale > -999999.0 ? ellipseScale : motion.ellipseScaleY;
+    const float endEllipseAngle = ellipseAngle > -999999.0 ? ellipseAngle : motion.ellipseAngle;
     const EmVec2 ellipseEnd = { endEllipseAngle, endEllipseScale };
     const EmVec2 ellipseStart = { motion.ellipseAngle, motion.ellipseScaleY };
     const int duration = ReadEnemyIntArg(0, this);
@@ -1297,13 +1302,13 @@ case 0x139:
     else if (current.pos.y > boundsCenterY + yMargin)
         angle = (float)-fabs(angle);
 
-    if (fabs((float)(angle + kQuarterTurn)) < (double)0.05f)
+    if (fabs((float)(angle + static_cast<double>(1.5707963705062866f))) < (double)0.05f)
     {
-        angle = angle < -kQuarterTurn ? -1.6207963228225708f : -1.5207964181900024f;
+        angle = angle < -static_cast<double>(1.5707963705062866f) ? -1.6207963228225708f : -1.5207964181900024f;
     }
-    else if (fabs((float)(angle - kQuarterTurn)) < 0.05)
+    else if (fabs((float)(angle - static_cast<double>(1.5707963705062866f))) < 0.05)
     {
-        angle = kQuarterTurn > angle ? 1.5207964181900024f : 1.6207963228225708f;
+        angle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
     }
 
     steering.mode = ReadEnemyIntArg(1, this);
@@ -1522,7 +1527,7 @@ case 0x1ff:
 case 0x1f5:
 {
     const int id = ReadEnemyIntArg(0, this);
-    if (shooterOrigins[id].z > kFixedShooterOriginThreshold)
+    if (shooterOrigins[id].z > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition &origin = shooterOrigins[id];
         const EnemyShooterPosition &offset = shooterOffsets[id];
@@ -1536,13 +1541,7 @@ case 0x1f5:
     }
     else
     {
-        const EnemyShooterPosition &offset = shooterOffsets[id];
-        const EnemyShooterPosition point = {
-            offset.x + current.pos.x,
-            offset.y + current.pos.y,
-            offset.z + current.pos.z
-        };
-        memcpy(&shooters[id].position, &point, sizeof(point));
+        shooters[id].position = AddShooterOffset(shooterOffsets[id], current.pos);
     }
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
     ShootEnemyVolley(&shooters[id]);
@@ -1688,8 +1687,8 @@ case 0x204:
     const float start2 = ReadEnemyFloatArg(2, this);
     const float end1 = ReadEnemyFloatArg(3, this);
     const float end2 = ReadEnemyFloatArg(4, this);
-    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
-    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_Rank + 1024.0) * (1.0 / 2048.0));
+    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_Rank + 1024.0) * (1.0 / 2048.0));
     break;
 }
 case 0x205:
@@ -2178,7 +2177,7 @@ case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
     const float end = ReadEnemyFloatArg(2, this);
-    const float result = (float)(start + ((double)end - start) * (g_Rank + kRankMidpoint) * kRankSpanReciprocal);
+    const float result = (float)(start + ((double)end - start) * (g_Rank + 1024.0) * (1.0 / 2048.0));
     *ReadEnemyFloatArgPtr(0, this) = result;
     break;
 }
