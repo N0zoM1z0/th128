@@ -246,6 +246,23 @@ __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int va
     return value;
 }
 
+// The absolute spawn has already tested the operand mask when it resolves
+// one of its first two trailing operands.
+__forceinline int DecodeIndirectSpawnInt(EclRunContext *context, int value)
+{
+    if (value >= 0)
+    {
+        const EclRunStack &stack = context->stack;
+        return *reinterpret_cast<const int *>(stack.data + stack.bp + value);
+    }
+    if (value == -1)
+    {
+        PopSpawnInt(context->stack, value);
+        return value;
+    }
+    return context->owner->GetIntVar(value);
+}
+
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
 {
     AnmId *id = &owner->animations[slot];
@@ -657,13 +674,13 @@ case 0x101:
     EclRunContext *const hpContext = vm->activeContext;
     const int rawHp = instruction->iargs[nameWords + 2];
     const int hp = (hpContext->curInstr->paramMask & (1U << 3))
-        ? DecodeInlineSpawnIntIf(hpContext, true, rawHp) : rawHp;
+        ? DecodeIndirectSpawnInt(hpContext, rawHp) : rawHp;
     EclRunContext *const fieldContext = vm->activeContext;
     const unsigned int mask = fieldContext->curInstr->paramMask;
     spawn.hp = hp;
     const int rawField = instruction->iargs[nameWords + 3];
     spawn.field0C = (mask & (1U << 4))
-        ? DecodeInlineSpawnIntIf(fieldContext, true, rawField) : rawField;
+        ? DecodeIndirectSpawnInt(fieldContext, rawField) : rawField;
     spawn.field10 = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;

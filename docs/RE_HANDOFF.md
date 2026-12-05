@@ -19,15 +19,16 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [tagged-pop cold link](../.analysis/enemy-extension-opcodes/pop-eh-cold/cold-whole-switch.txt)
+  The [absolute-spawn cold link](../.analysis/enemy-extension-opcodes/absolute-pop-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
   all 360 selector bytes, all 155 entries in target order, and 102 B of
   absolute case-span residual. The complete extent still rejects. This
-  is not just four differing bytes. The local tagged pop leaves only four
-  ordinary differences in `0x10E` and three in `0x104`, with the 181 B
-  mesh arm `0x20E` [unchanged](../.analysis/enemy-extension-opcodes/pop-eh-cold/residual-review.txt).
+  is not just four differing bytes. The [316 B `0x101` prefix](../.analysis/enemy-extension-opcodes/absolute-pop-cold/spawn-head-audit.txt)
+  now has only two SIB-encoding differences and all five positioned
+  fields; its last operand still merges at the wrong entry. The local
+  `0x10E`, `0x104` and `0x20E` results are unchanged.
   Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [tagged-pop replay](../.analysis/enemy-extension-opcodes/pop-eh-cold/replay.log)
+- **The affected replay is complete.** The [absolute-spawn replay](../.analysis/enemy-extension-opcodes/absolute-pop-cold/replay.log)
   covered the 7 contexts / 25 units that consume `EnemyExtension.cpp`:
   five retained exact owners, including the laser factory, and 20
   expected frontier rejections. No exact ledger changes.
@@ -35,7 +36,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/pop-eh-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/absolute-pop-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -61,9 +62,10 @@ performed for these checkpoints.
   distinguish the useful `FgTryTailMerge` rewiring from the unwanted
   `FgDoCommonTailMerge` of the first two decodes. The viewport ESI/EBX
   control leaves spill/layout differences. The seven steering receiver
-  reloads and the `0x1C8` Y spill remain separate open problems. The [seven-pair audit](../.analysis/enemy-extension-opcodes/camera-mask-cold/steering-receivers.txt)
-  shows that the target reloads EAX after every `SetVel0Global`, not just
-  in `0x141/143`; the current seven pairs have no intervening move.
+  reloads and the `0x1C8` Y spill remain separate open problems. Both
+  setters publish an [EAX-preserving summary](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary)
+  in the candidate, while the target reloads EAX after every `SetVel0Global`.
+  The target's more conservative callsite treatment is not yet reproduced.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer
