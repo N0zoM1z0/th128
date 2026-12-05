@@ -143,15 +143,15 @@ __forceinline const EnemyFrameData *Args(const EnemyExtensionData *owner)
 }
 __forceinline int ReadEnemyIntArg(int index, const EnemyExtensionData *owner)
 {
-    return ReadEnemyIntArg(index, Args(owner));
+    return ReadEnemyIntArg(Args(owner), index);
 }
 __forceinline float ReadEnemyFloatArg(int index, const EnemyExtensionData *owner)
 {
-    return ReadEnemyFloatArg(index, Args(owner));
+    return ReadEnemyFloatArg(Args(owner), index);
 }
 __forceinline float *ReadEnemyFloatArgPtr(int index, const EnemyExtensionData *owner)
 {
-    return ReadEnemyFloatArgPtr(index, Args(owner));
+    return ReadEnemyFloatArgPtr(Args(owner), index);
 }
 __forceinline int *ReadEnemyIntArg0Ptr(const EnemyExtensionData *owner)
 {

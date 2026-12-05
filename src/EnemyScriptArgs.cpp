@@ -2,19 +2,19 @@
 #include "EnemyFrame.hpp"
 
 namespace th128 {
-__declspec(noinline) int ReadEnemyIntArg(int index, const EnemyFrameData *enemy)
+__declspec(noinline) int ReadEnemyIntArg(const EnemyFrameData *enemy, int index)
 {
     EclRunVm *vm = enemy->vm;
     return vm->activeContext->GetIntArg(index);
 }
 
-__declspec(noinline) float ReadEnemyFloatArg(int index, const EnemyFrameData *enemy)
+__declspec(noinline) float ReadEnemyFloatArg(const EnemyFrameData *enemy, int index)
 {
     EclRunVm *vm = enemy->vm;
     return vm->activeContext->GetFloatArg(index);
 }
 
-__declspec(noinline) float *ReadEnemyFloatArgPtr(int index, const EnemyFrameData *enemy)
+__declspec(noinline) float *ReadEnemyFloatArgPtr(const EnemyFrameData *enemy, int index)
 {
     EclRunContext *ctx = enemy->vm->activeContext;
     const EclRunInstr *instr = ctx->curInstr;

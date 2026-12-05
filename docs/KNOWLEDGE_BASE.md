@@ -10771,9 +10771,12 @@ unchanged, while 59 of the 85 equal-size cases improve and none regress
 (525 fewer ordinary or unaligned differences in those cases). `0x20F`
 now differs only at two bytes of its common-exit displacement; `0x20E`
 gains ten bytes and steering gains 21 in their overlapping comparisons.
-The source API and manifest symbols are **not yet changed** in the
-maintained tree; replay the three exact accessors and all affected
-consumers before adoption. [Owner-first comparison](../.analysis/enemy-extension-opcodes/operand-owner-first/measure.txt).
+The maintained API now uses this order. The cold primary reproduces the
+private body and all 835 candidate fields. Only the accessor signatures
+and affected symbol names changed; target addresses, offsets and addends
+are unchanged. The [scoped audit](../.analysis/enemy-extension-opcodes/operand-owner-first/scoped-audit.txt)
+verifies all eight receipts: seven exact passes and 22 frontier
+rejections. [Owner-first comparison](../.analysis/enemy-extension-opcodes/operand-owner-first/measure.txt).
 
 In the owner-first link, retaining a shooter byte offset through the
 `0x202/203` rank buckets restores three of four field positions in each
