@@ -848,15 +848,15 @@ case 0x107:
     }
     break;
 case 0x110:
-    if (flags & 0x08000000U)
-    {
-        AnmResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
-        resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
-    }
-    else
+    if (!(flags & 0x08000000U))
     {
         EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
         resource->Create(9, ReadEnemyIntArg(1, this), &current.pos);
+    }
+    else
+    {
+        AnmResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
+        resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
     }
     break;
 case 0x108:

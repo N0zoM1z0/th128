@@ -19,29 +19,32 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [opcode-field cold link](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/cold-whole-switch.txt)
+  The [world-first cold link](../.analysis/enemy-extension-opcodes/animation-world-first-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
   all 360 selector bytes, all 155 entries in target order, and 104 B of
   absolute case-span residual. The full comparison still rejects. Reading
   the opcode directly recovers the EAX/ECX split and leaves two stack-slot
   differences in the first 114 B of `0x141/143`, down from 18.
+  `0x110` now has the target's world path first: its first 73 B agree
+  locally, with four fields and the exit verified. Only 67 bytes inside
+  that case changed. The raw factory path still leaves `0x110` at 129/130 B.
   The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
   leaves two ordinary differences in `0x112` with all five fields in
   position. The [316 B `0x101` prefix](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/spawn-head-audit.txt)
   still has two SIB differences and all five positioned fields; its final
   operand joins at the wrong entry. `0x10E`, `0x104` and `0x20E` are
   unchanged. Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [opcode-field replay](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/replay.log)
+- **The affected replay is complete.** The [world-first replay](../.analysis/enemy-extension-opcodes/animation-world-first-cold/replay.log)
   covered all 7 contexts / 25 units consuming `EnemyExtension.cpp`: five
-  exact owners still pass and 20 frontiers still reject. No exact ledger
-  changes. [Artifact parity](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/dispatcher-private-parity.txt)
+  exact owners pass and 20 frontiers remain rejected.
+  [Artifact parity](../.analysis/enemy-extension-opcodes/animation-world-first-cold/dispatcher-private-parity.txt)
   verifies the maintained dispatcher against its private trial, including
-  the full contribution and linked field inventory.
+  the full contribution and linked field inventory. No exact ledger changes.
 
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/opcode-read-field-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/animation-world-first-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and

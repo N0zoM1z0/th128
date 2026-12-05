@@ -19554,11 +19554,26 @@ neither the world-path ABI nor the neighboring `0x10D`/mesh shapes.
 [first-path comparison](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/animation-caller-audit.txt),
 [complete diagnostic](../.analysis/enemy-extension-opcodes/animation-110-resource-real-caller/whole-switch.txt).
 
+The attested `CreateVm` entry has 128 registered direct callsites. Of
+those, 84 explicitly push zero for flags without a branch in the setup,
+and 37 use a register with an apparent zero definition. Four more use a
+zero push shared across a conditional. The final three push the result
+of a VM lookup only on its zero edge. No nonzero callsite was identified;
+the register cases are not a proof about every incoming path or unlisted
+reference. Adding arbitrary zero-flag consumers is not a substitute for
+recovering the original optimization boundary.
+[Callsites](../.analysis/enemy-extension-opcodes/opcode-read-field-cold/create-vm-callers.txt),
+[argument setup audit](../.analysis/enemy-extension-opcodes/animation-world-first-cold/create-vm-flag-defs.txt).
+
 A scalar returned ID with direct script/resource bindings reaches **104 B**
 for `0x114`. It moves the curve packet by eight stack bytes and lengthens
 all four laser paths. Do not interpret the lower equal-span residual as
-an improvement: those enlarged cases are excluded from that tally. Neither
-source control is maintained.
+an improvement: those enlarged cases are excluded from that tally.
+The scalar binding control is not maintained. The world-first ordering
+alone changes only 67 bytes within `0x110`; every other coordinate, byte
+and linked field is unchanged. It does not require the extra resource
+or GUI objects.
+[Isolation audit](../.analysis/enemy-extension-opcodes/last-mask-stage/world-first-isolation.txt),
 [Scalar binding layout](../.analysis/enemy-extension-opcodes/opcode-animation-114-direct-binding/whole-switch.txt).
 
 The canonical **228 B** `EnemyWorldAnimationResource::Create` still
