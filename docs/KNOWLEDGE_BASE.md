@@ -19440,15 +19440,35 @@ that negative trace does not prove the summaries go unused.
 There is one `MOV` tuple between the setters in all seven pairs after
 `dop2_CodegenUpdate`, and none at the entry to `Schedule`. A watchpoint on
 the fourth pair sees `MdmFixOpcodeForMemToReg` unlink the tuple at C2 RVA
-`0x158A02`, inside `MscClean` in `dop2_PreEncode`. This path requires the
-source and destination to have the same register descriptor. The omitted
-receiver move is already a self-copy after allocation; `Schedule` is not
-removing a stack reload. Both traced images preserve the 18,788-byte
-caller and the two 19-byte setters. Moving the setter definitions into
-the caller's TU still leaves `0x141/143` at 650/668 B.
-[Three phase snapshots](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receivers-artifact-audit.txt),
-[edge watch](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receiver-watch-audit.txt),
-[cleanup predicate](../.analysis/c2-vc10-rtm/steering-copy-cleanup-dis.txt).
+`0x158A02`, inside `MscClean` in `dop2_PreEncode`. The memory source
+survives global register allocation and `CodegenUpdate`. In `MscClean`,
+`TupReplaceAndUnlinkSrc` at `0xAF91D` replaces it with the same register
+descriptor as the destination; `MdmFixOpcodeForMemToReg` then removes the
+self-copy. It is late forwarding, not allocation directly removing the
+reload or `Schedule` changing its order. Each trace preserves the entire
+18,788-byte caller and both 19-byte setters. Moving the setters into the
+caller's TU still leaves `0x141/143` at 650/668 B.
+[Phase snapshots](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receivers-artifact-audit.txt),
+[operand watch](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receiver-forwarding-audit.txt),
+[unlink watch](../.analysis/enemy-extension-opcodes/animation-10d-cold/steering-receiver-watch-audit.txt).
+
+Switching directly on `instruction->opcode` selects ECX for the switch
+and AX for the independent steering tests. In `0x141/143`, after its
+additional four-byte opcode reload, the first 114 target bytes agree
+except for the two `ESP+0x14` vs `ESP+0x18` displacements, with the first
+float getter field correctly bound. The resulting 654 B arm still has
+no inter-setter reloads. Using the cached opcode in all four comparisons
+instead folds their branches together and emits 638 B.
+[Prefix audit](../.analysis/enemy-extension-opcodes/animation-10d-cold/direct-switch-steering-prefix.txt).
+
+Using the instruction field for the switch and all early grouped-case
+selections removes that extra reload. The prologue then uses the target's
+`MOVZX EAX` and `MOVSX ECX,AX`; the first 114 bytes of `0x141/143` have
+only the two remaining slot differences at their target positions. The
+case is still 650/668 B. Adding the real viewport drawing context also
+restores the `this` save, but puts it at `ESP+0x18` instead of `+0x28`
+and leaves the saved instruction at `+0x14` instead of `+0x18`.
+[Read-field and viewport audit](../.analysis/enemy-extension-opcodes/animation-10d-cold/opcode-read-field-audit.txt).
 
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 

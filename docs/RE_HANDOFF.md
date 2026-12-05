@@ -65,11 +65,10 @@ performed for these checkpoints.
   recover the setter's ESI/EBX ABI through real rendering callers. The
   projected world-coordinate control aligns all seven early call fields
   but still has a 24 B case-span excess. Neither variant is maintained.
-  The `_instruction` slot, seven steering receiver reloads and `0x1C8` Y
-  spill remain separate open problems. Both
-  setters publish an [EAX-preserving summary](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary)
-  in the candidate, while the target reloads EAX after every `SetVel0Global`.
-  The target's more conservative callsite treatment is not yet reproduced.
+  The `_instruction` slot and `0x1C8` Y spill remain open. In the
+  [steering trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary),
+  a memory reload survives register allocation but `MscClean` forwards it
+  to a self-copy and removes it. The target keeps all seven reloads.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer
