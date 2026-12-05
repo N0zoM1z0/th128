@@ -19001,3 +19001,54 @@ same loop head, not nine bytes of extra decode logic.
 [Camera fields](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/camera-fields.txt),
 [real providers](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/real-providers.log),
 [whole switch](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/whole-switch.txt).
+
+### Indexed shooter fields and motion resets recover whole-layout distances
+
+JP 1.00a / VC10 RTM `/GL`, dispatcher `0x00417FF0`. Keeping the raw shooter
+index through packet construction replaces the prebiased shooter pointer
+with the target's base plus full field displacements. The four laser arms
+move from 18/15/5/10 bytes short to **5/5/5/4 B long** (`0x25A/25B/266/263`).
+The same direct-index shape plus the branch-local origin flag store restores
+all six `0x1F4/1F6/1F7/1F8/1FA/20D` spans, **19** positioned fields, and
+zero ordinary differences apart from reviewed common-exit displacements.
+The `0x209` address-formation register differences disappear in this whole
+link, without further changes to its body. [Case audit](../.analysis/enemy-extension-opcodes/shared-exit-indexed-shooter-writes/cohort-audit.txt).
+
+The factory's packet parameter is not excluded by the parameter type or
+exhausted register budget. At `MdmFlexParams`, both parameter moves have
+register code **2 (ECX)** as destination. Only mode gets allocated
+(`0x1 → 0x5`); two allocatable slots remain, with no fallback candidate
+list for the packet. Replacing the virtual spelling with the equivalent
+typed +0x0C call leaves both the dispatcher and factory byte-identical.
+The target still requires the real EDI packet convention. [Trace](../.analysis/c2-vc10-rtm/shared-exit-indexed-laser-fields-ctors-abi-packet-gdb.log),
+[owner comparison](../.analysis/enemy-extension-opcodes/shared-exit-indexed-laser-fields-typed-slot/owner-audit.txt).
+
+In `0x147`, two loops over the two actual motion records unroll to the
+original four ANDs. Two linearly repeated masks instead lose the second
+pair. The **235 B** physical span and all **nine** default-vector field
+positions agree, leaving only exit displacement. In `0x141/143`, independent
+reads of the instruction's opcode keep all four original compare blocks.
+That span is still 18 bytes short: C2 keeps EAX live across the small
+setters and eliminates four receiver reloads plus the final EDI move.
+Both setter bodies preserve EAX in the target too. In this backend,
+[`LoAddCallScratchRegs`](../.analysis/c2-vc10-rtm/call-scratch-dis.txt) uses
+`BottomOpt` and the callee call-graph node's used-register set at `+0x64`;
+it falls back to a conservative set when that information is unavailable.
+The target context that gets those reloads is unresolved. Do not add fake
+clobbers.
+[Motion-reset audit](../.analysis/enemy-extension-opcodes/shared-exit-motion-mode-loops/case-147-audit.txt),
+[final private whole switch](../.analysis/enemy-extension-opcodes/shared-exit-indexed-shooter-writes/whole-switch.txt).
+
+The combined private owner is **18,820/18,784 B**, **838/838** aggregate
+fields, frame **`0x470`**, and zero entry-order inversions. The absolute
+case-span residual fell from 248 to 166 B even though the signed whole
+extent now overshoots. The five camera bindings use supervisor-relative
+addends with all original resolved target addresses unchanged. The
+[cold diagnostic](../.analysis/enemy-extension-opcodes/indexed-shooters-cold/residual-map.txt)
+finds 118 equal physical spans; 93 have no local residual after verifying
+positioned fields and mapping equivalent branch destinations. The two
+[five-slot difficulty tables](../.analysis/enemy-extension-opcodes/indexed-shooters-cold/nested-switch-audit.txt)
+also match by destination role, including `0x1B3`'s two jumps into
+`0x1B2`. The largest equal-length residual is `0x101`: a different
+mask-test and tail entry shift more than half its subsequent bytes. Equal
+spans are not exact acceptance; the complete owner still rejects on extent.

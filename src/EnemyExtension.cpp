@@ -1,3 +1,4 @@
+#include "SceneSecondaryDraw.hpp"
 #include "EnemyExtension.hpp"
 #include "EnemyFrame.hpp"
 #include "AngleMath.hpp"
@@ -113,10 +114,12 @@ struct EnemyStageRankState {
 typedef char EnemyStageDifficultyOffset[offsetof(EnemyStageRankState, difficulty) == 0x4C ? 1 : -1];
 typedef char EnemyStageRankOffset[offsetof(EnemyStageRankState, rank) == 0x70 ? 1 : -1];
 extern EnemyStageRankState g_EnemyStageRankState;
-extern D3DVIEWPORT9 g_SpawnViewport;                              // 0x004D3138
-extern EnemyProjectionMatrix g_SpawnProjection, g_SpawnView;     // 0x004D30F8 / 0x004D30B8
+// Camera zero starts in the supervisor at +0x204.
+static_assert(offsetof(AsciiSupervisorMini, viewports) == 0x204, "camera zero offset");
+static_assert(offsetof(SceneRenderCamera, viewMatrix) == 0x4C &&
+    offsetof(SceneRenderCamera, projectionMatrix) == 0x8C &&
+    offsetof(SceneRenderCamera, viewport) == 0xCC, "camera projection fields");
 extern EnemyProjectionMatrix g_GlobalMatrix4x4;                  // 0x004B4F10
-extern EnemyShooterPosition g_SpawnCameraOffset;                  // 0x004D306C
 extern CoreFloat3 scriptMotionDefaults;                          // 0x004D2E54
 extern int (__thiscall *g_EnemyAfterScriptTable[])(EnemyExtensionData *); // 0x004B1E54
 extern int (__thiscall *g_EnemyDamageTable[])(EnemyExtensionData *);      // 0x004D2E18
@@ -595,7 +598,6 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     int nameWords;
     int animationSlot;
     AnmId *selectedAnimation;
-    CoreMotionState *ellipseMotion;
     int rankIntegerResult;
     switch (opcode)
     {
@@ -624,8 +626,10 @@ case 0x118:
         world.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
         world.z = current.pos.z;
         g_SupervisorMini.SetViewport(0);
-        D3DXVec3Project(&spawn.pos, &world, &g_SpawnViewport, &g_SpawnProjection,
-            &g_SpawnView, &g_GlobalMatrix4x4);
+        const SceneRenderCamera &camera = reinterpret_cast<const SceneRenderCamera &>(g_SupervisorMini.viewports[0]);
+        D3DXVec3Project(&spawn.pos, &world, &camera.viewport,
+            reinterpret_cast<const EnemyProjectionMatrix *>(&camera.projectionMatrix),
+            reinterpret_cast<const EnemyProjectionMatrix *>(&camera.viewMatrix), &g_GlobalMatrix4x4);
         spawn.pos.x = (float)(spawn.pos.x - 224.0);
         spawn.pos.y = (float)(spawn.pos.y - 16.0);
         spawn.pos.z = 0.0f;
@@ -669,10 +673,11 @@ case 0x10f:
 case 0x10e:
 {
     nameWords = (instruction->iargs[0] + 4) / 4;
+    const SceneRenderCamera &camera = reinterpret_cast<const SceneRenderCamera &>(g_SupervisorMini.viewports[0]);
     EspSpawnData spawn;
     memset(&spawn, 0, sizeof(spawn));
-    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + g_SpawnCameraOffset.x;
-    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + g_SpawnCameraOffset.y;
+    spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + camera.pos.x;
+    spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + camera.pos.y;
     spawn.pos.z = spawnArgs->DecodeFloat(3, instruction->fargs[nameWords + 2]);
     spawn.hp = DecodeInlineSpawnInt(vm->activeContext, 4, instruction->iargs[nameWords + 3]);
     spawn.field0C = DecodeInlineSpawnInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
@@ -942,10 +947,13 @@ case 0x147:
     relative.speed = 0.0f;
     absolute.vel = scriptMotionDefaults;
     relative.vel = scriptMotionDefaults;
-    absolute.flags &= ~3U;
-    relative.flags &= ~3U;
-    absolute.flags &= ~2U;
-    relative.flags &= ~2U;
+    {
+        CoreMotionState *const motions[] = { &absolute, &relative };
+        for (int i = 0; i < 2; ++i)
+            motions[i]->flags &= ~3U;
+        for (int i = 0; i < 2; ++i)
+            motions[i]->flags &= ~2U;
+    }
     relativePosition.duration = 0;
     absolutePosition.duration = 0;
     relativePolar.duration = 0;
@@ -1251,22 +1259,25 @@ case 0x142:
         motion.ellipseAngle = NormalizeAngle(ellipseAngle);
     if (ellipseScale > -999999.0)
         motion.ellipseScaleY = ellipseScale;
-    ellipseMotion = &motion;
-}
-ApplyEllipsePosition:
-    ellipseMotion->flags |= 3U;
-    ellipseMotion->ApplyPosition();
+    motion.flags |= 3U;
+    motion.ApplyPosition();
     ComposePosition();
     break;
+}
 
 case 0x141:
 case 0x143:
 {
-    const bool useRelative = opcode == 0x141;
-    CoreMotionState &motion = useRelative ? relative : absolute;
-    EmInterp2D &polar = useRelative ? relativePolar : absolutePolar;
-    EmInterp2D &orbit = useRelative ? relativeOrbit : absoluteOrbit;
-    EmInterp2D &ellipse = useRelative ? relativeEllipse : absoluteEllipse;
+    CoreMotionState *motionPtr = &relative;
+    if (instruction->opcode != 0x141)
+        motionPtr = &absolute;
+    CoreMotionState &motion = *motionPtr;
+    EmInterp2D &polar = instruction->opcode == 0x141 ? relativePolar : absolutePolar;
+    EmInterp2D &orbit = instruction->opcode == 0x141 ? relativeOrbit : absoluteOrbit;
+    EmInterp2D *ellipsePtr = &relativeEllipse;
+    if (instruction->opcode != 0x141)
+        ellipsePtr = &absoluteEllipse;
+    EmInterp2D &ellipse = *ellipsePtr;
     const float speed = ReadEnemyFloatArg(2, this);
     const float radius = ReadEnemyFloatArg(3, this);
     const float radiusVel = ReadEnemyFloatArg(4, this);
@@ -1320,8 +1331,10 @@ case 0x143:
     ellipse.ResetTimer();
 
     motion.vel = motion.pos;
-    ellipseMotion = &motion;
-    goto ApplyEllipsePosition;
+    motion.flags |= 3U;
+    motion.ApplyPosition();
+    ComposePosition();
+    break;
 }
 
 case 0x13a:
@@ -1348,8 +1361,8 @@ case 0x195:
     break;
 case 0x1aa:
 {
-    const float radius = ReadEnemyFloatArg(0, this);
-    pointBlankRadiusSquared = radius * radius;
+    const double radius = ReadEnemyFloatArg(0, this);
+    pointBlankRadiusSquared = static_cast<float>(radius * radius);
     break;
 }
 case 0x138:
@@ -1561,15 +1574,14 @@ case 0x1b4:
 case 0x1f4:
 {
     const int id = ReadEnemyIntArg(0, this);
-    EnemyShooter &shooter = shooters[id];
-    memset(&shooter, 0, sizeof(shooter));
-    shooter.angle1 = 0.0f;
-    shooter.ways = 1;
-    shooter.layers = 1;
-    shooter.sound = 22;
-    shooter.speed1 = 2.0f;
-    shooter.field374 = 40;
-    shooter.flags36C = 0x23U;
+    memset(&shooters[id], 0, sizeof(shooters[id]));
+    shooters[id].angle1 = 0.0f;
+    shooters[id].ways = 1;
+    shooters[id].layers = 1;
+    shooters[id].sound = 22;
+    shooters[id].speed1 = 2.0f;
+    shooters[id].field374 = 40;
+    shooters[id].flags36C = 0x23U;
     shooterOffsets[id].x = 0.0f;
     shooterOffsets[id].y = 0.0f;
     shooterOrigins[id].x = 0.0f;
@@ -1612,16 +1624,16 @@ case 0x1f5:
 }
 case 0x1f6:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.type = ReadEnemyIntArg(1, this);
-    shooter.color = ReadEnemyIntArg(2, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].type = ReadEnemyIntArg(1, this);
+    shooters[id].color = ReadEnemyIntArg(2, this);
     break;
 }
 case 0x1f7:
 {
-    EnemyShooterPosition &offset = shooterOffsets[ReadEnemyIntArg(0, this)];
-    offset.x = ReadEnemyFloatArg(1, this);
-    offset.y = ReadEnemyFloatArg(2, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooterOffsets[id].x = ReadEnemyFloatArg(1, this);
+    shooterOffsets[id].y = ReadEnemyFloatArg(2, this);
     break;
 }
 case 0x20b:
@@ -1643,17 +1655,20 @@ case 0x20c:
 }
 case 0x20d:
 {
-    EnemyShooterPosition &origin = shooterOrigins[ReadEnemyIntArg(0, this)];
-    origin.x = ReadEnemyFloatArg(1, this);
-    origin.y = ReadEnemyFloatArg(2, this);
-    origin.z = origin.x < -990.0 ? 0.0f : 1.0f;
+    const int id = ReadEnemyIntArg(0, this);
+    shooterOrigins[id].x = ReadEnemyFloatArg(1, this);
+    shooterOrigins[id].y = ReadEnemyFloatArg(2, this);
+    if (shooterOrigins[id].x < -990.0)
+        shooterOrigins[id].z = 0.0f;
+    else
+        shooterOrigins[id].z = 1.0f;
     break;
 }
 case 0x1f8:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.angle1 = ReadEnemyFloatArg(1, this);
-    shooter.angle2 = ReadEnemyFloatArg(2, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].angle1 = ReadEnemyFloatArg(1, this);
+    shooters[id].angle2 = ReadEnemyFloatArg(2, this);
     break;
 }
 case 0x1f9:
@@ -1665,39 +1680,61 @@ case 0x1f9:
 }
 case 0x1fa:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    shooter.ways = (short)ReadEnemyIntArg(1, this);
-    shooter.layers = (short)ReadEnemyIntArg(2, this);
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].ways = (short)ReadEnemyIntArg(1, this);
+    shooters[id].layers = (short)ReadEnemyIntArg(2, this);
     break;
 }
 case 0x209:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int firstRank = g_EnemyStageRankState.difficulty;
-    int first;
-    if (firstRank == 0 || firstRank == 1)
-        first = firstRank + 1;
+    float value;
+    const int initialDifficulty = g_EnemyStageRankState.difficulty;
+    if (initialDifficulty == 0)
+        value = ReadEnemyFloatArg(1, this);
+    else if (initialDifficulty == 1)
+        value = ReadEnemyFloatArg(2, this);
+    else if (initialDifficulty == 2)
+        value = ReadEnemyFloatArg(3, this);
     else
-        first = firstRank == 2 ? 3 : 4;
-    const float firstSpeed = ReadEnemyFloatArg(first, this);
-    EnemyShooter &shooter = shooters[id];
-    shooter.speed1 = firstSpeed;
-    const int secondRank = g_EnemyStageRankState.difficulty;
-    int second;
-    if (secondRank == 0 || secondRank == 1)
-        second = secondRank + 5;
+        value = ReadEnemyFloatArg(4, this);
+    shooters[id].speed1 = value;
+    const int finalDifficulty = g_EnemyStageRankState.difficulty;
+    if (finalDifficulty == 0)
+        value = ReadEnemyFloatArg(5, this);
+    else if (finalDifficulty == 1)
+        value = ReadEnemyFloatArg(6, this);
+    else if (finalDifficulty == 2)
+        value = ReadEnemyFloatArg(7, this);
     else
-        second = secondRank == 2 ? 7 : 8;
-    shooter.speed2 = ReadEnemyFloatArg(second, this);
+        value = ReadEnemyFloatArg(8, this);
+    shooters[id].speed2 = value;
     break;
 }
 case 0x20a:
 {
-    EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
-    const int first = g_EnemyStageRankState.difficulty == 0 ? 1 : g_EnemyStageRankState.difficulty == 1 ? 2 : g_EnemyStageRankState.difficulty == 2 ? 3 : 4;
-    shooter.ways = (short)ReadEnemyIntArg(first, this);
-    const int second = g_EnemyStageRankState.difficulty == 0 ? 5 : g_EnemyStageRankState.difficulty == 1 ? 6 : g_EnemyStageRankState.difficulty == 2 ? 7 : 8;
-    shooter.layers = (short)ReadEnemyIntArg(second, this);
+    const int id = ReadEnemyIntArg(0, this);
+    unsigned short value;
+    const int initialDifficulty = g_EnemyStageRankState.difficulty;
+    if (initialDifficulty == 0)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(1, this));
+    else if (initialDifficulty == 1)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(2, this));
+    else if (initialDifficulty == 2)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(3, this));
+    else
+        value = static_cast<unsigned short>(ReadEnemyIntArg(4, this));
+    shooters[id].ways = value;
+    const int finalDifficulty = g_EnemyStageRankState.difficulty;
+    if (finalDifficulty == 0)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(5, this));
+    else if (finalDifficulty == 1)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(6, this));
+    else if (finalDifficulty == 2)
+        value = static_cast<unsigned short>(ReadEnemyIntArg(7, this));
+    else
+        value = static_cast<unsigned short>(ReadEnemyIntArg(8, this));
+    shooters[id].layers = value;
     break;
 }
 case 0x202:
@@ -2006,21 +2043,20 @@ case 0x25a:
     EnemyLaserLinePacket packet;
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
-    const EnemyShooter &shooter = shooters[id];
-    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
     SetLaserStartPoint(packet.start, *this, id);
-    packet.type = shooter.type;
-    packet.color = shooter.color;
-    packet.angle = NormalizeAngle(shooter.angle1);
-    packet.speed = shooter.speed1;
+    packet.type = shooters[id].type;
+    packet.color = shooters[id].color;
+    packet.angle = NormalizeAngle(shooters[id].angle1);
+    packet.speed = shooters[id].speed1;
     packet.flags |= 1U;
-    packet.shooterX = shooter.position.x;
-    packet.field374 = shooter.field374;
-    packet.shooterY = shooter.position.y;
-    packet.sound = shooter.sound;
-    packet.shooterZ = shooter.position.z;
-    packet.value340 = shooter.laserValue340;
-    packet.distance = shooter.distance;
+    packet.shooterX = shooters[id].position.x;
+    packet.field374 = shooters[id].field374;
+    packet.shooterY = shooters[id].position.y;
+    packet.sound = shooters[id].sound;
+    packet.shooterZ = shooters[id].position.z;
+    packet.value340 = shooters[id].laserValue340;
+    packet.distance = shooters[id].distance;
     GlwLaserMgr::Spawn(0, &packet);
     break;
 }
@@ -2028,24 +2064,23 @@ case 0x25b:
 {
     EnemyLaserInfinitePacket packet;
     const int id = ReadEnemyIntArg(0, this);
-    const EnemyShooter &shooter = shooters[id];
-    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
     SetLaserStartPoint(packet.start, *this, id);
-    packet.type = shooter.type;
-    packet.color = shooter.color;
-    packet.angle = NormalizeAngle(shooter.angle1);
-    packet.speed = shooter.speed1;
-    packet.shooterX = shooter.position.x;
-    packet.shooterY = shooter.position.y;
-    packet.parameter350[0] = shooter.laserValues350[0];
-    packet.parameter350[1] = shooter.laserValues350[1];
-    packet.parameter350[2] = shooter.laserValues350[2];
-    packet.parameter350[3] = shooter.laserValues350[3];
-    packet.value340 = shooter.laserValue340;
-    packet.field374 = shooter.field374;
-    packet.distance = shooter.distance;
-    packet.flags = shooter.laserValues350[4] | 2U;
-    packet.sound = shooter.sound;
+    packet.type = shooters[id].type;
+    packet.color = shooters[id].color;
+    packet.angle = NormalizeAngle(shooters[id].angle1);
+    packet.speed = shooters[id].speed1;
+    packet.shooterX = shooters[id].position.x;
+    packet.shooterY = shooters[id].position.y;
+    packet.parameter350[0] = shooters[id].laserValues350[0];
+    packet.parameter350[1] = shooters[id].laserValues350[1];
+    packet.parameter350[2] = shooters[id].laserValues350[2];
+    packet.parameter350[3] = shooters[id].laserValues350[3];
+    packet.value340 = shooters[id].laserValue340;
+    packet.field374 = shooters[id].field374;
+    packet.distance = shooters[id].distance;
+    packet.flags = shooters[id].laserValues350[4] | 2U;
+    packet.sound = shooters[id].sound;
     packet.id = ReadEnemyIntArg(1, this);
     GlwLaserMgr::Spawn(1, &packet);
     break;
@@ -2055,15 +2090,14 @@ case 0x266:
     EnemyLaserSpecialPacket packet;
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
-    const EnemyShooter &shooter = shooters[id];
-    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
     SetLaserStartPoint(packet.start, *this, id);
-    packet.color = shooter.color;
-    packet.angle = NormalizeAngle(shooter.angle1);
-    packet.value340 = shooter.laserValue340;
-    packet.shooterZ = shooter.position.z;
-    packet.parameter350 = shooter.laserValues350[0];
-    packet.distance = shooter.distance;
+    packet.color = shooters[id].color;
+    packet.angle = NormalizeAngle(shooters[id].angle1);
+    packet.value340 = shooters[id].laserValue340;
+    packet.shooterZ = shooters[id].position.z;
+    packet.parameter350 = shooters[id].laserValues350[0];
+    packet.distance = shooters[id].distance;
     packet.id = ReadEnemyIntArg(1, this);
     GlwLaserMgr::Spawn(3, &packet);
     break;
@@ -2073,19 +2107,18 @@ case 0x263:
     EnemyLaserCurvePacket packet;
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
-    const EnemyShooter &shooter = shooters[id];
-    memcpy(packet.commands, shooter.commands, sizeof(packet.commands));
+    memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
     SetLaserStartPoint(packet.start, *this, id);
-    packet.type = shooter.type;
-    packet.color = shooter.color;
-    packet.angle = NormalizeAngle(shooter.angle1);
-    packet.speed = shooter.speed1;
-    packet.value340 = shooter.laserValue340;
+    packet.type = shooters[id].type;
+    packet.color = shooters[id].color;
+    packet.angle = NormalizeAngle(shooters[id].angle1);
+    packet.speed = shooters[id].speed1;
+    packet.value340 = shooters[id].laserValue340;
     packet.flags |= 1U;
-    packet.distance = shooter.distance;
-    packet.field374 = shooter.field374;
-    packet.curveParameter = shooter.laserValues350[0];
-    packet.sound = shooter.sound;
+    packet.distance = shooters[id].distance;
+    packet.field374 = shooters[id].field374;
+    packet.curveParameter = shooters[id].laserValues350[0];
+    packet.sound = shooters[id].sound;
     GlwLaserMgr::Spawn(2, &packet);
     break;
 }

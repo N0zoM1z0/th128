@@ -62,6 +62,13 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    still rejects on extent. The [affected cold audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/scoped-audit.txt)
    finished seven contexts and 25 units: four exact passes and 21 expected
    frontier rejections. Do not replay these inputs unchanged.
+9. The typed camera, difficulty value ladders, and indexed shooter/motion
+   changes are in `src/EnemyExtension.cpp`. The [cold primary](../.analysis/enemy-extension-opcodes/indexed-shooters-cold/cold-whole-switch.txt)
+   is **18,820/18,784 B**, **838/838** fields, frame `0x470`, no inversions,
+   and 166 B of absolute case-span residual. It still rejects on extent.
+   The [scoped audit](../.analysis/enemy-extension-opcodes/indexed-shooters-cold/scoped-audit.txt)
+   verifies seven contexts and 25 affected units: four exact passes and
+   21 expected frontier rejections. Do not replay these inputs unchanged.
 
 ## Next technical decisions
 
@@ -91,8 +98,15 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   and all ten field positions. The typed supervisor recovers the missing
   receiver field without the prior global register flip. Real providers
   establish ESI/EBX again but leave the projection 12 bytes too long.
-  Keep experimenting in private links; do not re-cold unchanged sources.
-  For the checked-in game-state prefix, the
+  The [indexed successor](KNOWLEDGE_BASE.md#indexed-shooter-fields-and-motion-resets-recover-whole-layout-distances)
+  restores six shooter and one reset span. The largest remaining coupled
+  issues are the shared setter receiver reloads and the EDI laser packet
+  ABI; the new flex trace finds both parameter moves competing for ECX.
+  For `0x20B`, the two additional real `SetPolar` callers are the
+  [turn/accelerate callbacks](../.analysis/bullet-ex-dispatch/cancel-type25/after-script-callbacks-code.txt)
+  at `0x0041E860/0x0041EA40`. A [shared-provider trial](../.analysis/enemy-extension-opcodes/indexed-shooters-polar-callers/prepare.py)
+  is prepared, not built. Check its full layout after the current scoped
+  replay rather than introducing a synthetic receiver. For the game-state prefix, the
   [state-field audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt)
   puts `0x204/207` within one exit byte each after correct field replay;
   the same audit finds no local differences in `0x1A8`. `0x111` still has
