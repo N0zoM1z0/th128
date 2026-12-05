@@ -19286,3 +19286,28 @@ linked fields. It adds 12 B of distant loop alignment in the grouped
 `0x1A6/1AC/1B5/1B6/1B7` span; do not remove it with source padding.
 [Whole switch](../.analysis/enemy-extension-opcodes/camera-mask-cold/cold-whole-switch.txt).
 No new exact credit.
+
+### Real ECL Pop recovers the spawn stack paths but regresses mesh EH shape
+
+In the same VC10 RTM `/GL` dispatcher context, the real
+`EclRunStack::Pop(&value, 'i')` inlines into the camera spawn (`0x10E`) and
+recovers the x87 spill and both negative-stride encodings. Its complete
+560-byte case has ten positioned fields and only four ordinary residual
+bytes: three commuted base/index encodings and the saved instruction
+pointer slot (`ESP+0x14` instead of `ESP+0x18`). Sharing this decoder with the
+flagged relative spawn (`0x104`) reduces that case from 17 to three
+ordinary residual bytes, with the same two causes. The canonical exact
+`GetIntArg` owner uses the same `Pop` and emits the target's store before
+testing the tag branch; trying to spell the negative stride by hand did
+not reproduce that lowering.
+[Exact getter check](../.analysis/enemy-extension-opcodes/camera-mask-cold/ecl-run-get-int-arg.json),
+[Camera-only diagnostic](../.analysis/enemy-extension-opcodes/camera-native-pop/residual-review.txt),
+[shared diagnostic](../.analysis/enemy-extension-opcodes/camera-native-pop-shared/residual-review.txt).
+
+Both private links still emit 838 linked fields but grow to **18,808 B**:
+`0x20E` gets two additional 11-byte exception-state resets after `new`,
+and the final span shrinks by two bytes. The existing canonical mesh arm
+matches locally at 181 B. An early guard, named mesh result, and explicit
+successful return all left the 203 B arm unchanged. Keep the native-pop
+change private until the EH regression is understood. No exact ledger
+entry changes.

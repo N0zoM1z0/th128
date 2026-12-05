@@ -44,6 +44,10 @@ performed for these checkpoints.
 
 ## Useful next checks
 
+- **Spawn pop and mesh EH:** the [native `Pop` trial](KNOWLEDGE_BASE.md#real-ecl-pop-recovers-the-spawn-stack-paths-but-regresses-mesh-eh-shape)
+  reduces `0x10E` to four and `0x104` to three ordinary differences but
+  adds two EH reset stores to the locally matching `0x20E` mesh arm.
+  Resolve that codegen tradeoff before adopting the private trial.
 - **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
   locate the copy/compare reversal in C2 `Schedule`. The target issues
   `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
