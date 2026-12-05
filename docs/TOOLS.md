@@ -23,7 +23,7 @@ compiler or Capstone.
 | Build exact unit | `scripts/repo-python scripts/build-match-unit.py --unit NAME` |
 | Compare normal COFF unit | `scripts/repo-python scripts/compare-coff-function.py --unit NAME --json` |
 | Compare linked unit | `scripts/repo-python scripts/compare-linked-function.py --unit NAME` |
-| Cold-replay affected units | `scripts/repo-python scripts/replay-exact-units.py --source PATH` |
+| Cold-replay an exact unit | `scripts/repo-python scripts/replay-exact-units.py --unit NAME` |
 | Classify CRT/STL code | `scripts/repo-python scripts/scan-library-code.py` |
 | Record a source mapping / exact claim | `scripts/repo-python scripts/record-source.py UNIT --module M --convention C --signature S --notes N --boundary B [--exact EVIDENCE]` |
 | Side-by-side COFF diff (diagnostic) | `scripts/repo-python scripts/diff-coff-target.py OBJ SYMBOL ADDR SIZE` |

@@ -18605,8 +18605,8 @@ providers positions all fields in both cases; `0x111` is **191/191 B**
 with 16 ordinary differences and a checked common exit. That link lacked
 six data identities in the 69-byte `GetStageScreenPoint` support; the
 later inline-cache checkpoint binds them in its own exact context.
-`SetPos464` keeps its
-27-byte match when outlined; without that it inlines in this context.
+`SetPos464` keeps its 27-byte match when outlined; without that it
+inlines in this context.
 [Target review](../.analysis/enemy-extension-opcodes/effect-coordinate-branch/providers.txt),
 [case measurements](../.analysis/enemy-extension-opcodes/effect-position-corrected/measure.txt).
 
@@ -18615,9 +18615,14 @@ Against the cold owner-first dispatcher, the real cache alone improves
 outlined setter yields **191/191 B**, all **12** fields and **five**
 ordinary differences: two hidden-result stack offsets, two registers in
 the final ECL context load and one common-exit displacement byte. The
-complete owner is still **18,728/18,784 B**, 835 fields. Both support bodies
-match diagnostically and all four existing dispatcher siblings retain
-zero differences. Do not adopt the private outlining change without
-replaying the actual setter consumers.
-[Case/field balance](../.analysis/enemy-extension-opcodes/stage-point-live/cases-verify.txt),
-[five differences](../.analysis/enemy-extension-opcodes/stage-point-live/effect-tail-differences.txt).
+complete owner is still **18,728/18,784 B**, **835/838** fields. Both
+support bodies match diagnostically. `a9c9ca8` adopted the real providers
+and call boundary, reproduced these dispatcher measurements in the cold
+primary context, and preserved all **39** previously exact units across
+seven affected contexts, including the 27-byte setter and four dispatcher
+siblings. All 11 frontiers still reject. No ledger promotion. The
+[stock-setter control](../.analysis/enemy-extension-opcodes/stage-point-stock-setter/relink.log)
+retains the standalone 27-byte body but inlines the call site, growing
+`0x111` to 210 B and leaving only 834 fields in the full dispatcher.
+[Primary case audit](../.analysis/enemy-extension-opcodes/stage-point-and-setter/cold-case-audit.txt),
+[scoped audit](../.analysis/enemy-extension-opcodes/stage-point-and-setter/scoped-audit.txt).
