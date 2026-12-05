@@ -17632,6 +17632,14 @@ The pointer-output helper instead changes the initial target.x addition
 and the right.x product. Reversing the written target.x sum did not
 change that result; vector sum helpers returning by value widened the
 owner to 411B. No shared source or exact ledger changed.
+
+A follow-up against the current viewport provider still has the same four
+strict differences. Initializing `target[0]` from the position and then
+adding `at.x` recovers the pointer-output control's projection opening, but
+swaps several x87 inputs in the cross product instead. Reversing the first
+written product in that helper does not change its code. Wider products
+retain the four original differences; separate binary32 product stores
+widen the owner to 393 B. Keep the maintained provider.
 [Diagnostics](../.analysis/scene-camera-operand/).
 
 ## Global loader in-place destruction
@@ -19448,3 +19456,17 @@ virtual calls. The relative spans grow to 741/740 B and the absolute arm
 still enters the wrong final mask branch. These are unmerged controls.
 [Single-decoder audit](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-int-single-head.txt),
 [world-snapshot audit](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-world-int-single-head.txt).
+
+After changing the last operand to the result form in both arms, the
+absolute prefix still has zero ordinary differences. The literal, frame
+and virtual lookup are shared, but each arm still starts its own stack
+pop; their payload loads commute the SIB base and index. Using the same
+explicit payload cursor in both arms instead shares the literal and the
+entire negative path, but duplicates the positive frame read (376/362 B
+absolute, 735/729 B relative). In the duplicate frame reads, the frame
+base is in EDX versus ECX; the preceding 316 bytes still agree locally.
+Assigning the cursor result to the operand before returning reintroduces
+the duplicated pop. Using the out-of-TU `EclRunStack::Pop` for just this
+last absolute operand still adds the two mesh EH stores. None is retained.
+[Result form](../.analysis/enemy-extension-opcodes/absolute-pop-cold/last-after-relative-head.txt),
+[cursor and real Pop](../.analysis/enemy-extension-opcodes/absolute-pop-cold/last-negative-head.txt).
