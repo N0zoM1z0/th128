@@ -18343,12 +18343,16 @@ the complete body; the maintained context is the smaller motion probe.
 ## Enemy dispatcher: complete direct-call inventory and effect coordinates
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `0x00417FF0`: all **522** external
-relative calls are now declared. The three remaining nonliteral data
-operands are the projection setup's ESI supervisor, the dialogue wait's
-GUI pointer (`+0x5A1C`), and the EAX receiver for the boss-gauge setter.
+relative calls are now declared. The final three nonliteral operands
+are the projection setup's ESI supervisor, the dialogue wait's GUI
+pointer (`+0x5A1C`), and the EAX receiver for the boss-gauge setter.
 The compiler still specializes away the two receivers in the maintained
-link. The manifest has **806** fields; 32 target literal operands are still
-outside it. Extent remains **18,704/18,784 B**; no exact credit.
+link. The manifest has **835** fields, including 29 newly bound literal
+operands. Only the three remaining widened pi/two-pi fields are unlisted
+in the target inventory. Both cast and full decimal C++ spellings leave
+those values in anonymous pools in the private link.
+[Literal measurements](../.analysis/enemy-extension-opcodes/dispatch-pi-direct/measure.txt).
+Extent remains **18,704/18,784 B**; no exact credit.
 [Call coordinates and remaining data](../.analysis/enemy-extension-opcodes/dispatch-field-review/).
 
 For `0x107` and `0x111`, a **clear** `0x08000000` selects `0x0041F1B0`,
