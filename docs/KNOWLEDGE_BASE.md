@@ -10854,6 +10854,14 @@ out-of-line viewport call, but multiple callers of Apply3DView. Check for
 natural inlined viewport callers before changing the link family; do not
 add a dummy dynamic caller. Evidence: `.analysis/enemy-extension-opcodes/viewport-provider/`.
 
+Reusing the setter for the four equivalent viewport updates in the real
+`AsciiInfCore::DrawLayer` and `DrawLayer1` keeps those calls inlined and
+restores a varying index in the outlined setter. VC10 puts that index in
+ESI and still specializes the singleton receiver. The setter is **61/62B**,
+and `0x100/118` goes from **731/729B** to **735/729B** with no dispatcher
+extent gain. This is a useful call-context control, not a source change to
+retain. [Measurement](../.analysis/enemy-extension-opcodes/viewport-draw-callers/measure.txt).
+
 ### Enemy animation finalization and stack-lifetime controls
 
 JP v1.00a / VC10 RTM `/GL`: opcodes `0x10D` and `0x112` enter the
@@ -11506,6 +11514,17 @@ EAX and the packet stays on the stack. Joining the curve split body as a
 second real constructor caller does not fix either ABI and moves the
 dispatcher from **18,704B** to **18,560B**. Do not adopt the wider graph on
 size alone. [Factory replay controls](../.analysis/enemy-extension-opcodes/laser-spawn-current/).
+
+With actual `AnmVm` members in all four types, compiling their shared
+constructor under LTCG still assigns ESI instead of the target's ECX.
+Reusing the existing **116B exact normal-COFF** `AnmVm::AnmVm` object
+restores that boundary: all four laser constructors then take EAX, have
+all fields positioned (4/5/6/6), and have no ordinary byte differences
+in the private support context. The factory reaches **240/244B**; it
+still loads the packet from the stack and uses memory `INC` instead of
+keeping the shared increment in EBX. This distinguishes the recovered
+constructor ABI from the unresolved factory ABI. No maintained source or
+exact ledger changed. [Constructor comparison](../.analysis/enemy-extension-opcodes/laser-spawn-current/normal-vm-ctor-measure.txt).
 
 Earlier private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 `live-update/{ex-target.txt,ex-command-trial.log,lookahead-canonical/,split-target.txt,split-direct.log}`.
