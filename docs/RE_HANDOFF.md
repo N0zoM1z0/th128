@@ -19,16 +19,17 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [absolute-spawn cold link](../.analysis/enemy-extension-opcodes/absolute-pop-cold/cold-whole-switch.txt)
+  The [animation-resource cold link](../.analysis/enemy-extension-opcodes/animation-10d-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
   all 360 selector bytes, all 155 entries in target order, and 102 B of
   absolute case-span residual. The complete extent still rejects. This
-  is not just four differing bytes. The [316 B `0x101` prefix](../.analysis/enemy-extension-opcodes/absolute-pop-cold/spawn-head-audit.txt)
-  now has only two SIB-encoding differences and all five positioned
-  fields; its last operand still merges at the wrong entry. The local
-  `0x10E`, `0x104` and `0x20E` results are unchanged.
-  Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [absolute-spawn replay](../.analysis/enemy-extension-opcodes/absolute-pop-cold/replay.log)
+  is not just four differing bytes. The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
+  leaves two ordinary differences in `0x112` with all five fields in
+  position. The [316 B `0x101` prefix](../.analysis/enemy-extension-opcodes/animation-10d-cold/spawn-head-audit.txt)
+  still has two SIB differences and all five positioned fields; its final
+  operand joins at the wrong entry. `0x10E`, `0x104` and `0x20E` are
+  unchanged. Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
+- **The affected replay is complete.** The [animation-resource replay](../.analysis/enemy-extension-opcodes/animation-10d-cold/replay.log)
   covered the 7 contexts / 25 units that consume `EnemyExtension.cpp`:
   five retained exact owners, including the laser factory, and 20
   expected frontier rejections. No exact ledger changes.
@@ -36,7 +37,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/absolute-pop-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/animation-10d-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and

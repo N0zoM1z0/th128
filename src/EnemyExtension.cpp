@@ -934,13 +934,16 @@ case 0x114:
     break;
 }
 case 0x10d:
+{
     animationSlot = ReadEnemyIntArg(0, this);
     selectedAnimation = &animations[animationSlot];
     AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
-    *selectedAnimation = g_EnemyExtensionManager->animationResources[animationResourceIndex]
-        ->CreateIndicatorVm(directionScript + 5, 8);
+    PlayerOptionResource *const resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
+    const int script = directionScript + 5;
+    *selectedAnimation = resource->CreateIndicatorVm(script, 8);
     FinishEnemyAnimation(this, animationSlot);
     break;
+}
 case 0x112:
 {
     animationSlot = ReadEnemyIntArg(0, this);

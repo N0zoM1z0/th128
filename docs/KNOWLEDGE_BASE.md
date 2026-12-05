@@ -11240,6 +11240,27 @@ relinks must enumerate the verified receipt's objects rather than glob
 that directory. See `.analysis/enemy-extension-opcodes/circle-adjacent-canonical/`
 and `circle-cancel-owners/order.log`.
 
+### Resolving the animation resource first improves two dispatcher arms
+
+JP 1.00a `Dispatch` / pinned VC10 RTM `/GL`: in `0x10D`, resolve the
+animation resource into a local before forming `directionScript + 5`.
+The scope keeps the shared `0x103` finalizer. The 76-byte `0x10D` retains
+three positioned call fields; the manager load is still six bytes late.
+`0x112` drops from 17 to two ordinary differences in 97 bytes with all
+five linked fields positioned. Its remaining differences are the SIB
+encoding for the script sum and the backward jump to the shared finalizer.
+That jump's extra two bytes of distance come from `0x110` (-1 B) and
+`0x114` (+3 B), not the longer `0x103` prefix before the destination.
+[Local comparison](../.analysis/enemy-extension-opcodes/animation-10d-cold/residual-review.txt),
+[field positions](../.analysis/enemy-extension-opcodes/animation-10d-cold/animation-fields-current.txt),
+[edge accounting](../.analysis/enemy-extension-opcodes/animation-10d-cold/animation-finalizer-edge.txt).
+
+The [cold owner](../.analysis/enemy-extension-opcodes/animation-10d-cold/dispatcher-private-parity.txt)
+reproduces all 18,788 private candidate bytes. The [paired diagnostic](../.analysis/enemy-extension-opcodes/absolute-pop-cold/animation-10d-resource-private-audit.txt)
+finds 62 raw changes in four case groups, with all 155 coordinates and
+spans preserved. Across equal-sized cases, residual bytes fall from 787
+to 752. This is not an exact comparison of the dispatcher.
+
 ### Deferred shooter indexing and the live ECL free-list boundary
 
 JP v1.00a / VC10 RTM `/GL`: `0x204` now keeps the shooter index through
