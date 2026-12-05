@@ -18956,3 +18956,48 @@ The complete owner still rejects on extent.
 [Three-case state audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt),
 [whole switch](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
 [manifest rebinding](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/manifest-rebinding.txt).
+
+### Final code motion, not source getter duplication, overcounts difficulty reads
+
+JP 1.00a / VC10 RTM `/GL`, dispatcher `0x00417FF0`. At
+`dop2_FinalFlowOpts` → `FgCodeMotion`, the canonical input starts with the
+original **80 float / 190 integer** value calls. A bounded `TupCopy` trace
+sees one float call copied at estimated **15 B** and the same integer call
+copied twice at **19 B**, all under `Speed`'s **20 B** limit. Counts after
+that pass are **81 / 192**. The complete traced and conventional owners
+have the same SHA-256 and bytes. [Trace](../.analysis/c2-vc10-rtm/shared-exit-state-cold-rank-motion-gdb.log),
+[owner audit](../.analysis/c2-vc10-rtm/shared-exit-rank-motion-artifact-audit.txt).
+
+A value ladder, suggested by the analogous TH10 shooter opcodes, poses the
+original short field selection as a common store of its resolved value.
+C2 joins the four source getter arms *before* final code motion. The joined
+float uses the original binary32 spill/reload; the unsigned-count join
+retains `MOVZX EAX,AX`. The resulting terminal blocks no longer duplicate.
+`0x209/20A` return to **151/143 B**, five positioned fields each, and whole
+value counts **80/190**. `0x209` has four address-formation register bytes
+and a common-exit displacement byte left; `0x20A` only the displacement.
+[Private case audit](../.analysis/enemy-extension-opcodes/shared-exit-difficulty-value/exit-fields.txt).
+
+Giving both ellipse paths ordinary independent finishers puts the shared
+position tail in `0x140/142` again (**347 B**, 13 fields positioned).
+The `0x141/143` predecessor is still 30 bytes short. Widening only the
+`0x1AA` radius before squaring removes the float round trip and recovers
+its 22-byte span. The combined trial with direct-x `0x1A0` schedules the
+getter before the target's pan push and widens `0x265`; keep it private.
+[Combined case audit](../.analysis/enemy-extension-opcodes/shared-exit-difficulty-motion/exit-fields.txt).
+
+The spawn viewport, projection/view matrices and camera position belong to
+`g_SupervisorMini` at `0x004D2E68`. A typed camera view restores the missing
+receiver field and all six base/addend relationships. The combined private
+owner is **18,708/18,784 B**, **838/838** fields, frame **`0x470`** and no
+entry-order inversions. Equal field count does not mean equal positions.
+With the real viewport and camera providers, the same-size control emits
+the setter's ESI/EBX handoff without the earlier dispatch-wide register
+flip or absolute-spawn overmerge; projection is still 12 bytes long.
+Separating the two X locals does not change that arm and reverses two
+unrelated x87 operations in `0x13C/13D` away from the target. The card arm's
+extra nine bytes in the structural control are an alignment gap before the
+same loop head, not nine bytes of extra decode logic.
+[Camera fields](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/camera-fields.txt),
+[real providers](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/real-providers.log),
+[whole switch](../.analysis/enemy-extension-opcodes/shared-exit-supervisor-difficulty-motion/whole-switch.txt).

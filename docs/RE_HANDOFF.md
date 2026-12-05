@@ -54,7 +54,7 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    confirms four existing exact passes and 21 frontier rejections. The
    primary owner agrees byte-for-byte with the private control and still
    rejects on extent. Do not replay these inputs unchanged.
-8. The shared-exit and game-state candidate now cold-links at
+8. In `a0e06ed`, the shared-exit and game-state source cold-links at
    [**18,692/18,784 B**](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
    **840/838** fields, frame **`0x470`**, zero switch-order inversions.
    `0x204/207` now reload rank, `0x1A8` supplies the setter receiver, and
@@ -84,16 +84,15 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
   ESI/EBX handoff but swaps the dispatch-wide receiver and instruction
   registers and overmerges spawn tails. The typed spawn register block is
   byte-neutral. Keep those controls private; neither restores the frame.
-- [Whole-owner getter counts](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/getter-counts.txt)
-  now agree for all 17 float destinations and ten integer destinations.
-  Of the value reads, `0x209` has one extra float getter and `0x20A` two
-  extra integer getters. [C2's final-flow `FgCodeMotion`](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/tail-copy-next.md)
-  has a 20-byte copy budget under `Speed` (2 otherwise). The original getter tails
-  include a float round trip or integer zero extension absent in this
-  candidate. Check the [bounded trace](../.analysis/c2-vc10-rtm/shared-exit-state-cold-rank-motion-gdb.log)
-  for the actual getter counts and a byte-identical conventional link
-  before attributing the extra calls to this pass. The
-  laser packet ABI and viewport receiver still need work. The
+- [Private difficulty and camera cohort](KNOWLEDGE_BASE.md#final-code-motion-not-source-getter-duplication-overcounts-difficulty-reads):
+  **18,708/18,784 B**, **838/838** aggregate fields, frame `0x470`, zero
+  switch-order inversions. A byte-verified `FgCodeMotion` trace explains
+  the extra canonical getters; the value ladder restores the two spans
+  and all ten field positions. The typed supervisor recovers the missing
+  receiver field without the prior global register flip. Real providers
+  establish ESI/EBX again but leave the projection 12 bytes too long.
+  Keep experimenting in private links; do not re-cold unchanged sources.
+  For the checked-in game-state prefix, the
   [state-field audit](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/state-field-audit.txt)
   puts `0x204/207` within one exit byte each after correct field replay;
   the same audit finds no local differences in `0x1A8`. `0x111` still has
