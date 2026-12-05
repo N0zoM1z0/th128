@@ -61,9 +61,11 @@ performed for these checkpoints.
   paths with `0x100/118`. [Watchpoints](../.analysis/c2-vc10-rtm/interrupt-polar-spawn-tail-watch-audit.txt)
   distinguish the useful `FgTryTailMerge` rewiring from the unwanted
   `FgDoCommonTailMerge` of the first two decodes. The [viewport controls](KNOWLEDGE_BASE.md#the-viewports-dynamic-caller-and-camera-provider-fix-different-parts-of-its-abi)
-  recover the setter's ESI/EBX ABI but leave `_instruction` at `ESP+0x14`.
-  The seven steering receiver
-  reloads and the `0x1C8` Y spill remain separate open problems. Both
+  recover the setter's ESI/EBX ABI through real rendering callers. The
+  projected world-coordinate control aligns all seven early call fields
+  but still has a 24 B case-span excess. Neither variant is maintained.
+  The `_instruction` slot, seven steering receiver reloads and `0x1C8` Y
+  spill remain separate open problems. Both
   setters publish an [EAX-preserving summary](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary)
   in the candidate, while the target reloads EAX after every `SetVel0Global`.
   The target's more conservative callsite treatment is not yet reproduced.

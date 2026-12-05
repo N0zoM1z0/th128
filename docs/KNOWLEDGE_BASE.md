@@ -19388,7 +19388,9 @@ some of the `+0x14/+0x18` slots. That same slot swap appears in at least
 saved spawn instruction, so it is not just an interpolator-local issue.
 [Steering coordinates](../.analysis/enemy-extension-opcodes/pop-eh-cold/steering-tail-audit.txt),
 [slot audit](../.analysis/enemy-extension-opcodes/pop-eh-cold/stack-slot-cohorts.txt).
-The follow-up read watchpoints did not capture the 14 call-scratch reads;
+A second [phase-order trace](../.analysis/enemy-extension-opcodes/absolute-pop-cold/steering-phase-owner-check.txt)
+shows both summaries are present before `Lower`, not just before emission.
+The read watchpoints still did not capture the 14 call-scratch reads;
 that negative trace does not prove the summaries go unused.
 
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
@@ -19404,6 +19406,22 @@ is the spawn arm, and the typed probe is not game source. The call is still
 13 bytes earlier than the target within `0x100/118`, whose linked span is
 740/729 B (stock 734/729 B).
 [Provider isolation](../.analysis/enemy-extension-opcodes/absolute-pop-cold/viewport-provider-audit.txt).
+Re-expressing the four observed inline viewport updates in the real ASCII
+rendering paths as `SetViewport` calls, with the camera provider but no
+viewport probe, gives the same 62-byte callee and dispatcher callsite.
+The rendering calls inline; `Dispatch` remains the direct caller among the
+reviewed owners. This control also leaves the relative spawn at 740 B, and
+`AsciiInfCore::DrawLayer` at 339/340 B.
+[Real-draw control](../.analysis/enemy-extension-opcodes/absolute-pop-cold/viewport-real-draw-audit.txt).
+
+Initializing the projected world X/Y and then adding each decoded operand
+puts all four `DecodeFloat` fields at their target offsets. Combined with
+the real-draw viewport context, the `SetViewport` and `D3DXVec3Project`
+fields also reach their target offsets. The world X/Y spills are still in
+the wrong slots, and the relative arm grows to **753/729 B**; keep this as
+a call-coordinate control, not the maintained shape.
+[Target listing](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-arm-target.txt),
+[field audit](../.analysis/enemy-extension-opcodes/absolute-pop-cold/relative-projection-fields.txt).
 
 The two stack-color traces reproduce their respective stock owners, including
 encoded fields. The typed context adds `_this$GSCopy` to the `ESP+0x18` color,
