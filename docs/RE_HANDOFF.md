@@ -19,15 +19,15 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The current [canonical cold link](../.analysis/enemy-extension-opcodes/camera-mask-cold/cold-whole-switch.txt)
+  The [tagged-pop cold link](../.analysis/enemy-extension-opcodes/pop-eh-cold/cold-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
   all 360 selector bytes, all 155 entries in target order, and 102 B of
   absolute case-span residual. The complete extent still rejects. This
-  is not just four differing bytes. The camera spawn (`0x10E`) now has
-  **560/560 B and 10 positioned fields**, with 40 ordinary differences
-  [remaining](../.analysis/enemy-extension-opcodes/camera-mask-cold/residual-review.txt).
+  is not just four differing bytes. The local tagged pop leaves only four
+  ordinary differences in `0x10E` and three in `0x104`, with the 181 B
+  mesh arm `0x20E` [unchanged](../.analysis/enemy-extension-opcodes/pop-eh-cold/residual-review.txt).
   Keep the short `0x265` exit and the separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [camera-spawn replay](../.analysis/enemy-extension-opcodes/camera-mask-cold/replay.log)
+- **The affected replay is complete.** The [tagged-pop replay](../.analysis/enemy-extension-opcodes/pop-eh-cold/replay.log)
   covered the 7 contexts / 25 units that consume `EnemyExtension.cpp`:
   five retained exact owners, including the laser factory, and 20
   expected frontier rejections. No exact ledger changes.
@@ -35,7 +35,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/camera-mask-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/pop-eh-cold/replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -44,10 +44,12 @@ performed for these checkpoints.
 
 ## Useful next checks
 
-- **Spawn pop and mesh EH:** the [native `Pop` trial](KNOWLEDGE_BASE.md#real-ecl-pop-recovers-the-spawn-stack-paths-but-regresses-mesh-eh-shape)
-  reduces `0x10E` to four and `0x104` to three ordinary differences but
-  adds two EH reset stores to the locally matching `0x20E` mesh arm.
-  Resolve that codegen tradeoff before adopting the private trial.
+- **Spawn operands:** the [local tagged pop](KNOWLEDGE_BASE.md#local-tagged-payload-keeps-the-spawn-gains-without-the-mesh-eh-stores)
+  avoids the remote EH regression. Its remaining spawn differences are
+  three commuted base/index encodings in `0x10E`, one in `0x104`, and three
+  reloads from the `+0x14` instead of `+0x18` instruction slot. The two
+  regular spawn arms still share the last operand's whole mask branch
+  rather than its three destinations.
 - **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
   locate the copy/compare reversal in C2 `Schedule`. The target issues
   `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it

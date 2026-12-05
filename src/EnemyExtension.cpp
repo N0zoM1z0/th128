@@ -207,6 +207,23 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
     return DecodeInlineSpawnIntIf(context, (context->curInstr->paramMask & (1 << index)) != 0, value);
 }
 
+// A tagged ECL pop used by the spawn result paths. An empty stack leaves
+// the operand unchanged; only a float-tagged word needs conversion.
+__forceinline void PopSpawnInt(EclRunStack &stack, int &out)
+{
+    if (stack.sp - 4 < 0)
+        return;
+
+    stack.sp -= 4;
+    union {
+        int word;
+        float floating;
+    } payload;
+    memcpy(&payload.word, stack.data + stack.sp, sizeof(payload.word));
+    stack.sp -= 4;
+    out = stack.data[stack.sp] == 'f' ? static_cast<int>(payload.floating) : payload.word;
+}
+
 // Return frame reads and variable lookups directly. The camera spawn and
 // flagged relative spawn resolve their operands before the packet store.
 __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int value)
@@ -221,20 +238,7 @@ __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int va
         }
         if (value == -1)
         {
-            int top = context->stack.sp - 4;
-            if (top >= 0)
-            {
-                context->stack.sp = top;
-                memcpy(&value, context->stack.data + top, sizeof(value));
-                top -= 4;
-                context->stack.sp = top;
-                if (context->stack.data[top] == 'f')
-                {
-                    float floating;
-                    memcpy(&floating, &value, sizeof(floating));
-                    value = (int)floating;
-                }
-            }
+            PopSpawnInt(context->stack, value);
             return value;
         }
         return context->owner->GetIntVar(value);
