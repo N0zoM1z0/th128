@@ -5134,6 +5134,13 @@ all three motion functions in the real dispatcher link also leaves them
 360/333/86 B. The member-pointer alignment still comes with the wrong
 receiver ABI. [Call inventory and A/B](../.analysis/core-motion/real-floor/),
 [outline control](../.analysis/enemy-extension-opcodes/motion-explicit-boundaries/measure.txt).
+The actual VC10 `math.h` wrappers compiled with `/Gz` reproduce the
+observed `RET 8`/`RET 4` cleanup for `atan2f`/`floorf`, but both bodies
+are ten bytes shorter than the originals (24/34 and 30/40 B). They
+reuse the incoming float argument slot rather than realigning ESP.
+Default-cdecl `/Gd` also differs in cleanup. This is a calling-convention
+control, not evidence to change any maintained game profile.
+[Header-wrapper measurements](../.analysis/core-motion/real-floor/math-wrapper.log).
 
 The changed shared source/header and old probe have a complete affected
 scope of **33 owners / 14 contexts**, including **10 accepted owners**.
@@ -10475,9 +10482,19 @@ does not certify the rest of the vtable or the dispatcher's code.
   `EngineWave1A` owner now calls the real `Rng::GetU16`: both affected
   exact units pass cold (**45 B / four fields** and **13 B / no fields**).
   The same receipt's 105-byte RNG support matches all eight fields and
-  ordinary bytes. The dispatcher producer remains unchanged; the unnamed
-  pi data still prevent complete matching. [Full case diagnostic](../.analysis/enemy-extension-opcodes/steering-default-shared-compare/measure.txt),
-  [canonical caller audit](../.analysis/enemy-extension-opcodes/steering-real-rng-caller/engine-canonical-audit.txt).
+  ordinary bytes. A control without the probe's game-flag address escape
+  retains the actual 45-byte caller and identical 644-byte steering,
+  although the supporting RNG's late flag reload moves. Use the real
+  caller, not the extra probe alias, for dispatcher integration.
+  With the private shared pi provider the first **524 B** now have all
+  **26 named fields positioned and no ordinary differences**. The full
+  dispatcher still has 18,736/18,784 B and 835/838 fields. Changing the
+  velocity support object order does not restore the EAX reload. Copying
+  the end vector to initialize the start reaches 646 B by other changes
+  but loses two positioned fields; do not keep it for its extent.
+  [Canonical caller audit](../.analysis/enemy-extension-opcodes/steering-real-rng-caller/engine-canonical-audit.txt),
+  [named pi diagnostic](../.analysis/enemy-extension-opcodes/steering-canonical-pi/measure.txt),
+  [vector-copy control](../.analysis/enemy-extension-opcodes/steering-vector-copy/measure.txt).
 - The dispatcher's instruction-context float reads are distinct from its
   `ReadEnemyFloatArg` calls. All **36** direct calls to `0x0046FF70` use the
   active ECL context as receiver and take the operand index in ECX; the
