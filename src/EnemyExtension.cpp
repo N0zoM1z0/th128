@@ -889,9 +889,12 @@ case 0x12e:
     if (y > unchangedMotionThreshold)
         motion.pos.y = y;
     motion.flags &= ~3U;
-    current.pos.x = absolute.pos.x + relative.pos.x;
-    current.pos.y = absolute.pos.y + relative.pos.y;
-    current.pos.z = absolute.pos.z + relative.pos.z;
+    const CoreFloat3 position = {
+        absolute.pos.x + relative.pos.x,
+        absolute.pos.y + relative.pos.y,
+        absolute.pos.z + relative.pos.z
+    };
+    current.pos = position;
     ComposePosition();
     break;
 }
