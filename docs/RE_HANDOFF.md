@@ -41,30 +41,37 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    The [scoped cold replay](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/scoped-cold.log)
    finished all seven contexts (four existing exact passes, 21 frontier
    rejections). Do not replay the same inputs unchanged.
-6. The flagged-spawn finisher removes the last four physical entry
+6. `d214b45` removes the last four physical flagged-spawn entry
    inversions in the [canonical primary cold link](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/cold-whole-switch.txt).
    `0x105` joins at the HP store in `0x104`, and the `0x265` call plus the
    `0x20E` EH layout survive. The owner is still **18,676/18,784 B**,
    **835/838** fields and frame **`0x450/0x470`**. The [affected cold audit](../.analysis/enemy-extension-opcodes/spawn-finisher-cold/scoped-audit.txt)
    covers seven contexts and 25 units: four existing exact passes, 21
    frontier rejections. Do not replay those inputs unchanged.
+7. The matched-frame source cold-links to **18,664/18,784 B**, **836/838**
+   fields, frame **`0x470`** and zero physical switch inversions. Its
+   [seven-context audit](../.analysis/enemy-extension-opcodes/matched-frame-cold/scoped-audit.txt)
+   confirms four existing exact passes and 21 frontier rejections. The
+   primary owner agrees byte-for-byte with the private control and still
+   rejects on extent. Do not replay these inputs unchanged.
 
 ## Next technical decisions
 
-- **Trace the final flow pass.** In the
-  [compiler notes](KNOWLEDGE_BASE.md#rank-ladders-let-c2-choose-the-original-cross-jumps),
-  the split motion control loses `0x11B`'s getter in the second C2 flow pass,
-  not in x87 mapping. The fallback-out control gets **16/17** float-output
-  calls but folds away `0x1C8`'s second call. The rank-ladder baseline
-  outlines `0x265` correctly but retains the wrong EAX name and near jump.
-- **Matched-frame private control.** The [paired GS traces](KNOWLEDGE_BASE.md#card-name-buffer-class-explains-the-reversed-large-stack-slots)
+- **Shared x87 exit.** The [private split-rank control](../.analysis/enemy-extension-opcodes/matched-frame-split-rank-direct/tail-inventory.txt)
+  replaces the epilogue's `FSTP ST0` from `0x130/132/148/14A` with the
+  shared `FSTP [EAX]`. With branch-local fallback outputs and the direct
+  `0x1AF` result, `0x130/132/148/14A`, `0x1AF`, `0x1B4`, `0x208` and
+  `0x11B` have target spans. `0x1C8` still cross-jumps into `0x11B` and
+  loses its second call. Keep this control private until that tradeoff
+  is resolved. `0x265`'s short exit displacement agrees there, but its
+  name register is still wrong.
+- **Matched-frame candidate.** The [paired GS traces](KNOWLEDGE_BASE.md#card-name-buffer-class-explains-the-reversed-large-stack-slots)
   explain the slot reversal. A `0x80` card-name buffer plus the real
   `0x208` call boundary gives frame `0x470`, laser `+0x7C`, card/spawn
   `+0x3F4`; the wrapper still differs. The [best private control](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/case-diff.txt)
   is **18,664/18,784 B**, **836/838** fields. It recovers the three rank
   speed spans, all seven positions in `0x104` and the short `0x265` exit.
-  Use it for output-tail work and recheck the wrapper before advancing
-  the canonical source. [C2 inline decision traces](KNOWLEDGE_BASE.md#flagged-spawn-order-and-the-hp-store-join-are-separate-decisions)
+  The cold primary confirms these layout observations. [C2 inline decision traces](KNOWLEDGE_BASE.md#flagged-spawn-order-and-the-hp-store-join-are-separate-decisions)
   separately explain the `0x265` call disappearing in the duplicated-tail
   control.
 - The real viewport receiver and camera control recovers the setter's

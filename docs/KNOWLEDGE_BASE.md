@@ -18852,7 +18852,10 @@ call in `0x208` removes eight bytes from the low locals: frame **`0x470`**,
 laser **`+0x7C`**, card/spawn **`+0x3F4`**. The traced and untraced complete
 owners agree. This supports the `0x80` capacity hypothesis; it does not
 independently expose the original array declaration. The outlined wrapper
-is still **24/34 B**, so do not promote it as an exact owner.
+is still **24/34 B**. The normal COFF profile also gives 24 B for both
+an explicit wrapper and the address-taken `/Gz` header function; merely
+changing ownership does not recover the aligned body.
+[COFF control](../.analysis/enemy-extension-opcodes/atan2-source-owner/normal-coff-shape.txt),
 [New class trace](../.analysis/c2-vc10-rtm/spawn-finisher-card-128-atan-boundary-classes-gdb.log),
 [owner equality](../.analysis/c2-vc10-rtm/matched-frame-color-class-artifact-audit.txt).
 
@@ -18879,3 +18882,39 @@ entry inversions. Neither this nor any one case justifies exact credit.
 [Rank-field comparison](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-rank-pairs/rank-speed-fields.txt),
 [HP-context comparison](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/case-diff.txt),
 [whole switch](../.analysis/enemy-extension-opcodes/spawn-finisher-frame-hp-context/whole-switch.txt).
+The [cold result](../.analysis/enemy-extension-opcodes/matched-frame-cold/cold-whole-switch.txt)
+reproduces the complete private owner, and the [affected audit](../.analysis/enemy-extension-opcodes/matched-frame-cold/scoped-audit.txt)
+passes the four existing exact owners in 25 units/seven contexts.
+
+### A discarded speed value competes for the shared x87 exit
+
+JP 1.00a / VC10 RTM `/GL`, matched-frame dispatcher. The cold owner ends
+in `FSTP ST(0)` followed by the common return. Its only incoming edge is
+from the rejected speed operand in `0x130/132/148/14A`. In the original,
+both speed branches clear motion flags and the rejected branch pops locally.
+Splitting the natural flag clear across those branches on the matched-frame
+graph restores the **227 B** span and moves the pop away from the epilogue.
+C2 instead shares `FSTP [EAX]` at the common return. The split alone again
+folds two destination getters; it is not an exact reconstruction.
+
+Together with branch-local output temporaries on the `0x11B` fallback and
+an independent `0x1AF` result, the split gives `0x1AF`, `0x1B4`, `0x208`,
+and `0x11B` their original spans and getter counts. `0x1AF` and `0x208`
+each have only one differing jump-displacement byte after their positioned
+fields are compared. The `0x265` short exit now also has the target
+byte, leaving four private-ABI bytes. But `0x1C8` shares the second lookup
+with `0x11B` and shrinks from **77 to 57 B**. Splitting its XY locals or
+inlining a coordinate writer recovers 77 B at the expense of moving
+`0x11B` to 74 B. The current canonical source is preferable until both
+are recovered. [Getter and span inventory](../.analysis/enemy-extension-opcodes/matched-frame-split-rank-direct/tail-inventory.txt),
+[positioned fields](../.analysis/enemy-extension-opcodes/matched-frame-split-rank-direct/tail-field-audit.txt).
+
+The factory ABI is a separate unresolved input. Linking the four real
+constructor bodies from the verified `OpusWave20` object reduces the
+factory from **252 to 248 B** (target **244 B**) but leaves the packet
+on the stack in all four cases. A read-only `MdmFlexParams` trace in that
+link assigns only mode (parameter 0) to ECX, map `0x1 → 0x5`. The packet
+is not promoted; constructor availability alone is insufficient for EDI.
+[Real-constructor relink](../.analysis/enemy-extension-opcodes/matched-frame-real-laser-ctors/relink.log),
+[C2 trace](../.analysis/c2-vc10-rtm/matched-frame-real-laser-ctors-abi-gdb.log),
+[traced/untraced owner equality](../.analysis/c2-vc10-rtm/real-laser-parameter-artifact-audit.txt).

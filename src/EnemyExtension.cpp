@@ -201,22 +201,22 @@ __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int va
 {
     if ((context->curInstr->paramMask & (1 << index)) != 0)
     {
-        EclRunStack &stack = context->stack;
         if (value >= 0)
         {
-            const unsigned char *frame = stack.data + stack.bp;
+            EclRunStack *stack = &context->stack;
+            const unsigned char *frame = stack->data + stack->bp;
             return *reinterpret_cast<const int *>(frame + value);
         }
         if (value == -1)
         {
-            int top = stack.sp - 4;
+            int top = context->stack.sp - 4;
             if (top >= 0)
             {
-                stack.sp = top;
-                memcpy(&value, stack.data + top, sizeof(value));
+                context->stack.sp = top;
+                memcpy(&value, context->stack.data + top, sizeof(value));
                 top -= 4;
-                stack.sp = top;
-                if (stack.data[top] == 'f')
+                context->stack.sp = top;
+                if (context->stack.data[top] == 'f')
                 {
                     float floating;
                     memcpy(&floating, &value, sizeof(floating));
@@ -573,6 +573,12 @@ __forceinline void SpawnFlaggedEnemy(EnemyExtensionData *owner, EclArgEnemyView 
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
 }
 
+// Opcode 0x208 calls a separate float wrapper; its body is still a frontier.
+__declspec(noinline) float __stdcall EnemyAngleFromDelta(float y, float x)
+{
+    return static_cast<float>(atan2(static_cast<double>(y), static_cast<double>(x)));
+}
+
 __declspec(noinline) int EnemyExtensionData::Dispatch()
 {
     EclRunInstr *const instruction = vm->activeContext->curInstr;
@@ -582,9 +588,6 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     int animationSlot;
     AnmId *selectedAnimation;
     CoreMotionState *ellipseMotion;
-    EnemyShooter *selectedShooter;
-    float firstSpeed;
-    int secondSpeedIndex;
     int rankIntegerResult;
     switch (opcode)
     {
@@ -1640,14 +1643,12 @@ case 0x1f8:
     break;
 }
 case 0x1f9:
-    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
-RankSpeedLow:
-    firstSpeed = ReadEnemyFloatArg(1, this);
-    secondSpeedIndex = 2;
-RankSpeedStore:
-    selectedShooter->speed1 = firstSpeed;
-    selectedShooter->speed2 = ReadEnemyFloatArg(secondSpeedIndex, this);
+{
+    const int id = ReadEnemyIntArg(0, this);
+    shooters[id].speed1 = ReadEnemyFloatArg(1, this);
+    shooters[id].speed2 = ReadEnemyFloatArg(2, this);
     break;
+}
 case 0x1fa:
 {
     EnemyShooter &shooter = shooters[ReadEnemyIntArg(0, this)];
@@ -1686,45 +1687,57 @@ case 0x20a:
     break;
 }
 case 0x202:
-    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
-    if (g_Rank >= 512)
+{
+    const int id = ReadEnemyIntArg(0, this);
+    const int rank = g_Rank;
+    if (rank >= 512)
     {
-RankSpeedHigh:
-        firstSpeed = ReadEnemyFloatArg(5, this);
-        secondSpeedIndex = 6;
-        goto RankSpeedStore;
+        shooters[id].speed1 = ReadEnemyFloatArg(5, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(6, this);
     }
-    if (g_Rank < -512)
-        goto RankSpeedLow;
-RankSpeedMiddle:
-    firstSpeed = ReadEnemyFloatArg(3, this);
-    secondSpeedIndex = 4;
-    goto RankSpeedStore;
-case 0x203:
-    selectedShooter = &shooters[ReadEnemyIntArg(0, this)];
-    if (g_Rank >= 600)
+    else if (rank >= -512)
     {
-        firstSpeed = ReadEnemyFloatArg(9, this);
-        secondSpeedIndex = 10;
-    }
-    else if (g_Rank >= 200)
-    {
-        firstSpeed = ReadEnemyFloatArg(7, this);
-        secondSpeedIndex = 8;
-    }
-    else if (g_Rank >= -200)
-    {
-        goto RankSpeedHigh;
-    }
-    else if (g_Rank >= -600)
-    {
-        goto RankSpeedMiddle;
+        shooters[id].speed1 = ReadEnemyFloatArg(3, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(4, this);
     }
     else
     {
-        goto RankSpeedLow;
+        shooters[id].speed1 = ReadEnemyFloatArg(1, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(2, this);
     }
-    goto RankSpeedStore;
+    break;
+}
+case 0x203:
+{
+    const int id = ReadEnemyIntArg(0, this);
+    const int rank = g_Rank;
+    if (rank >= 600)
+    {
+        shooters[id].speed1 = ReadEnemyFloatArg(9, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(10, this);
+    }
+    else if (rank >= 200)
+    {
+        shooters[id].speed1 = ReadEnemyFloatArg(7, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(8, this);
+    }
+    else if (rank >= -200)
+    {
+        shooters[id].speed1 = ReadEnemyFloatArg(5, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(6, this);
+    }
+    else if (rank >= -600)
+    {
+        shooters[id].speed1 = ReadEnemyFloatArg(3, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(4, this);
+    }
+    else
+    {
+        shooters[id].speed1 = ReadEnemyFloatArg(1, this);
+        shooters[id].speed2 = ReadEnemyFloatArg(2, this);
+    }
+    break;
+}
 case 0x204:
 {
     const int id = ReadEnemyIntArg(0, this);
@@ -1929,9 +1942,9 @@ case 0x1b5:
 case 0x1b6:
 case 0x1b7:
 {
-    // This target stack slot is shared with the spawn packet. The original
-    // string declaration is still provisional; the consumer stores 0x40 bytes.
-    char decodedCardName[0x40];
+    // This target slot is shared with the spawn packet. The 0x80 capacity
+    // accounts for its stack position; the consumer stores 0x40 bytes.
+    char decodedCardName[0x80];
     const unsigned char *name = reinterpret_cast<const unsigned char *>(instruction) + 0x20;
     unsigned char key = 0x77;
     unsigned char step = 7;
@@ -2232,9 +2245,10 @@ case 0x1ae:
 case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
-    const float end = ReadEnemyFloatArg(2, this);
-    const float result = (float)(start + ((double)end - start) * (g_Rank + 1024.0) * (1.0 / 2048.0));
-    *ReadEnemyFloatArgPtr(0, this) = result;
+    float value = ReadEnemyFloatArg(2, this);
+    value = (float)(start + ((double)value - start) * (g_Rank + 1024.0) * (1.0 / 2048.0));
+    float *out = ReadEnemyFloatArgPtr(0, this);
+    *out = value;
     break;
 }
 
@@ -2321,7 +2335,7 @@ case 0x208:
     const double playerY = g_EnemyFramePlayer->position.y;
     const float dx = (float)(playerX - ReadEnemyFloatArg(1, this));
     const float dy = (float)(playerY - ReadEnemyFloatArg(2, this));
-    const float angle = atan2f(dy, dx);
+    const float angle = EnemyAngleFromDelta(dy, dx);
     *ReadEnemyFloatArgPtr(0, this) = angle;
     break;
 }
