@@ -2141,44 +2141,55 @@ case 0x1a8:
     g_BossGaugeSettings.Set5C(ReadEnemyIntArg(0, this));
     break;
 case 0x1ad:
-    if (g_Rank >= 512)
+{
+    const int rank = g_Rank;
+    if (rank >= 512)
     {
-RankFloatUpper:
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(2, this);
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(2, this);
         break;
     }
-RankFloatLower:
+    if (rank >= -512)
     {
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(0, this);
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(0, this);
         break;
     }
-case 0x1ae:
-    if (g_Rank >= 600)
-    {
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(4, this);
-    }
-    else if (g_Rank >= 200)
-    {
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(3, this);
-    }
-    else if (g_Rank >= -200)
-    {
-        goto RankFloatUpper;
-    }
-    else if (g_Rank >= -400)
-    {
-        float *destination = ReadEnemyFloatArgPtr(0, this);
-        *destination = ReadEnemyFloatArg(1, this);
-    }
-    else
-    {
-        goto RankFloatLower;
-    }
+    float *out = ReadEnemyFloatArgPtr(0, this);
+    *out = ReadEnemyFloatArg(0, this);
     break;
+}
+case 0x1ae:
+{
+    const int rank = g_Rank;
+    if (rank >= 600)
+    {
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(4, this);
+        break;
+    }
+    if (rank >= 200)
+    {
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(3, this);
+        break;
+    }
+    if (rank >= -200)
+    {
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(2, this);
+        break;
+    }
+    if (rank >= -400)
+    {
+        float *out = ReadEnemyFloatArgPtr(0, this);
+        *out = ReadEnemyFloatArg(1, this);
+        break;
+    }
+    float *out = ReadEnemyFloatArgPtr(0, this);
+    *out = ReadEnemyFloatArg(0, this);
+    break;
+}
 case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
@@ -2189,38 +2200,55 @@ case 0x1af:
 }
 
 case 0x1b0:
-    if (g_Rank >= 512)
-        goto RankIntUpper;
-    goto RankIntLower;
-case 0x1b1:
-    if (g_Rank >= 600)
+{
+    const int rank = g_Rank;
+    if (rank >= 512)
     {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(4, this);
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(2, this);
+        break;
     }
-    else if (g_Rank >= 200)
+    if (rank >= -512)
     {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(3, this);
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(0, this);
+        break;
     }
-    else if (g_Rank >= -200)
-    {
-RankIntUpper:
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(2, this);
-    }
-    else if (g_Rank >= -400)
-    {
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(1, this);
-    }
-    else
-    {
-RankIntLower:
-        int *destination = ReadEnemyIntArg0Ptr(this);
-        *destination = ReadEnemyIntArg(0, this);
-    }
+    int *out = ReadEnemyIntArg0Ptr(this);
+    *out = ReadEnemyIntArg(0, this);
     break;
+}
+case 0x1b1:
+{
+    const int rank = g_Rank;
+    if (rank >= 600)
+    {
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(4, this);
+        break;
+    }
+    if (rank >= 200)
+    {
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(3, this);
+        break;
+    }
+    if (rank >= -200)
+    {
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(2, this);
+        break;
+    }
+    if (rank >= -400)
+    {
+        int *out = ReadEnemyIntArg0Ptr(this);
+        *out = ReadEnemyIntArg(1, this);
+        break;
+    }
+    int *out = ReadEnemyIntArg0Ptr(this);
+    *out = ReadEnemyIntArg(0, this);
+    break;
+}
 case 0x1b2:
 {
     const int start = ReadEnemyIntArg(1, this);

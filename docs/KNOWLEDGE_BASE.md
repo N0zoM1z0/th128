@@ -18699,3 +18699,72 @@ instruction from EDI to EBX, then folds most of `0x101` into `0x100/118`
 longer exact-sized (325/329 B); `/Ob2` on that callback alone gives the
 same result. None of these link graphs is maintained or credited.
 [Real receiver and camera trial](../.analysis/enemy-extension-opcodes/layout-real-viewport-receiver-camera/whole-switch.txt).
+
+### Rank ladders let C2 choose the original cross-jumps
+
+Write the rank bands independently, with destination resolution before
+value resolution. Do not encode the final shared destinations as C++
+`goto`s. In `0x1AD` and `0x1B0` the two lower bands both use operand zero;
+the duplicate statements give C2 the observed `-512` compare without a
+branch there. On the late path, `0x1AE` and `0x1B1` jump into the earlier
+call setup after their own `-400` compares. The low-branch flag and the
+upper call sequence are both shared at the target coordinates.
+
+The cold dispatcher has all four physical spans **74, 127, 70, 121 B**
+and all **24** positioned fields. The only ordinary differences inside
+those spans are the ten displacements to the independently identified
+common zero return. In the same link, `0x265` outlines the real
+`EclRunVm::JumpToSub` without an attribute change: **135/132 B, seven
+positioned fields**, name still in EAX instead of ECX, and a near exit.
+The 28-byte body still calls the runner's `FindSub` view rather than the
+established `SptResourceInf` owner. Using the real lookup in a private
+support object preserves the seven dispatcher positions but still passes
+the name in EAX. A trace of `MdmFlexParams` / `MdmAllocateFlexParam` in
+this candidate assigns `this` to index 4 (ESI) and the name to index 1
+(EAX), changing the packed map from `0x1` to `0x19` before emission. The
+callee and caller both compare byte-identically with the untraced link.
+This does not identify the target context that selected ECX.
+[Flex parameter trace](../.analysis/c2-vc10-rtm/flow-rank-output-ladders-abi-gdb.log),
+[owner equality](../.analysis/c2-vc10-rtm/rank-output-ladders-abi-artifact-audit.txt).
+Total extent goes to **18,676/18,784 B**
+at **835/838 fields**; sum of absolute physical span deltas drops from
+594 to 408 B. This is not a dispatcher exact match.
+[Cold local diagnostic](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-local-replay.txt),
+[whole layout](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-whole-switch.txt).
+
+**The final flow pass overmerges the output getters.** Tracing the split
+motion control finds 17 float-destination call tuples after x87 mapping
+and after the first `FgDoLateFlowOpts`; the before-encode count is 13.
+A bounded tail trace narrows the removal to `dop2_FinalFlowOpts`, the
+second flow pass: after `dop2_CodegenFinish` four getter calls follow the
+last `FindEnemyById`, but only three survive final flow. The shorter
+trace completes the link and its full owner equals the uninstrumented
+control byte-for-byte; the earlier full-list trace aborted after emitting
+the owner and did not supply a valid PE/MAP/PDB family.
+[Bounded trace](../.analysis/c2-vc10-rtm/layout-motion-split-tail-gdb.log),
+[owner equality](../.analysis/c2-vc10-rtm/motion-split-tail-artifact-audit.txt).
+
+Using the output pointer and value locals only in the fallback side of
+`0x11B` gives **16/17** float-destination calls and the right lengths in
+`0x1B4`, `0x1AF`, `0x208`, `0x1C0`, `0x265`, and `0x11B`. The `0x208`
+wrapper identity is still wrong, and `0x1C8` loses its second call
+(57/77 B). Rewriting `0x1C8` alone restores 77 B but regresses `0x11B` to
+101 B or 74 B. Explicit shared-Y labels do not solve the tradeoff. Keep
+these exit controls private. In the fallback control an outlined `atan2`
+wrapper keeps `0x208` at 108 B and restores the call role, but the wrapper
+itself is **24/34 B** and the dispatch frame shrinks from `0x450` to
+`0x448`, further from the target.
+[Exit cohort](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/exit-controls.txt),
+[wrapper output](../.analysis/enemy-extension-opcodes/flow-rank-atan-boundary/wrapper.txt).
+
+The spawn command at `BulletCommands.cpp` proves an initial copy of four
+integers followed by four floats, and the exact variable getter confirms
+that the receiving block is four ints and eight floats. Typing the packet
+accordingly and rebuilding just its three live diagnostic objects gives
+a **byte-identical** dispatcher, including the two packet colors' old
+positions. Do not change the shared header just to seek a different frame.
+The rank-adjustment publishers compare the value they just stored in EAX
+against both clamp bounds; the two reloads in `0x204/207` alone do not
+justify changing rank to `volatile`.
+[Typed packet control](../.analysis/enemy-extension-opcodes/flow-rank-typed-spawn-vars/owner.json),
+[rank publisher disassembly](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/rank-write-context.txt).

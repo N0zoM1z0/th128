@@ -30,29 +30,35 @@ and [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md), not in the live scope.
    finds `0x111` at **191/191 B**, all **12** fields positioned, and five
    ordinary differences. Neither the case diagnostic nor the independently
    exact stage point (**69 B / nine fields**, `bf441fd`) closes dispatch.
-4. The steering-order checkpoint's only source change is in
-   `src/EnemyExtension.cpp`. Its [scoped cold replay](../.analysis/enemy-extension-opcodes/layout-steering/scoped-cold.log)
-   covers 25 units in seven affected contexts: four existing exact passes
-   and 21 frontier rejections. Do not rebuild this scope unchanged.
+4. `6f5212e` fixes seven case-order inversions and records the C2 branch
+   and stack-color traces. The [cold switch audit](../.analysis/enemy-extension-opcodes/layout-steering/cold-whole-switch.txt)
+   keeps all 360 selector bytes and 155 slot identities. Do not trade away
+   the flagged-spawn shared tail to remove the four remaining inversions.
+5. The rank-ladder source recovers all four physical spans and 24 fields
+   in `0x1AD/1AE/1B0/1B1`. In the [primary cold link](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-local-replay.txt),
+   only ten common-exit displacements differ inside those cases. The
+   dispatcher is **18,676/18,784 B**, **835/838** fields, still nonexact.
+   The [scoped cold replay](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/scoped-cold.log)
+   finished all seven contexts (four existing exact passes, 21 frontier
+   rejections). Do not replay the same inputs unchanged.
 
 ## Next technical decisions
 
-- **Dispatcher `0x00417FF0`:** the cold [switch audit](../.analysis/enemy-extension-opcodes/layout-steering/cold-whole-switch.txt)
-  keeps the 360 selector bytes and 155 slot identities, removes seven of
-  eleven physical-order inversions by moving `0x138/139`, and leaves the
-  owner at **18,728/18,784 B** and **835/838** fields. Do not trade away
-  the flagged-spawn shared tail to remove the four remaining inversions.
-- **Trace allocation and shared exits before changing source.** The
-  [VC10 C2 findings](KNOWLEDGE_BASE.md#enemy-dispatch-vc10-c2-layout-and-encoding)
-  explain `0x265`'s branch growth and the two major stack colors. The real
-  viewport receiver and camera trial recovers the setter's ESI/EBX
-  handoff but swaps the dispatch-wide receiver and instruction registers
-  and overmerges spawn tails. Keep it private. Next isolate the
-  original spawn packet/EX operand lifetimes and the `0x11B` exit cohort.
-- The [rank-load inventory](../.analysis/enemy-extension-opcodes/operand-owner-first/rank-absolute-loads.txt)
-  still shows the missing post-store reloads in `0x204/207`; grouped operands
-  did not recover either. `0x111` still has two result-slot differences,
-  two context-load register bytes and its common-exit displacement. Preserve
+- **Trace the final flow pass.** In the
+  [compiler notes](KNOWLEDGE_BASE.md#rank-ladders-let-c2-choose-the-original-cross-jumps),
+  the split motion control loses `0x11B`'s getter in the second C2 flow pass,
+  not in x87 mapping. The fallback-out control gets **16/17** float-output
+  calls but folds away `0x1C8`'s second call. The rank-ladder baseline
+  outlines `0x265` correctly but retains the wrong EAX name and near jump.
+- The real viewport receiver and camera control recovers the setter's
+  ESI/EBX handoff but swaps the dispatch-wide receiver and instruction
+  registers and overmerges spawn tails. The typed spawn register block is
+  byte-neutral. Keep those controls private; neither restores the frame.
+- The [cold getter inventory](../.analysis/enemy-extension-opcodes/flow-rank-output-ladders/cold-getter-roles.txt)
+  isolates extra calls in `0x209/20A` from `0x202/203`'s misplaced shared
+  tails. Grouped operands did not recover the [post-store rank reloads](../.analysis/enemy-extension-opcodes/operand-owner-first/rank-absolute-loads.txt)
+  in `0x204/207`. `0x111` retains two result-slot differences, two
+  context-load register bytes and its common-exit displacement. Preserve
   the [seven steering reloads](../.analysis/enemy-extension-opcodes/steering-canonical/velocity-setter-pairs.txt)
   and the already exact position composition and dispatcher siblings.
 - **Other large owners:** ANM [interpreter and Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md)
