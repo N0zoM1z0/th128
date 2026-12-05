@@ -18347,12 +18347,18 @@ relative calls are now declared. The final three nonliteral operands
 are the projection setup's ESI supervisor, the dialogue wait's GUI
 pointer (`+0x5A1C`), and the EAX receiver for the boss-gauge setter.
 The compiler still specializes away the two receivers in the maintained
-link. The manifest has **835** fields, including 29 newly bound literal
-operands. Only the three remaining widened pi/two-pi fields are unlisted
-in the target inventory. Both cast and full decimal C++ spellings leave
-those values in anonymous pools in the private link.
-[Literal measurements](../.analysis/enemy-extension-opcodes/dispatch-pi-direct/measure.txt).
-Extent remains **18,704/18,784 B**; no exact credit.
+link. The target inventory now has all **838** fields, including
+316 DIR32. A private link shares the named normal-COFF `_kPi` and
+`_kTwoPi` constants with the angle helpers and binds all five widened
+pi/two-pi uses. Cast and full decimal spellings instead pool them
+anonymously. The named-constant link retains the same extent and stays
+private: changing shared `AngleMath.cpp` would invalidate 49 producer
+contexts. The three existing COFF bodies retain their ordinary bytes
+and relocation coordinates in the diagnostic object.
+[Target inventory](../.analysis/enemy-extension-opcodes/dispatch-field-review/complete-field-audit.txt),
+[named constants](../.analysis/enemy-extension-opcodes/dispatch-shared-angle-constants/constant-measure.txt).
+Current extent is still **18,704/18,784 B**, with 833 candidate fields;
+a complete target manifest is not candidate exactness.
 [Call coordinates and remaining data](../.analysis/enemy-extension-opcodes/dispatch-field-review/).
 
 For `0x107` and `0x111`, a **clear** `0x08000000` selects `0x0041F1B0`,
