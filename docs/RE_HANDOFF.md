@@ -62,12 +62,12 @@ performed for these checkpoints.
   [separate payload and tag offsets](KNOWLEDGE_BASE.md#separate-payload-and-tag-offsets-recover-the-three-shared-spawn-entries)
   recover all three shared destinations. Preserve the complete `0x101`
   bytes while fixing the `0x100/118` projection and shared decode.
-- **Laser origin scheduling:** the [completed trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair)
-  locate the copy/compare reversal in C2 `Schedule`. The target issues
-  `FCOMP` before `REP MOVSD` only in `0x263`; the maintained link does it
-  only in `0x25A`. Moving a source boolean around the copy did not fix
-  it. Keep branch and call coordinates while recovering the scaled depth
-  address and x87 operand order.
+- **Laser origin scheduling:** branch-local origin and offset references
+  align the first **114 B** of `0x263` except for its moving-path displacement;
+  the next divergence is a scaled address for the fixed-path Z load.
+  A separate control matches the full **18,784 B** PDB extent but still fails
+  exhaustive fields and reverses the target copy/compare order. Neither is
+  maintained. See the [scheduler trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair).
 - **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
   aligns all 18 fields in the **729 B** relative spawn arm, leaving six
   ordinary byte differences plus one mapped exit displacement. The shared

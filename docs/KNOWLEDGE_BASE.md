@@ -19307,6 +19307,25 @@ fixed-origin sum makes `FCOM` precede the copy but shortens the arm to
 402 B and no longer emits the target's `FCOMP`.
 [Depth snapshot control](../.analysis/enemy-extension-opcodes/animation-10d-cold/laser-depth-audit.txt).
 
+A branch-local offset reference in the moving-origin path puts `0x263`
+`FCOMP` at +0x49 and `REP MOVSD` at +0x56: its first **88 B** agree after
+three linked fields. Binding the origin vector only inside the fixed
+branch also removes the address reuse after the copy. Now **113/114 B**
+agree through the first fixed-origin addition; the one remaining byte
+is the displacement to the moving path (`+0x64` versus `+0x60`). The
+full arm grows to **426/422 B**. The next mismatch is an extra scaled
+address for the fixed-path Z load. Neither control is maintained.
+[Prefix and branch audit](../.analysis/enemy-extension-opcodes/tag-offset-cold/curve-laser-branch-audit.txt).
+
+Binding both vectors inside the fixed branch restores all four laser
+spans and the complete dispatcher contribution to **18,784 B**, but
+`FCOMP` then precedes the copy in the wrong three cases. The strict
+private replay now passes the PDB extent check and rejects on the
+exhaustive linked fields. It still has 838 enumerated fields, and the four
+exact siblings pass their own comparisons. Reversing the additions does
+not change this owner.
+[Strict extent and field results](../.analysis/enemy-extension-opcodes/tag-offset-cold/laser-balanced-strict.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
