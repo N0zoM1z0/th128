@@ -19560,3 +19560,33 @@ all four laser paths. Do not interpret the lower equal-span residual as
 an improvement: those enlarged cases are excluded from that tally. Neither
 source control is maintained.
 [Scalar binding layout](../.analysis/enemy-extension-opcodes/opcode-animation-114-direct-binding/whole-switch.txt).
+
+The canonical **228 B** `EnemyWorldAnimationResource::Create` still
+matches all 14 fields and differs only in `SUB ESP` at +5 (`0x0C` vs
+`0x10`). The target uses only `[EBP-0xC..-0x4]` for the null-vector
+scratch and reuses the original position argument slot for the returned
+ID. Aggregate zero initialization, wider vector scope and earlier result
+declaration each retain the same one-byte mismatch; direct value
+initialization instead emits **203 B**. No legitimate fourth local was
+found. Do not add one to round the frame.
+[Attested extent](../.analysis/enemy-world-creator-frame/target.txt),
+[strict canonical result](../.analysis/enemy-world-creator-frame/current.json),
+[receipt-bound controls](../.analysis/enemy-world-creator-frame/trials.log).
+
+### Last spawn mask staging does not separate the shared tests
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: the target places the absolute
+`field0C` store after the final mask test but before its conditional
+branch. Naming the previous result and moving that store across the
+context/mask snapshots, in either or both regular spawn arms, still
+merges the entire mask/sign test and leaves `0x101` at **352/362 B**.
+Using separate result paths instead keeps literal, frame and virtual
+lookup joins and reproduces the full 316 B prefix, but emits **396 B**:
+after comparing the branch destinations, the duplicated pop preludes
+have just one differing operand: the base/index order of the payload
+load. Array indexing, commuted pointer addition and a data
+pointer snapshot do not change that load. Negative-first cursor control
+reaches **371 B** but duplicates the start of the pop and displaces the
+relative paths; pop-first merges to **354 B** with the sign test on the
+wrong side of the transfer. Neither reproduces the target's three joins.
+[Case and operand audit](../.analysis/enemy-extension-opcodes/last-mask-stage/local-byte-audit.txt).
