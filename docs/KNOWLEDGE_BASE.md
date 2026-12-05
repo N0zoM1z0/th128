@@ -4344,18 +4344,23 @@ pointer and game-speed pointer) are reviewed. The boundary remains medium
 confidence because Ghidra found no incoming references. Private target
 review: `.analysis/leaf-state-review.txt`.
 
-The same file's `GetStageScreenPoint` candidate at `0x00426F40` has the
-complete 69B instruction shape, including the compiler-generated local
-static initialization guard. Its x calculation is `(position.x + 128.0) +
-192.0`, y is `position.y + 16.0`, and z is copied. The constants were read
-through attested Ghidra (`.analysis/stage-value-constants.txt`). This owner
-is **not exact**: the local point and its guard have no public MAP binding.
-`mkunit.py`'s nearest-public fallback incorrectly proposed `__ftol2_sse`
-plus unrelated large addends for these data addresses. That proposal was
-retained privately as `.analysis/pending/StageValueHelpers-with-unresolved-static.toml`
-and was not banked. Do not accept guessed linkage identities merely because
-substituting target address fields yields the same instructions. A reviewed
-way to authenticate these private data owners is still needed.
+`GetStageScreenPoint` at `0x00426F40` is now **69 B exact**, including
+all nine DIR32 fields, under pinned JP v1.00a / VC10 RTM `/GL /Ob1`.
+The natural inline cache accessor preserves lazy initialization and gives
+the point and compiler-generated guard distinct MAP identities. The
+point's Y/Z fields bind to the same base with +4/+8 addends, not to
+nearest unrelated public symbols. The cache is at `0x004DBA00`, the
+guard at `0x004DBA0C`; the three doubles are 128, 192 and 16. The sole
+target caller is the large dispatcher at `0x00418D75`.
+[Target operands](../.analysis/enemy-extension-opcodes/stage-point-inline-cache/target-fields-audit.txt),
+[complete cold audit](../.analysis/enemy-extension-opcodes/stage-point-inline-cache/cold-audit.txt).
+
+The old unnamed local static already reproduced the ordinary bytes, but
+could not bind its six data references. Explicit storage and a guard
+also reproduced the shape privately; the inline form is preferable
+because the compiler still owns the guard. The existing 95 B stage timer
+passed in the same two-unit producer. The effect caller has not yet
+adopted the real provider in its maintained context.
 
 ## Progress helpers need a separate easing TU (2026-11-30)
 
@@ -18584,9 +18589,10 @@ the bodies by their arithmetic. `0x111` separately rereads the flag
 before passing either the converted or raw position to the VM setter.
 The private link with the corrected branches and two real point
 providers positions all fields in both cases; `0x111` is **191/191 B**
-with 16 ordinary differences and a checked common exit. `GetStageScreenPoint`
-is 69 B with three named constants, but six unnamed references to its
-local point and guard preclude strict acceptance. `SetPos464` keeps its
+with 16 ordinary differences and a checked common exit. That link lacked
+six data identities in the 69-byte `GetStageScreenPoint` support; the
+later inline-cache checkpoint binds them in its own exact context.
+`SetPos464` keeps its
 27-byte match when outlined; without that it inlines in this context.
 [Target review](../.analysis/enemy-extension-opcodes/effect-coordinate-branch/providers.txt),
 [case measurements](../.analysis/enemy-extension-opcodes/effect-position-corrected/measure.txt).

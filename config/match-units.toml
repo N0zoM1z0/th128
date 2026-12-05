@@ -29959,6 +29959,30 @@ linkages = [
   { offset = 59, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
 
+[units.stage-screen-point]
+artifact_kind = "linked-pe"
+source = "src/StageValueHelpers.cpp"
+inputs = ["src/StageValueHelpers.hpp"]
+support_sources = ["probes/stage-value-helpers-context.cpp"]
+output_dir = "build/match-linked/StageValueHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "StageValueHelpersProbe@12"
+functions = ["th128::GetStageScreenPoint"]
+symbol = "?GetStageScreenPoint@th128@@YAPAUStageScreenPoint@1@PBUZunVec3@@@Z"
+target_address = 0x00426F40
+size = 69
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "??_B?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@1@XZ@51", target = 0x004DBA0C },
+  { offset = 15, type = "DIR32", symbol = "??_B?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@1@XZ@51", target = 0x004DBA0C },
+  { offset = 23, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 29, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 35, type = "DIR32", symbol = "?point@?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@2@XZ@4U32@A", target = 0x004DBA00 },
+  { offset = 44, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 50, type = "DIR32", symbol = "?point@?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@2@XZ@4U32@A", target = 0x004DBA00, addend = 4 },
+  { offset = 58, type = "DIR32", symbol = "?point@?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@2@XZ@4U32@A", target = 0x004DBA00 },
+  { offset = 64, type = "DIR32", symbol = "?point@?1??ScreenPointCache@th128@@YAAAUStageScreenPoint@2@XZ@4U32@A", target = 0x004DBA00, addend = 8 },
+]
+
 [units.transition-progress-vec3]
 artifact_kind = "linked-pe"
 source = "src/TransitionProgress.cpp"

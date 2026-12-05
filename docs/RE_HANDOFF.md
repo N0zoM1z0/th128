@@ -66,6 +66,11 @@ grep -E '^(scope build|PASS exact|DONE|BUILD-FAIL)' .analysis/laser-line-frame/s
   across 20 contexts. The dispatcher now calls the real 300B owner at all
   six sites. StepPosition and ApplyPosition remain separate frontiers.
 
+- **Stage screen point `0x00426F40`:** full **69 B / nine fields** exact,
+  including the named cache and lazy guard. The [two-unit cold audit](../.analysis/enemy-extension-opcodes/stage-point-inline-cache/cold-audit.txt)
+  also protects the existing stage timer. The dispatcher still needs to
+  link this real provider at `0x00418D75`.
+
 ## Next hard owners
 
 Sizes are candidate/target. Reapply focused changes to current source, not

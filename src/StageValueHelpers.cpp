@@ -11,8 +11,13 @@ void __stdcall SetStageValueTimer(int value) {
 }
 
 namespace th128 {
-StageScreenPoint *GetStageScreenPoint(const ZunVec3 *position) {
+inline StageScreenPoint &ScreenPointCache() {
     static StageScreenPoint point;
+    return point;
+}
+
+StageScreenPoint *GetStageScreenPoint(const ZunVec3 *position) {
+    StageScreenPoint &point = ScreenPointCache();
     point.x = position->x + 128.0 + 192.0;
     point.y = position->y + 16.0;
     point.z = position->z;
