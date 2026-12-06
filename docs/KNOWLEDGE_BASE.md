@@ -12142,6 +12142,31 @@ world-head helper uses EDI and a register result pointer, unlike the target
 EBX and stack result pointer. This provider join does not match either
 caller or callee, and does not close the native ANM allocator.
 
+A current `/GL` link verifies both factory prefixes through
+`BindVmScript`: **143 B / six fields** for the raw-position factory and
+**167 B / nine fields** for the converted-position factory. The residual
+starts at registration, not allocation or binding. Initializing the
+embedded registration node as an aggregate or copying that aggregate
+keeps the generic insertion branch and recovers the target's EBX receiver
+in both factories. `RegisterWorldVmAtHead` grows from **93 to 107/119 B**,
+but the hidden result stays in EAX rather than on the stack. Adding the
+real fifth caller (`AnmResource::CreateVm`) does not recover that ABI and
+regresses the full dispatcher to 18,860 B / 840 fields. No source change
+retained.
+[Attested callers](../.analysis/enemy-extension-opcodes/line-aggregate-next/world-head-xrefs-current.txt),
+[callee comparisons](../.analysis/enemy-extension-opcodes/line-aggregate-next/head-registration-current.txt),
+[factory prefix comparison](../.analysis/enemy-extension-opcodes/line-aggregate-next/effect-provider-prefix-proof.txt).
+
+The current `0x1F5` volley slice now agrees across all **262 B** after
+replaying five fields and mapping the shared return, though the entry
+is 16 B early. Do not retune its vector sums for the former scratch
+mismatch. The called 147 B owner is still **140 B** in this context:
+the missing aligned frame accounts for all seven bytes, and the angle
+provider takes EAX instead of ECX. From after the last pool load through
+the sound and return, the instruction shape is otherwise unchanged.
+[Caller slice proof](../.analysis/enemy-extension-opcodes/line-aggregate-next/volley-case-proof.txt),
+[volley owner comparison](../.analysis/enemy-extension-opcodes/line-aggregate-next/volley-current.txt).
+
 ### Infinite-laser packet constructor in its real caller
 
 JP v1.00a / VC10 RTM `/GL`: `0x00414F50` is the constructor of
