@@ -19,26 +19,27 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [joint cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/whole-switch.txt)
+  The [line-exit cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/whole-switch.txt)
   reaches **18,784 B**, frame `0x470`, 838 aggregate fields, and the
-  target selector bytes and entry order. Case-span residual is 72 B.
-  The full comparison still rejects exhaustive linked fields; equal
-  size and field count are not exactness. The genuine renderer and
-  cancel callers recover all **422 B** of `0x263` and **394 B** of
-  `0x266` after positioned fields, including their raw jumps. The four
-  circle-cancel arms agree in full. The [relative spawn audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/relative-audit.txt)
-  verifies 18 positioned fields in 729 B, with five ordinary stack-slot
-  differences and one exit displacement one byte too far. All
-  [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/local-101.txt)
-  and the three backward entry displacements still agree. Keep the
+  target selector bytes and entry order. Case-span residual is 70 B.
+  Direct assignment of the moving line origin restores the 445 B `0x25A`
+  span and puts the common return back at `+0x453C`. The
+  [table audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/positioned-table-audit.txt)
+  finds 38 restored destinations and 305 of 838 fields at the right
+  position with the right identity. The full comparison still rejects
+  exhaustive linked fields. The **422 B** `0x263`, **394 B** `0x266`,
+  and four circle-cancel arms still agree with their raw jumps. The
+  [relative spawn audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/relative-audit.txt)
+  verifies 18 positioned fields in 729 B and now a matching exit, with
+  five stack bytes and one SIB byte remaining. All
+  [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/local-101.txt)
+  and its three backward entry displacements still agree. Keep the
   short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [dispatcher replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/scoped-replay.log)
-  and [remaining consumers](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/other/scoped-replay.log)
-  covered only the 16 direct contexts / 66 units consuming the changed
-  sources and recipe. All 41 exact owners pass; 25 units remain frontiers.
-  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/private-parity.txt)
-  verifies all 18,784 bytes and 838 fields against the private trial by
-  replaying only 127 moved diagnostic anchors. No ledger changes.
+- **Scoped replay:** [seven direct contexts / 25 units](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/scoped-replay.log)
+  for `src/EnemyExtension.cpp`: all five exact owners pass, 20 remain
+  frontiers. [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/private-parity.txt)
+  verifies all 18,784 raw bytes, including the physical tables, and all
+  838 fields against the private trial. No ledger changes.
 - **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
   lookup order position the first 11 calls. Within the first 259 B, only
   two resource stack references differ after replaying eight fields.
@@ -49,7 +50,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/other/scoped-replay.log
+tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/scoped-replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -58,14 +59,14 @@ performed for these checkpoints.
 
 ## Useful next checks
 
-- **Line packet and exit:** the [cold coordinate audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/line-to-exit-drift.txt)
-  isolates the one-byte shared-return drift to `0x25A` (446/445 B).
-  Thirty-seven following mapped cases have the target length but start
-  one byte late. Recover line origin lifetimes rather than changing the
-  return or table padding. Avoid sharing its helper with all four arms.
-  `0x25B` has 24 ordinary differences and no exit difference in the joint
-  link. The cancel-only context widens `0x265`; the maintained joint
-  source keeps it short without deleting `0x11B` work.
+- **Line packet:** preserve the repaired boundary. The moving path's 71
+  bytes after its hoisted index calculation agree. The compare still
+  precedes the command copy, and the 180 B
+  [packet tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-packet-tail-audit.txt)
+  has four sound/`field374` operand differences after two positioned
+  fields. Recover the real depth dependency rather than changing return
+  or table padding. `0x25B` has 20 moving-X differences and a matching
+  exit. Keep curve/special independent of line-only trials.
 - **Spawn and output slots:** the [slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt)
   ties the relative projection's remaining ordinary differences to the
   saved instruction and scratch slots at `+0x14/+0x18`, not to operand

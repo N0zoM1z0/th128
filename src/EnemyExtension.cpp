@@ -380,12 +380,7 @@ static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     }
     else
     {
-        const EnemyShooterPosition point = {
-            enemy.shooterOffsets[id].x + enemy.current.pos.x,
-            enemy.shooterOffsets[id].y + enemy.current.pos.y,
-            enemy.shooterOffsets[id].z + enemy.current.pos.z
-        };
-        memcpy(&destination, &point, sizeof(point));
+        destination = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
     }
 }
 
