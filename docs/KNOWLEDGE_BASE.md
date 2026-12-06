@@ -32,7 +32,10 @@ unchanged. Two cold contexts and 19 private relinks passed all 18 existing
 exact units. Full Dispatch, ECL Run, CallSub, scheduler, bullet frame and
 laser factory parity also holds. The turn switch still folds one of the
 two `NormalizeAngle` calls, and the scale arm still reloads x87 zero
-before its loop exit.
+before its loop exit. Naming the aimed sum's binary32 result or widening
+and explicitly rounding the saved-heading sum leaves the entire emitted
+body and its 84 fields unchanged; neither splits the two calls.
+[Turn controls](../.analysis/bullet-ex-dispatch/scalar-reset-next/turn-trial-audit.txt),
 [Cold proof](../.analysis/bullet-ex-dispatch/scalar-reset-next/cold-proof.txt),
 [consumer parity](../.analysis/bullet-ex-dispatch/scalar-reset-next/consumer-proof.txt),
 [remaining call identity](../.analysis/bullet-ex-dispatch/scalar-reset-next/unresolved-fields.txt).
