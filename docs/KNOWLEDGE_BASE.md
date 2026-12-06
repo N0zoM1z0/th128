@@ -19445,7 +19445,7 @@ three loads and their stores into target order. Earlier assignment and
 local snapshots leave the old order. `0x263` and `0x266` now agree for
 **418/422 B** and **390/394 B** after replaying five and six verified
 fields respectively. The only remaining differences are their final
-displacements to the shared exit, both three bytes long. `0x25B` retains
+branch displacements to the shared exit, both +3 B relative to target. `0x25B` retains
 its 500 B span and 77 ordinary differences; its first 177 B (setup and
 fixed path) agree. Using the same helper for the line packet as well
 regresses allocation despite reaching the target dispatcher extent.

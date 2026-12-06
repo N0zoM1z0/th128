@@ -426,7 +426,8 @@ static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     }
 }
 
-static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &packet,
+template<class Packet>
+static __forceinline void SetPacketLaserStartPoint(Packet &packet,
     const EnemyExtensionData &enemy, int id)
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
@@ -2149,7 +2150,7 @@ case 0x25b:
     EnemyLaserInfinitePacket packet;
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetLaserStartPoint(packet.start, *this, id);
+    SetPacketLaserStartPoint(packet, *this, id);
     packet.type = shooters[id].type;
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
@@ -2175,7 +2176,7 @@ case 0x266:
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetSpecialLaserStartPoint(packet, *this, id);
+    SetPacketLaserStartPoint(packet, *this, id);
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
     packet.value340 = shooters[id].laserValue340;
@@ -2192,7 +2193,7 @@ case 0x263:
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetLaserStartPoint(packet.start, *this, id);
+    SetPacketLaserStartPoint(packet, *this, id);
     packet.type = shooters[id].type;
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
@@ -2200,9 +2201,9 @@ case 0x263:
     packet.value340 = shooters[id].laserValue340;
     packet.flags |= 1U;
     packet.distance = shooters[id].distance;
-    packet.field374 = shooters[id].field374;
     packet.curveParameter = shooters[id].laserValues350[0];
     packet.sound = shooters[id].sound;
+    packet.field374 = shooters[id].field374;
     GlwLaserMgr::Spawn(2, &packet);
     break;
 }
