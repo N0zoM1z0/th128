@@ -19403,6 +19403,24 @@ stock owner. This explains the difference between these controls, not
 the original source or the other three laser branches.
 [Operand trace and owner parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/curve-depth-dependency-audit.txt).
 
+### The special-laser packet has two ordinary byte differences before its exit
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: binding both fixed-origin vectors
+and using the existing `AddShooterOffset` for the moving path **only in
+`0x266`** matches the 394 B case span. Of the first 389 B, only the
+`memset` destination register differs at +6 and +14 (EDX versus ECX),
+after replaying all six positioned linked fields. Both origin branches
+and all packet assignments agree. The final shared-exit displacement
+still differs and was not masked. The complete dispatcher rejects.
+[Private byte and sibling checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/typed-packet-strict-private.txt).
+
+Using this source form in all four laser cases regresses unrelated
+register allocations. The isolated control leaves all 126 compared
+equal-span non-laser diagnostics unchanged, including the 362 B local
+`0x101` match. Aggregate initialization and named packet aliases do not
+change the special arm's destination register.
+[Isolation comparison](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-isolation-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
