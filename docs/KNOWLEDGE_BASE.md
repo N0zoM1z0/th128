@@ -21157,6 +21157,22 @@ ledger or maintained-source changes.
 [earlier layout](../.analysis/enemy-extension-opcodes/depth-copy-address-next/positioned-controls.txt),
 [peer changes](../.analysis/enemy-extension-opcodes/depth-copy-address-next/rest-of-owner.txt).
 
+A typed 18-command block assignment and its value-initialized packet
+variant reproduce all 18,784 ordinary dispatcher bytes after field
+normalization and all 838 field bindings. Neither changes the ordering
+`FLD; FCOMP; REP MOVSD`. Naming both block references keeps those field
+bindings and the entire `0x25A` slice but changes 36 ordinary bytes
+elsewhere, including the fixed X sum in `0x266`. Repeating the
+bound-depth control with the typed copy still puts `FCOMP` at `+0x52`
+and the `FLD` before the copy. A line-only fixed-origin overload does
+recover the offset-first load at `+0x62`, but reduces whole-owner
+positioned fields from 366 to 341 and changes the 500 B `0x25B` arm.
+None is retained. The copy spelling is not sufficient to move the
+indexed depth read or preserve the neighboring sums.
+[Whole-owner parity](../.analysis/enemy-extension-opcodes/line-aggregate-next/owner-parity.txt),
+[reference delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/block-ref-delta.txt),
+[packet controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/refined.txt).
+
 ### ANM interpolation restores the indicator call ABI with the real option rebuild
 
 TH128 JP 1.00a / VC10 RTM `/GL`: in the popup, replay-rank, and item
