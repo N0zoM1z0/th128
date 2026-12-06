@@ -378,9 +378,9 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
             gui.bossIndicatorVm.position.x = (float)(enemy->position.x + 32.0 + 192.0);
             gui.bossIndicatorVm.position.y = 480.0f;
             float distance = enemy->position.x - g_EnemyFramePlayer->position.x;
-            distance = (float)fabs((double)distance);
+            distance = fabsf(distance);
             unsigned char &alpha = reinterpret_cast<unsigned char *>(&gui.bossIndicatorVm.color)[3];
-            if (!(distance < 64.0f))
+            if (distance >= 64.0f)
                 alpha = 255;
             else
                 alpha = (unsigned char)((int)(distance * 191.0 * (1.0 / 64.0)) + 64);

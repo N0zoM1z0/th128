@@ -18985,6 +18985,19 @@ fast timer remain unchanged.
 [Opacity comparison](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-shape.txt),
 [cold parity](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-parity.txt).
 
+In the next cold `gui-calc` checkpoint, `fabsf` emits the extra
+binary32 reload/store after the magnitude, and ordered `distance >= 64`
+recovers the original `TEST AH,1 / JNZ`. This is not the negation of
+an ordered less-than for unordered inputs. The existing alpha conversion
+already uses `FNSTCW` / `FLDCW` / `FISTP`; a direct byte cast did not
+change the generated code. The tail is **194/207 B**, complete owner
+**5,052/5,438 B** with 89 fields. All 76 fields before the tail match
+the previous candidate; its ordinary bytes only change in the three
+outer-timer jumps. The support-TU 6,148 B dialogue executor preserves
+all ordinary bytes and 320 fields. No exact credit.
+[Cold parity and bounded proof](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt),
+[scoped build](../.analysis/gui-calc-owner/indicator-byte/cold.log).
+
 The `GuiStageState::Initialize` registration is needed to recover the
 callback ABI in the real caller graph. With `GuiConstruction.cpp` and
 an actual `GuiCalcCallback` body, the private link reproduces the full

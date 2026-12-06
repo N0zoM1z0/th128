@@ -55,11 +55,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   without weakening the first-sample guard.
   [Launch comparison](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/launch-tail-parity.txt),
   [curve notes](../.analysis/enemy-extension-opcodes/curve-tail-cold/NEXT.md).
-- **`gui-calc` — `GdGuiCalc`:** **5,046/5,438 B**, 89 fields. Keep the
-  wide ring arithmetic and early binary32 rounding in the opacity path.
-  Compare the seven ring result slots and natural aligned frame. The
-  private registration and menu contexts recover parts of the ABI but
-  regress the executor. [GUI calc notes](../.analysis/gui-calc-owner/NEXT.md).
+- **`gui-calc` — `GdGuiCalc`:** **5,052/5,438 B**, 89 fields. `fabsf`
+  restores the third binary32 spill in the opacity tail. The ordered
+  `>=` restores `TEST AH,1 / JNZ`; the tail is 194/207 B. The 4,726 B
+  prefix changes only in three jumps to the moved outer timer; the
+  executor is unchanged. Next recover the seven ring result slots and
+  aligned frame.
+  [Cold check](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt).
 - **`gui-dialog-execute-script`:** **6,148/6,204 B**, **320/322** fields,
   all 169 call identities by count, and four tables. Direct record operands
   and fade layout recover cases `0x1C`, `0x16`, `0x1B` and the final 98 B
@@ -70,11 +72,15 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   checked, and the separately exact 33 B `gui-dialog-tick` passed again.
   [Cold diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt),
   [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
-- **ANM and options:** `anm-vm-update-frame` (13,604 B target),
-  `anm-resource-create-vm` (364 B) and `player-options-rebuild` (2,168 B)
-  remain frontiers. Follow the factory's hidden result through binding
-  and registration. Compare the real 20 B `AnmManager::UpdateVm` boundary:
-  the private option/indicator link emits a 5 B tail jump.
+- **ANM and options:** `anm-vm-update-frame` **13,772/13,604 B** uses
+  alignment already; the frame is `0xC4/0xEC`. Opcode `0x62` has all five
+  case-relative call fields. Its `anm-vm-view-corners-dispatch` callee
+  now has an eight-field linked recipe (**96/104 B**); mode 1 still needs
+  the register inputs and paired trig. `anm-resource-create-vm` and
+  `player-options-rebuild` remain frontiers. Follow the factory's hidden
+  result through binding and registration. The normal wrapper is 15/20 B;
+  the private LTCG wrapper tail-jumps in 5 B.
+  [View call evidence](../.analysis/anm-interpreter-dispatch/update-caller-shape/),
   [Interpreter](../.analysis/anm-interpreter-dispatch/NEXT.md),
   [Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md),
   [factory control](KNOWLEDGE_BASE.md#the-menu-ui-tail-path-keeps-all-four-createvm-stack-words-live),
