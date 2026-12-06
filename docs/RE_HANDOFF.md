@@ -74,12 +74,15 @@ performed for these checkpoints.
   fields. Recover the real depth dependency rather than changing return
   or table padding. `0x25B` has 20 moving-X differences and a matching
   exit. Keep curve/special independent of line-only trials.
-- **Popup and options:** the item helper supplies both genuine popup
-  styles needed for `0x217`. The
-  [boundary control](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-context-boundary-audit.txt)
-  matches all 33 B only with the option rebuild opaque. The real rebuild
-  changes indicator VM argument registers and expands `0x10D`; splitting
-  the TUs does not fix it. Keep the real provider in the product.
+- **Popup and options:** the genuine `UpdateAnmVmArray` call to the
+  ANM interpreter recovers the indicator's ECX/EAX inputs with the real
+  rebuild and item owners linked. The
+  [private cohort](KNOWLEDGE_BASE.md#anm-interpolation-restores-the-indicator-call-abi-with-the-real-option-rebuild)
+  matches the 33 B `0x217` and the first 117 B of `CreateIndicatorVm`;
+  the indicator still calls world-head registration with the wrong ABI.
+  The target's 20 B `AnmManager::UpdateVm` wrapper, not the trial's 5 B
+  tail jump, is the next useful boundary to compare. Keep the real
+  providers; none of these trials changed the canonical recipe.
 - **Spawn and output slots:** the [slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt)
   ties the relative projection's remaining ordinary differences to the
   saved instruction and scratch slots at `+0x14/+0x18`, not to operand

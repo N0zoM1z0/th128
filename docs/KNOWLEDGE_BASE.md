@@ -19699,6 +19699,63 @@ operands. The target puts the sentinel after `RET 8` and uses a near
 sentinel controls emit 206 or 215 B, not 210 B.
 [Bounded byte audit](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-negative-block-audit.txt).
 
+### ANM interpolation restores the indicator call ABI with the real option rebuild
+
+TH128 JP 1.00a / VC10 RTM `/GL`: in the popup, replay-rank, and item
+cohort, adding receipt-verified `src/AnmInterp.cpp` recovers ECX resource
+and EAX initial state for `CreateIndicatorVm` with `RebuildOptions` still
+linked. The factory is **174/175 B**: its first 117 B agree after
+symbolic field replay, through `BindVmScript`. The remaining boundary
+is the world-head registration: the target pushes the hidden result and
+passes the VM in EBX; the candidate passes the result in EAX and the VM
+in EDI. The registration owner itself is still **93/119 B**.
+[117 B / six-field replay](../.analysis/enemy-extension-opcodes/popup-provider-cut/indicator-117-prefix-audit.txt),
+[target ABI](../.analysis/enemy-extension-opcodes/popup-provider-cut/indicator-and-worldhead-review.txt).
+
+With the full maintained `ItemWave1.cpp` object, the smaller trial
+without `AnmResource.cpp` returns to **18,784 B / 838 fields** and
+355 positioned field identities (canonical 305). The main table gains
+nine correct destinations and loses two (69/155 vs 62/155); the return
+stays at `+0x453C`. All 33 B of `0x217` agree after the three call
+fields, including its raw exit. `0x10D` and `0x106` regain their 76 B
+and 192 B spans, not byte exactness. Adding the real `AnmResource.cpp`
+recovers the 130 B `0x110` span but specializes `CreateVm` to 210/364 B,
+loses the target position/flags call boundary, and leaves only 311
+positioned fields. The larger cohort is not better overall.
+[Subset controls](../.analysis/enemy-extension-opcodes/popup-provider-cut/bind-subset-controls.log),
+[maintained item control](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-interp-controls.log),
+[table and field audit](../.analysis/enemy-extension-opcodes/popup-provider-cut/real-option-cohort-table-audit.txt).
+
+The single genuine `UpdateAnmVmArray` body (`0x0045D330`) is sufficient;
+removing only it from the interpolation object returns to 18,864 B /
+840 fields and a 138 B `0x10D`. The isolated array owner still matches
+all 45 B after its call to `AnmVm::Update`. In the linked caller chain,
+the array edge changes `AnmVm::Update` from 13,228 to 13,212 B and
+`AnmManager::UpdateVm` from a call with ECX saved to a tail jump. In
+that context `BindVmScript` goes from 289 B with stack arguments to
+257 B with the target EDI/EAX/EBX inputs, not the exact 262 B body.
+The target manager wrapper is 20 B; the 5 B tail jump is not its match.
+No incoming target reference to the array owner was found. The array
+body still has a direct target call to the VM interpreter, attested over
+its complete span. The full interpolation object adds a separate
+unresolved `EaseTransition` declaration (maintained definition is
+TU-local); the array-only diagnostic does not need it.
+[Array span](../.analysis/enemy-extension-opcodes/popup-provider-cut/interp-array-span.txt),
+[45 B replay](../.analysis/enemy-extension-opcodes/popup-provider-cut/interp-array-45-byte-audit.txt),
+[caller-chain comparison](../.analysis/enemy-extension-opcodes/popup-provider-cut/interp-array-caller-chain.txt).
+
+Rebuild still uses an EBP frame rather than the target's aligned ESP
+frame. Its countdown loop and paired position assignment emit 2,036
+and 2,004 B (target 2,168 B; control 2,020 B). None was retained.
+In dispatcher `0x1A0`, copying the pan bits to a local replaces the
+x87 spill with an integer move and a reload, still 34/26 B. Widening the
+local or naming the getter result retains 34 B. Direct X gets 26 B but
+calls the getter before loading the pan. It keeps `0x265` short in this
+cohort, unlike the earlier trial, but moves both call-field positions
+away from target. No source or recipe change was made.
+[Option frame](../.analysis/enemy-extension-opcodes/popup-provider-cut/rebuild-owner-target-code.txt),
+[pan instruction ordering](../.analysis/enemy-extension-opcodes/popup-provider-cut/pan-cohort-sequence.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
