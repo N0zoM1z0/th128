@@ -10585,6 +10585,22 @@ length alone looks closer in another direction. Retain the direct square
 expression. Private source/build/observation files use
 `ecl-large-pow-{square,real-square}` and `EclVmRun-pow-*`.
 
+A later real-caller VC10 RTM `/GL` trial snapshots opcode 86's two
+inputs in `EclRunVec2` before widening Y, then X. This recovers both
+binary32 stores and both binary64 stores. All 22 case instructions,
+including three call identities and the latch edge, agree after mapping
+only the frame operands. The case is **82/78 B**; the whole trial is
+**7,157/7,453 B**, 180 fields, with an unaligned `0x13C` frame instead of
+`0x134`. It displaces existing matching fields at `+0x181F/+0x18C0` and
+moves shared float-result tails among 51/53/55/57. Shortening the lexical
+scope does not change that output; widened arrays lengthen the case to
+94 B. Keep the trial private until the true temporary lifetimes improve
+the full owner. The entry/latch and opcode 87 proofs and the exact async
+allocator survive.
+[Opcode comparison](../.analysis/ecl-run-continuation/square-widen-comparison.txt),
+[scope and placement](../.analysis/ecl-run-continuation/square-widen-layout.txt),
+[positioned fields](../.analysis/ecl-run-continuation/square-widen-positioned.txt).
+
 An additional meaningful float-operand wrapper was also measured because the
 target has callers beyond generic Run. It changed neither the 7141B runner,
 its frame, nor the 85B rotation, so it was not retained. Diagnostic producer:
@@ -17264,6 +17280,18 @@ model. Evidence: `.analysis/anm-view-scalar-add/`,
 `.analysis/anm-view-typed-corners/` and their observations in
 `.analysis/anm-view-typed/`.
 
+In the current standalone and ANM Update link contexts, Mode23 still
+owns 1,020 B and replays its only field (binary64 half at `+0x5E`). All
+46 ordinary differences are thirteen commuted `FLD`/`FADD` pairs in the
+parent translation and corner-add path, not missing register inputs or
+an extent gap. Snapshotting each parent through a named pointer retains
+46 differences; the two explicit vector constructors give 44, with
+changes in which pairs match. Adding the final corner as a materialized
+vector grows the owner to 1,092 B. None is retained.
+[Aligned residual list](../.analysis/anm-view-mode23-next/current-mode23-parity.txt),
+[value controls](../.analysis/anm-view-mode23-next/value-trials.log),
+[rounding controls](../.analysis/anm-view-mode23-next/rounding-trials.log).
+
 Mode1's complete 623B target ends in RET 4 and contains FSINCOS without an
 external call. A private consistent stdcall control across the actual three
 source callers reduces both rotated wrappers from 51B to their target 48B,
@@ -19887,6 +19915,13 @@ frontiers; 12 linked frontiers have no built context.
 [cold dispatcher parity](../.analysis/enemy-extension-opcodes/card-cohort-next/dispatcher-reset-parity.log),
 [ANM parity](../.analysis/enemy-extension-opcodes/card-cohort-next/anm-reset-parity.txt),
 [scope audit](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-scope-summary.txt).
+
+Hermite tangent controls did not recover the late relative setup.
+Copying both tangents as one pair reaches 374/375 B for `0x145/146` but
+widens the frame to `0x478` and changes all three previously matched
+laser siblings. Publishing the six scalar lanes folds one real reset
+site. Keep the two distinct vector copies and reset calls.
+[Tangent controls](../.analysis/enemy-extension-opcodes/card-cohort-next/hermite-tangents-audit.txt).
 
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
