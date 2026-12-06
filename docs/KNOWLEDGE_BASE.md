@@ -18724,6 +18724,16 @@ dialogue executor to 6,220 B / 319 fields, so it is not in the recipe.
 [Provider comparison](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-providers.txt),
 [attested layer-30 call](../.analysis/gui-calc-owner/arguments-and-ring/overlay-mesh-target.txt).
 
+The 128 attested direct `CreateVm` references expose no nonzero flags
+caller. The bounded outgoing-push audit identifies 86 zero values. The
+owner listings resolve another six as literal zero (including two pairs
+that share the push before a conditional branch), and three more pass EAX
+only after a failed VM lookup has been tested for zero. The remaining 33
+push registers whose nearest explicit writes are zeroing XORs; that is
+not yet a proof across all reaching branches and intervening calls.
+[Call windows](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-flags.txt),
+[register definitions](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-register-defs.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
