@@ -47,6 +47,37 @@ reading X after the getter. Do not trade away the observed read order.
 [Target and controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/ratio-and-pan-target.txt),
 [private links](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/outgoing-controls.log).
 
+## The direct screen-effect callers all pass zero for `param28`
+
+JP v1.00a, VC10 RTM `/GL`: in the five attested direct calls to
+`Ow10CreateScreenEffect` (`0x004572B0`), the fifth stack argument is
+zero. The draw priority is live in **EDI**: 50 at `0x00426E06` and
+`0x0044BBC4`, 69 at `0x0044A296`, and 75 at `0x00413F68` and dispatcher
+`0x0041B384`. The original factory still consumes **five** stack words
+and returns with `RET 0x14`. That is not evidence for deleting the zero
+argument. `StartSceneFlash30` is a genuine source consumer, but its
+original allocation and setup are inlined, not a sixth direct edge.
+[Attested factory and references](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-factory-target.txt),
+[caller instructions](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-factory-real-callers.txt).
+
+In receipt-backed dispatcher trials, the real factory alone specializes
+to **71 B / `RET 0xC`**. Adding `StartSceneFlash30` keeps EDI live for
+*effect type*, not draw priority; the factory reaches **74 B / `RET 0x10`**.
+Putting the three reads in the `0x1A1` call moves two pushes before the
+last getter and reaches the target's **55 B** span, with the factory
+call field at `+0x2E`. The other three fields remain misplaced, and
+`StartSceneFlash30` drops to **197/272 B**. Replacing it with the genuine
+`GameThreadFrame` edge keeps that wrong ABI and regresses the dispatcher
+to **18,864 B / 840 fields**, including the lost `0x10D` shared finalizer.
+Expressing the original inlined bomb effect as the actual source call
+`Ow10CreateScreenEffect(8, 2, 10, 60, 30, 0)` independently makes `param28`
+live again: the frame cohort's factory is **78/79 B** and has the target
+`RET 0x14`. It still passes the effect type in EDI and the priority on
+the stack, reversing the target ABI. `0x1A1` becomes 57 B and the bomb
+owner is 384/478 B. None of these cohorts is retained.
+[Case and provider sizes](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-factory-link-audit.txt),
+[frame and bomb control](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-frame-and-bomb-audit.txt).
+
 ## Pool update experiment saved for handoff (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: the latest private pool update
