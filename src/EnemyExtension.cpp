@@ -449,6 +449,34 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
     }
 }
 
+static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &packet,
+    const EnemyExtensionData &enemy, int id)
+{
+    if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
+    {
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {
+            offset.x + origin.x,
+            offset.y + origin.y,
+            offset.z + origin.z
+        };
+        memcpy(&packet.start, &point, sizeof(point));
+        packet.start.z = 0.0f;
+    }
+    else
+    {
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const float x = offset.x;
+        const EnemyShooterPosition point = {
+            x + enemy.current.pos.x,
+            offset.y + enemy.current.pos.y,
+            offset.z + enemy.current.pos.z
+        };
+        memcpy(&packet.start, &point, sizeof(point));
+    }
+}
+
 // Opcode 0x1C3's global list pass at 0x00417670. It schedules the death
 // sub, but does not execute it here.
 __declspec(noinline) void __stdcall RetireEnemyScriptGroup(int group)
@@ -2150,7 +2178,7 @@ case 0x25b:
     EnemyLaserInfinitePacket packet;
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetPacketLaserStartPoint(packet, *this, id);
+    SetInfiniteLaserStartPoint(packet, *this, id);
     packet.type = shooters[id].type;
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
@@ -2161,11 +2189,11 @@ case 0x25b:
     packet.parameter350[1] = shooters[id].laserValues350[1];
     packet.parameter350[2] = shooters[id].laserValues350[2];
     packet.parameter350[3] = shooters[id].laserValues350[3];
-    packet.value340 = shooters[id].laserValue340;
-    packet.field374 = shooters[id].field374;
-    packet.distance = shooters[id].distance;
     packet.flags = shooters[id].laserValues350[4] | 2U;
+    packet.value340 = shooters[id].laserValue340;
     packet.sound = shooters[id].sound;
+    packet.distance = shooters[id].distance;
+    packet.field374 = shooters[id].field374;
     packet.id = ReadEnemyIntArg(1, this);
     GlwLaserMgr::Spawn(1, &packet);
     break;

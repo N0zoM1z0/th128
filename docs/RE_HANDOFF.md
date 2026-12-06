@@ -19,7 +19,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [three-packet cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/canonical-whole-switch.txt)
+  The [infinite-packet cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/canonical-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
   all 360 selector bytes, all 155 entries in target order, and 92 B of
   absolute case-span residual. The full comparison still rejects.
@@ -33,16 +33,16 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   that case changed. The raw factory path still leaves `0x110` at 129/130 B.
   The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
   leaves two ordinary differences in `0x112` with all five fields in
-  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/local-101.txt)
+  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/local-101.txt)
   still agree after replaying its five call fields. Its three backward jumps
   retain the exact displacements to the literal, frame and negative
   entries in `0x100/118`, whose body still differs at 725/729 B. This is
   not a whole-function match. `0x10E`, `0x104` and `0x20E` keep their
   spans. Keep the short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [three-packet replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/scoped-replay.log)
+- **The affected replay is complete.** The [infinite-packet replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/scoped-replay.log)
   covered all 7 contexts / 25 units consuming `EnemyExtension.cpp`: five
   exact owners pass and 20 frontiers remain rejected.
-  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/private-parity.txt)
+  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/private-parity.txt)
   verifies all 18,788 dispatcher bytes, 838 fields, and the physical tables
   against the private trial. No exact ledger changes.
 - **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
@@ -55,7 +55,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/scoped-replay.log
+tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/scoped-replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -71,10 +71,12 @@ performed for these checkpoints.
   [separate payload and tag offsets](KNOWLEDGE_BASE.md#separate-payload-and-tag-offsets-recover-the-three-shared-spawn-entries)
   recover all three shared destinations. Preserve the complete `0x101`
   bytes while fixing the `0x100/118` projection and shared decode.
-- **Laser origin and exit:** `0x25B` retains its 500 B span and a
-  [matching 177 B prefix](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/private-infinite-regions.txt).
-  Its moving path and packet tail still differ. Keep the line packet
-  separate; using the same helper for all four regresses allocation.
+- **Laser origin and exit:** `0x25B` retains its 500 B span. The
+  [region audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-regions.txt)
+  matches its 177 B setup/fixed prefix and 244 B packet tail. Only 20
+  ordinary bytes in moving X and the final exit displacement differ.
+  Keep the line packet separate; using the same helper for all four
+  regresses allocation.
   The [real cancel caller cohort](KNOWLEDGE_BASE.md#real-player-calls-recover-both-laser-cancel-abis)
   removes the three circle-cancel excess bytes and recovers both cancel
   helpers. It is not maintained: C2 sees a preliminary `+136` distance
