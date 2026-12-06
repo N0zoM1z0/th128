@@ -21357,6 +21357,14 @@ indexed depth read or preserve the neighboring sums.
 [reference delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/block-ref-delta.txt),
 [packet controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/refined.txt).
 
+On the live after-script baseline, the isolated fixed-X staging that
+helped `0x266` does not transfer to `0x25A`. With either moving-origin
+publication spelling, the line arm keeps 445 B but still loads depth
+before the copy. Both controls lose 25 positioned fields and disturb
+`0x25B`, `0x263` and `0x266`. Keep them private.
+[Current line controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/line-fixed-x-results.txt) ·
+[affected slices](../.analysis/enemy-extension-opcodes/line-aggregate-next/line-fixed-x-cohort.txt).
+
 ### ANM interpolation restores the indicator call ABI with the real option rebuild
 
 TH128 JP 1.00a / VC10 RTM `/GL`: in the popup, replay-rank, and item
@@ -21509,6 +21517,23 @@ before `Schedule`. In each case the trace link's whole dispatcher is
 byte-identical to its stock link. This narrows the regression to after EH
 numbering and before that late-flow entry; it does not identify the pass
 that retains the resets or infer the target's original TU partition.
+
+### Camera coordinate-base selection fixes both payload reads but perturbs laser siblings
+
+JP 1.00a `Dispatch` / VC10 RTM `/GL`: a named `fargs` base for all three
+coordinates in `0x10E` recovers both commuted SIB bytes in the *inlined
+pop*, not in the coordinate loads. The only local residual in the
+560-byte case is the saved instruction pointer displacement at `+0x1FA`
+(`0x14` vs `0x18`). The whole owner retains every field and switch-table
+position, but the coordinate-only variant regresses `0x25B`; naming the
+integer-argument base too instead regresses `0x263` and `0x266`. Partial
+coordinate bases fix only the second SIB and still change laser siblings.
+Naming raw float values lengthens the owner to 18,800 B. No variant is
+maintained; the instruction slot and whole-owner register allocation are
+separate issues.
+[Named bases](../.analysis/enemy-extension-opcodes/line-aggregate-next/spawn-argument-base-parity.txt) ·
+[partial bases](../.analysis/enemy-extension-opcodes/line-aggregate-next/spawn-argument-masks-result.txt) ·
+[raw snapshots](../.analysis/enemy-extension-opcodes/line-aggregate-next/spawn-named-inputs-result.txt).
 
 ### Absolute spawn keeps the direct mask and tagged operand body separate
 

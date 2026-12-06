@@ -59,7 +59,10 @@ Next isolate the two reloads before the second setter in `0x135/137`
 slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
 recovers the x87 handoff but changes later layout while the speed flag
 clear is still hoisted. Default X loads in `0x12D/12F` and the indexed
-depth load around `0x25A` remain unresolved.
+depth load around `0x25A` remain unresolved. A named coordinate base
+in `0x10E` fixes both payload SIB bytes but regresses complete laser
+slices; retain the current shape while tracing the shared spill slot.
+[Camera control](KNOWLEDGE_BASE.md#camera-coordinate-base-selection-fixes-both-payload-reads-but-perturbs-laser-siblings) ·
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
