@@ -1262,14 +1262,11 @@ int AnmVm::Update()
     }
 
 AnmVmUpdateScriptLoop:
-    for (;;)
+    for (const AnmVmInstructionHeader *instruction =
+             reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy);
+         instruction->frame <= timer070.current;
+         instruction = reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy))
     {
-            const AnmVmInstructionHeader *const instruction =
-                reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy);
-            if (instruction->frame > timer070.current)
-            {
-                break;
-            }
 
     int *integerDestination;
     float *floatDestination;

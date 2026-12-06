@@ -106,11 +106,15 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
   [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
   [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
-- **ANM and options:** `anm-vm-update-frame` **13,564/13,604 B**,
-  **458/460** linked fields and aligned `0xC4/0xEC` frame. Comparison
-  opcodes 28–39 have their target extents (**765 B**), 25 arm-relative
-  fields and the target shared exits; ESI/EBX roles are still swapped.
-  [Cold proof](../.analysis/anm-interpreter-dispatch/branch-compare-next/cold-proof.txt).
+- **ANM and options:** `anm-vm-update-frame` **14,044/13,604 B**,
+  **459/460** linked fields and aligned `0xC4/0xEC` frame. The explicit
+  script cursor recovers three independent **85/87 B** allocation arms
+  (84/101/114), two cookie checks, and the frame read at `+0x90`.
+  [Cursor proof](../.analysis/anm-interpreter-dispatch/child-resolver-next/cold.log).
+  Comparison opcodes 28–39 retain **765 B**, 25 arm-relative fields and
+  shared exits; ESI/EBX roles are still swapped. The missing stack cursor
+  snapshot is relevant to the child opcodes and arithmetic destination calls.
+  [Comparison proof](../.analysis/anm-interpreter-dispatch/branch-compare-next/cold-proof.txt).
   Opcode 40 has both RNG calls with one zero path and one common writeback.
   Opcode 102 already had both of its draws. The 22 symbolic globals and
   opcode `0x62`'s five case-relative calls are preserved. Opcodes 3/102

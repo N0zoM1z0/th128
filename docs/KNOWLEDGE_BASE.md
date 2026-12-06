@@ -13,6 +13,45 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM Update's script cursor splits the three effect allocations
+
+JP TH128 v1.00a, VC10 RTM `/GL`: reload the current script record in the
+`for` loop initializer and increment expression. This recovers three
+independent `malloc` paths for opcodes 84, 101 and 114 and reduces the
+cookie-check sites from four to the target's two. The first signed frame
+read moves from `+0xB7` to the target's `+0x90`; the candidate still keeps
+its cursor in EBX and omits the target's stack snapshot.
+
+Each allocation is **85/87 B**. Its **22 instructions** pair with the
+original after allowing the cursor register swap and two shorter EAX mask
+instructions (target EDX). Count resolution, 56-byte element scaling,
+`malloc`, pointer publication and next-record write are in target order.
+The twelve comparison arms retain their earlier proof. The function is
+**14,044/13,604 B**, **459/460 fields**, frame **0xC4/0xEC**; the larger
+extent reflects emitted case and exit layout, not whole-owner parity.
+The two extra integer resolvers are in opcodes 89 (target reads an
+immediate) and 104 (target shares 105's writeback). The missing child
+factory and script binder are in 90 and 102.
+One cold build and 78 private relinks preserve all 149 exact units.
+Dispatch, Card Start, Bullet EX, dialogue and GUI Calc retain their
+complete normalized bodies.
+[Cold proof](../.analysis/anm-interpreter-dispatch/child-resolver-next/cold-proof.txt),
+[scope](../.analysis/anm-interpreter-dispatch/child-resolver-next/scope-verified.txt),
+[consumer parity](../.analysis/anm-interpreter-dispatch/child-resolver-next/large-parity.txt).
+
+An assignment in the `while` condition restores the fifth child factory
+and both cookie exits, but folds allocations again. Packed arithmetic
+operands remove resolver spills but change unrelated cases; combining them
+with the explicit cursor keeps all allocations but changes other case
+layouts. The exact `AnmHelpers::ResolveVmIdPtr` can replace the duplicate
+in a private link without moving any of Update's 458 pre-cursor fields.
+It doesn't recover the target's cursor reload, and adopting it would add
+the helper TU to 41 existing link contexts. Using the packed operands in
+both child-position cases merges two resolver calls and the child-ID
+lookup. These controls were not retained.
+[Cursor controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/cursor-guard-proof.txt),
+[child controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/emitted.txt).
+
 ## ANM Update recovers the twelve comparison arms
 
 JP TH128 v1.00a, VC10 RTM `/GL`: read both binary32 operands of float
