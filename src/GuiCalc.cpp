@@ -1,0 +1,383 @@
+#include "AnmResource.hpp"
+#include "CardInf.hpp"
+#include "EndingMeshHelpers.hpp"
+#include "EnemyDropHelpers.hpp"
+#include "EnemyFrame.hpp"
+#include "GameThreadHelpers.hpp"
+#include "GuiDialogConstruction.hpp"
+#include "GuiDialogHelpers.hpp"
+#include "GuiDialogTick.hpp"
+#include "OpusWave04.hpp"
+#include "OpusWave10.hpp"
+#include "AngleMath.hpp"
+#include "ReplayInitBatch.hpp"
+#include "SoundManager.hpp"
+#include <math.h>
+#include <string.h>
+
+using namespace th128;
+
+namespace {
+struct HealthMarker {
+    float fraction;
+    int unknown04;
+};
+
+struct HealthRing {
+    float shown;
+    float target;
+    int health;
+    int unknown0C;
+    HealthMarker markers[4];
+    AnmId ids[7];
+    int initialized;
+    int nearPlayer;
+};
+typedef char HealthRingSize[sizeof(HealthRing) == 0x54 ? 1 : -1];
+
+// This view preserves the verified GUI member offsets. The storage at
+// +0x5908 is three health rings, distinct from the ANM resource at +0x5904.
+struct GuiCalcState {
+    unsigned char unknown00[0x10];
+    AnmVm worldVms[8];
+    AnmVm uiVms[8];
+    AnmVm countdownVm;
+    AnmVm bossIndicatorVm;
+    unsigned char unknown5860[0x58D4 - 0x5860];
+    AnmId captureVm;
+    int showCapture;
+    unsigned char unknown58DC[4];
+    ZunTimer timer;
+    unsigned char unknown58F4[0x5908 - 0x58F4];
+    HealthRing rings[3];
+    unsigned int flags;
+    ZunTimer transitionTimer;
+    GuiDialogObject *dialog;
+    void *dialogTable;
+    int countdown;
+    int countdownFraction;
+    int lastCountdown;
+    int unknown5A30;
+    AnmResource *resource;
+    int routeScore;
+    int resultFrames;
+};
+typedef char GuiCalcTailOffsets[(offsetof(GuiCalcState, rings) == 0x5908 &&
+    offsetof(GuiCalcState, flags) == 0x5A04 && offsetof(GuiCalcState, dialog) == 0x5A1C &&
+    offsetof(GuiCalcState, resource) == 0x5A34 && sizeof(GuiCalcState) == 0x5A40) ? 1 : -1];
+
+struct GuiCalcEnemy {
+    unsigned char unknown00[0x11FC];
+    ZunVec3 position;
+    unsigned char unknown1208[0x5004 - 0x1208];
+    int health, maxHealth, displayHealth;
+    unsigned char unknown5010[0x506C - 0x5010];
+    int timerCurrent;
+    unsigned char unknown5070[0x50AC - 0x5070];
+    unsigned int flags;
+};
+
+inline GuiCalcEnemy *Boss(DropEnemyMgr *manager, int slot) {
+    return reinterpret_cast<GuiCalcEnemy *>(manager->arr5C[slot]);
+}
+
+__forceinline void AdvanceEmbeddedTimer(ZunTimer &timer) {
+    int current = timer.current;
+    float *speed = timer.gameSpeed;
+    timer.previous = current;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        timer.current = current + 1;
+        timer.currentF = (float)(timer.currentF + 1.0);
+    } else {
+        float next = *speed + timer.currentF;
+        timer.currentF = next;
+        timer.current = (int)next;
+    }
+}
+
+__forceinline AnmVm *FindVm(AnmManager *manager, AnmId id) {
+    if (id.id != 0) {
+        for (AnmVmListNode *node = manager->worldVms; node != NULL; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+        for (AnmVmListNode *node = manager->uiVms; node != NULL; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+    }
+    return NULL;
+}
+
+__forceinline AnmVm *ResolveVm(AnmManager *manager, AnmId &id) {
+    AnmVm *vm = FindVm(manager, id);
+    if (vm == NULL)
+        id.id = 0;
+    return vm;
+}
+
+__forceinline void ReleaseVm(AnmManager *manager, AnmId &id) {
+    AnmVm *vm = FindVm(manager, id);
+    if (vm != NULL) {
+        vm->flags |= 0x20000000u;
+        if (vm->childNode.previous == NULL) {
+            for (AnmVmListNode *node = vm->childNode.next; node != NULL; node = node->next)
+                node->vm->flags |= 0x20000000u;
+        }
+    }
+    id.id = 0;
+}
+
+__forceinline void InterruptVm(AnmVm &vm, short value) {
+    if (vm.stopCallback != NULL)
+        vm.stopCallback(&vm, value);
+    vm.currentFrame = value;
+}
+
+__forceinline void InterruptTree(AnmManager *manager, AnmId id, short value) {
+    AnmVm *vm = FindVm(manager, id);
+    if (vm != NULL) {
+        InterruptVm(*vm, value);
+        if (vm->childNode.previous == NULL) {
+            for (AnmVmListNode *node = vm->childNode.next; node != NULL; node = node->next)
+                InterruptVm(*node->vm, value);
+        }
+    }
+}
+
+__forceinline void ReleaseRing(HealthRing &ring) {
+    if (ring.initialized) {
+        for (int i = 0; i < 7; ++i)
+            ReleaseVm(g_AnmManager, ring.ids[i]);
+        ring.initialized = 0;
+    }
+}
+
+__forceinline void MoveIndicator(GuiCalcState &gui, short frame, unsigned int state) {
+    InterruptVm(gui.bossIndicatorVm, frame);
+    gui.flags = (gui.flags & ~6u) | state;
+}
+
+const double kPi = (double)3.1415927f;
+const double kTwoPi = kPi * 2.0;
+}
+
+int __stdcall GdGuiCalc(GdGuiObj *object) {
+    GuiCalcState &gui = *reinterpret_cast<GuiCalcState *>(object);
+    if (gui.flags & 0x100u)
+        gui.transitionTimer.Increment();
+    if (gui.flags & 8u) {
+        if (++gui.resultFrames == 180) {
+            Ow10ScreenEffect *effect = new Ow10ScreenEffect;
+            if (effect != NULL) {
+                memset(effect, 0, sizeof(*effect));
+                effect->flags |= 2u;
+                effect->calcElem = g_Chain->CreateAndRegisterCalcImmediate(Ow10FlashCalc, effect, 15);
+                effect->drawElem = g_Chain->CreateAndRegisterDrawImmediate(Ow10FadeDrawB, effect, 75);
+                effect->calcElem->onDeletion = Ow10EffectDeleted;
+                effect->timer.Initialize();
+                effect->timer.current = 0;
+                effect->timer.currentF = 0.0f;
+                effect->timer.previous = -1;
+                effect->type = 5;
+                effect->duration = 200;
+                effect->param20 = 0;
+                effect->param24 = 0;
+                effect->param28 = 0;
+            }
+        }
+        if (gui.resultFrames >= 380) {
+            if (g_GtGameThread->isReplay)
+                Ow4EndReplayPlayback();
+            else if (g_RibGameState.stageNum < 23)
+                g_EndNextScene = (g_EndSupFlags & 0x2000u) ? 2 : 15;
+            else
+                g_EndNextScene = (g_EndSupFlags & 0x2000u) ? 2 : 16;
+        }
+    }
+    if (gui.showCapture && g_AnmManager->GetVmById(gui.captureVm) == NULL) {
+        gui.captureVm.id = 0;
+        gui.showCapture = 0;
+    }
+    for (int i = 0; i < 8; ++i)
+        gui.worldVms[i].Update();
+    for (int i = 0; i < 8; ++i)
+        gui.uiVms[i].Update();
+    gui.countdownVm.Update();
+
+    if (g_DropEnemyMgr != NULL) {
+        if (gui.countdown >= 0 && (Boss(g_DropEnemyMgr, 0) != NULL || Boss(g_DropEnemyMgr, 1) != NULL) &&
+            !(g_DropEnemyMgr->flags7C & 1u) && gui.dialog == NULL) {
+            if (gui.countdown < gui.lastCountdown) {
+                if (gui.countdown < 5) {
+                    InterruptVm(gui.countdownVm, 9);
+                    g_SoundManager.PlaySfx(12);
+                } else if (gui.countdown < 10) {
+                    InterruptVm(gui.countdownVm, 8);
+                    g_SoundManager.PlaySfx(11);
+                }
+            } else if (gui.countdown > gui.lastCountdown) {
+                InterruptVm(gui.countdownVm, 7);
+            }
+            gui.lastCountdown = gui.countdown;
+        }
+        if (g_DropEnemyMgr != NULL && !(g_DropEnemyMgr->flags7C & 1u)) {
+            for (int i = 0; i < 3; ++i) {
+                HealthRing &ring = gui.rings[i];
+                GuiCalcEnemy *enemy = Boss(g_DropEnemyMgr, i);
+                if (enemy == NULL) {
+                    ring.shown = 0.0f;
+                    ring.markers[0].fraction = 0.0f;
+                    ring.markers[1].fraction = 0.0f;
+                    ring.markers[2].fraction = 0.0f;
+                    ring.markers[3].fraction = 0.0f;
+                    ReleaseRing(ring);
+                    continue;
+                }
+                if (enemy->health > 99999 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
+                    ReleaseRing(ring);
+                    continue;
+                }
+
+                ring.health = enemy->health;
+                ring.target = (float)ring.health / (float)enemy->maxHealth;
+                if (ring.shown < ring.target)
+                    ring.shown = (float)(ring.shown + (double)0.025f);
+                if (ring.target < ring.shown)
+                    ring.shown = ring.target;
+                if (!ring.initialized) {
+                    ring.ids[0] = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
+                    ring.ids[1] = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
+                    ring.ids[2] = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
+                    ring.ids[3] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    ring.ids[4] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    ring.ids[5] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    ring.ids[6] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    ring.initialized = 1;
+                }
+
+                AnmVm *fill = ResolveVm(g_AnmManager, ring.ids[0]);
+                const float shown = ring.shown;
+                ZunVec3 center;
+                center.x = (float)(enemy->position.x + 128.0 + 192.0);
+                center.y = (float)(enemy->position.y + 16.0);
+                center.z = enemy->position.z;
+                // Created ring parts are normally live through this pass.
+                if (fill != NULL) {
+                    fill->flags |= 4u;
+                    fill->unknown024 = (float)(-shown * kTwoPi);
+                    fill->position = center;
+                }
+                AnmVm *inner = ResolveVm(g_AnmManager, ring.ids[1]);
+                if (inner != NULL)
+                    inner->position = center;
+                AnmVm *outer = ResolveVm(g_AnmManager, ring.ids[2]);
+                if (outer != NULL)
+                    outer->position = center;
+
+                float markerZ = 0.0f;
+                for (int j = 0; j < 4; ++j) {
+                    AnmVm *marker = ResolveVm(g_AnmManager, ring.ids[j + 3]);
+                    if (marker == NULL)
+                        continue;
+                    const float fraction = ring.markers[j].fraction;
+                    if (fraction == 0.0f || ring.shown <= fraction) {
+                        marker->flags &= ~2u;
+                    } else {
+                        marker->flags |= 2u;
+                        float angle = NormalizeAngle((float)(-kPi - fraction * kTwoPi));
+                        marker->flags |= 4u;
+                        marker->unknown02C = angle;
+                        float sine = (float)sin((double)angle);
+                        float cosine = (float)cos((double)angle);
+                        float x = (float)(cosine * 0.0 - 56.0 * sine);
+                        float y = (float)(cosine * 56.0 + sine * 0.0);
+                        markerZ = center.z + markerZ;
+                        marker->position.x = center.x + x;
+                        marker->position.y = y + center.y;
+                        marker->position.z = markerZ;
+                    }
+                }
+
+                enemy = Boss(g_DropEnemyMgr, i);
+                const float dy = enemy->position.y - g_EnemyFramePlayer->position.y;
+                const float dx = enemy->position.x - g_EnemyFramePlayer->position.x;
+                const float distance = dy * dy + dx * dx;
+                if (ring.nearPlayer) {
+                    if (distance >= 9216.0f) {
+                        for (int j = 0; j < 7; ++j)
+                            InterruptTree(g_AnmManager, ring.ids[j], 2);
+                        ring.nearPlayer = 0;
+                    }
+                } else if (distance < 6400.0) {
+                    for (int j = 0; j < 7; ++j)
+                        InterruptTree(g_AnmManager, ring.ids[j], 3);
+                    ring.nearPlayer = 1;
+                }
+            }
+        }
+    }
+
+    GuiDialogObject *dialog = gui.dialog;
+    if (dialog != NULL) {
+        if (reinterpret_cast<GuiDialogScriptState *>(dialog)->ExecuteScript() == 0) {
+            AdvanceEmbeddedTimer(dialog->timer004);
+        } else {
+            dialog = gui.dialog;
+            if (dialog != NULL) {
+                AnmManager *manager = g_AnmManager;
+                ReleaseVm(manager, dialog->vmIds[0]);
+                ReleaseVm(manager, dialog->vmIds[1]);
+                ReleaseVm(manager, dialog->vmIds[2]);
+                ReleaseVm(manager, dialog->vmIds[3]);
+                ReleaseVm(manager, dialog->vmIds[4]);
+                ReleaseVm(manager, dialog->vmIds[5]);
+                ReleaseVm(manager, dialog->vmIds[6]);
+                ReleaseVm(manager, dialog->vmIds[7]);
+                ReleaseVm(manager, dialog->vmIds[8]);
+                ReleaseVm(manager, dialog->vmIds[9]);
+                ::operator delete(dialog);
+            }
+            gui.dialog = NULL;
+        }
+    }
+
+    DropEnemyMgr *manager = g_DropEnemyMgr;
+    if (manager != NULL) {
+        GuiCalcEnemy *enemy = Boss(manager, 0);
+        if (enemy != NULL && !(enemy->flags & 0x20u) && !(enemy->flags & 1u)) {
+            unsigned int state = (gui.flags >> 1) & 3u;
+            if (g_CardInf->flags & 1u) {
+                if (state == 0 && enemy->displayHealth < 2000)
+                    MoveIndicator(gui, 7, 2);
+                else if (state == 1 && enemy->displayHealth < 1000)
+                    MoveIndicator(gui, 8, 4);
+                else if (state == 2 && enemy->displayHealth < 400)
+                    MoveIndicator(gui, 9, 6);
+                else if (state == 3 && enemy->displayHealth > 400)
+                    MoveIndicator(gui, 10, 0);
+            } else {
+                if (state == 0 && enemy->displayHealth < 700)
+                    MoveIndicator(gui, 7, 2);
+                else if (state == 1 && enemy->displayHealth < 400)
+                    MoveIndicator(gui, 8, 4);
+                else if (state == 2 && enemy->displayHealth < 200)
+                    MoveIndicator(gui, 9, 6);
+                else if (state == 3 && enemy->displayHealth > 200)
+                    MoveIndicator(gui, 10, 0);
+            }
+            gui.bossIndicatorVm.Update();
+            gui.bossIndicatorVm.position.x = (float)(enemy->position.x + 32.0 + 192.0);
+            gui.bossIndicatorVm.position.y = 480.0f;
+            float distance = (float)fabs((double)(enemy->position.x - g_EnemyFramePlayer->position.x));
+            unsigned char alpha = 255;
+            if (distance < 64.0f)
+                alpha = (unsigned char)((int)(distance * 191.0 * (1.0 / 64.0)) + 64);
+            if (enemy->position.x < -192.0f || enemy->position.x > 192.0f)
+                alpha = 0;
+            reinterpret_cast<unsigned char *>(&gui.bossIndicatorVm.color)[3] = alpha;
+        }
+    }
+    AdvanceEmbeddedTimer(gui.timer);
+    return 1;
+}

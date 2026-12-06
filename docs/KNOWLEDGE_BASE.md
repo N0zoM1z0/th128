@@ -18666,6 +18666,33 @@ or to add a surrogate caller. Ghidra's xref listing misses the Tick edge;
 the attested bytes establish both calls.
 [Attested caller bytes](../.analysis/gui-script-executor/manager-lifetime/executor-call-bytes.txt).
 
+### GUI calc reconstructs the genuine executor call and its embedded timer
+
+JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
+`0x004210B0` owner as a frontier. The target owns **5,438 B** including
+64 alignment bytes, with no interior incoming reference or jump table.
+Three health rings start at GUI `+0x5908` with stride `0x54`; each has
+seven VM IDs and separate initialization and proximity state. They are
+not three copies of the resource pointer at `+0x5904`. The GUI calc also
+runs the result fade, updates both VM arrays, executes or releases the
+dialogue, and updates the boss indicator and its outer timer.
+[Boundary and outgoing calls](../.analysis/gui-calc-owner/boundary.txt).
+
+The cold candidate is **4,994 B / 87 fields**, with all **27 direct calls**
+in target order and **60 absolute fields by count**. The first private
+build lacked the two fade callback operands; the real `OpusWave10` callers
+bring both back, along with the draw priority in EBX. The calc priority
+is still specialized. The seven ring `CreateVm` calls likewise lose the
+layer and flags pushes. The executor's 6,204 bytes and all 320 fields are
+unchanged after replaying the independently identified moved fields. In
+the new caller, the **55-byte** fast dialogue timer path matches after its
+three constants; the slow path still uses a different scratch slot. The
+seven-byte calc hook reaches the real body, but this cohort still pushes
+EAX rather than target ECX; it does not replace the existing exact hook
+context. The new owner fails the strict contribution-size gate.
+[Cold parity and bounded checks](../.analysis/gui-calc-owner/cold-parity.txt),
+[operand inventory](../.analysis/gui-calc-owner/canonical-audit.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

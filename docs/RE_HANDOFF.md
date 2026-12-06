@@ -104,6 +104,13 @@ performed for these checkpoints.
   body, not all positions. Keep the shared providers unchanged unless
   ready to verify their known consumers. Aggregate counts aren't exact
   evidence.
+- **GUI calc `0x004210B0`:** `src/GuiCalc.cpp` is the genuine dialogue
+  executor caller, now a **4,994/5,438 B** frontier with 87 fields and all
+  27 direct call identities. The [cold audit](../.analysis/gui-calc-owner/cold-parity.txt)
+  preserves `ExecuteScript` and verifies the 55 B embedded timer fast path.
+  Next isolate the missing calc-priority and `CreateVm` outgoing arguments
+  from the larger ring-layout and stack drift. Use
+  `scripts/repo-python scripts/compare-linked-function.py --unit gui-calc`.
 - **Other handoffs:** [ANM interpreter/Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),
   [dialogue executor](../.analysis/gui-script-executor/NEXT.md), and

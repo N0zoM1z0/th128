@@ -671,6 +671,7 @@ th128::GuiStageState::~GuiStageState,0x00420CE0,function
 th128::GuiStageState::Create,0x00420FD0,function
 GdGuiObj::DestroySelf,0x00421070,function
 GdGuiObj::DestroyGlobal,0x00421090,function
+GdGuiCalc,0x004210B0,function
 th128::DrawGui,0x004225F0,function
 th128::DrawGuiOverlay,0x00422680,function
 GdGuiObj::CalcHook,0x00422D60,function

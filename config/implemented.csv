@@ -829,6 +829,7 @@ GdGetA4::Get
 GdGetB0::Get
 GdGetFltA0::Get
 GdGetHold18C
+GdGuiCalc
 GdGuiFlags::GetFlag4
 GdGuiObj::CalcHook
 GdGuiObj::DestroyGlobal
