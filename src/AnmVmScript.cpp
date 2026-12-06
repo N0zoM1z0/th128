@@ -109,6 +109,13 @@ namespace
         AnmVmInstructionHeader header;
         float x, y;
     };
+    struct AnmVmTextureTransitionOperands
+    {
+        AnmVmInstructionHeader header;
+        int duration;
+        unsigned int mode;
+        float goal;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -2071,15 +2078,16 @@ AnmVmUpdateWaitScan:
 
     case 93:
     {
-        textureOffsetXTransition.duration =
-            IntegerSource(*this, instruction, 8, 1U);
-        textureOffsetXTransition.mode =
-            (unsigned int)ReadInstructionInteger(instruction, 12);
-        textureOffsetXTransition.values[0] = textureOffsetX;
-        textureOffsetXTransition.values[1] =
-            FloatSource(*this, instruction, 16, 4U);
+        const AnmVmTextureTransitionOperands &op = *reinterpret_cast<const AnmVmTextureTransitionOperands *>(instruction);
+        // Resolve the target before the duration: either operand can advance the RNG.
+        const float goal = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
+        textureOffsetXTransition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
         textureOffsetXTransition.values[2] = 0.0f;
         textureOffsetXTransition.values[3] = 0.0f;
+        const unsigned int mode = op.mode;
+        textureOffsetXTransition.values[0] = textureOffsetX;
+        textureOffsetXTransition.mode = mode;
+        textureOffsetXTransition.values[1] = goal;
         ResetScalarTransitionTimer(&textureOffsetXTransition);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
@@ -2087,16 +2095,16 @@ AnmVmUpdateWaitScan:
 
     case 94:
     {
-        textureOffsetYTransition.duration =
-            IntegerSource(*this, instruction, 8, 1U);
-        textureOffsetYTransition.mode =
-            (unsigned int)ReadInstructionInteger(instruction, 12);
-        textureOffsetYTransition.values[0] = textureOffsetY;
-        textureOffsetYTransition.values[1] =
-            FloatSource(*this, instruction, 16, 4U);
-        textureOffsetYTransition.values[2] = 0.0f;
-        textureOffsetYTransition.values[3] = 0.0f;
-        ResetScalarTransitionTimer(&textureOffsetYTransition);
+        const AnmVmTextureTransitionOperands &op = *reinterpret_cast<const AnmVmTextureTransitionOperands *>(instruction);
+        const float goal = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
+        AnmVmScalarTransition &transition = textureOffsetYTransition;
+        transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
+        transition.values[2] = 0.0f;
+        transition.values[3] = 0.0f;
+        transition.mode = op.mode;
+        transition.values[0] = textureOffsetY;
+        transition.values[1] = goal;
+        ResetScalarTransitionTimer(&transition);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }

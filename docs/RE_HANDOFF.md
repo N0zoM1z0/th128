@@ -72,14 +72,20 @@ slices; retain the current shape while tracing the shared spill slot.
 ## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,416/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,400/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-cold.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-scope.log).
+[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
 
+- **Texture transition order:** 93/94 now resolve the target float before
+  the duration. Both attain target widths and all six case-relative
+  fields. 84 now joins 101/114 at 87 B with both calls in place.
+  [Resolver and publication evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
+  Next check the distinct 58/79 and 113 resolver orders against
+  [their target calls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-operand-order-target.txt).
 - **Nine packed float setters:** 50/54/70/71/103/106/108/109/110 now
   have target case lengths and all 16 case-relative resolver fields.
   The cursor register still differs; moving the hold and rotation labels

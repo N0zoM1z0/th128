@@ -13,6 +13,33 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM texture transitions resolve the goal before the duration
+
+JP TH128 v1.00a / VC10 RTM `/GL`: opcodes 93/94 at `0x0045B592` and
+`0x0045B605` first resolve the float at record `+0x10`, then the integer
+at `+8`, then publish the transition and reset its timer. The previous
+source resolved duration first. Operand 10022 in either resolver consumes
+the selected VM RNG, so this is an observable evaluation order, not just
+an instruction-scheduling preference.
+
+The packed record and distinct X/Y publication recover **115 B and 119 B**
+and all six case-relative fields. Both allocation arms 101/114 keep their
+placements and 84 joins them at 87 B with resolver and malloc at `+35` and
+`+56`. The complete candidate is **13,400/13,604 B** with 460 fields and
+frame `0xBC`. The nearby 9/13 x87 inputs and case 83 XYZ-read order now
+agree with the target; case 19 still has the wrong scratch lane order.
+The cursor reload and exact table layout remain open.
+[Attested read order](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-transition-order-target.txt) ·
+[Initial call placement](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-transition-order-results.txt) ·
+[Selected publication control](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-split-y-results.txt) ·
+[Arithmetic residuals](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-split-y-arithmetic.txt).
+
+The cold owner equals the private candidate after binding every field.
+One cold build and 78 private relinks retain all 149 affected exact units;
+strict Update comparison still rejects the extent.
+[Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold-proof.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
+
 ## Nine ANM setters read their packed floating operands directly
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in `AnmVm::Update`, direct records for
@@ -128,6 +155,13 @@ x87 scheduling within the vector operations, not the number of named
 intermediates or the existence of the pair constructor.
 [Member controls](../.analysis/anm-interpreter-dispatch/view-record-next/member-refine-summary.txt),
 [product lifetime controls](../.analysis/anm-interpreter-dispatch/view-record-next/products-summary.txt).
+
+Factoring and materializing the Hermite polynomials independently moves
+the `3.0` field to `+0x14E` on the current link, two bytes earlier than the
+target. The candidates span 602–609 B and keep the `0x2C` frame; neither
+recovering the original operand order by source grouping nor naming a
+weight pair yields the complete owner.
+[Weight lifetime controls](../.analysis/anm-interpreter-dispatch/view-record-next/weight-lifetimes-results.txt).
 
 ## ANM view corner storage and raw transition copies affect different parts of the frame
 
