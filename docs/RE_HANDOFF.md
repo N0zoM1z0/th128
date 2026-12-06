@@ -106,8 +106,8 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
   [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
   [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
-- **ANM and options:** `anm-vm-update-frame` **14,024/13,604 B**,
-  **458/460** linked fields and aligned `0xC4/0xEC` frame. The explicit
+- **ANM and options:** `anm-vm-update-frame` **14,056/13,604 B**,
+  **460/460** linked fields by count and aligned `0xC4/0xEC` frame. The explicit
   script cursor recovers three independent **85/87 B** allocation arms
   (84/101/114), two cookie checks, and the frame read at `+0x90`.
   [Cursor proof](../.analysis/anm-interpreter-dispatch/child-resolver-next/cold-proof.txt).
@@ -119,11 +119,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   snapshot is relevant to the child opcodes and arithmetic destination calls.
   [Comparison proof](../.analysis/anm-interpreter-dispatch/branch-compare-next/cold-proof.txt).
   Opcode 40 has both RNG calls with one zero path and one common writeback.
-  Opcode 102 already had both of its draws. The 22 symbolic globals and
-  opcode `0x62`'s five case-relative calls are preserved. Opcodes 3/102
-  still share the archive load, callback and binder tail. Recover the
-  separate bind paths and the fifth child-spawn call next.
-  [RNG proof](../.analysis/anm-interpreter-dispatch/random-file-next/cold-proof.txt).
+  Opcodes 3/102 now each have their own default archive load and binder
+  call. All **123 B** of 3 pair with the target after register mapping,
+  including its four arm-relative fields. Case 102 is **239/238 B** with
+  both RNG draws, but a spilled divisor and shifted fields. The remaining
+  call-count differences are 90's missing child factory and 104's extra
+  integer resolver. The five case-relative calls of `0x62` are preserved.
+  [Archive and binder proof](../.analysis/anm-interpreter-dispatch/record-tail-next/cold-and-scope.log).
   `SpawnChildVm`/`CreateVm` now have
   exhaustive 14/18-field recipes; compare the head-registration result ABI
   rather than reworking the verified factory prefixes.

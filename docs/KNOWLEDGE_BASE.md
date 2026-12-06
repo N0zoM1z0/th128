@@ -13,6 +13,38 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM file opcodes keep their own archive load and binder call
+
+JP TH128 v1.00a, VC10 RTM `/GL`: give opcode 3 distinct fallback and
+current-resource branches, and put the non-null callback paths first in
+3 and 102. VC10 emits one binder call within each opcode rather than
+sharing one between them. Case 3 pairs with the target over **123 B**,
+including both integer/callback routes and all four arm-relative fields.
+EBX still carries the ESI cursor, and the final advance uses ECX instead
+of EDX. Case 102 has all ten direct fields and both RNG draws in target
+order, but is **239/238 B** with a spilled divisor and shifted fields.
+
+Update grows **14,024 → 14,056 B** and **458 → 460** fields; the two added
+identities are the second typed ASCII archive load and second sprite
+binder. The remaining call-count differences are the missing child
+factory in 90 and the extra integer resolver in 104. This does not make
+the extent, relocations or inline tables exact. The comparison and
+allocation arms retain their previous instruction sequences. Cases 74
+and 80 fold their final bit write and record advance, but following that
+edge reproduces both prior instruction sequences. The wait path's only
+instruction-shape change is 1 → 3 bytes of alignment padding. One cold
+build and 78 private relinks preserve all 149 affected exact units and
+the normalized Dispatch, Bullet EX, Card, dialogue and GUI Calc owners.
+[Proof](../.analysis/anm-interpreter-dispatch/record-tail-next/cold-and-scope.log),
+[consumer parity](../.analysis/anm-interpreter-dispatch/record-tail-next/scope-verified.txt).
+
+Branching on the callback alone leaves the binder shared. Changing
+102's resource selection too can split the archive and binder but folds
+an unrelated `SetEffectState` call. Direct sign branches in 3 without
+reordering callbacks recover the counts but not the observed branch
+order. [Controls](../.analysis/anm-interpreter-dispatch/record-tail-next/followup.txt),
+[late resource selection](../.analysis/anm-interpreter-dispatch/record-tail-next/select.txt).
+
 ## ANM Update's script cursor splits the three effect allocations
 
 JP TH128 v1.00a, VC10 RTM `/GL`: reload the current script record in the

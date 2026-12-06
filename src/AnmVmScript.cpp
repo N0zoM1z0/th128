@@ -1507,14 +1507,7 @@ AnmVmUpdateScriptLoop:
     {
         flags |= 1U;
         int fileIndex = ReadInstructionInteger(instruction, 8);
-        if (anmFileResolver == 0)
-        {
-            if ((instruction->flags & 1U) != 0)
-            {
-                fileIndex = ResolveIntegerOperand(fileIndex);
-            }
-        }
-        else
+        if (anmFileResolver != 0)
         {
             if ((instruction->flags & 1U) != 0)
             {
@@ -1522,14 +1515,18 @@ AnmVmUpdateScriptLoop:
             }
             fileIndex = anmFileResolver(this, fileIndex);
         }
-
-        AnmResource *fileResource = vm->resource;
-        if (fileIndex < 0)
+        else
         {
-            fileIndex = 0x139;
-            fileResource = GetDefaultAnmResource();
+            if ((instruction->flags & 1U) != 0)
+            {
+                fileIndex = ResolveIntegerOperand(fileIndex);
+            }
         }
-        BindAnmFile(fileResource, fileIndex);
+
+        if (fileIndex < 0)
+            BindAnmFile(GetDefaultAnmResource(), 0x139);
+        else
+            BindAnmFile(vm->resource, fileIndex);
         lastScriptFrame = timer070.current;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
@@ -1539,7 +1536,7 @@ AnmVmUpdateScriptLoop:
     {
         flags |= 1U;
         int fileIndex;
-        if (anmFileResolver == 0)
+        if (anmFileResolver != 0)
         {
             const int firstIndex = IntegerSource(*this, instruction, 8, 1U);
             const unsigned int variantCount =
@@ -1547,6 +1544,7 @@ AnmVmUpdateScriptLoop:
             const unsigned int randomValue =
                 g_AnmEffectRng.GetU32();
             fileIndex = firstIndex + (int)(randomValue % variantCount);
+            fileIndex = anmFileResolver(this, fileIndex);
         }
         else
         {
@@ -1556,7 +1554,6 @@ AnmVmUpdateScriptLoop:
             const unsigned int randomValue =
                 g_AnmEffectRng.GetU32();
             fileIndex = firstIndex + (int)(randomValue % variantCount);
-            fileIndex = anmFileResolver(this, fileIndex);
         }
 
         AnmResource *fileResource = vm->resource;
