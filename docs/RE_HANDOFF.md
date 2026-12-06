@@ -112,8 +112,10 @@ performed for these checkpoints.
   restores the separate alpha stores and early binary32 rounding;
   stack operands still differ. A real layer-30 caller recovers a
   `CreateVm` argument but regresses the executor, so keep it out of the
-  canonical cohort. Next compare the hidden result lifetime and actual
-  registered callback context. Use
+  canonical cohort. The [real registration cohort](../.analysis/gui-calc-owner/dialogue-release/peer-comparison-final.txt)
+  reproduces the 121 B initializer, 92 B chain helper, and 7 B callback;
+  it recovers ESP alignment in calc but moves the executor to 6,232 B.
+  Keep that cohort private while comparing the seven ring result slots. Use
   `scripts/repo-python scripts/compare-linked-function.py --unit gui-calc`.
 - **Other handoffs:** [ANM interpreter/Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),

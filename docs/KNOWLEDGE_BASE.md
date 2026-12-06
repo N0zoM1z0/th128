@@ -18748,6 +18748,37 @@ fast timer remain unchanged.
 [Opacity comparison](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-shape.txt),
 [cold parity](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-parity.txt).
 
+The `GuiStageState::Initialize` registration is needed to recover the
+callback ABI in the real caller graph. With `GuiConstruction.cpp` and
+an actual `GuiCalcCallback` body, the private link reproduces the full
+seven-byte callback at `0x00422D60` after its one `GdGuiCalc` REL32.
+The same wrapper without registration pushes EAX instead of ECX.
+`GdGuiCalc` grows from **5,032 to 5,140 B** and aligns ESP to eight;
+its first 38 B differ only in the frame immediate after replaying the
+one call (`0x44` vs `0x54`). Construction with the callback still
+unresolved does not recover alignment. Neither callback-only nor
+resource-only controls do so, and the `AnmVm::Update` frame is unchanged.
+[Registration audit](../.analysis/gui-calc-owner/dialogue-release/registration-gate.txt),
+[unbound control](../.analysis/gui-calc-owner/dialogue-release/constructor-unbound-audit.txt).
+
+With only the GUI registered caller, VC10 moves the callback address
+into `Chain::CreateAndRegisterCalc`, rather than keeping the DIR32
+operand in `Initialize`. Adding the real replay registration
+(`RibReplayMgr::Initialize`, priority 12) independently restores the
+callback field at `Initialize +0x3D`, as does the real game-thread startup
+registration (priority 11). Both give **121 B / 12 verified fields** with
+three ordinary differences: `PreloadAnm` receives the slot in EAX instead
+of ECX, and `Log` receives its receiver on the stack instead of ECX.
+The chain helper's **92 B / two fields** agree. Adding the maintained
+`AnmLoading.cpp` and `GameErrorContext.cpp` to the replay cohort resolves
+all three remaining bytes: the full **121 B initializer**, **92 B chain
+helper**, and **7 B callback** now agree in the same private link after
+all their fields are verified. The dialogue executor remains **6,232 B**,
+so these results do not replace the canonical contexts or add callback
+credit.
+[Peer comparison](../.analysis/gui-calc-owner/dialogue-release/peer-comparison-final.txt),
+[three ordinary bytes](../.analysis/gui-calc-owner/dialogue-release/initialize-three-bytes.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
