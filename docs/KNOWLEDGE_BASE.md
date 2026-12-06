@@ -18641,6 +18641,31 @@ the strict comparison rejects the linkage set. The backward jumps to the
 shared replay exit are still laid out differently.
 [Cold executor fields](../.analysis/gui-script-executor/route-canonical-balance.txt).
 
+The initial clock guard can branch directly to clock advancement without
+moving the dispatch. In the 6,204-byte executor, this restores the target
+`CMP [timer.current],reg`/`JL` opcode bytes and the five-byte slow-clock
+`FLD [gameSpeed]; FADD [currentF]` sequence. **Six ordinary bytes change,
+all target-correct**; the other bytes, all 320 fields, and the four physical
+tables stay unchanged. The manager operand still lives across the loop in
+EDI instead of being loaded inside `0x0F`, `0x10`, and `0x19`. In `0x19`,
+reading the script height explicitly after each lookup restores the read
+order, but VC10 still materializes the copied integer in a stack slot
+before `FILD`. Moving that conversion into the reader has no local benefit.
+[Cold byte audit](../.analysis/gui-script-executor/manager-lifetime/clock-entry-cold-parity.txt),
+[manager controls](../.analysis/gui-script-executor/manager-lifetime/manager-case-instructions.txt).
+Only the executor and its three direct support consumers were rebuilt;
+all four retain their prior strict frontier rejections.
+
+The executor's direct call at `0x00421CAA` is in the unfinished 5,438-byte
+`GdGuiCalc` owner (`0x004210B0`). It loads the dialogue from GUI `+0x5A1C`
+into ESI, passes it in ECX, and inlines the `+0x04` timer step on a zero
+return. The separate 33-byte Tick owner calls the executor at `0x004231C5`
+and calls the timer increment out of line. The GUI calc call is therefore
+a genuine caller-context lead, not a reason to replace the standalone Tick
+or to add a surrogate caller. Ghidra's xref listing misses the Tick edge;
+the attested bytes establish both calls.
+[Attested caller bytes](../.analysis/gui-script-executor/manager-lifetime/executor-call-bytes.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

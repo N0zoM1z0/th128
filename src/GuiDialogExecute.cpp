@@ -244,7 +244,9 @@ int GuiDialogScriptState::ExecuteScript() {
          ((g_GdInput210 & 1) && (unsigned int)g_GdHold18C[0] >= 20)))
         SetUpdateTimerCurrent(&dialog.timer018, reinterpret_cast<const DialogInstruction *>(dialog.script)->time);
 
-    if (reinterpret_cast<const DialogInstruction *>(dialog.script)->time <= dialog.timer018.current) do {
+    if (dialog.timer018.current < reinterpret_cast<const DialogInstruction *>(dialog.script)->time)
+        goto advanceClock;
+    do {
         const DialogInstruction &cmd = *reinterpret_cast<const DialogInstruction *>(dialog.script);
         AnmVm *lastSpeakerLine;
         // Keep independent cases in the observed dispatch layout.
@@ -642,6 +644,7 @@ int GuiDialogScriptState::ExecuteScript() {
         dialog.script += sizeof(*next) + next->operandSize;
     } while (reinterpret_cast<const DialogInstruction *>(dialog.script)->time <= dialog.timer018.current);
 
+advanceClock:
     ZunTimer &clock = dialog.timer018;
     clock.previous = clock.current;
     if (*clock.gameSpeed > (double)0.99f && *clock.gameSpeed < 1.01f) {
