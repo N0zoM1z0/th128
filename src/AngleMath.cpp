@@ -1,11 +1,8 @@
 #include "AngleMath.hpp"
+#include "AngleConstants.hpp"
 
-namespace
-{
-// The target stores binary32 pi/two-pi widened to double at these addresses.
-const double kPi = (double)3.1415927f;
-const double kTwoPi = (double)6.2831855f;
-}
+extern "C" const double kPi = (double)3.1415927f;
+extern "C" const double kTwoPi = (double)6.2831855f;
 
 float __stdcall NormalizeAngle(float angle)
 {

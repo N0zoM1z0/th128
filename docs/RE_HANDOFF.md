@@ -37,6 +37,10 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   table destinations. The 25 rank, difficulty and setter-receiver fields
   now use the replay family's `g_RibGameState`; no ordinary bytes moved.
   [Rank-state parity](../.analysis/enemy-extension-opcodes/card-cohort-next/rank-state-final.txt).
+  The real `AngleMath.cpp` pi constants now supply five steering fields
+  without moving code or tables. `0x138/139` still has 13 angle-slot
+  offset differences and is missing the reload before `SetVel1Global`.
+  [Steering proof](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt).
   Both vector-transition calls use the real 52 B `ResetTransitionTimer`
   with the owner in EAX. `0x12D/12F` is 307 B and
   places the reset at `+0x12F2`; `0x145/146` is 368/375 B and its call is

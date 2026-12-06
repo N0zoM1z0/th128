@@ -13,6 +13,43 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## Dispatch uses the real shared pi constants without moving code
+
+JP TH128 v1.00a, VC10 RTM `/GL`: use the widened `kPi` and `kTwoPi`
+from the real normal-COFF `AngleMath.cpp` in the polar and random-steering
+cases. On top of the real reset and replay-state bindings, this changes
+only five literal field identities (`+0x16FD/+0x1715/+0x1723/+0x201A/+0x209F`).
+All five payloads match the original binary64 words. The full **18,784 B**
+owner keeps all **838** field positions, all ordinary bytes, the selector,
+and the **70/155** positioned main destinations. The literal fields still
+sit at different coordinates from the target, so the owner is not exact.
+Exporting the provider alone changes no fields; replacing only the
+random-steering uses binds two fields. This differs from the earlier
+18,768 B control and does not inherit its table regressions. The cold
+Dispatch matches the private result including EH and unwind metadata.
+The affected scope preserves all 110 linked exact owners and all three
+normal-COFF angle owners; nine COFF literal fields were payload-checked.
+[Cold proof](../.analysis/enemy-extension-opcodes/steer-frame-next/cold-and-scope.log),
+[scope](../.analysis/enemy-extension-opcodes/steer-frame-next/verified-scope.txt),
+[consumer parity](../.analysis/enemy-extension-opcodes/steer-frame-next/consumer-parity.txt).
+
+`0x138/139` is **644/646 B**. Pairing all 184 candidate instructions in
+order, replaying 32 fields and checking the common exit leaves 13 one-byte
+stack-offset differences: the angle scratch uses `ESP+0x14` instead of
+`ESP+0x18`. The only missing instruction is `MOV EAX,EDI` before
+`SetVel1Global`, not the reload before `ResetTimer`. Named vector
+initializers and `memcpy` don't recover it; copying the end vector into
+the start vector gets 646 B but regresses the `0x25B` proof and the steering
+body. [Case proof](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt),
+[controls](../.analysis/enemy-extension-opcodes/steer-frame-next/case-inventory.txt).
+
+In `0x131`, moving the default angle load into its own false arm gets
+541/547 B and increases the paired-byte agreement, but leaves only 26
+positioned destinations in the full owner. Staging the chosen angle
+instead keeps all 70, grows the arm to 553 B and loses 13 matching bytes
+in `0x263`. Neither control was retained.
+[Polar branch controls](../.analysis/enemy-extension-opcodes/steer-frame-next/polar-control-audit.txt).
+
 ## ECL Run passes its context in EAX for both integer lvalue calls
 
 JP TH128 v1.00a, VC10 RTM `/GL`: reuse `EclRunLocalPtr` in

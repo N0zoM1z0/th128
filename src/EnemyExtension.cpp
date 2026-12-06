@@ -2,6 +2,7 @@
 #include "EnemyExtension.hpp"
 #include "EnemyFrame.hpp"
 #include "AngleMath.hpp"
+#include "AngleConstants.hpp"
 #include "AnmHelpers.hpp"
 #include "AnmManager.hpp"
 #include "AsciiInfCore.hpp"
@@ -130,8 +131,6 @@ extern void CancelBulletsForDialog();                            // 0x0040C9F0
 extern void FinishRecordedStage();                              // 0x00438030
 
 namespace {
-const double kHalfTurn = (double)3.1415927410125732f;
-const double kFullTurn = (double)6.2831854820251465f;
 
 __forceinline EnemyExtensionActor *FindExtensionEnemy(int id)
 {
@@ -1191,12 +1190,12 @@ case 0x14b:
 
     EmVec2 start = { motion.angle, motion.speed };
     const float difference = start.x - goal.x;
-    if (fabs((double)difference) >= kHalfTurn)
+    if (fabs((double)difference) >= kPi)
     {
         if (goal.x > start.x)
-            start.x = (float)(start.x + kFullTurn);
+            start.x = (float)(start.x + kTwoPi);
         else
-            goal.x = (float)(goal.x + kFullTurn);
+            goal.x = (float)(goal.x + kTwoPi);
     }
     transition.duration = ReadEnemyIntArg(0, this);
     transition.SetVel0Global();
@@ -1441,19 +1440,19 @@ case 0x139:
     }
     else if (current.pos.x > boundsCenterX + xMargin)
     {
-        angle = NormalizeAngle((float)(Ow16RandAngle() / 3.0 + kHalfTurn));
+        angle = NormalizeAngle((float)(Ow16RandAngle() / 3.0 + kPi));
     }
     else if (current.pos.x < g_EnemyFramePlayer->position.x)
     {
         angle = (float)(Ow16RandAngle() * 0.25);
         if (g_Ow16Rng.GetU16() % 3 == 0)
-            angle = (float)(angle + kHalfTurn);
+            angle = (float)(angle + kPi);
     }
     else
     {
         angle = (float)(Ow16RandAngle() * 0.25);
         if (g_Ow16Rng.GetU16() % 3 != 0)
-            angle = (float)(angle + kHalfTurn);
+            angle = (float)(angle + kPi);
     }
 
     const double yMargin = boundsHeight * 0.25;
