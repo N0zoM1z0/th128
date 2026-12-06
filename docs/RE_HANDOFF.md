@@ -19,32 +19,26 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [infinite-packet cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/canonical-whole-switch.txt)
-  has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
-  all 360 selector bytes, all 155 entries in target order, and 92 B of
-  absolute case-span residual. The full comparison still rejects.
-  `0x263` and `0x266` match **418/422 B** and **390/394 B** after
-  replaying five and six linked fields. In both, only the final jump
-  displacement differs, by +3 B. Reading
-  the opcode directly recovers the EAX/ECX split and leaves two stack-slot
-  differences in the first 114 B of `0x141/143`, down from 18.
-  `0x110` now has the target's world path first: its first 73 B agree
-  locally, with four fields and the exit verified. Only 67 bytes inside
-  that case changed. The raw factory path still leaves `0x110` at 129/130 B.
-  The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
-  leaves two ordinary differences in `0x112` with all five fields in
-  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/local-101.txt)
-  still agree after replaying its five call fields. Its three backward jumps
-  retain the exact displacements to the literal, frame and negative
-  entries in `0x100/118`, whose body still differs at 725/729 B. This is
-  not a whole-function match. `0x10E`, `0x104` and `0x20E` keep their
-  spans. Keep the short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [infinite-packet replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/scoped-replay.log)
-  covered all 7 contexts / 25 units consuming `EnemyExtension.cpp`: five
-  exact owners pass and 20 frontiers remain rejected.
-  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/private-parity.txt)
-  verifies all 18,788 dispatcher bytes, 838 fields, and the physical tables
-  against the private trial. No exact ledger changes.
+  The [joint cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/whole-switch.txt)
+  reaches **18,784 B**, frame `0x470`, 838 aggregate fields, and the
+  target selector bytes and entry order. Case-span residual is 72 B.
+  The full comparison still rejects exhaustive linked fields; equal
+  size and field count are not exactness. The genuine renderer and
+  cancel callers recover all **422 B** of `0x263` and **394 B** of
+  `0x266` after positioned fields, including their raw jumps. The four
+  circle-cancel arms agree in full. The [relative spawn audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/relative-audit.txt)
+  verifies 18 positioned fields in 729 B, with five ordinary stack-slot
+  differences and one exit displacement one byte too far. All
+  [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/local-101.txt)
+  and the three backward entry displacements still agree. Keep the
+  short `0x265` exit and separate `0x20B`/`0x19E` calls.
+- **The affected replay is complete.** The [dispatcher replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/scoped-replay.log)
+  and [remaining consumers](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/other/scoped-replay.log)
+  covered only the 16 direct contexts / 66 units consuming the changed
+  sources and recipe. All 41 exact owners pass; 25 units remain frontiers.
+  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/private-parity.txt)
+  verifies all 18,784 bytes and 838 fields against the private trial by
+  replaying only 127 moved diagnostic anchors. No ledger changes.
 - **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
   lookup order position the first 11 calls. Within the first 259 B, only
   two resource stack references differ after replaying eight fields.
@@ -55,7 +49,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/scoped-replay.log
+tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/other/scoped-replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -64,30 +58,21 @@ performed for these checkpoints.
 
 ## Useful next checks
 
-- **Spawn operands:** the [local tagged pop](KNOWLEDGE_BASE.md#local-tagged-payload-keeps-the-spawn-gains-without-the-mesh-eh-stores)
-  avoids the remote EH regression. Its remaining spawn differences are
-  three commuted base/index encodings in `0x10E`, one in `0x104`, and three
-  reloads from the `+0x14` instead of `+0x18` instruction slot. The
-  [separate payload and tag offsets](KNOWLEDGE_BASE.md#separate-payload-and-tag-offsets-recover-the-three-shared-spawn-entries)
-  recover all three shared destinations. Preserve the complete `0x101`
-  bytes while fixing the `0x100/118` projection and shared decode.
-- **Laser origin and exit:** `0x25B` retains its 500 B span. The
-  [region audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-regions.txt)
-  matches its 177 B setup/fixed prefix and 244 B packet tail. Only 20
-  ordinary bytes in moving X and the final exit displacement differ.
-  Keep the line packet separate; using the same helper for all four
-  regresses allocation.
-  The [real cancel caller cohort](KNOWLEDGE_BASE.md#real-player-calls-recover-both-laser-cancel-abis)
-  removes the three circle-cancel excess bytes and recovers both cancel
-  helpers. It is not maintained: C2 sees a preliminary `+136` distance
-  and widens the `0x265` exit, replacing those three bytes. Preserve the
-  short `0x265` exit while improving the linked case shapes.
-- **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
-  aligns all 18 fields in the **729 B** relative spawn arm, leaving six
-  ordinary byte differences plus one mapped exit displacement. The shared
-  frame/negative/literal paths agree for 114 B, and `0x101` remains locally
-  equal. Do not substitute that link for the maintained context. The saved
-  instruction slot and `0x1C8` Y spill remain open. In the
+- **Line packet and exit:** the [cold coordinate audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/line-to-exit-drift.txt)
+  isolates the one-byte shared-return drift to `0x25A` (446/445 B).
+  Thirty-seven following mapped cases have the target length but start
+  one byte late. Recover line origin lifetimes rather than changing the
+  return or table padding. Avoid sharing its helper with all four arms.
+  `0x25B` has 24 ordinary differences and no exit difference in the joint
+  link. The cancel-only context widens `0x265`; the maintained joint
+  source keeps it short without deleting `0x11B` work.
+- **Spawn and output slots:** the [slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt)
+  ties the relative projection's remaining ordinary differences to the
+  saved instruction and scratch slots at `+0x14/+0x18`, not to operand
+  arithmetic. `0x11B` fallback uses a separate wrong slot; `0x1C8`'s Y
+  still spills as a qword. Preserve the four getter calls in `0x11B`,
+  the two in `0x1C8`, and the shared continuations into `0x101`.
+- **Steering:** `0x141/143` remains 650/668 B. In the
   [steering trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary),
   a memory reload survives register allocation but `MscClean` forwards it
   to a self-copy and removes it. All 14 lowered setter calls exclude EAX

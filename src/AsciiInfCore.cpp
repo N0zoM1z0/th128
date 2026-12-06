@@ -60,21 +60,11 @@ int AsciiInfCore::DrawLayer(int targetLayer)
                 reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
                 if (curViewport != 0)
                 {
-                    g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[0];
-                    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
-                    g_SupervisorMini.device->vtbl->SetViewport(
-                        g_SupervisorMini.device,
-                        g_SupervisorMini.currentViewport->d3dViewport);
-                    g_SupervisorMini.currentViewportIndex = 0;
+                    g_SupervisorMini.SetViewport(0);
                 }
                 else
                 {
-                    g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-                    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
-                    g_SupervisorMini.device->vtbl->SetViewport(
-                        g_SupervisorMini.device,
-                        g_SupervisorMini.currentViewport->d3dViewport);
-                    g_SupervisorMini.currentViewportIndex = 1;
+                    g_SupervisorMini.SetViewport(1);
                 }
             }
             DrawEntry(e);
@@ -83,12 +73,7 @@ int AsciiInfCore::DrawLayer(int targetLayer)
     if (curViewport != 0)
     {
         reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
-        g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-        reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
-        g_SupervisorMini.device->vtbl->SetViewport(
-            g_SupervisorMini.device,
-            g_SupervisorMini.currentViewport->d3dViewport);
-        g_SupervisorMini.currentViewportIndex = 1;
+        g_SupervisorMini.SetViewport(1);
     }
     return 1;
 }
@@ -173,12 +158,7 @@ int AsciiInfCore::DrawLayer1()
     reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
     DrawLayer(1);
     reinterpret_cast<AnmManager *>(g_AnmManagerMini)->FlushSpriteBatch();
-    g_SupervisorMini.currentViewport = &g_SupervisorMini.viewports[1];
-    reinterpret_cast<th128::SceneRenderCamera *>(g_SupervisorMini.currentViewport)->Apply3DView();
-    g_SupervisorMini.device->vtbl->SetViewport(
-        g_SupervisorMini.device,
-        g_SupervisorMini.currentViewport->d3dViewport);
-    g_SupervisorMini.currentViewportIndex = 1;
+    g_SupervisorMini.SetViewport(1);
     return 1;
 }
 
