@@ -10249,6 +10249,36 @@ the aligned Update callee. Don't add artificial alignment or scratch data.
 [Mode-1 body and ABI](../.analysis/anm-interpreter-dispatch/update-caller-shape/mode1-full.txt),
 [caller and mode-1 controls](../.analysis/anm-interpreter-dispatch/update-caller-shape/).
 
+### ANM Update links pause, RNG and vector inputs by symbol
+
+JP v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the maintained
+source binds all 22 pause-state, UI/effect RNG, default-anchor and
+position-offset references, including the verified vector addends. Opcode
+56 loads both target anchors independently before publishing `viewFlags`;
+its 70 B transfer still assigns different registers. Opcode 98 retains
+all five call fields in case-relative positions through the corner builder
+and normalization. The candidate is **13,796/13,604 B**, **456/460** linked
+fields (formerly 434 candidate fields). Its full aligned `0xC4` body,
+tables and field identities agree between private and cold links, but the
+linked Oracle still rejects the target extent and the field placements
+still differ. No exact credit. Scoped verification retained all 149
+existing exact owners, with two cold linked contexts and 77 receipt-backed
+private relinks. Eight normal-COFF comparisons remain frontiers; no new
+canonical receipts were issued for the private contexts.
+
+The target's 460-field total includes two additional DIR32 loads at
+`+0x84D/+0x937`: opcodes 3/102 read `g_AsciiStartup->resource` at owner
+`+0x1C894` on the negative-script fallback. These are declared in the
+manifest but are not yet symbolic in source. The full target audit covers
+340 instruction fields and all 120 DWORDs of the two tables. The generic
+child helper already receives a hidden result pointer on the stack and
+returns it in EAX (`RET 0x10`); the remaining interpreter problem is the
+folded fifth call and its slot, not a missing pointer in the callee ABI.
+
+Evidence: `.analysis/anm-interpreter-dispatch/symbolic-lanes-next/`
+(`cold-parity.txt`, `cold-lanes.txt`, `target-address-inventory-complete.txt`,
+`spawn-child-current-abi.txt`, `retained-replay.log`, `scope-audit.txt`).
+
 ### Child IDs, wait handling and geometry in the ANM interpreter
 
 Opcodes 96/97 pass the produced `AnmId` into lookup and write the child's

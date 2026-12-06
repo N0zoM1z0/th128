@@ -76,9 +76,14 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   checked, and the separately exact 33 B `gui-dialog-tick` passed again.
   [Cold diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt),
   [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
-- **ANM and options:** `anm-vm-update-frame` **13,772/13,604 B** uses
-  alignment already; the frame is `0xC4/0xEC`. Opcode `0x62` has all five
-  case-relative call fields. Its `anm-vm-view-corners-dispatch` callee
+- **ANM and options:** `anm-vm-update-frame` **13,796/13,604 B**,
+  **456/460** linked fields and aligned `0xC4/0xEC` frame. The 22 symbolic
+  pause-state, RNG and vector references all have the target identities and
+  addends. Opcode `0x62` retains five case-relative call fields. Next try
+  the typed `AsciiStartup::resource` fallback for opcodes 3/102 and recover
+  the folded fifth child-spawn call and its result slot.
+  [Cold parity](../.analysis/anm-interpreter-dispatch/symbolic-lanes-next/cold-parity.txt).
+  The `anm-vm-view-corners-dispatch` callee
   now has an eight-field linked recipe (**96/104 B**); mode 1 still needs
   the register inputs and paired trig. `anm-resource-create-vm` and
   `player-options-rebuild` remain frontiers. Follow the factory's hidden

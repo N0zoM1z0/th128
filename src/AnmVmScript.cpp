@@ -1201,6 +1201,17 @@ AnmId AnmVm::RegisterUiVmAtHead()
     return result;
 }
 
+struct AnmPauseStateView
+{
+    unsigned char unknown000[0x60];
+    unsigned int flags;
+};
+extern AnmPauseStateView *g_AnmPauseState; // 0x004B8954
+extern Rng g_AnmUiRng; // 0x004D2AD8
+extern Rng g_AnmEffectRng; // 0x004D2AE0
+extern ZunVec3 g_AnmDefaultViewAnchor; // 0x004D2E54
+extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
+
 // Partial reconstruction of the 13,604-byte per-VM update owner at
 // 0x00459D90. This source mapping is not an exact match: the remaining target
 // branches, ordering and side effects still require full control-flow review.
@@ -1230,11 +1241,8 @@ int AnmVm::Update()
 
     if ((stateFlags & 0xC0U) == 0x40U)
     {
-        const void *stageState =
-            *reinterpret_cast<void *const *>(0x004B8954);
-        if (stageState != 0 &&
-            (*reinterpret_cast<const unsigned char *>(
-                reinterpret_cast<const unsigned char *>(stageState) + 0x60) & 2U) != 0)
+        const AnmPauseStateView *stageState = g_AnmPauseState;
+        if (stageState != 0 && (stageState->flags & 2U) != 0)
         {
             // The target jumps past the normal speed-restoration block on
             // this frozen-stage edge.
@@ -1523,7 +1531,7 @@ AnmVmUpdateScriptLoop:
             const unsigned int variantCount =
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
             const unsigned int randomValue =
-                reinterpret_cast<Rng *>(0x004D2AE0)->GetU32();
+                g_AnmEffectRng.GetU32();
             fileIndex = firstIndex + (int)(randomValue % variantCount);
         }
         else
@@ -1532,7 +1540,7 @@ AnmVmUpdateScriptLoop:
             const unsigned int variantCount =
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
             const unsigned int randomValue =
-                reinterpret_cast<Rng *>(0x004D2AE0)->GetU32();
+                g_AnmEffectRng.GetU32();
             fileIndex = firstIndex + (int)(randomValue % variantCount);
             fileIndex = anmFileResolver(this, fileIndex);
         }
@@ -1727,12 +1735,9 @@ AnmVmUpdateScriptLoop:
     case 56:
     {
         viewMode = IntegerSource(*this, instruction, 8, 1U);
+        viewReferenceA = g_AnmDefaultViewAnchor;
+        viewReferenceB = g_AnmDefaultViewAnchor;
         viewFlags = ReadInstructionInteger(instruction, 12);
-
-        viewReferenceA.x = *reinterpret_cast<const float *>(0x004D2E54);
-        viewReferenceA.y = *reinterpret_cast<const float *>(0x004D2E58);
-        viewReferenceA.z = *reinterpret_cast<const float *>(0x004D2E5C);
-        viewReferenceB = viewReferenceA;
 
         if ((flags & 0x200U) == 0)
         {
@@ -1869,11 +1874,11 @@ AnmVmUpdateScriptLoop:
         const int duration = IntegerSource(*this, instruction, 8, 1U);
         positionTransition.duration = duration;
 
-        const float *reference = reinterpret_cast<const float *>(0x004D2E54);
+        const ZunVec3 &reference = g_AnmDefaultViewAnchor;
         // The target copies these transition lanes as raw dwords; memcpy
         // preserves the bitwise stores instead of routing them through x87.
-        memcpy(&positionTransition.values[6], reference, sizeof(float) * 3);
-        memcpy(&positionTransition.values[9], reference, sizeof(float) * 3);
+        memcpy(&positionTransition.values[6], &reference, sizeof(reference));
+        memcpy(&positionTransition.values[9], &reference, sizeof(reference));
         positionTransition.mode =
             (unsigned int)ReadInstructionInteger(instruction, 12);
 
@@ -2267,7 +2272,7 @@ AnmVmUpdateScriptLoop:
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
             value = limit == 0
                 ? 0
-                : reinterpret_cast<Rng *>(0x004D2AD8)->GetU32() % limit;
+                : g_AnmUiRng.GetU32() % limit;
         }
         else
         {
@@ -2275,7 +2280,7 @@ AnmVmUpdateScriptLoop:
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
             value = limit == 0
                 ? 0
-                : reinterpret_cast<Rng *>(0x004D2AE0)->GetU32() % limit;
+                : g_AnmEffectRng.GetU32() % limit;
         }
         *IntegerDestination(*this, instruction) = (int)value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
@@ -2293,7 +2298,7 @@ AnmVmUpdateScriptLoop:
             {
                 limit = ResolveFloatOperand(limit);
             }
-            value = reinterpret_cast<Rng *>(0x004D2AD8)->GetFloat(limit);
+            value = g_AnmUiRng.GetFloat(limit);
         }
         else
         {
@@ -2301,7 +2306,7 @@ AnmVmUpdateScriptLoop:
             {
                 limit = ResolveFloatOperand(limit);
             }
-            value = reinterpret_cast<Rng *>(0x004D2AE0)->GetFloat(limit);
+            value = g_AnmEffectRng.GetFloat(limit);
         }
         float *destination = FloatDestination(*this, instruction);
         *destination = value;
@@ -2510,11 +2515,9 @@ AnmVmUpdateAfterScript:
 
         if ((flags & 0x4000U) != 0)
         {
-            const float *stageOffset =
-                reinterpret_cast<const float *>(0x004D338C);
-            position.x += stageOffset[0];
-            position.y += stageOffset[1];
-            position.z += stageOffset[2];
+            position.x += g_AnmPositionOffset.x;
+            position.y += g_AnmPositionOffset.y;
+            position.z += g_AnmPositionOffset.z;
         }
     }
 
