@@ -14,6 +14,36 @@ See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory. Historical measurements are snapshots, not current acceptance
 authority.
 
+## Shared offset construction recovers the complete `0x25B` case
+
+JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
+result for the moving infinite-laser origin, rather than snapshotting
+X separately. The cold `EnemyExtensionData::Dispatch` now matches the
+entire **500 B `0x25B` case** after replaying its six verified fields.
+All branch bytes, including the exit to `+0x453C`, agree without replay.
+The dispatcher is still a frontier, not an exact ledger entry.
+[Complete case comparison](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/scoped-cold.log).
+
+Read-only VC10 traces show the old `0x25B` tuple loads world X first,
+while the shared-vector form loads offset X first, already at RVA
+`0x126690` before `CodegenUpdate`. Schedule folds the second operand
+into FADD; it does not choose which X is loaded first. Each traced link
+reproduces its complete corresponding **18,784 B / 838-field** image.
+[Old trace parity](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/precodegen-parity.txt),
+[new trace parity](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/fixed-trace-parity.txt).
+
+The whole owner retains its physical tables and all field positions and
+identities. Verified literal storage moves account for 45 of 77 changed
+raw bytes. Of the 32 ordinary changes, 20 fix `0x25B`; the other 12
+reverse the Y/Z operand order in `0x13C/13D`, increasing that case's
+residual from 10 to 21 bytes. The `0x25A` packet tail and the `0x263` /
+`0x266` arms still agree. The separate predicate and full packet-helper
+controls did not close `0x25A`; the latter regressed its verified tail
+and the other laser cases. Do not replace the maintained layout with
+those trials.
+[Full owner delta](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/cold-delta-audit.txt),
+[line and sibling controls](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/line-controls-audit.txt).
+
 ## The boss registration bit restores the `0x19C` byte test
 
 JP v1.00a, VC10 RTM `/GL`: in `EnemyExtensionData::Dispatch`, naming

@@ -424,13 +424,7 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
     }
     else
     {
-        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const float x = offset.x;
-        const EnemyShooterPosition point = {
-            x + enemy.current.pos.x,
-            offset.y + enemy.current.pos.y,
-            offset.z + enemy.current.pos.z
-        };
+        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
         memcpy(&packet.start, &point, sizeof(point));
     }
 }

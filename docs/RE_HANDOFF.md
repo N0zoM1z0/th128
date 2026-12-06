@@ -26,20 +26,23 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [table audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-positioned.txt)
   still has **62/155** positioned destinations. The case-span residual
   remains 70 B, and the full comparison still rejects exhaustive linked
-  fields. The **445 B** `0x25A`, **422 B** `0x263`, **394 B** `0x266`
-  and common return at `+0x453C` keep their previous boundaries. The
+  fields. The whole **500 B** `0x25B` case now agrees after six fields,
+  including unchanged raw branches. The **445 B** `0x25A`, **422 B**
+  `0x263`, **394 B** `0x266` and common return at `+0x453C` keep their
+  previous boundaries. The
   [relative spawn audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/relative-audit.txt)
   verifies 18 positioned fields in 729 B and now a matching exit, with
   five stack bytes and one SIB byte remaining. All
   [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/local-101.txt)
   and its three backward entry displacements still agree. Keep the
   short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **Scoped replay:** [15 directly affected contexts / 36 units](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold.log)
-  for `src/EnemyExtension.cpp` and `src/EnemyExtension.hpp`: [all 13
-  accepted owners stay exact](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-final-gate.txt),
-  23 frontiers still reject. [Full dispatcher parity](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-arm.txt)
-  verifies all 18,784 raw bytes, physical tables and 838 field records
-  against the private trial. No exact ledger changes.
+- **Scoped replay:** [seven directly affected contexts / 25 units](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/scoped-cold.log)
+  for the `src/EnemyExtension.cpp` change: [all five accepted owners stay
+  exact](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt),
+  and the 20 frontiers still reject. Full dispatcher cold/private parity
+  covers 18,784 raw bytes, the physical tables and 838 field records. The
+  curve initializer also retains its 1,566 B/28-field comparison and 18 B
+  callback. No exact ledger changes.
 - **Item pickup `0x00429120`:** `src/ItemWave1.cpp` now calls the real
   rank, option, popup and sound providers. The
   [item cohort](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt)
@@ -60,7 +63,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold.log
+tail -30 .analysis/enemy-extension-opcodes/infinite-moving-x-next/scoped-cold.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -74,8 +77,10 @@ performed for these checkpoints.
   [packet tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-tail-exchange-private-gate.txt)
   without moving any fields or tables. The depth compare still precedes
   the command copy. Binding the origin early fixes the ordering but
-  merges both branches' stores; keep pursuing the real depth dependency.
-  `0x25B` has 20 moving-X differences and a matching exit.
+  merges both branches' stores. The [moving-path audit](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/cold-line-regions.txt)
+  also shows all 71 B after the initial offset LEA agree; the candidate
+  computes that LEA before JNZ instead of in the moving branch. Recover
+  the depth and branch-local address lifetimes without moving the tail.
 - **Popup and options:** the genuine `UpdateAnmVmArray` call to the
   ANM interpreter recovers the indicator's ECX/EAX inputs with the real
   rebuild and item owners linked. The
