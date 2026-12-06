@@ -22,11 +22,10 @@ Use the attested local `scripts/ghidra.py` for target queries. Keep heavy
 jobs serial; the Wine/Ghidra launchers take the repository lock and restrict
 CPU affinity. See [shared tools](SHARED_TOOLS.md) for the local setup.
 
-The dialogue record checkpoint below follows dispatcher/laser checkpoints
-`b8f4ccc` and `904e607`. None touches the pre-existing modified
-`probes/ecl-vm-run-context.cpp` or untracked `src/` and `probes/` drafts.
-Review those separately; do not bulk-stage them. A local commit does not
-establish a push.
+The current dispatcher provider context and dialogue record checkpoints
+leave the pre-existing modified `probes/ecl-vm-run-context.cpp` and untracked
+`src/` and `probes/` drafts untouched. Review those separately; do not
+bulk-stage them. A local commit does not establish a push.
 
 ## Working baselines and next checks
 
@@ -34,13 +33,15 @@ Measurements below are from the cited checkpoints, not freshly rebuilt in
 this handoff. Sizes are candidate/target unless stated otherwise.
 
 - **`enemy-extension-dispatch` — `EnemyExtensionData::Dispatch`:**
-  **18,784/18,784 B**, frame `0x470`, **316/838** positioned fields and
-  **62/155** matching main-table destinations. Strict comparison still
-  rejects the fields. Case `0x25B` matches all 500 B after six fields,
-  including raw branches. In `0x25A`, keep the 180 B tail and 71 B moving
-  path after the initial LEA. Recover packet copy before depth comparison
-  and the offset LEA inside the moving branch after `JNZ`.
-  [Dispatcher and laser notes](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/NEXT.md).
+  **18,784/18,784 B**, frame `0x470`, **366/838** positioned fields and
+  **69/155** matching main-table destinations with real popup, replay,
+  item and interpolation providers. `0x217` matches all 33 B after three
+  call fields; earlier proofs for `0x101`, `0x25B`, `0x263`, `0x266` and
+  the `0x25A` tail still hold. Strict comparison rejects whole-owner
+  fields. Next recover the depth read after the packet copy in `0x25A`
+  and branch-local offset LEA, or the receiver reloads in `0x141/143`
+  (650/668 B). [Cold case checks](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/cold-cases.txt),
+  [scoped replay](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/scoped-cold.log).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
   normal-COFF `AnmVm::AnmVm` boundary. The [last dispatcher replay](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt)

@@ -20153,6 +20153,21 @@ positioned fields. The larger cohort is not better overall.
 [maintained item control](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-interp-controls.log),
 [table and field audit](../.analysis/enemy-extension-opcodes/popup-provider-cut/real-option-cohort-table-audit.txt).
 
+The current **canonical dispatcher context** adds the four real support
+objects `MotionPopupHelpers`, `ReplayStageReset`, `ItemWave1`, and `AnmInterp`
+with their existing profiles. With the later boss and infinite-laser
+source fixes, the cold link reaches **366/838** positioned fields (316
+before), and **69/155** matching main destinations (62 before). Nine slots
+improve; `0x134/136` and `0x135/137` start one byte early. `0x217` matches
+all 33 B after its three calls, including the raw exit. The verified
+`0x101`, `0x25B`, `0x263`, `0x266`, and `0x25A` tail remain intact. One
+context / nine units cold-replayed: four existing exact passes and five
+frontier rejects, including the whole dispatcher. The shared sources and
+other consumer contexts did not change; no new exact credit.
+[Whole-owner parity and case diagnostics](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/cold-cases.txt),
+[table slot roles](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/changed-slot-roles.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/scoped-cold.log).
+
 The single genuine `UpdateAnmVmArray` body (`0x0045D330`) is sufficient;
 removing only it from the interpolation object returns to 18,864 B /
 840 fields and a 138 B `0x10D`. The isolated array owner still matches
