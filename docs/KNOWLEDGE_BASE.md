@@ -3834,13 +3834,18 @@ strict oracle rejects the extent. Factoring the actor snapshot or
 keeping the position ID alive through its lookup is byte-identical.
 Keeping both the position and history IDs alive changes nine ordinary
 bytes and moves one manager load; it does not change the size.
-Separating stage bonus calculation from publication does give a local
-proof: storing `initialBonus` before `bonus` changes exactly two bytes,
-positions the **85 B** range `0x0040E15A..0x0040E1AE` after checking three
-difficulty fields, and leaves all 63 normalized fields and both tables
-unchanged. This remains a private control.
-[Bonus block](../.analysis/enemy-extension-opcodes/card-provider-next/bonus-block-proof.txt),
-[cold proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt),
+Separating calculation from publication writes `initialBonus` before
+`bonus`; nonmatching stages still jump directly to the initial-bonus clamp.
+Ordering the early-return stage group first places the second switch arms
+in target order. Together these recover **194 B** at target/candidate
+`+0x3EA` and **157 B** at target `+0x4E9` / candidate `+0x4E8` after
+verifying 12 linked fields. The two return epilogues still differ: the
+candidate restores ESI early and pops EDI/EBX before the switch. Four
+second-table destinations are one byte early and the early-return arm is
+two bytes late. The extent remains 1,492 B; no exact credit.
+[Stage blocks and both tables](../.analysis/enemy-extension-opcodes/card-provider-next/stage-tail-proof.txt),
+[ordered cold/private parity](../.analysis/enemy-extension-opcodes/card-provider-next/ordered-parity.txt),
+[factory-result proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt),
 [table positions](../.analysis/enemy-extension-opcodes/card-provider-next/table-destinations.txt).
 
 One cold context and three private relinks retain exact `AddScore` and

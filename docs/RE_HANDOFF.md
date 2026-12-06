@@ -54,11 +54,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [scoped replay](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-scope.log).
 - **`card-start` — `CardInfActions::Start`:** **1,492/1,496 B**, 63 fields.
   Six named `AnmId` results restore all target stack reads. The three other
-  factory results are discarded as before. Both selector payloads agree;
-  the absolute destinations and ordinary code are still nonexact. Next
-  compare the position-VM manager load and the child-loop exits. The
-  `card-finish` sibling is unchanged at **374/398 B**; `score-add` stays exact.
-  [Cold/private proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt).
+  factory results are discarded as before. Initial bonus is written before
+  current bonus; the second switch's physical arm order is restored. Two
+  late spans (**194 B** and **157 B**) agree after replaying 12 fields.
+  Next recover the early register restores, second-table destinations,
+  and pre-switch register choices. `card-finish` is **374/398 B**;
+  `score-add` stays exact.
+  [Stage proof](../.analysis/enemy-extension-opcodes/card-provider-next/stage-tail-proof.txt).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
   normal-COFF `AnmVm::AnmVm` boundary. The [last dispatcher replay](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt)

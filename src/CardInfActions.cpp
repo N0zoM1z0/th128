@@ -133,21 +133,27 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
     FindCardChild(ResolveCardVm(manager, &card->positionVmId), 0x9D)->integerVariables[2] = durationFrames;
     card->bonusDurationFrames = durationFrames;
 
+    int startingBonus;
     switch (g_CurrentReplayStage)
     {
     case 0: case 1: case 6: case 11:
-        card->bonus = card->initialBonus = (g_Difficulty + 1) * 100000;
+        startingBonus = (g_Difficulty + 1) * 100000;
         break;
     case 2: case 4: case 7: case 9: case 12: case 14:
-        card->bonus = card->initialBonus = (g_Difficulty + 2) * 100000;
+        startingBonus = (g_Difficulty + 2) * 100000;
         break;
     case 3: case 5: case 8: case 10: case 13: case 15:
-        card->bonus = card->initialBonus = (g_Difficulty + 3) * 100000;
+        startingBonus = (g_Difficulty + 3) * 100000;
         break;
     case 16:
-        card->bonus = card->initialBonus = 500000;
+        startingBonus = 500000;
         break;
+    default:
+        goto clampBonus;
     }
+    card->initialBonus = startingBonus;
+    card->bonus = startingBonus;
+clampBonus:
     if (card->initialBonus >= 100000000)
         card->initialBonus = 99999999;
     g_CardEffectResources->resource->CreateVm(0, 0xA8, 23, 0);
@@ -164,6 +170,9 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
 
     switch (g_CurrentReplayStage)
     {
+    case 4: case 6: case 12:
+        CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
+        return;
     case 1: case 9: case 14:
         CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
         break;
@@ -183,9 +192,6 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
         else
             CardActorResources()->resource->CreateVm(0, 0x27, 23, 0);
         break;
-    case 4: case 6: case 12:
-        CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
-        return;
     case 16:
         CardActorResources()->resource->CreateVm(0, 0x11, 23, 0);
         break;
