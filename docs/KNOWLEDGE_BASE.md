@@ -20203,6 +20203,27 @@ comparison spelling leaves the body unchanged. Value snapshots are worse
 Keep the verified 180 B packet tail; the missing dependency concerns the
 indexed depth read itself, not just `FCOMP`.
 
+A case-local follow-up computes the fixed branch's X sum before binding
+its offset reference. With the wide depth local, `0x25A` starts at the
+same owner offset and the moving origin plus packet publication now
+match **254 B** after two call fields, including the raw exit. Do not
+promote this **444/445 B** trial: `FLD` still precedes the command copy,
+and the fixed Z sum reuses the saved depth address. The extra setup
+`LEA` costs three bytes while `FADD [ECX]` saves four compared with the
+target's indexed-vector Z add. The shorter span loses 38 positioned
+main-table destinations, and `0x25B` reverses its two X operands (four
+ordinary byte differences in the previously verified 500 B sibling).
+
+Keeping the depth value live across the branch, explicitly copying the
+origin vector, and a typed vector sum do not recover both sides. The
+`std::copy` command-range control emits an extra call instead of the
+inline copy; taking the array addresses in the existing `memcpy` leaves
+the complete body unchanged. All of these were private relinks, not
+ledger or maintained-source changes.
+[254 B and sibling proof](../.analysis/enemy-extension-opcodes/depth-copy-address-next/line-254-proof.txt),
+[earlier layout](../.analysis/enemy-extension-opcodes/depth-copy-address-next/positioned-controls.txt),
+[peer changes](../.analysis/enemy-extension-opcodes/depth-copy-address-next/rest-of-owner.txt).
+
 ### ANM interpolation restores the indicator call ABI with the real option rebuild
 
 TH128 JP 1.00a / VC10 RTM `/GL`: in the popup, replay-rank, and item

@@ -39,8 +39,12 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   call fields; earlier proofs for `0x101`, `0x25B`, `0x263`, `0x266` and
   the `0x25A` tail still hold. Strict comparison rejects whole-owner
   fields. Next recover the depth read after the packet copy in `0x25A`
-  and branch-local offset LEA, or the receiver reloads in `0x141/143`
-  (650/668 B). [Cold case checks](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/cold-cases.txt),
+  without carrying its address into the fixed Z sum. The 444 B fixed-X
+  trial verifies a 254 B suffix but regresses `0x25B` and 38 table slots;
+  do not promote it. The other lead is the missing receiver reloads in
+  `0x141/143` (650/668 B).
+  [Line trial](../.analysis/enemy-extension-opcodes/depth-copy-address-next/line-254-proof.txt),
+  [cold case checks](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/cold-cases.txt),
   [scoped replay](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/scoped-cold.log).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
