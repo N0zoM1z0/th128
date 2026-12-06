@@ -72,20 +72,27 @@ slices; retain the current shape while tracing the shared spill slot.
 ## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,400/13,604 B**, **460/460 fields by count**,
-with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
-checkpoint measurements, not fresh acceptance claims. Its current canonical
-receipt verifies but strict comparison rejects the extent. One cold build
-and 78 private relinks preserved all 149 affected exact units.
-[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-cold.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-scope.log).
+`anm-vm-update-frame`) is **13,480/13,604 B**, **460/460 fields by count**,
+with a **0xBC/0xEC** frame. The canonical receipt verifies but strict
+comparison rejects the extent. Two cold linked contexts, 28 private
+relinks and one COFF build preserved 96 linked and five COFF exact units.
+[Cold/private proof](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-cold-proof.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/cursor-caller-scope.log).
+
+- **Effect initializer controls the cursor allocation.** The advancing
+  perimeter pointer in `StartEffect10` produces its target EBX receiver,
+  the cursor snapshot at `+0x94`, both wait timer offsets and seven target
+  float arithmetic widths. The switch gains 17 positioned entries. The
+  VM/cursor pair is still EBX/EDI instead of EDI/ESI. Do not undo the
+  snapshot by changing the disjoint arithmetic or resolver helpers.
+  [Provider evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 
 - **Alpha and view-angle order:** 58 and 113 now resolve targets before
   duration. 58 is 79/79 B with all three calls positioned; 113 is
   174/173 B with its reset positioned. 79's goal-first draft reaches 77 B
   but changes the frame, 59's field positions and 60's width, so it remains
-  private. Reusing the dispatch cursor for the wait scan still leaves EBX
-  as the dispatch cursor and does not produce the snapshot.
+  private. Before the effect initializer change, reusing the dispatch
+  cursor for the wait scan did not produce the snapshot.
   [Order and setter evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
 - **Texture transition order:** 93/94 now resolve the target float before
   the duration. Both attain target widths and all six case-relative
@@ -93,8 +100,8 @@ and 78 private relinks preserved all 149 affected exact units.
   [Resolver and publication evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
 - **Nine packed float setters:** 50/54/70/71/103/106/108/109/110 now
   have target case lengths and all 16 case-relative resolver fields.
-  The cursor register still differs; moving the hold and rotation labels
-  beside 75 does not recover the loop snapshot.
+  The cursor register still differs. Moving the hold and rotation labels
+  beside 75 is not sufficient to change its allocation.
   [Packed setter evidence](KNOWLEDGE_BASE.md#nine-anm-setters-read-their-packed-floating-operands-directly).
 - **Opcode 100 mask corrected:** both high-byte indirect tests are live.
   The old link still contained both calls behind always-taken skip
@@ -114,11 +121,9 @@ and 78 private relinks preserved all 149 affected exact units.
   when working on the cursor snapshot, 40's RNG divide/reload, or 104's
   local pre-store rounding. The two table layouts still differ.
   [Scroll and child findings](KNOWLEDGE_BASE.md#anm-scroll-writeback-restores-the-complete-direct-call-census).
-- **Wait scan moved into the loop:** 63 is **201/206 B** at `+0x11F`
-  (target `+0x123`). The broader private shared-advance shape positions
-  both 63 timer calls and snapshots the cursor at `+0x94`, but in EDI and
-  with a different VM register. It regresses positioned lvalue calls and
-  does not recover the frame. The scope-preserving variant is maintained.
+- **Wait scan moved into the loop:** with the effect provider, 63 is now
+  **206/206 B** at `+0x123`. This no longer needs the private shared-advance
+  rewrite, which regressed lvalue call offsets and did not recover the frame.
   [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
 - **Next frame lead:** a private combination of raw copies in 48/56/100
   reaches `0xDC` with all calls and recovers 56's extent and call offsets.
@@ -143,8 +148,8 @@ and 78 private relinks preserved all 149 affected exact units.
   allocations; 3/102 separate archive load and bind; 59/60/107 transitions
   and the live scale pairs; 56/100 resolver slices; all five 98 calls.
   For 56/100, raw destination copies improved local sizes but regressed the
-  59 slice and changed the frame. The cursor's ESI/EBX assignment and
-  missing stack snapshot remain unresolved.
+  59 slice and changed the frame. Retest those vector lifetimes with the
+  new provider before attempting to move the cursor from EDI to ESI.
   [Current ANM notes](KNOWLEDGE_BASE.md#anm-view-opcodes-read-packed-records-without-the-resolver-prespills).
 
 Compare before rebuilding. Keep any source replay scoped to its primary

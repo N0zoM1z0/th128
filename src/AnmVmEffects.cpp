@@ -1816,11 +1816,11 @@ int AnmVm::StartEffect10()
 
     float radialSpeed = NextNegativeVmRandom() * (double)kEffect10RadialSpeedLimit;
 
-    for (unsigned int i = 0; i != 31; ++i)
+    AnmVmEffect10Vertex *vertex = data->vertices;
+    for (unsigned int i = 0; i != 31; ++i, ++vertex)
     {
         if (angle >= (double)kEffect10Pi)
             angle = (float)(angle - (double)(2.0f * kEffect10Pi));
-        AnmVmEffect10Vertex *vertex = &data->vertices[i];
         vertex->reciprocalW = 1.0f;
 
         AnmVmEffect10Vertex uvPosition;

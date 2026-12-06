@@ -11250,9 +11250,14 @@ The target still differs: it keeps EDI for the VM and ESI for the cursor,
 loading EBX only for the `StartEffect10` call. The new private link is
 **13,480/13,604 B**, all 460 fields by count, frame `0xBC/0xEC`. The effect
 initializer in that interpreter link is 558/764 B; its separate primary
-recipe is a different compiler context.
+recipe is a different compiler context. Whole-owner positioned fields
+rise from 8 to 36 (32 gained and four lost), distinct from case-local
+positions. The cold interpreter bytes and all fields agree with the
+private provider-only relink after address replay.
 [Provider controls](../.analysis/anm-interpreter-dispatch/effect10/cursor-caller-minimal.log) ·
-[Update widths and fields](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-scope.txt).
+[Update case fields](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-scope.txt) ·
+[Owner field positions](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-positioned-owners.txt) ·
+[Cold/private replay](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-cold-proof.txt).
 
 ## Distinct large ECL dispatchers (2026-12-01)
 
