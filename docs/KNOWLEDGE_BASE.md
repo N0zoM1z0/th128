@@ -13,6 +13,34 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM view corner storage and raw transition copies affect different parts of the frame
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcode 98 and the post-script
+normalization both consume four contiguous XYZ results at the same
+physical stack base, `ESP+0xC4` after outgoing arguments are removed.
+The maintained candidate instead uses `+0x94` and `+0x70`. Giving the
+post-script corners a typed array reproduces storage reuse (`+0x84` for
+both) even when 98 keeps its own source-local array. An explicitly shared
+array has the same field layout and frame, but differs in ten ordinary
+bytes. The target reuse does not tell us whether the original local was
+shared in source. Both controls shrink the frame to `0xAC`, so they do not
+explain the target's larger `0xEC` frame.
+[Stack slots and controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/corner-reuse.txt).
+
+Raw XYZ publication together in **48, 56 and 100** moves the frame to
+**0xDC**, with the full call census. 56 is **333/333 B** with all five
+calls positioned. Both anchor triples keep `+0/+4/+8`; the two base-field
+offsets are still one byte early. 100 is **458/460 B**, but the middle calls
+remain early. The transition and child slices 59, 60 and 90 regress;
+local aggregate-spelling and copy-lifetime controls in 59 do not repair
+its resolver schedule. Combining the raw writes with the full
+shared-advance scan keeps 63's positioned timer calls but still uses
+`0xDC` and moves additional established slices. These private outcomes
+are leads, not maintained source or exact credit.
+[Vector trials](../.analysis/anm-interpreter-dispatch/wait-layout-next/vectors.txt),
+[56 field/addend comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-fields.txt),
+[combined frame trials](../.analysis/anm-interpreter-dispatch/wait-layout-next/frames.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame

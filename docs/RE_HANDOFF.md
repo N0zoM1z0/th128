@@ -50,6 +50,12 @@ and 78 private relinks preserved all 149 affected exact units.
   with a different VM register. It regresses positioned lvalue calls and
   does not recover the frame. The scope-preserving variant is maintained.
   [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
+- **Next frame lead:** a private combination of raw copies in 48/56/100
+  reaches `0xDC` with all calls and recovers 56's extent and call offsets.
+  It still regresses 59/60/90. The target shares its physical corner buffer
+  between 98 and the post-script tail; typed-array reuse alone shrinks the
+  candidate frame, so it does not explain the missing storage.
+  [Frame and corner evidence](KNOWLEDGE_BASE.md#anm-view-corner-storage-and-raw-transition-copies-affect-different-parts-of-the-frame).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
   reload; 9/13 also exchange x87 inputs. Do not adopt the equal-length
