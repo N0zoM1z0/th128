@@ -30,13 +30,19 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 ## Recommended next task: finish the ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,708/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,636/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold proof](../.analysis/anm-interpreter-dispatch/xyz-next/cold-and-scope.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/xyz-next/proof.txt).
+[Cold proof](../.analysis/anm-interpreter-dispatch/arithmetic-next/cold-and-scope.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/arithmetic-next/proof.txt).
+
+- **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
+  fields at target arm-relative offsets. Each still lacks the ESI cursor
+  reload; 9/13 also exchange x87 inputs. Do not adopt the equal-length
+  23/25 trial as-is: it regresses already recovered transition slices.
+  [Arithmetic and wait notes](KNOWLEDGE_BASE.md#anm-floating-arithmetic-resolves-packed-operands-before-the-destination).
 
 - **XYZ setters adopted:** packed 49/53 are **117/120 B**, with both
   first resolver offsets and the dirty-bit/Z write order recovered. The

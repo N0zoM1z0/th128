@@ -80,6 +80,18 @@ namespace
         AnmVmInstructionHeader header;
         float x, y, z;
     };
+
+    struct AnmVmFloatUpdateOperands
+    {
+        AnmVmInstructionHeader header;
+        float destination, value;
+    };
+
+    struct AnmVmFloatBinaryOperands
+    {
+        AnmVmInstructionHeader header;
+        float destination, left, right;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -2132,10 +2144,13 @@ AnmVmUpdateScriptLoop:
         continue;
 
     case 7:
+    {
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         *FloatDestination(*this, instruction) =
-            FloatSource(*this, instruction, 12, 2U);
+            (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 18:
     {
@@ -2148,8 +2163,9 @@ AnmVmUpdateScriptLoop:
 
     case 19:
     {
-        const float left = FloatSource(*this, instruction, 12, 2U);
-        const float right = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left + right;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
@@ -2166,8 +2182,9 @@ AnmVmUpdateScriptLoop:
 
     case 21:
     {
-        const float left = FloatSource(*this, instruction, 12, 2U);
-        const float right = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left - right;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
@@ -2237,7 +2254,8 @@ AnmVmUpdateScriptLoop:
 
     case 9:
     {
-        const float operand = FloatSource(*this, instruction, 12, 2U);
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination += operand;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
@@ -2255,7 +2273,8 @@ AnmVmUpdateScriptLoop:
 
     case 11:
     {
-        const float operand = FloatSource(*this, instruction, 12, 2U);
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination -= operand;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
@@ -2273,7 +2292,8 @@ AnmVmUpdateScriptLoop:
 
     case 13:
     {
-        const float operand = FloatSource(*this, instruction, 12, 2U);
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination *= operand;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
@@ -2291,7 +2311,8 @@ AnmVmUpdateScriptLoop:
 
     case 15:
     {
-        const float operand = FloatSource(*this, instruction, 12, 2U);
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination /= operand;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);

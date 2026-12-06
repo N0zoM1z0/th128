@@ -13,6 +13,36 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM floating arithmetic resolves packed operands before the destination
+
+JP TH128 v1.00a, VC10 RTM `/GL`: packed operands in opcodes 7, 9, 11,
+13, 15, 19 and 21 remove the pre-call spills. Each arm is now four
+bytes short of the target, exactly the width of the missing ESI cursor
+reload after `ResolveFloatOperandAddress`. All 16 resolver calls have
+their target arm-relative offsets, types and identities. Local branches
+pair after accounting for that reload. Cases 9 and 13 still exchange
+the two x87 operands. The target saves its cursor once at `+0x94` and
+reloads it at 20 sites in the owner, including after timer, child-ID and
+RNG calls. The candidate's EBX cursor avoids these reloads.
+[Cursor sites](../.analysis/anm-interpreter-dispatch/xyz-next/cursor-slots.txt).
+
+Update goes **13,708 → 13,636/13,604 B**, still 460 fields with the same
+call census and `0xBC/0xEC` frame. A trial that also packs 23/25 reaches
+**13,604 B** but changes the recovered 57, 59, 60, 100 and 107 slices;
+equal length does not recover either table or the missing child call.
+[Arithmetic controls](../.analysis/anm-interpreter-dispatch/xyz-next/refined-slices.txt),
+[proof](../.analysis/anm-interpreter-dispatch/arithmetic-next/proof.txt),
+[scoped replay](../.analysis/anm-interpreter-dispatch/arithmetic-next/cold-and-scope.log).
+
+Moving the wait scan inside the switch did not, by itself, move opcode
+63 up to its target position. A comma-condition `while` with that scan
+puts 63 near the target and emits the separate opcode-90 child call, but
+loses two allocation calls and one integer resolver. Changing the scan's
+loop re-entry from `goto` to `continue` with the `for` changes nearly every
+arm and emits an extra cookie exit. None of these was retained.
+[Wait trials](../.analysis/anm-interpreter-dispatch/xyz-next/trial-slices.txt),
+[re-entry trials](../.analysis/anm-interpreter-dispatch/xyz-next/wait-reenter-slices.txt).
+
 ## ANM XYZ setters publish the dirty bit before the last component
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 49 and 53 read the packed XYZ
