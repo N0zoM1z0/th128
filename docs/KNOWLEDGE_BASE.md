@@ -7587,14 +7587,40 @@ screen provider at `0x00438170` is a separate 338 B owner with no input
 arguments; replay termination instead calls `0x00437050`.
 
 `src/GuiDialogExecute.cpp` is a source frontier. The guarded do/while
-moves the script dispatch before the choice switch and the clock exit
-back to the tail. The cold real-provider link emits **6,144/6,204 B**,
-**319/322 fields**, and a `0xB8/0xB4` frame. Separate portrait argument
-setup retains all ten VM creates, and the palette loops use the three
-real base/sibling table paths. All 169 external call identities agree by
-count, not by offset. Two manager reloads and the second direction-button
-load are still absent. The strict oracle rejects the extent; see the
-[frontier notes](../.analysis/gui-script-executor/NEXT.md).
+puts the script dispatch before the choice switch and the clock exit at
+its tail. Separate portrait argument setup retains all ten VM creates;
+the palette loops use the three real base/sibling table paths. The
+6,204 B clock-entry build has 320/322 fields, with all 169 external call
+identities by count and both direction-button loads. It does not pass
+strict comparison. See the [frontier notes](../.analysis/gui-script-executor/NEXT.md).
+
+### Dialogue operands: direct x87 loads, not a compiler spill
+
+For the same JP 1.00a owner and VC10 RTM `/GL` profile, the target's
+`0x1C` and `0x1B` read their binary32 operands directly with `FLD`.
+`0x19` reads the signed height with `FILD` **after each** of four
+VM lookups. There is no saved height shared across these lookups. An
+explicitly packed record/operand view represents the byte stride without
+assuming word alignment. In the private `PackedRecord` link, the `0x1C`,
+`0x16`, and `0x1B` bodies match 23, 75, and 17 bytes respectively in
+case-relative coordinates after checking six external fields and four
+jumps to the common record latch. `0x16` lays out the 8-second arm before
+the 2-second arm. The height case is 137/145 B: all four memory `FILD`s
+are back, but the manager load and initial zero/register choices differ.
+In `0x15`, the ordinary route-cleared path publishes the stage-info
+pointer before the stage number and its displayed copy.
+
+The private link emits 6,148/6,204 B, 320/322 fields, with all 169 call
+identities and the four complete pointer tables. This is not exact
+credit: the owner is short and the field/table coordinates differ.
+See [case-relative diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-private.txt).
+Using the integer view for every opcode drops an enemy-manager field;
+keeping it only for the height conversion avoids that regression. Plain
+`inline` on the height helper leaves four new calls, so retain the four
+inlined lookup/convert paths. A top-tested `while` moves the choice table
+first, and a `for` with an explicit next-record comparison still reloads
+the ANM manager on the latch. The next control needs a different manager
+lifetime, not equivalent loop syntax.
 
 ## GUI value helpers: 32B exact distance, 38B quantization frontier (2026-11-30)
 
