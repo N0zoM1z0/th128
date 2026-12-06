@@ -19593,6 +19593,18 @@ and their stores are scheduled in the opposite order. Snapshotting
 both metadata fields did not fix it and perturbed other laser arms.
 [Aligned tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-packet-tail-audit.txt).
 
+Writing `sound` before `field374`, with the Y store between them, fixes
+those four bytes. The complete 180 B tail now agrees after the two call
+fields; the raw exit, all tables, and all other bytes and 838 fields in
+the cold dispatcher are unchanged. Grouping both metadata stores did not
+fix the order. Binding the origin reference before the depth test does
+move `REP MOVSD` before the compare, but coalesces the two X loads and
+joins the X/Y stores across the branches (415/445 B). Binding both
+references only in the fixed arm keeps 445 B but moves the shared exit to
+`+0x453B`. Neither origin variant is retained.
+[Four-byte whole-owner delta](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-tail-exchange-private-gate.txt),
+[cold parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/dispatcher-early-parity.txt).
+
 The relative-spawn slot differences are not isolated to projection. The
 prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
 otherwise identical instructions at the same case-relative positions,
@@ -19922,6 +19934,15 @@ case is still 650/668 B. Adding the real viewport drawing context also
 restores the `this` save, but puts it at `ESP+0x18` instead of `+0x28`
 and leaves the saved instruction at `+0x14` instead of `+0x18`.
 [Read-field and viewport audit](../.analysis/enemy-extension-opcodes/animation-10d-cold/opcode-read-field-audit.txt).
+
+A later audit aligns all 668 B of the target `0x141/143` against the
+650 B candidate. It verifies 17 field identities and every branch edge.
+Five missing receiver reloads account for the 18 B loss (three between
+setters and two after the second setter). After aligning them, the
+only ordinary differences are 13 displacements swapping `+0x14/+0x18`
+and two branch operands with verified destinations. The operand reads,
+threshold tests and stores need no further reordering in this case.
+[Full case audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/steering-141-owner-audit.txt).
 
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 

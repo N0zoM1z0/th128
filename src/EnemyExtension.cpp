@@ -2123,9 +2123,9 @@ case 0x25a:
     packet.speed = shooters[id].speed1;
     packet.flags |= 1U;
     packet.shooterX = shooters[id].position.x;
-    packet.field374 = shooters[id].field374;
-    packet.shooterY = shooters[id].position.y;
     packet.sound = shooters[id].sound;
+    packet.shooterY = shooters[id].position.y;
+    packet.field374 = shooters[id].field374;
     packet.shooterZ = shooters[id].position.z;
     packet.value340 = shooters[id].laserValue340;
     packet.distance = shooters[id].distance;

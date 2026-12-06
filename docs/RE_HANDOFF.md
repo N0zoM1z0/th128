@@ -35,11 +35,11 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/local-101.txt)
   and its three backward entry displacements still agree. Keep the
   short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **Scoped replay:** [seven direct contexts / 25 units](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/scoped-replay.log)
+- **Scoped replay:** [seven direct contexts / 25 units](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/scoped-replay.log)
   for `src/EnemyExtension.cpp`: all five exact owners pass, 20 remain
-  frontiers. [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/private-parity.txt)
+  frontiers. [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/private-parity.txt)
   verifies all 18,784 raw bytes, including the physical tables, and all
-  838 fields against the private trial. No exact ledger changes.
+  838 fields against the line-metadata trial. No exact ledger changes.
 - **Item pickup `0x00429120`:** `src/ItemWave1.cpp` now calls the real
   rank, option, popup and sound providers. The
   [item cohort](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt)
@@ -57,7 +57,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/scoped-replay.log
+tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/scoped-replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -66,14 +66,13 @@ performed for these checkpoints.
 
 ## Useful next checks
 
-- **Line packet:** preserve the repaired boundary. The moving path's 71
-  bytes after its hoisted index calculation agree. The compare still
-  precedes the command copy, and the 180 B
-  [packet tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-packet-tail-audit.txt)
-  has four sound/`field374` operand differences after two positioned
-  fields. Recover the real depth dependency rather than changing return
-  or table padding. `0x25B` has 20 moving-X differences and a matching
-  exit. Keep curve/special independent of line-only trials.
+- **Line packet:** preserve the 445 B boundary. Writing `sound` before
+  `field374` fixes the last four bytes in the 180 B
+  [packet tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-tail-exchange-private-gate.txt)
+  without moving any fields or tables. The depth compare still precedes
+  the command copy. Binding the origin early fixes the ordering but
+  merges both branches' stores; keep pursuing the real depth dependency.
+  `0x25B` has 20 moving-X differences and a matching exit.
 - **Popup and options:** the genuine `UpdateAnmVmArray` call to the
   ANM interpreter recovers the indicator's ECX/EAX inputs with the real
   rebuild and item owners linked. The
@@ -93,7 +92,9 @@ performed for these checkpoints.
   [steering trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary),
   a memory reload survives register allocation but `MscClean` forwards it
   to a self-copy and removes it. All 14 lowered setter calls exclude EAX
-  from their destination sets. The target keeps all seven reloads.
+  from their destination sets. The [full arm audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/steering-141-owner-audit.txt)
+  isolates five missing reloads in this case and 13 swapped stack bytes;
+  the getter, threshold and endpoint instructions otherwise agree.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer
