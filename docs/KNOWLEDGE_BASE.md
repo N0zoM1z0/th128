@@ -13,6 +13,39 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM scale setters read the VM's live pairs
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 60 and 107 pass the live
+current XY pairs at VM offsets `+0x40` and `+0x58` to their setters.
+They no longer snapshot those pairs into local arrays. Opcode 60 also
+restores the target's `flags |= 0x8` immediately after the setter.
+The target loads 8 into EBX at `0x0045B491` and publishes it at
+`0x0045B4FF`. [Attested span](../.analysis/anm-interpreter-dispatch/record-tail-next/target-scale-transition.txt).
+
+Reading packed transition records and forming 59's destination triple
+before resolving the duration matches the target operand lifetimes.
+Opcode 59 is **279/282 B** and retains all 11 field identities, including
+both sets of `g_AnmDefaultViewAnchor +0/+4/+8`. Opcode 60 is **130/136 B**;
+107 is **124/124 B** with all four arm-relative fields and all branches
+paired. Cursor registers and stack operands still differ. Both 140 B
+scale setters in this interpreter context improve from 26 ordinary byte
+differences to nine; the remaining difference is the scheduling of the
+second target load relative to the first target store at `+0x2C`.
+The standalone exact setter recipes were not changed.
+[Proof](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-cold-and-scope.log),
+[setter scheduling](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-helper-nine.txt),
+[149 exact consumers retained](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-scope-verified.txt).
+
+Update moves **14,028 → 13,852 B**, keeps 460 fields and uses a `0xBC`
+frame versus target `0xEC`. The 57 color snapshot and 98 helper calls
+survive with changed scratch slots. Comparisons, allocations and archive
+binds retain their arm shapes. Sharing 104/105's writeback in a separate
+control restored 90's fifth child call, but merged a required float
+resolver and unrelated reset. Named child IDs moved the folded call to
+another arm without restoring the count; neither control was retained.
+[Scale controls](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-position.txt),
+[scroll and child controls](../.analysis/anm-interpreter-dispatch/record-tail-next/scroll-child.txt).
+
 ## ANM color transition snapshots the three current bytes directly
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcode 57 snapshots the three current

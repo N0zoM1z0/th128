@@ -45,6 +45,20 @@ namespace
         AnmVmInstructionHeader header;
         float left, right;
     };
+    struct AnmVmScaleInstruction
+    {
+        AnmVmInstructionHeader header;
+        int duration;
+        int mode;
+        float x, y;
+    };
+    struct AnmVmPositionInstruction
+    {
+        AnmVmInstructionHeader header;
+        int duration;
+        int mode;
+        float x, y, z;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -1873,10 +1887,12 @@ AnmVmUpdateScriptLoop:
 
     case 59:
     {
-        const float targetZ = FloatSource(*this, instruction, 24, 0x10U);
-        const float targetY = FloatSource(*this, instruction, 20, 8U);
-        const float targetX = FloatSource(*this, instruction, 16, 4U);
-        const int duration = IntegerSource(*this, instruction, 8, 1U);
+        const AnmVmPositionInstruction &op = *reinterpret_cast<const AnmVmPositionInstruction *>(instruction);
+        const float targetZ = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.z) : op.z;
+        const float targetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float targetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
+        const float target[3] = {targetX, targetY, targetZ};
+        const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
         positionTransition.duration = duration;
 
         const ZunVec3 &reference = g_AnmDefaultViewAnchor;
@@ -1884,11 +1900,9 @@ AnmVmUpdateScriptLoop:
         // preserves the bitwise stores instead of routing them through x87.
         memcpy(&positionTransition.values[6], &reference, sizeof(reference));
         memcpy(&positionTransition.values[9], &reference, sizeof(reference));
-        positionTransition.mode =
-            (unsigned int)ReadInstructionInteger(instruction, 12);
+        positionTransition.mode = (unsigned int)op.mode;
 
         memcpy(&positionTransition.values[0], &unknown024, sizeof(float) * 3);
-        const float target[3] = {targetX, targetY, targetZ};
         memcpy(&positionTransition.values[3], target, sizeof(target));
         ResetTransitionTimer(&positionTransition);
         flags |= 4U;
@@ -1913,28 +1927,30 @@ AnmVmUpdateScriptLoop:
 
     case 60:
     {
-        const float targetY = FloatSource(*this, instruction, 20, 8U);
-        const float targetX = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmScaleInstruction &op = *reinterpret_cast<const AnmVmScaleInstruction *>(instruction);
+        const float targetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float targetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
         const float target[2] = {targetX, targetY};
-        const float current[2] = { scaleX, scaleY };
-        const int duration = IntegerSource(*this, instruction, 8, 1U);
-        const unsigned char mode = InstructionBytes(instruction)[12];
-        SetScaleTransition(current, target, duration, mode);
+        const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
+        const unsigned char mode = (unsigned char)op.mode;
+        // The setter reads the VM's live XY pair, not a temporary copy.
+        SetScaleTransition(&scaleX, target, duration, mode);
+        flags |= 8U;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
 
     case 107:
     {
-        const float targetY = FloatSource(*this, instruction, 20, 8U);
-        const float targetX = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmScaleInstruction &op = *reinterpret_cast<const AnmVmScaleInstruction *>(instruction);
+        const float targetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float targetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
         const float target[2] = {targetX, targetY};
-        const float current[2] = {unknown058, unknown05C};
         SetSecondaryScaleTransition(
-            current,
+            &unknown058,
             target,
-            IntegerSource(*this, instruction, 8, 1U),
-            InstructionBytes(instruction)[12]);
+            (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration,
+            (unsigned char)op.mode);
         flags |= 0x10U;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
