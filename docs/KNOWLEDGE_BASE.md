@@ -10219,6 +10219,36 @@ link contexts. All 105 complete cold comparisons passed. Their bounded replay is
 `.analysis/anm-update-large-affected-replay.log`; the selected owners are
 `.analysis/anm-update-large-affected-units.json`. No full-game replay is needed.
 
+### The interpreter's corner dispatcher owns its four-entry table
+
+JP 1.00a / VC10 RTM `/GL`, `BuildAnmVmViewCorners` (`0x00462070`):
+both callers pass VM in EAX and the output in ECX. The owner includes
+88 bytes through its alignment byte and four DWORD destinations; modes
+2 and 3 share a destination. The primary-TU linked recipe now binds the
+whole 104 B extent: three calls, the table base and four entries. It cold
+produces 96 B / eight fields, so strict comparison rejects the extent.
+The 13,772 B `AnmVm::Update` in that same build has all five case-relative
+call fields of the 103 B opcode `0x62` region. Its frame slots, first
+normalization setup and record-advance tail still differ. The independent
+52 B `NormalizeAnmCoordinates` remains exact.
+[Target code and callers](../.analysis/anm-interpreter-dispatch/update-caller-shape/view-dispatch-code.txt),
+[cold measurement](../.analysis/anm-interpreter-dispatch/update-caller-shape/cold-context-measure.txt),
+[opcode field check](../.analysis/anm-interpreter-dispatch/update-caller-shape/opcode98-fields.txt).
+
+The 623 B rotated mode-1 callee takes top-left on the stack (RET 4), other
+corners in EBX/EDI/ESI and VM in EAX. It contains `FSINCOS`, no calls, and
+one linked binary64 half literal; the latter is now declared. A private
+`__stdcall` change removes caller cleanup but still passes four pointers
+on the stack. Forming pointers inside each branch recovers the dispatch
+prologue and the mode-0 sequence, not the mode-1 call; the result is
+108/104 B. It does not justify changing the shared source signature.
+Switching from the direct Update probe to the real world-tick entry and
+adding the real prepared binder also leave Update at 13,772 B. The normal
+manager wrapper is 15/20 B; the LTCG control tail-jumps in 5 B even with
+the aligned Update callee. Don't add artificial alignment or scratch data.
+[Mode-1 body and ABI](../.analysis/anm-interpreter-dispatch/update-caller-shape/mode1-full.txt),
+[caller and mode-1 controls](../.analysis/anm-interpreter-dispatch/update-caller-shape/).
+
 ### Child IDs, wait handling and geometry in the ANM interpreter
 
 Opcodes 96/97 pass the produced `AnmId` into lookup and write the child's
