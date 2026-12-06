@@ -20109,6 +20109,23 @@ operands. The target puts the sentinel after `RET 8` and uses a near
 sentinel controls emit 206 or 215 B, not 210 B.
 [Bounded byte audit](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-negative-block-audit.txt).
 
+### Line packet offset lifetime moves the comparison, not the depth read
+
+JP 1.00a / VC10 RTM `/GL`, dispatcher `0x25A` (`0x0041B538`): binding
+only the fixed offset to a reference moves `FCOMP` after the `REP MOVSD`
+command copy. The depth `FLD` still crosses the copy in the wrong
+order. The case is 444/445 B and moves the following laser cases;
+this control is not retained. Binding both position references restores
+all three offset-first sums and separates the moving index after the
+branch, but changes the packet stores and puts the comparison back
+before the copy. Swapping only addition operands or the threshold's
+comparison spelling leaves the body unchanged. Value snapshots are worse
+(522/445 B and larger sibling cases).
+[Target attestation](../.analysis/enemy-extension-opcodes/line-packet-next/target-line-bytes.txt),
+[VC10 schedule controls](../.analysis/enemy-extension-opcodes/line-packet-next/schedule-controls.txt).
+Keep the verified 180 B packet tail; the missing dependency concerns the
+indexed depth read itself, not just `FCOMP`.
+
 ### ANM interpolation restores the indicator call ABI with the real option rebuild
 
 TH128 JP 1.00a / VC10 RTM `/GL`: in the popup, replay-rank, and item
