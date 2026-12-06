@@ -37,8 +37,15 @@ resolved destinations are also the same.
 Use it as an independent caller/context comparison, not a reason to merge
 both target owners. Flipping `+`/`*` operand spelling with the existing
 pair type gives the same compiler schedule, including the wrong x87
-loads. Direct return expressions lose the 607-byte shape.
-[Member controls](../.analysis/anm-interpreter-dispatch/view-record-next/member-refine-summary.txt).
+loads. Named Hermite products in the emitted reverse order, a shared
+result local and a POD pair with aggregate operators also leave the field
+positions and frame unchanged. Reversing the named products to source
+order changes more instructions without moving the fields. Direct return
+expressions lose the 607-byte shape. These controls narrow the problem to
+x87 scheduling within the vector operations, not the number of named
+intermediates or the existence of the pair constructor.
+[Member controls](../.analysis/anm-interpreter-dispatch/view-record-next/member-refine-summary.txt),
+[product lifetime controls](../.analysis/anm-interpreter-dispatch/view-record-next/products-summary.txt).
 
 ## ANM view corner storage and raw transition copies affect different parts of the frame
 
