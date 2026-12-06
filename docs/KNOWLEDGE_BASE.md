@@ -78,6 +78,35 @@ owner is 384/478 B. None of these cohorts is retained.
 [Case and provider sizes](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-factory-link-audit.txt),
 [frame and bomb control](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-frame-and-bomb-audit.txt).
 
+## The menu UI-tail path keeps all four `CreateVm` stack words live
+
+JP v1.00a, VC10 RTM `/GL`: the exact `MenuAnmResource::CreateMenuVm`
+(`0x0043A0B0`) builds a zero-position VM, binds its script, registers it
+at UI tail and clears `0xC0` before releasing the lock. Spelling that
+same behavior as `CreateVm(0, scriptIndex, -1, 4U)` in a private GUI
+link restores the real factory's four stack arguments and `RET 0x10`.
+This is a source-equivalence control, not a direct nonzero-flag target
+xref: the original menu owner contains the expanded body. The recovered
+**359/364 B** factory agrees with the canonical generic-probe factory
+at all **359 bytes and 18 fields**, including all six supervisor addends.
+Against the target, the first **201 B** through the `TEST AL,8` agree
+with eight verified fields, including the three binary64 constants.
+[Private factory parity](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/menu-vm-generic-body-audit.txt),
+[target prefix audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/menu-vm-target-prefix-audit.txt).
+
+All seven `GdGuiCalc` ring calls gain the genuine flag and initial-state
+pushes, but still reload through EAX instead of their individual stack
+slots. Giving each returned `AnmId` a named value recovers all seven
+stack loads, but reduces the calc owner to **4,951 B / 86 fields** alone
+or **4,983 B / 86 fields** with the menu wrapper. The wrapper alone gives
+**5,101 B / 87 fields**, regresses `ExecuteScript` to **6,228 B**, and
+collapses the menu owner to 16 B. None of these variants is retained.
+The real array updater does not change either binder boundary in this
+cohort; a scalar factory result restores the separate UI-path ID loads
+but yields a 365 B factory with the same head-registration ABI errors.
+[Ring call windows](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/ring-id-value-audit.txt),
+[binder controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/menu-vm-binder-cohorts.txt).
+
 ## Pool update experiment saved for handoff (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: the latest private pool update
