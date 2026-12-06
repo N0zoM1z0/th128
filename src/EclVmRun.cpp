@@ -312,7 +312,7 @@ int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
     }
-    while ((float)curInstr->time <= time) {
+    while ((double)curInstr->time <= time) {
         if ((difficultyMask & curInstr->difficultyMask) != 0) {
             switch (curInstr->opcode) {
             case 10: {
@@ -724,7 +724,7 @@ int EclRunContext::Run(float deltaTime) {
                 float y2 = GetFloatArg(4);
                 float dy = y2 - y1;
                 float dx = x2 - x1;
-                float ang = (float)atan2((double)dy, (double)dx);
+                float ang = atan2f(dy, dx);
                 *GetFloatArgPtr(0) = ang;
                 break;
             }

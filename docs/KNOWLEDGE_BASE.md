@@ -10559,6 +10559,40 @@ and the enemy extension hook) and the separate enemy frame and laser
 factory rebuilds. Their frontier comparisons are not exact claims. No
 changes to the unrelated dirty `probes/ecl-vm-run-context.cpp`.
 
+### Runner clock and angle-result lifetimes
+
+JP v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+compare the signed integer frame time without rounding it to binary32.
+The old float cast already folded to `FILD` in the pinned compiler. The
+wide comparison in the original operand order preserves the 11-byte
+entry test and the 26-byte advance/test sequence while restoring opcode
+72's own status test and boolean arms (79/83 B). The true arm now joins
+case 54's push; the zero arm still lands under case 68 instead of 73.
+Reversing the comparison to `time >= instructionTime` changes the entry
+x87 status test even though it emits the same extent. An explicit guarded
+`do/while` repeats case-entry setup and grows the owner to 7,585 B.
+
+Opcode 87 uses `atan2f(dy, dx)`. VC10 still calls the same `__CIatan2`,
+but rounds and reloads the binary32 result before resolving the output
+pointer. All instructions and six call identities in this case agree
+except for fourteen shorter EBP-relative operand encodings; these fully
+explain 111/125 B. The exit joins the correct advance block. The real
+caller context remains unaligned (`0x134` versus aligned `0x130`).
+The full 7,141/7,453 B owner, both physical tables and all 180 fields
+reproduce between private and cold output. Four field identities now
+agree at their target offsets (previously zero); the linked Oracle still
+rejects the extent. No exact credit.
+
+Scoped replay passed all 18 prior exact units: ten in the three cold
+contexts and eight in 18 receipt-backed private relinks. The 43 frontier
+comparisons remain nonexact. The cold 18,784 B enemy dispatcher also agrees
+with its prior candidate after rebasing all 838 fields. Private links do
+not refresh canonical receipts.
+
+Evidence: `.analysis/ecl-run-continuation/run-clock-next/` (`trials.log`,
+`cold-early.txt`, `positioning.txt`, `dependent-replay.log`,
+`enemy-extension-parity.txt`).
+
 ### Async allocator exact with the real CallSub argument convention
 
 JP v1.00a / VC10 RTM `/GL`: `th128::EclRunVm::SpawnAsyncContext`

@@ -85,9 +85,15 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md),
   [factory control](KNOWLEDGE_BASE.md#the-menu-ui-tail-path-keeps-all-four-createvm-stack-words-live),
   [option/indicator control](KNOWLEDGE_BASE.md#anm-interpolation-restores-the-indicator-call-abi-with-the-real-option-rebuild).
-- **`ecl-run-main` — `EclRunContext::Run`:** last reviewed trial
-  **7,109/7,453 B**, not exact. Compare the physical shared push tails
-  and scheduler/caller frames. [ECL notes](../.analysis/ecl-run-continuation/NEXT.md).
+- **`ecl-run-main` — `EclRunContext::Run`:** **7,141/7,453 B**, 180
+  fields, strict extent reject. The wide clock comparison keeps the target's
+  entry and latch tests and restores opcode 72's separate status and push
+  paths. `atan2f` restores opcode 87's rounded result; its 14 stack
+  operands account for the remaining **111/125 B** span difference. Next
+  recover the aligned `0x130` frame and move opcode 72's false edge to the
+  case-73 tail without regressing case 54's shared push entry.
+  [Cold diagnostics](../.analysis/ecl-run-continuation/run-clock-next/cold-early.txt),
+  [earlier ECL controls](../.analysis/ecl-run-continuation/NEXT.md).
 
 For older steering, spawn, item and bullet leads, search
 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) by owner, opcode or address, then use
