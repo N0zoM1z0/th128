@@ -19843,6 +19843,26 @@ inverting its predicate or jumping to an explicit relative setup doesn't
 move that block to its original late position. Keep these bindings private
 until there is reason to replay the shared producers' wider dependencies.
 
+In the later 18,784 B dispatcher cohort (JP 1.00a, VC10 RTM `/GL`),
+exporting the real `AngleMath.cpp` constants recovers all five `_kPi` and
+`_kTwoPi` field identities and their original binary64 payloads. The
+full binding and three isolated uses all produce the same five field
+positions, but none is at its target offset. `0x130` and `0x131` each
+shrink by eight bytes. The 18,768 B result loses 44 of the existing 69
+positioned switch destinations, so the older layout-neutral binding is
+not portable to this cohort. Nesting the two mirrored normalizations
+also loses 16 bytes, without resolving the named data.
+[Angle identities and layout](../.analysis/enemy-extension-opcodes/card-cohort-next/angle-current-identities.txt).
+
+The same cohort still places the complete 36 B card-decode loop
+(`0x1A6/1AC/1B5/1B6/1B7`) at target offset `+0x3430`, including its raw
+backedge. The case entry is seven bytes early; the extra span is loop
+alignment. Separate input/output cursors shrink the arm to 197/207 B but
+lose the matching loop and displace later packet entries. Keep the indexed
+loop and recover upstream layout, not source padding.
+[Loop proof](../.analysis/enemy-extension-opcodes/card-cohort-next/card-loop-proof.txt),
+[cursor controls](../.analysis/enemy-extension-opcodes/card-cohort-next/card-audit.txt).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper
