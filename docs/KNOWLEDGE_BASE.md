@@ -19392,6 +19392,17 @@ scheduling; the trace did not compare operand dependencies. Both traced
 links reproduce the raw dispatcher and 244 B factory owners.
 [Trace and stock comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/curve-sibling-trace-audit.txt).
 
+The operand trace resolves the dependency: at C2 RVA `0x12669b` the
+isolated curve arm already uses ECX for both the `REP MOVSD` count and
+its scaled depth index. The copy reads and defines ECX, so the depth
+address cannot move ahead of it. The all-arm reference trial uses EAX for
+the index and keeps ECX for the count; `Schedule` can move the compare
+before the copy. The allocation survives through scheduling in both
+cases, and each traced dispatcher and 244 B factory matches its complete
+stock owner. This explains the difference between these controls, not
+the original source or the other three laser branches.
+[Operand trace and owner parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/curve-depth-dependency-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result

@@ -71,9 +71,10 @@ performed for these checkpoints.
 - **Laser origin scheduling:** branch-local origin and offset references
   align the first **114 B** of `0x263` except for its moving-path displacement;
   the next divergence is a scaled address for the fixed-path Z load.
-  A separate control matches the full **18,784 B** PDB extent but still fails
-  exhaustive fields and reverses the target copy/compare order. Neither is
-  maintained. See the [scheduler trace and controls](KNOWLEDGE_BASE.md#the-scheduler-reverses-one-laser-copycompare-pair).
+  The [operand trace](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/curve-depth-dependency-audit.txt)
+  shows the isolated trial already reuses the copy count ECX for the depth
+  index before scheduling; the all-arm trial keeps the index in EAX.
+  Neither variant is maintained.
 - **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
   aligns all 18 fields in the **729 B** relative spawn arm, leaving six
   ordinary byte differences plus one mapped exit displacement. The shared
