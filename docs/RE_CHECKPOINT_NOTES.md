@@ -14,8 +14,10 @@ Private filenames below are provenance references: check the current handoff
 before relying on their availability. Use a selected recipe/query or restore
 the required subset rather than a whole historical artifact tree.
 
-Corrections to archived claims: timer Add/Increment remain withdrawn. The
-old `SaSinF` name was corrected to the 21B exact `SaAtanF` compiler helper,
+Corrections to archived claims: `ZunTimer::Increment` was restored as an
+88-byte exact owner at `2f17060`; `ZunTimer::Add` remains frontier because
+the byte match uses forced volatile accesses. The old `SaSinF` name was
+corrected to the 21B exact `SaAtanF` compiler helper,
 excluded from authored totals; the old fade binding was superseded by the
 restored 193B `screen-gradient-on-calc` context. The four OpusWave18 epsilon
 claims (1052B) were temporarily withdrawn on 2026-12-02, then restored after

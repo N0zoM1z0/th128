@@ -10809,17 +10809,19 @@ literal uses, but it is not a byte match.
 At the scroll checkpoint, JP v1.00a / VC10 RTM cold
 `anm-vm-update-frame` emitted **13,768/13,604 B** with the then-reviewed
 **434/436** address fields (DIR32 151/150, REL32 283/286), and
-frame **0xC4/0xEC**. The remaining folded allocation calls are immediately
-after operand resolution at target `0x0045B743`, `0x0045B79A` and
-`0x0045B7F1`; each allocates 56 bytes per resolved count in its own
-geometry case. The comparison rejects the complete candidate extent.
+frame **0xC4/0xEC**. The candidate folded three allocation paths. In the
+target, calls immediately after operand resolution at `0x0045B743`,
+`0x0045B79A` and `0x0045B7F1` each allocate 56 bytes per resolved count
+in their own geometry case. The comparison rejected the candidate extent.
 All **139 existing exact units across 48 directly affected contexts**
 passed with zero differences. The historical extent and call deltas are
 in `.analysis/anm-interpreter-dispatch/canonical-scroll-observations.json`.
-The current cold owner has **13,772/13,604 B** and **434/458** fields;
-the target inventory now includes 22 more reviewed absolute operands.
-Scope and verification: `affected-exact-units.txt`, `affected-build.log`
-and `affected-results.txt` in the same directory.
+The immediately following cold checkpoint had **13,772/13,604 B** and
+**434/458** fields after reviewing 22 additional absolute operands. These
+figures are historical; see the [current handoff](RE_HANDOFF.md) for the
+present extent and separate allocation calls. Historical scope and
+verification: `affected-exact-units.txt`, `affected-build.log` and
+`affected-results.txt` in the same directory.
 
 ### Effect 10: callback ABI and particle translation
 
@@ -14679,9 +14681,9 @@ at +0xE20. Otherwise heading becomes AddAngles(heading,
 float(angularVelocity at +0xE04 * TimeScale)); speed adds acceleration at
 +0xE00 times TimeScale, XY velocity is rebuilt, timer at +0xDEC increments,
 and it returns zero. Both methods call **0x0040D110**, whose complete 32B
-read contains FSINCOS, writes X/Y only, and returns with RET 8. Existing
-ZunTimer::Increment remains a separate known nonexact dependency; no shared
-repair or fabricated polar implementation is introduced by this review.
+read contains FSINCOS, writes X/Y only, and returns with RET 8. This review
+did not change `ZunTimer::Increment`, then a nonexact dependency and later
+restored at `2f17060`, or introduce a polar implementation.
 
 Ghidra reports a READ from **0x0040AA5A to 0x0040AB14**, inside flag 1.
 That is not evidence for a valid second entry. Full predecessor review
@@ -15283,9 +15285,10 @@ of the attested data and compared condition, not a runtime-Oracle claim.
 All ten pi claims / 1486B withdrawn by the audit have now been restored across
 the two bounded repair scopes. Current canonical totals: **1544 exact /
 122483B**, including **1509 authored / 121088B**, **1694 mappings / 149 authored
-frontiers**. Only timer Add/Increment / **185B** remain withdrawn. Product
-closure, original TU ownership, runtime validation and the 26-difference
-private vector helper remain separate open work.
+frontiers**. At that checkpoint only timer Add/Increment / **185B** remained
+withdrawn; Increment was restored later at `2f17060`. Product closure,
+original TU ownership, runtime validation and the 26-difference private
+vector helper were separate open work.
 
 
 ## Named real-literal binding audit and game-thread multiplier withdrawal (2026-12-02)
