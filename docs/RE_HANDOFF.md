@@ -61,9 +61,11 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   factory results are discarded as before. Initial bonus is written before
   current bonus; the second switch's physical arm order is restored. Two
   late spans (**194 B** and **157 B**) agree after replaying 12 fields.
-  Next recover the early register restores, second-table destinations,
-  and pre-switch register choices. `card-finish` is **374/398 B**;
-  `score-add` stays exact.
+  Three history icons now call the real **396 B** `Zc8AnmSetSprite` without
+  changing ordinary bytes or tables. Next recover the early register
+  restores, second-table destinations, and position-VM manager load.
+  `card-finish` is **374/398 B**; `score-add` stays exact.
+  [Sprite binding proof](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-cold.log).
   [Stage proof](../.analysis/enemy-extension-opcodes/card-provider-next/stage-tail-proof.txt).
 - **`bullet-ex-process-commands`:** **3,804/3,680 B**, 84/85 fields.
   Opcode `0x400000` uses the real ECL scalar reset with EAX as the owner;

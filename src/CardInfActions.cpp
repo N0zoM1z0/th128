@@ -6,6 +6,7 @@
 #include "PostPresentUpdates.hpp"
 #include "SoundManager.hpp"
 #include "Supervisor.hpp"
+#include "ZeroCallMedium8.hpp"
 
 #include <string.h>
 
@@ -44,6 +45,14 @@ namespace
     inline AnmVm *ResolveCardVm(AnmId *id)
     {
         return ResolveCardVm(g_AnmManager, id);
+    }
+
+    inline void SetCardHistorySprite(AnmVm *child, int sprite)
+    {
+        AnmResource *resource = child->resource;
+        if (resource != 0)
+            th128::Zc8AnmSetSprite(reinterpret_cast<th128::Zc8AnmVm *>(child),
+                reinterpret_cast<th128::Zc8AnmLoaded *>(resource), sprite);
     }
 
     inline AnmVm *FindCardChild(AnmVm *vm, int scriptIndex)
@@ -98,20 +107,17 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
     if (HistoryAt(historyStorage, card->unknown078)->counter084 > 0)
     {
         AnmVm *child = FindCardChild(ResolveCardVm(&card->vmIds[2]), 4);
-        if (child->resource != 0)
-            child->BindAnmFile(child->resource, 0x135);
+        SetCardHistorySprite(child, 0x135);
     }
     if (HistoryAt(historyStorage, card->unknown078)->counter080 > 0)
     {
         AnmVm *child = FindCardChild(ResolveCardVm(&card->vmIds[2]), 5);
-        if (child->resource != 0)
-            child->BindAnmFile(child->resource, 0x136);
+        SetCardHistorySprite(child, 0x136);
     }
     if (HistoryAt(historyStorage, card->unknown078)->counter088 > 0)
     {
         AnmVm *child = FindCardChild(ResolveCardVm(&card->vmIds[2]), 6);
-        if (child->resource != 0)
-            child->BindAnmFile(child->resource, 0x137);
+        SetCardHistorySprite(child, 0x137);
     }
     reinterpret_cast<AnmTextVmView *>(ResolveCardVm(&card->vmIds[1]))->DrawCenteredText(
         0x00FFFFFF, 0, 0, 0, name);

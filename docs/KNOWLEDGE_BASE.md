@@ -13,6 +13,31 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## Card Start uses the original history-sprite provider
+
+JP TH128 v1.00a, VC10 RTM `/GL`: the three history icons in
+`CardInfActions::Start` (`0x0040DD70`) call the real `Zc8AnmSetSprite` at
+`0x00459220`, rather than the alternate `AnmVm::BindAnmFile` body. The cold
+**1,492/1,496 B** owner changes only three of its 63 field identities; it
+keeps both selectors, all table destinations, and all ordinary bytes.
+The calls still select `0x135/136/137` in ECX, and their fields are one
+byte early. The live sprite provider matches the complete **396 B** and
+its binary64 reference. `Finish` is unchanged and `AddScore` remains
+exact (**54 B**, three fields). One cold context and three private
+consumer relinks; all nine consumer owners preserve their normalized
+bodies. Privately binding both providers into Dispatch leaves its complete
+**18,784 B / 838 fields** unchanged; no Dispatch recipe change.
+[Cold proof](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-cold.log),
+[consumers](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-scope-fixed.log),
+[Dispatch proof](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/dispatch-resume-proof.txt).
+
+Moving the position-VM publication after the actor and manager snapshots
+hoists the manager load ahead of the result-slot read, not between the actor
+load and publication as in the target. Explicit coordinate assignments emit
+x87 loads/stores where the target copies dwords. Neither variant changes the
+extent or improves the position block; retain the aggregate copy.
+[Position controls](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/comparison.txt).
+
 ## Dispatch uses the real shared pi constants without moving code
 
 JP TH128 v1.00a, VC10 RTM `/GL`: use the widened `kPi` and `kTwoPi`
