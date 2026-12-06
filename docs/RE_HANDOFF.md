@@ -61,6 +61,12 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   and pre-switch register choices. `card-finish` is **374/398 B**;
   `score-add` stays exact.
   [Stage proof](../.analysis/enemy-extension-opcodes/card-provider-next/stage-tail-proof.txt).
+- **`bullet-ex-process-commands`:** **3,804/3,680 B**, 84/85 fields.
+  Opcode `0x400000` uses the real ECL scalar reset with EAX as the owner;
+  **66 B** match through the call. The shared 52 B reset matches
+  `0x0040CEA0`, including `g_TimeScale`. Next separate the two turn-mode
+  `NormalizeAngle` calls inside `0x10` and recover the common cursor exit.
+  [Reset proof](../.analysis/bullet-ex-dispatch/scalar-reset-next/cold-proof.txt).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
   normal-COFF `AnmVm::AnmVm` boundary. The [last dispatcher replay](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt)

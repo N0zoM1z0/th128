@@ -2,6 +2,7 @@
 #include "AnmManager.hpp"
 #include "AngleMath.hpp"
 #include "CardIceHelpers.hpp"
+#include "EclVmRun.hpp"
 #include "EnemyDeath.hpp"
 #include "EnemySpawn.hpp"
 #include "OpusWave07.hpp"
@@ -15,8 +16,9 @@
 
 namespace th128 {
 
-// The scalar reset at 0x0040CEA0 is internal to the ANM source today.
-void ResetBulletScaleTransition(AnmVmScalarTransition *transition);
+// Both scalar transition owners place the resettable timer at +0x10.
+typedef char BulletScaleTimerOffsetMatchesEcl[
+    offsetof(AnmVmScalarTransition, timer) == offsetof(EclRunInterp, timer) ? 1 : -1];
 
 namespace {
 struct BulletCommandState {
@@ -372,7 +374,7 @@ void BulletFrameOwner::ProcessExInstructions()
             scaleTransition.values[3] = 0.0f;
             scaleTransition.duration = command.operand[0];
             scaleTransition.mode = command.operand[1];
-            ResetBulletScaleTransition(&scaleTransition);
+            EclRunResetInterpTimer(&scaleTransition);
             flags |= 0x40U;
             break;
         case 0x800000:

@@ -13,6 +13,40 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## Bullet EX and the ECL interpreter share the real scalar reset
+
+JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
+`BulletFrameOwner::ProcessExInstructions` now calls `EclRunResetInterpTimer`
+instead of an unresolved Bullet-only declaration. Both ECL and Bullet
+have a real scalar timer at `+0x10`; the shared helper addresses that
+member by offset without treating the Bullet object as an ECL object.
+The live helper matches all **52 B** at `0x0040CEA0`, including the
+`g_TimeScale` address at `+0x1F`.
+
+The call now takes the interpolation owner in EAX, without a push or
+caller stack cleanup. **66 B** agree from storing the EX flag through
+the reset call after validating that field. The complete candidate is
+**3,804/3,680 B**, with 84/85 fields. Cold and private links agree over
+the full body and physical tables; shoot-one and immediate cancel are
+unchanged. Two cold contexts and 19 private relinks passed all 18 existing
+exact units. Full Dispatch, ECL Run, CallSub, scheduler, bullet frame and
+laser factory parity also holds. The turn switch still folds one of the
+two `NormalizeAngle` calls, and the scale arm still reloads x87 zero
+before its loop exit.
+[Cold proof](../.analysis/bullet-ex-dispatch/scalar-reset-next/cold-proof.txt),
+[consumer parity](../.analysis/bullet-ex-dispatch/scalar-reset-next/consumer-proof.txt),
+[remaining call identity](../.analysis/bullet-ex-dispatch/scalar-reset-next/unresolved-fields.txt).
+
+In `EclRunContext::Run`, the maintained interpolation tail already
+lowers to two cursor increments and a countdown. Making those cursors
+explicit has the same 7,141 B extent, all 180 normalized fields and
+unchanged loop form, but changes five ordinary bytes before the tail.
+Testing the end pointer instead removes the countdown, yielding
+7,125 B with the same selector payload and an unaligned `0x12C` frame.
+Neither addresses the original frame or was retained.
+[Cursor controls](../.analysis/ecl-run-continuation/interpolation-walk-next/counted-delta.txt),
+[frames and fields](../.analysis/ecl-run-continuation/interpolation-walk-next/shape-proof.txt).
+
 ## The widened speed threshold restores `ZunTimer::Increment`
 
 JP TH128 v1.00a, VC10 RTM `/GL`: use `(double)0.99f`, not the binary64

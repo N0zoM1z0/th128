@@ -157,8 +157,8 @@ __declspec(noinline) void EclRunVec2::FromAngle(float angle, float radius) {
 }
 
 __declspec(noinline) void EclRunResetInterpTimer(void *owner) {
-    EclRunInterp *interp = static_cast<EclRunInterp *>(owner);
-    ZunTimer *timer = reinterpret_cast<ZunTimer *>(interp->timer);
+    ZunTimer *timer = reinterpret_cast<ZunTimer *>(
+        static_cast<unsigned char *>(owner) + offsetof(EclRunInterp, timer));
     timer->Initialize();
     timer->currentF = 0.0f;
     timer->current = 0;
