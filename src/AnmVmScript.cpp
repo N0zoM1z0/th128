@@ -1299,7 +1299,9 @@ int AnmVm::Update()
         g_TimeScale = 1.0f;
     }
 
-    if (currentFrame != 0)
+    const AnmVmInstructionHeader *instruction;
+    short waitFrame = currentFrame;
+    if (waitFrame != 0)
     {
         goto AnmVmUpdateWaitScan;
     }
@@ -1315,11 +1317,8 @@ int AnmVm::Update()
         }
     }
 
-AnmVmUpdateScriptLoop:
-    for (const AnmVmInstructionHeader *instruction =
-             reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy);
-         instruction->frame <= timer070.current;
-         instruction = reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy))
+    while ((instruction = reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy)),
+           instruction->frame <= timer070.current)
     {
 
     int *integerDestination;
@@ -1327,8 +1326,7 @@ AnmVmUpdateScriptLoop:
     int integerValue;
     float floatValue;
 
-    const short opcode = static_cast<short>(instruction->opcode);
-    switch (opcode)
+    switch (static_cast<short>(instruction->opcode))
     {
     // Both opcode zero and opcode 64 are explicit no-ops in the target's
     // dispatch table; they advance through the common instruction tail.
@@ -1358,18 +1356,61 @@ AnmVmUpdateScriptLoop:
 
     case 69:
         flags &= ~1U;
-        if (currentFrame == 0)
-        {
-            goto AnmVmUpdateWaitNoFrame;
-        }
-        goto AnmVmUpdateWaitScan;
+        // Fall through to the wait opcode.
 
     case 63:
-        if (currentFrame == 0)
+    {
+        waitFrame = currentFrame;
+        if (waitFrame == 0)
         {
             goto AnmVmUpdateWaitNoFrame;
         }
-        goto AnmVmUpdateWaitScan;
+
+AnmVmUpdateWaitScan:
+        const AnmVmInstructionHeader *fallback = 0;
+        const AnmVmInstructionHeader *marker =
+            reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffset);
+
+        for (;;)
+        {
+            if (static_cast<short>(marker->opcode) == 0x40 &&
+                ReadInstructionInteger(marker, 8) == waitFrame)
+            {
+                break;
+            }
+            if (static_cast<short>(marker->opcode) == -1)
+            {
+                break;
+            }
+            if (static_cast<short>(marker->opcode) == 0x40 &&
+                ReadInstructionInteger(marker, 8) == -1)
+            {
+                fallback = marker;
+            }
+
+            marker = reinterpret_cast<const AnmVmInstructionHeader *>(
+                InstructionBytes(marker) + marker->size);
+        }
+
+        flags &= ~0x2000U;
+        currentFrame = 0;
+        if (marker->opcode != 0x40U)
+        {
+            if (fallback == 0)
+            {
+                goto AnmVmUpdateHoldTimer;
+            }
+            marker = fallback;
+        }
+
+        timer3FC.SetCurrent(timer070);
+        waitScriptAddress = scriptDataOffsetCopy;
+        SetUpdateTimerCurrent(&timer070, marker->frame);
+        const unsigned int resumeAddress = NextInstructionAddress(marker);
+        flags |= 1U;
+        scriptDataOffsetCopy = resumeAddress;
+        continue;
+    }
 
     case 81:
         // Restore the saved active timer, then resume after the wait marker.
@@ -2063,8 +2104,7 @@ AnmVmUpdateScriptLoop:
         flags = (flags & 0xE9FFFFFFU) | 0x09000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 101:
@@ -2072,8 +2112,7 @@ AnmVmUpdateScriptLoop:
         flags = (flags & 0xEDFFFFFFU) | 0x0D000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 114:
@@ -2081,8 +2120,7 @@ AnmVmUpdateScriptLoop:
         flags = (flags & 0xEEFFFFFFU) | 0x0E000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 98:
@@ -2168,8 +2206,7 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         *FloatDestination(*this, instruction) =
             (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 18:
@@ -2187,8 +2224,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left + right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 20:
@@ -2206,8 +2242,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left - right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 22:
@@ -2278,8 +2313,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination += operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 10:
@@ -2297,8 +2331,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination -= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 12:
@@ -2316,8 +2349,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination *= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 14:
@@ -2335,8 +2367,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination /= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 16:
@@ -2511,52 +2542,6 @@ AnmVmUpdateWaitNoFrame:
 AnmVmUpdateHoldTimer:
     timer070.Add(-1.0f);
     goto AnmVmUpdateAfterScript;
-
-AnmVmUpdateWaitScan:
-    {
-        const AnmVmInstructionHeader *fallback = 0;
-        const AnmVmInstructionHeader *marker =
-            reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffset);
-
-        for (;;)
-        {
-            if (marker->opcode == 0x40U &&
-                ReadInstructionInteger(marker, 8) == currentFrame)
-            {
-                break;
-            }
-            if (marker->opcode == 0xFFFFU)
-            {
-                break;
-            }
-            if (marker->opcode == 0x40U &&
-                ReadInstructionInteger(marker, 8) == -1)
-            {
-                fallback = marker;
-            }
-
-            marker = reinterpret_cast<const AnmVmInstructionHeader *>(
-                InstructionBytes(marker) + marker->size);
-        }
-
-        flags &= ~0x2000U;
-        currentFrame = 0;
-        if (marker->opcode != 0x40U)
-        {
-            if (fallback == 0)
-            {
-                goto AnmVmUpdateHoldTimer;
-            }
-            marker = fallback;
-        }
-
-        timer3FC.SetCurrent(timer070);
-        waitScriptAddress = scriptDataOffsetCopy;
-        SetUpdateTimerCurrent(&timer070, marker->frame);
-        flags |= 1U;
-        scriptDataOffsetCopy = NextInstructionAddress(marker);
-    }
-    goto AnmVmUpdateScriptLoop;
 
 AnmVmUpdateAfterScript:
     {

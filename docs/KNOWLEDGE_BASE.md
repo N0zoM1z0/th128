@@ -13,6 +13,36 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM wait scan belongs inside the script loop
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame
+entry share the scan, then reload the cursor in the loop condition. Compare
+signed marker opcodes separately and form the resume address before setting
+the running bit. With a common advance for the seven packed arithmetic arms
+and 84/101/114, 63 moves from `+0x262D` to `+0x11F` (target `+0x123`). Its
+resume path is **201/206 B**. The scan and fallback branches pair after
+mapping scratch registers and removing the target's five-byte aligned loop
+entry from the diagnostic comparison. The by-value timer copy still has
+a different load schedule. Both wait failure edges keep their original
+roles: set-stopped-and-hold versus hold without setting it.
+
+The **13,520/13,604 B** cold owner keeps all 286 call identities by count,
+460 linked fields, and the `0xBC/0xEC` frame. Allocation arms 101/114 now
+have their 87-byte extents and both positioned calls; 104's float call
+matches its arm-relative offset. The 87/89 and 104/105 joins, both RNG
+paths, the 16 arithmetic resolver offsets and the five 98 calls remain.
+[Proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/proof.txt),
+[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/cold-and-scope.log).
+
+The broader shared-advance control places 63 exactly at `+0x123`, with
+both timer fields at their target arm-relative offsets. It also recovers
+the cursor snapshot at owner `+0x94` to stack `+0x18`, but in EDI, with the
+VM in EBX instead of EDI. It moves seven already-positioned lvalue calls
+and changes other recovered arms. Use it to investigate the cursor
+lifetime; don't substitute it for the scoped baseline.
+[Advance controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/selected-before-writeback.txt),
+[prologue and arm disassembly](../.analysis/anm-interpreter-dispatch/wait-layout-next/body-slices.txt).
+
 ## ANM scroll writeback restores the complete direct-call census
 
 JP TH128 v1.00a, VC10 RTM `/GL`: store opcode 104's resolved or literal

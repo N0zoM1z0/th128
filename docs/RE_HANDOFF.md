@@ -30,13 +30,13 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 ## Recommended next task: finish the ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,564/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,520/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold proof](../.analysis/anm-interpreter-dispatch/scroll-count-next/cold-and-scope.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/scroll-count-next/proof.txt).
+[Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/cold-and-scope.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/proof.txt).
 
 - **Direct calls recovered by identity and count:** 104 joins 105's writeback
   without folding either float resolver; 90 retains its own child call.
@@ -44,13 +44,12 @@ and 78 private relinks preserved all 149 affected exact units.
   when working on the cursor snapshot, 40's RNG divide/reload, or 104's
   local pre-store rounding. The two table layouts still differ.
   [Scroll and child findings](KNOWLEDGE_BASE.md#anm-scroll-writeback-restores-the-complete-direct-call-census).
-- **Next private lead:** keep the wait scan in the comma-condition `while`
-  and give 84/101/114 a shared record-advance edge. That moves 63 up from
-  owner `+0x262D` to `+0x11F` (target `+0x123`) without losing any call
-  identities. The full shared-advance variant lands at `+0x123` but
-  disrupts more established slices. Compare the narrower variant against
-  the current cold build before adopting it. Both still lack the `0xEC` frame.
-  [Wait and advance comparisons](../.analysis/anm-interpreter-dispatch/scroll-count-next/followup-slices.txt).
+- **Wait scan moved into the loop:** 63 is **201/206 B** at `+0x11F`
+  (target `+0x123`). The broader private shared-advance shape positions
+  both 63 timer calls and snapshots the cursor at `+0x94`, but in EDI and
+  with a different VM register. It regresses positioned lvalue calls and
+  does not recover the frame. The scope-preserving variant is maintained.
+  [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
   reload; 9/13 also exchange x87 inputs. Do not adopt the equal-length
