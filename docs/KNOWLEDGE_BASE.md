@@ -13,6 +13,35 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ECL Run passes its context in EAX for both integer lvalue calls
+
+JP TH128 v1.00a, VC10 RTM `/GL`: reuse `EclRunLocalPtr` in
+`EclRunContext::GetIntArg0Ptr` (`0x00470140`). This uses the same stack
+address calculation as the other ECL operand readers. The caller graph
+now passes the context in EAX rather than ECX at both sites in `Run`
+(`0x0046E100`). The cold build verifies **20 B** at target `+0x33F` and
+**31 B** at `+0x15D3`, including both REL32 fields. Across all **7,141 B**,
+only three ordinary bytes change; all 180 field positions, 64 table
+entries and 93 selectors are unchanged. The lvalue helper now emits the
+complete **48 B** with no fields and differs only at `+0x1A/+0x1C` (the
+order of the two address additions). It and the runner remain frontiers.
+One cold context and 20 private relinks retain all 18 affected exact
+owners. Dispatch, Bullet EX, Bullet Frame and the checked laser providers
+are unchanged over their complete normalized bodies.
+[Cold proof and scoped replay](../.analysis/ecl-run-continuation/call-sub-frame-next/cold-and-scope.log),
+[consumer parity](../.analysis/ecl-run-continuation/call-sub-frame-next/consumer-parity.txt),
+[local address controls](../.analysis/ecl-run-continuation/call-sub-frame-next/local-address-proof.txt).
+
+In `CallSub` (`0x0046DE50`), joining the final saved-record write after
+the two time-push paths preserves the 145 B async allocator but folds the
+two capacity tests into one. It emits **670/677 B**, with the final two
+fields seven bytes early and the first three unchanged. A rotating mask
+alone gives **694 B** but interchanges destination and start-index registers
+at both `CallSub` sites. The combined control gives **673 B** and still
+changes the exact async allocator; neither control was kept. The
+maintained `CallSub` (**698 B/five fields**) is unaffected by the lvalue
+change. [CallSub controls](../.analysis/ecl-run-continuation/call-sub-frame-next/shape.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in

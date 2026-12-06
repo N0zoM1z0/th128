@@ -136,9 +136,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   fields, strict extent reject. The wide clock comparison keeps the target's
   entry and latch tests and restores opcode 72's separate status and push
   paths. `atan2f` restores opcode 87's rounded result; its 14 stack
-  operands account for the remaining **111/125 B** span difference. Next
-  recover the aligned `0x130` frame and move opcode 72's false edge to the
-  case-73 tail without regressing case 54's shared push entry.
+  operands account for the remaining **111/125 B** span difference.
+  Reusing `EclRunLocalPtr` restores EAX at both `GetIntArg0Ptr` calls and
+  verifies 20 B and 31 B around them; the 48 B callee still differs in two
+  ADD operands. `CallSub` remains **698/677 B**: don't replace it with the
+  shorter joined-push or rotating-mask controls. Next recover the aligned
+  `0x130` frame and opcode 72's false edge without moving case 54's push.
+  [Lvalue call proof](../.analysis/ecl-run-continuation/call-sub-frame-next/cold-and-scope.log).
   [Cold diagnostics](../.analysis/ecl-run-continuation/run-clock-next/cold-early.txt),
   [earlier ECL controls](../.analysis/ecl-run-continuation/NEXT.md).
 

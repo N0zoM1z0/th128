@@ -192,7 +192,7 @@ int *EclRunContext::GetIntArg0Ptr() {
     if ((instr->paramMask & 1) != 0) {
         int id = instr->iargs[0];
         if (id >= 0) {
-            return (int *)((unsigned char *)stack.data + (stack.bp + id));
+            return (int *)EclRunLocalPtr(&stack, id);
         }
         return owner->GetIntVarPtr(id);
     }
