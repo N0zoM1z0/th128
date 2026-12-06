@@ -18693,6 +18693,14 @@ context. The new owner fails the strict contribution-size gate.
 [Cold parity and bounded checks](../.analysis/gui-calc-owner/cold-parity.txt),
 [operand inventory](../.analysis/gui-calc-owner/canonical-audit.txt).
 
+The ten attested direct callers of `CreateAndRegisterCalcImmediate`
+all pass **15 in EBX**. Nine use an immediate move; the bomb path uses
+`LEA EBX,[EDI+15]` with EDI already cleared. The varied callbacks are
+real, but the reviewed callers do **not** vary the calc priority. A
+variable-priority probe can diagnose register selection; it is not
+product evidence for why the original preserves that argument.
+[Attested call prefixes](../.analysis/gui-calc-owner/calc-priority-bytes.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
