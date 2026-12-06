@@ -11630,6 +11630,22 @@ its complete 18 B contribution and the encoded address agree.
 [cold/private parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-direct-head-cold-parity.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/scoped-replay.log).
 
+The first polar call's receiver mismatch is in the callee convention too:
+`0x00432E20` is a **32 B** ECX receiver with in-body `FSINCOS`; the curve
+initializer link supplies a **42 B** ESI receiver with two CRT trig calls.
+Adding the genuine line-frame caller in a non-runnable private link leaves
+ESI and the initializer call positions unchanged. The two unrelated
+unresolved line-frame calls were anchored only for that control. This is
+not evidence for pinning a register in the caller.
+[Polar comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-polar-context-audit.txt),
+[caller control](../.analysis/enemy-extension-opcodes/curve-tail-cold/init-line-frame-cohort/relink-final.log).
+
+Typing the packet's initial-time word at `+0x350` as float in a private
+header overlay recovers the target's `FLD`/`FSTP` pair. It retains the
+trial's **1,567 B** size and all 28 field coordinates, but also swaps integer
+scratch registers across the interval head. The shared headers are unchanged.
+[Type control](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-typed-time-audit.txt).
+
 ### Curve frame tests the sample time before rounding
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `Ow20LaserTwoVm::Slot04`
