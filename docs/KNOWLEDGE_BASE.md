@@ -50,18 +50,37 @@ identities and multiplicities, and the existing protected field positions
 and widths. Some scratch choices still change inside those cases.
 
 79 remains unresolved: goal-first restores all three call offsets at
-77 B, but combining it with 58/113 shrinks the frame to `0xB4` and changes
-59/60 widths. Reordering the alpha/mode snapshots, widening the goal local
-and snapshotting 78's current color did not prevent that. The 133 B
-`SetEffectState` helper retains the time-scale field at `+97` and the
+77 B, but in the retained 58/113 context it shrinks the frame to `0xB4`,
+moves the view-anchor load fields in 59 and cuts six bytes from 60.
+Reordering the alpha/mode snapshots and widening the goal local did not
+prevent that. A packed color record plus a three-byte snapshot brings 78
+from 199 to 161 B (target 159 B), even without changing 79, but also shrinks
+the frame and regresses 60. Keeping all three resolved bytes narrow holds
+`0xBC` at 183 B for 78 but still moves 59's fields. Neither is adopted.
+The 133 B `SetEffectState` helper retains the time-scale field at `+97` and the
 98-byte tail; all 32 ordinary differences in the original candidate are
 in endpoint setup. Moving the integer clears or reading the mode's low
-byte directly is not sufficient.
+byte directly is not sufficient. Clearing the tangent pair with `memset`
+moves the sole field and grows to 135 B.
 [Attested target order](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-order-reviewed.txt) ·
 [Cold/private byte and field parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-cold-proof.txt) ·
 [Selected 58/113 control](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-owner-results.txt) ·
 [79 controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow-results.txt) ·
-[Effect setter controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow.log).
+[Color snapshot controls without 79](../.analysis/anm-interpreter-dispatch/wait-layout-next/secondary-frame-results.txt) ·
+[Effect setter controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow.log) ·
+[Tangent-clear control](../.analysis/anm-interpreter-dispatch/wait-layout-next/effect-tangent.log).
+
+The target's spill at owner `+0x94` has 21 four-byte cursor reloads in the
+interpreter body, not just the float assignment case. In opcode 7 the
+callee ABI already matches (ESI receiver, EDI operand address), and both
+calls occupy the right case-relative positions. The candidate keeps the
+cursor in EBX across the lvalue call and lacks the four-byte restore at
+case `+0x2e`; changing the callee would not repair that. Reusing the dispatch
+pointer for the wait scan leaves EBX and does not add the spill. Caching
+that scan's signed opcode shortens the wait case by another five bytes
+instead of restoring the target schedule.
+[Target reload sites](../.analysis/anm-interpreter-dispatch/wait-layout-next/cursor-restore-owners.txt) ·
+[Cursor lifetime controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/cursor-lifetime-entry.txt).
 
 ## Nine ANM setters read their packed floating operands directly
 

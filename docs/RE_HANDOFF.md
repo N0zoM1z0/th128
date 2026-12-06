@@ -83,7 +83,9 @@ and 78 private relinks preserved all 149 affected exact units.
 - **Alpha and view-angle order:** 58 and 113 now resolve targets before
   duration. 58 is 79/79 B with all three calls positioned; 113 is
   174/173 B with its reset positioned. 79's goal-first draft reaches 77 B
-  but changes the frame and 59/60 widths, so it remains private.
+  but changes the frame, 59's field positions and 60's width, so it remains
+  private. Reusing the dispatch cursor for the wait scan still leaves EBX
+  as the dispatch cursor and does not produce the snapshot.
   [Order and setter evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
 - **Texture transition order:** 93/94 now resolve the target float before
   the duration. Both attain target widths and all six case-relative
