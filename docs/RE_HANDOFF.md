@@ -75,10 +75,11 @@ performed for these checkpoints.
   [matching 177 B prefix](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/private-infinite-regions.txt).
   Its moving path and packet tail still differ. Keep the line packet
   separate; using the same helper for all four regresses allocation.
-  The three extra bytes between the laser cases and the common exit are
-  in `0x200`, `0x201`, and `0x215`: opaque calls push the center instead
-  of passing it in ESI. Compare the real `CancelInCircle` provider and
-  actual caller cohort before changing the maintained build context.
+  The [real cancel caller cohort](KNOWLEDGE_BASE.md#real-player-calls-recover-both-laser-cancel-abis)
+  removes the three circle-cancel excess bytes and recovers both cancel
+  helpers. It is not maintained: C2 sees a preliminary `+136` distance
+  and widens the `0x265` exit, replacing those three bytes. Preserve the
+  short `0x265` exit while improving the linked case shapes.
 - **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
   aligns all 18 fields in the **729 B** relative spawn arm, leaving six
   ordinary byte differences plus one mapped exit displacement. The shared

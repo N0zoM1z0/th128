@@ -19486,13 +19486,36 @@ link, all **35 B** of `0x214` and **29 B** of `0x1A2` agree, including
 all linked fields and raw branch bytes. The bodies of `0x200`, `0x201`,
 `0x215`, and `0x1FE` also agree up to their final exit displacements.
 The three single-byte circle excesses are gone, but the `0x265` exit
-changes from short to near (+3 B). The whole dispatcher is still
-**18,772/18,784 B**. Adding the corrected bomb owner preserves these
-checked regions. Do not replace the maintained context on this evidence
-alone.
+changes from short to near (+3 B). With all real callers, C2 first sees
+`+136` and lengthens the jump; the final displacement is `+121` and
+keeps the five-byte encoding. The maintained link sees `+120` then
+`+121` and keeps the two-byte encoding. Both traced owners reproduce
+all stock bytes and fields. The whole private dispatcher is still
+**18,772/18,784 B**. Do not replace the maintained context on this
+evidence alone.
 [Attested references](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/circle-polar-timer-xrefs.txt),
 [private body/field checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/real-cancel-cohort-byte-audit.txt),
-[all caller flag setup](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/all-cancel-caller-args.txt).
+[all caller flag setup](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/all-cancel-caller-args.txt),
+[branch sizing](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/cancel-exit-branch-traces.log),
+[trace parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/cancel-exit-branch-parity.txt).
+
+### Infinite-laser packet stores agree; moving X still commutes
+
+For the 500 B `0x25B` arm, write flags with the shooter parameters,
+then value, sound, distance, and `field374`. This recovers all **244 B**
+of packet setup through the factory call after field replay. A dedicated
+moving-path snapshot of offset X keeps the 81 B setup, 96 B fixed path,
+and packet setup equal; the 74 B moving path has 20 ordinary differences
+where the compiler still loads world X before adding offset X, rather
+than loading offset X first. Y and Z agree. The earlier shared helper
+had 77 ordinary differences. Sharing the new moving form with other
+packets regressed `0x263` and `0x266`, as did some isolated source forms
+through allocator changes. The selected private form keeps both case
+bodies, the 362 B `0x101`, and five exact siblings. No whole-dispatcher
+match.
+[Region checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-regions.txt),
+[sibling checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-curve-special-checks.txt),
+[factory](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-factory.txt).
 
 ### Camera spawn keeps its operand tests and late lookup
 
