@@ -40,6 +40,19 @@ strict Update comparison still rejects the extent.
 [Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold-proof.txt) ·
 [Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
 
+The same order error remains in 58/79 (integer goal before duration) and
+113 (goal resolver and three angle normalizations before duration). The
+first private 58/79/113 draft restores those evaluation orders and places
+all six calls in the 79 B and 77 B alpha arms, but shrinks the frame to
+`0xB4` and disturbs several protected cases. Isolate 58/79 from 113 before
+adopting it. In the real 55/58 caller context, the 133 B `SetEffectState`
+helper agrees from its lazy timer test through return; 32 ordinary bytes
+remain in the endpoint setup after the one time-scale field is replayed.
+Moving the two integer clears ahead of the goal store does not improve it.
+[Target calls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-operand-order-target.txt) ·
+[Private order controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-resolver-order-results.txt) ·
+[Setup controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-order-and-effect.log).
+
 ## Nine ANM setters read their packed floating operands directly
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in `AnmVm::Update`, direct records for
