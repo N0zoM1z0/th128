@@ -27,7 +27,28 @@ The pre-existing dirty `probes/ecl-vm-run-context.cpp` and 184 untracked
 `src/`/`probes/` drafts were left untouched. The canonical run probe is `probes/ecl-run-caller-context.cpp`.
 Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
-## Recommended next task: finish the ANM interpreter
+## Active owner: enemy extension dispatcher
+
+`EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) has a
+current VC10 RTM `/GL` receipt. The candidate is **18,784/18,784 B** with
+**389/838** positioned fields and **71/155** positioned main-table entries.
+`0x145/146` now recovers its 375 B extent, late relative setup and all nine
+field positions. Keep those and the matching laser slices; the full owner
+still rejects exhaustive fields.
+[Cold evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt).
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
+```
+
+Next compare the same paired selection in `0x12D/12F`, then isolate the
+shared scratch-slot and receiver-register differences. The dropped reloads
+in `0x138/139` and `0x141/143` and the indexed depth read after the `0x25A`
+copy remain unresolved. Typed command copies alone do not move that read.
+[Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
+[line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
+
+## Next large owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
 `anm-vm-update-frame`) is **13,524/13,604 B**, **460/460 fields by count**,
@@ -95,7 +116,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 
 The timer command is a verified exact spot check, not a reason to claim
 `ZunTimer::Add`: Add still depends on forcing volatile accesses and remains
-frontier. `enemy-extension-dispatch`, `card-start`, `enemy-laser-spawn-packet`,
+frontier. `card-start`, `enemy-laser-spawn-packet`,
 `bullet-ex-process-commands`, `gui-dialog-execute-script` and `gui-calc`
 currently have **stale canonical receipts**. That is not a byte verdict.
 The last ANM private scope retained their previous verdicts and normalized
@@ -107,7 +128,6 @@ contexts just to refresh dates or receipts during handoff.
 
 | Owner | Last scoped candidate / target | Next unresolved shape |
 | --- | --- | --- |
-| `enemy-extension-dispatch` | 18,784 / 18,784 B, 838 fields; field-layout reject | Missing receiver reloads in `0x138/139` and `0x141/143`, or indexed depth read after the `0x25A` copy. Preserve angle identities and proved tails. [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) · [depth](../.analysis/enemy-extension-opcodes/depth-copy-address-next/target-line-insns.txt) |
 | `ecl-run-main` | 7,141 / 7,453 B, 180 fields; current receipt, extent reject | Aligned `0x130` frame and opcode 72's false edge; preserve the opcode 54 push and EAX lvalue calls. `CallSub` remains 698 / 677 B. [ECL proof](../.analysis/ecl-run-continuation/call-sub-frame-next/cold-and-scope.log) |
 | `gui-dialog-execute-script` / `gui-calc` | 6,180 / 6,204 B (320 / 322 fields); 5,052 / 5,438 B (89 fields) | Case-local manager loads and record latch; seven ring result slots in Calc. The equal-size diagnostic factory link is not acceptance. [Dialogue](../.analysis/gui-script-executor/record-lifetime/factory-context-proof.txt) · [Calc](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt) |
 | `bullet-ex-process-commands` | 3,804 / 3,680 B, 84 / 85 fields | Two distinct turn-mode `NormalizeAngle` sites and shared cursor exit; preserve the scalar reset. [Bullet proof](../.analysis/bullet-ex-dispatch/scalar-reset-next/cold-proof.txt) |

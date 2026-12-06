@@ -20662,6 +20662,29 @@ preserves the seven-byte reset gap. No source adopted.
 [entry comparison](../.analysis/enemy-extension-opcodes/hermite-payload-next/paired-entry.txt),
 [whole-switch audit](../.analysis/enemy-extension-opcodes/hermite-payload-next/case-audit.txt).
 
+Separate conditional expressions for the motion and transition pointers
+recover the late relative setup in `0x145/146` (`0x004192F0`). VC10 RTM
+`/GL` emits the target's `JE` over the absolute setup to the relative
+`LEA` and backedge, rather than materializing a shared boolean. The cold
+arm is **375/375 B** with all **9** fields positioned, including the
+separate reset at `+0x169`. The getter sequence stays `3,4,1,2,5,6,0`.
+The receiver reload registers, tangent copy scheduling and fallback Y
+stack slot still differ.
+
+The cold 18,784 B dispatcher gains **23** positioned field bindings
+(**366 → 389 / 838**) and one main-table destination (**70 → 71 / 155**),
+losing none. Only the `0x145`, `0x192`, and `0x193` normalized case slices
+change. The seven-byte Hermite growth is absorbed by the later visibility
+loop alignment; the 57 B `0x192` slice now agrees after replaying calls
+and shared exits, but still starts 17 bytes early. Strict whole-owner
+comparison still rejects exhaustive fields; no exact credit. Scoped
+replay (one cold context and six private relinks) retained five exact
+passes and 20 frontier rejections.
+[Cold parity and positioned fields](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt),
+[entry and remaining scheduling](../.analysis/enemy-extension-opcodes/line-aggregate-next/motion-hermite-ternaries-145.txt),
+[visibility loops](../.analysis/enemy-extension-opcodes/line-aggregate-next/visibility.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-scope-rerun.log).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper

@@ -1090,15 +1090,8 @@ case 0x12f:
 case 0x145:
 case 0x146:
 {
-    CoreMotionState *motion = &relative;
-    AnmVmVectorTransition *transition;
-    if (instruction->opcode == 0x145)
-        transition = &relativePosition;
-    else
-    {
-        motion = &absolute;
-        transition = &absolutePosition;
-    }
+    CoreMotionState *motion = instruction->opcode == 0x145 ? &relative : &absolute;
+    AnmVmVectorTransition *transition = instruction->opcode == 0x145 ? &relativePosition : &absolutePosition;
     const float x = vm->activeContext->GetFloatArg(3);
     const float y = vm->activeContext->GetFloatArg(4);
     const float startTangentX = vm->activeContext->GetFloatArg(1);
