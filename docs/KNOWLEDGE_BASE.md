@@ -3830,9 +3830,17 @@ and both auxiliary alternatives use the dead name slot `[EBP+0xC]`.
 The three other factory results remain discarded. Both byte selectors
 match, and the first absolute table moves from zero to four positioned
 destinations; the second still has no positioned destinations. The
-strict oracle rejects the extent. Factoring the actor snapshot or bonus
-publication did not improve the extent.
-[Cold proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt),
+strict oracle rejects the extent. Factoring the actor snapshot or
+keeping the position ID alive through its lookup is byte-identical.
+Keeping both the position and history IDs alive changes nine ordinary
+bytes and moves one manager load; it does not change the size.
+Separating stage bonus calculation from publication does give a local
+proof: storing `initialBonus` before `bonus` changes exactly two bytes,
+positions the **85 B** range `0x0040E15A..0x0040E1AE` after checking three
+difficulty fields, and leaves all 63 normalized fields and both tables
+unchanged. This remains a private control.
+[Bonus block](../.analysis/enemy-extension-opcodes/card-provider-next/bonus-block-proof.txt),
+[cold proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt),
 [table positions](../.analysis/enemy-extension-opcodes/card-provider-next/table-destinations.txt).
 
 One cold context and three private relinks retain exact `AddScore` and
