@@ -76,13 +76,16 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   checked, and the separately exact 33 B `gui-dialog-tick` passed again.
   [Cold diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt),
   [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
-- **ANM and options:** `anm-vm-update-frame` **13,796/13,604 B**,
-  **456/460** linked fields and aligned `0xC4/0xEC` frame. The 22 symbolic
-  pause-state, RNG and vector references all have the target identities and
-  addends. Opcode `0x62` retains five case-relative call fields. Next try
-  the typed `AsciiStartup::resource` fallback for opcodes 3/102 and recover
-  the folded fifth child-spawn call and its result slot.
-  [Cold parity](../.analysis/anm-interpreter-dispatch/symbolic-lanes-next/cold-parity.txt).
+- **ANM and options:** `anm-vm-update-frame` **13,792/13,604 B**,
+  **457/460** linked fields and aligned `0xC4/0xEC` frame. Opcodes 3/102
+  use the typed `AsciiStartup::resource`; VC10 emits one fallback load
+  instead of two. The other 22 symbolic globals and opcode `0x62`'s five
+  case-relative calls are preserved. Separate the fallback paths and recover
+  the folded fifth child-spawn call. `SpawnChildVm`/`CreateVm` now have
+  exhaustive 14/18-field recipes; compare the head-registration result ABI
+  rather than reworking the verified factory prefixes.
+  [Cold parity](../.analysis/anm-interpreter-dispatch/spawn-register-next/cold-archive-parity.txt),
+  [factory prefixes](../.analysis/anm-interpreter-dispatch/spawn-register-next/factory-prefix-replay.txt).
   The `anm-vm-view-corners-dispatch` callee
   now has an eight-field linked recipe (**96/104 B**); mode 1 still needs
   the register inputs and paired trig. `anm-resource-create-vm` and

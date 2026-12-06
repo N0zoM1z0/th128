@@ -10257,8 +10257,9 @@ position-offset references, including the verified vector addends. Opcode
 56 loads both target anchors independently before publishing `viewFlags`;
 its 70 B transfer still assigns different registers. Opcode 98 retains
 all five call fields in case-relative positions through the corner builder
-and normalization. The candidate is **13,796/13,604 B**, **456/460** linked
-fields (formerly 434 candidate fields). Its full aligned `0xC4` body,
+and normalization. That symbolic-globals checkpoint was **13,796/13,604 B**,
+**456/460** linked fields (formerly 434 candidate fields). Its full aligned
+`0xC4` body,
 tables and field identities agree between private and cold links, but the
 linked Oracle still rejects the target extent and the field placements
 still differ. No exact credit. Scoped verification retained all 149
@@ -10268,9 +10269,20 @@ canonical receipts were issued for the private contexts.
 
 The target's 460-field total includes two additional DIR32 loads at
 `+0x84D/+0x937`: opcodes 3/102 read `g_AsciiStartup->resource` at owner
-`+0x1C894` on the negative-script fallback. These are declared in the
-manifest but are not yet symbolic in source. The full target audit covers
-340 instruction fields and all 120 DWORDs of the two tables. The generic
+`+0x1C894` on the negative-script fallback. Both source paths now use the
+typed startup object. VC10 still merges them, emitting one symbolic load
+and one binder call in a **13,792/13,604 B**, **457/460-field** candidate.
+The typed candidate reproduces the full private extent and field identities
+in the cold link, still with all five case-relative opcode 98 calls. Scoped
+replay retains all 149 existing exact units (one cold linked context and
+78 receipt-backed private relinks); the eight normal-COFF units remain
+frontiers. The enemy dispatcher and both large GUI candidates have no
+ordinary-byte or linked-field changes after rebasing.
+[Typed-archive parity](../.analysis/anm-interpreter-dispatch/spawn-register-next/cold-archive-parity.txt),
+[scope audit](../.analysis/anm-interpreter-dispatch/spawn-register-next/typed-scope-audit.txt),
+[large consumers](../.analysis/anm-interpreter-dispatch/spawn-register-next/large-consumer-parity.txt).
+The full target audit covers 340 instruction fields and all 120 DWORDs of
+the two tables. The generic
 child helper already receives a hidden result pointer on the stack and
 returns it in EAX (`RET 0x10`); the remaining interpreter problem is the
 folded fifth call and its slot, not a missing pointer in the callee ABI.
@@ -10293,8 +10305,10 @@ Explicit output-pointer registration in the actual child flow does not
 recover that convention: VC10 still selects EAX for the output pointer
 and emits the 107 B head body without `RET 4`. The private flat-mask and
 aggregate-node variant keeps all 14 fields and changes `SpawnChildVm`
-from 293 to 270 B. It retains only the same six positioned identities,
-and duplicates the result publication that the target joins once. Manual
+from 293 to 270 B. Its 122 B prefix is exact after six fields; the same
+link verifies `CreateVm`'s 226 B prefix after ten fields. Both prefixes
+stop before the remaining registration branches. The 270 B variant
+duplicates the result publication that the target joins once. Manual
 operand decoding inside the spawn cases is neutral. Spelling out decoding
 in allocation opcodes 101/114 re-emits five child calls, but still places
 the two recovered calls at case +31 instead of +34 and keeps the shared
@@ -10302,7 +10316,8 @@ malloc tail. Do not promote that collateral layout change by call count.
 
 Evidence: `.analysis/anm-interpreter-dispatch/spawn-register-next/`
 (`spawn-child-span.txt`, `create-vm-span.txt`, `spawn-compare.txt`,
-`opcode-layout-early.txt`, and the two target field lists).
+`factory-prefix-replay.txt`, `opcode-layout-early.txt`, and the two target
+field lists).
 
 ### Child IDs, wait handling and geometry in the ANM interpreter
 

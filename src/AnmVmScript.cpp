@@ -5,6 +5,7 @@
 #include "AnmVmView.hpp"
 #include "AnmResource.hpp"
 #include "AnmManager.hpp"
+#include "AsciiStartup.hpp"
 #include "AngleMath.hpp"
 #include "Rng.hpp"
 #include "Supervisor.hpp"
@@ -191,9 +192,7 @@ namespace
 
     __forceinline AnmResource *GetDefaultAnmResource()
     {
-        void *globalState = *reinterpret_cast<void **>(0x004B8920);
-        return *reinterpret_cast<AnmResource **>(
-            reinterpret_cast<unsigned char *>(globalState) + 0x1C894);
+        return th128::g_AsciiStartup->resource;
     }
 }
 
