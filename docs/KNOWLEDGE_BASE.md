@@ -19814,6 +19814,15 @@ regressing the peers. None retained.
 [Copy/compare sites](../.analysis/enemy-extension-opcodes/card-cohort-next/line-command-shape.txt),
 [pre-guard reference controls](../.analysis/enemy-extension-opcodes/card-cohort-next/line-ref-before-guard-audit.txt).
 
+Three more private controls leave the depth load before the copy. A
+shared union for the three trivial packets leaves the 445 B line arm
+unchanged but grows the infinite sibling to 512/500 B. Capturing the
+selected shooter for all command and scalar reads shortens the line to
+422 B and moves following destinations. Inlining command copy plus
+origin setup as one helper preserves the line but changes the special
+laser arm. None kept.
+[Full case and field audit](../.analysis/enemy-extension-opcodes/hermite-payload-next/line-storage-audit.txt).
+
 ### Dispatch and replay reset use one game-state symbol
 
 JP 1.00a / VC10 RTM `/GL`: the `0x004B4CC0` view in Dispatch is the
