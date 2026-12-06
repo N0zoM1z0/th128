@@ -19636,6 +19636,41 @@ five bytes late, versus zero and three early in maintained source.
 Near-equal extent did not improve the early linkage coordinates.
 [Distance lifetime controls](../.analysis/enemy-extension-opcodes/curve-tail-cold/distance-lifetime-audit.txt).
 
+### The popup caller cohort restores a dispatcher case but changes option creation
+
+For TH128 JP 1.00a / VC10 RTM, dispatcher `0x217` is 34/33 B with
+`ShowNumericPopup` unresolved. Linking the real `0x00444010` provider
+restores the EDI position input but specializes the sole `-1` style
+and drops its push, leaving 31 B. The target has nine calls in three
+owners. Its item kind-1 helper (`0x00429120`) passes both `(100, -1)`
+and `(-1, -192)` and rebuilds player options at a power threshold.
+Adding that full caller privately restores all 33 B of `0x217` after
+three positioned call fields, apart from the shared exit displacement.
+[Provider and xrefs](../.analysis/enemy-extension-opcodes/popup-provider-cut/target-review.txt),
+[item helper](../.analysis/enemy-extension-opcodes/popup-provider-cut/sibling-review.txt),
+[dispatcher comparison](../.analysis/enemy-extension-opcodes/popup-provider-item-cohort/residual-review.txt).
+
+The item caller adds a real incoming `RebuildOptions` edge to the link.
+`CreateIndicatorVm` changes from ECX resource / EAX state to ESI
+resource / stack state in that link, breaking the `0x10D`
+shared finalizer: 138/76 B, with a new resolve and visibility call.
+`0x103` grows to 219/210 B and the dispatcher to 18,864 B with 840
+fields. Grouping option indicator calls or assigning their return
+values directly does not restore the dispatcher. Do not promote the
+33 B arm by itself. The target option rebuild's three shared indicator
+calls still use ECX/EAX.
+[Option calls](../.analysis/enemy-extension-opcodes/popup-provider-cut/rebuild-indicators-target.txt),
+[private controls](../.analysis/enemy-extension-opcodes/popup-provider-cut/item-and-options-controls.log).
+
+Independently, the popup's canonical 206/210 B body has matching
+ordinary instructions across the header, digit loop, common suffix
+and sentinel store, after two verified fields and accounting for flow
+operands. The target puts the sentinel after `RET 8` and uses a near
+`JL`; the candidate puts it before the common suffix and uses short
+`JL`. This is block placement, not missing digit logic. The direct
+sentinel controls emit 206 or 215 B, not 210 B.
+[Bounded byte audit](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-negative-block-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
