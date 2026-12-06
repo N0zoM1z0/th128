@@ -31,7 +31,10 @@ paired. Cursor registers and stack operands still differ. Both 140 B
 scale setters in this interpreter context improve from 26 ordinary byte
 differences to nine; the remaining difference is the scheduling of the
 second target load relative to the first target store at `+0x2C`.
-The standalone exact setter recipes were not changed.
+Two one-word `memcpy`s and one pair-sized `memcpy` emit the same bodies
+as the aggregate copy; direct float assignments introduce x87 moves and
+increase the difference to 24 bytes. The standalone exact setter recipes
+were not changed. [Copy controls](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-setter-outcomes.txt).
 [Proof](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-cold-and-scope.log),
 [setter scheduling](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-helper-nine.txt),
 [149 exact consumers retained](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-scope-verified.txt).
