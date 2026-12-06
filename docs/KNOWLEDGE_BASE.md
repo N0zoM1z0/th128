@@ -19572,6 +19572,21 @@ all 18,784 stock bytes and 838 fields.
 [Operand trace audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/line-schedule-depth-fold.txt),
 [stock parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/slot-and-operand-trace-parity.txt).
 
+Assigning the existing `AddShooterOffset` result directly to the line
+packet's moving origin reaches **445 B**, with its raw exit intact. The
+moving path's 71 bytes after the first `LEA` match; the `LEA` itself is
+hoisted above the branch. The depth compare still precedes the command
+copy, so the line case is not exact. A named aggregate followed by
+`memcpy` also reaches 445 B but perturbs the previously matching curve
+arm; direct assignment preserves both curve and special arms and all
+four circle-cancel arms. The bound trial puts the 38-byte epilogue back
+at `+0x453C`, corrects 38 of the main table destinations without losing
+any, and restores the raw relative-spawn exit at the cost of one extra
+register byte before its shared continuation. Positioned linked fields
+rise from 114 to 305 of 838; the whole comparison still rejects.
+[Moving-path and field audit](../.analysis/enemy-extension-opcodes/joint-line-moving-sum-assignment/moving-position-and-line-fields.txt),
+[table audit](../.analysis/enemy-extension-opcodes/joint-line-moving-sum-assignment/positioned-table-audit.txt).
+
 The relative-spawn slot differences are not isolated to projection. The
 prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
 otherwise identical instructions at the same case-relative positions,
