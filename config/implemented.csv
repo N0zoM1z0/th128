@@ -1664,6 +1664,7 @@ th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
 th128::InitializeEndingOwner
 th128::InitializeGuiResources
+th128::Iw1Item::CollectPoint
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadEndingImage

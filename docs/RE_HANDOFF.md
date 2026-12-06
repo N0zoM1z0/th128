@@ -39,7 +39,14 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   for `src/EnemyExtension.cpp`: all five exact owners pass, 20 remain
   frontiers. [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/private-parity.txt)
   verifies all 18,784 raw bytes, including the physical tables, and all
-  838 fields against the private trial. No ledger changes.
+  838 fields against the private trial. No exact ledger changes.
+- **Item pickup `0x00429120`:** `src/ItemWave1.cpp` now calls the real
+  rank, option, popup and sound providers. The
+  [item cohort](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt)
+  reaches **231 B**, 18/19 positioned fields; two clamp paths still
+  differ. Only [the shutdown consumer](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt)
+  was cold-replayed and its frontier body is unchanged after field
+  replay. The item is a source mapping, not an exact unit.
 - **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
   lookup order position the first 11 calls. Within the first 259 B, only
   two resource stack references differ after replaying eight fields.
@@ -67,6 +74,12 @@ performed for these checkpoints.
   fields. Recover the real depth dependency rather than changing return
   or table padding. `0x25B` has 20 moving-X differences and a matching
   exit. Keep curve/special independent of line-only trials.
+- **Popup and options:** the item helper supplies both genuine popup
+  styles needed for `0x217`. The
+  [boundary control](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-context-boundary-audit.txt)
+  matches all 33 B only with the option rebuild opaque. The real rebuild
+  changes indicator VM argument registers and expands `0x10D`; splitting
+  the TUs does not fix it. Keep the real provider in the product.
 - **Spawn and output slots:** the [slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt)
   ties the relative projection's remaining ordinary differences to the
   saved instruction and scratch slots at `+0x14/+0x18`, not to operand

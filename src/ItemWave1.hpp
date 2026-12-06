@@ -2,6 +2,7 @@
 #define TH128_ITEM_WAVE1_HPP
 
 #include <windows.h>
+#include "ZunMath.hpp"
 
 namespace th128 {
 
@@ -97,7 +98,7 @@ struct Iw1HelpInf {
 
 struct Iw1Item {
     unsigned char pad00[0x9d4];
-    Iw1Vec3 pos;
+    ZunVec3 pos;
     unsigned char pad9e0[0x60];
 
     Iw1Item();

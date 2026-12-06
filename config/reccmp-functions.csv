@@ -817,6 +817,7 @@ IlItemEntry::~IlItemEntry,0x00428320,function
 CbdReg428360,0x00428360,function
 th128::DebugMenuItemPool::~DebugMenuItemPool,0x00428430,function
 EbaCreateLaserMgr,0x00428500,function
+th128::Iw1Item::CollectPoint,0x00429120,function
 IlRet0_4293C0,0x004293C0,function
 th128::EnemyDropPosition::CreateItem,0x004293D0,function
 th128::Zc5ClearActiveItems,0x00429770,function

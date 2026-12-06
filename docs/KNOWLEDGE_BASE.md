@@ -19656,11 +19656,39 @@ resource / stack state in that link, breaking the `0x10D`
 shared finalizer: 138/76 B, with a new resolve and visibility call.
 `0x103` grows to 219/210 B and the dispatcher to 18,864 B with 840
 fields. Grouping option indicator calls or assigning their return
-values directly does not restore the dispatcher. Do not promote the
-33 B arm by itself. The target option rebuild's three shared indicator
-calls still use ECX/EAX.
+values directly does not restore the dispatcher. The target option
+rebuild's three shared indicator calls still use ECX/EAX. All nine
+target indicator callsites belong to the dispatcher and option rebuild;
+there is no additional direct caller to supply.
 [Option calls](../.analysis/enemy-extension-opcodes/popup-provider-cut/rebuild-indicators-target.txt),
-[private controls](../.analysis/enemy-extension-opcodes/popup-provider-cut/item-and-options-controls.log).
+[attested xrefs](../.analysis/enemy-extension-opcodes/popup-provider-cut/rank-and-indicator-xrefs.txt).
+
+Removing just the option rebuild body from a diagnostic link restores
+18,784 B / 838 fields and all 33 B of `0x217`, including the raw exit.
+Seven more main table slots position correctly. Splitting the indicator
+factory and rebuild into separate TUs while retaining both bodies still
+emits 18,864 B / 840 fields. The result depends on the available body,
+not merely whether the two functions share a TU; the opaque trial is
+not a source promotion. Adding the real replay rank caller to that
+trial restores all 151 B of the existing exact `GetRank` (two fields),
+while the item helper remains 222/231 B. Factoring its power increment
+into an inline helper increases the extent to 236 B instead.
+[Boundary controls](../.analysis/enemy-extension-opcodes/popup-provider-cut/popup-context-boundary-audit.txt),
+[rank comparison](../.analysis/enemy-extension-opcodes/popup-provider-cut/replay-rank-caller-audit.txt).
+
+With both the real options body and replay rank caller, the inline
+power increment restores the first 68 B and the quotient test. Updating
+one local power value in place reaches **231 B** with **18/19** fields
+positioned. The remaining differences are the clamped power store's
+register and `POP EDI` moving ahead of the upper rank store, displacing
+one field. The same result holds for the maintained
+`src/ItemWave1.cpp::Iw1Item::CollectPoint`, replacing its old opaque
+rank, popup, option and sound interfaces rather than adding a duplicate
+owner. Only the consuming `GameThreadShutdown` context was cold-replayed;
+its 1,237 B / 124-field candidate is unchanged after replaying 66 moved
+fields. The item helper is source-mapped, not exact.
+[Item comparison](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt),
+[consumer parity](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt).
 
 Independently, the popup's canonical 206/210 B body has matching
 ordinary instructions across the header, digit loop, common suffix

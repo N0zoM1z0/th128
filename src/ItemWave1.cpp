@@ -1,6 +1,14 @@
 #include "ItemWave1.hpp"
+#include "CardActivityViews.hpp"
+#include "EnemyMgrMathHelpers.hpp"
+#include "MotionPopupHelpers.hpp"
+#include "PlayerStageReset.hpp"
+#include "SoundManager.hpp"
 
 namespace th128 {
+
+static_assert(offsetof(Iw1Item, pos) == 0x9d4 && sizeof(Iw1Item) == 0xa40,
+    "item pickup layout");
 
 static inline void CutChainLocked(void *elem) {
     Iw1ChainManager *mgr = g_Iw1ChainManager;
@@ -93,33 +101,42 @@ Iw1ItemManager::~Iw1ItemManager() {
     g_Iw1ItemManager = 0;
 }
 
+static __forceinline int AddOneItemPower() {
+    const int limit = g_PlayerOptionGame.rankThreshold74;
+    int power = g_PlayerOptionGame.power;
+    if (power >= limit)
+        return 0;
+
+    ++power;
+    g_PlayerOptionGame.power = power;
+    if (power > limit) {
+        power = limit;
+        g_PlayerOptionGame.power = power;
+    }
+    const int step = g_PlayerOptionGame.powerDivisor78;
+    return (power - 1) / step != power / step;
+}
+
+// The kind-1 collection arm at 0x00429120.
 void Iw1Item::CollectPoint() {
-    int level = GetFreezeLevel(&g_Iw1Globals);
-    if (level >= g_Iw1Globals.maxItemCount) {
-        ++g_Iw1Globals.score;
-        if (g_Iw1Globals.score >= 1000000000) {
-            g_Iw1Globals.score = 999999999;
-        }
-        AddScorePopup(&this->pos, 100, -1);
+    const int level = g_PlayerOptionGauge.GetRank();
+    const int limit = g_PlayerOptionGame.rankThreshold74;
+    if (level >= limit) {
+        ++g_Score;
+        if (g_Score >= 1000000000)
+            g_Score = 999999999;
+        ShowNumericPopup(&pos, 100, -1);
         return;
     }
-    if (g_Iw1Globals.itemCount < g_Iw1Globals.maxItemCount) {
-        ++g_Iw1Globals.itemCount;
-        if (g_Iw1Globals.itemCount > g_Iw1Globals.maxItemCount) {
-            g_Iw1Globals.itemCount = g_Iw1Globals.maxItemCount;
-        }
-        int div = g_Iw1Globals.itemDivisor;
-        if (((g_Iw1Globals.itemCount - 1) / div) != (g_Iw1Globals.itemCount / div)) {
-            TriggerItemBonus(g_Iw1Player);
-            AddScorePopup(&this->pos, -1, (int)0xffffff40u);
-            PlaySfxWithPan(0x0d, this->pos.x);
-            g_Iw1Globals.powerMeter += 12;
-            if (g_Iw1Globals.powerMeter > 0x400) {
-                g_Iw1Globals.powerMeter = 0x400;
-            } else if (g_Iw1Globals.powerMeter < -0x400) {
-                g_Iw1Globals.powerMeter = -0x400;
-            }
-        }
+    if (AddOneItemPower()) {
+        g_PlayerStageReset->RebuildOptions();
+        ShowNumericPopup(&pos, -1, -192);
+        g_SoundManager.PlaySfxWithPan(13, pos.x);
+        g_Em4B4D30 += 12;
+        if (g_Em4B4D30 > 1024)
+            g_Em4B4D30 = 1024;
+        else if (g_Em4B4D30 < -1024)
+            g_Em4B4D30 = -1024;
     }
 }
 
