@@ -13,6 +13,26 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM color transition snapshots the three current bytes directly
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcode 57 snapshots the three current
+color bytes before resolving the target operands. Reading the byte view
+and filling the actual array removes the word shifts and redundant
+byte spills. The arm goes **199 → 169/168 B**. The first **59 B** pair
+with the target after mapping the cursor and stack slots. All five calls
+remain; the first two also have the target's arm-relative offsets.
+
+Update is **14,028/13,604 B** with 460 fields and the same `0xC4` frame.
+The comparison, allocation and archive cases retain their instruction
+shapes. The after-script tail still differs; the color change also
+reshuffles x87 additions there. Snapshotting 78 as well shrinks the
+frame to `0xBC` and changes many other cases. A `memcpy` control makes
+78 **161/159 B** but reads a word plus a byte, unlike the target's
+three byte loads. Neither 78 control was retained.
+[Cold proof](../.analysis/anm-interpreter-dispatch/record-tail-next/color-cold-and-scope.log),
+[controls](../.analysis/anm-interpreter-dispatch/record-tail-next/color-followup.txt),
+[149 exact consumers retained](../.analysis/anm-interpreter-dispatch/record-tail-next/color-scope-verified.txt).
+
 ## ANM file opcodes keep their own archive load and binder call
 
 JP TH128 v1.00a, VC10 RTM `/GL`: give opcode 3 distinct fallback and

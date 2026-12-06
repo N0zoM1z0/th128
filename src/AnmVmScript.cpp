@@ -1813,18 +1813,12 @@ AnmVmUpdateScriptLoop:
 
     case 57:
     {
-        const unsigned char sourceBlue = (unsigned char)color;
-        const unsigned char sourceGreen = (unsigned char)(color >> 8);
-        const unsigned char sourceRed = (unsigned char)(color >> 16);
-        const unsigned char targetAlpha =
-            (unsigned char)IntegerSource(*this, instruction, 24, 0x10U);
-        const unsigned char targetGreen =
-            (unsigned char)IntegerSource(*this, instruction, 20, 8U);
-        const unsigned char targetBlue =
-            (unsigned char)IntegerSource(*this, instruction, 16, 4U);
-
-        const unsigned char target[3] = {targetAlpha, targetGreen, targetBlue};
-        const unsigned char current[3] = {sourceBlue, sourceGreen, sourceRed};
+        const unsigned char *source = reinterpret_cast<const unsigned char *>(&color);
+        const unsigned char current[3] = {source[0], source[1], source[2]};
+        const unsigned char first = (unsigned char)IntegerSource(*this, instruction, 24, 0x10U);
+        const unsigned char second = (unsigned char)IntegerSource(*this, instruction, 20, 8U);
+        const unsigned char third = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
+        const unsigned char target[3] = {first, second, third};
         SetColorTransition(
             current, target,
             IntegerSource(*this, instruction, 8, 1U),
