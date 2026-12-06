@@ -711,7 +711,26 @@ functions = ["AnmResource::CreateVm"]
 symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z"
 target_address = 0x004670B0
 size = 364
-linkages = []
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 26, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 32, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 38, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 49, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 131, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 137, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 152, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 209, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 222, type = "REL32", symbol = "?BindVmAtPosition@AnmResource@@QAEXPAUAnmVm@@HPBUZunVec3@@@Z", target = 0x004594C0 },
+  { offset = 248, type = "REL32", symbol = "?RegisterUiVmAtHead@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466EE0 },
+  { offset = 277, type = "REL32", symbol = "?RegisterUiVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466E60 },
+  { offset = 305, type = "REL32", symbol = "?RegisterWorldVmAtHead@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466DE0 },
+  { offset = 312, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466D60 },
+  { offset = 320, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 336, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 342, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 348, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+]
 
 [units.anm-manager-stop-vm-by-id]
 artifact_kind = "linked-pe"
@@ -3305,7 +3324,22 @@ functions = ["AnmResource::SpawnChildVm"]
 symbol = "?SpawnChildVm@AnmResource@@QAE?AUAnmId@@HPAUAnmVm@@I@Z"
 target_address = 0x00467220
 size = 266
-linkages = []
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 29, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 35, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 41, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+  { offset = 52, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x00468010 },
+  { offset = 118, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 150, type = "REL32", symbol = "?RegisterUiVmAtHead@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466EE0 },
+  { offset = 167, type = "REL32", symbol = "?RegisterUiVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466E60 },
+  { offset = 179, type = "REL32", symbol = "?RegisterWorldVmAtHead@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466DE0 },
+  { offset = 186, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x00466D60 },
+  { offset = 228, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 241, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2288 },
+  { offset = 247, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 253, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2369 },
+]
 
 [units.anm-vm-spawn-child-at-position]
 artifact_kind = "linked-pe"

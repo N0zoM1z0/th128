@@ -10279,6 +10279,31 @@ Evidence: `.analysis/anm-interpreter-dispatch/symbolic-lanes-next/`
 (`cold-parity.txt`, `cold-lanes.txt`, `target-address-inventory-complete.txt`,
 `spawn-child-current-abi.txt`, `retained-replay.log`, `scope-audit.txt`).
 
+### Child and resource factories share a stack-result registration ABI
+
+JP v1.00a / VC10 RTM `/GL`: the 266 B `SpawnChildVm` at `0x00467220`
+and 364 B `CreateVm` at `0x004670B0` have complete *target* field inventories
+(14 and 18, respectively). Both call all four registration leaves; those
+calls pass the result pointer on the stack and the VM in EBX. `CreateVm`
+adds the position binder and three binary64 translation constants (128,
+192 and 16). Its extra fields are not new library calls or a jump table.
+Neither factory passes the whole-owner Oracle.
+
+Explicit output-pointer registration in the actual child flow does not
+recover that convention: VC10 still selects EAX for the output pointer
+and emits the 107 B head body without `RET 4`. The private flat-mask and
+aggregate-node variant keeps all 14 fields and changes `SpawnChildVm`
+from 293 to 270 B. It retains only the same six positioned identities,
+and duplicates the result publication that the target joins once. Manual
+operand decoding inside the spawn cases is neutral. Spelling out decoding
+in allocation opcodes 101/114 re-emits five child calls, but still places
+the two recovered calls at case +31 instead of +34 and keeps the shared
+malloc tail. Do not promote that collateral layout change by call count.
+
+Evidence: `.analysis/anm-interpreter-dispatch/spawn-register-next/`
+(`spawn-child-span.txt`, `create-vm-span.txt`, `spawn-compare.txt`,
+`opcode-layout-early.txt`, and the two target field lists).
+
 ### Child IDs, wait handling and geometry in the ANM interpreter
 
 Opcodes 96/97 pass the produced `AnmId` into lookup and write the child's
