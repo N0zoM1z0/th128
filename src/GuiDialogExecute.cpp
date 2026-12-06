@@ -518,11 +518,12 @@ int GuiDialogScriptState::ExecuteScript() {
                 const int *enabled = g_DialogBaseExpressions[stage];
                 for (int i = 0; i < 3; ++i, ++enabled) {
                     if (*enabled >= 0) {
-                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + g_DialogAltExpressionsA[i];
+                        const int script = g_DialogAltExpressionsA[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Operand<int>();
+                        AnmId *parent = &dialog.vmIds[1 + dialog.unknown1AC];
+                        const int childScript = g_DialogAltChildrenA[i];
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC],
-                                g_DialogAltChildrenA[i])), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, parent, childScript)), script);
                     }
                 }
                 break;
@@ -531,11 +532,12 @@ int GuiDialogScriptState::ExecuteScript() {
                 const int *enabled = g_DialogBaseExpressions[stage];
                 for (int i = 0; i < 3; ++i, ++enabled) {
                     if (*enabled >= 0) {
-                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + g_DialogAltExpressionsB[i];
+                        const int script = g_DialogAltExpressionsB[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Operand<int>();
+                        const int portrait = dialog.unknown1AC;
+                        const int childScript = g_DialogAltChildrenB[i];
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC],
-                                g_DialogAltChildrenB[i])), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + portrait], childScript)), script);
                     }
                 }
                 break;

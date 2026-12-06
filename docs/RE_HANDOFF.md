@@ -66,16 +66,17 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   executor is unchanged. Next recover the seven ring result slots and
   aligned frame.
   [Cold check](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt).
-- **`gui-dialog-execute-script`:** **6,184/6,204 B**, **320/322** fields,
+- **`gui-dialog-execute-script`:** **6,180/6,204 B**, **320/322** fields,
   all 169 call identities by count, and four tables. Named `AnmId` locals
-  restore all nine used `CreateVm` stack result reads. Case-relative proofs
-  for `0x1C`, `0x16`, and `0x1B` survive; `0x19`'s suffix grows to 126 B
-  with all four target `FILD [ECX+4]` operands. Recover the three case-local
-  `g_AnmManager` loads and the direct latch edge next. Strict extent reject;
-  the stack-slot offsets and publication registers still need work.
-  [Cold result slots](../.analysis/gui-script-executor/record-lifetime/factory-slots-cold.txt),
-  [case and owner parity](../.analysis/gui-script-executor/record-lifetime/factory-opcodes-cold.txt),
-  [scoped consumers](../.analysis/gui-script-executor/record-lifetime/factory-consumer-parity.txt).
+  restore all nine used `CreateVm` stack result reads. The `0x19` suffix
+  matches 126 B; `0x0E` mode 2 has a 48 B case-relative transfer proof.
+  Recover the three case-local `g_AnmManager` loads and direct latch edge
+  next. The expression case is still 343/323 B. Strict extent reject;
+  stack-slot offsets and publication registers still need work.
+  [Cold result slots](../.analysis/gui-script-executor/record-lifetime/expression-factory-cold.txt),
+  [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
+  [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
+  [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
 - **ANM and options:** `anm-vm-update-frame` **13,792/13,604 B**,
   **457/460** linked fields and aligned `0xC4/0xEC` frame. Opcodes 3/102
   use the typed `AsciiStartup::resource`; VC10 emits one fallback load

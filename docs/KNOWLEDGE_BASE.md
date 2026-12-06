@@ -19034,6 +19034,23 @@ bodies and rebased field identities in two private relinks. The independent
 [cold parity](../.analysis/gui-script-executor/record-lifetime/factory-opcodes-cold.txt),
 [consumer parity](../.analysis/gui-script-executor/record-lifetime/factory-consumer-parity.txt).
 
+In opcode `0x0E`, reading the alternate script delta directly from the
+packed record restores `ADD reg,[record+4]`. Snapshotting the mode index
+for mode 2 before resolving the child reproduces a **48 B** prefix of its
+transfer, including both table fields, the child result slot and both
+callee identities. The prefix is case-relative and still starts six
+bytes late. Mode 1 keeps its parent pointer lifetime; using the mode
+index in both arms reverses the slow-clock load/add operands. The mixed
+source keeps the clock, the prior case proofs, and all 44 rebased table
+destinations. Opcode `0x0E` is **343/323 B**; whole owner **6,180/6,204 B**
+and **320/322 fields**, still a frontier. The complete cold candidate
+agrees with the private link. The four directly affected frontier owners
+remain byte- and field-identical after rebasing.
+[Mode 2 proof](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
+[whole-candidate delta](../.analysis/gui-script-executor/record-lifetime/expression-mixed-delta.txt),
+[cold parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
+[scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
