@@ -11630,6 +11630,20 @@ its complete 18 B contribution and the encoded address agree.
 [cold/private parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-direct-head-cold-parity.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/scoped-replay.log).
 
+Reading the resource after the first VM mode update and assigning the two
+endpoint bytes separately recovers the immediate word store and positions
+the first **11 calls** through the first polar call. After replaying the
+eight fields in the first **259 B**, only the two resource stack
+references differ (`+0x18` rather than `+0x0C`). Converting the initial
+tick before storing the float and naming the speed output leave the full
+owner at **1,561/1,570 B**, with the clone loop still 118/123 B. Naming
+all output pointers grows the trial to 1,565 B but adds a third prefix
+stack mismatch. The cold owner reproduces all 1,561 private bytes, all 28
+fields, and the 18 B callback. The four affected contexts retain the exact
+factory and nine frontier rejections.
+[Prefix and loop comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-endpoint-bytes-audit.txt),
+[cold replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/scoped-replay.log).
+
 The first polar call's receiver mismatch is in the callee convention too:
 `0x00432E20` is a **32 B** ECX receiver with in-body `FSINCOS`; the curve
 initializer link supplies a **42 B** ESI receiver with two CRT trig calls.

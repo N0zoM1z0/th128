@@ -99,11 +99,13 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     BindPreparedBulletAnimation(LaserAnimationResource(), vmType5B8 + 0x11F, &vm0);
     StopEmbeddedAnimation(&vm0);
     const int color = state.color;
-    AnmResource *resource = LaserAnimationResource();
     vm0.flags = (vm0.flags & 0xE18FFFFFU) | 0x01800000U;
-    vm1.ResetForReuse();
-    *reinterpret_cast<unsigned short *>(vm1.unknown4CC + 4) = 0x1010;
-    resource->BindVmScript(&vm1, color + 0x38);
+    AnmResource *resource = LaserAnimationResource();
+    AnmVm &endpoint = vm1;
+    endpoint.ResetForReuse();
+    endpoint.unknown4CC[4] = 0x10;
+    endpoint.unknown4CC[5] = 0x10;
+    resource->BindVmScript(&endpoint, color + 0x38);
     StopEmbeddedAnimation(&vm1);
     const int count = state.curveParameter;
     vm1.flags = (vm1.flags & 0xE1FFFFFFU) | 0x01000000U;
@@ -143,9 +145,10 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         timer3c.scale = &g_LfbTimeScale;
         timer3c.flags |= 1U;
     }
+    const int initialTick = (int)initialTime;
     timer3c.curF = initialTime;
-    timer3c.cur = (int)initialTime;
-    timer3c.prev = timer3c.cur - 1;
+    timer3c.cur = initialTick;
+    timer3c.prev = initialTick - 1;
 
     if (const Ow20CurveInterval *head = state.BorrowedIntervals())
     {
@@ -189,17 +192,18 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     for (int i = 0; i < state.curveParameter; ++i)
     {
         Ow20CurveSample &out = samples[i];
+        float *const speed = &out.speed;
         const float t = timer3c.curF - i;
         for (const Ow20CurveInterval *interval = &intervals; interval != 0; interval = interval->next)
         {
             if (!(interval->start <= t && t < interval->end))
                 continue;
             if (i == 0)
-                interval->Sample(&out.position, &out.speed, &out.angle, t);
+                interval->Sample(&out.position, speed, &out.angle, t);
             else
             {
                 const Ow20CurveSample &previous = samples[i - 1];
-                interval->SampleFromPrevious(&previous.position, &out.position, &out.speed,
+                interval->SampleFromPrevious(&previous.position, &out.position, speed,
                     &out.angle, previous.speed, previous.angle, t);
             }
             break;
