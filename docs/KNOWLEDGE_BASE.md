@@ -40,18 +40,28 @@ strict Update comparison still rejects the extent.
 [Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold-proof.txt) ·
 [Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
 
-The same order error remains in 58/79 (integer goal before duration) and
-113 (goal resolver and three angle normalizations before duration). The
-first private 58/79/113 draft restores those evaluation orders and places
-all six calls in the 79 B and 77 B alpha arms, but shrinks the frame to
-`0xB4` and disturbs several protected cases. Isolate 58/79 from 113 before
-adopting it. In the real 55/58 caller context, the 133 B `SetEffectState`
-helper agrees from its lazy timer test through return; 32 ordinary bytes
-remain in the endpoint setup after the one time-scale field is replayed.
-Moving the two integer clears ahead of the goal store does not improve it.
-[Target calls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-operand-order-target.txt) ·
-[Private order controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-resolver-order-results.txt) ·
-[Setup controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-order-and-effect.log).
+The same order error also occurred in 58/79 and 113. The selected 58/113
+shape restores 58's integer goal before its duration and 113's floating
+goal plus three angle normalizations before its duration. 58 is **79/79 B**
+with all three case-relative calls. 113 is **174/173 B** (was 166),
+with the timer reset at `+0x91`; the first five calls remain four bytes
+early. The owner retains **13,400 B**, **460 fields**, all 286 direct call
+identities and multiplicities, and the existing protected field positions
+and widths. Some scratch choices still change inside those cases.
+
+79 remains unresolved: goal-first restores all three call offsets at
+77 B, but combining it with 58/113 shrinks the frame to `0xB4` and changes
+59/60 widths. Reordering the alpha/mode snapshots, widening the goal local
+and snapshotting 78's current color did not prevent that. The 133 B
+`SetEffectState` helper retains the time-scale field at `+97` and the
+98-byte tail; all 32 ordinary differences in the original candidate are
+in endpoint setup. Moving the integer clears or reading the mode's low
+byte directly is not sufficient.
+[Attested target order](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-order-reviewed.txt) ·
+[Cold/private byte and field parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-cold-proof.txt) ·
+[Selected 58/113 control](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-owner-results.txt) ·
+[79 controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow-results.txt) ·
+[Effect setter controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow.log).
 
 ## Nine ANM setters read their packed floating operands directly
 

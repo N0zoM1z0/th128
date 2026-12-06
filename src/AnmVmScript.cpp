@@ -109,7 +109,7 @@ namespace
         AnmVmInstructionHeader header;
         float x, y;
     };
-    struct AnmVmTextureTransitionOperands
+    struct AnmVmScalarTransitionOperands
     {
         AnmVmInstructionHeader header;
         int duration;
@@ -1963,9 +1963,9 @@ AnmVmUpdateWaitScan:
 
     case 58:
     {
+        const unsigned char parameter1 = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
         const unsigned int duration = (unsigned int)IntegerSource(*this, instruction, 8, 1U);
         const unsigned char mode = InstructionBytes(instruction)[12];
-        const unsigned char parameter1 = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&color)[3];
         SetEffectState(duration, mode, alpha, parameter1);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
@@ -2031,19 +2031,24 @@ AnmVmUpdateWaitScan:
     }
 
     case 113:
-        viewTransition.duration =
-            IntegerSource(*this, instruction, 8, 1U);
-        viewTransition.mode =
-            (unsigned int)ReadInstructionInteger(instruction, 12);
-        viewTransition.values[1] =
-            NormalizeAngle(FloatSource(*this, instruction, 16, 4U));
-        viewTransition.values[0] = NormalizeAngle(unknown02C);
-        viewTransition.values[2] = NormalizeAngle(0.0f);
-        viewTransition.values[3] = viewTransition.values[2];
-        ResetViewTransitionTimer(&viewTransition);
+    {
+        const AnmVmScalarTransitionOperands &op = *reinterpret_cast<const AnmVmScalarTransitionOperands *>(instruction);
+        const float input = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
+        const float goal = NormalizeAngle(input);
+        const float origin = NormalizeAngle(unknown02C);
+        const float tangent = NormalizeAngle(0.0f);
+        AnmVmScalarTransition &transition = viewTransition;
+        transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
+        transition.values[2] = tangent;
+        transition.values[3] = tangent;
+        transition.mode = op.mode;
+        transition.values[0] = origin;
+        transition.values[1] = goal;
+        ResetViewTransitionTimer(&transition);
         flags |= 4U;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 60:
     {
@@ -2078,7 +2083,7 @@ AnmVmUpdateWaitScan:
 
     case 93:
     {
-        const AnmVmTextureTransitionOperands &op = *reinterpret_cast<const AnmVmTextureTransitionOperands *>(instruction);
+        const AnmVmScalarTransitionOperands &op = *reinterpret_cast<const AnmVmScalarTransitionOperands *>(instruction);
         // Resolve the target before the duration: either operand can advance the RNG.
         const float goal = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
         textureOffsetXTransition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
@@ -2095,7 +2100,7 @@ AnmVmUpdateWaitScan:
 
     case 94:
     {
-        const AnmVmTextureTransitionOperands &op = *reinterpret_cast<const AnmVmTextureTransitionOperands *>(instruction);
+        const AnmVmScalarTransitionOperands &op = *reinterpret_cast<const AnmVmScalarTransitionOperands *>(instruction);
         const float goal = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
         AnmVmScalarTransition &transition = textureOffsetYTransition;
         transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;

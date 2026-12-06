@@ -77,15 +77,18 @@ with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
+[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-cold.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-scope.log).
 
+- **Alpha and view-angle order:** 58 and 113 now resolve targets before
+  duration. 58 is 79/79 B with all three calls positioned; 113 is
+  174/173 B with its reset positioned. 79's goal-first draft reaches 77 B
+  but changes the frame and 59/60 widths, so it remains private.
+  [Order and setter evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
 - **Texture transition order:** 93/94 now resolve the target float before
   the duration. Both attain target widths and all six case-relative
   fields. 84 now joins 101/114 at 87 B with both calls in place.
   [Resolver and publication evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
-  Next check the distinct 58/79 and 113 resolver orders against
-  [their target calls](../.analysis/anm-interpreter-dispatch/wait-layout-next/next-operand-order-target.txt).
 - **Nine packed float setters:** 50/54/70/71/103/106/108/109/110 now
   have target case lengths and all 16 case-relative resolver fields.
   The cursor register still differs; moving the hold and rotation labels
