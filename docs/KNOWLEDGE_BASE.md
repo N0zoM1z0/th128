@@ -20072,6 +20072,18 @@ laser siblings. Publishing the six scalar lanes folds one real reset
 site. Keep the two distinct vector copies and reset calls.
 [Tangent controls](../.analysis/enemy-extension-opcodes/card-cohort-next/hermite-tangents-audit.txt).
 
+A shared boolean selecting the motion and transition pointers grows
+`0x145/146` to **373/375 B**. It positions 12 more fields and two more
+main-table destinations in the 18,784 B dispatcher, but adds `SETE`/`TEST`
+to the entry and places the first getter nine bytes late. The reset is
+still two bytes early, and the previously matching `0x263` curve arm
+changes. Reusing the tangent temporary for the goal leaves the arm
+unchanged; staging Y before the tangent copies changes only that arm but
+preserves the seven-byte reset gap. No source adopted.
+[Attested target](../.analysis/enemy-extension-opcodes/hermite-payload-next/target-145.txt),
+[entry comparison](../.analysis/enemy-extension-opcodes/hermite-payload-next/paired-entry.txt),
+[whole-switch audit](../.analysis/enemy-extension-opcodes/hermite-payload-next/case-audit.txt).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper
