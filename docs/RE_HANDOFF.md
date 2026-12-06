@@ -31,20 +31,23 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) has a
 current VC10 RTM `/GL` receipt. The candidate is **18,784/18,784 B** with
-**389/838** positioned fields and **71/155** positioned main-table entries.
-`0x145/146` now recovers its 375 B extent, late relative setup and all nine
-field positions. Keep those and the matching laser slices; the full owner
-still rejects exhaustive fields.
-[Cold evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt).
+**392/838** positioned fields and **71/155** positioned main-table entries.
+`0x145/146` recovers its 375 B extent, late relative setup and all nine
+field positions. `0x12D/12F` uses the same selection and reaches 11/13
+positioned fields in its 307 B slice. Keep those and the matching laser
+slices; the full owner still rejects exhaustive fields.
+[Hermite evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt) ·
+[regular transition evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-proof.txt).
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
-Next compare the same paired selection in `0x12D/12F`, then isolate the
-shared scratch-slot and receiver-register differences. The dropped reloads
-in `0x138/139` and `0x141/143` and the indexed depth read after the `0x25A`
-copy remain unresolved. Typed command copies alone do not move that read.
+Next isolate the transition scratch-slot and receiver-register differences.
+In `0x12D/12F`, both residual fields are the default X loads, one byte early
+because EAX replaces EDX. The dropped reloads in `0x138/139` and `0x141/143`
+and the indexed depth read after the `0x25A` copy remain unresolved. Typed
+command copies alone do not move that read.
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 

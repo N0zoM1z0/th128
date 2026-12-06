@@ -1056,15 +1056,8 @@ case 0x13d:
 case 0x12d:
 case 0x12f:
 {
-    CoreMotionState *motion = &relative;
-    AnmVmVectorTransition *transition;
-    if (instruction->opcode == 0x12d)
-        transition = &relativePosition;
-    else
-    {
-        motion = &absolute;
-        transition = &absolutePosition;
-    }
+    CoreMotionState *motion = instruction->opcode == 0x12d ? &relative : &absolute;
+    AnmVmVectorTransition *transition = instruction->opcode == 0x12d ? &relativePosition : &absolutePosition;
     const float x = vm->activeContext->GetFloatArg(2);
     const float y = vm->activeContext->GetFloatArg(3);
     if (ReadEnemyIntArg(0, this) <= 0)

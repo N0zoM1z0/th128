@@ -20685,6 +20685,26 @@ passes and 20 frontier rejections.
 [visibility loops](../.analysis/enemy-extension-opcodes/line-aggregate-next/visibility.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-scope-rerun.log).
 
+The same separate selections recover the late relative `LEA` in the
+regular `0x12D/12F` transition (`0x004191BD`). The two float getters and
+first duration read return to their target offsets. This arm stays
+**307/307 B**, with **11/13** fields positioned (was 8). The two default
+X loads use `EAX` instead of `EDX`, moving each absolute field one byte
+before its target offset (`+0x70`, `+0x8A`). The second duration read is
+preserved; merging the two reads would change stack operands.
+
+Only this normalized slice changes in the full cold owner. All 155 main
+destinations and 360 selector bytes are unchanged; positioned fields rise
+from 389 to **392/838**, none lost. The complete owner still rejects
+exhaustive fields. The affected 25 units retain five exact passes and
+20 frontier rejections. Capturing the first default tangent before
+publishing duration is not a fix: it reads Y first, grows the case to
+316 B, and reduces whole-owner positioned fields to 279. Not retained.
+[Cold parity and residual fields](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-proof.txt),
+[regular transition disassembly](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-select-case.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-cold-scope.log),
+[snapshot control](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-tangent-result.txt).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper
