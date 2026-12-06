@@ -19560,6 +19560,18 @@ leaving the table at `+0x4564` in both. Recover the line's instructions,
 not the epilogue or its alignment bytes.
 [Cold slice and coordinates](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/line-to-exit-drift.txt).
 
+The line depth read still uses `[ECX]` just before `Schedule`, with ECX
+also the `REP MOVSD` count. Unlike the infinite arm, that ECX comes
+from a second `LEA` fed by an EAX index. The scheduled line read uses
+the folded `[EBX+EAX*4]` address and moves the compare before the copy;
+it leaves the ECX `LEA` after the copy for fixed Z. In the infinite
+arm ECX is the scaled index itself, and the comparison stays after
+the copy. A pre-schedule ECX operand is therefore not enough evidence
+that the line has the target dependency. The traced dispatcher matches
+all 18,784 stock bytes and 838 fields.
+[Operand trace audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/line-schedule-depth-fold.txt),
+[stock parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/slot-and-operand-trace-parity.txt).
+
 The relative-spawn slot differences are not isolated to projection. The
 prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
 otherwise identical instructions at the same case-relative positions,
@@ -19568,6 +19580,10 @@ projected-base spills look like `+0x1C` versus `+0x18` only because of a
 pushed argument; they belong to the same slot pair. The nullable
 `0x11B` fallback has a separate four-use `+0x10` versus `+0x1C` residual.
 [Cold slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt).
+The stock-identical `StackPacking` trace assigns `instruction` to color 1
+(66 references total) and both projected bases to color 2 (54). Correct
+the actual live ranges rather than renumbering either slot.
+[Trace](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/post-replay-slot-trace.log).
 
 ### Camera spawn keeps its operand tests and late lookup
 
