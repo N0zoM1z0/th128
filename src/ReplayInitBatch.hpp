@@ -117,12 +117,13 @@ struct RibGameState {
     unsigned char pad20[0x18];
     int field38;                    // +0x38 (0x4b4cf8)
     unsigned char pad3c[0x10];
-    int rank;                       // +0x4c (0x4b4d0c)
+    int rank;                       // +0x4c (0x4b4d0c), difficulty in the replay header
     int pad50;                      // +0x50
     int stageNum;                   // +0x54 (0x4b4d14)
     unsigned char pad58[0x10];
     int field68;                    // +0x68 (0x4b4d28)
-    unsigned char pad6c[0x08];
+    unsigned char pad6c[0x04];
+    int eclRank;                    // +0x70 (0x4b4d30), live enemy rank
     int maxVal;                     // +0x74 (0x4b4d34)
     int minVal;                     // +0x78 (0x4b4d38)
     int pad7c;                      // +0x7c

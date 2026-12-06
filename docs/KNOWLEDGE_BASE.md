@@ -19680,6 +19680,21 @@ The complete owner still rejects on extent.
 [whole switch](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
 [manifest rebinding](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/manifest-rebinding.txt).
 
+### Dispatch and replay reset use one game-state symbol
+
+JP 1.00a / VC10 RTM `/GL`: the `0x004B4CC0` view in Dispatch is the
+existing `RibGameState`. `rank` at `+0x4C` is the replay difficulty;
+`eclRank` at `+0x70` is the separate live rank. Splitting that padding
+preserves the replay layout. Dispatch references `g_RibGameState` for
+all 25 fields (ten difficulty, fourteen rank, one setter receiver) at
+unchanged target addresses and addends. Full 18,784 B / 838-field parity
+with the old owner shows only those identity changes: 11 of the 25
+were already target-positioned. Dispatch remains a frontier. The 21
+scoped contexts retained all 15 exact units, including the 244 B laser
+factory; GUI Calc, dialogue execution and replay preparation were
+unchanged after rebasing.
+[Full comparison](../.analysis/enemy-extension-opcodes/card-cohort-next/rank-state-final.txt).
+
 ### Final code motion, not source getter duplication, overcounts difficulty reads
 
 JP 1.00a / VC10 RTM `/GL`, dispatcher `0x00417FF0`. At

@@ -34,8 +34,11 @@ this handoff. Sizes are candidate/target unless stated otherwise.
 
 - **`enemy-extension-dispatch` — `EnemyExtensionData::Dispatch`:**
   **18,784/18,784 B**, 838 fields, frame `0x470`, **70/155** positioned
-  table destinations. Both vector-transition calls use the real 52 B
-  `ResetTransitionTimer` with the owner in EAX. `0x12D/12F` is 307 B and
+  table destinations. The 25 rank, difficulty and setter-receiver fields
+  now use the replay family's `g_RibGameState`; no ordinary bytes moved.
+  [Rank-state parity](../.analysis/enemy-extension-opcodes/card-cohort-next/rank-state-final.txt).
+  Both vector-transition calls use the real 52 B `ResetTransitionTimer`
+  with the owner in EAX. `0x12D/12F` is 307 B and
   places the reset at `+0x12F2`; `0x145/146` is 368/375 B and its call is
   seven bytes early. `0x25B`, `0x263`, `0x266` and `0x25A`'s verified
   180 B tail are unchanged. Strict comparison still rejects whole-owner

@@ -26,6 +26,7 @@
 #include "OpusWave10.hpp"
 #include "OpusWave16.hpp"
 #include "PlayerOptions.hpp"
+#include "ReplayInitBatch.hpp"
 #include "SceneMeshConstruction.hpp"
 #include "SoundManager.hpp"
 #include "StageValueHelpers.hpp"
@@ -106,16 +107,9 @@ extern EnemyExtensionManager *g_EnemyExtensionManager;           // 0x004B8948
 extern EnemyExtensionBullets *g_EnemyBulletManager;               // 0x004B8930
 extern EnemyExtensionStageEffects *g_EnemyStageEffects;           // 0x004B8934
 extern EnemyExtensionGameMode *g_EnemyGameMode;                   // 0x004B8954
-// Game-state prefix at 0x004B4CC0. Both operands share this object.
-struct EnemyStageRankState {
-    unsigned char prefix[0x4C];
-    int difficulty;
-    unsigned char toRank[0x20];
-    int rank;
-};
-typedef char EnemyStageDifficultyOffset[offsetof(EnemyStageRankState, difficulty) == 0x4C ? 1 : -1];
-typedef char EnemyStageRankOffset[offsetof(EnemyStageRankState, rank) == 0x70 ? 1 : -1];
-extern EnemyStageRankState g_EnemyStageRankState;
+// The replay field named rank contains difficulty, not the live ECL rank.
+static_assert(offsetof(RibGameState, rank) == 0x4C, "difficulty offset");
+static_assert(offsetof(RibGameState, eclRank) == 0x70, "ECL rank offset");
 // Camera zero starts in the supervisor at +0x204.
 static_assert(offsetof(AsciiSupervisorMini, viewports) == 0x204, "camera zero offset");
 static_assert(offsetof(SceneRenderCamera, viewMatrix) == 0x4C &&
@@ -1612,7 +1606,7 @@ case 0x1b3:
     const int normal = ReadEnemyIntArg(2, this);
     const int hard = ReadEnemyIntArg(3, this);
     rankIntegerResult = ReadEnemyIntArg(4, this);
-    switch (g_EnemyStageRankState.difficulty)
+    switch (g_RibGameState.rank)
     {
     case 0: *ReadEnemyIntArg0Ptr(this) = easy; break;
     case 1: *ReadEnemyIntArg0Ptr(this) = normal; break;
@@ -1628,7 +1622,7 @@ case 0x1b4:
     const float normal = ReadEnemyFloatArg(2, this);
     const float hard = ReadEnemyFloatArg(3, this);
     const float higher = ReadEnemyFloatArg(4, this);
-    switch (g_EnemyStageRankState.difficulty)
+    switch (g_RibGameState.rank)
     {
     case 0: *ReadEnemyFloatArgPtr(0, this) = easy; break;
     case 1: *ReadEnemyFloatArgPtr(0, this) = normal; break;
@@ -1756,7 +1750,7 @@ case 0x209:
 {
     const int id = ReadEnemyIntArg(0, this);
     float value;
-    const int initialDifficulty = g_EnemyStageRankState.difficulty;
+    const int initialDifficulty = g_RibGameState.rank;
     if (initialDifficulty == 0)
         value = ReadEnemyFloatArg(1, this);
     else if (initialDifficulty == 1)
@@ -1766,7 +1760,7 @@ case 0x209:
     else
         value = ReadEnemyFloatArg(4, this);
     shooters[id].speed1 = value;
-    const int finalDifficulty = g_EnemyStageRankState.difficulty;
+    const int finalDifficulty = g_RibGameState.rank;
     if (finalDifficulty == 0)
         value = ReadEnemyFloatArg(5, this);
     else if (finalDifficulty == 1)
@@ -1782,7 +1776,7 @@ case 0x20a:
 {
     const int id = ReadEnemyIntArg(0, this);
     unsigned short value;
-    const int initialDifficulty = g_EnemyStageRankState.difficulty;
+    const int initialDifficulty = g_RibGameState.rank;
     if (initialDifficulty == 0)
         value = static_cast<unsigned short>(ReadEnemyIntArg(1, this));
     else if (initialDifficulty == 1)
@@ -1792,7 +1786,7 @@ case 0x20a:
     else
         value = static_cast<unsigned short>(ReadEnemyIntArg(4, this));
     shooters[id].ways = value;
-    const int finalDifficulty = g_EnemyStageRankState.difficulty;
+    const int finalDifficulty = g_RibGameState.rank;
     if (finalDifficulty == 0)
         value = static_cast<unsigned short>(ReadEnemyIntArg(5, this));
     else if (finalDifficulty == 1)
@@ -1807,7 +1801,7 @@ case 0x20a:
 case 0x202:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 512)
     {
         shooters[id].speed1 = ReadEnemyFloatArg(5, this);
@@ -1828,7 +1822,7 @@ case 0x202:
 case 0x203:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 600)
     {
         shooters[id].speed1 = ReadEnemyFloatArg(9, this);
@@ -1863,14 +1857,14 @@ case 0x204:
     const float start2 = ReadEnemyFloatArg(2, this);
     const float end1 = ReadEnemyFloatArg(3, this);
     const float end2 = ReadEnemyFloatArg(4, this);
-    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
-    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
+    shooters[id].speed1 = (float)(start1 + ((double)end1 - start1) * (g_RibGameState.eclRank + 1024.0) * (1.0 / 2048.0));
+    shooters[id].speed2 = (float)(start2 + ((double)end2 - start2) * (g_RibGameState.eclRank + 1024.0) * (1.0 / 2048.0));
     break;
 }
 case 0x205:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 512)
     {
         shooters[id].ways = (short)ReadEnemyIntArg(5, this);
@@ -1891,7 +1885,7 @@ case 0x205:
 case 0x206:
 {
     const int id = ReadEnemyIntArg(0, this);
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 600)
     {
         shooters[id].ways = (short)ReadEnemyIntArg(9, this);
@@ -1926,8 +1920,8 @@ case 0x207:
     const int start2 = ReadEnemyIntArg(2, this);
     const int end1 = ReadEnemyIntArg(3, this);
     const int end2 = ReadEnemyIntArg(4, this);
-    shooters[id].ways = (short)(start1 + ((end1 - start1) * (g_EnemyStageRankState.rank + 1024)) / 2048);
-    shooters[id].layers = (short)(start2 + ((end2 - start2) * (g_EnemyStageRankState.rank + 1024)) / 2048);
+    shooters[id].ways = (short)(start1 + ((end1 - start1) * (g_RibGameState.eclRank + 1024)) / 2048);
+    shooters[id].layers = (short)(start2 + ((end2 - start2) * (g_RibGameState.eclRank + 1024)) / 2048);
     break;
 }
 case 0x1fb:
@@ -2075,9 +2069,9 @@ case 0x1b7:
     int card = vm->activeContext->GetIntArg(0);
     switch (instruction->opcode)
     {
-    case 0x1b5: card += g_EnemyStageRankState.difficulty; break;
-    case 0x1b6: card += g_EnemyStageRankState.difficulty - 1; break;
-    case 0x1b7: card += g_EnemyStageRankState.difficulty - 2; break;
+    case 0x1b5: card += g_RibGameState.rank; break;
+    case 0x1b6: card += g_RibGameState.rank - 1; break;
+    case 0x1b7: card += g_RibGameState.rank - 2; break;
     }
     vm->activeContext->GetIntArg(2);          // resolution can pop the VM stack
     CardInfActions::Start(card, decodedCardName, vm->activeContext->GetIntArg(1));
@@ -2304,11 +2298,11 @@ case 0x215:
     break;
 }
 case 0x1a8:
-    reinterpret_cast<EmField5C &>(g_EnemyStageRankState).Set5C(ReadEnemyIntArg(0, this));
+    reinterpret_cast<EmField5C &>(g_RibGameState).Set5C(ReadEnemyIntArg(0, this));
     break;
 case 0x1ad:
 {
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 512)
     {
         float *out = ReadEnemyFloatArgPtr(0, this);
@@ -2327,7 +2321,7 @@ case 0x1ad:
 }
 case 0x1ae:
 {
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 600)
     {
         float *out = ReadEnemyFloatArgPtr(0, this);
@@ -2360,14 +2354,14 @@ case 0x1af:
 {
     const float start = ReadEnemyFloatArg(1, this);
     const float end = ReadEnemyFloatArg(2, this);
-    const float result = (float)(start + ((double)end - start) * (g_EnemyStageRankState.rank + 1024.0) * (1.0 / 2048.0));
+    const float result = (float)(start + ((double)end - start) * (g_RibGameState.eclRank + 1024.0) * (1.0 / 2048.0));
     *ReadEnemyFloatArgPtr(0, this) = result;
     break;
 }
 
 case 0x1b0:
 {
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 512)
     {
         int *out = ReadEnemyIntArg0Ptr(this);
@@ -2386,7 +2380,7 @@ case 0x1b0:
 }
 case 0x1b1:
 {
-    const int rank = g_EnemyStageRankState.rank;
+    const int rank = g_RibGameState.eclRank;
     if (rank >= 600)
     {
         int *out = ReadEnemyIntArg0Ptr(this);
@@ -2419,7 +2413,7 @@ case 0x1b2:
 {
     const int start = ReadEnemyIntArg(1, this);
     const int end = ReadEnemyIntArg(2, this);
-    rankIntegerResult = start + ((end - start) * (g_EnemyStageRankState.rank + 1024)) / 2048;
+    rankIntegerResult = start + ((end - start) * (g_RibGameState.eclRank + 1024)) / 2048;
     goto StoreRankInteger;
 }
 StoreRankInteger:
@@ -2458,7 +2452,7 @@ case 0x1c0:
     const int normal = ReadEnemyIntArg(1, this);
     const int hard = ReadEnemyIntArg(2, this);
     const int higher = ReadEnemyIntArg(3, this);
-    const int difficulty = g_EnemyStageRankState.difficulty;
+    const int difficulty = g_RibGameState.rank;
     float amount;
     if (difficulty == 0)
         amount = (float)easy;
