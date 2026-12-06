@@ -30,13 +30,20 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 ## Recommended next task: finish the ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,520/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,524/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/cold-and-scope.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/proof.txt).
+[Cold build](../.analysis/anm-interpreter-dispatch/view-record-next/scale-cold.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/view-record-next/proof.txt).
+
+- **607-byte scale helper:** the typed pair member return recovers the
+  extent and three of four field positions in `anm-vm-transition-vector2`;
+  the `3.0` load is two bytes late and the frame is `0x2C/0x28`. Both large
+  Update callers now use this member. The physical enemy pair owner at
+  `0x0041EB00` is a useful identical-shape control, not a substitute.
+  [Scale interpolation evidence](KNOWLEDGE_BASE.md#anm-scale-interpolation-rounds-each-vector-operation).
 
 - **Direct calls recovered by identity and count:** 104 joins 105's writeback
   without folding either float resolver; 90 retains its own child call.

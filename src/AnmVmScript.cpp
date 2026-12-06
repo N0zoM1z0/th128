@@ -744,72 +744,68 @@ float *InterpolateVector(AnmVmVectorTransition *transition, float result[3])
 }
 
 namespace {
-    float *InterpolateScale(AnmVmScaleTransition *transition, float result[2])
+    // Typed view of the scale transition's four XY pairs. The vector
+    // operations round each product and partial sum before the next one.
+    struct AnmScaleInterpolator
     {
-        if (AdvanceTransition(&transition->timer, &transition->duration,
-            transition->mode))
+        th128::IbVec2 start, end, startTangent, endTangent;
+        ZunTimer timer;
+        int duration;
+        unsigned int mode;
+
+        th128::IbVec2 InterpolateScale();
+    };
+    typedef char AnmScaleInterpolatorLayout[
+        sizeof(AnmScaleInterpolator) == sizeof(AnmVmScaleTransition) &&
+        offsetof(AnmScaleInterpolator, timer) == offsetof(AnmVmScaleTransition, timer) ? 1 : -1];
+
+    th128::IbVec2 AnmScaleInterpolator::InterpolateScale()
+    {
+        if (duration > 0)
         {
-            // The target's two-component scale helper also uses mode 7 for
-            // its relative endpoint.
-            const unsigned int endpoint = (transition->mode == 7) ? 0 : 2;
-            result[0] = transition->values[endpoint];
-            result[1] = transition->values[endpoint + 1];
-            return result;
+            timer.Increment();
+            if (timer.current >= duration)
+            {
+                SetTransitionTime(timer, duration);
+                duration = 0;
+                if (mode != 7)
+                    return end;
+                return start;
+            }
         }
 
-        unsigned int mode = transition->mode;
         if (mode == 7)
         {
-            transition->values[0] += transition->values[2];
-            transition->values[1] += transition->values[3];
-            result[0] = transition->values[0];
-            result[1] = transition->values[1];
-            return result;
+            const th128::IbVec2 current = start;
+            start = end + current;
+            return start;
         }
-
         if (mode == 17)
         {
-            transition->values[0] += transition->values[6];
-            transition->values[1] += transition->values[7];
-            result[0] = transition->values[0];
-            result[1] = transition->values[1];
-            transition->values[6] += transition->values[2];
-            transition->values[7] += transition->values[3];
-            return result;
+            const th128::IbVec2 current = start;
+            start = endTangent + current;
+            endTangent = end + endTangent;
+            return start;
         }
 
-        const double t = (double)transition->timer.currentF /
-            (double)transition->duration;
+        const float t = timer.currentF / (float)duration;
         if (mode == 8)
         {
-            const double tMinusOne = t - 1.0;
-            const float h00 = (float)((t + t + 1.0) * tMinusOne * tMinusOne);
-            const float h01 = (float)(t * t * (3.0 - (t + t)));
-            const float h10 = (float)((1.0 - t) * (1.0 - t) * t);
-            const float h11 = (float)(tMinusOne * t * t);
-            result[0] = h00 * transition->values[0] +
-                h01 * transition->values[2] +
-                h10 * transition->values[4] +
-                h11 * transition->values[6];
-            result[1] = h00 * transition->values[1] +
-                h01 * transition->values[3] +
-                h10 * transition->values[5] +
-                h11 * transition->values[7];
-            return result;
+            const float w0 = (float)((t - 1.0) * (t - 1.0) * (2.0 * t + 1.0));
+            const float w1 = (float)(t * t * (3.0 - 2.0 * t));
+            const float w2 = (float)((1.0 - t) * (1.0 - t) * t);
+            const float w3 = (float)((t - 1.0) * t * t);
+            th128::IbVec2 value;
+            value = start * w0 + end * w1 + startTangent * w2 + endTangent * w3;
+            return value;
         }
 
-        --mode;
-        float eased = (float)t;
-        if (mode <= 15U)
-        {
-            eased = EaseTransition(mode, eased);
-        }
-        result[0] = eased *
-            (transition->values[2] - transition->values[0]) + transition->values[0];
-        result[1] = eased *
-            (transition->values[3] - transition->values[1]) + transition->values[1];
-        return result;
-}
+        const unsigned int modeIndex = mode - 1;
+        const float eased = modeIndex <= 15U ? EaseTransition(modeIndex, t) : t;
+        th128::IbVec2 value;
+        value = (end - start) * eased + start;
+        return value;
+    }
 
 
     // The view rotation is an angular scalar: relative and eased paths wrap,
@@ -2683,15 +2679,17 @@ AnmVmUpdateAfterScript:
 
     if (scaleTransition.duration != 0)
     {
-        float value[2];
-        memcpy(&scaleX, InterpolateScale(&scaleTransition, value), sizeof(float) * 2);
+        const th128::IbVec2 value =
+            reinterpret_cast<AnmScaleInterpolator *>(&scaleTransition)->InterpolateScale();
+        memcpy(&scaleX, &value, sizeof(value));
         flags |= 8U;
     }
 
     if (secondaryScaleTransition.duration != 0)
     {
-        float value[2];
-        memcpy(&scale2X, InterpolateScale(&secondaryScaleTransition, value), sizeof(float) * 2);
+        const th128::IbVec2 value =
+            reinterpret_cast<AnmScaleInterpolator *>(&secondaryScaleTransition)->InterpolateScale();
+        memcpy(&scale2X, &value, sizeof(value));
         flags |= 0x10U;
     }
 

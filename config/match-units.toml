@@ -2869,8 +2869,8 @@ linkages = [
   { offset = 11176, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 11232, type = "REL32", symbol = "?InterpolateColorVector@?A0xcccfbf55@@YAPAHPAUAnmVmColorTransition@@QAH@Z", target = 0x0045D3D0 },
   { offset = 11282, type = "REL32", symbol = "?InterpolateInteger@?A0xcccfbf55@@YAHPAUAnmVmIntegerTransition@@@Z", target = 0x0045D6C0 },
-  { offset = 11318, type = "REL32", symbol = "?InterpolateScale@?A0xcccfbf55@@YAPAMPAUAnmVmScaleTransition@@QAM@Z", target = 0x0045DB20 },
-  { offset = 11366, type = "REL32", symbol = "?InterpolateScale@?A0xcccfbf55@@YAPAMPAUAnmVmScaleTransition@@QAM@Z", target = 0x0045DB20 },
+  { offset = 11318, type = "REL32", symbol = "?InterpolateScale@AnmScaleInterpolator@?A0xcccfbf55@@QAE?AUIbVec2@th128@@XZ", target = 0x0045DB20 },
+  { offset = 11366, type = "REL32", symbol = "?InterpolateScale@AnmScaleInterpolator@?A0xcccfbf55@@QAE?AUIbVec2@th128@@XZ", target = 0x0045DB20 },
   { offset = 11414, type = "REL32", symbol = "?InterpolateVector@@YAPAMPAUAnmVmVectorTransition@@QAM@Z", target = 0x004065D0 },
   { offset = 11468, type = "REL32", symbol = "?InterpolateAngle@?A0xcccfbf55@@YAPAMPAUAnmVmScalarTransition@@PAM@Z", target = 0x0045D810 },
   { offset = 11510, type = "REL32", symbol = "?InterpolateColorVector@?A0xcccfbf55@@YAPAHPAUAnmVmColorTransition@@QAH@Z", target = 0x0045D3D0 },
@@ -3228,17 +3228,25 @@ size = 783
 relocations = []
 
 [units.anm-vm-transition-vector2]
-frontier = true
-artifact_kind = "coff"
+frontier = true # Vec2 member return recovers the extent; x87 scheduling and one field coordinate remain.
+artifact_kind = "linked-pe"
 source = "src/AnmVmScript.cpp"
-inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp"]
-object = "build/match/AnmVmUpdate.obj"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
+inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp"]
+support_sources = ["probes/anm-vm-update-context.cpp", "probes/rng-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmVmUpdateWrapper.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+normal_support_sources = ["src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+output_dir = "build/match-linked/AnmVmUpdateBinding"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmVmUpdateProbe@4"
 functions = ["InterpolateScale"]
-symbol = "?InterpolateScale@?A0xcccfbf55@@YAXPAUAnmVmScaleTransition@@QAM@Z"
+symbol = "?InterpolateScale@AnmScaleInterpolator@?A0xcccfbf55@@QAE?AUIbVec2@th128@@XZ"
 target_address = 0x0045DB20
 size = 607
-relocations = []
+linkages = [
+  { offset = 0x015, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+  { offset = 0x046, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x150, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A6668 },
+  { offset = 0x20F, type = "REL32", symbol = "?EaseTransition@?A0xcccfbf55@@YGMIM@Z", target = 0x0046B190 },
+]
 
 [units.anm-vm-transition-color-vector]
 frontier = true

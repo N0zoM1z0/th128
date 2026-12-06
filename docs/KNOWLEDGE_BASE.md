@@ -13,6 +13,33 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM scale interpolation rounds each vector operation
+
+JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
+uses a binary32 progress ratio and four XY pairs. Hermite mode rounds the
+four products and each partial pair sum; the ordinary path rounds the
+pair difference and product before adding the start. The two Update
+callers pass a result slot in EBX and get it back in EAX. A typed member
+return recovers that ABI and the **607 B** extent, versus **448 B** for the
+scalar candidate. It retains the positioned timer, game-speed and easing
+fields; the binary64 `3.0` field is at `+0x152` instead of `+0x150`.
+The x87 load/multiply order and **0x2C/0x28** frame still differ. Strict
+`anm-vm-transition-vector2` replay rejects the field layout; it grants no
+exact credit. `AnmVm::Update` becomes **13,524 B**, with all 460 fields by
+count and its established opcode slices unchanged.
+[Attested span](../.analysis/anm-interpreter-dispatch/view-record-next/scale-review.txt),
+[proof and scope](../.analysis/anm-interpreter-dispatch/view-record-next/proof.txt),
+[remaining instruction differences](../.analysis/anm-interpreter-dispatch/view-record-next/member-diff.txt).
+
+The separate enemy pair owner at `0x0041EB00` has the same code over its
+whole 607-byte extent after accounting for the four address fields, whose
+resolved destinations are also the same.
+Use it as an independent caller/context comparison, not a reason to merge
+both target owners. Flipping `+`/`*` operand spelling with the existing
+pair type gives the same compiler schedule, including the wrong x87
+loads. Direct return expressions lose the 607-byte shape.
+[Member controls](../.analysis/anm-interpreter-dispatch/view-record-next/member-refine-summary.txt).
+
 ## ANM view corner storage and raw transition copies affect different parts of the frame
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcode 98 and the post-script
