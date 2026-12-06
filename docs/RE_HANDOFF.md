@@ -23,30 +23,28 @@ local `scripts/ghidra.py` for new target queries and the pinned VC10 RTM
 compiler for comparisons. Keep heavy work serial and TH128's Wine prefix,
 Ghidra project, caches and target isolated. See [shared tools](SHARED_TOOLS.md).
 
-The last source checkpoint at handoff was `f08a7c2`. The pre-existing dirty
-`probes/ecl-vm-run-context.cpp` and 184 untracked `src/`/`probes/` drafts were
-left untouched. The canonical run probe is `probes/ecl-run-caller-context.cpp`.
+The pre-existing dirty `probes/ecl-vm-run-context.cpp` and 184 untracked
+`src/`/`probes/` drafts were left untouched. The canonical run probe is `probes/ecl-run-caller-context.cpp`.
 Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
 ## Recommended next task: finish the ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,756/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,708/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold proof](../.analysis/anm-interpreter-dispatch/view-staging-next/cold-and-scope.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/view-staging-next/scope-verified.txt).
+[Cold proof](../.analysis/anm-interpreter-dispatch/xyz-next/cold-and-scope.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/xyz-next/proof.txt).
 
-- **Ready private lead, not merged:** packed XYZ operands make cases
-  49/53 **117/120 B** each, retain all calls and move the first two resolvers
-  to the target-relative offsets. The whole candidate is **13,708 B**, 460
-  fields, the same frame. Review and replay before adopting it. Making 48
-  publish a raw position triple reaches **323/335 B** with all six resolver
-  positions, but shifts case 59 and other peers; don't adopt it as-is.
-  [Target view](../.analysis/anm-interpreter-dispatch/view-staging-next/target-vector-dirty.txt),
-  [private comparison](../.analysis/anm-interpreter-dispatch/view-staging-next/vector.txt).
+- **XYZ setters adopted:** packed 49/53 are **117/120 B**, with both
+  first resolver offsets and the dirty-bit/Z write order recovered. The
+  third resolver still uses an immediate bit test rather than the target's
+  shared mask register. Making 48 publish a raw position triple reaches
+  **323/335 B** with all six resolver positions but shifts case 59 and
+  other peers; don't adopt it as-is.
+  [Target and compiler evidence](KNOWLEDGE_BASE.md#anm-xyz-setters-publish-the-dirty-bit-before-the-last-component).
 - **Remaining call-count differences:** 90 folds a child factory call;
   104 duplicates the count resolver instead of using 105's writeback.
   A shared scroll-tail control restores the child call but folds a required

@@ -74,6 +74,12 @@ namespace
         float destination[3];
         float referenceB[3];
     };
+
+    struct AnmVmVectorOperands
+    {
+        AnmVmInstructionHeader header;
+        float x, y, z;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -1662,20 +1668,28 @@ AnmVmUpdateScriptLoop:
         continue;
 
     case 49:
-        unknown024 = FloatSource(*this, instruction, 8, 1U);
-        unknown028 = FloatSource(*this, instruction, 12, 2U);
-        unknown02C = FloatSource(*this, instruction, 16, 4U);
+    {
+        const AnmVmVectorOperands &op = *reinterpret_cast<const AnmVmVectorOperands *>(instruction);
+        unknown024 = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.x) : op.x;
+        unknown028 = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
         flags |= 4U;
+        unknown02C = z;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 53:
-        scriptVector.x = FloatSource(*this, instruction, 8, 1U);
-        scriptVector.y = FloatSource(*this, instruction, 12, 2U);
-        scriptVector.z = FloatSource(*this, instruction, 16, 4U);
+    {
+        const AnmVmVectorOperands &op = *reinterpret_cast<const AnmVmVectorOperands *>(instruction);
+        scriptVector.x = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.x) : op.x;
+        scriptVector.y = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
         flags |= 4U;
+        scriptVector.z = z;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 54:
         unknown050 = FloatSource(*this, instruction, 8, 1U);

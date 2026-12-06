@@ -13,6 +13,23 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM XYZ setters publish the dirty bit before the last component
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 49 and 53 read the packed XYZ
+record directly and publish `flags |= 4` after resolving Z, before writing Z.
+They each shrink **141 → 117/120 B**. The first 55 bytes agree after mapping
+the cursor register and resolving the two calls. The third resolver is at
+`+0x4D` instead of `+0x51`: the target loads 4 into EBX and uses it for both
+the Z argument test and the dirty bit; the candidate uses two immediates.
+[Target span](../.analysis/anm-interpreter-dispatch/view-staging-next/target-vector-dirty.txt).
+
+Update shrinks **13,756 → 13,708/13,604 B**, retaining the 460-field census,
+both switch tables and the `0xBC/0xEC` frame. This is not an exact match:
+the missing child call and duplicated scroll count resolver remain. One
+cold build and 78 affected private relinks retain all 149 exact units.
+[Proof](../.analysis/anm-interpreter-dispatch/xyz-next/proof.txt),
+[replay log](../.analysis/anm-interpreter-dispatch/xyz-next/cold-and-scope.log).
+
 ## ANM view opcodes read packed records without the resolver prespills
 
 JP TH128 v1.00a, VC10 RTM `/GL`: type the distinct records for opcodes
