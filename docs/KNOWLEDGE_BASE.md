@@ -14,6 +14,39 @@ See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory. Historical measurements are snapshots, not current acceptance
 authority.
 
+## The health-marker setter needs a typed GUI base
+
+JP v1.00a, VC10 RTM `/GL`: `DropGuiMini::SetEntry` (`0x00414DB0`) has one
+observed caller, dispatch opcode `0x1AB`. In the private split-TU link,
+accessing both members through the typed `DropGui` base and using a
+callee-clean declaration reproduces its complete **44 B** contribution
+and the single `g_DropGui` DIR32 at `+5`. LTCG chooses EAX for the row and
+EDX for the column, with the float ratio and integer marker on the stack
+and `RET 8`. The existing raw table-pointer implementation instead gives
+EDX to the marker; changing its declaration alone only recovers `RET 8`.
+[Target owner](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-setter-target.txt),
+[split-link audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-split-audit.txt).
+
+The real `0x1AB` caller drops from **83 to 80 B**, versus **78 B** target.
+It still keeps the marker in ESI and passes the ratio *after* reading the
+column. The target pushes the marker from EAX immediately, performs
+`FIDIV` and stages the rounded ratio in its outgoing slot before the
+column getter. Direct argument expressions postpone `FIDIV` and grow the
+arm to 88 B. The strict comparison is not established: 290 raw dispatcher
+bytes change in the split trial, the 3 B gain becomes loop alignment in
+`0x192`, and the dispatcher retains **305/838** positioned fields and
+**62/155** positioned table entries. No shared source or ledger changes.
+[Layout audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-split-positioned.txt),
+[staging controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-staging.log).
+
+`0x1A0` is the simpler outgoing-slot control: the original loads enemy X
+and writes it directly to the outgoing stack slot before the ID getter.
+Both the by-value inline helper and request-aggregate trials retain the
+34 B caller versus 26 B target; the direct expression reaches 26 B by
+reading X after the getter. Do not trade away the observed read order.
+[Target and controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/ratio-and-pan-target.txt),
+[private links](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/outgoing-controls.log).
+
 ## Pool update experiment saved for handoff (2026-12-03)
 
 Original JP TH128 v1.00a / VC10 RTM `/GL`: the latest private pool update

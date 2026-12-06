@@ -98,6 +98,12 @@ performed for these checkpoints.
   from their destination sets. The [full arm audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/steering-141-owner-audit.txt)
   isolates five missing reloads in this case and 13 swapped stack bytes;
   the getter, threshold and endpoint instructions otherwise agree.
+- **Health marker (`0x1AB`):** a typed GUI base with the original
+  callee-clean boundary recovers the [44 B setter](KNOWLEDGE_BASE.md#the-health-marker-setter-needs-a-typed-gui-base)
+  in the actual dispatcher link. The private caller is 80/78 B and still
+  stages two outgoing arguments after the column getter. The pan arm
+  `0x1A0` has the same outgoing-slot ordering problem. No canonical
+  integration; table-position counts are unchanged.
 - **Field identities:** the [baseline inventory](../.analysis/enemy-extension-opcodes/interrupt-polar-cold/aggregate-identities.txt)
   isolated two unresolved transition-timer calls and five anonymous angle
   constants. Private links recover their identities and the 52 B timer
