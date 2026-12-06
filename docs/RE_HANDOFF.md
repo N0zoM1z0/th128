@@ -39,7 +39,11 @@ receivers independently, with 7/14 case-relative fields (was 1/14).
 The complete `0x25B`, `0x263`, and `0x266` laser slices are preserved.
 `DropGuiMini::SetEntry` is exact; its typed callee-clean boundary brings
 `0x1AB` to 80/78 B without losing positioned dispatcher fields. The full
-owner still rejects exhaustive fields.
+owner still rejects exhaustive fields. The five-slot after-script table
+is now defined in `src/EnemyExtension.cpp`, including three new callback
+frontiers. Binding it leaves the dispatcher layout unchanged; the volley
+callback still needs its EBP frame and position-based second cursor.
+[Callback comparison](KNOWLEDGE_BASE.md#the-dispatcher-binds-a-five-entry-member-callback-table).
 [Marker cold proof](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-cold-exact.json) ·
 [dispatcher delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-proof.txt).
 [Hermite evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt) ·

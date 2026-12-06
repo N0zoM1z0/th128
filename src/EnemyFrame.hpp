@@ -10,6 +10,7 @@
 #include "EnemyDropHelpers.hpp"
 #include "SceneMesh.hpp"
 #include "EnemyMgrMathHelpers.hpp"
+#include "EnemyAfterScript.hpp"
 
 namespace th128 {
 // Embedded enemy data view, reached by adding 0x11C8 to the complete enemy.
@@ -52,7 +53,7 @@ struct EnemyFrameData {
     unsigned int meshColor;                              // +3F8C
     float meshPhaseX, meshPhaseY;                        // +3F90, +3F94
     unsigned char unknown3F98[8];
-    int (__thiscall *afterScript)(EnemyFrameData *);       // +3FA0
+    EnemyAfterScript afterScript;                         // +3FA0
     void *unknown3FA4;
     int (__thiscall *damage)(EnemyFrameData *);            // +3FA8
     void (__thiscall *collision)(EnemyFrameData *);        // +3FAC

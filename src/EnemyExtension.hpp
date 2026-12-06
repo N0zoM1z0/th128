@@ -150,7 +150,7 @@ struct EnemyExtensionData {
     float meshPhaseX, meshPhaseY;
     const char *deathSub;
     int field3F9C;
-    int (__thiscall *afterScript)(EnemyExtensionData *);
+    EnemyAfterScript afterScript;
     int afterScriptMode;
     int (__thiscall *damage)(EnemyExtensionData *);
     void (__thiscall *collision)(EnemyExtensionData *);

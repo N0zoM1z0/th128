@@ -13105,6 +13105,36 @@ its unaligned frame (145/134 B). The existing exact caller recipe remains
 unchanged; neither new link earns exact credit.
 [Target and comparison evidence](../.analysis/bullet-ex-dispatch/cancel-type25/NEXT.md).
 
+### The dispatcher binds a five-entry member callback table
+
+JP v1.00a / VC10 RTM `/GL`: the table at `0x004B1E54` contains null,
+volley, turn, cancel and accelerate. `Dispatch` stores entries in `0x211`
+and `0x218` and calls one in `0x216`; `EnemyFrameData::Update` calls the
+stored entry at `+0x3FA0`. In a private primary-TU link, the four-byte
+member pointer emits the five real entries without thunks. Binding that
+table leaves the entire 18,784-byte dispatcher unchanged versus the marker
+checkpoint after replaying all 838 field identities, including the three
+references to the newly defined table. The target comparison still rejects
+exhaustive fields; no exact credit. The frame update likewise retains
+all 4,438 candidate bytes and 135 field identities versus its previous
+link. This is a regression check, not a match to the original.
+
+The new volley, turn and accelerate callbacks emit **330/293**, **331/334**
+and **195/182 B** in this link. The volley keeps the ESI shooter boundary,
+but uses an aligned frame and anchors its second cursor at the type field
+rather than position Z. The original accelerate loop holds its cursor in
+EDX across the polar call, unlike the real normal-COFF provider in this
+context. The cancel entry retains the existing separately exact unit;
+its live-table body here is 138/134 B and is not interchangeable evidence.
+[Target callback code](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-peer-code.txt) ·
+[table and caller comparison](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-table-derived-result.txt) ·
+[frame update parity](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-frame-parity.txt).
+
+One cold build and 33 private relinks preserve all 25 affected exact
+units; one context has two unbuilt frontiers. [Cold comparison](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-primary-check.log) ·
+[consumer replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-scope.log) ·
+[remaining consumers](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-scope-remainder.log).
+
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 
 JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at

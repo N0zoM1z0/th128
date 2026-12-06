@@ -7,6 +7,7 @@
 #include "AnmManager.hpp"
 #include "AsciiInfCore.hpp"
 #include "BulletCancel.hpp"
+#include "BulletLaunchViews.hpp"
 #include "CardInfActions.hpp"
 #include "CleanWaveA.hpp"
 #include "EclArgDecode.hpp"
@@ -23,6 +24,7 @@
 #include "MotionPopupHelpers.hpp"
 #include "OpusWave02.hpp"
 #include "OpusWave04.hpp"
+#include "OpusWave05.hpp"
 #include "OpusWave07.hpp"
 #include "OpusWave10.hpp"
 #include "OpusWave16.hpp"
@@ -118,7 +120,13 @@ static_assert(offsetof(SceneRenderCamera, viewMatrix) == 0x4C &&
     offsetof(SceneRenderCamera, viewport) == 0xCC, "camera projection fields");
 extern EnemyProjectionMatrix g_GlobalMatrix4x4;                  // 0x004B4F10
 extern CoreFloat3 scriptMotionDefaults;                          // 0x004D2E54
-extern int (__thiscall *g_EnemyAfterScriptTable[])(EnemyExtensionData *); // 0x004B1E54
+EnemyAfterScript g_EnemyAfterScriptTable[5] = { // 0x004B1E54
+    0,
+    &EnemyAfterScriptOwner::FireVolleyFromMatureBullets,
+    &EnemyAfterScriptOwner::TurnNearbyBullets,
+    &Ow2Enemy::CancelNearbyBullets,
+    &EnemyAfterScriptOwner::AccelerateNearbyBullets,
+};
 extern int (__thiscall *g_EnemyDamageTable[])(EnemyExtensionData *);      // 0x004D2E18
 extern void (__thiscall *g_EnemyCollisionTable[])(EnemyExtensionData *);  // 0x004D2E1C
 
@@ -356,6 +364,102 @@ __declspec(noinline) int ShootEnemyVolley(EnemyShooter *shooter)
 PlayVolleySound:
     if ((shooter->flags36C & 0x20U) != 0)
         g_SoundManager.PlaySfxWithPan(shooter->sound, shooter->position.x);
+    return 0;
+}
+
+// After-script table entry 1 (0x0041E730).
+int EnemyAfterScriptOwner::FireVolleyFromMatureBullets()
+{
+    EnemyExtensionData *enemy = reinterpret_cast<EnemyExtensionData *>(this);
+    const BulletPoolFrame *pool = reinterpret_cast<const BulletPoolFrame *>(g_EnemyBulletManager);
+    const BulletFrameOwner *bullet = pool->entries;
+    for (int remaining = 2000; remaining != 0; --remaining, ++bullet)
+    {
+        if ((bullet->flags & 1U) == 0 || bullet->state != 1)
+            continue;
+        const BulletLaunchIdentity &identity = *reinterpret_cast<const BulletLaunchIdentity *>(bullet->unknown11AC);
+        if ((identity.type != 0x17 && identity.type != 0x19) || bullet->age.current < 30)
+            continue;
+        if (enemy->shooterOrigins[0].z > static_cast<double>(0.9f))
+        {
+            const EnemyShooterPosition &origin = enemy->shooterOrigins[0];
+            const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
+            const EnemyShooterPosition point = { origin.x + offset.x,
+                offset.y + origin.y, offset.z + origin.z };
+            memcpy(&enemy->shooters[0].position, &point, sizeof(point));
+            enemy->shooters[0].position.z = 0.0f;
+        }
+        else
+        {
+            const ZunVec3 &position = bullet->position;
+            const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
+            const EnemyShooterPosition point = { position.x + offset.x,
+                position.y + offset.y, offset.z + position.z };
+            memcpy(&enemy->shooters[0].position, &point, sizeof(point));
+        }
+        ShootEnemyVolley(&enemy->shooters[0]);
+    }
+    return 0;
+}
+
+// After-script table entry 2 (0x0041E860).
+int EnemyAfterScriptOwner::TurnNearbyBullets()
+{
+    BulletPoolFrame *pool = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager);
+    BulletFrameOwner *bullet = pool->entries;
+    for (int remaining = 2000; remaining != 0; --remaining, ++bullet)
+    {
+        if ((bullet->flags & 1U) == 0 || bullet->state != 1)
+            continue;
+        const float dy = posY - bullet->position.y;
+        const float dx = posX - bullet->position.x;
+        const float distanceSquared = dx * dx + dy * dy;
+        if (!(distanceSquared < 9216.0f))
+            continue;
+        const float aimY = posY - bullet->position.y;
+        const float aim = static_cast<float>(atan2(static_cast<double>(aimY), static_cast<double>(dx)));
+        const float delta = Ow5AngleDiff(bullet->heading, aim);
+        if (bullet->position.y > posY)
+        {
+            if (delta < 0.0f)
+                bullet->heading = accum + bullet->heading;
+            else
+                bullet->heading -= accum;
+        }
+        else if (delta < 0.0f)
+        {
+            bullet->heading -= accum;
+        }
+        else
+        {
+            bullet->heading = accum + bullet->heading;
+        }
+        reinterpret_cast<EnemyShooterPosition *>(&bullet->velocity)->SetPolar(bullet->heading, bullet->speed);
+    }
+    accum += step;
+    return 0;
+}
+
+// After-script table entry 4 (0x0041EA40).
+int EnemyAfterScriptOwner::AccelerateNearbyBullets()
+{
+    BulletPoolFrame *pool = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager);
+    BulletFrameOwner *bullet = pool->entries;
+    for (int remaining = 2000; remaining != 0; --remaining, ++bullet)
+    {
+        if ((bullet->flags & 1U) == 0 || bullet->state != 1)
+            continue;
+        const float dy = posY - bullet->position.y;
+        const float dx = posX - bullet->position.x;
+        const float distanceSquared = dx * dx + dy * dy;
+        if (distanceSquared < 9216.0f)
+        {
+            const float speed = accum + bullet->speed;
+            bullet->speed = speed;
+            reinterpret_cast<EnemyShooterPosition *>(&bullet->velocity)->SetPolar(bullet->heading, speed);
+        }
+    }
+    accum += step;
     return 0;
 }
 
@@ -1522,7 +1626,7 @@ case 0x213:
     collision = g_EnemyCollisionTable[ReadEnemyIntArg(0, this)];
     break;
 case 0x216:
-    g_EnemyAfterScriptTable[ReadEnemyIntArg(0, this)](this);
+    (reinterpret_cast<EnemyAfterScriptOwner *>(this)->*g_EnemyAfterScriptTable[ReadEnemyIntArg(0, this)])();
     break;
 case 0x190:
     hitbox[0] = ReadEnemyFloatArg(0, this);

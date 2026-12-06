@@ -133,7 +133,8 @@ int EnemyFrameData::Update() {
         }
     }
     if (vm->RunAllContexts(*age.gameSpeed) != 0) return -1;
-    if (afterScript != NULL && afterScript(this) != 0) return -1;
+    if (afterScript != 0 && (reinterpret_cast<EnemyAfterScriptOwner *>(this)->*afterScript)() != 0)
+        return -1;
     flags &= ~0x400000U;
 
     if (!(flags & 0x21U)) {
