@@ -36,6 +36,8 @@
 #include <math.h>
 #include <string.h>
 
+void ResetTransitionTimer(void *owner);                        // 0x00406F80
+
 // Original JP 1.00a: the full 0x00417FF0 enemy ECL extension switch.
 // Linked frontier only. Some providers still have logical declarations
 // without joined native definitions.
@@ -128,7 +130,6 @@ extern void (__thiscall *g_EnemyCollisionTable[])(EnemyExtensionData *);  // 0x0
 extern "C" __declspec(dllimport) EspVec3 * __stdcall D3DXVec3Project(EspVec3 *, const EspVec3 *,
     const D3DVIEWPORT9 *, const EnemyProjectionMatrix *, const EnemyProjectionMatrix *,
     const EnemyProjectionMatrix *);
-extern void ResetEnemyPositionTimer(AnmVmVectorTransition *);    // 0x00406F80
 int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *pool, EnemyShooter *shooter,
     int way, int layer, float aim);                             // 0x004091F0
 extern void CancelBulletsForDialog();                            // 0x0040C9F0
@@ -1088,7 +1089,7 @@ case 0x12f:
     const float targetX = x > -999999.0 ? x : motion->pos.x;
     const CoreFloat3 goal = { targetX, targetY, 0.0f };
     memcpy(transition->values + 3, &goal, sizeof(goal));
-    ResetEnemyPositionTimer(transition);
+    ResetTransitionTimer(transition);
     motion->flags &= ~3U;
     break;
 }
@@ -1122,7 +1123,7 @@ case 0x146:
     const float targetX = x > -999999.0 ? x : motion->pos.x;
     const CoreFloat3 goal = { targetX, targetY, 0.0f };
     memcpy(transition->values + 3, &goal, sizeof(goal));
-    ResetEnemyPositionTimer(transition);
+    ResetTransitionTimer(transition);
     motion->flags &= ~3U;
     break;
 }

@@ -19863,6 +19863,31 @@ loop and recover upstream layout, not source padding.
 [Loop proof](../.analysis/enemy-extension-opcodes/card-cohort-next/card-loop-proof.txt),
 [cursor controls](../.analysis/enemy-extension-opcodes/card-cohort-next/card-audit.txt).
 
+### ANM and enemy transitions share the real timer reset
+
+TH128 JP 1.00a / VC10 RTM `/GL`: `ResetTransitionTimer` at `0x00406F80`
+now has external C++ linkage so the dispatcher can use the existing owner
+instead of an unresolved stack-argument declaration. Its canonical 52 B
+contribution and `g_TimeScale` DIR32 at `+0x1F` still replay exactly.
+The enemy cases `0x12D/12F` and `0x145/146` now pass the transition in EAX.
+The former is 307 B and places the call at dispatcher `+0x12F2`; the latter
+is 368/375 B and places the call seven bytes early. Equal extent in
+`0x12D/12F` does not imply its entry and ordinary bytes agree.
+
+The cold dispatcher agrees with the private 18,784 B candidate over all
+838 rebased fields and the selector and jump tables. There are now 70/155
+positioned table destinations, up from 69. The three whole laser-case
+proofs and `0x25A`'s 180 B tail are intact. Strict replay still rejects
+whole-owner fields. ANM Update remains 13,792 B / 457 fields with no
+ordinary-byte or identity changes beyond the helper's spelling.
+Scoped replay retained all 149 affected exact owners in three cold linked
+contexts and 76 private relinks. The eight normal-COFF recipes remain
+frontiers; 12 linked frontiers have no built context.
+[Reset owner and callers](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-body-proof.txt),
+[cold dispatcher parity](../.analysis/enemy-extension-opcodes/card-cohort-next/dispatcher-reset-parity.log),
+[ANM parity](../.analysis/enemy-extension-opcodes/card-cohort-next/anm-reset-parity.txt),
+[scope audit](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-scope-summary.txt).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper

@@ -33,19 +33,19 @@ Measurements below are from the cited checkpoints, not freshly rebuilt in
 this handoff. Sizes are candidate/target unless stated otherwise.
 
 - **`enemy-extension-dispatch` — `EnemyExtensionData::Dispatch`:**
-  **18,784/18,784 B**, frame `0x470`, **366/838** positioned fields and
-  **69/155** matching main-table destinations with real popup, replay,
-  item and interpolation providers. `0x217` matches all 33 B after three
-  call fields; earlier proofs for `0x101`, `0x25B`, `0x263`, `0x266` and
-  the `0x25A` tail still hold. Strict comparison rejects whole-owner
-  fields. Next recover the depth read after the packet copy in `0x25A`
-  without carrying its address into the fixed Z sum. The 444 B fixed-X
-  trial verifies a 254 B suffix but regresses `0x25B` and 38 table slots;
-  do not promote it. The other lead is the missing receiver reloads in
-  `0x141/143` (650/668 B).
-  [Line trial](../.analysis/enemy-extension-opcodes/depth-copy-address-next/line-254-proof.txt),
-  [cold case checks](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/cold-cases.txt),
-  [scoped replay](../.analysis/enemy-extension-opcodes/popup-provider-canonical-cold/scoped-cold.log).
+  **18,784/18,784 B**, 838 fields, frame `0x470`, **70/155** positioned
+  table destinations. Both vector-transition calls use the real 52 B
+  `ResetTransitionTimer` with the owner in EAX. `0x12D/12F` is 307 B and
+  places the reset at `+0x12F2`; `0x145/146` is 368/375 B and its call is
+  seven bytes early. `0x25B`, `0x263`, `0x266` and `0x25A`'s verified
+  180 B tail are unchanged. Strict comparison still rejects whole-owner
+  fields. Next recover the Hermite relative setup or the `0x25A` depth
+  read after the copy. The 444 B fixed-X trial regresses `0x25B` and 38
+  table slots; do not promote it. The `0x141/143` receiver reloads remain.
+  [Cold owner parity](../.analysis/enemy-extension-opcodes/card-cohort-next/dispatcher-reset-parity.log),
+  [reset calls](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-body-proof.txt),
+  [laser cases](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-laser-sibling-parity.txt),
+  [scoped replay](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-scope.log).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
   normal-COFF `AnmVm::AnmVm` boundary. The [last dispatcher replay](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt)

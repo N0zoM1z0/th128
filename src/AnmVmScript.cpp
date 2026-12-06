@@ -15,6 +15,26 @@
 #include <stdlib.h>
 #include <string.h>
 
+// ANM view/position transitions and the ECL position opcodes all pass
+// the owner of the timer embedded at +0x30.
+__declspec(noinline) void ResetTransitionTimer(void *owner)
+{
+    ZunTimer *timer = reinterpret_cast<ZunTimer *>(
+        reinterpret_cast<unsigned char *>(owner) +
+        offsetof(AnmVmVectorTransition, timer));
+    if (!timer->initialized)
+    {
+        timer->currentF = 0.0f;
+        timer->current = 0;
+        timer->previous = -999999;
+        timer->gameSpeed = &g_TimeScale;
+        timer->initialized = 1;
+    }
+    timer->currentF = 0.0f;
+    timer->current = 0;
+    timer->previous = -1;
+}
+
 namespace
 {
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -96,27 +116,6 @@ namespace
     __forceinline unsigned int NextInstructionAddress(const AnmVmInstructionHeader *instruction)
     {
         return (unsigned int)(InstructionBytes(instruction) + instruction->size);
-    }
-
-    // The original transition owner reset receives the owner object, not the
-    // embedded ZunTimer. Every owner used here stores its timer at +0x30.
-    // Keeping that boundary also preserves the target's shared call edge.
-    __declspec(noinline) void ResetTransitionTimer(void *owner)
-    {
-        ZunTimer *timer = reinterpret_cast<ZunTimer *>(
-            reinterpret_cast<unsigned char *>(owner) +
-            offsetof(AnmVmVectorTransition, timer));
-        if (!timer->initialized)
-        {
-            timer->currentF = 0.0f;
-            timer->current = 0;
-            timer->previous = -999999;
-            timer->gameSpeed = &g_TimeScale;
-            timer->initialized = 1;
-        }
-        timer->currentF = 0.0f;
-        timer->current = 0;
-        timer->previous = -1;
     }
 
     // Scalar transition owners place the same timer immediately after their
