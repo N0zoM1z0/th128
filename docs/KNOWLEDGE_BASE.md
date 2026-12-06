@@ -19734,7 +19734,11 @@ the array edge changes `AnmVm::Update` from 13,228 to 13,212 B and
 `AnmManager::UpdateVm` from a call with ECX saved to a tail jump. In
 that context `BindVmScript` goes from 289 B with stack arguments to
 257 B with the target EDI/EAX/EBX inputs, not the exact 262 B body.
-The target manager wrapper is 20 B; the 5 B tail jump is not its match.
+The target manager wrapper is 20 B; both its binders load the manager
+in ECX and push the VM. The [one-context cold wrapper build](../.analysis/enemy-extension-opcodes/popup-provider-cut/wrapper-cold-body.txt)
+still emits the 5 B tail jump even when `AnmVm::Update` itself has
+`AND ESP,-8`. Recovering interpreter alignment alone does not restore
+the wrapper's stack argument or frame.
 No incoming target reference to the array owner was found. The array
 body still has a direct target call to the VM interpreter, attested over
 its complete span. The full interpolation object adds a separate
