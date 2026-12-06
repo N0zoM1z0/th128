@@ -1742,7 +1742,7 @@ AnmVmUpdateScriptLoop:
 
     case 89:
         stateFlags = (stateFlags & ~4U) |
-            (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 2) & 4U);
+            (((unsigned int)ReadInstructionInteger(instruction, 8) << 2) & 4U);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
 

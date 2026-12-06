@@ -29,9 +29,14 @@ instructions (target EDX). Count resolution, 56-byte element scaling,
 The twelve comparison arms retain their earlier proof. The function is
 **14,044/13,604 B**, **459/460 fields**, frame **0xC4/0xEC**; the larger
 extent reflects emitted case and exit layout, not whole-owner parity.
-The two extra integer resolvers are in opcodes 89 (target reads an
-immediate) and 104 (target shares 105's writeback). The missing child
-factory and script binder are in 90 and 102.
+The cursor build exposes two extra integer resolvers, at opcodes 89 and
+104. Opcode 89 now reads the literal dword, as in the target. This takes
+Update to **14,024 B/458 fields**; the first **16 B** of the 89 arm pair
+with the target after the cursor-register swap, but the candidate still
+writes inline rather than joining 87. The remaining extra resolver is in
+104 (target shares 105's writeback). The missing child factory and script
+binder are in 90 and 102.
+[Literal proof](../.analysis/anm-interpreter-dispatch/child-resolver-next/literal-cold-and-scope.log).
 One cold build and 78 private relinks preserve all 149 exact units.
 Dispatch, Card Start, Bullet EX, dialogue and GUI Calc retain their
 complete normalized bodies.
@@ -51,6 +56,11 @@ both child-position cases merges two resolver calls and the child-ID
 lookup. These controls were not retained.
 [Cursor controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/cursor-guard-proof.txt),
 [child controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/emitted.txt).
+Sharing the 104/105 writeback recovers the integer tail but also folds one
+of their distinct float resolvers. Packed 105 restores its 94-byte width
+and both arm-relative field positions, but the combined trial also folds
+an unrelated reset, so it was not kept.
+[Scroll controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/scroll-controls.txt).
 
 ## ANM Update recovers the twelve comparison arms
 
