@@ -19467,6 +19467,33 @@ spans, not padding or a different decode loop to cancel this delta. The
 card-start call setup and HP writeback still differ independently.
 [Loop coordinates and bytes](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/card-loop-alignment-audit.txt).
 
+### Real player calls recover both laser-cancel ABIs
+
+JP 1.00a, VC10 RTM `/GL`. The target `CancelAll` forwards EBX as its
+first flag and EDI as its second. The calls at `0x0043B70F`,
+`0x0043B808`, and `0x00407D1C` pass `(0, 1)`, not `(1, 0)`; the
+player call at `0x0043B9E9` still passes `(1, 0)`. This follows the
+callee's `push edi; push ebx` order and its virtual call, not the
+register numbers in the caller. Both affected primary owners remain
+frontiers after their separate scoped builds.
+
+The dispatcher-only link specializes the last circle flag to `1` and
+loses its shared `0x214` tail. Adding just the real player object, with
+its two different circle flags and corrected `CancelAll` flags,
+restores the complete **96 B** `CancelInCircle` and **47 B** `CancelAll`
+bodies, each with its single global field. In that non-runnable private
+link, all **35 B** of `0x214` and **29 B** of `0x1A2` agree, including
+all linked fields and raw branch bytes. The bodies of `0x200`, `0x201`,
+`0x215`, and `0x1FE` also agree up to their final exit displacements.
+The three single-byte circle excesses are gone, but the `0x265` exit
+changes from short to near (+3 B). The whole dispatcher is still
+**18,772/18,784 B**. Adding the corrected bomb owner preserves these
+checked regions. Do not replace the maintained context on this evidence
+alone.
+[Attested references](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/circle-polar-timer-xrefs.txt),
+[private body/field checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/real-cancel-cohort-byte-audit.txt),
+[all caller flag setup](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/all-cancel-caller-args.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result

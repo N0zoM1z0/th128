@@ -53,7 +53,7 @@ int __stdcall AdvanceBombEffect(BombState *state)
     }
     if (state->timer14.current == 120)
     {
-        LmLaserMgr::CancelAll(1, 0);
+        LmLaserMgr::CancelAll(0, 1);
         EnemyMgrMini *manager = g_EnemyMgrMini;
         manager->field6B200 = 12000;
         manager->field6B218 = 1;

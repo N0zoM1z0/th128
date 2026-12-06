@@ -107,7 +107,7 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
             LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&player->respawnPosition), (float)(radius * 0.25), 0, 0);
         } else {
             CancelPlayerBullets();
-            LmLaserMgr::CancelAll(1, 0);
+            LmLaserMgr::CancelAll(0, 1);
         }
         if (player->stateTimer.current < 60) break;
         player->state = 1;
@@ -126,7 +126,7 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         }
         if (player->stateTimer.current < 30) {
             CancelPlayerBullets();
-            LmLaserMgr::CancelAll(1, 0);
+            LmLaserMgr::CancelAll(0, 1);
         }
         PlayerUpdateDialog *dialog = g_PlayerUpdateGui->dialog;
         if (dialog != 0) {
