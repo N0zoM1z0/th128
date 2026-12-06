@@ -19435,6 +19435,26 @@ genuine callee-context test, not a changed C++ calling convention.
 [Curve drift](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-curve-region-delta.txt),
 [exit span accounting](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-exit-span-audit.txt).
 
+### Three packet callers recover both laser origin paths
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`: sharing the typed packet helper
+between `0x25B`, `0x263`, and `0x266` makes both `0x263` origin branches
+agree, including the copy/compare schedule and fixed Z addressing.
+Writing curve parameter, sound, then `field374` moves the compiler's
+three loads and their stores into target order. Earlier assignment and
+local snapshots leave the old order. `0x263` and `0x266` now agree for
+**418/422 B** and **390/394 B** after replaying five and six verified
+fields respectively. The only remaining differences are their final
+displacements to the shared exit, both three bytes long. `0x25B` retains
+its 500 B span and 77 ordinary differences; its first 177 B (setup and
+fixed path) agree. Using the same helper for the line packet as well
+regresses allocation despite reaching the target dispatcher extent.
+The selected private dispatcher still fails the whole-owner size gate;
+all four strict dispatcher siblings and the 244 B factory pass.
+[Private byte checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/rotated-laser-strict-private.txt),
+[load/store differences before reordering](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/curve-packet-helper-ten.txt),
+[factory](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/rotated-laser-factory.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
