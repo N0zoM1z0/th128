@@ -4,7 +4,7 @@ Start with [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and
 [oracles](ORACLES.md). The reconstruction target is the original Japanese
 TH12.8 v1.00a `resources/th128.exe`, not a patched release. Exact credit comes
 from [`config/matches.csv`](../config/matches.csv); use generated
-[PROGRESS.md](PROGRESS.md) for counts. At this handoff the ledger has 1,734
+[PROGRESS.md](PROGRESS.md) for counts. At this handoff the ledger has 1,735
 exact functions, and the inventory is not yet proven complete. The native
 Windows product is not yet linked or runtime-validated.
 
@@ -31,13 +31,17 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) has a
 current VC10 RTM `/GL` receipt. The candidate is **18,784/18,784 B** with
-**392/838** positioned fields and **71/155** positioned main-table entries.
+**393/838** positioned fields and **71/155** positioned main-table entries.
 `0x145/146` recovers its 375 B extent, late relative setup and all nine
 field positions. `0x12D/12F` uses the same selection and reaches 11/13
 positioned fields in its 307 B slice. `0x135/137` now selects its three
 receivers independently, with 7/14 case-relative fields (was 1/14).
-The complete `0x25B`, `0x263`, and `0x266` laser slices are preserved;
-the full owner still rejects exhaustive fields.
+The complete `0x25B`, `0x263`, and `0x266` laser slices are preserved.
+`DropGuiMini::SetEntry` is exact; its typed callee-clean boundary brings
+`0x1AB` to 80/78 B without losing positioned dispatcher fields. The full
+owner still rejects exhaustive fields.
+[Marker cold proof](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-cold-exact.json) ·
+[dispatcher delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-proof.txt).
 [Hermite evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt) ·
 [regular transition evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-proof.txt) ·
 [polar evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-proof.txt).

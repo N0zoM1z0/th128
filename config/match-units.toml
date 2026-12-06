@@ -15961,6 +15961,21 @@ target_address = 0x00414DA0
 size = 7
 linkages = []
 
+[units.drop-gui-set-entry]
+artifact_kind = "linked-pe"
+source = "src/EnemyDropHelpers.cpp"
+support_sources = ["probes/enemy-drop-helpers-context.cpp"]
+output_dir = "build/match-linked/EnemyDropHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyDropHelpersProbe@112"
+functions = ["DropGuiMini::SetEntry"]
+symbol = "?SetEntry@DropGuiMini@@SGXHHMH@Z"
+target_address = 0x00414DB0
+size = 44
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_DropGui@@3PAUDropGuiMini@@A", target = 0x004B8950 },
+]
+
 [units.drop-gui-has-active]
 artifact_kind = "linked-pe"
 source = "src/EnemyDropHelpers.cpp"
@@ -38885,7 +38900,7 @@ linkages = [
   { offset = 8794, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHPBUEnemyFrameData@1@H@Z", target = 0x0041E0C0 },
   { offset = 8807, type = "REL32", symbol = "?ReadEnemyFloatArg@th128@@YAMPBUEnemyFrameData@1@H@Z", target = 0x0041E110 },
   { offset = 8832, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHPBUEnemyFrameData@1@H@Z", target = 0x0041E0C0 },
-  { offset = 8845, type = "REL32", symbol = "?SetEntry@DropGuiMini@@SAXHHMH@Z", target = 0x00414DB0 },
+  { offset = 8845, type = "REL32", symbol = "?SetEntry@DropGuiMini@@SGXHHMH@Z", target = 0x00414DB0 },
   { offset = 8859, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHPBUEnemyFrameData@1@H@Z", target = 0x0041E0C0 },
   { offset = 8866, type = "DIR32", symbol = "?g_EnemyAfterScriptTable@th128@@3PAP6EHPAUEnemyExtensionData@1@@ZA", target = 0x004B1E54 },
   { offset = 8896, type = "REL32", symbol = "?ReadEnemyIntArg@th128@@YAHPBUEnemyFrameData@1@H@Z", target = 0x0041E0C0 },

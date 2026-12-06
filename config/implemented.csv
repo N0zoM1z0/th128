@@ -577,6 +577,7 @@ DropFlag30::ClearBit0
 DropGet0::Get
 DropGuiMini::GetActiveObjField17C
 DropGuiMini::HasActiveObj
+DropGuiMini::SetEntry
 DropIsPos::IsPositive
 DropObj17C::Get
 DropObj50::Clear80

@@ -514,6 +514,7 @@ DropEnemyMgr::GetNextId,0x00414D50,function
 DropEnemyMgr::AllocId,0x00414D60,function
 Drop4B8A80::GetF78,0x00414D90,function
 DropObj17C::Get,0x00414DA0,function
+DropGuiMini::SetEntry,0x00414DB0,function
 DropGuiMini::HasActiveObj,0x00414DE0,function
 DropGuiMini::GetActiveObjField17C,0x00414DF0,function
 Gui::SetBossTimer,0x00414E10,function

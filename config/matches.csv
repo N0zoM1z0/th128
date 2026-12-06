@@ -506,6 +506,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414D60,DropEnemyMgr::AllocId,43,exact,100.00,drop-enemy-mgr-alloc-id,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414D90,Drop4B8A80::GetF78,12,exact,100.00,drop-4b8a80-get-f78,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414DA0,DropObj17C::Get,7,exact,100.00,drop-obj17c-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
+0x00414DB0,DropGuiMini::SetEntry,44,exact,100.00,drop-gui-set-entry,Cold VC10 RTM /GL complete primary PDB contribution and the sole DIR32 field; zero differences.
 0x00414DE0,DropGuiMini::HasActiveObj,12,exact,100.00,drop-gui-has-active,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414DF0,DropGuiMini::GetActiveObjField17C,18,exact,100.00,drop-gui-get-active-17c,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414E10,Gui::SetBossTimer,49,exact,100.00,sw1-set-boss-timer,linked-pe-exact

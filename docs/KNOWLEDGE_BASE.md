@@ -647,6 +647,22 @@ bytes change in the split trial, the 3 B gain becomes loop alignment in
 [Layout audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-split-positioned.txt),
 [staging controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/marker-staging.log).
 
+The typed setter is now maintained. Its 44 B primary contribution and
+`+5` DIR32 pass the strict Oracle in the existing `EnemyDropHelpers`
+context; no new probe is needed. In the current cold dispatcher `0x1AB`
+is **80/78 B** and still fills the outgoing marker and ratio slots after
+the column read. The three-byte gain is absorbed by `0x192/193`; these
+visibility slices and `0x1AB` are the only normalized changes. The
+whole owner stays 18,784 B, improves from **392 to 393/838** positioned
+field identities without losing any, and still rejects exhaustive fields.
+The three laser slices and the volley and movement slices are unchanged.
+Two cold contexts and 37 receipt-backed private relinks preserve all 70
+previously exact units; the setter adds one exact owner. The one unbuilt
+context contains only two frontier units.
+[Exact setter](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-cold-exact.json),
+[dispatcher delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-proof.txt),
+[scope replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-cold-scope.log).
+
 `0x1A0` is the simpler outgoing-slot control: the original loads enemy X
 and writes it directly to the outgoing stack slot before the ID getter.
 Both the by-value inline helper and request-aggregate trials retain the

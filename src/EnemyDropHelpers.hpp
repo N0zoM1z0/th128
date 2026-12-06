@@ -181,7 +181,7 @@ struct DropGuiMini
     int field5A24;                              // +0x5A24
     int field5A28;                              // +0x5A28
 
-    static void SetEntry(int row, int col, float f, int v);
+    static void __stdcall SetEntry(int row, int col, float f, int v);
     int HasActiveObj();
     static int GetActiveObjField17C();
     static void SetTimerPair(int a, int b);

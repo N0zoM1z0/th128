@@ -144,11 +144,11 @@ int DropEnemyMgr::AllocId()
 
 int Drop4B8A80::GetF78() { return g_Drop4B8A80->fieldF78; }
 
-void DropGuiMini::SetEntry(int row, int col, float f, int v)
+void __stdcall DropGuiMini::SetEntry(int row, int col, float f, int v)
 {
-    DropGuiRow *rows = (DropGuiRow *)g_DropGui->table5918;
-    rows[row].cols[col].f = f;
-    rows[row].cols[col].v = v;
+    DropGui &gui = *reinterpret_cast<DropGui *>(g_DropGui);
+    gui.rows[row].cols[col].f = f;
+    gui.rows[row].cols[col].v = v;
 }
 
 int DropGuiMini::HasActiveObj() { return activeObj != NULL; }
