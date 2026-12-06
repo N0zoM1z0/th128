@@ -37,6 +37,16 @@ __declspec(noinline) void ResetTransitionTimer(void *owner)
 
 namespace
 {
+
+    // Both binary32 comparison operands follow the eight-byte script header.
+#pragma pack(push, 1)
+    struct AnmVmFloatCompareOperands
+    {
+        AnmVmInstructionHeader header;
+        float left, right;
+    };
+#pragma pack(pop)
+
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
     {
         return reinterpret_cast<const unsigned char *>(instruction);
@@ -1320,96 +1330,102 @@ AnmVmUpdateScriptLoop:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left == right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left == right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 29:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left == right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left == right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 30:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left != right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left != right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 31:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left != right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left != right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 32:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left < right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left < right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 33:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left < right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left < right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 34:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left <= right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left <= right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 35:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left <= right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left <= right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 36:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left > right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left > right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 37:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left > right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left > right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 38:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (left >= right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        if (!(left >= right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case 39:
     {
-        const float left = FloatSource(*this, instruction, 8, 1U);
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        if (left >= right) goto AnmVmUpdateConditionalBranch;
-        goto AnmVmUpdateInstructionAdvance;
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        if (!(left >= right)) goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateConditionalBranch;
     }
 
     case -1:

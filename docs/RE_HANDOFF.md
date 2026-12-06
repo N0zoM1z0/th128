@@ -106,9 +106,12 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
   [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
   [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
-- **ANM and options:** `anm-vm-update-frame` **13,800/13,604 B**,
-  **458/460** linked fields and aligned `0xC4/0xEC` frame. Opcode 40
-  now has both RNG calls with one zero path and one common writeback.
+- **ANM and options:** `anm-vm-update-frame` **13,564/13,604 B**,
+  **458/460** linked fields and aligned `0xC4/0xEC` frame. Comparison
+  opcodes 28–39 have their target extents (**765 B**), 25 arm-relative
+  fields and the target shared exits; ESI/EBX roles are still swapped.
+  [Cold proof](../.analysis/anm-interpreter-dispatch/branch-compare-next/cold-proof.txt).
+  Opcode 40 has both RNG calls with one zero path and one common writeback.
   Opcode 102 already had both of its draws. The 22 symbolic globals and
   opcode `0x62`'s five case-relative calls are preserved. Opcodes 3/102
   still share the archive load, callback and binder tail. Recover the

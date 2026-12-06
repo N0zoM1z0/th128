@@ -13,6 +13,36 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM Update recovers the twelve comparison arms
+
+JP TH128 v1.00a, VC10 RTM `/GL`: read both binary32 operands of float
+comparisons through the script's packed record. This removes the redundant
+spill/reload before each of the two float resolver calls. Writing the false
+edge first for opcodes 28–39 shares the record-advance tail instead of
+copying it into the cases. Negate the predicate rather than substituting
+its ordered opposite, so unordered float comparisons keep their behavior.
+
+The cold `AnmVm::Update` (`0x00459D90`) goes from **13,800 to 13,564 B**
+(target 13,604 B), keeping all **458 linked fields** and the same direct
+call identities. All twelve arms now have their target extents: **765 B**
+and **25 case-relative fields**. The instruction sequences agree after
+accounting for the swapped ESI/EBX cursor and integer roles; local branches,
+shared compare and advance tails, and the interpreter backedge are verified.
+These are not exact bytes: the frame is still `0xC4/0xEC`, and the complete
+extent and field coordinates still differ. Cold/private parity covers all
+13,564 B, both physical tables and every candidate field. One cold build
+and 78 private relinks preserve all 149 previously exact linked owners;
+eight unbuilt contexts contain only frontier units.
+[Cold proof](../.analysis/anm-interpreter-dispatch/branch-compare-next/cold-proof.txt),
+[consumer scope](../.analysis/anm-interpreter-dispatch/branch-compare-next/scope-verified.txt).
+
+The packed record alone gives **13,708 B**. Reordering the edge with the
+old operand access restores integer arm widths but retains the float
+resolver spills. Merely using a ternary with the original byte-address
+reader grows the owner. The combined change preserves the other cases'
+normalized instruction sequences except the shared no-op and completion
+regions. [Controls](../.analysis/anm-interpreter-dispatch/branch-compare-next/packed-sizes.txt).
+
 ## Card Start uses the original history-sprite provider
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the three history icons in
