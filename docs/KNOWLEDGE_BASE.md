@@ -10206,6 +10206,20 @@ separate the resets. These candidates were not retained.
 [Reset edges](../.analysis/anm-interpreter-dispatch/random-file-next/flag-reset-edges.txt),
 [XOR control](../.analysis/anm-interpreter-dispatch/random-file-next/flag-roles.txt).
 
+Calling the actual `Zc8AnmSetSprite` provider at `0x00459220` from
+opcodes 3 and 102 preserves its cold-verified **396 B / one-field** body
+in the private updater link; the VM-member candidate is **394 B**.
+The real provider alone does not separate the two paths: the **13,800 B /
+458-field** updater still has one default-archive load and one binding
+call. Moving the normal archive load into the nonnegative branch also
+leaves one call and grows the updater to 13,804 B. Resolving the seven
+child script operands explicitly before loading the archive does not
+restore the fifth `SpawnChildVm` call, and a typed decode control loses
+six matching bytes in opcode 9. No source adopted.
+[Provider body](../.analysis/anm-interpreter-dispatch/random-file-next/real-sprite-body-proof.txt),
+[bind sites](../.analysis/anm-interpreter-dispatch/random-file-next/real-sprite-delta.txt),
+[child controls](../.analysis/anm-interpreter-dispatch/random-file-next/staged-child-delta.txt).
+
 ## Large ANM interpreter: full owner, operand order and literal identity (2026-12-01)
 
 The 13,604B `AnmVm::Update` owner at `0x00459D90` is still a frontier.
@@ -10584,7 +10598,11 @@ ordinary byte differences after clearing the four reviewed field ranges
 in each image. The two live ratio values cause x87 stack copies on both
 arms. Using one widened ratio instead fixes that lifetime but stages a
 second binary32 spill on the easing call; it is 334 B and has a different
-return schedule. No source adopted.
+return schedule. Factoring the Hermite expression into an ordinary
+`inline` helper outlines it with either float or double progress by value.
+The force-inline double form still emits the 332 B shape with `3.0`
+five bytes early. No source adopted.
+[Helper trials](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/hermite-helper-trial.log).
 [Positioned slices](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/promote-progress-proof.txt),
 [wide easing controls](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/wide-easing-controls.log).
 
