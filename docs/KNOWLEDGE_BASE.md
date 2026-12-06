@@ -19455,6 +19455,18 @@ all four strict dispatcher siblings and the 244 B factory pass.
 [load/store differences before reordering](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/curve-packet-helper-ten.txt),
 [factory](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/rotated-laser-factory.txt).
 
+### The card-decode loop absorbs thirteen bytes of earlier dispatcher drift
+
+In the three-packet VC10 RTM link, both the target and candidate put the
+`0x1A6/1AC/1B5/1B6/1B7` decode loop at owner offset `+0x3430` and its
+exit at `+0x3454`. The loop block bytes agree. The candidate case entry
+is 13 bytes early; the whole 207→220 B span increase is the compiler's
+jump and two `LEA` alignment instructions before the loop. The branch
+displacements across the island differ. Recover the preceding case
+spans, not padding or a different decode loop to cancel this delta. The
+card-start call setup and HP writeback still differ independently.
+[Loop coordinates and bytes](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/card-loop-alignment-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
