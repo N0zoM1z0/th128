@@ -19680,6 +19680,22 @@ The complete owner still rejects on extent.
 [whole switch](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/cold-whole-switch.txt),
 [manifest rebinding](../.analysis/enemy-extension-opcodes/shared-exit-state-cold/manifest-rebinding.txt).
 
+### Line-packet command type does not control the depth schedule
+
+JP 1.00a `Dispatch` / VC10 RTM `/GL`: the typed command-bank assignment
+at the same two array offsets reproduces `0x25A`, `0x25B`, `0x263` and
+`0x266` after rebasing, but leaves `0x25A`'s depth load before `REP MOVSD`.
+It also changes other arms. Using the existing packet-origin helper for
+`0x25A` keeps 445 B but regresses all three laser peers and drops
+positioned table destinations from 70 to 67. Taking the origin reference
+before the guard puts the copy at `+0x44` and `FCOMP` at the target
+`+0x52`, but carries a materialized vector base across the test rather
+than using the indexed depth load. It hoists the first X load and merges
+start stores past the branch, shortening the arm to 408/445 B and
+regressing the peers. None retained.
+[Copy/compare sites](../.analysis/enemy-extension-opcodes/card-cohort-next/line-command-shape.txt),
+[pre-guard reference controls](../.analysis/enemy-extension-opcodes/card-cohort-next/line-ref-before-guard-audit.txt).
+
 ### Dispatch and replay reset use one game-state symbol
 
 JP 1.00a / VC10 RTM `/GL`: the `0x004B4CC0` view in Dispatch is the
