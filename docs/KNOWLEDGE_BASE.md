@@ -18734,6 +18734,20 @@ not yet a proof across all reaching branches and intervening calls.
 [Call windows](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-flags.txt),
 [register definitions](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-register-defs.txt).
 
+For the boss indicator, rounding the X difference to binary32 before
+`FABS` and writing alpha before the off-screen clamp recovers the
+original order: default 255, scaled alpha, then the independent zero
+clamp. The resulting block is **188/207 B**; the target still has one
+additional round-trip, a different comparison-status test, and different
+stack/register operands. The whole owner is **5,046 B / 89 fields**.
+Before the indicator block, 76 field positions and all ordinary bytes
+remain unchanged except three verified branches to the shifted outer
+timer. The one-unit cold build reproduces the entire private result;
+the strict extent gate still rejects. The executor and 55 B embedded
+fast timer remain unchanged.
+[Opacity comparison](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-shape.txt),
+[cold parity](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-parity.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

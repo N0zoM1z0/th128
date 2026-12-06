@@ -377,13 +377,15 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
             gui.bossIndicatorVm.Update();
             gui.bossIndicatorVm.position.x = (float)(enemy->position.x + 32.0 + 192.0);
             gui.bossIndicatorVm.position.y = 480.0f;
-            float distance = (float)fabs((double)(enemy->position.x - g_EnemyFramePlayer->position.x));
-            unsigned char alpha = 255;
-            if (distance < 64.0f)
+            float distance = enemy->position.x - g_EnemyFramePlayer->position.x;
+            distance = (float)fabs((double)distance);
+            unsigned char &alpha = reinterpret_cast<unsigned char *>(&gui.bossIndicatorVm.color)[3];
+            if (!(distance < 64.0f))
+                alpha = 255;
+            else
                 alpha = (unsigned char)((int)(distance * 191.0 * (1.0 / 64.0)) + 64);
             if (enemy->position.x < -192.0f || enemy->position.x > 192.0f)
                 alpha = 0;
-            reinterpret_cast<unsigned char *>(&gui.bossIndicatorVm.color)[3] = alpha;
         }
     }
     AdvanceEmbeddedTimer(gui.timer);
