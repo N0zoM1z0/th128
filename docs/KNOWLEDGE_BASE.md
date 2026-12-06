@@ -19605,6 +19605,14 @@ references only in the fixed arm keeps 445 B but moves the shared exit to
 [Four-byte whole-owner delta](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-tail-exchange-private-gate.txt),
 [cold parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/dispatcher-early-parity.txt).
 
+Naming the shooter only after origin selection leaves the early spill and
+compare unchanged and breaks the recovered tail. Ordering the moving case
+first makes `FCOMP` follow the copy but leaves the depth `FLD` before it
+(448/445 B). An early exit with a bound origin puts both instructions after
+the copy, but merges the X load and shortens the arm to 433 B. Neither
+reproduces the target's ECX index lifetime and separate branch stores.
+[Late-shooter and branch controls](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/depth-and-shooter-lifetime.log).
+
 The relative-spawn slot differences are not isolated to projection. The
 prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
 otherwise identical instructions at the same case-relative positions,
@@ -19638,6 +19646,14 @@ Target `0x145/146` is 375 B and owns a separate reset, so the lost field
 is not a missing operation in the source. The mutable X/Y fallback
 control also shrinks the case, to 362 B, and both widen `0x265`.
 [Terminating jump and call field](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/hermite-tail-merge-audit.txt).
+
+Linking the real 52 B timer reset keeps both calls separate. `0x12D/12F`
+returns to 307 B and positions its reset; `0x145/146` is 368/375 B with
+its reset seven bytes early. Testing the absolute path first restores the
+`JE` direction, not the out-of-line relative selection body. Initializing
+both pointers to the relative state shrinks both arms and widens `0x265`.
+None was retained.
+[Reset and branch audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/hermite-real-timer-audit.txt).
 
 For `Ow20LaserTwoVm::Slot03`, moving the distance predicate before the
 position copy emits a Boolean bridge (`AL`, then a second test):
