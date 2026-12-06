@@ -426,6 +426,28 @@ static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
     }
 }
 
+static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &packet,
+    const EnemyExtensionData &enemy, int id)
+{
+    if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
+    {
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {
+            offset.x + origin.x,
+            offset.y + origin.y,
+            offset.z + origin.z
+        };
+        memcpy(&packet.start, &point, sizeof(point));
+        packet.start.z = 0.0f;
+    }
+    else
+    {
+        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        memcpy(&packet.start, &point, sizeof(point));
+    }
+}
+
 // Opcode 0x1C3's global list pass at 0x00417670. It schedules the death
 // sub, but does not execute it here.
 __declspec(noinline) void __stdcall RetireEnemyScriptGroup(int group)
@@ -2153,7 +2175,7 @@ case 0x266:
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetLaserStartPoint(packet.start, *this, id);
+    SetSpecialLaserStartPoint(packet, *this, id);
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
     packet.value340 = shooters[id].laserValue340;

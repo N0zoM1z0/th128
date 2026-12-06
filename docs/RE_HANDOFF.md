@@ -19,10 +19,13 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [tag-offset cold link](../.analysis/enemy-extension-opcodes/tag-offset-cold/cold-whole-switch.txt)
+  The [special-packet cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/canonical-whole-switch.txt)
   has **18,788/18,784 B**, frame `0x470`, **838/838 aggregate fields**,
-  all 360 selector bytes, all 155 entries in target order, and 92 B of
-  absolute case-span residual. The full comparison still rejects. Reading
+  all 360 selector bytes, all 155 entries in target order, and 94 B of
+  absolute case-span residual. The full comparison still rejects. The
+  `0x266` special-laser arm retains its 394 B span and has only two
+  ordinary differences before the final jump after replaying six fields.
+  Its unmodified exit displacement is four bytes long. Reading
   the opcode directly recovers the EAX/ECX split and leaves two stack-slot
   differences in the first 114 B of `0x141/143`, down from 18.
   `0x110` now has the target's world path first: its first 73 B agree
@@ -30,18 +33,18 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   that case changed. The raw factory path still leaves `0x110` at 129/130 B.
   The [resource-order change](KNOWLEDGE_BASE.md#resolving-the-animation-resource-first-improves-two-dispatcher-arms)
   leaves two ordinary differences in `0x112` with all five fields in
-  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/tag-offset-cold/cold-local-101-byte-audit.txt)
-  agree after replaying its five call fields. Its three backward jumps
+  position. All [362 bytes in `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/private-local-101.txt)
+  still agree after replaying its five call fields. Its three backward jumps
   retain the exact displacements to the literal, frame and negative
   entries in `0x100/118`, whose body still differs at 725/729 B. This is
   not a whole-function match. `0x10E`, `0x104` and `0x20E` keep their
   spans. Keep the short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **The affected replay is complete.** The [tag-offset replay](../.analysis/enemy-extension-opcodes/tag-offset-cold/replay.log)
+- **The affected replay is complete.** The [special-packet replay](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/scoped-replay.log)
   covered all 7 contexts / 25 units consuming `EnemyExtension.cpp`: five
   exact owners pass and 20 frontiers remain rejected.
-  [Artifact parity](../.analysis/enemy-extension-opcodes/tag-offset-cold/dispatcher-private-parity.txt)
-  verifies the maintained dispatcher against its private trial, including
-  the full contribution and linked field inventory. No exact ledger changes.
+  [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/private-parity.txt)
+  verifies all 18,788 dispatcher bytes, 838 fields, and the physical tables
+  against the private trial. No exact ledger changes.
 - **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
   lookup order position the first 11 calls. Within the first 259 B, only
   two resource stack references differ after replaying eight fields.
@@ -52,7 +55,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/tag-offset-cold/replay.log
+tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/special-cold/scoped-replay.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -68,13 +71,16 @@ performed for these checkpoints.
   [separate payload and tag offsets](KNOWLEDGE_BASE.md#separate-payload-and-tag-offsets-recover-the-three-shared-spawn-entries)
   recover all three shared destinations. Preserve the complete `0x101`
   bytes while fixing the `0x100/118` projection and shared decode.
-- **Laser origin scheduling:** branch-local origin and offset references
-  align the first **114 B** of `0x263` except for its moving-path displacement;
-  the next divergence is a scaled address for the fixed-path Z load.
-  The [operand trace](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/curve-depth-dependency-audit.txt)
-  shows the isolated trial already reuses the copy count ECX for the depth
-  index before scheduling; the all-arm trial keeps the index in EAX.
-  Neither variant is maintained.
+- **Laser origin and exit:** the maintained special-packet change aligns
+  the first **88 B** of `0x263`, through the copy, but leaves that arm
+  at 423/422 B with an extra depth-address `LEA`. The private branch-local
+  reference control matches 113/114 B, then differs at the fixed-path Z
+  load. The [operand trace](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/curve-depth-dependency-audit.txt)
+  ties compare/copy order to whether the depth index shares the copy
+  count register. Recover each origin path without regressing `0x266`.
+  The [exit span audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-exit-span-audit.txt)
+  accounts for the four bytes in `0x263` and the three circle-cancel arms;
+  compare the real `CancelInCircle` provider's ABI before changing source.
 - **Viewport and steering:** a [private genuine-caller link](KNOWLEDGE_BASE.md#genuine-viewport-callers-align-all-relative-spawn-fields)
   aligns all 18 fields in the **729 B** relative spawn arm, leaving six
   ordinary byte differences plus one mapped exit displacement. The shared

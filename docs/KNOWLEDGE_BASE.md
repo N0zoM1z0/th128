@@ -19421,6 +19421,20 @@ equal-span non-laser diagnostics unchanged, including the 362 B local
 change the special arm's destination register.
 [Isolation comparison](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-isolation-audit.txt).
 
+The isolated change also aligns the first 88 B of `0x263` without
+changing its source: allocation now uses EAX for the depth index, and
+`FCOMP` precedes the copy. The candidate materializes the depth address
+with an extra `LEA ECX` after the copy and leaves the arm one byte long.
+The `0x266` exit is four bytes too far because `0x263`, `0x200`, `0x201`,
+and `0x215` are each one byte long. In the latter three the target's
+`CancelInCircle` takes the center in ESI and three stack words; the
+opaque maintained call pushes the center as a fourth word. `0x214`
+shares the `0x200` call tail. The two player-update calls also pass the
+center in ESI but supply different last arguments. That points to a
+genuine callee-context test, not a changed C++ calling convention.
+[Curve drift](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-curve-region-delta.txt),
+[exit span accounting](../.analysis/enemy-extension-opcodes/curve-origin-cold/special-exit-span-audit.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
