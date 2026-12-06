@@ -82,6 +82,37 @@ instead of restoring the target schedule.
 [Target reload sites](../.analysis/anm-interpreter-dispatch/wait-layout-next/cursor-restore-owners.txt) ·
 [Cursor lifetime controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/cursor-lifetime-entry.txt).
 
+## ANM random-float decoding changes which flag arms share an exit
+
+JP TH128 v1.00a / VC10 RTM `/GL`: opcode 41 tests the selected RNG in
+VM state, resolves the limit inside either branch and invokes a single
+`Rng::GetFloat`. The target's four call offsets are `+0x18/+0x38/+0x4E/+0x6A`.
+A packed record fixes the first resolver but emits 124/140 B; sharing the
+initial float read emits 132 B and instead positions the second resolver
+and `GetFloat`. An explicit scoped float reaches 140 B, but the first
+three calls remain eight bytes late and the fourth four bytes late.
+
+All three shapes detach 86 from 87's tail (correct 50 B) but detach 89 as
+well (39 B instead of 21 B) and join 111 to 87 (35 B instead of 53 B).
+The target's case 89 jumps into 87 at `0x0045C539` after computing the mask;
+111 and 86 advance independently. Explicitly sharing 89/87 restores 111's
+width but folds one of the five child-spawn sites. The target also sets
+bit `0x10` after resolving 106's Y but before storing it. Making that
+order explicit preserves 106 at **86 B with both calls positioned** in
+the packed 41 variant; it does not fix the 89/111 exchange. None adopted.
+[Target RNG](../.analysis/anm-interpreter-dispatch/wait-layout-next/random-float-target.txt) ·
+[Flag and Y writes](../.analysis/anm-interpreter-dispatch/wait-layout-next/flag-publication-reviewed.txt) ·
+[Coupled layouts](../.analysis/anm-interpreter-dispatch/wait-layout-next/random-float-peer-results.txt).
+
+Changing the loop's backedge from `continue` to an explicit branch leaves
+all case slices unchanged. A checked `do` loop adds a cookie field and
+moves the wait and dispatch blocks without recovering the original frame.
+Typed bitfields in 66/67 do reproduce the in-memory XOR, but 66 shares a
+suffix that the target keeps independent, and 67 still reloads the wrong
+register for `StartEffect10`. Those are not register-allocation fixes.
+[Loop controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/cursor-backedge-results.txt) ·
+[Flag controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/isolated-flag-results.txt).
+
 ## Nine ANM setters read their packed floating operands directly
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in `AnmVm::Update`, direct records for
@@ -11202,6 +11233,26 @@ Start's EBX receiver and every referenced EBP-local displacement. They emit
 **761/764 bytes**, still with a `0x30/0x2C` frame and the wrong polar receiver
 register. The two-float temporary uses a `0x28` frame and relocates the
 center scratch. These are controls, not additional exact claims.
+
+The perimeter cursor alone changes the real interpreter link. Replacing
+`&data->vertices[i]` in `StartEffect10` with an advancing vertex pointer
+makes LTCG assign its receiver to EBX, retroactively choosing **EBX for
+Update's VM and EDI for its script cursor**. It introduces the original
+cursor snapshot at `+0x94`, and puts opcode 63 at `+0x123` with both timer
+fields at their target offsets. Seven packed float arithmetic arms gain
+the missing four-byte restore and attain target case widths without
+moving their calls. The first switch gains **17 positioned entries** and
+no previously positioned case fields are lost. This distinguishes the
+provider ABI from loop-source spelling: changing the center temporary's
+scope alone does not change the receiver or the interpreter.
+
+The target still differs: it keeps EDI for the VM and ESI for the cursor,
+loading EBX only for the `StartEffect10` call. The new private link is
+**13,480/13,604 B**, all 460 fields by count, frame `0xBC/0xEC`. The effect
+initializer in that interpreter link is 558/764 B; its separate primary
+recipe is a different compiler context.
+[Provider controls](../.analysis/anm-interpreter-dispatch/effect10/cursor-caller-minimal.log) ·
+[Update widths and fields](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-scope.txt).
 
 ## Distinct large ECL dispatchers (2026-12-01)
 
