@@ -11654,9 +11654,12 @@ B** and still rejects. The downstream clone allocation moves from three
 bytes early to two late; the default-interval polar call moves five bytes
 later as well. A separate borrowed-head reference trial gave a 1,556 B
 candidate whose matching allocation position hid the earlier polar
-mismatch and an alignment change at the clone loop. The angle snapshot
-preserves the raw bytes and fields of both samplers, the interval selector,
-the curve update, EX runner, and draw function in the private link.
+mismatch and an alignment change at the clone loop. Taking the distance
+snapshot before publishing the sample buffer instead shifts both polar
+calls eight bytes late; the aligned `Sample` call in that 1,574 B trial
+is not an improvement. The retained angle snapshot preserves the raw
+bytes and fields of both samplers, the interval selector, the curve update,
+EX runner, and draw function in the private link.
 [Whole-owner delta](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/angle-ordinary-delta.txt),
 [second polar field and byte audit](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/second-polar-target-gate.txt),
 [sibling parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/sibling-private-parity.txt).
@@ -11734,6 +11737,23 @@ respectively. Their 64-byte target stack alignment and private input
 registers remain unresolved. The initializer still emits **1,564B**.
 Evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 (`sample-{origin,backward}-target.txt`, `sampler-vectors/`, `sampler-canonical/`).
+
+A later mode audit locates the backward sampler's extra work in copied
+vectors: mode 1 fixed is 166/133 B and mode 0 is 133/104 B. Building the
+scaled offset and the subtracted point component by component removes the
+raw copies while retaining the binary32 product stores. The two modes
+become 126 and 97 B. Applying the same product construction to mode 2,
+without changing its position copies, brings the complete sampler from
+905 to **807/842 B** with all nine fields. Rewriting mode 2's position
+copies as well gives a closer total (847 B in isolation) but leaves mode 2
+43 B short. The size alone is misleading. Even the tighter mode 0 emits
+35 instructions versus the target's 32 in fewer bytes; stack form and
+inputs still differ. The combined trial preserves all initializer
+ordinary bytes after accounting for 11 moved call fields. No sampler
+source was retained.
+[Mode extents](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/backward-combined-spans.txt),
+[fixed-mode instructions](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/backward-fixed-raw-stages.txt),
+[initializer field parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/combined-initializer-parity.txt).
 
 ### Curve frame update gives the samplers a real second caller
 
