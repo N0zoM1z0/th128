@@ -125,7 +125,9 @@ struct EnemyExtensionData {
         struct {
             unsigned int : 20;
             unsigned int mirrorMotion : 1;
-            unsigned int : 7;
+            unsigned int : 3;
+            unsigned int registeredBoss : 1;
+            unsigned int : 3;
             unsigned int flag28 : 1;
             unsigned int flag29 : 1;
             unsigned int : 2;

@@ -19,27 +19,27 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   the [promotion check](../.analysis/enemy-extension-opcodes/laser-factory-abi-cold/factory-promoted-check.json)
   agrees with the pre-promotion comparison.
 - **`EnemyExtensionData::Dispatch` (`0x00417FF0`) is still a frontier.**
-  The [line-exit cold link](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/whole-switch.txt)
-  reaches **18,784 B**, frame `0x470`, 838 aggregate fields, and the
-  target selector bytes and entry order. Case-span residual is 70 B.
-  Direct assignment of the moving line origin restores the 445 B `0x25A`
-  span and puts the common return back at `+0x453C`. The
-  [table audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/positioned-table-audit.txt)
-  finds 38 restored destinations and 305 of 838 fields at the right
-  position with the right identity. The full comparison still rejects
-  exhaustive linked fields. The **422 B** `0x263`, **394 B** `0x266`,
-  and four circle-cancel arms still agree with their raw jumps. The
+  The cold owner reaches **18,784 B**, frame `0x470`, 838 aggregate
+  fields, and the target selector bytes and entry order. The `0x19C`
+  boss-registration bit-field read restores the **92 B** arm and
+  increases correctly positioned fields from 305 to **316/838**;
+  the [table audit](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-positioned.txt)
+  still has **62/155** positioned destinations. The case-span residual
+  remains 70 B, and the full comparison still rejects exhaustive linked
+  fields. The **445 B** `0x25A`, **422 B** `0x263`, **394 B** `0x266`
+  and common return at `+0x453C` keep their previous boundaries. The
   [relative spawn audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/relative-audit.txt)
   verifies 18 positioned fields in 729 B and now a matching exit, with
   five stack bytes and one SIB byte remaining. All
   [362 B of `0x101`](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/local-101.txt)
   and its three backward entry displacements still agree. Keep the
   short `0x265` exit and separate `0x20B`/`0x19E` calls.
-- **Scoped replay:** [seven direct contexts / 25 units](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/scoped-replay.log)
-  for `src/EnemyExtension.cpp`: all five exact owners pass, 20 remain
-  frontiers. [Artifact parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/private-parity.txt)
-  verifies all 18,784 raw bytes, including the physical tables, and all
-  838 fields against the line-metadata trial. No exact ledger changes.
+- **Scoped replay:** [15 directly affected contexts / 36 units](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold.log)
+  for `src/EnemyExtension.cpp` and `src/EnemyExtension.hpp`: [all 13
+  accepted owners stay exact](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-final-gate.txt),
+  23 frontiers still reject. [Full dispatcher parity](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-arm.txt)
+  verifies all 18,784 raw bytes, physical tables and 838 field records
+  against the private trial. No exact ledger changes.
 - **Item pickup `0x00429120`:** `src/ItemWave1.cpp` now calls the real
   rank, option, popup and sound providers. The
   [item cohort](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt)
@@ -60,7 +60,7 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
 ```bash
 git status --short --branch
 git log -6 --oneline
-tail -30 .analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/scoped-replay.log
+tail -30 .analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold.log
 ```
 
 Preserve the pre-existing dirty `probes/ecl-vm-run-context.cpp` and
@@ -117,7 +117,10 @@ performed for these checkpoints.
   [opacity audit](../.analysis/gui-calc-owner/dialogue-release/opacity-cold-shape.txt)
   restores the separate alpha stores and early binary32 rounding;
   stack operands still differ. A real layer-30 caller recovers a
-  `CreateVm` argument but regresses the executor, so keep it out of the
+  `CreateVm` argument but regresses the executor. A genuine [menu UI-tail
+  control](KNOWLEDGE_BASE.md#the-menu-ui-tail-path-keeps-all-four-createvm-stack-words-live)
+  also restores the full stack ABI, but regresses both menu and executor.
+  Keep these controls out of the
   canonical cohort. The [real registration cohort](../.analysis/gui-calc-owner/dialogue-release/peer-comparison-final.txt)
   reproduces the 121 B initializer, 92 B chain helper, and 7 B callback;
   it recovers ESP alignment in calc but moves the executor to 6,232 B.

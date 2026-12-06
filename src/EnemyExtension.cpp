@@ -1589,7 +1589,7 @@ case 0x19c:
     manager->flags7C &= ~1U;
     if (slot < 0)
     {
-        if (flags & 0x01000000U)
+        if (motionBits.registeredBoss)
             manager->bosses[bossSlot] = 0;
         flags &= ~0x01000000U;
     }

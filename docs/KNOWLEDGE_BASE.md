@@ -14,6 +14,38 @@ See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory. Historical measurements are snapshots, not current acceptance
 authority.
 
+## The boss registration bit restores the `0x19C` byte test
+
+JP v1.00a, VC10 RTM `/GL`: in `EnemyExtensionData::Dispatch`, naming
+registration bit 24 inside the existing flag union changes the negative
+slot check from a dword mask to the target's byte test at `+0x3EE7`.
+The two flag stores stay 32-bit. The resulting **92/92 B** arm matches
+through the two checked linkage fields and both internal branches. Its
+only raw differences are two exit displacement bytes: the arm starts
+16 B early, and both exits have the correct common destination `+0x453C`.
+[Cold/private comparison](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-arm.txt).
+
+The full **18,784 B / 838-field** owner gains 11 positioned identities
+(**316/838**) without changing the 62/155 count of positioned jump-table
+destinations. The 3 B saved in `0x19C` reappear as alignment at the card
+loop; this is not a 3 B shrinkage of the owner. All 13 exact owners in
+15 affected contexts remain exact, while all 23 frontiers still reject.
+The [curve initializer](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-curve-initialize-parity.txt)
+retains the complete 1,566 B/28-field private result and 18 B callback;
+the [line packet](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-cold-line-tail.txt)
+keeps its checked 180 B tail. No ledger change.
+[Complete affected replay](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/boss-bitfield-final-gate.txt).
+
+A separate 16-bit unsigned decode in `0x113` restores the 46 B local
+shape (`MOVZX` before moving the argument into EBX). The target StopVm
+callee still sign-extends BX for the callbacks, so its declaration should
+stay signed. This trial has one shifted exit byte and regresses two
+positioned table entries. Combining it with the 104 B scalar `0x114`
+recovers both local extents but grows the full owner to **18,844 B** and
+regresses both line cases. Neither is retained.
+[Interrupt field check](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/interrupt-short-contract.txt),
+[paired trial](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/call-placement-indicator-and-interrupt.log).
+
 ## The health-marker setter needs a typed GUI base
 
 JP v1.00a, VC10 RTM `/GL`: `DropGuiMini::SetEntry` (`0x00414DB0`) has one
