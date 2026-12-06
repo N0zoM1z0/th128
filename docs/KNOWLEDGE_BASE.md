@@ -7,12 +7,11 @@ and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
-Older private experiments are archived locally under `.analysis/archive/`.
-The latest cleanup pruned linked executables, PDBs and primary objects
-from retired WIP trials, retaining their MAPs, source and text evidence.
-See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
-inventory. Historical measurements are snapshots, not current acceptance
-authority.
+Find older experiments by owner name, target address or opcode. Use
+[historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase summaries.
+Some retired dispatcher dumps are compressed under `.analysis/archive/`;
+see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
+inventory and extraction instructions. Private evidence is not tracked in Git.
 
 ## Shared offset construction recovers the complete `0x25B` case
 
@@ -22,7 +21,7 @@ X separately. The cold `EnemyExtensionData::Dispatch` now matches the
 entire **500 B `0x25B` case** after replaying its six verified fields.
 All branch bytes, including the exit to `+0x453C`, agree without replay.
 The dispatcher is still a frontier, not an exact ledger entry.
-[Complete case comparison](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/scoped-cold.log).
+[Complete case comparison](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt).
 
 Read-only VC10 traces show the old `0x25B` tuple loads world X first,
 while the shared-vector form loads offset X first, already at RVA

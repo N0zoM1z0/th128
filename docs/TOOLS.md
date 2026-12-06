@@ -45,14 +45,16 @@ Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
-Private WIP logs and rebuild scripts are kept separately from generated
-objects, executables, PDBs, and MAPs. The handoff may remove those generated
-files under `build/wip/` without archiving them. Rebuild the private base
-context before attempting a relink that reuses its objects. Missing canonical
-contexts can be cold-rebuilt by unit; older local archives are listed under
-[storage and recovery](RE_HANDOFF.md#storage-and-recovery). Restored artifacts
-must still satisfy their source/tool receipts. Storage and prose cleanup alone
-require diff review, not a cold replay.
+For a quick check, compare against the existing receipt before building.
+`build-match-unit.py --unit NAME` always cold-builds the selected context;
+without `--unit` it selects all recipes. Reuse support objects for private
+relinks only when the receipt names them and their hashes verify.
+
+Retired WIP binaries may be pruned without an archive. Source snapshots,
+logs and MAPs help recreate a selected trial if needed. See
+[storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the cleanup
+inventory and how to extract archived diagnostic text. Storage and prose
+cleanup do not require a cold replay.
 
 ## Local tool selection
 
@@ -88,9 +90,10 @@ Two Wine details are required for the full compile/resource/link path:
   `scripts/bootstrap-ntlm-auth.py --check` verifies it.
 
 `scripts/run-headless-wine.sh` serializes heavy tools through
-`.tools/heavy-tool.lock`, pins one CPU, runs at nice 10, clears `TMPDIR` and
-disables Mono/Gecko and menu-builder prompts. Ghidra likewise runs with one
-CPU, one analysis worker and a 768 MiB heap.
+`.tools/heavy-tool.lock`, pins the first CPU in the current affinity mask,
+increases niceness by 10, clears `TMPDIR` and disables Mono/Gecko and
+menu-builder prompts. Ghidra uses the same lock and affinity selection, one
+analysis worker and a 768 MiB heap.
 
 ## Ghidra
 

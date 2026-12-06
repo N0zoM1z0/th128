@@ -66,12 +66,12 @@ Current ledger-derived counts and exact bytes are in
 [docs/PROGRESS.md](docs/PROGRESS.md). Generate them with
 `scripts/repo-python scripts/progress.py`.
 
-[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the single restart guide: current
-source work, nonexact frontiers and focused comparison commands.
-[docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) keeps verified findings,
-current blockers and useful failed approaches. The candidate inventory is not
-proven complete; the native Windows product is not yet linked or
-runtime-validated.
+[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the latest
+verified baselines, unresolved differences and focused comparison commands.
+[docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) preserves findings and
+failed approaches from earlier checkpoints, not current acceptance claims.
+The candidate inventory is not proven complete, and the native Windows
+product is not yet linked or runtime-validated.
 
 See the handoff's [storage and recovery](docs/RE_HANDOFF.md#storage-and-recovery)
 section for retained local experiments and private material that is not carried
