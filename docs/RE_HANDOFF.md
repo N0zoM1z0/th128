@@ -50,6 +50,10 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   differ. Only [the shutdown consumer](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt)
   was cold-replayed and its frontier body is unchanged after field
   replay. The item is a source mapping, not an exact unit.
+- **Infinite initializer `0x0042D550`:** the [493/540 B cold owner](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/launch-tail-parity.txt)
+  retains two secondary-VM flag updates and two distance reads. The
+  line initializer's 766 B body is unchanged. Recover the aligned frame
+  and containing-object reload before the second flags update next.
 - **Curve initializer `0x0042F100`:** sharing the packet angle between
   the motion store and velocity setup positions the second polar call at
   `+0x238`. The first 12 calls are now positioned. Within the first 259 B,

@@ -113,13 +113,20 @@ int Ow20LaserInfinite::Slot03(const void *packet)
     main.flags = (main.flags & 0xE18FFFFFU) | 0x01800000U;
     BindSecondaryLaunchVm(secondary, resource, color + 0x38);
     StopLaunchVm(secondary);
+    const int sound = shot.sound;
     secondary.flags = (secondary.flags & 0xE1FFFFFFU) | 0x01000000U;
-    if (shot.sound >= 0)
-        g_SoundManager.PlaySfxWithPan(shot.sound, 0.0f);
+    if (sound >= 0)
+        g_SoundManager.PlaySfxWithPan(sound, 0.0f);
 
     LfbLaserSub &motion = subs[0];
     memcpy(&motion.position, &shot.start, sizeof(motion.position));
-    OffsetLaunchPosition(motion.position, shot.angle, shot.distance);
+    if (shot.distance != 0.0f)
+    {
+        ZunVec3 offset;
+        offset.SetPolarXY(shot.angle, shot.distance);
+        motion.position.x += offset.x;
+        motion.position.y += offset.y;
+    }
     motion.length = shot.shooterX;
     motion.id = shot.id;
     motion.width = 2.0f;

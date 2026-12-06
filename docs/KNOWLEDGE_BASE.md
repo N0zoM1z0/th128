@@ -44,6 +44,26 @@ those trials.
 [Full owner delta](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/cold-delta-audit.txt),
 [line and sibling controls](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/line-controls-audit.txt).
 
+## Infinite laser initialization retains two writes and two distance reads
+
+JP v1.00a, VC10 RTM `/GL`: in `Ow20LaserInfinite::Slot03` (`0x0042D550`),
+read the sound ID between the two secondary-VM flags updates and place
+the distance test and polar call directly in the owner. The new
+**493/540 B** body retains both flag writes and both distance reads,
+with 13 linked fields. The previous **487 B** body merged the flag
+stores and held the distance on the x87 stack across the compare.
+[Attested owner](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/infinite-owner-target.txt),
+[scoped body audit](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/launch-tail-parity.txt).
+
+The target still reloads the flags from the containing laser object
+before the second write; the candidate reuses ECX. The target also aligns
+ESP, schedules the compare across the position copy and passes the polar
+result in ECX rather than the current ESI. Testing the distance first
+with a named boolean emits 503 B but materializes AL and tests it again.
+This does not improve the branch. The **766 B / 21-field** line sibling
+is unchanged with the direct-branch form. Neither initializer is exact.
+[Staging controls](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/infinite-owner-control-observations.txt).
+
 ## The boss registration bit restores the `0x19C` byte test
 
 JP v1.00a, VC10 RTM `/GL`: in `EnemyExtensionData::Dispatch`, naming
