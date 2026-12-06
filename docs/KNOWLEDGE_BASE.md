@@ -20705,6 +20705,50 @@ publishing duration is not a fix: it reads Y first, grows the case to
 [scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-cold-scope.log),
 [snapshot control](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-tangent-result.txt).
 
+### Polar motion keeps the first normalization result on x87
+
+JP 1.00a, VC10 RTM `/GL`, `Dispatch`: the first `NormalizeAngle` result
+in `0x130/132/148/14A` feeds `FSUBR` directly. Nesting the call inside the
+next subtraction removes the candidate's intervening `FSTP`/`FLD` and
+positions both normalization calls and the wrapped-angle setter. The
+arm is **223/227 B** with **8/9** positioned fields (was 231 B, 5/9).
+The compiler still hoists the flag clear ahead of the speed comparison;
+the target clears on each side. Separate returns and an inline speed
+setter do not recover that split. Even though the full owner stays
+18,784 B, it loses eight positioned fields and gains only five.
+[Target and nested-call control](../.analysis/enemy-extension-opcodes/line-aggregate-next/polar-direct-mirror-130.asm),
+[whole-owner measurements](../.analysis/enemy-extension-opcodes/line-aggregate-next/mirror-result.txt).
+
+In `0x131/133/149/14B`, delay selecting the fallback angle until it
+is needed and nest the same normalization calls. This restores the
+x87 handoff but does not close the mode-7 split or the setter receiver
+reload. An explicit float absolute-magnitude local puts the arm at
+**549/547 B**; it also changes the previously matching `0x266` slice. In
+`0x135/137`, selecting motion, polar and orbit independently avoids
+`SETE` and recovers the three float getter offsets (**7/14** relative
+fields, up from 1/14). It remains **460/464 B** with two receiver reloads
+missing. It also reverses all three moving-origin adds in the previously
+matching `0x25B` arm. Spelling the two input orders explicitly does not
+undo the regression. None of these standalone controls is retained.
+[Selection and magnitude controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/followup-result.txt),
+[affected sibling instructions](../.analysis/enemy-extension-opcodes/line-aggregate-next/separate-siblings.txt).
+
+The owner still saves `this` at `ESP+0x28` and the instruction at `+0x14`
+(target `+0x18`). A pointer-to-const and a const reference to the instruction
+both reproduce the entire 18,784-byte candidate and all 838 bindings.
+Reusing one world-coordinate local in `0x100/118` preserves its entire
+slice but changes 33 ordinary bytes in `0x25B`, without moving the cursor
+slot. Using the output coordinate as the input snapshot moves `this` to
+`+0x18` instead of fixing the cursor. Keep the separate base snapshots.
+[Whole-owner scratch controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/scratch-slot-result.txt).
+
+The related 385 B script-group retirement helper remains **380 B**.
+Guarded post-test outer/inner loops reproduce all ordinary bytes and all
+11 field bindings of the current candidate. Advancing the context cursor
+before deleting the old node changes its code but not its extent.
+The delete cleanup and full-function register saves remain unresolved.
+[Loop diagnostics](../.analysis/enemy-extension-opcodes/line-aggregate-next/retire-loop-parity.txt).
+
 ### Per-arm laser completion selects EDI before C2 merges the factory tail
 
 For TH128 JP 1.00a / VC10 RTM x86, call one inlined completion helper
