@@ -2271,18 +2271,25 @@ AnmVmUpdateScriptLoop:
         {
             const unsigned int limit =
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
-            value = limit == 0
-                ? 0
-                : g_AnmUiRng.GetU32() % limit;
+            if (limit != 0)
+            {
+                value = g_AnmUiRng.GetU32() % limit;
+                goto AnmVmUpdateStoreRandomInteger;
+            }
         }
         else
         {
             const unsigned int limit =
                 (unsigned int)IntegerSource(*this, instruction, 12, 2U);
-            value = limit == 0
-                ? 0
-                : g_AnmEffectRng.GetU32() % limit;
+            if (limit != 0)
+            {
+                value = g_AnmEffectRng.GetU32() % limit;
+                goto AnmVmUpdateStoreRandomInteger;
+            }
         }
+        // A zero limit publishes zero without consuming either RNG.
+        value = 0;
+AnmVmUpdateStoreRandomInteger:
         *IntegerDestination(*this, instruction) = (int)value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;

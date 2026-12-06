@@ -10141,6 +10141,38 @@ was changed and no unrelated replay ran. Counts become 1537 exact functions /
 417B addition is newly proved caller-owner credit, not restoration of the old
 synthetic evidence. Runtime and product closure remain outstanding.
 
+## ANM Update: separate RNG calls with one integer writeback
+
+The fourth `GetU32` call belongs to opcode 40, not to the randomized file
+opcode 102. In JP 1.00a / VC10 RTM `/GL`, each nonzero-limit arm now makes
+its own UI/world RNG call, then joins the common destination resolution.
+Both zero edges reach the same zero result without advancing either RNG.
+Opcode 40 is **131/144 B**; the two RNG calls are three and eleven bytes
+early, respectively. The cursor remains in EBX while the divisor spills,
+unlike the target's ESI cursor and EBX divisor.
+
+The cold **13,800/13,604 B** owner has **458/460** fields, up from 457:
+the only added direct-call identity is `Rng::GetU32`. Both physical
+tables reproduce the private link. Other case-relative instructions and
+fields are unchanged apart from one alignment byte after case 2 and
+ordinary branch displacements. Opcode 98 keeps its five call fields.
+The strict extent gate still rejects Update.
+
+Storing separately in the two arms gives a smaller 13,648 B candidate
+and restores the fifth child call, but duplicates the integer address
+resolver and folds a float store out of opcode 7. It was not retained.
+Typed and explicitly decoded operands in opcode 102 did not separate
+its fallback from opcode 3. Do not infer whole-owner progress from the
+smaller size or aggregate call count of those controls.
+[Cold/target branch proof](../.analysis/anm-interpreter-dispatch/random-file-next/cold-proof.txt),
+[case delta](../.analysis/anm-interpreter-dispatch/random-file-next/cold-case-delta.txt),
+[unretained trials](../.analysis/anm-interpreter-dispatch/random-file-next/choice-placements.txt).
+The affected replay retains 149 exact units across one cold and 78
+private linked contexts. The scalar and vector steps, child and VM
+factories, dialogue, GUI Calc, enemy dispatch and bullet update remain
+unchanged after rebasing.
+[Consumer proof](../.analysis/anm-interpreter-dispatch/random-file-next/consumer-proof.txt).
+
 ## Large ANM interpreter: full owner, operand order and literal identity (2026-12-01)
 
 The 13,604B `AnmVm::Update` owner at `0x00459D90` is still a frontier.
