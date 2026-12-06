@@ -27,11 +27,12 @@ The pre-existing dirty `probes/ecl-vm-run-context.cpp` and 184 untracked
 `src/`/`probes/` drafts were left untouched. The canonical run probe is `probes/ecl-run-caller-context.cpp`.
 Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
-## Active owner: enemy extension dispatcher
+## Enemy extension dispatcher
 
-`EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) has a
-current VC10 RTM `/GL` receipt. The candidate is **18,784/18,784 B** with
-**393/838** positioned fields and **71/155** positioned main-table entries.
+`EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) is
+**18,784/18,784 B** with **393/838** positioned fields and **71/155** positioned
+main-table entries. The ANM opcode-100 fix leaves this owner unchanged in a
+scoped VC10 RTM `/GL` relink; its canonical receipt predates that ANM edit.
 `0x145/146` recovers its 375 B extent, late relative setup and all nine
 field positions. `0x12D/12F` uses the same selection and reaches 11/13
 positioned fields in its 307 B slice. `0x135/137` now selects its three
@@ -51,9 +52,11 @@ callback still needs its EBP frame and position-based second cursor.
 [polar evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-proof.txt).
 
 ```bash
+scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
+Use the cold build only when resuming the dispatcher as the active owner.
 Next isolate the two reloads before the second setter in `0x135/137`
 (and the same redundancy in `0x138/139` and `0x141/143`). The new polar
 slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
@@ -66,7 +69,7 @@ slices; retain the current shape while tracing the shared spill slot.
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
-## Next large owner: ANM interpreter
+## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
 `anm-vm-update-frame`) is **13,524/13,604 B**, **460/460 fields by count**,
@@ -77,6 +80,11 @@ and 78 private relinks preserved all 149 affected exact units.
 [Cold build](../.analysis/anm-interpreter-dispatch/view-record-next/scale-cold.log),
 [scoped replay](../.analysis/anm-interpreter-dispatch/view-record-next/proof.txt).
 
+- **Opcode 100 mask corrected:** both high-byte indirect tests are live.
+  The old link still contained both calls behind always-taken skip
+  branches. The byte test preserves the case sizes, all call identities,
+  and both switch tables; word-mask controls merge the 56/100 timer tail.
+  [Target and link evidence](KNOWLEDGE_BASE.md#anm-opcode-100-uses-the-high-byte-of-the-operand-mask).
 - **607-byte scale helper:** the typed pair member return recovers the
   extent and three of four field positions in `anm-vm-transition-vector2`;
   the `3.0` load is two bytes late and the frame is `0x2C/0x28`. Both large

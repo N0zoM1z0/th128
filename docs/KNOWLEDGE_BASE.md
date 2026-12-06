@@ -13,6 +13,38 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM opcode 100 uses the high byte of the operand mask
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the two high bits of the packed
+16-bit operand mask at instruction `+6` select indirect resolution of
+reference B's Y and Z. The target loads `0x100` and `0x200` and tests the
+word at `0x0045AF84` and `0x0045AFA1`. The old 8-bit field compiled both
+checks as `TEST byte [cursor+6],0`; both resolver calls existed in the
+linked image but were unreachable. A complete call count did not detect
+this. Test bits 0 and 1 of the upper byte at `+7` in opcode 100, without
+changing the common instruction layout or the operand read order.
+
+The byte-lane fix keeps the candidate at 13,524/13,604 B, with all 460
+field identities, both switch tables and all case extents unchanged. It
+preserves separate timer resets in 56 and 100. The X global position
+addition in the post-script tail now loads the VM value first, like the
+target, with its field six bytes later; other post-script x87 scheduling
+changes also remain. The word-mask control restores the high tests too
+but folds the two timer resets into one, so it is not maintained.
+[Attested target tests](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-mask-target.txt) ·
+[old branch bytes](../.analysis/anm-interpreter-dispatch/wait-layout-next/mask-high-cold-raw.txt) ·
+[private parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-mask-byte-parity.txt) ·
+[mask and publication controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-owner-results.txt).
+
+One cold build and 78 private relinks retain all 149 affected exact units;
+12 frontiers in eight unbuilt contexts were not replayed. The cold Update
+matches the selected private changes and still rejects target extent. The
+linked enemy dispatcher retains every byte and field binding after address
+replay. No new exact credit.
+[Cold parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-mask-cold-parity.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-scope.log) ·
+[Dispatcher consumer](../.analysis/anm-interpreter-dispatch/wait-layout-next/mask-enemy-extension-consumer.txt).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`

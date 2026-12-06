@@ -1883,10 +1883,11 @@ AnmVmUpdateWaitScan:
             (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.referenceA[2]) : op.referenceA[2];
         const float referenceBX =
             (op.header.flags & 0x80U) != 0 ? ResolveFloatOperand(op.referenceB[0]) : op.referenceB[0];
+        // Operand bits 8 and 9 are in the upper byte of the packed mask.
         const float referenceBY =
-            (op.header.flags & 0x100U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
+            (InstructionBytes(&op.header)[7] & 1U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
         const float referenceBZ =
-            (op.header.flags & 0x200U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
+            (InstructionBytes(&op.header)[7] & 2U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
         const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.mode) : op.mode;
 
         viewMode = duration;
