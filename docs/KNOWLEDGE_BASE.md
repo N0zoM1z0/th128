@@ -45,6 +45,19 @@ replay. No new exact credit.
 [Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-scope.log) ·
 [Dispatcher consumer](../.analysis/anm-interpreter-dispatch/wait-layout-next/mask-enemy-extension-consumer.txt).
 
+Resolving each reference as one XYZ aggregate before the mode read gives
+all six target-style integer stores in the right register order. Both
+aggregate assignment and raw copy give that run, but `viewFlags` is still
+an immediate and the following start-copy branch remains different. The
+frame shrinks to `0xB4` and established 56/59/60/90 slices change; do not
+adopt this merely for local improvement. Grouping only A or only B still
+perturbs those cases and shrinks the frame further. A named starting
+position reference does not recover the split load; a value copy improves
+part of it but changes 57/59/60.
+[Reference store sequence](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-reference-diff.txt) ·
+[Complete owner controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-publication-results.txt) ·
+[Isolated controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-publication-isolated-results.txt).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
@@ -18081,6 +18094,14 @@ vector grows the owner to 1,092 B. None is retained.
 [Aligned residual list](../.analysis/anm-view-mode23-next/current-mode23-parity.txt),
 [value controls](../.analysis/anm-view-mode23-next/value-trials.log),
 [rounding controls](../.analysis/anm-view-mode23-next/rounding-trials.log).
+
+A local constructor-valued parent getter reaches **34 differences** in
+standalone mode 2/3; reversing the first sum alone reaches **42**.
+Plain aggregate returns and by-value accumulators miss the 1,020 B extent,
+so they are not interchangeable with the constructed vector. None
+recovers the full x87 schedule.
+[Constructor and operand controls](../.analysis/anm-view-mode23-next/operand-trials.log) ·
+[Aggregate controls](../.analysis/anm-view-mode23-next/aggregate-trials.log).
 
 Mode1's complete 623B target ends in RET 4 and contains FSINCOS without an
 external call. A private consistent stdcall control across the actual three
