@@ -20739,8 +20739,28 @@ both reproduce the entire 18,784-byte candidate and all 838 bindings.
 Reusing one world-coordinate local in `0x100/118` preserves its entire
 slice but changes 33 ordinary bytes in `0x25B`, without moving the cursor
 slot. Using the output coordinate as the input snapshot moves `this` to
-`+0x18` instead of fixing the cursor. Keep the separate base snapshots.
+`+0x18` instead of fixing the cursor.
 [Whole-owner scratch controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/scratch-slot-result.txt).
+
+The combined selection change keeps the **7/14** case-relative fields
+in `0x135/137` without changing the complete `0x25B`, `0x263`, or `0x266`
+slices. Reuse a scalar for the two successive world-coordinate snapshots
+in `0x100/118`, retaining the read before each decode. Stage fixed-origin
+X before binding the vector inputs only in a typed special-laser helper;
+sharing that change with the curve or putting it directly in the case
+changes a previously matched laser slice. The other changed slices are
+`0x10E` (recovers camera-pop register use), `0x12C` (reverses the first
+X add), and `0x13C` (recovers Y/Z addition orientation). The whole owner
+still has **392/838** positioned fields and **71/155** positioned main
+entries. The 460 B polar arm starts two bytes late; two target `MOV EAX`
+receiver reloads account for its four missing bytes. The `+0x14/+0x18`
+scratch swap and tangent-store scheduling still differ. One cold build
+and six private relinks retain five exact passes and 20 frontier
+rejections; the full dispatcher still fails exhaustive field comparison.
+[Cold parity and protected slices](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-proof.txt),
+[helper isolation controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/special-isolate-result.txt),
+[reload and operand audit](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-slice-alignment.txt),
+[scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-cold-scope.log).
 
 The related 385 B script-group retirement helper remains **380 B**.
 Guarded post-test outer/inner loops reproduce all ordinary bytes and all

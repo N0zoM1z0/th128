@@ -401,6 +401,29 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
     }
 }
 
+static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &packet,
+    const EnemyExtensionData &enemy, int id)
+{
+    if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
+    {
+        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {
+            x,
+            offset.y + origin.y,
+            offset.z + origin.z
+        };
+        memcpy(&packet.start, &point, sizeof(point));
+        packet.start.z = 0.0f;
+    }
+    else
+    {
+        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        memcpy(&packet.start, &point, sizeof(point));
+    }
+}
+
 static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &packet,
     const EnemyExtensionData &enemy, int id)
 {
@@ -671,10 +694,10 @@ case 0x118:
     else
     {
         EspVec3 world;
-        const float worldBaseX = current.pos.x;
-        world.x = worldBaseX + spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
-        const float worldBaseY = current.pos.y;
-        world.y = worldBaseY + spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
+        float base = current.pos.x;
+        world.x = base + spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]);
+        base = current.pos.y;
+        world.y = base + spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]);
         world.z = current.pos.z;
         g_SupervisorMini.SetViewport(0);
         const SceneRenderCamera &camera = reinterpret_cast<const SceneRenderCamera &>(g_SupervisorMini.viewports[0]);
@@ -1220,10 +1243,9 @@ case 0x136:
 case 0x135:
 case 0x137:
 {
-    const bool useRelative = instruction->opcode == 0x135;
-    CoreMotionState &motion = useRelative ? relative : absolute;
-    EmInterp2D &polar = useRelative ? relativePolar : absolutePolar;
-    EmInterp2D &orbit = useRelative ? relativeOrbit : absoluteOrbit;
+    CoreMotionState &motion = instruction->opcode == 0x135 ? relative : absolute;
+    EmInterp2D &polar = instruction->opcode == 0x135 ? relativePolar : absolutePolar;
+    EmInterp2D &orbit = instruction->opcode == 0x135 ? relativeOrbit : absoluteOrbit;
     const float speed = vm->activeContext->GetFloatArg(2);
     const float radius = vm->activeContext->GetFloatArg(3);
     const float radiusVel = vm->activeContext->GetFloatArg(4);
@@ -2137,7 +2159,7 @@ case 0x266:
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetPacketLaserStartPoint(packet, *this, id);
+    SetSpecialLaserStartPoint(packet, *this, id);
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
     packet.value340 = shooters[id].laserValue340;

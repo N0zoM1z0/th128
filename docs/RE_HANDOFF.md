@@ -34,20 +34,24 @@ current VC10 RTM `/GL` receipt. The candidate is **18,784/18,784 B** with
 **392/838** positioned fields and **71/155** positioned main-table entries.
 `0x145/146` recovers its 375 B extent, late relative setup and all nine
 field positions. `0x12D/12F` uses the same selection and reaches 11/13
-positioned fields in its 307 B slice. Keep those and the matching laser
-slices; the full owner still rejects exhaustive fields.
+positioned fields in its 307 B slice. `0x135/137` now selects its three
+receivers independently, with 7/14 case-relative fields (was 1/14).
+The complete `0x25B`, `0x263`, and `0x266` laser slices are preserved;
+the full owner still rejects exhaustive fields.
 [Hermite evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt) ·
-[regular transition evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-proof.txt).
+[regular transition evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/regular-proof.txt) ·
+[polar evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-proof.txt).
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
-Next isolate the transition scratch-slot and receiver-register differences.
-In `0x12D/12F`, both residual fields are the default X loads, one byte early
-because EAX replaces EDX. The dropped reloads in `0x138/139` and `0x141/143`
-and the indexed depth read after the `0x25A` copy remain unresolved. Typed
-command copies alone do not move that read.
+Next isolate the two reloads before the second setter in `0x135/137`
+(and the same redundancy in `0x138/139` and `0x141/143`). The new polar
+slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
+recovers the x87 handoff but changes later layout while the speed flag
+clear is still hoisted. Default X loads in `0x12D/12F` and the indexed
+depth load around `0x25A` remain unresolved.
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
