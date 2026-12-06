@@ -10510,6 +10510,19 @@ not yet unified. Evidence:
 [consumer parity](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/consumer-parity.txt),
 [affected replay](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scope.log).
 
+Moving the widened copy of the rounded ratio before the mode-8 test gives
+an unretained **332 B** private candidate. It positions the 108 B timer
+prefix, 35 B from mode 17 through the ratio reload, and 38 B from the
+linear arm's `CMP EAX,15` through its return. Three field offsets agree;
+`3.0` is still five bytes early (`+0xC7` versus `+0xCC`). There are 123
+ordinary byte differences after clearing the four reviewed field ranges
+in each image. The two live ratio values cause x87 stack copies on both
+arms. Using one widened ratio instead fixes that lifetime but stages a
+second binary32 spill on the easing call; it is 334 B and has a different
+return schedule. No source adopted.
+[Positioned slices](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/promote-progress-proof.txt),
+[wide easing controls](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/wide-easing-controls.log).
+
 The earlier cold ECL candidate was **7,141B / 179 fields** versus target
 7,453B / 180 fields: 113 versus 114 REL32 calls, and 66 DIR32 fields on
 both sides. The only call-count disagreement is two versus three async-spawn

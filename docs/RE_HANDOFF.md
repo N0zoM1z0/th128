@@ -41,7 +41,8 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   180 B tail are unchanged. Strict comparison still rejects whole-owner
   fields. Next recover the Hermite relative setup or the `0x25A` depth
   read after the copy. A late relative label compiles identically;
-  inverting the test moves the short branch but not its block or reset.
+  inverting the test changes 13 bytes but not its block or reset.
+  [Branch controls](../.analysis/enemy-extension-opcodes/card-cohort-next/relative-selection-parity.txt).
   The 444 B fixed-X trial regresses `0x25B` and 38 table slots; do not
   promote it. The `0x141/143` receiver reloads remain.
   [Cold owner parity](../.analysis/enemy-extension-opcodes/card-cohort-next/dispatcher-reset-parity.log),
@@ -90,11 +91,12 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [Cold parity](../.analysis/anm-interpreter-dispatch/spawn-register-next/cold-archive-parity.txt),
   [factory prefixes](../.analysis/anm-interpreter-dispatch/spawn-register-next/factory-prefix-replay.txt).
   The shared scalar step at `0x0040CCF0` now rounds the ratio and Hermite
-  weights and has a four-field linked recipe, **326/332 B**. Start the
-  next x87 pass from the private **329 B** timer-member trial: its 108 B
-  prefix and mode 17 are positioned. ECL and bullet scale are not yet
-  unified. [Scalar proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scalar-proof.txt),
-  [timer-member proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/timer-member-proof.txt),
+  weights and has a four-field linked recipe, **326/332 B**. The private
+  timer-member trial matches the 108 B timer prefix. Hoisting the widened
+  ratio gives 332 B with three positioned fields but still differs in
+  Hermite and mode-7 scheduling. ECL and bullet scale are not yet unified.
+  [Scalar proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scalar-proof.txt),
+  [positioned slices](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/promote-progress-proof.txt),
   [consumer parity](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/consumer-parity.txt).
   The `anm-vm-view-corners-dispatch` callee
   now has an eight-field linked recipe (**96/104 B**); mode 1 still needs
