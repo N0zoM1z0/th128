@@ -62,6 +62,18 @@ and both arm-relative field positions, but the combined trial also folds
 an unrelated reset, so it was not kept.
 [Scroll controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/scroll-controls.txt).
 
+For `SpawnChildVm` (`0x00467220`), nesting the world/UI selection and
+copying the chosen `AnmId` to the returned result emits **266 B and 14
+fields**, like the target. Seven field coordinates still differ, and
+both 93-byte head registrations still pass the result pointer in EAX
+rather than on the stack. Strict replay rejects the fields. Moving node
+insertion across a TU boundary emits a real 23-byte call instead of the
+target's inline branch. Doing this for all registrations also changes
+the tail ABIs, so the resulting 264-byte factory is not an improvement.
+None of these controls change Update's arm layouts.
+[Registration controls](../.analysis/anm-interpreter-dispatch/child-resolver-next/registration-trials.txt),
+[266-byte comparison](../.analysis/anm-interpreter-dispatch/child-resolver-next/spawn-matched-extent.txt).
+
 ## ANM Update recovers the twelve comparison arms
 
 JP TH128 v1.00a, VC10 RTM `/GL`: read both binary32 operands of float
