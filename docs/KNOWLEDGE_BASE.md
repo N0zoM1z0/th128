@@ -13,6 +13,28 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM scroll writeback restores the complete direct-call census
+
+JP TH128 v1.00a, VC10 RTM `/GL`: store opcode 104's resolved or literal
+scroll in separate source branches, then let it join 105's count
+writeback. The link keeps both float resolver sites and one count resolver.
+It also emits the independent mode-4 `SpawnChildVm` call in 90. All **286
+REL32 call identities by count** now agree. A shared float temporary in
+both source cases instead folds one float resolver; do not use it.
+[Private comparisons](../.analysis/anm-interpreter-dispatch/arithmetic-next/scroll-detail.txt).
+
+The complete candidate is **13,564/13,604 B**, 460 fields, frame **0xBC/0xEC**.
+Case 105 is **94/94 B**, with both calls positioned. The candidate joins
+its UV store from 104 as in the target, but omits a local spill/reload in
+104 and uses a different register for that arm's flag update, leaving
+104 at **46/52 B**. Opcode 90 is **53/56 B**, with a shorter return-slot
+address and different setup. Opcode 89 now shares 87's XOR writeback as
+in the target; 40 keeps both RNG paths and all calls but now shares a
+literal-destination edge with 6. The 16 positioned floating arithmetic
+resolver calls and the comparison, allocation and view slices survive.
+[Proof](../.analysis/anm-interpreter-dispatch/scroll-count-next/proof.txt),
+[scoped replay](../.analysis/anm-interpreter-dispatch/scroll-count-next/cold-and-scope.log).
+
 ## ANM floating arithmetic resolves packed operands before the destination
 
 JP TH128 v1.00a, VC10 RTM `/GL`: packed operands in opcodes 7, 9, 11,

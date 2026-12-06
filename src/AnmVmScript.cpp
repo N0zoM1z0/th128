@@ -92,6 +92,13 @@ namespace
         AnmVmInstructionHeader header;
         float destination, left, right;
     };
+
+    struct AnmVmEffectScrollOperands
+    {
+        AnmVmInstructionHeader header;
+        float scroll;
+        int count;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -2118,15 +2125,28 @@ AnmVmUpdateScriptLoop:
         continue;
 
     case 104:
+    {
         flags = (flags & 0xF0FFFFFFU) | 0x10000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
-        integerVariables[0] = IntegerSource(*this, instruction, 12, 2U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        const AnmVmEffectScrollOperands &op = *reinterpret_cast<const AnmVmEffectScrollOperands *>(instruction);
+        if ((op.header.flags & 1U) != 0)
+        {
+            uvScrollX = ResolveFloatOperand(op.scroll);
+        }
+        else
+        {
+            uvScrollX = op.scroll;
+        }
+        goto AnmVmUpdateWriteEffectCount;
+    }
 
     case 105:
+    {
         flags = (flags & 0xF1FFFFFFU) | 0x11000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
+        const AnmVmEffectScrollOperands &op = *reinterpret_cast<const AnmVmEffectScrollOperands *>(instruction);
+        floatValue = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
+        uvScrollX = floatValue;
+    }
+AnmVmUpdateWriteEffectCount:
         integerVariables[0] = IntegerSource(*this, instruction, 12, 2U);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;

@@ -30,14 +30,20 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 ## Recommended next task: finish the ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,636/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,564/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold proof](../.analysis/anm-interpreter-dispatch/arithmetic-next/cold-and-scope.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/arithmetic-next/proof.txt).
+[Cold proof](../.analysis/anm-interpreter-dispatch/scroll-count-next/cold-and-scope.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/scroll-count-next/proof.txt).
 
+- **Direct calls recovered by identity and count:** 104 joins 105's writeback
+  without folding either float resolver; 90 retains its own child call.
+  105 is **94/94 B** with both resolver offsets recovered. Preserve these
+  when working on the cursor snapshot, 40's RNG divide/reload, or 104's
+  local pre-store rounding. The two table layouts still differ.
+  [Scroll and child findings](KNOWLEDGE_BASE.md#anm-scroll-writeback-restores-the-complete-direct-call-census).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
   reload; 9/13 also exchange x87 inputs. Do not adopt the equal-length
@@ -51,13 +57,6 @@ and 78 private relinks preserved all 149 affected exact units.
   **323/335 B** with all six resolver positions but shifts case 59 and
   other peers; don't adopt it as-is.
   [Target and compiler evidence](KNOWLEDGE_BASE.md#anm-xyz-setters-publish-the-dirty-bit-before-the-last-component).
-- **Remaining call-count differences:** 90 folds a child factory call;
-  104 duplicates the count resolver instead of using 105's writeback.
-  A shared scroll-tail control restores the child call but folds a required
-  float resolver and a reset. Named child IDs alone move the fold. Do not
-  treat equal counts or `SpawnChildVm`'s private 266-byte extent as exact.
-  [Scroll and child controls](../.analysis/anm-interpreter-dispatch/record-tail-next/scroll-child.txt),
-  [registration controls](KNOWLEDGE_BASE.md#anm-updates-script-cursor-splits-the-three-effect-allocations).
 - **Preserve established slices:** 28–39 comparison exits; 84/101/114 separate
   allocations; 3/102 separate archive load and bind; 59/60/107 transitions
   and the live scale pairs; 56/100 resolver slices; all five 98 calls.
