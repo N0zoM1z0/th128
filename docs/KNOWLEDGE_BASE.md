@@ -19007,6 +19007,33 @@ or to add a surrogate caller. Ghidra's xref listing misses the Tick edge;
 the attested bytes establish both calls.
 [Attested caller bytes](../.analysis/gui-script-executor/manager-lifetime/executor-call-bytes.txt).
 
+### Dialogue publishes portrait IDs from local factory results
+
+TH128 JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
+(`0x004231F0`): all nine used `CreateVm` results are read from the very
+stack slot the caller passed in; opcode `0x13` discards the tenth result.
+Direct assignment from the return expression used the pointer in EAX for
+seven of those reads. Naming the branch-local `AnmId` first recovers all
+nine stack reads without changing `AnmId`, the callee, or the ten factory
+call identities. Naming the resource or evaluating the script index first
+has no additional codegen effect. The slot offsets and some publication
+registers still differ.
+
+The **6,184/6,204 B**, **320/322-field** candidate keeps every external
+call identity by count and all four physical tables. The new register
+allocation also recovers the first `FILD [ECX+4]` of opcode `0x19`. Its
+verified suffix grows from 98 to **126 B** after three call fields and the
+latch jump, without changing its 137/145 B case extent. The proofs for
+`0x1C`, `0x16`, and `0x1B` survive. Cold replay agrees with the private
+candidate across the full extent and all linked fields. The full recipe
+still rejects extent; three missing case-local manager loads and the extra
+loop reload remain. Four downstream frontier owners reproduce their complete
+bodies and rebased field identities in two private relinks. The independent
+33 B `gui-dialog-tick` remains exact on its unchanged receipt.
+[Cold factory slots](../.analysis/gui-script-executor/record-lifetime/factory-slots-cold.txt),
+[cold parity](../.analysis/gui-script-executor/record-lifetime/factory-opcodes-cold.txt),
+[consumer parity](../.analysis/gui-script-executor/record-lifetime/factory-consumer-parity.txt).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the

@@ -66,16 +66,16 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   executor is unchanged. Next recover the seven ring result slots and
   aligned frame.
   [Cold check](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt).
-- **`gui-dialog-execute-script`:** **6,148/6,204 B**, **320/322** fields,
-  all 169 call identities by count, and four tables. Direct record operands
-  and fade layout recover cases `0x1C`, `0x16`, `0x1B` and the final 98 B
-  of `0x19` in case-relative comparisons. Recover three case-local
-  `g_AnmManager` loads and remove the extra latch reload through real
-  lifetimes. Strict extent reject; do not restore coincidental size at the
-  cost of the recovered instructions. Five affected frontiers were cold
-  checked, and the separately exact 33 B `gui-dialog-tick` passed again.
-  [Cold diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt),
-  [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
+- **`gui-dialog-execute-script`:** **6,184/6,204 B**, **320/322** fields,
+  all 169 call identities by count, and four tables. Named `AnmId` locals
+  restore all nine used `CreateVm` stack result reads. Case-relative proofs
+  for `0x1C`, `0x16`, and `0x1B` survive; `0x19`'s suffix grows to 126 B
+  with all four target `FILD [ECX+4]` operands. Recover the three case-local
+  `g_AnmManager` loads and the direct latch edge next. Strict extent reject;
+  the stack-slot offsets and publication registers still need work.
+  [Cold result slots](../.analysis/gui-script-executor/record-lifetime/factory-slots-cold.txt),
+  [case and owner parity](../.analysis/gui-script-executor/record-lifetime/factory-opcodes-cold.txt),
+  [scoped consumers](../.analysis/gui-script-executor/record-lifetime/factory-consumer-parity.txt).
 - **ANM and options:** `anm-vm-update-frame` **13,792/13,604 B**,
   **457/460** linked fields and aligned `0xC4/0xEC` frame. Opcodes 3/102
   use the typed `AsciiStartup::resource`; VC10 emits one fallback load
