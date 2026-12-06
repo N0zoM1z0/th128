@@ -19517,6 +19517,39 @@ match.
 [sibling checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-curve-special-checks.txt),
 [factory](../.analysis/enemy-extension-opcodes/curve-origin-cold/three-laser-cold/infinite-first-x-factory.txt).
 
+### Relative-spawn and cancel caller contexts recover the complete laser exits
+
+JP 1.00a `Dispatch`, VC10 RTM `/GL`. Neither a different `0x11B` body
+nor final link layout causes the cancel-only `0x265` expansion. C2 walks
+the same **37 tuples / 121 B** after the jump in both observed links.
+On the first pass it adds `0x29e` to the cached forward label in both
+but estimates `+120` with opaque cancel calls and `+136` with real calls.
+The real-call jump is already five bytes when that estimate falls to
+`+121`. Named and shared fallback outputs shorten the jump only by
+folding required `0x11B` work; the case drops from 121 to 101 B.
+[Tuple sizes and cached labels](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/exit-span-estimate-audit.txt),
+[stock parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/exit-window-stock-parity.txt).
+
+The new combined private link uses genuine renderer and cancel callers
+with the common result decoder and axis-specific projection reads. It
+keeps `0x265` short without changing `0x11B`. The full **422 B** `0x263`
+and **394 B** `0x266` now agree after five and six positioned fields,
+including their **unmodified** exit displacements. `0x200/201/214/215`
+also agree in full. Relative `0x100/118` has all 18 fields positioned in
+729 B, with five ordinary stack-displacement differences and one exit
+that is one byte too far. The HP tag SIB and 114 B shared continuation
+agree, and `0x101` preserves all 362 physical bytes.
+
+This owner reaches **18,784 B** and reduces total case-span residual
+from 92 to 72 B. Four strict dispatcher siblings still pass. The whole
+comparison rejects exhaustive linked fields: only 114 fields verify
+at their original owner coordinates, up from 22 in the maintained link.
+Do not credit the owner or substitute the private renderer/cancel cohort
+without verifying its other consumers.
+[Local byte and strict owner checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/relative-and-laser-joint-audit.txt),
+[cancel checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/relative-real-cancel-cohort.log),
+[whole-owner field coordinates](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/joint-owner-positioned-fields.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
