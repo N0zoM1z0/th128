@@ -19586,6 +19586,12 @@ register byte before its shared continuation. Positioned linked fields
 rise from 114 to 305 of 838; the whole comparison still rejects.
 [Moving-path and field audit](../.analysis/enemy-extension-opcodes/joint-line-moving-sum-assignment/moving-position-and-line-fields.txt),
 [table audit](../.analysis/enemy-extension-opcodes/joint-line-moving-sum-assignment/positioned-table-audit.txt).
+A stock-identical [trace of `cf7f406`](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-depth-canonical-trace-audit.txt)
+confirms that the depth address fold survives. The 180-byte packet tail
+has just four ordinary differences: the two `sound`/`field374` loads
+and their stores are scheduled in the opposite order. Snapshotting
+both metadata fields did not fix it and perturbed other laser arms.
+[Aligned tail](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/line-packet-tail-audit.txt).
 
 The relative-spawn slot differences are not isolated to projection. The
 prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
@@ -19599,6 +19605,36 @@ The stock-identical `StackPacking` trace assigns `instruction` to color 1
 (66 references total) and both projected bases to color 2 (54). Correct
 the actual live ranges rather than renumbering either slot.
 [Trace](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/post-replay-slot-trace.log).
+
+In the line-exit checkpoint the relative HP tag is the one extra SIB
+byte. Its payload read still uses ECX as base and EDX as index. The
+`CMP` against `'f'` already reverses those roles by C2 RVA `0x126690`,
+while the other two relative tags retain their respective payload
+addresses. The relative order survives through `Schedule` entry;
+Schedule is not the cause. The observed link agrees with all 18,784
+stock bytes and 838 fields. Named pop offsets regress `0x101`;
+spelling the HP mask separately grows `0x100/118` to 735 B.
+[Tag operand audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/relative-hp-tag-verified.txt),
+[stock parity](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/tag-operands-and-init-reload.log).
+
+### Endpoint lifetime changes can merge real transition call sites
+
+In TH128 JP 1.00a `Dispatch` / VC10 RTM, assigning the Hermite goal's
+Y, X and Z directly cuts `0x145/146` from 370 to 314 B. It jumps into
+`0x12D/12F` at `+0x108`, where both paths now use one timer reset field.
+Target `0x145/146` is 375 B and owns a separate reset, so the lost field
+is not a missing operation in the source. The mutable X/Y fallback
+control also shrinks the case, to 362 B, and both widen `0x265`.
+[Terminating jump and call field](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-exit-cold/hermite-tail-merge-audit.txt).
+
+For `Ow20LaserTwoVm::Slot03`, moving the distance predicate before the
+position copy emits a Boolean bridge (`AL`, then a second test):
+1,571/1,570 B but first polar call ten bytes late. Retaining a float
+instead reaches 1,569 B both with and without the argument reload;
+its first polar call is four or eight bytes late and `operator new`
+five bytes late, versus zero and three early in maintained source.
+Near-equal extent did not improve the early linkage coordinates.
+[Distance lifetime controls](../.analysis/enemy-extension-opcodes/curve-tail-cold/distance-lifetime-audit.txt).
 
 ### Camera spawn keeps its operand tests and late lookup
 
