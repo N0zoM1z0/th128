@@ -44,6 +44,13 @@ and 78 private relinks preserved all 149 affected exact units.
   when working on the cursor snapshot, 40's RNG divide/reload, or 104's
   local pre-store rounding. The two table layouts still differ.
   [Scroll and child findings](KNOWLEDGE_BASE.md#anm-scroll-writeback-restores-the-complete-direct-call-census).
+- **Next private lead:** keep the wait scan in the comma-condition `while`
+  and give 84/101/114 a shared record-advance edge. That moves 63 up from
+  owner `+0x262D` to `+0x11F` (target `+0x123`) without losing any call
+  identities. The full shared-advance variant lands at `+0x123` but
+  disrupts more established slices. Compare the narrower variant against
+  the current cold build before adopting it. Both still lack the `0xEC` frame.
+  [Wait and advance comparisons](../.analysis/anm-interpreter-dispatch/scroll-count-next/followup-slices.txt).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
   reload; 9/13 also exchange x87 inputs. Do not adopt the equal-length

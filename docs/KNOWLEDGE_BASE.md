@@ -35,6 +35,18 @@ resolver calls and the comparison, allocation and view slices survive.
 [Proof](../.analysis/anm-interpreter-dispatch/scroll-count-next/proof.txt),
 [scoped replay](../.analysis/anm-interpreter-dispatch/scroll-count-next/cold-and-scope.log).
 
+With this scroll baseline, the comma-condition wait `while` plus shared
+instruction advance can keep all 286 direct calls. Sharing the advance
+for all regular arms moves 63 from owner `+0x262D` to the target `+0x123`,
+keeps the three allocation arms at **87 B** with both calls positioned,
+and keeps 104's float call at `+0x25`. It also reallocates the VM/cursor
+registers and changes more proved slices. Sharing the advance only for
+84/101/114 is narrower: 63 lands at `+0x11F` and the three allocation calls
+survive. Neither control repairs the frame; both remain private. Changing
+40's packed limit or lvalue spelling alone did not change its generated arm.
+[Call and layout comparisons](../.analysis/anm-interpreter-dispatch/scroll-count-next/followup-slices.txt),
+[allocation coordinates](../.analysis/anm-interpreter-dispatch/scroll-count-next/advance-details.txt).
+
 ## ANM floating arithmetic resolves packed operands before the destination
 
 JP TH128 v1.00a, VC10 RTM `/GL`: packed operands in opcodes 7, 9, 11,
