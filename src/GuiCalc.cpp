@@ -299,20 +299,28 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     }
                 }
 
-                enemy = Boss(g_DropEnemyMgr, i);
-                const float dy = enemy->position.y - g_EnemyFramePlayer->position.y;
-                const float dx = enemy->position.x - g_EnemyFramePlayer->position.x;
-                const float distance = dy * dy + dx * dx;
+                // Each hysteresis arm reads the current positions and rounds
+                // only the final squared distance.
                 if (ring.nearPlayer) {
+                    enemy = Boss(g_DropEnemyMgr, i);
+                    const double dy = (double)enemy->position.y - g_EnemyFramePlayer->position.y;
+                    const double dx = (double)enemy->position.x - g_EnemyFramePlayer->position.x;
+                    const float distance = (float)(dy * dy + dx * dx);
                     if (distance >= 9216.0f) {
                         for (int j = 0; j < 7; ++j)
                             InterruptTree(g_AnmManager, ring.ids[j], 2);
                         ring.nearPlayer = 0;
                     }
-                } else if (distance < 6400.0) {
-                    for (int j = 0; j < 7; ++j)
-                        InterruptTree(g_AnmManager, ring.ids[j], 3);
-                    ring.nearPlayer = 1;
+                } else {
+                    enemy = Boss(g_DropEnemyMgr, i);
+                    const double dy = (double)enemy->position.y - g_EnemyFramePlayer->position.y;
+                    const double dx = (double)enemy->position.x - g_EnemyFramePlayer->position.x;
+                    const float distance = (float)(dy * dy + dx * dx);
+                    if (distance < 6400.0) {
+                        for (int j = 0; j < 7; ++j)
+                            InterruptTree(g_AnmManager, ring.ids[j], 3);
+                        ring.nearPlayer = 1;
+                    }
                 }
             }
         }

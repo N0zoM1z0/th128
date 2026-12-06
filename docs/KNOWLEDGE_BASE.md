@@ -18701,6 +18701,29 @@ variable-priority probe can diagnose register selection; it is not
 product evidence for why the original preserves that argument.
 [Attested call prefixes](../.analysis/gui-calc-owner/calc-priority-bytes.txt).
 
+The two health-ring proximity arms read the boss and player separately.
+Compute the coordinate differences and their squares before rounding the
+sum to binary32. VC10 then reproduces **38 B of distance arithmetic and
+11 B of threshold comparison per arm** after one linked field in each
+region. The 96-unit exit uses a float constant; the 80-unit entry uses a
+double constant. Both raw branches still reach the next boss-slot step,
+but their displacements and the stack scratch are not exact. This brings
+back the two global reads and gives **5,032/5,438 B / 89 fields**, still a
+frontier. A cold build of just `gui-calc` reproduces the private result
+byte for byte, including all 89 fields. The executor and the 55 B
+embedded timer path are unchanged.
+[Cold bounded comparison](../.analysis/gui-calc-owner/arguments-and-ring/distance-cold-arms.txt),
+[whole-owner parity](../.analysis/gui-calc-owner/arguments-and-ring/distance-cold-parity.txt).
+
+Linking the real layer-30 `SceneMeshPeerView::CreateOverlayVm` alongside
+the layer-23 sites makes `AnmResource::CreateVm` take a live layer again,
+but in EAX rather than on the target stack. The callee moves from
+**199 B / `RET 8`** to **208 B / `RET 12`** (target **364 B / `RET 16`**);
+flags still specialize to zero. The mesh control also regresses the
+dialogue executor to 6,220 B / 319 fields, so it is not in the recipe.
+[Provider comparison](../.analysis/gui-calc-owner/arguments-and-ring/create-vm-providers.txt),
+[attested layer-30 call](../.analysis/gui-calc-owner/arguments-and-ring/overlay-mesh-target.txt).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

@@ -105,11 +105,13 @@ performed for these checkpoints.
   ready to verify their known consumers. Aggregate counts aren't exact
   evidence.
 - **GUI calc `0x004210B0`:** `src/GuiCalc.cpp` is the genuine dialogue
-  executor caller, now a **4,994/5,438 B** frontier with 87 fields and all
-  27 direct call identities. The [cold audit](../.analysis/gui-calc-owner/cold-parity.txt)
-  preserves `ExecuteScript` and verifies the 55 B embedded timer fast path.
-  Next isolate the missing calc-priority and `CreateVm` outgoing arguments
-  from the larger ring-layout and stack drift. Use
+  executor caller, now a **5,032/5,438 B** frontier with 89 fields. The
+  [ring audit](../.analysis/gui-calc-owner/arguments-and-ring/distance-arms-audit.txt)
+  verifies both distance calculations and their threshold comparisons;
+  the stack operands still differ. A real layer-30 caller recovers a
+  `CreateVm` argument but regresses the executor, so keep it out of the
+  canonical cohort. The next useful check is the original flags input
+  and hidden result lifetime at the seven ring `CreateVm` calls. Use
   `scripts/repo-python scripts/compare-linked-function.py --unit gui-calc`.
 - **Other handoffs:** [ANM interpreter/Effect 10](../.analysis/anm-interpreter-dispatch/effect10/NEXT.md),
   [ECL runner](../.analysis/ecl-run-continuation/NEXT.md),
