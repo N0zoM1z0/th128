@@ -20762,6 +20762,12 @@ rejections; the full dispatcher still fails exhaustive field comparison.
 [reload and operand audit](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-slice-alignment.txt),
 [scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-cold-scope.log).
 
+Using the real `EmInterp2D::SetDuration` or `SetMode` instead of direct
+stores gets **464/464 B** and **12/14** relative fields, but emits two new
+calls absent from the target. `SetStart`/`SetEnd` adds four calls instead.
+These do not restore the reloads; keep direct stores.
+[Setter controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/orbit-setters-result.txt).
+
 The related 385 B script-group retirement helper remains **380 B**.
 Guarded post-test outer/inner loops reproduce all ordinary bytes and all
 11 field bindings of the current candidate. Advancing the context cursor
