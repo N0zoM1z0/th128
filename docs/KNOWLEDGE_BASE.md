@@ -10173,6 +10173,16 @@ factories, dialogue, GUI Calc, enemy dispatch and bullet update remain
 unchanged after rebasing.
 [Consumer proof](../.analysis/anm-interpreter-dispatch/random-file-next/consumer-proof.txt).
 
+An explicit masked XOR in opcode 87 privately emits **13,652 B** with
+all five child spawn calls and the validated opcode-40 paths. It trades
+one field for another: opcode 56 now jumps into opcode 100's reset tail,
+losing its separate `ResetTransitionTimer` call. The maintained opcode 87
+already emits the target's masked-XOR operation sequence, with a different
+register. Aggregate view-target assignment in 56, 100, or both does not
+separate the resets. These candidates were not retained.
+[Reset edges](../.analysis/anm-interpreter-dispatch/random-file-next/flag-reset-edges.txt),
+[XOR control](../.analysis/anm-interpreter-dispatch/random-file-next/flag-roles.txt).
+
 ## Large ANM interpreter: full owner, operand order and literal identity (2026-12-01)
 
 The 13,604B `AnmVm::Update` owner at `0x00459D90` is still a frontier.
