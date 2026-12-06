@@ -13,6 +13,43 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## Nine ANM setters read their packed floating operands directly
+
+JP TH128 v1.00a / VC10 RTM `/GL`: in `AnmVm::Update`, direct records for
+opcodes **50, 54, 70, 71, 103, 106, 108, 109 and 110** keep the selected
+binary32 value on x87 until the resolver argument is pushed. The former
+byte-offset reader spills and reloads it before that push. The nine new
+arms match their target extents and all **16** case-relative resolver
+fields. In 106 the residual reduces to the cursor register encoding and
+the address of the common loop edge; this is not an exact whole-owner
+comparison. 70 or 71 alone changes packed arithmetic elsewhere; changing
+both preserves those slices.
+
+The complete candidate shrinks from 13,524 to **13,416/13,604 B**, with
+all 460 fields, all 286 direct-call identities and multiplicities, and
+no changes in the protected opcode slices. Neither jump table reaches
+its target layout. The frame is still `0xBC/0xEC`; restoring the nine
+local widths exposes rather than explains the remaining missing bytes.
+[Original resolver staging](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-write-baseline.txt) ·
+[Private controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-results.txt) ·
+[Mapped slices and cold parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-cold-proof.txt).
+
+One cold build and 78 private relinks preserve all 149 affected exact
+units. Strict Update comparison still rejects extent; no ledger change.
+The dispatcher consumer's 18,784 bytes and 838 field bindings are unchanged
+under address replay.
+[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-scope.log) ·
+[Dispatcher parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-enemy-consumer.txt).
+
+Moving the timer hold and X-rotation labels beside opcode 75 does not
+move the corresponding compiled blocks. The `for`-guard variant changes
+the prologue, introduces two extra cookie checks and also leaves the
+75 interval at 55 B versus the target's 159 B. The target interval
+includes the wait-hold and first post-script rotation, reached from
+outside the case. Changing source order alone does not reproduce it.
+[Target exit branches](../.analysis/anm-interpreter-dispatch/wait-layout-next/actual-script-exits.txt) ·
+[Exit-layout controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/loop-exit-shape-results.txt).
+
 ## ANM opcode 100 uses the high byte of the operand mask
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the two high bits of the packed

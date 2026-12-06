@@ -99,6 +99,16 @@ namespace
         float scroll;
         int count;
     };
+    struct AnmVmFloatAssignment
+    {
+        AnmVmInstructionHeader header;
+        float value;
+    };
+    struct AnmVmFloatPairAssignment
+    {
+        AnmVmInstructionHeader header;
+        float x, y;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -1660,18 +1670,24 @@ AnmVmUpdateWaitScan:
     }
 
     case 50:
-        scaleX = FloatSource(*this, instruction, 8, 1U);
-        scaleY = FloatSource(*this, instruction, 12, 2U);
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
+        scaleX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        scaleY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         flags |= 8U;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 106:
-        unknown058 = FloatSource(*this, instruction, 8, 1U);
-        unknown05C = FloatSource(*this, instruction, 12, 2U);
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
+        unknown058 = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        unknown05C = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         flags |= 0x10U;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 51:
     {
@@ -1748,10 +1764,13 @@ AnmVmUpdateWaitScan:
     }
 
     case 54:
-        unknown050 = FloatSource(*this, instruction, 8, 1U);
-        unknown054 = FloatSource(*this, instruction, 12, 2U);
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
+        unknown050 = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        unknown054 = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 55:
     {
@@ -1815,14 +1834,20 @@ AnmVmUpdateWaitScan:
     }
 
     case 70:
-        textureOffsetX = FloatSource(*this, instruction, 8, 1U);
+    {
+        const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
+        textureOffsetX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 71:
-        textureOffsetY = FloatSource(*this, instruction, 8, 1U);
+    {
+        const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
+        textureOffsetY = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 73:
         flags = (flags & ~0x00001000U) |
@@ -2132,32 +2157,44 @@ AnmVmUpdateWaitScan:
         continue;
 
     case 103:
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
         flags = (flags & 0xEFFFFFFFU) | 0x0F000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
-        uvScrollY = FloatSource(*this, instruction, 12, 2U);
+        uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 108:
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
         flags = (flags & 0xF3FFFFFFU) | 0x13000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
-        uvScrollY = FloatSource(*this, instruction, 12, 2U);
+        uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 109:
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
         flags = (flags & 0xF4FFFFFFU) | 0x14000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
-        uvScrollY = FloatSource(*this, instruction, 12, 2U);
+        uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 110:
+    {
+        const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
         flags = (flags & 0xF5FFFFFFU) | 0x15000000U;
-        uvScrollX = FloatSource(*this, instruction, 8, 1U);
-        uvScrollY = FloatSource(*this, instruction, 12, 2U);
+        uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
+        uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 104:
     {

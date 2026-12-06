@@ -72,14 +72,19 @@ slices; retain the current shape while tracing the shared spill slot.
 ## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,524/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,416/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. Candidate/target sizes here and below are historical
 checkpoint measurements, not fresh acceptance claims. Its current canonical
 receipt verifies but strict comparison rejects the extent. One cold build
 and 78 private relinks preserved all 149 affected exact units.
-[Cold build](../.analysis/anm-interpreter-dispatch/view-record-next/scale-cold.log),
-[scoped replay](../.analysis/anm-interpreter-dispatch/view-record-next/proof.txt).
+[Cold build](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-cold.log),
+[scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/packed-writes-scope.log).
 
+- **Nine packed float setters:** 50/54/70/71/103/106/108/109/110 now
+  have target case lengths and all 16 case-relative resolver fields.
+  The cursor register still differs; moving the hold and rotation labels
+  beside 75 does not recover the loop snapshot.
+  [Packed setter evidence](KNOWLEDGE_BASE.md#nine-anm-setters-read-their-packed-floating-operands-directly).
 - **Opcode 100 mask corrected:** both high-byte indirect tests are live.
   The old link still contained both calls behind always-taken skip
   branches. The byte test preserves the case sizes, all call identities,
