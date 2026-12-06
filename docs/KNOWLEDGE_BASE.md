@@ -7724,6 +7724,33 @@ first, and a `for` with an explicit next-record comparison still reloads
 the ANM manager on the latch. The next control needs a different manager
 lifetime, not equivalent loop syntax.
 
+### Dialogue factory argument loss comes from LTCG specialization
+
+In JP 1.00a `ExecuteScript` (`0x004231F0`), all ten calls to
+`AnmResource::CreateVm` pass flags and initial state on the stack. The two
+`0x14` arms share those pushes before the branch. In the maintained VC10 RTM
+`/GL` link, the factory specializes to **199 B / `RET 8`**: it keeps the
+script and hidden `AnmId` result but drops flags and state from the callers.
+A private runtime-argument caller of the real factory, without editing the
+executor or provider, restores those two argument slots and the shared push
+pair. The provider becomes **359/364 B / `RET 0x10`**; the executor grows from
+**6,180 to 6,204 B**. That is an extent coincidence: **320/322 fields**,
+**26/274 external fields** and **2/44 table destinations** at target positions.
+The frame is still `0xB0` instead of `0xB4`, and the strict field gate rejects.
+The diagnostic caller is not evidence of a nonzero flags caller in the target.
+[Ten call windows and whole-owner comparison](../.analysis/gui-script-executor/record-lifetime/factory-context-proof.txt).
+
+In `0x15`, splitting the replay condition or moving its shared exit label
+leaves the emitted bytes unchanged; the shared replay call still sinks past
+the rank calculation. Explicit clear-count indexing still increments a
+register and stores it, rather than using the target's memory `INC`, and
+regresses `0x1D`. In `0x11`, a mutable parse cursor shrinks the case from
+1,278 to 1,273 B (target 1,232 B) but shifts other cases. Explicit position
+fields or a joined position-call tail give 6,176 B but lose the `0x1B` proof.
+Keep the current source and recipes.
+[Route disassembly](../.analysis/gui-script-executor/record-lifetime/route-case-ops.txt),
+[scoped control comparisons](../.analysis/gui-script-executor/record-lifetime/route-ordinary-delta.txt).
+
 ## GUI value helpers: 32B exact distance, 38B quantization frontier (2026-11-30)
 
 For original Japanese TH128 v1.00a and pinned VC10 RTM

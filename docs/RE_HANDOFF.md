@@ -92,8 +92,10 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   restore all nine used `CreateVm` stack result reads. The `0x19` suffix
   matches 126 B; `0x0E` mode 2 has a 48 B case-relative transfer proof.
   Recover the three case-local `g_AnmManager` loads and direct latch edge
-  next. The expression case is still 343/323 B. Strict extent reject;
-  stack-slot offsets and publication registers still need work.
+  next. The expression case is still 343/323 B. A private generic
+  `CreateVm` caller restores flags and initial-state stack arguments but
+  the resulting **6,204 B** owner still fails the field gate; do not promote
+  the diagnostic graph. [Factory ABI control](../.analysis/gui-script-executor/record-lifetime/factory-context-proof.txt).
   [Cold result slots](../.analysis/gui-script-executor/record-lifetime/expression-factory-cold.txt),
   [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
   [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
