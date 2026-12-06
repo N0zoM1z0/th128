@@ -52,6 +52,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [reset calls](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-body-proof.txt),
   [laser cases](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-laser-sibling-parity.txt),
   [scoped replay](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-scope.log).
+- **`card-start` — `CardInfActions::Start`:** **1,492/1,496 B**, 63 fields.
+  Six named `AnmId` results restore all target stack reads. The three other
+  factory results are discarded as before. Both selector payloads agree;
+  the absolute destinations and ordinary code are still nonexact. Next
+  compare the position-VM manager load and the child-loop exits. The
+  `card-finish` sibling is unchanged at **374/398 B**; `score-add` stays exact.
+  [Cold/private proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt).
 - **`enemy-laser-spawn-packet` — `GlwLaserMgr::Spawn`:** exact, 244 B,
   four-slot table, 14 fields. Preserve the real constructors and
   normal-COFF `AnmVm::AnmVm` boundary. The [last dispatcher replay](../.analysis/enemy-extension-opcodes/infinite-moving-x-next/final-gate.txt)

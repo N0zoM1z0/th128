@@ -3822,6 +3822,28 @@ adds amount / 10 to global 0x004B4CC4 and caps it at 999999999, with no lower
 clamp. Other gameplay callers use this helper too; the source namespace
 is a grouping, not proof of original class ownership.
 
+Named `AnmId` results restore all six used stack reads in `Start`. In
+JP TH128 v1.00a with VC10 RTM `/GL`, the maintained cold candidate is
+**1,492/1,496 B**, with 63 linked fields and all nine factory call
+identities. The first three results use `[EBP-4]`; the position result
+and both auxiliary alternatives use the dead name slot `[EBP+0xC]`.
+The three other factory results remain discarded. Both byte selectors
+match, and the first absolute table moves from zero to four positioned
+destinations; the second still has no positioned destinations. The
+strict oracle rejects the extent. Factoring the actor snapshot or bonus
+publication did not improve the extent.
+[Cold proof](../.analysis/enemy-extension-opcodes/card-provider-next/cold-proof.txt),
+[table positions](../.analysis/enemy-extension-opcodes/card-provider-next/table-destinations.txt).
+
+One cold context and three private relinks retain exact `AddScore` and
+complete normalized parity for `Finish`, popup, all four ANM text owners
+and the four texture frontiers. Linking these actual Card actions into
+`Dispatch` privately leaves all **18,784 B / 838 fields** unchanged after
+rebasing, including the card loop and existing laser proofs. That private
+link does not repair the seven-byte `0x1A6` entry drift or change recipes.
+[Consumer parity](../.analysis/enemy-extension-opcodes/card-provider-next/consumer-parity.txt),
+[Dispatch parity](../.analysis/enemy-extension-opcodes/card-provider-next/dispatch-real-card-parity.txt).
+
 The notification view at 0x004B8950 has digits at +0x5860, separators at
 +0x5880/+0x5884, primary/secondary labels at +0x5888/+0x588C, a marker at
 +0x58D4, its active flag at +0x58D8 and resource at +0x5A34. Kinds 0/1 use
