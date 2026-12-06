@@ -74,10 +74,10 @@ slices; retain the current shape while tracing the shared spill slot.
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
 `anm-vm-update-frame`) is **13,480/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. The canonical receipt verifies but strict
-comparison rejects the extent. Two cold linked contexts, 28 private
-relinks and one COFF build preserved 96 linked and five COFF exact units.
-[Cold/private proof](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-cold-proof.txt) ·
-[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/cursor-caller-scope.log).
+comparison rejects the extent. Two cold linked contexts, 77 private
+relinks and one COFF build preserved 149 linked and five COFF exact units.
+[Cold/private proof](../.analysis/anm-interpreter-dispatch/effect10/signed-alpha-cold-parity.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/signed-alpha-scope.log).
 
 - **Effect initializer controls the cursor allocation.** The advancing
   perimeter pointer in `StartEffect10` produces its target EBX receiver,
@@ -87,13 +87,16 @@ relinks and one COFF build preserved 96 linked and five COFF exact units.
   snapshot by changing the disjoint arithmetic or resolver helpers.
   [Provider evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 
-- **Alpha and view-angle order:** 58 and 113 now resolve targets before
-  duration. 58 is 79/79 B with all three calls positioned; 113 is
-  174/173 B with its reset positioned. 79's goal-first draft reaches 77 B
-  but changes the frame, 59's field positions and 60's width, so it remains
-  private. Before the effect initializer change, reusing the dispatch
-  cursor for the wait scan did not produce the snapshot.
+- **Alpha and view-angle order:** 58, 79 and 113 resolve targets before
+  duration. 58 and 79 reach 79/79 B and 77/77 B with all six calls positioned;
+  113 is 174/173 B with its reset positioned. With the effect provider,
+  79 no longer changes the frame or loses any positioned case fields.
   [Order and setter evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
+- **Effect RNG range:** `StartEffect10` now uses `draw * 2^-31 - 1` in
+  all five conversions. The 761/764 B primary candidate matches their
+  floating payloads and read widths; the remaining differences include
+  the polar temporary and placement of the initial vertex advance.
+  [RNG and schedule evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 - **Texture transition order:** 93/94 now resolve the target float before
   the duration. Both attain target widths and all six case-relative
   fields. 84 now joins 101/114 at 87 B with both calls in place.
@@ -125,11 +128,11 @@ relinks and one COFF build preserved 96 linked and five COFF exact units.
   **206/206 B** at `+0x123`. This no longer needs the private shared-advance
   rewrite, which regressed lvalue call offsets and did not recover the frame.
   [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
-- **Next frame lead:** a private combination of raw copies in 48/56/100
-  reaches `0xDC` with all calls and recovers 56's extent and call offsets.
-  It still regresses 59/60/90. The target shares its physical corner buffer
-  between 98 and the post-script tail; typed-array reuse alone shrinks the
-  candidate frame, so it does not explain the missing storage.
+- **Frame lead:** raw copies in 48/56/100 still reach `0xDC` with all
+  calls in the new provider context, but disturb 59/60/90. The target
+  shares its physical corner buffer between 98 and the post-script tail;
+  typed-array reuse alone shrinks the frame. Isolate a legal local lifetime
+  change that preserves the wait and allocation arms.
   [Frame and corner evidence](KNOWLEDGE_BASE.md#anm-view-corner-storage-and-raw-transition-copies-affect-different-parts-of-the-frame).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
@@ -148,8 +151,8 @@ relinks and one COFF build preserved 96 linked and five COFF exact units.
   allocations; 3/102 separate archive load and bind; 59/60/107 transitions
   and the live scale pairs; 56/100 resolver slices; all five 98 calls.
   For 56/100, raw destination copies improved local sizes but regressed the
-  59 slice and changed the frame. Retest those vector lifetimes with the
-  new provider before attempting to move the cursor from EDI to ESI.
+  59 slice and changed the frame even with the new provider. The remaining
+  register problem is to move the cursor from EDI to ESI and keep the VM in EDI.
   [Current ANM notes](KNOWLEDGE_BASE.md#anm-view-opcodes-read-packed-records-without-the-resolver-prespills).
 
 Compare before rebuilding. Keep any source replay scoped to its primary

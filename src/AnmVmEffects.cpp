@@ -185,12 +185,10 @@ namespace
         return *reinterpret_cast<IDirect3DDevice9 **>(0x004D2E70);
     }
 
-    float NextNegativeVmRandom()
+    float NextSignedVmRandom()
     {
-        // The target converts the shared unsigned RNG value to [0, 1), then
-        // subtracts one. This is deliberately not the symmetric signed RNG.
         const unsigned int value = g_AnmEffectRng.GetU32();
-        return (float)((double)value * (1.0 / 4294967296.0) - 1.0);
+        return (float)((float)value * (2.0 / 4294967296.0) - 1.0);
     }
 
     __forceinline void WrapEffect10U(AnmVmEffect10Data *data)
@@ -1800,8 +1798,8 @@ int AnmVm::StartEffect10()
     extraDataUpdateCallback = UpdateAnmVmEffect10;
     extraDataDrawCallback = DrawAnmVmEffect10;
 
-    data->uvDeltaU = NextNegativeVmRandom() * (double)(1.0f / 120.0f);
-    data->uvDeltaV = NextNegativeVmRandom() * (double)(1.0f / 120.0f);
+    data->uvDeltaU = NextSignedVmRandom() * (double)(1.0f / 120.0f);
+    data->uvDeltaV = NextSignedVmRandom() * (double)(1.0f / 120.0f);
 
     float angle = -kEffect10Pi;
     ZunVec3 center = {
@@ -1814,7 +1812,7 @@ int AnmVm::StartEffect10()
     data->uvBaseU = 0.5f;
     data->uvBaseV = 0.5f;
 
-    float radialSpeed = NextNegativeVmRandom() * (double)kEffect10RadialSpeedLimit;
+    float radialSpeed = NextSignedVmRandom() * (double)kEffect10RadialSpeedLimit;
 
     AnmVmEffect10Vertex *vertex = data->vertices;
     for (unsigned int i = 0; i != 31; ++i, ++vertex)
@@ -1829,11 +1827,11 @@ int AnmVm::StartEffect10()
         vertex->v = uvPosition.y + 0.5;
         vertex->z = 0.0f;
 
-        float radiusOffset = (float)(NextNegativeVmRandom() * 8.0);
+        float radiusOffset = (float)(NextSignedVmRandom() * 8.0);
         data->particleRadius[i] = (float)(radiusOffset + 80.0);
         data->particleRadialSpeed[i] = radialSpeed;
 
-        const float speedDelta = (float)(NextNegativeVmRandom() * (double)(1.0f / 30.0f));
+        const float speedDelta = (float)(NextSignedVmRandom() * (double)(1.0f / 30.0f));
         radialSpeed += speedDelta;
         if (radialSpeed < -kEffect10RadialSpeedLimit)
         {

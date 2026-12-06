@@ -1996,9 +1996,9 @@ AnmVmUpdateWaitScan:
 
     case 79:
     {
+        const unsigned char parameter1 = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
         const unsigned int duration = (unsigned int)IntegerSource(*this, instruction, 8, 1U);
         const unsigned char mode = InstructionBytes(instruction)[12];
-        const unsigned char parameter1 = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&secondaryColor)[3];
         SetSecondaryEffectState(duration, mode, alpha, parameter1);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);

@@ -49,11 +49,15 @@ early. The owner retains **13,400 B**, **460 fields**, all 286 direct call
 identities and multiplicities, and the existing protected field positions
 and widths. Some scratch choices still change inside those cases.
 
-79 remains unresolved: goal-first restores all three call offsets at
-77 B, but in the retained 58/113 context it shrinks the frame to `0xB4`,
-moves the view-anchor load fields in 59 and cuts six bytes from 60.
-Reordering the alpha/mode snapshots and widening the goal local did not
-prevent that. A packed color record plus a three-byte snapshot brings 78
+With the EBX effect provider, 79 now resolves the integer goal before
+its duration. It is **77/77 B** with all three calls positioned; Update
+retains `0xBC`, 13,480 B, and its existing case-relative target field hits.
+The four view-anchor fields shifted in 59 were already out of position.
+79's instructions agree after register-role mapping and relocation/exit
+normalization; the physical register encoding still differs.
+The previous provider's goal-first control instead shrank the frame to
+`0xB4` and lost six bytes in 60; reordering the alpha/mode snapshots or
+widening the goal did not prevent that. A packed color record plus a three-byte snapshot brings 78
 from 199 to 161 B (target 159 B), even without changing 79, but also shrinks
 the frame and regresses 60. Keeping all three resolved bytes narrow holds
 `0xBC` at 183 B for 78 but still moves 59's fields. Neither is adopted.
@@ -65,7 +69,10 @@ moves the sole field and grows to 135 B.
 [Attested target order](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-order-reviewed.txt) ·
 [Cold/private byte and field parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/alpha-angle-cold-proof.txt) ·
 [Selected 58/113 control](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-owner-results.txt) ·
-[79 controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow-results.txt) ·
+[79 with the EBX provider](../.analysis/anm-interpreter-dispatch/wait-layout-next/provider-alpha79-proof.txt) ·
+[Instruction role comparison](../.analysis/anm-interpreter-dispatch/effect10/case-role-scan.txt) ·
+[Cold provider and alpha parity](../.analysis/anm-interpreter-dispatch/effect10/signed-alpha-cold-parity.txt) ·
+[Previous 79 controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow-results.txt) ·
 [Color snapshot controls without 79](../.analysis/anm-interpreter-dispatch/wait-layout-next/secondary-frame-results.txt) ·
 [Effect setter controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/goal-order-narrow.log) ·
 [Tangent-clear control](../.analysis/anm-interpreter-dispatch/wait-layout-next/effect-tangent.log).
@@ -11218,9 +11225,25 @@ Only the draw callback is promoted. Evidence:
 
 The 764-byte initializer uses the shared world RNG, rounds each scaled
 radius or speed delta before its next addition, wraps the angle at widened
-float pi, and clamps negative speed first. Its natural typed-return candidate
-emits **754 bytes / 46 fields**, with only two field positions and identities
-matching. The 561-byte update first rounds a three-component translation
+float pi, and tests the lower speed bound first. In all five RNG sequences,
+the original converts the unsigned draw and uses `draw * 2^-31 - 1`, not
+`draw * 2^-32 - 1`. For example, `0xC0000000` yields `+0.5`, not `-0.25`.
+Using the float conversion and signed multiplier matches all five original
+pairs of payloads and x87 read widths. The 761-byte primary candidate has
+all 46 field identities by call or literal payload, 14 at the original
+positions, and still misses strict extent. A call to `Rng::GetFloatSigned()`
+is equivalent in the primary context, but keeping the local expression
+avoids adding a Rng-provider dependency to partial linked contexts.
+[Attested literals](../.analysis/anm-interpreter-dispatch/effect10/start-rng-literals-reviewed.txt) ·
+[Five conversions](../.analysis/anm-interpreter-dispatch/effect10/signed-effect-payloads.txt) ·
+[Field and schedule diagnostics](../.analysis/anm-interpreter-dispatch/effect10/signed-effect-schedule-diff.txt).
+A radius pointer plus countdown, or an end-pointer walk, does not improve
+the initializer extent (777/787 B with the old multiplier). The
+original keeps a single radius cursor at `[ebp-0x0C]` and accesses the speed
+array at its fixed relative offset; do not invent an out-of-bounds pointer
+view to obtain that instruction.
+
+The 561-byte update first rounds a three-component translation
 vector and then adds it to each vertex; three successive x87 additions to
 the vertex are not equivalent. The corrected update emits **586 bytes /
 three fields**, not exact. Start and Update both call the polar leaf at
