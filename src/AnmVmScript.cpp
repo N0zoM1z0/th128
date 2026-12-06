@@ -59,6 +59,21 @@ namespace
         int mode;
         float x, y, z;
     };
+    struct AnmVmViewTransitionOperands
+    {
+        AnmVmInstructionHeader header;
+        int mode;
+        int flags;
+        float x, y, z;
+    };
+    struct AnmVmCustomViewTransitionOperands
+    {
+        AnmVmInstructionHeader header;
+        int mode;
+        float referenceA[3];
+        float destination[3];
+        float referenceB[3];
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -1759,10 +1774,11 @@ AnmVmUpdateScriptLoop:
 
     case 56:
     {
-        viewMode = IntegerSource(*this, instruction, 8, 1U);
+        const AnmVmViewTransitionOperands &op = *reinterpret_cast<const AnmVmViewTransitionOperands *>(instruction);
+        viewMode = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.mode) : op.mode;
         viewReferenceA = g_AnmDefaultViewAnchor;
         viewReferenceB = g_AnmDefaultViewAnchor;
-        viewFlags = ReadInstructionInteger(instruction, 12);
+        viewFlags = op.flags;
 
         if ((flags & 0x200U) == 0)
         {
@@ -1775,9 +1791,9 @@ AnmVmUpdateScriptLoop:
 
         // The target resolves Z, Y, X; resolving an indirect random operand
         // advances the VM RNG, so preserve that order before assigning fields.
-        const float viewTargetZ = FloatSource(*this, instruction, 24, 0x10U);
-        const float viewTargetY = FloatSource(*this, instruction, 20, 8U);
-        const float viewTargetX = FloatSource(*this, instruction, 16, 4U);
+        const float viewTargetZ = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.z) : op.z;
+        const float viewTargetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+        const float viewTargetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
         viewTarget.x = viewTargetX;
         viewTarget.y = viewTargetY;
         viewTarget.z = viewTargetZ;
@@ -1788,19 +1804,20 @@ AnmVmUpdateScriptLoop:
 
     case 100:
     {
+        const AnmVmCustomViewTransitionOperands &op = *reinterpret_cast<const AnmVmCustomViewTransitionOperands *>(instruction);
         const float referenceAX =
-            FloatSource(*this, instruction, 12, 2U);
+            (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.referenceA[0]) : op.referenceA[0];
         const float referenceAY =
-            FloatSource(*this, instruction, 16, 4U);
+            (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.referenceA[1]) : op.referenceA[1];
         const float referenceAZ =
-            FloatSource(*this, instruction, 20, 8U);
+            (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.referenceA[2]) : op.referenceA[2];
         const float referenceBX =
-            FloatSource(*this, instruction, 36, 0x80U);
+            (op.header.flags & 0x80U) != 0 ? ResolveFloatOperand(op.referenceB[0]) : op.referenceB[0];
         const float referenceBY =
-            FloatSource(*this, instruction, 40, 0x100U);
+            (op.header.flags & 0x100U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
         const float referenceBZ =
-            FloatSource(*this, instruction, 44, 0x200U);
-        const int duration = IntegerSource(*this, instruction, 8, 1U);
+            (op.header.flags & 0x200U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
+        const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.mode) : op.mode;
 
         viewMode = duration;
         viewReferenceA.x = referenceAX;
@@ -1814,9 +1831,9 @@ AnmVmUpdateScriptLoop:
             ? alternatePosition
             : secondaryPosition;
 
-        const float viewTargetZ = FloatSource(*this, instruction, 32, 0x40U);
-        const float viewTargetY = FloatSource(*this, instruction, 28, 0x20U);
-        const float viewTargetX = FloatSource(*this, instruction, 24, 0x10U);
+        const float viewTargetZ = (op.header.flags & 0x40U) != 0 ? ResolveFloatOperand(op.destination[2]) : op.destination[2];
+        const float viewTargetY = (op.header.flags & 0x20U) != 0 ? ResolveFloatOperand(op.destination[1]) : op.destination[1];
+        const float viewTargetX = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.destination[0]) : op.destination[0];
         viewTarget.x = viewTargetX;
         viewTarget.y = viewTargetY;
         viewTarget.z = viewTargetZ;

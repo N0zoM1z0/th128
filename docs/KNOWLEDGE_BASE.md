@@ -13,6 +13,30 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## ANM view opcodes read packed records without the resolver prespills
+
+JP TH128 v1.00a, VC10 RTM `/GL`: type the distinct records for opcodes
+56 and 100, preserving their operand resolution and publication order.
+Update goes **13,852 → 13,756/13,604 B** with the same 460-field census
+and `0xBC/0xEC` frame. Opcode 56 goes **315 → 291/333 B**; its 68-byte
+Z/Y/X resolver slice pairs with the target after register and slot
+mapping, and both default anchor triples keep `+0/+4/+8` addends.
+Opcode 100 goes **498 → 416/460 B**; its first 44 bytes pair through
+the first two resolves. Both keep all eleven fields. Neither recovers
+the target's raw destination publication.
+
+The comparison, allocation, archive and scale slices retain their
+prior shapes. The color arm 57 retains its 59-byte prefix and first
+two positioned calls; its later body grows from 169 to 178 B. A raw
+copy of both destination triples gives 56 its **333 B** and all five
+arm-relative calls; another early-reference control also reaches
+**458/460 B** for 100. Those trials move the frame to `0xC4` or `0xCC`
+and regress the recovered 279-byte position transition arm 59, so
+neither was retained.
+[Cold proof](../.analysis/anm-interpreter-dispatch/view-staging-next/cold-and-scope.log),
+[raw-copy controls](../.analysis/anm-interpreter-dispatch/view-staging-next/early.txt),
+[149 affected exact units retained](../.analysis/anm-interpreter-dispatch/view-staging-next/scope-verified.txt).
+
 ## ANM scale setters read the VM's live pairs
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 60 and 107 pass the live

@@ -106,7 +106,7 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [case and owner parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
   [mode 2 transfer](../.analysis/gui-script-executor/record-lifetime/expression-b-prefix.txt),
   [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
-- **ANM and options:** `anm-vm-update-frame` **13,852/13,604 B**,
+- **ANM and options:** `anm-vm-update-frame` **13,756/13,604 B**,
   **460/460** linked fields by count and aligned `0xBC/0xEC` frame. The explicit
   script cursor recovers three independent **85/87 B** allocation arms
   (84/101/114), two cookie checks, and the frame read at `+0x90`.
@@ -127,12 +127,16 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   integer resolver. The five case-relative calls of `0x62` are preserved.
   [Archive and binder proof](../.analysis/anm-interpreter-dispatch/record-tail-next/cold-and-scope.log).
   Opcode 57 now snapshots three source color bytes before resolving its
-  operands (**169/168 B**, first 59 B paired after register/slot mapping).
+  operands (first 59 B pair after register/slot mapping; later view
+  changes grow the arm to **178/168 B**).
   [Color proof](../.analysis/anm-interpreter-dispatch/record-tail-next/color-cold-and-scope.log).
   Opcodes 59/60/107 use packed transition operands. Scale setters read
   the live VM pairs; 60 restores its dirty bit. Case 107 pairs all 124 B
   after mapping operands, and the live setters have nine residual bytes
   each in this context. [Transition proof](../.analysis/anm-interpreter-dispatch/record-tail-next/scale-cold-and-scope.log).
+  View opcodes 56/100 now use their packed records. Their resolver slices
+  pair over 68/44 B respectively; the raw destination copy and scratch
+  lifetimes remain open. [View proof](../.analysis/anm-interpreter-dispatch/view-staging-next/cold-and-scope.log).
   `SpawnChildVm`/`CreateVm` now have
   exhaustive 14/18-field recipes; compare the head-registration result ABI
   rather than reworking the verified factory prefixes.
