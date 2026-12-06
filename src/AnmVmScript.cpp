@@ -604,7 +604,7 @@ namespace
     inline th128::IbVec3 ScaleTransitionVector(const th128::IbVec3 &value, float scale) {
         return value * scale;
     }
-    inline void SetVectorTransitionTime(ZunTimer &timer, int duration) {
+    inline void SetTransitionTime(ZunTimer &timer, int duration) {
         timer.Initialize();
         timer.current = duration;
         timer.previous = duration - 1;
@@ -620,7 +620,7 @@ float *InterpolateVector(AnmVmVectorTransition *transition, float result[3])
         transition->timer.Increment();
         duration = transition->duration;
         if (transition->timer.current >= duration) {
-            SetVectorTransitionTime(transition->timer, duration);
+            SetTransitionTime(transition->timer, duration);
             transition->duration = 0;
             if (transition->mode != 7) {
                 memcpy(result, transition->values + 3, sizeof(th128::IbVec3));
@@ -814,57 +814,60 @@ namespace {
     }
 
     // Texture scroll offsets use the ordinary scalar helper at 0x0040CCF0.
-    // Its Hermite terms are accumulated in the target's evaluation order,
-    // without angle normalization or shortest-arc interpolation.
     float InterpolateLinearScalar(AnmVmScalarTransition *transition)
     {
-        if (AdvanceTransition(&transition->timer, &transition->duration,
-            transition->mode))
+        int duration = transition->duration;
+        if (duration > 0)
         {
-            return transition->values[(transition->mode == 7) ? 0 : 1];
+            transition->timer.Increment();
+            duration = transition->duration;
+            if (transition->timer.current >= duration)
+            {
+                SetTransitionTime(transition->timer, duration);
+                transition->duration = 0;
+                if (transition->mode != 7)
+                    return transition->values[1];
+                return transition->values[0];
+            }
         }
 
         unsigned int mode = transition->mode;
         if (mode == 7)
         {
-            transition->values[0] += transition->values[1];
-            return transition->values[0];
+            const float result = transition->values[1] + transition->values[0];
+            transition->values[0] = result;
+            return result;
         }
-
         if (mode == 17)
         {
-            transition->values[0] += transition->values[3];
-            transition->values[3] += transition->values[1];
+            transition->values[0] = transition->values[3] + transition->values[0];
+            transition->values[3] = transition->values[1] + transition->values[3];
             return transition->values[0];
         }
 
-        const double t = (double)transition->timer.currentF /
-            (double)transition->duration;
+        // The target rounds the ratio and the Hermite weights, not the
+        // products. Add the weighted goal before the weighted start.
+        const float t = (float)((double)transition->timer.currentF / (double)duration);
         if (mode == 8)
         {
-            const double tMinusOne = t - 1.0;
-            const float targetTerm =
-                (float)(t * t * (3.0 - (t + t)) * transition->values[1]);
-            const float startTerm =
-                (float)(tMinusOne * tMinusOne * (t + t + 1.0) *
-                transition->values[0]);
-            float result = startTerm + targetTerm;
-            const float startTangentTerm =
-                (float)((1.0 - t) * (1.0 - t) * t * transition->values[2]);
-            result += startTangentTerm;
-            const float targetTangentTerm =
-                (float)(tMinusOne * t * t * transition->values[3]);
-            return result + targetTangentTerm;
+            const double u = t;
+            const double minusOne = u - 1.0;
+            const float goalWeight = (float)(u * u * (3.0 - (u + u)));
+            const float startWeight = (float)(minusOne * minusOne * (u + u + 1.0));
+            const float startTangent = (float)((1.0 - u) * (1.0 - u) * u);
+            const float goalTangent = (float)(minusOne * u * u);
+            const float result = goalWeight * transition->values[1] +
+                startWeight * transition->values[0] +
+                startTangent * transition->values[2] +
+                goalTangent * transition->values[3];
+            return result;
         }
 
         --mode;
-        float eased = (float)t;
-        if (mode <= 15U)
-        {
-            eased = EaseTransition(mode, eased);
-        }
-        return (transition->values[1] - transition->values[0]) * eased +
+        const float eased = mode <= 15 ? EaseTransition(mode, t) : t;
+        const float result = (transition->values[1] - transition->values[0]) * eased +
             transition->values[0];
+        return result;
     }
 }
 

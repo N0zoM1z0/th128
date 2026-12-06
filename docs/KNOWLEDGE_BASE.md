@@ -10486,7 +10486,29 @@ weights yields a **326/332B** scalar owner; it calls the correct existing
 C++ symbol resolves the formerly separate declaration and privately
 reproduces **all 728B and 35 fields** of the canonical anonymous owner,
 including the local jump table. The scalar and public easing trials are
-not installed. Evidence: `.analysis/anm-interpreter-dispatch/scalar-live/`.
+not installed at that checkpoint. Evidence: `.analysis/anm-interpreter-dispatch/scalar-live/`.
+
+The ANM caller now uses the rounded ratio and weights in the maintained
+`0x0040CCF0` owner. The original JP 1.00a / VC10 RTM `/GL` comparison is
+**326/332 B**, formerly 335 B. Its linked frontier covers all four reviewed
+target fields (timer tick `+0x13`, time scale `+0x44`, binary64 `3.0` at
+`+0xCC`, and real easing `+0x130`). The 34 B entry agrees after resolving
+the tick and both edges to mode dispatch. Mode 17's 23 B body and the 39 B
+linear/easing return agree case-relative. The reset path still lacks a
+second duration spill; the ratio reload and Hermite x87 stack scheduling
+still differ. The strict extent gate rejects the owner. Explicit wide
+coefficient intermediates give 328 B, early conversion of the timer's
+endpoint gives 334 B, and binary32 intermediates for the polynomial give
+356 B; none was adopted. A later **329 B** private trial uses the duration
+member at each read and a by-value timer setter, as in the vector step.
+It recovers the second spill and matches the entire **108 B** prefix with
+both fields positioned, and the **23 B** mode-17 body at its target offset.
+Use that trial for the next x87 pass; the ECL and bullet call seams are
+not yet unified. Evidence:
+[scalar proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scalar-proof.txt),
+[timer-member proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/timer-member-proof.txt),
+[consumer parity](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/consumer-parity.txt),
+[affected replay](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scope.log).
 
 The earlier cold ECL candidate was **7,141B / 179 fields** versus target
 7,453B / 180 fields: 113 versus 114 REL32 calls, and 66 DIR32 fields on

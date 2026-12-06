@@ -40,8 +40,10 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   seven bytes early. `0x25B`, `0x263`, `0x266` and `0x25A`'s verified
   180 B tail are unchanged. Strict comparison still rejects whole-owner
   fields. Next recover the Hermite relative setup or the `0x25A` depth
-  read after the copy. The 444 B fixed-X trial regresses `0x25B` and 38
-  table slots; do not promote it. The `0x141/143` receiver reloads remain.
+  read after the copy. A late relative label compiles identically;
+  inverting the test moves the short branch but not its block or reset.
+  The 444 B fixed-X trial regresses `0x25B` and 38 table slots; do not
+  promote it. The `0x141/143` receiver reloads remain.
   [Cold owner parity](../.analysis/enemy-extension-opcodes/card-cohort-next/dispatcher-reset-parity.log),
   [reset calls](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-body-proof.txt),
   [laser cases](../.analysis/enemy-extension-opcodes/card-cohort-next/reset-laser-sibling-parity.txt),
@@ -87,6 +89,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   rather than reworking the verified factory prefixes.
   [Cold parity](../.analysis/anm-interpreter-dispatch/spawn-register-next/cold-archive-parity.txt),
   [factory prefixes](../.analysis/anm-interpreter-dispatch/spawn-register-next/factory-prefix-replay.txt).
+  The shared scalar step at `0x0040CCF0` now rounds the ratio and Hermite
+  weights and has a four-field linked recipe, **326/332 B**. Start the
+  next x87 pass from the private **329 B** timer-member trial: its 108 B
+  prefix and mode 17 are positioned. ECL and bullet scale are not yet
+  unified. [Scalar proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/scalar-proof.txt),
+  [timer-member proof](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/timer-member-proof.txt),
+  [consumer parity](../.analysis/anm-interpreter-dispatch/scalar-recovery-next/consumer-parity.txt).
   The `anm-vm-view-corners-dispatch` callee
   now has an eight-field linked recipe (**96/104 B**); mode 1 still needs
   the register inputs and paired trig. `anm-resource-create-vm` and
