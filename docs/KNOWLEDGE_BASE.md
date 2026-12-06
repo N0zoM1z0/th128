@@ -19550,6 +19550,25 @@ without verifying its other consumers.
 [cancel checks](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/relative-real-cancel-cohort.log),
 [whole-owner field coordinates](../.analysis/enemy-extension-opcodes/curve-origin-cold/infinite-cold/joint-owner-positioned-fields.txt).
 
+The joint cold owner isolates the remaining one-byte shared-exit drift
+at the **line packet `0x25A`**. It starts at the exact `+0x3548` but is
+446/445 B. Each of the 37 following mapped cases before the shared
+return starts one byte late and has its target length. The 38 B epilogue
+agrees after its cookie call, at `+0x453D` instead of `+0x453C`. Implicit
+alignment consumes one byte instead of two, hiding the code drift while
+leaving the table at `+0x4564` in both. Recover the line's instructions,
+not the epilogue or its alignment bytes.
+[Cold slice and coordinates](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/line-to-exit-drift.txt).
+
+The relative-spawn slot differences are not isolated to projection. The
+prologue saves the instruction at `ESP+0x14` instead of `+0x18`. In
+otherwise identical instructions at the same case-relative positions,
+15 uses of `+0x18` want `+0x14` and nine go the other way. The two
+projected-base spills look like `+0x1C` versus `+0x18` only because of a
+pushed argument; they belong to the same slot pair. The nullable
+`0x11B` fallback has a separate four-use `+0x10` versus `+0x1C` residual.
+[Cold slot cohort](../.analysis/enemy-extension-opcodes/curve-origin-cold/joint-context-cold/dispatcher/stack-slot-use-cohorts.txt).
+
 ### Camera spawn keeps its operand tests and late lookup
 
 For JP 1.00a `Dispatch` / VC10 RTM `/GL`, use the same direct-result
