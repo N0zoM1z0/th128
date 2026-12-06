@@ -41,6 +41,10 @@ extern int g_DialogAltExpressionsB[3];         // 0x004B7204
 extern int g_DialogAltChildrenB[3];            // 0x004B7210
 
 namespace {
+// The byte-sized record stride does not guarantee aligned numeric payloads.
+#pragma pack(push, 1)
+template <typename T> struct DialogOperand { T value; };
+
 struct DialogInstruction {
     unsigned short time;
     unsigned char opcode;
@@ -51,13 +55,12 @@ struct DialogInstruction {
         memcpy(&value, Text() + index * sizeof(value), sizeof(value));
         return value;
     }
-    float Float(int index = 0) const {
-        float value;
-        memcpy(&value, Text() + index * sizeof(value), sizeof(value));
-        return value;
+    template <typename T> T Operand(int index = 0) const {
+        return reinterpret_cast<const DialogOperand<T> *>(Text() + index * sizeof(T))->value;
     }
     const char *Text() const { return reinterpret_cast<const char *>(this + 1); }
 };
+#pragma pack(pop)
 typedef char DialogInstructionSize[sizeof(DialogInstruction) == 4 ? 1 : -1];
 
 const unsigned int kAdvanceButtons = 0x80201;
@@ -67,6 +70,12 @@ inline AnmVm *Resolve(AnmManager *manager, AnmId &id) {
     if (vm == NULL)
         id.id = 0;
     return vm;
+}
+
+__forceinline void SetLineHeight(GuiDialogObject &dialog, AnmManager *manager, AnmId &id) {
+    AnmVm *vm = Resolve(manager, id);
+    const DialogInstruction *record = reinterpret_cast<const DialogInstruction *>(dialog.script);
+    vm->alternatePosition.y = static_cast<float>(record->Operand<int>());
 }
 
 __forceinline AnmVm *FindChoiceLabel(AnmManager *manager, AnmId &id, int script) {
@@ -269,8 +278,8 @@ int GuiDialogScriptState::ExecuteScript() {
             break;
         }
         case 0x1C:
-            dialog.field19C = cmd.Float();
-            dialog.position1A0.x = cmd.Float(1);
+            dialog.field19C = cmd.Operand<float>();
+            dialog.position1A0.x = cmd.Operand<float>(1);
             break;
         case 0x11: {
             const char *custom;
@@ -375,10 +384,10 @@ int GuiDialogScriptState::ExecuteScript() {
             break;
         case 0x19: {
             AnmManager *manager = g_AnmManager;
-            Resolve(manager, dialog.vmIds[5])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
-            Resolve(manager, dialog.vmIds[6])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
-            Resolve(manager, dialog.vmIds[7])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
-            Resolve(manager, dialog.vmIds[8])->alternatePosition.y = (float)reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+            SetLineHeight(dialog, manager, dialog.vmIds[5]);
+            SetLineHeight(dialog, manager, dialog.vmIds[6]);
+            SetLineHeight(dialog, manager, dialog.vmIds[7]);
+            SetLineHeight(dialog, manager, dialog.vmIds[8]);
             break;
         }
         case 0x17:
@@ -608,20 +617,20 @@ int GuiDialogScriptState::ExecuteScript() {
                 gui->flags |= 8;
                 gui->field5A3C = 0;
                 AddRouteClear();
-                g_RibGameState.stageNum = g_RibGameState.route + 17;
-                g_GdCurStageInfo = &g_GdStageTable[g_RibGameState.stageNum];
-                g_Ow3GameModeShown = g_RibGameState.stageNum;
+                const int stage = g_RibGameState.route + 17;
+                g_GdCurStageInfo = &g_GdStageTable[stage];
+                SetShownStage(stage);
                 break;
             }
         }
         case 0x16:
-            if (RouteEnding(g_RibGameState.stageNum))
-                Ow8BgmFadeOut(2.0f);
-            else
+            if (!RouteEnding(g_RibGameState.stageNum))
                 Ow8BgmFadeOut(8.0f);
+            else
+                Ow8BgmFadeOut(2.0f);
             break;
         case 0x1B:
-            Ow8BgmFadeOut(cmd.Float());
+            Ow8BgmFadeOut(cmd.Operand<float>());
             break;
         case 0x1D:
             dialog.flags = (dialog.flags & ~0xCu) | ((static_cast<unsigned int>(cmd.Int()) << 2) & 0xCu);

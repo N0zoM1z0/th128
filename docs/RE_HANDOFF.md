@@ -22,10 +22,11 @@ Use the attested local `scripts/ghidra.py` for target queries. Keep heavy
 jobs serial; the Wine/Ghidra launchers take the repository lock and restrict
 CPU affinity. See [shared tools](SHARED_TOOLS.md) for the local setup.
 
-The latest source checkpoints are `b8f4ccc` and `904e607`. They do not touch
-the pre-existing modified `probes/ecl-vm-run-context.cpp` or untracked
-`src/` and `probes/` drafts. Review those separately; do not bulk-stage them.
-Commit presence in the operator's checkout is not evidence of a push.
+The dialogue record checkpoint below follows dispatcher/laser checkpoints
+`b8f4ccc` and `904e607`. None touches the pre-existing modified
+`probes/ecl-vm-run-context.cpp` or untracked `src/` and `probes/` drafts.
+Review those separately; do not bulk-stage them. A local commit does not
+establish a push.
 
 ## Working baselines and next checks
 
@@ -58,11 +59,16 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   Compare the seven ring result slots and natural aligned frame. The
   private registration and menu contexts recover parts of the ABI but
   regress the executor. [GUI calc notes](../.analysis/gui-calc-owner/NEXT.md).
-- **`gui-dialog-execute-script`:** **6,204/6,204 B**, **320/322** fields
-  (counts, not positioned identities), four tables. Recover three case-local
-  `g_AnmManager` loads and remove the extra latch load through real lifetimes.
-  The 33 B `gui-dialog-tick` is separately exact.
-  [Executor notes](../.analysis/gui-script-executor/NEXT.md).
+- **`gui-dialog-execute-script`:** **6,148/6,204 B**, **320/322** fields,
+  all 169 call identities by count, and four tables. Direct record operands
+  and fade layout recover cases `0x1C`, `0x16`, `0x1B` and the final 98 B
+  of `0x19` in case-relative comparisons. Recover three case-local
+  `g_AnmManager` loads and remove the extra latch reload through real
+  lifetimes. Strict extent reject; do not restore coincidental size at the
+  cost of the recovered instructions. Five affected frontiers were cold
+  checked, and the separately exact 33 B `gui-dialog-tick` passed again.
+  [Cold diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt),
+  [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
 - **ANM and options:** `anm-vm-update-frame` (13,604 B target),
   `anm-resource-create-vm` (364 B) and `player-options-rebuild` (2,168 B)
   remain frontiers. Follow the factory's hidden result through binding

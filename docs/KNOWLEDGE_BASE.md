@@ -7610,10 +7610,17 @@ are back, but the manager load and initial zero/register choices differ.
 In `0x15`, the ordinary route-cleared path publishes the stage-info
 pointer before the stage number and its displayed copy.
 
-The private link emits 6,148/6,204 B, 320/322 fields, with all 169 call
-identities and the four complete pointer tables. This is not exact
-credit: the owner is short and the field/table coordinates differ.
-See [case-relative diagnostics](../.analysis/gui-script-executor/record-lifetime/opcode-private.txt).
+The maintained cold link reproduces all 6,148 bytes and 320 fields of
+the private link, including all 169 call identities and four pointer
+tables. The final 98 B of `0x19` also agree in case-relative coordinates
+after checking three calls and its latch jump. This is not exact credit:
+the complete owner is short and the field/table coordinates differ.
+The scoped replay rejected all five frontier units and accepted the
+existing 33 B `Tick` with both fields. The other large consumer `GdGuiCalc`
+stayed at 5,046/5,438 B with 89 fields and unchanged ordinary bytes.
+See [cold case comparisons](../.analysis/gui-script-executor/record-lifetime/opcode-cold.txt)
+and [scoped replay](../.analysis/gui-script-executor/record-lifetime/scoped-cold.log).
+
 Using the integer view for every opcode drops an enemy-manager field;
 keeping it only for the height conversion avoids that regression. Plain
 `inline` on the height helper leaves four new calls, so retain the four
