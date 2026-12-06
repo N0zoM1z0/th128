@@ -11644,6 +11644,23 @@ factory and nine frontier rejections.
 [Prefix and loop comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-endpoint-bytes-audit.txt),
 [cold replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/scoped-replay.log).
 
+Using the same binary32 angle for the motion store and velocity setup
+recovers the second polar call at `+0x238`, with all 11 earlier call
+positions unchanged. It replaces only `+0x200..+0x233` with a region five
+bytes longer; all 28 field identities are retained. In the aligned 61 B
+region through that call, only 11 register and stack-displacement bytes
+differ after replaying the call field. The full candidate is **1,566/1,570
+B** and still rejects. The downstream clone allocation moves from three
+bytes early to two late; the default-interval polar call moves five bytes
+later as well. A separate borrowed-head reference trial gave a 1,556 B
+candidate whose matching allocation position hid the earlier polar
+mismatch and an alignment change at the clone loop. The angle snapshot
+preserves the raw bytes and fields of both samplers, the interval selector,
+the curve update, EX runner, and draw function in the private link.
+[Whole-owner delta](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/angle-ordinary-delta.txt),
+[second polar field and byte audit](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/second-polar-target-gate.txt),
+[sibling parity](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/sibling-private-parity.txt).
+
 The first polar call's receiver mismatch is in the callee convention too:
 `0x00432E20` is a **32 B** ECX receiver with in-body `FSINCOS`; the curve
 initializer link supplies a **42 B** ESI receiver with two CRT trig calls.

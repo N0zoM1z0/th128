@@ -124,9 +124,10 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         state.distance = 0.0f;
     }
     motion.width = state.value340;
-    motion.angle = state.angle;
+    const float angle = state.angle;
+    motion.angle = angle;
     motion.speed = state.speed;
-    motion.velocity.SetPolarXY(motion.angle, motion.speed);
+    motion.velocity.SetPolarXY(angle, motion.speed);
     motion.velocity.z = 0.0f;
     for (int i = 0; i < state.curveParameter; ++i)
     {

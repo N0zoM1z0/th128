@@ -47,12 +47,15 @@ shapes are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and
   differ. Only [the shutdown consumer](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt)
   was cold-replayed and its frontier body is unchanged after field
   replay. The item is a source mapping, not an exact unit.
-- **Curve initializer `0x0042F100`:** the endpoint byte pair and resource
-  lookup order position the first 11 calls. Within the first 259 B, only
-  two resource stack references differ after replaying eight fields.
-  The clone loop still agrees for 118/123 B; the whole **1,561/1,570 B**
-  owner is a frontier. See the [prefix comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-endpoint-bytes-audit.txt)
-  and the [affected replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/endpoint-cold/scoped-replay.log).
+- **Curve initializer `0x0042F100`:** sharing the packet angle between
+  the motion store and velocity setup positions the second polar call at
+  `+0x238`. The first 12 calls are now positioned. Within the first 259 B,
+  only two resource stack references differ after replaying eight fields;
+  the [61 B second-polar region](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/second-polar-target-gate.txt)
+  still has 11 register and stack differences. The whole **1,566/1,570 B**
+  contribution remains a frontier. The [four-context replay](../.analysis/enemy-extension-opcodes/curve-tail-cold/polar-and-sampler-cold/scoped-replay.log)
+  kept the 244 B factory exact. Preserve the guarded first sample when
+  investigating the shifted clone and sampler tail.
 
 ```bash
 git status --short --branch
