@@ -13,6 +13,29 @@ Some retired dispatcher dumps are compressed under `.analysis/archive/`;
 see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
 inventory and extraction instructions. Private evidence is not tracked in Git.
 
+## The widened speed threshold restores `ZunTimer::Increment`
+
+JP TH128 v1.00a, VC10 RTM `/GL`: use `(double)0.99f`, not the binary64
+literal `0.99`. The lower bound's target payload at `0x004A6698` is
+`0x3FEFAE1480000000`. At the binary32 value `0.99f`, the old test took the
+unscaled path; the correct strict comparison takes the scaled path.
+`Increment` (`0x00402AC0`) now passes the complete **88 B / four-field**
+comparison, including actual candidate and target bytes for all three
+literals. `Add` (`0x0046AA20`) also replays **97 B / four fields**, but
+stays frontier: the inherited volatile accesses force the storage path,
+and the natural form still needs to reproduce it. Widening the stored
+value before the integer conversion, with or without an early return on
+the unscaled path, still emits **103 B** and rejects on extent.
+[Cold Increment](../.analysis/zun-timer-threshold-next/zun-timer-increment.cold.json),
+[cold Add](../.analysis/zun-timer-threshold-next/zun-timer-add.cold.json),
+[literal payloads](../.analysis/zun-timer-threshold-next/literals.txt).
+
+The transitive scope passed all **215** existing exact owners without
+regressions (11 cold contexts and 72 private relinks from verified objects).
+The full Dispatch, ANM Update, ECL Run, dialogue, GUI Calc, bullet update,
+and scalar/vector transition candidates are unchanged after relocation
+normalization. [Scoped proof](../.analysis/zun-timer-threshold-next/consumer-proof.txt).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector

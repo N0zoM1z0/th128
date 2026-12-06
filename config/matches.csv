@@ -24,6 +24,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00402A50,AsciiInf::GetStructSize,6,exact,100.00,ascii-get-struct-size,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402A60,AsciiIdEquals,10,exact,100.00,ascii-id-equals,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402A70,AsciiInf::FindEntryById,78,exact,100.00,ascii-find-entry-by-id,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00402AC0,ZunTimer::Increment,88,exact,100.00,zun-timer-increment,Cold pinned VC10 RTM /GL; complete primary-TU PDB contribution; four fields and all three literal payloads verified; zero byte differences.
 0x00402B20,ZunTimerModulo,16,exact,100.00,zun-timer-modulo,Cold pinned VC10 /GL /Ob1 /Oy- complete 16-byte public primary-TU PDB contribution behind an independent two-call probe context; current receipts; no fields; zero byte differences.
 0x00402B30,AsciiAnmVmMini::SetByte3F3,7,exact,100.00,ascii-anm-vm-set-byte-3f3,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00402B40,AsciiAnmVmMini::SetInt3F0,7,exact,100.00,ascii-anm-vm-set-int-3f0,exact VC10 /GL linked-PE match via replay-exact-units.py

@@ -5,7 +5,7 @@ __declspec(noinline) void ZunTimer::Increment()
     int nextCurrent = current;
     float *const speed = gameSpeed;
     previous = nextCurrent;
-    if (*speed > 0.99 && *speed < 1.01f)
+    if (*speed > (double)0.99f && *speed < 1.01f)
     {
         float nextCurrentF = currentF;
         ++nextCurrent;
@@ -92,7 +92,7 @@ void ZunTimer::SetCurrentF(float value)
 void ZunTimer::Add(float value)
 {
     previous = current;
-    if (*gameSpeed > 0.99 && *gameSpeed < 1.01f)
+    if (*gameSpeed > (double)0.99f && *gameSpeed < 1.01f)
     {
         volatile float &storedCurrentF = currentF;
         storedCurrentF = storedCurrentF + value;

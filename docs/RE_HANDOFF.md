@@ -125,6 +125,13 @@ this handoff. Sizes are candidate/target unless stated otherwise.
   [Cold diagnostics](../.analysis/ecl-run-continuation/run-clock-next/cold-early.txt),
   [earlier ECL controls](../.analysis/ecl-run-continuation/NEXT.md).
 
+- **Shared `ZunTimer`:** `Increment` is exact (**88 B**, four fields)
+  after widening `0.99f`. `Add` also replays all **97 B** and four fields,
+  but remains frontier because its inherited volatile accesses force the
+  rounding store and reload. All 215 existing exact consumers passed.
+  Dispatch, ANM Update, ECL Run, dialogue and GUI Calc retain complete
+  normalized parity. [Scoped comparisons](../.analysis/zun-timer-threshold-next/consumer-proof.txt).
+
 For older steering, spawn, item and bullet leads, search
 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) by owner, opcode or address, then use
 [RE_CHECKPOINT_NOTES.md](RE_CHECKPOINT_NOTES.md) for historical snapshots.

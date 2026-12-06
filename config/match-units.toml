@@ -2122,7 +2122,6 @@ linkages = [
 ]
 
 [units.zun-timer-increment]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ZunTimer.cpp"
 inputs = ["src/ZunTimer.hpp"]
