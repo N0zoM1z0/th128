@@ -317,16 +317,15 @@ int EnemyFrameData::Update() {
             (float)((double)current.pos.x + 128.0 + 192.0),
             (float)((double)current.pos.y + 16.0), current.pos.z
         };
-        EndMeshVert *vertex = mesh->verts;
+        EndMeshVert *nextVertex = mesh->verts;
         for (int column = 0; column < mesh->cols; ++column) {
-            for (int row = 0; row < mesh->rows; ++row, ++vertex, ++base) {
+            for (int row = 0; row < mesh->rows; ++row, ++base) {
+                EndMeshVert *vertex = nextVertex++;
                 CoreFloat3 delta = { base->x - center.x, base->y - center.y, base->z - center.z };
                 const double radiusSquared = (double)radius * radius;
                 const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
                 float weight = (float)(radiusSquared - (double)distanceSquared);
-                if (!(weight >= 0.0f)) {
-                    reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
-                } else {
+                if (weight >= 0.0f) {
                     weight = (float)((double)weight / radiusSquared);
                     vertex->color = meshColor;
                     unsigned char *channels = reinterpret_cast<unsigned char *>(&vertex->color);
@@ -347,18 +346,20 @@ int EnemyFrameData::Update() {
                     vertex->pos.y = delta.y + vertex->pos.y;
                     vertex->pos.z = 0.0f;
                     base->z = 0.0f;
+                } else {
+                    reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
                 }
                 phaseX = EclRunNormalizeAngle((float)((double)phaseX + (double)0.098174773156642913818359375f));
                 phaseY = EclRunNormalizeAngle((float)((double)phaseY - (double)0.0490873865783214569091796875f));
                 if (base->x <= 128.0f) {
-                    vertex->pos.x = base->x = 129.0f;
+                    base->x = vertex->pos.x = 129.0f;
                 } else if (base->x >= 512.0f) {
-                    vertex->pos.x = base->x = 511.0f;
+                    base->x = vertex->pos.x = 511.0f;
                 }
                 if (base->y <= 16.0f) {
-                    vertex->pos.y = base->y = 17.0f;
+                    base->y = vertex->pos.y = 17.0f;
                 } else if ((double)base->y >= 464.0) {
-                    vertex->pos.y = base->y = 463.0f;
+                    base->y = vertex->pos.y = 463.0f;
                 }
                 vertex->u = (float)((double)base->x / 640.0);
                 vertex->v = (float)((double)base->y / 480.0);

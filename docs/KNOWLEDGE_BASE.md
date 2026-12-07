@@ -818,8 +818,8 @@ store order, though its pointer spill and the first duration test differ.
 
 Use `fabsf` for the two VM extent products: it restores the target's float
 spill before and after `FABS`. Both 30-byte calculations differ only in the
-scratch displacements (`ESP+0x18` versus `+0x0C`). The maintained scoped
-owner advances from **4,438 to 4,473/4,609 B**, retaining all 135 field
+scratch displacements (`ESP+0x18` versus `+0x0C`). The pair/bounds checkpoint
+advanced from **4,438 to 4,473/4,609 B**, retaining all 135 field
 identities/addends and improving positioned fields from four to nine. It
 still rejects the complete target extent. The 155 B scheduler and 7,141 B
 runner are unchanged in this caller link, including the runner's tables.
@@ -831,6 +831,29 @@ exact units; 17 frontiers remain nonexact.
 [Maintained comparison](../.analysis/enemy-frame-stack-results/maintained-proof.txt) ·
 [Controls](../.analysis/enemy-frame-stack-results/combined-measured.txt) ·
 [Scoped replay](../.analysis/enemy-frame-stack-results/scoped-resume.log).
+
+Selecting the current mesh vertex with `nextVertex++` at the start of each
+iteration keeps **ESI at the vertex base**, not the red byte. The valid
+weight arm falls through, and clipping writes the rendered vertex before
+its base position. This recovers **151 B at target `+0xF93`** (candidate
+`+0xEFF`), including all ten literal fields by payload, both shared store
+paths, the branch destinations and UV stores. The `0x54` frame, earlier
+221-byte slice and complete final 248-byte timer/return suffix survive. The
+whole owner is **4,458/4,609 B** with all 135 linkages and nine positioned.
+Both ECL owners and the pair/compose providers are unchanged in this link.
+Twelve private relinks preserve all seven affected exact units.
+[Mesh proof](../.analysis/enemy-frame-stack-results/mesh-clamp-maintained-proof.txt) ·
+[Replay](../.analysis/enemy-frame-stack-results/mesh-clamp-scoped.log).
+
+The two 12-byte XYZ scratch regions are reused between motion and mesh in
+the target. Explicitly sharing them in source does not prevent a `0x5C`
+frame when the velocity differences are staged. A true `IbVec3`-returning
+provider tested with the current ANM TU also moves both velocity reads
+from returned EAX to stack operands (direct and staged callers); the
+operator caller materializes an additional origin vector. These controls
+are not a reason to replace the shared interface or recompile all ANM
+consumers. [Lifetimes](../.analysis/enemy-frame-stack-results/mesh-motion-measured.txt) ·
+[Value ABI](../.analysis/enemy-frame-stack-results/value-motion-measured.txt).
 
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
