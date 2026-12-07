@@ -11243,6 +11243,19 @@ original keeps a single radius cursor at `[ebp-0x0C]` and accesses the speed
 array at its fixed relative offset; do not invent an out-of-bounds pointer
 view to obtain that instruction.
 
+A single array of 33 vertices (center plus perimeter), with the perimeter
+cursor introduced after the V sample, brings the cold initializer to
+**762/764 B** and **43/46** positioned fields by identity and literal
+payload. Both polar calls are positioned. The interpreter keeps its
+ordinary bytes, fields and tables; the draw callback still passes with
+zero differences. Remaining differences include callee-save placement,
+the polar temporary (`0x40/0x2C` frame), and the radius cursor across its
+second polar call. Moving the current polar leaf to normal COFF recovers
+ECX at the call but adds a cookie and grows the candidate to 788 B.
+[Private fan proof](../.analysis/anm-interpreter-dispatch/effect10/fan-unified-private-proof.txt) ·
+[Cold initializer](../.analysis/anm-interpreter-dispatch/effect10/fan-unified-cold-start.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/unified-fan-scope.log).
+
 The 561-byte update first rounds a three-component translation
 vector and then adds it to each vertex; three successive x87 additions to
 the vertex are not equivalent. The corrected update emits **586 bytes /

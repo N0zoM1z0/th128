@@ -74,10 +74,12 @@ slices; retain the current shape while tracing the shared spill slot.
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
 `anm-vm-update-frame`) is **13,480/13,604 B**, **460/460 fields by count**,
 with a **0xBC/0xEC** frame. The canonical receipt verifies but strict
-comparison rejects the extent. Two cold linked contexts, 77 private
-relinks and one COFF build preserved 149 linked and five COFF exact units.
-[Cold/private proof](../.analysis/anm-interpreter-dispatch/effect10/signed-alpha-cold-parity.txt) ·
-[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/signed-alpha-scope.log).
+comparison rejects the extent. The unified effect fan changes neither
+its ordinary bytes nor its linked fields. Two cold linked contexts,
+28 private relinks and one COFF build preserved all 96 linked and five
+COFF exact units affected by the fan change.
+[Cold/private Update proof](../.analysis/anm-interpreter-dispatch/effect10/fan-unified-cold-update.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/unified-fan-scope.log).
 
 - **Effect initializer controls the cursor allocation.** The advancing
   perimeter pointer in `StartEffect10` produces its target EBX receiver,
@@ -92,10 +94,12 @@ relinks and one COFF build preserved 149 linked and five COFF exact units.
   113 is 174/173 B with its reset positioned. With the effect provider,
   79 no longer changes the frame or loses any positioned case fields.
   [Order and setter evidence](KNOWLEDGE_BASE.md#anm-texture-transitions-resolve-the-goal-before-the-duration).
-- **Effect RNG range:** `StartEffect10` now uses `draw * 2^-31 - 1` in
-  all five conversions. The 761/764 B primary candidate matches their
-  floating payloads and read widths; the remaining differences include
-  the polar temporary and placement of the initial vertex advance.
+- **Effect initializer layout:** `StartEffect10` uses `draw * 2^-31 - 1`
+  and a single 33-vertex fan. Its cold owner is **762/764 B**, with all
+  46 call/literal identities and **43 positioned fields** by payload. The
+  `_free`, one RNG address and the angle-step literal still move, and the
+  polar temporary and callee-save schedule differ.
+  [Cold Start proof](../.analysis/anm-interpreter-dispatch/effect10/fan-unified-cold-start.txt) ·
   [RNG and schedule evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 - **Texture transition order:** 93/94 now resolve the target float before
   the duration. Both attain target widths and all six case-relative

@@ -77,14 +77,7 @@ int __fastcall AnmVmEffectNoop412E00(AnmVm *, const float *)
 
 struct AnmVmEffect10Data
 {
-    float centerX;                          // +0x000
-    float centerY;                          // +0x004
-    float centerZ;                          // +0x008
-    float centerW;                          // +0x00C
-    unsigned int color;                     // +0x010
-    float uvBaseU;                           // +0x014
-    float uvBaseV;                           // +0x018
-    AnmVmEffect10Vertex vertices[32];       // +0x01C
+    AnmVmEffect10Vertex fan[33];            // +0x000: center, then perimeter
     float unknown231;                       // +0x39C
     float particleRadius[31];               // +0x3A0
     float unknown263[2];                    // +0x41C
@@ -97,16 +90,9 @@ struct AnmVmEffect10Data
 typedef char AnmVmEffect10DataSize[
     (sizeof(AnmVmEffect10Data) == 0x4B0) ? 1 : -1
 ];
-typedef char AnmVmEffect10CenterVertexLayout[
-    (offsetof(AnmVmEffect10Data, color) ==
-         offsetof(AnmVmEffect10Vertex, color) &&
-     offsetof(AnmVmEffect10Data, uvBaseU) ==
-         offsetof(AnmVmEffect10Vertex, u) &&
-     offsetof(AnmVmEffect10Data, uvBaseV) ==
-         offsetof(AnmVmEffect10Vertex, v) &&
-     offsetof(AnmVmEffect10Data, vertices) ==
-         sizeof(AnmVmEffect10Vertex)) ? 1 : -1
-];
+static_assert(sizeof(AnmVmEffect10Vertex) == 0x1C, "Effect 10 vertex size");
+static_assert(offsetof(AnmVmEffect10Data, particleRadius) == 0x3A0, "Effect 10 radius array");
+static_assert(offsetof(AnmVmEffect10Data, uvDeltaV) == 0x4A8, "Effect 10 V step");
 
 struct AnmVmWorldInputVertex
 {
@@ -195,7 +181,7 @@ namespace
     {
         // The target walks the center UV plus two particle UVs per iteration;
         // each group spans three 0x1C-byte vertices (0x54 bytes total).
-        float *group = &data->uvBaseU;
+        float *group = &data->fan[0].u;
         for (unsigned int i = 0; i != 11; ++i, group += 21)
         {
             group[0] += 1.0f;
@@ -206,7 +192,7 @@ namespace
 
     __forceinline void WrapEffect10V(AnmVmEffect10Data *data)
     {
-        float *group = &data->uvBaseV;
+        float *group = &data->fan[0].v;
         for (unsigned int i = 0; i != 11; ++i, group += 21)
         {
             group[0] += 1.0f;
@@ -1718,27 +1704,27 @@ namespace
 int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
 {
     AnmVmEffect10Data *data = (AnmVmEffect10Data *)vm->extraData;
-    data->centerX = vm->position.x + vm->secondaryPosition.x;
-    data->centerY = vm->secondaryPosition.y + vm->position.y;
-    data->centerZ = vm->position.z + vm->secondaryPosition.z;
+    data->fan[0].x = vm->position.x + vm->secondaryPosition.x;
+    data->fan[0].y = vm->secondaryPosition.y + vm->position.y;
+    data->fan[0].z = vm->position.z + vm->secondaryPosition.z;
 
-    data->uvBaseU += data->uvDeltaU;
-    if (data->uvBaseU < 0.0f)
+    data->fan[0].u += data->uvDeltaU;
+    if (data->fan[0].u < 0.0f)
     {
         WrapEffect10U(data);
     }
 
-    data->uvBaseV += data->uvDeltaU;
-    if (data->uvBaseV < 0.0f)
+    data->fan[0].v += data->uvDeltaU;
+    if (data->fan[0].v < 0.0f)
     {
         WrapEffect10V(data);
     }
 
-    data->color = vm->color;
+    data->fan[0].color = vm->color;
     float angle = -kEffect10Pi;
     for (unsigned int i = 0; i != 31; ++i)
     {
-        AnmVmEffect10Vertex *vertex = &data->vertices[i];
+        AnmVmEffect10Vertex *vertex = &data->fan[i + 1];
 
         vertex->u += data->uvDeltaU;
         if (vertex->u < 0.0f)
@@ -1769,7 +1755,7 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
         angle += kEffect10AngleStep;
     }
 
-    data->vertices[31] = data->vertices[0];
+    data->fan[32] = data->fan[1];
     return 0;
 }
 
@@ -1800,6 +1786,7 @@ int AnmVm::StartEffect10()
 
     data->uvDeltaU = NextSignedVmRandom() * (double)(1.0f / 120.0f);
     data->uvDeltaV = NextSignedVmRandom() * (double)(1.0f / 120.0f);
+    AnmVmEffect10Vertex *vertex = &data->fan[1];
 
     float angle = -kEffect10Pi;
     ZunVec3 center = {
@@ -1807,14 +1794,12 @@ int AnmVm::StartEffect10()
         position.y + secondaryPosition.y,
         position.z + secondaryPosition.z,
     };
-    memcpy(data, &center, sizeof(center));
-    data->centerW = 1.0f;
-    data->uvBaseU = 0.5f;
-    data->uvBaseV = 0.5f;
+    memcpy(&vertex[-1], &center, sizeof(center));
+    vertex[-1].reciprocalW = 1.0f;
+    vertex[-1].u = 0.5f;
+    vertex[-1].v = 0.5f;
 
     float radialSpeed = NextSignedVmRandom() * (double)kEffect10RadialSpeedLimit;
-
-    AnmVmEffect10Vertex *vertex = data->vertices;
     for (unsigned int i = 0; i != 31; ++i, ++vertex)
     {
         if (angle >= (double)kEffect10Pi)
