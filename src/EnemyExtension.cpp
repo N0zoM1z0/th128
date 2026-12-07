@@ -1282,17 +1282,23 @@ case 0x14b:
     EmVec2 goal;
     if (transition.mode != 7)
     {
-        goal.x = motion.angle;
+        float chosenAngle;
         if (angle > -999999.0)
         {
-            goal.x = angle;
             if ((flags & 0x100000U) && (instruction->opcode == 0x131 || instruction->opcode == 0x133))
             {
-                goal.x = NormalizeAngle((float)(goal.x - static_cast<double>(1.5707963705062866f)));
-                goal.x = NormalizeAngle((float)(static_cast<double>(1.5707963705062866f) - goal.x));
+                const float centered = (float)(angle - static_cast<double>(1.5707963705062866f));
+                const float mirrored = (float)(static_cast<double>(1.5707963705062866f) - NormalizeAngle(centered));
+                chosenAngle = NormalizeAngle(mirrored);
             }
+            else
+                chosenAngle = angle;
         }
-        goal.y = speed > -999999.0 ? speed : motion.speed;
+        else
+            chosenAngle = motion.angle;
+        goal.x = chosenAngle;
+        const float chosenSpeed = speed > -999999.0 ? speed : motion.speed;
+        goal.y = chosenSpeed;
     }
     else
     {
@@ -1302,7 +1308,8 @@ case 0x14b:
 
     EmVec2 start = { motion.angle, motion.speed };
     const float difference = start.x - goal.x;
-    if (fabs((double)difference) >= kPi)
+    const float magnitude = (float)fabs((double)difference);
+    if (magnitude >= kPi)
     {
         if (goal.x > start.x)
             start.x = (float)(start.x + kTwoPi);
@@ -1312,8 +1319,8 @@ case 0x14b:
     transition.duration = ReadEnemyIntArg(0, this);
     transition.SetVel0Global();
     transition.SetVel1Global();
-    transition.start = start;
-    transition.end = goal;
+    memcpy(&transition.start, &start, sizeof(start));
+    memcpy(&transition.end, &goal, sizeof(goal));
     transition.ResetTimer();
     motion.flags &= ~3U;
     break;
