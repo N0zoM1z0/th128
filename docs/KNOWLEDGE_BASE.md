@@ -22472,10 +22472,19 @@ mapping the shared exit. It still starts three bytes late, inherited
 from `0x114` (**107/104 B**). Widening `0x113` shrinks the `0x192`
 alignment island by three bytes; the downstream loss of positions comes
 from an independent 5 B contraction of `0x25A`, not the interrupt move.
-The scalar-ID `0x114` control does not balance the whole graph. Do not
-adopt the standalone short-local control with those regressions.
+Snapshotting the real `AnmId` before the stop call also keeps both the
+narrowing instruction and the previous candidate's full `0x25A/25B/263/266`
+slices at their original coordinates. The whole owner returns to 18,784 B,
+but only **335/838** fields are positioned: the intervening cases still
+carry the three-byte drift. Keep the control private until `0x114` balances
+it without disturbing the other arms. The `0x114` candidate reads the
+returned ID from the stack instead of `[EAX]` and uses a longer manager
+load. The two-stage ID assignment, scalar result and packed metadata
+controls do not restore the surrounding layout.
 [Interrupt proof](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-proof.txt) ·
-[extent deltas](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-layout.txt).
+[extent deltas](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-layout.txt) ·
+[local ID and receiver controls](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-shape.txt) ·
+[balancing controls](../.analysis/enemy-extension-opcodes/steering-publish-next/balanced-results.txt).
 
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 

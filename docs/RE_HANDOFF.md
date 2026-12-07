@@ -46,6 +46,10 @@ rejects exhaustive fields; equal size is not exactness.
   The `0x100/118` spawn still has five stack-byte residuals. See
   [leaf and publication audit](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies)
   and [stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
+- The 46 B `0x113` interrupt is locally recovered by narrowing into a
+  `short` before snapshotting its `AnmId`. The private variant preserves
+  the four laser spans but starts three bytes late. Balance `0x114`
+  (stack result load vs `[EAX]` and a longer manager load) before adopting it.
 - The mature volley now keeps the target's second cursor at bullet Z.
   It is **319/293 B** in the maintained context. The private existing
   angle-provider probe removes downstream alignment and yields 293 B with
