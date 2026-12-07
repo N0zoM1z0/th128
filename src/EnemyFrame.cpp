@@ -85,31 +85,43 @@ int EnemyFrameData::Update() {
         absolute.radius = pair.x;
         absolute.radiusVel = pair.y;
     }
+    CoreMotionState *relativeMotion;
     if (relativePosition.duration != 0) {
         float temporary[3];
+        relativeMotion = &relative;
         const float *value = InterpolateVector(&relativePosition, temporary);
-        relative.vel.x = value[0] - relative.pos.x;
-        relative.vel.y = value[1] - relative.pos.y;
-        relative.vel.z = value[2] - relative.pos.z;
+        const CoreFloat3 velocity = {
+            value[0] - relativeMotion->pos.x,
+            value[1] - relativeMotion->pos.y,
+            value[2] - relativeMotion->pos.z,
+        };
+        relative.vel = velocity;
     } else {
-        relative.UpdateVelocity();
+        relativeMotion = &relative;
+        relativeMotion->UpdateVelocity();
     }
+    CoreMotionState *absoluteMotion;
     if (absolutePosition.duration != 0) {
         float temporary[3];
+        absoluteMotion = &absolute;
         const float *value = InterpolateVector(&absolutePosition, temporary);
-        absolute.vel.x = value[0] - absolute.pos.x;
-        absolute.vel.y = value[1] - absolute.pos.y;
-        absolute.vel.z = value[2] - absolute.pos.z;
+        const CoreFloat3 velocity = {
+            value[0] - absoluteMotion->pos.x,
+            value[1] - absoluteMotion->pos.y,
+            value[2] - absoluteMotion->pos.z,
+        };
+        absolute.vel = velocity;
     } else {
-        absolute.UpdateVelocity();
+        absoluteMotion = &absolute;
+        absoluteMotion->UpdateVelocity();
     }
-    relative.StepPosition();
+    relativeMotion->StepPosition();
     if (flags & 0x8000000U) {
-        absolute.pos.x = g_EnemyFrameStageOffset.x + absolute.pos.x;
-        absolute.pos.y = g_EnemyFrameStageOffset.y + absolute.pos.y;
-        absolute.pos.z = g_EnemyFrameStageOffset.z + absolute.pos.z;
+        absoluteMotion->pos.x = g_EnemyFrameStageOffset.x + absoluteMotion->pos.x;
+        absoluteMotion->pos.y = g_EnemyFrameStageOffset.y + absoluteMotion->pos.y;
+        absoluteMotion->pos.z = g_EnemyFrameStageOffset.z + absoluteMotion->pos.z;
     }
-    absolute.StepPosition();
+    absoluteMotion->StepPosition();
     ComposePosition();
 
     AnmVm *animation = ResolveAnimation(animations[0]);
