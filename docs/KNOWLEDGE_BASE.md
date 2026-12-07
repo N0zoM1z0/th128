@@ -982,6 +982,23 @@ extent; no new exact credit.
 [Lifetime controls](../.analysis/enemy-frame-stack-results/velocity-publication-next/shape-proof.txt) ·
 [Scoped replay](../.analysis/enemy-frame-stack-results/velocity-publication-next/scoped.log).
 
+In the Frame recipe, use the existing outlined `/Ob1` profile for
+`CoreMathHelpers.cpp`: the original `StepPosition` calls the real quantizer,
+whereas the former Frame profile inlines it and lengthens the helper from
+360 to 428 B. The outlined control restores **both EAX receiver calls** at
+`+0x256/+0x28B`, the EDI base of the absolute interpolation lane, and
+`ComposePosition`'s full 300 B and both fields in this graph. `Update` is
+now **4,503/4,609 B**, all 135 identities with **22 positioned** (eight
+new positions, one animation-manager position lost). The absolute 98 B
+window has nine stack-displacement residuals after replay. The relative
+102 B window has eleven, also all stack displacements. The aligned frame,
+pair, direction and clamp survive; the 39 B damage slice is exact again.
+Animation creation retains its existing 30 differences and the ECL peers
+are unchanged. The 360 B StepPosition has all 14 identities but is not
+exact; `Update` still rejects extent. Only the two owners sharing the Frame
+recipe change profile; no other consumer or exact ledger changes.
+[Scoped provider comparison](../.analysis/enemy-frame-stack-results/velocity-publication-next/provider-detail.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
