@@ -951,6 +951,37 @@ to `0x5C`.
 [Heading controls](../.analysis/enemy-frame-stack-results/animation-heading-measured.txt) ·
 [Motion controls](../.analysis/enemy-frame-stack-results/direction-and-motion-measured.txt).
 
+### Enemy frame keeps the position bases live across interpolation
+
+JP TH128 v1.00a / VC10 RTM `/GL`: capture each motion base in its branch,
+write the three-axis velocity as one aggregate, and keep the absolute base
+through the stage offset and position step. The complete `Update` candidate
+moves **4,455 → 4,494/4,609 B** and **9 → 15/135** positioned fields, losing
+none. Both interpolation and fallback calls and `ComposePosition` are now at
+their target offsets. The relative branch at `+0x173` has **102 B**, both
+call fields and all branches in place; only eight stack displacements differ.
+The absolute branch needs EDI for the reloaded base instead of ECX and an
+earlier Y load. Its interpolation call and velocity write widths match.
+
+The aligned `0x54` frame and full pair, direction and clamp slices survive.
+The damage slice now differs by two register-encoding bytes; the timer suffix
+has one commuted x87 sum (seven bytes, all six fields preserved). The real
+step provider is unchanged at 428 B in the Frame link and still accepts ESI,
+not the target's EAX. The isolated ComposePosition context already uses EAX;
+do not assume that this ABI transfers between contexts.
+
+Sharing the interpolation buffer with the mesh center alone leaves the same
+hot-path stack displacements. Separating mesh offset from normalize input
+puts the velocity scratch at the target's `ESP+0x28`, but moves the frame to
+`0x5C` and loses the full pair slice. Hoisting radius squared per column loses
+one field; two equivalent timer sum spellings do not restore the original
+x87 order. None of these controls is adopted. Twelve scoped relinks keep all
+seven affected exact units at zero differences. Strict Update still rejects
+extent; no new exact credit.
+[Full owner, slices and peer parity](../.analysis/enemy-frame-stack-results/velocity-publication-next/maintained-proof.txt) ·
+[Lifetime controls](../.analysis/enemy-frame-stack-results/velocity-publication-next/shape-proof.txt) ·
+[Scoped replay](../.analysis/enemy-frame-stack-results/velocity-publication-next/scoped.log).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
