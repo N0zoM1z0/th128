@@ -855,6 +855,29 @@ are not a reason to replace the shared interface or recompile all ANM
 consumers. [Lifetimes](../.analysis/enemy-frame-stack-results/mesh-motion-measured.txt) ·
 [Value ABI](../.analysis/enemy-frame-stack-results/value-motion-measured.txt).
 
+The direction change selects animation offsets by the **old direction**
+with a three-case switch and uses the new direction for each choice. The
+`NEG/SBB` forms and the zero-lane `SETNE` now reproduce all **50 B** of the
+selector at target `+0x7BD` (candidate `+0x779`). Checking player state 2
+before 0 from a single read also reproduces the **39 B** damage-divisor
+block at target `+0x440` (candidate `+0x403`), with its player-manager
+address field replayed. The `0x54` frame and the motion/mesh/timer slices all
+survive. The new scoped owner is **4,455/4,609 B**, still 135 fields with
+nine positioned, and still rejects extent. Twelve related relinks retain
+all seven exact units.
+[Maintained proof](../.analysis/enemy-frame-stack-results/direction-maintained-proof.txt) ·
+[Scoped replay](../.analysis/enemy-frame-stack-results/direction-scoped.log).
+
+A named rotated-box origin does restore the common base for X/Y/Z, but in
+the combined build it changes three bytes in the zero lane of the direction
+selector (ECX instead of EDX). Using `atan2f` for the heading sinks the math
+call past the animation lookup; keep the current call order. Sharing the
+velocity temporary with the animation-position copy still grows the frame
+to `0x5C`.
+[Selector controls](../.analysis/enemy-frame-stack-results/direction-slice-positions.txt) ·
+[Heading controls](../.analysis/enemy-frame-stack-results/animation-heading-measured.txt) ·
+[Motion controls](../.analysis/enemy-frame-stack-results/direction-and-motion-measured.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in

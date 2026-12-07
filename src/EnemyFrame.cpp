@@ -139,7 +139,8 @@ int EnemyFrameData::Update() {
         int special = 0;
         int amount = damage != NULL ? damage(this) :
             CollectEnemyFrameDamage(&current.pos, hitbox, &special);
-        if (g_EnemyFramePlayer->state == 0 || g_EnemyFramePlayer->state == 2)
+        const int playerState = g_EnemyFramePlayer->state;
+        if (playerState == 2 || playerState == 0)
             amount /= 5;
         if (g_EnemyFrameGui->active == 0) {
             if (amount > 0) {
@@ -205,13 +206,15 @@ int EnemyFrameData::Update() {
 
     if (!(g_EnemyFrameSupervisor->flags & 2U)) {
         if (flags & 0x200000U) {
+            int offset = 0;
             const int nextDirection = current.vel.x < (double)-0.03f ? -1 :
                 (current.vel.x > (double)0.03f ? 1 : 0);
             if (direction != nextDirection) {
-                int offset = 0;
-                if (direction == -1) offset = 3 - (nextDirection != 0);
-                else if (direction == 0) offset = (nextDirection != -1) + 1;
-                else if (direction == 1) offset = 4 - (nextDirection != 0 ? 3 : 0);
+                switch (direction) {
+                case 1: offset = nextDirection != 0 ? 1 : 4; break;
+                case 0: offset = nextDirection == -1 ? 1 : 2; break;
+                case -1: offset = nextDirection != 0 ? 2 : 3; break;
+                }
                 AnmResource *resource = AnmHelpers::ResolveVmIdPtr(&animations[0])->resource;
                 ZunVec3 position = AnmHelpers::ResolveVmIdPtr(&animations[0])->secondaryPosition;
                 direction = nextDirection;
