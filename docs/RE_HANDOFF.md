@@ -27,12 +27,12 @@ The pre-existing dirty `probes/ecl-vm-run-context.cpp` and 184 untracked
 `src/`/`probes/` drafts were left untouched. The canonical run probe is `probes/ecl-run-caller-context.cpp`.
 Stage explicit paths; don't bulk-stage or infer a push from local commits.
 
-## Enemy extension dispatcher
+## Active owner: enemy extension dispatcher
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) is
 **18,784/18,784 B** with **393/838** positioned fields and **71/155** positioned
-main-table entries. The ANM opcode-100 fix leaves this owner unchanged in a
-scoped VC10 RTM `/GL` relink; its canonical receipt predates that ANM edit.
+main-table entries. A cold VC10 RTM `/GL` build confirms the scoped
+ANM-consumer parity over the full owner and both tables.
 `0x145/146` recovers its 375 B extent, late relative setup and all nine
 field positions. `0x12D/12F` uses the same selection and reaches 11/13
 positioned fields in its 307 B slice. `0x135/137` now selects its three
@@ -42,9 +42,14 @@ The complete `0x25B`, `0x263`, and `0x266` laser slices are preserved.
 `0x1AB` to 80/78 B without losing positioned dispatcher fields. The full
 owner still rejects exhaustive fields. The five-slot after-script table
 is now defined in `src/EnemyExtension.cpp`, including three new callback
-frontiers. Binding it leaves the dispatcher layout unchanged; the volley
-callback still needs its EBP frame and position-based second cursor.
-[Callback comparison](KNOWLEDGE_BASE.md#the-dispatcher-binds-a-five-entry-member-callback-table).
+frontiers. The post-tested volley walk recovers the enemy/second-cursor
+registers (EDI/EBX) and the memory countdown at **325/293 B**. Its EBP
+frame and position-based cursor are still open; dispatcher layout is
+unchanged. One cold context plus six private relinks preserve all five
+affected exact units.
+[Callback comparison](KNOWLEDGE_BASE.md#the-dispatcher-binds-a-five-entry-member-callback-table) ·
+[Cold loop proof](../.analysis/enemy-extension-opcodes/line-aggregate-next/volley-loop-cold-proof.txt) ·
+[Scoped replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/volley-loop-cold-scope.log).
 [Marker cold proof](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-cold-exact.json) ·
 [dispatcher delta](../.analysis/enemy-extension-opcodes/line-aggregate-next/marker-proof.txt).
 [Hermite evidence](../.analysis/enemy-extension-opcodes/line-aggregate-next/hermite-proof.txt) ·
@@ -56,9 +61,9 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
-Use the cold build only when resuming the dispatcher as the active owner.
-Next isolate the two reloads before the second setter in `0x135/137`
-(and the same redundancy in `0x138/139` and `0x141/143`). The new polar
+Compare before rebuilding. Next isolate the receiver reloads in
+`0x135/137`, `0x138/139` and `0x141/143`; moving the setter object in
+link order does not affect them. The new polar
 slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
 recovers the x87 handoff but changes later layout while the speed flag
 clear is still hoisted. Default X loads in `0x12D/12F` and the indexed
@@ -69,7 +74,7 @@ slices; retain the current shape while tracing the shared spill slot.
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
-## Active owner: ANM interpreter
+## ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
 `anm-vm-update-frame`) is **13,592/13,604 B**, **460/460 fields by count**,

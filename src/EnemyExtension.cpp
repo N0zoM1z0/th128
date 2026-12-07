@@ -373,32 +373,36 @@ int EnemyAfterScriptOwner::FireVolleyFromMatureBullets()
     EnemyExtensionData *enemy = reinterpret_cast<EnemyExtensionData *>(this);
     const BulletPoolFrame *pool = reinterpret_cast<const BulletPoolFrame *>(g_EnemyBulletManager);
     const BulletFrameOwner *bullet = pool->entries;
-    for (int remaining = 2000; remaining != 0; --remaining, ++bullet)
+    int remaining = 2000;
+    do
     {
-        if ((bullet->flags & 1U) == 0 || bullet->state != 1)
-            continue;
-        const BulletLaunchIdentity &identity = *reinterpret_cast<const BulletLaunchIdentity *>(bullet->unknown11AC);
-        if ((identity.type != 0x17 && identity.type != 0x19) || bullet->age.current < 30)
-            continue;
-        if (enemy->shooterOrigins[0].z > static_cast<double>(0.9f))
+        if ((bullet->flags & 1U) != 0 && bullet->state == 1)
         {
-            const EnemyShooterPosition &origin = enemy->shooterOrigins[0];
-            const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
-            const EnemyShooterPosition point = { origin.x + offset.x,
-                offset.y + origin.y, offset.z + origin.z };
-            memcpy(&enemy->shooters[0].position, &point, sizeof(point));
-            enemy->shooters[0].position.z = 0.0f;
+            const BulletLaunchIdentity &identity = *reinterpret_cast<const BulletLaunchIdentity *>(bullet->unknown11AC);
+            if ((identity.type == 0x17 || identity.type == 0x19) && bullet->age.current >= 30)
+            {
+                if (enemy->shooterOrigins[0].z > static_cast<double>(0.9f))
+                {
+                    const EnemyShooterPosition &origin = enemy->shooterOrigins[0];
+                    const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
+                    const EnemyShooterPosition point = { origin.x + offset.x,
+                        offset.y + origin.y, offset.z + origin.z };
+                    memcpy(&enemy->shooters[0].position, &point, sizeof(point));
+                    enemy->shooters[0].position.z = 0.0f;
+                }
+                else
+                {
+                    const ZunVec3 &position = bullet->position;
+                    const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
+                    const EnemyShooterPosition point = { position.x + offset.x,
+                        position.y + offset.y, offset.z + position.z };
+                    memcpy(&enemy->shooters[0].position, &point, sizeof(point));
+                }
+                ShootEnemyVolley(&enemy->shooters[0]);
+            }
         }
-        else
-        {
-            const ZunVec3 &position = bullet->position;
-            const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
-            const EnemyShooterPosition point = { position.x + offset.x,
-                position.y + offset.y, offset.z + position.z };
-            memcpy(&enemy->shooters[0].position, &point, sizeof(point));
-        }
-        ShootEnemyVolley(&enemy->shooters[0]);
-    }
+        ++bullet;
+    } while (--remaining != 0);
     return 0;
 }
 

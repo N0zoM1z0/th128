@@ -13436,6 +13436,32 @@ units; one context has two unbuilt frontiers. [Cold comparison](../.analysis/ene
 [consumer replay](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-scope.log) ·
 [remaining consumers](../.analysis/enemy-extension-opcodes/line-aggregate-next/after-script-scope-remainder.log).
 
+### The mature-bullet volley uses a post-tested pool walk
+
+JP v1.00a / VC10 RTM `/GL`, real after-script table link: a post-tested
+walk with the advance shared by all paths keeps the enemy in EDI, the
+second cursor in EBX and the counter decrement in memory. It also
+recovers the explicit `xor eax,eax` in the return sequence. The volley
+body is **325/293 B** (was 330 B), still with three field identities.
+The aligned frame and type-biased cursor remain wrong: the target uses
+an EBP frame and starts its second cursor at bullet position Z (`+0x9E0`).
+A separate typed depth cursor still lowers to the same type bias; deriving
+state and age from that cursor shortens the owner to 306 B but folds the
+target's two cursor streams into one. Do not use that smaller owner as
+evidence of progress.
+
+The dispatcher itself retains all **18,784 B / 838 candidate fields**
+and both switch tables under rebasing. Moving the `EmInterp2D` velocity
+setter object before the dispatcher, directly after it, or to the end
+of the support list also leaves the dispatcher unchanged. None restores
+the conservative receiver reloads in the three steering arms. A separate
+binary32 magnitude in `0x131` restores the local `fabs` store/reload but
+widens the arm eight bytes and loses 21 positioned owner fields.
+
+[Attested volley](../.analysis/enemy-extension-opcodes/line-aggregate-next/resume-volley-target-review.txt) ·
+[Loop controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/volley-loop-round-results.txt) ·
+[Steering object-order controls](../.analysis/enemy-extension-opcodes/line-aggregate-next/steering-object-order-parity.txt).
+
 ### Bullet delay edge check: exact extent, unresolved x87 schedule
 
 JP v1.00a / VC10 RTM `/GL`: `BulletFrameOwner::StepExFlag100` at
