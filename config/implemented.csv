@@ -776,6 +776,7 @@ EndVmMini::SetMode0D
 EndVmMini::SetPos464
 Enemy::CancelNearbyBullets
 Enemy::GetFloatVar
+Enemy::GetIntVar
 Enemy::SetTimeInterrupt
 EnemyManager::SpawnEnemy
 EnemyManager::UnlinkEnemy
@@ -1603,6 +1604,7 @@ th128::EclRunContext::Run
 th128::EclRunStack::Push
 th128::EclRunVm::RunAllContexts
 th128::EclRunVm::SpawnAsyncContext
+th128::EgfVec3::DistanceTo
 th128::EmitAllEnemyDrops
 th128::EndingCalcCallback
 th128::EndingImageLoadThread

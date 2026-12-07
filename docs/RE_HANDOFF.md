@@ -3,9 +3,9 @@
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. The latest
-checkpoint adds the complete card-effect manager source frontier, not an
-exact unit. The inventory is not proven complete; the native Windows
-product is not linked or runtime-validated.
+checkpoint adds the enemy integer getter and its XY-distance provider
+as source frontiers, not exact units. The inventory is not proven
+complete; the native Windows product is not linked or runtime-validated.
 
 ```bash
 git status --short --branch
@@ -78,6 +78,16 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 The canonical dispatcher receipt predates `035a390`; a stale receipt is not a
 byte verdict. `replay-exact-units.py --source` selects primary owners, **not**
 recursive support/header consumers. Check those separately for source changes.
+
+The adjacent `Enemy::GetIntVar` (`0x0041C950`,
+`src/EnemyGetIntVar.cpp`, `enemy-get-int-var`) now links with the owned
+92-entry table: **2,020/2,020 B / 192 fields**, **165** positioned,
+**82/92** table entries positioned. Start at the manager load in
+`-9949` (ECX instead of EDX) in `build/match-linked/EnemyGetIntVar`;
+simple local snapshots do not change the register sequence. The
+joined XY distance remains **45/52 B** without local alignment.
+Existing float getter and five GUI exact consumers all passed.
+[Integer getter proof](KNOWLEDGE_BASE.md#enemy-integer-variables-have-a-separate-92-entry-dispatch).
 
 ## Other hard owners and usable local baselines
 

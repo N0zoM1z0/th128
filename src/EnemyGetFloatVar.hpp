@@ -1,5 +1,7 @@
 #pragma once
 
+#include "AnmManager.hpp"
+
 namespace th128 {
 
 struct EgfVec3 {
@@ -64,18 +66,24 @@ struct EgfEnemy {
     float angle2;           // +0x127C
     float speed2;           // +0x1280
     float field1284;        // +0x1284
-    unsigned char pad1288[0x1404 - 0x1288];
+    unsigned char pad1288[0x12A8 - 0x1288];
+    AnmId primaryAnimation; // +0x12A8
+    unsigned char pad12AC[0x1404 - 0x12AC];
     int intRegs[4];         // +0x1404..+0x1410
     float floatRegs[8];     // +0x1414..+0x1430
-    unsigned char pad1434[8];
+    unsigned char pad1434[4];
+    int field1438;          // +0x1438
     float field143C;        // +0x143C
     unsigned char pad1440[0x5004 - 0x1440];
     int field5004;          // +0x5004
     unsigned char pad5008[0x50AC - 0x5008];
     unsigned int flags;     // +0x50AC
 
+    int GetIntVar(int varId);
     float GetFloatVar(int varId);
 };
+static_assert(offsetof(EgfEnemy, primaryAnimation) == 0x12A8, "primary animation ID offset");
+static_assert(offsetof(EgfEnemy, field1438) == 0x1438, "integer variable offset");
 
 extern EgfRng g_EgfRng;
 extern EgfPlayer *g_EgfPlayer;

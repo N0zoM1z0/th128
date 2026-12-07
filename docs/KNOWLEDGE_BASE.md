@@ -19558,6 +19558,54 @@ fields** in nine affected families. Debug-menu Update (1201/1228B) and the
 game-thread frame (1221/1227B) remain frontiers.
 [Scope and replay](../.analysis/cursor-set/affected-replay.log).
 
+## Enemy integer variables have a separate 92-entry dispatch
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `Enemy::GetIntVar`
+(`0x0041C950..0x0041D133`, `src/EnemyGetIntVar.cpp`) is now a complete
+source frontier. The one incoming address field at `0x004A2708` is in
+the enemy variable interface, alongside the existing float getter.
+The integer getter takes ECX and a stack variable ID and returns EAX.
+Its physical extent includes the 92 DWORDs at `0x0041CFC4`.
+
+The integer path is not a cast of the float getter. `-9962` replaces
+the receiver and falls into the actor-Y arm, `-9963` also reads the
+boss without a null guard, `-9961` resolves the primary animation ID
+at `+0x12A8` and returns the signed script index, and `-9988` reads
+the integer at `+0x1438` rather than the float at `+0x143C`. The
+`-9927` replay gate uses the gameplay pointer at `0x004B8954`, not
+the player position pointer. Unmapped IDs return zero.
+[Attested span and table](../.analysis/enemy-extension-opcodes/late-cohort-next/get-int-var-span.txt) ·
+[incoming reference](../.analysis/enemy-extension-opcodes/late-cohort-next/get-int-var-xrefs.txt) ·
+[case inventory](../.analysis/enemy-extension-opcodes/late-cohort-next/get-int-var-cases.txt).
+
+Keeping RNG and gauge providers callable on independent receivers in
+the probe restores three real receiver fields. Snapshotting the
+checked boss in `-9911` restores the load/test sequence. The cold link
+has a complete **2,020 B / 192-field** primary contribution, with
+**165** positioned field identities and **82/92** table destinations.
+Normalized instructions before `-9949` agree apart from replayed
+addresses and branch displacements. The first manager load picks ECX
+instead of EDX; subsequent manager and gameplay loads rotate through
+the wrong EAX/ECX/EDX sequence. Some absolute operands then change
+between the five-byte accumulator form and six-byte forms. Naming
+only the first manager or difficulty local is inert; hoisting one
+manager snapshot removes 28 independent manager fields. Strict replay
+rejects exhaustive fields.
+[Cold comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-cold-proof.txt) ·
+[scope log](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-header-scope.log).
+
+The real XY-distance provider (`0x0041EF70`) keeps ECX/EAX and
+reproduces the x87 arithmetic with a single rounding of the squared
+sum, not separate rounded deltas. It remains **45/52 B**: EBP-relative
+scratch replaces the original aligned ESP frame. The existing exact
+float getter still passes **2,392 B / 161 fields** and all five exact
+GUI consumers of the updated header still pass. In the new getter
+link, the rank, RNG float pair, resolver and VM lookup agree fully;
+`Rng::GetU32` keeps 149 B but its second game-flags field is three
+bytes early. The getter comparator alone is not proof of its providers.
+[Distance comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-distance-direct-distance.txt) ·
+[Provider comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-cold-providers.txt).
+
 ## Enemy squared distance and state-field setter (2026-12-03)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EmVec2DistSq` at 0x0041EF40

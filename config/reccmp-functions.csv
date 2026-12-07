@@ -560,6 +560,7 @@ EmEnemyMgr::DamageInCircle2,0x00417EF0,function
 th128::EnemyExtensionActor::OnSubHook,0x00417FE0,function
 th128::EnemyExtensionData::Dispatch,0x00417FF0,function
 th128::ZcEnemy::GetIntVarPtr,0x0041D140,function
+Enemy::GetIntVar,0x0041C950,function
 Enemy::GetFloatVar,0x0041D2C0,function
 th128::ZcEnemy::GetFloatVarPtr,0x0041DC20,function
 Enemy::SetTimeInterrupt,0x0041DE30,function
@@ -591,6 +592,7 @@ EmInterp2D::ClearDuration,0x0041EE30,function
 TransitionProgress<IbVec2>::EvalProgress,0x0041EE40,function
 AngleMath::Difference,0x0041EE90,function
 EmVec2DistSq,0x0041EF40,function
+th128::EgfVec3::DistanceTo,0x0041EF70,function
 EmGet4D33CC,0x0041EF60,function
 EmShort41E::Get,0x0041EFB0,function
 EmField5C::Set5C,0x0041EFC0,function
