@@ -1176,6 +1176,34 @@ suffix but does not recover the rectangle snapshot.
 [C2 array slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-offset-slots.log) ·
 [typed slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-center-offset-typed-slots.log).
 
+### Orbital motion scales the local X lane before rotation
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and
+`ApplyPosition` scale the cosine lane, not the sine lane. In both target
+ellipse paths the output address is `ESP+0x30` just before the `FromPolar`
+call. The target uses `RET 8`, so the output starts at `ESP+0x28` after
+return. `FromPolar` stores cosine first and sine second; the next `FMUL`
+uses `ESP+0x28`. The shared field still has its historical `ellipseScaleY`
+name; the name is not evidence for which lane it scales.
+[Attested owners and call edges](../.analysis/core-motion/ellipse-axis-target.txt).
+
+The corrected `src/CoreMathHelpers.cpp` bodies are **362/398 B** and
+**335/373 B** in the outlined Frame link, each with all 14 field identities.
+The rotation window grows from 89 to 91 B (target 108 B). Separating the
+scaled result or reordering the rotation expressions does not close that
+window. The entire **4,526 B / 135-field** `EnemyFrameData::Update`,
+ComposePosition, the pair step, quantizer and ECL peers are unchanged in
+this link. The motion owners still need the target's locally aligned
+`0x3C` frame and the remaining x87/store scheduling; there is no exact
+ledger change. The affected scope covers **61 units in 24 contexts**;
+all **20 existing exact units** replay with zero differences. The full
+18,784-byte dispatcher, Bullet EX and ECL Run preserve normalized parity.
+[Cold and scoped motion shapes](../.analysis/core-motion/ellipse-axis-cold-shapes.txt) ·
+[Rotation instructions](../.analysis/core-motion/ellipse-axis-ordered.txt) ·
+[Scoped result](../.analysis/core-motion/ellipse-axis-scope-result.txt) ·
+[Dispatcher](../.analysis/core-motion/ellipse-axis-dispatch-parity.txt) ·
+[Other caller parity](../.analysis/core-motion/ellipse-axis-consumer-parity.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in

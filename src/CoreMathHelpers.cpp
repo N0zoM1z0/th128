@@ -180,7 +180,7 @@ void CoreMotionState::StepPosition()
     {
         CoreFloat2 local;
         local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle))), radius);
-        local.y *= ellipseScaleY;
+        local.x *= ellipseScaleY;
         float ea = ellipseAngle;
         float s = sinf(ea);
         float c = cosf(ea);
@@ -214,7 +214,7 @@ void CoreMotionState::ApplyPosition()
     {
         CoreFloat2 local;
         local.FromPolar(CoreNormalizeAngle(CoreNormalizeAngle(CoreShortestAngleDiff(angle, ellipseAngle))), radius);
-        local.y *= ellipseScaleY;
+        local.x *= ellipseScaleY;
         float ea = ellipseAngle;
         float s = sinf(ea);
         float c = cosf(ea);
