@@ -22437,6 +22437,46 @@ and two branch operands with verified destinations. The operand reads,
 threshold tests and stores need no further reordering in this case.
 [Full case audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/steering-141-owner-audit.txt).
 
+### The dispatcher already links the target steering leaf bodies
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the current `EnemyExtension` graph
+contains the 182-byte `EclRunContext::GetFloatArg` and the 19/19/52-byte
+`EmInterp2D` velocity setters and reset. All four bodies agree with the
+attested targets after replaying their complete fields, including the
+getters' two conversion calls and the reset's speed field. The getter
+register swaps and omitted EAX reloads in `0x12D`, `0x135` and `0x145`
+are therefore caller-side differences in this link. Replacing these
+providers would not fix a different leaf implementation.
+[Leaf comparison](../.analysis/enemy-extension-opcodes/steering-publish-next/provider-parity.txt).
+
+Preserve the aggregate publication. Reversing `0x131`'s start/end copies
+raises ordered instruction coverage from 465 to 481 B, but worsens its
+29-byte publication block from **8 to 22** ordinary differences when
+aligned after the missing two-byte receiver move. It keeps all field and
+table coordinates and does not improve the whole-owner byte delta.
+Per-lane copies in `0x135`, `0x12D` or `0x145` can leave their own widths
+unchanged while extending the distant `0x101` spawn from 362 to 396 B:
+VC10 stops sharing the last negative-operand route and adds its pop path.
+Explicitly sharing that negative entry gives **600/503 B** relative and
+absolute arms instead of **729/362 B**, regardless of whether the shared
+label is placed before or after the absolute arm. Sharing the whole last
+lookup also loses one field. These controls are not source improvements.
+[Endpoint audit](../.analysis/enemy-extension-opcodes/steering-publish-next/goal-order-proof.txt) ·
+[whole-owner deltas](../.analysis/enemy-extension-opcodes/steering-publish-next/full-normalized-summary.txt) ·
+[spawn layout](../.analysis/enemy-extension-opcodes/steering-publish-next/spawn-layout.txt).
+
+In `0x113`, narrowing the decoded interrupt into a **short local** rather
+than casting on the call expression restores the target's `MOVZX EAX,AX`
+at `+0x1E` and the complete 46 B case after replaying three fields and
+mapping the shared exit. It still starts three bytes late, inherited
+from `0x114` (**107/104 B**). Widening `0x113` shrinks the `0x192`
+alignment island by three bytes; the downstream loss of positions comes
+from an independent 5 B contraction of `0x25A`, not the interrupt move.
+The scalar-ID `0x114` control does not balance the whole graph. Do not
+adopt the standalone short-local control with those regressions.
+[Interrupt proof](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-proof.txt) ·
+[extent deltas](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-layout.txt).
+
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 
 JP 1.00a `Dispatch` / VC10 RTM `/GL`: adding only the real `Apply3DView`

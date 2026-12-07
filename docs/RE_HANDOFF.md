@@ -24,9 +24,9 @@ VC10 RTM with the [shared runtimes](SHARED_TOOLS.md). Keep heavy work serial.
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`, unit
 `enemy-extension-dispatch`): **18,784/18,784 B**, **405/838** positioned fields,
-**72/155** positioned main-table destinations. The latest local image is
-`build/wip/enemy-dispatch-mature-type-consumers/EnemyExtension`. Its
-strict scoped result rejects exhaustive fields; equal size is not exactness.
+**72/155** positioned main-table destinations. Use the newer scoped image
+`build/wip/ecl-root-word-consumers/EnemyExtension`. Its strict comparison
+rejects exhaustive fields; equal size is not exactness.
 
 - `0x131` is **545/547 B** at `+0x155A` with **16/18** positioned fields
   (was 4/18). Keep the chosen-angle and chosen-speed spills, nested mirror,
@@ -39,13 +39,13 @@ strict scoped result rejects exhaustive fields; equal size is not exactness.
   relinks kept all five exact units and shoot-one, EX and ECL Run peer parity.
 - **Next:** recover the saved instruction slot (`ESP+0x14` vs `+0x18`) and
   independent receiver reloads in `0x135/137`, `0x138/139`, `0x141/143`.
-  The setters themselves are 19 B and preserve EAX; VC10 eliminates the
-  reload late. Link order and inlining the seed did not recover it. Keep the
-  `0x145/146` nine positioned fields and the `0x12D/12F` 11/13 case-relative
-  fields. The exact-width `0x100/118` spawn has five ordinary stack-byte
-  differences after field replay; the traced scalar polar control removes
-  all five but degrades `0x131` and moves the shared exit.
-  [Stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
+  The current getters and setters match the complete target leaf bodies;
+  the reload is removed late in the caller. Keep `0x145/146`'s nine fields
+  and `0x12D/12F`'s 11/13. Per-lane copies elsewhere can lose the 362 B
+  `0x101` shared decode; explicit shared labels did not preserve its layout.
+  The `0x100/118` spawn still has five stack-byte residuals. See
+  [leaf and publication audit](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies)
+  and [stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
 - The mature volley now keeps the target's second cursor at bullet Z.
   It is **319/293 B** in the maintained context. The private existing
   angle-provider probe removes downstream alignment and yields 293 B with
