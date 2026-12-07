@@ -18,6 +18,13 @@ inline ViewVector AddViewVectors(const ZunVec3 &a, const ZunVec3 &b)
 {
     return ViewVector(a.x + b.x, a.y + b.y, a.z + b.z);
 }
+
+inline ViewVector GetViewParentTranslation(const AnmVm *parent)
+{
+    return AddViewVectors(
+        AddViewVectors(parent->secondaryPosition, parent->position),
+        parent->alternatePosition);
+}
 }
 
 void __stdcall BuildAnmVmViewCornersMode0(
@@ -70,9 +77,8 @@ void __stdcall BuildAnmVmViewCornersMode0(
     case 0:
     {
         float top = (vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y) - halfH;
-        top = (float)floor((double)top);
-        tl->y = tr->y = top;
-        bl->y = br->y = top + h;
+        tl->y = tr->y = (float)floor((double)top);
+        bl->y = br->y = tl->y + h;
         break;
     }
     case 1:
@@ -91,18 +97,10 @@ void __stdcall BuildAnmVmViewCornersMode0(
 
     if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        *tl += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *tr += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *bl += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *br += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
+        *tl += GetViewParentTranslation(vm->parentVm);
+        *tr += GetViewParentTranslation(vm->parentVm);
+        *bl += GetViewParentTranslation(vm->parentVm);
+        *br += GetViewParentTranslation(vm->parentVm);
     }
 
     tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
@@ -175,18 +173,10 @@ void __stdcall BuildAnmVmViewCornersMode23(
 
     if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        *tl += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *tr += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *bl += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
-        *br += AddViewVectors(
-            AddViewVectors(vm->parentVm->secondaryPosition, vm->parentVm->position),
-            vm->parentVm->alternatePosition);
+        *tl += GetViewParentTranslation(vm->parentVm);
+        *tr += GetViewParentTranslation(vm->parentVm);
+        *bl += GetViewParentTranslation(vm->parentVm);
+        *br += GetViewParentTranslation(vm->parentVm);
     }
 
     tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;

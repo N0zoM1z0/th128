@@ -18200,15 +18200,22 @@ real ANM context, which naturally emits the target's 64-byte stack alignment;
 the two-TU probe alone emits 1101B. DrawEntry is now **2356/2296B**, with all
 83 address fields resolved and 2144 complete normalized byte differences.
 
-The best next source model is private `anm-view-parent-getter`: a small
-inline parent-position getter and chained Y-anchor stores yield complete
-**1209B / 44 differences** and **1020B / 34 differences** in the genuine
-AnmCore context. Both residuals are x87 operand-order differences. Returning
-vector fields individually worsens the combined mode-0 result to 76;
-changing the vector inheritance model alone leaves 56 mode-2/3 differences.
-Encapsulating the whole corner translation is not inlined under `/Ob1` and
-introduces four calls per owner (774B/628B); do not force it with attributes
-or a profile change. Keep the getter control for a future complete match.
+The parent-position getter and chained Y-anchor stores now give complete
+**1209B / 44 differences** and **1020B / 34 differences** in the cold
+AnmCore context. The one mode-2/3 field and the three mode-0 fields all
+retain their target positions, types and bindings. The first ordinary
+mismatches are at `+0x307` and `+0x274` respectively; the remaining
+x87 differences still reject both owners. The standalone mode-0 probe
+is only 1107 B, so it does not establish its real caller-frame layout.
+[Cold context measurements](../.analysis/anm-view-mode23-next/paired-corners-cold-result.txt) ·
+[Mode-0 boundary](../.analysis/anm-view-mode23-next/mode0-target-review.txt) ·
+[Scoped replay](../.analysis/anm-view-mode23-next/parent-translation-relinks.log).
+
+Returning vector fields individually worsens the combined mode-0 result
+to 76; changing the vector inheritance model alone leaves 56 mode-2/3
+differences. Encapsulating the whole corner translation is not inlined
+under `/Ob1` and introduces four calls per owner (774B/628B); do not force
+it with attributes or a profile change.
 
 Evidence: `.analysis/anm-view-stdcall/canonical-results.json`,
 `canonical-replay.log`, `wrappers-target.txt`, `late-results.json`,
@@ -18288,11 +18295,11 @@ model. Evidence: `.analysis/anm-view-scalar-add/`,
 `.analysis/anm-view-typed-corners/` and their observations in
 `.analysis/anm-view-typed/`.
 
-In the current standalone and ANM Update link contexts, Mode23 still
-owns 1,020 B and replays its only field (binary64 half at `+0x5E`). All
-46 ordinary differences are thirteen commuted `FLD`/`FADD` pairs in the
-parent translation and corner-add path, not missing register inputs or
-an extent gap. Snapshotting each parent through a named pointer retains
+Before adopting the parent getter, both the standalone and ANM Update
+contexts owned 1,020 B and replayed the only field (binary64 half at
+`+0x5E`). All 46 ordinary differences were thirteen commuted `FLD`/`FADD`
+pairs in the parent translation and corner-add path, not missing register
+inputs or an extent gap. Snapshotting each parent through a named pointer retains
 46 differences; the two explicit vector constructors give 44, with
 changes in which pairs match. Adding the final corner as a materialized
 vector grows the owner to 1,092 B. None is retained.

@@ -115,6 +115,14 @@ COFF exact units affected by the fan change.
   branches. The byte test preserves the case sizes, all call identities,
   and both switch tables; word-mask controls merge the 56/100 timer tail.
   [Target and link evidence](KNOWLEDGE_BASE.md#anm-opcode-100-uses-the-high-byte-of-the-operand-mask).
+- **Corner providers:** the shared parent-translation getter recovers
+  mode 0's 1209 B extent in AnmCore and lowers mode 2/3's residual to 34 B.
+  All four linked field positions are correct; x87 scheduling still blocks
+  both. Cold Update bytes, fields and both tables are unchanged. Three
+  cold linked builds and 29 private relinks preserve all 96 affected exact
+  units; the three normal-COFF probes remain frontiers.
+  [Cold measurements](../.analysis/anm-view-mode23-next/paired-corners-cold-result.txt) ·
+  [Scoped replay](../.analysis/anm-view-mode23-next/parent-translation-relinks.log).
 - **607-byte scale helper:** the typed pair member return recovers the
   extent and three of four field positions in `anm-vm-transition-vector2`;
   the `3.0` load is two bytes late and the frame is `0x2C/0x28`. Both large
