@@ -378,8 +378,8 @@ int EnemyAfterScriptOwner::FireVolleyFromMatureBullets()
     {
         if ((bullet->flags & 1U) != 0 && bullet->state == 1)
         {
-            const BulletLaunchIdentity &identity = *reinterpret_cast<const BulletLaunchIdentity *>(bullet->unknown11AC);
-            if ((identity.type == 0x17 || identity.type == 0x19) && bullet->age.current >= 30)
+            const short type = reinterpret_cast<const BulletLaunchIdentity *>(bullet->unknown11AC)->type;
+            if ((type == 0x17 || type == 0x19) && bullet->age.current >= 30)
             {
                 if (enemy->shooterOrigins[0].z > static_cast<double>(0.9f))
                 {
