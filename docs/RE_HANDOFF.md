@@ -46,14 +46,14 @@ rejects exhaustive fields; equal size is not exactness.
   The `0x100/118` spawn still has five stack-byte residuals. See
   [leaf and publication audit](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies)
   and [stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
-- The 46 B `0x113` interrupt is locally recovered with a `short` and
-  `AnmId` snapshot, but starts three bytes late. Reading the returned
-  `.id` in `0x114` recovers its 104 B and `[EAX]` read, but adds a 4 B
-  stack color and widens the frame to `0x478`, displacing the laser arms.
-  Check `0x110`'s ignored `CreateVm` result and other hidden-result slots
-  before more publication rewrites. The real factory alone recovers its
-  `ESP+0x28` scratch and arm width but specializes away flags and moves
-  the indicator ABI. [Stack trace and provider controls](KNOWLEDGE_BASE.md#a-direct-id-read-closes-0x114s-width-but-widens-the-dispatcher-frame).
+- Private `build/wip/enemy-dispatch-steering-result-discard-named` names
+  `0x110`'s discarded `CreateVm` result. It keeps the `0x470` frame and
+  recovers `0x114`'s entry, 104 B, `[EAX]` ID read and `ESP+0x6C` result.
+  Investigate the new one-byte `0x112` contraction: it leaves `0x113`
+  one byte early and selects ESI for the ID instead of EDX. Laser
+  coordinates survive, but two X additions flip operands and only
+  344/838 fields are positioned. Simple sum/order rewrites do not fix
+  this; keep the baseline. [Stack and call evidence](KNOWLEDGE_BASE.md#a-direct-id-read-closes-0x114s-width-but-widens-the-dispatcher-frame).
 - The mature volley now keeps the target's second cursor at bullet Z.
   It is **319/293 B** in the maintained context. The private existing
   angle-provider probe removes downstream alignment and yields 293 B with

@@ -22521,6 +22521,35 @@ has **840** decoded fields and the laser arms start `0x50` late. This is
 not a replacement for the maintained recipe.
 [Provider and combined controls](../.analysis/enemy-extension-opcodes/steering-publish-next/factory-proof.txt).
 
+Naming the discarded `CreateVm` result in `0x110` instead lets the integer
+snapshot and short interrupt keep the **`0x470` frame / 18,784 B / 838
+fields** in the anchor link. `0x114` is back at the target `+0xE73`, with
+104 B, all three fields positioned and the hidden pointer at `ESP+0x6C`.
+`0x106`'s result slot also moves to the target `+0x64`. Now `0x112`, not
+`0x114`, is responsible for the interval drift: its compact manager load
+shortens it to **96/97 B** and leaves the 46 B interrupt one byte early.
+`0x113` also encodes its ID in ESI instead of EDX. All four laser entries
+stay in place, but `0x263/266` swap their fixed-origin X `FLD/FADD` inputs.
+The private owner has **344/838** positioned fields and **67/155** main
+entries. Spelling out `0x112`'s resource index or adding a local script
+shifts the shared `0x101` decode and does not restore the lost byte.
+Reversing the laser X sums is inert; staging both X sums also changes
+`0x25B` and does not restore the protected pair.
+[Named result](../.analysis/enemy-extension-opcodes/steering-publish-next/result-discard-proof.txt) ·
+[`0x112` schedules](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-112-next.txt) ·
+[protected slices](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-protected-edges.txt) ·
+[X controls](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-laser-proof.txt).
+
+Adding the existing typed scene-mesh probe to the real factory link
+restores all four stack words and the EAX position in `0x110`. The result
+LEA is `+0x2C` instead of `+0x28` and the call is two bytes early. Making
+the animation finalizer edge explicit removes the two duplicate fields
+but puts the shared body in the `0x112` interval rather than inside
+`0x103`. Neither provider control is retained.
+[Typed call](../.analysis/enemy-extension-opcodes/steering-publish-next/factory-typed-proof.txt) ·
+[shared finalizer](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-shared-verified.txt) ·
+[strict named-result verdict](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-named-strict.txt).
+
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 
 JP 1.00a `Dispatch` / VC10 RTM `/GL`: adding only the real `Apply3DView`
