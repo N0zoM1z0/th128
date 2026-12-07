@@ -484,10 +484,13 @@ output **EBX**. With the existing exact-context probe, the member retains
 all 721 bytes and 19 fields; an anchor-only build changes it to 724 B.
 Binding real `ZunTimer::Increment`, `g_TimeScale` and the actual easing
 body instead restores 721 B and all field coordinates, but retains
-40 ordinary differences in output-store and EDI-restore scheduling.
+42 ordinary byte differences in output-store and EDI-restore scheduling.
 Isolating each binding shows that real time scale and timer increment
 preserve all 721 bytes; it is the actual easing body that changes the
-schedule. That link's Update is **13,608 B / 460 fields**, preserving
+schedule. The public easing body itself replays **728 B / 35 fields**
+with zero differences in the real-provider link. Moving it into a separate
+LTCG TU leaves all 42 color-step differences. That link's Update is
+**13,608 B / 460 fields**, preserving
 48/56/63/78/100 call positions. Contiguous corners move the result buffer
 from `ESP+0x74` to target `+0x24`, but regress the last calls of 48 and 56.
 Keep it private until the production bindings preserve the exact provider
@@ -495,6 +498,8 @@ without the diagnostic caller or its stub services.
 [Caller/provider comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-proof.txt) ·
 [Service isolation](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-isolate-proof.txt) ·
 [Remaining real-provider bytes](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-ordinary.txt) ·
+[Public easing replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-easing-parity.txt) ·
+[Separate easing TU and aggregate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-schedule-proof.txt) ·
 [Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
 
 ## ANM wait scan belongs inside the script loop
@@ -22680,6 +22685,15 @@ Reversing the laser X sums is inert; staging both X sums also changes
 [`0x112` schedules](../.analysis/enemy-extension-opcodes/steering-publish-next/anim112-adjusted-base-local.txt) ·
 [protected slices](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-protected-edges.txt) ·
 [X controls](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-laser-proof.txt).
+
+Naming `0x112`'s return value is not the missing lifetime. In the newer
+ANM-consumer link, a named value keeps the `+0xF27` entry and `0x470`
+frame, but leaves the compact manager load unchanged. It switches the
+output from `[EAX]` to `ESP+0x10`, yielding **98/97 B** and putting
+`0x113` one byte late. A const reference or recomputing the indexed
+publication also displaces `0x114` by 34 bytes. Keep the direct assignment.
+[Local instructions](../.analysis/enemy-extension-opcodes/steering-publish-next/anim112-result-local.txt) ·
+[Complete owner comparison](../.analysis/enemy-extension-opcodes/steering-publish-next/anim112-result-proof.txt).
 
 Adding the existing typed scene-mesh probe to the real factory link
 restores all four stack words and the EAX position in `0x110`. The result
