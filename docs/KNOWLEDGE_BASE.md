@@ -738,10 +738,10 @@ publication recover the first **119 B**, with the timer call at `+0x13` and
 time-scale field at `+0x44`. The mode-17 body is positioned as well.
 
 The widened Hermite calculation still differs: the binary64 `3.0` field is
-five bytes early and the call at `+0x130` still reaches the separate 736 B
-ECL easing body rather than the exact 728 B `EaseTransition`. The 329 B
-control sinks widening into mode 8 but misplaces the easing call. Do not
-promote this helper on size or merge its manifest with the ANM owner.
+five bytes early and the call at `+0x130` reaches the separate ECL easing
+body. It was 736 B at this checkpoint. The 329 B control sinks widening
+into mode 8 but misplaces the easing call. Do not promote this helper on
+size or merge its manifest with the ANM owner.
 The complete **7,141 B** ECL runner, all 180 fields, jump table and selector
 are unchanged. `RunAllContexts`, `CallSub` and the exact async allocator
 also retain full parity. The enemy extension dispatcher, Bullet EX and
@@ -751,6 +751,21 @@ private relinks retained all 18 affected exact units.
 [Cold proof](../.analysis/ecl-run-continuation/linear-scalar-cold-proof.txt) ·
 [Scoped replay](../.analysis/ecl-run-continuation/linear-scalar-scope.log) ·
 [Consumer parity](../.analysis/ecl-run-continuation/linear-scalar-consumer-parity.txt).
+
+Both ECL easing callers guard the zero-based index to `0..15`. Recording
+that precondition removes the unreachable default path, and the live
+ECL easing body now agrees with **728 B and all 35 fields**, including all
+sixteen local table destinations and the literal payloads. This is support
+parity for the already exact target `0x0046B190`, not another match or a
+unification of the ECL and ANM symbols. Widening the duration to binary64
+before division also preserves the scalar's pinned `FIDIV` and binary32
+result spill without narrowing the integer denominator first. Its Hermite
+residuals and the full runner's remaining differences are unchanged. One
+cold context and 20 private relinks again retained all 18 affected exact
+units without altering the large dispatcher or Bullet EX owners.
+[Easing comparison](../.analysis/ecl-run-continuation/linear-scalar-bounded-ease-cold-proof.txt) ·
+[Scoped replay](../.analysis/ecl-run-continuation/linear-scalar-ease-scope.log) ·
+[Consumer parity](../.analysis/ecl-run-continuation/linear-scalar-bounded-ease-consumer-parity.txt).
 
 ## Bullet EX and the ECL interpreter share the real scalar reset
 

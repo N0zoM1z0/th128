@@ -23,6 +23,8 @@ inline EmVec2 ScaleFramePair(const EmVec2 &value, float weight) {
 
     float __stdcall EaseEclScalar(unsigned int modeIndex, float t)
     {
+        // Both callers check the index before entering the easing table.
+        __assume(modeIndex < 16U);
         switch (modeIndex)
         {
         case 0: return t * t;
@@ -120,7 +122,7 @@ inline EmVec2 ScaleFramePair(const EmVec2 &value, float weight) {
         case 7:
             return t;
         }
-        return t;
+        __assume(0);
     }
 
 }
@@ -201,7 +203,7 @@ __declspec(noinline) float EclRunInterpScalar(EclRunInterp *interp) {
     }
 
     // The target rounds the timer ratio before evaluating Hermite terms.
-    const float t = EclScalarTimer(*interp).currentF / (float)interp->duration;
+    const float t = static_cast<float>(EclScalarTimer(*interp).currentF / (double)interp->duration);
     const double u = t;
     if (mode == 8) {
         const double minusOne = u - 1.0;
