@@ -297,6 +297,31 @@ units replay with zero differences.
 [Peer controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/position-transition-peer-results.txt) ·
 [Stack slots](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-stack-census.txt).
 
+### Bytewise secondary color snapshot restores the cursor slot
+
+JP TH128 v1.00a, VC10 RTM `/GL`: opcode 78 reads the three current
+color bytes before resolving R/G/B and duration. A packed operand record
+and a bytewise snapshot replace the shifts on the packed color word.
+The first resolver returns to `+0x29`, and the arm shrinks from **199 to
+178 B** (target 159). The remaining green result is spilled on the stack;
+the original keeps it in EBX across the blue resolver. The red direct path
+also reads one byte instead of the target's full dword. Keeping a full
+red local in the tested spellings changes the frame or branch shape.
+
+The cold owner is **13,592/13,604 B**, with all 460 fields by count and
+all 286 direct-call identities. It keeps opcode 48's six call positions,
+56/59/60's layouts by width and call position, and the wait/alpha/allocation
+arms. The snapshot at `+0x94` returns to `ESP+0x18`; the frame is still
+`0xCC/0xEC`, and the physical VM/cursor roles are wrong. A three-byte
+`memcpy` can shorten 78 to 161 B, but loses half of 48's matched call
+offsets. The narrow-red copy has the right cursor slot at 166 B but
+combines the target's first two byte loads and misses all five call
+positions. Neither copy is retained.
+
+[Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-cold-proof.txt) ·
+[Lane controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-relative-layout-results.txt) ·
+[Instruction comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-role-diff.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame

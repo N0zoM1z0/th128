@@ -72,22 +72,23 @@ slices; retain the current shape while tracing the shared spill slot.
 ## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,612/13,604 B**, **460/460 fields by count**,
+`anm-vm-update-frame`) is **13,592/13,604 B**, **460/460 fields by count**,
 with a **0xCC/0xEC** frame. Packed XYZ reads and aggregate copies in
-48/56 recover 48's **335 B and all six resolver offsets**, with no loss
-of positioned case-relative fields. Strict comparison still rejects the
-extent. One cold context and 78 private relinks preserved all 149 affected
-linked exact units.
-[Cold/private Update proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-cold-proof.txt) ·
-[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-scope.log).
+48/56 recover 48's **335 B and all six resolver offsets**. Opcode 78's
+bytewise color snapshot restores the cursor slot and its first resolver
+position. Strict comparison still rejects the extent. One cold context
+and 78 private relinks preserved all 149 affected linked exact units.
+[Cold XYZ proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-cold-proof.txt) ·
+[Cold color proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-cold-proof.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-cold-scope-rest.log).
 
 - **Effect initializer controls the cursor allocation.** The advancing
   perimeter pointer in `StartEffect10` produces its target EBX receiver,
   the cursor snapshot at `+0x94`, both wait timer offsets and seven target
   float arithmetic widths. The switch gains 17 positioned entries. The
-  VM/cursor pair is still EBX/EDI instead of EDI/ESI. The snapshot
-  remains at `+0x94`, but the XYZ copies move its slot from `ESP+0x18`
-  to `ESP+0x14`.
+  VM/cursor pair is still EBX/EDI instead of EDI/ESI. The bytewise
+  color snapshot in 78 puts the `+0x94` spill back at `ESP+0x18`,
+  where it was before the XYZ copies.
   [Provider evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 
 - **Alpha and view-angle order:** 58, 79 and 113 resolve targets before
@@ -143,9 +144,11 @@ linked exact units.
   [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
 - **Frame lead:** adding the opcode-100 destination copy reaches `0xDC`
   and recovers 56's 333 B and five call offsets, but costs three positioned
-  calls in 48. Keep 48/56 while isolating the opcode-100 mask and reference
-  lifetimes. The target shares its corner buffer between 98 and the
-  post-script tail; typed-array reuse alone shrinks the frame.
+  calls in 48. A typed 16-bit mask in 100 still merges the two timer resets;
+  separate reference copies move the frame but not the mask schedule.
+  The target shares its corner buffer between 98 and the post-script tail;
+  typed-array reuse alone shrinks the frame.
+  [Mask and reference controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/wide-view-record-results.txt) ·
   [Frame and corner evidence](KNOWLEDGE_BASE.md#anm-view-corner-storage-and-raw-transition-copies-affect-different-parts-of-the-frame).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor

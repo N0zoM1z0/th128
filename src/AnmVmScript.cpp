@@ -116,6 +116,14 @@ namespace
         unsigned int mode;
         float goal;
     };
+
+    struct AnmVmColorRecord
+    {
+        AnmVmInstructionHeader header;
+        int duration;
+        unsigned char mode, padding[3];
+        int blue, green, red;
+    };
 #pragma pack(pop)
 
     __forceinline const unsigned char *InstructionBytes(const AnmVmInstructionHeader *instruction)
@@ -1974,22 +1982,24 @@ AnmVmUpdateWaitScan:
 
     case 78:
     {
-        const unsigned char sourceBlue = (unsigned char)secondaryColor;
-        const unsigned char sourceGreen = (unsigned char)(secondaryColor >> 8);
-        const unsigned char sourceRed = (unsigned char)(secondaryColor >> 16);
-        const unsigned char targetAlpha =
-            (unsigned char)IntegerSource(*this, instruction, 24, 0x10U);
-        const unsigned char targetGreen =
-            (unsigned char)IntegerSource(*this, instruction, 20, 8U);
-        const unsigned char targetBlue =
-            (unsigned char)IntegerSource(*this, instruction, 16, 4U);
-
-        const unsigned char target[3] = {targetAlpha, targetGreen, targetBlue};
-        const unsigned char current[3] = {sourceBlue, sourceGreen, sourceRed};
-        SetSecondaryColorTransition(
-            current, target,
-            IntegerSource(*this, instruction, 8, 1U),
-            InstructionBytes(instruction)[12]);
+        const AnmVmColorRecord &op = *reinterpret_cast<const AnmVmColorRecord *>(instruction);
+        const unsigned char *source = reinterpret_cast<const unsigned char *>(&secondaryColor);
+        const unsigned char current[3] = {source[0], source[1], source[2]};
+        const unsigned char red = static_cast<unsigned char>(
+            (op.header.flags & 0x10U) != 0 ? ResolveIntegerOperand(op.red) : op.red);
+        int green;
+        if ((op.header.flags & 8U) != 0)
+            green = ResolveIntegerOperand(op.green);
+        else
+            green = op.green;
+        const int blue = (op.header.flags & 4U) != 0 ? ResolveIntegerOperand(op.blue) : op.blue;
+        const unsigned char target[3] = {
+            red,
+            static_cast<unsigned char>(green),
+            static_cast<unsigned char>(blue)
+        };
+        const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
+        SetSecondaryColorTransition(current, target, duration, op.mode);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
     }
