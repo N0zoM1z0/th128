@@ -13408,6 +13408,17 @@ peer nor bullet EX uses a displayed 64-bit stack operand. The frame
 difference is not evidence that the shooter packet needs a `double` member.
 [Frame observation](../.analysis/bullet-ex-dispatch/ex-peer-frame-alignment.txt).
 
+The existing `OpusWave07` address-taken probe provides a diagnostic control:
+its pinned support object restores the angle provider's ECX argument and
+complete exact 108-byte body in the EX link. `ShootEnemyVolley` changes to
+ECX at that call but remains 140/147 B with no aligned frame. EX remains
+3,796 B with the same 84 field positions and one `NormalizeAngle` call.
+Only the five angle-argument LEA bytes change from EAX to ECX; shoot-one is
+unchanged. Restoring the angle ABI alone does not explain the EX frame or
+merged call. The artificial probe is not part of the maintained recipe.
+[ABI control](../.analysis/bullet-ex-dispatch/ex-angle-abi-proof.txt) ·
+[Field and byte delta](../.analysis/bullet-ex-dispatch/ex-angle-abi-relative.txt).
+
 ### Shoot-one copies raw XYZ and rereads the point-blank radius
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `ShootSingleEnemyBullet` (`0x004091F0`)
