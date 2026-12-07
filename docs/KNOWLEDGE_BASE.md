@@ -6642,11 +6642,24 @@ stdcall grid provider. Indexing the pool kept the size but lost the
 independent bullet-base spill entirely. A separate HUD return was inert;
 reading Y in the selected hysteresis branch removed its spill but still
 emitted only two cookie calls.
+The maintained swept-laser walk now keeps the laser pointer at
+`ESP+0x1C` and reloads its length at the miss latch instead of caching
+the length as a double. The separate positive-length entry test keeps
+its zero constant field; the latch compares the reloaded binary32
+length against the new distance. Its **81 B** agree except **11 stack
+displacement bytes** after checking both constants and both edges.
+The frame, thresholds, 66 direct-call identities, 53 B mask arms and
+all 16 checked peers survive. This removes 16 B of different sweep
+code, so the maintained build is **4,384/4,540 B** with the table
+156 B early, not closer by size. [Latch proof](../.analysis/freeze-manager-next/sweep-kept-normalized.txt) ·
+[Peer replay](../.analysis/freeze-manager-next/update-sweep-kept-proof.txt).
+
 Next recover the split bullet and point cursors: Update carries the
-manager at `ESP+0x24` rather than `+0x34`, and `ESI` hoists the point
-bias before the policy test. Preserve the 18 real grid calls and local
-arm equality. This is a source checkpoint, not exact credit or a native
-product.
+manager at `ESP+0x28` rather than `+0x34`, and `ESI` hoists the point
+bias before the policy test. The sweep uses sample/delta/distance slots
+`+0x50/+0x5C/+0x20`, vs target `+0x28/+0x48/+0x10`. Preserve both
+nine-call grid cohorts, the guarded sweep and local arm equality.
+This is a source checkpoint, not exact credit or a native product.
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 

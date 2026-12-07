@@ -217,19 +217,22 @@ int CardEffectCalcView::Update()
 
 scanLasers:
     manager->flags &= ~4U;
-    g_CardLaserMgr->cur = g_CardLaserMgr->head;
-    while (FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(g_CardLaserMgr->cur)) {
+    CardLaserMgrMini *lasers = g_CardLaserMgr;
+    CardLaserNode *cursor = lasers->head;
+    lasers->cur = cursor;
+    while (cursor != 0) {
+        FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(cursor);
         if (laser->freezeExclusion == 0) {
             FreezeSweepPoint sample, delta;
             sample.SetPolar(laser->angle, laser->length);
+            sample.z = 0.0f;
             sample.x += laser->position.x;
             sample.y += laser->position.y;
-            sample.z = 0.0f;
             float distance = 0.0f;
             delta.SetPolar(laser->angle, 32.0f);
             delta.z = 0.0f;
 
-            while (distance < laser->length) {
+            if (0.0 < laser->length) do {
                 const int x = (int)((sample.x + 192.0) / 48.0);
                 const int y = (int)(sample.y / (double)44.8f);
                 if ((unsigned int)x > 7 || y < 0 || y >= 10)
@@ -307,11 +310,15 @@ scanLasers:
 
                 sample += delta;
                 distance += 32.0f;
-            }
+            } while (distance < laser->length);
         }
-        // Reread the shared cursor: called services may change the list.
-        if (g_CardLaserMgr->cur != 0)
-            g_CardLaserMgr->cur = g_CardLaserMgr->cur->next;
+        // The handlers can change the published list cursor.
+        CardLaserMgrMini *currentLasers = g_CardLaserMgr;
+        CardLaserNode *current = currentLasers->cur;
+        if (current == 0)
+            break;
+        cursor = current->next;
+        currentLasers->cur = cursor;
     }
 
     int survivingAreas = 0;
