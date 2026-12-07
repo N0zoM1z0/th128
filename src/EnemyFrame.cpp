@@ -326,8 +326,9 @@ int EnemyFrameData::Update() {
         if (meshRadius < meshRadiusGoal)
             meshRadius = (float)((double)g_TimeScale * 2.0 + meshRadius);
         const float extent = (float)((double)radius * 2.0 + 40.0);
-        mesh->SetRectangle((float)((double)current.pos.x - radius - 20.0),
-            (float)((double)current.pos.y - radius - 20.0), extent, extent);
+        const CoreFloat3 rectangleOrigin = motion.pos;
+        mesh->SetRectangle((float)((double)rectangleOrigin.x - radius - 20.0),
+            (float)((double)rectangleOrigin.y - radius - 20.0), extent, extent);
         const CoreFloat3 center = {
             (float)((double)current.pos.x + 128.0 + 192.0),
             (float)((double)current.pos.y + 16.0), current.pos.z
