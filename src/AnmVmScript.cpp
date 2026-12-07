@@ -2734,11 +2734,14 @@ AnmVmUpdateAfterScript:
     if (vm->colorTransition.duration != 0)
     {
         int temporary[3];
-        const int *value = InterpolateColorVector(&vm->colorTransition, temporary);
+        InterpolateColorVector(&vm->colorTransition, temporary);
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->color);
-        channels[0] = (unsigned char)value[0];
-        channels[1] = (unsigned char)value[1];
-        channels[2] = (unsigned char)value[2];
+        const unsigned char lane2 = static_cast<unsigned char>(temporary[2]);
+        const unsigned char lane1 = static_cast<unsigned char>(temporary[1]);
+        const unsigned char lane0 = static_cast<unsigned char>(temporary[0]);
+        channels[2] = lane2;
+        channels[1] = lane1;
+        channels[0] = lane0;
     }
 
     if (effectTransition.duration != 0)
@@ -2780,11 +2783,14 @@ AnmVmUpdateAfterScript:
     if (vm->secondaryColorTransition.duration != 0)
     {
         int temporary[3];
-        const int *value = InterpolateColorVector(&vm->secondaryColorTransition, temporary);
+        InterpolateColorVector(&vm->secondaryColorTransition, temporary);
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->secondaryColor);
-        channels[0] = (unsigned char)value[0];
-        channels[1] = (unsigned char)value[1];
-        channels[2] = (unsigned char)value[2];
+        const unsigned char lane2 = static_cast<unsigned char>(temporary[2]);
+        const unsigned char lane1 = static_cast<unsigned char>(temporary[1]);
+        const unsigned char lane0 = static_cast<unsigned char>(temporary[0]);
+        channels[2] = lane2;
+        channels[1] = lane1;
+        channels[0] = lane0;
     }
 
     if (secondaryEffectTransition.duration != 0)

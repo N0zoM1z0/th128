@@ -402,6 +402,57 @@ current `/Ob1` math provider, not the archived recipe's profile.
 [Dispatcher and peers](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-peers.txt) ·
 [Frame parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-frame.txt).
 
+### Post-script color reads the caller's output, not the return pointer
+
+JP TH128 v1.00a, `AnmVm::Update`, VC10 RTM `/GL`: after both calls to
+`InterpolateColorVector`, the target reads the three low bytes from its
+output slot at `ESP+0x24/+0x28/+0x2C`, then publishes Z/Y/X. Read the
+named scratch and keep the reverse publication order. Neither caller
+now dereferences the pointer returned in EAX. VC10 still uses
+`ESP+0x74`, interleaves loads and stores, and passes the transition in EDI
+instead of EAX. The separately owned helper is unchanged across all
+**719 B / 19 fields** in this context (target 721 B).
+
+The cold owner is **13,600/13,604 B**, versus 13,632 B before. All **460**
+fields and **286** direct-call identities remain, with whole cold/private
+parity. The stack changes also align 56's reset at `+0x137`, giving it
+**333/333 B** and all five call offsets. Opcode 59 moves **297 → 279/282 B**;
+its long displacements are gone, but the mask/dirty-bit register is
+still wrong. 48 keeps all six call positions, though both XYZ spill
+locations change. 63, 78 and 100 keep their normalized instructions.
+The one lost whole-owner positioned field at `+0x1201` was a coordinate
+coincidence: the target calls the B/Y resolver there, the former build
+the destination X resolver. The strict extent gate still rejects.
+[Caller and helper proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-cold-proof.txt) ·
+[Color call windows](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-first.txt) ·
+[Lost coordinate](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-lost-slot.txt).
+
+One cold build and 78 private relinks cover the changed TU. All 149
+scoped exact units pass with zero differences. Eight omitted contexts
+contain only frontiers. The scoped dispatcher, Enemy Frame, Bullet EX,
+shoot-one and ECL Run bodies retain whole-owner parity.
+[Coverage](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-output-coverage.txt) ·
+[Dispatcher, Bullet and ECL parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-peer-parity.txt) ·
+[Frame parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-frame-parity.txt).
+
+For the parent-center frontier, the target reuses the local offset triple
+at `+0x24` for both parent-offset triples. The two parent-center adds
+write at `+0x44` and accumulate into the child center at `+0x30`. Each
+parent arithmetic window is **126 B**. The pre-change link's high
+parent offset introduces six long displacements and makes each 144 B.
+Sharing the four view outputs as one contiguous real array moves both
+parent centers to `+0x44`, but contracts 48 by 36 B. The C2 trace shows
+that the separated corner outputs had raised three other colors to
+class 3, and the two `int[3]` color outputs overwrite the offset color
+with class 4. With contiguous corners plus the named color read, both
+parent windows reach 126 B and the offset moves to `+0x24`, but parent
+center is `+0x54` and three 48 fields are lost. Keep this combination
+private; equal geometry extent is not exactness.
+[Attested geometry](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-target-arithmetic.txt) ·
+[Class writes](../.analysis/anm-interpreter-dispatch/wait-layout-next/current-cold-classes.log) ·
+[Slot controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-lanes.txt) ·
+[Protected fields](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-fields.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame
