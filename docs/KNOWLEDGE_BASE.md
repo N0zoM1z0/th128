@@ -466,6 +466,37 @@ in the target, whereas the candidate spills all twelve products.
 [Scoped verdict](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-interpolator-scoped-reject.txt) ·
 [Mode-8 lifetimes](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-hermite-term-lifetimes.txt).
 
+### The color step already has an exact by-value owner
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `0x0045D3D0` belongs to
+`th128::IbInterp<IbInt3>::Step` in `src/InterpBatch1.cpp`, not to the
+script-local diagnostic `InterpolateColorVector`. The canonical
+`ib1-interp-int3-step` cold replay passes all **721 B / 19 fields** with
+zero differences. The saved-duration and first-basis snapshots brought
+the script-local alternate to 720 B, but it cannot own that address.
+Do not spend another replay trying to match the alternate.
+[Canonical owner](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-exact.json) ·
+[Alternate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-helper-basis-results.txt).
+
+The two `AnmVm::Update` color callers use the real by-value member in a
+private layout-checked link. This restores transition **EAX** and hidden
+output **EBX**. With the existing exact-context probe, the member retains
+all 721 bytes and 19 fields; an anchor-only build changes it to 724 B.
+Binding real `ZunTimer::Increment`, `g_TimeScale` and the actual easing
+body instead restores 721 B and all field coordinates, but retains
+40 ordinary differences in output-store and EDI-restore scheduling.
+Isolating each binding shows that real time scale and timer increment
+preserve all 721 bytes; it is the actual easing body that changes the
+schedule. That link's Update is **13,608 B / 460 fields**, preserving
+48/56/63/78/100 call positions. Contiguous corners move the result buffer
+from `ESP+0x74` to target `+0x24`, but regress the last calls of 48 and 56.
+Keep it private until the production bindings preserve the exact provider
+without the diagnostic caller or its stub services.
+[Caller/provider comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-proof.txt) ·
+[Service isolation](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-isolate-proof.txt) ·
+[Remaining real-provider bytes](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-ordinary.txt) ·
+[Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame

@@ -3022,7 +3022,8 @@ linkages = [
 ]
 
 [units.anm-vm-interpolate-color-vector-linked]
-frontier = true # Candidate owner 719 bytes versus the 721-byte target; track mode-8 codegen and output-pointer ABI.
+# Alternate caller diagnostic only. The target contribution is owned by ib1-interp-int3-step.
+frontier = true # Script-local candidate is 719 bytes versus the 721-byte target.
 artifact_kind = "linked-pe"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp"]
