@@ -26,7 +26,14 @@ struct EspSpawnData {
     int hp;                 // +0x14 (param_2[5])
     int flag20;             // +0x18 (param_2[6])
     int flag27;             // +0x1C (param_2[7])
-    int extra[12];          // +0x20..+0x4F (param_2[8..19], 0xC dwords)
+    union {
+        int extra[12];      // +0x20..+0x4F (raw script parameters)
+        struct {
+            int integers[4];
+            float scalars[4];
+            int reserved[4];
+        } ex;
+    };
     int field50;            // +0x50 (param_2[0x14])
 };
 

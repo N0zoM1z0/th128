@@ -13379,6 +13379,35 @@ manager (`0x00428610`) and one in the 1,734 B `LaserLineInf` EX interpreter
 [Live caller control](../.analysis/bullet-ex-dispatch/ex-live-turn-callers-proof.txt) ·
 [Target callers](../.analysis/bullet-ex-dispatch/ex-aim-full-caller-xrefs.txt).
 
+### Bullet EX enemy spawn writes typed float arguments into the packet
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `ProcessExInstructions` opcode `0x1000000`
+uses x87 to write `r/s/a/b` into the `0x54`-byte spawn packet at `+0x30..+0x3C`.
+Position and the four integer script arguments copy as words. The mixed view
+in `src/EnemySpawn.hpp` keeps the existing opaque `extra[12]` view for the
+other callers and gives this opcode four direct float stores. Private
+float-array/copy controls also produced x87 stores, but into a separate
+scratch region and grew the arm from 163 to 211 B. The mixed view keeps
+**163/140 B** and increases the ordered local instruction agreement from
+28 to 64 bytes. It does not recover the aligned frame.
+
+Cold EX and the private trial agree across **3,796 B and all 84 bindings**.
+The other cases and the physical switch tail are unchanged; shoot-one and
+immediate cancel keep full parity. The separately exact `SpawnEnemy` still
+passes **636 B, all 14 fields, zero differences**. The enemy extension
+dispatcher retains full parity. Two cold contexts and nine private relinks
+preserve all ten exact units that consume the changed source or header.
+No new exact credit.
+[Cold proof](../.analysis/bullet-ex-dispatch/ex-typed-spawn-cold-proof.txt) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/ex-typed-spawn-scope.log) ·
+[Private controls](../.analysis/bullet-ex-dispatch/ex-spawn-packet-view-results.txt).
+
+The curve-laser EX peer has the original `AND ESP,-8`/`SUB ESP,0x39C` in
+both its target and the hash-verified historical candidate. Neither that
+peer nor bullet EX uses a displayed 64-bit stack operand. The frame
+difference is not evidence that the shooter packet needs a `double` member.
+[Frame observation](../.analysis/bullet-ex-dispatch/ex-peer-frame-alignment.txt).
+
 ### Shoot-one copies raw XYZ and rereads the point-blank radius
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `ShootSingleEnemyBullet` (`0x004091F0`)

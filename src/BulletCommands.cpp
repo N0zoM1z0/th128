@@ -392,8 +392,11 @@ void BulletFrameOwner::ProcessExInstructions()
             memset(&spawn, 0, sizeof(spawn));
             memcpy(&spawn.pos, &position, sizeof(spawn.pos));
             spawn.hp = 10000;
-            memcpy(spawn.extra, command.operand, sizeof(command.operand));
-            memcpy(spawn.extra + 4, &command.r, 4 * sizeof(float));
+            memcpy(spawn.ex.integers, command.operand, sizeof(command.operand));
+            spawn.ex.scalars[0] = command.r;
+            spawn.ex.scalars[1] = command.s;
+            spawn.ex.scalars[2] = command.a;
+            spawn.ex.scalars[3] = command.b;
             SpawnEnemy(command.text, &spawn);
             break;
         }
