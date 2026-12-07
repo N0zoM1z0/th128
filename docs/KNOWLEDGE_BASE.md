@@ -453,6 +453,19 @@ private; equal geometry extent is not exactness.
 [Slot controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-lanes.txt) ·
 [Protected fields](../.analysis/anm-interpreter-dispatch/wait-layout-next/geometry-color-fields.txt).
 
+The `InterpolateColorVector` linked frontier now uses the **original
+721 B** field coordinates. The prior declaration had 18 of 19 offsets
+wrong; the full decoded PE span and attested Ghidra listing agree on
+all 19 current fields, including timer `+0x1C`, time scale `+0x4D`, and
+the 15 integer conversions. The **719 B** candidate still fails extent.
+The target saves the initial duration at `EBP-4`, refreshes it after
+`Increment`, then uses that slot as the integer divisor; the candidate
+rereads the field. The first mode-8 converted product remains in ESI
+in the target, whereas the candidate spills all twelve products.
+[Attested field audit](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-interpolator-target-fields.txt) ·
+[Scoped verdict](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-interpolator-scoped-reject.txt) ·
+[Mode-8 lifetimes](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-hermite-term-lifetimes.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame
