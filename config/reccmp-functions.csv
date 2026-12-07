@@ -1701,6 +1701,7 @@ AnmHelpers::FindChildVmByIdPtr,0x00467E40,function
 AnmHelpers::SetVmRotX,0x00467E90,function
 AnmHelpers::SetVmRotY,0x00467EB0,function
 AnmHelpers::SetVmRotZ,0x00467ED0,function
+th128::FreezeCloneSource::CloneFreezeBulletVm,0x00467EF0,function
 AnmHelpers::SetVmColorByIdPtr,0x00467F70,function
 AnmHelpers::SetVmRotY2,0x00467F90,function
 AnmHelpers::SetVmRotX2,0x00467FB0,function

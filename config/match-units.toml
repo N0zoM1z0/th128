@@ -37268,6 +37268,31 @@ linkages = [
   { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
 ]
 
+[units.freeze-bullet-vm-clone]
+artifact_kind = "linked-pe"
+source = "src/FreezeBulletVm.cpp"
+support_sources = ["probes/freeze-bullet-vm-context.cpp", "src/AnmVmScript.cpp", "probes/anm-vm-update-context.cpp", "probes/rng-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmVmUpdateWrapper.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+normal_support_sources = ["src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+output_dir = "build/match-linked/FreezeBulletVm"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CloneFreezeProbe@8"
+functions = ["th128::FreezeCloneSource::CloneFreezeBulletVm"]
+symbol = "?CloneFreezeBulletVm@FreezeCloneSource@th128@@QBG?AUAnmId@@XZ"
+target_address = 0x467ef0
+size = 118
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 16, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2288 },
+  { offset = 22, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x49a088 },
+  { offset = 28, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2369 },
+  { offset = 36, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x468010 },
+  { offset = 76, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x466d60 },
+  { offset = 82, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 93, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2288 },
+  { offset = 99, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 105, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2369 },
+]
+
 [units.freeze-manager-cell-overlap]
 artifact_kind = "linked-pe"
 source = "src/FreezeManagerGrid.cpp"

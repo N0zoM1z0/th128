@@ -6554,6 +6554,46 @@ This closes the helper, not its 4,540 B manager caller or its five-way table.
 When that owner is linked, check both call cohorts and replay this helper
 in the joined context; the diagnostic caller itself is not the manager.
 
+## Freeze manager copies the bullet ANM record by value (2026-12-07)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+`FreezeCloneSource::CloneFreezeBulletVm` (`0x00467EF0..0x00467F65`,
+`src/FreezeBulletVm.cpp`) is **118 B / ten fields / zero differences** in
+the canonical cold context. It locks Supervisor section 9, copies all
+0x4E8 bytes into an allocated VM, sets flag 0x80000 and script state 13,
+then registers at the world-list tail and releases the lock.
+[Strict replay](../.analysis/freeze-manager-next/canonical-clone.json) ·
+[Target body and sole caller](../.analysis/freeze-manager-next/manager-providers.txt).
+
+The stdcall member returns an `AnmId` value. Its source is the ANM record
+at bullet +8; the hidden result follows the source on the stack. The real
+world-tail provider receives the VM in EBX and that same result slot on
+the stack. Free-function controls that return a scalar aggregate or take
+an explicit out pointer emit a wrong return or a store through a separate
+temporary (119 B and 125 B with the real providers). Do not substitute
+those signatures. The new link preserves the allocator (200 B / six
+fields, exact) and the world-tail frontier (118/124 B / one field); both
+agree with the prior ANM context. Original class/TU identity is still
+provisional. [Provider comparison](../.analysis/freeze-manager-next/canonical-clone-provider-parity.txt).
+
+The manager's initial sweep is still a separate diagnostic, **875 B / 41
+fields**, not the 4,540 B owner. All nine grid calls in the bullet sweep
+now resolve to the real, unchanged 149 B helper. Signed grid coordinate
+locals keep both `__ftol2_sse` calls; using unsigned destination locals
+emitted inline x87 conversions instead. Link the pulse and clone into
+the full update before judging cursor/stack parity.
+[Draft and remaining owner landmarks](../.analysis/freeze-manager-next/NEXT.md).
+
+All five mask arrays match clipped mathematical disks, not hand-drawn
+textures. In 32-bit words written high bit first, use
+`(x - 16 * widthWords)^2 + (y - radius)^2 <= radius^2`. The radii are
+10/12/16/24/32, the row counts are 21/25/33/49/65 and the widths are
+1/1/1/2/2 words. That formula matches **307/307 words** read from the
+target. The four selection thresholds are distinct binary32
+10.1/12.1/16.1/24.1, not the integer radii. This recovers geometry but not
+the original static initialization source.
+[Mask comparison](../.analysis/freeze-manager-next/mask-circle-proof.txt).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
