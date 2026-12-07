@@ -999,6 +999,40 @@ exact; `Update` still rejects extent. Only the two owners sharing the Frame
 recipe change profile; no other consumer or exact ledger changes.
 [Scoped provider comparison](../.analysis/enemy-frame-stack-results/velocity-publication-next/provider-detail.txt).
 
+### The mesh rectangle uses a position snapshot
+
+JP TH128 v1.00a / VC10 RTM `/GL`: snapshot `motion.pos` by value for
+`SetRectangle`, then compute the mesh center from the live position after
+the call. The target saves raw XYZ words, including Z. This recovers the
+three raw copies and brings the rectangle setup from **86 to 109/113 B**
+with all three field identities. The full `Update` is **4,526/4,609 B**,
+135 fields and the same 22 positioned. Its complete 248-byte timer/return
+suffix is exact locally again, as are the 221 B pair, 39 B damage, 50 B
+direction and 151 B clamp spans. Eight linked peers, including both
+motion helpers and the three ECL owners, retain whole-owner parity. Twelve
+scoped relinks keep all seven affected exact units at zero differences. The
+whole `Update` still rejects extent.
+[Proof](../.analysis/enemy-frame-stack-results/xyz-colors-next/maintained-proof.txt) ·
+[Scoped replay](../.analysis/enemy-frame-stack-results/xyz-colors-next/scoped.log).
+
+In the outlined graph, keeping the mesh offset separate from the in/out
+normalize vector puts both velocity XYZ temporaries at `ESP+0x28`.
+The full 102 B and 98 B interpolation branches each then differ by just
+one byte (`LEA EBX,[ESP+0x58]` instead of `+0x38`), with all three call
+fields and local branches replayed. But this control grows the frame to
+`0x5C` and shifts the polar pair from `+0x10` to `+0x0C`, so do not adopt it
+as-is. VC10's slot trace shows the offset joins both velocity temporaries
+in one ordinary color, while the two 12-byte address roles remain in the
+higher GS classes. Sharing the interpolation buffer with the center or
+moving the normalize copy later does not change the hot-path displacement.
+A typed position drops the buffer color from GS class 4 to 3 and lets the
+animation-replacement position join the velocity color, but the buffer still
+sits at `+0x58`. Scalar staging of the stage offset also restores the timer
+suffix but does not recover the rectangle snapshot.
+[Controls](../.analysis/enemy-frame-stack-results/xyz-colors-next/selection.txt) ·
+[C2 array slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-offset-slots.log) ·
+[typed slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-center-offset-typed-slots.log).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
