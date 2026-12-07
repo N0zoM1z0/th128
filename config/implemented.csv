@@ -1883,6 +1883,7 @@ CoreMotionState::ApplyPosition
 CoreMotionState::QuantizePosition
 th128::FreezePulse::Update
 th128::CardEffectCalcCallback
+th128::CardEffectCalcView::Update
 th128::CardEffectDrawCallback
 th128::FreezeTrackedArea::Initialize
 th128::FreezeTrackedArea::Clear

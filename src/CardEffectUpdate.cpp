@@ -1,0 +1,493 @@
+#include "CardEffectCallbacks.hpp"
+#include "BulletHelpers.hpp"
+#include "BulletLaunchViews.hpp"
+#include "CardIceHelpers.hpp"
+#include "CleanBatchJ.hpp"
+#include "FreezeBulletVm.hpp"
+#include "FreezeManagerGrid.hpp"
+#include "FreezeMaskGrid.hpp"
+#include "FreezePulseStart.hpp"
+#include "GuiVmActions.hpp"
+#include "OpusWave02.hpp"
+#include "OpusWave16.hpp"
+#include "PlayerUpdate.hpp"
+#include "ReplayInitBatch.hpp"
+#include "SoundManager.hpp"
+#include "Supervisor.hpp"
+#include <string.h>
+
+namespace th128 {
+
+// Data bindings are owned by the game image, not by this update routine.
+extern unsigned int g_FreezeCircle10[21];
+extern unsigned int g_FreezeCircle12[25];
+extern unsigned int g_FreezeCircle16[33];
+extern unsigned int g_FreezeCircle24[49 * 2];
+extern unsigned int g_FreezeCircle32[65 * 2];
+extern GuiVmActionState *g_FreezeGui;
+
+// 0x00410D80: writes XY only, using the angle and distance as two floats.
+// Keep the actual FSINCOS provider boundary until its source is recovered.
+struct FreezeSweepPoint : ZunVec3 {
+    void SetPolar(float angle, float distance);
+};
+
+namespace {
+
+struct FreezeBulletDefinition {
+    unsigned char unknown000[0x118];
+    int freezePolicy;
+};
+
+struct FreezeBullet {
+    unsigned int flags;
+    int cooldown;
+    FreezeCloneSource animation;
+    AnmVm shadow;
+    ZunVec3 position;
+    unsigned char unknown9E4[0x9F8 - 0x9E4];
+    float hitRadius, otherHitExtent, freezeRadius;
+    unsigned char unknownA04[0x1198 - 0xA04];
+    ZunTimer lifetime;
+    FreezeBulletDefinition *definition;
+    unsigned char unknown11B0[8];
+};
+
+struct FreezeLaser {
+    unsigned char unknown000[8];
+    FreezeLaser *next;
+    int state;
+    int freezeExclusion;
+    unsigned char unknown014[0x50 - 0x14];
+    ZunVec3 position;
+    unsigned char unknown05C[0x68 - 0x5C];
+    float angle, length;
+};
+
+struct FreezeUpdateView : FreezeTrackedAreaManager {
+    EnemyWorldAnimationResource *worldResource;
+    unsigned char unknown65DE0[4];
+    unsigned int maskBits[0x1500];
+    int frozenPixelCount;
+    ZunTimer hudTimer;
+    unsigned int flags;
+    int storedGauge;
+    int bonus;
+    float hudPercent;
+    int fadeTimer;
+    AnmId rankUpVm;
+    float lastPercent;
+    int pulseActive;
+};
+
+typedef char FreezeBulletPosition[(offsetof(FreezeBullet, position) == 0x9D8) ? 1 : -1];
+typedef char FreezeBulletRadius[(offsetof(FreezeBullet, freezeRadius) == 0xA00) ? 1 : -1];
+typedef char FreezeBulletDef[(offsetof(FreezeBullet, definition) == 0x11AC) ? 1 : -1];
+typedef char FreezeBulletSize[(sizeof(FreezeBullet) == 0x11B8) ? 1 : -1];
+typedef char FreezeUpdateMask[(offsetof(FreezeUpdateView, maskBits) == 0x65DE4) ? 1 : -1];
+typedef char FreezeUpdateTimer[(offsetof(FreezeUpdateView, hudTimer) == 0x6B1E8) ? 1 : -1];
+typedef char FreezeUpdateFlags[(offsetof(FreezeUpdateView, flags) == 0x6B1FC) ? 1 : -1];
+typedef char FreezeUpdateEnd[(sizeof(FreezeUpdateView) == 0x6B21C) ? 1 : -1];
+
+inline void ResetFreezeTimer(ZunTimer &timer)
+{
+    timer.Initialize();
+    timer.current = 0;
+    timer.currentF = 0.0f;
+    timer.previous = -1;
+}
+
+inline void AgeFreezeTimer(ZunTimer &timer)
+{
+    timer.previous = timer.current;
+    float *speed = timer.gameSpeed;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        timer.currentF -= 1.0f;
+    } else {
+        const float step = *speed * 1.0f;
+        timer.currentF -= step;
+    }
+    timer.current = (int)timer.currentF;
+}
+
+// The original invokes the leaf operations inline in Update.
+inline void CheckFreezeEnd()
+{
+    CardFreezeMini *freeze = g_CardFreezeMini;
+    if (freeze->flags7C & 1U) {
+        if (freeze->timer28 >= 60) {
+            freeze->flags7C &= ~0x44U;
+        } else if (g_CardBombMini->active != 0) {
+            freeze->flags7C |= 0x40U;
+        }
+    }
+}
+
+inline AnmVm *FindFreezeVm(AnmId id)
+{
+    if (id.id != 0) {
+        AnmManager *manager = g_AnmManager;
+        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+    }
+    return 0;
+}
+
+} // namespace
+
+int CardEffectCalcView::Update()
+{
+    FreezeUpdateView *manager = reinterpret_cast<FreezeUpdateView *>(this);
+    FreezePulse *const pulses = reinterpret_cast<FreezePulseStartManager *>(this)->pulses;
+    FreezeMaskGrid *mask = reinterpret_cast<FreezeMaskGrid *>(this);
+    FreezePulse *pulse = pulses;
+    for (int i = 0; i < 2; ++i, ++pulse) {
+        if (pulse->active != 0 && pulse->Update() != 0)
+            goto scanLasers;
+    }
+
+    {
+        FreezeBullet *bullet = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
+        int remaining = 2000;
+        do {
+            if ((bullet->flags & 1U) == 0)
+                continue;
+            const unsigned int force = (manager->flags >> 2) & 1;
+            if (!force) {
+                const int policy = bullet->definition->freezePolicy;
+                if (policy == 1 || (policy == 2 && bullet->lifetime.current < 60))
+                    continue;
+            }
+
+            const ZunVec3 *point = &bullet->position;
+            const int x = (int)((point->x + 192.0) / 48.0);
+            const int y = (int)(point->y / (double)44.8f);
+            if ((unsigned int)x > 7 || (unsigned int)y > 9)
+                continue;
+            if (!force &&
+                !FindFreezeCellOverlap(manager, x, y, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x - 1, y - 1, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x, y - 1, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x + 1, y - 1, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x - 1, y, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x + 1, y, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x - 1, y + 1, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x, y + 1, point, bullet->hitRadius) &&
+                !FindFreezeCellOverlap(manager, x + 1, y + 1, point, bullet->hitRadius))
+                continue;
+
+            FreezeTrackedArea *area = manager->Create(point, bullet->freezeRadius, 200, 0);
+            const AnmId copyId = bullet->animation.CloneFreezeBulletVm();
+            area->primaryVm = copyId;
+            reinterpret_cast<BulletItemMini *>(bullet)->ResetTimersAndClearFlag0();
+            g_SoundManager.PlaySfxWithPan(69, area->position.x);
+            CheckFreezeEnd();
+
+            const CoreFloat3 *areaPos = reinterpret_cast<const CoreFloat3 *>(&area->position);
+            if (10.1f >= bullet->freezeRadius) {
+                mask->AddMask(point, g_FreezeCircle10, 21, 1);
+                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                area->counter = 1;
+            } else if (12.1f >= bullet->freezeRadius) {
+                mask->AddMask(point, g_FreezeCircle12, 25, 1);
+                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                area->counter = 2;
+            } else if (16.1f >= bullet->freezeRadius) {
+                mask->AddMask(point, g_FreezeCircle16, 33, 1);
+                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                area->counter = 3;
+            } else if (24.1f >= bullet->freezeRadius) {
+                mask->AddMask(point, g_FreezeCircle24, 49, 2);
+                area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
+                area->counter = 4;
+            } else {
+                mask->AddMask(point, g_FreezeCircle32, 65, 2);
+                area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
+                area->counter = 5;
+            }
+        } while (++bullet, --remaining);
+    }
+
+scanLasers:
+    manager->flags &= ~4U;
+    g_CardLaserMgr->cur = g_CardLaserMgr->head;
+    while (FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(g_CardLaserMgr->cur)) {
+        if (laser->freezeExclusion == 0) {
+            FreezeSweepPoint sample, delta;
+            sample.SetPolar(laser->angle, laser->length);
+            sample.x += laser->position.x;
+            sample.y += laser->position.y;
+            sample.z = 0.0f;
+            float distance = 0.0f;
+            delta.SetPolar(laser->angle, 32.0f);
+            delta.z = 0.0f;
+
+            while (distance < laser->length) {
+                const int x = (int)((sample.x + 192.0) / 48.0);
+                const int y = (int)(sample.y / (double)44.8f);
+                if ((unsigned int)x > 7 || y < 0 || y >= 10)
+                    break;
+
+                FreezeTrackedArea *area;
+                if ((area = FindFreezeCellOverlap(manager, x, y, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x - 1, y - 1, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x, y - 1, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x + 1, y - 1, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x - 1, y, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x + 1, y, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x - 1, y + 1, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x, y + 1, &sample, 12.0f)) != 0 ||
+                    (area = FindFreezeCellOverlap(manager, x + 1, y + 1, &sample, 12.0f)) != 0) {
+                    g_SoundManager.PlaySfxWithPan(28, sample.x);
+                    if (area->kind == 0) {
+                        ResetFreezeTimer(area->timer);
+                        switch (area->counter) {
+                        case 1: mask->ClearMask(&area->position, g_FreezeCircle10, 21, 1); break;
+                        case 2: mask->ClearMask(&area->position, g_FreezeCircle12, 25, 1); break;
+                        case 3: mask->ClearMask(&area->position, g_FreezeCircle16, 33, 1); break;
+                        case 4: mask->ClearMask(&area->position, g_FreezeCircle24, 49, 2); break;
+                        case 5: mask->ClearMask(&area->position, g_FreezeCircle32, 65, 2); break;
+                        }
+                        const ZunVec3 &playerPos = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position;
+                        const double dy = (double)playerPos.y - area->position.y;
+                        const double dx = (double)playerPos.x - area->position.x;
+                        const float distanceSquared = (float)(dx * dx + dy * dy);
+                        if (distanceSquared >= 1024.0f) {
+                            EnemyShooter shooter;
+                            memset(&shooter, 0, sizeof(shooter));
+                            shooter.sound = -1;
+                            shooter.type = 0;
+                            shooter.color = 12;
+                            shooter.position.x = area->position.x;
+                            shooter.position.y = area->position.y;
+                            shooter.position.z = area->position.z;
+                            const float signedRandom = Ow16RandSigned();
+                            shooter.ways = 1;
+                            shooter.layers = 1;
+                            shooter.commands[0].operand[0] = 1;
+                            shooter.commands[0].type = 2;
+                            shooter.commands[1].asyncFlag = 0;
+                            shooter.commands[1].operand[0] = 60;
+                            shooter.commands[1].type = 4;
+                            shooter.angle1 = (float)(signedRandom * (double)3.1415927f);
+                            shooter.speed1 = 2.0f;
+                            shooter.commands[1].r = -1.0f / 60.0f;
+                            shooter.commands[1].s = -999.0f;
+                            ShootEnemyVolley(&shooter);
+                        }
+                    } else {
+                        if (pulses[0].timer.current < 40)
+                            break;
+                        ResetFreezeTimer(area->timer);
+                        AnmVm *vm = FindFreezeVm(pulses[0].vmId);
+                        if (vm != 0) {
+                            if (vm->stopCallback != 0)
+                                vm->stopCallback(vm, 1);
+                            vm->currentFrame = 1;
+                            if (vm->childNode.previous == 0) {
+                                for (AnmVmListNode *node = vm->childNode.next; node != 0; node = node->next) {
+                                    AnmVm *child = node->vm;
+                                    if (child->stopCallback != 0)
+                                        child->stopCallback(child, 1);
+                                    child->currentFrame = 1;
+                                }
+                            }
+                        }
+                    }
+                    area->Clear();
+                    break;
+                }
+
+                sample += delta;
+                distance += 32.0f;
+            }
+        }
+        // Reread the shared cursor: called services may change the list.
+        if (g_CardLaserMgr->cur != 0)
+            g_CardLaserMgr->cur = g_CardLaserMgr->cur->next;
+    }
+
+    int survivingAreas = 0;
+    BombTrackedNode *cell = manager->cells;
+    for (int columns = 8; columns != 0; --columns) {
+        for (int rows = 10; rows != 0; --rows, ++cell) {
+            for (BombTrackedNode *node = cell->next; node != 0;) {
+                FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
+                node = node->next;
+                AgeFreezeTimer(area->timer);
+                if (area->phaseTimer.current > 0)
+                    AgeFreezeTimer(area->phaseTimer);
+                if (area->timer.current > 0) {
+                    ++survivingAreas;
+                } else {
+                    if (area->kind == 0) {
+                        EnemyWorldAnimationResource *bulletResource =
+                            reinterpret_cast<EnemyWorldAnimationResource *>(g_BulletManagerMini->anm);
+                        bulletResource->Create(23, 375, reinterpret_cast<const CoreFloat3 *>(&area->position));
+                        reinterpret_cast<EnemyDropPosition *>(&area->position)->CreateItem(9, 0.0f, 0.0f);
+                    }
+                    area->Clear();
+                }
+            }
+        }
+    }
+
+    if (survivingAreas == 0 && manager->pulseActive == 1) {
+        const int pixels = (int)CbjCountIceBits(reinterpret_cast<CbjIceGrid *>(this));
+        manager->frozenPixelCount = pixels;
+        Ow2Gauge *rank = reinterpret_cast<Ow2Gauge *>(&g_RibGameState);
+        const int oldRank = rank->GetRank();
+        const float percent = (float)(pixels / 172032.0 * 100.0);
+        manager->lastPercent = percent;
+        g_RibGameState.floatA0 += percent;
+        const int newRank = rank->GetRank();
+        if (newRank > oldRank) {
+            PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini);
+            EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(player->resource);
+            const AnmId notice = resource->Create(23, newRank * 3 + 24,
+                reinterpret_cast<const CoreFloat3 *>(&player->position));
+            manager->rankUpVm = notice;
+            g_SoundManager.PlaySfx(13);
+            const int level = rank->GetRank();
+            AnmId *slot = &g_FreezeGui->playerVm;
+            AnmVm *vm = FindFreezeVm(*slot);
+            if (vm != 0) {
+                vm->flags |= 0x20000000U;
+                if (vm->childNode.previous == 0) {
+                    for (AnmVmListNode *node = vm->childNode.next; node != 0; node = node->next)
+                        node->vm->flags |= 0x20000000U;
+                }
+            }
+            slot->id = 0;
+            AnmResource *badgeResource = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->resource;
+            const int badgeScript = level * 3 + 26;
+            g_Supervisor.EnterCriticalSection(9);
+            ++badgeResource->activeVmCount;
+            AnmVm *badge = AllocateAnmVm();
+            const ZunVec3 origin = {0.0f, 0.0f, 0.0f};
+            badge->stateFlags |= 2U;
+            badge->position = origin;
+            badge->scriptState = 23;
+            badgeResource->BindVmScript(badge, badgeScript);
+
+            AnmManager *anm = g_AnmManager;
+            AnmVmListNode *node = &badge->managerNode;
+            node->vm = badge;
+            node->next = 0;
+            node->previous = 0;
+            if (anm->worldVms == 0) {
+                anm->worldVms = node;
+            } else {
+                AnmVmListNode *tail = anm->worldVmsTail;
+                if (tail->next != 0) {
+                    node->next = tail->next;
+                    tail->next->previous = node;
+                }
+                tail->next = node;
+                node->previous = tail;
+            }
+            anm->worldVmsTail = node;
+            ++anm->nextVmId;
+            if (anm->nextVmId == 0)
+                ++anm->nextVmId;
+            badge->id = anm->nextVmId;
+            const AnmId badgeId = {anm->nextVmId};
+            g_Supervisor.LeaveCriticalSection(9);
+            *slot = badgeId;
+        }
+
+        if (manager->storedGauge <= 10000) {
+            const float lastPercent = manager->lastPercent;
+            if (lastPercent <= 10.0f) {
+                AdjustPlayerBombGauge((int)(lastPercent * 50.0));
+            } else if (lastPercent <= 30.0) {
+                AdjustPlayerBombGauge(500 - (int)((lastPercent - 10.0) * -25.0));
+            } else {
+                AdjustPlayerBombGauge(2000);
+            }
+        }
+
+        const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
+        if (128.0f < playerY && playerY < 192.0f)
+            manager->flags |= 2U;
+        else
+            manager->flags &= ~2U;
+        memset(manager->maskBits, 0, sizeof(manager->maskBits));
+        manager->flags |= 1U;
+        manager->pulseActive = 0;
+        ResetFreezeTimer(manager->hudTimer);
+
+        const float hudPercent = (float)(manager->frozenPixelCount / 172032.0 * 100.0);
+        manager->hudPercent = hudPercent;
+        const int hundredths = (int)(hudPercent * 100.0);
+        if (hundredths < 1000)
+            manager->bonus = hundredths * 10;
+        else if (hundredths < 2000)
+            manager->bonus = 10000 + (hundredths - 1000) * 30;
+        else if (hundredths < 4000)
+            manager->bonus = 40000 + (hundredths - 2000) * 60;
+        else if (hundredths < 6000)
+            manager->bonus = (hundredths - 2400) * 100;
+        else
+            manager->bonus = (hundredths * 5 - 18750) * 32;
+        g_RibGameState.score += manager->bonus / 10;
+        if (g_RibGameState.score > 999999999)
+            g_RibGameState.score = 999999999;
+        manager->hudTimer.Initialize();
+        manager->hudTimer.current = 16;
+        manager->hudTimer.currentF = 16.0f;
+        manager->hudTimer.previous = 15;
+        manager->flags &= ~8U;
+    }
+
+    AnmVm *rankUpVm = FindFreezeVm(manager->rankUpVm);
+    if (rankUpVm != 0) {
+        // The target resolves the ID again before publishing the new position.
+        rankUpVm = FindFreezeVm(manager->rankUpVm);
+        if (rankUpVm != 0) {
+            const ZunVec3 &playerPos = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position;
+            rankUpVm->position.x = (float)(playerPos.x + 128.0 + 192.0);
+            rankUpVm->position.y = (float)(playerPos.y + 16.0);
+            rankUpVm->position.z = playerPos.z;
+        }
+    } else {
+        manager->rankUpVm.id = 0;
+    }
+
+    if ((manager->flags & 1U) == 0)
+        return 1;
+    if (manager->hudTimer.current >= 120)
+        manager->flags &= ~1U;
+    const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
+    if ((manager->flags & 8U) == 0) {
+        if (playerY < 224.0) {
+            manager->fadeTimer = 0;
+            manager->flags |= 8U;
+        }
+    } else if (playerY > 256.0f) {
+        manager->fadeTimer = 0;
+        manager->flags &= ~8U;
+    }
+
+    ZunTimer &timer = manager->hudTimer;
+    timer.previous = timer.current;
+    float *speed = timer.gameSpeed;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        ++timer.current;
+        timer.currentF += 1.0f;
+    } else {
+        const float next = *speed + timer.currentF;
+        timer.currentF = next;
+        timer.current = (int)next;
+    }
+    ++manager->fadeTimer;
+    return 1;
+}
+
+} // namespace th128

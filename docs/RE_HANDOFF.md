@@ -3,9 +3,9 @@
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. The latest
-checkpoints add the 149 B freeze grid overlap and 118 B bullet ANM clone.
-The inventory is not proven complete;
-the native Windows product is not linked or runtime-validated.
+checkpoint adds the complete card-effect manager source frontier, not an
+exact unit. The inventory is not proven complete; the native Windows
+product is not linked or runtime-validated.
 
 ```bash
 git status --short --branch
@@ -89,14 +89,15 @@ ABI guarantees.
 | `bullet-ex-process-commands` / `bullet-shoot-single` | Primary context: **3,796/3,680 B**, 84/85 fields; **2,200/2,196 B**, 73 fields. `build/wip/enemy-dispatch-polar-publication-consumers/BulletCommands` preserves both. Shoot-one is **2,196/2,196 B** in `EnemyExtension`, a separate context. | EX still needs two distinct turn normalizations and the aligned `0x3E4` frame. Keep timer field `+0x144` and typed spawn. Shoot-one still needs its primary angle/speed slots and command-base schedule. [Bullet notes](../.analysis/bullet-ex-dispatch/NEXT.md) · [peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt). |
 | GUI and card | Dialogue **6,164/6,204 B**; Calc **5,052/5,438 B**; card start **1,492/1,496 B**, finish **374/398 B**. | Dialogue `0x07/08` now agree over both case bodies after rebasing; manager loads, rich-text argument order and the record latch still differ. Reverify the historical Calc and card baselines before edits. [Dialogue](KNOWLEDGE_BASE.md#independent-speaker-resolution-restores-both-dialogue-case-bodies) · [Calc](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt) · [Card](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-cold.log). |
 
-The **4,540 B** card-effect manager update (`0x0040EAA0`) remains open.
-Its two neighborhood walks share the exact `freeze-manager-cell-overlap`
-(149 B, 18 calls). The exact `freeze-bullet-vm-clone` (118 B, ten fields)
-uses the real ANM allocator and world-tail provider. The private bullet
-scan has nine real grid calls and keeps the helper exact; bind the pulse,
-clone and reset, then recover the swept-position walk. Keep the manager's
-five-entry table in its owned extent.
-[Draft, constants and next checks](../.analysis/freeze-manager-next/NEXT.md).
+The card-effect manager update (`0x0040EAA0`, `src/CardEffectUpdate.cpp`,
+`card-effect-manager-update`) is **4,384/4,540 B** in
+`build/wip/card-effect-update-inline-bodies`. It keeps the **0x3E4** frame,
+18 real grid calls, 66/67 direct-call identities in order and five
+case-relative mask arms. Both callbacks and 14 other checked exact peers
+retain parity. Recover the manager spill (`+0x24` vs `+0x34`), bullet/point
+cursors and third cookie exit before judging whole-owner field positions.
+[Joined proof](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07)
+· [Target landmarks and next checks](../.analysis/freeze-manager-next/NEXT.md).
 
 At handoff the canonical receipts for shoot-one, Bullet EX, GUI Calc,
 card start and `enemy-laser-spawn-packet` are stale. The last unit still passed

@@ -6594,6 +6594,46 @@ target. The four selection thresholds are distinct binary32
 the original static initialization source.
 [Mask comparison](../.analysis/freeze-manager-next/mask-circle-proof.txt).
 
+## Freeze manager Update has a complete linked source frontier (2026-12-07)
+
+TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
+`CardEffectCalcView::Update` (`0x0040EAA0`, `src/CardEffectUpdate.cpp`)
+now covers the pulse, bullet and swept-laser passes; area and phase timers;
+and the rank, score and HUD updates. The reviewed extent is **4,540 B**
+including the five-entry mask erase jump table. The joined candidate is
+**4,384 B**, with the target's **0x3E4** aligned frame, **176/177** address
+fields by count, and **66/67** direct-call identities in sequence. Only
+the third cookie-check call is missing from that sequence. Just **five**
+fields are positioned with identity; the complete extent still rejects.
+[Joined link](../.analysis/freeze-manager-next/update-bodies-link.log) ·
+[Field and call comparison](../.analysis/freeze-manager-next/update-final-identity.txt).
+
+The five erase arms agree for **53 B** when compared relative to their
+entries, with all five mask addresses replayed and the four short branches
+unchanged. The physical table is still 156 B early. The volley packet at the
+end of the laser hit path is a 0x380-byte `EnemyShooter`: command zero
+uses opcode 2 with operand 1, and command one uses opcode 4 with duration
+60, scale `-1.0f / 60.0f` and sentinel `-999.0f`. Those stores use the
+real shoot-volley interface; the isolated source context does not prove
+the volley implementation or the FSINCOS provider.
+[Case proof](../.analysis/freeze-manager-next/update-switch-proof.txt).
+
+The two real pulse-start functions restore the tracked area allocator's
+**206 B / four fields** and initializer's **114 B / two fields**. With
+only the fixed 200-frame, kind-zero bullet call, LTCG had specialized
+them to **151/117 B**. Putting the stop and replacement badge bodies in
+Update also restores the **5 B ECX tail adapter**, which regressed to 10 B
+when the compiler outlined them. The **16 checked exact peers**, including
+both adapters, grid overlap, clone, sound and RNG, agree after full field
+replay. The scoped build reuses verified ANM and grid objects; no existing
+provider source changed. [Peer scope](../.analysis/freeze-manager-next/update-bodies-proof.txt).
+
+Next compare the first nine-cell walk and its bullet and point cursor
+lifetimes. Update carries the manager at `ESP+0x24` rather than `+0x34`,
+and the first laser mask case enters 105 B early. Preserve the 18 real
+grid calls and local arm equality while aligning the walks and return
+paths. This is a source checkpoint, not exact credit or a native product.
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
