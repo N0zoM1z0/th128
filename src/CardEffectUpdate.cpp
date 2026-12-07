@@ -182,7 +182,8 @@ int CardEffectCalcView::Update()
                 !FindFreezeCellOverlap(manager, x + 1, y + 1, point, bullet->hitRadius))
                 continue;
 
-            FreezeTrackedArea *area = manager->Create(point, bullet->freezeRadius, 200, 0);
+            const float freezeRadius = bullet->freezeRadius;
+            FreezeTrackedArea *area = manager->Create(point, freezeRadius, 200, 0);
             const AnmId copyId = bullet->animation.CloneFreezeBulletVm();
             area->primaryVm = copyId;
             reinterpret_cast<BulletItemMini *>(bullet)->ResetTimersAndClearFlag0();
@@ -190,19 +191,19 @@ int CardEffectCalcView::Update()
             CheckFreezeEnd();
 
             const CoreFloat3 *areaPos = reinterpret_cast<const CoreFloat3 *>(&area->position);
-            if (10.1f >= bullet->freezeRadius) {
+            if (bullet->freezeRadius <= 10.1f) {
                 mask->AddMask(point, g_FreezeCircle10, 21, 1);
                 area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
                 area->counter = 1;
-            } else if (12.1f >= bullet->freezeRadius) {
+            } else if (bullet->freezeRadius <= 12.1f) {
                 mask->AddMask(point, g_FreezeCircle12, 25, 1);
                 area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
                 area->counter = 2;
-            } else if (16.1f >= bullet->freezeRadius) {
+            } else if (bullet->freezeRadius <= 16.1f) {
                 mask->AddMask(point, g_FreezeCircle16, 33, 1);
                 area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
                 area->counter = 3;
-            } else if (24.1f >= bullet->freezeRadius) {
+            } else if (bullet->freezeRadius <= 24.1f) {
                 mask->AddMask(point, g_FreezeCircle24, 49, 2);
                 area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
                 area->counter = 4;

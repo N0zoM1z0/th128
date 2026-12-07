@@ -90,10 +90,11 @@ ABI guarantees.
 | GUI and card | Dialogue **6,164/6,204 B**; Calc **5,052/5,438 B**; card start **1,492/1,496 B**, finish **374/398 B**. | Dialogue `0x07/08` now agree over both case bodies after rebasing; manager loads, rich-text argument order and the record latch still differ. Reverify the historical Calc and card baselines before edits. [Dialogue](KNOWLEDGE_BASE.md#independent-speaker-resolution-restores-both-dialogue-case-bodies) · [Calc](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt) · [Card](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-cold.log). |
 
 The card-effect manager update (`0x0040EAA0`, `src/CardEffectUpdate.cpp`,
-`card-effect-manager-update`) is **4,384/4,540 B** in
-`build/wip/card-effect-update-inline-bodies`. It keeps the **0x3E4** frame,
+`card-effect-manager-update`) is **4,400/4,540 B** in
+`build/wip/card-effect-update-radius-kept`. It keeps the **0x3E4** frame,
 18 real grid calls, 66/67 direct-call identities in order and five
-case-relative mask arms. Both callbacks and 14 other checked exact peers
+case-relative mask arms. The four bullet thresholds are now binary32
+loads as in the target. Both callbacks and 14 other checked exact peers
 retain parity. Recover the manager spill (`+0x24` vs `+0x34`), bullet/point
 cursors and third cookie exit before judging whole-owner field positions.
 [Joined proof](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07)

@@ -6628,11 +6628,25 @@ both adapters, grid overlap, clone, sound and RNG, agree after full field
 replay. The scoped build reuses verified ANM and grid objects; no existing
 provider source changed. [Peer scope](../.analysis/freeze-manager-next/update-bodies-proof.txt).
 
-Next compare the first nine-cell walk and its bullet and point cursor
-lifetimes. Update carries the manager at `ESP+0x24` rather than `+0x34`,
-and the first laser mask case enters 105 B early. Preserve the 18 real
-grid calls and local arm equality while aligning the walks and return
-paths. This is a source checkpoint, not exact credit or a native product.
+Naming the area creation radius and comparing the field on the left
+restores the **binary32 stack copy** before Create and the four
+`FLD float constant; FCOMP radius; TEST AH,1` checks. The earlier build
+loaded the radius first and used promoted constants. The **4,400 B**
+replay preserves the 0x3E4 frame, 66 direct identities, the 53 B cases and
+all 16 checked peers; the table is now 140 B early, still with only five
+positioned fields. [Radius proof](../.analysis/freeze-manager-next/update-radius-normalized.txt) ·
+[Peer replay](../.analysis/freeze-manager-next/update-radius-kept-proof.txt).
+
+Moving the position projection later was byte-inert with the actual
+stdcall grid provider. Indexing the pool kept the size but lost the
+independent bullet-base spill entirely. A separate HUD return was inert;
+reading Y in the selected hysteresis branch removed its spill but still
+emitted only two cookie calls.
+Next recover the split bullet and point cursors: Update carries the
+manager at `ESP+0x24` rather than `+0x34`, and `ESI` hoists the point
+bias before the policy test. Preserve the 18 real grid calls and local
+arm equality. This is a source checkpoint, not exact credit or a native
+product.
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
