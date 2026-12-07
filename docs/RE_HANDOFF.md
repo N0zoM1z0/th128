@@ -3,7 +3,7 @@
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. Source checkpoint
-`856f3e3` adds no exact units. The inventory is not proven
+`50cb7e6` adds no exact units. The inventory is not proven
 complete; the native Windows product is not linked or runtime-validated.
 
 ```bash
@@ -25,7 +25,7 @@ VC10 RTM with the [shared runtimes](SHARED_TOOLS.md). Keep heavy work serial.
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`, unit
 `enemy-extension-dispatch`): **18,784/18,784 B**, **405/838** positioned fields,
 **72/155** positioned main-table destinations. The latest local image is
-`build/wip/enemy-dispatch-polar-transition-consumers/EnemyExtension`. Its
+`build/wip/enemy-dispatch-mature-type-consumers/EnemyExtension`. Its
 strict scoped result rejects exhaustive fields; equal size is not exactness.
 
 - `0x131` is **545/547 B** at `+0x155A` with **16/18** positioned fields
@@ -42,13 +42,17 @@ strict scoped result rejects exhaustive fields; equal size is not exactness.
   The setters themselves are 19 B and preserve EAX; VC10 eliminates the
   reload late. Link order and inlining the seed did not recover it. Keep the
   `0x145/146` nine positioned fields and the `0x12D/12F` 11/13 case-relative
-  fields. [Compiler trace](KNOWLEDGE_BASE.md#steering-velocity-setters-publish-an-eax-preserving-register-summary).
+  fields. The exact-width `0x100/118` spawn has five ordinary stack-byte
+  differences after field replay; the traced scalar polar control removes
+  all five but degrades `0x131` and moves the shared exit.
+  [Stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
+- The mature volley now keeps the target's second cursor at bullet Z.
+  It is **319/293 B** in the maintained context. The private existing
+  angle-provider probe removes downstream alignment and yields 293 B with
+  all three fields positioned; two instruction-order differences remain.
 - `0x25A` still does not issue `REP MOVSD` before the indexed depth load.
   Don't adopt a matching moving-origin tail that displaces the known laser
-  siblings. The five-slot after-script table is defined, but the mature
-  volley callback is **325/293 B** with the wrong frame/cursor.
-  [Depth controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read) ·
-  [callback notes](KNOWLEDGE_BASE.md#the-dispatcher-binds-a-five-entry-member-callback-table).
+  siblings. [Depth controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
 For a **canonical** verdict, compare first. If the receipt is stale and this
 is the selected context, build only that context, then compare again:

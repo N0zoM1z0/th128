@@ -22563,3 +22563,48 @@ retain whole peer parity. No exact ledger credit.
 [Whole-owner and peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/scoped-proof.txt) ·
 [scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/scoped.log) ·
 [34 B spawn delta](../.analysis/enemy-extension-opcodes/polar-transition-next/vec-speed-101.txt).
+
+### Dispatch stack colors and the volley alignment boundary
+
+TH128 JP 1.00a / VC10 RTM `/GL`: the **729 B** relative spawn `0x100/118`
+has all **18** fields positioned and exactly five raw byte differences
+at case offsets `+82/+94/+A2/+B4/+2AB` after field replay. The first four
+are projected X/Y spill displacements; the fifth reloads the instruction.
+Separating both `0x131` endpoint scalars through the mode join changes
+C2's stack-color membership. With `_instruction` still at ten references,
+its group moves from color 1 (`ESP+0x14`) to color 2 (`+0x18`)
+and the projected-axis group moves the other way. That control removes
+all five relative-spawn differences; its raw common exit moves 16 bytes
+and `0x131` loses seven positioned fields. The 362 B `0x101` still agrees
+including its raw branches. Neither splitting the real projection locals
+nor copying the `0x135`/`0x141` endpoints independently recovers the color
+without other loss. The two observed links have full byte/field parity
+with their untraced controls; the report shows final group membership,
+not why the original C2 selected a given color.
+[Maintained and scalar proof](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped-proof.txt) ·
+[maintained colors](../.analysis/c2-vc10-rtm/vec-speed-copy-slots-gdb.log) ·
+[scalar colors](../.analysis/c2-vc10-rtm/scalar-copy-slots-gdb.log).
+
+In `EnemyAfterScriptOwner::FireVolleyFromMatureBullets` (`0x0041E730`),
+use the signed 16-bit type value rather than the whole launch-identity
+reference. The maintained owner shrinks from **325 to 319 B** (target
+293 B) and uses the original second cursor at position Z (`+0x9E0`) with
+both AX tests. The unsigned control shrinks further but compares EAX,
+not AX. Reusing only the preexisting angle-provider probe in the private
+link makes `Ow7AngleFromPointToPlayer` independently aligned and incoming
+ECX, producing its original 108 B. `ShootEnemyVolley` then uses ECX for
+that call but still emits 140/147 B. The mature callback no longer needs
+an aligned frame: **293/293 B**, **3/3** positioned fields, and **14 raw
+byte differences**, all from exchanging the cursor LEA with the 2,000
+counter store and exchanging fixed-origin X's FLD/FADD inputs. The probe
+is an isolation control, not evidence of an original escaped address;
+none of the reviewed target angle xrefs was an address-taking site.
+[Angle and volley bindings](../.analysis/enemy-extension-opcodes/polar-transition-next/volley-tail.txt) ·
+[whole callback replay](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped-proof.txt).
+
+The maintained type change preserves all five exact consumers in seven
+scoped links. `Dispatch` has the same full 18,784 bytes and 838 field
+coordinates/identities after rebasing, and the bullet, setter and ECL
+peers agree in full with the prior link. No new exact credit.
+[Scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped.log) ·
+[peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-peer-parity.txt).
