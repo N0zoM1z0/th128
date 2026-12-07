@@ -25,9 +25,12 @@ VC10 RTM with the [shared runtimes](SHARED_TOOLS.md). Keep heavy work serial.
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`, unit
 `enemy-extension-dispatch`): **18,784/18,784 B**, **405/838** positioned fields,
-**72/155** positioned main-table destinations. Use the newer scoped image
-`build/wip/ecl-root-word-consumers/EnemyExtension`. Its strict comparison
-rejects exhaustive fields; equal size is not exactness.
+**72/155** positioned main-table destinations. Use the scoped image
+`build/wip/ecl-guarded-operands-consumers/EnemyExtension`. Strict comparison
+rejects exhaustive fields; equal size is not exactness. In this image
+`0x145/146` keeps all nine relative fields, but the new tangent and
+endpoint controls gave no safe gain.
+[Live residuals and controls](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies).
 
 - `0x131` is **545/547 B** at `+0x155A` with **16/18** positioned fields
   (was 4/18). Keep the chosen-angle and chosen-speed spills, nested mirror,

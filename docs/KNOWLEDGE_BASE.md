@@ -22867,6 +22867,30 @@ lookup also loses one field. These controls are not source improvements.
 [whole-owner deltas](../.analysis/enemy-extension-opcodes/steering-publish-next/full-normalized-summary.txt) ·
 [spawn layout](../.analysis/enemy-extension-opcodes/steering-publish-next/spawn-layout.txt).
 
+The current ECL-linked dispatcher (`build/wip/ecl-guarded-operands-consumers/EnemyExtension`)
+is **18,784 B / 838 fields**, with **405** positioned fields and **72/155**
+positioned table entries. In this graph, `0x145/146` has all nine relative
+fields positioned in 375 B, but only **261 B** in ordered, normalized
+instruction matches. Filling the tangent members individually keeps that
+entire arm unchanged; the apparent +9 B gain in `0x12C/12E` comes with a
+10 B loss in the previously matching `0x1F5` slice. Direct Vec3 assignment
+also leaves the Hermite arm unchanged but grows Dispatch to **18,816 B**,
+leaving only 45 positioned fields and four positioned table entries.
+Staging the goal lanes can merge a reset site. Do not judge these changes
+by the modified case alone.
+[Current case inventory](../.analysis/enemy-extension-opcodes/late-cohort-next/live-residuals.txt) ·
+[Whole-switch controls](../.analysis/enemy-extension-opcodes/late-cohort-next/hermite-final-proof.txt).
+
+Reversing only the source X sum in `0x12C/12E` leaves its emitted X operands
+unchanged; swapping both vector inputs regresses nine ordered bytes.
+Reversing the endpoint publications in `0x135/137` also keeps the
+460/464 B span and 7/14 relative fields but drops ordered coverage from
+307 to **277 B** (292 B if reversed only for the polar pair). Neither
+addresses the missing receiver reloads. The controls use the live
+verified support objects and are not maintained source.
+[Cartesian controls](../.analysis/enemy-extension-opcodes/late-cohort-next/cart-proof.txt) ·
+[Orbit controls](../.analysis/enemy-extension-opcodes/late-cohort-next/orbit-proof.txt).
+
 In `0x113`, narrowing the decoded interrupt into a **short local** rather
 than casting on the call expression restores the target's `MOVZX EAX,AX`
 at `+0x1E` and the complete 46 B case after replaying three fields and
