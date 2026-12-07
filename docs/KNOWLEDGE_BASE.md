@@ -13265,7 +13265,7 @@ real shoot-one and bullet-frame callers to the 3,680B EX dispatcher at
 `0x00409A90`. Records are 44B, 18 per bullet. The cursor stops on command
 zero, an already-active flag, or a synchronous command with an active
 non-delay flag (bit 0x100 is exempt from that last check). Command 0x2000
-reads a second record for speed/layers/distance, advances the source cursor
+reads a second record for angles, layers, and flags, advances the source cursor
 before calling the real volley, copies the whole EX block to the new shooter,
 then advances again; its packed high bit invokes immediate cancellation.
 0x200 rebinds animations through the prepared binder, including the target's
@@ -13349,6 +13349,35 @@ alone does not split the call. The checked `do` loop does not recover the
 aligned frame. These controls were not retained.
 [Turn controls](../.analysis/bullet-ex-dispatch/ex-turn-publication-results.txt) ·
 [Frame and XYZ controls](../.analysis/bullet-ex-dispatch/ex-loop-state-results.txt).
+
+### Bullet EX 0x2000 publishes speed, angles, and flags to distinct lanes
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ProcessExInstructions` at `0x00409A90`.
+The `0x0040A0E7` arm pushes the `0x380` packet size and then forms the
+`memset` destination at `ESP+0x6C`. Two more pushes put the shooter base at
+`ESP+0x74` while the stores execute. The first record's `r/s` write
+`ESP+0x90/0x94` (speed `+0x1C/+0x20`); the next record's `r/s` write
+`ESP+0x88/0x8C` (angle `+0x14/+0x18`). Next-record operand 1 writes
+`ESP+0x3E0` (flags `+0x36C`), not `+0x24` distance, which stays zero.
+The volley reads flag bit `0x20` for sound. The first record's packed
+high bit still drives immediate cancellation, separately from volley flags.
+
+The corrected cold EX owner is **3,796/3,680 B** and keeps all 84 linked
+bindings and the same positioned timer field. Its volley arm is **256/270 B**;
+the frame, turn-call sharing, and call positions remain nonexact. A staged
+publication control improved the local ordering score without gaining a
+positioned call; the maintained source uses direct assignments.
+[Target arm](../.analysis/bullet-ex-dispatch/ex-volley-layout-target.txt) ·
+[Cold proof](../.analysis/bullet-ex-dispatch/ex-volley-layout-cold-proof.txt) ·
+[Scope](../.analysis/bullet-ex-dispatch/ex-volley-layout-scope.log).
+
+Adding the four genuine angle calls from the three turn steps does not
+change EX's entire normalized extent or the 102 B EAX angle provider in
+this link. The full target xref list also identifies two calls in the item
+manager (`0x00428610`) and one in the 1,734 B `LaserLineInf` EX interpreter
+(`0x0042AC10`, vtable slot 1); these are distinct from the turn steps.
+[Live caller control](../.analysis/bullet-ex-dispatch/ex-live-turn-callers-proof.txt) ·
+[Target callers](../.analysis/bullet-ex-dispatch/ex-aim-full-caller-xrefs.txt).
 
 ### Shoot-one copies raw XYZ and rereads the point-blank radius
 

@@ -91,14 +91,16 @@ these `BulletCommands.cpp` edits.
 [Scope](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-scope.log).
 
 `ProcessExInstructions` (`0x00409A90`, same TU) now saves `0x800000` XYZ as
-raw words while keeping heading/speed as float stores. The `0x2000` adjacent
-motion record places the timer call field at `+0x144`; the cold owner remains
-**3,800/3,680 B, 84/85 fields**. Next isolate the turn-mode argument
-lifetimes and `0x3E4` aligned frame. Forcing two calls with raw result
-copies grows the owner and loses the x87 result write. Reuse the verified
-shoot-one and dispatcher parity rather than cold-replaying them again.
-[EX evidence](KNOWLEDGE_BASE.md#bullet-ex-saves-position-words-without-rounding) ·
-[Scoped replay](../.analysis/bullet-ex-dispatch/ex-snapshot-xyz-scope.log).
+raw words while keeping heading/speed as float stores. In `0x2000`, the first
+record supplies speed; the next supplies angles, layers and `+0x36C` flags.
+Distance stays zero. The cold owner is **3,796/3,680 B, 84/85 fields** with
+its timer call field at `+0x144`. Next isolate the turn-mode argument
+lifetimes and `0x3E4` aligned frame. Raw result copies retain both calls but
+lose the x87 write; four real turn-step calls leave EX and the angle provider
+unchanged. Reuse the verified shoot-one and dispatcher parity rather than
+cold-replaying them again.
+[Volley field proof](KNOWLEDGE_BASE.md#bullet-ex-0x2000-publishes-speed-angles-and-flags-to-distinct-lanes) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/ex-volley-layout-scope.log).
 
 ## ANM interpreter
 

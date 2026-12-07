@@ -276,8 +276,8 @@ void BulletFrameOwner::ProcessExInstructions()
         {
             EnemyShooter shooter;
             memset(&shooter, 0, sizeof(shooter));
-            shooter.angle1 = command.r;
-            shooter.angle2 = command.s;
+            shooter.speed1 = command.r;
+            shooter.speed2 = command.s;
             memcpy(&shooter.position, &position, sizeof(shooter.position));
             const unsigned int packed = command.operand[0];
             const unsigned int erase = packed & 0x80000000U;
@@ -290,9 +290,9 @@ void BulletFrameOwner::ProcessExInstructions()
             cursor = index + 1;
             const EnemyShooterCommand &motion = (&command)[1];
             shooter.layers = (short)motion.operand[0];
-            shooter.speed1 = motion.r;
-            memcpy(&shooter.distance, &motion.operand[1], sizeof(shooter.distance));
-            shooter.speed2 = motion.s;
+            shooter.angle1 = motion.r;
+            shooter.flags36C = motion.operand[1];
+            shooter.angle2 = motion.s;
             shooter.field374 = -1;
             memcpy(shooter.commands, descriptors, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
