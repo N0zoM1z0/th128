@@ -2,8 +2,8 @@
 
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
-[PROGRESS.md](PROGRESS.md) is generated from the ledgers. The latest source
-checkpoint, `035a390`, adds no exact units. The inventory is not proven
+[PROGRESS.md](PROGRESS.md) is generated from the ledgers. Source checkpoint
+`856f3e3` adds no exact units. The inventory is not proven
 complete; the native Windows product is not linked or runtime-validated.
 
 ```bash
@@ -23,18 +23,20 @@ VC10 RTM with the [shared runtimes](SHARED_TOOLS.md). Keep heavy work serial.
 ## Start with the largest owner: enemy dispatcher
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`, unit
-`enemy-extension-dispatch`): **18,784/18,784 B**, **393/838** positioned fields,
+`enemy-extension-dispatch`): **18,784/18,784 B**, **405/838** positioned fields,
 **72/155** positioned main-table destinations. The latest local image is
-`build/wip/enemy-dispatch-polar-publication-consumers/EnemyExtension`. Its
+`build/wip/enemy-dispatch-polar-transition-consumers/EnemyExtension`. Its
 strict scoped result rejects exhaustive fields; equal size is not exactness.
 
-- Preserve the `0x130/132/148/14A` gain: **227/227 B**, **9/9** positioned
-  fields, two matching x87 windows. `0x131` now starts at `+0x155A`; its body
-  still differs. The camera `0x10E` SIB and `0x12C` X add gained agreement.
-  All three proved laser slices (`0x25B`, `0x263`, `0x266`) survived, as did
-  `0x25A`'s previous bytes. Seven scoped relinks preserved five exact units
-  and whole shoot-one, EX and ECL Run peer parity.
-  [Proof and replay](KNOWLEDGE_BASE.md#polar-opcodes-keep-the-x87-handoff-and-clear-the-mode-after-speed).
+- `0x131` is **545/547 B** at `+0x155A` with **16/18** positioned fields
+  (was 4/18). Keep the chosen-angle and chosen-speed spills, nested mirror,
+  and rounded magnitude. The missing EAX move between setters accounts for
+  the two-byte width gap; the endpoint store schedule also differs.
+  [Proof and replay](KNOWLEDGE_BASE.md#polar-interpolation-stages-both-endpoint-lanes-before-the-angle-wrap).
+- `0x130/132/148/14A` retains **227/227 B**, **9/9** fields and both x87
+  windows. The three positioned laser slices and the `0x101` span retained
+  byte/field/edge parity; `0x25A` retained its previous shape. Seven scoped
+  relinks kept all five exact units and shoot-one, EX and ECL Run peer parity.
 - **Next:** recover the saved instruction slot (`ESP+0x14` vs `+0x18`) and
   independent receiver reloads in `0x135/137`, `0x138/139`, `0x141/143`.
   The setters themselves are 19 B and preserve EAX; VC10 eliminates the

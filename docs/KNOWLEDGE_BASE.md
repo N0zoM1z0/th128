@@ -22523,3 +22523,43 @@ and ECL Run peers in their affected links retained their previous sizes,
 fields and normalized bytes. No exact credit.
 [Scoped replay](../.analysis/enemy-extension-opcodes/dispatch-placement-next/scoped.log) ·
 [peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt).
+
+### Polar interpolation stages both endpoint lanes before the angle wrap
+
+TH128 JP 1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch` (`0x00417FF0`).
+In `0x131/133/149/14B`, only read the motion angle as a fallback, nest the
+mirror's two normalization calls, round the chosen angle and speed before
+publishing the endpoint, and keep the absolute angular delta as a float.
+This recovers the target's x87 mirror, both threshold paths and the
+full wrap through the first velocity setter. The 545/547-byte case starts
+at the correct `+0x155A`, with **16/18** positioned fields (up from 4/18).
+The second getter's receiver, mirrored-opcode compare registers and the
+motion pointer/angle scratch stack colors still differ. At case `+0x1F1`
+the target reloads EAX from ESI between the two setters; the missing move
+leaves the second setter and timer reset two bytes early. Endpoint store
+scheduling also differs. The attested setter xrefs are all seven pairs
+within `Dispatch`; the linked 19 B setter bodies themselves are unchanged.
+[Target case](../.analysis/enemy-extension-opcodes/polar-transition-next/target-131.txt) ·
+[setter xrefs](../.analysis/enemy-extension-opcodes/polar-transition-next/setter-refs.txt).
+
+Retain the endpoint copies as two aggregate `memcpy` operations. The
+scalar staging with ordinary assignment also reaches 16/18, but prevents
+C2 from sharing the last negative operand entry in `0x101`: that case
+adds 34 bytes and shifts the polar entry. The selected copy restores the
+362 B `0x101` span, including its three backward transfers into the
+relative spawn, the preceding polar gains and all three positioned laser
+slices. There are two small collateral instructions: the camera's second
+pop exchanges SIB base/index at `+0x1AB` (`+0x12F` remains correct), and
+the `0x12C` X sum exchanges x87 inputs. Reversing only the X expression
+does not change the sum's emitted order in this context. The separate
+angle/speed scalar control flipped the saved instruction's stack color
+but lost switch positions; do not transplant it wholesale.
+
+The scoped image is **18,784 B**, **405/838** positioned fields (12 gained,
+none lost), **72/155** main-table destinations and an unchanged selector.
+Full strict scoped replay still rejects exhaustive fields. All five
+existing exact consumers pass, and both bullet contexts plus ECL Run
+retain whole peer parity. No exact ledger credit.
+[Whole-owner and peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/scoped-proof.txt) ·
+[scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/scoped.log) ·
+[34 B spawn delta](../.analysis/enemy-extension-opcodes/polar-transition-next/vec-speed-101.txt).
