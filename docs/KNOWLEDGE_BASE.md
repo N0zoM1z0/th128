@@ -322,6 +322,43 @@ positions. Neither copy is retained.
 [Lane controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-relative-layout-results.txt) ·
 [Instruction comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-role-diff.txt).
 
+### Custom view keeps the word mask and separate timer resets
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
+`100` has a packed 16-bit operand mask. A wide header for this opcode,
+reference A resolved into one XYZ value, and separate start-position
+selection branches recover the two word tests and all three case-relative
+Z/Y/X destination resolver positions (`+0x145/+0x15D/+0x175`). Route 100
+through the common instruction-advance label **after** its timer reset.
+Without that source edge the word-mask control merges the 56/100 reset
+sites. The maintained arm is **436/460 B** (was 416), with **5/11** calls
+positioned (was 4); the cases' calls, including the individual resets,
+keep their identities. The target reloads the destination floats into
+separate stack slots before copying them as dwords. The maintained arm
+still uses direct x87 stores, leaving the reset 24 bytes early.
+[Attested arm](../.analysis/anm-interpreter-dispatch/wait-layout-next/view100-current-target.txt) ·
+[cold/private proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-proof.txt).
+
+The cold owner is **13,608/13,604 B**, **460** decoded fields and **286**
+direct calls. Its established case-relative fields were preserved,
+including all six in 48, both 63 calls, and 78's first resolver. The
+frame is still `0xCC/0xEC`, the cursor store remains `ESP+0x18`, and the
+VM/cursor registers remain wrong. Grouping both references and the
+three destination stores can reach `0xE4` and restore 56's 333 B plus
+four child call coordinates, but shifts the larger post-script block.
+Staging three additional destination floats in that context makes 100
+**478 B** and loses three positions in 48. Do not trade the protected
+slices for a nearer frame or a second partial fit.
+[Frame and publication controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/view100-publish.txt) ·
+[reset controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/view100-exits.txt).
+
+One cold Update context and 78 directly affected private relinks keep all
+149 exact units passing. Eight unbuilt contexts contain only frontiers.
+The enemy dispatcher consumer retains all 18,784 B and 838 fields after
+rebasing. Strict ANM replay still rejects the complete owner extent.
+[Primary and dispatcher scope](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-scope-first.log) ·
+[remaining scope](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-scope-rest.log).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame

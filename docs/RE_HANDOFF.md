@@ -3,7 +3,7 @@
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. Source checkpoint
-`50cb7e6` adds no exact units. The inventory is not proven
+`8606a17` adds no exact units. The inventory is not proven
 complete; the native Windows product is not linked or runtime-validated.
 
 ```bash
@@ -74,7 +74,7 @@ ABI guarantees.
 
 | Unit | Last checked evidence | Next useful investigation |
 | --- | --- | --- |
-| `anm-vm-update-frame` | **13,592/13,604 B**, 460 fields by count, current canonical extent reject (`build/match-linked/AnmVmUpdateBinding`). Last scoped tree: `build/wip/anm-color78-consumers`. | Resolve the `0xCC/0xEC` frame and EDI/ESI target VM/cursor. Preserve wait 63's 206 B and both timer calls, packed 48's 335 B and six calls, 78's color snapshot, 100's live Y/Z reads, and independent 56/100 resets. The raw destination-copy trial reached `0xDC` but lost three case-48 positions. [Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-cold-proof.txt) · [scope](../.analysis/anm-interpreter-dispatch/wait-layout-next/color78-cold-scope-rest.log). |
+| `anm-vm-update-frame` | **13,608/13,604 B**, 460 fields by count, current canonical extent reject (`build/match-linked/AnmVmUpdateBinding`). Scoped tree: `build/wip/anm-view-start-consumers`. | `100` is **436/460 B** with all three destination resolver offsets and two word tests recovered. Next recover the dword destination copy and the `0xCC/0xEC` frame with EDI/ESI target VM/cursor. Keep 48/63's positioned calls, 78's snapshot, and both reset sites. The `0xE4` controls did not jointly close those requirements. [Proof and scope](KNOWLEDGE_BASE.md#custom-view-keeps-the-word-mask-and-separate-timer-resets). |
 | `ecl-run-main` | **7,141/7,453 B**, 180 fields; current canonical extent reject (`build/match-linked/EclRunMainCaller`). `CallSub` **690/677 B** with both mask rotates and checked frame write. | Recover the `0x130` aligned frame and opcode 72's false edge without sacrificing 54's push or the EAX lvalue calls. Incoming alignment was already assumed before the hoist pass. Keep the exact 145 B async allocator and 116 B ctor. [Run notes](../.analysis/ecl-run-continuation/NEXT.md) · [CallSub comparison](KNOWLEDGE_BASE.md#callsub-rotates-the-operand-mask-and-shares-the-checked-frame-write). |
 | `enemy-frame-update` | **4,455/4,609 B**, 135 fields, nine positioned; `build/wip/enemy-frame-direction-consumers/EnemyFrame`. Canonical receipt is older. | Keep the aligned `0x54` frame and proved pair, clamp, direction, damage and timer slices. Recover two staged XYZ velocity writes and motion bases around `InterpolateVector`. Simple scratch reuse either did nothing or moved the frame to `0x5C`. [Local findings](../.analysis/enemy-frame-stack-results/NEXT.md). |
 | `bullet-ex-process-commands` / `bullet-shoot-single` | Primary context: **3,796/3,680 B**, 84/85 fields; **2,200/2,196 B**, 73 fields. `build/wip/enemy-dispatch-polar-publication-consumers/BulletCommands` preserves both. Shoot-one is **2,196/2,196 B** in `EnemyExtension`, a separate context. | EX still needs two distinct turn normalizations and the aligned `0x3E4` frame. Keep timer field `+0x144` and typed spawn. Shoot-one still needs its primary angle/speed slots and command-base schedule. [Bullet notes](../.analysis/bullet-ex-dispatch/NEXT.md) · [peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt). |
