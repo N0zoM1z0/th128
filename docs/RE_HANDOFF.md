@@ -2,9 +2,9 @@
 
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
-[PROGRESS.md](PROGRESS.md) is generated from the ledgers. Source checkpoint
-`680f39b` adds no exact units. The inventory is not proven
-complete; the native Windows product is not linked or runtime-validated.
+[PROGRESS.md](PROGRESS.md) is generated from the ledgers. The latest
+frontier work adds no exact units. The inventory is not proven complete;
+the native Windows product is not linked or runtime-validated.
 
 ```bash
 git status --short --branch
@@ -82,7 +82,7 @@ ABI guarantees.
 
 | Unit | Last checked evidence | Next useful investigation |
 | --- | --- | --- |
-| `anm-vm-update-frame` | **13,608/13,604 B**, 460 fields by count, current canonical extent reject (`build/match-linked/AnmVmUpdateBinding`). Scoped tree: `build/wip/anm-view-start-consumers`. | `100` is **436/460 B** with all three destination resolver offsets and two word tests recovered. Next recover the dword destination copy and the `0xCC/0xEC` frame with EDI/ESI target VM/cursor. Keep 48/63's positioned calls, 78's snapshot, and both reset sites. The `0xE4` controls did not jointly close those requirements. [Proof and scope](KNOWLEDGE_BASE.md#custom-view-keeps-the-word-mask-and-separate-timer-resets). |
+| `anm-vm-update-frame` | **13,632/13,604 B**, 460 fields, current canonical extent reject (`build/match-linked/AnmVmUpdateBinding`). Scoped tree: `build/wip/anm-view-destination-consumers`. | `100` is **460/460 B**, 6/11 positioned calls including the separate reset. For the next stack correction, the target's `+0x44` output also holds the post-script parent centers; the pre-copy link groups those centers with 56's output instead. Recover these lifetimes and the `0xCC/0xEC` frame without losing 48/63, 78 or either reset. [Proof and scope](KNOWLEDGE_BASE.md#separate-binary32-copies-recover-the-custom-view-timer-reset-offset). |
 | `ecl-run-main` | **7,141/7,453 B**, 180 fields; canonical extent reject (`build/match-linked/EclRunMainCaller`). `CallSub` **689/677 B** with a matching 105 B checked-frame suffix; general `Push` **74/74 B**, one SIB byte. | Recover the local `0x130` alignment and opcode 72's false edge without losing 54/61's push classes. Reordering/splitting the real scheduler did not change Run. Keep the exact 145 B async allocator and 116 B ctor. [Root frame and consumer proof](KNOWLEDGE_BASE.md#ecl-root-calls-reuse-one-zero-for-two-frame-words) · [Run notes](../.analysis/ecl-run-continuation/NEXT.md). |
 | `enemy-frame-update` | **4,526/4,609 B**, 135 fields, 22 positioned; scoped extent reject (`build/wip/enemy-frame-xyz-consumers/EnemyFrame`). The raw rectangle snapshot restores the full timer suffix and retains both EAX steps and ComposePosition parity. | Reuse XYZ storage without widening the `0x54` frame. The separate normalize-input control leaves only one displacement byte in each interpolation branch (`+0x58` vs `+0x38`) but widens the frame to `0x5C` and shifts the polar pair. [Proof and slot trace](KNOWLEDGE_BASE.md#the-mesh-rectangle-uses-a-position-snapshot). |
 | `bullet-ex-process-commands` / `bullet-shoot-single` | Primary context: **3,796/3,680 B**, 84/85 fields; **2,200/2,196 B**, 73 fields. `build/wip/enemy-dispatch-polar-publication-consumers/BulletCommands` preserves both. Shoot-one is **2,196/2,196 B** in `EnemyExtension`, a separate context. | EX still needs two distinct turn normalizations and the aligned `0x3E4` frame. Keep timer field `+0x144` and typed spawn. Shoot-one still needs its primary angle/speed slots and command-base schedule. [Bullet notes](../.analysis/bullet-ex-dispatch/NEXT.md) · [peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt). |

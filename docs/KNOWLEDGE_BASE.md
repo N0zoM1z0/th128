@@ -331,11 +331,11 @@ selection branches recover the two word tests and all three case-relative
 Z/Y/X destination resolver positions (`+0x145/+0x15D/+0x175`). Route 100
 through the common instruction-advance label **after** its timer reset.
 Without that source edge the word-mask control merges the 56/100 reset
-sites. The maintained arm is **436/460 B** (was 416), with **5/11** calls
+sites. This checkpoint's arm was **436/460 B** (was 416), with **5/11** calls
 positioned (was 4); the cases' calls, including the individual resets,
 keep their identities. The target reloads the destination floats into
-separate stack slots before copying them as dwords. The maintained arm
-still uses direct x87 stores, leaving the reset 24 bytes early.
+separate stack slots before copying them as dwords. Direct x87 stores
+in this checkpoint leave the reset 24 bytes early.
 [Attested arm](../.analysis/anm-interpreter-dispatch/wait-layout-next/view100-current-target.txt) ·
 [cold/private proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-proof.txt).
 
@@ -358,6 +358,49 @@ The enemy dispatcher consumer retains all 18,784 B and 838 fields after
 rebasing. Strict ANM replay still rejects the complete owner extent.
 [Primary and dispatcher scope](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-scope-first.log) ·
 [remaining scope](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-start-scope-rest.log).
+
+### Separate binary32 copies recover the custom-view timer reset offset
+
+JP TH128 v1.00a, `AnmVm::Update`, VC10 RTM `/GL`: keep Z/Y/X operand
+resolution, then publish X/Y/Z as three separate binary32 copies. Opcode
+100 now has **460/460 B** and **6/11** positioned calls within the arm. The
+reset reaches `+0x1B6` and remains distinct from opcode 56's. VC10 reuses
+`ESP+0x10` for the three copied values instead of the target's
+`+0x44/+0x48/+0x4C`, and the VM/cursor/temporary registers still differ.
+The arm itself is at owner `+0x108B` rather than `+0x1188`.
+
+The cold candidate matches all **13,632 B / 460 fields** of the private
+candidate after address replay. All 286 direct-call identities and prior
+case-relative field matches survive. Opcode 48 and the protected view,
+color and allocation arms retain their normalized instructions. The
+`0xCC` frame, cursor snapshot and jump-table hit counts are unchanged.
+Whole-owner positioned fields go **38 → 39**, losing one previously
+positioned floating constant and gaining a resolver and a time-scale
+read. The strict extent check still rejects; no exact credit.
+[Whole and case proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-proof.txt) ·
+[field positions](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-positioned-fields.txt) ·
+[publication residual](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-tail-bytes.txt).
+
+One contiguous constructor output puts Y and Z at `+0x80/+0x84`:
+four long stack displacements make 100 twelve bytes too long, and 48
+loses three positions. A split XY pair or reusing reference A can fit
+100's width, but the frame or protected peers change. The target also
+uses `+0x44/+0x48/+0x4C` for both post-script parent centers. The
+pre-copy C2 trace groups both parent centers with 56's output; the private
+constructor puts 100 into a newly separate color. Revisit the real
+geometry temporaries rather than tuning just the three scalar copies.
+[Color trace](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-ctor-100-slots.log) ·
+[Target scratch uses](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-low-stack-role-census.txt) ·
+[Constructor controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-constructor-colors-proof.txt).
+
+One cold build and 78 affected private relinks retain **149** exact
+units at zero differences. Eight omitted contexts contain only frontiers.
+The dispatcher, its Bullet/ECL peers and `EnemyFrame::Update` retain
+whole-owner parity in their scoped links. The Frame replay used its
+current `/Ob1` math provider, not the archived recipe's profile.
+[Coverage](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-coverage.txt) ·
+[Dispatcher and peers](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-peers.txt) ·
+[Frame parity](../.analysis/anm-interpreter-dispatch/wait-layout-next/view-destination-frame.txt).
 
 ## ANM wait scan belongs inside the script loop
 
@@ -22532,11 +22575,14 @@ shortens it to **96/97 B** and leaves the 46 B interrupt one byte early.
 stay in place, but `0x263/266` swap their fixed-origin X `FLD/FADD` inputs.
 The private owner has **344/838** positioned fields and **67/155** main
 entries. Spelling out `0x112`'s resource index or adding a local script
-shifts the shared `0x101` decode and does not restore the lost byte.
+shifts the shared `0x101` decode. Naming `directionScript + 5` before the
+adjustment gets 97 B via two ADDs instead of the target LEA, but only
+three of five fields are positioned within the arm, and `0x101` grows
+from 362 to 396 B. The fix must recover the manager load, not just size.
 Reversing the laser X sums is inert; staging both X sums also changes
 `0x25B` and does not restore the protected pair.
 [Named result](../.analysis/enemy-extension-opcodes/steering-publish-next/result-discard-proof.txt) ·
-[`0x112` schedules](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-112-next.txt) ·
+[`0x112` schedules](../.analysis/enemy-extension-opcodes/steering-publish-next/anim112-adjusted-base-local.txt) ·
 [protected slices](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-protected-edges.txt) ·
 [X controls](../.analysis/enemy-extension-opcodes/steering-publish-next/discard-laser-proof.txt).
 

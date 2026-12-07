@@ -1951,9 +1951,13 @@ AnmVmUpdateWaitScan:
         const float viewTargetZ = (op.header.flags & 0x40U) != 0 ? ResolveFloatOperand(op.destination[2]) : op.destination[2];
         const float viewTargetY = (op.header.flags & 0x20U) != 0 ? ResolveFloatOperand(op.destination[1]) : op.destination[1];
         const float viewTargetX = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.destination[0]) : op.destination[0];
-        viewTarget.x = viewTargetX;
-        viewTarget.y = viewTargetY;
-        viewTarget.z = viewTargetZ;
+        // Publish each rounded destination lane as a binary32 copy.
+        const float destinationX = viewTargetX;
+        memcpy(&viewTarget.x, &destinationX, sizeof(float));
+        const float destinationY = viewTargetY;
+        memcpy(&viewTarget.y, &destinationY, sizeof(float));
+        const float destinationZ = viewTargetZ;
+        memcpy(&viewTarget.z, &destinationZ, sizeof(float));
         ResetTransitionTimer(&viewPosition);
         goto AnmVmUpdateInstructionAdvance;
     }
