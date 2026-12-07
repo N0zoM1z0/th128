@@ -51,41 +51,39 @@ AnmId EnemyFrameAnimationResource::Create(const ZunVec3 *position,
 int EnemyFrameData::Update() {
     if (flags & 0x80000U) return 0;
     flags |= 0x80000U;
-    previous.pos = current.pos;
-    previous.vel = current.vel;
-    previous.speed = current.speed;
-    previous.angle = current.angle;
-    previous.radius = current.radius;
-    previous.radiusVel = current.radiusVel;
-    previous.ellipseAngle = current.ellipseAngle;
-    previous.ellipseScaleY = current.ellipseScaleY;
-    previous.flags = current.flags;
+    const CoreMotionState &motion = current;
+    previous.pos = motion.pos;
+    previous.vel = motion.vel;
+    previous.speed = motion.speed;
+    previous.angle = motion.angle;
+    previous.radius = motion.radius;
+    previous.radiusVel = motion.radiusVel;
+    previous.ellipseAngle = motion.ellipseAngle;
+    previous.ellipseScaleY = motion.ellipseScaleY;
+    previous.flags = motion.flags;
 
+    EmVec2 pair;
     if (relativePolar.duration != 0) {
-        EmVec2 temporary;
-        const EmVec2 *value = StepEnemyFramePair(&relativePolar, &temporary);
+        StepEnemyFramePair(&relativePolar, &pair);
         if (!(relative.flags & 3U))
-            relative.angle = EclRunNormalizeAngle(EclRunNormalizeAngle(value->x));
-        relative.speed = value->y;
+            relative.angle = EclRunNormalizeAngle(EclRunNormalizeAngle(pair.x));
+        relative.speed = pair.y;
     }
     if (relativeOrbit.duration != 0) {
-        EmVec2 temporary;
-        const EmVec2 *value = StepEnemyFramePair(&relativeOrbit, &temporary);
-        relative.radius = value->x;
-        relative.radiusVel = value->y;
+        StepEnemyFramePair(&relativeOrbit, &pair);
+        relative.radius = pair.x;
+        relative.radiusVel = pair.y;
     }
     if (absolutePolar.duration != 0) {
-        EmVec2 temporary;
-        const EmVec2 *value = StepEnemyFramePair(&absolutePolar, &temporary);
+        StepEnemyFramePair(&absolutePolar, &pair);
         if (!(absolute.flags & 1U))
-            absolute.angle = EclRunNormalizeAngle(EclRunNormalizeAngle(value->x));
-        absolute.speed = value->y;
+            absolute.angle = EclRunNormalizeAngle(EclRunNormalizeAngle(pair.x));
+        absolute.speed = pair.y;
     }
     if (absoluteOrbit.duration != 0) {
-        EmVec2 temporary;
-        const EmVec2 *value = StepEnemyFramePair(&absoluteOrbit, &temporary);
-        absolute.radius = value->x;
-        absolute.radiusVel = value->y;
+        StepEnemyFramePair(&absoluteOrbit, &pair);
+        absolute.radius = pair.x;
+        absolute.radiusVel = pair.y;
     }
     if (relativePosition.duration != 0) {
         float temporary[3];
@@ -116,8 +114,8 @@ int EnemyFrameData::Update() {
 
     AnmVm *animation = ResolveAnimation(animations[0]);
     if (animation != NULL) {
-        width = (float)fabs((double)(animation->uvScrollY * animation->scaleY));
-        height = (float)fabs((double)(animation->uvScrollX * animation->scaleX));
+        width = fabsf(animation->uvScrollY * animation->scaleY);
+        height = fabsf(animation->uvScrollX * animation->scaleX);
     }
     const double halfWidth = (double)width * 0.5;
     if (((double)current.pos.x + halfWidth) < -192.0 ||

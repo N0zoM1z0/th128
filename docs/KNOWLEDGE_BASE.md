@@ -805,6 +805,33 @@ an aligned frame in the source.
 [Call-graph trace](../.analysis/ecl-run-continuation/c2-ecl-hoist-observations.log) ·
 [Scheduler controls](../.analysis/ecl-run-continuation/scheduler-align-comparison.txt).
 
+## Enemy frame interpolation reads its shared stack output
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `EnemyFrameData::Update` at `0x00416160`
+reads all four polar/orbit results from one stack pair, not through EAX.
+Reusing that pair and reading its X/Y fields recovers the aligned `0x54`
+frame and **221 bytes at `+0x96..+0x172`**, including all eight pair/angle
+call fields, all branches in the slice and both `ESP+0x10/+0x14` reads.
+`StepEnemyFramePair` itself is unchanged in this link. A named reference
+for the initial motion copy also restores the six raw XYZ loads and their
+store order, though its pointer spill and the first duration test differ.
+
+Use `fabsf` for the two VM extent products: it restores the target's float
+spill before and after `FABS`. Both 30-byte calculations differ only in the
+scratch displacements (`ESP+0x18` versus `+0x0C`). The maintained scoped
+owner advances from **4,438 to 4,473/4,609 B**, retaining all 135 field
+identities/addends and improving positioned fields from four to nine. It
+still rejects the complete target extent. The 155 B scheduler and 7,141 B
+runner are unchanged in this caller link, including the runner's tables.
+Staging both scheduler arguments restores the two float spill/reload pairs
+but moves the motion pair to `ESP+0x14`; staging both XYZ differences on top
+of the pair grows the frame to `0x5C`. Neither control was kept. Twelve
+related private relinks reusing verified support objects preserved all seven
+exact units; 17 frontiers remain nonexact.
+[Maintained comparison](../.analysis/enemy-frame-stack-results/maintained-proof.txt) ·
+[Controls](../.analysis/enemy-frame-stack-results/combined-measured.txt) ·
+[Scoped replay](../.analysis/enemy-frame-stack-results/scoped-resume.log).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
