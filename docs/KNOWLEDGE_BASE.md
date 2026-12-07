@@ -985,6 +985,39 @@ an aligned frame in the source.
 [Call-graph trace](../.analysis/ecl-run-continuation/c2-ecl-hoist-observations.log) ·
 [Scheduler controls](../.analysis/ecl-run-continuation/scheduler-align-comparison.txt).
 
+### CallSub builds the root frame before entering the operand loop
+
+JP TH128 v1.00a / VC10 RTM `/GL`: in `EclRunContext::CallSub`
+(`0x0046DE50`), initialize the argument index and rotating mask after
+building the optional root frame. The guarded `for` loop advances the
+payload destination, argument index, mask and byte offset in that order.
+The loop comes back to a fresh `curInstr` load at the target `+0x70`, and
+keeps the operand byte cursor in **EBX** rather than spilling it.
+[Attested target](../.analysis/ecl-run-continuation/run-frame-record-next/call-sub-target.txt).
+
+The complete owner is **680/677 B** (was 689), retains the target's
+`0x18` frame and all five field identities. The three operand-loop call
+fields are each one byte late; both lookup/error fields are three bytes
+late. The 105-byte checked return-record suffix still matches, including
+its internal branches. This is still a frontier. The primary-link `Run`,
+scheduler, async allocator, constructor, readers and `Push` are unchanged.
+One cold context and 20 private relinks cover all 61 affected units; all
+18 existing exact units pass. The full dispatcher, Enemy Frame, Bullet EX,
+and shoot-one bodies and field maps are unchanged in the affected links.
+[Cold and private proof](../.analysis/ecl-run-continuation/run-frame-record-next/call-latch-cold-proof.txt) ·
+[Scoped replay](../.analysis/ecl-run-continuation/run-frame-record-next/call-latch-scope.log) ·
+[Dispatcher](../.analysis/ecl-run-continuation/run-frame-record-next/call-latch-dispatch-parity.txt) ·
+[Consumer parity](../.analysis/ecl-run-continuation/run-frame-record-next/call-latch-consumer-parity.txt).
+
+The separate bit-copy pop control keeps the loop and puts the destination
+at `EBP-4` and the shared operand at `EBP-8`, but adds a scratch word and
+widens the frame to `0x1C`. A factored integer decoder reaches **677 B**
+but fails exhaustive field replay, shrinks `Run`, and changes the exact
+async allocator. Keep the `0x18` frame and inspect the early integer spill
+and the post-lookup float schedule before trying to close the last bytes.
+[Stack and decoder controls](../.analysis/ecl-run-continuation/run-frame-record-next/call-latches-resolve.txt) ·
+[Bit-copy control](../.analysis/ecl-run-continuation/run-frame-record-next/call-latch-proof.txt).
+
 ### ECL root calls reuse one zero for two frame words
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CallSub` (`0x0046DE50`) stages the same

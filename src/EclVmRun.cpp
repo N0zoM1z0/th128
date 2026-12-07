@@ -223,8 +223,6 @@ float *EclRunContext::GetFloatArg1Ptr(EclRunInstr *instr) {
 
 int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     unsigned int byteOff = curInstr->iargs[0] + argStartIndex * 4 + 4;
-    int i = argStartIndex + 1;
-    unsigned int operandMask = _rotl(1U, i);
     int savedBp = 0;
     int savedSp = target->stack.sp;
     int dstOff = savedSp + 12;
@@ -232,9 +230,12 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
         EclRunPushRaw4(&target->stack, savedBp);
         dstOff = 16;
     }
+    int i = argStartIndex + 1;
+    unsigned int operandMask = _rotl(1U, i);
     if (i < curInstr->paramCount) {
         int *dstPtr = (int *)(target->stack.data + dstOff);
-        do {
+        for (; i < curInstr->paramCount; ++dstPtr, ++i,
+                operandMask = _rotl(operandMask, 1), byteOff += 8) {
             unsigned char srcType = curInstr->bargs[byteOff];
             if (srcType == 'f' || srcType == 'g') {
                 float val = curInstr->fargs[(byteOff + 4) >> 2];
@@ -270,11 +271,7 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                     *dstPtr = val;
                 }
             }
-            ++dstPtr;
-            byteOff += 8;
-            operandMask = _rotl(operandMask, 1);
-            ++i;
-        } while (i < curInstr->paramCount);
+        }
     }
 
     int newSp = target->stack.sp;
