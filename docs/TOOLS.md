@@ -46,15 +46,16 @@ bounded toolchain smoke when setup/tool changes require execution, rather
 than for ordinary notes or every checkpoint.
 
 For a quick check, compare against the existing receipt before building.
-`build-match-unit.py --unit NAME` always cold-builds the selected context;
-without `--unit` it selects all recipes. Reuse support objects for private
-relinks only when the receipt names them and their hashes verify.
+`build-match-unit.py --unit NAME` cold-builds the selected context; without
+`--unit` it selects all recipes. A missing or stale receipt is not a byte
+verdict. Reuse support objects for private relinks only when their input
+provenance and hashes verify.
 
-Retired WIP binaries may be pruned without an archive. Source snapshots,
-logs and MAPs help recreate a selected trial if needed. See
-[storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the cleanup
-inventory and how to extract archived diagnostic text. Storage and prose
-cleanup do not require a cold replay.
+Source snapshots, logs and MAPs help recreate selected retired trials.
+See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) to find archived
+build members and restore them without overwriting live artifacts. Keep the
+target, compiler prefix, analyzer project and active donors out of cleanup.
+Storage and prose cleanup do not require a cold replay.
 
 ## Local tool selection
 

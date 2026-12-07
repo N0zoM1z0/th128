@@ -8,11 +8,11 @@ are historical. Use [the current handoff](RE_HANDOFF.md),
 [progress](PROGRESS.md) and canonical ledgers for current state.
 [The knowledge base](KNOWLEDGE_BASE.md) records findings and failed approaches.
 
-Historical private logs, dumps and probe outputs were pruned on 2026-11-26;
-later material may be retained directly or in the 2026-12-02 local archives.
-Private filenames below are provenance references: check the current handoff
-before relying on their availability. Use a selected recipe/query or restore
-the required subset rather than a whole historical artifact tree.
+Private filenames below are provenance references, not current build inputs.
+Some older files were pruned; other material is retained directly or in the
+ignored local archives indexed in [storage and recovery](RE_HANDOFF.md#storage-and-recovery).
+Use a selected recipe/query or restore the required subset rather than a
+whole historical artifact tree.
 
 Corrections to archived claims: `ZunTimer::Increment` was restored as an
 88-byte exact owner at `2f17060`; `ZunTimer::Add` remains frontier because

@@ -19606,6 +19606,21 @@ bytes early. The getter comparator alone is not proof of its providers.
 [Distance comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-distance-direct-distance.txt) ·
 [Provider comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-cold-providers.txt).
 
+A follow-up target read verifies all five entries at `0x004A2704`:
+sub-hook, integer getter, integer lvalue, float getter, float lvalue.
+Declaring the getter virtual in a private class view changes the
+decorated name but not the residual counts: **2,020 B / 192 fields,
+165 positioned, 82/92 destinations**. Including the maintained float
+getter as a second caller leaves the XY distance at **45/52 B**.
+Neither control changes maintained source. A separate review of
+`Ow7AngleFromPointToPlayer` confirms 16 reported direct calls and no
+reported address-taking reference, including three calls in the float
+getter; the escaped-angle probe is not evidence of original ownership.
+[Table bytes](../.analysis/enemy-extension-opcodes/late-cohort-next/get-int-var-vtable.txt) ·
+[virtual control](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-vtable-int-only-proof.txt) ·
+[joined control](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-vtable-with-float-proof.txt) ·
+[angle xrefs](../.analysis/enemy-extension-opcodes/late-cohort-next/angle-real-owner-xrefs.txt).
+
 ## Enemy squared distance and state-field setter (2026-12-03)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Oy- /GL`: `EmVec2DistSq` at 0x0041EF40
