@@ -78,16 +78,17 @@ The related `ShootSingleEnemyBullet` (`src/BulletCommands.cpp`) branch and
 EX-copy changes put `REP MOVSD` at `+0x73D` in the dispatcher link and
 recover the target `EBP-8` speed slot there. Splitting the cursor return
 brings that link to **2,196/2,196 B**, **28/73** positioned fields, and both
-table locations. Cold primary `BulletCommands` is **2,204/2,196 B** with
-all five stack arguments, `RET 0x14` and all nine aim-mode destinations.
-Its final 100 B match seven bytes late. Trace the earlier animation bind
-and movement scratch: the primary angle/speed slots still sit four
-bytes too deep. One cold context and two private relinks preserve all
-four affected exact units. The dispatcher is unchanged in the scoped
-relink; its canonical receipt predates these source edits.
+table locations. Adding the real `ResetForReuse` provider to the primary
+`BulletCommands` recipe removes two receiver moves. Cold shoot-one is
+**2,200/2,196 B** with all five stack arguments, both cursor returns and
+all nine aim-mode destinations. Its final 100 B match three bytes late;
+the primary angle/speed slots still sit four bytes too deep. The three
+affected frontiers were compared in one cold link. The dispatcher is
+unchanged in the scoped source relink; its canonical receipt predates
+these `BulletCommands.cpp` edits.
 [Speed and EX-copy proof](KNOWLEDGE_BASE.md#shoot-one-recovers-the-layer-speed-x87-path-and-command-copy-position) ·
-[Cold wrap proof](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-proof.txt) ·
-[Scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-scope.log).
+[Cold reset proof](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-proof.txt) ·
+[Scope](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-scope.log).
 
 ## ANM interpreter
 

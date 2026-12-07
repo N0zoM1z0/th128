@@ -13369,6 +13369,19 @@ context is exact. One cold context and two private relinks preserve the
 four affected exact units for this change.
 [Cold wrap proof](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-proof.txt).
 
+Connecting the real `AnmVm.cpp` provider in the primary BulletCommands
+context restores ESI at both `ResetForReuse` calls, removing the former
+`mov ecx, esi` handoffs. The cold owner is now **2,200/2,196 B**, with all
+nine aim destinations and the 100-byte suffix three bytes late. All 73
+bindings survive; positioned fields using symbol/addend or literal
+payload improve **30 → 31**, without losses. The reset body in this link
+agrees with its separately exact 345-byte owner and sole `memset` field.
+Adding the real constructor too was size- and field-neutral for shoot-one.
+Only the three frontiers in this linked context were rebuilt and compared;
+all still reject on extent.
+[Cold provider proof](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-proof.txt) ·
+[Scope](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-scope.log).
+
 Adding the three real angle callers from `Enemy::GetFloatVar` privately
 does not change `ShootEnemyVolley` or the angle provider: they remain
 **140/147 B** and **102/108 B** in the dispatcher link, with the angle
