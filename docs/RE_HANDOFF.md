@@ -61,9 +61,9 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
-Compare before rebuilding. Next isolate the receiver reloads in
-`0x135/137`, `0x138/139` and `0x141/143`; moving the setter object in
-link order does not affect them. The new polar
+Compare before rebuilding. Receiver reloads in `0x135/137`, `0x138/139`
+and `0x141/143` remain open; moving the setter object in link order or
+inlining the complete transition seed does not affect them. The new polar
 slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
 recovers the x87 handoff but changes later layout while the speed flag
 clear is still hoisted. Default X loads in `0x12D/12F` and the indexed
@@ -73,6 +73,18 @@ slices; retain the current shape while tracing the shared spill slot.
 [Camera control](KNOWLEDGE_BASE.md#camera-coordinate-base-selection-fixes-both-payload-reads-but-perturbs-laser-siblings) ·
 [Steering](../.analysis/enemy-extension-opcodes/steer-frame-next/steering-case-proof.txt) ·
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
+
+The related `ShootSingleEnemyBullet` (`src/BulletCommands.cpp`) branch and
+EX-copy changes reach **2,180/2,196 B** with **21/73** positioned fields in
+the dispatcher link. The `REP MOVSD` lands at `+0x73D`, and the speed uses
+the target `EBP-8` slot. In the cold primary `BulletCommands` context,
+it reaches **2,188/2,196 B**, restores all five stack arguments and
+`RET 0x14`, and positions all nine aim-mode entries. The split cursor
+publication exit is next. One cold context and two private relinks
+preserve all four affected exact units. The dispatcher is unchanged in
+the scoped relink; its canonical receipt predates this source edit.
+[Speed and EX-copy proof](KNOWLEDGE_BASE.md#shoot-one-recovers-the-layer-speed-x87-path-and-command-copy-position) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-speed-cold-scope.log).
 
 ## ANM interpreter
 

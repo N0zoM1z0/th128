@@ -433,13 +433,15 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     if (checked >= 2000)
         return 1;
 
-    float speed = shooter->speed1;
+    float angle = 0.0f;
+    float speed;
     if (shooter->layers > 1)
-        speed -= (shooter->speed1 - shooter->speed2) * layer / (shooter->layers - 1);
+        speed = shooter->speed1 - (shooter->speed1 - shooter->speed2) * layer / (shooter->layers - 1);
+    else
+        speed = shooter->speed1;
 
     const double halfTurn = (double)3.1415927410125732f;
     const double fullTurn = (double)6.2831854820251465f;
-    float angle = 0.0f;
     switch (shooter->aimMode)
     {
     case 0:
@@ -586,8 +588,9 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     memcpy(bullet->unknownA24, &shooter->flags36C, sizeof(shooter->flags36C));
     bullet->exFlags = 0;
     bullet->unknownA3C = shooter->field378;
-    const EnemyShooterCommand &firstCommand = shooter->commands[bullet->unknownA3C];
+    const int index = bullet->unknownA3C;
     memcpy(bullet->unknownA44, shooter->commands, sizeof(shooter->commands));
+    const EnemyShooterCommand &firstCommand = shooter->commands[index];
     if (firstCommand.type == 2)
     {
         InterruptBulletVm(bullet->animation, (short)(firstCommand.operand[0] + 7));

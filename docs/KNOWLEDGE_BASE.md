@@ -13333,6 +13333,42 @@ and staging the layer-speed branch did not improve the whole comparison.
 [Local block comparison](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-block.txt),
 [scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-point-blank-cold.log).
 
+### Shoot-one recovers the layer-speed x87 path and command-copy position
+
+JP TH128 v1.00a / VC10 RTM `/GL`, dispatcher context: the layered speed
+branch keeps the first speed on the x87 stack instead of saving an
+unconditional starting value and reloading it. Initializing the angle
+before that branch and retaining the command index across the EX copy
+keeps the speed in `EBP-8` instead of borrowing the shooter argument
+slot. The 792-byte command copy now lands at shoot-one `+0x73D`, as in
+the target. It still forms a pointer to the command rather than the
+indexed shooter base, and the callback receiver still travels through
+a stack slot.
+
+The real caller context passes all five arguments on the stack. Here the
+owner moves **2,176 → 2,180 B** (target 2,196 B) and **12 → 21**
+positioned fields when requiring the correct symbol/addend or local
+destination. It retains all 73 candidate fields, all four RNG calls and
+both switch tables; seven of nine first-table destinations now have the
+target owner-relative offsets. The scan is five bytes short and the
+cursor write still shares a return where the target has two epilogues.
+The full dispatcher is unchanged. In the independent cold `BulletCommands`
+context, the same source changes recover all five stack arguments and
+`RET 0x14` (the old source used EAX for the shooter and `RET 0x10`). The
+paired control reuses the current receipt's support objects. The primary
+owner is **2,188/2,196 B**, with all nine first-table destinations and
+26/73 positioned fields, versus 1/73 before. No context is exact.
+
+Adding the three real angle callers from `Enemy::GetFloatVar` privately
+does not change `ShootEnemyVolley` or the angle provider: they remain
+**140/147 B** and **102/108 B** in the dispatcher link, with the angle
+argument in EAX rather than ECX. That partial link also shortens the
+getter itself, so the independent exact getter recipe is untouched.
+[Branch and copy comparisons](../.analysis/bullet-ex-dispatch/shoot-one-command-base-results.txt) ·
+[Field coordinates](../.analysis/bullet-ex-dispatch/shoot-one-speed-strict-coordinates.txt) ·
+[Paired primary replay](../.analysis/bullet-ex-dispatch/shoot-one-speed-primary-return.txt) ·
+[Real caller control](../.analysis/bullet-ex-dispatch/aim-real-getters-results.txt).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
