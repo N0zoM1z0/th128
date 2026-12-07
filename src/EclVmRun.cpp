@@ -1,6 +1,7 @@
 #include "EclVmRun.hpp"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 namespace th128 {
@@ -222,6 +223,8 @@ float *EclRunContext::GetFloatArg1Ptr(EclRunInstr *instr) {
 
 int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     unsigned int byteOff = curInstr->iargs[0] + argStartIndex * 4 + 4;
+    int i = argStartIndex + 1;
+    unsigned int operandMask = _rotl(1U, i);
     int savedBp = 0;
     int savedSp = target->stack.sp;
     int dstOff = savedSp + 12;
@@ -229,14 +232,13 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
         EclRunPushRaw4(&target->stack, savedBp);
         dstOff = 16;
     }
-    int i = argStartIndex + 1;
     if (i < curInstr->paramCount) {
         int *dstPtr = (int *)(target->stack.data + dstOff);
         do {
             unsigned char srcType = curInstr->bargs[byteOff];
             if (srcType == 'f' || srcType == 'g') {
                 float val = curInstr->fargs[(byteOff + 4) >> 2];
-                if ((curInstr->paramMask & (1 << i)) != 0) {
+                if ((curInstr->paramMask & operandMask) != 0) {
                     val = GetFloatVar(val);
                 }
                 if (curInstr->bargs[byteOff + 1] == 'f') {
@@ -246,7 +248,7 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                 }
             } else {
                 int val = curInstr->iargs[(byteOff + 4) >> 2];
-                if ((curInstr->paramMask & (1 << i)) != 0) {
+                if ((curInstr->paramMask & operandMask) != 0) {
                     if (val >= 0) {
                         val = *(int *)((unsigned char *)&stack + stack.bp + val);
                     } else if (val == -1) {
@@ -270,6 +272,7 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
             }
             ++dstPtr;
             byteOff += 8;
+            operandMask = _rotl(operandMask, 1);
             ++i;
         } while (i < curInstr->paramCount);
     }
@@ -284,13 +287,25 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     }
 
     EclRunPushRaw4(&target->stack, newSp);
+    // Both frame kinds share the final return-record write after its capacity check.
+    int frameTop;
+    int returnRecord;
     if (savedSp != 0) {
         EclRunPushRaw4(&target->stack, *(int *)&time);
-        EclRunPushRaw4(&target->stack, (int)curInstr);
+        frameTop = target->stack.sp;
+        if (frameTop + 4 >= 0x1000)
+            goto frame_complete;
+        returnRecord = (int)curInstr;
     } else {
         EclRunPushRaw4(&target->stack, 0);
-        EclRunPushRaw4(&target->stack, 0);
+        frameTop = target->stack.sp;
+        if (frameTop + 4 >= 0x1000)
+            goto frame_complete;
+        returnRecord = 0;
     }
+    *(int *)(target->stack.data + frameTop) = returnRecord;
+    target->stack.sp += 4;
+frame_complete:
 
     EclRunContext *prevActive = owner->activeContext;
     owner->activeContext = target;

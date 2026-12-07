@@ -767,6 +767,44 @@ units without altering the large dispatcher or Bullet EX owners.
 [Scoped replay](../.analysis/ecl-run-continuation/linear-scalar-ease-scope.log) ·
 [Consumer parity](../.analysis/ecl-run-continuation/linear-scalar-bounded-ease-consumer-parity.txt).
 
+## CallSub rotates the operand mask and shares the checked frame write
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `EclRunContext::CallSub` (`0x0046DE50`)
+initializes a rotating 32-bit operand mask before frame setup and rotates it
+once per decoded operand. The two emitted `ROL` instructions replace the
+shift rebuilt on each iteration. The target's fresh and saved frames also
+share one return-record write after their separate capacity checks.
+
+Cold `CallSub` moves from **698 to 690/677 B**. The five fields move from
+`+0xED/146/165/273/292` to `+0xE2/12F/14E/26B/28A`, versus target
+`+0xDF/12C/148/25E/27D`. All identities and addends survive. Sibling
+`Run` (7,141 B, 180 fields and both tables), `RunAllContexts`, the 145 B
+exact async allocator, the constructor and both integer readers are unchanged
+in the cold caller link. Moving the mask after frame setup or deriving the
+byte offset from the incremented argument index swaps the async call's ECX
+and EAX inputs; neither control was retained. `CallSub` still rejects on
+whole-owner extent. Its raw byte offset is still frame-resident rather than
+EBX, and the common frame restoration preceding the final writes differs.
+One cold context and twenty private relinks preserve all 18 affected exact
+units. The full dispatcher, Bullet EX, shoot-one and immediate cancel also
+agree with their prior scoped images.
+[Cold comparison](../.analysis/ecl-run-continuation/call-sub-rotate-cold-proof.txt) ·
+[Scoped replay](../.analysis/ecl-run-continuation/call-sub-rotate-scope.log) ·
+[Consumer parity](../.analysis/ecl-run-continuation/call-sub-rotate-consumer-parity.txt).
+
+The current `Run` already carries C2's eight-byte incoming alignment at
+`StkSetStackAlignment`; `MdmFixFrameAlignment` leaves that alignment value
+unchanged. Its call edge from `RunAllContexts` has the alignment flag before
+`CgHoistForceAlign` begins. The target instead aligns inside `Run` and
+leaves its 163 B scheduler unaligned. Scheduler source controls, including
+separate main/async call expressions that VC10 merges back to one edge,
+leave the runner unchanged. Investigate how real double lifetimes and the
+caller graph change the *incoming* alignment decision rather than forcing
+an aligned frame in the source.
+[Frame trace](../.analysis/ecl-run-continuation/c2-ecl-align-observations.log) ·
+[Call-graph trace](../.analysis/ecl-run-continuation/c2-ecl-hoist-observations.log) ·
+[Scheduler controls](../.analysis/ecl-run-continuation/scheduler-align-comparison.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
