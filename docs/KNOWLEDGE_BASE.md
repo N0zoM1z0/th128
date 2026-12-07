@@ -842,6 +842,42 @@ an aligned frame in the source.
 [Call-graph trace](../.analysis/ecl-run-continuation/c2-ecl-hoist-observations.log) ·
 [Scheduler controls](../.analysis/ecl-run-continuation/scheduler-align-comparison.txt).
 
+### ECL root calls reuse one zero for two frame words
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `CallSub` (`0x0046DE50`) stages the same
+zero as the root frame's saved time and null return instruction. Use the
+real untagged `EclRunStack::Push` for the first word and retain the checked
+common write for the second. The candidate is **689/677 B** (was 690 B).
+The **105 B** normal/root frame suffix at target `+0x1D5` now agrees at
+candidate `+0x1E1`, including the unmodified branch bytes and both routes
+into the shared store. The last two call fields each move one byte closer;
+three prior fields do not move. Reusing the saved base pointer as the root
+zero regressed the layout, and moving the mask setup regressed the exact
+async caller. The earlier argument decoding and epilogue remain open.
+[Target span](../.analysis/ecl-run-continuation/run-frame-record-next/call-sub-target.txt) ·
+[whole-owner proof](../.analysis/ecl-run-continuation/run-frame-record-next/root-word-proof.txt).
+
+The same cold context now has a **74/74 B** general `EclRunStack::Push` with
+one ordinary residual at `+0x3C`: C2 exchanges SIB base and index on the
+payload store, not the tag store. There are no linked fields. `memcpy`,
+commuted pointer addition and a typed word view all leave the residual;
+some also perturb the inlined runner. No exact credit.
+[Strict Push result](../.analysis/ecl-run-continuation/run-frame-record-next/root-word-ecl-run-stack-push.json) ·
+[payload variants](../.analysis/ecl-run-continuation/run-frame-record-next/push-codegen.txt).
+
+Putting the real scheduler before `Run` or in a peer `/GL` object does not
+change the runner's complete 7,141 B or its inherited alignment. Explicitly
+sharing all three integer push classes overmerges the tails; sharing just
+the comparison class sends 72's false edge into 73 but merges 61 into 42
+and loses all four strictly positioned fields. Keep those controls private.
+[Scheduler partition](../.analysis/ecl-run-continuation/run-frame-record-next/scheduler-tu-proof.txt) ·
+[push-class routing](../.analysis/ecl-run-continuation/run-frame-record-next/run-push-groups.txt).
+
+One cold context and 20 private consumer links preserve all 18 exact units.
+The whole Run, async allocator, dispatcher and bullet peers retain their
+ordinary bytes and field bindings. Strict Run and CallSub comparisons both
+still reject extent. [Scoped replay](../.analysis/ecl-run-continuation/run-frame-record-next/root-word-scope.log).
+
 ## Enemy frame interpolation reads its shared stack output
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `EnemyFrameData::Update` at `0x00416160`
