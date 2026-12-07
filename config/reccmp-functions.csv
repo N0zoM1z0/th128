@@ -329,6 +329,7 @@ CbeInit40e820,0x0040E820,function
 CardEffectMgrMini::EnableChainElems,0x0040E910,function
 LwbIceObj::Shutdown,0x0040E930,function
 CsdCreateCardEffectMgr,0x0040EA10,function
+th128::FindFreezeCellOverlap,0x0040FC60,function
 th128::AsDrawFreezeHud,0x0040FEB0,function
 EffClear0A::Clear,0x00410470,function
 CbjCountIceBits,0x00410960,function

@@ -6524,6 +6524,36 @@ its declaration asserts no layout. The existing manager inventory's complete
 from Ghidra's sparse 4517B body. Its instruction-only listing must not be used
 as a cropped exact comparison or source credit.
 
+## Freeze manager's grid-cell overlap: 149B canonical exact (2026-12-07)
+
+TH128 JP v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: `FindFreezeCellOverlap`
+(`0x0040FC60..0x0040FCF4`, `src/FreezeManagerGrid.cpp`) matches its
+complete **149 B primary-source PDB contribution**, with **zero address
+fields and zero ordinary differences**. Only the new two-TU context was
+built. [Strict comparison](../.analysis/freeze-manager-next/canonical-overlap.json) ·
+[Attested body and xrefs](../.analysis/freeze-manager-next/nearby-owners.txt).
+
+The helper rejects unsigned column > 7 or row > 9, then walks
+`cells[column * 10 + row].next`. It takes the first overlapping area
+whose phase timer is <= 0 and remaining timer is > 5. Squared XY distance
+is compared with squared summed radii; equality counts, Z is not read.
+The natural stdcall source and separate caller TU let LTCG choose column
+EAX, row ECX, manager EDX, point ESI and one radius word (`RET 4`).
+The manager owns all **18** direct calls: one center-first walk for bullets
+and one for the swept-position check. The bullet flag at manager +0x6B1FC
+bit 2 short-circuits that walk after the in-grid check, not just its center
+test. Check the assembly edges: Ghidra's prototype misses the column and
+point registers.
+
+A flat float expression restored the x87 frame and all but four displacement
+bytes, but allocated the two XY pairs backwards. A by-value inline
+circle predicate restores the spills, comparison and latch together.
+Double temporaries eliminate the required spills; advancing the node from
+memory at the bottom changes the private ABI. [Controls](../.analysis/freeze-manager-next/grid-locals.log).
+This closes the helper, not its 4,540 B manager caller or its five-way table.
+When that owner is linked, check both call cohorts and replay this helper
+in the joined context; the diagnostic caller itself is not the manager.
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

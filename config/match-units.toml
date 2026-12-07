@@ -37268,6 +37268,19 @@ linkages = [
   { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
 ]
 
+[units.freeze-manager-cell-overlap]
+artifact_kind = "linked-pe"
+source = "src/FreezeManagerGrid.cpp"
+support_sources = ["probes/freeze-manager-grid-context.cpp"]
+output_dir = "build/match-linked/FreezeManagerGrid"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "FreezeGridProbe@20"
+functions = ["th128::FindFreezeCellOverlap"]
+symbol = "?FindFreezeCellOverlap@th128@@YGPAUFreezeTrackedArea@1@PAUFreezeTrackedAreaManager@1@IIPBUZunVec3@@M@Z"
+target_address = 0x40fc60
+size = 149
+linkages = []
+
 [units.freeze-pulse-update]
 frontier = true # Complete 146B owner; field positions and register lifetimes remain unresolved
 artifact_kind = "linked-pe"

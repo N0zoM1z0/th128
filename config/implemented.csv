@@ -1922,6 +1922,7 @@ AnmDrawLeaf::ApplyStatePeer
 AnmInterp<int>::GetDuration
 th128::SeekAnmFrame
 th128::FindTitleChildId
+th128::FindFreezeCellOverlap
 th128::UpdateTitleVmWithInterrupt2
 th128::UpdateTitleVmWithInterrupt3
 AnmHelpers::BindVmScriptByIdPtr

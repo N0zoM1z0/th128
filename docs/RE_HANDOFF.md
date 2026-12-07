@@ -3,7 +3,7 @@
 Target: original Japanese TH12.8 v1.00a, `resources/th128.exe`. Start with
 [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md) and [Oracles](ORACLES.md).
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. The latest
-frontier work adds no exact units. The inventory is not proven complete;
+checkpoint adds the 149 B freeze grid overlap helper. The inventory is not proven complete;
 the native Windows product is not linked or runtime-validated.
 
 ```bash
@@ -87,6 +87,13 @@ ABI guarantees.
 | `enemy-frame-update` | **4,526/4,609 B**, 135 fields, 22 positioned; scoped extent reject (`build/wip/core-motion-ellipse-axis-consumers/EnemyFrame`). The raw rectangle snapshot restores the full timer suffix and retains both EAX steps and ComposePosition parity. | Reuse XYZ storage without widening the `0x54` frame. The separate normalize-input control leaves one displacement byte per interpolation branch (`+0x58` vs `+0x38`) but widens the frame to `0x5C` and shifts the polar pair. The two motion helpers now scale local X before ellipse rotation; Step is **362/398 B**, Apply **335/373 B**. Their locally aligned frame is still missing. [Frame slots](KNOWLEDGE_BASE.md#the-mesh-rectangle-uses-a-position-snapshot) · [Motion helpers](KNOWLEDGE_BASE.md#orbital-motion-scales-the-local-x-lane-before-rotation). |
 | `bullet-ex-process-commands` / `bullet-shoot-single` | Primary context: **3,796/3,680 B**, 84/85 fields; **2,200/2,196 B**, 73 fields. `build/wip/enemy-dispatch-polar-publication-consumers/BulletCommands` preserves both. Shoot-one is **2,196/2,196 B** in `EnemyExtension`, a separate context. | EX still needs two distinct turn normalizations and the aligned `0x3E4` frame. Keep timer field `+0x144` and typed spawn. Shoot-one still needs its primary angle/speed slots and command-base schedule. [Bullet notes](../.analysis/bullet-ex-dispatch/NEXT.md) · [peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt). |
 | GUI and card | Dialogue **6,164/6,204 B**; Calc **5,052/5,438 B**; card start **1,492/1,496 B**, finish **374/398 B**. | Dialogue `0x07/08` now agree over both case bodies after rebasing; manager loads, rich-text argument order and the record latch still differ. Reverify the historical Calc and card baselines before edits. [Dialogue](KNOWLEDGE_BASE.md#independent-speaker-resolution-restores-both-dialogue-case-bodies) · [Calc](../.analysis/gui-calc-owner/indicator-byte/cold-check.txt) · [Card](../.analysis/enemy-extension-opcodes/card-provider-next/position-next/binder-cold.log). |
+
+The **4,540 B** card-effect manager update (`0x0040EAA0`) remains open.
+Its two neighborhood walks share the now exact `freeze-manager-cell-overlap`
+(149 B, 18 calls). Recover the bullet scan and swept-position walk using the
+[attested call and extent review](../.analysis/freeze-manager-next/nearby-owners.txt)
+and the [helper and ABI notes](KNOWLEDGE_BASE.md#freeze-managers-grid-cell-overlap-149b-canonical-exact-2026-12-07).
+Keep the manager's five-entry table in its owned extent.
 
 At handoff the canonical receipts for shoot-one, Bullet EX, GUI Calc,
 card start and `enemy-laser-spawn-packet` are stale. The last unit still passed
