@@ -22491,3 +22491,35 @@ exact owners of the ASCII context, including the rendering callers and
 62 B viewport setter; that does not verify its other consumer contexts.
 [Control and assembly inventory](../.analysis/enemy-extension-opcodes/tag-offset-cold/combined-projection-and-moving-origin.log),
 [ASCII context results](../.analysis/enemy-extension-opcodes/tag-offset-cold/ascii-genuine-callers.log).
+
+### Polar opcodes keep the x87 handoff and clear the mode after speed
+
+TH128 JP 1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: `0x130/132/148/14A`
+is now **227/227 B** (was 231 B), with all **9** linked fields positioned
+and the two binary64 literal payloads verified. Using the first normalized
+result directly in the reflected angle preserves the x87 handoff. Publishing
+valid speed before clearing the motion mode lets C2 emit the target's
+separate clears without changing the unordered speed path. **46 B** at
+case `+0x77` and **54 B** at `+0xAD` agree after replaying fields and edges.
+The getter's second receiver load, angle scratch `ESP+0x18` vs `+0x14`, and
+mirrored-opcode comparison registers still differ.
+[Maintained comparison](../.analysis/enemy-extension-opcodes/dispatch-placement-next/polar-maintained-proof.txt) ·
+[slice audit](../.analysis/enemy-extension-opcodes/dispatch-placement-next/slice-audit.txt).
+
+Moving the named fixed X sum from the special-laser builder to the curve
+builder preserves the complete `0x25B`, `0x263`, `0x266` slices and the
+`0x25A` bytes. Without that change, both `0x263` and `0x266` exchange X's
+FLD/FADD inputs. The selected link also recovers the `0x10E` SIB at `+0x12F`
+and the `0x12C` X add at `+0x6D`. The `0x131` entry now lands at `+0x155A`;
+the 18,784 B owner stays **393/838** positioned (nine gained and nine lost,
+including the gained table field), with **72/155** main destinations and
+an unchanged selector. Whole-owner replay still rejects exhaustive fields.
+Both post-tested visibility controls left the current case widths and field
+positions unchanged. The nested mirror alone recovered the x87 handoff but
+lost distant switch positions.
+
+Seven scoped relinks kept all five exact units; the full shoot-one, EX,
+and ECL Run peers in their affected links retained their previous sizes,
+fields and normalized bytes. No exact credit.
+[Scoped replay](../.analysis/enemy-extension-opcodes/dispatch-placement-next/scoped.log) ·
+[peer parity](../.analysis/enemy-extension-opcodes/dispatch-placement-next/peer-parity.txt).

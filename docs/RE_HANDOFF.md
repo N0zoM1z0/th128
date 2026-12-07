@@ -30,9 +30,10 @@ Stage explicit paths; don't bulk-stage or infer a push from local commits.
 ## Active owner: enemy extension dispatcher
 
 `EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`) is
-**18,784/18,784 B** with **393/838** positioned fields and **71/155** positioned
-main-table entries. A cold VC10 RTM `/GL` build confirms the scoped
-ANM-consumer parity over the full owner and both tables.
+**18,784/18,784 B** with **393/838** positioned fields and **72/155** positioned
+main-table entries. The current VC10 RTM `/GL` image is
+`build/wip/enemy-dispatch-polar-publication-consumers/EnemyExtension`;
+the older canonical receipt predates this checkpoint.
 `0x145/146` recovers its 375 B extent, late relative setup and all nine
 field positions. `0x12D/12F` uses the same selection and reaches 11/13
 positioned fields in its 307 B slice. `0x135/137` now selects its three
@@ -64,9 +65,12 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 Compare before rebuilding. Receiver reloads in `0x135/137`, `0x138/139`
 and `0x141/143` remain open; moving the setter object in link order or
 inlining the complete transition seed does not affect them. The new polar
-slice is 460/464 B and starts two bytes late. The nested `0x130` mirror
-recovers the x87 handoff but changes later layout while the speed flag
-clear is still hoisted. Default X loads in `0x12D/12F` and the indexed
+slice is 460/464 B. `0x130/132/148/14A` now publishes speed before clearing
+mode, recovering **227/227 B**, **9/9** fields and both x87 windows. Seven
+scoped relinks retained all five exact peers; `0x25B`, `0x263`, and `0x266`
+remain intact. Angle scratch and register choices remain different.
+[Current polar comparison and replay](KNOWLEDGE_BASE.md#polar-opcodes-keep-the-x87-handoff-and-clear-the-mode-after-speed).
+Default X loads in `0x12D/12F` and the indexed
 depth load around `0x25A` remain unresolved. A named coordinate base
 in `0x10E` fixes both payload SIB bytes but regresses complete laser
 slices; retain the current shape while tracing the shared spill slot.

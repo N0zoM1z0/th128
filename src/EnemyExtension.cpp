@@ -492,10 +492,11 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
+        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            offset.x + origin.x,
+            x,
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -514,11 +515,10 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            x,
+            offset.x + origin.x,
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -1250,20 +1250,15 @@ case 0x14a:
     {
         if ((flags & 0x100000U) && (instruction->opcode == 0x130 || instruction->opcode == 0x132))
         {
-            angle = NormalizeAngle((float)(angle - static_cast<double>(1.5707963705062866f)));
-            angle = NormalizeAngle((float)(static_cast<double>(1.5707963705062866f) - angle));
+            const float centered = (float)(angle - static_cast<double>(1.5707963705062866f));
+            const float mirrored = (float)(static_cast<double>(1.5707963705062866f) - NormalizeAngle(centered));
+            angle = NormalizeAngle(mirrored);
         }
         WrappedMotionAngle(&motion, angle);
     }
     if (speed > -999999.0)
-    {
-        motion.flags &= ~3U;
         motion.speed = speed;
-    }
-    else
-    {
-        motion.flags &= ~3U;
-    }
+    motion.flags &= ~3U;
     break;
 }
 
