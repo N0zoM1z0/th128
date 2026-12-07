@@ -297,11 +297,11 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
             goto frame_complete;
         returnRecord = (int)curInstr;
     } else {
-        EclRunPushRaw4(&target->stack, 0);
+        returnRecord = 0;
+        target->stack.Push(&returnRecord, 0);
         frameTop = target->stack.sp;
         if (frameTop + 4 >= 0x1000)
             goto frame_complete;
-        returnRecord = 0;
     }
     *(int *)(target->stack.data + frameTop) = returnRecord;
     target->stack.sp += 4;
