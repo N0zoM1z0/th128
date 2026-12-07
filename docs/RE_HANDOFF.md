@@ -90,6 +90,16 @@ these `BulletCommands.cpp` edits.
 [Cold reset proof](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-proof.txt) ·
 [Scope](../.analysis/bullet-ex-dispatch/shoot-one-reset-cold-scope.log).
 
+`ProcessExInstructions` (`0x00409A90`, same TU) now saves `0x800000` XYZ as
+raw words while keeping heading/speed as float stores. The `0x2000` adjacent
+motion record places the timer call field at `+0x144`; the cold owner remains
+**3,800/3,680 B, 84/85 fields**. Next isolate the turn-mode argument
+lifetimes and `0x3E4` aligned frame. Forcing two calls with raw result
+copies grows the owner and loses the x87 result write. Reuse the verified
+shoot-one and dispatcher parity rather than cold-replaying them again.
+[EX evidence](KNOWLEDGE_BASE.md#bullet-ex-saves-position-words-without-rounding) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/ex-snapshot-xyz-scope.log).
+
 ## ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit

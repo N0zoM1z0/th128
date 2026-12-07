@@ -288,7 +288,7 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.color = (signed char)components[1];
             shooter.ways = (short)command.operand[1];
             cursor = index + 1;
-            const EnemyShooterCommand &motion = descriptors[index + 1];
+            const EnemyShooterCommand &motion = (&command)[1];
             shooter.layers = (short)motion.operand[0];
             shooter.speed1 = motion.r;
             memcpy(&shooter.distance, &motion.operand[1], sizeof(shooter.distance));
@@ -378,11 +378,12 @@ void BulletFrameOwner::ProcessExInstructions()
             flags |= 0x40U;
             break;
         case 0x800000:
+            // Save the position words verbatim; heading and speed are float stores.
+            memcpy(&commands.savedPosition.x, &position.x, sizeof(position.x));
             commands.savedHeading = heading;
-            commands.savedPosition.x = position.x;
-            commands.savedPosition.y = position.y;
+            memcpy(&commands.savedPosition.y, &position.y, sizeof(position.y));
             commands.savedSpeed = speed;
-            commands.savedPosition.z = position.z;
+            memcpy(&commands.savedPosition.z, &position.z, sizeof(position.z));
             cursor = index + 1;
             continue;
         case 0x1000000:

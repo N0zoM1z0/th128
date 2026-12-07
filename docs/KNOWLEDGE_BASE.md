@@ -13319,6 +13319,37 @@ Shoot-one retains 2,196B and all 73 fields, but fails the field gate.
 Evidence: `.analysis/bullet-ex-dispatch/live-operands{.log,-observations.json}`
 and the recorded `ex-turn-wide/` source trial.
 
+### Bullet EX saves position words without rounding
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BulletFrameOwner::ProcessExInstructions`
+(`0x00409A90`): opcode `0x800000` copies position as three DWORDs from
+`+0x9D8/9DC/9E0` to `+0x10D8/10DC/10E0`; heading and speed use x87 stores.
+The maintained lane copies recover the integer X/Y/Z writes through ECX/EDX/EAX
+and the X-before-heading publication. The loads and cursor increment still
+schedule differently. Opcode `0x2000` now names its motion record directly
+relative to the current command; the original reads it at `EDI+0x2C` and
+leaves the two cursor publications separate.
+
+The primary EX contribution remains **3,800/3,680 B, 84/85 fields**. The
+adjacent-record expression shifts the earlier `SetUpdateTimerCurrent` call
+field to `+0x144` without losing a previously positioned field. The cold
+link matches the private trial across the complete contribution and switch
+tail. Two scoped relinks preserve all four exact consumers and leave the
+18,784 B enemy dispatcher and its shoot-one context unchanged. No owner is
+newly exact.
+[Cold proof](../.analysis/bullet-ex-dispatch/ex-snapshot-xyz-cold-proof.txt) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/ex-snapshot-xyz-scope.log).
+
+Both target turn modes 1 and 2 call `NormalizeAngle` (fields `+0x264` and
+`+0x289`). In the current code the saved-heading arm jumps into the first
+arm's argument/call tail. A raw-copy publication control proves that the
+compiler can keep both calls, but makes the owner 3,832 B and changes the
+target's x87 result write. Naming the receiver or rounding the arguments
+alone does not split the call. The checked `do` loop does not recover the
+aligned frame. These controls were not retained.
+[Turn controls](../.analysis/bullet-ex-dispatch/ex-turn-publication-results.txt) ·
+[Frame and XYZ controls](../.analysis/bullet-ex-dispatch/ex-loop-state-results.txt).
+
 ### Shoot-one copies raw XYZ and rereads the point-blank radius
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `ShootSingleEnemyBullet` (`0x004091F0`)
