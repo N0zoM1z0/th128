@@ -75,16 +75,19 @@ slices; retain the current shape while tracing the shared spill slot.
 [line controls](KNOWLEDGE_BASE.md#line-packet-offset-lifetime-moves-the-comparison-not-the-depth-read).
 
 The related `ShootSingleEnemyBullet` (`src/BulletCommands.cpp`) branch and
-EX-copy changes reach **2,180/2,196 B** with **21/73** positioned fields in
-the dispatcher link. The `REP MOVSD` lands at `+0x73D`, and the speed uses
-the target `EBP-8` slot. In the cold primary `BulletCommands` context,
-it reaches **2,188/2,196 B**, restores all five stack arguments and
-`RET 0x14`, and positions all nine aim-mode entries. The split cursor
-publication exit is next. One cold context and two private relinks
-preserve all four affected exact units. The dispatcher is unchanged in
-the scoped relink; its canonical receipt predates this source edit.
+EX-copy changes put `REP MOVSD` at `+0x73D` in the dispatcher link and
+recover the target `EBP-8` speed slot there. Splitting the cursor return
+brings that link to **2,196/2,196 B**, **28/73** positioned fields, and both
+table locations. Cold primary `BulletCommands` is **2,204/2,196 B** with
+all five stack arguments, `RET 0x14` and all nine aim-mode destinations.
+Its final 100 B match seven bytes late. Trace the earlier animation bind
+and movement scratch: the primary angle/speed slots still sit four
+bytes too deep. One cold context and two private relinks preserve all
+four affected exact units. The dispatcher is unchanged in the scoped
+relink; its canonical receipt predates these source edits.
 [Speed and EX-copy proof](KNOWLEDGE_BASE.md#shoot-one-recovers-the-layer-speed-x87-path-and-command-copy-position) ·
-[Scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-speed-cold-scope.log).
+[Cold wrap proof](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-proof.txt) ·
+[Scoped replay](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-scope.log).
 
 ## ANM interpreter
 

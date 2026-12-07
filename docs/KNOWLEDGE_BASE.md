@@ -13356,8 +13356,18 @@ The full dispatcher is unchanged. In the independent cold `BulletCommands`
 context, the same source changes recover all five stack arguments and
 `RET 0x14` (the old source used EAX for the shooter and `RET 0x10`). The
 paired control reuses the current receipt's support objects. The primary
-owner is **2,188/2,196 B**, with all nine first-table destinations and
-26/73 positioned fields, versus 1/73 before. No context is exact.
+owner at that checkpoint was **2,188/2,196 B**, with all nine first-table
+destinations and 26/73 positioned fields, versus 1/73 before.
+
+The explicit cursor-wrap return then restores the two cursor writebacks
+and two return epilogues. In the dispatcher link the full owner reaches
+**2,196 B**, both physical table locations and **28/73** positioned fields.
+In the independent cold primary link it reaches **2,204 B**, still with
+all nine aim destinations. The final 100 B match seven bytes late,
+including the three call identities and the local branches. Neither
+context is exact. One cold context and two private relinks preserve the
+four affected exact units for this change.
+[Cold wrap proof](../.analysis/bullet-ex-dispatch/shoot-one-cursor-cold-proof.txt).
 
 Adding the three real angle callers from `Enemy::GetFloatVar` privately
 does not change `ShootEnemyVolley` or the angle provider: they remain

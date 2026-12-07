@@ -613,7 +613,12 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     if (bullet->shadow.flags & 1U)
         bullet->shadow.Update();
     ++bullet;
-    pool->cursor = bullet->state == 6 ? pool->entries : bullet;
+    if (bullet->state == 6)
+    {
+        pool->cursor = pool->entries;
+        return 0;
+    }
+    pool->cursor = bullet;
     return 0;
 }
 
