@@ -66,9 +66,17 @@ namespace
         int flags;
         float x, y, z;
     };
+    struct AnmVmWideInstructionHeader
+    {
+        unsigned short opcode, size;
+        short frame;
+        unsigned short flags;
+    };
+    static_assert(sizeof(AnmVmWideInstructionHeader) == sizeof(AnmVmInstructionHeader), "ANM instruction header size");
+
     struct AnmVmCustomViewTransitionOperands
     {
-        AnmVmInstructionHeader header;
+        AnmVmWideInstructionHeader header;
         int mode;
         float referenceA[3];
         float destination[3];
@@ -1915,32 +1923,30 @@ AnmVmUpdateWaitScan:
     case 100:
     {
         const AnmVmCustomViewTransitionOperands &op = *reinterpret_cast<const AnmVmCustomViewTransitionOperands *>(instruction);
-        const float referenceAX =
-            (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.referenceA[0]) : op.referenceA[0];
-        const float referenceAY =
-            (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.referenceA[1]) : op.referenceA[1];
-        const float referenceAZ =
-            (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.referenceA[2]) : op.referenceA[2];
+        const ZunVec3 referenceA = {
+            (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.referenceA[0]) : op.referenceA[0],
+            (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.referenceA[1]) : op.referenceA[1],
+            (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.referenceA[2]) : op.referenceA[2]
+        };
         const float referenceBX =
             (op.header.flags & 0x80U) != 0 ? ResolveFloatOperand(op.referenceB[0]) : op.referenceB[0];
         // Operand bits 8 and 9 are in the upper byte of the packed mask.
         const float referenceBY =
-            (InstructionBytes(&op.header)[7] & 1U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
+            (op.header.flags & 0x100U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
         const float referenceBZ =
-            (InstructionBytes(&op.header)[7] & 2U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
+            (op.header.flags & 0x200U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
         const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.mode) : op.mode;
 
         viewMode = duration;
-        viewReferenceA.x = referenceAX;
-        viewReferenceA.y = referenceAY;
-        viewReferenceA.z = referenceAZ;
+        memcpy(&viewReferenceA, &referenceA, sizeof(referenceA));
         viewReferenceB.x = referenceBX;
         viewReferenceB.y = referenceBY;
         viewReferenceB.z = referenceBZ;
         viewFlags = 8;
-        viewPosition = (flags & 0x200U) != 0
-            ? alternatePosition
-            : secondaryPosition;
+        if ((flags & 0x200U) == 0)
+            viewPosition = secondaryPosition;
+        else
+            viewPosition = alternatePosition;
 
         const float viewTargetZ = (op.header.flags & 0x40U) != 0 ? ResolveFloatOperand(op.destination[2]) : op.destination[2];
         const float viewTargetY = (op.header.flags & 0x20U) != 0 ? ResolveFloatOperand(op.destination[1]) : op.destination[1];
@@ -1949,8 +1955,7 @@ AnmVmUpdateWaitScan:
         viewTarget.y = viewTargetY;
         viewTarget.z = viewTargetZ;
         ResetTransitionTimer(&viewPosition);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 57:
