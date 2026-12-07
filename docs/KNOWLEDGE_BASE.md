@@ -8980,6 +8980,19 @@ The frame is still `0xB0` instead of `0xB4`, and the strict field gate rejects.
 The diagnostic caller is not evidence of a nonzero flags caller in the target.
 [Ten call windows and whole-owner comparison](../.analysis/gui-script-executor/record-lifetime/factory-context-proof.txt).
 
+A fresh attested census found **128 direct calls** to `0x004670B0`, not
+just the ten in dialogue. Of the flags pushes, 84 are immediate zero and
+six load a locally zeroed register within the same straight-line path.
+Four more use pushes shared across the preceding branch (card and
+portrait setup). Three use the null lookup result after a `TEST`/`JNZ`
+gate. The other 31 have a zero-producing preceding register definition
+in disassembly order; that is a lead, not a dominance proof. No nonzero
+flags caller was identified. Do not promote the varied diagnostic caller
+or remove the original factory's flag paths based on this census.
+[Attested xrefs](../.analysis/gui-script-executor/record-lifetime/create-vm-real-xrefs.txt) ·
+[Caller disassembly](../.analysis/gui-script-executor/record-lifetime/create-vm-real-disasm.txt) ·
+[Stack-argument audit](../.analysis/gui-script-executor/record-lifetime/create-vm-flags-verified.txt).
+
 In `0x15`, splitting the replay condition or moving its shared exit label
 leaves the emitted bytes unchanged; the shared replay call still sinks past
 the rank calculation. Explicit clear-count indexing still increments a
@@ -20847,6 +20860,38 @@ remain byte- and field-identical after rebasing.
 [whole-candidate delta](../.analysis/gui-script-executor/record-lifetime/expression-mixed-delta.txt),
 [cold parity](../.analysis/gui-script-executor/record-lifetime/expression-opcodes-cold.txt),
 [scoped consumers](../.analysis/gui-script-executor/record-lifetime/expression-consumer-parity.txt).
+
+### Independent speaker resolution restores both dialogue case bodies
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`:
+resolve the last text VM and finish speaker state independently in cases
+`0x07` and `0x08`. An explicit cross-case label made VC10 emit the common
+tail in the second arm and introduce a separate zero-address store. The
+independent source lets VC10 place the common tail in case `0x07` and
+merge only the success edge from `0x08`, as in the target.
+
+The complete **191 B** and **204 B** slices agree after replaying their
+20 fields (18 calls) and checking the edge from `0x08+0xA5` to
+`0x07+0xA1` and both jumps to the record latch. The nine call offsets in
+each case are unchanged. The full executor is **6,164/6,204 B** with all
+320 prior field identities; the target has 322. The relative `0x0E`,
+`0x0F/10`, `0x16`, `0x19` and `0x1B/1C` checks are unchanged. No whole-owner
+exact credit: the absolute table/field coordinates, missing manager
+loads and rich-text argument order remain open. The cold executor and
+its two consumer contexts cover all five affected units. The four
+consumer owners keep their complete prior spans and field maps.
+[Cold and private replay](../.analysis/gui-script-executor/record-lifetime/speaker-cold-proof.txt) ·
+[Consumer parity](../.analysis/gui-script-executor/record-lifetime/speaker-consumer-parity.txt) ·
+[Scoped strict verdicts](../.analysis/gui-script-executor/record-lifetime/speaker-consumers-scope.log).
+
+`0x11` passes all six draw stack words before resolving the text VM.
+Staging colour and font leaves the maintained body unchanged; splitting
+the lookups shortens the rich-text arm from 1,278 to 1,221 B (target
+1,232), but still pushes all six words after the lookup. That control
+also changes `0x0E`; splitting just the plain text lookups changes
+`0x1B`. Neither is retained.
+[Rich-text controls](../.analysis/gui-script-executor/record-lifetime/rich-argument-proof.txt) ·
+[Partial splits](../.analysis/gui-script-executor/record-lifetime/rich-split-proof.txt).
 
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 

@@ -257,7 +257,6 @@ int GuiDialogScriptState::ExecuteScript() {
         goto advanceClock;
     do {
         const DialogInstruction &cmd = *reinterpret_cast<const DialogInstruction *>(dialog.script);
-        AnmVm *lastSpeakerLine;
         // Keep independent cases in the observed dispatch layout.
         switch (cmd.opcode) {
         case 0x1A:
@@ -437,13 +436,12 @@ int GuiDialogScriptState::ExecuteScript() {
             Resolve(manager, dialog.vmIds[5])->alternatePosition.y = 0.0f;
             Resolve(manager, dialog.vmIds[6])->alternatePosition.y = 0.0f;
             Resolve(manager, dialog.vmIds[7])->alternatePosition.y = 0.0f;
-            lastSpeakerLine = Resolve(manager, dialog.vmIds[8]);
-        }
-        finishSpeakerLine:
+            AnmVm *lastSpeakerLine = Resolve(manager, dialog.vmIds[8]);
             lastSpeakerLine->alternatePosition.y = 0.0f;
             dialog.flags &= ~2u;
             ResetTextSequence(dialog);
             break;
+        }
         case 0x08: {
             g_AnmManager->StopVmById(dialog.vmIds[0], 3);
             g_AnmManager->StopVmById(dialog.vmIds[1], 2);
@@ -455,10 +453,7 @@ int GuiDialogScriptState::ExecuteScript() {
             Resolve(manager, dialog.vmIds[5])->alternatePosition.y = 0.0f;
             Resolve(manager, dialog.vmIds[6])->alternatePosition.y = 0.0f;
             Resolve(manager, dialog.vmIds[7])->alternatePosition.y = 0.0f;
-            lastSpeakerLine = manager->GetVmById(dialog.vmIds[8]);
-            if (lastSpeakerLine != NULL)
-                goto finishSpeakerLine;
-            dialog.vmIds[8].id = 0;
+            AnmVm *lastSpeakerLine = Resolve(manager, dialog.vmIds[8]);
             lastSpeakerLine->alternatePosition.y = 0.0f;
             dialog.flags &= ~2u;
             ResetTextSequence(dialog);
