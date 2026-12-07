@@ -22486,6 +22486,41 @@ controls do not restore the surrounding layout.
 [local ID and receiver controls](../.analysis/enemy-extension-opcodes/steering-publish-next/stop-shape.txt) ·
 [balancing controls](../.analysis/enemy-extension-opcodes/steering-publish-next/balanced-results.txt).
 
+### A direct ID read closes `0x114`'s width but widens the dispatcher frame
+
+JP TH128 v1.00a, `EnemyExtensionData::Dispatch`, VC10 RTM `/GL`: reading
+`CreateIndicatorVm(...).id` into an integer snapshot restores the `[EAX]`
+read and the manager load at `+0x11` in the **104 B** `0x114` arm. It
+also keeps flag clearing before ID publication, unlike direct assignment
+to `animations[0]`. The result/metadata registers are rotated and the
+hidden output uses `ESP+0x5C` instead of target `+0x6C` at the LEA. A
+reference to the whole temporary is emitted like the named value;
+member-by-reference also restores the `[EAX]` read but moves more cases.
+
+The compiler trace of direct assignment shows one extra single-use
+4-byte stack color, not a permutation of the large GS colors. The frame
+widens `0x470 → 0x478`; the changed offsets expand `0x100/118`, `0x110`,
+and multiple laser arms. Both traced images reproduce their untraced
+owner bytes, fields, and tables under address replay. The integer
+snapshot plus short interrupt keeps 838 fields, but only **42** at target
+coordinates and **8/155** main destinations. Keep the 405/838 baseline.
+[Full comparisons](../.analysis/enemy-extension-opcodes/steering-publish-next/direct-id-byte-proof.txt) ·
+[lifetime controls](../.analysis/enemy-extension-opcodes/steering-publish-next/id-lifetime-proof.txt) ·
+[baseline colors](../.analysis/enemy-extension-opcodes/steering-publish-next/baseline-slots.log) ·
+[direct colors](../.analysis/enemy-extension-opcodes/steering-publish-next/dispatch-id-direct-slots.log).
+
+`0x110` exposes a separate provider boundary. The target puts the position
+in EAX, resource in ECX, and the result at `ESP+0x28` after the three
+scalar pushes. The anchor link pushes the position and uses a separate
+`ESP+0x60` result. Linking the real `AnmResource::CreateVm` without another
+flags path recovers the `+0x28` LEA and the arm's **130 B**, including the
+call at `+0x78`, but drops flags and passes the position on the stack.
+The provider link changes the indicator calling sequence as well. Even
+with the 114/113 fixes combined, the owner retains a `0x470` frame but
+has **840** decoded fields and the laser arms start `0x50` late. This is
+not a replacement for the maintained recipe.
+[Provider and combined controls](../.analysis/enemy-extension-opcodes/steering-publish-next/factory-proof.txt).
+
 ### The viewport's dynamic caller and camera provider fix different parts of its ABI
 
 JP 1.00a `Dispatch` / VC10 RTM `/GL`: adding only the real `Apply3DView`

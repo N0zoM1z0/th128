@@ -46,10 +46,14 @@ rejects exhaustive fields; equal size is not exactness.
   The `0x100/118` spawn still has five stack-byte residuals. See
   [leaf and publication audit](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies)
   and [stack and callback findings](KNOWLEDGE_BASE.md#dispatch-stack-colors-and-the-volley-alignment-boundary).
-- The 46 B `0x113` interrupt is locally recovered by narrowing into a
-  `short` before snapshotting its `AnmId`. The private variant preserves
-  the four laser spans but starts three bytes late. Balance `0x114`
-  (stack result load vs `[EAX]` and a longer manager load) before adopting it.
+- The 46 B `0x113` interrupt is locally recovered with a `short` and
+  `AnmId` snapshot, but starts three bytes late. Reading the returned
+  `.id` in `0x114` recovers its 104 B and `[EAX]` read, but adds a 4 B
+  stack color and widens the frame to `0x478`, displacing the laser arms.
+  Check `0x110`'s ignored `CreateVm` result and other hidden-result slots
+  before more publication rewrites. The real factory alone recovers its
+  `ESP+0x28` scratch and arm width but specializes away flags and moves
+  the indicator ABI. [Stack trace and provider controls](KNOWLEDGE_BASE.md#a-direct-id-read-closes-0x114s-width-but-widens-the-dispatcher-frame).
 - The mature volley now keeps the target's second cursor at bullet Z.
   It is **319/293 B** in the maintained context. The private existing
   angle-provider probe removes downstream alignment and yields 293 B with
