@@ -165,36 +165,45 @@ __declspec(noinline) void EclRunResetInterpTimer(void *owner) {
     timer->previous = -1;
 }
 
+inline ZunTimer &EclScalarTimer(EclRunInterp &interp) {
+    return *reinterpret_cast<ZunTimer *>(interp.timer);
+}
+
+inline void SetEclScalarTime(ZunTimer &timer, int current) {
+    timer.Initialize();
+    timer.current = current;
+    timer.previous = current - 1;
+    timer.currentF = (float)current;
+}
+
 __declspec(noinline) float EclRunInterpScalar(EclRunInterp *interp) {
-    ZunTimer *timer = reinterpret_cast<ZunTimer *>(interp->timer);
     if (interp->duration > 0) {
-        timer->Increment();
-        if (timer->current >= interp->duration) {
-            const int duration = interp->duration;
-            timer->Initialize();
-            timer->current = duration;
-            timer->previous = duration - 1;
-            timer->currentF = (float)duration;
+        EclScalarTimer(*interp).Increment();
+        if (EclScalarTimer(*interp).current >= interp->duration) {
+            SetEclScalarTime(EclScalarTimer(*interp), interp->duration);
             interp->duration = 0;
-            return interp->mode == 7 ? interp->start : interp->goal;
+            if (interp->mode != 7)
+                return interp->goal;
+            return interp->start;
         }
     }
 
     const unsigned int mode = (unsigned int)interp->mode;
     if (mode == 7) {
-        interp->start += interp->goal;
-        return interp->start;
+        const float result = interp->goal + interp->start;
+        interp->start = result;
+        return result;
     }
     if (mode == 17) {
-        interp->start += interp->vel2;
-        interp->vel2 += interp->goal;
+        interp->start = interp->vel2 + interp->start;
+        interp->vel2 = interp->goal + interp->vel2;
         return interp->start;
     }
 
     // The target rounds the timer ratio before evaluating Hermite terms.
-    const float t = (float)((double)timer->currentF / (double)interp->duration);
+    const float t = EclScalarTimer(*interp).currentF / (float)interp->duration;
+    const double u = t;
     if (mode == 8) {
-        const double u = t;
         const double minusOne = u - 1.0;
         const float goalWeight = (float)(u * u * (3.0 - (u + u)));
         const float startWeight = (float)(minusOne * minusOne * (u + u + 1.0));
@@ -204,11 +213,10 @@ __declspec(noinline) float EclRunInterpScalar(EclRunInterp *interp) {
             startTangent * interp->vel1 + goalTangent * interp->vel2;
     }
 
-    float eased = t;
     const unsigned int modeIndex = mode - 1;
-    if (modeIndex <= 15)
-        eased = EaseEclScalar(modeIndex, t);
-    return (interp->goal - interp->start) * eased + interp->start;
+    const float eased = modeIndex <= 15 ? EaseEclScalar(modeIndex, t) : t;
+    const float result = (interp->goal - interp->start) * eased + interp->start;
+    return result;
 }
 
 // Target 0x0041EB00. Each vector operation produces a pair of float results;

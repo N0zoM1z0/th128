@@ -727,6 +727,31 @@ changes the exact async allocator; neither control was kept. The
 maintained `CallSub` (**698 B/five fields**) is unaffected by the lvalue
 change. [CallSub controls](../.analysis/ecl-run-continuation/call-sub-frame-next/shape.txt).
 
+## ECL's live scalar step recovers the timer prefix and full extent
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the `EclRunInterpScalar` body in
+`src/EclRunMath.cpp`, corresponding to `0x0040CCF0`, emits **332/332 B**
+in the real ECL interpreter link (was 355 B). A typed timer view keeps the
+initial duration read, the reload after `Increment`, and the spill used to
+publish the completed duration. Separate endpoint returns and explicit mode-7
+publication recover the first **119 B**, with the timer call at `+0x13` and
+time-scale field at `+0x44`. The mode-17 body is positioned as well.
+
+The widened Hermite calculation still differs: the binary64 `3.0` field is
+five bytes early and the call at `+0x130` still reaches the separate 736 B
+ECL easing body rather than the exact 728 B `EaseTransition`. The 329 B
+control sinks widening into mode 8 but misplaces the easing call. Do not
+promote this helper on size or merge its manifest with the ANM owner.
+The complete **7,141 B** ECL runner, all 180 fields, jump table and selector
+are unchanged. `RunAllContexts`, `CallSub` and the exact async allocator
+also retain full parity. The enemy extension dispatcher, Bullet EX and
+shoot-one are unchanged in their scoped links. One cold context and 20
+private relinks retained all 18 affected exact units.
+[Private controls](../.analysis/ecl-run-continuation/linear-scalar-current-measure.txt) ·
+[Cold proof](../.analysis/ecl-run-continuation/linear-scalar-cold-proof.txt) ·
+[Scoped replay](../.analysis/ecl-run-continuation/linear-scalar-scope.log) ·
+[Consumer parity](../.analysis/ecl-run-continuation/linear-scalar-consumer-parity.txt).
+
 ## Bullet EX and the ECL interpreter share the real scalar reset
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `0x400000` in
