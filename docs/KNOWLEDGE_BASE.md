@@ -6244,6 +6244,15 @@ or operand-order controls unchanged. A further attempt needs evidence for
 source/caller context governing the two loop-index lifetimes; the float
 conversion and field identities are no longer the current gap.
 
+The real manager caller at `0x0040EAA0` leaves both complete mask bodies
+unchanged: **308/312 B**, **8/8 fields** each and **60/67 ordinary
+residuals**. Explicit source/destination row recurrences with do/countdown,
+for/countdown and indexed source rows emit **300/304**, **306/310** and
+**295/299 B**. They keep eight fields by count but select a `0x0C` frame
+and walk a source pointer instead of retaining the target's source
+index. No source adopted. [Joined mask comparison](../.analysis/freeze-manager-next/sweep-kept-mask-peers.txt) ·
+[Loop controls](../.analysis/freeze-manager-next/mask-row-trials.log).
+
 ## Effect motion adapter and point distance: 48B canonical exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
@@ -6659,6 +6668,13 @@ manager at `ESP+0x28` rather than `+0x34`, and `ESI` hoists the point
 bias before the policy test. The sweep uses sample/delta/distance slots
 `+0x50/+0x5C/+0x20`, vs target `+0x28/+0x48/+0x10`. Preserve both
 nine-call grid cohorts, the guarded sweep and local arm equality.
+The cell-pair control loses the `0x3E4` frame, and the policy method and
+existing card-field view keep the biased bullet cursor. A staged HUD flag
+removes the Y spill but moves the now-correct saved laser from `+0x1C` to
+`+0x24`; reversing the HUD addition alone is byte-inert. Do not retry
+these declarations unchanged.
+[Cell-pair control](../.analysis/freeze-manager-next/update-cell-pair-candidate.asm) ·
+[HUD control](../.analysis/freeze-manager-next/update-hud-flag-staging-candidate.asm).
 This is a source checkpoint, not exact credit or a native product.
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
