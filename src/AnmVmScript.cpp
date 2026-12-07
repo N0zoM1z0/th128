@@ -1795,26 +1795,27 @@ AnmVmUpdateWaitScan:
         continue;
 
     case 48:
+    {
+        const AnmVmVectorOperands &op = *reinterpret_cast<const AnmVmVectorOperands *>(instruction);
         if ((flags & 0x200U) == 0)
         {
-            const float z = FloatSource(*this, instruction, 16, 4U);
-            const float y = FloatSource(*this, instruction, 12, 2U);
-            const float x = FloatSource(*this, instruction, 8, 1U);
-            secondaryPosition.x = x;
-            secondaryPosition.y = y;
-            secondaryPosition.z = z;
+            const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
+            const float y = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+            const float x = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.x) : op.x;
+            const ZunVec3 value = { x, y, z };
+            memcpy(&secondaryPosition, &value, sizeof(value));
         }
         else
         {
-            const float z = FloatSource(*this, instruction, 16, 4U);
-            const float y = FloatSource(*this, instruction, 12, 2U);
-            const float x = FloatSource(*this, instruction, 8, 1U);
-            alternatePosition.x = x;
-            alternatePosition.y = y;
-            alternatePosition.z = z;
+            const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
+            const float y = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.y) : op.y;
+            const float x = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.x) : op.x;
+            const ZunVec3 value = { x, y, z };
+            memcpy(&alternatePosition, &value, sizeof(value));
         }
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;
+    }
 
     case 75:
     {
@@ -1896,9 +1897,8 @@ AnmVmUpdateWaitScan:
         const float viewTargetZ = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.z) : op.z;
         const float viewTargetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
         const float viewTargetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
-        viewTarget.x = viewTargetX;
-        viewTarget.y = viewTargetY;
-        viewTarget.z = viewTargetZ;
+        const ZunVec3 destination = { viewTargetX, viewTargetY, viewTargetZ };
+        memcpy(&viewTarget, &destination, sizeof(destination));
         ResetTransitionTimer(&viewPosition);
         scriptDataOffsetCopy = NextInstructionAddress(instruction);
         continue;

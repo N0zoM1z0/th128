@@ -271,6 +271,32 @@ are leads, not maintained source or exact credit.
 [56 field/addend comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-fields.txt),
 [combined frame trials](../.analysis/anm-interpreter-dispatch/wait-layout-next/frames.txt).
 
+### XYZ copies recover opcode 48's full width and resolver offsets
+
+In JP TH128 v1.00a, both branches of opcode 48 resolve Z/Y/X, then
+copy their rounded XYZ values with integer loads and stores. Packed
+operands and local `ZunVec3` copies in 48 and 56 recover 48's **335 B**
+and its six case-relative call offsets under VC10 RTM `/GL`. The
+three low words of the first stack triple land at `+0x80/+0x84/+0x88`
+as in the target; the second triple starts four bytes early. Using 48
+alone yields 323 B. Also copying the destination in 100 gives 56 its
+333 B but loses three of the newly positioned calls in 48.
+
+The cold owner grows from 13,480 to **13,612 B** against 13,604 B.
+All 286 direct-call identities and the 460 field count survive, as do
+17 main-table destinations and all previously positioned case-relative
+fields. The frame grows `0xBC` → `0xCC` (target `0xEC`); its `+0x94`
+cursor store now uses `ESP+0x14` rather than `ESP+0x18`. Cases 59/60
+move to 297/282 B and 124/136 B. Naming the Y mask or using `IbVec2`
+in 60 is inert; preloading Y moves the calls eight bytes later, not
+the target four. Retain the XYZ copies, not those peer controls.
+The full comparison still rejects ownership size; 149 scoped exact
+units replay with zero differences.
+
+[Cold evidence](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-cold-proof.txt) ·
+[Peer controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/position-transition-peer-results.txt) ·
+[Stack slots](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-stack-census.txt).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame

@@ -72,21 +72,22 @@ slices; retain the current shape while tracing the shared spill slot.
 ## Active owner: ANM interpreter
 
 `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`, unit
-`anm-vm-update-frame`) is **13,480/13,604 B**, **460/460 fields by count**,
-with a **0xBC/0xEC** frame. The canonical receipt verifies but strict
-comparison rejects the extent. The unified effect fan changes neither
-its ordinary bytes nor its linked fields. Two cold linked contexts,
-28 private relinks and one COFF build preserved all 96 linked and five
-COFF exact units affected by the fan change.
-[Cold/private Update proof](../.analysis/anm-interpreter-dispatch/effect10/fan-unified-cold-update.txt) ·
-[Scoped replay](../.analysis/anm-interpreter-dispatch/effect10/unified-fan-scope.log).
+`anm-vm-update-frame`) is **13,612/13,604 B**, **460/460 fields by count**,
+with a **0xCC/0xEC** frame. Packed XYZ reads and aggregate copies in
+48/56 recover 48's **335 B and all six resolver offsets**, with no loss
+of positioned case-relative fields. Strict comparison still rejects the
+extent. One cold context and 78 private relinks preserved all 149 affected
+linked exact units.
+[Cold/private Update proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-cold-proof.txt) ·
+[Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-position-scope.log).
 
 - **Effect initializer controls the cursor allocation.** The advancing
   perimeter pointer in `StartEffect10` produces its target EBX receiver,
   the cursor snapshot at `+0x94`, both wait timer offsets and seven target
   float arithmetic widths. The switch gains 17 positioned entries. The
-  VM/cursor pair is still EBX/EDI instead of EDI/ESI. Do not undo the
-  snapshot by changing the disjoint arithmetic or resolver helpers.
+  VM/cursor pair is still EBX/EDI instead of EDI/ESI. The snapshot
+  remains at `+0x94`, but the XYZ copies move its slot from `ESP+0x18`
+  to `ESP+0x14`.
   [Provider evidence](KNOWLEDGE_BASE.md#effect-10-callback-abi-and-particle-translation).
 
 - **Alpha and view-angle order:** 58, 79 and 113 resolve targets before
@@ -140,11 +141,11 @@ COFF exact units affected by the fan change.
   **206/206 B** at `+0x123`. This no longer needs the private shared-advance
   rewrite, which regressed lvalue call offsets and did not recover the frame.
   [Wait and cursor findings](KNOWLEDGE_BASE.md#anm-wait-scan-belongs-inside-the-script-loop).
-- **Frame lead:** raw copies in 48/56/100 still reach `0xDC` with all
-  calls in the new provider context, but disturb 59/60/90. The target
-  shares its physical corner buffer between 98 and the post-script tail;
-  typed-array reuse alone shrinks the frame. Isolate a legal local lifetime
-  change that preserves the wait and allocation arms.
+- **Frame lead:** adding the opcode-100 destination copy reaches `0xDC`
+  and recovers 56's 333 B and five call offsets, but costs three positioned
+  calls in 48. Keep 48/56 while isolating the opcode-100 mask and reference
+  lifetimes. The target shares its corner buffer between 98 and the
+  post-script tail; typed-array reuse alone shrinks the frame.
   [Frame and corner evidence](KNOWLEDGE_BASE.md#anm-view-corner-storage-and-raw-transition-copies-affect-different-parts-of-the-frame).
 - **Packed arithmetic:** 7, 9, 11, 13, 15, 19 and 21 have all 16 resolver
   fields at target arm-relative offsets. Each still lacks the ESI cursor
@@ -155,16 +156,15 @@ COFF exact units affected by the fan change.
 - **XYZ setters adopted:** packed 49/53 are **117/120 B**, with both
   first resolver offsets and the dirty-bit/Z write order recovered. The
   third resolver still uses an immediate bit test rather than the target's
-  shared mask register. Making 48 publish a raw position triple reaches
-  **323/335 B** with all six resolver positions but shifts case 59 and
-  other peers; don't adopt it as-is.
+  shared mask register. In 48, matching the width and call positions does
+  not match the individual spill slots or store order.
   [Target and compiler evidence](KNOWLEDGE_BASE.md#anm-xyz-setters-publish-the-dirty-bit-before-the-last-component).
 - **Preserve established slices:** 28–39 comparison exits; 84/101/114 separate
   allocations; 3/102 separate archive load and bind; 59/60/107 transitions
   and the live scale pairs; 56/100 resolver slices; all five 98 calls.
-  For 56/100, raw destination copies improved local sizes but regressed the
-  59 slice and changed the frame even with the new provider. The remaining
-  register problem is to move the cursor from EDI to ESI and keep the VM in EDI.
+  Cases 59/60 are now 297/282 B and 124/136 B; their stack-resident
+  targets and reuse of the flag mask are still open. Moving the cursor
+  to ESI and keeping the VM in EDI remains separate from those fixes.
   [Current ANM notes](KNOWLEDGE_BASE.md#anm-view-opcodes-read-packed-records-without-the-resolver-prespills).
 
 Compare before rebuilding. Keep any source replay scoped to its primary
