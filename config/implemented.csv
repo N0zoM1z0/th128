@@ -1796,6 +1796,7 @@ th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
 th128::Ow10ShakeBCalc
+th128::Ow19PairDraw
 th128::Ow20CurveInterval::Sample
 th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserInfinite::Slot03

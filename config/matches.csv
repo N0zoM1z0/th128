@@ -965,6 +965,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004365A0,SpPauseMgr::PauseBothChains,35,exact,100.00,SpPauseMgr_PauseBothChains,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
+0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
 0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)
 0x00438360,th128::ScoreNameEntry::BeginEntry,380,exact,100.00,score-name-entry-begin,Cold VC10 RTM /GL linked-PE comparison with the real MenuCursor; complete 380B primary contribution and all 16 fields replayed with zero differences

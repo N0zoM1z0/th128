@@ -41745,3 +41745,20 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?PlaybackFrame@Ow4ReplayManager@th128@@QAEHXZ", target = 0x00441310 },
 ]
+
+[units.ow19-pair-draw]
+artifact_kind = "linked-pe"
+source = "src/OpusWave19.cpp"
+inputs = ["src/OpusWave19.hpp"]
+support_sources = ["probes/opus-wave19-context.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/OpusWave10.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/AnmResource.cpp"]
+support_profiles = { "src/ThreadInf.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave10.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave19"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave19Probe@16"
+functions = ["th128::Ow19PairDraw"]
+symbol = "?Ow19PairDraw@th128@@YIHPAX@Z"
+target_address = 0x00436EB0
+size = 7
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?Ow19DrawTimedPair@th128@@YGHPAX@Z", target = 0x00436A10 },
+]

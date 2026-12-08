@@ -1239,7 +1239,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00436890,0x00436A06,reviewed,high,as-draw-name-entry-boundary,target-exact
 0x00436A10,0x00436E96,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 38 bytes past 0x00436E70; state applies to the proposed extent. start padding; refs callx1; descent body 0x00436A10..0x00436E96 (1159 bytes) ends with table; then padding-then-start 0x00436EA0; tables 0x00436E74+16 0x00436E84+19; 1 filler hole(s)
 0x00436EA0,0x00436EA6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00436EA0..0x00436EA6 (7 bytes) ends with jmp; then padding-then-start 0x00436EB0
-0x00436EB0,0x00436EB6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00436EB0..0x00436EB6 (7 bytes) ends with ret; then padding-then-start 0x00436EC0
+0x00436EB0,0x00436EB6,reviewed,high,ow19-pair-draw-boundary,Complete 7B owner (push ecx; call 0x00436A10; ret); registered by Ow19TimedPair::Register
 0x00436EC0,0x00437047,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00436EC0..0x00437047 (392 bytes) ends with ret; then padding-then-start 0x00437050
 0x00437050,0x004371A5,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x00437050..0x004371A5 (342 bytes) ends with ret; then padding-then-start 0x004371B0
 0x004371B0,0x00437223,reviewed,high,ow9-pause-menu-resume-boundary,target-exact

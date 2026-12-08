@@ -18,6 +18,7 @@ struct Ow19DrawOwner {
 // ---- 0x00436470: register calc/draw callbacks and reset two timers ----
 int __fastcall Ow19PairCalc(void *arg); // 0x00436EA0
 int __fastcall Ow19PairDraw(void *arg); // 0x00436EB0
+int __stdcall Ow19DrawTimedPair(void *pair); // 0x00436A10
 struct Ow19TimedPair {
     unsigned char pad00[0x08];
     ChainElem *calcElem;  // +0x08

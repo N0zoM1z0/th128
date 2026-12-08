@@ -23593,3 +23593,18 @@ is 163/161 B with 18 differences: VC10 bases the loop pointer at the meter
 start rather than `+0x14` and issues the `level` store after the next two
 loads. Indexed loops move the base to `+0x18`; a nested playback struct at
 `+0x14` does not change it.
+
+### Registered chain adapters: define them in the registrar's context
+
+Three 7-10 B chain callbacks became exact once their bodies were defined in
+the real context of the function that registers or implements them:
+`Ow4ReplayManager::OnTick` (`0x00442020`, `push esi; mov esi, ecx; call
+PlaybackFrame`), `Ow19PairDraw` (`0x00436EB0`, `push ecx; call` the stdcall
+pair draw) and `SoundTestPanel::OnTick` (`0x00443FF0`). Write them as plain
+`return Callee(...)` adapters: member adapters through a member pointer for
+`this` passthrough, `__fastcall (void *)` for registered free callbacks.
+Remaining shapes in the unmapped set: `mov eax, ecx; jmp` adapters whose
+callee is still unwritten (`0x00436EA0 -> 0x00436740`,
+`0x00442010 -> 0x004411D0`) need the callee's LTCG body for the EAX choice;
+`call X; xor eax, eax; ret` (`0x00444510`, `0x0044B670`) and the tail jump
+`0x00444C90 -> 0x004446D0` can use declared standard callees.

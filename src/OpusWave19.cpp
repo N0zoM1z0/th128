@@ -45,6 +45,10 @@ int Ow19ReleaseStageAnms() {
     return 0;
 }
 
-
+// 0x00436EB0: chain draw callback registered by Ow19TimedPair::Register.
+int __fastcall Ow19PairDraw(void *arg)
+{
+    return Ow19DrawTimedPair(arg);
+}
 
 } // namespace th128
