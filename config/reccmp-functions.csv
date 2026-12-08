@@ -1303,6 +1303,7 @@ PrGet4D2AE0,0x00442570,function
 PrBuf90::PrBuf90,0x00442580,function
 th128::ReplayDataHeader::ReplayDataHeader,0x004425A0,function
 ReplayHeader::Init,0x004425C0,function
+CbbReplayBlock::CbbReplayBlock,0x004425F0,function
 CbbReplayMgr::AllocStageBlock,0x00442630,function
 PrReplayChunk::UnlinkNode,0x004426C0,function
 PrReplayChunk::DeleteSelf,0x00442700,function
@@ -1419,6 +1420,7 @@ Pbg::Archive::~Archive,0x0044F5E0,function
 Pbg::Archive::Open,0x0044F5F0,function
 Pbg::Archive::OpenMemory,0x0044F6A0,function
 Pbg::Archive::Close,0x0044F730,function
+Pbg::ArchiveEntry::vector-deleting-destructor,0x0044F7A0,function
 Pbg::Archive::ReadEntry,0x0044F7D0,function
 PbwArchive::GetEntrySize,0x0044F920,function
 PbwArchive::FindEntry,0x0044F960,function

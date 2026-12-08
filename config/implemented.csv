@@ -486,6 +486,7 @@ CardVec2::Set
 CardVec2::operator*
 CardVec3::SubInPlace
 CardZeroCheck::IsZero
+CbbReplayBlock::CbbReplayBlock
 CbbReplayMenu::CbbReplayMenu
 CbbReplayMgr::AllocStageBlock
 CbbScoreMgr::CbbScoreMgr
@@ -1208,6 +1209,7 @@ Pbg::Archive::ReadEntry
 Pbg::Archive::ReadHeader
 Pbg::Archive::~Archive
 Pbg::ArchiveEntry::ArchiveEntry
+Pbg::ArchiveEntry::vector-deleting-destructor
 Pbg::ArchiveEntry::~ArchiveEntry
 Pbg::DecompressLzss
 Pbg::File::Close

@@ -23882,3 +23882,22 @@ VM constructor, which the original elides. This is target evidence that the
 original link saw the VM constructor's IR. The unit has its own family
 (`build/match-linked/PlayerStorageCtor`), and both families that share the
 probe replay exactly.
+
+### Mining existing family builds for twins of unmapped functions
+
+TH128: many unmapped target functions are already compiled, unmapped, inside
+other families' cold builds (inline header constructors, compiler-emitted
+deleting destructors, helpers defined in shared TUs). Comparing the
+instruction-mnemonic sequence of every function in every
+`build/match-linked/*` image against the unmapped targets found seven twins
+in one pass. Two were already exact:
+- `CbbReplayBlock::CbbReplayBlock` (`0x004425F0`): the inline constructor in
+  `CleanBatchB.hpp`, emitted by `CleanBatchB.cpp`. The `PrReplayChunk` copy
+  misses by one scheduling slot.
+- `Pbg::ArchiveEntry`'s `??_E` (`0x0044F7A0`), emitted by `PbgArchive.cpp`.
+`compare-linked-function.py` requires the function to come from the unit's
+primary object, so such units need a new family with the emitting file as
+primary and the original recipe's files and profiles as supports.
+Near twins left: `Aw3AnmManager::DrawCircleOutline` (`0x00462D60`, one
+`lea` operand order), `Ow2StampReplayStage` (`0x004415A0`, one global
+load order) and `CoreTimer::Advance` (`0x0046AA90`, register swap).

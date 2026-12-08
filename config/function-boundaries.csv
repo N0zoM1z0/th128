@@ -1428,7 +1428,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442580,0x00442592,reviewed,high,PrBuf90_ctor-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004425A0,0x004425B9,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425A0..0x004425B9 (26 bytes) ends with ret; then padding-then-start 0x004425C0; WEAK: no call, jump, pointer or vtable reference found"
 0x004425C0,0x004425ED,reviewed,high,sw1-init-replay-header-boundary,target-exact
-0x004425F0,0x0044262E,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004425F0..0x0044262E (63 bytes) ends with ret; then padding-then-start 0x00442630; WEAK: no call, jump, pointer or vtable reference found"
+0x004425F0,0x0044262E,reviewed,high,replay-block-ctor-boundary,Complete 63B owner; inline header constructor emitted out of line
 0x00442630,0x004426B8,reviewed,high,cbb-replay-alloc-stage-block-boundary,"Attested complete 137B, four direct entry calls, no registered external interior reference, seven following INT3 bytes; original caller consumes EAX node result. Full canonical VC10 /GL owner and both fields exact."
 0x004426C0,0x004426F6,reviewed,high,PrReplayChunk_UnlinkNode-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442700,0x0044273F,reviewed,high,PrReplayChunk_DeleteSelf-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1572,7 +1572,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044F5F0,0x0044F69B,reviewed,high,pbg-archive-open-boundary,Complete 172-byte body with two returns between CC padding; called from the resource bootstrap at 0x00433B20.
 0x0044F6A0,0x0044F721,reviewed,high,archive-memory-complete-span,"Complete attested 130B body, two RET exits and fourteen following INT3 bytes before 0x0044F730; no registered entry or external interior references. Original class/TU identity provisional."
 0x0044F730,0x0044F79C,reviewed,high,pbg-archive-close-boundary,Complete 109-byte body between CC padding; no interior references.
-0x0044F7A0,0x0044F7C1,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0044F7A0..0x0044F7C1 (34 bytes) ends with ret; then padding-then-start 0x0044F7D0; WEAK: no call, jump, pointer or vtable reference found"
+0x0044F7A0,0x0044F7C1,reviewed,high,pbg-archive-entry-vector-delete-boundary,Complete 34B owner
 0x0044F7D0,0x0044F917,reviewed,high,archive-entry-complete-span,"Complete attested 328B body with three RET 0xC exits; two registered direct entry calls at 0x00469D06 and 0x004503CA, no registered external interior reference; eight following INT3 bytes before 0x0044F920."
 0x0044F920,0x0044F952,reviewed,high,pbw-archive-get-entry-size-boundary,0x0044F920..0x0044F952
 0x0044F960,0x0044F994,reviewed,high,pbw-archive-find-entry-boundary,0x0044F960..0x0044F994
