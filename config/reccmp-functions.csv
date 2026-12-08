@@ -218,6 +218,7 @@ AnmSlots::PreloadBullet,0x00408300,function
 AnmSlots::ReleaseBullet,0x00408330,function
 th128::DebugMenuBulletPool::~DebugMenuBulletPool,0x00408370,function
 th128::CreateDebugBulletPool,0x00408450,function
+th128::DeleteDebugBulletPool,0x00408520,function
 th128::DestroyDebugBullets,0x00408540,function
 BulletBoundsCheck::IsOutOfBoundsTall,0x00408560,function
 BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
@@ -870,6 +871,7 @@ IlItemEntry::~IlItemEntry,0x00428320,function
 CbdReg428360,0x00428360,function
 th128::DebugMenuItemPool::~DebugMenuItemPool,0x00428430,function
 EbaCreateLaserMgr,0x00428500,function
+th128::DeleteDebugItemPool,0x004285D0,function
 th128::DestroyDebugItems,0x004285F0,function
 th128::Iw1Item::CollectPoint,0x00429120,function
 IlRet0_4293C0,0x004293C0,function
@@ -926,6 +928,7 @@ Il4B8934::AddField84,0x00429E40,function
 IlLaserMgr::IlLaserMgr,0x00429E70,function
 CbeInit429ea0,0x00429EA0,function
 LwaLaserMgr::~LwaLaserMgr,0x00429FB0,function
+th128::DestroyLaserManager,0x0042A130,function
 IlLaserMgr::DrawHook,0x0042A3E0,function
 th128::GlwLaserMgr::Spawn,0x0042A400,function
 LaserThreeVm::LaserThreeVm,0x0042A500,function

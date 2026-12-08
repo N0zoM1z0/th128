@@ -206,6 +206,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00408330,AnmSlots::ReleaseBullet,53,exact,100.00,ow19-release-bullet-anm,linked-pe cold replay exact match (53B)
 0x00408370,th128::DebugMenuBulletPool::~DebugMenuBulletPool,220,exact,100.00,bullet-pool-dtor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay, zero byte differences (.analysis/menu-lifecycle/canonical-results.json)."
 0x00408450,th128::CreateDebugBulletPool,197,exact,100.00,eba-create-bullet-mgr,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/bullet-pool-construction/canonical-results.json)."
+0x00408520,th128::DeleteDebugBulletPool,19,exact,100.00,debug-pool-delete-bullet-pool,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00408540,th128::DestroyDebugBullets,29,exact,100.00,debug-pool-release-bullets,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -783,6 +784,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00428360,CbdReg428360,196,exact,100.00,cbd-reg-428360,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00428430,th128::DebugMenuItemPool::~DebugMenuItemPool,203,exact,100.00,item-manager-dtor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 replay, zero byte differences (.analysis/menu-lifecycle/canonical-results.json)."
 0x00428500,EbaCreateLaserMgr,196,exact,100.00,eba-create-laser-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x004285D0,th128::DeleteDebugItemPool,19,exact,100.00,debug-pool-delete-item-pool,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004285F0,th128::DestroyDebugItems,29,exact,100.00,debug-pool-release-items,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
 0x004293C0,IlRet0_4293C0,3,exact,100.00,IlRet0_4293C0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429770,th128::Zc5ClearActiveItems,385,exact,100.00,zc5-clear-active-items,exact
@@ -833,6 +835,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00429E70,IlLaserMgr::IlLaserMgr,45,exact,100.00,IlLaserMgr_ctor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429EA0,CbeInit429ea0,257,exact,100.00,cbe-init-429ea0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00429FB0,LwaLaserMgr::~LwaLaserMgr,238,exact,100.00,lwa-laser-mgr-dtor,compare-linked-function.py --unit lwa-laser-mgr-dtor
+0x0042A130,th128::DestroyLaserManager,27,exact,100.00,debug-pool-destroy-laser-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042A3E0,IlLaserMgr::DrawHook,22,exact,100.00,IlLaserMgr_DrawHook,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x0042A400,th128::GlwLaserMgr::Spawn,244,exact,100.00,enemy-laser-spawn-packet,Cold VC10 RTM /GL exact over the complete 244-byte primary PDB contribution and all 14 linked fields.
 0x0042A500,LaserThreeVm::LaserThreeVm,73,exact,100.00,ow20-laser-three-vm-ctor,linked-pe cold replay exact match (73B)

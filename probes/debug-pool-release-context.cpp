@@ -12,6 +12,9 @@ extern "C" void __stdcall DebugPoolReleaseProbe(th128::DebugMenuLifecycle *menu,
 {
     th128::DestroyDebugBullets();
     th128::DestroyDebugItems();
+    th128::DeleteDebugBulletPool(bullets);
+    th128::DeleteDebugItemPool(items);
+    th128::DestroyLaserManager();
     menu->~DebugMenuLifecycle();
     gui->~GuiStageState();
     player->~EbfPlayer();

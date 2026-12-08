@@ -1656,10 +1656,13 @@ th128::DebugMenuLifecycle::ScalarDeletingDestructor
 th128::DebugMenuLifecycle::~DebugMenuLifecycle
 th128::DebugMenuLoadThread
 th128::DeleteChain
+th128::DeleteDebugBulletPool
+th128::DeleteDebugItemPool
 th128::DestroyChainInPlace
 th128::DestroyDebugBullets
 th128::DestroyDebugItems
 th128::DestroyEndingLifetimeOwner
+th128::DestroyLaserManager
 th128::DestroyLoadingScreenThreadInPlace
 th128::DestroyScoreManager
 th128::DestroyScreenEffect

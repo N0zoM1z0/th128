@@ -235,7 +235,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00408330,0x00408364,reviewed,high,ow19-release-bullet-anm-boundary,target-exact
 0x00408370,0x0040844B,reviewed,high,bullet-pool-dtor-boundary,"Complete attested 220B owner, four callers/call sites, no external interior entry, four following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00408450,0x00408514,reviewed,high,eba-create-bullet-mgr-boundary,"Complete attested 197B factory 0x00408450..0x00408514, no interior references, two direct callers and eleven following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt."
-0x00408520,0x00408532,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00408520..0x00408532 (19 bytes) ends with ret; then padding-then-start 0x00408540; WEAK: no call, jump, pointer or vtable reference found"
+0x00408520,0x00408532,reviewed,high,debug-pool-delete-bullet-pool-boundary,Complete 19B owner; no remaining caller
 0x00408540,0x0040855C,reviewed,high,debug-pool-release-bullets-boundary,"Complete attested 29B owner 0x00408540..0x0040855C, no external interior reference, one direct call from DebugMenu Update and three following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt and item-release-review.txt."
 0x00408560,0x004085C9,reviewed,high,bullet-bounds-tall-boundary,target-exact
 0x004085D0,0x00408639,reviewed,high,bullet-bounds-normal-boundary,target-exact
@@ -967,7 +967,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00428360,0x00428423,reviewed,high,cbd-reg-428360-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00428430,0x004284FA,reviewed,high,item-manager-dtor-boundary,"Complete attested 203B owner, four callers/call sites, no external interior entry, five following INT3 bytes. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x00428500,0x004285C3,reviewed,high,eba-create-laser-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
-0x004285D0,0x004285E2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004285D0..0x004285E2 (19 bytes) ends with ret; then padding-then-start 0x004285F0; WEAK: no call, jump, pointer or vtable reference found"
+0x004285D0,0x004285E2,reviewed,high,debug-pool-delete-item-pool-boundary,Complete 19B owner; no remaining caller
 0x004285F0,0x0042860C,reviewed,high,debug-pool-release-items-boundary,"Complete attested 29B owner 0x004285F0..0x0042860C, no external interior reference, one direct call from DebugMenu Update and three following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt and item-release-review.txt."
 0x00428610,0x00429117,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 39 bytes past 0x004290F0; state applies to the proposed extent. start padding; refs callx1; descent body 0x00428610..0x00429117 (2824 bytes) ends with table; then padding-then-start 0x00429120; tables 0x004290F4+36; 1 filler hole(s)
 0x00429120,0x00429206,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00429120..0x00429206 (231 bytes) ends with ret; then padding-then-start 0x00429210
@@ -1032,7 +1032,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00429FB0,0x0042A09D,reviewed,high,lwa-laser-mgr-dtor-boundary,0x00429FB0..0x0042A09D
 0x0042A0A0,0x0042A109,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0042A0A0..0x0042A109 (106 bytes) ends with ret; then padding-then-start 0x0042A110
 0x0042A110,0x0042A124,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0042A110..0x0042A124 (21 bytes) ends with ret; then padding-then-start 0x0042A130; WEAK: no call, jump, pointer or vtable reference found"
-0x0042A130,0x0042A14A,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0042A130..0x0042A14A (27 bytes) ends with ret; then padding-then-start 0x0042A150; WEAK: no call, jump, pointer or vtable reference found"
+0x0042A130,0x0042A14A,reviewed,high,debug-pool-destroy-laser-manager-boundary,Complete 27B owner; no remaining caller
 0x0042A150,0x0042A2DE,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0042A150..0x0042A2DE (399 bytes) ends with ret; then padding-then-start 0x0042A2E0
 0x0042A2E0,0x0042A369,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x0042A2E0..0x0042A369 (138 bytes) ends with ret; then padding-then-start 0x0042A370; 1 filler hole(s)
 0x0042A370,0x0042A3D2,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x0042A370..0x0042A3D2 (99 bytes) ends with ret; then padding-then-start 0x0042A3E0

@@ -42303,3 +42303,57 @@ linkages = [
   { offset = 68, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
   { offset = 73, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
 ]
+
+[units.debug-pool-delete-bullet-pool]
+artifact_kind = "linked-pe"
+source = "src/DebugPoolRelease.cpp"
+support_sources = ["src/DebugMenuLifecycle.cpp", "probes/debug-pool-release-context.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletEntryLifecycle.cpp", "src/ItemLaserHelpers.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletEntryLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/DebugPoolRelease"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "DebugPoolReleaseProbe@40"
+functions = ["th128::DeleteDebugBulletPool"]
+symbol = "?DeleteDebugBulletPool@th128@@YAPAUDebugMenuBulletPool@1@PAU21@@Z"
+target_address = 0x00408520
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1DebugMenuBulletPool@th128@@QAE@XZ", target = 0x00408370 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+
+[units.debug-pool-delete-item-pool]
+artifact_kind = "linked-pe"
+source = "src/DebugPoolRelease.cpp"
+support_sources = ["src/DebugMenuLifecycle.cpp", "probes/debug-pool-release-context.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletEntryLifecycle.cpp", "src/ItemLaserHelpers.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletEntryLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/DebugPoolRelease"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "DebugPoolReleaseProbe@40"
+functions = ["th128::DeleteDebugItemPool"]
+symbol = "?DeleteDebugItemPool@th128@@YAPAUDebugMenuItemPool@1@PAU21@@Z"
+target_address = 0x004285D0
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1DebugMenuItemPool@th128@@QAE@XZ", target = 0x00428430 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+
+[units.debug-pool-destroy-laser-manager]
+artifact_kind = "linked-pe"
+source = "src/DebugPoolRelease.cpp"
+support_sources = ["src/DebugMenuLifecycle.cpp", "probes/debug-pool-release-context.cpp", "src/EffectBitmapHelpers.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GuiLifecycle.cpp", "src/GuiStageCleanup.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/EhBatchF.cpp", "src/LifecycleWaveA.cpp", "src/MediumCleanWave.cpp", "src/BulletEntryLifecycle.cpp", "src/ItemLaserHelpers.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GuiLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/LifecycleWaveA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/MediumCleanWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BulletEntryLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DebugMenuLifecycle.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/DebugPoolRelease"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "DebugPoolReleaseProbe@40"
+functions = ["th128::DestroyLaserManager"]
+symbol = "?DestroyLaserManager@th128@@YAXXZ"
+target_address = 0x0042A130
+size = 27
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_LwaLaserMgr@th128@@3PAULwaLaserMgr@1@A", target = 0x004B8A60 },
+  { offset = 12, type = "REL32", symbol = "??1LwaLaserMgr@th128@@QAE@XZ", target = 0x00429FB0 },
+  { offset = 18, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
