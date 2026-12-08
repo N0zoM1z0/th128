@@ -10,4 +10,5 @@ struct EclRunVmArgs : EclRunVm {
 }
 struct EclVmArgs : EclVm {
     float GetFloatArg(int argIndex);    // 0x004143C0
+    float *GetFloatArgPtr(int argIndex); // 0x004143D0
 };

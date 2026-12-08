@@ -11,3 +11,8 @@ float EclVmArgs::GetFloatArg(int argIndex)
 {
     return activeContext->GetFloatArg(argIndex);
 }
+
+float *EclVmArgs::GetFloatArgPtr(int argIndex)
+{
+    return activeContext->GetFloatArgPtr(argIndex);
+}

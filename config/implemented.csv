@@ -691,6 +691,7 @@ EclVm::SetResource
 EclVm::SetTime
 EclVm::StopAsyncContexts
 EclVmArgs::GetFloatArg
+EclVmArgs::GetFloatArgPtr
 EffAdd4B4D60
 EffCirclesOverlap2D
 EffClear0A::Clear

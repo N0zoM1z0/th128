@@ -481,6 +481,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414360,SptInf::Slot00,3,exact,100.00,spt-slot00,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00414370,th128::EclRunVmArgs::GetIntArg,10,exact,100.00,ecl-run-vm-get-int-arg,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004143C0,EclVmArgs::GetFloatArg,8,exact,100.00,ecl-vm-get-float-arg,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004143D0,EclVmArgs::GetFloatArgPtr,92,exact,100.00,ecl-vm-get-float-arg-ptr,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00414430,EclArgVmView::DecodeInt,43,exact,100.00,ecl-vm-decode-int,linked-pe cold replay exact match (43B)
 0x00414460,EclArgVmView::DecodeFloat,51,exact,100.00,ecl-vm-decode-float,linked-pe cold replay exact match (51B)
 0x004144A0,SptInf::Slot01,5,exact,100.00,spt-slot01,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.

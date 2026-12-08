@@ -526,6 +526,7 @@ th128::EclRunContext::EclRunContext,0x004142E0,function
 SptInf::Slot00,0x00414360,function
 th128::EclRunVmArgs::GetIntArg,0x00414370,function
 EclVmArgs::GetFloatArg,0x004143C0,function
+EclVmArgs::GetFloatArgPtr,0x004143D0,function
 EclArgVmView::DecodeInt,0x00414430,function
 EclArgVmView::DecodeFloat,0x00414460,function
 SptInf::Slot01,0x004144A0,function
