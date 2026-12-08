@@ -20,6 +20,21 @@ struct ItemVmEntry
     int RebindVm();                             // 0x00429720
 };
 
+// A VM seen through its font bytes (+0x4D0/+0x4D1).
+struct FontVmView
+{
+    unsigned char vmHead[0x4D0];
+    unsigned char fontWidth;                    // +0x4D0
+    unsigned char fontHeight;                   // +0x4D1
+    unsigned char vmTail[0x4E8 - 0x4D2];
+
+    AnmVm *Vm() { return reinterpret_cast<AnmVm *>(this); }
+};
+
+// 0x00406E40: reset a VM for reuse with the default 16x16 font and bind it
+// to a script of the given resource.
+void RebindFontVm(AnmResource *resource, FontVmView *vm, int script);
+
 struct ItemVmBulletPool
 {
     unsigned char unknown000[0x8A7F9C];

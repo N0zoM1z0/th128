@@ -20,4 +20,12 @@ int ItemVmEntry::RebindVm()
     resource->BindVmScript(Vm(), script);
     return 0;
 }
+
+void RebindFontVm(AnmResource *resource, FontVmView *vm, int script)
+{
+    vm->Vm()->ResetForReuse();
+    vm->fontWidth = 0x10;
+    vm->fontHeight = 0x10;
+    resource->BindVmScript(vm->Vm(), script);
+}
 }

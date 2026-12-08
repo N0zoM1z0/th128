@@ -134,7 +134,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00406DF0,0x00406E0E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00406DF0..0x00406E0E (31 bytes) ends with ret; then padding-then-start 0x00406E10; WEAK: no call, jump, pointer or vtable reference found"
 0x00406E10,0x00406E26,reviewed,high,stage-normalize-angle-into-boundary,target-exact
 0x00406E30,0x00406E37,reviewed,high,stage-anm-vm-clear-flag0-boundary,target-exact
-0x00406E40,0x00406E58,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00406E40..0x00406E58 (25 bytes) ends with jmp; then padding-then-start 0x00406E60; WEAK: no call, jump, pointer or vtable reference found"
+0x00406E40,0x00406E58,reviewed,high,font-vm-rebind-boundary,Complete 25B owner; no remaining caller
 0x00406E60,0x00406E71,reviewed,high,stage-interp-vec3-set-vel1-boundary,target-exact
 0x00406E80,0x00406E91,reviewed,high,stage-interp-vec3-set-vel0-boundary,target-exact
 0x00406EA0,0x00406F31,reviewed,high,stage-fog-pack-rgba-boundary,target-exact

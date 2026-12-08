@@ -43521,3 +43521,20 @@ linkages = [
   { offset = 39, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
   { offset = 55, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
 ]
+
+[units.font-vm-rebind]
+artifact_kind = "linked-pe"
+source = "src/ItemVmReset.cpp"
+inputs = ["src/ItemVmReset.hpp"]
+support_sources = ["probes/item-vm-reset-context.cpp", "src/AnmVmScript.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/ItemVmReset"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ItemVmResetProbe@4"
+functions = ["th128::RebindFontVm"]
+symbol = "?RebindFontVm@th128@@YAXPAUAnmResource@@PAUFontVmView@1@H@Z"
+target_address = 0x00406E40
+size = 25
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 21, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+]

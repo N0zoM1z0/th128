@@ -128,6 +128,7 @@ StageFog::operator+,0x00406D80,function
 StageVec3::operator*,0x00406DC0,function
 StageNormalizeAngleInto,0x00406E10,function
 StageAnmVmMini::ClearFlag0,0x00406E30,function
+th128::RebindFontVm,0x00406E40,function
 StageInterp<StageVec3>::SetVel1,0x00406E60,function
 StageInterp<StageVec3>::SetVel0,0x00406E80,function
 StageFog::PackRgba,0x00406EA0,function

@@ -120,6 +120,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00406DC0,StageVec3::operator*,34,exact,100.00,stage-vec3-mul-scalar,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E10,StageNormalizeAngleInto,23,exact,100.00,stage-normalize-angle-into,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E30,StageAnmVmMini::ClearFlag0,8,exact,100.00,stage-anm-vm-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00406E40,th128::RebindFontVm,25,exact,100.00,font-vm-rebind,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00406E60,StageInterp<StageVec3>::SetVel1,18,exact,100.00,stage-interp-vec3-set-vel1,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406E80,StageInterp<StageVec3>::SetVel0,18,exact,100.00,stage-interp-vec3-set-vel0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406EA0,StageFog::PackRgba,146,exact,100.00,stage-fog-pack-rgba,exact VC10 /GL linked-PE match via replay-exact-units.py
