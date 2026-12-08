@@ -24,6 +24,10 @@ struct TwinHeadingA { ZunVec2 v; float Heading() const; };   // 0x00432DF0
 struct TwinHeadingB { ZunVec2 v; float Heading() const; };   // 0x0043E440
 struct TwinHeadingC { ZunVec2 v; float Heading() const; };   // 0x004408C0
 
+// Uncalled copies of the heading from this point toward another.
+struct TwinPointA { ZunVec2 v; float HeadingTo(const TwinPointA &target) const; };  // 0x0041EF00
+struct TwinPointB { ZunVec2 v; float HeadingTo(const TwinPointB &target) const; };  // 0x00440860
+
 struct TwinFloatCell
 {
     float value;

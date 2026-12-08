@@ -75,6 +75,22 @@ float TwinHeadingC::Heading() const
     return (float)angle;
 }
 
+float TwinPointA::HeadingTo(const TwinPointA &target) const
+{
+    float dy = target.v.y - v.y;
+    float dx = target.v.x - v.x;
+    double angle = atan2((double)dy, (double)dx);
+    return (float)angle;
+}
+
+float TwinPointB::HeadingTo(const TwinPointB &target) const
+{
+    float dy = target.v.y - v.y;
+    float dx = target.v.x - v.x;
+    double angle = atan2((double)dy, (double)dx);
+    return (float)angle;
+}
+
 TwinFloatCell &TwinFloatCell::operator=(const TwinFloatCell &other)
 {
     value = other.value;

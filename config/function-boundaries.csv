@@ -711,7 +711,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041EE70,0x0041EE7F,reviewed,high,twin-vec2-sub-boundary,Complete 16B owner; no remaining caller
 0x0041EE80,0x0041EE8F,reviewed,high,twin-vec2-add-boundary,Complete 16B owner; no remaining caller
 0x0041EE90,0x0041EEF2,reviewed,high,ow5-angle-diff-boundary,target-exact
-0x0041EF00,0x0041EF33,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF00..0x0041EF33 (52 bytes) ends with ret; then padding-then-start 0x0041EF40; WEAK: no call, jump, pointer or vtable reference found"
+0x0041EF00,0x0041EF33,reviewed,high,twin-point-a-heading-to-boundary,Complete 52B owner; no remaining caller
 0x0041EF40,0x0041EF5F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF40..0x0041EF5F (32 bytes) ends with ret; then adjacent-start 0x0041EF60; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EF60,0x0041EF65,reviewed,high,em-get-4d33cc-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041EF70,0x0041EFA3,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0041EF70..0x0041EFA3 (52 bytes) ends with ret; then padding-then-start 0x0041EFB0
@@ -1380,7 +1380,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004407C0,0x004407CF,reviewed,high,PrBulletHit_AddField18-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407D0,0x004407EF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x004407D0..0x004407EF (32 bytes) ends with ret; then adjacent-start 0x004407F0
 0x004407F0,0x00440852,reviewed,high,PrAngleDiffB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x00440860,0x00440893,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440860..0x00440893 (52 bytes) ends with ret; then padding-then-start 0x004408A0; WEAK: no call, jump, pointer or vtable reference found"
+0x00440860,0x00440893,reviewed,high,twin-point-b-heading-to-boundary,Complete 52B owner; no remaining caller
 0x004408A0,0x004408BF,reviewed,high,PrVec3_DistSq2DB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004408C0,0x004408DE,reviewed,high,twin-heading-c-boundary,Complete 31B owner; no remaining caller
 0x004408E0,0x0044094D,reviewed,high,replay-player-position-full-span,"Attested complete 110B, one direct entry call at 0x004421BD, no registered external interior reference, two following INT3 bytes. Position pointer is ECX; both DIR32 fields and complete binary64 scale payload reviewed."

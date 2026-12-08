@@ -662,6 +662,7 @@ TransitionProgress<IbVec2>::EvalProgress,0x0041EE40,function
 th128::TwinVec2Sub,0x0041EE70,function
 th128::TwinVec2Value::operator+,0x0041EE80,function
 AngleMath::Difference,0x0041EE90,function
+th128::TwinPointA::HeadingTo,0x0041EF00,function
 EmVec2DistSq,0x0041EF40,function
 EmGet4D33CC,0x0041EF60,function
 th128::EgfVec3::DistanceTo,0x0041EF70,function
@@ -1251,6 +1252,7 @@ PrPlayerExact::ClearTargetId,0x00440720,function
 th128::TwinInterpVec3::EndLength,0x00440790,function
 PrBulletHit::AddField18,0x004407C0,function
 PrAngleDiffB,0x004407F0,function
+th128::TwinPointB::HeadingTo,0x00440860,function
 PrVec3::DistSq2DB,0x004408A0,function
 th128::TwinHeadingC::Heading,0x004408C0,function
 PrPlayerExact::SetFixedPos,0x004408E0,function

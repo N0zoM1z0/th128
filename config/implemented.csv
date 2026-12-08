@@ -2015,6 +2015,8 @@ th128::TwinInterpVec3::EndLength
 th128::TwinInterpVec3::SetEnd
 th128::TwinInterpVec3::StartAngle
 th128::TwinNormalizeScaled
+th128::TwinPointA::HeadingTo
+th128::TwinPointB::HeadingTo
 th128::TwinVec2Sub
 th128::TwinVec2Value::operator+
 th128::UpdateBgmFade

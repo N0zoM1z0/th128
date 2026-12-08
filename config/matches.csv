@@ -604,6 +604,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EE70,th128::TwinVec2Sub,16,exact,100.00,twin-vec2-sub,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041EE80,th128::TwinVec2Value::operator+,16,exact,100.00,twin-vec2-add,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
+0x0041EF00,th128::TwinPointA::HeadingTo,52,exact,100.00,twin-point-a-heading-to,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041EF40,EmVec2DistSq,32,exact,100.00,em-vec2-dist-sq,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EFB0,EmShort41E::Get,8,exact,100.00,em-short-41e-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -1120,6 +1121,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00440790,th128::TwinInterpVec3::EndLength,48,exact,100.00,twin-interp-vec3-end-length,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004407C0,PrBulletHit::AddField18,16,exact,100.00,PrBulletHit_AddField18,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407F0,PrAngleDiffB,99,exact,100.00,PrAngleDiffB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x00440860,th128::TwinPointB::HeadingTo,52,exact,100.00,twin-point-b-heading-to,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004408A0,PrVec3::DistSq2DB,32,exact,100.00,PrVec3_DistSq2DB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004408C0,th128::TwinHeadingC::Heading,31,exact,100.00,twin-heading-c,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004408E0,PrPlayerExact::SetFixedPos,110,exact,100.00,PrPlayerExact_SetFixedPos,Cold pinned VC10 RTM /GL canonical comparison; complete 110B primary-TU PDB contribution and both DIR32 fields; zero differences. Full binary64 1/128 payload checked. All 76 affected owners/12 contexts compared; 56 prior exact retained.
