@@ -1796,6 +1796,7 @@ th128::InitializeRegisteredSupervisor
 th128::Iw1Item::CollectPoint
 th128::LaserCurveBurst::BurstStep
 th128::LaserCurveMotion::AngularStep
+th128::LaserInfiniteDraw::Draw
 th128::LaserLineBurst::BurstStep
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime

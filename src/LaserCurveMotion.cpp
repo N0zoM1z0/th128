@@ -1,6 +1,7 @@
 #include "LaserCurveMotion.hpp"
 #include "AngleMath.hpp"
 #include "SoundManager.hpp"
+#include "AnmManager.hpp"
 
 #include <stddef.h>
 
@@ -77,5 +78,25 @@ int LaserLineBurst::BurstStep()
 int LaserCurveBurst::BurstStep()
 {
     return StepBurst(this);
+}
+
+typedef char LaserInfiniteDrawVms[(offsetof(LaserInfiniteDraw, vms) == 0x938) ? 1 : -1];
+
+int LaserInfiniteDraw::Draw()
+{
+    AnmVm *body = &vms[0];
+    body->secondaryPosition.x = position.x + 128.0 + 192.0;
+    body->secondaryPosition.y = position.y + 16.0;
+    body->secondaryPosition.z = position.z;
+    body->unknown02C = AddAngles(angle, 1.5707964f);
+    body->flags |= 4;
+    body->Draw(g_AnmManager);
+    if (startOffset == 0.0f) {
+        vms[1].secondaryPosition.x = position.x + 128.0 + 192.0;
+        vms[1].secondaryPosition.y = position.y + 16.0;
+        vms[1].secondaryPosition.z = position.z;
+        vms[1].Draw(g_AnmManager);
+    }
+    return 0;
 }
 }

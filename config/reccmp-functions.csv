@@ -954,6 +954,7 @@ LaserA::MoveStep,0x0042BA20,function
 th128::Ow20LaserThreeVm::Slot04,0x0042BB10,function
 LmRet0_42C170,0x0042C170,function
 th128::Ow20LaserInfinite::Slot03,0x0042D550,function
+th128::LaserInfiniteDraw::Draw,0x0042DAD0,function
 LmRet0_42DB90,0x0042DB90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
 th128::Ow20LaserTwoVm::Slot03,0x0042F100,function

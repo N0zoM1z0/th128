@@ -1064,7 +1064,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042D430,0x0042D545,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D430..0x0042D545 (278 bytes) ends with ret; then padding-then-start 0x0042D550
 0x0042D550,0x0042D76B,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D550..0x0042D76B (540 bytes) ends with ret; then padding-then-start 0x0042D770
 0x0042D770,0x0042DAC3,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 18 bytes past 0x0042DAB1; state applies to the proposed extent. start padding; refs datax1; descent body 0x0042D770..0x0042DAC3 (852 bytes) ends with table; then padding-then-start 0x0042DAD0; tables 0x0042DAB4+16; 1 filler hole(s)
-0x0042DAD0,0x0042DB88,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042DAD0..0x0042DB88 (185 bytes) ends with ret; then padding-then-start 0x0042DB90
+0x0042DAD0,0x0042DB88,reviewed,high,laser-infinite-draw-boundary,Complete 185B owner; address taken only by the LaserInfiniteInf vtable
 0x0042DB90,0x0042DB92,reviewed,high,LmRet0_42DB90-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042DBA0,0x0042E1FF,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042DBA0..0x0042E1FF (1632 bytes) ends with jmp; then adjacent-start 0x0042E200; 4 filler hole(s)
 0x0042E200,0x0042E66E,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x0042E200..0x0042E66E (1135 bytes) ends with ret; then padding-then-start 0x0042E670; 1 filler hole(s)

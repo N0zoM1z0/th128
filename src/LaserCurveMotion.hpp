@@ -1,6 +1,7 @@
 #pragma once
 #include "ZunMath.hpp"
 #include "ZunTimer.hpp"
+#include "AnmVm.hpp"
 
 namespace th128 {
 // Motion view of LaserCurveInf (vtable 0x004A2C84); slot 15 is the timed
@@ -45,5 +46,20 @@ struct LaserCurveBurst : LaserCurveMotion
     unsigned char unknown59C[0x908 - 0x59C];
     int burstSound;                     // +0x908
     virtual int BurstStep();            // 0x00431090
+};
+
+// Draw view of LaserInfiniteInf (vtable 0x004A2CEC slot 5).
+struct LaserInfiniteDraw
+{
+    virtual int Draw();                 // 0x0042DAD0
+
+    unsigned char unknown004[0x50 - 4];
+    ZunVec3 position;                   // +0x50
+    unsigned char unknown05C[0x68 - 0x5C];
+    float angle;                        // +0x68
+    unsigned char unknown06C[0x78 - 0x6C];
+    float startOffset;                  // +0x78
+    unsigned char unknown07C[0x938 - 0x7C];
+    AnmVm vms[2];                       // +0x938 body, +0xE20 origin marker
 };
 }
