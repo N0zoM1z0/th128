@@ -16,12 +16,18 @@ struct Ib1DirectInputDevice {
     Ib1DirectInputDeviceVtbl* vtbl;
 };
 
+struct Ib1KeyConfig {
+    short keys[9];
+};
+
 struct Ib1InputState {
     unsigned int curr;
     unsigned int prev;
     unsigned int repeated;  // +0x08
     unsigned int pressed;   // +0x0C
-    unsigned char pad[0x238];
+    unsigned char pad10[0x224];
+    Ib1KeyConfig keyConfig; // +0x234, joypad assignment (slot 0 is 0x004DB22C)
+    unsigned char pad246[2];
 
     void Update();
 };

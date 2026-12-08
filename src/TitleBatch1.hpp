@@ -1,6 +1,8 @@
 #ifndef TH128_TITLE_BATCH1_HPP
 #define TH128_TITLE_BATCH1_HPP
 
+#include "InputBatch1.hpp"
+
 struct Tb1AnmId {
     unsigned int id;
 };
@@ -60,7 +62,9 @@ struct Tb1MenuObj {
 };
 
 struct Tb1Config {
-    unsigned char pad00[0x28];
+    unsigned char pad00[0x0c];
+    th128::Ib1KeyConfig keys; // +0x0c, saved joypad assignment
+    unsigned char pad1e[0x0a];
     signed char bgmVol;
     signed char seVol;
     unsigned char field2a;  // +0x2a, cleared with the default volumes

@@ -1924,6 +1924,7 @@ th128::UpdateOrbitingPlayerOption
 th128::UpdatePlayerState
 th128::UpdateTitleMode16
 th128::UpdateTitleMode3
+th128::UpdateTitleMode4
 th128::UpdateTitleMode5
 th128::UpdateTitleMusicRoom
 th128::UpdateTitleVmWithInterrupt2

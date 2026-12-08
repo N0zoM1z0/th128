@@ -123,8 +123,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
             title->frame.id = 0;
             g_AnmManager->StopVmById(title->choice, 1);
             title->choice.id = 0;
-            g_RibGameState.rank = title->cursor.value;
-            g_TitleDifficulty = title->cursor.value;
+            g_TitleDifficulty = g_RibGameState.rank = title->cursor.value;
             title->cursor.Push();
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 8);
         }
@@ -135,8 +134,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
             g_AnmManager->StopVmById(title->frame, 1);
             title->frame.id = 0;
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 1);
-            g_RibGameState.rank = title->cursor.value;
-            g_TitleDifficulty = title->cursor.value;
+            g_TitleDifficulty = g_RibGameState.rank = title->cursor.value;
             title->cursor.Pop();
         }
         break;

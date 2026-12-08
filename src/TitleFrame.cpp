@@ -39,7 +39,7 @@ int __stdcall UpdateTitleMusicRoom(void *title);
 // Names remain provisional until the individual page owners are recovered.
 void UpdateTitleMode1(TitleFrameView *title);           // 0x00445E50
 int UpdateTitleMode3(TitleFrameView *title);            // 0x00446950
-void UpdateTitleMode4(TitleFrameView *title);           // 0x00448A20
+int UpdateTitleMode4(TitleFrameView *title);            // 0x00448A20
 int UpdateTitleMode5(TitleFrameView *title);            // 0x00449CE0
 void UpdateTitleMode8(TitleFrameView *title);           // 0x00449FE0
 void __stdcall UpdateTitleMode10(TitleFrameView *title); // 0x0044C3F0

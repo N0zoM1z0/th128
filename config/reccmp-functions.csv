@@ -1289,6 +1289,7 @@ th128::TitleFrameView::Update,0x00445770,function
 CbeCb445c80,0x00445C80,function
 th128::UpdateTitleMode3,0x00446950,function
 Tb1UpdateOptionsVolume,0x00447BA0,function
+th128::UpdateTitleMode4,0x00448A20,function
 th128::Tc1UpdateDigitSprites,0x00448D90,function
 CblSwapKey,0x004496F0,function
 th128::UpdateTitleMode5,0x00449CE0,function

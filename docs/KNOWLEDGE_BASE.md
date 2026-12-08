@@ -23497,3 +23497,40 @@ cross-jumped tails: the target keeps the *later* copy (the cancel path's
 StopVm/labels tail and confirm case 2's PlaySfx/SetSubState tail) and the
 earlier block jumps forward, while this link keeps the earlier copy.
 Replacing the `goto leave` with duplicated statements makes it 888 B.
+
+### Escaped globals keep the target's load/store order
+
+JP v1.00a / VC10 RTM `/GL`. A small control (`.analysis/claude-wave/alias/`)
+shows the rule behind several title-menu scheduling differences: copying five
+shorts from a global into `obj->k[i]` keeps strict load/store pairs only when
+the global's address escapes somewhere in the link. A global that is never
+address-taken, whether defined in an LTCG module or left to an unresolved
+anchor, lets VC10 hoist all loads above the stores. Model each table as the
+real escaped object and keep a real escaping use in the link:
+
+- The joypad assignment at `0x004DB22C` is `g_Ib1InputStates[0].keyConfig`
+  (`+0x234`, nine shorts, fills the 0x248-byte state); the saved copy is
+  `g_Tb1Cfg.keys` at `+0x0C`. This recovers all three copy sequences in
+  title mode 4.
+- `g_RibGameState` (`0x004B4CC0`) escapes through the real
+  `g_RibGameState.GetVal()` in `src/ReplayInitBatch.cpp`. With it in the
+  link, title mode 5 stores `rank` before loading the next title field, as
+  the target does; `g_TitleDifficulty = g_RibGameState.rank = value` then
+  keeps the target's single-register double store. Mode 5 drops from 35 to
+  29 normalized differences.
+
+### Title mode 4 joypad page
+
+`UpdateTitleMode4` (`0x00448A20`, 880 B, EAX receiver, table at `+0x35C`)
+edits five joypad buttons: it loads the live assignment into the title
+(`+0x5A1C`), scans `CiPollJoystickRaw()` for the first pressed button below
+31 and calls the private `CblSwapKey(slot EAX, button ECX, title EDX)` for
+rows 0..4, restores on cancel-at-quit or "default" (row 5), and on "OK"
+(row 6) writes the five shorts back and copies the 18-byte assignment into
+the saved config. In the title context plus `TwoCallBatch1`, `CleanBatchL`,
+`CoreInputCollision` and their probes, the candidate is **880/880 B** with
+29 normalized differences. They are only prologue/epilogue placement: the
+target saves EBX after the switch range check (default exits past its pop)
+and orders `pop ebx; pop edi; mov eax,1; pop esi`. Modes 3 and 5 show the
+same late third save, so solve it once for all three. An explicit
+`default: return 1;` does not change it.

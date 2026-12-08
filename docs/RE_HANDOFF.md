@@ -75,8 +75,9 @@ support/header consumers. Check those separately when changing shared inputs.
 The 316 authored functions without a source mapping were triaged by callee
 readiness and x87 content ([findings](KNOWLEDGE_BASE.md#unstarted-function-wave-title-difficulty-select-and-aliasing-context-2026-12-08-claude-opus-55)).
 Exact: `title-help-page` (mode 16, 264 B). Frontiers:
-`title-difficulty-select` (**756/756 B**, 35 scheduling differences),
-`title-options-menu` (**840/864 B**, receiver and clamp leaves) and
+`title-difficulty-select` (**756/756 B**, 29: late EDI save, id stores),
+`title-options-menu` (**864/864 B**, cross-jump direction),
+`title-key-config` (**880/880 B**, late EBX save) and
 `player-shot-update-decelerating` (**103/103 B**, 3 bytes).
 Next: apply the real input-object and runtime-`CreateVm` context to
 `title-music-room-update` and the other title modes (`0x00445E50`,
