@@ -1181,6 +1181,7 @@ SpPlayer::ResetAllOptFlags,0x0043A340,function
 Player::SetFlagBit1,0x0043A380,function
 AnmHelpers::IsVmAlive6C,0x0043A3A0,function
 th128::HasGuiDialogNameVm,0x0043A3C0,function
+th128::PlayerStorage::PlayerStorage,0x0043A400,function
 SpFlag10::SpFlag10,0x0043A520,function
 SpFlagC8::SpFlagC8,0x0043A530,function
 SpFlag5C::SpFlag5C,0x0043A540,function

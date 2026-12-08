@@ -23863,3 +23863,18 @@ original passes the panel in EAX and copies it to EDI, while VC10 assigns
 EDI directly (member and free-function forms alike). This is the open
 EAX-versus-callee-saved receiver blocker. `EmEnemyMgrInit` gets EDI in both
 the target and the rebuild.
+
+### Player storage constructor: EH state elision needs an LTCG AnmVm constructor
+
+TH128 / VC10 RTM `/GL /EHsc`: `PlayerStorage::PlayerStorage` (`0x0043A400`,
+284 B) was already written as `memset(this, 0, sizeof *this); g_PlayerStorage
+= this;`. It is exact once two things hold:
+- the probe's runtime-count `new AnmVm[n]` keeps `AnmVm::AnmVm` on standard
+  ECX (otherwise LTCG moves it to ESI);
+- `AnmVmCtor.cpp`/`AnmVm.cpp` are linked as **LTCG** supports.
+With them as normal COFF (the `player-storage-vector-ctor` recipe), VC10
+emits an extra EH state store (`mov byte ptr [ebp-4], 1`) before the third
+VM constructor, which the original elides. This is target evidence that the
+original link saw the VM constructor's IR. The unit has its own family
+(`build/match-linked/PlayerStorageCtor`), and both families that share the
+probe replay exactly.
