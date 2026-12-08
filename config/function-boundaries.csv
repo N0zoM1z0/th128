@@ -942,8 +942,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00427850,0x00427878,reviewed,high,IlResetGlobals-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00427880,0x004278A2,reviewed,high,help-create-vm-boundary,"Complete 35-byte owner 0x00427880..0x004278A2; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
 0x004278B0,0x004278C4,reviewed,high,ow14-stop-help-vm-boundary,target-exact
-0x004278D0,0x004278E4,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004278D0..0x004278E4 (21 bytes) ends with ret; then padding-then-start 0x004278F0; WEAK: no call, jump, pointer or vtable reference found"
-0x004278F0,0x00427904,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004278F0..0x00427904 (21 bytes) ends with ret; then padding-then-start 0x00427910; WEAK: no call, jump, pointer or vtable reference found"
+0x004278D0,0x004278E4,reviewed,high,help-update-vm-interrupt-2-boundary,Complete 21B owner; no remaining caller
+0x004278F0,0x00427904,reviewed,high,help-update-vm-interrupt-3-boundary,Complete 21B owner; no remaining caller
 0x00427910,0x00427950,reviewed,high,IlHelpMgr_ctor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00427960,0x004279B9,reviewed,high,help-load-resources-worker-boundary,"Complete 90-byte owner 0x00427960..0x004279B9; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
 0x004279C0,0x00427A03,reviewed,high,help-load-page-worker-boundary,"Complete 68-byte owner 0x004279C0..0x00427A03; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."

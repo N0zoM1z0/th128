@@ -42872,3 +42872,33 @@ symbol = "?TwinAccumulateColor8888@th128@@YGXPAIPBUTwinPixel8888@1@0@Z"
 target_address = 0x00451970
 size = 30
 linkages = []
+
+[units.help-update-vm-interrupt-2]
+artifact_kind = "linked-pe"
+source = "src/HelpVmInterrupt.cpp"
+support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "probes/help-vm-interrupt-context.cpp"]
+output_dir = "build/match-linked/HelpVmInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelpVmInterruptProbe@16"
+functions = ["th128::UpdateHelpVmWithInterrupt2"]
+symbol = "?UpdateHelpVmWithInterrupt2@th128@@YAXHPAUOw14HelpMenu@1@@Z"
+target_address = 0x004278D0
+size = 21
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+]
+
+[units.help-update-vm-interrupt-3]
+artifact_kind = "linked-pe"
+source = "src/HelpVmInterrupt.cpp"
+support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "probes/help-vm-interrupt-context.cpp"]
+output_dir = "build/match-linked/HelpVmInterrupt"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelpVmInterruptProbe@16"
+functions = ["th128::UpdateHelpVmWithInterrupt3"]
+symbol = "?UpdateHelpVmWithInterrupt3@th128@@YAXHPAUOw14HelpMenu@1@@Z"
+target_address = 0x004278F0
+size = 21
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+]

@@ -867,6 +867,8 @@ GlwConfig::ResetDefaults,0x004277C0,function
 IlResetGlobals,0x00427850,function
 HelpInf::CreateVm,0x00427880,function
 HelpMenu::StopVm,0x004278B0,function
+th128::UpdateHelpVmWithInterrupt2,0x004278D0,function
+th128::UpdateHelpVmWithInterrupt3,0x004278F0,function
 IlHelpMgr::IlHelpMgr,0x00427910,function
 HelpInf::LoadResourcesWorker,0x00427960,function
 HelpInf::LoadPageWorker,0x004279C0,function

@@ -1993,6 +1993,8 @@ th128::UpdateBossesAfterDialog
 th128::UpdateDeceleratingShot
 th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
+th128::UpdateHelpVmWithInterrupt2
+th128::UpdateHelpVmWithInterrupt3
 th128::UpdateOrbitingPlayerOption
 th128::UpdatePlayerState
 th128::UpdateTitleMode16
