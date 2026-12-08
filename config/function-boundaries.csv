@@ -554,9 +554,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x004142D0,0x004142DE,reviewed,high,ecl-clear-1000b-boundary,Verified exact VC10 /GL linked-pe extent
 0x004142E0,0x00414353,reviewed,high,zca-reset-enemy-sub-boundary,"Direct hash-attested target extent, neighbor and reference review."
 0x00414360,0x00414362,reviewed,high,spt-slot00-boundary,Complete body between padding; referenced from the SptInf vtable.
-0x00414370,0x00414379,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00414370..0x00414379 (10 bytes) ends with ret; then padding-then-start 0x00414380; WEAK: no call, jump, pointer or vtable reference found"
+0x00414370,0x00414379,reviewed,high,ecl-run-vm-get-int-arg-boundary,Complete 10B owner; no remaining caller
 0x00414380,0x004143B6,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00414380..0x004143B6 (55 bytes) ends with ret; then padding-then-start 0x004143C0; WEAK: no call, jump, pointer or vtable reference found"
-0x004143C0,0x004143C7,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004143C0..0x004143C7 (8 bytes) ends with jmp; then padding-then-start 0x004143D0; WEAK: no call, jump, pointer or vtable reference found"
+0x004143C0,0x004143C7,reviewed,high,ecl-vm-get-float-arg-boundary,Complete 8B owner; no remaining caller
 0x004143D0,0x0041442B,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004143D0..0x0041442B (92 bytes) ends with ret; then padding-then-start 0x00414430; WEAK: no call, jump, pointer or vtable reference found"
 0x00414430,0x0041445A,reviewed,medium,ecl-vm-decode-int-boundary,"Attested .analysis/ecl-arg-decode-review.txt: complete contiguous owner, ret followed by padding, no external interior references; no incoming references found."
 0x00414460,0x00414492,reviewed,medium,ecl-vm-decode-float-boundary,"Attested .analysis/ecl-arg-decode-review.txt: complete contiguous owner, ret followed by padding, no external interior references; no incoming references found."

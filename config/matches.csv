@@ -473,6 +473,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004142D0,EclClear1000B::Clear,15,exact,100.00,ecl-clear-1000b,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyEclHelpers.cpp
 0x004142E0,th128::EclRunContext::EclRunContext,116,exact,100.00,ecl-run-context-ctor,Cold pinned VC10 RTM /GL real runner and allocation context; complete 116B primary owner with no linked fields and zero differences.
 0x00414360,SptInf::Slot00,3,exact,100.00,spt-slot00,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
+0x00414370,th128::EclRunVmArgs::GetIntArg,10,exact,100.00,ecl-run-vm-get-int-arg,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004143C0,EclVmArgs::GetFloatArg,8,exact,100.00,ecl-vm-get-float-arg,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00414430,EclArgVmView::DecodeInt,43,exact,100.00,ecl-vm-decode-int,linked-pe cold replay exact match (43B)
 0x00414460,EclArgVmView::DecodeFloat,51,exact,100.00,ecl-vm-decode-float,linked-pe cold replay exact match (51B)
 0x004144A0,SptInf::Slot01,5,exact,100.00,spt-slot01,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.

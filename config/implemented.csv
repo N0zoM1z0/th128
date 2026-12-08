@@ -688,6 +688,7 @@ EclVm::SetCurInstr
 EclVm::SetResource
 EclVm::SetTime
 EclVm::StopAsyncContexts
+EclVmArgs::GetFloatArg
 EffAdd4B4D60
 EffCirclesOverlap2D
 EffClear0A::Clear
@@ -1710,6 +1711,7 @@ th128::EclRunContext::Run
 th128::EclRunStack::Push
 th128::EclRunVm::RunAllContexts
 th128::EclRunVm::SpawnAsyncContext
+th128::EclRunVmArgs::GetIntArg
 th128::EffectPoint2::DistanceSquared
 th128::EgfVec3::DistanceTo
 th128::EmitAllEnemyDrops
