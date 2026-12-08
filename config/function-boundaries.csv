@@ -94,8 +94,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00403710,0x00403968,reviewed,high,scene-owner-dtor-boundary,"Complete attested 601B owner 0x00403710..0x00403968; padding neighbors, no interior refs; five direct calls from stage create, game-thread teardown and frame. Both VM-array cleanup tails are included."
 0x00403970,0x00403984,reviewed,high,stage-bg-destroy-boundary,target-exact
 0x00403990,0x00403A2A,reviewed,high,eba-create-stage-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
-0x00403A30,0x00403A41,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00403A30..0x00403A41 (18 bytes) ends with ret; then padding-then-start 0x00403A50; WEAK: no call, jump, pointer or vtable reference found"
-0x00403A50,0x00403A61,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00403A50..0x00403A61 (18 bytes) ends with ret; then padding-then-start 0x00403A70; WEAK: no call, jump, pointer or vtable reference found"
+0x00403A30,0x00403A41,reviewed,high,scene-delete-flash-owner-boundary,Complete 18B owner; no remaining caller
+0x00403A50,0x00403A61,reviewed,high,scene-destroy-flash-owner-boundary,Complete 18B owner; no remaining caller
 0x00403A70,0x00404196,reviewed,high,scene-calc-boundary,"Full 1831B physical owner 0x00403A70..0x00404196, including the five-byte jump/alignment gap 0x00403E8B..0x00403E8F omitted by Ghidra; no external interior references. Address-taken Calc adapter jumps to entry; all 57 address fields included."
 0x004041A0,0x00404722,reviewed,high,scene-main-draw-boundary,Attested complete contiguous 1411B owner 0x004041A0..0x00404722; no external interior references; sole five-byte registration entry jump and adjacent padding reviewed.
 0x00404730,0x00404A90,reviewed,high,scene-secondary-draw-boundary,Attested complete contiguous 865B owner 0x00404730..0x00404A90; no external interior references; adjacent padding and 10B caller reviewed.
@@ -330,7 +330,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040D680,0x0040D6A2,reviewed,high,card-enable-chains-boundary,Complete 35-byte contiguous owner; adjacent entries reviewed; two callsites in 0x004269D0; no external interior references or owned tables; one global address field declared.
 0x0040D6B0,0x0040D7A8,reviewed,high,lwa-card-inf-shutdown-boundary,0x0040D6B0..0x0040D7A8
 0x0040D7B0,0x0040D80D,reviewed,high,card-create-boundary,"Complete 94-byte contiguous target extent; entries, neighbor bytes and references reviewed; no owned tables or external interior references; all 6 address fields declared."
-0x0040D810,0x0040D822,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040D810..0x0040D822 (19 bytes) ends with ret; then padding-then-start 0x0040D830; WEAK: no call, jump, pointer or vtable reference found"
+0x0040D810,0x0040D822,reviewed,high,lwa-delete-card-inf-boundary,Complete 19B owner; no remaining caller
 0x0040D830,0x0040D84C,reviewed,high,card-destroy-boundary,"Complete 29-byte contiguous target extent; entries, neighbor bytes and references reviewed; no owned tables or external interior references; all 3 address fields declared."
 0x0040D850,0x0040DA4A,reviewed,high,card-update-boundary,"Complete 507-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 16 address fields declared."
 0x0040DA50,0x0040DBCD,reviewed,high,post-present-replay-update-boundary,"Complete 382-byte contiguous owner; reviewed entry, neighbors and all interior references; no external interior references or owned tables; all 16 reviewed fields declared."
@@ -466,8 +466,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00411E50,0x00411F44,reviewed,high,cbe-init-411e50-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00411F50,0x00412010,reviewed,high,sgw_item_mgr_dtor-boundary,confirmed
 0x00412020,0x0041207E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00412020..0x0041207E (95 bytes) ends with ret; then padding-then-start 0x00412080
-0x00412080,0x00412092,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00412080..0x00412092 (19 bytes) ends with ret; then padding-then-start 0x004120A0; WEAK: no call, jump, pointer or vtable reference found"
-0x004120A0,0x004120BC,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004120A0..0x004120BC (29 bytes) ends with ret; then padding-then-start 0x004120C0; WEAK: no call, jump, pointer or vtable reference found"
+0x00412080,0x00412092,reviewed,high,sgw-delete-item-manager-boundary,Complete 19B owner; no remaining caller
+0x004120A0,0x004120BC,reviewed,high,sgw-destroy-item-manager-boundary,Complete 29B owner; no remaining caller
 0x004120C0,0x004120C5,reviewed,high,eff-ret1-4120c0-boundary,Verified exact VC10 /GL linked-pe extent
 0x004120D0,0x004120D5,reviewed,high,eff-ret1-4120d0-boundary,Verified exact VC10 /GL linked-pe extent
 0x004120E0,0x004120E5,reviewed,high,eff-ret1-4120e0-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1452,7 +1452,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443430,0x004434E3,reviewed,high,cbd-reg-443430-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x004434F0,0x004435F2,reviewed,high,ebc-score-mgr-dtor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00443600,0x00443643,reviewed,high,clean-small-wave-d-create-score-mgr-boundary,0x00443600:68
-0x00443650,0x00443661,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443650..0x00443661 (18 bytes) ends with ret; then padding-then-start 0x00443670; WEAK: no call, jump, pointer or vtable reference found"
+0x00443650,0x00443661,reviewed,high,score-manager-delete-boundary,Complete 18B owner; no remaining caller
 0x00443670,0x00443681,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443670..0x00443681 (18 bytes) ends with ret; then padding-then-start 0x00443690; WEAK: no call, jump, pointer or vtable reference found"
 0x00443690,0x00443809,reviewed,high,sound-test-menu-update-boundary,Complete 378B target owner; sole caller the 0x004438F0 chain adapter
 0x00443810,0x004438EB,reviewed,high,aligned-sound-test-draw-boundary,target-exact

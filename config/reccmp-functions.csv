@@ -93,6 +93,8 @@ th128::SceneFlashOwner::Initialize,0x004034A0,function
 th128::SceneFlashOwner::~SceneFlashOwner,0x00403710,function
 StageBgMini::Destroy,0x00403970,function
 EbaCreateStage,0x00403990,function
+th128::DeleteSceneFlashOwner,0x00403A30,function
+th128::DestroySceneFlashOwner,0x00403A50,function
 th128::SceneFlashOwner::Calc,0x00403A70,function
 th128::SceneFlashOwner::Draw,0x004041A0,function
 th128::DrawSceneSecondary,0x00404730,function
@@ -298,6 +300,7 @@ CardRet0_40D670,0x0040D670,function
 CardInf::EnableChains,0x0040D680,function
 LwaCardInf::Shutdown,0x0040D6B0,function
 CardInf::Create,0x0040D7B0,function
+th128::DeleteCardInf,0x0040D810,function
 CardInf::Destroy,0x0040D830,function
 CardInf::Update,0x0040D850,function
 UpdatePostPresentReplay,0x0040DA50,function
@@ -428,6 +431,8 @@ AnmManager::ReleaseOwnerAnm,0x00411E00,function
 EffZero24Global::EffZero24Global,0x00411E20,function
 CbeInit411e50,0x00411E50,function
 SgwItemMgr::~SgwItemMgr,0x00411F50,function
+th128::DeleteItemManager,0x00412080,function
+th128::DestroyItemManager,0x004120A0,function
 EffRet1_4120C0,0x004120C0,function
 EffRet1_4120D0,0x004120D0,function
 EffRet1_4120E0,0x004120E0,function
@@ -1276,6 +1281,7 @@ CbbScoreMgr::CbbScoreMgr,0x004433A0,function
 CbdReg443430,0x00443430,function
 EbcScoreMgr::~EbcScoreMgr,0x004434F0,function
 CsdCreateScoreMgr,0x00443600,function
+th128::DeleteScoreManager,0x00443650,function
 th128::DestroyScoreManager,0x00443670,function
 th128::SoundTestMenu::Update,0x00443690,function
 th128::AlignedSoundTest::Draw,0x00443810,function

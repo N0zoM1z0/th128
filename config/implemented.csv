@@ -1657,6 +1657,7 @@ th128::DebugMenuLifecycle::DebugMenuLifecycle
 th128::DebugMenuLifecycle::ScalarDeletingDestructor
 th128::DebugMenuLifecycle::~DebugMenuLifecycle
 th128::DebugMenuLoadThread
+th128::DeleteCardInf
 th128::DeleteChain
 th128::DeleteDebugBulletPool
 th128::DeleteDebugItemPool
@@ -1664,7 +1665,10 @@ th128::DeleteEnemyFlagManager
 th128::DeleteFogManager
 th128::DeleteHelpInf
 th128::DeleteIceObj
+th128::DeleteItemManager
 th128::DeletePauseOrReplay
+th128::DeleteSceneFlashOwner
+th128::DeleteScoreManager
 th128::DeleteSimpleChainOwner
 th128::DestroyChainInPlace
 th128::DestroyDebugBullets
@@ -1672,9 +1676,11 @@ th128::DestroyDebugItems
 th128::DestroyEndingLifetimeOwner
 th128::DestroyFogManager
 th128::DestroyIceObj
+th128::DestroyItemManager
 th128::DestroyLaserManager
 th128::DestroyLoadingScreenThreadInPlace
 th128::DestroyPauseOrReplay
+th128::DestroySceneFlashOwner
 th128::DestroyScoreManager
 th128::DestroyScreenEffect
 th128::DestroySoundTest

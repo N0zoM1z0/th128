@@ -23656,3 +23656,25 @@ template over the two layouts. The inline timer advance needed
 `currentF = *gameSpeed + currentF` (not `currentF + *gameSpeed` or `+=`):
 only that spelling loads `currentF` first and also keeps the burst speed in
 its `[ebp-4]` home across the timer reset.
+
+### Unreferenced delete/destroy wrappers: explicit destructor plus `::operator delete`
+
+TH128 / VC10 RTM `/GL`: the many 18-29 B unreferenced wrappers
+(`mov eax, esi; call ~T; push esi; call ??3; mov eax, esi`, and the
+global-pointer `test; call ~T; call ??3` form) are exact when written as
+`p->~T(); ::operator delete(p); return p;` (or the `if (p)` / global
+variant) in a **new** release TU. That TU links the owner's original source
+and probe as supports, and gets a small probe that calls both the wrappers
+and the original probe entry. A `delete p` expression instead emits a
+`??_G` scalar deleting destructor (the rejected
+`.analysis/claude-wave/StageItemRelease.diag.cpp`). Because the original TUs
+are not edited, their consumers need no replay. The receiver register and
+stack or EAX passing follow the destructor's own LTCG convention. Exact with
+this pattern: CsbFogMgr (`0x0041F950`/`0x0041F970`), GcwEnemyFlagMgr
+(`0x00407770`), SgwItemMgr (`0x00412080`/`0x004120A0`), LwaCardInf
+(`0x0040D810`), SceneFlashOwner (`0x00403A30`/`0x00403A50`), EbcScoreMgr
+(`0x00443650`). The same "direct-call copy" idea also gave
+`TickBombStateDirect` (`0x004078B0`, the EAX-receiver twin of the chain
+callback) and `AsciiSupervisorMini::SetViewport2D` (`0x004071C0`).
+Remaining: the enemy manager pair `0x004158B0`/`0x004158D0` waits on its
+unreconstructed callee `0x00415660`.
