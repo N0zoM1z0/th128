@@ -1308,6 +1308,7 @@ RswScoreFile::RswScoreFile,0x00442CB0,function
 th128::ReleaseScoreFileBuffers,0x00442D60,function
 EbaCreateScoreMgr,0x00442D90,function
 CsdDestroyScoreGlobal,0x00442DF0,function
+th128::DeleteScoreFile,0x00442E40,function
 RswScoreFile::LoadAndParse,0x00442E80,function
 th128::SaveMotherScores,0x00443040,function
 th128::EmptyHook443390,0x00443390,function

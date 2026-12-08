@@ -1444,7 +1444,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442D60,0x00442D8C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00442D60..0x00442D8C (45 bytes) ends with ret; then padding-then-start 0x00442D90; WEAK: no call, jump, pointer or vtable reference found"
 0x00442D90,0x00442DEE,reviewed,high,eba-create-score-mgr-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00442DF0,0x00442E3B,reviewed,high,clean-small-wave-d-destroy-score-global-boundary,0x00442df0:76
-0x00442E40,0x00442E77,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00442E40..0x00442E77 (56 bytes) ends with ret; then padding-then-start 0x00442E80; WEAK: no call, jump, pointer or vtable reference found"
+0x00442E40,0x00442E77,reviewed,high,score-file-delete-boundary,Complete 56B owner; no remaining caller
 0x00442E80,0x00443039,reviewed,high,rsw-score-file-load-and-parse-boundary,0x00442E80..0x0044303A
 0x00443040,0x00443386,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00443040..0x00443386 (839 bytes) ends with ret; then padding-then-start 0x00443390; 1 filler hole(s)
 0x00443390,0x00443390,reviewed,high,empty-hook-443390-boundary,Complete 1B owner (ret); no references

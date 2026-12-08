@@ -1677,6 +1677,7 @@ th128::DeleteIceObj
 th128::DeleteItemManager
 th128::DeletePauseOrReplay
 th128::DeleteSceneFlashOwner
+th128::DeleteScoreFile
 th128::DeleteScoreManager
 th128::DeleteSimpleChainOwner
 th128::DestroyChainInPlace

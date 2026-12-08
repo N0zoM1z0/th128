@@ -1175,6 +1175,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442D60,th128::ReleaseScoreFileBuffers,45,exact,100.00,score-file-release-buffers,Cold pinned VC10 RTM /GL replay; complete 45-byte primary-TU PDB contribution and both linked free calls with zero differences.
 0x00442D90,EbaCreateScoreMgr,95,exact,100.00,eba-create-score-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00442DF0,CsdDestroyScoreGlobal,76,exact,100.00,clean-small-wave-d-destroy-score-global,linked-pe cold replay exact match (76B)
+0x00442E40,th128::DeleteScoreFile,56,exact,100.00,score-file-delete,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00442E80,RswScoreFile::LoadAndParse,442,exact,100.00,rsw-score-file-load-and-parse,build/match-linked/ReplayScoreWave/rsw-score-file-load-and-parse.json
 0x00443390,th128::EmptyHook443390,1,exact,100.00,empty-hook-443390,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x004433A0,CbbScoreMgr::CbbScoreMgr,142,exact,100.00,cbb-score-mgr-ctor,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
