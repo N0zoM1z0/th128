@@ -23957,7 +23957,13 @@ With 4-byte packing all header offsets match the target
   The same loop calling a struct-returning `__cdecl` varargs stand-in (free
   or member, with the real `AsciiInf.hpp` and `ZunVec3`) gets only `-8`.
   The original `CreateTextF` (`0x00401790`) also calls `_vsprintf`, and it
-  takes custom EDI/ESI registers, so it was LTCG-compiled too. The open
+  takes custom EDI/ESI registers, so it was LTCG-compiled too.
+- Decisive reduction (`.analysis/claude-wave/al-diag*.cpp`): the stand-in
+  only triggers `-64` in its caller once it forwards its `va_list` to the
+  CRT `vsprintf`. The same callee without the forwarding gives `-8`. So
+  VC10 asks callers for 64-byte alignment when a varargs double reaches an
+  opaque `va_list` consumer, and it does so whether the forwarding callee is
+  LTCG IR or a normal object. The open
   question is what about the call into `CreateTextF` makes VC10 request
   64-byte alignment in these callers when the target's request was at most
   8.
