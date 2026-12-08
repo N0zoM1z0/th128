@@ -23949,4 +23949,15 @@ With 4-byte packing all header offsets match the target
   alignment, while removing `_localtime64` does not. Both builds reuse the
   `_localtime64` argument slot for the double (`push eax; call;
   push ecx; fstp qword [esp]`), so the 64-byte request is not the
-  argument-push shape itself. Still open.
+  argument-push shape itself.
+- Reduced reproducer (`.analysis/claude-wave/al/al-ct*.cpp`): a plain loop
+  passing a double to the **real** `AsciiInf::CreateTextF` gets
+  `and esp, -64`. It does so even with `AsciiInf.cpp` linked as a normal
+  (non-LTCG) object, and even inside the canonical `CreateTextF` context.
+  The same loop calling a struct-returning `__cdecl` varargs stand-in (free
+  or member, with the real `AsciiInf.hpp` and `ZunVec3`) gets only `-8`.
+  The original `CreateTextF` (`0x00401790`) also calls `_vsprintf`, and it
+  takes custom EDI/ESI registers, so it was LTCG-compiled too. The open
+  question is what about the call into `CreateTextF` makes VC10 request
+  64-byte alignment in these callers when the target's request was at most
+  8.
