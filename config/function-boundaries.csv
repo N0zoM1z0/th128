@@ -1169,8 +1169,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00434AF0,0x00434B25,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434AF0..0x00434B25 (54 bytes) ends with ret; then padding-then-start 0x00434B30; WEAK: no call, jump, pointer or vtable reference found"
 0x00434B30,0x00434B65,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434B30..0x00434B65 (54 bytes) ends with ret; then padding-then-start 0x00434B70; WEAK: no call, jump, pointer or vtable reference found"
 0x00434B70,0x00434B9C,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00434B70..0x00434B9C (45 bytes) ends with ret; then padding-then-start 0x00434BA0; WEAK: no call, jump, pointer or vtable reference found"
-0x00434BA0,0x00434BA0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434BA0..0x00434BA0 (1 bytes) ends with ret; then padding-then-start 0x00434BB0; WEAK: no call, jump, pointer or vtable reference found"
-0x00434BB0,0x00434BB0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434BB0..0x00434BB0 (1 bytes) ends with ret; then padding-then-start 0x00434BC0; WEAK: no call, jump, pointer or vtable reference found"
+0x00434BA0,0x00434BA0,reviewed,high,empty-hook-434ba0-boundary,Complete 1B owner (ret); no references
+0x00434BB0,0x00434BB0,reviewed,high,empty-hook-434bb0-boundary,Complete 1B owner (ret); no references
 0x00434BC0,0x00434CA8,reviewed,high,cbg-check-replay-ver-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x00434CB0,0x00434D2D,reviewed,high,csa_start_loader_thread-boundary,Direct target extent
 0x00434D30,0x00434D3D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434D30..0x00434D3D (14 bytes) ends with ret; then padding-then-start 0x00434D40; WEAK: no call, jump, pointer or vtable reference found"
@@ -1178,7 +1178,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00434E50,0x00434EAC,reviewed,high,loading-screen-finish-boundary,Complete attested 93B owner 0x00434E50..0x00434EAC; no interior refs; one startup call at 0x004263D9 supplies base 0x004D2E68 in EDI.
 0x00434EB0,0x00434FBA,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00434EB0..0x00434FBA (267 bytes) ends with ret; then padding-then-start 0x00434FC0; WEAK: no call, jump, pointer or vtable reference found"
 0x00434FC0,0x0043501B,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00434FC0..0x0043501B (92 bytes) ends with ret; then padding-then-start 0x00435020; WEAK: no call, jump, pointer or vtable reference found"
-0x00435020,0x00435020,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00435020..0x00435020 (1 bytes) ends with ret; then padding-then-start 0x00435030; WEAK: no call, jump, pointer or vtable reference found"
+0x00435020,0x00435020,reviewed,high,empty-hook-435020-boundary,Complete 1B owner (ret); no references
 0x00435030,0x0043505C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00435030..0x0043505C (45 bytes) ends with ret; then padding-then-start 0x00435060; WEAK: no call, jump, pointer or vtable reference found"
 0x00435060,0x0043508C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00435060..0x0043508C (45 bytes) ends with ret; then padding-then-start 0x00435090; WEAK: no call, jump, pointer or vtable reference found"
 0x00435090,0x004351E6,reviewed,high,anm-viewport-set-2d-boundary,"Complete 343-byte 0x00435090..0x004351E6 owner, all 17 fields including both D3DX import identities and GS fields. Twelve incoming call sites, no interior references."
@@ -1268,7 +1268,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043A050,0x0043A060,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043A050..0x0043A060 (17 bytes) ends with ret; then padding-then-start 0x0043A070; WEAK: no call, jump, pointer or vtable reference found"
 0x0043A070,0x0043A078,reviewed,high,SpGameThread_Get14-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A080,0x0043A09A,reviewed,high,SpGameThread_IsNode08Flag1-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
-0x0043A0A0,0x0043A0A0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043A0A0..0x0043A0A0 (1 bytes) ends with ret; then padding-then-start 0x0043A0B0; WEAK: no call, jump, pointer or vtable reference found"
+0x0043A0A0,0x0043A0A0,reviewed,high,empty-hook-43a0a0-boundary,Complete 1B owner (ret); no references
 0x0043A0B0,0x0043A164,reviewed,high,bdesc-exact,start padding; refs callx10; descent body 0x0043A0B0..0x0043A164 (181 bytes) ends with ret; then padding-then-start 0x0043A170
 0x0043A170,0x0043A179,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043A170..0x0043A179 (10 bytes) ends with ret; then padding-then-start 0x0043A180; WEAK: no call, jump, pointer or vtable reference found"
 0x0043A180,0x0043A30D,reviewed,high,zc3-player-start-all-option-anms-boundary,target-exact
@@ -1294,7 +1294,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043AF80,0x0043B611,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0043AF80..0x0043B611 (1682 bytes) ends with jmp; then padding-then-start 0x0043B620
 0x0043B620,0x0043B635,reviewed,high,SpPlayer_SetFlag1AndZeroF64-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043B640,0x0043B666,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043B640..0x0043B666 (39 bytes) ends with ret; then padding-then-start 0x0043B670; WEAK: no call, jump, pointer or vtable reference found"
-0x0043B670,0x0043B670,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043B670..0x0043B670 (1 bytes) ends with ret; then padding-then-start 0x0043B680; WEAK: no call, jump, pointer or vtable reference found"
+0x0043B670,0x0043B670,reviewed,high,empty-hook-43b670-boundary,Complete 1B owner (ret); no references
 0x0043B680,0x0043C1CF,reviewed,high,player-update-state-boundary,Attested 2876B code including 17 sparse alignment bytes plus all 20B of the five-entry local pointer table at 0x0043C1BC; six local fields belong to this complete 2896B owner. .analysis/bomb-state/player-update-b680-code.txt and player-update-literals.txt
 0x0043C1D0,0x0043C259,reviewed,high,player-draw-state-boundary,"Complete 0x0043C1D0..0x0043C259; sole entry call from registered 0x0043C270 adapter, six following INT3 bytes, no external interior entry in owner. .analysis/bomb-state/player-update-entry-span.txt"
 0x0043C260,0x0043C266,reviewed,high,player-update-callback-boundary,"Attested explicit span covers 0x0043C260..0x0043C266, preceding six INT3 bytes and following padding; sole call targets the whole player update at 0x0043B680, entry referenced by initialization at 0x0043A5D1. .analysis/bomb-state/player-update-entry-span.txt"
@@ -1340,7 +1340,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043E3F0,0x0043E3F5,reviewed,high,PrSet4B4D34-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E400,0x0043E403,reviewed,high,PrObj38_Get38-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E410,0x0043E415,reviewed,high,PrGet4B4CF4-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x0043E420,0x0043E420,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0043E420..0x0043E420 (1 bytes) ends with ret; then padding-then-start 0x0043E430; WEAK: no call, jump, pointer or vtable reference found"
+0x0043E420,0x0043E420,reviewed,high,empty-hook-43e420-boundary,Complete 1B owner (ret); no references
 0x0043E430,0x0043E432,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x0043E430..0x0043E432 (3 bytes) ends with ret; then padding-then-start 0x0043E440
 0x0043E440,0x0043E45E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043E440..0x0043E45E (31 bytes) ends with ret; then padding-then-start 0x0043E460; WEAK: no call, jump, pointer or vtable reference found"
 0x0043E460,0x0043E47F,reviewed,high,player-option-orbit-polar-boundary,"Attested full 0x0043E460..0x0043E47F span, FSINCOS body, RET 8, both registered callers, no external interior references and neighbors. .analysis/bomb-state/player-option-orbit-polar.txt"
@@ -1433,7 +1433,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004426C0,0x004426F6,reviewed,high,PrReplayChunk_UnlinkNode-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442700,0x0044273F,reviewed,high,PrReplayChunk_DeleteSelf-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442740,0x0044279C,reviewed,high,PrReplayList_FreeStageChunks-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x004427A0,0x004427A0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004427A0..0x004427A0 (1 bytes) ends with ret; then padding-then-start 0x004427B0; WEAK: no call, jump, pointer or vtable reference found"
+0x004427A0,0x004427A0,reviewed,high,empty-hook-4427a0-boundary,Complete 1B owner (ret); no references
 0x004427B0,0x004427E2,reviewed,high,zca-replay-slot-ctor-boundary,"Direct hash-attested target extent, neighbor and reference review."
 0x004427F0,0x00442814,reviewed,high,PrStageEntry24_dtor-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442820,0x00442871,reviewed,high,csc_score_calc_checksum-boundary,Direct target extent
@@ -1447,7 +1447,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442E40,0x00442E77,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00442E40..0x00442E77 (56 bytes) ends with ret; then padding-then-start 0x00442E80; WEAK: no call, jump, pointer or vtable reference found"
 0x00442E80,0x00443039,reviewed,high,rsw-score-file-load-and-parse-boundary,0x00442E80..0x0044303A
 0x00443040,0x00443386,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00443040..0x00443386 (839 bytes) ends with ret; then padding-then-start 0x00443390; 1 filler hole(s)
-0x00443390,0x00443390,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443390..0x00443390 (1 bytes) ends with ret; then padding-then-start 0x004433A0; WEAK: no call, jump, pointer or vtable reference found"
+0x00443390,0x00443390,reviewed,high,empty-hook-443390-boundary,Complete 1B owner (ret); no references
 0x004433A0,0x0044342D,reviewed,high,cbb-score-mgr-ctor-boundary,"Direct hash-attested target extent, neighbor and reference review."
 0x00443430,0x004434E3,reviewed,high,cbd-reg-443430-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x004434F0,0x004435F2,reviewed,high,ebc-score-mgr-dtor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
@@ -1458,7 +1458,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443810,0x004438EB,reviewed,high,aligned-sound-test-draw-boundary,target-exact
 0x004438F0,0x004438F6,reviewed,high,sound-test-menu-on-tick-boundary,"Complete 7B owner (mov eax, ecx; jmp Update); address registered at 0x00443473"
 0x00443900,0x00443909,reviewed,high,aligned-sound-test-draw-hook-boundary,target-exact
-0x00443910,0x00443910,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443910..0x00443910 (1 bytes) ends with ret; then padding-then-start 0x00443920; WEAK: no call, jump, pointer or vtable reference found"
+0x00443910,0x00443910,reviewed,high,empty-hook-443910-boundary,Complete 1B owner (ret); no references
 0x00443920,0x00443957,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443920..0x00443957 (56 bytes) ends with ret; then padding-then-start 0x00443960; WEAK: no call, jump, pointer or vtable reference found"
 0x00443960,0x00443966,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443960..0x00443966 (7 bytes) ends with ret; then padding-then-start 0x00443970; WEAK: no call, jump, pointer or vtable reference found"
 0x00443970,0x00443A55,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443970..0x00443A55 (230 bytes) ends with ret; then padding-then-start 0x00443A60
@@ -1469,7 +1469,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443C00,0x00443CA0,reviewed,high,sound-test-panel-update-boundary,Complete target owner; the 7B adapter at 0x00443FF0 is registered by 0x00443970
 0x00443CB0,0x00443FEA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443CB0..0x00443FEA (827 bytes) ends with ret; then padding-then-start 0x00443FF0
 0x00443FF0,0x00443FF6,reviewed,high,sound-test-panel-on-tick-boundary,"Complete 7B owner (mov eax, ecx; jmp Update); registered by 0x00443970"
-0x00444000,0x00444006,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444000..0x00444006 (7 bytes) ends with ret; then padding-then-start 0x00444010
+0x00444000,0x00444006,reviewed,high,chain-adapter-sound-test-panel-draw-boundary,Complete 7B owner; address taken by the panel initializer 0x00443970
 0x00444010,0x004440E1,reviewed,high,numeric-popup-show-boundary,"Attested complete 210B owner, following padding and multiple external callers; no external interior references. Private review .analysis/motion-popup-helpers-review.txt."
 0x004440F0,0x00444103,reviewed,high,TaAnmVm_SetFloat60Flag3-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444110,0x0044411F,reviewed,high,TaAnmVm_SetFloat468-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
@@ -1481,14 +1481,14 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444240,0x004442F3,reviewed,high,cbd-reg-444240-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00444300,0x004444D5,reviewed,high,ebb-title-sub-dtor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004444E0,0x0044450E,reviewed,high,TaBuf8C_DeleteSelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
-0x00444510,0x00444517,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444510..0x00444517 (8 bytes) ends with ret; then padding-then-start 0x00444520
+0x00444510,0x00444517,reviewed,high,chain-adapter-score-record-list-draw-boundary,Complete 8B owner; address taken by 0x004446D0
 0x00444520,0x00444631,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00444520..0x00444631 (274 bytes) ends with ret; then padding-then-start 0x00444640
 0x00444640,0x00444683,reviewed,high,TaStaffMgr_Create-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,0x004446A1,reviewed,high,TaStaffMgr_DestroySelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,0x004446C1,reviewed,high,TaStaffMgr_DestroyPtr-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446D0,0x00444A78,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004446D0..0x00444A78 (937 bytes) ends with ret; then padding-then-start 0x00444A80
 0x00444A80,0x00444C83,reviewed,high,aligned-script-test-draw-boundary,target-exact
-0x00444C90,0x00444C94,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444C90..0x00444C94 (5 bytes) ends with jmp; then padding-then-start 0x00444CA0
+0x00444C90,0x00444C94,reviewed,high,chain-adapter-cbd-444c90-boundary,Complete 5B owner; address taken by CbdReg444240
 0x00444CA0,0x00444CA9,reviewed,high,aligned-script-test-draw-hook-boundary,target-exact
 0x00444CB0,0x00444CB0,reviewed,high,TaNoOp444CB0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,0x00444D08,reviewed,high,TaRouteStageToIndex-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
@@ -1540,7 +1540,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0044B3C0,0x0044B3C5,reviewed,high,TaRet1_44B3C0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3D0,0x0044B3D5,reviewed,high,TaRet1_44B3D0-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3E0,0x0044B66D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0044B3E0..0x0044B66D (654 bytes) ends with ret; then padding-then-start 0x0044B670; 1 filler hole(s)
-0x0044B670,0x0044B677,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x0044B670..0x0044B677 (8 bytes) ends with ret; then padding-then-start 0x0044B680
+0x0044B670,0x0044B677,reviewed,high,chain-adapter-title-mode11-draw-boundary,Complete 8B owner; address taken by title mode 11 (0x0044B680)
 0x0044B680,0x0044BDAF,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 111 bytes past 0x0044BD40; state applies to the proposed extent. start padding; refs callx1; descent body 0x0044B680..0x0044BDAF (1840 bytes) ends with table; then adjacent-start 0x0044BDB0; tables 0x0044BD44+24 0x0044BD5C+28 0x0044BD78+28 0x0044BD94+28; 1 filler hole(s)
 0x0044BDB0,0x0044C3EF,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 56 bytes past 0x0044C3B7; state applies to the proposed extent. start after-table; refs callx2; descent body 0x0044BDB0..0x0044C3EF (1600 bytes) ends with table; then adjacent-start 0x0044C3F0; tables 0x0044C3B8+28 0x0044C3D4+28
 0x0044C3F0,0x0044CEEB,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 19 bytes past 0x0044CED8; state applies to the proposed extent. start after-table; refs callx1; descent body 0x0044C3F0..0x0044CEEB (2812 bytes) ends with table; then padding-then-start 0x0044CEF0; tables 0x0044CEDC+16; 1 filler hole(s)

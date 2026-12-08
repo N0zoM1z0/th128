@@ -1018,6 +1018,8 @@ AnmFogState::Disable,0x00434AB0,function
 th128::AnmDepthWriteState::EnableDepthWrite,0x00434AF0,function
 th128::AnmDepthWriteState::DisableDepthWrite,0x00434B30,function
 th128::FlushAndSetRenderState,0x00434B70,function
+th128::EmptyHook434BA0,0x00434BA0,function
+th128::EmptyHook434BB0,0x00434BB0,function
 CbgCheckReplayVersion,0x00434BC0,function
 CsaStartLoaderThread,0x00434CB0,function
 th128::LoadingScreenThreadView::StopLoader,0x00434D30,function
@@ -1025,6 +1027,7 @@ th128::LoadingScreenStartupView::Start,0x00434D40,function
 th128::LoadingScreenState::Finish,0x00434E50,function
 th128::LoadingScreenStartupView::StartPeer,0x00434EB0,function
 th128::LoadingScreenCancelView::Cancel,0x00434FC0,function
+th128::EmptyHook435020,0x00435020,function
 th128::SupervisorLocks::InitializeLocks,0x00435030,function
 th128::SupervisorLocks::DeleteLocks,0x00435060,function
 AnmSpriteViewport::Set2DView,0x00435090,function
@@ -1100,6 +1103,7 @@ th128::GetLocalCalendarTime,0x0043A040,function
 th128::MenuCursorOperators::operator==,0x0043A050,function
 SpGameThread::Get14,0x0043A070,function
 SpGameThread::IsNode08Flag1,0x0043A080,function
+th128::EmptyHook43A0A0,0x0043A0A0,function
 th128::MenuAnmResource::CreateMenuVm,0x0043A0B0,function
 th128::GetCalendarTime,0x0043A170,function
 th128::Zc3PlayerStartAllOptionAnms,0x0043A180,function
@@ -1121,6 +1125,7 @@ EbaCreatePlayer,0x0043AEA0,function
 SpPlayer::DestroySelf,0x0043AF40,function
 SpPlayer::DestroyGlobal,0x0043AF60,function
 SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
+th128::EmptyHook43B670,0x0043B670,function
 th128::UpdatePlayerState,0x0043B680,function
 th128::DrawPlayerState,0x0043C1D0,function
 th128::PlayerUpdateCallback,0x0043C260,function
@@ -1162,6 +1167,7 @@ PrSet4B4D38,0x0043E3E0,function
 PrSet4B4D34,0x0043E3F0,function
 PrObj38::Get38,0x0043E400,function
 PrGet4B4CF4,0x0043E410,function
+th128::EmptyHook43E420,0x0043E420,function
 th128::PlayerSubItemB::PlayerSubItemB,0x0043E430,function
 th128::PlayerOptionOrbitPoint::SetPolar,0x0043E460,function
 th128::PlayerOptionPairCopy::operator=,0x0043E480,function
@@ -1225,6 +1231,7 @@ CbbReplayMgr::AllocStageBlock,0x00442630,function
 PrReplayChunk::UnlinkNode,0x004426C0,function
 PrReplayChunk::DeleteSelf,0x00442700,function
 PrReplayList::FreeStageChunks,0x00442740,function
+th128::EmptyHook4427A0,0x004427A0,function
 ZcaReplaySlot::ZcaReplaySlot,0x004427B0,function
 PrStageEntry24::~PrStageEntry24,0x004427F0,function
 CscScoreBuf::CalcChecksum,0x00442820,function
@@ -1236,6 +1243,7 @@ EbaCreateScoreMgr,0x00442D90,function
 CsdDestroyScoreGlobal,0x00442DF0,function
 RswScoreFile::LoadAndParse,0x00442E80,function
 th128::SaveMotherScores,0x00443040,function
+th128::EmptyHook443390,0x00443390,function
 CbbScoreMgr::CbbScoreMgr,0x004433A0,function
 CbdReg443430,0x00443430,function
 EbcScoreMgr::~EbcScoreMgr,0x004434F0,function
@@ -1245,10 +1253,12 @@ th128::SoundTestMenu::Update,0x00443690,function
 th128::AlignedSoundTest::Draw,0x00443810,function
 th128::SoundTestMenu::OnTick,0x004438F0,function
 th128::AlignedSoundTest::DrawHook,0x00443900,function
+th128::EmptyHook443910,0x00443910,function
 McwSoundTest::~McwSoundTest,0x00443A60,function
 th128::DestroySoundTest,0x00443BE0,function
 th128::SoundTestPanel::Update,0x00443C00,function
 th128::SoundTestPanel::OnTick,0x00443FF0,function
+th128::SoundTestPanelDraw,0x00444000,function
 th128::ShowNumericPopup,0x00444010,function
 TaAnmVm::SetFloat60Flag3,0x004440F0,function
 TaAnmVm::SetFloat468,0x00444110,function
@@ -1260,10 +1270,12 @@ TaStaffMgr::TaStaffMgr,0x004441B0,function
 CbdReg444240,0x00444240,function
 EbbTitleSub::~EbbTitleSub,0x00444300,function
 TaBuf8C::DeleteSelf,0x004444E0,function
+th128::ScoreRecordListDraw,0x00444510,function
 TaStaffMgr::Create,0x00444640,function
 TaStaffMgr::DestroySelf,0x00444690,function
 TaStaffMgr::DestroyPtr,0x004446B0,function
 th128::AlignedScriptTest::Draw,0x00444A80,function
+CbdCb444c90,0x00444C90,function
 th128::AlignedScriptTest::DrawHook,0x00444CA0,function
 TaNoOp444CB0,0x00444CB0,function
 TaRouteStageToIndex,0x00444CC0,function
@@ -1303,6 +1315,7 @@ th128::UpdateTitleMode5,0x00449CE0,function
 TaRet1_44B3B0,0x0044B3B0,function
 TaRet1_44B3C0,0x0044B3C0,function
 TaRet1_44B3D0,0x0044B3D0,function
+th128::TitleMode11Draw,0x0044B670,function
 th128::UpdateTitleMode16,0x0044E890,function
 th128::UpdateTitleMusicRoom,0x0044E9A0,function
 TaSkipLine,0x0044F350,function

@@ -41762,3 +41762,193 @@ size = 7
 linkages = [
   { offset = 2, type = "REL32", symbol = "?Ow19DrawTimedPair@th128@@YGHPAX@Z", target = 0x00436A10 },
 ]
+
+[units.chain-adapter-cbd-444c90]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["CbdCb444c90"]
+symbol = "?CbdCb444c90@@YIHPAX@Z"
+target_address = 0x00444C90
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?Update@ScoreRecordView@th128@@QAEHXZ", target = 0x004446D0 },
+]
+
+[units.chain-adapter-sound-test-panel-draw]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::SoundTestPanelDraw"]
+symbol = "?SoundTestPanelDraw@th128@@YIHPAX@Z"
+target_address = 0x00444000
+size = 7
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?DrawSoundTestPanel@th128@@YGHPAX@Z", target = 0x00443CB0 },
+]
+
+[units.chain-adapter-score-record-list-draw]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::ScoreRecordListDraw"]
+symbol = "?ScoreRecordListDraw@th128@@YIHPAX@Z"
+target_address = 0x00444510
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?DrawScoreRecordList@th128@@YAXXZ", target = 0x00444520 },
+]
+
+[units.chain-adapter-title-mode11-draw]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::TitleMode11Draw"]
+symbol = "?TitleMode11Draw@th128@@YIHPAX@Z"
+target_address = 0x0044B670
+size = 8
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?DrawTitleMode11@th128@@YAXXZ", target = 0x0044B3E0 },
+]
+
+[units.empty-hook-434ba0]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook434BA0"]
+symbol = "?EmptyHook434BA0@th128@@YAXXZ"
+target_address = 0x00434BA0
+size = 1
+linkages = []
+
+[units.empty-hook-434bb0]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook434BB0"]
+symbol = "?EmptyHook434BB0@th128@@YAXXZ"
+target_address = 0x00434BB0
+size = 1
+linkages = []
+
+[units.empty-hook-435020]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook435020"]
+symbol = "?EmptyHook435020@th128@@YAXXZ"
+target_address = 0x00435020
+size = 1
+linkages = []
+
+[units.empty-hook-43a0a0]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook43A0A0"]
+symbol = "?EmptyHook43A0A0@th128@@YAXXZ"
+target_address = 0x0043A0A0
+size = 1
+linkages = []
+
+[units.empty-hook-43b670]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook43B670"]
+symbol = "?EmptyHook43B670@th128@@YAXXZ"
+target_address = 0x0043B670
+size = 1
+linkages = []
+
+[units.empty-hook-43e420]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook43E420"]
+symbol = "?EmptyHook43E420@th128@@YAXXZ"
+target_address = 0x0043E420
+size = 1
+linkages = []
+
+[units.empty-hook-4427a0]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook4427A0"]
+symbol = "?EmptyHook4427A0@th128@@YAXXZ"
+target_address = 0x004427A0
+size = 1
+linkages = []
+
+[units.empty-hook-443390]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook443390"]
+symbol = "?EmptyHook443390@th128@@YAXXZ"
+target_address = 0x00443390
+size = 1
+linkages = []
+
+[units.empty-hook-443910]
+artifact_kind = "linked-pe"
+source = "src/ChainCallbackAdapters.cpp"
+inputs = ["src/ChainCallbackAdapters.hpp"]
+support_sources = ["probes/chain-callback-adapters-context.cpp"]
+output_dir = "build/match-linked/ChainCallbackAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ChainAdaptersProbe@8"
+functions = ["th128::EmptyHook443910"]
+symbol = "?EmptyHook443910@th128@@YAXXZ"
+target_address = 0x00443910
+size = 1
+linkages = []

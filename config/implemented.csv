@@ -495,6 +495,7 @@ CbcPauseObj::Close
 CbdBgmThreadProc
 CbdCb411bb0
 CbdCb411bc0
+CbdCb444c90
 CbdReg407490
 CbdReg411040
 CbdReg428360
@@ -1689,6 +1690,15 @@ th128::EclRunVm::SpawnAsyncContext
 th128::EffectPoint2::DistanceSquared
 th128::EgfVec3::DistanceTo
 th128::EmitAllEnemyDrops
+th128::EmptyHook434BA0
+th128::EmptyHook434BB0
+th128::EmptyHook435020
+th128::EmptyHook43A0A0
+th128::EmptyHook43B670
+th128::EmptyHook43E420
+th128::EmptyHook4427A0
+th128::EmptyHook443390
+th128::EmptyHook443910
 th128::EnablePlayerAndRebuildOptions
 th128::EncryptScoreBlocks
 th128::EndingCalcCallback
@@ -1884,6 +1894,7 @@ th128::SceneScriptMesh::CreateVm
 th128::SceneScriptMesh::SceneScriptMesh
 th128::SceneSecondaryDrawCallback
 th128::ScoreNameEntry::BeginEntry
+th128::ScoreRecordListDraw
 th128::SeekAnmFrame
 th128::SetShotVelocityYFromOptionVm
 th128::SetStageValueTimer
@@ -1904,6 +1915,7 @@ th128::SoundTestMenu::OnTick
 th128::SoundTestMenu::Update
 th128::SoundTestPanel::OnTick
 th128::SoundTestPanel::Update
+th128::SoundTestPanelDraw
 th128::StageFogStep::Step
 th128::StartAvailableFreezePulse
 th128::StartGuiDialog
@@ -1921,6 +1933,7 @@ th128::TitleFrameView::Update
 th128::TitleInf::Create
 th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
+th128::TitleMode11Draw
 th128::ToFixedOptionPosition
 th128::UpdateBgmFade
 th128::UpdateBossesAfterDialog

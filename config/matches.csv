@@ -911,6 +911,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00434AF0,th128::AnmDepthWriteState::EnableDepthWrite,54,exact,100.00,anm-depth-write-enable,Cold VC10 RTM /GL complete owner and both linked fields; zero differences.
 0x00434B30,th128::AnmDepthWriteState::DisableDepthWrite,54,exact,100.00,anm-depth-write-disable,Cold VC10 RTM /GL complete owner and both linked fields; zero differences.
 0x00434B70,th128::FlushAndSetRenderState,45,exact,100.00,anm-flush-before-render-state,Cold VC10 RTM /GL complete owner and both linked fields; zero differences.
+0x00434BA0,th128::EmptyHook434BA0,1,exact,100.00,empty-hook-434ba0,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
+0x00434BB0,th128::EmptyHook434BB0,1,exact,100.00,empty-hook-434bb0,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x00434BC0,CbgCheckReplayVersion,233,exact,100.00,cbg-check-replay-ver,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in CleanBatchG
 0x00434CB0,CsaStartLoaderThread,126,exact,100.00,csa_start_loader_thread,Cold VC10 /GL complete 126B contribution / sixteen fields exact with actual ThreadInf and real Stop; two-owner affected closure passed.
 0x00434D30,th128::LoadingScreenThreadView::StopLoader,14,exact,100.00,loading-screen-stop-loader,Cold VC10 RTM /GL complete owner and linked ThreadInf::Stop call; zero differences.
@@ -918,6 +920,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00434E50,th128::LoadingScreenState::Finish,93,exact,100.00,loading-screen-finish,Cold pinned VC10 RTM /GL replay; complete 93B primary PDB contribution and all eleven address fields; zero differences.
 0x00434EB0,th128::LoadingScreenStartupView::StartPeer,267,exact,100.00,loading-screen-start-peer,Cold VC10 RTM /GL complete owner and all thirteen linked fields; zero differences.
 0x00434FC0,th128::LoadingScreenCancelView::Cancel,92,exact,100.00,loading-screen-cancel,Cold VC10 RTM /GL complete owner and all eleven linked fields; zero differences.
+0x00435020,th128::EmptyHook435020,1,exact,100.00,empty-hook-435020,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x00435030,th128::SupervisorLocks::InitializeLocks,45,exact,100.00,supervisor-initialize-locks,Cold VC10 RTM /GL complete owner and linked IAT field; zero differences.
 0x00435060,th128::SupervisorLocks::DeleteLocks,45,exact,100.00,supervisor-delete-locks,Cold VC10 RTM /GL complete owner and linked IAT field; zero differences.
 0x00435370,th128::Zc2StageCamOwner::InitGameCameras,738,exact,100.00,zc2-init-game-cameras,Exact VC10 /GL linked-PE match via compare-linked-function.py.
@@ -986,6 +989,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043A050,th128::MenuCursorOperators::operator==,17,exact,100.00,menu-cursor-operator-equal,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x0043A070,SpGameThread::Get14,9,exact,100.00,SpGameThread_Get14,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043A080,SpGameThread::IsNode08Flag1,27,exact,100.00,SpGameThread_IsNode08Flag1,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043A0A0,th128::EmptyHook43A0A0,1,exact,100.00,empty-hook-43a0a0,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x0043A0B0,th128::MenuAnmResource::CreateMenuVm,181,exact,100.00,menu-anm-create-vm,Cold VC10 RTM /GL complete owner and all eleven linked fields; zero differences.
 0x0043A170,th128::GetCalendarTime,10,exact,100.00,time-forward-calendar,Cold VC10 RTM /GL complete owner and one linked call field; zero differences.
 0x0043A180,th128::Zc3PlayerStartAllOptionAnms,398,exact,100.00,zc3-player-start-all-option-anms,Exact VC10 /GL linked-PE match via compare-linked-function.py.
@@ -1006,6 +1010,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043AF40,SpPlayer::DestroySelf,18,exact,100.00,SpPlayer_DestroySelf,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043AF60,SpPlayer::DestroyGlobal,28,exact,100.00,SpPlayer_DestroyGlobal,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043B620,SpPlayer::SetFlag1AndZeroF64,22,exact,100.00,SpPlayer_SetFlag1AndZeroF64,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
+0x0043B670,th128::EmptyHook43B670,1,exact,100.00,empty-hook-43b670,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x0043C260,th128::PlayerUpdateCallback,7,exact,100.00,player-update-callback,"Canonical VC10 RTM /GL cold build; complete 7B PDB contribution, sole REL32 offset/type/call identity and all bytes exact with zero differences. .analysis/player-update/canonical-callback-compare.json"
 0x0043C270,th128::PlayerDrawCallback,10,exact,100.00,player-draw-callback,Canonical VC10 RTM /GL cold build with actual AnmDraw provider; full 10B primary PDB contribution and sole REL32 exact with zero differences. .analysis/player-draw/canonical-callback-compare.json
 0x0043C280,CbbStageLoader::Load,162,exact,100.00,cbb-stage-load,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
@@ -1037,6 +1042,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E3F0,PrSet4B4D34,6,exact,100.00,PrSet4B4D34,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E400,PrObj38::Get38,4,exact,100.00,PrObj38_Get38,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E410,PrGet4B4CF4,6,exact,100.00,PrGet4B4CF4,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E420,th128::EmptyHook43E420,1,exact,100.00,empty-hook-43e420,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x0043E430,th128::PlayerSubItemB::PlayerSubItemB,3,exact,100.00,player-storage-item-b-ctor,Cold VC10 RTM /GL complete B element constructor owner; zero differences.
 0x0043E480,th128::PlayerOptionPairCopy::operator=,23,exact,100.00,player-option-pair-copy,"Canonical VC10 /GL cold complete 23B primary PDB owner, exhaustive empty field set and zero byte differences. .analysis/player-option-pair-copy/canonical-replay.log"
 0x0043E4A0,PrObj74::Get74,4,exact,100.00,PrObj74_Get74,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1095,6 +1101,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004426C0,PrReplayChunk::UnlinkNode,55,exact,100.00,PrReplayChunk_UnlinkNode,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442700,PrReplayChunk::DeleteSelf,64,exact,100.00,PrReplayChunk_DeleteSelf,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442740,PrReplayList::FreeStageChunks,93,exact,100.00,PrReplayList_FreeStageChunks,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x004427A0,th128::EmptyHook4427A0,1,exact,100.00,empty-hook-4427a0,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x004427B0,ZcaReplaySlot::ZcaReplaySlot,51,exact,100.00,zca-replay-slot-ctor,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
 0x004427F0,PrStageEntry24::~PrStageEntry24,37,exact,100.00,PrStageEntry24_dtor,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442820,CscScoreBuf::CalcChecksum,82,exact,100.00,csc_score_calc_checksum,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1105,6 +1112,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442D90,EbaCreateScoreMgr,95,exact,100.00,eba-create-score-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00442DF0,CsdDestroyScoreGlobal,76,exact,100.00,clean-small-wave-d-destroy-score-global,linked-pe cold replay exact match (76B)
 0x00442E80,RswScoreFile::LoadAndParse,442,exact,100.00,rsw-score-file-load-and-parse,build/match-linked/ReplayScoreWave/rsw-score-file-load-and-parse.json
+0x00443390,th128::EmptyHook443390,1,exact,100.00,empty-hook-443390,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x004433A0,CbbScoreMgr::CbbScoreMgr,142,exact,100.00,cbb-score-mgr-ctor,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
 0x00443430,CbdReg443430,180,exact,100.00,cbd-reg-443430,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x004434F0,EbcScoreMgr::~EbcScoreMgr,259,exact,100.00,ebc-score-mgr-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchC
@@ -1112,9 +1120,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00443670,th128::DestroyScoreManager,18,exact,100.00,score-manager-destroy,Cold pinned VC10 RTM /GL replay; complete 18-byte primary-TU PDB contribution and both linked calls with zero differences.
 0x00443810,th128::AlignedSoundTest::Draw,220,exact,100.00,aligned-sound-test-draw,linked-pe cold replay exact match (220B)
 0x00443900,th128::AlignedSoundTest::DrawHook,10,exact,100.00,aligned-sound-test-draw-hook,linked-pe cold replay exact match (10B)
+0x00443910,th128::EmptyHook443910,1,exact,100.00,empty-hook-443910,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x00443A60,McwSoundTest::~McwSoundTest,209,exact,100.00,mcw_sound_test_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00443BE0,th128::DestroySoundTest,27,exact,100.00,sound-test-destroy-global,Cold pinned VC10 RTM /GL replay; complete 27-byte primary-TU PDB contribution and three linked fields with zero differences.
 0x00443FF0,th128::SoundTestPanel::OnTick,7,exact,100.00,sound-test-panel-on-tick,Cold VC10 RTM /GL linked-PE comparison; complete 7B member adapter and its REL32 to the panel Update replayed with zero differences
+0x00444000,th128::SoundTestPanelDraw,7,exact,100.00,chain-adapter-sound-test-panel-draw,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution and all fields replayed with zero differences
 0x004440F0,TaAnmVm::SetFloat60Flag3,20,exact,100.00,TaAnmVm_SetFloat60Flag3,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444110,TaAnmVm::SetFloat468,16,exact,100.00,TaAnmVm_SetFloat468,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444120,TaAnmVm::SetFloat464,16,exact,100.00,TaAnmVm_SetFloat464,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
@@ -1125,10 +1135,12 @@ address,name,size,status,match_percent,unit,evidence
 0x00444240,CbdReg444240,180,exact,100.00,cbd-reg-444240,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00444300,EbbTitleSub::~EbbTitleSub,470,exact,100.00,ebb-title-sub-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchB
 0x004444E0,TaBuf8C::DeleteSelf,47,exact,100.00,TaBuf8C_DeleteSelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00444510,th128::ScoreRecordListDraw,8,exact,100.00,chain-adapter-score-record-list-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
 0x00444640,TaStaffMgr::Create,68,exact,100.00,TaStaffMgr_Create,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,TaStaffMgr::DestroySelf,18,exact,100.00,TaStaffMgr_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,TaStaffMgr::DestroyPtr,18,exact,100.00,TaStaffMgr_DestroyPtr,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444A80,th128::AlignedScriptTest::Draw,516,exact,100.00,aligned-script-test-draw,linked-pe cold replay exact match (516B)
+0x00444C90,CbdCb444c90,5,exact,100.00,chain-adapter-cbd-444c90,Cold VC10 RTM /GL linked-PE comparison; complete 5B primary contribution and all fields replayed with zero differences
 0x00444CA0,th128::AlignedScriptTest::DrawHook,10,exact,100.00,aligned-script-test-draw-hook,linked-pe cold replay exact match (10B)
 0x00444CB0,TaNoOp444CB0,1,exact,100.00,TaNoOp444CB0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,TaRouteStageToIndex,73,exact,100.00,TaRouteStageToIndex,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
@@ -1163,6 +1175,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044B3B0,TaRet1_44B3B0,6,exact,100.00,TaRet1_44B3B0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3C0,TaRet1_44B3C0,6,exact,100.00,TaRet1_44B3C0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3D0,TaRet1_44B3D0,6,exact,100.00,TaRet1_44B3D0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x0044B670,th128::TitleMode11Draw,8,exact,100.00,chain-adapter-title-mode11-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
 0x0044E890,th128::UpdateTitleMode16,264,exact,100.00,title-help-page,Cold VC10 RTM /GL linked-PE comparison in the real title registration context; complete 264B primary contribution and all 11 fields replayed with zero differences
 0x0044F350,TaSkipLine,59,exact,100.00,TaSkipLine,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F390,CsbReadTextLine,94,exact,100.00,csb_read_text_line,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
