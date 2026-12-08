@@ -659,7 +659,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00415A60,0x00415A65,reviewed,high,em-ret1-415a60-boundary,Verified exact VC10 /GL linked-pe extent
 0x00415A70,0x00415EB2,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00415A70..0x00415EB2 (1091 bytes) ends with ret; then padding-then-start 0x00415EC0
 0x00415EC0,0x00416017,reviewed,high,cbn-enemy-dtor-boundary,0x00415EC0..0x00416018
-0x00416020,0x0041602A,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00416020..0x0041602A (11 bytes) ends with jmp; then padding-then-start 0x00416030; WEAK: no call, jump, pointer or vtable reference found"
+0x00416020,0x0041602A,reviewed,high,enemy-frame-owner-update-boundary,Complete 11B owner; no remaining direct caller
 0x00416030,0x0041615B,reviewed,high,enemy-frame-compose-position-boundary,"Full hash-attested 300B owner 0x00416030..0x0041615B with one REL32 call and one double-constant DIR32 field; no interior entries, seven sites in the two enemy update/extension callers. Evidence .analysis/enemy-frame-large-provider-review.txt."
 0x00416160,0x00417360,reviewed,high,enemy-frame-update-boundary,Full hash-attested 4609B body 0x00416160..0x00417360; no interior references or inline tables; two caller functions 0x00414FF0 and 0x004158F0. Evidence .analysis/enemy-frame-large-review.txt and ecl-large-enemy-calc-caller.txt.
 0x00417370,0x004174E0,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00417370..0x004174E0 (369 bytes) ends with ret; then padding-then-start 0x004174F0; data dwords equal to interior addresses sit in text/float data (chance values): 0x004AF134->0x0041746E

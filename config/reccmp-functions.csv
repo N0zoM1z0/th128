@@ -609,6 +609,7 @@ EmEnemyMgr::DestroyGlobal,0x004158D0,function
 EmRet1_415A10,0x00415A10,function
 EmRet1_415A60,0x00415A60,function
 CbnEnemy::~CbnEnemy,0x00415EC0,function
+th128::EnemyFrameOwner::UpdateFrame,0x00416020,function
 th128::EnemyFrameData::ComposePosition,0x00416030,function
 th128::EnemyFrameData::Update,0x00416160,function
 th128::FinishEnemyFrameDeath,0x00417370,function

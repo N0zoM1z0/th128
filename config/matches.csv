@@ -562,6 +562,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00415A10,EmRet1_415A10,6,exact,100.00,em-ret1-415a10,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415A60,EmRet1_415A60,6,exact,100.00,em-ret1-415a60,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415EC0,CbnEnemy::~CbnEnemy,344,exact,100.00,cbn-enemy-dtor,compare-linked-function.py --unit cbn-enemy-dtor
+0x00416020,th128::EnemyFrameOwner::UpdateFrame,11,exact,100.00,enemy-frame-owner-update,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00416030,th128::EnemyFrameData::ComposePosition,300,exact,100.00,enemy-frame-compose-position,Cold VC10 RTM /GL complete 300-byte primary PDB contribution with both fields replayed and zero differences.
 0x004174F0,th128::UpdateBossesAfterDialog,374,exact,100.00,enemy-extension-update-bosses-after-dialog,Cold VC10 RTM /GL complete 374-byte contribution and all twelve address fields replayed with zero differences.
 0x004179C0,th128::QueryActorsInBox,613,exact,100.00,enemy-extension-query-actors-in-box,Cold pinned VC10 RTM /GL full 613-byte primary-TU contribution and all fourteen address fields replayed with zero differences.
