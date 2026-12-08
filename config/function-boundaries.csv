@@ -298,7 +298,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040D080,0x0040D095,reviewed,high,card-anm-set-blend1-boundary,target-exact
 0x0040D0A0,0x0040D0CC,reviewed,high,card-anm-set-interrupt2-boundary,target-exact
 0x0040D0D0,0x0040D0E8,reviewed,high,card-vec3-sub-in-place-boundary,target-exact
-0x0040D0F0,0x0040D10F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0040D0F0..0x0040D10F (32 bytes) ends with ret; then adjacent-start 0x0040D110; WEAK: no call, jump, pointer or vtable reference found"
+0x0040D0F0,0x0040D10F,reviewed,high,twin-distance-sq-boundary,Complete 32B owner; no remaining caller
 0x0040D110,0x0040D12F,reviewed,high,bdesc-exact,start after-terminator; refs callx15; descent body 0x0040D110..0x0040D12F (32 bytes) ends with ret; then adjacent-start 0x0040D130
 0x0040D130,0x0040D163,reviewed,high,rng-get-float-scale-boundary,"Target owner 0x0040D130..0x0040D163 is 52 bytes, ends in RET 4, and has one direct caller from AnmVm::Update; adjacent starts and padding reviewed."
 0x0040D170,0x0040D17E,reviewed,high,card-get-status-bit2-boundary,target-exact
@@ -708,8 +708,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041EE20,0x0041EE23,reviewed,high,em-interp2d-get-duration-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041EE30,0x0041EE37,reviewed,high,em-interp2d-clear-duration-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041EE40,0x0041EE6B,reviewed,medium,transition-progress-vec2-boundary,"Attested .analysis/transition-progress-review.txt: complete contiguous owner, return followed by padding, no external interior references; no incoming references found."
-0x0041EE70,0x0041EE7F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041EE70..0x0041EE7F (16 bytes) ends with ret; then adjacent-start 0x0041EE80; WEAK: no call, jump, pointer or vtable reference found"
-0x0041EE80,0x0041EE8F,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0041EE80..0x0041EE8F (16 bytes) ends with ret; then adjacent-start 0x0041EE90; WEAK: no call, jump, pointer or vtable reference found"
+0x0041EE70,0x0041EE7F,reviewed,high,twin-vec2-sub-boundary,Complete 16B owner; no remaining caller
+0x0041EE80,0x0041EE8F,reviewed,high,twin-vec2-add-boundary,Complete 16B owner; no remaining caller
 0x0041EE90,0x0041EEF2,reviewed,high,ow5-angle-diff-boundary,target-exact
 0x0041EF00,0x0041EF33,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF00..0x0041EF33 (52 bytes) ends with ret; then padding-then-start 0x0041EF40; WEAK: no call, jump, pointer or vtable reference found"
 0x0041EF40,0x0041EF5F,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041EF40..0x0041EF5F (32 bytes) ends with ret; then adjacent-start 0x0041EF60; WEAK: no call, jump, pointer or vtable reference found"
@@ -740,7 +740,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F370,0x0041F405,reviewed,high,ow2-rects-overlap-boundary,target-exact
 0x0041F410,0x0041F46F,reviewed,high,ow9-add-ice-gauge-boundary,target-exact
 0x0041F470,0x0041F4A0,reviewed,high,gm-pos-to-uv-boundary,Verified exact VC10 /GL linked-pe extent
-0x0041F4B0,0x0041F4D9,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041F4B0..0x0041F4D9 (42 bytes) ends with ret; then padding-then-start 0x0041F4E0; WEAK: no call, jump, pointer or vtable reference found"
+0x0041F4B0,0x0041F4D9,reviewed,high,twin-normalize-scaled-boundary,Complete 42B owner; no remaining caller
 0x0041F4E0,0x0041F4FA,reviewed,high,gm-vec2-len-sq-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F500,0x0041F506,reviewed,high,gm-set-3f4-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F510,0x0041F513,reviewed,high,gm-off-1c-get-boundary,Verified exact VC10 /GL linked-pe extent
@@ -760,7 +760,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F6D0,0x0041F6D3,reviewed,high,gm-move-get04-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F6E0,0x0041F6EB,reviewed,high,gm-move-set00-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F6F0,0x0041F6F2,reviewed,high,gm-move-get00-boundary,Verified exact VC10 /GL linked-pe extent
-0x0041F700,0x0041F711,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041F700..0x0041F711 (18 bytes) ends with ret; then padding-then-start 0x0041F720; WEAK: no call, jump, pointer or vtable reference found"
+0x0041F700,0x0041F711,reviewed,high,twin-interp-vec3-set-end-boundary,Complete 18B owner; no remaining caller
 0x0041F720,0x0041F72D,reviewed,high,gm-4b8954-get-flag1-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F730,0x0041F730,reviewed,high,gm-noop-41f730-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F740,0x0041F743,reviewed,high,gm-get-08-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1651,7 +1651,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451740,0x004518DC,reviewed,high,text-image-initialize-boundary,"Complete 413-byte owner, all incoming/interior references and adjacent delimiters reviewed by attested local Ghidra; 22 exhaustive address fields; no tables, holes or external interior entries."
 0x004518E0,0x00451921,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004518E0..0x00451921 (66 bytes) ends with ret; then padding-then-start 0x00451930; WEAK: no call, jump, pointer or vtable reference found"
 0x00451930,0x00451966,reviewed,medium,text-image-find-format-boundary,Contiguous 55B unreferenced helper ending in RET before INT3 padding.
-0x00451970,0x0045198D,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00451970..0x0045198D (30 bytes) ends with ret; then padding-then-start 0x00451990; WEAK: no call, jump, pointer or vtable reference found"
+0x00451970,0x0045198D,reviewed,high,twin-accumulate-color-8888-boundary,Complete 30B owner; no remaining caller
 0x00451990,0x004519B9,reviewed,medium,text-image-add-color-4444-boundary,Contiguous 42B unreferenced helper ending in RET before INT3 padding.
 0x004519C0,0x00451CF0,reviewed,high,text-image-fill-transparent-boundary,"Complete 817-byte owner, neighbors, all incoming/interior references and physical tails reviewed through attested target queries; 14 exhaustive address fields. No external interior entries or physical tables."
 0x00451D00,0x00451DA5,reviewed,high,text-image-invert-alpha-boundary,"Complete 166-byte owner, neighbors, all incoming/interior references and physical tails reviewed through attested target queries; 3 exhaustive address fields. No external interior entries or physical tables."

@@ -42785,3 +42785,90 @@ linkages = [
   { offset = 2, type = "REL32", symbol = "??1EbcScoreMgr@@QAE@XZ", target = 0x004434F0 },
   { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.twin-normalize-scaled]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinNormalizeScaled"]
+symbol = "?TwinNormalizeScaled@th128@@YGXPAUZunVec3@@PBU2@M@Z"
+target_address = 0x0041F4B0
+size = 42
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "__imp__D3DXVec3Normalize@8", target = 0x0049A2A0 },
+]
+
+[units.twin-distance-sq]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinDistanceSq"]
+symbol = "?TwinDistanceSq@th128@@YAMPBUZunVec2@@0@Z"
+target_address = 0x0040D0F0
+size = 32
+linkages = []
+
+[units.twin-vec2-sub]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinVec2Sub"]
+symbol = "?TwinVec2Sub@th128@@YGPAUZunVec2@@PAU2@PBU2@1@Z"
+target_address = 0x0041EE70
+size = 16
+linkages = []
+
+[units.twin-vec2-add]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinVec2Value::operator+"]
+symbol = "??HTwinVec2Value@th128@@QBE?AU01@ABU01@@Z"
+target_address = 0x0041EE80
+size = 16
+linkages = []
+
+[units.twin-interp-vec3-set-end]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinInterpVec3::SetEnd"]
+symbol = "?SetEnd@TwinInterpVec3@th128@@QAEXABUZunVec3@@@Z"
+target_address = 0x0041F700
+size = 18
+linkages = []
+
+[units.twin-accumulate-color-8888]
+frontier = true # same instructions; VC10 schedules the blue byte load after the green add, the original before it
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp", "src/CoreMath.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinAccumulateColor8888"]
+symbol = "?TwinAccumulateColor8888@th128@@YGXPAIPBUTwinPixel8888@1@0@Z"
+target_address = 0x00451970
+size = 30
+linkages = []

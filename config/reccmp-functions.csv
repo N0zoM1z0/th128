@@ -271,6 +271,7 @@ CardAnmVmMini::ClearBlendBits,0x0040D070,function
 CardAnmVmMini::SetBlendMode1,0x0040D080,function
 CardAnmVmMini::SetInterrupt2,0x0040D0A0,function
 CardVec3::SubInPlace,0x0040D0D0,function
+th128::TwinDistanceSq,0x0040D0F0,function
 Rng::GetFloatScaled,0x0040D130,function
 CardGetStatusBit2,0x0040D170,function
 CardGetStatusBit0Or2,0x0040D180,function
@@ -643,6 +644,8 @@ EmInterp2D::ResetTimer,0x0041EDE0,function
 EmInterp2D::GetDuration,0x0041EE20,function
 EmInterp2D::ClearDuration,0x0041EE30,function
 TransitionProgress<IbVec2>::EvalProgress,0x0041EE40,function
+th128::TwinVec2Sub,0x0041EE70,function
+th128::TwinVec2Value::operator+,0x0041EE80,function
 AngleMath::Difference,0x0041EE90,function
 EmVec2DistSq,0x0041EF40,function
 EmGet4D33CC,0x0041EF60,function
@@ -672,6 +675,7 @@ GmNoOp41F360,0x0041F360,function
 Geometry::RectsOverlap,0x0041F370,function
 Gui::AddIceGauge,0x0041F410,function
 GmPosToUv,0x0041F470,function
+th128::TwinNormalizeScaled,0x0041F4B0,function
 GmVec2LenSq,0x0041F4E0,function
 GmSet3F4::Set,0x0041F500,function
 GmOff1C::Get,0x0041F510,function
@@ -691,6 +695,7 @@ GmMoveObj::Set04,0x0041F6C0,function
 GmMoveObj::Get04,0x0041F6D0,function
 GmMoveObj::Set00,0x0041F6E0,function
 GmMoveObj::Get00,0x0041F6F0,function
+th128::TwinInterpVec3::SetEnd,0x0041F700,function
 Gm4B8954::GetFlag1,0x0041F720,function
 GmNoOp41F730,0x0041F730,function
 GmGet08::Get,0x0041F740,function
@@ -1447,6 +1452,7 @@ DestroyTextImage,0x004516B0,function
 InitializeDefaultTextImage,0x00451720,function
 InitializeTextImage,0x00451740,function
 FindTextImageFormat,0x00451930,function
+th128::TwinAccumulateColor8888,0x00451970,function
 AddTextColor4444,0x00451990,function
 FillTransparentTextColors,0x004519C0,function
 InvertTextImageAlpha,0x00451D00,function

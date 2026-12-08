@@ -246,6 +246,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040D080,CardAnmVmMini::SetBlendMode1,22,exact,100.00,card-anm-set-blend1,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D0A0,CardAnmVmMini::SetInterrupt2,45,exact,100.00,card-anm-set-interrupt2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D0D0,CardVec3::SubInPlace,25,exact,100.00,card-vec3-sub-in-place,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040D0F0,th128::TwinDistanceSq,32,exact,100.00,twin-distance-sq,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0040D130,Rng::GetFloatScaled,52,exact,100.00,rng-get-float-scale,Cold pinned VC10 /GL linked-PE build; complete 52-byte primary-TU PDB owner and all three reviewed REL32/DIR32 fields replay with zero byte differences.
 0x0040D170,CardGetStatusBit2,15,exact,100.00,card-get-status-bit2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D180,CardGetStatusBit0Or2,19,exact,100.00,card-get-status-bit0or2,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -586,6 +587,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0041EE20,EmInterp2D::GetDuration,4,exact,100.00,em-interp2d-get-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE30,EmInterp2D::ClearDuration,8,exact,100.00,em-interp2d-clear-duration,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041EE40,TransitionProgress<IbVec2>::EvalProgress,44,exact,100.00,transition-progress-vec2,linked-pe cold replay exact match (44B)
+0x0041EE70,th128::TwinVec2Sub,16,exact,100.00,twin-vec2-sub,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0041EE80,th128::TwinVec2Value::operator+,16,exact,100.00,twin-vec2-add,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041EE90,AngleMath::Difference,99,exact,100.00,ow5-angle-diff,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x0041EF40,EmVec2DistSq,32,exact,100.00,em-vec2-dist-sq,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x0041EF60,EmGet4D33CC,6,exact,100.00,em-get-4d33cc,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -611,6 +614,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F370,Geometry::RectsOverlap,150,exact,100.00,ow2-rects-overlap,linked-pe cold replay exact match (150B)
 0x0041F410,Gui::AddIceGauge,96,exact,100.00,ow9-add-ice-gauge,linked-pe cold replay exact match (96B)
 0x0041F470,GmPosToUv,49,exact,100.00,gm-pos-to-uv,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F4B0,th128::TwinNormalizeScaled,42,exact,100.00,twin-normalize-scaled,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F4E0,GmVec2LenSq,27,exact,100.00,gm-vec2-len-sq,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F500,GmSet3F4::Set,7,exact,100.00,gm-set-3f4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F510,GmOff1C::Get,4,exact,100.00,gm-off-1c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
@@ -629,6 +633,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F6D0,GmMoveObj::Get04,4,exact,100.00,gm-move-get04,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F6E0,GmMoveObj::Set00,12,exact,100.00,gm-move-set00,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F6F0,GmMoveObj::Get00,3,exact,100.00,gm-move-get00,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F700,th128::TwinInterpVec3::SetEnd,18,exact,100.00,twin-interp-vec3-set-end,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F720,Gm4B8954::GetFlag1,14,exact,100.00,gm-4b8954-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F730,GmNoOp41F730,1,exact,100.00,gm-noop-41f730,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F740,GmGet08::Get,4,exact,100.00,gm-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
