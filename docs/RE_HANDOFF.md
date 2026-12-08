@@ -84,6 +84,23 @@ Next: apply the real input-object and runtime-`CreateVm` context to
 `0x00446950`, `0x00448A20`, `0x00449FE0`, `0x0044B680`, `0x0044C3F0`,
 `0x0044D560`), which share that caller and callee set.
 
+Second pass (2026-12-08): the canonical exact count rose to **1,843**,
+mostly from uncalled small copies and wrappers. The reusable recipes are in
+the knowledge base, under *Unreferenced delete/destroy wrappers*, *LTCG
+receiver and stack-alignment rules*, *Out-of-line manager constructors*,
+*merged byte stores* and *Enemy manager teardown*. About 205 unmapped
+authored functions (~119 KB) remain. Most are blocked by:
+- fsincos polar helpers (`0x0040CF80` and seven twins);
+- `push ecx` guard callbacks whose callees change alignment (`0x0040DBD0`,
+  `0x004547B0`; shelved in `.analysis/claude-wave/shelved/`);
+- single-slot scheduling (`0x004425F0` `PrReplayChunk`, `0x00468190`
+  `Chain::Chain`, frontier `spt-registry-base-ctor`);
+- objects reconstructed under several class names (`0x004366B0`);
+- or callees with no source yet (`0x00415A20`, `0x00429360`, `0x00436EA0`,
+  `0x00442010`).
+Next: the large unmapped bodies, starting with the `0x1010` font-idiom
+users (`0x00406350`, `0x0042AC10`, `0x00428610`).
+
 ### Other retained baselines
 
 | Unit | Last comparison and next useful lead |
