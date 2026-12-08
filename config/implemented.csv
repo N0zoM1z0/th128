@@ -1881,6 +1881,7 @@ th128::SceneRingPoint::SetPolar
 th128::SceneScriptMesh::CreateVm
 th128::SceneScriptMesh::SceneScriptMesh
 th128::SceneSecondaryDrawCallback
+th128::ScoreNameEntry::BeginEntry
 th128::SeekAnmFrame
 th128::SetShotVelocityYFromOptionVm
 th128::SetStageValueTimer

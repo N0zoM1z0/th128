@@ -23546,3 +23546,16 @@ instead of EDI, 112) and duplicates mode 5's return (760 B). The exact
 `ScreenEffect::Start` (`0x00457360`) shows the target-style split epilogue
 with a single callee-saved register. Treat the register choice as open;
 the maintained sources keep the plain switch.
+
+### High-score name entry setup is exact with the ternary clamp
+
+`ScoreNameEntry::BeginEntry` (`0x00438360`, 380 B, ESI receiver), the former
+`OpusWave03` frontier, is exact (`score-name-entry-begin`). Beyond the
+ternary clamp setter, three details mattered: place the main body under
+`if (rank >= 0)` with `rejected = 1` in the `else` (the target emits the
+rejection last), bind the rank table to a named `void *table` local before
+`InsertScoreNameEntry(table)` (otherwise VC10 forms the address in EDX
+instead of reusing EAX), and give the probe one runtime-delta
+`MenuCursor::Move` call so the real cursor keeps its pushed delta. The
+inline `strcpy`/`strcmp` and their aligned loops come from `/O2`; the
+probe-local `Set`/`Move` copies in the untracked draft are not needed.

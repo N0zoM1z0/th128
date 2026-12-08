@@ -41609,3 +41609,34 @@ linkages = [
   { offset = 872, type = "DIR32", local = true, target = 0x00448D70 },
   { offset = 876, type = "DIR32", local = true, target = 0x00448D53 },
 ]
+
+[units.score-name-entry-begin]
+artifact_kind = "linked-pe"
+source = "src/ScoreNameEntry.cpp"
+inputs = ["src/ScoreNameEntry.hpp"]
+support_sources = ["probes/score-name-entry-context.cpp", "src/MenuCursor.cpp"]
+output_dir = "build/match-linked/ScoreNameEntry"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ScoreNameEntryProbe@12"
+functions = ["th128::ScoreNameEntry::BeginEntry"]
+symbol = "?BeginEntry@ScoreNameEntry@th128@@QAEXXZ"
+target_address = 0x00438360
+size = 380
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_ScoreNameGameMode@th128@@3HA", target = 0x004B4D14 },
+  { offset = 30, type = "DIR32", symbol = "?g_ScoreNameStageNames@th128@@3PAPBDA", target = 0x004B8A98 },
+  { offset = 34, type = "DIR32", symbol = "?g_ScoreNameExtraStages@th128@@3PAPBDA", target = 0x004B1DC8 },
+  { offset = 39, type = "DIR32", symbol = "?g_ScoreNameGameMode@th128@@3HA", target = 0x004B4D14 },
+  { offset = 44, type = "DIR32", symbol = "?g_ScoreNameGameModeShown@th128@@3HA", target = 0x004B4D18 },
+  { offset = 49, type = "DIR32", symbol = "?g_ScoreNameRoute@th128@@3HA", target = 0x004B4D44 },
+  { offset = 55, type = "DIR32", symbol = "?g_ScoreNameFile@th128@@3PAUScoreNameFile@1@A", target = 0x004B8A88 },
+  { offset = 71, type = "REL32", symbol = "?InsertScoreNameEntry@th128@@YGHPAX@Z", target = 0x004362B0 },
+  { offset = 77, type = "DIR32", symbol = "?g_ScoreNameGameMode@th128@@3HA", target = 0x004B4D14 },
+  { offset = 94, type = "DIR32", symbol = "?g_ScoreNameStageNames@th128@@3PAPBDA", target = 0x004B8A98 },
+  { offset = 98, type = "DIR32", symbol = "?g_ScoreNameNormalStages@th128@@3PAPBDA", target = 0x004B1CB0 },
+  { offset = 104, type = "DIR32", symbol = "?g_ScoreNameGameMode@th128@@3HA", target = 0x004B4D14 },
+  { offset = 110, type = "DIR32", symbol = "?g_ScoreNameGameModeShown@th128@@3HA", target = 0x004B4D18 },
+  { offset = 201, type = "DIR32", symbol = "?g_ScoreNameFile@th128@@3PAUScoreNameFile@1@A", target = 0x004B8A88 },
+  { offset = 261, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A35EC },
+  { offset = 322, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+]
