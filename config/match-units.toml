@@ -43488,3 +43488,18 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "_free", target = 0x0047290C },
   { offset = 46, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.com-holder-delete]
+artifact_kind = "linked-pe"
+source = "src/ComHolderRelease.cpp"
+support_sources = ["probes/com-holder-release-context.cpp"]
+output_dir = "build/match-linked/ComHolderRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ComHolderReleaseProbe@8"
+functions = ["th128::DeleteComInterfaceHolder"]
+symbol = "?DeleteComInterfaceHolder@th128@@YAPAUComInterfaceHolder@1@PAU21@@Z"
+target_address = 0x00457A10
+size = 32
+linkages = [
+  { offset = 22, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]

@@ -1668,6 +1668,7 @@ th128::DebugMenuLifecycle::~DebugMenuLifecycle
 th128::DebugMenuLoadThread
 th128::DeleteCardInf
 th128::DeleteChain
+th128::DeleteComInterfaceHolder
 th128::DeleteDebugBulletPool
 th128::DeleteDebugItemPool
 th128::DeleteEnemyFlagManager
