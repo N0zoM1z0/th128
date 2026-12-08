@@ -84,7 +84,7 @@ Next: apply the real input-object and runtime-`CreateVm` context to
 `0x00446950`, `0x00448A20`, `0x00449FE0`, `0x0044B680`, `0x0044C3F0`,
 `0x0044D560`), which share that caller and callee set.
 
-Second pass (2026-12-08): the canonical exact count rose to **1,843**,
+Second pass (2026-12-08): the canonical exact count rose to **1,851**,
 mostly from uncalled small copies and wrappers. The reusable recipes are in
 the knowledge base, under *Unreferenced delete/destroy wrappers*, *LTCG
 receiver and stack-alignment rules*, *Out-of-line manager constructors*,
@@ -98,8 +98,14 @@ authored functions (~119 KB) remain. Most are blocked by:
 - objects reconstructed under several class names (`0x004366B0`);
 - or callees with no source yet (`0x00415A20`, `0x00429360`, `0x00436EA0`,
   `0x00442010`).
-Next: the large unmapped bodies, starting with the `0x1010` font-idiom
-users (`0x00406350`, `0x0042AC10`, `0x00428610`).
+Earlier unmapped drafts in existing sources also pay off: compare them
+in their own family before rewriting. `StopBgVms` needed only the real
+`AnmManager` in place of a `*Mini` stub. Near misses: `LfaLaserMgr::OnDraw`
+(`0x0042A2E0`, 14 normalized differences, rect stores sunk) and the
+Shift-JIS line reader (`0x0046AB00`; VC10 folds the second lead-byte range
+under every spelling tried). Next: the `0x1010` font-idiom users
+(`0x0042AC10`, `0x00428610`) and the other drafts listed by grepping `src/`
+for unmapped addresses.
 
 ### Other retained baselines
 
