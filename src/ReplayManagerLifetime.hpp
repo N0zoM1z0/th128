@@ -3,7 +3,8 @@
 #include "PlayerReplayHelpers.hpp"
 
 namespace th128 {
-// Lifetime view of the replay manager (RibReplayMgr layout, 0x3B0 bytes).
+// Lifetime view of the replay manager (RibReplayMgr layout, 0x4B4 bytes; the
+// constructor clears the whole object).
 struct ReplayManagerView
 {
     unsigned char unknown000[8];
@@ -18,7 +19,9 @@ struct ReplayManagerView
     unsigned char unknown39C[0x3A8 - 0x39C];
     ChainElem *stageElement;        // +0x3A8
     int stage;                      // +0x3AC
+    unsigned char unknown3B0[0x4B4 - 0x3B0];
 
+    ReplayManagerView();                   // 0x00440960
     ~ReplayManagerView();
     ReplayManagerView *DestroySelf();      // 0x004410D0
 };

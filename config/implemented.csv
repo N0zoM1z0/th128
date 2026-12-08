@@ -1891,6 +1891,7 @@ th128::ReleaseReplayManager
 th128::ReleaseScoreFileBuffers
 th128::ReplayDataHeader::ReplayDataHeader
 th128::ReplayManagerView::DestroySelf
+th128::ReplayManagerView::ReplayManagerView
 th128::ReplayManagerView::~ReplayManagerView
 th128::ReserveMenuVmCapture
 th128::ResetFramePlayerState

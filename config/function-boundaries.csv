@@ -1385,7 +1385,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004408C0,0x004408DE,reviewed,high,twin-heading-c-boundary,Complete 31B owner; no remaining caller
 0x004408E0,0x0044094D,reviewed,high,replay-player-position-full-span,"Attested complete 110B, one direct entry call at 0x004421BD, no registered external interior reference, two following INT3 bytes. Position pointer is ECX; both DIR32 fields and complete binary64 scale payload reviewed."
 0x00440950,0x00440958,reviewed,high,PrFpsCounter_Get34-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x00440960,0x0044098C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00440960..0x0044098C (45 bytes) ends with ret; then padding-then-start 0x00440990; WEAK: no call, jump, pointer or vtable reference found"
+0x00440960,0x0044098C,reviewed,high,replay-manager-ctor-boundary,Complete 45B owner; no remaining direct caller
 0x00440990,0x00440E78,reviewed,high,rib-replay-initialize-boundary,0x00440990..0x00440E78
 0x00440E80,0x00440FF4,reviewed,high,replay-manager-dtor-boundary,Complete 373B target owner; 16 callers delete the manager after calling it with the object in EAX
 0x00441000,0x004410C3,reviewed,high,eba-create-replay-a-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent

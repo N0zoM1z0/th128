@@ -23771,3 +23771,22 @@ pointer-called function.
 
 Note for helper scripts: `replay-exact-units.py` with no `--unit` replays
 every canonical unit. Never let an empty selector list reach it.
+
+### Out-of-line manager constructors with EH vector construction
+
+TH128 / VC10 RTM `/GL /EHsc`: constructors whose only body is `memset(this, 0,
+sizeof *this)` (plus a global publish) over a member array of objects with a
+constructor and destructor match as plain non-inline constructors. VC10 first
+emits the `??_L` EH vector constructor iterator for the array:
+
+- `DebugMenuBulletPool::DebugMenuBulletPool` (`0x004080E0`, 2001
+  `BulletEntryLifecycle` at +0x64, size 0x8A7FA0, publishes `0x004B8930`). It
+  is an out-of-line copy of the constructor that `DebugPoolConstruction.cpp`
+  defines inline. It is defined non-inline in `src/DebugBulletPoolCtor.cpp`
+  on the bullet-entry recipe at `/EHsc`.
+- `ReplayManagerView::ReplayManagerView` (`0x00440960`, 17 `PrStageEntry24`
+  at +0x138). The real object is 0x4B4 bytes (the view was widened from
+  0x3B0). The slot constructor `0x004427B0` is also reconstructed as
+  `ZcaReplaySlot::ZcaReplaySlot`. `PrStageEntry24` keeps the constructor and
+  the exact destructor (`0x004427F0`) in one class, which the `??_L`
+  arguments require.
