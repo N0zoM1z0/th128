@@ -23790,3 +23790,19 @@ emits the `??_L` EH vector constructor iterator for the array:
   `ZcaReplaySlot::ZcaReplaySlot`. `PrStageEntry24` keeps the constructor and
   the exact destructor (`0x004427F0`) in one class, which the `??_L`
   arguments require.
+
+### `mov word ptr [vm+0x4D0], 0x1010` is two merged byte stores
+
+TH128 / VC10 RTM `/O2`: VC10 never stores a 16-bit *constant* through a
+16-bit immediate. No exact unit does, even at `/O1` or `/Os`; it loads the
+constant into a register first. Every immediate word store in exact units is
+two adjacent byte constants that VC10 merged. The common VM reset idiom
+`mov word ptr [vm+0x4D0], 0x1010` is therefore two byte fields at
+`+0x4D0`/`+0x4D1`, both set to 0x10 (font width and height in the views).
+This was confirmed exact in `ItemVmEntry::RebindVm` (`0x00429720`), which
+also needs the script index (`type + 0xE8`) computed before the reset and
+the state store between the two bullet-pool loads. Other unmapped users of
+the same idiom: `0x004055F0`, `0x00406350`, `0x00406E40`, `0x00428610`,
+`0x004293D0`, `0x0042A890`, `0x0042AC10`. `AnmVm.hpp` still covers
++0x4CC..+0x4DB as `unknown4CC`; splitting it is layout-neutral but touches
+every ANM consumer.

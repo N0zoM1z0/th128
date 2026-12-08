@@ -916,6 +916,7 @@ th128::DestroyDebugItems,0x004285F0,function
 th128::Iw1Item::CollectPoint,0x00429120,function
 IlRet0_4293C0,0x004293C0,function
 th128::EnemyDropPosition::CreateItem,0x004293D0,function
+th128::ItemVmEntry::RebindVm,0x00429720,function
 th128::Zc5ClearActiveItems,0x00429770,function
 IlIsNZ0::IsNonZero,0x00429900,function
 IlGet4B4D38,0x00429910,function

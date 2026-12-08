@@ -976,7 +976,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004293A0,0x004293BC,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004293A0..0x004293BC (29 bytes) ends with jmp; then padding-then-start 0x004293C0
 0x004293C0,0x004293C2,reviewed,high,IlRet0_4293C0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x004293D0,0x00429711,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004293D0..0x00429711 (834 bytes) ends with ret; then padding-then-start 0x00429720
-0x00429720,0x00429760,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00429720..0x00429760 (65 bytes) ends with ret; then padding-then-start 0x00429770; WEAK: no call, jump, pointer or vtable reference found"
+0x00429720,0x00429760,reviewed,high,item-vm-rebind-boundary,Complete 65B owner; no remaining caller
 0x00429770,0x004298F0,reviewed,high,zc5-clear-active-items-boundary,0x00429770
 0x00429900,0x00429907,reviewed,high,IlIsNZ0_IsNonZero-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00429910,0x00429915,reviewed,high,IlGet4B4D38-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe

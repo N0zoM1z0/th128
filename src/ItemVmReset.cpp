@@ -1,0 +1,23 @@
+#include "ItemVmReset.hpp"
+
+#include <stddef.h>
+
+namespace th128 {
+typedef char ItemVmEntryState[(offsetof(ItemVmEntry, state) == 0xA18) ? 1 : -1];
+typedef char ItemVmEntrySize[(sizeof(ItemVmEntry) == 0xA40) ? 1 : -1];
+
+// 0x00429720: reset the entry's VM for reuse and bind the item type's script
+// (0xE8 + type) from the bullet animation file.
+int ItemVmEntry::RebindVm()
+{
+    int script = type + 0xE8;
+    ItemVmBulletPool *bullets = g_ItemVmBulletPool;
+    state = 2;
+    AnmResource *resource = bullets->resource;
+    Vm()->ResetForReuse();
+    vmFontWidth = 0x10;
+    vmFontHeight = 0x10;
+    resource->BindVmScript(Vm(), script);
+    return 0;
+}
+}
