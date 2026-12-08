@@ -1246,6 +1246,7 @@ th128::UpdateDeceleratingShot,0x00440580,function
 th128::SetShotVelocityYFromOptionVm,0x004405F0,function
 Spinner::Randomize,0x00440640,function
 PrPlayerExact::ClearTargetId,0x00440720,function
+th128::TwinInterpVec3::EndLength,0x00440790,function
 PrBulletHit::AddField18,0x004407C0,function
 PrAngleDiffB,0x004407F0,function
 PrVec3::DistSq2DB,0x004408A0,function

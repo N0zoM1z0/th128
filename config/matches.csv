@@ -1115,6 +1115,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004405F0,th128::SetShotVelocityYFromOptionVm,68,exact,100.00,player-shot-velocity-y-from-option-vm,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x00440640,Spinner::Randomize,71,exact,100.00,ow16-randomize-spin,linked-pe cold replay exact match (71B)
 0x00440720,PrPlayerExact::ClearTargetId,52,exact,100.00,PrPlayerExact_ClearTargetId,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x00440790,th128::TwinInterpVec3::EndLength,48,exact,100.00,twin-interp-vec3-end-length,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004407C0,PrBulletHit::AddField18,16,exact,100.00,PrBulletHit_AddField18,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407F0,PrAngleDiffB,99,exact,100.00,PrAngleDiffB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004408A0,PrVec3::DistSq2DB,32,exact,100.00,PrVec3_DistSq2DB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

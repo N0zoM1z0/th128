@@ -1376,7 +1376,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00440690,0x0044071C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00440690..0x0044071C (141 bytes) ends with ret; then padding-then-start 0x00440720
 0x00440720,0x00440753,reviewed,high,PrPlayerExact_ClearTargetId-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440760,0x0044078E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440760..0x0044078E (47 bytes) ends with ret; then padding-then-start 0x00440790; WEAK: no call, jump, pointer or vtable reference found"
-0x00440790,0x004407BF,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440790..0x004407BF (48 bytes) ends with ret; then adjacent-start 0x004407C0; WEAK: no call, jump, pointer or vtable reference found"
+0x00440790,0x004407BF,reviewed,high,twin-interp-vec3-end-length-boundary,Complete 48B owner; no remaining caller
 0x004407C0,0x004407CF,reviewed,high,PrBulletHit_AddField18-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x004407D0,0x004407EF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x004407D0..0x004407EF (32 bytes) ends with ret; then adjacent-start 0x004407F0
 0x004407F0,0x00440852,reviewed,high,PrAngleDiffB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

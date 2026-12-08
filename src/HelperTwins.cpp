@@ -49,6 +49,14 @@ float TwinInterpVec3::EndAngle() const
     return (float)angle;
 }
 
+float TwinInterpVec3::EndLength() const
+{
+    float lengthSq = end.x * end.x + end.y * end.y;
+    double value = lengthSq;
+    double length = sqrt(value);
+    return (float)length;
+}
+
 float TwinHeadingA::Heading() const
 {
     double angle = atan2((double)v.y, (double)v.x);

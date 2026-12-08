@@ -23725,6 +23725,10 @@ TH128 / VC10 RTM `/GL /O2 /Ob1`, all checked in cold linked builds:
   alignment. A probe whose own frame is aligned (it spills a double, or calls
   two such callees) silently removes the callee's alignment. Reach each such
   callee from its own small function called only through a pointer.
+  A double temporary is what requests the alignment: the 2D length copy
+  (`0x00440790`) aligns only as `float sq = ...; double v = sq; double r =
+  sqrt(v); return (float)r;`. A single `double r = sqrt((double)sq)` or
+  `sqrtf` produce the same instructions on an unaligned `push ecx` frame.
 - `DeleteVmByIdPtr`'s ESI receiver needs the full `anm-helpers` probe linked:
   `VmIdOwner68::DeleteVm` (`0x0041FBA0`) and `EndFreezeVm` (`0x00414E80`).
 

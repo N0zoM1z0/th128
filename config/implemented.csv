@@ -2008,6 +2008,7 @@ th128::TwinHeadingA::Heading
 th128::TwinHeadingB::Heading
 th128::TwinHeadingC::Heading
 th128::TwinInterpVec3::EndAngle
+th128::TwinInterpVec3::EndLength
 th128::TwinInterpVec3::SetEnd
 th128::TwinInterpVec3::StartAngle
 th128::TwinNormalizeScaled

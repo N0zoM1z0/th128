@@ -16,6 +16,7 @@ struct TwinInterpVec3
     void SetEnd(const ZunVec3 &value);  // 0x0041F700
     float StartAngle() const;           // 0x0041F780
     float EndAngle() const;             // 0x0041F7A0
+    float EndLength() const;            // 0x00440790
 };
 
 // Further uncalled copies of the 2D heading helper (atan2 of +4 over +0).
