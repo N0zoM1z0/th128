@@ -158,7 +158,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407170,0x00407188,reviewed,high,bullet-timer-set-scale-neg-int-boundary,target-exact
 0x00407190,0x0040719F,reviewed,high,bullet-timer-set-scale-minus-one-boundary,target-exact
 0x004071A0,0x004071B9,reviewed,high,bullet-anm-reset-color-mod-boundary,target-exact
-0x004071C0,0x004071FD,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004071C0..0x004071FD (62 bytes) ends with ret; then padding-then-start 0x00407200; WEAK: no call, jump, pointer or vtable reference found"
+0x004071C0,0x004071FD,reviewed,high,ascii-set-viewport-2d-boundary,Complete 62B owner; no remaining caller
 0x00407200,0x00407215,reviewed,high,bullet-anm-set-color-mod-boundary,target-exact
 0x00407220,0x00407223,reviewed,high,bullet-field-08-get-boundary,target-exact
 0x00407230,0x00407259,reviewed,medium,vector-normalize-scaled-boundary,Complete 0x00407230..0x00407259; adjacent INT3 padding; no incoming or external interior references. Attested .analysis/leaf-timer-review.txt.
@@ -193,7 +193,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004077E0,0x004077E5,reviewed,high,bullet-ret1-4077e0-boundary,target-exact
 0x004077F0,0x0040780A,reviewed,medium,bomb-global-destroy-boundary,"Full 0x004077F0..0x0040780A; INT3 neighbors, no external interior or known incoming references. .analysis/vector-last-neighbor.txt."
 0x00407810,0x004078AE,reviewed,high,bomb-state-activate-boundary,Full 0x00407810..0x004078AE; two calls from 0x0043B680; no external interior entry and INT3 tail. .analysis/bomb-state/callback-review.txt.
-0x004078B0,0x004078F5,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004078B0..0x004078F5 (70 bytes) ends with ret; then padding-then-start 0x00407900; WEAK: no call, jump, pointer or vtable reference found"
+0x004078B0,0x004078F5,reviewed,high,bomb-state-tick-direct-boundary,Complete 70B owner; no remaining caller
 0x00407900,0x00407905,reviewed,high,bullet-ret1-407900-boundary,target-exact
 0x00407910,0x00407912,reviewed,high,bullet-ret0-407910-boundary,target-exact
 0x00407920,0x00407922,reviewed,high,bullet-ret0-407920-boundary,target-exact

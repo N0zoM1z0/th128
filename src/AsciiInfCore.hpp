@@ -78,6 +78,7 @@ struct AsciiSupervisorMini
     int currentViewportIndex;                   // +0x550 (0x4D33B8)
 
     void SetViewport(int index);
+    void SetViewport2D(int index);              // 0x004071C0
     void ApplyCurrentViewport();                // 0x004351F0 (external)
 };
 

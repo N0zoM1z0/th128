@@ -138,6 +138,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407170,BulletTimerMini::SetScaleNegInt,25,exact,100.00,bullet-timer-set-scale-neg-int,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407190,BulletTimerMini::SetScaleMinusOne,16,exact,100.00,bullet-timer-set-scale-minus-one,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004071A0,BulletAnmManagerMini::ResetColorMod,26,exact,100.00,bullet-anm-reset-color-mod,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004071C0,AsciiSupervisorMini::SetViewport2D,62,exact,100.00,ascii-set-viewport-2d,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00407200,BulletAnmManagerMini::SetColorMod,22,exact,100.00,bullet-anm-set-color-mod,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407220,BulletField08::Get,4,exact,100.00,bullet-field-08-get,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407230,NormalizeScaledVector,42,exact,100.00,vector-normalize-scaled,Canonical VC10 /GL cold linked comparison: complete 42B PDB owner and exhaustive DIR32 import field; zero differences. .analysis/vector-normalize/canonical-replay.log
@@ -171,6 +172,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004077E0,BulletRet1A,6,exact,100.00,bullet-ret1-4077e0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004077F0,DestroyBombGlobal,27,exact,100.00,bomb-global-destroy,Canonical VC10 /GL cold linked comparison: full 27B PDB owner and exhaustive three-field replay; zero differences. .analysis/bomb-provider-delete/canonical-replay.log
 0x00407810,ActivateBombState,159,exact,100.00,bomb-state-activate,Canonical VC10 /GL cold complete 159B PDB owner and exhaustive eight-field replay; zero differences. .analysis/bomb-activate/canonical-replay.log
+0x004078B0,TickBombStateDirect,70,exact,100.00,bomb-state-tick-direct,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00407900,BulletRet1B,6,exact,100.00,bullet-ret1-407900,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407910,BulletRet0A,3,exact,100.00,bullet-ret0-407910,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407920,BulletRet0B,3,exact,100.00,bullet-ret0-407920,exact VC10 /GL linked-PE match via replay-exact-units.py

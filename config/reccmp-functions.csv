@@ -147,6 +147,7 @@ BulletTimerMini::SetScaleInt,0x00407150,function
 BulletTimerMini::SetScaleNegInt,0x00407170,function
 BulletTimerMini::SetScaleMinusOne,0x00407190,function
 BulletAnmManagerMini::ResetColorMod,0x004071A0,function
+AsciiSupervisorMini::SetViewport2D,0x004071C0,function
 BulletAnmManagerMini::SetColorMod,0x00407200,function
 BulletField08::Get,0x00407220,function
 NormalizeScaledVector,0x00407230,function
@@ -180,6 +181,7 @@ TickBombState,0x00407790,function
 BulletRet1A,0x004077E0,function
 DestroyBombGlobal,0x004077F0,function
 ActivateBombState,0x00407810,function
+TickBombStateDirect,0x004078B0,function
 BulletRet1B,0x00407900,function
 BulletRet0A,0x00407910,function
 BulletRet0B,0x00407920,function

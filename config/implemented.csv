@@ -291,6 +291,7 @@ AsciiNoOp403190
 AsciiRet1::Self
 AsciiSetIntCell
 AsciiSupervisorMini::SetViewport
+AsciiSupervisorMini::SetViewport2D
 AsciiTimerMini::Reset
 AsciiZero24A::Zero
 AsciiZero24B::Zero
@@ -1528,6 +1529,7 @@ ThreadInf::Stop
 ThreadInf::ThreadInf
 ThreadInf::~ThreadInf
 TickBombState
+TickBombStateDirect
 TimedPair::Register
 TitleMenu::ClearChildVisible
 TitleMenu::IsVmAlive
