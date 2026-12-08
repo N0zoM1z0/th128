@@ -84,7 +84,7 @@ Next: apply the real input-object and runtime-`CreateVm` context to
 `0x00446950`, `0x00448A20`, `0x00449FE0`, `0x0044B680`, `0x0044C3F0`,
 `0x0044D560`), which share that caller and callee set.
 
-Second pass (2026-12-08): the canonical exact count rose to **1,851**,
+Second pass (2026-12-08): the canonical exact count rose to **1,853**,
 mostly from uncalled small copies and wrappers. The reusable recipes are in
 the knowledge base, under *Unreferenced delete/destroy wrappers*, *LTCG
 receiver and stack-alignment rules*, *Out-of-line manager constructors*,
@@ -106,6 +106,22 @@ Shift-JIS line reader (`0x0046AB00`; VC10 folds the second lead-byte range
 under every spelling tried). Next: the `0x1010` font-idiom users
 (`0x0042AC10`, `0x00428610`) and the other drafts listed by grepping `src/`
 for unmapped addresses.
+
+Remaining unmapped authored functions: **196 / 117,630 B**. By size:
+- under 64 B: 46 functions, 1,346 B;
+- 64–255 B: 32 functions, 4,251 B;
+- 256–1023 B: 79 functions, 38,274 B;
+- 1 KB and up: 39 functions, 73,759 B (mostly title modes and large
+  laser/enemy bodies).
+The small tiers are dominated by recorded blockers: fsincos, a single
+scheduling slot, receiver-register choice, the `s*dx + c*dy` product order
+and a non-CSE'd reload. Shelved near misses with drafts:
+- sound-test panel init/Create (`.analysis/claude-wave/SoundTestPanelCtor.init-draft.*`, receiver);
+- `AnmVmHasLoadedTexture` and the VM-run interrupt (`.analysis/claude-wave/shelved/`, one reload);
+- `EffMotionAttach` (`0x004123A0`, one `add esp` slot);
+- laser hit tests `0x0042D430`/`0x0042ED90`/`0x00431EF0` (product order).
+Most remaining value is in the 256 B+ tiers. Rank them by callee readiness
+first (direct callees all exact or library code).
 
 ### Other retained baselines
 
