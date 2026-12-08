@@ -41729,3 +41729,19 @@ size = 7
 linkages = [
   { offset = 3, type = "REL32", symbol = "?Update@SoundTestPanel@th128@@QAEHXZ", target = 0x00443C00 },
 ]
+
+[units.ow4-replay-on-tick]
+artifact_kind = "linked-pe"
+source = "src/OpusWave04.cpp"
+inputs = ["src/OpusWave04.hpp"]
+support_sources = ["probes/opus-wave04-context.cpp"]
+output_dir = "build/match-linked/OpusWave04"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave04Probe@12"
+functions = ["th128::Ow4ReplayManager::OnTick"]
+symbol = "?OnTick@Ow4ReplayManager@th128@@QAEHXZ"
+target_address = 0x00442020
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?PlaybackFrame@Ow4ReplayManager@th128@@QAEHXZ", target = 0x00441310 },
+]

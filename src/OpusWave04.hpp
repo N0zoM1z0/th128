@@ -42,6 +42,7 @@ struct Ow4ReplayManager {
     int stage;                        // +0x3AC
 
     int PlaybackFrame();
+    int OnTick();
 };
 
 } // namespace th128

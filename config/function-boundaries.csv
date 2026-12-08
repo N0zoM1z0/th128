@@ -1400,7 +1400,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00441620,0x00441E10,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00441620..0x00441E10 (2033 bytes) ends with ret; then padding-then-start 0x00441E20; 1 filler hole(s)
 0x00441E20,0x0044200D,reviewed,high,replay-load-full-span,"Attested complete 494B; five registered direct entry calls, no external interior reference, two following INT3 bytes. EBX receiver/ECX filename, -1/0 result, two GS-protected RET exits; all 25 fields reviewed."
 0x00442010,0x00442016,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00442010..0x00442016 (7 bytes) ends with jmp; then padding-then-start 0x00442020
-0x00442020,0x00442029,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x00442020..0x00442029 (10 bytes) ends with ret; then padding-then-start 0x00442030
+0x00442020,0x00442029,reviewed,high,ow4-replay-on-tick-boundary,"Complete 10B owner (push esi; mov esi, ecx; call PlaybackFrame); address taken by the replay registration"
 0x00442030,0x0044206A,reviewed,high,PrReplayMgr_GetFastForwardStepB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,0x00442089,reviewed,high,tw1-item-mgr-tick-gate-boundary,target-exact
 0x00442090,0x0044220F,reviewed,high,replay-stage-prepare-full-span,"Attested complete 384B, two direct entry calls at 0x00426ACA/0x00426C4B, no registered external interior reference, adjacent executable at 0x00442210. Callers do not consume a result. All 18 DIR32/four REL32 fields reviewed."

@@ -1065,6 +1065,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004414E0,ReplayManager::DrawSlowRate,190,exact,100.00,ow5-replay-draw-slow-rate,linked-pe cold replay exact match (190B)
 0x00441E20,RibReplayMgr::LoadReplay,494,exact,100.00,rib-replay-load,Cold pinned VC10 RTM /GL canonical replay; complete 494B primary PDB contribution and all 7 DIR32/18 REL32 fields; zero differences. Whole 10B path format checked. Real same-entry file API binding preserves RET 12 and stack frame naturally. Six existing provider bodies retain complete zero-difference diagnostics.
+0x00442020,th128::Ow4ReplayManager::OnTick,10,exact,100.00,ow4-replay-on-tick,Cold VC10 RTM /GL linked-PE comparison in the PlaybackFrame context; complete 10B member adapter and its REL32 replayed with zero differences; PlaybackFrame stays exact
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,ItemManager::OnTickGate,26,exact,100.00,tw1-item-mgr-tick-gate,linked-pe-exact
 0x00442210,th128::Zc3ReplayStageInit,326,exact,100.00,zc3-replay-stage-init,Exact VC10 /GL linked-PE match via compare-linked-function.py.

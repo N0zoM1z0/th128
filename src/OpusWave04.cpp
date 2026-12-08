@@ -47,4 +47,10 @@ int Ow4ReplayManager::PlaybackFrame() {
     return 1;
 }
 
+// 0x00442020: chain calculation callback registered for replay playback.
+int Ow4ReplayManager::OnTick()
+{
+    return PlaybackFrame();
+}
+
 } // namespace th128
