@@ -23377,3 +23377,73 @@ coordinates/identities after rebasing, and the bullet, setter and ECL
 peers agree in full with the prior link. No new exact credit.
 [Scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped.log) ·
 [peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-peer-parity.txt).
+
+## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
+
+JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first
+pass over the 316 authored functions that had no source mapping.
+
+**Input state must be the real escaped object.** The title menus read the
+input byte masks at `0x004DB004` (pressed) and `0x004DB000` (repeated). They
+are fields `+0x0C`/`+0x08` of `g_Ib1InputStates[0]` (`0x004DAFF8`), whose
+address the real input code takes (`mov ecx, 0x4DAFF8` in the poll and
+replay paths). Declaring them as two separate never-escaped globals lets LTCG
+cache a mask in BL across the LTCG-known `MenuCursor::Move`, which is the
+documented Music Room blocker. Reading `g_Ib1InputStates[0].pressed/repeated`
+with `src/InputBatch1.cpp` in the link restores the target's
+`mov al, mask; test byte ptr [0x4DB004], al` reload for all four direction
+tests in `0x00449CE0`. `Ib1InputState` now names both fields; its layout is
+unchanged. The same change should be tried for `title-music-room-update`.
+
+**`AnmResource::CreateVm` needs a fully runtime caller.** With only
+`CreateVm(NULL, k, 23, 0)` callers in a link, LTCG drops the position and
+flags parameters and moves the receiver and hidden result into EDI/EBX. One
+runtime call (`probes/title-difficulty-context.cpp`) plus the real
+`AnmVmScript.cpp`, `AnmVmCtor.cpp` and `AnmVm.cpp` restore the target
+`ECX` receiver, `EAX` position and pushed hidden result. Separate named
+`AnmId` result locals per call (`AnmId header = ...; title->header = header;`)
+then restore the target's single shared `[ebp-4]` result slot (`push ecx`
+frame) and direct slot reads; one reused local or direct member assignment
+does not.
+
+**Title mode 5 (`0x00449CE0`, 756 B) is a source frontier.** It is the
+difficulty-select page dispatched from `TitleFrameView::Update` with the
+title in ESI, a five-entry in-owner jump table at `+0x2E0`, and `int` return
+(always 1). The candidate in `src/TitleDifficultySelect.cpp` reaches
+**756/756 B** with every call identity; 35 normalized instructions differ.
+All of them are scheduling: the target issues each `id = 0` and the
+`g_RibGameState.rank` store before the next load, while the partial link
+sinks those stores toward the following call, and the target pushes EDI
+after the switch bound check. Statement order of the two leading stores does
+not change it. `0x004B1A10` (initial value 1) is the remembered title
+difficulty; `0x004B4D0C` is `g_RibGameState.rank`.
+
+### Two x87 blockers found in the same wave
+
+`LaserLineInf/LaserCurveInf/LaserInfiniteInf` slot 12 (`0x0042D430`,
+`0x0042ED90`, `0x00431EF0`, 278 B each, identical) is a rotated-rectangle hit
+test: `point - position` rotated by `-angle`, expanded by the radius, compared
+with `length` and `±width*0.5`, returning 2 on a hit. The `||` early-return
+form reproduces all comparisons and the shared failure tail. The aligned
+`and esp,-8` frame comes from the inline `sinf`/`cosf` double temporaries,
+not from any named double; it only appeared once an inline-trig-heavy sibling
+shared the TU, so check it in the final context. `0x0046BF70` (324 B, beam
+slot 4's only callee) is the ray/circle intersection with `point` in EAX,
+`origin` in ECX and four stack arguments; `fabsf(across) > radius`,
+`along < -radius` and a rounded `distanceSq` local reproduce its tests.
+
+Both stop at **8 / 58 normalized instructions** for the same reason: in
+`s*d.x + c*d.y` the target evaluates `s*d.x` first (the operands already on
+top of the x87 stack), while VC10 here always evaluates `c*d.y` first and
+inserts `fxch`. All eight operand commutations, declaration orders, reversed
+statement orders, inline rotation helpers, constructor arguments, separate
+scalars and direct `sin`/`cos` were tried without changing it. This is the
+same family as the documented laser-point and dispatcher FLD/FADD swaps;
+treat source spelling as exhausted and look for a context or callee cause.
+Experiments: `.analysis/claude-wave/{laser12,ray}/`.
+
+`UpdateDeceleratingShot` (`0x00440580`, 103 B, shot table `0x004B1A18`,
+`__fastcall` with the shot in EDX) matches except that the target forms the
+item position as `lea eax,[esi+0x14]` where VC10 emits `add esi,0x14`;
+seven spellings and the real emitter source do not change it. Its siblings
+in the same table are `0x0043FFC0`, `0x00440210`, `0x00440370` and `0x00440690`.

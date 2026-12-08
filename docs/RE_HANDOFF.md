@@ -70,6 +70,17 @@ support/header consumers. Check those separately when changing shared inputs.
   exact float getter and five exact GUI consumers replayed unchanged.
   [Evidence](KNOWLEDGE_BASE.md#enemy-integer-variables-have-a-separate-92-entry-dispatch).
 
+### Unstarted-function wave (2026-12-08)
+
+The 316 authored functions without a source mapping were triaged by callee
+readiness and x87 content ([findings](KNOWLEDGE_BASE.md#unstarted-function-wave-title-difficulty-select-and-aliasing-context-2026-12-08-claude-opus-55)).
+New frontiers: `title-difficulty-select` (**756/756 B**, 35 scheduling
+differences) and `player-shot-update-decelerating` (**103/103 B**, 3 bytes).
+Next: apply the real input-object and runtime-`CreateVm` context to
+`title-music-room-update` and the other title modes (`0x00445E50`,
+`0x00446950`, `0x00448A20`, `0x00449FE0`, `0x0044B680`, `0x0044C3F0`,
+`0x0044D560`), which share that caller and callee set.
+
 ### Other retained baselines
 
 | Unit | Last comparison and next useful lead |

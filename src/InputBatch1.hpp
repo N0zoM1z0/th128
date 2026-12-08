@@ -19,7 +19,9 @@ struct Ib1DirectInputDevice {
 struct Ib1InputState {
     unsigned int curr;
     unsigned int prev;
-    unsigned char pad[0x240];
+    unsigned int repeated;  // +0x08
+    unsigned int pressed;   // +0x0C
+    unsigned char pad[0x238];
 
     void Update();
 };

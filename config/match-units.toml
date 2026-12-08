@@ -41336,3 +41336,93 @@ linkages = [
   { offset = 5361, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
   { offset = 5414, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
+
+[units.title-difficulty-select]
+frontier = true # Complete 756B owner and call census; 35 normalized scheduling differences (store sinking, EDI push)
+artifact_kind = "linked-pe"
+source = "src/TitleDifficultySelect.cpp"
+inputs = ["src/InputBatch1.hpp"]
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleMusicRoom.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/TitleDifficultySelect"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleDifficultyProbe@20"
+functions = ["th128::UpdateTitleMode5"]
+symbol = "?UpdateTitleMode5@th128@@YAHPAUTitleFrameView@1@@Z"
+target_address = 0x00449CE0
+size = 756
+linkages = [
+  { offset = 25, type = "DIR32", local = true, target = 0x00449FC0 },
+  { offset = 41, type = "DIR32", symbol = "?g_AsciiStartup@th128@@3PAUAsciiStartup@1@A", target = 0x004B8920 },
+  { offset = 63, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 77, type = "DIR32", symbol = "?g_TitleDifficulty@th128@@3HA", target = 0x004B1A10 },
+  { offset = 85, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
+  { offset = 102, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 130, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 150, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 170, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 189, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 210, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 235, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 252, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
+  { offset = 272, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 280, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 292, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 300, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 308, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 320, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 328, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 336, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 348, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 356, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 364, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 376, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 394, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 411, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 431, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 436, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 455, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 465, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 482, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 528, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 538, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 546, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 585, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 605, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 623, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
+  { offset = 629, type = "DIR32", symbol = "?g_TitleDifficulty@th128@@3HA", target = 0x004B1A10 },
+  { offset = 634, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 644, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 678, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 697, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 709, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
+  { offset = 715, type = "DIR32", symbol = "?g_TitleDifficulty@th128@@3HA", target = 0x004B1A10 },
+  { offset = 720, type = "REL32", symbol = "?Pop@MenuCursor@@QAEXXZ", target = 0x0046A940 },
+  { offset = 736, type = "DIR32", local = true, target = 0x00449CFD },
+  { offset = 740, type = "DIR32", local = true, target = 0x00449DB6 },
+  { offset = 744, type = "DIR32", local = true, target = 0x00449DDA },
+  { offset = 748, type = "DIR32", local = true, target = 0x00449F0F },
+  { offset = 752, type = "DIR32", local = true, target = 0x00449F70 },
+]
+
+[units.player-shot-update-decelerating]
+frontier = true # Complete 103B owner and six fields; target forms the item position in EAX, VC10 advances ESI (3 bytes)
+artifact_kind = "linked-pe"
+source = "src/PlayerShotUpdate.cpp"
+inputs = ["src/PlayerShotUpdate.hpp"]
+support_sources = ["probes/player-shot-update-context.cpp", "src/AnmManager.cpp"]
+output_dir = "build/match-linked/PlayerShotUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerShotUpdateProbe@16"
+functions = ["th128::UpdateDeceleratingShot"]
+symbol = "?UpdateDeceleratingShot@th128@@YIHPAUShotUpdatePlayer@1@PAUShotUpdateShot@1@@Z"
+target_address = 0x00440580
+size = 103
+linkages = [
+  { offset = 33, type = "DIR32", symbol = "__real@3fb99999a0000000", target = 0x004A6720 },
+  { offset = 51, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 57, type = "DIR32", symbol = "__real@3fb33333", target = 0x004A69A0 },
+  { offset = 63, type = "DIR32", symbol = "?g_BombItemEmitter@@3PAUBombItemEmitter@@A", target = 0x004B8A80 },
+  { offset = 85, type = "DIR32", symbol = "__real@41400000", target = 0x004A6894 },
+  { offset = 94, type = "REL32", symbol = "?Emit@BombItemEmitter@@QAEPAUBombEmission@@PBUZunVec3@@MMHHH@Z", target = 0x0043DF90 },
+]

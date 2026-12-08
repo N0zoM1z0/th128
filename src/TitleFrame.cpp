@@ -40,7 +40,7 @@ int __stdcall UpdateTitleMusicRoom(void *title);
 void UpdateTitleMode1(TitleFrameView *title);           // 0x00445E50
 void UpdateTitleMode3(TitleFrameView *title);           // 0x00446950
 void UpdateTitleMode4(TitleFrameView *title);           // 0x00448A20
-void UpdateTitleMode5(TitleFrameView *title);           // 0x00449CE0
+int UpdateTitleMode5(TitleFrameView *title);            // 0x00449CE0
 void UpdateTitleMode8(TitleFrameView *title);           // 0x00449FE0
 void __stdcall UpdateTitleMode10(TitleFrameView *title); // 0x0044C3F0
 void __stdcall UpdateTitleMode11(TitleFrameView *title); // 0x0044B680
