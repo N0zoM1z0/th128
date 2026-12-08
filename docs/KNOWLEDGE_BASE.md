@@ -23473,6 +23473,8 @@ confirm/cancel exits that share one "leave" tail. The candidate in
 structural differences remain: LTCG passes the title in EAX (the target
 dispatcher uses ESI for modes 3 and 5, EAX for 4/8/16), and the inlined
 clamp setter merges the immediate-zero and register-zero leaves even in the
-exact `EffCursorMini::ClampSet` spelling. The target probably inlines the
-out-of-line setter at link time; test `/Ob2` on the title TU and its callee
-module before rewriting the source again.
+exact `EffCursorMini::ClampSet` spelling. Calling the real out-of-line
+`ClampSet` with the title TU and `EffectBitmapHelpers.cpp` both at `/Ob2`
+does inline it at link time, but produces the identical merged leaves and
+EAX receiver (`.analysis/claude-wave/opt2.log`), so link-time inlining of
+that setter is not the cause.
