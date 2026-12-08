@@ -42357,3 +42357,40 @@ linkages = [
   { offset = 12, type = "REL32", symbol = "??1LwaLaserMgr@th128@@QAE@XZ", target = 0x00429FB0 },
   { offset = 18, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.replay-manager-destroy-self]
+artifact_kind = "linked-pe"
+source = "src/ReplayManagerLifetime.cpp"
+inputs = ["src/ReplayManagerLifetime.hpp", "src/PlayerReplayHelpers.hpp", "src/Chain.hpp", "src/Supervisor.hpp"]
+support_sources = ["probes/replay-manager-lifetime-context.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ReplayManagerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "ReplayManagerLifetimeProbe@8"
+functions = ["th128::ReplayManagerView::DestroySelf"]
+symbol = "?DestroySelf@ReplayManagerView@th128@@QAEPAU12@XZ"
+target_address = 0x004410D0
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1ReplayManagerView@th128@@QAE@XZ", target = 0x00440E80 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+
+[units.replay-manager-release]
+artifact_kind = "linked-pe"
+source = "src/ReplayManagerLifetime.cpp"
+inputs = ["src/ReplayManagerLifetime.hpp", "src/PlayerReplayHelpers.hpp", "src/Chain.hpp", "src/Supervisor.hpp"]
+support_sources = ["probes/replay-manager-lifetime-context.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ReplayManagerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "ReplayManagerLifetimeProbe@8"
+functions = ["th128::ReleaseReplayManager"]
+symbol = "?ReleaseReplayManager@th128@@YGXPAUReplayManagerView@1@@Z"
+target_address = 0x004411B0
+size = 19
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??1ReplayManagerView@th128@@QAE@XZ", target = 0x00440E80 },
+  { offset = 13, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]

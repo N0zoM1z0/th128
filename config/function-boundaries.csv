@@ -1389,9 +1389,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00440990,0x00440E78,reviewed,high,rib-replay-initialize-boundary,0x00440990..0x00440E78
 0x00440E80,0x00440FF4,reviewed,high,replay-manager-dtor-boundary,Complete 373B target owner; 16 callers delete the manager after calling it with the object in EAX
 0x00441000,0x004410C3,reviewed,high,eba-create-replay-a-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
-0x004410D0,0x004410E2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004410D0..0x004410E2 (19 bytes) ends with ret; then padding-then-start 0x004410F0; WEAK: no call, jump, pointer or vtable reference found"
+0x004410D0,0x004410E2,reviewed,high,replay-manager-destroy-self-boundary,Complete 19B owner; no remaining caller
 0x004410F0,0x004411A0,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x004410F0..0x004411A0 (177 bytes) ends with ret; then padding-then-start 0x004411B0
-0x004411B0,0x004411C2,reviewed,high,bdesc-exact,start padding; refs callx6; descent body 0x004411B0..0x004411C2 (19 bytes) ends with ret; then padding-then-start 0x004411D0
+0x004411B0,0x004411C2,reviewed,high,replay-manager-release-boundary,Complete 19B owner; six callers pass the manager in ESI
 0x004411D0,0x00441300,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004411D0..0x00441300 (305 bytes) ends with ret; then padding-then-start 0x00441310
 0x00441310,0x0044149A,reviewed,high,ow4-replay-playback-frame-boundary,target-exact
 0x004414A0,0x004414D4,reviewed,high,PrReplayMgr_GetFastForwardStepA-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

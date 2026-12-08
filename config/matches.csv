@@ -1079,6 +1079,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00440950,PrFpsCounter::Get34,9,exact,100.00,PrFpsCounter_Get34,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440990,RibReplayMgr::Initialize,1257,exact,100.00,rib-replay-initialize,"Cold VC10 LTCG linked-PE exact match (1257B, 73 linkages, 0 diffs)"
 0x00441000,EbaCreateReplayA,196,exact,100.00,eba-create-replay-a,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
+0x004410D0,th128::ReplayManagerView::DestroySelf,19,exact,100.00,replay-manager-destroy-self,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004411B0,th128::ReleaseReplayManager,19,exact,100.00,replay-manager-release,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00441310,ReplayManager::PlaybackFrame,395,exact,100.00,ow4-replay-playback-frame,linked-pe cold replay exact match (395B)
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004414E0,ReplayManager::DrawSlowRate,190,exact,100.00,ow5-replay-draw-slow-rate,linked-pe cold replay exact match (190B)

@@ -1209,6 +1209,8 @@ PrFpsCounter::Get34,0x00440950,function
 RibReplayMgr::Initialize,0x00440990,function
 th128::ReplayManagerView::~ReplayManagerView,0x00440E80,function
 EbaCreateReplayA,0x00441000,function
+th128::ReplayManagerView::DestroySelf,0x004410D0,function
+th128::ReleaseReplayManager,0x004411B0,function
 ReplayManager::PlaybackFrame,0x00441310,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function
 ReplayManager::DrawSlowRate,0x004414E0,function

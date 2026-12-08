@@ -45,4 +45,16 @@ ReplayManagerView::~ReplayManagerView()
     if (this == g_ReplayManager)
         g_ReplayManager = NULL;
 }
+
+ReplayManagerView *ReplayManagerView::DestroySelf()
+{
+    this->~ReplayManagerView();
+    operator delete(this);
+    return this;
+}
+
+void __stdcall ReleaseReplayManager(ReplayManagerView *replay)
+{
+    delete replay;
+}
 }

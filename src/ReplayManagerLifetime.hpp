@@ -20,5 +20,8 @@ struct ReplayManagerView
     int stage;                      // +0x3AC
 
     ~ReplayManagerView();
+    ReplayManagerView *DestroySelf();      // 0x004410D0
 };
+
+void __stdcall ReleaseReplayManager(ReplayManagerView *replay);  // 0x004411B0
 }
