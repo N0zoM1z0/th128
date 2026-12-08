@@ -3,6 +3,7 @@
 #include "MenuCursor.hpp"
 #include "SoundManager.hpp"
 #include "SupervisorPauseHelpers.hpp"
+#include "ZunTimer.hpp"
 
 #include <stddef.h>
 
@@ -72,6 +73,42 @@ int SoundTestMenu::Update()
 
 // 0x004438F0: chain calculation callback registered for the sound-test menu.
 int SoundTestMenu::OnTick()
+{
+    return Update();
+}
+
+typedef char SoundTestMeters[(offsetof(SoundTestPanel, meters) == 0x510) ? 1 : -1];
+typedef char SoundTestMeterSize[(sizeof(SoundTestMeter) == 0x40) ? 1 : -1];
+
+
+// 0x00443C00: advance the thirteen sound-test meters.
+int SoundTestPanel::Update()
+{
+    SoundTestMeter *meter = meters;
+    for (int i = 13; i != 0; --i, ++meter)
+    {
+        if (meter->active == 0)
+            continue;
+        meter->level -= g_TimeScale * 0.5;
+        meter->previousCount = meter->count;
+        if (*meter->rate > (double)0.99f && *meter->rate < 1.01f)
+        {
+            meter->position += 1.0f;
+            meter->count++;
+        }
+        else
+        {
+            meter->position = meter->position + *meter->rate;
+            meter->count = (int)meter->position;
+        }
+        if (meter->count > 60)
+            meter->active = 0;
+    }
+    return 1;
+}
+
+// 0x00443FF0: chain calculation callback registered for the sound-test panel.
+int SoundTestPanel::OnTick()
 {
     return Update();
 }

@@ -13,4 +13,27 @@ struct SoundTestMenu
     int Update();
     int OnTick();
 };
+
+// Sound-test panel (McwSoundTest, 0x840 bytes): thirteen 0x40-byte meters.
+struct SoundTestMeter
+{
+    float level;                // +0x00
+    unsigned char unknown04[8];
+    int previousCount;          // +0x0C
+    int count;                  // +0x10
+    float position;             // +0x14
+    const float *rate;          // +0x18
+    unsigned char unknown1C[0x0C];
+    unsigned char active;       // +0x28
+    unsigned char unknown29[0x17];
+};
+
+struct SoundTestPanel
+{
+    unsigned char unknown000[0x510];
+    SoundTestMeter meters[13];  // +0x510
+
+    int Update();
+    int OnTick();
+};
 }

@@ -1466,9 +1466,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443B40,0x00443BB5,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00443B40..0x00443BB5 (118 bytes) ends with ret; then padding-then-start 0x00443BC0
 0x00443BC0,0x00443BD4,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00443BC0..0x00443BD4 (21 bytes) ends with ret; then padding-then-start 0x00443BE0; WEAK: no call, jump, pointer or vtable reference found"
 0x00443BE0,0x00443BFA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443BE0..0x00443BFA (27 bytes) ends with ret; then padding-then-start 0x00443C00
-0x00443C00,0x00443CA0,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00443C00..0x00443CA0 (161 bytes) ends with ret; then padding-then-start 0x00443CB0
+0x00443C00,0x00443CA0,reviewed,high,sound-test-panel-update-boundary,Complete target owner; the 7B adapter at 0x00443FF0 is registered by 0x00443970
 0x00443CB0,0x00443FEA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443CB0..0x00443FEA (827 bytes) ends with ret; then padding-then-start 0x00443FF0
-0x00443FF0,0x00443FF6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00443FF0..0x00443FF6 (7 bytes) ends with jmp; then padding-then-start 0x00444000
+0x00443FF0,0x00443FF6,reviewed,high,sound-test-panel-on-tick-boundary,"Complete 7B owner (mov eax, ecx; jmp Update); registered by 0x00443970"
 0x00444000,0x00444006,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00444000..0x00444006 (7 bytes) ends with ret; then padding-then-start 0x00444010
 0x00444010,0x004440E1,reviewed,high,numeric-popup-show-boundary,"Attested complete 210B owner, following padding and multiple external callers; no external interior references. Private review .analysis/motion-popup-helpers-review.txt."
 0x004440F0,0x00444103,reviewed,high,TaAnmVm_SetFloat60Flag3-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

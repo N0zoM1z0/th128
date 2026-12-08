@@ -23575,3 +23575,21 @@ receiver, so the adapter becomes a 10 B push/call/pop and Update loses the
 target's `push esi; mov esi, eax` and late EDI save. The only exact
 analogue, `AnmManager::OnTickUiCallback -> UpdateUiVms`, has an aligned
 callee frame; what makes C2 choose EAX for a frameless callee is open.
+
+### Sound-test panel: the EAX tail-call adapter is exact
+
+`SoundTestPanel::OnTick` (`0x00443FF0`, 7 B) is exact: a member adapter
+`int OnTick() { return Update(); }` registered through a member pointer
+gives `mov eax, ecx; jmp Update` when the callee uses its receiver only
+once (`lea esi, [eax+0x524]`). Its callee `SoundTestPanel::Update`
+(`0x00443C00`, 161 B) advances thirteen 0x40-byte meters at `+0x510`:
+`level -= g_TimeScale * 0.5`, `previousCount = count`, then either
+`position += 1.0f; ++count` for `(double)0.99f < *rate < 1.01f` or
+`position = position + *rate; count = (int)position`, and clears `active`
+past 60. Declaring `g_TimeScale` inside `namespace th128` silently created a
+second symbol and let VC10 hoist its load; the real global (`ZunTimer.hpp`)
+plus a live `ZunTimer::Reset` keeps the per-iteration reload. The candidate
+is 163/161 B with 18 differences: VC10 bases the loop pointer at the meter
+start rather than `+0x14` and issues the `level` store after the next two
+loads. Indexed loops move the base to `+0x18`; a nested playback struct at
+`+0x14` does not change it.

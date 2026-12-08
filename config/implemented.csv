@@ -1900,6 +1900,8 @@ th128::SoundPlayView::Play
 th128::SoundResumeView::ResumePaused
 th128::SoundTestMenu::OnTick
 th128::SoundTestMenu::Update
+th128::SoundTestPanel::OnTick
+th128::SoundTestPanel::Update
 th128::StageFogStep::Step
 th128::StartAvailableFreezePulse
 th128::StartGuiDialog
