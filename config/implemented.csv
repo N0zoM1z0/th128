@@ -1614,6 +1614,7 @@ th128::AsDrawNameEntry
 th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
 th128::AsciiStartup::ScalarDeletingDestructor
+th128::Aw3AnmManager::DrawCircleOutline
 th128::AwardGuiStageBonus
 th128::BeginDialogueResultScreen
 th128::BgmPlaySelectedView::PlaySelected

@@ -79,10 +79,10 @@ int Aw3AnmManager::DrawPolyLine(const Aw3Vec2 *points, const unsigned int *color
 
 int Aw3AnmManager::DrawCircleOutline(
     float cx, float cy, float radius, float startAngle, int segments, unsigned int color) {
-    Aw3Vertex *v = this->vertexCursor;
-    if ((unsigned char *)v + segments * sizeof(Aw3Vertex) + sizeof(Aw3Vertex) >= (unsigned char *)&this->vertexCursor) {
+    if ((unsigned char *)(this->vertexCursor + segments + 1) >= (unsigned char *)&this->vertexCursor) {
         return 0;
     }
+    Aw3Vertex *v = this->vertexCursor;
     float angle = startAngle;
     startAngle = (float)(6.2831854820251465 / (double)segments);
     for (int i = 0; i < segments + 1; ++i) {

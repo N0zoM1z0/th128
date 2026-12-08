@@ -1954,7 +1954,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00462960,0x004629FF,reviewed,high,anm-rectangle-gradient-outlined-boundary,"Complete 160-byte 0x00462960..0x004629FF owner with two real GradientRectangle call identities, no interior references or owned tail table."
 0x00462A00,0x00462B8B,reviewed,high,anm-draw-filled-circle-boundary,exact
 0x00462B90,0x00462D5F,reviewed,high,scene-ring-line-draw-boundary,Hash-attested complete 464B owner 0x00462B90..0x00462D5F; no external interior references; only direct caller 0x00412B22.
-0x00462D60,0x00462ECF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00462D60..0x00462ECF (368 bytes) ends with ret; then adjacent-start 0x00462ED0
+0x00462D60,0x00462ECF,reviewed,high,anm-draw-circle-outline-boundary,Complete 368B owner
 0x00462ED0,0x0046309B,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00462ED0..0x0046309B (460 bytes) ends with ret; then padding-then-start 0x004630A0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
 0x004630A0,0x004630BF,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004630A0..0x004630BF (32 bytes) ends with ret; then adjacent-start 0x004630C0
 0x004630C0,0x004630C6,reviewed,high,tiny-field-get-4630c0-boundary,Complete 7B owner; no remaining caller (kept by /OPT:NOREF)

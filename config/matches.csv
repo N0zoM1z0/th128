@@ -1579,6 +1579,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
 0x00461A00,AnmDrawLeaf::TriangleFan,242,exact,100.00,anm-renderer-draw-vm-vertices,Cold pinned VC10 RTM /GL complete 242-byte primary-TU contribution and all ten linked fields with zero differences.
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
+0x00462D60,th128::Aw3AnmManager::DrawCircleOutline,368,exact,100.00,anm-draw-circle-outline,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004630C0,th128::TinyField4630C0::Get,7,exact,100.00,tiny-field-get-4630c0,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution replayed with zero differences
 0x004630D0,th128::TinyFloat4630D0::Get,4,exact,100.00,tiny-float-get-4630d0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
 0x004630E0,th128::TinyFloat4630E0::Get,4,exact,100.00,tiny-float-get-4630e0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences

@@ -23898,6 +23898,8 @@ in one pass. Two were already exact:
 `compare-linked-function.py` requires the function to come from the unit's
 primary object, so such units need a new family with the emitting file as
 primary and the original recipe's files and profiles as supports.
-Near twins left: `Aw3AnmManager::DrawCircleOutline` (`0x00462D60`, one
-`lea` operand order), `Ow2StampReplayStage` (`0x004415A0`, one global
+`Aw3AnmManager::DrawCircleOutline` (`0x00462D60`) became exact once its bound
+check reads `this->vertexCursor + segments + 1` before the local `v` is
+declared. That gives `lea [esi + eax + 0x14]`; checking through `v` gives
+`[eax + esi]`. Near twins left: `Ow2StampReplayStage` (`0x004415A0`, one global
 load order) and `CoreTimer::Advance` (`0x0046AA90`, register swap).

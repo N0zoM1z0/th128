@@ -1768,6 +1768,7 @@ AnmDrawLeaf::OutlinedRectangle,0x004628D0,function
 AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function
 AnmManager::DrawFilledCircle,0x00462A00,function
 th128::DrawSceneRingLine,0x00462B90,function
+th128::Aw3AnmManager::DrawCircleOutline,0x00462D60,function
 th128::TinyField4630C0::Get,0x004630C0,function
 th128::TinyFloat4630D0::Get,0x004630D0,function
 th128::TinyFloat4630E0::Get,0x004630E0,function
