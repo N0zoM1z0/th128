@@ -62,17 +62,17 @@ void CoreTimer::ResetScale()
 
 int CoreTimer::Advance()
 {
-    int cur = current;
-    previous = cur;
+    previous = current;
     if (scale->scale > (double)0.99f && scale->scale < 1.01f)
     {
-        ++cur;
-        current = cur;
+        ++current;
         subFrame = (float)(subFrame + 1.0);
-        return cur;
     }
-    subFrame = scale->scale + subFrame;
-    current = (int)subFrame;
+    else
+    {
+        subFrame = scale->scale + subFrame;
+        current = (int)subFrame;
+    }
     return current;
 }
 

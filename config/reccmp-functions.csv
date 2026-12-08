@@ -1967,6 +1967,7 @@ MenuCursor::Move,0x0046A970,function
 CoreTimer::ClearFlag0,0x0046A9F0,function
 CoreTimer::ResetScale,0x0046AA00,function
 ZunTimer::Add,0x0046AA20,function
+CoreTimer::Advance,0x0046AA90,function
 CoreTimer::GetScale,0x0046AAF0,function
 Ew1aSumBytes,0x0046AB70,function
 CoreChecksumWords,0x0046AB80,function

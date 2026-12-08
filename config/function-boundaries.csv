@@ -2161,7 +2161,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046A9F0,0x0046A9F4,reviewed,high,core-timer-clear-flag0-boundary,Attested 5-byte span 0x0046A9F0..0x0046A9F4 before 0xCC padding.
 0x0046AA00,0x0046AA11,reviewed,high,core-timer-reset-scale-boundary,Attested 18-byte span 0x0046AA00..0x0046AA11 before 0xCC padding.
 0x0046AA20,0x0046AA80,reviewed,high,zun-timer-add-boundary,Complete 97-byte body with two returns between padding.
-0x0046AA90,0x0046AAE9,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0046AA90..0x0046AAE9 (90 bytes) ends with ret; then padding-then-start 0x0046AAF0; WEAK: no call, jump, pointer or vtable reference found"
+0x0046AA90,0x0046AAE9,reviewed,high,core-timer-advance-boundary,Complete 90B owner
 0x0046AAF0,0x0046AAF5,reviewed,high,core-timer-get-scale-boundary,Attested 6-byte span 0x0046AAF0..0x0046AAF5 before 0xCC padding.
 0x0046AB00,0x0046AB61,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046AB00..0x0046AB61 (98 bytes) ends with ret; then padding-then-start 0x0046AB70; WEAK: no call, jump, pointer or vtable reference found"
 0x0046AB70,0x0046AB7C,reviewed,high,engine-wave-1a-sum-bytes-boundary,0x0046ab70:13

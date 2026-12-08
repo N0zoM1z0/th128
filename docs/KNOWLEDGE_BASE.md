@@ -23903,3 +23903,18 @@ check reads `this->vertexCursor + segments + 1` before the local `v` is
 declared. That gives `lea [esi + eax + 0x14]`; checking through `v` gives
 `[eax + esi]`. Near twins left: `Ow2StampReplayStage` (`0x004415A0`, one global
 load order) and `CoreTimer::Advance` (`0x0046AA90`, register swap).
+
+### Timer advance and replay stamp: two near twins closed
+
+TH128 / VC10 RTM `/GL`:
+- `CoreTimer::Advance` (`0x0046AA90`) swapped EDX/ECX until it was written
+  with a single `return current;`, with `++current` / `current =
+  (int)subFrame` on both branches. An early `return cur` from a local makes
+  VC10 keep `current` in ECX. All 19 consumer units of `CoreMathHelpers.cpp`
+  replay exactly.
+- `Ow2StampReplayStage` (`0x004415A0`) needed the real escaped
+  `g_RibGameState` (`score`, `stageNum`) in place of the `g_Ow2Game` stub;
+  only then is the score load scheduled before the frame-stats load.
+- Not solved: `SpResetSupervisor` (`0x00436210`) stores `flags |= 0x4240` as
+  load/or/store. Single `|=`, three `|=`, bitfields and a pointer form all
+  give `or [mem], imm`, and no exact unit has the load/or/store form.

@@ -1754,6 +1754,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046A970,MenuCursor::Move,121,exact,100.00,menu-cursor-move,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind an independent three-call probe; current receipts; no fields; zero byte differences.
 0x0046A9F0,CoreTimer::ClearFlag0,5,exact,100.00,core-timer-clear-flag0,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046AA00,CoreTimer::ResetScale,18,exact,100.00,core-timer-reset-scale,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0046AA90,CoreTimer::Advance,90,exact,100.00,core-timer-advance,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0046AAF0,CoreTimer::GetScale,6,exact,100.00,core-timer-get-scale,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046AB70,Ew1aSumBytes,13,exact,100.00,engine-wave-1a-sum-bytes,linked-pe cold replay exact match (13B)
 0x0046AB80,CoreChecksumWords,116,exact,100.00,core-checksum-words,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

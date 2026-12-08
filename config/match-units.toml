@@ -43848,3 +43848,21 @@ linkages = [
   { offset = 64, type = "DIR32", symbol = "__real@4059000000000000", target = 0x004A6590 },
   { offset = 107, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 84 },
 ]
+
+[units.core-timer-advance]
+artifact_kind = "linked-pe"
+source = "src/CoreMathHelpers.cpp"
+support_sources = ["probes/core-math-helpers-context.cpp"]
+output_dir = "build/match-linked/CoreMathHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CoreMathHelpersProbe@48"
+functions = ["CoreTimer::Advance"]
+symbol = "?Advance@CoreTimer@@QAEHXZ"
+target_address = 0x0046AA90
+size = 90
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A6698 },
+  { offset = 29, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004A6694 },
+  { offset = 48, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 79, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+]

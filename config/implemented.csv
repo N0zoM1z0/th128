@@ -541,6 +541,7 @@ CoreMotionState::ApplyPosition
 CoreMotionState::QuantizePosition
 CoreMotionState::StepPosition
 CoreMotionState::UpdateVelocity
+CoreTimer::Advance
 CoreTimer::ClearFlag0
 CoreTimer::GetScale
 CoreTimer::ResetScale
