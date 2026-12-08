@@ -964,6 +964,7 @@ th128::Ow20CurveInterval::SampleFromPrevious,0x004301A0,function
 th128::SampleCurveAt,0x004304F0,function
 th128::Ow20LaserTwoVm::Slot05,0x00430570,function
 th128::Ow20LaserTwoVm::Slot01,0x004308D0,function
+th128::LaserCurveMotion::AngularStep,0x00431210,function
 LaserB::MoveStep,0x004312A0,function
 Laser::TickFade,0x00431390,function
 LmLaserLine::GetSubPlus234,0x00432010,function
