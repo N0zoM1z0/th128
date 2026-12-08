@@ -23963,7 +23963,11 @@ With 4-byte packing all header offsets match the target
   CRT `vsprintf`. The same callee without the forwarding gives `-8`. So
   VC10 asks callers for 64-byte alignment when a varargs double reaches an
   opaque `va_list` consumer, and it does so whether the forwarding callee is
-  LTCG IR or a normal object. The open
+  LTCG IR or a normal object.
+- Profiles: `/O1` and `/O2 /Os` drop the request (no `and esp`), while
+  `/Ox` and both usual game profiles keep it. But `/Os` also switches to
+  size idioms (`dec eax; dec eax` for the original's `sub eax, 2`), so the
+  original is not a size-optimized TU. The open
   question is what about the call into `CreateTextF` makes VC10 request
   64-byte alignment in these callers when the target's request was at most
   8.
