@@ -188,7 +188,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00407490,0x00407543,reviewed,high,cbd-reg-407490-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00407550,0x004076F0,reviewed,high,gcw_enemy_flag_mgr_cleanup-boundary,confirmed
 0x00407700,0x0040776B,reviewed,high,bomb-state-factory-boundary,"Full 0x00407700..0x0040776B; caller at 0x004262A8, no external interior reference, adjacent INT3 padding. .analysis/bomb-state/callback-review.txt."
-0x00407770,0x00407784,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00407770..0x00407784 (21 bytes) ends with ret; then padding-then-start 0x00407790; WEAK: no call, jump, pointer or vtable reference found"
+0x00407770,0x00407784,reviewed,high,gcw-delete-enemy-flag-manager-boundary,Complete 21B owner; no remaining caller
 0x00407790,0x004077D5,reviewed,high,bomb-state-tick-boundary,Complete 0x00407790..0x004077D5; callback address at 0x004074D0; no external interior reference and following INT3 padding. .analysis/bomb-state/callback-review.txt.
 0x004077E0,0x004077E5,reviewed,high,bullet-ret1-4077e0-boundary,target-exact
 0x004077F0,0x0040780A,reviewed,medium,bomb-global-destroy-boundary,"Full 0x004077F0..0x0040780A; INT3 neighbors, no external interior or known incoming references. .analysis/vector-last-neighbor.txt."
@@ -773,8 +773,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F800,0x0041F855,reviewed,high,ow19-owner-register-draw-boundary,target-exact
 0x0041F860,0x0041F8BE,reviewed,high,csb_fog_mgr_dtor-boundary,Direct target extent
 0x0041F8C0,0x0041F948,reviewed,high,cbe-create-41f8c0-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
-0x0041F950,0x0041F962,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041F950..0x0041F962 (19 bytes) ends with ret; then padding-then-start 0x0041F970; WEAK: no call, jump, pointer or vtable reference found"
-0x0041F970,0x0041F98C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0041F970..0x0041F98C (29 bytes) ends with ret; then padding-then-start 0x0041F990; WEAK: no call, jump, pointer or vtable reference found"
+0x0041F950,0x0041F962,reviewed,high,csb-delete-fog-manager-boundary,Complete 19B owner; no remaining caller
+0x0041F970,0x0041F98C,reviewed,high,csb-destroy-fog-manager-boundary,Complete 29B owner; no remaining caller
 0x0041F990,0x0041FA8F,reviewed,high,post-present-timing-update-boundary,"Complete 256-byte contiguous owner; reviewed entry, neighbors and all interior references; no external interior references or owned tables; all 8 reviewed fields declared."
 0x0041FA90,0x0041FB66,reviewed,high,aligned-fps-counter-draw-boundary,target-exact
 0x0041FB70,0x0041FB76,reviewed,high,gm-fps-draw-hook-boundary,Verified exact VC10 /GL linked-pe extent

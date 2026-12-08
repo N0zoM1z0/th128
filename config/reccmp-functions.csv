@@ -175,6 +175,7 @@ BombState::BombState,0x00407460,function
 CbdReg407490,0x00407490,function
 GcwEnemyFlagMgr::Cleanup,0x00407550,function
 CreateBombState,0x00407700,function
+th128::DeleteEnemyFlagManager,0x00407770,function
 TickBombState,0x00407790,function
 BulletRet1A,0x004077E0,function
 DestroyBombGlobal,0x004077F0,function
@@ -691,6 +692,8 @@ GmFpsCounter::GmFpsCounter,0x0041F7E0,function
 Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function
 CbeCreate41f8c0,0x0041F8C0,function
+th128::DeleteFogManager,0x0041F950,function
+th128::DestroyFogManager,0x0041F970,function
 UpdatePostPresentTiming,0x0041F990,function
 GmFpsCounterDraw,0x0041FA90,function
 GmFpsCounter::DrawHook,0x0041FB70,function

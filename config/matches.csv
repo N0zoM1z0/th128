@@ -166,6 +166,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407490,CbdReg407490,180,exact,100.00,cbd-reg-407490,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00407550,GcwEnemyFlagMgr::Cleanup,417,exact,100.00,gcw_enemy_flag_mgr_cleanup,Canonical VC10 /GL cold complete 417B owner and all 42 fields; real DeleteVm provider call identities; zero differences. .analysis/bomb-provider-delete/canonical-replay.log
 0x00407700,CreateBombState,108,exact,100.00,bomb-state-factory,Canonical affected VC10 /GL cold complete owner and exhaustive fields after Bomb layout adoption; zero differences. .analysis/bomb-activate/canonical-replay.log
+0x00407770,th128::DeleteEnemyFlagManager,21,exact,100.00,gcw-delete-enemy-flag-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00407790,TickBombState,70,exact,100.00,bomb-state-tick,Canonical affected VC10 /GL cold complete owner and exhaustive fields after Bomb layout adoption; zero differences. .analysis/bomb-activate/canonical-replay.log
 0x004077E0,BulletRet1A,6,exact,100.00,bullet-ret1-4077e0,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004077F0,DestroyBombGlobal,27,exact,100.00,bomb-global-destroy,Canonical VC10 /GL cold linked comparison: full 27B PDB owner and exhaustive three-field replay; zero differences. .analysis/bomb-provider-delete/canonical-replay.log
@@ -629,6 +630,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F800,Owner::RegisterDraw,86,exact,100.00,ow19-owner-register-draw,linked-pe cold replay exact match (86B)
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0041F8C0,CbeCreate41f8c0,137,exact,100.00,cbe-create-41f8c0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
+0x0041F950,th128::DeleteFogManager,19,exact,100.00,csb-delete-fog-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0041F970,th128::DestroyFogManager,29,exact,100.00,csb-destroy-fog-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F990,UpdatePostPresentTiming,256,exact,100.00,post-present-timing-update,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary TU; complete 256-byte PDB owner and all 8 reviewed address fields replayed by compare-linked-function.py; current cold receipt; .analysis/post-present-timing-final-canonical.json.
 0x0041FA90,GmFpsCounterDraw,215,exact,100.00,aligned-fps-counter-draw,linked-pe cold replay exact match (215B)
 0x0041FB70,GmFpsCounter::DrawHook,7,exact,100.00,gm-fps-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp

@@ -1658,6 +1658,8 @@ th128::DebugMenuLoadThread
 th128::DeleteChain
 th128::DeleteDebugBulletPool
 th128::DeleteDebugItemPool
+th128::DeleteEnemyFlagManager
+th128::DeleteFogManager
 th128::DeleteHelpInf
 th128::DeleteIceObj
 th128::DeletePauseOrReplay
@@ -1666,6 +1668,7 @@ th128::DestroyChainInPlace
 th128::DestroyDebugBullets
 th128::DestroyDebugItems
 th128::DestroyEndingLifetimeOwner
+th128::DestroyFogManager
 th128::DestroyIceObj
 th128::DestroyLaserManager
 th128::DestroyLoadingScreenThreadInPlace
