@@ -855,11 +855,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0042A820,LmLaserMgr::CancelAll,47,exact,100.00,LmLaserMgr_CancelAll,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042A850,LmLaserMgr::CheckAll30,56,exact,100.00,LmLaserMgr_CheckAll30,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042ABD0,ZcaGetBulletParam32,54,exact,100.00,zca-get-bullet-param32,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
+0x0042B8A0,th128::LaserLineBurst::BurstStep,378,exact,100.00,laser-line-burst-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042BA20,LaserA::MoveStep,231,exact,100.00,ow18-laser-move-step-a,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0042C170,LmRet0_42C170,3,exact,100.00,LmRet0_42C170,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042DB90,LmRet0_42DB90,3,exact,100.00,LmRet0_42DB90,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00431090,th128::LaserCurveBurst::BurstStep,378,exact,100.00,laser-curve-burst-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00431210,th128::LaserCurveMotion::AngularStep,140,exact,100.00,laser-curve-angular-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004312A0,LaserB::MoveStep,231,exact,100.00,ow18-laser-move-step-b,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x00431390,Laser::TickFade,57,exact,100.00,ow18-laser-tick-fade,linked-pe cold replay exact match (57B)

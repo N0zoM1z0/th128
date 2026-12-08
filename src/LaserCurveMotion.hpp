@@ -20,7 +20,30 @@ struct LaserCurveMotion
     float angularVelocity;              // +0x12C
     unsigned char unknown130[0x148 - 0x130];
     int angularDuration;                // +0x148
-    unsigned char unknown14C[0x598 - 0x14C];
+    unsigned char unknown14C[0x15C - 0x14C];
+    ZunTimer burstTimer;                // +0x15C
+    float burstSpeed;                   // +0x170
+    float burstTurn;                    // +0x174
+    unsigned char unknown178[0x190 - 0x178];
+    int burstInterval;                  // +0x190
+    int burstLimit;                     // +0x194
+    int burstCount;                     // +0x198
+    unsigned char unknown19C[0x598 - 0x19C];
     unsigned int flags;                 // +0x598
+};
+
+// Line and curve lasers share the timed burst step in vtable slot 16; only
+// the burst sound slot differs between the two layouts.
+struct LaserLineBurst : LaserCurveMotion
+{
+    unsigned char unknown59C[0x910 - 0x59C];
+    int burstSound;                     // +0x910
+    virtual int BurstStep();            // 0x0042B8A0
+};
+struct LaserCurveBurst : LaserCurveMotion
+{
+    unsigned char unknown59C[0x908 - 0x59C];
+    int burstSound;                     // +0x908
+    virtual int BurstStep();            // 0x00431090
 };
 }

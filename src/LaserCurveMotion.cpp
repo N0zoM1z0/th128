@@ -1,5 +1,6 @@
 #include "LaserCurveMotion.hpp"
 #include "AngleMath.hpp"
+#include "SoundManager.hpp"
 
 #include <stddef.h>
 
@@ -18,5 +19,63 @@ int LaserCurveMotion::AngularStep()
     velocity.SetPolarXY(heading, speed);
     angularTimer.Increment();
     return 0;
+}
+
+namespace {
+__forceinline void ResetBurstTimer(ZunTimer &timer)
+{
+    timer.Initialize();
+    timer.currentF = 0.0f;
+    timer.current = 0;
+    timer.previous = -1;
+}
+
+__forceinline void AdvanceBurstTimer(ZunTimer &timer)
+{
+    timer.previous = timer.current;
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
+        ++timer.current;
+        timer.currentF = (float)((double)timer.currentF + 1.0);
+    } else {
+        timer.currentF = *timer.gameSpeed + timer.currentF;
+        timer.current = (int)timer.currentF;
+    }
+}
+
+// Fire one burst when the interval elapses; otherwise slow down toward it.
+template <class Laser>
+__forceinline int StepBurst(Laser *laser)
+{
+    int interval = laser->burstInterval;
+    float speed;
+    if (laser->burstTimer.current >= interval) {
+        if (laser->burstSound >= 0)
+            g_SoundManager.PlaySfx(laser->burstSound);
+        ++laser->burstCount;
+        laser->heading += laser->burstTurn;
+        speed = laser->speed = laser->burstSpeed;
+        ResetBurstTimer(laser->burstTimer);
+        if (laser->burstCount >= laser->burstLimit) {
+            laser->velocity.SetPolarXY(laser->heading, speed);
+            laser->flags &= ~0x10U;
+            return 1;
+        }
+    } else {
+        speed = laser->speed - laser->burstTimer.currentF * laser->speed / interval;
+    }
+    laser->velocity.SetPolarXY(laser->heading, speed);
+    AdvanceBurstTimer(laser->burstTimer);
+    return 0;
+}
+}
+
+int LaserLineBurst::BurstStep()
+{
+    return StepBurst(this);
+}
+
+int LaserCurveBurst::BurstStep()
+{
+    return StepBurst(this);
 }
 }

@@ -23639,3 +23639,20 @@ declaration used by the exact pool destructors and `#include <new>` (whose
 all fields; only the receiver register differs (EDI instead of EBX, with
 the target saving EDI after the first loop). A local `PrReplayList` view
 pointer or a shared loop index does not change the choice.
+
+### Laser vtable slots: virtual view structs and the timer-add operand order
+
+Laser slot overrides can be reconstructed without touching the shared
+`LaserDataInf` headers: a small view struct whose method is `virtual` (the
+probe constructs a local instance) keeps the target's ECX thiscall, and
+fields are laid out by offset (`src/LaserCurveMotion.hpp`). Exact so far:
+curve slot 15 (`0x00431210`, angular acceleration; the bullet
+`StepExFlag8` body with `SetPolarXY` left as a standard anchor) and slot 16
+of both line and curve lasers (`0x0042B8A0`, `0x00431090`, 378 B each), a
+timed burst that plays the burst sound, turns, resets the speed and the
+inline timer, and decays the speed between bursts. The two slot-16 copies
+differ only in the sound field (`+0x910` line, `+0x908` curve), handled by a
+template over the two layouts. The inline timer advance needed
+`currentF = *gameSpeed + currentF` (not `currentF + *gameSpeed` or `+=`):
+only that spelling loads `currentF` first and also keeps the burst speed in
+its `[ebp-4]` home across the timer reset.

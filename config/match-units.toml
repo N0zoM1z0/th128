@@ -42561,7 +42561,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserCurveMotion.cpp"
 inputs = ["src/LaserCurveMotion.hpp"]
-support_sources = ["probes/laser-curve-motion-context.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp"]
+support_sources = ["probes/laser-curve-motion-context.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp"]
 output_dir = "build/match-linked/LaserCurveMotion"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "LaserCurveMotionProbe@4"
@@ -42575,4 +42575,51 @@ linkages = [
   { offset = 91, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 118, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
   { offset = 129, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+]
+
+[units.laser-line-burst-step]
+artifact_kind = "linked-pe"
+source = "src/LaserCurveMotion.cpp"
+inputs = ["src/LaserCurveMotion.hpp"]
+support_sources = ["probes/laser-curve-motion-context.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp"]
+output_dir = "build/match-linked/LaserCurveMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserCurveMotionProbe@4"
+functions = ["th128::LaserLineBurst::BurstStep"]
+symbol = "?BurstStep@LaserLineBurst@th128@@UAEHXZ"
+target_address = 0x0042B8A0
+size = 378
+linkages = [
+  { offset = 39, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 126, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 196, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 256, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 282, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A6698 },
+  { offset = 295, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004A6694 },
+  { offset = 317, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 361, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+]
+
+
+[units.laser-curve-burst-step]
+artifact_kind = "linked-pe"
+source = "src/LaserCurveMotion.cpp"
+inputs = ["src/LaserCurveMotion.hpp"]
+support_sources = ["probes/laser-curve-motion-context.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp"]
+output_dir = "build/match-linked/LaserCurveMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserCurveMotionProbe@4"
+functions = ["th128::LaserCurveBurst::BurstStep"]
+symbol = "?BurstStep@LaserCurveBurst@th128@@UAEHXZ"
+target_address = 0x00431090
+size = 378
+linkages = [
+  { offset = 39, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 126, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 196, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 256, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 282, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x004A6698 },
+  { offset = 295, type = "DIR32", symbol = "__real@3f8147ae", target = 0x004A6694 },
+  { offset = 317, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 361, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]

@@ -1794,7 +1794,9 @@ th128::InitializeEndingOwner
 th128::InitializeGuiResources
 th128::InitializeRegisteredSupervisor
 th128::Iw1Item::CollectPoint
+th128::LaserCurveBurst::BurstStep
 th128::LaserCurveMotion::AngularStep
+th128::LaserLineBurst::BurstStep
 th128::LdCreateProcessAndWait
 th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadDebugMenuScript
