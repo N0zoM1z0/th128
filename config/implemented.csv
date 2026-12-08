@@ -1898,6 +1898,8 @@ th128::SmwSoundMgr::OpenBgmByName
 th128::SoundEffectSlotView::LoadSoundEffectSlot
 th128::SoundPlayView::Play
 th128::SoundResumeView::ResumePaused
+th128::SoundTestMenu::OnTick
+th128::SoundTestMenu::Update
 th128::StageFogStep::Step
 th128::StartAvailableFreezePulse
 th128::StartGuiDialog

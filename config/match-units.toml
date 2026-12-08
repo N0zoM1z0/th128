@@ -41640,3 +41640,55 @@ linkages = [
   { offset = 261, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A35EC },
   { offset = 322, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
 ]
+
+[units.sound-test-menu-update]
+frontier = true # 374/378B; LTCG passes the menu in ESI instead of EAX, so the member adapter cannot tail-call and EDI is saved early
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenu.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/InputBatch1.hpp"]
+support_sources = ["probes/sound-test-menu-context.cpp", "src/MenuCursor.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/InputBatch1.cpp"]
+output_dir = "build/match-linked/SoundTestMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SoundTestMenuProbe@16"
+functions = ["th128::SoundTestMenu::Update"]
+symbol = "?Update@SoundTestMenu@th128@@QAEHXZ"
+target_address = 0x00443690
+size = 378
+linkages = [
+  { offset = 139, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 147, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 159, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 167, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 175, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 187, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 208, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 227, type = "DIR32", symbol = "?g_Sp4D33F8@@3IA", target = 0x004D33F8 },
+  { offset = 244, type = "DIR32", symbol = "?g_Sp4D33C0@@3HA", target = 0x004D33C0 },
+  { offset = 266, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 274, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 289, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 297, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 305, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 320, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 326, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 343, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 349, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 366, type = "REL32", symbol = "?StopSfx@SoundManager@@QAEXH@Z", target = 0x00458590 },
+]
+
+[units.sound-test-menu-on-tick]
+frontier = true # 10/7B; the target tail-calls Update with the menu in EAX
+artifact_kind = "linked-pe"
+source = "src/SoundTestMenu.cpp"
+inputs = ["src/SoundTestMenu.hpp", "src/InputBatch1.hpp"]
+support_sources = ["probes/sound-test-menu-context.cpp", "src/MenuCursor.cpp", "src/SoundManager.cpp", "probes/sound-manager-context.cpp", "src/InputBatch1.cpp"]
+output_dir = "build/match-linked/SoundTestMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SoundTestMenuProbe@16"
+functions = ["th128::SoundTestMenu::OnTick"]
+symbol = "?OnTick@SoundTestMenu@th128@@QAEHXZ"
+target_address = 0x004438F0
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?Update@SoundTestMenu@th128@@QAEHXZ", target = 0x00443690 },
+]

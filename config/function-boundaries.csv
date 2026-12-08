@@ -1454,9 +1454,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00443600,0x00443643,reviewed,high,clean-small-wave-d-create-score-mgr-boundary,0x00443600:68
 0x00443650,0x00443661,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443650..0x00443661 (18 bytes) ends with ret; then padding-then-start 0x00443670; WEAK: no call, jump, pointer or vtable reference found"
 0x00443670,0x00443681,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443670..0x00443681 (18 bytes) ends with ret; then padding-then-start 0x00443690; WEAK: no call, jump, pointer or vtable reference found"
-0x00443690,0x00443809,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs jmpx1; descent body 0x00443690..0x00443809 (378 bytes) ends with ret; then padding-then-start 0x00443810
+0x00443690,0x00443809,reviewed,high,sound-test-menu-update-boundary,Complete 378B target owner; sole caller the 0x004438F0 chain adapter
 0x00443810,0x004438EB,reviewed,high,aligned-sound-test-draw-boundary,target-exact
-0x004438F0,0x004438F6,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004438F0..0x004438F6 (7 bytes) ends with jmp; then padding-then-start 0x00443900
+0x004438F0,0x004438F6,reviewed,high,sound-test-menu-on-tick-boundary,"Complete 7B owner (mov eax, ecx; jmp Update); address registered at 0x00443473"
 0x00443900,0x00443909,reviewed,high,aligned-sound-test-draw-hook-boundary,target-exact
 0x00443910,0x00443910,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443910..0x00443910 (1 bytes) ends with ret; then padding-then-start 0x00443920; WEAK: no call, jump, pointer or vtable reference found"
 0x00443920,0x00443957,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443920..0x00443957 (56 bytes) ends with ret; then padding-then-start 0x00443960; WEAK: no call, jump, pointer or vtable reference found"

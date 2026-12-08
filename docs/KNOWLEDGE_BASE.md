@@ -23559,3 +23559,19 @@ instead of reusing EAX), and give the probe one runtime-delta
 `MenuCursor::Move` call so the real cursor keeps its pushed delta. The
 inline `strcpy`/`strcmp` and their aligned loops come from `/O2`; the
 probe-local `Set`/`Move` copies in the untracked draft are not needed.
+
+### Sound-test menu: EAX receiver behind a member tail-call adapter
+
+`SoundTestMenu::Update` (`0x00443690`, 378 B) and its registered 7 B chain
+adapter `SoundTestMenu::OnTick` (`0x004438F0`, `mov eax, ecx; jmp Update`)
+are source frontiers in `src/SoundTestMenu.cpp`. Update initializes the row
+(count 2) and sound (count 76) cursors with the ternary clamp, falls into
+row selection (`0x20` moves +1 before `0x10` moves -1), auditions
+`PlaySfx(sound)` / `StopSfx(sound)` on row 0, and on row 1 sets
+`g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1) | 2`. The candidate is 374/378 B:
+in every tried shape (member adapter through a member pointer, free
+`__fastcall`, `__stdcall` and plain free bodies) LTCG gives Update an ESI
+receiver, so the adapter becomes a 10 B push/call/pop and Update loses the
+target's `push esi; mov esi, eax` and late EDI save. The only exact
+analogue, `AnmManager::OnTickUiCallback -> UpdateUiVms`, has an aligned
+callee frame; what makes C2 choose EAX for a frameless callee is open.
