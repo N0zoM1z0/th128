@@ -23944,5 +23944,9 @@ With 4-byte packing all header offsets match the target
     two-case switch;
   - `/fp:fast`, `/fp:precise /GS-` and `/Ob1` do not change it.
   So the rebuild's callee asks for 64-byte alignment, while the original's
-  asks for no more than the 8 its dispatcher provides. The trigger inside
-  the full case-2 body is not identified yet.
+  asks for no more than the 8 its dispatcher provides.
+- Inside case 2: removing the `(double)slowRate` vararg removes the
+  alignment, while removing `_localtime64` does not. Both builds reuse the
+  `_localtime64` argument slot for the double (`push eax; call;
+  push ecx; fstp qword [esp]`), so the 64-byte request is not the
+  argument-push shape itself. Still open.
