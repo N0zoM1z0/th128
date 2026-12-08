@@ -596,8 +596,11 @@ EmSub1098B::EmSub1098B,0x00415480,function
 EmRet0_415610,0x00415610,function
 EmRet0_415620,0x00415620,function
 EmEnemyMgr::EnableBoth,0x00415630,function
+EmEnemyMgrDtor,0x00415660,function
 EmSub1098B::DestroySelf,0x004157E0,function
 EmSub1098B::~EmSub1098B,0x00415810,function
+EmEnemyMgr::DestroySelf,0x004158B0,function
+EmEnemyMgr::DestroyGlobal,0x004158D0,function
 EmRet1_415A10,0x00415A10,function
 EmRet1_415A60,0x00415A60,function
 CbnEnemy::~CbnEnemy,0x00415EC0,function

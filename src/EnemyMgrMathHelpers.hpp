@@ -82,7 +82,7 @@ struct EmEnemyMgr
     EmChainElem *drawElem;                      // +0x0C
     unsigned char pad10[0xB0 - 0x10];
     unsigned int timerFlagsB0;                  // +0xB0
-    unsigned int padB4;                         // +0xB4
+    struct EmSub1098B *scriptB4;                // +0xB4, script file registry
     EmListNode *headB8;                         // +0xB8
     EmListNode *tailBC;                         // +0xBC
     int countC0;                                // +0xC0
@@ -103,7 +103,9 @@ typedef char EmEnemyMgrSizeCheck[(sizeof(EmEnemyMgr) == 0xCC) ? 1 : -1];
 struct EmSub1098B
 {
     void *vtbl;                                 // +0x00
-    unsigned char pad04[0x8C - 0x04];
+    int fileCount;                              // +0x04
+    int subCount;                               // +0x08
+    void *files[32];                            // +0x0C
     void *buf8C;                                // +0x8C
     unsigned char pad90[0x1090 - 0x90];
     int field1090;                              // +0x1090

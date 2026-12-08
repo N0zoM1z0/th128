@@ -42902,3 +42902,82 @@ size = 21
 linkages = [
   { offset = 15, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
 ]
+
+[units.em-enemy-mgr-dtor]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-cleanup-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/Chain.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EnemyMgrCleanup"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrCleanupProbe@4"
+functions = ["EmEnemyMgrDtor"]
+symbol = "?EmEnemyMgrDtor@@YAXPAUEmEnemyMgr@@@Z"
+target_address = 0x00415660
+size = 384
+linkages = [
+  { offset = 13, type = "REL32", symbol = "?ClearEnemyControl@th128@@YGXPAUEnemyClearManager@1@@Z", target = 0x00410EA0 },
+  { offset = 22, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 32, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 43, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 49, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 55, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 64, type = "REL32", symbol = "?CbcChainCut@@YIXPAUCbcChain@@PAUCbcChainElem@@@Z", target = 0x004686D0 },
+  { offset = 70, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 81, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 87, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 93, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 102, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 112, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 123, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 129, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 135, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 144, type = "REL32", symbol = "?CbcChainCut@@YIXPAUCbcChain@@PAUCbcChainElem@@@Z", target = 0x004686D0 },
+  { offset = 150, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 161, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 167, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 173, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 207, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 243, type = "DIR32", symbol = "?g_EmVtbl4A26DC@@3PAXA", target = 0x004A26DC },
+  { offset = 253, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 272, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 316, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 331, type = "REL32", symbol = "?Release@AnmResource@@QAEXXZ", target = 0x00465F60 },
+  { offset = 339, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 371, type = "DIR32", symbol = "?g_EmEnemyMgr@@3PAUEmEnemyMgr@@A", target = 0x004B8948 },
+]
+
+[units.em-enemy-mgr-destroy-self]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-cleanup-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/Chain.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EnemyMgrCleanup"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrCleanupProbe@4"
+functions = ["EmEnemyMgr::DestroySelf"]
+symbol = "?DestroySelf@EmEnemyMgr@@QAEPAU1@XZ"
+target_address = 0x004158B0
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?EmEnemyMgrDtor@@YAXPAUEmEnemyMgr@@@Z", target = 0x00415660 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+[units.em-enemy-mgr-destroy-global]
+artifact_kind = "linked-pe"
+source = "src/EnemyMgrMathHelpers.cpp"
+support_sources = ["probes/enemy-mgr-cleanup-context.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/Chain.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EnemyMgrCleanup"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyMgrCleanupProbe@4"
+functions = ["EmEnemyMgr::DestroyGlobal"]
+symbol = "?DestroyGlobal@EmEnemyMgr@@SAXXZ"
+target_address = 0x004158D0
+size = 29
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EmEnemyMgr@@3PAUEmEnemyMgr@@A", target = 0x004B8948 },
+  { offset = 14, type = "REL32", symbol = "?EmEnemyMgrDtor@@YAXPAUEmEnemyMgr@@@Z", target = 0x00415660 },
+  { offset = 20, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]

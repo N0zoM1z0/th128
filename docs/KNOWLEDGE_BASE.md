@@ -23678,3 +23678,22 @@ this pattern: CsbFogMgr (`0x0041F950`/`0x0041F970`), GcwEnemyFlagMgr
 callback) and `AsciiSupervisorMini::SetViewport2D` (`0x004071C0`).
 Remaining: the enemy manager pair `0x004158B0`/`0x004158D0` waits on its
 unreconstructed callee `0x00415660`.
+
+### Enemy manager teardown: a zero-based slot loop gives the countdown
+
+TH128 / VC10 RTM `/GL`: `EmEnemyMgrDtor` (`0x00415660`, 384 B, EAX receiver)
+plus `EmEnemyMgr::DestroySelf`/`DestroyGlobal` (`0x004158B0`/`0x004158D0`)
+are exact in `src/EnemyMgrMathHelpers.cpp` (family
+`build/match-linked/EnemyMgrCleanup`, with `AnmResource.cpp`, `AnmManager.cpp`
+and `Chain.cpp` linked so `Release` keeps its EDI receiver). The body is
+`ClearEnemyControl`, two supervisor-locked `CbcChainCut`s, freeing the 32
+script files and the inlined `~EmSub1098B` registry, then releasing ANM slots
+8..15. The original's slot loop keeps a separate countdown in `[ebp-8]` beside
+the slot index in `[ebp-4]`. Only `for (i = 0; i < 8; ++i) { int slot = i + 8;
+if (slot >= 0 && (unsigned)slot < 38) ... }` produces it, and it also brings
+back the aligned free-loop head (`jmp` over padding). `for (i = 8; i < 16;
+++i)` uses an end-pointer exit test instead (61 normalized differences). The
+older stub copies `LwaEnemyMgr::~LwaEnemyMgr` and `GcwEnemyMgr::Cleanup` stay
+unmapped. The header gained typed `scriptB4`/`files[32]` fields
+(layout-neutral), and all 57 dependent exact units cold-replayed
+(`.analysis/claude-wave/em-header-replay.log`).

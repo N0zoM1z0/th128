@@ -735,9 +735,12 @@ EffZero34::Zero
 EmEnemyMgr::DamageInCircle
 EmEnemyMgr::DamageInCircle2
 EmEnemyMgr::DamageInColumn
+EmEnemyMgr::DestroyGlobal
+EmEnemyMgr::DestroySelf
 EmEnemyMgr::EmEnemyMgr
 EmEnemyMgr::EnableBoth
 EmEnemyMgr::FindNearest
+EmEnemyMgrDtor
 EmField5C::Set5C
 EmFloat28::Get28
 EmFloat28::Get2C

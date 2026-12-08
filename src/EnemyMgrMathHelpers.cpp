@@ -1,4 +1,8 @@
 #include "EnemyMgrMathHelpers.hpp"
+#include "ActorControl.hpp"
+#include "AnmResource.hpp"
+#include "Supervisor.hpp"
+#include "CleanBatchC.hpp"
 
 #include <stdlib.h>
 #include <string.h>
@@ -62,6 +66,49 @@ EmSub1098B::EmSub1098B()
 
 int EmRet0_415610() { return 0; }
 int EmRet0_415620() { return 0; }
+
+namespace {
+inline void CutEnemyEntry(Chain *chain, EmChainElem *entry)
+{
+    if (entry != NULL) {
+        g_Supervisor.EnterCriticalSection(0);
+        CbcChainCut(reinterpret_cast<CbcChain *>(chain),
+                    reinterpret_cast<CbcChainElem *>(entry));
+        g_Supervisor.LeaveCriticalSection(0);
+    }
+}
+}
+
+// 0x00415660: enemy manager teardown; clears the live enemies, cuts both
+// chain entries, frees the script registry and releases ANM slots 8..15.
+void EmEnemyMgrDtor(EmEnemyMgr *mgr)
+{
+    th128::ClearEnemyControl(reinterpret_cast<th128::EnemyClearManager *>(mgr));
+    CutEnemyEntry(g_Chain, mgr->calcElem);
+    CutEnemyEntry(g_Chain, mgr->drawElem);
+    for (int i = 0; i < 32; ++i) {
+        void *file = mgr->scriptB4->files[i];
+        if (file != NULL) {
+            free(file);
+        }
+    }
+    if (mgr->scriptB4 != NULL) {
+        delete mgr->scriptB4;
+    }
+    mgr->scriptB4 = NULL;
+    for (int i = 0; i < 8; ++i) {
+        int slot = i + 8;
+        if (slot >= 0 && (unsigned int)slot < 38) {
+            AnmResource **resource = &g_AnmManager->loadedAnms[slot];
+            if (*resource != NULL) {
+                (*resource)->Release();
+                delete *resource;
+                *resource = NULL;
+            }
+        }
+    }
+    g_EmEnemyMgr = NULL;
+}
 
 void EmEnemyMgr::EnableBoth()
 {
