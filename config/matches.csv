@@ -817,6 +817,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004281B0,IlTable20::GetRow1,10,exact,100.00,IlTable20_GetRow1,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004281C0,IlNoOp4281C0,1,exact,100.00,IlNoOp4281C0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004282A0,IlPlayerMgr::GetF7C,12,exact,100.00,IlPlayerMgr_GetF7C,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
+0x004282B0,th128::DebugMenuItemPool::DebugMenuItemPool,57,exact,100.00,debug-item-pool-ctor,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004282F0,IlItemEntry::IlItemEntry,40,exact,100.00,IlItemEntry_ctor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00428320,IlItemEntry::~IlItemEntry,63,exact,100.00,IlItemEntry_dtor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00428360,CbdReg428360,196,exact,100.00,cbd-reg-428360,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD

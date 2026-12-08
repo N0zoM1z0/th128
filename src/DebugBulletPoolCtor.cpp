@@ -9,4 +9,13 @@ DebugMenuBulletPool::DebugMenuBulletPool()
     memset(this, 0, sizeof(*this));
     g_DebugMenuBulletPool = this;
 }
+
+// 0x004282B0: out-of-line item pool constructor; constructs the 0x2CC
+// entries (EH vector constructor), clears the pool, marks it and publishes it.
+DebugMenuItemPool::DebugMenuItemPool()
+{
+    memset(this, 0, sizeof(*this));
+    flags |= 2;
+    g_DebugMenuItemPool = this;
+}
 }

@@ -21,6 +21,7 @@ struct DebugMenuItemPool {
     unsigned int unknown010;
     IlItemEntry entries[0x2CC];
     int unknown1CAB14, field1CAB18, unknown1CAB1C, field1CAB20;
+    DebugMenuItemPool();
     ~DebugMenuItemPool();
 };
 typedef char DebugMenuBulletResource[(offsetof(DebugMenuBulletPool, resource) == 0x8A7F9C) ? 1 : -1];

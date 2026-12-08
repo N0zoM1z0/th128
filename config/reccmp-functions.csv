@@ -905,6 +905,7 @@ IlTable20::GetRow1,0x004281B0,function
 IlNoOp4281C0,0x004281C0,function
 AnmResource::CreateUiVm,0x004281D0,function
 IlPlayerMgr::GetF7C,0x004282A0,function
+th128::DebugMenuItemPool::DebugMenuItemPool,0x004282B0,function
 IlItemEntry::IlItemEntry,0x004282F0,function
 IlItemEntry::~IlItemEntry,0x00428320,function
 CbdReg428360,0x00428360,function

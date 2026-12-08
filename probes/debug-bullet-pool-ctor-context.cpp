@@ -9,6 +9,7 @@ extern "C" th128::DebugMenuLifecycle *__stdcall BulletEntryLifecycleProbe(th128:
     th128::McwSoundTest *sound, ThreadInf *thread, EffPtrArray *array, ChainElem *entry, void *storage, MenuRegistration *registration, int count);
 extern "C" void *__stdcall DebugBulletPoolCtorProbe(void *storage, th128::DebugMenuBulletPool *bullets)
 {
+    new (bullets) th128::DebugMenuItemPool();
     BulletEntryLifecycleProbe(0, 0, 0, bullets, 0, 0, 0, 0, 0, 0, storage, 0, 1);
     return new (storage) th128::DebugMenuBulletPool();
 }

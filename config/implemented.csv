@@ -1660,6 +1660,7 @@ th128::DebugMenuBulletPool::DebugMenuBulletPool
 th128::DebugMenuBulletPool::Initialize
 th128::DebugMenuBulletPool::~DebugMenuBulletPool
 th128::DebugMenuDrawing::Draw
+th128::DebugMenuItemPool::DebugMenuItemPool
 th128::DebugMenuItemPool::~DebugMenuItemPool
 th128::DebugMenuLifecycle::DebugMenuLifecycle
 th128::DebugMenuLifecycle::ScalarDeletingDestructor

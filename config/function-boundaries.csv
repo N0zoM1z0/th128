@@ -961,7 +961,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004281C0,0x004281C0,reviewed,high,IlNoOp4281C0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x004281D0,0x0042829B,reviewed,high,help-resource-create-ui-vm-boundary,"Complete 204-byte owner 0x004281D0..0x0042829B; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
 0x004282A0,0x004282AB,reviewed,high,IlPlayerMgr_GetF7C-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
-0x004282B0,0x004282E8,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004282B0..0x004282E8 (57 bytes) ends with ret; then padding-then-start 0x004282F0; WEAK: no call, jump, pointer or vtable reference found"
+0x004282B0,0x004282E8,reviewed,high,debug-item-pool-ctor-boundary,Complete 57B owner; no remaining caller
 0x004282F0,0x00428317,reviewed,high,IlItemEntry_ctor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00428320,0x0042835E,reviewed,high,IlItemEntry_dtor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00428360,0x00428423,reviewed,high,cbd-reg-428360-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
