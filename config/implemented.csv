@@ -1900,6 +1900,7 @@ th128::ReplayManagerView::ReplayManagerView
 th128::ReplayManagerView::~ReplayManagerView
 th128::ReserveMenuVmCapture
 th128::ResetFramePlayerState
+th128::ResetSceneBackgroundObjects
 th128::ResetSceneViewOffset
 th128::RetireEnemyScriptGroup
 th128::RunGameThreadFrame

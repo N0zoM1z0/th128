@@ -43538,3 +43538,20 @@ linkages = [
   { offset = 4, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
   { offset = 21, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
 ]
+
+[units.scene-reset-background-objects]
+artifact_kind = "linked-pe"
+source = "src/SceneObjectReset.cpp"
+support_sources = ["probes/scene-object-reset-context.cpp", "src/AnmVmScript.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/SceneObjectReset"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SceneObjectResetProbe@4"
+functions = ["th128::ResetSceneBackgroundObjects"]
+symbol = "?ResetSceneBackgroundObjects@th128@@YAXXZ"
+target_address = 0x00406350
+size = 241
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_SceneFlashOwner@th128@@3PAUSceneFlashOwner@1@A", target = 0x004B8928 },
+  { offset = 137, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 153, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+]
