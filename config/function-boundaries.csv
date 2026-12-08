@@ -1500,7 +1500,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444E30,0x00444E44,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x00444E30..0x00444E44 (21 bytes) ends with ret; then padding-then-start 0x00444E50; WEAK: no call, jump, pointer or vtable reference found"
 0x00444E50,0x00444E64,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00444E50..0x00444E64 (21 bytes) ends with ret; then padding-then-start 0x00444E70; WEAK: no call, jump, pointer or vtable reference found"
 0x00444E70,0x00444E7D,reviewed,high,ow14-stop-title-vm-boundary,target-exact
-0x00444E80,0x00444EFB,reviewed,high,bdesc-exact,start padding; refs callx24; descent body 0x00444E80..0x00444EFB (124 bytes) ends with jmp; then padding-then-start 0x00444F00; 1 filler hole(s)
+0x00444E80,0x00444EFB,reviewed,high,title-set-child-frame-boundary,Complete 124B owner; 24 callers
 0x00444F00,0x00444F70,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00444F00..0x00444F70 (113 bytes) ends with ret; then padding-then-start 0x00444F80; 1 filler hole(s)
 0x00444F80,0x00444F94,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00444F80..0x00444F94 (21 bytes) ends with ret; then padding-then-start 0x00444FA0; WEAK: no call, jump, pointer or vtable reference found"
 0x00444FA0,0x00445002,reviewed,high,ow6-title-set-child-visible-boundary,target-exact

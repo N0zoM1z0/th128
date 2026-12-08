@@ -1364,6 +1364,7 @@ TitleMenu::StopAndClearVm,0x00444E10,function
 th128::UpdateTitleVmWithInterrupt2,0x00444E30,function
 th128::UpdateTitleVmWithInterrupt3,0x00444E50,function
 TitleMenu::StopVm,0x00444E70,function
+th128::TitleMenuChildVms::SetChildFrame,0x00444E80,function
 th128::FindTitleChildId,0x00444F80,function
 TitleMenu::SetChildVisible,0x00444FA0,function
 TitleMenu::ClearChildVisible,0x00445010,function

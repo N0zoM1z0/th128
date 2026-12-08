@@ -43642,3 +43642,20 @@ linkages = [
   { offset = 84, type = "REL32", symbol = "??1LwaLaserMgr@th128@@QAE@XZ", target = 0x00429FB0 },
   { offset = 90, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.title-set-child-frame]
+artifact_kind = "linked-pe"
+source = "src/TitleChildVm.cpp"
+support_sources = ["probes/title-child-vm-context.cpp", "probes/opus-wave06-context.cpp", "src/OpusWave06.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/TitleChildVm"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleChildVmProbe@16"
+functions = ["th128::TitleMenuChildVms::SetChildFrame"]
+symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z"
+target_address = 0x00444E80
+size = 124
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 21, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 111, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+]

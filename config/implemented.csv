@@ -2012,6 +2012,7 @@ th128::TitleFrameView::Update
 th128::TitleInf::Create
 th128::TitleInf::TitleInf
 th128::TitleInf::~TitleInf
+th128::TitleMenuChildVms::SetChildFrame
 th128::TitleMode11Draw
 th128::ToFixedOptionPosition
 th128::TwinAccumulateColor8888
