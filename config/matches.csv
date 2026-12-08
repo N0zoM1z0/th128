@@ -1227,6 +1227,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444E50,th128::UpdateTitleVmWithInterrupt3,21,exact,100.00,title-update-vm-interrupt-3,Cold pinned VC10 RTM /GL replay; complete 21-byte primary-TU PDB contribution and VM update call field with zero differences.
 0x00444E70,TitleMenu::StopVm,14,exact,100.00,ow14-stop-title-vm,linked-pe cold replay exact match (14B)
 0x00444E80,th128::TitleMenuChildVms::SetChildFrame,124,exact,100.00,title-set-child-frame,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00444F00,th128::TitleMenuChildVms::SetChildSprite,113,exact,100.00,title-set-child-sprite,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00444F80,th128::FindTitleChildId,21,exact,100.00,title-find-child-id,Cold pinned VC10 RTM /GL replay; complete 21-byte primary-TU PDB contribution and child lookup call field with zero differences.
 0x00444FA0,TitleMenu::SetChildVisible,99,exact,100.00,ow6-title-set-child-visible,linked-pe cold replay exact match (99B)
 0x00445010,TitleMenu::ClearChildVisible,99,exact,100.00,ow6-title-clear-child-visible,linked-pe cold replay exact match (99B)
