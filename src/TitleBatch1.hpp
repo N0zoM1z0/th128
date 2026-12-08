@@ -63,7 +63,8 @@ struct Tb1Config {
     unsigned char pad00[0x28];
     signed char bgmVol;
     signed char seVol;
-    unsigned char pad2a[0x16];
+    unsigned char field2a;  // +0x2a, cleared with the default volumes
+    unsigned char pad2b[0x15];
 };
 
 extern Tb1AnmMgr *g_Tb1AnmMgr;

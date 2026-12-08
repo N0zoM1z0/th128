@@ -23459,3 +23459,20 @@ clearing the global. In the title context above plus `src/HelpInf.cpp`, the
 complete owner and all 11 fields replay with zero differences
 (`title-help-page`). The return is `int` (always 0), so the dispatcher
 declaration now says so; `title-frame-callback` replays unchanged.
+
+### Title mode 3 options page: two remaining structural blockers
+
+`UpdateTitleMode3` (`0x00446950`, 864 B including the five-entry table at
+`+0x34C`) is the option page: count 5 with the clamp setter, an option VM
+from script 1, `Tb1UpdateOptionsVolume` (EBX receiver), left/right volume
+steps of 5 on `g_Tb1Cfg.bgmVol/seVol` (`0x004D3050/51`) clamped to 0..100,
+defaults 100/80 with `field2a` (`0x004D3052`) cleared as one word plus one
+byte store, a 60-tick SE preview through `PrTimer::IsTickMultiple`, and the
+confirm/cancel exits that share one "leave" tail. The candidate in
+`src/TitleOptionsMenu.cpp` is **840/864 B** in the title context. Two
+structural differences remain: LTCG passes the title in EAX (the target
+dispatcher uses ESI for modes 3 and 5, EAX for 4/8/16), and the inlined
+clamp setter merges the immediate-zero and register-zero leaves even in the
+exact `EffCursorMini::ClampSet` spelling. The target probably inlines the
+out-of-line setter at link time; test `/Ob2` on the title TU and its callee
+module before rewriting the source again.
