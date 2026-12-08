@@ -23534,3 +23534,15 @@ target saves EBX after the switch range check (default exits past its pop)
 and orders `pop ebx; pop edi; mov eax,1; pop esi`. Modes 3 and 5 show the
 same late third save, so solve it once for all three. An explicit
 `default: return 1;` does not change it.
+
+Control (`.analysis/claude-wave/shrink2/`, real EBX-convention
+`StopVmById`): VC10 moves a callee-saved push past the jump-table range
+check only for an explicit unsigned guard on a local
+(`unsigned int step = o->step; if (step > 4) return 1; switch (step)`);
+a plain switch, a `default` return, a cast switch expression or a signed
+guard does not. In the title modes the guard does shrink-wrap, but picks the
+wrong register (mode 4: ESI instead of EBX, 26 differences; mode 3: EBX
+instead of EDI, 112) and duplicates mode 5's return (760 B). The exact
+`ScreenEffect::Start` (`0x00457360`) shows the target-style split epilogue
+with a single callee-saved register. Treat the register choice as open;
+the maintained sources keep the plain switch.
