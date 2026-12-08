@@ -262,7 +262,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040B4F0,0x0040B540,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B4F0..0x0040B540 (81 bytes) ends with ret; then padding-then-start 0x0040B550
 0x0040B550,0x0040B6AA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B550..0x0040B6AA (347 bytes) ends with ret; then padding-then-start 0x0040B6B0
 0x0040B6B0,0x0040B7B7,reviewed,high,ow9-bullet-wrap-around-boundary,target-exact
-0x0040B7C0,0x0040B7C2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040B7C0..0x0040B7C2 (3 bytes) ends with ret; then padding-then-start 0x0040B7D0; WEAK: no call, jump, pointer or vtable reference found"
+0x0040B7C0,0x0040B7C2,reviewed,high,tiny-return-zero-40b7c0-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x0040B7D0,0x0040B968,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B7D0..0x0040B968 (409 bytes) ends with ret; then padding-then-start 0x0040B970
 0x0040B970,0x0040BA3D,reviewed,high,bullet-move-reset-timer-boundary,target-exact
 0x0040BA40,0x0040BE4D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040BA40..0x0040BE4D (1038 bytes) ends with ret; then padding-then-start 0x0040BE50
@@ -336,7 +336,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040DA50,0x0040DBCD,reviewed,high,post-present-replay-update-boundary,"Complete 382-byte contiguous owner; reviewed entry, neighbors and all interior references; no external interior references or owned tables; all 16 reviewed fields declared."
 0x0040DBD0,0x0040DBE0,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040DBD0..0x0040DBE0 (17 bytes) ends with ret; then padding-then-start 0x0040DBF0; WEAK: no call, jump, pointer or vtable reference found"
 0x0040DBF0,0x0040DD31,reviewed,high,card-draw-boundary,"Complete 322-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 13 address fields declared."
-0x0040DD40,0x0040DD45,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040DD40..0x0040DD45 (6 bytes) ends with ret; then padding-then-start 0x0040DD50; WEAK: no call, jump, pointer or vtable reference found"
+0x0040DD40,0x0040DD45,reviewed,high,tiny-return-one-40dd40-boundary,Complete 6B owner; no remaining caller (kept by /OPT:NOREF)
 0x0040DD50,0x0040DD59,reviewed,high,card-on-tick-boundary,"Complete 10-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 1 address fields declared."
 0x0040DD60,0x0040DD69,reviewed,high,card-on-draw-boundary,"Complete 10-byte contiguous target extent, neighbors and references reviewed; no owned tables or external interior references; all 1 address fields declared."
 0x0040DD70,0x0040E347,reviewed,high,card-start-boundary,"Complete 1496-byte target extent, neighbors, incoming and interior references reviewed; all 63 address fields declared; no unrelated external interior entries. Includes owned switch tables and physical alignment bytes."
@@ -765,7 +765,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F730,0x0041F730,reviewed,high,gm-noop-41f730-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F740,0x0041F743,reviewed,high,gm-get-08-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F750,0x0041F76F,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0041F750..0x0041F76F (32 bytes) ends with ret; then adjacent-start 0x0041F770
-0x0041F770,0x0041F772,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0041F770..0x0041F772 (3 bytes) ends with ret; then padding-then-start 0x0041F780; WEAK: no call, jump, pointer or vtable reference found"
+0x0041F770,0x0041F772,reviewed,high,tiny-object-ctor-41f770-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x0041F780,0x0041F79E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041F780..0x0041F79E (31 bytes) ends with ret; then padding-then-start 0x0041F7A0; WEAK: no call, jump, pointer or vtable reference found"
 0x0041F7A0,0x0041F7BF,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0041F7A0..0x0041F7BF (32 bytes) ends with ret; then adjacent-start 0x0041F7C0; WEAK: no call, jump, pointer or vtable reference found"
 0x0041F7C0,0x0041F7DF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x0041F7C0..0x0041F7DF (32 bytes) ends with ret; then adjacent-start 0x0041F7E0
@@ -1723,7 +1723,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004536A0,0x0045371B,reviewed,high,supervisor-release-anm-render-targets-boundary,"Complete 124-byte contiguous owner, four direct frame/presentation callers, no interior references or owned tail tables; all 1 absolute fields declared."
 0x00453720,0x004537C4,reviewed,high,supervisor-recreate-anm-render-targets-boundary,"Complete 165-byte contiguous owner, four direct frame/presentation callers, no interior references or owned tail tables; all 6 absolute fields declared."
 0x004537D0,0x00453942,reviewed,high,supervisor-flush-surface-copies-boundary,"Complete 371-byte contiguous owner; one screenshot-handler caller, no external interior references or owned tables; all six reviewed fields declared, with physical loop alignment retained."
-0x00453950,0x00453952,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00453950..0x00453952 (3 bytes) ends with ret; then padding-then-start 0x00453960; WEAK: no call, jump, pointer or vtable reference found"
+0x00453950,0x00453952,reviewed,high,tiny-cell-set-453950-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00453960,0x00453965,reviewed,high,LsSet4D2E6C-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00453970,0x00453973,reviewed,high,LsComPair_Get04-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00453980,0x00453983,reviewed,high,LsComPair_GetAddr08-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
@@ -1769,7 +1769,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00456760,0x004567C2,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00456760..0x004567C2 (99 bytes) ends with jmp; then padding-then-start 0x004567D0
 0x004567D0,0x00456831,reviewed,high,ow11-fade-calc-boundary,target-exact
 0x00456840,0x00456A19,reviewed,high,screen-fade-wave-draw-solid-rect-boundary,0x00456840:474
-0x00456A20,0x00456A22,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00456A20..0x00456A22 (3 bytes) ends with ret; then padding-then-start 0x00456A30; WEAK: no call, jump, pointer or vtable reference found"
+0x00456A20,0x00456A22,reviewed,high,tiny-object-ctor-456a20-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00456A30,0x00456C17,reviewed,high,screen-fade-wave-draw-gradient-rect-boundary,0x00456a30:488
 0x00456C20,0x00456CA1,reviewed,high,screen-fade-wave-on-draw-fade-boundary,0x00456c20:130
 0x00456CB0,0x00456D36,reviewed,high,lfb_screen_fade_on_calc-boundary,Direct target extent
@@ -1819,11 +1819,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x00458C40,0x00458F29,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00458C40..0x00458F29 (746 bytes) ends with ret; then padding-then-start 0x00458F30; 1 filler hole(s)
 0x00458F30,0x00458FE4,reviewed,high,cbd-bgm-thread-proc-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00458FF0,0x0045908D,reviewed,high,bdesc-exact,start padding; refs callx25; descent body 0x00458FF0..0x0045908D (158 bytes) ends with ret; then padding-then-start 0x00459090; 1 filler hole(s)
-0x00459090,0x00459092,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00459090..0x00459092 (3 bytes) ends with ret; then padding-then-start 0x004590A0; WEAK: no call, jump, pointer or vtable reference found"
+0x00459090,0x00459092,reviewed,high,tiny-word-get-459090-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x004590A0,0x004590A8,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004590A0..0x004590A8 (9 bytes) ends with ret; then padding-then-start 0x004590B0; WEAK: no call, jump, pointer or vtable reference found"
 0x004590B0,0x004590D1,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004590B0..0x004590D1 (34 bytes) ends with ret; then padding-then-start 0x004590E0; WEAK: no call, jump, pointer or vtable reference found"
 0x004590E0,0x0045910D,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004590E0..0x0045910D (46 bytes) ends with ret; then padding-then-start 0x00459110; WEAK: no call, jump, pointer or vtable reference found"
-0x00459110,0x00459116,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00459110..0x00459116 (7 bytes) ends with ret; then padding-then-start 0x00459120; WEAK: no call, jump, pointer or vtable reference found"
+0x00459110,0x00459116,reviewed,high,tiny-field-get-459110-boundary,Complete 7B owner; no remaining caller (kept by /OPT:NOREF)
 0x00459120,0x0045912B,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00459120..0x0045912B (12 bytes) ends with ret; then padding-then-start 0x00459130; WEAK: no call, jump, pointer or vtable reference found"
 0x00459130,0x00459133,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00459130..0x00459133 (4 bytes) ends with ret; then padding-then-start 0x00459140; WEAK: no call, jump, pointer or vtable reference found"
 0x00459140,0x00459143,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00459140..0x00459143 (4 bytes) ends with ret; then padding-then-start 0x00459150; WEAK: no call, jump, pointer or vtable reference found"
@@ -1957,21 +1957,21 @@ address,span_end,state,confidence,evidence_id,notes
 0x00462D60,0x00462ECF,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x00462D60..0x00462ECF (368 bytes) ends with ret; then adjacent-start 0x00462ED0
 0x00462ED0,0x0046309B,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00462ED0..0x0046309B (460 bytes) ends with ret; then padding-then-start 0x004630A0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
 0x004630A0,0x004630BF,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004630A0..0x004630BF (32 bytes) ends with ret; then adjacent-start 0x004630C0
-0x004630C0,0x004630C6,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x004630C0..0x004630C6 (7 bytes) ends with ret; then padding-then-start 0x004630D0; WEAK: no call, jump, pointer or vtable reference found"
-0x004630D0,0x004630D3,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004630D0..0x004630D3 (4 bytes) ends with ret; then padding-then-start 0x004630E0; WEAK: no call, jump, pointer or vtable reference found"
-0x004630E0,0x004630E3,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004630E0..0x004630E3 (4 bytes) ends with ret; then padding-then-start 0x004630F0; WEAK: no call, jump, pointer or vtable reference found"
+0x004630C0,0x004630C6,reviewed,high,tiny-field-get-4630c0-boundary,Complete 7B owner; no remaining caller (kept by /OPT:NOREF)
+0x004630D0,0x004630D3,reviewed,high,tiny-float-get-4630d0-boundary,Complete 4B owner; no remaining caller (kept by /OPT:NOREF)
+0x004630E0,0x004630E3,reviewed,high,tiny-float-get-4630e0-boundary,Complete 4B owner; no remaining caller (kept by /OPT:NOREF)
 0x004630F0,0x0046315B,reviewed,high,anm-draw-position-boundary,"Complete 108-byte owner 0x004630F0..0x0046315B; direct hash-attested Ghidra review covers entry/interior references, all flow and adjacent bytes. No tables or external interior entries."
 0x00463160,0x00463199,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00463160..0x00463199 (58 bytes) ends with ret; then padding-then-start 0x004631A0; WEAK: no call, jump, pointer or vtable reference found"
 0x004631A0,0x0046349B,reviewed,high,anm-vm-effect10-start-boundary,Hash-attested 764-byte target body at 0x004631A0..0x0046349B; one direct call reference; RET before 0x004634A0.
 0x004634A0,0x004636D0,reviewed,high,anm-vm-effect10-update-boundary,Hash-attested 561-byte target body at 0x004634A0..0x004636D0; one immediate callback reference; RET before 0x004636E0.
 0x004636E0,0x004636FA,reviewed,high,anm-vm-effect10-draw-boundary,Hash-attested 27-byte target body at 0x004636E0..0x004636FA; one immediate callback reference; RET before 0x00463700.
 0x00463700,0x0046371F,reviewed,high,anm-vm-effect10-set-polar-boundary,Hash-attested 32-byte target body at 0x00463700..0x0046371F; three direct call references; RET before 0x00463720.
-0x00463720,0x00463722,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x00463720..0x00463722 (3 bytes) ends with ret; then padding-then-start 0x00463730; WEAK: no call, jump, pointer or vtable reference found"
-0x00463730,0x00463732,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00463730..0x00463732 (3 bytes) ends with ret; then padding-then-start 0x00463740; WEAK: no call, jump, pointer or vtable reference found"
-0x00463740,0x00463742,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00463740..0x00463742 (3 bytes) ends with ret; then padding-then-start 0x00463750; WEAK: no call, jump, pointer or vtable reference found"
+0x00463720,0x00463722,reviewed,high,tiny-object-ctor-463720-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
+0x00463730,0x00463732,reviewed,high,tiny-object-ctor-463730-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
+0x00463740,0x00463742,reviewed,high,tiny-object-ctor-463740-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00463750,0x0046421A,reviewed,high,amc-anm-manager-ctor-boundary,0x00463750..0x0046421A (2763B)
-0x00464220,0x00464222,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00464220..0x00464222 (3 bytes) ends with ret; then padding-then-start 0x00464230; WEAK: no call, jump, pointer or vtable reference found"
-0x00464230,0x00464232,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00464230..0x00464232 (3 bytes) ends with ret; then padding-then-start 0x00464240; WEAK: no call, jump, pointer or vtable reference found"
+0x00464220,0x00464222,reviewed,high,tiny-object-ctor-464220-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
+0x00464230,0x00464232,reviewed,high,tiny-object-ctor-464230-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00464240,0x0046431E,reviewed,high,ebf-anm-mgr-dtor-boundary,0x00464240..0x0046431f (223B)
 0x00464320,0x00464509,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00464320..0x00464509 (490 bytes) ends with ret; then padding-then-start 0x00464510
 0x00464510,0x00464537,reviewed,medium,anm-normalize-texture-format-boundary,"Complete 40-byte owner 0x00464510..0x00464537, with both return tails and two absolute fields reviewed in the TH128 target. No entry or interior references; CC alignment delimits both neighbors. Natural VC10 emits one complete public primary-TU contribution for this inline helper."

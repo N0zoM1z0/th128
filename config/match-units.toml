@@ -41952,3 +41952,213 @@ symbol = "?EmptyHook443910@th128@@YAXXZ"
 target_address = 0x00443910
 size = 1
 linkages = []
+
+[units.tiny-object-ctor-41f770]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject41F770::TinyObject41F770"]
+symbol = "??0TinyObject41F770@th128@@QAE@XZ"
+target_address = 0x0041F770
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-456a20]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject456A20::TinyObject456A20"]
+symbol = "??0TinyObject456A20@th128@@QAE@XZ"
+target_address = 0x00456A20
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-463720]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject463720::TinyObject463720"]
+symbol = "??0TinyObject463720@th128@@QAE@XZ"
+target_address = 0x00463720
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-463730]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject463730::TinyObject463730"]
+symbol = "??0TinyObject463730@th128@@QAE@XZ"
+target_address = 0x00463730
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-463740]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject463740::TinyObject463740"]
+symbol = "??0TinyObject463740@th128@@QAE@XZ"
+target_address = 0x00463740
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-464220]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject464220::TinyObject464220"]
+symbol = "??0TinyObject464220@th128@@QAE@XZ"
+target_address = 0x00464220
+size = 3
+linkages = []
+
+[units.tiny-object-ctor-464230]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyObject464230::TinyObject464230"]
+symbol = "??0TinyObject464230@th128@@QAE@XZ"
+target_address = 0x00464230
+size = 3
+linkages = []
+
+[units.tiny-return-zero-40b7c0]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyReturnZero40B7C0"]
+symbol = "?TinyReturnZero40B7C0@th128@@YAHXZ"
+target_address = 0x0040B7C0
+size = 3
+linkages = []
+
+[units.tiny-return-one-40dd40]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyReturnOne40DD40"]
+symbol = "?TinyReturnOne40DD40@th128@@YAHXZ"
+target_address = 0x0040DD40
+size = 6
+linkages = []
+
+[units.tiny-word-get-459090]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyWord459090::Get"]
+symbol = "?Get@TinyWord459090@th128@@QAEHXZ"
+target_address = 0x00459090
+size = 3
+linkages = []
+
+[units.tiny-field-get-459110]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyField459110::Get"]
+symbol = "?Get@TinyField459110@th128@@QAEHXZ"
+target_address = 0x00459110
+size = 7
+linkages = []
+
+[units.tiny-field-get-4630c0]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyField4630C0::Get"]
+symbol = "?Get@TinyField4630C0@th128@@QAEHXZ"
+target_address = 0x004630C0
+size = 7
+linkages = []
+
+[units.tiny-float-get-4630d0]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyFloat4630D0::Get"]
+symbol = "?Get@TinyFloat4630D0@th128@@QAEMXZ"
+target_address = 0x004630D0
+size = 4
+linkages = []
+
+[units.tiny-float-get-4630e0]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyFloat4630E0::Get"]
+symbol = "?Get@TinyFloat4630E0@th128@@QAEMXZ"
+target_address = 0x004630E0
+size = 4
+linkages = []
+
+[units.tiny-cell-set-453950]
+artifact_kind = "linked-pe"
+source = "src/TinyMembers.cpp"
+inputs = ["src/TinyMembers.hpp"]
+support_sources = ["probes/tiny-members-context.cpp"]
+output_dir = "build/match-linked/TinyMembers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TinyMembersProbe@12"
+functions = ["th128::TinyCell453950::Set"]
+symbol = "?Set@TinyCell453950@th128@@QAEXH@Z"
+target_address = 0x00453950
+size = 3
+linkages = []

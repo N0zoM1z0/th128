@@ -23608,3 +23608,17 @@ callee is still unwritten (`0x00436EA0 -> 0x00436740`,
 `0x00442010 -> 0x004411D0`) need the callee's LTCG body for the EAX choice;
 `call X; xor eax, eax; ret` (`0x00444510`, `0x0044B670`) and the tail jump
 `0x00444C90 -> 0x004446D0` can use declared standard callees.
+
+### Uncalled tiny members: constructors need the vector iterator
+
+The `mov eax, ecx; ret` bodies at `0x0041F770`, `0x00456A20`,
+`0x00463720/30/40` and `0x00464220/30` are exact as empty-class
+constructors (`TinyObject*` in `src/TinyMembers.cpp`) only when the probe
+allocates `new T[n]` with a runtime count: the constructor's address then
+reaches `??_H` (vector constructor iterator) and keeps the standard ECX
+receiver. A direct call, placement `new` or a `T *Self() { return this; }`
+member lets LTCG move the receiver to EAX and emit a bare `ret`. The
+remaining one-line getters, `return 0/1` bodies and the `[eax] = ecx`
+setter match as ordinary members with the usual EAX receiver. The
+`mov [ecx+N], eax` setters (ECX object, EAX value) still get the swapped
+EAX/ECX assignment; see the `0x0041ED60` note.

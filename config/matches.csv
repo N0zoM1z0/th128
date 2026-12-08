@@ -220,6 +220,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040B4F0,th128::BulletFrameOwner::ReflectBottomWall,81,exact,100.00,bullet-reflect-bottom,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B550,th128::BulletFrameOwner::StepExFlag40,347,exact,100.00,bullet-ex-reflection-step,Complete cold pinned VC10 RTM /GL primary-TU PDB owner; exhaustive linked fields and all owned bytes replay with zero differences; actual binary64 literal payloads independently verified.
 0x0040B6B0,Bullet::WrapAround,264,exact,100.00,ow9-bullet-wrap-around,linked-pe cold replay exact match (264B)
+0x0040B7C0,th128::TinyReturnZero40B7C0,3,exact,100.00,tiny-return-zero-40b7c0,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x0040B970,th128::TimedBulletMove::MoveAndResetTimer,206,exact,100.00,bullet-move-reset-timer,linked-pe cold replay exact match (206B)
 0x0040BA40,th128::BulletFrameOwner::StepExFlag100,1038,exact,100.00,bullet-ex-delay-edge,Cold VC10 RTM /GL real bullet-frame and pool context; complete primary extent and all 28 linked fields replay with zero differences.
 0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
@@ -271,6 +272,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040D830,CardInf::Destroy,29,exact,100.00,card-destroy,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 39-source cold context with real ANM, Chain and ordinary error-log callees; complete 29-byte primary PDB contribution and all 3 address fields replayed with zero differences; .analysis/card-lifecycle-primary-results.json."
 0x0040DA50,UpdatePostPresentReplay,382,exact,100.00,post-present-replay-update,Pinned VC10 RTM /O2 /Ob1 /Oy- /GL primary TU; current cold receipt; complete 382-byte PDB owner and all 16 reviewed address fields replayed with zero differences; .analysis/card-pause-update-first-canonical.json.
 0x0040DBF0,CardInf::Draw,322,exact,100.00,card-draw,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 322-byte primary PDB contribution and all 13 address fields replayed with zero differences; .analysis/card-callbacks-primary-results.json."
+0x0040DD40,th128::TinyReturnOne40DD40,6,exact,100.00,tiny-return-one-40dd40,Cold VC10 RTM /GL linked-PE comparison; complete 6B primary contribution replayed with zero differences
 0x0040DD50,CardInf::OnTick,10,exact,100.00,card-on-tick,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 10-byte primary PDB contribution and all 1 address fields replayed with zero differences; .analysis/card-callbacks-primary-results.json."
 0x0040DD60,CardInf::OnDraw,10,exact,100.00,card-on-draw,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 40-source cold context with real CardInf, AsciiInf and ANM callees; complete 10-byte primary PDB contribution and all 1 address fields replayed with zero differences; .analysis/card-callbacks-primary-results.json."
 0x0040E4E0,AddScore,54,exact,100.00,score-add,"Pinned VC10 RTM /O2 /Ob1 /Oy- /GL; current 45-source cold context with real CardInf, notification, VM-text, texture-text, alpha/color, ANM and sound bodies; complete 54-byte primary PDB contribution and all three DIR32 score fields replayed with zero differences; .analysis/texture-text-card-results.json."
@@ -617,6 +619,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F720,Gm4B8954::GetFlag1,14,exact,100.00,gm-4b8954-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F730,GmNoOp41F730,1,exact,100.00,gm-noop-41f730,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F740,GmGet08::Get,4,exact,100.00,gm-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F770,th128::TinyObject41F770::TinyObject41F770,3,exact,100.00,tiny-object-ctor-41f770,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x0041F7E0,GmFpsCounter::GmFpsCounter,28,exact,100.00,gm-fps-counter-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F800,Owner::RegisterDraw,86,exact,100.00,ow19-owner-register-draw,linked-pe cold replay exact match (86B)
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1321,6 +1324,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00453680,LsBuf20AC::GetCurSlot,17,exact,100.00,LsBuf20AC_GetCurSlot,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004536A0,ReleaseAnmRenderTargets,124,exact,100.00,supervisor-release-anm-render-targets,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 124-byte primary-TU PDB contribution and all 1 DIR32 fields reproduce with zero byte differences. All COM call instructions and owned loop alignment remain in the comparison.
 0x00453720,RecreateAnmRenderTargets,165,exact,100.00,supervisor-recreate-anm-render-targets,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 165-byte primary-TU PDB contribution and all 6 DIR32 fields reproduce with zero byte differences. All COM call instructions and owned loop alignment remain in the comparison.
+0x00453950,th128::TinyCell453950::Set,3,exact,100.00,tiny-cell-set-453950,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00453960,LsSet4D2E6C,6,exact,100.00,LsSet4D2E6C,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453970,LsComPair::Get04,4,exact,100.00,LsComPair_Get04,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00453980,LsComPair::GetAddr08,4,exact,100.00,LsComPair_GetAddr08,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
@@ -1351,6 +1355,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004566C0,LsClearAndPresentTwice,157,exact,100.00,LsClearAndPresentTwice,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x004567D0,ScreenEffect::OnCalcFade,98,exact,100.00,ow11-fade-calc,linked-pe cold replay exact match (98B)
 0x00456840,SfwDrawSolidRect,474,exact,100.00,screen-fade-wave-draw-solid-rect,linked-pe cold replay exact match (474B)
+0x00456A20,th128::TinyObject456A20::TinyObject456A20,3,exact,100.00,tiny-object-ctor-456a20,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00456A30,SfwDrawGradientRect,488,exact,100.00,screen-fade-wave-draw-gradient-rect,linked-pe cold replay exact match (488B)
 0x00456C20,SfwScreenEffect::OnDrawFade,130,exact,100.00,screen-fade-wave-on-draw-fade,linked-pe cold replay exact match (130B)
 0x00456CB0,LfbScreenFade::OnCalc,135,exact,100.00,lfb_screen_fade_on_calc,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1390,9 +1395,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00458B70,th128::Zc12PlaySfxChannel,195,exact,100.00,zc12-play-sfx-channel,Exact VC10 LTCG match via ZeroCallMedium12Probe@52
 0x00458F30,CbdBgmThreadProc,181,exact,100.00,cbd-bgm-thread-proc,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchD
 0x00458FF0,SoundManager::EnqueueBgmCommand,158,exact,100.00,sound-manager-enqueue-bgm-command,Cold pinned VC10 /GL linked-PE replay; complete 158-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00459090,th128::TinyWord459090::Get,3,exact,100.00,tiny-word-get-459090,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x004590A0,BgmStreamView::HasField10,9,exact,100.00,bgm-stream-view-has-field10,Cold pinned VC10 /GL linked-PE replay; complete 9-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004590B0,BgmStreamView::SetFadeOut,34,exact,100.00,bgm-stream-view-set-fade-out,Cold pinned VC10 /GL linked-PE replay; complete 34-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004590E0,SoundManager::SetBgmFadeOut,46,exact,100.00,sound-manager-set-bgm-fade-out,Cold pinned VC10 /GL linked-PE replay; complete 46-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00459110,th128::TinyField459110::Get,7,exact,100.00,tiny-field-get-459110,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution replayed with zero differences
 0x00459120,SfxChannel::SetPanDirect,12,exact,100.00,sfx-channel-set-pan-direct,Cold pinned VC10 /GL linked-PE replay; complete 12-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00459130,SfxChannel::SetPriority,4,exact,100.00,sfx-channel-set-priority,Cold pinned VC10 /GL linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00459140,SfxChannel::GetId,4,exact,100.00,sfx-channel-get-id,Cold pinned VC10 /GL linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1487,9 +1494,17 @@ address,name,size,status,match_percent,unit,evidence
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
 0x00461A00,AnmDrawLeaf::TriangleFan,242,exact,100.00,anm-renderer-draw-vm-vertices,Cold pinned VC10 RTM /GL complete 242-byte primary-TU contribution and all ten linked fields with zero differences.
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
+0x004630C0,th128::TinyField4630C0::Get,7,exact,100.00,tiny-field-get-4630c0,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution replayed with zero differences
+0x004630D0,th128::TinyFloat4630D0::Get,4,exact,100.00,tiny-float-get-4630d0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
+0x004630E0,th128::TinyFloat4630E0::Get,4,exact,100.00,tiny-float-get-4630e0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
 0x004630F0,GetAnmVmDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
 0x004636E0,DrawAnmVmEffect10,27,exact,100.00,anm-vm-effect10-draw,Cold VC10 RTM /GL complete 27B primary-TU contribution and two linked fields with zero differences in the live interpreter registration link.
+0x00463720,th128::TinyObject463720::TinyObject463720,3,exact,100.00,tiny-object-ctor-463720,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
+0x00463730,th128::TinyObject463730::TinyObject463730,3,exact,100.00,tiny-object-ctor-463730,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
+0x00463740,th128::TinyObject463740::TinyObject463740,3,exact,100.00,tiny-object-ctor-463740,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00463750,AmcAnmManager::AmcAnmManager,2763,exact,100.00,amc-anm-manager-ctor,Cold pinned VC10 /GL /EHsc linked-PE replay; complete 2763-byte primary-TU PDB contribution; all 129 reviewed fields replay with zero byte differences.
+0x00464220,th128::TinyObject464220::TinyObject464220,3,exact,100.00,tiny-object-ctor-464220,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
+0x00464230,th128::TinyObject464230::TinyObject464230,3,exact,100.00,tiny-object-ctor-464230,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00464240,EbfAnmMgr::~EbfAnmMgr,223,exact,100.00,ebf-anm-mgr-dtor,compare-linked-function.py --unit ebf-anm-mgr-dtor
 0x00464510,AnmHelpers::NormalizeTextureFormat,40,exact,100.00,anm-normalize-texture-format,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 40-byte public primary-TU PDB contribution and all 2 reviewed address fields; zero byte differences.
 0x00464540,AnmHelpers::AccumulateTextureColor8888,30,exact,100.00,anm-accumulate-texture-color-8888,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 30-byte public primary-TU PDB contribution and all 0 reviewed address fields; zero byte differences.

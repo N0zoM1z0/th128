@@ -239,6 +239,7 @@ Bullet::ReflectRightWall,0x0040B440,function
 th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
 th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
+th128::TinyReturnZero40B7C0,0x0040B7C0,function
 th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
@@ -297,6 +298,7 @@ CardInf::Destroy,0x0040D830,function
 CardInf::Update,0x0040D850,function
 UpdatePostPresentReplay,0x0040DA50,function
 CardInf::Draw,0x0040DBF0,function
+th128::TinyReturnOne40DD40,0x0040DD40,function
 CardInf::OnTick,0x0040DD50,function
 CardInf::OnDraw,0x0040DD60,function
 CardInfActions::Start,0x0040DD70,function
@@ -679,6 +681,7 @@ GmMoveObj::Get00,0x0041F6F0,function
 Gm4B8954::GetFlag1,0x0041F720,function
 GmNoOp41F730,0x0041F730,function
 GmGet08::Get,0x0041F740,function
+th128::TinyObject41F770::TinyObject41F770,0x0041F770,function
 GmFpsCounter::GmFpsCounter,0x0041F7E0,function
 Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function
@@ -1476,6 +1479,7 @@ LsBuf20AC::GetCurSlot,0x00453680,function
 ReleaseAnmRenderTargets,0x004536A0,function
 RecreateAnmRenderTargets,0x00453720,function
 FlushAnmSurfaceCopies,0x004537D0,function
+th128::TinyCell453950::Set,0x00453950,function
 LsSet4D2E6C,0x00453960,function
 LsComPair::Get04,0x00453970,function
 LsComPair::GetAddr08,0x00453980,function
@@ -1512,6 +1516,7 @@ LsFade44::LsFade44,0x004566A0,function
 LsClearAndPresentTwice,0x004566C0,function
 ScreenEffect::OnCalcFade,0x004567D0,function
 SfwDrawSolidRect,0x00456840,function
+th128::TinyObject456A20::TinyObject456A20,0x00456A20,function
 SfwDrawGradientRect,0x00456A30,function
 SfwScreenEffect::OnDrawFade,0x00456C20,function
 LfbScreenFade::OnCalc,0x00456CB0,function
@@ -1553,9 +1558,11 @@ SubSoundManager::Update,0x00458620,function
 th128::Zc12PlaySfxChannel,0x00458B70,function
 CbdBgmThreadProc,0x00458F30,function
 SoundManager::EnqueueBgmCommand,0x00458FF0,function
+th128::TinyWord459090::Get,0x00459090,function
 BgmStreamView::HasField10,0x004590A0,function
 BgmStreamView::SetFadeOut,0x004590B0,function
 SoundManager::SetBgmFadeOut,0x004590E0,function
+th128::TinyField459110::Get,0x00459110,function
 SfxChannel::SetPanDirect,0x00459120,function
 SfxChannel::SetPriority,0x00459130,function
 SfxChannel::GetId,0x00459140,function
@@ -1672,12 +1679,20 @@ AnmDrawLeaf::OutlinedRectangle,0x004628D0,function
 AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function
 AnmManager::DrawFilledCircle,0x00462A00,function
 th128::DrawSceneRingLine,0x00462B90,function
+th128::TinyField4630C0::Get,0x004630C0,function
+th128::TinyFloat4630D0::Get,0x004630D0,function
+th128::TinyFloat4630E0::Get,0x004630E0,function
 GetAnmVmDrawPosition,0x004630F0,function
 AnmVm::StartEffect10,0x004631A0,function
 UpdateAnmVmEffect10,0x004634A0,function
 DrawAnmVmEffect10,0x004636E0,function
 AnmVmEffect10Vertex::SetPolar,0x00463700,function
+th128::TinyObject463720::TinyObject463720,0x00463720,function
+th128::TinyObject463730::TinyObject463730,0x00463730,function
+th128::TinyObject463740::TinyObject463740,0x00463740,function
 AmcAnmManager::AmcAnmManager,0x00463750,function
+th128::TinyObject464220::TinyObject464220,0x00464220,function
+th128::TinyObject464230::TinyObject464230,0x00464230,function
 EbfAnmMgr::~EbfAnmMgr,0x00464240,function
 AnmHelpers::NormalizeTextureFormat,0x00464510,function
 AnmHelpers::AccumulateTextureColor8888,0x00464540,function
