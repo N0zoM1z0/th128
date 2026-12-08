@@ -23936,3 +23936,13 @@ With 4-byte packing all header offsets match the target
 - The 64-byte request was not traced: it is not `CreateTextF`,
   `_localtime64` or the varargs double alone, and it persists without the
   address-taking probe.
+- Bisection (`.analysis/claude-wave/al/`):
+  - each `switch` case built alone has no alignment;
+  - case 2 (the 25-slot list loop that passes a double through varargs)
+    combined with either half of case 3 gets `and esp, -64`;
+  - a minimal loop with a double vararg gets only `-8`, with or without a
+    two-case switch;
+  - `/fp:fast`, `/fp:precise /GS-` and `/Ob1` do not change it.
+  So the rebuild's callee asks for 64-byte alignment, while the original's
+  asks for no more than the 8 its dispatcher provides. The trigger inside
+  the full case-2 body is not identified yet.
