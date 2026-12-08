@@ -23447,3 +23447,15 @@ Experiments: `.analysis/claude-wave/{laser12,ray}/`.
 item position as `lea eax,[esi+0x14]` where VC10 emits `add esi,0x14`;
 seven spellings and the real emitter source do not change it. Its siblings
 in the same table are `0x0043FFC0`, `0x00440210`, `0x00440370` and `0x00440690`.
+
+### Title mode 16 is exact in the real title context
+
+`UpdateTitleMode16` (`0x0044E890`, 264 B, EAX title receiver) opens the help
+viewer: `HelpInf::Create()`, a named-local `CreateVm(NULL, 107, 23, 0)`
+result at `+0x474`, step 1 with the inline title-timer reset, and
+`g_HelpInf->originX = 128.0f`; on `exitRequested` it stops the header,
+returns to mode 1 and inlines `HelpInf::Destroy`'s shutdown/delete without
+clearing the global. In the title context above plus `src/HelpInf.cpp`, the
+complete owner and all 11 fields replay with zero differences
+(`title-help-page`). The return is `int` (always 0), so the dispatcher
+declaration now says so; `title-frame-callback` replays unchanged.

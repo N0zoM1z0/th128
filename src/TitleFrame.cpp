@@ -46,7 +46,7 @@ void __stdcall UpdateTitleMode10(TitleFrameView *title); // 0x0044C3F0
 void __stdcall UpdateTitleMode11(TitleFrameView *title); // 0x0044B680
 void UpdateTitleMode14(TitleFrameView *title);          // 0x0044D560
 void UpdateTitleMode15(TitleFrameView *title);          // 0x0044DF00
-void UpdateTitleMode16(TitleFrameView *title);          // 0x0044E890
+int UpdateTitleMode16(TitleFrameView *title);           // 0x0044E890
 RibReplayMgr *__stdcall LoadTitleDemo(const char *path); // 0x004410F0
 void DestroyTitleDemo(RibReplayMgr *replay);             // 0x00440E80
 

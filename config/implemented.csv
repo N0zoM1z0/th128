@@ -1922,6 +1922,7 @@ th128::UpdateFocusedPlayerOption
 th128::UpdateGuiScoreDisplay
 th128::UpdateOrbitingPlayerOption
 th128::UpdatePlayerState
+th128::UpdateTitleMode16
 th128::UpdateTitleMode5
 th128::UpdateTitleMusicRoom
 th128::UpdateTitleVmWithInterrupt2
