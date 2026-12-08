@@ -23918,3 +23918,21 @@ TH128 / VC10 RTM `/GL`:
 - Not solved: `SpResetSupervisor` (`0x00436210`) stores `flags |= 0x4240` as
   load/or/store. Single `|=`, three `|=`, bitfields and a pointer form all
   give `or [mem], imm`, and no exact unit has the load/or/store form.
+
+### Title menu draws: the replay-header layout is packed, alignment still open
+
+TH128 / VC10 RTM `/GL`: the menu-draw drafts in `src/AsciiScreenDraw.cpp`
+(`AsDrawReplayMenu` `0x0044E4D0`, the high-score and player-data draws)
+read `AsReplayHeader` with `__int64 timestamp` at +0x0C. Without
+`#pragma pack(push, 4)`, VC10 moves it to +0x10 and shifts every later field.
+With 4-byte packing all header offsets match the target
+(`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`). What remains is
+`and esp, -64` in the rebuild, where the originals use a plain frame
+(`sub esp, 0x18`):
+- In the target, the dispatcher `0x00445C10` aligns to 8 and calls all four
+  draws.
+- A loop that passes a double through varargs makes VC10 align to 8
+  (`.analysis/claude-wave/al-diag*`).
+- The 64-byte request was not traced: it is not `CreateTextF`,
+  `_localtime64` or the varargs double alone, and it persists without the
+  address-taking probe.
