@@ -108,6 +108,7 @@ th128::DrawSceneLayer,0x00405300,function
 BgScript::JumpToLabel,0x004061E0,function
 StageBgStateMini::SetVecPair,0x00406260,function
 StageBgStateMini::SetFlag2910,0x004062B0,function
+StageBgStateMini::StopBgVms,0x004062C0,function
 th128::ResetSceneBackgroundObjects,0x00406350,function
 th128::StartSceneFlash30,0x00406450,function
 StageBgStateMini::StartFadeOut60,0x00406560,function

@@ -1,4 +1,6 @@
 #include "StageInterp.hpp"
+#include "AnmManager.hpp"
+#include "AnmVm.hpp"
 
 #include <math.h>
 #include <stdlib.h>
@@ -64,17 +66,18 @@ void StageBgStateMini::SetFlag2910()
     flag2910 = 1;
 }
 
-static inline void StopVmTree(StageAnmManagerMini *mgr, int id)
+static inline void StopVmTree(AnmManager *mgr, int id)
 {
-    StageAnmVmMini *vm = mgr->GetVmById(id);
+    AnmId vmId = { (unsigned int)id };
+    AnmVm *vm = mgr->GetVmById(vmId);
     if (vm != NULL)
     {
-        vm->flags4B0 |= 0x20000000U;
-        if (vm->parentPtr == NULL)
+        vm->flags |= 0x20000000U;
+        if (vm->childNode.previous == NULL)
         {
-            for (StageAnmNodeMini *n = vm->childHead; n != NULL; n = n->next)
+            for (AnmVmListNode *n = vm->childNode.next; n != NULL; n = n->next)
             {
-                n->vm->flags4B0 |= 0x20000000U;
+                n->vm->flags |= 0x20000000U;
             }
         }
     }
@@ -82,10 +85,9 @@ static inline void StopVmTree(StageAnmManagerMini *mgr, int id)
 
 void StageBgStateMini::StopBgVms()
 {
-    StageAnmManagerMini *mgr = g_StageAnmManager;
     flag2910 = 0;
-    StopVmTree(mgr, vmId3834);
-    StopVmTree(mgr, vmId3838);
+    StopVmTree(g_AnmManager, vmId3834);
+    StopVmTree(g_AnmManager, vmId3838);
 }
 
 void StageBgStateMini::StartFadeOut60()

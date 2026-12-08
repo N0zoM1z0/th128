@@ -23836,3 +23836,15 @@ the initializer and destructor with their probes. Exact this way:
 and `CreateLaserManager` (`0x0042A0A0`: the `LfbLaserBase` sentinel
 constructor at +0x10 before the 0x600-byte `memset`, `CbeInit429ea0`,
 `LwaLaserMgr` destructor).
+
+### Stub manager types change the callee convention: use the real AnmManager
+
+TH128 / VC10 RTM `/GL`: `StageBgStateMini::StopBgVms` (`0x004062C0`, 134 B)
+already existed with a `StageAnmManagerMini::GetVmById` stub. Through the
+stub, the manager is passed in ECX. The real `AnmManager::GetVmById` (with
+`AnmManager.cpp` linked) takes it in EDX, as in the target. With the real
+`AnmManager`/`AnmVm` types and `g_AnmManager` passed directly to both inline
+`StopVmTree` calls (a local manager pointer swaps EBX/EDI), the body is
+exact. The 24 other StageInterp units replay unchanged with `AnmManager.cpp`
+added to the family. The same check applies to other unmapped bodies that
+call through `*Mini` manager stubs.

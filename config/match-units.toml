@@ -12170,7 +12170,8 @@ linkages = [
 [units.stage-bg-set-vec-pair]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12183,7 +12184,8 @@ linkages = []
 [units.stage-bg-set-flag-2910]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12196,7 +12198,8 @@ linkages = []
 [units.stage-bg-start-fade-out-60]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12213,7 +12216,8 @@ linkages = [
 [units.stage-interp-vec3-get-duration]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12226,7 +12230,8 @@ linkages = []
 [units.stage-interp-fog-set-start]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12239,7 +12244,8 @@ linkages = []
 [units.stage-interp-fog-set-end]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12252,7 +12258,8 @@ linkages = []
 [units.stage-interp-fog-set-duration]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12265,7 +12272,8 @@ linkages = []
 [units.stage-interp-fog-reset-timer]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12280,7 +12288,8 @@ linkages = [
 [units.stage-interp-fog-get-duration]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12293,7 +12302,8 @@ linkages = []
 [units.stage-interp-fog-clear-duration]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12306,7 +12316,8 @@ linkages = []
 [units.stage-vec3-mul-scalar]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12319,7 +12330,8 @@ linkages = []
 [units.stage-normalize-angle-into]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12334,7 +12346,8 @@ linkages = [
 [units.stage-anm-vm-clear-flag0]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12347,7 +12360,8 @@ linkages = []
 [units.stage-interp-vec3-set-vel1]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12360,7 +12374,8 @@ linkages = []
 [units.stage-interp-vec3-set-vel0]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12373,7 +12388,8 @@ linkages = []
 [units.stage-fog-pack-rgba]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12386,7 +12402,8 @@ linkages = []
 [units.stage-interp-vec3-set-end]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12399,7 +12416,8 @@ linkages = []
 [units.stage-interp-vec3-set-start]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12412,7 +12430,8 @@ linkages = []
 [units.stage-interp-vec3-set-duration]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12425,7 +12444,8 @@ linkages = []
 [units.stage-set-anm-dirty]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12440,7 +12460,8 @@ linkages = [
 [units.stage-anm-vm-has-field424]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12453,7 +12474,8 @@ linkages = []
 [units.stage-malloc]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12468,7 +12490,8 @@ linkages = [
 [units.stage-vec3-div-scalar]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -12481,7 +12504,8 @@ linkages = []
 [units.stage-vec3-length-sq]
 artifact_kind = "linked-pe"
 source = "src/StageInterp.cpp"
-support_sources = ["probes/stage-interp-context.cpp"]
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StageInterp"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "StageInterpProbe@44"
@@ -43680,4 +43704,22 @@ linkages = [
   { offset = 17, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
   { offset = 86, type = "REL32", symbol = "?Zc8AnmSetSprite@th128@@YAHPAUZc8AnmVm@1@PAUZc8AnmLoaded@1@H@Z", target = 0x00459220 },
   { offset = 104, type = "REL32", symbol = "?Zc8AnmSetSprite@th128@@YAHPAUZc8AnmVm@1@PAUZc8AnmLoaded@1@H@Z", target = 0x00459220 },
+]
+
+[units.stage-bg-stop-vms]
+artifact_kind = "linked-pe"
+source = "src/StageInterp.cpp"
+support_sources = ["probes/stage-interp-context.cpp", "src/AnmManager.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/StageInterp"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "StageInterpProbe@44"
+functions = ["StageBgStateMini::StopBgVms"]
+symbol = "?StopBgVms@StageBgStateMini@@QAEXXZ"
+target_address = 0x004062C0
+size = 134
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 28, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 89, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
 ]

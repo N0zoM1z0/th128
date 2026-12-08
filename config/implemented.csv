@@ -1444,6 +1444,7 @@ StageBgMini::Destroy
 StageBgStateMini::SetFlag2910
 StageBgStateMini::SetVecPair
 StageBgStateMini::StartFadeOut60
+StageBgStateMini::StopBgVms
 StageFlag7C::GetBit0
 StageFlag80::ClearBit0
 StageFog::PackRgba
