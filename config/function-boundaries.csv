@@ -1387,7 +1387,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00440950,0x00440958,reviewed,high,PrFpsCounter_Get34-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440960,0x0044098C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00440960..0x0044098C (45 bytes) ends with ret; then padding-then-start 0x00440990; WEAK: no call, jump, pointer or vtable reference found"
 0x00440990,0x00440E78,reviewed,high,rib-replay-initialize-boundary,0x00440990..0x00440E78
-0x00440E80,0x00440FF4,reviewed,high,bdesc-exact,start padding; refs callx16; descent body 0x00440E80..0x00440FF4 (373 bytes) ends with ret; then padding-then-start 0x00441000
+0x00440E80,0x00440FF4,reviewed,high,replay-manager-dtor-boundary,Complete 373B target owner; 16 callers delete the manager after calling it with the object in EAX
 0x00441000,0x004410C3,reviewed,high,eba-create-replay-a-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004410D0,0x004410E2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004410D0..0x004410E2 (19 bytes) ends with ret; then padding-then-start 0x004410F0; WEAK: no call, jump, pointer or vtable reference found"
 0x004410F0,0x004411A0,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x004410F0..0x004411A0 (177 bytes) ends with ret; then padding-then-start 0x004411B0

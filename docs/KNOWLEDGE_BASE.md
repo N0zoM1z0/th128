@@ -23622,3 +23622,20 @@ remaining one-line getters, `return 0/1` bodies and the `[eax] = ecx`
 setter match as ordinary members with the usual EAX receiver. The
 `mov [ecx+N], eax` setters (ECX object, EAX value) still get the swapped
 EAX/ECX assignment; see the `0x0041ED60` note.
+
+### Replay manager destructor: `<new>` removes the unwind frame
+
+`ReplayManagerView::~ReplayManagerView` (`0x00440E80`, 373 B, EAX receiver,
+the `DestroyTitleDemo` body) frees the file and data headers and the 17
+stage buffers, calls `PrReplayList::FreeStageChunks(i)` for all 17 stages,
+unlinks the `+0x08`, `+0x3A8` and `+0x0C` chain entries under the
+supervisor lock, clears `g_RibReplayMgr` when it is the current manager, and
+destroys the 17 `PrStageEntry24` slots with `??_M`. Under `/EHsc` the body
+first emitted a full `fs:[0]` frame: every call before the member array
+destruction must be known not to throw. The C-linkage `UnlinkChainEntry`
+declaration used by the exact pool destructors and `#include <new>` (whose
+`operator delete` is `throw()`) remove it; the implicitly declared
+`operator delete` alone does not. The candidate is then **373/373 B** with
+all fields; only the receiver register differs (EDI instead of EBX, with
+the target saving EDI after the first loop). A local `PrReplayList` view
+pointer or a shared loop index does not change the choice.

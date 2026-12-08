@@ -1203,6 +1203,7 @@ PrVec3::DistSq2DB,0x004408A0,function
 PrPlayerExact::SetFixedPos,0x004408E0,function
 PrFpsCounter::Get34,0x00440950,function
 RibReplayMgr::Initialize,0x00440990,function
+th128::ReplayManagerView::~ReplayManagerView,0x00440E80,function
 EbaCreateReplayA,0x00441000,function
 ReplayManager::PlaybackFrame,0x00441310,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function

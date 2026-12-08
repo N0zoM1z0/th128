@@ -42222,3 +42222,58 @@ symbol = "??4TinyRecord429C30@th128@@QAEAAU01@ABU01@@Z"
 target_address = 0x00429C30
 size = 16
 linkages = []
+
+[units.replay-manager-dtor]
+frontier = true # 373/373B with every call and field; LTCG keeps the receiver in EDI where the target uses EBX and saves EDI late
+artifact_kind = "linked-pe"
+source = "src/ReplayManagerLifetime.cpp"
+inputs = ["src/ReplayManagerLifetime.hpp", "src/PlayerReplayHelpers.hpp", "src/Chain.hpp", "src/Supervisor.hpp"]
+support_sources = ["probes/replay-manager-lifetime-context.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ReplayManagerLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "ReplayManagerLifetimeProbe@8"
+functions = ["th128::ReplayManagerView::~ReplayManagerView"]
+symbol = "??1ReplayManagerView@th128@@QAE@XZ"
+target_address = 0x00440E80
+size = 373
+linkages = [
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 23, type = "REL32", symbol = "?FreeStageChunks@PrReplayList@@QAEXH@Z", target = 0x00442740 },
+  { offset = 39, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 68, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 96, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 106, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 113, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 119, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 125, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 134, type = "REL32", symbol = "@UnlinkChainEntry@8", target = 0x004686D0 },
+  { offset = 140, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 151, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 157, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 163, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 179, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 189, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 196, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 202, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 208, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 217, type = "REL32", symbol = "@UnlinkChainEntry@8", target = 0x004686D0 },
+  { offset = 223, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 234, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 240, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 246, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 259, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 269, type = "DIR32", symbol = "?g_Chain@@3PAVChain@@A", target = 0x004D2E14 },
+  { offset = 276, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 282, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0049A088 },
+  { offset = 288, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 297, type = "REL32", symbol = "@UnlinkChainEntry@8", target = 0x004686D0 },
+  { offset = 303, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1432 },
+  { offset = 314, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2072 },
+  { offset = 320, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0049A08C },
+  { offset = 326, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2360 },
+  { offset = 333, type = "DIR32", symbol = "?g_ReplayManager@th128@@3PAUReplayManagerView@1@A", target = 0x004B8A84 },
+  { offset = 341, type = "DIR32", symbol = "?g_ReplayManager@th128@@3PAUReplayManagerView@1@A", target = 0x004B8A84 },
+  { offset = 350, type = "DIR32", symbol = "??1PrStageEntry24@@QAE@XZ", target = 0x004427F0 },
+  { offset = 366, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x00472ECD },
+]
