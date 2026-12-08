@@ -407,6 +407,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412100,th128::SceneEffectDefinition::Create,348,exact,100.00,scene-effect-factory,"Cold pinned VC10 RTM /GL /EHsc linked-PE comparison; complete 348B primary-TU PDB contribution, all 17 reviewed address fields/call identities including the owner-qualified EH handler address replay with zero byte differences. EH handler code and definition data are not credited."
 0x00412260,EffRet0_412260,3,exact,100.00,eff-ret0-412260,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00412300,EffMotion34::CopyTo,77,exact,100.00,eff-motion34-copy-to,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00412350,EffMotionStep,49,exact,100.00,eff-motion-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00412390,EffRet0_412390,3,exact,100.00,eff-ret0-412390,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00412420,EndVmMini::OnMeshUpdate,16,exact,100.00,end-vm-on-mesh-update,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412680,EndMesh::SyncVerts,124,exact,100.00,end-mesh-sync-verts,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp

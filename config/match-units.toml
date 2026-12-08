@@ -43361,3 +43361,20 @@ size = 48
 linkages = [
   { offset = 32, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
 ]
+
+[units.eff-motion-step]
+artifact_kind = "linked-pe"
+source = "src/EffMotionStep.cpp"
+support_sources = ["probes/eff-motion-step-context.cpp", "src/CoreMathHelpers.cpp", "probes/core-motion-position-context.cpp"]
+support_profiles = { "src/CoreMathHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/core-motion-position-context.cpp" = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EffMotionStep"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EffMotionStepProbe@12"
+functions = ["EffMotionStep"]
+symbol = "?EffMotionStep@@YAHPAUEffAnmVmMini@@@Z"
+target_address = 0x00412350
+size = 49
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x0046AE00 },
+  { offset = 15, type = "REL32", symbol = "?StepPosition@CoreMotionState@@QAEXXZ", target = 0x0046AE80 },
+]

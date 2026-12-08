@@ -718,6 +718,7 @@ EffListNode::InsertAfter
 EffListNode::Unlink
 EffMode558::SetMode558
 EffMotion34::CopyTo
+EffMotionStep
 EffNoOp410D70
 EffNoOp411D60
 EffPopCount32

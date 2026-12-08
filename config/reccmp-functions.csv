@@ -444,6 +444,7 @@ EffRet1_4120F0,0x004120F0,function
 th128::SceneEffectDefinition::Create,0x00412100,function
 EffRet0_412260,0x00412260,function
 EffMotion34::CopyTo,0x00412300,function
+EffMotionStep,0x00412350,function
 EffRet0_412390,0x00412390,function
 EndVmMini::OnMeshUpdate,0x00412420,function
 th128::SceneScriptMesh::SceneScriptMesh,0x00412430,function

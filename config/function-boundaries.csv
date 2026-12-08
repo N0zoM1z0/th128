@@ -476,7 +476,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412260,0x00412262,reviewed,high,eff-ret0-412260-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412270,0x004122F0,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs datax2; descent body 0x00412270..0x004122F0 (129 bytes) ends with ret; then padding-then-start 0x00412300
 0x00412300,0x0041234C,reviewed,high,eff-motion34-copy-to-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412350,0x00412380,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00412350..0x00412380 (49 bytes) ends with ret; then padding-then-start 0x00412390; WEAK: no call, jump, pointer or vtable reference found"
+0x00412350,0x00412380,reviewed,high,eff-motion-step-boundary,Complete 49B owner; no remaining caller
 0x00412390,0x00412392,reviewed,high,eff-ret0-412390-boundary,Verified exact VC10 /GL linked-pe extent
 0x004123A0,0x00412418,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004123A0..0x00412418 (121 bytes) ends with ret; then padding-then-start 0x00412420; WEAK: no call, jump, pointer or vtable reference found"
 0x00412420,0x0041242F,reviewed,high,end-vm-on-mesh-update-boundary,Verified exact VC10 /GL linked-pe extent
