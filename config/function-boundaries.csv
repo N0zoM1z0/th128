@@ -382,8 +382,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040E910,0x0040E926,reviewed,high,card-effect-enable-chain-boundary,target-exact
 0x0040E930,0x0040EA0D,reviewed,high,lwb-ice-obj-shutdown-boundary,0x0040E930..0x0040EA0D
 0x0040EA10,0x0040EA54,reviewed,high,clean-small-wave-d-create-card-effect-mgr-boundary,0x0040ea10:69
-0x0040EA60,0x0040EA72,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040EA60..0x0040EA72 (19 bytes) ends with ret; then padding-then-start 0x0040EA80; WEAK: no call, jump, pointer or vtable reference found"
-0x0040EA80,0x0040EA9C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0040EA80..0x0040EA9C (29 bytes) ends with ret; then padding-then-start 0x0040EAA0; WEAK: no call, jump, pointer or vtable reference found"
+0x0040EA60,0x0040EA72,reviewed,high,lwb-delete-ice-obj-boundary,Complete 19B owner; no remaining caller
+0x0040EA80,0x0040EA9C,reviewed,high,lwb-destroy-ice-obj-boundary,Complete 29B owner; no remaining caller
 0x0040EAA0,0x0040FC5B,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 20 bytes past 0x0040FC47; state applies to the proposed extent. start padding; refs jmpx1; descent body 0x0040EAA0..0x0040FC5B (4540 bytes) ends with table; then padding-then-start 0x0040FC60; tables 0x0040FC48+20; 1 filler hole(s)
 0x0040FC60,0x0040FCF4,reviewed,high,bdesc-exact,start padding; refs callx18; descent body 0x0040FC60..0x0040FCF4 (149 bytes) ends with ret; then padding-then-start 0x0040FD00
 0x0040FD00,0x0040FEAF,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040FD00..0x0040FEAF (432 bytes) ends with ret; then adjacent-start 0x0040FEB0
@@ -950,7 +950,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00427A10,0x00427B1A,reviewed,high,help-initialize-boundary,"Complete 267-byte owner 0x00427A10..0x00427B1A; target entry/interior references, reachable control flow and adjacent bytes reviewed through direct hash-attested local Ghidra; no tables or external interior entries."
 0x00427B20,0x00427BFD,reviewed,high,lwb-help-inf-shutdown-boundary,0x00427B20..0x00427BFD
 0x00427C00,0x00427C86,reviewed,high,help-create-boundary,"Complete 135-byte owner 0x00427C00..0x00427C86; target entry/interior references, reachable control flow and adjacent bytes reviewed through direct hash-attested local Ghidra; no tables or external interior entries."
-0x00427C90,0x00427CA2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00427C90..0x00427CA2 (19 bytes) ends with ret; then padding-then-start 0x00427CB0; WEAK: no call, jump, pointer or vtable reference found"
+0x00427C90,0x00427CA2,reviewed,high,lwb-delete-help-inf-boundary,Complete 19B owner; no remaining caller
 0x00427CB0,0x00427CCC,reviewed,high,help-destroy-boundary,"Complete 29-byte owner 0x00427CB0..0x00427CCC; direct hash-attested Ghidra review covers all flow, both incoming calls, adjacent bytes and zero external interior entries; no tables."
 0x00427CD0,0x0042816F,reviewed,high,help-update-boundary,"Complete 1184-byte owner 0x00427CD0..0x0042816F; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra. Includes seven bytes of internal compiler alignment, the final one-byte alignment and five 4-byte jump-table entries at 0x0042815C; the only outside body references come from this owned table."
 0x00428170,0x00428175,reviewed,medium,help-draw-boundary,"Complete 6-byte owner 0x00428170..0x00428175; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
@@ -1233,8 +1233,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004365A0,0x004365C2,reviewed,high,SpPauseMgr_PauseBothChains-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004365D0,0x004366A5,reviewed,high,lwb-pause-replay-dtor-boundary,0x004365D0..0x004366A5
 0x004366B0,0x004366F5,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004366B0..0x004366F5 (70 bytes) ends with ret; then padding-then-start 0x00436700
-0x00436700,0x00436712,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00436700..0x00436712 (19 bytes) ends with ret; then padding-then-start 0x00436720; WEAK: no call, jump, pointer or vtable reference found"
-0x00436720,0x0043673C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00436720..0x0043673C (29 bytes) ends with ret; then padding-then-start 0x00436740; WEAK: no call, jump, pointer or vtable reference found"
+0x00436700,0x00436712,reviewed,high,lwb-delete-pause-or-replay-boundary,Complete 19B owner; no remaining caller
+0x00436720,0x0043673C,reviewed,high,lwb-destroy-pause-or-replay-boundary,Complete 29B owner; no remaining caller
 0x00436740,0x00436888,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 47 bytes past 0x00436859; state applies to the proposed extent. start padding; refs jmpx1; descent body 0x00436740..0x00436888 (329 bytes) ends with table; then padding-then-start 0x00436890; tables 0x0043685C+16 0x0043686C+29; 1 filler hole(s)
 0x00436890,0x00436A06,reviewed,high,as-draw-name-entry-boundary,target-exact
 0x00436A10,0x00436E96,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 38 bytes past 0x00436E70; state applies to the proposed extent. start padding; refs callx1; descent body 0x00436A10..0x00436E96 (1159 bytes) ends with table; then padding-then-start 0x00436EA0; tables 0x00436E74+16 0x00436E84+19; 1 filler hole(s)
@@ -1782,7 +1782,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457010,0x00457105,reviewed,high,screen-fade-wave-on-calc-shake-a-boundary,0x00457010:246
 0x00457110,0x0045726F,reviewed,high,screen-shake-b-calc-boundary,target-exact
 0x00457270,0x0045728A,reviewed,high,ow12-screen-effect-deleted-boundary,target-exact
-0x00457290,0x004572A2,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00457290..0x004572A2 (19 bytes) ends with ret; then padding-then-start 0x004572B0; WEAK: no call, jump, pointer or vtable reference found"
+0x00457290,0x004572A2,reviewed,high,lwb-delete-simple-chain-owner-boundary,Complete 19B owner; no remaining caller
 0x004572B0,0x004572FE,reviewed,high,screen-effect-create-boundary,Complete attested 79B owner; five incoming calls and no external interior references; following INT3.
 0x00457300,0x00457312,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00457300..0x00457312 (19 bytes) ends with ret; then padding-then-start 0x00457320; WEAK: no call, jump, pointer or vtable reference found"
 0x00457320,0x0045735A,reviewed,medium,screen-effect-reset-timer-boundary,"Unreferenced 59B padded extent; complete attested span decodes through RET, no external interior references; entry identity remains provisional."

@@ -344,6 +344,8 @@ CbeInit40e820,0x0040E820,function
 CardEffectMgrMini::EnableChainElems,0x0040E910,function
 LwbIceObj::Shutdown,0x0040E930,function
 CsdCreateCardEffectMgr,0x0040EA10,function
+th128::DeleteIceObj,0x0040EA60,function
+th128::DestroyIceObj,0x0040EA80,function
 th128::CardEffectCalcView::Update,0x0040EAA0,function
 th128::FindFreezeCellOverlap,0x0040FC60,function
 th128::AsDrawFreezeHud,0x0040FEB0,function
@@ -856,6 +858,7 @@ HelpInf::LoadPageWorker,0x004279C0,function
 HelpInf::Initialize,0x00427A10,function
 LwbHelpInf::Shutdown,0x00427B20,function
 HelpInf::Create,0x00427C00,function
+th128::DeleteHelpInf,0x00427C90,function
 HelpInf::Destroy,0x00427CB0,function
 HelpInf::Update,0x00427CD0,function
 HelpInf::Draw,0x00428170,function
@@ -1089,6 +1092,8 @@ SpRet0_436580,0x00436580,function
 SpRet0_436590,0x00436590,function
 SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
+th128::DeletePauseOrReplay,0x00436700,function
+th128::DestroyPauseOrReplay,0x00436720,function
 th128::AsDrawNameEntry,0x00436890,function
 th128::Ow19PairDraw,0x00436EB0,function
 th128::Ow4EndReplayPlayback,0x00437050,function
@@ -1540,6 +1545,7 @@ ScreenEffect::OnDrawRectPlayfield,0x00456FC0,function
 SfwScreenEffect::OnCalcShakeA,0x00457010,function
 th128::Ow10ShakeBCalc,0x00457110,function
 ScreenEffect::OnDeleted,0x00457270,function
+th128::DeleteSimpleChainOwner,0x00457290,function
 ScreenEffect::Create,0x004572B0,function
 th128::DestroyScreenEffect,0x00457300,function
 ScreenEffect::ResetTimer,0x00457320,function

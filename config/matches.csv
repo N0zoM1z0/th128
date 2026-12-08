@@ -316,6 +316,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0040E910,CardEffectMgrMini::EnableChainElems,23,exact,100.00,card-effect-enable-chain,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040E930,LwbIceObj::Shutdown,222,exact,100.00,lwb-ice-obj-shutdown,compare-linked-function.py --unit lwb-ice-obj-shutdown
 0x0040EA10,CsdCreateCardEffectMgr,69,exact,100.00,clean-small-wave-d-create-card-effect-mgr,linked-pe cold replay exact match (69B)
+0x0040EA60,th128::DeleteIceObj,19,exact,100.00,lwb-delete-ice-obj,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0040EA80,th128::DestroyIceObj,29,exact,100.00,lwb-destroy-ice-obj,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0040FC60,th128::FindFreezeCellOverlap,149,exact,100.00,freeze-manager-cell-overlap,VC10 RTM /GL cold complete primary PDB contribution; zero address fields and zero differences. .analysis/freeze-manager-next/canonical-overlap.json
 0x0040FEB0,th128::AsDrawFreezeHud,757,exact,100.00,as-draw-freeze-hud,757B linked-pe VC10 /GL exact
 0x004101B0,th128::CardEffectCalcCallback,5,exact,100.00,card-effect-calc-callback,"Canonical VC10 RTM /GL cold two-TU family; complete 5B primary PDB contribution, sole REL32 and all bytes replay with zero differences. .analysis/card-effect-callbacks/canonical-calc-result.json"
@@ -771,6 +773,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00427910,IlHelpMgr::IlHelpMgr,65,exact,100.00,IlHelpMgr_ctor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004279C0,HelpInf::LoadPageWorker,68,exact,100.00,help-load-page-worker,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 68-byte public primary-TU PDB contribution and all 5 reviewed fields; zero byte differences.
 0x00427B20,LwbHelpInf::Shutdown,222,exact,100.00,lwb-help-inf-shutdown,compare-linked-function.py --unit lwb-help-inf-shutdown
+0x00427C90,th128::DeleteHelpInf,19,exact,100.00,lwb-delete-help-inf,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00427CB0,HelpInf::Destroy,29,exact,100.00,help-destroy,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 29-byte public primary-TU PDB contribution and all three reviewed global/Shutdown/operator-delete fields; zero byte differences.
 0x00428170,HelpInf::Draw,6,exact,100.00,help-draw,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 6-byte public primary-TU PDB contribution and all 0 reviewed fields; zero byte differences.
 0x00428180,HelpInf::OnTick,7,exact,100.00,help-on-tick,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 7-byte public primary-TU PDB contribution and all 1 reviewed fields; zero byte differences.
@@ -978,6 +981,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00436590,SpRet0_436590,3,exact,100.00,SpRet0_436590,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004365A0,SpPauseMgr::PauseBothChains,35,exact,100.00,SpPauseMgr_PauseBothChains,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
+0x00436700,th128::DeletePauseOrReplay,19,exact,100.00,lwb-delete-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00436720,th128::DestroyPauseOrReplay,29,exact,100.00,lwb-destroy-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
@@ -1378,6 +1383,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00457010,SfwScreenEffect::OnCalcShakeA,246,exact,100.00,screen-fade-wave-on-calc-shake-a,linked-pe cold replay exact match (246B)
 0x00457110,th128::Ow10ShakeBCalc,352,exact,100.00,screen-shake-b-calc,linked-pe cold replay exact match (352B)
 0x00457270,ScreenEffect::OnDeleted,27,exact,100.00,ow12-screen-effect-deleted,linked-pe cold replay exact match (27B)
+0x00457290,th128::DeleteSimpleChainOwner,19,exact,100.00,lwb-delete-simple-chain-owner,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004572B0,ScreenEffect::Create,79,exact,100.00,screen-effect-create,linked-pe cold replay exact match (79B)
 0x00457300,th128::DestroyScreenEffect,19,exact,100.00,screen-effect-destroy,Cold pinned VC10 RTM /GL replay; complete 19-byte primary-TU PDB contribution and both linked calls with zero differences.
 0x00457320,ScreenEffect::ResetTimer,59,exact,100.00,screen-effect-reset-timer,linked-pe cold replay exact match (59B)
