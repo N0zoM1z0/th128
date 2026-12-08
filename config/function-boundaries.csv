@@ -452,8 +452,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00411CD0,0x00411CD5,reviewed,high,eff-cursor-save-previous-boundary,Verified exact VC10 /GL linked-pe extent
 0x00411CE0,0x00411D00,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x00411CE0..0x00411D00 (33 bytes) ends with ret; then padding-then-start 0x00411D10
 0x00411D10,0x00411D16,reviewed,high,eff-cursor-set-field-d0-boundary,Verified exact VC10 /GL linked-pe extent
-0x00411D20,0x00411D27,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00411D20..0x00411D27 (8 bytes) ends with ret; then padding-then-start 0x00411D30; WEAK: no call, jump, pointer or vtable reference found"
-0x00411D30,0x00411D37,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00411D30..0x00411D37 (8 bytes) ends with ret; then padding-then-start 0x00411D40; WEAK: no call, jump, pointer or vtable reference found"
+0x00411D20,0x00411D27,reviewed,high,tiny-cursor-up-411d20-boundary,Complete 8B owner; no remaining caller (kept by /OPT:NOREF)
+0x00411D30,0x00411D37,reviewed,high,tiny-cursor-down-411d30-boundary,Complete 8B owner; no remaining caller (kept by /OPT:NOREF)
 0x00411D40,0x00411D43,reviewed,high,eff-cursor-set-count-boundary,Verified exact VC10 /GL linked-pe extent
 0x00411D50,0x00411D52,reviewed,high,eff-cursor-get-value-boundary,Verified exact VC10 /GL linked-pe extent
 0x00411D60,0x00411D60,reviewed,high,eff-noop-411d60-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1011,9 +1011,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00429B40,0x00429B42,reviewed,high,laser-data-slot22-boundary,Complete body between padding; referenced from the LaserDataInf vtable and inherited slots of derived laser vtables.
 0x00429B50,0x00429B52,reviewed,high,laser-data-slot23-boundary,Complete body between padding; referenced from the LaserDataInf vtable and inherited slots of derived laser vtables.
 0x00429B60,0x00429BD8,reviewed,high,lfb_laser_base_ctor-boundary,Direct target extent
-0x00429BE0,0x00429BEF,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00429BE0..0x00429BEF (16 bytes) ends with ret; then adjacent-start 0x00429BF0; WEAK: no call, jump, pointer or vtable reference found"
+0x00429BE0,0x00429BEF,reviewed,high,tiny-record-assign-429be0-boundary,Complete 16B owner; no remaining caller (kept by /OPT:NOREF)
 0x00429BF0,0x00429C29,reviewed,high,laser-line-point-boundary,Complete 58-byte body between padding; slot 0 of the LaserLineInf vtable.
-0x00429C30,0x00429C3F,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00429C30..0x00429C3F (16 bytes) ends with ret; then adjacent-start 0x00429C40; WEAK: no call, jump, pointer or vtable reference found"
+0x00429C30,0x00429C3F,reviewed,high,tiny-record-assign-429c30-boundary,Complete 16B owner; no remaining caller (kept by /OPT:NOREF)
 0x00429C40,0x00429C82,reviewed,high,IlCurveObj_AppendNode-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00429C90,0x00429CC9,reviewed,high,laser-curve-point-boundary,Complete 58-byte body between padding; slot 0 of the LaserCurveInf vtable.
 0x00429CD0,0x00429CD0,reviewed,high,IlNoOp429CD0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe

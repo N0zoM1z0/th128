@@ -372,6 +372,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00411CD0,EffCursorMini::SavePrevious,6,exact,100.00,eff-cursor-save-previous,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411CE0,EffCursorMini::ClampSet,33,exact,100.00,eff-cursor-clamp-set,Cold VC10 RTM /GL complete owner with no linked fields; zero differences.
 0x00411D10,EffCursorMini::SetFieldD0,7,exact,100.00,eff-cursor-set-field-d0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
+0x00411D20,th128::TinyCursorUp,8,exact,100.00,tiny-cursor-up-411d20,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
+0x00411D30,th128::TinyCursorDown,8,exact,100.00,tiny-cursor-down-411d30,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
 0x00411D40,EffCursorMini::SetCount,4,exact,100.00,eff-cursor-set-count,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D50,EffCursorMini::GetValue,3,exact,100.00,eff-cursor-get-value,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411D60,EffNoOp411D60,1,exact,100.00,eff-noop-411d60,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -816,6 +818,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00429B40,LaserDataInf::Slot22,3,exact,100.00,laser-data-slot22,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00429B50,LaserDataInf::Slot23,3,exact,100.00,laser-data-slot23,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00429B60,LfbLaserBase::LfbLaserBase,121,exact,100.00,lfb_laser_base_ctor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00429BE0,th128::TinyRecord429BE0::operator=,16,exact,100.00,tiny-record-assign-429be0,Cold VC10 RTM /GL linked-PE comparison; complete 16B primary contribution and all fields replayed with zero differences
+0x00429C30,th128::TinyRecord429C30::operator=,16,exact,100.00,tiny-record-assign-429c30,Cold VC10 RTM /GL linked-PE comparison; complete 16B primary contribution and all fields replayed with zero differences
 0x00429C40,IlCurveObj::AppendNode,67,exact,100.00,IlCurveObj_AppendNode,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429CD0,IlNoOp429CD0,1,exact,100.00,IlNoOp429CD0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429D60,IlLaserMgr::SetFlag5F8Bit0,25,exact,100.00,IlLaserMgr_SetFlag5F8Bit0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe

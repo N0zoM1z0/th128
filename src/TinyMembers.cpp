@@ -18,4 +18,19 @@ int TinyField4630C0::Get() { return value; }
 float TinyFloat4630D0::Get() { return value; }
 float TinyFloat4630E0::Get() { return value; }
 void TinyCell453950::Set(int v) { value = v; }
+
+void TinyCursorUp(MenuCursor *cursor) { cursor->Move(-1); }
+void TinyCursorDown(MenuCursor *cursor) { cursor->Move(1); }
+
+TinyRecord429BE0 &TinyRecord429BE0::operator=(const TinyRecord429BE0 &other)
+{
+    data = other.data;
+    return *this;
+}
+
+TinyRecord429C30 &TinyRecord429C30::operator=(const TinyRecord429C30 &other)
+{
+    data = other.data;
+    return *this;
+}
 }

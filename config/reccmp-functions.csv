@@ -409,6 +409,8 @@ EffInputStateMini::TestTriggerOrRepeat,0x00411CB0,function
 EffCursorMini::SavePrevious,0x00411CD0,function
 EffCursorMini::ClampSet,0x00411CE0,function
 EffCursorMini::SetFieldD0,0x00411D10,function
+th128::TinyCursorUp,0x00411D20,function
+th128::TinyCursorDown,0x00411D30,function
 EffCursorMini::SetCount,0x00411D40,function
 EffCursorMini::GetValue,0x00411D50,function
 EffNoOp411D60,0x00411D60,function
@@ -905,7 +907,9 @@ LaserDataInf::Slot21,0x00429B30,function
 LaserDataInf::Slot22,0x00429B40,function
 LaserDataInf::Slot23,0x00429B50,function
 LfbLaserBase::LfbLaserBase,0x00429B60,function
+th128::TinyRecord429BE0::operator=,0x00429BE0,function
 LaserLineInf::Slot00,0x00429BF0,function
+th128::TinyRecord429C30::operator=,0x00429C30,function
 IlCurveObj::AppendNode,0x00429C40,function
 LaserCurveInf::Slot00,0x00429C90,function
 IlNoOp429CD0,0x00429CD0,function

@@ -15,5 +15,10 @@ extern "C" int __stdcall TinyMembersProbe(void **p, int v, float *out)
     out[1] = ((TinyFloat4630E0 *)p[11])->Get();
     ((TinyCell453950 *)p[12])->Set(v);
     ((TinyCell453950 *)p[13])->Set(r);
+    TinyCursorUp((MenuCursor *)p[14]);
+    TinyCursorDown((MenuCursor *)p[15]);
+    ((MenuCursor *)p[16])->Move(v);
+    *(TinyRecord429BE0 *)p[17] = *(TinyRecord429BE0 *)p[18];
+    *(TinyRecord429C30 *)p[19] = *(TinyRecord429C30 *)p[20];
     return r;
 }

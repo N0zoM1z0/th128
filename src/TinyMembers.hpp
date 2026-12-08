@@ -1,4 +1,5 @@
 #pragma once
+#include "MenuCursor.hpp"
 
 // Small out-of-line members kept by /OPT:NOREF without a remaining caller.
 // Names describe the operation; the owning classes are not yet identified.
@@ -20,4 +21,13 @@ struct TinyField4630C0 { unsigned char pad[0x3F4]; int value; int Get(); };
 struct TinyFloat4630D0 { unsigned char pad[0x44]; float value; float Get(); };
 struct TinyFloat4630E0 { unsigned char pad[0x40]; float value; float Get(); };
 struct TinyCell453950 { int value; void Set(int v); };
+
+// 0x00411D20 / 0x00411D30: step a menu cursor up or down.
+void TinyCursorUp(MenuCursor *cursor);
+void TinyCursorDown(MenuCursor *cursor);
+
+// 0x00429BE0 / 0x00429C30: copy assignment of two 0x354-byte laser records.
+struct TinyBlock354 { unsigned int words[0xD5]; };
+struct TinyRecord429BE0 { TinyBlock354 data; TinyRecord429BE0 &operator=(const TinyRecord429BE0 &other); };
+struct TinyRecord429C30 { TinyBlock354 data; TinyRecord429C30 &operator=(const TinyRecord429C30 &other); };
 }

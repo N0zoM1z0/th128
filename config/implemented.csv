@@ -1930,6 +1930,8 @@ th128::Tc1UpdateDigitSprites
 th128::TickEndingState
 th128::TimedBulletMove::MoveAndResetTimer
 th128::TinyCell453950::Set
+th128::TinyCursorDown
+th128::TinyCursorUp
 th128::TinyField459110::Get
 th128::TinyField4630C0::Get
 th128::TinyFloat4630D0::Get
@@ -1941,6 +1943,8 @@ th128::TinyObject463730::TinyObject463730
 th128::TinyObject463740::TinyObject463740
 th128::TinyObject464220::TinyObject464220
 th128::TinyObject464230::TinyObject464230
+th128::TinyRecord429BE0::operator=
+th128::TinyRecord429C30::operator=
 th128::TinyReturnOne40DD40
 th128::TinyReturnZero40B7C0
 th128::TinyWord459090::Get
