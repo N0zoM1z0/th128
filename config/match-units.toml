@@ -41454,12 +41454,12 @@ linkages = [
 ]
 
 [units.title-options-menu]
-frontier = true # 840/864B candidate; title arrives in EAX instead of ESI and the inlined cursor clamp merges the two zero leaves
+frontier = true # 864/864B; ESI/EBX receivers and clamp leaves recovered; cross-jumped tails keep the earlier copy (target keeps the later)
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsMenu.cpp"
 inputs = ["src/InputBatch1.hpp", "src/TitleBatch1.hpp"]
-support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp"]
-support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/TitleBatch1.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"] }
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/title-batch1-context.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/TitleBatch1.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "probes/title-batch1-context.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"] }
 output_dir = "build/match-linked/TitleOptionsMenu"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "TitleDifficultyProbe@20"

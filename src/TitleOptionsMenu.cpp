@@ -37,16 +37,12 @@ __forceinline TaTitleMgrExact *Manager(OptionsTitle *title)
     return reinterpret_cast<TaTitleMgrExact *>(title);
 }
 
-__forceinline int SetCursorValue(MenuCursor &cursor, int v)
+__forceinline void SetCursorValue(MenuCursor &cursor, int v)
 {
-    int limit = cursor.count;
-    if (limit != 0)
-    {
-        if (v >= limit)
-            return cursor.value = --limit;
-        return cursor.value = (v < 0 ? 0 : v);
-    }
-    return cursor.value = v;
+    if (cursor.count != 0)
+        cursor.value = (v >= cursor.count) ? cursor.count - 1 : (v < 0 ? 0 : v);
+    else
+        cursor.value = v;
 }
 
 __forceinline void UpdateVolume(OptionsTitle *title)

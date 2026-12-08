@@ -23460,7 +23460,28 @@ complete owner and all 11 fields replay with zero differences
 (`title-help-page`). The return is `int` (always 0), so the dispatcher
 declaration now says so; `title-frame-callback` replays unchanged.
 
-### Title mode 3 options page: two remaining structural blockers
+### The inlined menu-cursor clamp keeps three leaves in ternary form
+
+JP v1.00a / VC10 RTM `/GL`: title menus inline a cursor setter whose target
+code keeps three separate leaves even for a constant index: `test eax,eax;
+je` to an immediate store, `jg` to a register-zero (`xor eax,eax`) or
+`mov eax,4` store, and a `dec eax` store. Every if/else, return-value,
+phi-local and `EffCursorMini::ClampSet` spelling (also when link-time
+inlined at `/Ob2`) merges the two equal-valued leaves. This form reproduces
+all three leaves and their order for both index 0 and index 4:
+
+```cpp
+if (cursor.count != 0)
+    cursor.value = (v >= cursor.count) ? cursor.count - 1 : (v < 0 ? 0 : v);
+else
+    cursor.value = v;
+```
+
+It is the documented blocker of `0x00438360`, `0x00443690` and the title
+modes, so apply it there before other changes. Controls:
+`.analysis/claude-wave/clamp/` (`v*.cpp`).
+
+### Title mode 3 options page
 
 `UpdateTitleMode3` (`0x00446950`, 864 B including the five-entry table at
 `+0x34C`) is the option page: count 5 with the clamp setter, an option VM
@@ -23468,13 +23489,11 @@ from script 1, `Tb1UpdateOptionsVolume` (EBX receiver), left/right volume
 steps of 5 on `g_Tb1Cfg.bgmVol/seVol` (`0x004D3050/51`) clamped to 0..100,
 defaults 100/80 with `field2a` (`0x004D3052`) cleared as one word plus one
 byte store, a 60-tick SE preview through `PrTimer::IsTickMultiple`, and the
-confirm/cancel exits that share one "leave" tail. The candidate in
-`src/TitleOptionsMenu.cpp` is **840/864 B** in the title context. Two
-structural differences remain: LTCG passes the title in EAX (the target
-dispatcher uses ESI for modes 3 and 5, EAX for 4/8/16), and the inlined
-clamp setter merges the immediate-zero and register-zero leaves even in the
-exact `EffCursorMini::ClampSet` spelling. Calling the real out-of-line
-`ClampSet` with the title TU and `EffectBitmapHelpers.cpp` both at `/Ob2`
-does inline it at link time, but produces the identical merged leaves and
-EAX receiver (`.analysis/claude-wave/opt2.log`), so link-time inlining of
-that setter is not the cause.
+confirm/cancel exits that share one "leave" tail. With the ternary clamp and
+`probes/title-batch1-context.cpp` in the link (so the volume updater's own
+callees exist), the candidate is **864/864 B** with the target ESI title and
+EBX updater receivers; 108 normalized instructions differ. They are two
+cross-jumped tails: the target keeps the *later* copy (the cancel path's
+StopVm/labels tail and confirm case 2's PlaySfx/SetSubState tail) and the
+earlier block jumps forward, while this link keeps the earlier copy.
+Replacing the `goto leave` with duplicated statements makes it 888 B.
