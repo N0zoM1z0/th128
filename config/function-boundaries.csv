@@ -572,7 +572,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414630,0x00414679,reviewed,high,spt-deleting-destructor-boundary,Complete 74-byte body between padding; vtable slot 5 of SptInf.
 0x00414680,0x00414684,reviewed,high,spt-resource-load-includes-boundary,Complete 5-byte body between padding; SptResourceInf vtable slot 1.
 0x00414690,0x00414694,reviewed,high,ecl-arr-0c-get-boundary,Verified exact VC10 /GL linked-pe extent
-0x004146A0,0x004146C5,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004146A0..0x004146C5 (38 bytes) ends with ret; then padding-then-start 0x004146D0; WEAK: no call, jump, pointer or vtable reference found"
+0x004146A0,0x004146C5,reviewed,high,spt-registry-base-ctor-boundary,Complete 38B owner; no remaining caller
 0x004146D0,0x004146F3,reviewed,high,ecl-sub1098-dtor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414700,0x00414702,reviewed,high,ecl-hp-set-a-boundary,Verified exact VC10 /GL linked-pe extent
 0x00414710,0x00414712,reviewed,high,ecl-hp-get-boundary,Verified exact VC10 /GL linked-pe extent

@@ -534,6 +534,7 @@ EclHostClean::DestroyHost,0x00414600,function
 SptInf::`scalar deleting destructor',0x00414630,function
 SptResourceInf::LoadIncludes,0x00414680,function
 EclArr0C::Get,0x00414690,function
+SptRegistryBase::SptRegistryBase,0x004146A0,function
 EclSub1098::~EclSub1098,0x004146D0,function
 EclHp::SetHpA,0x00414700,function
 EclHp::GetHp,0x00414710,function

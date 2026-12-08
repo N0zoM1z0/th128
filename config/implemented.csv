@@ -1429,6 +1429,7 @@ SptInf::Slot02
 SptInf::Slot03
 SptInf::Slot04
 SptInf::`scalar deleting destructor'
+SptRegistryBase::SptRegistryBase
 SptResourceInf::FindSub
 SptResourceInf::Load
 SptResourceInf::LoadIncludes
