@@ -23967,7 +23967,12 @@ With 4-byte packing all header offsets match the target
 - Profiles: `/O1` and `/O2 /Os` drop the request (no `and esp`), while
   `/Ox` and both usual game profiles keep it. But `/Os` also switches to
   size idioms (`dec eax; dec eax` for the original's `sub eax, 2`), so the
-  original is not a size-optimized TU. The open
+  original is not a size-optimized TU.
+- Compiling the draft as a normal COFF object (`/O2`, no `/GL`) removes the
+  alignment but adds a `/GS` cookie and different registers. The original
+  has neither, so this is not a plain non-LTCG build either. Also, only the
+  caller's profile matters: compiling the `vsprintf`-forwarding callee at
+  `/Os` or `/O1` leaves the caller's `-64`. The open
   question is what about the call into `CreateTextF` makes VC10 request
   64-byte alignment in these callers when the target's request was at most
   8.
