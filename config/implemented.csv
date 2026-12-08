@@ -1818,6 +1818,7 @@ th128::Ow20LaserTwoVm::Slot04
 th128::Ow20LaserTwoVm::Slot05
 th128::Ow22BulletCalc
 th128::Ow22BulletDraw
+th128::Ow22PreloadFrontAndBulletAnm
 th128::Ow23MotherCalc
 th128::Ow23MotherDraw
 th128::Ow23MotherInit

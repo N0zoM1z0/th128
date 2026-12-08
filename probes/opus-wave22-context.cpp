@@ -22,6 +22,7 @@ extern "C" int __stdcall OpusWave22Probe(th128::Ow10ScreenEffect *e0, th128::Ow1
     g_Chain->CreateAndRegisterDraw(cb, e1, a + 1);
     a += ((th128::Ow22BulletManager *)e0)->Initialize() + ((th128::Ow22BulletManager *)e1)->Initialize();
     a += th128::Ow22PreloadFrontAnm() + th128::Ow22PreloadBulletAnm();
+    a += th128::Ow22PreloadFrontAndBulletAnm();
     a += (int)AnmManager::PreloadAnm(a, (const char *)e0);
     g_GameErrorContext.Log((const char *)e1, a);
     return a;

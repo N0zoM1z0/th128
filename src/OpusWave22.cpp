@@ -31,4 +31,13 @@ int Ow22PreloadBulletAnm() {
     return 0;
 }
 
+// 0x00432E80: load both shared stage resources, stopping at the first failure.
+int Ow22PreloadFrontAndBulletAnm() {
+    if (Ow22PreloadFrontAnm() != 0)
+        return -1;
+    if (Ow22PreloadBulletAnm() != 0)
+        return -1;
+    return 0;
+}
+
 } // namespace th128

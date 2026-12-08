@@ -42277,3 +42277,29 @@ linkages = [
   { offset = 350, type = "DIR32", symbol = "??1PrStageEntry24@@QAE@XZ", target = 0x004427F0 },
   { offset = 366, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x00472ECD },
 ]
+
+[units.ow22-preload-front-and-bullet-anm]
+artifact_kind = "linked-pe"
+source = "src/OpusWave22.cpp"
+inputs = ["src/OpusWave22.hpp"]
+support_sources = ["probes/opus-wave22-context.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/OpusWave10.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/AnmResource.cpp", "src/GameErrorContext.cpp", "src/AnmLoading.cpp"]
+support_profiles = { "src/ThreadInf.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave10.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmInterp.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/OpusWave22"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "OpusWave22Probe@16"
+functions = ["th128::Ow22PreloadFrontAndBulletAnm"]
+symbol = "?Ow22PreloadFrontAndBulletAnm@th128@@YAHXZ"
+target_address = 0x00432E80
+size = 89
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "??_C@_09DDFJDAFG@front?4anm?$AA@", target = 0x004A2794 },
+  { offset = 12, type = "REL32", symbol = "?PreloadAnm@AnmManager@@SAPAUAnmResource@@HPBD@Z", target = 0x00465600 },
+  { offset = 21, type = "DIR32", symbol = "??_C@_0BH@JNGBGENB@?$IDf?$IB?$FL?$ID?$FO?$IC?$KK?$IJ?s?$IC?j?$IC?D?$IC?$KC?$IC?$NM?$IC?$LH?$AN?6?$AA@", target = 0x004A1EBC },
+  { offset = 26, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 31, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
+  { offset = 44, type = "DIR32", symbol = "??_C@_0L@JHPPDGCE@bullet?4anm?$AA@", target = 0x004A20E0 },
+  { offset = 54, type = "REL32", symbol = "?PreloadAnm@AnmManager@@SAPAUAnmResource@@HPBD@Z", target = 0x00465600 },
+  { offset = 63, type = "DIR32", symbol = "??_C@_0DD@LJIGBHIF@?$JDG?$JCe?$IDf?$IB?$FL?$ID?$FO?$IC?$KK?$IM?$KJ?$IC?B?$IC?$KJ?$IC?h?$IC?$NM?$IC?$LJ?$IC?q?$IBB?$IDf?$IB?$FL@", target = 0x004A20EC },
+  { offset = 68, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 73, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
+]

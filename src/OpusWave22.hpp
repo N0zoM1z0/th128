@@ -23,5 +23,6 @@ struct Ow22BulletManager {
 
 int Ow22PreloadFrontAnm();     // 0x00420350
 int Ow22PreloadBulletAnm();    // 0x00408300
+int Ow22PreloadFrontAndBulletAnm(); // 0x00432E80
 
 } // namespace th128
