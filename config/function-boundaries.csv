@@ -1459,8 +1459,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004438F0,0x004438F6,reviewed,high,sound-test-menu-on-tick-boundary,"Complete 7B owner (mov eax, ecx; jmp Update); address registered at 0x00443473"
 0x00443900,0x00443909,reviewed,high,aligned-sound-test-draw-hook-boundary,target-exact
 0x00443910,0x00443910,reviewed,high,empty-hook-443910-boundary,Complete 1B owner (ret); no references
-0x00443920,0x00443957,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443920..0x00443957 (56 bytes) ends with ret; then padding-then-start 0x00443960; WEAK: no call, jump, pointer or vtable reference found"
-0x00443960,0x00443966,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00443960..0x00443966 (7 bytes) ends with ret; then padding-then-start 0x00443970; WEAK: no call, jump, pointer or vtable reference found"
+0x00443920,0x00443957,reviewed,high,sound-test-panel-ctor-boundary,Complete 56B owner; no remaining direct caller
+0x00443960,0x00443966,reviewed,high,sound-test-meter-ctor-boundary,Complete 7B owner; no remaining direct caller
 0x00443970,0x00443A55,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00443970..0x00443A55 (230 bytes) ends with ret; then padding-then-start 0x00443A60
 0x00443A60,0x00443B30,reviewed,high,mcw_sound_test_dtor-boundary,Direct target extent
 0x00443B40,0x00443BB5,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00443B40..0x00443BB5 (118 bytes) ends with ret; then padding-then-start 0x00443BC0

@@ -23727,3 +23727,24 @@ TH128 / VC10 RTM `/GL /O2 /Ob1`, all checked in cold linked builds:
   callee from its own small function called only through a pointer.
 - `DeleteVmByIdPtr`'s ESI receiver needs the full `anm-helpers` probe linked:
   `VmIdOwner68::DeleteVm` (`0x0041FBA0`) and `EndFreezeVm` (`0x00414E80`).
+
+### Sound-test panel constructors: real meter layout and mixed inline levels
+
+TH128 / VC10 RTM `/GL`: the 0x840-byte sound-test panel is
+`{ flags; ...; AnmVm vm (+0x18, 0x4E8 B); SoundTestMeterSlot meters[13]
+(+0x500, 0x40 B each, ZunTimer at +0x1C) }`. The `SoundTestPanel` update view
+in `SoundTestMenu.hpp` puts its meters at +0x510, so its fields sit 0x10 into
+each real meter. Both constructors are exact in `src/SoundTestPanelCtor.cpp`:
+
+- `SoundTestMeterSlot::SoundTestMeterSlot` (`0x00443960`,
+  `mov eax, ecx; and [eax+0x2C], ~1`) is the empty meter constructor. The
+  timer constructor is inlined and `this` is returned. It keeps ECX through a
+  runtime-count `new SoundTestMeterSlot[n]` in the probe.
+- `SoundTestPanelState::SoundTestPanelState` (`0x00443920`, ESI receiver)
+  calls `AnmVm::AnmVm` with standard ECX, inlines the 13 meter constructors as
+  a countdown loop, clears the panel, sets flag 2 and publishes `0x004B8A90`.
+  This needs the panel TU at `/O2` (inlines the meter constructor) but
+  `AnmVmCtor.cpp` at `/Ob1` (otherwise LTCG inlines the 0x74 B VM constructor
+  too), plus a `new AnmVm[n]` use so the VM constructor keeps ECX.
+- A pointer-returning member called through a member pointer gives the same
+  `mov eax, ecx` shape, but the constructor identity fits the panel loop.

@@ -1310,6 +1310,8 @@ th128::AlignedSoundTest::Draw,0x00443810,function
 th128::SoundTestMenu::OnTick,0x004438F0,function
 th128::AlignedSoundTest::DrawHook,0x00443900,function
 th128::EmptyHook443910,0x00443910,function
+th128::SoundTestPanelState::SoundTestPanelState,0x00443920,function
+th128::SoundTestMeterSlot::SoundTestMeterSlot,0x00443960,function
 McwSoundTest::~McwSoundTest,0x00443A60,function
 th128::DestroySoundTest,0x00443BE0,function
 th128::SoundTestPanel::Update,0x00443C00,function
