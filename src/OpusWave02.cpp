@@ -1,13 +1,14 @@
 #include "OpusWave02.hpp"
+#include "ReplayInitBatch.hpp"
 
 namespace th128 {
 
 int __stdcall Ow2StampReplayStage(int cleared) {
     Ow2ReplayManager *mgr = g_Ow2ReplayManager;
     _time64(&mgr->stage->date);
-    mgr->stage->score = g_Ow2Game.score;
+    mgr->stage->score = g_RibGameState.score;
     mgr->stage->slowRate = (float)(100.0 - g_Ow2FrameStats->GetSlowRatio() * 100.0);
-    mgr->stage->resultValue = cleared != 0 ? mgr->stage->stageValue + 17 : g_Ow2Game.resultValue;
+    mgr->stage->resultValue = cleared != 0 ? mgr->stage->stageValue + 17 : g_RibGameState.stageNum;
     return 0;
 }
 

@@ -1871,6 +1871,7 @@ th128::Ow23MotherCalc
 th128::Ow23MotherDraw
 th128::Ow23MotherInit
 th128::Ow2CancelBullet
+th128::Ow2StampReplayStage
 th128::Ow4EndReplayPlayback
 th128::Ow4ReplayManager::OnTick
 th128::PlayerDrawCallback

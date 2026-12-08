@@ -1276,6 +1276,7 @@ th128::ReleaseReplayManager,0x004411B0,function
 ReplayManager::PlaybackFrame,0x00441310,function
 PrReplayMgr::GetFastForwardStepA,0x004414A0,function
 ReplayManager::DrawSlowRate,0x004414E0,function
+th128::Ow2StampReplayStage,0x004415A0,function
 RibReplayMgr::LoadReplay,0x00441E20,function
 th128::Ow4ReplayManager::OnTick,0x00442020,function
 PrReplayMgr::GetFastForwardStepB,0x00442030,function
