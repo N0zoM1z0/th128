@@ -43602,3 +43602,43 @@ linkages = [
   { offset = 259, type = "REL32", symbol = "?RegisterDraw@Chain@@QAEHPAUChainElem@@H@Z", target = 0x00468270 },
   { offset = 315, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
 ]
+
+[units.sgw-create-item-manager]
+artifact_kind = "linked-pe"
+source = "src/StageItemCreate.cpp"
+support_sources = ["probes/stage-item-create-context.cpp", "probes/stage-game-wave-context.cpp", "src/StageGameWave.cpp", "probes/clean-batch-e-context.cpp", "src/CleanBatchE.cpp"]
+output_dir = "build/match-linked/StageItemCreate"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "StageItemCreateProbe@8"
+functions = ["th128::CreateItemManager"]
+symbol = "?CreateItemManager@th128@@YAPAUSgwItemMgr@1@XZ"
+target_address = 0x00412020
+size = 95
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 47, type = "DIR32", symbol = "?g_SgwItemMgr@th128@@3PAUSgwItemMgr@1@A", target = 0x004B8940 },
+  { offset = 59, type = "REL32", symbol = "?CbeInit411e50@@YGHPAUCbeObj411e50@@@Z", target = 0x00411E50 },
+  { offset = 74, type = "REL32", symbol = "??1SgwItemMgr@th128@@QAE@XZ", target = 0x00411F50 },
+  { offset = 80, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]
+
+[units.laser-create-manager]
+artifact_kind = "linked-pe"
+source = "src/LaserMgrCreate.cpp"
+support_sources = ["probes/laser-mgr-create-context.cpp", "probes/low-fpu-wave-b-context.cpp", "src/LowFpuWaveB.cpp", "probes/lifecycle-wave-a-context.cpp", "src/LifecycleWaveA.cpp", "probes/clean-batch-e-context.cpp", "src/CleanBatchE.cpp"]
+output_dir = "build/match-linked/LaserMgrCreate"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "LaserMgrCreateProbe@8"
+functions = ["th128::CreateLaserManager"]
+symbol = "?CreateLaserManager@th128@@YAPAULaserMgrObject@1@XZ"
+target_address = 0x0042A0A0
+size = 106
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 25, type = "REL32", symbol = "??0LfbLaserBase@th128@@QAE@XZ", target = 0x00429B60 },
+  { offset = 38, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 57, type = "DIR32", symbol = "?g_LaserMgrObject@th128@@3PAULaserMgrObject@1@A", target = 0x004B8A60 },
+  { offset = 68, type = "REL32", symbol = "?CbeInit429ea0@@YGHPAUCbeObj429ea0@@@Z", target = 0x00429EA0 },
+  { offset = 84, type = "REL32", symbol = "??1LwaLaserMgr@th128@@QAE@XZ", target = 0x00429FB0 },
+  { offset = 90, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+]

@@ -438,6 +438,7 @@ AnmManager::ReleaseOwnerAnm,0x00411E00,function
 EffZero24Global::EffZero24Global,0x00411E20,function
 CbeInit411e50,0x00411E50,function
 SgwItemMgr::~SgwItemMgr,0x00411F50,function
+th128::CreateItemManager,0x00412020,function
 th128::DeleteItemManager,0x00412080,function
 th128::DestroyItemManager,0x004120A0,function
 EffRet1_4120C0,0x004120C0,function
@@ -973,6 +974,7 @@ Il4B8934::AddField84,0x00429E40,function
 IlLaserMgr::IlLaserMgr,0x00429E70,function
 CbeInit429ea0,0x00429EA0,function
 LwaLaserMgr::~LwaLaserMgr,0x00429FB0,function
+th128::CreateLaserManager,0x0042A0A0,function
 th128::DestroyLaserManager,0x0042A130,function
 IlLaserMgr::DrawHook,0x0042A3E0,function
 th128::GlwLaserMgr::Spawn,0x0042A400,function

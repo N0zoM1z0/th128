@@ -465,7 +465,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00411E20,0x00411E44,reviewed,high,eff-zero-24-global-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x00411E50,0x00411F44,reviewed,high,cbe-init-411e50-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00411F50,0x00412010,reviewed,high,sgw_item_mgr_dtor-boundary,confirmed
-0x00412020,0x0041207E,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00412020..0x0041207E (95 bytes) ends with ret; then padding-then-start 0x00412080
+0x00412020,0x0041207E,reviewed,high,sgw-create-item-manager-boundary,Complete 95B owner; one caller
 0x00412080,0x00412092,reviewed,high,sgw-delete-item-manager-boundary,Complete 19B owner; no remaining caller
 0x004120A0,0x004120BC,reviewed,high,sgw-destroy-item-manager-boundary,Complete 29B owner; no remaining caller
 0x004120C0,0x004120C5,reviewed,high,eff-ret1-4120c0-boundary,Verified exact VC10 /GL linked-pe extent
@@ -1030,7 +1030,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00429E70,0x00429E9C,reviewed,high,IlLaserMgr_ctor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x00429EA0,0x00429FA0,reviewed,high,cbe-init-429ea0-boundary,Exact linked VC10 /GL /Ob1 /Oy- extent
 0x00429FB0,0x0042A09D,reviewed,high,lwa-laser-mgr-dtor-boundary,0x00429FB0..0x0042A09D
-0x0042A0A0,0x0042A109,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0042A0A0..0x0042A109 (106 bytes) ends with ret; then padding-then-start 0x0042A110
+0x0042A0A0,0x0042A109,reviewed,high,laser-create-manager-boundary,Complete 106B owner; one caller
 0x0042A110,0x0042A124,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0042A110..0x0042A124 (21 bytes) ends with ret; then padding-then-start 0x0042A130; WEAK: no call, jump, pointer or vtable reference found"
 0x0042A130,0x0042A14A,reviewed,high,debug-pool-destroy-laser-manager-boundary,Complete 27B owner; no remaining caller
 0x0042A150,0x0042A2DE,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0042A150..0x0042A2DE (399 bytes) ends with ret; then padding-then-start 0x0042A2E0

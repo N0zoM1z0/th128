@@ -23823,3 +23823,16 @@ draw (`EmRet1_415A60`) entries at priority 0x15 using the same
 reset. Probe hazard: a constant argument in the only call
 (`Create("enemy.ecl")`) is propagated into both callees. Pass a runtime
 value.
+
+### Manager Create functions across reconstruction names
+
+TH128 / VC10 RTM `/GL`: the `new T(); if (Init(p) != 0) { if (p) { p->~T();
+delete; } return 0; } return p;` creators are exact even when the
+constructor, initializer and destructor were reconstructed under different
+class names in different TUs. Use a local constructed view with an inline
+constructor (`memset`, flags, publish the global), and link the TUs that own
+the initializer and destructor with their probes. Exact this way:
+`CreateItemManager` (`0x00412020`: SgwItemMgr destructor, `CbeInit411e50`)
+and `CreateLaserManager` (`0x0042A0A0`: the `LfbLaserBase` sentinel
+constructor at +0x10 before the 0x600-byte `memset`, `CbeInit429ea0`,
+`LwaLaserMgr` destructor).

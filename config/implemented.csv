@@ -1654,6 +1654,8 @@ th128::CreateAsciiStartup
 th128::CreateDebugBulletPool
 th128::CreateDebugMenuOwner
 th128::CreateGameThread
+th128::CreateItemManager
+th128::CreateLaserManager
 th128::CrossProduct
 th128::CullSceneObject
 th128::DamageShot::CollectHit

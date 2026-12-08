@@ -401,6 +401,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00411E20,EffZero24Global::EffZero24Global,37,exact,100.00,eff-zero-24-global-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00411E50,CbeInit411e50,245,exact,100.00,cbe-init-411e50,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00411F50,SgwItemMgr::~SgwItemMgr,193,exact,100.00,sgw_item_mgr_dtor,build/match-linked/StageGameWave/sgw_item_mgr_dtor.json
+0x00412020,th128::CreateItemManager,95,exact,100.00,sgw-create-item-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00412080,th128::DeleteItemManager,19,exact,100.00,sgw-delete-item-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004120A0,th128::DestroyItemManager,29,exact,100.00,sgw-destroy-item-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004120C0,EffRet1_4120C0,6,exact,100.00,eff-ret1-4120c0,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
@@ -879,6 +880,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00429E70,IlLaserMgr::IlLaserMgr,45,exact,100.00,IlLaserMgr_ctor,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429EA0,CbeInit429ea0,257,exact,100.00,cbe-init-429ea0,Exact linked VC10 /GL /Ob1 /Oy- match in CleanBatchE
 0x00429FB0,LwaLaserMgr::~LwaLaserMgr,238,exact,100.00,lwa-laser-mgr-dtor,compare-linked-function.py --unit lwa-laser-mgr-dtor
+0x0042A0A0,th128::CreateLaserManager,106,exact,100.00,laser-create-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042A130,th128::DestroyLaserManager,27,exact,100.00,debug-pool-destroy-laser-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042A3E0,IlLaserMgr::DrawHook,22,exact,100.00,IlLaserMgr_DrawHook,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x0042A400,th128::GlwLaserMgr::Spawn,244,exact,100.00,enemy-laser-spawn-packet,Cold VC10 RTM /GL exact over the complete 244-byte primary PDB contribution and all 14 linked fields.
