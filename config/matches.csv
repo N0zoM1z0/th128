@@ -556,6 +556,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414FF0,EnemyManager::SpawnEnemy,636,exact,100.00,enemy-spawn,linked-pe-exact
 0x00415270,EnemyManager::UnlinkEnemy,97,exact,100.00,ow1-unlink-enemy,linked-pe cold replay exact match (97B)
 0x004152E0,EmEnemyMgr::EmEnemyMgr,35,exact,100.00,em-enemy-mgr-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x00415310,EmEnemyMgrInit,357,exact,100.00,em-enemy-mgr-init,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00415480,EmSub1098B::EmSub1098B,38,exact,100.00,em-sub1098b-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415610,EmRet0_415610,3,exact,100.00,em-ret0-415610,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415620,EmRet0_415620,3,exact,100.00,em-ret0-415620,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
@@ -563,6 +564,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00415660,EmEnemyMgrDtor,384,exact,100.00,em-enemy-mgr-dtor,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004157E0,EmSub1098B::DestroySelf,47,exact,100.00,em-sub1098b-destroy-self,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415810,EmSub1098B::~EmSub1098B,36,exact,100.00,em-sub1098b-dtor,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x00415840,EmEnemyMgr::Create,110,exact,100.00,em-enemy-mgr-create,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004158B0,EmEnemyMgr::DestroySelf,19,exact,100.00,em-enemy-mgr-destroy-self,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004158D0,EmEnemyMgr::DestroyGlobal,29,exact,100.00,em-enemy-mgr-destroy-global,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00415A10,EmRet1_415A10,6,exact,100.00,em-ret1-415a10,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp

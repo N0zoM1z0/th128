@@ -23806,3 +23806,20 @@ the same idiom: `0x004055F0`, `0x00406350`, `0x00406E40`, `0x00428610`,
 `0x004293D0`, `0x0042A890`, `0x0042AC10`. `AnmVm.hpp` still covers
 +0x4CC..+0x4DB as `unknown4CC`; splitting it is layout-neutral but touches
 every ANM consumer.
+
+### Enemy manager initializer and Create; avoid constant arguments in probes
+
+TH128 / VC10 RTM `/GL`: `EmEnemyMgrInit` (`0x00415310`, 357 B, manager in
+EDI, path on the stack, `ret 4`) and `EmEnemyMgr::Create` (`0x00415840`,
+110 B) are exact. `Create` needed only the initializer to exist with its
+LTCG body. With the initializer as an alias stub, the manager is pushed
+instead of passed in EDI. The initializer lives in `src/EnemyMgrInit.cpp`
+over a local manager view, so the 57 exact units that depend on
+`EnemyMgrMathHelpers.hpp` were not touched. It loads `bullet.anm` from the
+bullet pool at +0x80, constructs the derived script registry inline and
+calls its `Load` through vtable slot 2. It registers calc (`0x00415A20`) and
+draw (`EmRet1_415A60`) entries at priority 0x15 using the same
+`SetCallback / arg / flags` order as the debug pools, and inlines the timer
+reset. Probe hazard: a constant argument in the only call
+(`Create("enemy.ecl")`) is propagated into both callees. Pass a runtime
+value.

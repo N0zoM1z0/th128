@@ -734,6 +734,7 @@ EffSetAC::Set
 EffTable8C::Get
 EffZero24Global::EffZero24Global
 EffZero34::Zero
+EmEnemyMgr::Create
 EmEnemyMgr::DamageInCircle
 EmEnemyMgr::DamageInCircle2
 EmEnemyMgr::DamageInColumn
@@ -743,6 +744,7 @@ EmEnemyMgr::EmEnemyMgr
 EmEnemyMgr::EnableBoth
 EmEnemyMgr::FindNearest
 EmEnemyMgrDtor
+EmEnemyMgrInit
 EmField5C::Set5C
 EmFloat28::Get28
 EmFloat28::Get2C

@@ -641,7 +641,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00414FF0,0x0041526B,reviewed,high,enemy-spawn-boundary,target-exact
 0x00415270,0x004152D0,reviewed,high,ow1-unlink-enemy-boundary,target-exact
 0x004152E0,0x00415302,reviewed,high,em-enemy-mgr-ctor-boundary,Verified exact VC10 /GL linked-pe extent
-0x00415310,0x00415474,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00415310..0x00415474 (357 bytes) ends with ret; then padding-then-start 0x00415480
+0x00415310,0x00415474,reviewed,high,em-enemy-mgr-init-boundary,Complete 357B owner
 0x00415480,0x004154A5,reviewed,high,em-sub1098b-ctor-boundary,Verified exact VC10 /GL linked-pe extent
 0x004154B0,0x00415604,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x004154B0..0x00415604 (341 bytes) ends with ret; then padding-then-start 0x00415610
 0x00415610,0x00415612,reviewed,high,em-ret0-415610-boundary,Verified exact VC10 /GL linked-pe extent
@@ -650,7 +650,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00415660,0x004157DF,reviewed,high,em-enemy-mgr-dtor-boundary,Complete 384B owner
 0x004157E0,0x0041580E,reviewed,high,em-sub1098b-destroy-self-boundary,Verified exact VC10 /GL linked-pe extent
 0x00415810,0x00415833,reviewed,high,em-sub1098b-dtor-boundary,Verified exact VC10 /GL linked-pe extent
-0x00415840,0x004158AD,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00415840..0x004158AD (110 bytes) ends with ret; then padding-then-start 0x004158B0
+0x00415840,0x004158AD,reviewed,high,em-enemy-mgr-create-boundary,Complete 110B owner
 0x004158B0,0x004158C2,reviewed,high,em-enemy-mgr-destroy-self-boundary,Complete 19B owner; no remaining caller
 0x004158D0,0x004158EC,reviewed,high,em-enemy-mgr-destroy-global-boundary,Complete 29B owner; called once
 0x004158F0,0x00415A09,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004158F0..0x00415A09 (282 bytes) ends with ret; then padding-then-start 0x00415A10

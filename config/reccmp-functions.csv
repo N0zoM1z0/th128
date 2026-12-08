@@ -604,6 +604,7 @@ EmItemMgrMini::FindById,0x00414FC0,function
 EnemyManager::SpawnEnemy,0x00414FF0,function
 EnemyManager::UnlinkEnemy,0x00415270,function
 EmEnemyMgr::EmEnemyMgr,0x004152E0,function
+EmEnemyMgrInit,0x00415310,function
 EmSub1098B::EmSub1098B,0x00415480,function
 EmRet0_415610,0x00415610,function
 EmRet0_415620,0x00415620,function
@@ -611,6 +612,7 @@ EmEnemyMgr::EnableBoth,0x00415630,function
 EmEnemyMgrDtor,0x00415660,function
 EmSub1098B::DestroySelf,0x004157E0,function
 EmSub1098B::~EmSub1098B,0x00415810,function
+EmEnemyMgr::Create,0x00415840,function
 EmEnemyMgr::DestroySelf,0x004158B0,function
 EmEnemyMgr::DestroyGlobal,0x004158D0,function
 EmRet1_415A10,0x00415A10,function
