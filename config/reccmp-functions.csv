@@ -1667,6 +1667,7 @@ AnmVm::ResolveIntegerOperandAddress,0x00459CE0,function
 NormalizeAnmCoordinates,0x00459D50,function
 AnmVm::Update,0x00459D90,function
 AnmInterpHelpers::UpdateAnmVmArray,0x0045D330,function
+th128::BindFontVmRange,0x0045D360,function
 th128::IbInterp<IbInt3>::Step,0x0045D3D0,function
 AnmInterp<AnmColor3>::GetDuration,0x0045D6B0,function
 TransitionStep<int>::Step,0x0045D6C0,function

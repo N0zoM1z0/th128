@@ -1615,6 +1615,7 @@ th128::AsciiStartup::ScalarDeletingDestructor
 th128::AwardGuiStageBonus
 th128::BeginDialogueResultScreen
 th128::BgmPlaySelectedView::PlaySelected
+th128::BindFontVmRange
 th128::BindIdKeepingState
 th128::BindOwnResourceKeepingState
 th128::BindPreparedBulletAnimation

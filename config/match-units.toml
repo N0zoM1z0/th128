@@ -43748,3 +43748,20 @@ linkages = [
   { offset = 249, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
   { offset = 258, type = "DIR32", symbol = "?g_PlayerStorage@th128@@3PAUPlayerStorage@1@A", target = 0x004B8A80 },
 ]
+
+[units.font-vm-bind-range]
+artifact_kind = "linked-pe"
+source = "src/ItemVmReset.cpp"
+inputs = ["src/ItemVmReset.hpp"]
+support_sources = ["probes/item-vm-reset-context.cpp", "src/AnmVmScript.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/ItemVmReset"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ItemVmResetProbe@4"
+functions = ["th128::BindFontVmRange"]
+symbol = "?BindFontVmRange@th128@@YGXPAUFontVmView@1@HPAUAnmResource@@H@Z"
+target_address = 0x0045D360
+size = 101
+linkages = [
+  { offset = 42, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 57, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+]

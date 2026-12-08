@@ -23806,6 +23806,10 @@ the same idiom: `0x004055F0`, `0x00406350`, `0x00406E40`, `0x00428610`,
 `0x004293D0`, `0x0042A890`, `0x0042AC10`. `AnmVm.hpp` still covers
 +0x4CC..+0x4DB as `unknown4CC`; splitting it is layout-neutral but touches
 every ANM consumer.
+`BindFontVmRange` (`0x0045D360`, stdcall) is the same idiom over a VM run.
+Its strength-reduced loop pointer is based on whichever font byte is
+written *first*, so `fontHeight` must be stored before `fontWidth` to get
+the original's `+0x4D0` base.
 
 ### Enemy manager initializer and Create; avoid constant arguments in probes
 

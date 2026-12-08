@@ -28,4 +28,18 @@ void RebindFontVm(AnmResource *resource, FontVmView *vm, int script)
     vm->fontHeight = 0x10;
     resource->BindVmScript(vm->Vm(), script);
 }
+
+void __stdcall BindFontVmRange(FontVmView *vms, int firstScript, AnmResource *resource, int count)
+{
+    for (; count != 0; --count) {
+        AnmVm *vm = vms->Vm();
+        vm->ResetForReuse();
+        vms->fontHeight = 0x10;
+        vms->fontWidth = 0x10;
+        resource->BindVmScript(vm, firstScript);
+        *reinterpret_cast<short *>(vm->unknown41C) = vm->anmFileIndex;
+        ++firstScript;
+        ++vms;
+    }
+}
 }

@@ -35,6 +35,10 @@ struct FontVmView
 // to a script of the given resource.
 void RebindFontVm(AnmResource *resource, FontVmView *vm, int script);
 
+// 0x0045D360: reset a run of VMs and bind them to consecutive scripts,
+// recording each VM's file index in its +0x41C slot.
+void __stdcall BindFontVmRange(FontVmView *vms, int firstScript, AnmResource *resource, int count);
+
 struct ItemVmBulletPool
 {
     unsigned char unknown000[0x8A7F9C];
