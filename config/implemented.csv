@@ -1390,6 +1390,7 @@ SpFpsCounter::GetSlowdownPct
 SpGameThread::Get14
 SpGameThread::IsNode08Flag1
 SpGuiMgr::Get5A1C
+SpGuiMgr::SyncScore
 SpHelpMgr::Get128
 SpObj10::GetField10
 SpPauseMgr::PauseBothChains
@@ -2002,6 +2003,9 @@ th128::ToFixedOptionPosition
 th128::TwinAccumulateColor8888
 th128::TwinDistanceSq
 th128::TwinFloatCell::operator=
+th128::TwinHeadingA::Heading
+th128::TwinHeadingB::Heading
+th128::TwinHeadingC::Heading
 th128::TwinInterpVec3::EndAngle
 th128::TwinInterpVec3::SetEnd
 th128::TwinInterpVec3::StartAngle

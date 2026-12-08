@@ -1021,6 +1021,7 @@ LmVec3::DistSq2D,0x00432D30,function
 LmVec3::ScaleTo,0x00432D50,function
 LmVec3::IsOutsidePlayfield,0x00432D80,function
 LmNoOp432DE0,0x00432DE0,function
+th128::TwinHeadingA::Heading,0x00432DF0,function
 LmIsNZ4::IsNonZero4,0x00432E10,function
 ZunVec3::SetPolarXY,0x00432E20,function
 LmMother::LmMother,0x00432E40,function
@@ -1119,6 +1120,7 @@ ScreenshotDebugLog,0x004360F0,function
 th128::UpdateBgmFade,0x00436100,function
 SpObj10::GetField10,0x00436200,function
 SpGuiMgr::Get5A1C,0x00436240,function
+SpGuiMgr::SyncScore,0x00436250,function
 SpFpsCounter::GetSlowdownPct,0x00436280,function
 th128::Zc9InsertScoreEntry,0x004362B0,function
 SpHelpMgr::Get128,0x004363F0,function
@@ -1221,6 +1223,7 @@ PrObj38::Get38,0x0043E400,function
 PrGet4B4CF4,0x0043E410,function
 th128::EmptyHook43E420,0x0043E420,function
 th128::PlayerSubItemB::PlayerSubItemB,0x0043E430,function
+th128::TwinHeadingB::Heading,0x0043E440,function
 th128::PlayerOptionOrbitPoint::SetPolar,0x0043E460,function
 th128::PlayerOptionPairCopy::operator=,0x0043E480,function
 PrObj74::Get74,0x0043E4A0,function
@@ -1245,6 +1248,7 @@ PrPlayerExact::ClearTargetId,0x00440720,function
 PrBulletHit::AddField18,0x004407C0,function
 PrAngleDiffB,0x004407F0,function
 PrVec3::DistSq2DB,0x004408A0,function
+th128::TwinHeadingC::Heading,0x004408C0,function
 PrPlayerExact::SetFixedPos,0x004408E0,function
 PrFpsCounter::Get34,0x00440950,function
 RibReplayMgr::Initialize,0x00440990,function

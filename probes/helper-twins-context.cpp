@@ -10,6 +10,10 @@ static float ProbeEndAngle(const th128::TwinInterpVec3 *interp)
 {
     return interp->EndAngle();
 }
+static float ProbeHeadingA(const void *v) { return static_cast<const th128::TwinHeadingA *>(v)->Heading(); }
+static float ProbeHeadingB(const void *v) { return static_cast<const th128::TwinHeadingB *>(v)->Heading(); }
+static float ProbeHeadingC(const void *v) { return static_cast<const th128::TwinHeadingC *>(v)->Heading(); }
+float (*g_ProbeHeadings[3])(const void *) = { &ProbeHeadingA, &ProbeHeadingB, &ProbeHeadingC };
 float (*g_ProbeStartAngle)(const th128::TwinInterpVec3 *) = &ProbeStartAngle;
 float (*g_ProbeEndAngle)(const th128::TwinInterpVec3 *) = &ProbeEndAngle;
 
@@ -25,6 +29,8 @@ extern "C" float __stdcall HelperTwinsProbe(ZunVec3 *out, const ZunVec3 *in, flo
     interp->SetEnd(*in);
     float angles = g_ProbeStartAngle(interp);
     float endAngle = g_ProbeEndAngle(interp);
+    for (int i = 0; i < 3; ++i)
+        endAngle += g_ProbeHeadings[i](a);
     *reinterpret_cast<th128::TwinFloatCell *>(&out->z) = *reinterpret_cast<const th128::TwinFloatCell *>(&v2->x);
     th128::TwinAccumulateColor8888(sums, pixel, count);
     th128::TwinAccumulateColor8888(sums, pixel + 1, count);

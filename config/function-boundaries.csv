@@ -1119,7 +1119,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00432D50,0x00432D71,reviewed,high,LmVec3_ScaleTo-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432D80,0x00432DDF,reviewed,high,LmVec3_IsOutsidePlayfield-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432DE0,0x00432DE0,reviewed,high,LmNoOp432DE0-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
-0x00432DF0,0x00432E0E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00432DF0..0x00432E0E (31 bytes) ends with ret; then padding-then-start 0x00432E10; WEAK: no call, jump, pointer or vtable reference found"
+0x00432DF0,0x00432E0E,reviewed,high,twin-heading-a-boundary,Complete 31B owner; no remaining caller
 0x00432E10,0x00432E18,reviewed,high,LmIsNZ4_IsNonZero4-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E20,0x00432E3F,reviewed,high,zun-vec3-set-polar-xy-boundary,Complete 32-byte body between padding; called by the laser point and drawing methods.
 0x00432E40,0x00432E79,reviewed,high,LmMother_ctor-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
@@ -1222,7 +1222,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00436200,0x00436203,reviewed,high,SpObj10_GetField10-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00436210,0x00436238,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00436210..0x00436238 (41 bytes) ends with ret; then padding-then-start 0x00436240; WEAK: no call, jump, pointer or vtable reference found"
 0x00436240,0x0043624B,reviewed,high,SpGuiMgr_Get5A1C-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
-0x00436250,0x00436270,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x00436250..0x00436270 (33 bytes) ends with ret; then padding-then-start 0x00436280
+0x00436250,0x00436270,reviewed,high,sp-gui-sync-score-boundary,Complete 33B owner; no remaining caller
 0x00436280,0x004362A8,reviewed,high,SpFpsCounter_GetSlowdownPct-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x004362B0,0x004363ED,reviewed,high,zc9-insert-score-entry-boundary,0x004362B0..0x004363ED (318 bytes)
 0x004363F0,0x004363FB,reviewed,high,SpHelpMgr_Get128-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -1342,7 +1342,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0043E410,0x0043E415,reviewed,high,PrGet4B4CF4-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E420,0x0043E420,reviewed,high,empty-hook-43e420-boundary,Complete 1B owner (ret); no references
 0x0043E430,0x0043E432,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x0043E430..0x0043E432 (3 bytes) ends with ret; then padding-then-start 0x0043E440
-0x0043E440,0x0043E45E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0043E440..0x0043E45E (31 bytes) ends with ret; then padding-then-start 0x0043E460; WEAK: no call, jump, pointer or vtable reference found"
+0x0043E440,0x0043E45E,reviewed,high,twin-heading-b-boundary,Complete 31B owner; no remaining caller
 0x0043E460,0x0043E47F,reviewed,high,player-option-orbit-polar-boundary,"Attested full 0x0043E460..0x0043E47F span, FSINCOS body, RET 8, both registered callers, no external interior references and neighbors. .analysis/bomb-state/player-option-orbit-polar.txt"
 0x0043E480,0x0043E496,reviewed,medium,player-option-pair-copy-boundary,"Attested complete 0x0043E480..0x0043E496 copy/result path, preceding RET 8, following padding and no external interior references. No registered entry reference; extent independently reviewed. .analysis/bomb-state/player-option-pair-copy-review.txt"
 0x0043E4A0,0x0043E4A3,reviewed,high,PrObj74_Get74-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1382,7 +1382,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004407F0,0x00440852,reviewed,high,PrAngleDiffB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440860,0x00440893,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00440860..0x00440893 (52 bytes) ends with ret; then padding-then-start 0x004408A0; WEAK: no call, jump, pointer or vtable reference found"
 0x004408A0,0x004408BF,reviewed,high,PrVec3_DistSq2DB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x004408C0,0x004408DE,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x004408C0..0x004408DE (31 bytes) ends with ret; then padding-then-start 0x004408E0; WEAK: no call, jump, pointer or vtable reference found"
+0x004408C0,0x004408DE,reviewed,high,twin-heading-c-boundary,Complete 31B owner; no remaining caller
 0x004408E0,0x0044094D,reviewed,high,replay-player-position-full-span,"Attested complete 110B, one direct entry call at 0x004421BD, no registered external interior reference, two following INT3 bytes. Position pointer is ECX; both DIR32 fields and complete binary64 scale payload reviewed."
 0x00440950,0x00440958,reviewed,high,PrFpsCounter_Get34-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
 0x00440960,0x0044098C,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00440960..0x0044098C (45 bytes) ends with ret; then padding-then-start 0x00440990; WEAK: no call, jump, pointer or vtable reference found"

@@ -23748,3 +23748,22 @@ each real meter. Both constructors are exact in `src/SoundTestPanelCtor.cpp`:
   too), plus a `new AnmVm[n]` use so the VM constructor keeps ECX.
 - A pointer-returning member called through a member pointer gives the same
   `mov eax, ecx` shape, but the constructor identity fits the panel loop.
+
+### Score sync: the reload through the GUI field is forwarded
+
+TH128 / VC10 RTM `/GL /O2`: `SpGuiMgr::SyncScore` (`0x00436250`, 33 B) loads
+the GUI pointer, then the score. It stores the score to `+0x58FC`, and copies
+it (`mov eax, ecx`) for the high-score compare and store. Only
+`gui->score58FC = score; if (hi < gui->score58FC) hi = gui->score58FC;`
+reproduces this: the readback of the stored field is forwarded from the
+register. A local score copy, or returning the score, loads the score first
+and swaps the registers. Replayed: the SupervisorPauseHelpers family plus its
+four outside consumers. `SpResetSupervisor` (`0x00436210`) still emits
+`or [mem], 0x4240` where the target uses load/or/store. Neither the real
+`flags590` field nor a local supervisor pointer changes it; it is left as is.
+Three more uncalled atan2 heading copies (`0x00432DF0`, `0x0043E440`,
+`0x004408C0`) join `src/HelperTwins.cpp`, each reached from its own
+pointer-called function.
+
+Note for helper scripts: `replay-exact-units.py` with no `--unit` replays
+every canonical unit. Never let an empty selector list reach it.

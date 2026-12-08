@@ -49,6 +49,24 @@ float TwinInterpVec3::EndAngle() const
     return (float)angle;
 }
 
+float TwinHeadingA::Heading() const
+{
+    double angle = atan2((double)v.y, (double)v.x);
+    return (float)angle;
+}
+
+float TwinHeadingB::Heading() const
+{
+    double angle = atan2((double)v.y, (double)v.x);
+    return (float)angle;
+}
+
+float TwinHeadingC::Heading() const
+{
+    double angle = atan2((double)v.y, (double)v.x);
+    return (float)angle;
+}
+
 TwinFloatCell &TwinFloatCell::operator=(const TwinFloatCell &other)
 {
     value = other.value;

@@ -18,6 +18,11 @@ struct TwinInterpVec3
     float EndAngle() const;             // 0x0041F7A0
 };
 
+// Further uncalled copies of the 2D heading helper (atan2 of +4 over +0).
+struct TwinHeadingA { ZunVec2 v; float Heading() const; };   // 0x00432DF0
+struct TwinHeadingB { ZunVec2 v; float Heading() const; };   // 0x0043E440
+struct TwinHeadingC { ZunVec2 v; float Heading() const; };   // 0x004408C0
+
 struct TwinFloatCell
 {
     float value;

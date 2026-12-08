@@ -43259,3 +43259,71 @@ linkages = [
   { offset = 37, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
   { offset = 49, type = "DIR32", symbol = "?g_SoundTestPanelState@th128@@3PAUSoundTestPanelState@1@A", target = 0x004B8A90 },
 ]
+
+[units.sp-gui-sync-score]
+artifact_kind = "linked-pe"
+source = "src/SupervisorPauseHelpers.cpp"
+support_sources = ["probes/supervisor-pause-helpers-context.cpp"]
+output_dir = "build/match-linked/SupervisorPauseHelpers"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SupervisorPauseHelpersProbe@84"
+functions = ["SpGuiMgr::SyncScore"]
+symbol = "?SyncScore@SpGuiMgr@@SAXXZ"
+target_address = 0x00436250
+size = 33
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SpGuiMgr@@3PAUSpGuiMgr@@A", target = 0x004B8950 },
+  { offset = 7, type = "DIR32", symbol = "?g_Sp4B4CC4@@3HA", target = 0x004B4CC4 },
+  { offset = 21, type = "DIR32", symbol = "?g_Sp4B4CC0@@3HA", target = 0x004B4CC0 },
+  { offset = 28, type = "DIR32", symbol = "?g_Sp4B4CC0@@3HA", target = 0x004B4CC0 },
+]
+
+[units.twin-heading-a]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinHeadingA::Heading"]
+symbol = "?Heading@TwinHeadingA@th128@@QBEMXZ"
+target_address = 0x00432DF0
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
+
+
+[units.twin-heading-b]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinHeadingB::Heading"]
+symbol = "?Heading@TwinHeadingB@th128@@QBEMXZ"
+target_address = 0x0043E440
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
+
+
+[units.twin-heading-c]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinHeadingC::Heading"]
+symbol = "?Heading@TwinHeadingC@th128@@QBEMXZ"
+target_address = 0x004408C0
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]

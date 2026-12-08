@@ -152,13 +152,14 @@ SpSupervisor *SpResetSupervisor()
 
 int SpGuiMgr::Get5A1C() { return g_SpGuiMgr->field5A1C; }
 
+// Publishes the current score to the GUI and raises the high score from it.
 void SpGuiMgr::SyncScore()
 {
-    int s = g_Sp4B4CC4;
-    g_SpGuiMgr->score58FC = s;
-    if (g_Sp4B4CC0 < s)
+    SpGuiMgr *gui = g_SpGuiMgr;
+    gui->score58FC = g_Sp4B4CC4;
+    if (g_Sp4B4CC0 < gui->score58FC)
     {
-        g_Sp4B4CC0 = s;
+        g_Sp4B4CC0 = gui->score58FC;
     }
 }
 
