@@ -216,6 +216,7 @@ BulletZero54::Zero,0x004080A0,function
 BulletGetTypeField00,0x004080B0,function
 BulletGetTypeField104,0x004080C0,function
 BulletGetTypeField108,0x004080D0,function
+th128::DebugMenuBulletPool::DebugMenuBulletPool,0x004080E0,function
 th128::BulletEntryLifecycle::BulletEntryLifecycle,0x00408120,function
 th128::BulletEntryLifecycle::~BulletEntryLifecycle,0x00408170,function
 BulletTimerMini::ClearFlag0,0x004081B0,function

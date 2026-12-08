@@ -225,7 +225,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004080B0,0x004080BC,reviewed,high,bullet-get-type-field00-boundary,target-exact
 0x004080C0,0x004080CC,reviewed,high,bullet-get-type-field104-boundary,target-exact
 0x004080D0,0x004080DC,reviewed,high,bullet-get-type-field108-boundary,target-exact
-0x004080E0,0x00408115,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x004080E0..0x00408115 (54 bytes) ends with ret; then padding-then-start 0x00408120; WEAK: no call, jump, pointer or vtable reference found"
+0x004080E0,0x00408115,reviewed,high,debug-bullet-pool-ctor-boundary,Complete 54B owner; no remaining caller
 0x00408120,0x00408169,reviewed,high,bullet-entry-ctor-boundary,"Complete attested 74B constructor 0x00408120..0x00408169, no external interior reference, array-ctor data reference 0x00408497 and six following INT3 bytes. .analysis/bullet-item-lifetime/ctor-review.txt."
 0x00408170,0x004081AE,reviewed,high,bullet-entry-dtor-boundary,"Complete attested 63B destructor 0x00408170..0x004081AE, no external interior reference, two array-dtor data references and one following INT3 byte. .analysis/menu-lifecycle/owned-managers-review.txt."
 0x004081B0,0x004081B6,reviewed,high,bullet-timer-clear-flag0-boundary,target-exact

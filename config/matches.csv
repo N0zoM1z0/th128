@@ -204,6 +204,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004080B0,BulletGetTypeField00,13,exact,100.00,bullet-get-type-field00,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004080C0,BulletGetTypeField104,13,exact,100.00,bullet-get-type-field104,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004080D0,BulletGetTypeField108,13,exact,100.00,bullet-get-type-field108,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x004080E0,th128::DebugMenuBulletPool::DebugMenuBulletPool,54,exact,100.00,debug-bullet-pool-ctor,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00408120,th128::BulletEntryLifecycle::BulletEntryLifecycle,74,exact,100.00,bullet-entry-ctor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive REL32 replay, zero byte differences (.analysis/bullet-item-lifetime/canonical-results.json)."
 0x00408170,th128::BulletEntryLifecycle::~BulletEntryLifecycle,63,exact,100.00,bullet-entry-dtor,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive REL32 replay, zero byte differences (.analysis/bullet-item-lifetime/canonical-results.json)."
 0x004081B0,BulletTimerMini::ClearFlag0,7,exact,100.00,bullet-timer-clear-flag0,exact VC10 /GL linked-PE match via replay-exact-units.py

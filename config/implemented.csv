@@ -1656,6 +1656,7 @@ th128::CrossProduct
 th128::CullSceneObject
 th128::DamageShot::CollectHit
 th128::DebugMenu::Update
+th128::DebugMenuBulletPool::DebugMenuBulletPool
 th128::DebugMenuBulletPool::Initialize
 th128::DebugMenuBulletPool::~DebugMenuBulletPool
 th128::DebugMenuDrawing::Draw
