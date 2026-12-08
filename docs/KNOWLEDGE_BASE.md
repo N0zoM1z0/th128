@@ -23697,3 +23697,33 @@ older stub copies `LwaEnemyMgr::~LwaEnemyMgr` and `GcwEnemyMgr::Cleanup` stay
 unmapped. The header gained typed `scriptB4`/`files[32]` fields
 (layout-neutral), and all 57 dependent exact units cold-replayed
 (`.analysis/claude-wave/em-header-replay.log`).
+
+### LTCG receiver and stack-alignment rules for uncalled tiny copies
+
+TH128 / VC10 RTM `/GL /O2 /Ob1`, all checked in cold linked builds:
+
+- **Setters that write the object through ECX and take the value in EAX**
+  (`mov [ecx+N], eax`) cannot be produced by a member function. Ordinary,
+  template, enum-parameter and subobject-call members all give `this` EAX and
+  the value ECX (`.analysis/claude-wave/set-diag*`). A free or static function
+  taking the object first gives the target: the eight `StageInterp<T>::mode`
+  copies (`+0x28` float, `+0x38` vec2, `+0x48` vec3, `+0x88` fog;
+  `0x00406BD0`, `0x00407000`, `0x0040CE40`, `0x0041ED60`, `0x0045DA70`,
+  `0x0045E120`, `0x0045E420`, `0x0045E650`) are exact in
+  `src/InterpModeSetters.cpp`. Whether the original spelling was a member is
+  still unresolved, because these copies have no callers. The 3 B
+  `mov [ecx], eax` bodies (`0x00412E20`, `0x004147C0`) and `0x00414CA0`
+  (EDX index) are not yet identified.
+- **Member register choice follows reads.** In a two-pointer member the
+  pointer that is read gets EAX (`SetEnd(const T&)`: value EAX, `this` ECX;
+  `Get(float*)`: `this` EAX). The `fld [ecx]; fstp [eax]` copy
+  (`0x00412F30`) is exact only as `T &operator=(const T &)` returning
+  `*this`, because the returned `this` is EAX.
+- **Dynamic stack alignment propagates from callers.** A callee with a double
+  local (`double r = atan2(...); return (float)r;`, `0x0041F780`/`0x0041F7A0`)
+  emits `and esp, -8` only when no caller already guarantees 8-byte
+  alignment. A probe whose own frame is aligned (it spills a double, or calls
+  two such callees) silently removes the callee's alignment. Reach each such
+  callee from its own small function called only through a pointer.
+- `DeleteVmByIdPtr`'s ESI receiver needs the full `anm-helpers` probe linked:
+  `VmIdOwner68::DeleteVm` (`0x0041FBA0`) and `EndFreezeVm` (`0x00414E80`).

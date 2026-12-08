@@ -1724,6 +1724,7 @@ th128::EmptyHook443390
 th128::EmptyHook443910
 th128::EnablePlayerAndRebuildOptions
 th128::EncryptScoreBlocks
+th128::EndFreezeVm
 th128::EndingCalcCallback
 th128::EndingImageLoadThread
 th128::EndingLifetimeOwner::~EndingLifetimeOwner
@@ -1927,8 +1928,16 @@ th128::SceneSecondaryDrawCallback
 th128::ScoreNameEntry::BeginEntry
 th128::ScoreRecordListDraw
 th128::SeekAnmFrame
+th128::SetAnmFloatInterpModeA
+th128::SetAnmFloatInterpModeB
+th128::SetAnmVec2InterpMode
+th128::SetAnmVec3InterpMode
+th128::SetCardFloatInterpMode
+th128::SetEnemyVec2InterpMode
 th128::SetShotVelocityYFromOptionVm
+th128::SetStageFogInterpMode
 th128::SetStageValueTimer
+th128::SetStageVec3InterpMode
 th128::SetVmGamePositionByHandle
 th128::SetVmPositionByHandle
 th128::SetVmPositionByHandlePeer
@@ -1987,7 +1996,10 @@ th128::TitleMode11Draw
 th128::ToFixedOptionPosition
 th128::TwinAccumulateColor8888
 th128::TwinDistanceSq
+th128::TwinFloatCell::operator=
+th128::TwinInterpVec3::EndAngle
 th128::TwinInterpVec3::SetEnd
+th128::TwinInterpVec3::StartAngle
 th128::TwinNormalizeScaled
 th128::TwinVec2Sub
 th128::TwinVec2Value::operator+
@@ -2008,6 +2020,7 @@ th128::UpdateTitleMusicRoom
 th128::UpdateTitleVmWithInterrupt2
 th128::UpdateTitleVmWithInterrupt3
 th128::UpdateWrappedPlayerOption
+th128::VmIdOwner68::DeleteVm
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV
 th128::Zc10KillEnemiesInBox

@@ -1,4 +1,18 @@
 #include "../src/HelperTwins.hpp"
+// Each angle getter is called from its own function reached only through a
+// pointer: a caller whose stack is known to be 8-aligned lets VC10 LTCG drop
+// the getter's own dynamic alignment, which the uncalled originals keep.
+static float ProbeStartAngle(const th128::TwinInterpVec3 *interp)
+{
+    return interp->StartAngle();
+}
+static float ProbeEndAngle(const th128::TwinInterpVec3 *interp)
+{
+    return interp->EndAngle();
+}
+float (*g_ProbeStartAngle)(const th128::TwinInterpVec3 *) = &ProbeStartAngle;
+float (*g_ProbeEndAngle)(const th128::TwinInterpVec3 *) = &ProbeEndAngle;
+
 extern "C" float __stdcall HelperTwinsProbe(ZunVec3 *out, const ZunVec3 *in, float scale,
     ZunVec2 *v2, const ZunVec2 *a, const ZunVec2 *b, th128::TwinInterpVec3 *interp,
     unsigned int *sums, const th128::TwinPixel8888 *pixel, unsigned int *count)
@@ -9,7 +23,10 @@ extern "C" float __stdcall HelperTwinsProbe(ZunVec3 *out, const ZunVec3 *in, flo
     th128::TwinVec2Value vc = va + vb;
     v2->x = vc.x; v2->y = vc.y;
     interp->SetEnd(*in);
+    float angles = g_ProbeStartAngle(interp);
+    float endAngle = g_ProbeEndAngle(interp);
+    *reinterpret_cast<th128::TwinFloatCell *>(&out->z) = *reinterpret_cast<const th128::TwinFloatCell *>(&v2->x);
     th128::TwinAccumulateColor8888(sums, pixel, count);
     th128::TwinAccumulateColor8888(sums, pixel + 1, count);
-    return th128::TwinDistanceSq(a, b) + out->x;
+    return th128::TwinDistanceSq(a, b) + out->x + angles + endAngle;
 }

@@ -1,5 +1,7 @@
 #include "HelperTwins.hpp"
 
+#include <math.h>
+
 extern "C" __declspec(dllimport) ZunVec3 *__stdcall
 D3DXVec3Normalize(ZunVec3 *out, const ZunVec3 *in);
 
@@ -33,6 +35,24 @@ TwinVec2Value TwinVec2Value::operator+(const TwinVec2Value &other) const
 void TwinInterpVec3::SetEnd(const ZunVec3 &value)
 {
     end = value;
+}
+
+float TwinInterpVec3::StartAngle() const
+{
+    double angle = atan2((double)start.y, (double)start.x);
+    return (float)angle;
+}
+
+float TwinInterpVec3::EndAngle() const
+{
+    double angle = atan2((double)end.y, (double)end.x);
+    return (float)angle;
+}
+
+TwinFloatCell &TwinFloatCell::operator=(const TwinFloatCell &other)
+{
+    value = other.value;
+    return *this;
 }
 
 void __stdcall TwinAccumulateColor8888(unsigned int *sums, const TwinPixel8888 *pixel,

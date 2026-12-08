@@ -113,6 +113,7 @@ StageBgStateMini::StartFadeOut60,0x00406560,function
 InterpolateVector,0x004065D0,function
 StageInterp<StageVec3>::GetDuration,0x004068E0,function
 th128::StageFogStep::Step,0x004068F0,function
+th128::SetStageFogInterpMode,0x00406BD0,function
 StageInterp<StageFog>::SetStart,0x00406BE0,function
 StageInterp<StageFog>::SetEnd,0x00406BF0,function
 StageInterp<StageFog>::SetDuration,0x00406C10,function
@@ -134,6 +135,7 @@ StageFog::StageFog,0x00406F40,function
 ResetTransitionTimer,0x00406F80,function
 StageInterp<StageVec3>::SetEnd,0x00406FC0,function
 StageInterp<StageVec3>::SetStart,0x00406FE0,function
+th128::SetStageVec3InterpMode,0x00407000,function
 StageInterp<StageVec3>::SetDuration,0x00407010,function
 AnmVmSetScaleY,0x00407020,function
 AnmVmSetScaleX,0x00407040,function
@@ -255,6 +257,7 @@ th128::CancelEnemyBulletsInCirclePeer,0x0040C3A0,function
 th128::CancelEnemyBulletsInRotatedBox,0x0040C5B0,function
 ZcaGetBulletParam16,0x0040CCB0,function
 InterpolateLinearScalar,0x0040CCF0,function
+th128::SetCardFloatInterpMode,0x0040CE40,function
 CardScalarInterp::SetStart,0x0040CE50,function
 CardScalarInterp::SetEnd,0x0040CE60,function
 CardScalarInterp::SetVel0,0x0040CE70,function
@@ -471,6 +474,7 @@ Rng::GetFloatSignedScaled,0x00412E90,function
 EndVmMini::SetFlag2,0x00412ED0,function
 EndVmMini::ClearFlag2,0x00412EE0,function
 EndPosToUv,0x00412EF0,function
+th128::TwinFloatCell::operator=,0x00412F30,function
 EndVmMini::SetPos464,0x00412F40,function
 EndListNode::Append,0x00412F60,function
 EndClear0::Clear,0x00412FA0,function
@@ -576,6 +580,7 @@ DropGuiMini::GetActiveObjField17C,0x00414DF0,function
 Gui::SetBossTimer,0x00414E10,function
 Drop4B8934::IsFlag0And6,0x00414E50,function
 Drop4B8934::SetFlag4,0x00414E70,function
+th128::EndFreezeVm,0x00414E80,function
 Drop4B8934::GetFlag4,0x00414EA0,function
 DropObj50::SetVec3,0x00414EB0,function
 DropObj50::SetF68,0x00414ED0,function
@@ -638,6 +643,7 @@ th128::EnemyAfterScriptOwner::TurnNearbyBullets,0x0041E860,function
 Enemy::CancelNearbyBullets,0x0041E9B0,function
 th128::EnemyAfterScriptOwner::AccelerateNearbyBullets,0x0041EA40,function
 th128::StepEnemyFramePair,0x0041EB00,function
+th128::SetEnemyVec2InterpMode,0x0041ED60,function
 EmInterp2D::SetStart,0x0041ED70,function
 EmInterp2D::SetEnd,0x0041ED80,function
 EmInterp2D::SetVel0Global,0x0041ED90,function
@@ -703,6 +709,8 @@ Gm4B8954::GetFlag1,0x0041F720,function
 GmNoOp41F730,0x0041F730,function
 GmGet08::Get,0x0041F740,function
 th128::TinyObject41F770::TinyObject41F770,0x0041F770,function
+th128::TwinInterpVec3::StartAngle,0x0041F780,function
+th128::TwinInterpVec3::EndAngle,0x0041F7A0,function
 GmFpsCounter::GmFpsCounter,0x0041F7E0,function
 Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function
@@ -714,6 +722,7 @@ GmFpsCounterDraw,0x0041FA90,function
 GmFpsCounter::DrawHook,0x0041FB70,function
 GmGet558::Get,0x0041FB80,function
 GmNoOp41FB90,0x0041FB90,function
+th128::VmIdOwner68::DeleteVm,0x0041FBA0,function
 CscGuiSubObj::~CscGuiSubObj,0x0041FBB0,function
 GmGuiMini::GetField5904,0x0041FC10,function
 th128::GuiStageState::ClearRowState,0x0041FC20,function
@@ -1632,6 +1641,7 @@ th128::IbInterp<IbInt3>::Step,0x0045D3D0,function
 AnmInterp<AnmColor3>::GetDuration,0x0045D6B0,function
 TransitionStep<int>::Step,0x0045D6C0,function
 InterpolateAngle,0x0045D810,function
+th128::SetAnmFloatInterpModeA,0x0045DA70,function
 AnmInterp<float>::SetStart,0x0045DA80,function
 AnmInterp<float>::SetGoal,0x0045DA90,function
 AnmInterp<float>::SetVel1,0x0045DAA0,function
@@ -1660,6 +1670,7 @@ AnmInterp<int>::GetDuration,0x0045E030,function
 th128::SaAtanF,0x0045E040,function
 AnmVm::SetSecondaryScaleTransition,0x0045E080,function
 AnmInterp<ZunVec2>::SetDuration,0x0045E110,function
+th128::SetAnmVec2InterpMode,0x0045E120,function
 AnmInterp<ZunVec2>::SetStart,0x0045E130,function
 AnmInterp<ZunVec2>::SetGoal,0x0045E140,function
 AnmInterp<ZunVec2>::ResetTimer,0x0045E150,function
@@ -1671,6 +1682,7 @@ AnmInterp<AnmColor3>::SetDuration,0x0045E3B0,function
 AnmInterpHelpers::Color3Set,0x0045E3C0,function
 AnmInterp<AnmColor3>::SetVel1,0x0045E3E0,function
 AnmInterp<AnmColor3>::SetVel2,0x0045E400,function
+th128::SetAnmVec3InterpMode,0x0045E420,function
 AnmVm::UnpackRgbBytes,0x0045E430,function
 AnmInterp<AnmColor3>::SetStart,0x0045E450,function
 AnmInterp<AnmColor3>::SetGoal,0x0045E470,function
@@ -1681,6 +1693,7 @@ ZunTimer::SetCurrent(ZunTimer),0x0045E5E0,function
 AnmInterp<int>::SetDuration,0x0045E620,function
 AnmInterp<int>::SetVel1,0x0045E630,function
 AnmInterp<int>::SetVel2,0x0045E640,function
+th128::SetAnmFloatInterpModeB,0x0045E650,function
 AnmInterp<int>::SetStart,0x0045E660,function
 AnmInterp<int>::SetGoal,0x0045E670,function
 AnmInterp<int>::ResetTimer,0x0045E680,function

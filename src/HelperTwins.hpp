@@ -14,6 +14,14 @@ struct TwinInterpVec3
     ZunVec3 start;                      // +0x00
     ZunVec3 end;                        // +0x0C
     void SetEnd(const ZunVec3 &value);  // 0x0041F700
+    float StartAngle() const;           // 0x0041F780
+    float EndAngle() const;             // 0x0041F7A0
+};
+
+struct TwinFloatCell
+{
+    float value;
+    TwinFloatCell &operator=(const TwinFloatCell &other);  // 0x00412F30
 };
 
 struct TwinVec2Value

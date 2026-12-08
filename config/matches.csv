@@ -105,6 +105,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00406450,th128::StartSceneFlash30,272,exact,100.00,scene-flash-30,linked-pe cold replay exact match (272B)
 0x00406560,StageBgStateMini::StartFadeOut60,103,exact,100.00,stage-bg-start-fade-out-60,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004068E0,StageInterp<StageVec3>::GetDuration,4,exact,100.00,stage-interp-vec3-get-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00406BD0,th128::SetStageFogInterpMode,7,exact,100.00,interp-mode-stage-fog,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00406BE0,StageInterp<StageFog>::SetStart,16,exact,100.00,stage-interp-fog-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406BF0,StageInterp<StageFog>::SetEnd,17,exact,100.00,stage-interp-fog-set-end,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406C10,StageInterp<StageFog>::SetDuration,7,exact,100.00,stage-interp-fog-set-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -126,6 +127,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00406F80,ResetTransitionTimer,52,exact,100.00,anm-vm-transition-reset,Cold pinned VC10 /GL /Ob1 /Oy- linked primary-source function; PDB and MAP owner agree; offset 31 DIR32 g_TimeScale replayed to 0x004B6F58; zero byte differences across all 52 bytes.
 0x00406FC0,StageInterp<StageVec3>::SetEnd,18,exact,100.00,stage-interp-vec3-set-end,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00406FE0,StageInterp<StageVec3>::SetStart,17,exact,100.00,stage-interp-vec3-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00407000,th128::SetStageVec3InterpMode,4,exact,100.00,interp-mode-stage-vec3,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00407010,StageInterp<StageVec3>::SetDuration,4,exact,100.00,stage-interp-vec3-set-duration,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407020,AnmVmSetScaleY,20,exact,100.00,anm-vm-set-scale-y,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the AnmVm setter probe context; current receipts; no fields; zero byte differences.
 0x00407040,AnmVmSetScaleX,20,exact,100.00,anm-vm-set-scale-x,Cold pinned VC10 /GL /Ob1 /Oy- complete public primary-TU PDB contribution behind the AnmVm setter probe context; current receipts; no fields; zero byte differences.
@@ -231,6 +233,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040BA40,th128::BulletFrameOwner::StepExFlag100,1038,exact,100.00,bullet-ex-delay-edge,Cold VC10 RTM /GL real bullet-frame and pool context; complete primary extent and all 28 linked fields replay with zero differences.
 0x0040BFC0,Bullet::StartCancel,116,exact,100.00,cwa-bullet-start-cancel,linked-pe-exact
 0x0040CCB0,ZcaGetBulletParam16,56,exact,100.00,zca-get-bullet-param16,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
+0x0040CE40,th128::SetCardFloatInterpMode,4,exact,100.00,interp-mode-card-float,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0040CE50,CardScalarInterp::SetStart,5,exact,100.00,card-scalar-set-start,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CE60,CardScalarInterp::SetEnd,6,exact,100.00,card-scalar-set-end,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CE70,CardScalarInterp::SetVel0,6,exact,100.00,card-scalar-set-vel0,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -429,6 +432,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412ED0,EndVmMini::SetFlag2,8,exact,100.00,end-vm-set-flag2,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412EE0,EndVmMini::ClearFlag2,8,exact,100.00,end-vm-clear-flag2,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412EF0,EndPosToUv,49,exact,100.00,end-pos-to-uv,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x00412F30,th128::TwinFloatCell::operator=,5,exact,100.00,twin-float-cell-assign,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00412F40,EndVmMini::SetPos464,27,exact,100.00,end-vm-set-pos464,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412F60,EndListNode::Append,50,exact,100.00,end-list-append,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412FA0,EndClear0::Clear,7,exact,100.00,end-clear-0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
@@ -529,6 +533,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414E10,Gui::SetBossTimer,49,exact,100.00,sw1-set-boss-timer,linked-pe-exact
 0x00414E50,Drop4B8934::IsFlag0And6,25,exact,100.00,drop-4b8934-is-flag0-and-6,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414E70,Drop4B8934::SetFlag4,10,exact,100.00,drop-4b8934-set-flag4,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
+0x00414E80,th128::EndFreezeVm,20,exact,100.00,freeze-owner-end-vm,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00414EA0,Drop4B8934::GetFlag4,15,exact,100.00,drop-4b8934-get-flag4,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414EB0,DropObj50::SetVec3,18,exact,100.00,drop-obj50-set-vec3,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414ED0,DropObj50::SetF68,13,exact,100.00,drop-obj50-set-f68,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
@@ -581,6 +586,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041E460,th128::EnemyVmBank::RestartBossDead,202,exact,100.00,ecl-bank-restart-boss-dead,linked-pe cold replay exact match (202B)
 0x0041E530,th128::EnemyVmBank::RestartBossEscape,202,exact,100.00,ecl-bank-restart-boss-escape,linked-pe cold replay exact match (202B)
 0x0041E9B0,Enemy::CancelNearbyBullets,134,exact,100.00,ow2-enemy-cancel-nearby-bullets,linked-pe cold replay exact match (134B)
+0x0041ED60,th128::SetEnemyVec2InterpMode,4,exact,100.00,interp-mode-enemy-vec2,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041ED70,EmInterp2D::SetStart,11,exact,100.00,em-interp2d-set-start,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041ED80,EmInterp2D::SetEnd,12,exact,100.00,em-interp2d-set-end,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x0041ED90,EmInterp2D::SetVel0Global,19,exact,100.00,em-interp2d-set-vel0-global,Cold VC10 RTM /GL complete owner and two linked DIR32 fields; zero differences.
@@ -641,6 +647,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F730,GmNoOp41F730,1,exact,100.00,gm-noop-41f730,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F740,GmGet08::Get,4,exact,100.00,gm-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F770,th128::TinyObject41F770::TinyObject41F770,3,exact,100.00,tiny-object-ctor-41f770,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
+0x0041F780,th128::TwinInterpVec3::StartAngle,31,exact,100.00,twin-interp-vec3-start-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0041F7A0,th128::TwinInterpVec3::EndAngle,32,exact,100.00,twin-interp-vec3-end-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F7E0,GmFpsCounter::GmFpsCounter,28,exact,100.00,gm-fps-counter-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F800,Owner::RegisterDraw,86,exact,100.00,ow19-owner-register-draw,linked-pe cold replay exact match (86B)
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -652,6 +660,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041FB70,GmFpsCounter::DrawHook,7,exact,100.00,gm-fps-draw-hook,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FB80,GmGet558::Get,7,exact,100.00,gm-get-558,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FB90,GmNoOp41FB90,1,exact,100.00,gm-noop-41fb90,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041FBA0,th128::VmIdOwner68::DeleteVm,11,exact,100.00,vm-owner68-delete-vm,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041FBB0,CscGuiSubObj::~CscGuiSubObj,83,exact,100.00,csc_gui_sub_obj_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0041FC10,GmGuiMini::GetField5904,12,exact,100.00,gm-gui-get-5904,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041FC20,th128::GuiStageState::ClearRowState,15,exact,100.00,gui-clear-row-state,linked-pe cold replay exact match (15B)
@@ -1462,6 +1471,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045D3D0,th128::IbInterp<IbInt3>::Step,721,exact,100.00,ib1-interp-int3-step,linked-pe VC10 /GL exact 721B
 0x0045D6B0,AnmInterp<AnmColor3>::GetDuration,4,exact,100.00,anm-interp-color3-get-duration,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045D6C0,TransitionStep<int>::Step,335,exact,100.00,transition-step-int,linked-pe cold replay exact match (335B)
+0x0045DA70,th128::SetAnmFloatInterpModeA,4,exact,100.00,interp-mode-anm-float-a,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045DA80,AnmInterp<float>::SetStart,5,exact,100.00,anm-interp-float-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 5-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045DA90,AnmInterp<float>::SetGoal,6,exact,100.00,anm-interp-float-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045DAA0,AnmInterp<float>::SetVel1,6,exact,100.00,anm-interp-float-set-vel1,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1488,6 +1498,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E040,th128::SaAtanF,21,exact,100.00,SaAtanF,Cold VC10 /GL full owner and exhaustive field replay; independently corrected __CIatan call identity
 0x0045E080,AnmVm::SetSecondaryScaleTransition,140,exact,100.00,anm-vm-set-secondary-scale-transition-linked,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 140-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E110,AnmInterp<ZunVec2>::SetDuration,4,exact,100.00,anm-interp-vec2-set-duration,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0045E120,th128::SetAnmVec2InterpMode,4,exact,100.00,interp-mode-anm-vec2,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045E130,AnmInterp<ZunVec2>::SetStart,11,exact,100.00,anm-interp-vec2-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 11-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E140,AnmInterp<ZunVec2>::SetGoal,12,exact,100.00,anm-interp-vec2-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 12-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E150,AnmInterp<ZunVec2>::ResetTimer,52,exact,100.00,anm-interp-vec2-reset-timer,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 52-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1499,6 +1510,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E3C0,AnmInterpHelpers::Color3Set,18,exact,100.00,anm-interp-color3-set,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E3E0,AnmInterp<AnmColor3>::SetVel1,18,exact,100.00,anm-interp-color3-set-vel1,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E400,AnmInterp<AnmColor3>::SetVel2,18,exact,100.00,anm-interp-color3-set-vel2,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0045E420,th128::SetAnmVec3InterpMode,4,exact,100.00,interp-mode-anm-vec3,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045E430,AnmVm::UnpackRgbBytes,20,exact,100.00,tw1-unpack-rgb-bytes,linked-pe-exact
 0x0045E450,AnmInterp<AnmColor3>::SetStart,17,exact,100.00,anm-interp-color3-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 17-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E470,AnmInterp<AnmColor3>::SetGoal,18,exact,100.00,anm-interp-color3-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1509,6 +1521,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E620,AnmInterp<int>::SetDuration,4,exact,100.00,anm-interp-int-set-duration,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E630,AnmInterp<int>::SetVel1,6,exact,100.00,anm-interp-int-set-vel1,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E640,AnmInterp<int>::SetVel2,6,exact,100.00,anm-interp-int-set-vel2,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0045E650,th128::SetAnmFloatInterpModeB,4,exact,100.00,interp-mode-anm-float-b,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045E660,AnmInterp<int>::SetStart,5,exact,100.00,anm-interp-int-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 5-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E670,AnmInterp<int>::SetGoal,6,exact,100.00,anm-interp-int-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E680,AnmInterp<int>::ResetTimer,52,exact,100.00,anm-interp-int-reset-timer,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 52-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

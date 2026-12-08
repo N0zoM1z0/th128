@@ -42981,3 +42981,196 @@ linkages = [
   { offset = 14, type = "REL32", symbol = "?EmEnemyMgrDtor@@YAXPAUEmEnemyMgr@@@Z", target = 0x00415660 },
   { offset = 20, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
 ]
+
+[units.twin-interp-vec3-start-angle]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinInterpVec3::StartAngle"]
+symbol = "?StartAngle@TwinInterpVec3@th128@@QBEMXZ"
+target_address = 0x0041F780
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
+
+
+[units.twin-interp-vec3-end-angle]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinInterpVec3::EndAngle"]
+symbol = "?EndAngle@TwinInterpVec3@th128@@QBEMXZ"
+target_address = 0x0041F7A0
+size = 32
+linkages = [
+  { offset = 16, type = "REL32", symbol = "__CIatan2", target = 0x0049007A },
+]
+
+
+[units.twin-float-cell-assign]
+artifact_kind = "linked-pe"
+source = "src/HelperTwins.cpp"
+inputs = ["src/HelperTwins.hpp"]
+support_sources = ["probes/helper-twins-context.cpp"]
+output_dir = "build/match-linked/HelperTwins"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "HelperTwinsProbe@40"
+functions = ["th128::TwinFloatCell::operator="]
+symbol = "??4TwinFloatCell@th128@@QAEAAU01@ABU01@@Z"
+target_address = 0x00412F30
+size = 5
+linkages = []
+
+[units.vm-owner68-delete-vm]
+artifact_kind = "linked-pe"
+source = "src/VmIdRelease.cpp"
+inputs = ["src/VmIdRelease.hpp"]
+support_sources = ["probes/vm-id-release-context.cpp", "probes/anm-helpers-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/VmIdRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "VmIdReleaseProbe@8"
+functions = ["th128::VmIdOwner68::DeleteVm"]
+symbol = "?DeleteVm@VmIdOwner68@th128@@QAEXXZ"
+target_address = 0x0041FBA0
+size = 11
+linkages = [
+  { offset = 5, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+]
+
+[units.freeze-owner-end-vm]
+artifact_kind = "linked-pe"
+source = "src/VmIdRelease.cpp"
+inputs = ["src/VmIdRelease.hpp"]
+support_sources = ["probes/vm-id-release-context.cpp", "probes/anm-helpers-context.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/VmIdRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "VmIdReleaseProbe@8"
+functions = ["th128::EndFreezeVm"]
+symbol = "?EndFreezeVm@th128@@YAXXZ"
+target_address = 0x00414E80
+size = 20
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_FreezeVmOwner@th128@@3PAUFreezeVmOwner@1@A", target = 0x004B8934 },
+  { offset = 14, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x004679B0 },
+]
+
+[units.interp-mode-stage-vec3]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetStageVec3InterpMode"]
+symbol = "?SetStageVec3InterpMode@th128@@YAXPAU?$StageInterp@UStageVec3@@@@H@Z"
+target_address = 0x00407000
+size = 4
+linkages = []
+
+[units.interp-mode-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetStageFogInterpMode"]
+symbol = "?SetStageFogInterpMode@th128@@YAXPAU?$StageInterp@UStageFog@@@@H@Z"
+target_address = 0x00406BD0
+size = 7
+linkages = []
+
+[units.interp-mode-card-float]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetCardFloatInterpMode"]
+symbol = "?SetCardFloatInterpMode@th128@@YAXPAU?$StageInterp@M@@H@Z"
+target_address = 0x0040CE40
+size = 4
+linkages = []
+
+[units.interp-mode-enemy-vec2]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetEnemyVec2InterpMode"]
+symbol = "?SetEnemyVec2InterpMode@th128@@YAXPAU?$StageInterp@UZunVec2@@@@H@Z"
+target_address = 0x0041ED60
+size = 4
+linkages = []
+
+[units.interp-mode-anm-float-a]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetAnmFloatInterpModeA"]
+symbol = "?SetAnmFloatInterpModeA@th128@@YAXPAU?$StageInterp@M@@H@Z"
+target_address = 0x0045DA70
+size = 4
+linkages = []
+
+[units.interp-mode-anm-vec2]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetAnmVec2InterpMode"]
+symbol = "?SetAnmVec2InterpMode@th128@@YAXPAU?$StageInterp@UZunVec2@@@@H@Z"
+target_address = 0x0045E120
+size = 4
+linkages = []
+
+[units.interp-mode-anm-vec3]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetAnmVec3InterpMode"]
+symbol = "?SetAnmVec3InterpMode@th128@@YAXPAU?$StageInterp@UStageVec3@@@@H@Z"
+target_address = 0x0045E420
+size = 4
+linkages = []
+
+[units.interp-mode-anm-float-b]
+artifact_kind = "linked-pe"
+source = "src/InterpModeSetters.cpp"
+inputs = ["src/InterpModeSetters.hpp"]
+support_sources = ["probes/interp-mode-setters-context.cpp"]
+output_dir = "build/match-linked/InterpModeSetters"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "InterpModeSettersProbe@20"
+functions = ["th128::SetAnmFloatInterpModeB"]
+symbol = "?SetAnmFloatInterpModeB@th128@@YAXPAU?$StageInterp@M@@H@Z"
+target_address = 0x0045E650
+size = 4
+linkages = []
