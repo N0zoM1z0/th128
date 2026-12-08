@@ -1336,7 +1336,7 @@ th128::SoundTestMeterSlot::SoundTestMeterSlot,0x00443960,function
 McwSoundTest::~McwSoundTest,0x00443A60,function
 th128::DestroySoundTest,0x00443BE0,function
 th128::SoundTestPanel::Update,0x00443C00,function
-th128::SoundTestPanel::OnTick,0x00443FF0,function
+th128::SoundTestPanelOnTick,0x00443FF0,function
 th128::SoundTestPanelDraw,0x00444000,function
 th128::ShowNumericPopup,0x00444010,function
 TaAnmVm::SetFloat60Flag3,0x004440F0,function

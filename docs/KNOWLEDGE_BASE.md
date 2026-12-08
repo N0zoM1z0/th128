@@ -23848,3 +23848,18 @@ stub, the manager is passed in ECX. The real `AnmManager::GetVmById` (with
 exact. The 24 other StageInterp units replay unchanged with `AnmManager.cpp`
 added to the family. The same check applies to other unmapped bodies that
 call through `*Mini` manager stubs.
+
+### Sound-test panel initializer: a callback fix and a receiver blocker
+
+TH128 / VC10 RTM `/GL`. The panel's chain calc callback `0x00443FF0` is now
+`int __fastcall SoundTestPanelOnTick(void *)`, like its draw sibling, so a
+registrar can store it with `SetCallback`. It is still exact.
+`InitializeSoundTestPanel` (`0x00443970`, 230 B) and `CreateSoundTestPanel`
+(`0x00443B40`, 118 B) are written in
+`.analysis/claude-wave/SoundTestPanelCtor.init-draft.*`. Linking the
+`zero-call-medium8` probe keeps the sprite call from being
+constant-specialized. Everything else agrees except the receiver: the
+original passes the panel in EAX and copies it to EDI, while VC10 assigns
+EDI directly (member and free-function forms alike). This is the open
+EAX-versus-callee-saved receiver blocker. `EmEnemyMgrInit` gets EDI in both
+the target and the rebuild.

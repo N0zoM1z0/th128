@@ -34,6 +34,8 @@ struct SoundTestPanel
     SoundTestMeter meters[13];  // +0x510
 
     int Update();
-    int OnTick();
 };
+
+// 0x00443FF0: chain calculation callback registered for the sound-test panel.
+int __fastcall SoundTestPanelOnTick(void *panel);
 }

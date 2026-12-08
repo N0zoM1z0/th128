@@ -108,8 +108,8 @@ int SoundTestPanel::Update()
 }
 
 // 0x00443FF0: chain calculation callback registered for the sound-test panel.
-int SoundTestPanel::OnTick()
+int __fastcall SoundTestPanelOnTick(void *panel)
 {
-    return Update();
+    return static_cast<SoundTestPanel *>(panel)->Update();
 }
 } // namespace th128
