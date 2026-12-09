@@ -23676,8 +23676,8 @@ this pattern: CsbFogMgr (`0x0041F950`/`0x0041F970`), GcwEnemyFlagMgr
 (`0x00443650`). The same "direct-call copy" idea also gave
 `TickBombStateDirect` (`0x004078B0`, the EAX-receiver twin of the chain
 callback) and `AsciiSupervisorMini::SetViewport2D` (`0x004071C0`).
-Remaining: the enemy manager pair `0x004158B0`/`0x004158D0` waits on its
-unreconstructed callee `0x00415660`.
+The enemy manager pair `0x004158B0`/`0x004158D0` became exact once its
+callee `0x00415660` was reconstructed (*Enemy manager teardown* below).
 
 ### Enemy manager teardown: a zero-based slot loop gives the countdown
 
@@ -23801,9 +23801,12 @@ two adjacent byte constants that VC10 merged. The common VM reset idiom
 `+0x4D0`/`+0x4D1`, both set to 0x10 (font width and height in the views).
 This was confirmed exact in `ItemVmEntry::RebindVm` (`0x00429720`), which
 also needs the script index (`type + 0xE8`) computed before the reset and
-the state store between the two bullet-pool loads. Other unmapped users of
-the same idiom: `0x004055F0`, `0x00406350`, `0x00406E40`, `0x00428610`,
-`0x004293D0`, `0x0042A890`, `0x0042AC10`. `AnmVm.hpp` still covers
+the state store between the two bullet-pool loads. The idiom is also exact
+in `0x00406350` (scene background reset) and `0x00406E40`
+(`RebindFontVm`). It also appears in the frontiers `enemy-item-create`
+(`0x004293D0`) and `laser-line-initialize` (`0x0042A890`); their punned
+`unsigned short` store is not what keeps them from matching. Unmapped users:
+`0x004055F0`, `0x00428610`, `0x0042AC10`. `AnmVm.hpp` still covers
 +0x4CC..+0x4DB as `unknown4CC`; splitting it is layout-neutral but touches
 every ANM consumer.
 `BindFontVmRange` (`0x0045D360`, stdcall) is the same idiom over a VM run.
@@ -23901,8 +23904,8 @@ primary and the original recipe's files and profiles as supports.
 `Aw3AnmManager::DrawCircleOutline` (`0x00462D60`) became exact once its bound
 check reads `this->vertexCursor + segments + 1` before the local `v` is
 declared. That gives `lea [esi + eax + 0x14]`; checking through `v` gives
-`[eax + esi]`. Near twins left: `Ow2StampReplayStage` (`0x004415A0`, one global
-load order) and `CoreTimer::Advance` (`0x0046AA90`, register swap).
+`[eax + esi]`. `Ow2StampReplayStage` (`0x004415A0`) and `CoreTimer::Advance`
+(`0x0046AA90`) were closed afterwards (next section).
 
 ### Timer advance and replay stamp: two near twins closed
 
@@ -23928,51 +23931,37 @@ read `AsReplayHeader` with `__int64 timestamp` at +0x0C. Without
 With 4-byte packing all header offsets match the target
 (`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`). What remains is
 `and esp, -64` in the rebuild, where the originals use a plain frame
-(`sub esp, 0x18`):
-- In the target, the dispatcher `0x00445C10` aligns to 8 and calls all four
-  draws.
-- A loop that passes a double through varargs makes VC10 align to 8
-  (`.analysis/claude-wave/al-diag*`).
-- The 64-byte request was not traced: it is not `CreateTextF`,
-  `_localtime64` or the varargs double alone, and it persists without the
-  address-taking probe.
-- Bisection (`.analysis/claude-wave/al/`):
-  - each `switch` case built alone has no alignment;
-  - case 2 (the 25-slot list loop that passes a double through varargs)
-    combined with either half of case 3 gets `and esp, -64`;
-  - a minimal loop with a double vararg gets only `-8`, with or without a
-    two-case switch;
-  - `/fp:fast`, `/fp:precise /GS-` and `/Ob1` do not change it.
-  So the rebuild's callee asks for 64-byte alignment, while the original's
-  asks for no more than the 8 its dispatcher provides.
-- Inside case 2: removing the `(double)slowRate` vararg removes the
-  alignment, while removing `_localtime64` does not. Both builds reuse the
-  `_localtime64` argument slot for the double (`push eax; call;
-  push ecx; fstp qword [esp]`), so the 64-byte request is not the
-  argument-push shape itself.
-- Reduced reproducer (`.analysis/claude-wave/al/al-ct*.cpp`): a plain loop
-  passing a double to the **real** `AsciiInf::CreateTextF` gets
-  `and esp, -64`. It does so even with `AsciiInf.cpp` linked as a normal
-  (non-LTCG) object, and even inside the canonical `CreateTextF` context.
-  The same loop calling a struct-returning `__cdecl` varargs stand-in (free
-  or member, with the real `AsciiInf.hpp` and `ZunVec3`) gets only `-8`.
-  The original `CreateTextF` (`0x00401790`) also calls `_vsprintf`, and it
-  takes custom EDI/ESI registers, so it was LTCG-compiled too.
-- Decisive reduction (`.analysis/claude-wave/al-diag*.cpp`): the stand-in
-  only triggers `-64` in its caller once it forwards its `va_list` to the
-  CRT `vsprintf`. The same callee without the forwarding gives `-8`. So
-  VC10 asks callers for 64-byte alignment when a varargs double reaches an
-  opaque `va_list` consumer, and it does so whether the forwarding callee is
-  LTCG IR or a normal object.
-- Profiles: `/O1` and `/O2 /Os` drop the request (no `and esp`), while
-  `/Ox` and both usual game profiles keep it. But `/Os` also switches to
-  size idioms (`dec eax; dec eax` for the original's `sub eax, 2`), so the
-  original is not a size-optimized TU.
-- Compiling the draft as a normal COFF object (`/O2`, no `/GL`) removes the
-  alignment but adds a `/GS` cookie and different registers. The original
-  has neither, so this is not a plain non-LTCG build either. Also, only the
-  caller's profile matters: compiling the `vsprintf`-forwarding callee at
-  `/Os` or `/O1` leaves the caller's `-64`. The open
-  question is what about the call into `CreateTextF` makes VC10 request
-  64-byte alignment in these callers when the target's request was at most
-  8.
+(`sub esp, 0x18`). What is established:
+- **Context.** In the target, the dispatcher `0x00445C10` aligns to 8 and
+  calls all four draws directly, so the original callees request no more
+  than 8.
+- **Trigger** (`.analysis/claude-wave/al-diag*.cpp`, `al/al-ct*.cpp`): a
+  caller passes a `double` through varargs to a callee that forwards its
+  `va_list` to the CRT `vsprintf`. `AsciiInf::CreateTextF` does exactly
+  that. The same callee without the forwarding gives only `-8`, and
+  `vsprintf` into even an 8-byte buffer still gives `-64`.
+- **Where it surfaces.** Bisection of the draft (`al/`): each `switch` case
+  built alone has no alignment, but the 25-slot list loop (which passes
+  `(double)slowRate`) combined with any other case does. Removing the double
+  removes it; removing `_localtime64` does not. Both builds reuse the
+  `_localtime64` argument slot for the double, so the argument-push shape is
+  not the cause.
+- **Not the cause:**
+  - LTCG visibility (an opaque normal-object `CreateTextF` also triggers it,
+    as does the canonical `CreateTextF` context);
+  - the headers or `ZunVec3`;
+  - the struct return;
+  - `/fp:fast`, `/fp:precise /GS-`, `/Ob1`;
+  - a hand-built `(va_list)(&format + 1)`;
+  - the callee's own profile (only the caller's matters).
+- **Rejected configurations:**
+  - `/O1` and `/O2 /Os` drop the request but switch to size idioms
+    (`dec eax; dec eax` for the original's `sub eax, 2`);
+  - a plain non-LTCG COFF build drops it but adds a `/GS` cookie and other
+    registers.
+
+The open question is what makes the original's `CreateTextF` callers stay at
+the dispatcher's 8-byte alignment. Solving it should unlock the replay,
+high-score and player-data draws together. The original `CreateTextF`
+(`0x00401790`) calls `_vsprintf` and takes custom EDI/ESI registers, so it is
+LTCG code too.

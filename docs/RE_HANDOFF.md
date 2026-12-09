@@ -3,9 +3,9 @@
 The target is the original Japanese TH12.8 v1.00a, `resources/th128.exe`.
 Read [AGENTS.md](../AGENTS.md), the [workflow](RE_WORKFLOW.md) and the
 [Oracles](ORACLES.md) before editing. [Progress](PROGRESS.md) is generated
-from the ledgers. The latest reconstruction source checkpoint is `84918d0`:
-`Enemy::GetIntVar` and its distance helper are maintained **frontiers**.
-Neither complete inventory nor a native linked and tested product is proven.
+from the ledgers: **1,859** canonical exact functions at handoff
+(2026-12-09). Neither a complete inventory nor a native linked and tested
+product is proven.
 
 ## Resume a private checkout
 
@@ -26,8 +26,11 @@ case-relative comparison or successful diagnostic link is not an exact match.
 
 ## Choose a frontier and replay only its scope
 
-Widths below are candidate/target in the named image. `build/wip/` images
-are private checkpoints, not canonical receipts or the native product.
+Widths below are candidate/target in the named image. **`build/wip/` no
+longer exists** (it was cleared before this handoff), so every `build/wip/...`
+image named below and in the knowledge base is gone. Rebuild a scoped image
+from its unit recipe before relying on it. Canonical receipts in
+`build/match-linked/` are intact.
 For a canonical verdict, first compare, then cold-build **only** the selected
 context if its receipt is missing/stale, and compare again:
 
@@ -70,65 +73,82 @@ support/header consumers. Check those separately when changing shared inputs.
   exact float getter and five exact GUI consumers replayed unchanged.
   [Evidence](KNOWLEDGE_BASE.md#enemy-integer-variables-have-a-separate-92-entry-dispatch).
 
-### Unstarted-function wave (2026-12-08)
+### Never-touched functions (2026-12-08/09)
 
-The 316 authored functions without a source mapping were triaged by callee
-readiness and x87 content ([findings](KNOWLEDGE_BASE.md#unstarted-function-wave-title-difficulty-select-and-aliasing-context-2026-12-08-claude-opus-55)).
-Exact: `title-help-page` (mode 16, 264 B). Frontiers:
-`title-difficulty-select` (**756/756 B**, 29: late EDI save, id stores),
-`title-options-menu` (**864/864 B**, cross-jump direction),
-`title-key-config` (**880/880 B**, late EBX save) and
-`player-shot-update-decelerating` (**103/103 B**, 3 bytes).
-Next: apply the real input-object and runtime-`CreateVm` context to
-`title-music-room-update` and the other title modes (`0x00445E50`,
-`0x00446950`, `0x00448A20`, `0x00449FE0`, `0x0044B680`, `0x0044C3F0`,
-`0x0044D560`), which share that caller and callee set.
+The 316 authored functions that had no source mapping (122.6 KB) were worked
+by callee readiness. **126 are now mapped and 190 remain (~116 KB).**
+Remaining by size:
 
-Second pass (2026-12-08): the canonical exact count rose to **1,859**,
-mostly from uncalled small copies and wrappers. The reusable recipes are in
-the knowledge base, under *Unreferenced delete/destroy wrappers*, *LTCG
-receiver and stack-alignment rules*, *Out-of-line manager constructors*,
-*merged byte stores* and *Enemy manager teardown*. About 205 unmapped
-authored functions (~119 KB) remain. Most are blocked by:
-- fsincos polar helpers (`0x0040CF80` and seven twins);
-- `push ecx` guard callbacks whose callees change alignment (`0x0040DBD0`,
-  `0x004547B0`; shelved in `.analysis/claude-wave/shelved/`);
-- single-slot scheduling (`0x004425F0` `PrReplayChunk`, `0x00468190`
-  `Chain::Chain`, frontier `spt-registry-base-ctor`);
-- objects reconstructed under several class names (`0x004366B0`);
-- or callees with no source yet (`0x00415A20`, `0x00429360`, `0x00436EA0`,
-  `0x00442010`).
-Earlier unmapped drafts in existing sources also pay off: compare them
-in their own family before rewriting. `StopBgVms` needed only the real
-`AnmManager` in place of a `*Mini` stub. Near misses: `LfaLaserMgr::OnDraw`
-(`0x0042A2E0`, 14 normalized differences, rect stores sunk) and the
-Shift-JIS line reader (`0x0046AB00`; VC10 folds the second lead-byte range
-under every spelling tried). Next: the `0x1010` font-idiom users
-(`0x0042AC10`, `0x00428610`) and the other drafts listed by grepping `src/`
-for unmapped addresses.
+| Size | Functions | Bytes |
+| --- | --- | --- |
+| under 64 B | 46 | 1,346 |
+| 64–255 B | 32 | 4,251 |
+| 256–1023 B | 79 | 38,274 |
+| 1 KB and up | 39 | 73,759 |
 
-Remaining unmapped authored functions: **190 / ~116.4 KB**. By size:
-- under 64 B: 46 functions, 1,346 B;
-- 64–255 B: 32 functions, 4,251 B;
-- 256–1023 B: 79 functions, 38,274 B;
-- 1 KB and up: 39 functions, 73,759 B (mostly title modes and large
-  laser/enemy bodies).
-The small tiers are dominated by recorded blockers: fsincos, a single
-scheduling slot, receiver-register choice, the `s*dx + c*dy` product order
-and a non-CSE'd reload. Shelved near misses with drafts:
-- sound-test panel init/Create (`.analysis/claude-wave/SoundTestPanelCtor.init-draft.*`, receiver);
-- `AnmVmHasLoadedTexture` and the VM-run interrupt (`.analysis/claude-wave/shelved/`, one reload);
-- `EffMotionAttach` (`0x004123A0`, one `add esp` slot);
-- laser hit tests `0x0042D430`/`0x0042ED90`/`0x00431EF0` (product order).
-Cheapest next leads: scan the existing `build/match-linked/*` images for
-mnemonic twins of unmapped targets (knowledge base, *Mining existing family
-builds*). That scan found `CbbReplayBlock`, the `ArchiveEntry` `??_E`,
-`DrawCircleOutline`, `Ow2StampReplayStage`, `CoreTimer::Advance` and
-`GetFloatArgPtr`. Its remaining near twins are `Iw1Item::CollectPoint` (3
-differences), `DrawRing` (color reload across the fsincos `SetPolar`),
-`AsDrawReplayMenu` and the `CStreamingSound` pair (receiver registers).
-Most remaining value is in the 256 B+ tiers. Rank them by callee readiness
-first (direct callees all exact or library code).
+Every function whose direct callees are all exact or library code has been
+tried, as has every draft that `src/` names by address. Two mnemonic-twin
+scans over all `build/match-linked/*` images were also run. Recipes and
+blockers are in the knowledge base under:
+- *Unreferenced delete/destroy wrappers*;
+- *LTCG receiver and stack-alignment rules*;
+- *Out-of-line manager constructors*;
+- *merged byte stores*;
+- *Mining existing family builds*;
+- *Title menu draws*.
+
+What blocks the rest:
+- **Stack alignment of the title menu draws** (`0x0044E4D0`, `0x0044DBB0`,
+  `0x0044D250`). A double passed through `CreateTextF` (which forwards its
+  `va_list` to `vsprintf`) makes VC10 align the caller to 64; the original
+  uses only the dispatcher's 8. Highest-value open question: solving it
+  should unlock all three. The replay header also needs `#pragma pack(4)`
+  (`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`).
+- **fsincos polar helpers** (`0x0040CF80` and seven twins) and everything that
+  calls them, e.g. `DrawRing` `0x00462ED0`, whose only difference is a color
+  reload across `SetPolar`.
+- **Receiver or register choice:**
+  - sound-test panel init/Create, `.analysis/claude-wave/SoundTestPanelCtor.init-draft.*`;
+  - the `CStreamingSound` pair `0x0046D6A0`/`0x0046D8B0`;
+  - the replay manager destructor frontier.
+- **One-slot scheduling:**
+  - `CollectPoint` `0x00429120`, 2 differences, `.analysis/claude-wave/ItemWave1.collect-2diff.cpp`;
+  - `EffMotionAttach` `0x004123A0`;
+  - `PrReplayChunk`/`Chain::Chain`;
+  - `LfaLaserMgr::OnDraw` `0x0042A2E0`;
+  - frontiers `spt-registry-base-ctor` and `twin-accumulate-color-8888`.
+- **Other:**
+  - the x87 `s*dx + c*dy` order in the laser hit tests (`0x0042D430`,
+    `0x0042ED90`, `0x00431EF0`);
+  - VC10 folding the second Shift-JIS lead-byte range (`0x0046AB00`);
+  - a non-CSE'd reload in `AnmVmHasLoadedTexture` and the VM-run interrupt
+    (`.analysis/claude-wave/shelved/`);
+  - load/or/store in `SpResetSupervisor` `0x00436210`;
+  - callees without source (`PopupNotifications::Show` `0x00424B80` for
+    `0x00427260`; `0x00415A20`, `0x00429360`, `0x00436EA0`, `0x00442010`).
+- **Large bodies needing full reconstruction:**
+  - the enemy constructor `0x00415A70` (needs real member constructors in the
+    shared `EnemyExtension.hpp`; the untracked `src/EnemyCtor.cpp` uses stubs);
+  - the title modes (`0x00445E50`, `0x00446950`, `0x00448A20`, `0x00449FE0`,
+    `0x0044B680`, `0x0044C3F0`, `0x0044D560`; frontier modes 3/4/5 already
+    show the late callee-save blockers);
+  - the DirectInput/DirectSound setup (`0x00456330` has a far draft in
+    `Win32SysWave.cpp`).
+
+Workflow used for new units (repository scripts only):
+1. `scripts/wip/wip.py NAME SRC SUPPORTS ENTRY --prof ... [--sprof FILE=PROF] 'SYM:ADDR:SIZE'`
+   for a quick diagnostic link and diff.
+2. `scripts/wip/mkunit.py` (same arguments plus `uid:SYM:ADDR:SIZE:NAME`),
+   which pre-checks and prints a stanza to append to `config/match-units.toml`
+   (fix `output_dir`).
+3. `record-source.py` (map first).
+4. `build-match-unit.py`, then `compare-linked-function.py` for every unit
+   in the `output_dir` family.
+5. `record-source.py --exact`, then `progress.py` and
+   `validate-tracking.py --require-target`.
+6. Replay the exact consumers of any changed shared source or header by
+   explicit `--unit` names. **Never call `replay-exact-units.py` with an
+   empty unit list: it replays everything.**
 
 ### Other retained baselines
 
@@ -151,17 +171,14 @@ as a whole-repo refresh. The [knowledge base](KNOWLEDGE_BASE.md) and
 
 ## Storage and recovery
 
-The handoff archived **4,411** reproducible binaries, PDBs and objects from
-superseded ANM/ECL comparisons and discarded switch trials. Each archive
-member was verified against its original size and SHA-256 before removal;
-net artifact savings were about **524 MiB**. Active baselines and donors,
-canonical builds, source snapshots, logs, maps, target, Wine prefixes and
-Ghidra project remain. Some older scripts may require selected members
-from the archives before they can run.
-
-From the repo root, inspect and restore only needed members without replacing
-anything already present. Keep the matching PE/MAP/PDB together for comparisons;
-the MAPs were not removed:
+Retained: the target, Wine prefixes, the Ghidra project, the canonical
+receipts in `build/match-linked/`, `.analysis/` evidence, and one archive,
+`.analysis/archive/retired-wip-final-2026-12-07.tar.zst`. That archive holds
+4,411 superseded binaries, PDBs and objects, checked against
+`.analysis/handoff-2026-12-07-final/archive.sha256`. The older retired
+archives (2026-12-02..07) were unreferenced and have been deleted, and
+`build/wip/` was cleared. Restore only needed members, without replacing
+anything present:
 
 ```bash
 a=.analysis/archive/retired-wip-final-2026-12-07.tar.zst
@@ -172,8 +189,6 @@ tar --zstd -xkf "$a" -- "$p/source.exe" "$p/source.pdb"
 ```
 
 [Latest inventory](../.analysis/handoff-2026-12-07-final/) ·
-[previous Dec 7 cleanup](../.analysis/handoff-2026-12-07-transfer/) ·
-[Dec 6 inventory](../.analysis/handoff-2026-12-06-agent-transfer/) ·
 [archive directory](../.analysis/archive/). Never run `git clean -fdx`.
 
 Git carries maintained sources and notes, not private evidence, local
