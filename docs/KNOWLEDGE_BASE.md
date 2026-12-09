@@ -629,6 +629,20 @@ With the VM forced to EDI (`expf.sh`), the after-loop body differs mainly in:
 Swapping the source order of the four products is byte-identical, so VC
 canonicalizes commutative operands and source order cannot set them.
 
+Callee prerequisites visible in the target's calls from Update:
+- **Mode1** `0x0045FAD0` (623 B, unclassified): VM in EAX, one stack
+  argument, outputs in ESI/EDI/EBX. The VM comes back in EAX
+  (`mov edi, eax` after the call). The candidate's 537 B cdecl version passes
+  four stack arguments.
+- **Mode0** `0x0045F110`: VM in ESI, two stack arguments, outputs in EDI/EBX.
+- **Mode23** `0x0045F610`: VM pushed, outputs in EDX/ESI/EDI/EBX.
+- `StartEffect10` (764 B), `SpawnChildVm` (266 B), the four interpolators and
+  `SetPolarForUpdate` (32 B) are not exact in this context either.
+
+The Update owner cannot be exact until these callees carry the target ABI and
+register usage, because LTCG derives Update's argument setup and its
+across-call register choices from them.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
