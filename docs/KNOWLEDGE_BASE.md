@@ -502,6 +502,94 @@ without the diagnostic caller or its stub services.
 [Separate easing TU and aggregate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-schedule-proof.txt) ·
 [Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
 
+## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
+
+JP TH128 v1.00a, `AnmVm::Update` `0x00459D90`, VC10 RTM `/GL`, canonical
+`anm-vm-update-frame` context. **13,600/13,604 B is only the extent.** The
+whole owner differs throughout:
+- the VM is in EBX, not EDI;
+- the script cursor is in EDI, not ESI;
+- the frame is `0xCC`, not `0xEC`.
+
+The instruction diff is 3,804 lines. With registers and ESP offsets
+normalized it is still 825 lines in 323 blocks. Tools:
+`.analysis/anm-update-ra/` has
+- `fdiff.py` (whole-owner diff),
+- `cases.py` (per-opcode case address and width from both jump tables),
+- `bupd.py` (private rebuild of this recipe).
+
+**The original advances the cursor once, after the switch.** The target's 89
+advances all use EDX and are never cross-jumped, even where 12 tails are
+identical. VC10 duplicates one shared advance block into its predecessors.
+
+In the private patch `break-advance.patch`, the 75 per-case
+`scriptDataOffsetCopy = NextInstructionAddress(instruction); continue;`
+become `break`. Results:
+- every advance becomes one register (EAX in the candidate);
+- the 72/73/74/86 tails are no longer merged; 86 and 72 reach their target
+  widths of 50 and 35 B;
+- the normalized diff falls from 825 to 777 lines;
+- the extent grows to 13,688 B.
+
+This is not promoted: the TU's other exact units have not been replayed.
+
+These controls had no effect:
+- moving the wait-failure/hold-timer label block next to case 75, where the
+  target places it, leaves byte-identical output (C2 lays out by flow, not
+  by label position);
+- bitfield stores in 72/73/74/86 still merge.
+
+**C2 trace of `ChoosePhysReg`** (`ra.py` + `ra.gdb`) links the private
+objects under `winedbg --gdb`. It uses hardware breakpoints at
+`dop2_GlobalRegAlloc` RVA `0x13FE10`, `ChoosePhysReg` `0x89110`, and its
+return site in `Color` `0xF7CAF`, and logs each live range's candidate set,
+preferences, scores and result. Each run takes about 50 s.
+
+The integer order table (`0x50D74E4C`, class 0) is EAX, ECX, EDX, ESI, EDI,
+EBX. `ChoosePhysReg` scores each register in the live range's candidate set
+(`sym+0x20`):
+- the live range's own preference list (`sym+0x38`) subtracts its weights;
+- each interfering live range whose candidate set holds a single register R
+  adds 100 × its `+0x40` weight to R.
+
+It picks the lowest score, with ties broken by the order table. Candidate sets
+are rebuilt in `NewLiveRanges` (from `ColProcessSplitGlobregs`).
+
+**How the candidate picks EBX:**
+- The VM (weight `0x16C9`) is colored first, with candidates {EBX, EDI}.
+- Its EDI score is 236,414. Almost all of it comes from the cursor (weight
+  `0x14C8`), whose candidate set is {EDI} alone (100 × `0x93C`). Its EBX
+  score is 44,199.
+- So the VM takes EBX and the cursor then takes EDI.
+- Without the `StartEffect10` call, the VM's candidates shrink to {EBX}.
+
+**Forcing the VM's candidates to {EDI}** in the debugger (diagnostic only)
+reproduces the target:
+- the target prologue (`push ebx/esi/edi; mov edi, ecx`);
+- the cursor splits and colors ESI;
+- the raw diff falls from 3,662 to 1,802 lines and the normalized diff from
+  777 to 627.
+
+The target's cursor is likewise split. It reloads `[ESP+0x18]` after ESI-ABI
+calls and at joins (`+0x646`), and once into ECX (`+0x255F`). So at the VM's
+turn the original cursor was **not** EDI-only, most likely having no
+candidates at all.
+
+Open question: which source shape excludes EDI from the original cursor's
+candidate set?
+
+Left after the forced EDI:
+- the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
+  88/90/91/92/95 are each 3 B short);
+- the `-1/1/2` return block, which the target keeps in source order;
+- the hold-timer/rotation-X chain, which the target places after case 75.
+
+The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
+color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
+`EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in
+`TransitionSteps.cpp` are same-size near matches of `0x004065D0`/`0x0045DB20`.
+[Trace logs and patch](../.analysis/anm-update-ra/).
+
 ## ANM wait scan belongs inside the script loop
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcodes 69 and 63 and the pending-frame
