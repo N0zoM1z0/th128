@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "AnmVm.hpp"
 #include "AnmVectorInterpolation.hpp"
 #include "InterpBatch1.hpp"
@@ -1309,6 +1310,11 @@ extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
 // Partial reconstruction of the 13,604-byte per-VM update owner at
 // 0x00459D90. This source mapping is not an exact match: the remaining target
 // branches, ordering and side effects still require full control-flow review.
+typedef th128::IbInterp<th128::IbInt3> AnmColorInterpolator;
+static_assert(sizeof(AnmColorInterpolator) == sizeof(AnmVmColorTransition), "color interpolation extent");
+static_assert(offsetof(AnmColorInterpolator, timer) == offsetof(AnmVmColorTransition, timer), "color timer");
+static_assert(offsetof(AnmColorInterpolator, duration) == offsetof(AnmVmColorTransition, duration), "color duration");
+
 int AnmVm::Update()
 {
     AnmVm *const vm = this;
@@ -1571,8 +1577,9 @@ AnmVmUpdateWaitScan:
         AnmId childId = vm->resource->SpawnChildVm(
             IntegerSource(*this, instruction, 8, 1U), this, 0);
         AnmVm *child = ResolveAnmVmId(&childId.id);
-        child->alternatePosition.x = FloatSource(*this, instruction, 12, 2U);
-        child->alternatePosition.y = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        child->alternatePosition.x = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        child->alternatePosition.y = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         break;
     }
 
@@ -1604,8 +1611,9 @@ AnmVmUpdateWaitScan:
         AnmId childId = vm->resource->SpawnChildVmAtPosition(
             IntegerSource(*this, instruction, 8, 1U), this);
         AnmVm *child = ResolveAnmVmId(&childId.id);
-        child->alternatePosition.x = FloatSource(*this, instruction, 12, 2U);
-        child->alternatePosition.y = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        child->alternatePosition.x = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        child->alternatePosition.y = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         break;
     }
 
@@ -1780,7 +1788,8 @@ AnmVmUpdateWaitScan:
     }
 
     case 66:
-        flags ^= (((unsigned int)ReadInstructionInteger(instruction, 8) << 5) ^ flags) & 0x000000E0U;
+        flags = (flags & ~0x000000E0U) |
+            (((unsigned int)ReadInstructionInteger(instruction, 8) << 5) & 0x000000E0U);
         break;
 
     case 48:
@@ -2177,14 +2186,8 @@ AnmVmUpdateWaitScan:
     {
         flags = (flags & 0xF0FFFFFFU) | 0x10000000U;
         const AnmVmEffectScrollOperands &op = *reinterpret_cast<const AnmVmEffectScrollOperands *>(instruction);
-        if ((op.header.flags & 1U) != 0)
-        {
-            uvScrollX = ResolveFloatOperand(op.scroll);
-        }
-        else
-        {
-            uvScrollX = op.scroll;
-        }
+        const float scroll = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
+        uvScrollX = scroll;
         goto AnmVmUpdateWriteEffectCount;
     }
 
@@ -2261,10 +2264,11 @@ AnmVmUpdateWriteEffectCount:
 
     case 23:
     {
-        const float left = FloatSource(*this, instruction, 12, 2U);
-        const float right = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left * right;
-        break;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 24:
@@ -2277,10 +2281,11 @@ AnmVmUpdateWriteEffectCount:
 
     case 25:
     {
-        const float left = FloatSource(*this, instruction, 12, 2U);
-        const float right = FloatSource(*this, instruction, 16, 4U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
+        const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left / right;
-        break;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 26:
@@ -2293,8 +2298,9 @@ AnmVmUpdateWriteEffectCount:
 
     case 27:
     {
-        const float right = FloatSource(*this, instruction, 16, 4U);
-        const float left = FloatSource(*this, instruction, 12, 2U);
+        const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
+        const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         floatValue = (float)fmod((double)left, (double)right);
         goto AnmVmUpdateStoreUnaryFloat;
     }
@@ -2377,8 +2383,9 @@ AnmVmUpdateWriteEffectCount:
 
     case 17:
     {
-        const float right = FloatSource(*this, instruction, 12, 2U);
-        const float left = FloatSource(*this, instruction, 8, 1U);
+        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
+        const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         floatValue = (float)fmod((double)left, (double)right);
         goto AnmVmUpdateStoreUnaryFloat;
     }
@@ -2480,7 +2487,8 @@ AnmVmUpdateStoreUnaryFloat:
 
     case 47:
     {
-        const float angle = FloatSource(*this, instruction, 8, 1U);
+        const AnmVmFloatAssignment &op = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
+        const float angle = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         float *destination = FloatDestination(*this, instruction);
         *destination = AddAngles(angle, 0.0f);
         break;
@@ -2655,12 +2663,11 @@ AnmVmUpdateAfterScript:
 
     if (vm->colorTransition.duration != 0)
     {
-        int temporary[3];
-        InterpolateColorVector(&vm->colorTransition, temporary);
+        const th128::IbInt3 value = reinterpret_cast<AnmColorInterpolator *>(&vm->colorTransition)->Step();
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->color);
-        const unsigned char lane2 = static_cast<unsigned char>(temporary[2]);
-        const unsigned char lane1 = static_cast<unsigned char>(temporary[1]);
-        const unsigned char lane0 = static_cast<unsigned char>(temporary[0]);
+        const unsigned char lane2 = static_cast<unsigned char>(value.z);
+        const unsigned char lane1 = static_cast<unsigned char>(value.y);
+        const unsigned char lane0 = static_cast<unsigned char>(value.x);
         channels[2] = lane2;
         channels[1] = lane1;
         channels[0] = lane0;
@@ -2704,12 +2711,11 @@ AnmVmUpdateAfterScript:
 
     if (vm->secondaryColorTransition.duration != 0)
     {
-        int temporary[3];
-        InterpolateColorVector(&vm->secondaryColorTransition, temporary);
+        const th128::IbInt3 value = reinterpret_cast<AnmColorInterpolator *>(&vm->secondaryColorTransition)->Step();
         unsigned char *channels = reinterpret_cast<unsigned char *>(&vm->secondaryColor);
-        const unsigned char lane2 = static_cast<unsigned char>(temporary[2]);
-        const unsigned char lane1 = static_cast<unsigned char>(temporary[1]);
-        const unsigned char lane0 = static_cast<unsigned char>(temporary[0]);
+        const unsigned char lane2 = static_cast<unsigned char>(value.z);
+        const unsigned char lane1 = static_cast<unsigned char>(value.y);
+        const unsigned char lane0 = static_cast<unsigned char>(value.x);
         channels[2] = lane2;
         channels[1] = lane1;
         channels[0] = lane0;
