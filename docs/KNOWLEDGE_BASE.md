@@ -729,6 +729,27 @@ output at `ESP+0x74` (19 refs), while the target uses `+0x24`. Next, bind
 `ZunTimer::Increment` and `EaseTransition`, as the earlier donor experiment
 did.
 
+**The real color step fixes the VM register (2026-12-09).** Binding
+`th128::IbInterp<IbInt3>::Step` gives the target allocation naturally, with
+no debugger forcing: VM in EDI, cursor split into ESI pieces, prologue
+`push ebx/esi/edi; mov edi, ecx`.
+- Setup: Update casts each color transition to `IbInterp<IbInt3>` (layout
+  static-asserts) and calls `Step()`. `src/InterpBatch1.cpp` and
+  `probes/interp-batch1-context.cpp` are supports of the Update recipe, so
+  Step keeps its exact 721 B/0-difference body.
+- Raw diff 1,566 lines; patch `update-n0.patch` over `256bb80`.
+- With the real LTCG `EaseTransition` instead of the probe stub, Step's
+  `pop edi` moves after its struct-return stores (13 lines), but Update's
+  allocation is the same. Compiling the easing body as normal COFF makes Step
+  push the mode instead of passing it in EAX (722 B), and the easing body
+  itself differs (110 lines). So the original easing is LTCG with a private
+  EAX mode argument.
+
+The next differences in IL order are the two 20-byte `ZunTimer` by-value
+copies. Case 63 (`timer3FC.SetCurrent(timer070)`) uses EDX/ECX alternately in
+the target and only ECX in the candidate. Case 81 uses ECX/EDX in the target
+and EDX/ECX in the candidate.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
