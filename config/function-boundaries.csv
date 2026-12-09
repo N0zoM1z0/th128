@@ -1926,7 +1926,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045FA10,0x0045FA46,reviewed,high,anm-sprite-unrotated-boundary,"Reviewed complete 55B owner from 0x0045FA10 through its RET at 0x0045FA44; adjacent padding and all incoming/interior references checked, with no external interior entry."
 0x0045FA50,0x0045FA85,reviewed,high,anm-view-point-rotate-2d-boundary,Complete 54B scalar XY rotate/translate owner reviewed from prologue through RET 24; no known incoming references or external interior entry; adjacent padding separates the paired identical body.
 0x0045FA90,0x0045FAC5,reviewed,high,anm-view-point-rotate-xy-boundary,Complete 54B scalar XY rotate/translate owner reviewed from prologue through RET 24; no known incoming references or external interior entry; adjacent padding separates the paired identical body.
-0x0045FAD0,0x0045FD3E,reviewed,high,bdesc-exact,start padding; refs callx5; descent body 0x0045FAD0..0x0045FD3E (623 bytes) ends with ret; then padding-then-start 0x0045FD40
+0x0045FAD0,0x0045FD3E,reviewed,high,anm-vm-view-corners-mode1-linked-boundary,"Direct hash-attested target extent 0x0045FAD0..0x0045FD3C (623 B), RET 4."
 0x0045FD40,0x0045FD6F,reviewed,high,anm-sprite-rotated-boundary,Complete 48-byte 0x0045FD40..0x0045FD6F owner; distinct next entry; no interior refs; four quad pointers and two real call identities.
 0x0045FD70,0x0045FD9F,reviewed,high,anm-sprite-alternate-rotated-boundary,Complete 48-byte 0x0045FD70..0x0045FD9F owner; no interior refs; four quad pointers and two real call identities.
 0x0045FDA0,0x00460232,reviewed,high,bdesc-exact,start after-terminator; refs callx2; descent body 0x0045FDA0..0x00460232 (1171 bytes) ends with ret; then padding-then-start 0x00460240

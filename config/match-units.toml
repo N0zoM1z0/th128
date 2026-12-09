@@ -2861,7 +2861,7 @@ linkages = [
   { offset = 10565, type = "DIR32", symbol = "?g_AnmPositionOffset@@3UZunVec3@@A", target = 0x004D338C, addend = 8 },
   { offset = 10610, type = "DIR32", local = true, target = 0x0045D2A4 },
   { offset = 10649, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
-  { offset = 10691, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
+  { offset = 10691, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 10729, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
   { offset = 10746, type = "DIR32", symbol = "__real@4084000000000000", target = 0x004A65C8 },
   { offset = 10777, type = "DIR32", symbol = "__real@407e000000000000", target = 0x004A65C0 },
@@ -3110,7 +3110,7 @@ inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
 object = "build/match/AnmVmView.obj"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
 functions = ["BuildAnmVmViewCornersMode1"]
-symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045FAD0
 size = 623
 relocations = []
@@ -3132,7 +3132,7 @@ size = 104
 linkages = [
   { offset = 0x15, type = "DIR32", local = true, target = 0x004620C8 },
   { offset = 0x27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F110 },
-  { offset = 0x3A, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
+  { offset = 0x3A, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 0x4F, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045F610 },
   { offset = 0x58, type = "DIR32", local = true, target = 0x00462089 },
   { offset = 0x5C, type = "DIR32", local = true, target = 0x0046209F },
@@ -3419,7 +3419,7 @@ linkages = [
 ]
 
 [units.anm-vm-view-corners-mode1-linked]
-frontier = true # LTCG measurement for the target's private register convention and FSINCOS path in the rotated helper.
+# Exact LTCG owner: original FSINCOS as minimal __asm, private EAX/ESI/EDI/EBX convention.
 artifact_kind = "linked-pe"
 source = "src/AnmVmView.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
@@ -3428,7 +3428,7 @@ output_dir = "build/match-linked/AnmVmView"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnmVmViewProbe@20"
 functions = ["BuildAnmVmViewCornersMode1"]
-symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z"
+symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045FAD0
 size = 623
 linkages = [
@@ -8387,7 +8387,7 @@ linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
   { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
   { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
+  { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 37, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 
@@ -8408,7 +8408,7 @@ linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
   { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
   { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YAXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
+  { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 37, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 

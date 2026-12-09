@@ -12,7 +12,7 @@ void __stdcall BuildAnmVmViewCornersMode0(
     float *topRight,
     float *bottomLeft,
     float *bottomRight);
-void BuildAnmVmViewCornersMode1(
+void __stdcall BuildAnmVmViewCornersMode1(
     const AnmVm *vm,
     float *topLeft,
     float *topRight,

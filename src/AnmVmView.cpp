@@ -182,92 +182,88 @@ void __stdcall BuildAnmVmViewCornersMode23(
     tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
 }
 
-void BuildAnmVmViewCornersMode1(
+// The original computes the rotation's cosine and sine with its own x87
+// inline assembly (FSINCOS at 0x0045FAFC); VC10 cannot emit FSINCOS from C++.
+// Only that instruction sequence is assembly; everything else is C++.
+void __stdcall BuildAnmVmViewCornersMode1(
     const AnmVm *vm,
     float *topLeft,
     float *topRight,
     float *bottomLeft,
     float *bottomRight)
 {
-    const AnmVm *parent = vm->parentVm;
-    const bool inheritParent = parent != 0 && (vm->stateFlags & 0x100U) == 0;
-
     float angle = vm->unknown02C;
-    if (inheritParent)
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        angle += parent->unknown02C;
+        angle = vm->parentVm->unknown02C + angle;
     }
-    const float cosine = (float)cos((double)angle);
-    const float sine = (float)sin((double)angle);
 
+    float cosine;
+    float sine;
+    __asm
+    {
+        fld angle
+        fsincos
+        fstp cosine
+        fstp sine
+    }
+
+    float x = vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
+    float y = vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
     float width = vm->uvScrollX * vm->scaleX * vm->scale2X;
     float height = vm->uvScrollY * vm->scaleY * vm->scale2Y;
-    if (inheritParent)
+    if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        width = parent->scale2X * parent->scaleX * width;
-        height = parent->scale2Y * parent->scaleY * height;
+        x = vm->parentVm->position.x + vm->parentVm->secondaryPosition.x + vm->parentVm->alternatePosition.x + x;
+        y = vm->parentVm->position.y + vm->parentVm->secondaryPosition.y + vm->parentVm->alternatePosition.y + y;
+        width = vm->parentVm->scale2X * vm->parentVm->scaleX * width;
+        height = vm->parentVm->scale2Y * vm->parentVm->scaleY * height;
     }
 
-    float originX =
-        vm->position.x + vm->secondaryPosition.x + vm->alternatePosition.x;
-    float originY =
-        vm->position.y + vm->secondaryPosition.y + vm->alternatePosition.y;
-    if (inheritParent)
-    {
-        originX += parent->position.x +
-            parent->secondaryPosition.x + parent->alternatePosition.x;
-        originY += parent->position.y +
-            parent->secondaryPosition.y + parent->alternatePosition.y;
-    }
-
-    const float centerZ =
-        vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
-
-    float left = 0.0f;
-    float right = 0.0f;
+    float cornerX[4];
+    float cornerY[4];
     switch ((vm->flags >> 20) & 3U)
     {
     case 0:
-        left = -width * 0.5f;
-        right = width * 0.5f;
+        cornerX[0] = cornerX[2] = -width * 0.5;
+        cornerX[1] = cornerX[3] = width * 0.5;
         break;
     case 1:
-        right = width;
+        cornerX[0] = cornerX[2] = 0.0f;
+        cornerX[1] = cornerX[3] = width;
         break;
     case 2:
-        left = -width;
+        cornerX[0] = cornerX[2] = -width;
+        cornerX[1] = cornerX[3] = 0.0f;
         break;
     }
-
-    float top = 0.0f;
-    float bottom = 0.0f;
     switch ((vm->flags >> 22) & 3U)
     {
     case 0:
-        top = -height * 0.5f;
-        bottom = height * 0.5f;
+        cornerY[0] = cornerY[1] = -height * 0.5;
+        cornerY[2] = cornerY[3] = height * 0.5;
         break;
     case 1:
-        bottom = height;
+        cornerY[0] = cornerY[1] = 0.0f;
+        cornerY[2] = cornerY[3] = height;
         break;
     case 2:
-        top = -height;
+        cornerY[0] = cornerY[1] = -height;
+        cornerY[2] = cornerY[3] = 0.0f;
         break;
     }
 
-    topLeft[0] = originX + cosine * left - sine * top;
-    topLeft[1] = originY + cosine * top + sine * left;
-    topRight[0] = originX + cosine * right - sine * top;
-    topRight[1] = originY + cosine * top + sine * right;
-    bottomLeft[0] = originX + cosine * left - sine * bottom;
-    bottomLeft[1] = originY + cosine * bottom + sine * left;
-    bottomRight[0] = originX + cosine * right - sine * bottom;
-    bottomRight[1] = originY + cosine * bottom + sine * right;
+    topLeft[0] = cornerX[0] * cosine - cornerY[0] * sine + x;
+    topLeft[1] = cornerX[0] * sine + cornerY[0] * cosine + y;
+    topRight[0] = cornerX[1] * cosine - cornerY[1] * sine + x;
+    topRight[1] = cornerX[1] * sine + cornerY[1] * cosine + y;
+    bottomLeft[0] = cornerX[2] * cosine - cornerY[2] * sine + x;
+    bottomLeft[1] = cornerX[2] * sine + cornerY[2] * cosine + y;
+    bottomRight[0] = cornerX[3] * cosine - cornerY[3] * sine + x;
+    bottomRight[1] = cornerX[3] * sine + cornerY[3] * cosine + y;
 
-    topLeft[2] = centerZ;
-    topRight[2] = centerZ;
-    bottomLeft[2] = centerZ;
-    bottomRight[2] = centerZ;
+    topLeft[2] = topRight[2] = bottomLeft[2] = bottomRight[2] =
+        vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
 }
 
 void BuildAnmVmViewCorners(const AnmVm *vm, float *corners)

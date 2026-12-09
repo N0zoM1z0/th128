@@ -1571,6 +1571,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045FA10,AnmDrawLeaf::UnrotatedSprite,55,exact,100.00,anm-sprite-unrotated,"Cold pinned VC10 /GL linked comparison: complete 55B public primary-TU PDB contribution, all six reviewed address fields, zero byte differences. All 179 prior affected claims retained across 45 cold families."
 0x0045FA50,SetRotatedAnmViewPoint(ZunVec2*),54,exact,100.00,anm-view-point-rotate-2d,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
 0x0045FA90,SetRotatedAnmViewPoint(ZunVec3*),54,exact,100.00,anm-view-point-rotate-xy,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
+0x0045FAD0,BuildAnmVmViewCornersMode1,623,exact,100.00,anm-vm-view-corners-mode1-linked,Cold VC10 RTM /GL linked-PE replay; complete 623-byte primary-TU PDB contribution; the DIR32 0.5 constant field replays; zero byte differences. Consumers: 101 exact units replayed.
 0x00460240,AnmDrawLeaf::ProjectedSprite,40,exact,100.00,anm-projected-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and both linked calls with zero differences.
 0x00460B50,AnmDrawLeaf::WorldMatrixBatchSprite,48,exact,100.00,anm-world-matrix-batch-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and all six linked fields with zero differences.
 0x00461370,th128::Zc10BuildRibbonU,248,exact,100.00,zc10-build-ribbon-u,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
