@@ -194,6 +194,11 @@ namespace
         return ReadInstructionInteger(instruction, offset);
     }
 
+    __forceinline float FlaggedFloatOperand(AnmVm &vm, const float &value, bool resolve)
+    {
+        return resolve ? vm.ResolveFloatOperand(value) : value;
+    }
+
     __forceinline float FloatSource(
         AnmVm &vm,
         const AnmVmInstructionHeader *instruction,
@@ -1558,9 +1563,11 @@ AnmVmUpdateWaitScan:
         return 1;
 
     case 86:
-        stateFlags = (stateFlags & ~1U) |
-            ((unsigned int)IntegerSource(*this, instruction, 8, 1U) & 1U);
+    {
+        const unsigned int value = (unsigned int)IntegerSource(*this, instruction, 8, 1U);
+        stateFlags ^= (value ^ stateFlags) & 1U;
         break;
+    }
 
     case 88:
     {
@@ -2077,7 +2084,7 @@ AnmVmUpdateWaitScan:
     }
 
     case 67:
-        flags ^= (((unsigned int)ReadInstructionInteger(instruction, 8) << 24) ^ flags) & 0x1F000000U;
+        flags = (flags & ~0x1F000000U) | (((unsigned int)ReadInstructionInteger(instruction, 8) << 24) & 0x1F000000U);
         if ((flags & 0x1F000000U) == 0x0A000000U)
         {
             StartEffect10();
@@ -2189,7 +2196,7 @@ AnmVmUpdateWriteEffectCount:
     case 6:
         *IntegerDestination(*this, instruction) =
             IntegerSource(*this, instruction, 12, 2U);
-        break;
+        goto AnmVmUpdateInstructionAdvance;
 
     case 7:
     {
@@ -2400,7 +2407,7 @@ AnmVmUpdateWriteEffectCount:
         value = 0;
 AnmVmUpdateStoreRandomInteger:
         *IntegerDestination(*this, instruction) = (int)value;
-        break;
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 41:
@@ -2409,13 +2416,11 @@ AnmVmUpdateStoreRandomInteger:
         float value;
         if ((stateFlags & 2U) != 0)
         {
-            const float limit = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
-            value = g_AnmUiRng.GetFloat(limit);
+            value = g_AnmUiRng.GetFloat(FlaggedFloatOperand(*this, op.value, (op.header.flags & 2U) != 0));
         }
         else
         {
-            const float limit = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
-            value = g_AnmEffectRng.GetFloat(limit);
+            value = g_AnmEffectRng.GetFloat(FlaggedFloatOperand(*this, op.value, (op.header.flags & 2U) != 0));
         }
         *FloatDestination(*this, instruction) = value;
         break;
