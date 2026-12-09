@@ -750,6 +750,30 @@ copies. Case 63 (`timer3FC.SetCurrent(timer070)`) uses EDX/ECX alternately in
 the target and only ECX in the candidate. Case 81 uses ECX/EDX in the target
 and EDX/ECX in the candidate.
 
+**Stack frame (committed state `d611f3f`, plus private `update-n2.patch`).**
+`RA_STACK=1 ra.py` traces C2's `StackPacking` slots (name, size, refs, color,
+offset) and colors (size, refs, GS class).
+- Before the patch, four 12-byte colors holding the post-loop view corners
+  were GS class 3. They therefore sat under the cookie, together with
+  `localOffset`, `parentOffset`, `value` and case 59's `target[3]`.
+- Declaring the post-loop corners as one `ZunVec3 corners[4]` with
+  references, like case 98's helper, makes every 12-byte temporary class 0.
+  The result buffer lands at the target's `+0x24`, the spawn cases
+  88/90/91/92/95 reach target widths, and the raw diff falls to 1,548 lines.
+- Cases 48 and 56 then differ only in disp8/disp32 slot offsets
+  (target `0x80..0x98`).
+
+`slotmap.py` pairs candidate and target ESP offsets over aligned
+instructions:
+- `0x10..0x38` already agree.
+- The target has a 3-byte byte-array color at `0x3C`. The candidate puts a
+  1-byte `red` local at `0x3F` first and the 3-byte arrays at `0x40/0x44`.
+- The target has extra 12-byte gaps near `0x60..0x6B` and `0x9C..0xA8`,
+  which account for its `0xEC` frame against the candidate's `0xCC`.
+
+Colors are ordered by `1000 * refs / size`, so the remaining layout depends
+on the original set of locals and their reference counts.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
