@@ -1877,7 +1877,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045DF70,0x0045DFA2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0045DF70..0x0045DFA2 (51 bytes) ends with ret; then padding-then-start 0x0045DFB0; WEAK: no call, jump, pointer or vtable reference found"
 0x0045DFB0,0x0045DFCA,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045DFB0..0x0045DFCA (27 bytes) ends with ret; then padding-then-start 0x0045DFD0; WEAK: no call, jump, pointer or vtable reference found"
 0x0045DFD0,0x0045E005,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0045DFD0..0x0045E005 (54 bytes) ends with ret; then padding-then-start 0x0045E010; WEAK: no call, jump, pointer or vtable reference found"
-0x0045E010,0x0045E02F,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x0045E010..0x0045E02F (32 bytes) ends with ret; then adjacent-start 0x0045E030
+0x0045E010,0x0045E02F,reviewed,high,anm-vm-effect10-set-polar-update-linked-boundary,"Direct hash-attested target extent 0x0045E010..0x0045E02F (32 B), RET 8."
 0x0045E030,0x0045E033,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x0045E030..0x0045E033 (4 bytes) ends with ret; then padding-then-start 0x0045E040; WEAK: no call, jump, pointer or vtable reference found"
 0x0045E040,0x0045E054,reviewed,high,atan-wrapper-target-review,Attested 21B extent; one __CIatan call; RET 4; padding follows; no external interior references
 0x0045E060,0x0045E077,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0045E060..0x0045E077 (24 bytes) ends with ret; then padding-then-start 0x0045E080; WEAK: no call, jump, pointer or vtable reference found"
@@ -1965,7 +1965,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004631A0,0x0046349B,reviewed,high,anm-vm-effect10-start-boundary,Hash-attested 764-byte target body at 0x004631A0..0x0046349B; one direct call reference; RET before 0x004634A0.
 0x004634A0,0x004636D0,reviewed,high,anm-vm-effect10-update-boundary,Hash-attested 561-byte target body at 0x004634A0..0x004636D0; one immediate callback reference; RET before 0x004636E0.
 0x004636E0,0x004636FA,reviewed,high,anm-vm-effect10-draw-boundary,Hash-attested 27-byte target body at 0x004636E0..0x004636FA; one immediate callback reference; RET before 0x00463700.
-0x00463700,0x0046371F,reviewed,high,anm-vm-effect10-set-polar-boundary,Hash-attested 32-byte target body at 0x00463700..0x0046371F; three direct call references; RET before 0x00463720.
+0x00463700,0x0046371F,reviewed,high,anm-vm-effect10-set-polar-linked-boundary,"Direct hash-attested target extent 0x00463700..0x0046371F (32 B), RET 8."
 0x00463720,0x00463722,reviewed,high,tiny-object-ctor-463720-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00463730,0x00463732,reviewed,high,tiny-object-ctor-463730-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00463740,0x00463742,reviewed,high,tiny-object-ctor-463740-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)

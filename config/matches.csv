@@ -1528,6 +1528,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045DF50,th128::SubtractAnmRgb,27,exact,100.00,anm-rgb-subtract-value,Cold pinned VC10 RTM /GL replay; complete 27-byte primary-TU PDB contribution with zero differences and no linked fields.
 0x0045DF70,th128::ScaleAnmRgb,51,exact,100.00,anm-rgb-scale-value,Cold pinned VC10 RTM /GL replay; complete 51-byte primary-TU PDB contribution and all three linked conversion calls with zero differences.
 0x0045DFB0,th128::AnmRgbValue::operator+,27,exact,100.00,anm-rgb-add-value,Cold pinned VC10 RTM /GL replay; complete 27-byte primary-TU PDB contribution with zero differences and no linked fields.
+0x0045E010,AnmVmEffect10Position::SetPolarForUpdate,32,exact,100.00,anm-vm-effect10-set-polar-update-linked,Cold VC10 RTM /GL linked-PE replay in the effect-10 context; complete 32-byte primary-TU PDB contribution; zero byte differences. Consumers: 298 exact units replayed.
 0x0045E030,AnmInterp<int>::GetDuration,4,exact,100.00,anm-interp-int-get-duration,Cold pinned VC10 RTM /GL replay; complete 4-byte primary-TU PDB contribution with no linked fields and zero differences.
 0x0045E040,th128::SaAtanF,21,exact,100.00,SaAtanF,Cold VC10 /GL full owner and exhaustive field replay; independently corrected __CIatan call identity
 0x0045E080,AnmVm::SetSecondaryScaleTransition,140,exact,100.00,anm-vm-set-secondary-scale-transition-linked,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 140-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
@@ -1588,6 +1589,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004630E0,th128::TinyFloat4630E0::Get,4,exact,100.00,tiny-float-get-4630e0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
 0x004630F0,GetAnmVmDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
 0x004636E0,DrawAnmVmEffect10,27,exact,100.00,anm-vm-effect10-draw,Cold VC10 RTM /GL complete 27B primary-TU contribution and two linked fields with zero differences in the live interpreter registration link.
+0x00463700,AnmVmEffect10Position::SetPolar,32,exact,100.00,anm-vm-effect10-set-polar-linked,Cold VC10 RTM /GL linked-PE replay in the effect-10 context; complete 32-byte primary-TU PDB contribution; zero byte differences. Consumers: 298 exact units replayed.
 0x00463720,th128::TinyObject463720::TinyObject463720,3,exact,100.00,tiny-object-ctor-463720,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00463730,th128::TinyObject463730::TinyObject463730,3,exact,100.00,tiny-object-ctor-463730,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00463740,th128::TinyObject463740::TinyObject463740,3,exact,100.00,tiny-object-ctor-463740,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences

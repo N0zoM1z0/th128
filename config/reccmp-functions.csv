@@ -1700,7 +1700,7 @@ AnmInterpHelpers::AngleAddNorm,0x0045DF30,function
 th128::SubtractAnmRgb,0x0045DF50,function
 th128::ScaleAnmRgb,0x0045DF70,function
 th128::AnmRgbValue::operator+,0x0045DFB0,function
-AnmVmEffect10Vertex::SetPolarForUpdate,0x0045E010,function
+AnmVmEffect10Position::SetPolarForUpdate,0x0045E010,function
 AnmInterp<int>::GetDuration,0x0045E030,function
 th128::SaAtanF,0x0045E040,function
 AnmVm::SetSecondaryScaleTransition,0x0045E080,function
@@ -1778,7 +1778,7 @@ GetAnmVmDrawPosition,0x004630F0,function
 AnmVm::StartEffect10,0x004631A0,function
 UpdateAnmVmEffect10,0x004634A0,function
 DrawAnmVmEffect10,0x004636E0,function
-AnmVmEffect10Vertex::SetPolar,0x00463700,function
+AnmVmEffect10Position::SetPolar,0x00463700,function
 th128::TinyObject463720::TinyObject463720,0x00463720,function
 th128::TinyObject463730::TinyObject463730,0x00463730,function
 th128::TinyObject463740::TinyObject463740,0x00463740,function

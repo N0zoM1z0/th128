@@ -171,7 +171,7 @@ namespace
         return *reinterpret_cast<IDirect3DDevice9 **>(0x004D2E70);
     }
 
-    float NextSignedVmRandom()
+    inline float NextSignedVmRandom()
     {
         const unsigned int value = g_AnmEffectRng.GetU32();
         return (float)((float)value * (2.0 / 4294967296.0) - 1.0);
@@ -202,19 +202,36 @@ namespace
     }
 }
 
-__declspec(noinline) void AnmVmEffect10Vertex::SetPolar(float angle, float radius)
+__declspec(noinline) void AnmVmEffect10Position::SetPolar(float angle, float radius)
 {
-    x = (float)(cos((double)angle) * (double)radius);
-    y = (float)(sin((double)angle) * (double)radius);
+    // Original x87 inline assembly (FSINCOS); VC10 cannot emit it from C++.
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul radius
+        fstp dword ptr [eax]
+        fmul radius
+        fstp dword ptr [eax + 4]
+    }
 }
 
 // The target has a second, byte-identical FSINCOS helper dedicated to the
-// large per-VM update path. Keep it as a separate natural C++ leaf; this source
-// intentionally remains a codegen frontier rather than using inline assembly.
-__declspec(noinline) void AnmVmEffect10Vertex::SetPolarForUpdate(float angle, float radius)
+// large per-VM update path.
+__declspec(noinline) void AnmVmEffect10Position::SetPolarForUpdate(float angle, float radius)
 {
-    x = (float)(cos((double)angle) * (double)radius);
-    y = (float)(sin((double)angle) * (double)radius);
+    // Original x87 inline assembly (FSINCOS); VC10 cannot emit it from C++.
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul radius
+        fstp dword ptr [eax]
+        fmul radius
+        fstp dword ptr [eax + 4]
+    }
 }
 
 void FlushAnmSpriteBatch()
@@ -1806,7 +1823,7 @@ int AnmVm::StartEffect10()
             angle = (float)(angle - (double)(2.0f * kEffect10Pi));
         vertex->reciprocalW = 1.0f;
 
-        AnmVmEffect10Vertex uvPosition;
+        AnmVmEffect10Position uvPosition;
         uvPosition.SetPolar(angle, 0.5f);
         vertex->u = uvPosition.x + 0.5;
         vertex->v = uvPosition.y + 0.5;

@@ -224,8 +224,8 @@ AnmVm::SetSecondaryScaleTransition
 AnmVm::StartEffect10
 AnmVm::UnpackRgbBytes
 AnmVm::Update
-AnmVmEffect10Vertex::SetPolar
-AnmVmEffect10Vertex::SetPolarForUpdate
+AnmVmEffect10Position::SetPolar
+AnmVmEffect10Position::SetPolarForUpdate
 AnmVmEffectNoop412B30
 AnmVmEffectNoop412B40
 AnmVmEffectNoop412DF0

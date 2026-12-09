@@ -658,8 +658,50 @@ VC10 cannot emit it from C++ under `/fp:precise`, `/fp:fast` or `/Oi`.
 So `AnmVm::Update` could not be a whole-owner exact match while
 `AGENTS.md` forbade inline assembly. On 2026-12-09 the operator allowed
 original-faithful `fsincos` `__asm`, so these callees and then Update are
-reachable again. Its register-allocation, frame and case
-findings stay useful for the natural-source frontier and the native product.
+reachable again.
+
+**Progress after the rule change (2026-12-09).**
+- Mode1 `0x0045FAD0` is exact (`anm-vm-view-corners-mode1-linked`, 623 B),
+  declared `__stdcall` like Mode0/23. The rotation pair is a minimal `__asm`
+  `fsincos`. The corners are `cornerX[4]`/`cornerY[4]` built with chained
+  assignments, and the second parent test re-reads `vm->parentVm`. The
+  four-way z store is one chained assignment of the sum.
+- Both 32 B `fsincos` copies (`SetPolar` `0x00463700`,
+  `SetPolarForUpdate` `0x0045E010`) compare exact in the effect-10 context as
+  the `__asm` body of commit `92b0f07`. They are methods of a new 12-byte
+  `AnmVmEffect10Position` base of the vertex. Recording waits for the
+  consumer replay of `AnmVmGeometry.hpp`.
+- `StartEffect10` is 764/764 B with 8 normalized lines left (two x87
+  operand orders and one `mov esi, rng` schedule):
+  - the random helper must be inline (/Ob1) and keep `(float)value * 2^-31 - 1`
+    (the target's `fadd dword 2^32`);
+  - the UV temporary must be the 12-byte position type, which recovers frame
+    `0x2C`;
+  - its EBX receiver and saved ESI/EDI match the target.
+
+**Update's coloring now hinges on `StartEffect10`'s receiver:**
+- **EDI receiver** (old body): the cursor is original live range id 38. It
+  spans the 12 `ResolveFloatOperandAddress` sites, whose hard EDI/ESI copies
+  remove EDI and ESI. It keeps EBX, so the cursor ends in EBX and the VM in
+  EDI.
+- **EBX receiver** (target body): the copy removes EBX from the cursor. The
+  cursor (id 106) no longer spans those sites and keeps only EDI, so the VM
+  avoids EDI.
+
+Clearing the cursor's candidates before the VM is colored
+(`RA_CLEAR=auto`, `expc.sh`) reproduces the target allocation:
+- VM in EDI, cursor split into ESI pieces;
+- normalized diff 611 lines, 609 after case 5's else-branch becomes `break`
+  (the target's `jle` goes to the shared advance).
+
+**Scratch registers depend on IL order.** In the cleared links most remaining
+case differences are a rotation of EAX/ECX/EDX, including the shared
+advance's EDX (target) versus EAX. Moving case 87 out of the last
+position before the advance label turned all 88 advances into EDX, even
+though case 87 itself moved to a wrong place. The earliest rotated case is
+63: `waitFrame` is ECX and the marker opcode EAX in the target, the reverse
+in the candidate. Reading the opcode once per iteration made it worse
+(664 lines).
 
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;

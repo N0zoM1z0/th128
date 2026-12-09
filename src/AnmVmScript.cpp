@@ -1372,15 +1372,12 @@ int AnmVm::Update()
         integerDestination = IntegerDestination(*this, instruction);
         --(*integerDestination);
         integerValue = IntegerSource(*this, instruction, 8, 1U);
-        if (integerValue > 0)
+        if (integerValue <= 0)
         {
-            SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 16));
-            scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 12);
+            break;
         }
-        else
-        {
-            scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        }
+        SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 16));
+        scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 12);
         continue;
 
     case 69:
@@ -1561,14 +1558,12 @@ AnmVmUpdateWaitScan:
     case 86:
         stateFlags = (stateFlags & ~1U) |
             ((unsigned int)IntegerSource(*this, instruction, 8, 1U) & 1U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 88:
     {
         vm->resource->SpawnChildVm(IntegerSource(*this, instruction, 8, 1U), this, 0);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 96:
@@ -1578,36 +1573,31 @@ AnmVmUpdateWaitScan:
         AnmVm *child = ResolveAnmVmId(&childId.id);
         child->alternatePosition.x = FloatSource(*this, instruction, 12, 2U);
         child->alternatePosition.y = FloatSource(*this, instruction, 16, 4U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 91:
     {
         vm->resource->SpawnChildVm(IntegerSource(*this, instruction, 8, 1U), this, 2);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 90:
     {
         vm->resource->SpawnChildVm(IntegerSource(*this, instruction, 8, 1U), this, 4);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 92:
     {
         vm->resource->SpawnChildVm(IntegerSource(*this, instruction, 8, 1U), this, 6);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 111:
         stateFlags = (stateFlags & ~0xC0U) |
             (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 6) & 0xC0U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 97:
     {
@@ -1616,15 +1606,13 @@ AnmVmUpdateWaitScan:
         AnmVm *child = ResolveAnmVmId(&childId.id);
         child->alternatePosition.x = FloatSource(*this, instruction, 12, 2U);
         child->alternatePosition.y = FloatSource(*this, instruction, 16, 4U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 95:
     {
         vm->resource->SpawnChildVmAtPosition(IntegerSource(*this, instruction, 8, 1U), this);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 3:
@@ -1652,8 +1640,7 @@ AnmVmUpdateWaitScan:
         else
             BindAnmFile(vm->resource, fileIndex);
         lastScriptFrame = timer070.current;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 102:
@@ -1688,8 +1675,7 @@ AnmVmUpdateWaitScan:
         }
         BindAnmFile(fileResource, fileIndex);
         lastScriptFrame = timer070.current;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 50:
@@ -1698,8 +1684,7 @@ AnmVmUpdateWaitScan:
         scaleX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         scaleY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         flags |= 8U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 106:
@@ -1708,16 +1693,14 @@ AnmVmUpdateWaitScan:
         unknown058 = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         unknown05C = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
         flags |= 0x10U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 51:
     {
         unsigned char *colorBytes = reinterpret_cast<unsigned char *>(&color);
         colorBytes[3] = (unsigned char)IntegerSource(*this, instruction, 8, 1U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 52:
@@ -1726,16 +1709,14 @@ AnmVmUpdateWaitScan:
         colorBytes[2] = (unsigned char)IntegerSource(*this, instruction, 8, 1U);
         colorBytes[1] = (unsigned char)IntegerSource(*this, instruction, 12, 2U);
         colorBytes[0] = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 77:
     {
         unsigned char *colorBytes = reinterpret_cast<unsigned char *>(&secondaryColor);
         colorBytes[3] = (unsigned char)IntegerSource(*this, instruction, 8, 1U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 76:
@@ -1744,23 +1725,20 @@ AnmVmUpdateWaitScan:
         colorBytes[2] = (unsigned char)IntegerSource(*this, instruction, 8, 1U);
         colorBytes[1] = (unsigned char)IntegerSource(*this, instruction, 12, 2U);
         colorBytes[0] = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 61:
         flags ^= 0x400U;
         flags |= 8U;
         scaleX *= -1.0f;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 62:
         flags ^= 0x800U;
         flags |= 8U;
         scaleY *= -1.0f;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 49:
     {
@@ -1770,8 +1748,7 @@ AnmVmUpdateWaitScan:
         const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
         flags |= 4U;
         unknown02C = z;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 53:
@@ -1782,8 +1759,7 @@ AnmVmUpdateWaitScan:
         const float z = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.z) : op.z;
         flags |= 4U;
         scriptVector.z = z;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 54:
@@ -1791,8 +1767,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatPairAssignment &operand = *reinterpret_cast<const AnmVmFloatPairAssignment *>(instruction);
         unknown050 = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         unknown054 = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 55:
@@ -1801,14 +1776,12 @@ AnmVmUpdateWaitScan:
         const unsigned char parameter1 = InstructionBytes(instruction)[8];
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&color)[3];
         SetEffectState(duration, 0, alpha, parameter1);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 66:
         flags ^= (((unsigned int)ReadInstructionInteger(instruction, 8) << 5) ^ flags) & 0x000000E0U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 48:
     {
@@ -1829,23 +1802,20 @@ AnmVmUpdateWaitScan:
             const ZunVec3 value = { x, y, z };
             memcpy(&alternatePosition, &value, sizeof(value));
         }
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 75:
     {
         const int frameOffset = IntegerSource(*this, instruction, 8, 1U);
         timer070.Add((float)-frameOffset);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 72:
         flags = (flags & ~0x00000001U) |
             ((unsigned int)ReadInstructionInteger(instruction, 8) & 1U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 65:
     {
@@ -1853,43 +1823,37 @@ AnmVmUpdateWaitScan:
             (((unsigned int)ReadInstructionUnsignedShort(instruction, 8) << 20) & 0x00300000U);
         flags = (flags & ~0x00C00000U) |
             (((unsigned int)ReadInstructionUnsignedShort(instruction, 10) << 22) & 0x00C00000U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 70:
     {
         const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
         textureOffsetX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 71:
     {
         const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
         textureOffsetY = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 73:
         flags = (flags & ~0x00001000U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 12) & 0x00001000U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 74:
         flags = (flags & ~0x00004000U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 14) & 0x00004000U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 89:
         stateFlags = (stateFlags & ~4U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 2) & 4U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 56:
     {
@@ -1916,8 +1880,7 @@ AnmVmUpdateWaitScan:
         const ZunVec3 destination = { viewTargetX, viewTargetY, viewTargetZ };
         memcpy(&viewTarget, &destination, sizeof(destination));
         ResetTransitionTimer(&viewPosition);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 100:
@@ -1974,8 +1937,7 @@ AnmVmUpdateWaitScan:
             current, target,
             IntegerSource(*this, instruction, 8, 1U),
             InstructionBytes(instruction)[12]);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 58:
@@ -1985,8 +1947,7 @@ AnmVmUpdateWaitScan:
         const unsigned char mode = InstructionBytes(instruction)[12];
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&color)[3];
         SetEffectState(duration, mode, alpha, parameter1);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 78:
@@ -2009,8 +1970,7 @@ AnmVmUpdateWaitScan:
         };
         const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
         SetSecondaryColorTransition(current, target, duration, op.mode);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 79:
@@ -2020,8 +1980,7 @@ AnmVmUpdateWaitScan:
         const unsigned char mode = InstructionBytes(instruction)[12];
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&secondaryColor)[3];
         SetSecondaryEffectState(duration, mode, alpha, parameter1);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 59:
@@ -2045,8 +2004,7 @@ AnmVmUpdateWaitScan:
         memcpy(&positionTransition.values[3], target, sizeof(target));
         ResetTransitionTimer(&positionTransition);
         flags |= 4U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 113:
@@ -2065,8 +2023,7 @@ AnmVmUpdateWaitScan:
         transition.values[1] = goal;
         ResetViewTransitionTimer(&transition);
         flags |= 4U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 60:
@@ -2080,8 +2037,7 @@ AnmVmUpdateWaitScan:
         // The setter reads the VM's live XY pair, not a temporary copy.
         SetScaleTransition(&scaleX, target, duration, mode);
         flags |= 8U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 107:
@@ -2096,8 +2052,7 @@ AnmVmUpdateWaitScan:
             (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration,
             (unsigned char)op.mode);
         flags |= 0x10U;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 93:
@@ -2113,8 +2068,7 @@ AnmVmUpdateWaitScan:
         textureOffsetXTransition.mode = mode;
         textureOffsetXTransition.values[1] = goal;
         ResetScalarTransitionTimer(&textureOffsetXTransition);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 94:
@@ -2129,8 +2083,7 @@ AnmVmUpdateWaitScan:
         transition.values[0] = textureOffsetY;
         transition.values[1] = goal;
         ResetScalarTransitionTimer(&transition);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 67:
@@ -2139,8 +2092,7 @@ AnmVmUpdateWaitScan:
         {
             StartEffect10();
         }
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 83:
     {
@@ -2149,8 +2101,7 @@ AnmVmUpdateWaitScan:
         position.y = 0.0f;
         position.z = 0.0f;
         secondaryPosition = oldPosition;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 84:
@@ -2179,14 +2130,12 @@ AnmVmUpdateWaitScan:
 
     case 98:
         UpdateTextureRectFromView();
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 99:
         stateFlags = (stateFlags & ~0x20U) |
             (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 5) & 0x20U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 103:
     {
@@ -2194,8 +2143,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xEFFFFFFFU) | 0x0F000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 108:
@@ -2204,8 +2152,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF3FFFFFFU) | 0x13000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 109:
@@ -2214,8 +2161,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF4FFFFFFU) | 0x14000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 110:
@@ -2224,8 +2170,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF5FFFFFFU) | 0x15000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 104:
@@ -2252,20 +2197,17 @@ AnmVmUpdateWaitScan:
     }
 AnmVmUpdateWriteEffectCount:
         integerVariables[0] = IntegerSource(*this, instruction, 12, 2U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 112:
         stateFlags = (stateFlags & ~0x100U) |
             (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 8) & 0x100U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 6:
         *IntegerDestination(*this, instruction) =
             IntegerSource(*this, instruction, 12, 2U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 7:
     {
@@ -2280,8 +2222,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left + right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 19:
@@ -2298,8 +2239,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left - right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 21:
@@ -2316,8 +2256,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left * right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 23:
@@ -2325,8 +2264,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = FloatSource(*this, instruction, 12, 2U);
         const float right = FloatSource(*this, instruction, 16, 4U);
         *FloatDestination(*this, instruction) = left * right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 24:
@@ -2334,8 +2272,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left / right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 25:
@@ -2343,8 +2280,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = FloatSource(*this, instruction, 12, 2U);
         const float right = FloatSource(*this, instruction, 16, 4U);
         *FloatDestination(*this, instruction) = left / right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 26:
@@ -2352,8 +2288,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left % right;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 27:
@@ -2369,8 +2304,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination += operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 9:
@@ -2387,8 +2321,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination -= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 11:
@@ -2405,8 +2338,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination *= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 13:
@@ -2423,8 +2355,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination /= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 15:
@@ -2441,8 +2372,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination %= operand;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 17:
@@ -2480,8 +2410,7 @@ AnmVmUpdateWriteEffectCount:
         value = 0;
 AnmVmUpdateStoreRandomInteger:
         *IntegerDestination(*this, instruction) = (int)value;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 41:
@@ -2507,8 +2436,7 @@ AnmVmUpdateStoreRandomInteger:
         }
         float *destination = FloatDestination(*this, instruction);
         *destination = value;
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 42:
@@ -2548,40 +2476,34 @@ AnmVmUpdateStoreRandomInteger:
 
 AnmVmUpdateStoreUnaryFloat:
     *FloatDestination(*this, instruction) = floatValue;
-    scriptDataOffsetCopy = NextInstructionAddress(instruction);
-    continue;
+    break;
 
     case 47:
     {
         const float angle = FloatSource(*this, instruction, 8, 1U);
         float *destination = FloatDestination(*this, instruction);
         *destination = AddAngles(angle, 0.0f);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
     }
 
     case 85:
         flags = (flags & 0x7FFFFFFFU) |
             ((unsigned int)InstructionBytes(instruction)[8] << 31);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 68:
         scriptState = (int)InstructionBytes(instruction)[8];
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 80:
         flags = (flags & ~0x00030000U) |
             (((unsigned int)InstructionBytes(instruction)[8] << 16) & 0x00030000U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 82:
         flags = (flags & ~0x40000000U) |
             (((unsigned int)InstructionBytes(instruction)[8] << 30) & 0x40000000U);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        continue;
+        break;
 
     case 87:
         stateFlags = (stateFlags & ~2U) |
