@@ -703,6 +703,32 @@ though case 87 itself moved to a wrong place. The earliest rotated case is
 in the candidate. Reading the opcode once per iteration made it worse
 (664 lines).
 
+**Case fixes measured under the target allocation** (`expc.sh`, cursor
+candidates cleared, private patch `update-cases-c10.patch` on top of
+`256bb80`). Raw diff 1,804 → 1,591 lines; 32 cases still differ in size.
+- Cases 23 and 25 use the operand struct with
+  `(flags & 2) ? ResolveFloatOperand(op.left) : op.left`, like case 19,
+  instead of `FloatSource`. `FloatSource`'s if/return spills the loaded float
+  around `push ecx`. Rewriting `FloatSource` itself as a ternary is worse.
+- Case 47 uses the same form on `AnmVmFloatAssignment`. Cases 17 and 27 use
+  the compare/binary operand structs, and 96/97 the binary struct for the
+  child position.
+- Case 66 is the standard bitfield insert,
+  `flags = (flags & ~0xE0) | ((x << 5) & 0xE0)`.
+- Case 104 keeps its own local
+  `scroll = flag ? Resolve : op.scroll; uvScrollX = scroll`. With the shared
+  `floatValue` it cross-jumps into 105 too early.
+- Still open:
+  - 17's early `lea ebx, [esi + 8]` destination and its own store;
+  - 27's float rounding store before the jump to the case-46 store tail;
+  - the spawn cases' disp32 frame slots.
+
+The frame needs the real color step: the candidate's 719 B stand-in puts its
+output at `ESP+0x74` (19 refs), while the target uses `+0x24`. Next, bind
+`th128::IbInterp<IbInt3>::Step` (EAX transition, EBX output) with the real
+`ZunTimer::Increment` and `EaseTransition`, as the earlier donor experiment
+did.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
