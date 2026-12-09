@@ -795,6 +795,80 @@ Left after the forced EDI:
 - the `-1/1/2` return block, which the target keeps in source order;
 - the hold-timer/rotation-X chain, which the target places after case 75.
 
+### ANM Update's frame is C2's greedy stack coloring; simulate it offline (2026-12-09)
+
+JP v1.00a, VC10 RTM `/GL`, `AnmVm::Update`, `anm-vm-update-frame` recipe.
+**The 4-byte hole at `ESP+0x0C` is padding, not a local.** C2 pads the frame
+so its size is 4 mod 8. The target has three more 4-byte colors than the
+candidate (`0xE4` bytes of locals instead of `0xD8`), and `0xE8` pads to
+`0xEC`. Fix the color count and the bottom hole follows.
+
+How C2 colors stack elements (c2.dll RVAs, names from `c2-vc10-rtm/c2.pdb`):
+- `AddStackElement` (`0x4F710`) keeps elements sorted by size ascending.
+  A new element is appended at the end of its size group. Each further
+  reference increments `+0x38` and bubbles it in front of elements with
+  fewer references.
+- `ColorStackElements` (`0x7F950`) gives every non-kind-5 element to
+  `colorElemental` (`0x653C0`). `colorElemental` scans existing colors
+  **newest first** and joins the first one where all of these hold:
+  - element size ≤ 2 × color size;
+  - the element is not in the color's union of interference sets;
+  - the element's set does not intersect the color's members.
+  If none qualifies, it creates a new color. Colors are then sorted by GS
+  class and `1000*refs/size`.
+- The interference set of element X (`[0x50FC9A34][id]`) is the set of
+  element ids live at X's definitions. Address-taken elements (`+6 & 0x80`:
+  the 3-byte color arrays, `childId`, 8- and 12-byte temporaries) are live
+  in the whole loop but not after it. Flag `+6 & 4` (`SbvSetAll`) occurs
+  only on `__$ArrayPad` in this link.
+
+Offline tools in `.analysis/anm-update-ra/`:
+- `pack2.gdb` dumps each element with its size, references and
+  interference set.
+- `pack3.gdb` with `RA_NOPACK=1` forces one slot per element, which gives
+  the id→slot map.
+- `mapit.sh NAME` runs both traces and `elemmap.py` aligns the no-pack
+  build to the target with push-depth tracking. The result is the target
+  slot of every element (`tslot-NAME.json`).
+- `packsim.py` reproduces the real coloring exactly (26/26 colors on n25).
+  `packfit.py` scores hypotheses by the number of element pairs whose
+  same-color relation disagrees with the target (`pairdiff`).
+
+Findings:
+- **The unary float results are expression temporaries, not a shared
+  `floatValue`.** Write each of 27, 42–46 as
+  `*FloatDestination(...) = sinf(v)` and end it with
+  `goto AnmVmUpdateInstructionAdvance`. Use the same ending for case 17's
+  own store. C2 cross-jumps the identical tails.
+  - With a `goto` ending, C2 keeps case 46's copy, as the target does.
+  - With `break`, it keeps the earliest copy (case 27's).
+  - Result: 17, 27 and 42–46 reach their target widths (n36, 19 differing
+    cases).
+  - The spill temporaries have 2 references and are colored late. That puts
+    the hottest colors `0x10/0x14/0x18` in the target's partition: in the
+    real n36 trace every element of ids 12–110 matches.
+  - With a named `floatValue` (7–18 references), it creates an early color
+    and pulls case 29's left/right and the post-loop `v`/`angle` into the
+    wrong colors.
+- `IntegerDestination` and `FloatDestination` as ternaries
+  (`flags & 1 ? Resolve(p) : p`) fix cases 14, 16, 24 and 26. They also make
+  the unary tails identical for cross-jumping.
+- `sinf`/`cosf`/`tanf`/`acosf`/`atanf`/`fmodf` (the `<math.h>` inline
+  overloads) give the target's extra rounding store before the shared store.
+  Operand-struct ternaries avoid the pre-branch spill.
+- Still wrong after n36:
+  - Case 113's `tangent`/`origin`/`goal` sit in the target's `0x40`/`0x50`/
+    `0x20` colors, with the post-loop `angleStep`/`vStep`/`segments`. The
+    candidate puts them in the hot colors, so in the target they must
+    interfere with the hot colors' members. The reason is not found yet.
+  - Both `childId`s are alone in the target (`0x8C`/`0x9C`).
+  - Case 104 now cross-jumps into 105 from its operand load. The target
+    enters 105 only at the `uvScrollX` store.
+  - Making `childId` or the color arrays interfere with all post-loop
+    elements makes the simulation much worse (pairdiff 226 → 1171–2880).
+    Moving the post-loop elements earlier, or merging case 113's floats
+    with the post-loop variables, also scores worse.
+
 The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
 color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
 `EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in

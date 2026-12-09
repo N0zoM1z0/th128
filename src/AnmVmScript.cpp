@@ -159,24 +159,20 @@ namespace
 
     __forceinline int *IntegerDestination(AnmVm &vm, const AnmVmInstructionHeader *instruction)
     {
-        int *destination = reinterpret_cast<int *>(
+        int *const destination = reinterpret_cast<int *>(
             const_cast<unsigned char *>(InstructionBytes(instruction) + 8));
-        if ((instruction->flags & 1U) != 0)
-        {
-            destination = vm.ResolveIntegerOperandAddress(destination);
-        }
-        return destination;
+        return (instruction->flags & 1U) != 0
+            ? vm.ResolveIntegerOperandAddress(destination)
+            : destination;
     }
 
     __forceinline float *FloatDestination(AnmVm &vm, const AnmVmInstructionHeader *instruction)
     {
-        float *destination = reinterpret_cast<float *>(
+        float *const destination = reinterpret_cast<float *>(
             const_cast<unsigned char *>(InstructionBytes(instruction) + 8));
-        if ((instruction->flags & 1U) != 0)
-        {
-            destination = vm.ResolveFloatOperandAddress(destination);
-        }
-        return destination;
+        return (instruction->flags & 1U) != 0
+            ? vm.ResolveFloatOperandAddress(destination)
+            : destination;
     }
 
     __forceinline unsigned short InstructionOperandFlags(
@@ -1900,20 +1896,17 @@ AnmVmUpdateWaitScan:
             (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.referenceA[1]) : op.referenceA[1],
             (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.referenceA[2]) : op.referenceA[2]
         };
-        const float referenceBX =
-            (op.header.flags & 0x80U) != 0 ? ResolveFloatOperand(op.referenceB[0]) : op.referenceB[0];
         // Operand bits 8 and 9 are in the upper byte of the packed mask.
-        const float referenceBY =
-            (op.header.flags & 0x100U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1];
-        const float referenceBZ =
-            (op.header.flags & 0x200U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2];
+        const ZunVec3 referenceB = {
+            (op.header.flags & 0x80U) != 0 ? ResolveFloatOperand(op.referenceB[0]) : op.referenceB[0],
+            (op.header.flags & 0x100U) != 0 ? ResolveFloatOperand(op.referenceB[1]) : op.referenceB[1],
+            (op.header.flags & 0x200U) != 0 ? ResolveFloatOperand(op.referenceB[2]) : op.referenceB[2]
+        };
         const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.mode) : op.mode;
 
         viewMode = duration;
         memcpy(&viewReferenceA, &referenceA, sizeof(referenceA));
-        viewReferenceB.x = referenceBX;
-        viewReferenceB.y = referenceBY;
-        viewReferenceB.z = referenceBZ;
+        memcpy(&viewReferenceB, &referenceB, sizeof(referenceB));
         viewFlags = 8;
         if ((flags & 0x200U) == 0)
             viewPosition = secondaryPosition;
@@ -1923,13 +1916,8 @@ AnmVmUpdateWaitScan:
         const float viewTargetZ = (op.header.flags & 0x40U) != 0 ? ResolveFloatOperand(op.destination[2]) : op.destination[2];
         const float viewTargetY = (op.header.flags & 0x20U) != 0 ? ResolveFloatOperand(op.destination[1]) : op.destination[1];
         const float viewTargetX = (op.header.flags & 0x10U) != 0 ? ResolveFloatOperand(op.destination[0]) : op.destination[0];
-        // Publish each rounded destination lane as a binary32 copy.
-        const float destinationX = viewTargetX;
-        memcpy(&viewTarget.x, &destinationX, sizeof(float));
-        const float destinationY = viewTargetY;
-        memcpy(&viewTarget.y, &destinationY, sizeof(float));
-        const float destinationZ = viewTargetZ;
-        memcpy(&viewTarget.z, &destinationZ, sizeof(float));
+        const ZunVec3 destination = { viewTargetX, viewTargetY, viewTargetZ };
+        memcpy(&viewTarget, &destination, sizeof(destination));
         ResetTransitionTimer(&viewPosition);
         goto AnmVmUpdateInstructionAdvance;
     }
@@ -2293,8 +2281,8 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatBinaryOperands &op = *reinterpret_cast<const AnmVmFloatBinaryOperands *>(instruction);
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
-        floatValue = (float)fmod((double)left, (double)right);
-        goto AnmVmUpdateStoreUnaryFloat;
+        *FloatDestination(*this, instruction) = fmodf(left, right);
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 8:
@@ -2375,11 +2363,15 @@ AnmVmUpdateWriteEffectCount:
 
     case 17:
     {
-        const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
+        AnmVmFloatCompareOperands &op = *reinterpret_cast<AnmVmFloatCompareOperands *>(
+            const_cast<AnmVmInstructionHeader *>(instruction));
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
-        floatValue = (float)fmod((double)left, (double)right);
-        goto AnmVmUpdateStoreUnaryFloat;
+        float *const destination = &op.left;
+        const float value = fmodf(left, right);
+        float *const address = (op.header.flags & 1U) == 0 ? destination : ResolveFloatOperandAddress(destination);
+        *address = value;
+        break;
     }
 
     case 40:
@@ -2414,68 +2406,61 @@ AnmVmUpdateStoreRandomInteger:
 
     case 41:
     {
-        const bool useUiRandom = (stateFlags & 2U) != 0;
-        float limit = ReadInstructionFloat(instruction, 12);
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         float value;
-        if (useUiRandom)
+        if ((stateFlags & 2U) != 0)
         {
-            if ((InstructionOperandFlags(instruction) & 2U) != 0)
-            {
-                limit = ResolveFloatOperand(limit);
-            }
+            const float limit = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
             value = g_AnmUiRng.GetFloat(limit);
         }
         else
         {
-            if ((InstructionOperandFlags(instruction) & 2U) != 0)
-            {
-                limit = ResolveFloatOperand(limit);
-            }
+            const float limit = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
             value = g_AnmEffectRng.GetFloat(limit);
         }
-        float *destination = FloatDestination(*this, instruction);
-        *destination = value;
+        *FloatDestination(*this, instruction) = value;
         break;
     }
 
     case 42:
     {
-        const double value = (double)FloatSource(*this, instruction, 12, 2U);
-        floatValue = (float)sin(value);
-        goto AnmVmUpdateStoreUnaryFloat;
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
+        *FloatDestination(*this, instruction) = sinf(value);
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 43:
     {
-        const double value = (double)FloatSource(*this, instruction, 12, 2U);
-        floatValue = (float)cos(value);
-        goto AnmVmUpdateStoreUnaryFloat;
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
+        *FloatDestination(*this, instruction) = cosf(value);
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 44:
     {
-        const double value = (double)FloatSource(*this, instruction, 12, 2U);
-        floatValue = (float)tan(value);
-        goto AnmVmUpdateStoreUnaryFloat;
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
+        *FloatDestination(*this, instruction) = tanf(value);
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 45:
     {
-        const double value = (double)FloatSource(*this, instruction, 12, 2U);
-        floatValue = (float)acos(value);
-        goto AnmVmUpdateStoreUnaryFloat;
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
+        *FloatDestination(*this, instruction) = acosf(value);
+        goto AnmVmUpdateInstructionAdvance;
     }
 
     case 46:
     {
-        const double value = (double)FloatSource(*this, instruction, 12, 2U);
-        floatValue = (float)atan(value);
-        goto AnmVmUpdateStoreUnaryFloat;
+        const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
+        const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
+        *FloatDestination(*this, instruction) = atanf(value);
+        goto AnmVmUpdateInstructionAdvance;
     }
-
-AnmVmUpdateStoreUnaryFloat:
-    *FloatDestination(*this, instruction) = floatValue;
-    break;
 
     case 47:
     {
