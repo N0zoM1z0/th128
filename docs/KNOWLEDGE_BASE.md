@@ -643,6 +643,23 @@ The Update owner cannot be exact until these callees carry the target ABI and
 register usage, because LTCG derives Update's argument setup and its
 across-call register choices from them.
 
+**Hard blocker under the natural-source rule.** Two of Update's direct
+callees contain the original inline-assembly `fsincos`. The KB records that
+VC10 cannot emit it from C++ under `/fp:precise`, `/fp:fast` or `/Oi`.
+- Mode1 `0x0045FAD0` has no calls and never writes EAX/EBX/ESI/EDI. It takes
+  the VM in EAX, and Update uses EAX as the VM right after the call
+  (`+0x29C7 mov edi, eax`). That relies on LTCG knowing that Mode1 preserves
+  EAX.
+- A natural Mode1 must call CRT `sin`/`cos`, which clobber EAX/ECX/EDX, so
+  Update would reload the VM from `[ESP+0x1C]` and differ at that site.
+- `SetPolarForUpdate` `0x0045E010` (4 calls in the effect-10 geometry) is the
+  same 32 B `fsincos` copy.
+
+So `AnmVm::Update` **cannot be a whole-owner exact match** while
+`AGENTS.md` forbids inline assembly. Re-rank it as permanently non-exact
+unless the operator changes that rule. Its register-allocation, frame and case
+findings stay useful for the natural-source frontier and the native product.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
