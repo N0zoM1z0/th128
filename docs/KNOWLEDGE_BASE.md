@@ -774,6 +774,21 @@ instructions:
 Colors are ordered by `1000 * refs / size`, so the remaining layout depends
 on the original set of locals and their reference counts.
 
+- Case 78 has the same shape as case 57: three `IntegerSource` channel reads
+  into the target bytes, plus duration/mode, through
+  `SetSecondaryColorTransition`. That removes the candidate's 1-byte `red`
+  local and gives 159/159 B (frame now `0xC4`, normalized diff 496 lines).
+- The target keeps four separate 3-byte colors (`0x3C`, `0x54`, `0x58`,
+  `0x5C`) where the candidate packs the 57/78 `current`/`target` arrays into
+  two. Moving the four arrays to function scope is byte-identical, so C2
+  packs by liveness, not by scope.
+- In the target, `childId`/`pairVertices` (`0x8C`), the 8-byte `target[2]`
+  (`0xAC`) and the spawn result temporaries (`0xB4`/`0xC0`) all sit higher
+  than in the candidate, and there are unexplained 12-byte gaps at
+  `0x60..0x6B` and `0x9C..0xA8`.
+- The lowest target local is `0x10` (`0x0C` is free), which suggests an
+  8-byte-aligned local in the original frame.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);

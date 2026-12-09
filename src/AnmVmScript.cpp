@@ -1961,24 +1961,16 @@ AnmVmUpdateWaitScan:
 
     case 78:
     {
-        const AnmVmColorRecord &op = *reinterpret_cast<const AnmVmColorRecord *>(instruction);
         const unsigned char *source = reinterpret_cast<const unsigned char *>(&secondaryColor);
         const unsigned char current[3] = {source[0], source[1], source[2]};
-        const unsigned char red = static_cast<unsigned char>(
-            (op.header.flags & 0x10U) != 0 ? ResolveIntegerOperand(op.red) : op.red);
-        int green;
-        if ((op.header.flags & 8U) != 0)
-            green = ResolveIntegerOperand(op.green);
-        else
-            green = op.green;
-        const int blue = (op.header.flags & 4U) != 0 ? ResolveIntegerOperand(op.blue) : op.blue;
-        const unsigned char target[3] = {
-            red,
-            static_cast<unsigned char>(green),
-            static_cast<unsigned char>(blue)
-        };
-        const int duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
-        SetSecondaryColorTransition(current, target, duration, op.mode);
+        const unsigned char first = (unsigned char)IntegerSource(*this, instruction, 24, 0x10U);
+        const unsigned char second = (unsigned char)IntegerSource(*this, instruction, 20, 8U);
+        const unsigned char third = (unsigned char)IntegerSource(*this, instruction, 16, 4U);
+        const unsigned char target[3] = {first, second, third};
+        SetSecondaryColorTransition(
+            current, target,
+            IntegerSource(*this, instruction, 8, 1U),
+            InstructionBytes(instruction)[12]);
         break;
     }
 
@@ -2604,8 +2596,11 @@ AnmVmUpdateAfterScript:
 
     if ((stateFlags & 0x20U) != 0)
     {
-        // These are separate output vectors, shared by all view-mode paths.
-        ZunVec3 topLeft, topRight, bottomLeft, bottomRight;
+        ZunVec3 corners[4];
+        ZunVec3 &topLeft = corners[0];
+        ZunVec3 &topRight = corners[1];
+        ZunVec3 &bottomLeft = corners[2];
+        ZunVec3 &bottomRight = corners[3];
         switch ((flags >> 24) & 0x1FU)
         {
         case 0:
