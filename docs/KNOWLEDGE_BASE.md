@@ -578,6 +578,45 @@ candidates at all.
 Open question: which source shape excludes EDI from the original cursor's
 candidate set?
 
+**How the candidate sets are trimmed.** Hardware watchpoints on the
+VM's and the cursor's `sym+0x20` sets (`raw.gdb`, `RA_WATCH`, `RA_CHAIN`)
+and breakpoints at the three trimming sites in `Spillcosts` (`ra.gdb`,
+`RA_KILL`, `RA_KILLREG`, `RA_KILL3`) show:
+- `NewLiveRanges` seeds each live range with EAX, ECX, EDX, EBX, EBP, ESI,
+  EDI.
+- At RVA `0xFF934`, a non-copy tuple that defines a hard register removes it
+  from every live range live there. This is how `lea esi, [vm+0x70]` for
+  `ZunTimer::Add`, the RNG `mov esi, rng` and the `ResolveAnmVmId` argument
+  remove ESI.
+- At RVA `0x10077A`, call clobber sets (EAX/ECX/EDX and x87) are removed.
+- At RVA `0x1006B4`, a copy of live range X into hard register R gives X a
+  preference for R and removes R from every other live range.
+  `StartEffect10`'s `mov ebx, vm` is why the cursor loses EBX.
+- `Color` then removes EBP.
+
+The cursor keeps EDI because:
+- the `ResolveFloatOperandAddress` member-ABI EDI/ESI arguments are not
+  hard definitions at this stage;
+- the live ranges that do lose EDI there (ids `11E/121/123/124`) are already
+  split away from the VM and cursor main ranges;
+- the other EDI definitions (helper `lea edi`, `rep movsd`) are after the loop.
+
+Controls, none of which changes the result (VM still EBX, cursor still
+EDI-only):
+- dropping all 12 `ResolveFloatOperandAddress` calls;
+- giving the `ResolveAnmVmId` stand-in the real `AnmId *` body.
+
+Dropping `StartEffect10` makes the VM main range reach past the loop.
+It then loses EDI to the helper arguments, leaving {EBX} with an EBX
+score of 287,600. So the extent of each main range, which C2 decides before
+`Spillcosts`, also decides the choice. The original needs either:
+- an EBX score above the cursor's 100 × `+0x40` term; or
+- a cursor that has lost EDI in the loop.
+
+`ResolveFloatOperand`, `ResolveIntegerOperand` and
+`ResolveIntegerOperandAddress` preserve EBX/ESI/EDI. Their `mov edi, edi`
+is alignment, not a clobber.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
