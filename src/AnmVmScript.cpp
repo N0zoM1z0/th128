@@ -2000,16 +2000,17 @@ AnmVmUpdateWaitScan:
     {
         const AnmVmScalarTransitionOperands &op = *reinterpret_cast<const AnmVmScalarTransitionOperands *>(instruction);
         const float input = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.goal) : op.goal;
-        const float goal = NormalizeAngle(input);
-        const float origin = NormalizeAngle(unknown02C);
-        const float tangent = NormalizeAngle(0.0f);
+        float goal[1], origin[1], tangent[1];
+        goal[0] = NormalizeAngle(input);
+        origin[0] = NormalizeAngle(unknown02C);
+        tangent[0] = NormalizeAngle(0.0f);
         AnmVmScalarTransition &transition = viewTransition;
         transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
-        transition.values[2] = tangent;
-        transition.values[3] = tangent;
+        transition.values[2] = tangent[0];
+        transition.values[3] = tangent[0];
         transition.mode = op.mode;
-        transition.values[0] = origin;
-        transition.values[1] = goal;
+        transition.values[0] = origin[0];
+        transition.values[1] = goal[0];
         ResetViewTransitionTimer(&transition);
         flags |= 4U;
         break;
@@ -2166,8 +2167,7 @@ AnmVmUpdateWaitScan:
     {
         flags = (flags & 0xF0FFFFFFU) | 0x10000000U;
         const AnmVmEffectScrollOperands &op = *reinterpret_cast<const AnmVmEffectScrollOperands *>(instruction);
-        const float scroll = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
-        uvScrollX = scroll;
+        uvScrollX = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
         goto AnmVmUpdateWriteEffectCount;
     }
 
@@ -2175,8 +2175,7 @@ AnmVmUpdateWaitScan:
     {
         flags = (flags & 0xF1FFFFFFU) | 0x11000000U;
         const AnmVmEffectScrollOperands &op = *reinterpret_cast<const AnmVmEffectScrollOperands *>(instruction);
-        floatValue = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
-        uvScrollX = floatValue;
+        uvScrollX = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.scroll) : op.scroll;
     }
 AnmVmUpdateWriteEffectCount:
         integerVariables[0] = IntegerSource(*this, instruction, 12, 2U);
@@ -2541,7 +2540,7 @@ AnmVmUpdateAfterScript:
 
         if (unknown054 != 0.0f)
         {
-            scaleY += g_TimeScale * unknown054;
+            scaleY += unknown054 * g_TimeScale;
             flags |= 8U;
         }
 
@@ -2551,7 +2550,7 @@ AnmVmUpdateAfterScript:
             flags |= 0x0CU;
         }
 
-        textureScrollX += g_TimeScale * textureOffsetX;
+        textureScrollX += textureOffsetX * g_TimeScale;
         if (1.0f <= textureScrollX)
         {
             textureScrollX -= 1.0f;
@@ -2627,17 +2626,17 @@ AnmVmUpdateAfterScript:
     {
         AnmVmVectorTransition *transition =
             reinterpret_cast<AnmVmVectorTransition *>(&viewPosition);
-        if ((flags & 0x200U) != 0)
-        {
-            ZunVec3 value;
-            memcpy(&alternatePosition, InterpolateVector(transition, &value.x),
-                sizeof(alternatePosition));
-        }
-        else
+        if ((flags & 0x200U) == 0)
         {
             ZunVec3 value;
             memcpy(&secondaryPosition, InterpolateVector(transition, &value.x),
                 sizeof(secondaryPosition));
+        }
+        else
+        {
+            ZunVec3 value;
+            memcpy(&alternatePosition, InterpolateVector(transition, &value.x),
+                sizeof(alternatePosition));
         }
     }
 
@@ -2661,17 +2660,16 @@ AnmVmUpdateAfterScript:
 
     if (scaleTransition.duration != 0)
     {
-        const th128::IbVec2 value =
+        *reinterpret_cast<th128::IbVec2 *>(&scaleX) =
             reinterpret_cast<AnmScaleInterpolator *>(&scaleTransition)->InterpolateScale();
-        memcpy(&scaleX, &value, sizeof(value));
         flags |= 8U;
     }
 
     if (secondaryScaleTransition.duration != 0)
     {
-        const th128::IbVec2 value =
+        // The secondary scale pair is +0x058/+0x05C, the same pair case 107 seeds.
+        *reinterpret_cast<th128::IbVec2 *>(&unknown058) =
             reinterpret_cast<AnmScaleInterpolator *>(&secondaryScaleTransition)->InterpolateScale();
-        memcpy(&scale2X, &value, sizeof(value));
         flags |= 0x10U;
     }
 
@@ -2805,9 +2803,9 @@ AnmVmUpdateAfterScript:
         const float vStep = integerVariables[1] / segments;
 
         const ZunVec3 localOffset = {
-            secondaryPosition.x + alternatePosition.x,
-            secondaryPosition.y + alternatePosition.y,
-            secondaryPosition.z + alternatePosition.z
+            alternatePosition.x + secondaryPosition.x,
+            alternatePosition.y + secondaryPosition.y,
+            alternatePosition.z + secondaryPosition.z
         };
         ZunVec3 center = {
             position.x + localOffset.x,
@@ -2824,8 +2822,8 @@ AnmVmUpdateAfterScript:
         {
             const ZunVec3 parentOffset = {
                 parent->alternatePosition.x + parent->secondaryPosition.x,
-                parent->secondaryPosition.y + parent->alternatePosition.y,
-                parent->secondaryPosition.z + parent->alternatePosition.z
+                parent->alternatePosition.y + parent->secondaryPosition.y,
+                parent->alternatePosition.z + parent->secondaryPosition.z
             };
             const ZunVec3 parentCenter = {
                 parent->position.x + parentOffset.x,
@@ -2838,7 +2836,7 @@ AnmVmUpdateAfterScript:
         }
 
         const unsigned int vertexColor =
-            (flags & 0x00030000U) == 0 ? color : secondaryColor;
+            (flags & 0x00030000U) != 0 ? secondaryColor : color;
         int remaining = integerVariables[0];
         if (remaining > 0)
         {
@@ -2847,19 +2845,19 @@ AnmVmUpdateAfterScript:
             {
                 pairVertices[0].color = vertexColor;
                 pairVertices[0].reciprocalW = 1.0f;
-                pairVertices[0].u = textureScrollX + textureRect[0][0];
-                pairVertices[0].v = v + textureScrollY;
+                pairVertices[0].u = textureRect[0][0] + textureScrollX;
+                pairVertices[0].v = textureScrollY + v;
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
-                pairVertices[0].x += center.x;
+                pairVertices[0].x = center.x + pairVertices[0].x;
                 pairVertices[0].y = center.y + pairVertices[0].y;
                 pairVertices[0].z = vertexZ;
 
                 pairVertices[1].color = vertexColor;
                 pairVertices[1].reciprocalW = 1.0f;
-                pairVertices[1].u = textureRect[0][2] + textureScrollX;
-                pairVertices[1].v = v + textureScrollY;
+                pairVertices[1].u = textureScrollX + textureRect[0][2];
+                pairVertices[1].v = textureScrollY + v;
                 pairVertices[1].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
-                pairVertices[1].x += center.x;
+                pairVertices[1].x = center.x + pairVertices[1].x;
                 pairVertices[1].y = center.y + pairVertices[1].y;
                 pairVertices[1].z = vertexZ;
                 v = vStep + v;

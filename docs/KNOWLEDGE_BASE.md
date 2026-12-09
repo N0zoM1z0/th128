@@ -869,6 +869,40 @@ Findings:
     Moving the post-loop elements earlier, or merging case 113's floats
     with the post-loop variables, also scores worse.
 
+**The 0xEC frame (n53).** Case 113's three angles must interfere with every
+in-loop element. The simulator shows it: pairdiff drops from 226 to 30 when
+they are made loop-live.
+- Single-element arrays (`float goal[1], origin[1], tangent[1]`) are
+  partial definitions, so they stay loop-live. With them the real compile
+  reaches the target frame `0xEC` and the trace matches the predicted
+  partition.
+- A `__forceinline` helper taking the angles by reference or pointer clears
+  the `0x80` flag after inlining and has no effect. A non-inlined helper
+  turns into a call the target does not have.
+- `float x[1]` is a plausible, not proven, source shape. Find the natural
+  aggregate before claiming it.
+
+Other n53 fixes:
+- The secondary scale transition stores to `+0x058/+0x05C`
+  (`unknown058`), the pair case 107 seeds. The earlier source wrote
+  `scale2X` (`+0x048`), which was a semantic bug.
+- Assigning `InterpolateScale()`'s result directly copies through the
+  returned EAX, as in the target.
+- The position transition tests `(flags & 0x200) == 0` first.
+- Cases 104 and 105 each write
+  `uvScrollX = flag ? Resolve(op.scroll) : op.scroll`; 104 then jumps to the
+  shared count writeback. Both are now byte-identical apart from addresses.
+
+Effect A still needs the geometry mode in ESI and `count`/`pairVertices` in
+EBX. ChoosePhysReg live range `0x9B` is the mode. Forcing it to ESI
+(`RA_FORCEID=9b:7` in `ra.gdb`) works. Naturally it takes EBX because of a
++400 ESI penalty from the ESI-only range `0xA9`, which is not identified
+yet. Operand order of the x87 adds in effect A does not follow source
+order: reversing every sum is byte-identical.
+
+The code-only normalized diff is 270 lines (`score.sh`). The 87 lines after
+`+0x3341` are the jump tables decoded as code.
+
 The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
 color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
 `EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in
