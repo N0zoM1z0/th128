@@ -617,6 +617,18 @@ score of 287,600. So the extent of each main range, which C2 decides before
 `ResolveIntegerOperandAddress` preserve EBX/ESI/EDI. Their `mov edi, edi`
 is alignment, not a clobber.
 
+With the VM forced to EDI (`expf.sh`), the after-loop body differs mainly in:
+- x87 operand order: rotation Y and Z, and texture scroll X and Y;
+- the shared `1.0` constant (the target keeps it on the x87 stack from the
+  X-scroll test into the Y-scroll test);
+- view-corner Mode1, which the target calls with ESI/EDI/EBX output pointers
+  while the candidate's 537 B version uses the stack;
+- the color step's EAX receiver;
+- the branch direction of the `InterpolateVector` pair.
+
+Swapping the source order of the four products is byte-identical, so VC
+canonicalizes commutative operands and source order cannot set them.
+
 Left after the forced EDI:
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
