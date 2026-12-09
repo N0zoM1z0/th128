@@ -903,6 +903,38 @@ order: reversing every sum is byte-identical.
 The code-only normalized diff is 270 lines (`score.sh`). The 87 lines after
 `+0x3341` are the jump tables decoded as code.
 
+**Why the candidate moves the -1/1/2 return and the wait/hold block
+(2026-12-10).** Layout is C2's block order, not source order:
+- `dop2_InitialOptsAndSetup` → `FgThreadDFOAndFreeDeadCode` →
+  `FgChangeNextToDFOEx` rethreads the blocks in reverse postorder from
+  `GrInitDFOWalk`.
+- `LgBuildLoopGraph` → `LgRemoveBreakBlocks1` (RVA `0x13D840`) then moves
+  every non-member block inside a loop's physical range to after the loop.
+
+`lg.gdb` traces it. In the candidate the script loop (flags `0x1`, the
+irreducible-loop bit) moves:
+- the `flags &= ~1` / `+0x424 = 0` return blocks;
+- the `flags |= 0x2000` wait block;
+- several empty jump blocks.
+
+In the target they stay where the source puts them. The only C2 guard
+against the moves is loop flag `0x4`. `LgFindLoops` and `LgFindTryInLoop`
+set it when any block in range has a nonzero try depth (`block+0x184`).
+`FgBuildBasicBlocks` raises that depth on IL opcodes `0x4B2`
+(`RgnCreateAndPushTry`) and `0x4C2`, and lowers it on `0x4B4`/`0x4B6`/`0x4CB`.
+
+Controls that do not set the flag or keep the blocks in place:
+- `/EHsc` alone (byte-identical);
+- a local object with an empty destructor;
+- a side-effect destructor, which adds a real EH frame;
+- `try {} catch (...) {}` around case 75 under `/EHsc`, which is removed
+  before loop analysis, so no frame;
+- moving the cases to the switch head;
+- a labelled shared `return 1`;
+- a `for (;;)` loop, which duplicates the switch.
+
+What keeps the target's blocks in place is not identified.
+
 The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
 color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
 `EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in
