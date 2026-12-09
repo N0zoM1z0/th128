@@ -89,6 +89,15 @@ relocation's offset, type, target, addend and call identity.
 Use natural C/C++. Never embed target bytes, add inert padding, patch code,
 fake returns, misdeclare the ABI, or add inline assembly, register hints,
 barriers, dummy clobbers or compiler-profile roulette to force a match.
+
+One exception, approved by the operator on 2026-12-09: the original's own
+x87 inline assembly may be written as MSVC `__asm`. This covers the
+`fsincos` sequences that VC10 cannot emit from C++ (see
+[the codegen profile](docs/KNOWLEDGE_BASE.md#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25)).
+Keep each block to the minimal original instruction sequence, the rest of
+the function in C++, and write the evidence beside it. Do not use `__asm` for
+code the compiler can generate, or to steer the registers or schedule of the
+surrounding C++.
 Linked/LTCG acceptance goes only through `compare-linked-function.py` under
 [LINKED_ORACLE.md](docs/LINKED_ORACLE.md).
 
