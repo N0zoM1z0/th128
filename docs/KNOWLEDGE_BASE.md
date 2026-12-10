@@ -12773,6 +12773,33 @@ three fields**, not exact. Start and Update both call the polar leaf at
 Evidence: `start-literals.txt`, `{start,update}-canonical-diff.txt` in the
 same directory.
 
+**The frame callback now owns 561 B and all three fields.** The VC10 RTM
+`/GL` registration context's strict replay differs in four ordinary bytes
+at `+0x2E`, `+0x34`, `+0x1D5`, and `+0x1DB`: the two center Y additions
+load the position lanes in the opposite order. No exact credit yet.
+
+- Initialize the angle first and copy the rounded center into fan vertex
+  zero. Publish each perimeter vertex's UV/color and radius, call the real
+  polar leaf, then advance the cursor before translating the previous
+  vertex. The final cursor copies vertex 1 into vertex 32.
+- Express the wraps as index triples centered at `1, 4, ..., 31`. Unlike
+  advancing a typed middle pointer, this retains the payload-based UV
+  reloads inside the perimeter loop. In the 569 B typed-pointer control,
+  C2 reuses the saved first-vertex address in the two loop wraps; payload
+  range 9 lands in EBX and radius range `0x36` in ESI. Index triples
+  recover ESI payload and EBX radius, plus all four target wrap loops.
+- Name the center's Z inputs and the perimeter V addition's two inputs;
+  V still reads `uvDeltaU`, as the target does. Simply simplifying the Y
+  sum or switching its operands does not solve the two residual pairs.
+
+All 109 affected existing exact units still pass (104 linked, 5 COFF).
+[Cold whole-owner comparison](../.analysis/anm-frontier-g62/cold-callback.json) ·
+[Linked consumers](../.analysis/anm-frontier-g62/affected-linked.log) ·
+[COFF consumers](../.analysis/anm-frontier-g62/affected-coff.log) ·
+[Pointer versus index controls](../.analysis/anm-frontier-g62/wrap-index-batch.log) ·
+[Register trace](../.analysis/anm-update-ra/g62-update-effect10-gra-gdb.log) ·
+[Operand controls](../.analysis/anm-frontier-g62/vboth-y-cohort.log).
+
 A private three-float polar temporary and explicit perimeter cursor recover
 Start's EBX receiver and every referenced EBP-local displacement. They emit
 **761/764 bytes**, still with a `0x30/0x2C` frame and the wrong polar receiver

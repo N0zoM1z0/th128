@@ -178,25 +178,22 @@ namespace
 
     __forceinline void WrapEffect10U(AnmVmEffect10Data *data)
     {
-        // The target walks the center UV plus two particle UVs per iteration;
-        // each group spans three 0x1C-byte vertices (0x54 bytes total).
-        float *group = &data->fan[0].u;
-        for (unsigned int i = 0; i != 11; ++i, group += 21)
+        // Each group spans three 0x1C-byte vertices (0x54 bytes total).
+        for (int n = 1; n < 33; n += 3)
         {
-            group[0] += 1.0f;
-            group[7] += 1.0f;
-            group[14] += 1.0f;
+            data->fan[n - 1].u += 1.0f;
+            data->fan[n].u += 1.0f;
+            data->fan[n + 1].u += 1.0f;
         }
     }
 
     __forceinline void WrapEffect10V(AnmVmEffect10Data *data)
     {
-        float *group = &data->fan[0].v;
-        for (unsigned int i = 0; i != 11; ++i, group += 21)
+        for (int n = 1; n < 33; n += 3)
         {
-            group[0] += 1.0f;
-            group[7] += 1.0f;
-            group[14] += 1.0f;
+            data->fan[n - 1].v += 1.0f;
+            data->fan[n].v += 1.0f;
+            data->fan[n + 1].v += 1.0f;
         }
     }
 }
@@ -1717,12 +1714,25 @@ namespace
 
 // The complete draw dispatcher is maintained in AnmDraw.cpp.
 
+static inline ZunVec3 CaptureEffect10FrameCenter(const ZunVec3 &primary, const ZunVec3 &secondary)
+{
+    ZunVec3 center;
+    center.x = primary.x + secondary.x;
+    const float y1 = primary.y;
+    const float y2 = secondary.y;
+    center.y = y1 + y2;
+    const float z1 = primary.z;
+    const float z2 = secondary.z;
+    center.z = z1 + z2;
+    return center;
+}
+
 int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
 {
+    float angle = -kEffect10Pi;
     AnmVmEffect10Data *data = (AnmVmEffect10Data *)vm->extraData;
-    data->fan[0].x = vm->position.x + vm->secondaryPosition.x;
-    data->fan[0].y = vm->secondaryPosition.y + vm->position.y;
-    data->fan[0].z = vm->position.z + vm->secondaryPosition.z;
+    ZunVec3 center = CaptureEffect10FrameCenter(vm->secondaryPosition, vm->position);
+    memcpy(&data->fan[0], &center, sizeof(center));
 
     data->fan[0].u += data->uvDeltaU;
     if (data->fan[0].u < 0.0f)
@@ -1737,18 +1747,19 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
     }
 
     data->fan[0].color = vm->color;
-    float angle = -kEffect10Pi;
+    AnmVmEffect10Vertex *vertex = &data->fan[1];
     for (unsigned int i = 0; i != 31; ++i)
     {
-        AnmVmEffect10Vertex *vertex = &data->fan[i + 1];
-
         vertex->u += data->uvDeltaU;
         if (vertex->u < 0.0f)
         {
             WrapEffect10U(data);
         }
 
-        vertex->v += data->uvDeltaU;
+        const float vStep = data->uvDeltaU;
+        const float oldV = vertex->v;
+        const float nextV = vStep + oldV;
+        vertex->v = nextV;
         if (vertex->v < 0.0f)
         {
             WrapEffect10V(data);
@@ -1759,19 +1770,16 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
 
         data->particleRadius[i] += data->particleRadialSpeed[i];
         vertex->SetPolar(angle, data->particleRadius[i]);
-        const ZunVec3 center = {
-            vm->position.x + vm->secondaryPosition.x,
-            vm->secondaryPosition.y + vm->position.y,
-            vm->position.z + vm->secondaryPosition.z,
-        };
-        vertex->x += center.x;
-        vertex->y += center.y;
-        vertex->z += center.z;
+        ++vertex;
+        center = CaptureEffect10FrameCenter(vm->secondaryPosition, vm->position);
+        vertex[-1].x += center.x;
+        vertex[-1].y += center.y;
+        vertex[-1].z += center.z;
 
         angle += kEffect10AngleStep;
     }
 
-    data->fan[32] = data->fan[1];
+    *vertex = data->fan[1];
     return 0;
 }
 
