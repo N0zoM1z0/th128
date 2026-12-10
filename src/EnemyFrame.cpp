@@ -252,9 +252,11 @@ int EnemyFrameData::Update() {
         for (int i = 0; i < 14; ++i) {
             AnmVm *child = ResolveAnimation(animations[i]);
             if (child == NULL) continue;
-            positionScratch.x = animationOffsets[i].x + current.pos.x;
-            positionScratch.y = current.pos.y + animationOffsets[i].y;
-            positionScratch.z = current.pos.z + animationOffsets[i].z;
+            const CoreFloat3 &origin = motion.pos;
+            const CoreFloat3 &offset = animationOffsets[i];
+            positionScratch.x = offset.x + origin.x;
+            positionScratch.y = origin.y + offset.y;
+            positionScratch.z = origin.z + offset.z;
             if (animationParents[i] >= 0) {
                 AnmVm *parent = ResolveAnimation(animations[animationParents[i]]);
                 positionScratch.x += parent->secondaryPosition.x;
@@ -264,9 +266,10 @@ int EnemyFrameData::Update() {
             child->position.x = (float)((double)positionScratch.x + 128.0 + 192.0);
             child->position.y = (float)((double)positionScratch.y + 16.0);
             child->position.z = positionScratch.z;
-            if (child->flags & 0x40000000U) {
+            const unsigned int childFlags = child->flags;
+            if (childFlags & 0x40000000U) {
                 child->unknown02C = current.angle;
-                child->flags |= 4U;
+                child->flags = childFlags | 4U;
             }
         }
         animationManager = g_AnmManager;

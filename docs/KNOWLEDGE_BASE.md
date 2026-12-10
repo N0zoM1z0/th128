@@ -2141,6 +2141,27 @@ frame but added 39 bytes and did not improve field positions.
 [Scope](../.analysis/enemy-frame-g62/sampled-affected.log) ·
 [Scratch controls](../.analysis/enemy-frame-g62/scratch-lanes.log).
 
+### Attached animation uses the live motion and a single child flag value
+
+JP v1.00a, VC10 RTM `/GL`: bind the live motion position and the per-slot
+offset separately before translating the attachment. The named views
+restore the offset cursor's `+0x128` base and the three loads through the
+saved live-motion pointer. Publish the child angle bit using the flag word
+already tested. The X/Y additions relative to the parent still need the
+target x87 operand choice, and the attached loop still swaps the ESI/EDI
+roles. Swapping the two C++ add operands did not change those instructions.
+
+The cold owner still has **4,581/4,609 B**, **65/135** positioned bindings and
+frame `0x54`, but normalized difference lines fall from 101 to 86. Direction,
+damage, clamp and the 248 B timer suffix still agree locally. Reusing the
+mesh rectangle snapshot for the translated center did not gain a field;
+moving the vertex increment to the latch damaged the clamp span. Explicit
+flash exits did not restore the target's separate threshold tests. All
+eight affected exact consumers replayed cleanly; Update remains a frontier.
+[Cold owner](../.analysis/enemy-frame-g62/attached-cold.norm) ·
+[Scope](../.analysis/enemy-frame-g62/attached-affected.log) ·
+[Rectangle and flash controls](../.analysis/enemy-frame-g62/rectangle-and-flash-paths.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
