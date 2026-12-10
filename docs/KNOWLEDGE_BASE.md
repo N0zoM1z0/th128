@@ -2057,6 +2057,25 @@ suffix but does not recover the rectangle snapshot.
 [C2 array slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-offset-slots.log) ·
 [typed slots](../.analysis/enemy-frame-stack-results/xyz-colors-next/xyz-center-offset-typed-slots.log).
 
+### Enemy flash and hit sound read the displayed health through the VM
+
+JP v1.00a, VC10 RTM `/GL`: the four target compares follow `vm` at
+frame `+0x3F7C` to `EciEnemy::displayHp` at `+0x500C`, rather than
+reading `EnemyFrameData::hp.field08` directly. Keep the spell and non-spell
+threshold edges separate (`200/900` for sound, `100/500` for flash).
+The active countdown and configured sound arms come after the automatic
+selection arms in the target.
+
+The cold owner advances **4,526 → 4,549/4,609 B**, with all 135 fields,
+22 positioned, and the same `0x54` frame. The pair, damage, direction and
+clamp spans retain rebased byte parity; the timer suffix still binds its
+six fields and now has seven differences in one commuted x87 sum. All
+eight affected exact units pass. No exact credit for Update yet.
+[Target branches](../.analysis/enemy-frame-stack-results/target-late.txt) ·
+[Owner and fields](../.analysis/enemy-frame-g62/flash-cold-measure.log) ·
+[Rebased spans](../.analysis/enemy-frame-g62/flash-cold-slices.log) ·
+[Scoped replay](../.analysis/enemy-frame-g62/flash-affected.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and

@@ -277,10 +277,7 @@ int EnemyFrameData::Update() {
     }
     animation = ResolveAnimation(animations[0]);
     if (animation != NULL) {
-        if (flashTicks != 0) {
-            animation->flags &= 0xFFFCFFFFU;
-            --flashTicks;
-        } else {
+        if (flashTicks == 0) {
             if (flags2 & 1U) {
                 if (age.current % 4 == 0) {
                     animation->secondaryColor = 0xFFFF00FFU;
@@ -292,29 +289,38 @@ int EnemyFrameData::Update() {
             if (flags & 0x400000U) {
                 animation->secondaryColor = 0xFF0000FFU;
                 animation->flags = (animation->flags & 0xFFFDFFFFU) | 0x10000U;
+                const int sound = hitSound;
                 flashTicks = 4;
-                if (hitSound >= 0) {
-                    g_SoundManager.PlaySfxWithPan(hitSound, current.pos.x);
-                } else {
+                if (sound < 0) {
                     bool low = false;
                     if (flags & 0x81000000U) {
                         const unsigned int spell = g_EnemyFrameSpell->flags;
-                        if (!(spell & 1U) || !(spell & 0x10U))
-                            low = hp.field08 < ((spell & 1U) ? 200 : 900);
+                        const unsigned int activeSpell = spell & 1U;
+                        if (activeSpell == 0 || !(spell & 0x10U)) {
+                            low = (activeSpell != 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 200) ||
+                                  (activeSpell == 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 900);
+                        }
                     }
                     if (low) g_SoundManager.PlaySfxWithPan(0x24, current.pos.x);
                     else g_SoundManager.PlaySfxWithPan(0x23, current.pos.x);
+                } else {
+                    g_SoundManager.PlaySfxWithPan(sound, current.pos.x);
                 }
             } else if (age.current % 4 != 0) {
                 animation->flags &= 0xFFFCFFFFU;
             } else if (flags & 0x81000000U) {
                 const unsigned int spell = g_EnemyFrameSpell->flags;
-                if ((!(spell & 1U) || !(spell & 0x10U)) &&
-                    hp.field08 < ((spell & 1U) ? 100 : 500)) {
+                const unsigned int activeSpell = spell & 1U;
+                if ((activeSpell == 0 || !(spell & 0x10U)) &&
+                    ((activeSpell != 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 100) ||
+                     (activeSpell == 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 500))) {
                     animation->secondaryColor = 0xFF0000FFU;
                     animation->flags = (animation->flags & 0xFFFDFFFFU) | 0x10000U;
                 }
             }
+        } else {
+            animation->flags &= 0xFFFCFFFFU;
+            --flashTicks;
         }
     }
 
