@@ -64,10 +64,11 @@ support/header consumers. Check those separately when changing shared inputs.
 - **`enemy-get-int-var`**, `src/EnemyGetIntVar.cpp`: current canonical
   image `build/match-linked/EnemyGetIntVar`, **2,020/2,020 B**, **165/192**
   positioned fields and **82/92** table destinations; strict field reject.
-  The manager-load register sequence first diverges at `-9949`.
-  A real-shaped virtual table and joining the float getter do not fix it.
-  Shared XY distance is **45/52 B**, missing local alignment. The existing
-  exact float getter and five exact GUI consumers replayed unchanged.
+  Read-only C2 trace: pick 8 falls one step behind the target in the
+  EAX/ECX/EDX cycle. That explains the 59 instruction deltas in all 29
+  affected cases. Investigate the requests between the boss-Y fallthrough
+  and `-9949`, not the register spelling in the 29 downstream cases.
+  Shared XY distance is **45/52 B**, missing local alignment.
   [Evidence](KNOWLEDGE_BASE.md#enemy-integer-variables-have-a-separate-92-entry-dispatch).
 
 ### Never-touched functions (2026-12-08/09)

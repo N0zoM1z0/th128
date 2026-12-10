@@ -20768,6 +20768,26 @@ rejects exhaustive fields.
 [Cold comparison](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-cold-proof.txt) ·
 [scope log](../.analysis/enemy-extension-opcodes/late-cohort-next/int-var-header-scope.log).
 
+**One local register-allocation cycle explains the remaining case deltas.**
+In the current cold VC10 RTM link, the read-only C2 trace sees
+`RegSimpleAssignBody` reset the candidate list, then `RegAssign` call
+`CmdGetNextPos` and `CmdSetNextPos` over EAX, ECX, EDX. The first seven
+picks agree with their target uses; pick 8 assigns ECX to the manager load
+for `-9949`, where the target uses EDX. A one-position rotation explains
+all 59 differing instructions in 29 distinct cases, including both source
+registers of the rank sum. The other 50 distinct case bodies agree after
+rebasing fields and edges. The traced link preserves the complete 2,020 B
+candidate, all 192 field identities and the full table. This is not a
+strict match: the phase changes the actual encodings and coordinates.
+Changing the switch to a zero-based ID or using the shared game-state
+rank fields preserves this phase. Routing even one arm through a saved
+result and `break` tail-merges the body to 1,872 B and loses five conversion
+calls. No control was adopted. Investigate the register request *between*
+the boss-Y fallthrough and `-9949`, not the 29 uses after it.
+[Trace](../.analysis/enemy-int-variable-g62/cycle.log) ·
+[Full case audit](../.analysis/enemy-int-variable-g62/register-phase-proof.log) ·
+[Control sizes](../.analysis/enemy-int-variable-g62/result-lanes.log).
+
 The real XY-distance provider (`0x0041EF70`) keeps ECX/EAX and
 reproduces the x87 arithmetic with a single rounding of the squared
 sum, not separate rounded deltas. It remains **45/52 B**: EBP-relative
@@ -24146,6 +24166,20 @@ screen/spatial factories. No production source is changed by these trials.
 [Packet controls](../.analysis/enemy-dispatch-g62/line-publication.log) ·
 [Setter controls](../.analysis/enemy-dispatch-g62/steering-vel-complete.log) ·
 [Head registration](../.analysis/enemy-dispatch-g62/register-raw-links-diff.log).
+
+The middle block from `0x1F4` through `0x1FE` has a common **−16 B**
+entry displacement in the current image, not a stream of independently
+wrong call fields. The larger case-size losses are `0x135/137` (4 B)
+and `0x141/143` (18 B); short loop alignment, the pan arm and the 214 B
+card-name tail compensate before the laser packet group. In `0x1A0`,
+passing the pan directly, by reference or through an inlined by-value
+helper gives 26 B but decodes the sound ID before pushing X; the target
+pushes X first. The 34 B maintained arm retains that sample order. In the
+current cohort all four 26 B controls make the full owner **18,768 B**
+and reduce positioned fields from 405 to 163, so none is substituted.
+[Whole layout](../.analysis/enemy-dispatch-g62/layout-next.log) ·
+[Target pan, screen and card arms](../.analysis/enemy-extension-opcodes/sound-and-card-next/target-sound-card.txt) ·
+[Current pan control](../.analysis/enemy-extension-opcodes/sound-and-card-next/pan-helper-samples-x.proof).
 
 #### Steering publication controls
 
