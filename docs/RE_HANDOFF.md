@@ -161,10 +161,10 @@ Workflow used for new units (repository scripts only):
 
 ### Other retained baselines
 
-`anm-vm-effect10-start` is now exact (764 B, 46 fields). This changes a
-provider of `anm-vm-update-frame`; rebuild that specific context before
-using its old baseline below. The initializer match does not prove the
-interpreter or the effect's on-frame callback.
+`anm-vm-effect10-start` is exact (764 B, 46 fields). The cold
+`anm-vm-update-frame` rebuild also reproduces that entire support callee
+and all fields; the caller's extent and normalized score stay unchanged.
+This does not prove Update or the effect's on-frame callback.
 [Evidence](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09).
 
 | Unit | Last comparison and next useful lead |

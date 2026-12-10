@@ -552,6 +552,19 @@ lines in 323 blocks at the start. Its raw `401` was the printer limit, not
 an uncapped score. With `fdiff.py --limit 100000 --ctx 0` and the same
 code cutoff (`+0x3341`), the diagnostic raw count is 880.
 
+The cold rebuild with exact `StartEffect10` keeps Update at **13,592/13,604
+B**, 460 fields by count and 105 normalized lines. The joined Start body
+still matches all 764 B and 46 fields. In case 67 the callee receiver is
+correct (`mov ebx, edi`); the five-bit write uses EAX instead of ECX, so
+its AND is one byte shorter. A bitfield view and explicit XOR are neutral.
+Rereading the mode with a shift reaches 13,604 B but only 16/460 positioned
+bindings and 120 normalized lines. The two-vector center constructor in
+both strip paths reaches 101 lines, but does not fix width or field
+positions. Keep these as controls, not source changes.
+[Joined callee](../.analysis/anm-update-g62/post-start-linked-callee.log) ·
+[Case 67](../.analysis/anm-update-g62/post-start-case67.txt) ·
+[Whole-owner diagnostics](../.analysis/anm-update-g62/mode-set-shapes.log).
+
 Settled, so do not reopen:
 - VM in EDI, the cursor split into ESI, prologue `push ebx/esi/edi`;
 - the `0xEC` frame (n53);
