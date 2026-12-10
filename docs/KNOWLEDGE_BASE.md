@@ -20830,9 +20830,10 @@ Adding the real ending-image thread in `EndingScript.cpp` restores the
 59 B Start provider byte-for-byte and puts the callback back in the
 caller (+8 B). Setting the stage count through the title, then clamping
 through the live row cursor, recovers the count reload and zero/positive
-comparison (+16 B). Keep the three distinct store paths in view; C2 still
-merges the two zero stores. An inlined stage-lookup helper retains the
-same size and field count without improving the layout.
+comparison (+16 B). C2 still merges the two zero stores. A separate-store
+clamp reaches 1,792 B but leaves that merge and increases the normalized
+code diff from 90 to 101 lines. The inlined stage-lookup helper retains
+size and field count without improving the layout. Neither was kept.
 
 The original keeps the title on the stack and in EBX; the candidate
 specializes the ABI to EAX and keeps it in ESI. The screen factory reaches
@@ -20846,6 +20847,18 @@ passed their scoped canonical cold replays when that file changed.
 [Cold cohort](../.analysis/title-large-owner-g62/replay-select/worker-cold-cohort.log) ·
 [Ending caller control](../.analysis/title-large-owner-g62/replay-select/ending-script.cohort) ·
 [Exact consumer replay](../.analysis/title-large-owner-g62/replay-select/affected-exact.log).
+
+`ScreenEffect::Start` has just one discovered direct caller, the factory
+at `0x004572EC`. In the replay/title cohort, adding the real enemy dispatcher
+restores two factory arguments (74 B, `RET 0x10`); also expressing the
+original inlined bomb setup as a call restores the fifth stack word
+(78 B, `RET 0x14`). Both still put **type** in EDI and **priority** on the
+stack, the reverse of the target. The bomb control has a 1,792 B replay
+selector and a 1,116 B route selector, but the latter has only five
+positioned fields and neither is exact. The marker to recover is the
+priority's argument class, not the cleanup width. These links are private.
+[Start xrefs](../.analysis/title-large-owner-g62/replay-select/screen-start-xrefs.txt) ·
+[Caller argument windows](../.analysis/title-large-owner-g62/replay-select/factory-calls.log).
 
 ## Enemy integer variables have a separate 92-entry dispatch
 
