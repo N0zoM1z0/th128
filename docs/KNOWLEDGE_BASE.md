@@ -1587,30 +1587,33 @@ reordering callbacks recover the counts but not the observed branch
 order. [Controls](../.analysis/anm-interpreter-dispatch/record-tail-next/followup.txt),
 [late resource selection](../.analysis/anm-interpreter-dispatch/record-tail-next/select.txt).
 
-## Projected sprite: the late trig belongs to the quad builder
+## Projected sprite: both projections use the translated world matrix
 
-JP v1.00a, VC10 RTM `/GL`, `anm-build-projected-sprite` at
-`0x0045FDA0`: use the original late `FSINCOS` for the quad rotation,
-initialize the identity matrix by lane, and pass the camera's `+0x30`
-reference directly to the second `D3DXVec3Project` call. The cold builder
-is **875/1,171 B** (previously 842 B); the 22 target fields are fully
-listed, but strict comparison rejects the extent. The existing
-`anm-projected-sprite` wrapper cold-passes **40 B / two fields**.
+JP v1.00a, VC10 RTM `/GL`, `anm-build-projected-sprite` at `0x0045FDA0`:
+both `D3DXVec3Project` calls take the same translated world matrix. With
+ESP measured after saving ESI/EDI and before the outgoing arguments, the
+matrix begins at `+0x40`. The position sums at `0x0045FE54..98` store to
+`+0x70/+0x74/+0x78` once the six pushes are accounted for: these are
+`_41/_42/_43`, not the first input vector. The first call projects zero
+at `+0x84`; the second projects the camera's `+0x30` reference with the
+same matrix. Using identity for the second call changes the projected
+separation and thus the quad size.
 
-The original uses x87 for all identity lanes and rounds the angle before
-both `FSINCOS` sequences. The first pair (`+0x25..+0x32`) writes the same
-locals before projection; both are overwritten after the two projection
-calls. Our source has only the late pair. The target aligns to 8 with an
-`0xA0` frame; the candidate uses `0x90` without local realignment. The
-target reuses the three reference-difference slots as the first three Y
-corner lanes. Explicit reuse in a private candidate widened the frame's
-code without recovering the target alignment. Joining an initial natural
-mode-6 fog caller did not change the builder's width.
+Both original `FSINCOS` sequences are now in source. The first pair
+(`+0x25..+0x32`) stores into the same locals overwritten by the second.
+The origin's three lanes are reused for corner X and the projection
+separation's for corner Y. Save the center X/Y scalars before the two
+anchor switches. The cold builder is **945/1,171 B**, all 22 external
+field identities, still a strict extent reject. The 40 B wrapper passes
+both linked fields with zero differences. The `0xA0` reservation now
+matches, but C2 still lays the frame out relative to EBP instead of
+emitting `AND ESP,-8`. A read-only trace of the 875 B and 945 B shapes saw
+no counted binary64 inputs or call-graph `0x80000` alignment bit.
 [Target and two callers](../.analysis/anm-view-owner-next/45fda0-target.txt) ·
-[Cold builder diff](../.analysis/anm-view-owner-next/projected-cold.norm) ·
-[Strict wrapper](../.analysis/anm-view-owner-next/cold-wrapper.json) ·
-[Scratch variants](../.analysis/anm-view-owner-next/projected-shapes.log) ·
-[Fog join](../.analysis/anm-view-owner-next/fog-joined.log).
+[Push-depth proof](../.analysis/anm-view-owner-next/projected-stack/target-prefix-slots.log) ·
+[Cold comparison](../.analysis/anm-view-owner-next/projected-stack/translated-cold-measure.log) ·
+[Strict wrapper](../.analysis/anm-view-owner-next/projected-stack/translated-cold-wrapper.json) ·
+[Alignment trace](../.analysis/anm-view-owner-next/projected-stack/align-trace.log).
 
 The adjacent mode-6 `FogSprite` (`0x00460270`, **1,868 B / 51 fields**)
 needs its own owner, not a wrapper around the provisional draw path in
