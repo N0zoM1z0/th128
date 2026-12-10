@@ -763,6 +763,27 @@ reachable again.
     `0x2C`;
   - its EBX receiver and saved ESI/EDI match the target.
 
+A current VC10 replay of the effect-10 context reproduces that frontier.
+A two-vector center constructor fixes both X operand pairs. Starting the
+cursor at the center and advancing it once before the radial speed draw
+puts the third RNG address at target `+0xAA`. Together, reversing the
+constructor's two vector arguments retains 764 B with three commuted
+x87 pairs (`+0xE4`, `+0x2A9`, `+0x2D9`). The cursor control gets all 46
+field positions, but initially the clamp limit (`+0x25F`) and angle step
+(`+0x2E7`) land on unnamed literal storage. Defining the two existing
+constants with external linkage, using the same angle-step definition
+for both fan paths, binds their identities without changing the 764 B
+code shape. The diagnostic whole-owner replay then validates **all 46
+fields** and leaves **eight byte differences**, all in those three x87
+pairs. Both constant payloads were checked against `0x004A68BC` and
+`0x004A66A8`. The separate new angle-step definition was insufficient:
+LTCG still selected the old private copy. Calling the real inlined
+`Rng::GetFloatSigned` does not resolve the operand orders. No source or
+manifest variant was adopted.
+[Center controls](../.analysis/anm-update-g62/effect10-derived-controls.log) ·
+[Cursor and constructor](../.analysis/anm-update-g62/effect10/advance-reversed-ctor.diff) ·
+[Full field replay](../.analysis/anm-update-g62/effect10/advance-actual-shared-strict.log).
+
 **Update's coloring now hinges on `StartEffect10`'s receiver:**
 - **EDI receiver** (old body): the cursor is original live range id 38. It
   spans the 12 `ResolveFloatOperandAddress` sites, whose hard EDI/ESI copies
