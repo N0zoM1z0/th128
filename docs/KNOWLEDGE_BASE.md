@@ -2163,6 +2163,14 @@ three contexts were built.
 [Caller fields](../.analysis/enemy-frame-g62/polar-canonical-motion-fields.log) ·
 [Frame parity](../.analysis/enemy-frame-g62/polar-canonical-frame-fields.log).
 
+Replacing the two angle anchors as well is not an alignment fix. The
+private `CoreMotionPosition` link with the real `NormalizeAngle` and
+`ShortestAngleDifference2` reproduces both complete providers, including
+all six literal fields and payloads. Step, Apply, and Quantize have the
+same ordinary bytes and positioned field identities as the polar-only
+baseline, with the same unaligned prologues. This trial is not adopted.
+[Real-angle parity](../.analysis/enemy-frame-g62/motion-real-angles-parity.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and
