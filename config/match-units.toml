@@ -34251,6 +34251,21 @@ linkages = [
 "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 
+[units.ecl-run-vector-from-angle]
+artifact_kind = "linked-pe"
+source = "src/EclRunMath.cpp"
+inputs = ["src/EclVmRun.hpp", "src/EnemyMgrMathHelpers.hpp"]
+support_sources = ["src/EclVmRun.cpp", "probes/ecl-run-caller-context.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/EclRunPolar"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EclRunCallerProbe@8"
+functions = ["th128::EclRunVec2::FromAngle"]
+symbol = "?FromAngle@EclRunVec2@th128@@QAEXMM@Z"
+target_address = 0x00470380
+size = 32
+linkages = []
+
 [units.ecl-run-call-sub]
 frontier = true
 artifact_kind = "linked-pe"

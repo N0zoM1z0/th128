@@ -1850,6 +1850,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004702C0,EclVm::FindAsyncContext,36,exact,100.00,ecl-vm-find-async-context,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004702F0,EclVm::StopAsyncContexts,31,exact,100.00,ecl-vm-stop-async-contexts,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470310,NormalizeAngleDiff,99,exact,100.00,ecl-normalize-angle-diff,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00470380,th128::EclRunVec2::FromAngle,32,exact,100.00,ecl-run-vector-from-angle,Cold VC10 RTM /GL comparison of the complete 32-byte primary contribution in the live Run caller context; no address fields and zero differences. The 22 affected existing exact units pass.
 0x004703A0,EclVm::OnSubHook,1,exact,100.00,ecl-vm-on-sub-hook,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004703B0,EclVm::SetResource,7,exact,100.00,ecl-vm-set-resource,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004703C0,EclVm::SetCurInstr,7,exact,100.00,ecl-vm-set-cur-instr,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

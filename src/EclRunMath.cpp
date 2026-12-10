@@ -151,11 +151,17 @@ __declspec(noinline) float __stdcall EclRunNormalizeAngleDiff(float target, floa
     return (float)difference;
 }
 
-// Target 0x00470380 writes X/Y only with FSINCOS. The standard C++ math
-// form remains a codegen frontier.
+// Original x87 inline assembly at 0x00470380; VC10 cannot emit FSINCOS from C++.
 __declspec(noinline) void EclRunVec2::FromAngle(float angle, float radius) {
-    x = (float)(cos((double)angle) * (double)radius);
-    y = (float)(sin((double)angle) * (double)radius);
+    __asm {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul radius
+        fstp dword ptr [eax]
+        fmul radius
+        fstp dword ptr [eax + 4]
+    }
 }
 
 __declspec(noinline) void EclRunResetInterpTimer(void *owner) {

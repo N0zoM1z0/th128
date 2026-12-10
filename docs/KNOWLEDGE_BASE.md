@@ -1807,6 +1807,19 @@ an aligned frame in the source.
 [Call-graph trace](../.analysis/ecl-run-continuation/c2-ecl-hoist-observations.log) ·
 [Scheduler controls](../.analysis/ecl-run-continuation/scheduler-align-comparison.txt).
 
+A read-only trace locates the earlier decision in `CgNewDoubleAlignDecision`.
+For `RunAllContexts`, the sampled counts start at `[0, 9534, 0]`; the
+scheduler gets node bit `0x80000` and stats bit 4 before the pass reaches
+`Run`. At C2 RVA `0x36713`, the pass sees that already-aligned scheduler
+and marks its weight-5 call edge to `Run` with bit 4. `Run` starts at
+`[47, 1907, 0]` and then acquires `0x200000` (incoming alignment) and
+`0x100000` (callees with a marked edge). The target separates the two
+frames, so changing the local spill layout alone cannot fix this decision.
+Naming a binary64 clock input, result or due-time comparison in `Run`
+retains the misplaced alignment; naming the final squared length is neutral.
+[Early edge trace](../.analysis/ecl-run-g62/align-cause.log) ·
+[Clock and operand controls](../.analysis/ecl-run-g62/controls.log).
+
 ### CallSub builds the root frame before entering the operand loop
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in `EclRunContext::CallSub`
@@ -12938,11 +12951,18 @@ acceleration. Hermite mode 8 rounds the timer ratio and each coefficient to
 binary32, then accumulates goal/start/tangent products in the observed order.
 The old fake probe did not implement these operations.
 
-The `0x00470380` polar leaf is a 32B FSINCOS implementation that writes X/Y;
-`0x004703A0` is a separate existing no-op-hook owner. The standard C++ cos/sin
-provider remains a codegen frontier. Shared timer literal repairs and native
-closure remain outstanding; including their current real source body does not
-restore the withdrawn timer claims. The older `EclVmHelpers` layer also uses a
+The `0x00470380` polar leaf writes X/Y using the original `FSINCOS` block.
+`ecl-run-vector-from-angle` matches its entire **32 B**, with no address
+fields, in the live ECL caller graph. There is one direct caller, opcode 81
+at `0x0046F892`; `0x004703A0` is a separate no-op hook. In the cold runner
+context, opcode 81 grows from 102 to 108 B (115 B target), other blocks
+also move, and the interpreter emits **7,125/7,453 B** with all 180 fields
+by count. Its `0x134` inherited frame and strict extent rejection remain.
+[Target span and xrefs](../.analysis/ecl-run-g62/from-angle-target.txt) ·
+[Strict leaf comparison](../.analysis/ecl-run-g62/from-angle-cold.json) ·
+[Runner case changes](../.analysis/ecl-run-g62/from-angle-case-deltas.txt).
+Shared timer literal repairs and native closure remain outstanding;
+including their real source does not restore the withdrawn timer claims. The older `EclVmHelpers` layer also uses a
 partial duration-slot view and a void hook declaration, while the generic
 runner consumes an integer hook result. Its types must be reconciled before
 joining the models into a native product.

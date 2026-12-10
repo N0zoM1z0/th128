@@ -2271,7 +2271,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004702C0,0x004702E3,reviewed,high,ecl-vm-find-async-context-boundary,Attested 36-byte span 0x004702C0..0x004702E3 before 0xCC padding.
 0x004702F0,0x0047030E,reviewed,high,ecl-vm-stop-async-contexts-boundary,Attested 31-byte span 0x004702F0..0x0047030E before 0xCC padding.
 0x00470310,0x00470372,reviewed,high,ecl-normalize-angle-diff-boundary,Attested 99-byte span 0x00470310..0x00470372 before 0xCC padding.
-0x00470380,0x0047039F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00470380..0x0047039F (32 bytes) ends with ret; then adjacent-start 0x004703A0
+0x00470380,0x0047039F,reviewed,high,ecl-run-vector-from-angle-boundary,Hash-attested complete 0x00470380..0x0047039F extent; no interior entries or address fields; preceding CC padding and next owner at 0x004703A0.
 0x004703A0,0x004703A0,reviewed,high,ecl-vm-on-sub-hook-boundary,Attested 1-byte span 0x004703A0..0x004703A0 before 0xCC padding.
 0x004703B0,0x004703B6,reviewed,high,ecl-vm-set-resource-boundary,Attested 7-byte span 0x004703B0..0x004703B6 before 0xCC padding.
 0x004703C0,0x004703C6,reviewed,high,ecl-vm-set-cur-instr-boundary,Attested 7-byte span 0x004703C0..0x004703C6 before 0xCC padding.

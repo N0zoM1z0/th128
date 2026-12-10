@@ -2069,6 +2069,7 @@ th128::EclRunVm::SpawnAsyncContext,0x00470220,function
 EclVm::FindAsyncContext,0x004702C0,function
 EclVm::StopAsyncContexts,0x004702F0,function
 NormalizeAngleDiff,0x00470310,function
+th128::EclRunVec2::FromAngle,0x00470380,function
 EclVm::OnSubHook,0x004703A0,function
 EclVm::SetResource,0x004703B0,function
 EclVm::SetCurInstr,0x004703C0,function
