@@ -565,6 +565,20 @@ positions. Keep these as controls, not source changes.
 [Case 67](../.analysis/anm-update-g62/post-start-case67.txt) ·
 [Whole-owner diagnostics](../.analysis/anm-update-g62/mode-set-shapes.log).
 
+**Effect A has two distinct register-lifetime problems.** In the pinned
+Update link, using a local buffer in the strip branch moves geometry mode to
+ESI and keeps the segment count in EBX across `NormalizeAngle`, as the
+original does. It still assigns the later vertex cursor to ESI, not the
+now-free EBX; the full owner drops to 13,588 B. Publishing the pair through
+an inlined helper keeps the 13,592 B extent but neither restores the mode
+register nor removes the count spill. Deferring color selection or naming
+its selected word by reference does not restore the cursor. None of these
+controls changed maintained source. Inspect the handoff from the last
+mode test to cursor initialization, not just the buffer-pointer declaration.
+[Buffer controls](../.analysis/anm-frontier-g62/strip-live-ranges.log) ·
+[Pair publication](../.analysis/anm-frontier-g62/strip-pair-publication.log) ·
+[Color lifetime](../.analysis/anm-frontier-g62/strip-color-lifetime.log).
+
 Settled, so do not reopen:
 - VM in EDI, the cursor split into ESI, prologue `push ebx/esi/edi`;
 - the `0xEC` frame (n53);
@@ -13065,6 +13079,11 @@ ordinary byte and positioned binding, including Update's table.
 [Linked scope](../.analysis/anm-frontier-g62/loop-ref-affected-linked.log) ·
 [COFF scope](../.analysis/anm-frontier-g62/loop-ref-affected-coff.log) ·
 [Update and Vec2 parity](../.analysis/anm-frontier-g62/loop-ref-main-parity.log).
+Testing the rounded U/V assignment directly inside the wrap comparisons
+keeps exactly the same two mismatching bytes. Explicit double casts in the
+final X sum reverse the correct Y pair without fixing X. The initializer is
+still exact in every tested link.
+[Wrap-test controls](../.analysis/anm-frontier-g62/frame-uv-store-tests.log).
 
 A private three-float polar temporary and explicit perimeter cursor recover
 Start's EBX receiver and every referenced EBP-local displacement. They emit
