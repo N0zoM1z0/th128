@@ -8,11 +8,6 @@ extern "C" __declspec(dllimport) ZunVec3 *WINAPI D3DXVec3Project(
 
 namespace AnmDrawLeaf {
 namespace {
-const ZunVec3 &ProjectionReference(const AnmSpriteViewport &camera)
-{
-    return *reinterpret_cast<const ZunVec3 *>(camera.unknown000 + 0x30);
-}
-
 inline void WriteProjectedCorner(AnmVmEffect10Vertex &vertex, const ZunVec3 &center,
     float u, float v, float sine, float cosine)
 {
@@ -21,12 +16,12 @@ inline void WriteProjectedCorner(AnmVmEffect10Vertex &vertex, const ZunVec3 &cen
 }
 }
 
-// Natural projection path; the original uses hand-written x87 trig, so this
-// builder is not exact. Its caller has an independent linked comparison.
 int __fastcall BuildProjectedSprite(AnmVm *vm)
 {
     const float angle = vm->unknown02C;
-    D3DMATRIX world = {};
+    D3DMATRIX world;
+    world._43 = world._42 = world._41 = world._34 = world._32 = world._31 =
+        world._24 = world._23 = world._21 = world._14 = world._13 = world._12 = 0.0f;
     world._11 = world._22 = world._33 = world._44 = 1.0f;
 
     const ZunVec3 origin = {
@@ -45,8 +40,8 @@ int __fastcall BuildProjectedSprite(AnmVm *vm)
 
     ZunVec3 reference;
     camera = g_AnmSpriteViewport;
-    project(&reference, &ProjectionReference(*camera), &camera->viewport,
-        &camera->projectionMatrix, &camera->viewMatrix, &world);
+    project(&reference, reinterpret_cast<const ZunVec3 *>(camera->unknown000 + 0x30),
+        &camera->viewport, &camera->projectionMatrix, &camera->viewMatrix, &world);
     const ZunVec3 delta = { reference.x - center.x, reference.y - center.y, reference.z - center.z };
     const float distance = sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
     const float scale = (float)(distance * 0.5);
@@ -55,8 +50,15 @@ int __fastcall BuildProjectedSprite(AnmVm *vm)
 
     g_AnmSpriteVertices[0].z = g_AnmSpriteVertices[1].z =
         g_AnmSpriteVertices[2].z = g_AnmSpriteVertices[3].z = center.z;
-    const float cosine = (float)cos((double)angle);
-    const float sine = (float)sin((double)angle);
+    float cosine, sine;
+    // JP v1.00a 0x0045FFB1..0x0045FFBE: original inline x87 trig.
+    __asm
+    {
+        fld angle
+        fsincos
+        fstp cosine
+        fstp sine
+    }
     float x[4], y[4];
     const unsigned int flags = vm->flags;
     switch ((flags >> 20) & 3U)

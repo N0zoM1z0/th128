@@ -1587,6 +1587,31 @@ reordering callbacks recover the counts but not the observed branch
 order. [Controls](../.analysis/anm-interpreter-dispatch/record-tail-next/followup.txt),
 [late resource selection](../.analysis/anm-interpreter-dispatch/record-tail-next/select.txt).
 
+## Projected sprite: the late trig belongs to the quad builder
+
+JP v1.00a, VC10 RTM `/GL`, `anm-build-projected-sprite` at
+`0x0045FDA0`: use the original late `FSINCOS` for the quad rotation,
+initialize the identity matrix by lane, and pass the camera's `+0x30`
+reference directly to the second `D3DXVec3Project` call. The cold builder
+is **875/1,171 B** (previously 842 B); the 22 target fields are fully
+listed, but strict comparison rejects the extent. The existing
+`anm-projected-sprite` wrapper cold-passes **40 B / two fields**.
+
+The original uses x87 for all identity lanes and rounds the angle before
+both `FSINCOS` sequences. The first pair (`+0x25..+0x32`) writes the same
+locals before projection; both are overwritten after the two projection
+calls. Our source has only the late pair. The target aligns to 8 with an
+`0xA0` frame; the candidate uses `0x90` without local realignment. The
+target reuses the three reference-difference slots as the first three Y
+corner lanes. Explicit reuse in a private candidate widened the frame's
+code without recovering the target alignment. Joining an initial natural
+mode-6 fog caller did not change the builder's width.
+[Target and two callers](../.analysis/anm-view-owner-next/45fda0-target.txt) ·
+[Cold builder diff](../.analysis/anm-view-owner-next/projected-cold.norm) ·
+[Strict wrapper](../.analysis/anm-view-owner-next/cold-wrapper.json) ·
+[Scratch variants](../.analysis/anm-view-owner-next/projected-shapes.log) ·
+[Fog join](../.analysis/anm-view-owner-next/fog-joined.log).
+
 ## ANM Update's script cursor splits the three effect allocations
 
 JP TH128 v1.00a, VC10 RTM `/GL`: reload the current script record in the

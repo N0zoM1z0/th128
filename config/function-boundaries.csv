@@ -1929,7 +1929,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0045FAD0,0x0045FD3E,reviewed,high,anm-vm-view-corners-mode1-linked-boundary,"Direct hash-attested target extent 0x0045FAD0..0x0045FD3C (623 B), RET 4."
 0x0045FD40,0x0045FD6F,reviewed,high,anm-sprite-rotated-boundary,Complete 48-byte 0x0045FD40..0x0045FD6F owner; distinct next entry; no interior refs; four quad pointers and two real call identities.
 0x0045FD70,0x0045FD9F,reviewed,high,anm-sprite-alternate-rotated-boundary,Complete 48-byte 0x0045FD70..0x0045FD9F owner; no interior refs; four quad pointers and two real call identities.
-0x0045FDA0,0x00460232,reviewed,high,bdesc-exact,start after-terminator; refs callx2; descent body 0x0045FDA0..0x00460232 (1171 bytes) ends with ret; then padding-then-start 0x00460240
+0x0045FDA0,0x00460232,reviewed,high,anm-build-projected-sprite-boundary,All 1171 bytes through RET at 0x00460232; two direct callers at 0x00460246 and 0x00460281; next owner 0x00460240.
 0x00460240,0x00460267,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00460240..0x00460267 (40 bytes) ends with ret; then padding-then-start 0x00460270
 0x00460270,0x004609BB,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 18 bytes past 0x004609A9; state applies to the proposed extent. start padding; refs callx1; descent body 0x00460270..0x004609BB (1868 bytes) ends with table; then padding-then-start 0x004609C0; tables 0x004609AC+16; 1 filler hole(s)
 0x004609C0,0x00460B40,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x004609C0..0x00460B40 (385 bytes) ends with ret; then padding-then-start 0x00460B50
