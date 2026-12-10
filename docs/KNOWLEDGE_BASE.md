@@ -988,6 +988,99 @@ Other n64–n71 fixes:
 - Case 94 uses case 93's `const unsigned int mode = op.mode;` ordering, with
   its `transition` reference kept.
 
+**Loop alignment, loop ends and operand order (m1, 2026-12-10).**
+
+Target: JP v1.00a `AnmVm::Update` `0x00459D90`; compiler: VC10 RTM c2, `/GL`.
+Traces come from `.analysis/anm-update-ra/` (`hdr2.gdb`, `lpe3.gdb`, `lab.gdb`).
+
+Loop-top padding:
+- `EncLengthenBranches` pads only labels whose flag byte `+0x43` has bit 4.
+- `LgFindLoops` (`0x50E76D62`) sets that bit on a new label in the loop header.
+- The first loop gets the bit when one of two things holds:
+  - the block laid out before the header belongs to a different loop;
+  - a jump from outside the loop enters the header.
+- After that the bit is sticky: every later loop header gets it.
+- In the target the case-63 scan loop is first, so every later loop is
+  flagged. The padding pattern then follows only from offsets:
+  - a remainder above 8 always pads;
+  - otherwise `AlignmentWins` decides.
+- n71 also flags the condition block. `goto AnmVmUpdateLoopTop` leaves an
+  empty label block before the `while` condition. Case 4's `continue` keeps
+  targeting the condition, so the condition becomes its own inner loop.
+- The target's effect-A start label at `+0x3030` must also be a loop header
+  at that time. Its back edge is gone from the final code.
+
+The main loop is irreducible:
+- `goto AnmVmUpdateWaitScan` enters it from outside.
+- For an irreducible header, `LgFindLoops` takes the end from the header's
+  predecessor list, not as the highest-order latch over all predecessors:
+  - it walks the list in order;
+  - it starts at the first predecessor the header does not dominate;
+  - from there it keeps the highest-order back edge that
+    `LgB1ReachesB2Search` accepts.
+- In the dop2 pass the list order is fixed:
+  1. a first slot;
+  2. the entry edges;
+  3. the conditional-branch block;
+  4. case 63's `continue`;
+  5. the advance;
+  6. case 81;
+  7. case 5.
+- In n71 the first slot is the `goto LoopTop` path, which is skipped. That is
+  why the end becomes the early advance placed after case 75.
+- With no label, case 4 takes the first slot and the end is the shared
+  advance after case 87.
+
+The target has a single shared advance at `+0x27AF`:
+- 13 conditional jumps reach it: the dispatch default, case 5, cases 28–39
+  and case 67.
+- Case 75 ends with a private tail-duplicated copy, and the wait/hold/x-rotation
+  chain follows that copy.
+- So the original probably also had an early and a late advance copy.
+  Cross-jumping later kept the late copy, which n71 cannot do: its two copies
+  jump to different labels.
+
+Tried and rejected:
+
+| Variant | Score | Result |
+|---|---|---|
+| Only case 75 uses an explicit advance + `continue`, everything else `break`s | 247 | Chain lands after 87 |
+| Same, plus the shared advance ends with `goto LoopTop` | 234 | Case 75 is compacted after case 39 |
+| Case 4 also uses `goto LoopTop` | 166 | Case 4 leaves the dispatch fall-through; the condition still pads |
+| A `for (pass < 1)` loop around effect A | 151 | Not a source of the header |
+
+Commutative x87 operand order in VC10:
+- Source order does not decide it.
+- `LowerFloat` (`0x50FAED4C`) moves a register operand first.
+- Two memory operands keep their canonical order: a member comes before a
+  global, and a higher offset comes before a lower one.
+- So `fld g_TimeScale; fmul [member]` means `g_TimeScale` was a CSE temporary
+  at that point.
+- None of these changed the order at the scale, scroll and position sites:
+  - swapping operands in `+=`;
+  - the TH11 `a = b * c + a` spelling;
+  - storing `flags` first.
+- Even so, the target's x/y/z, scale and u/v orders reproduce TH11's source
+  spellings exactly.
+- Probe: D3DX-style member `operator+(const V&)` keeps source order in a
+  plain `/O2` compile.
+- In this `/GL` function the vector-form rewrites moved some components and
+  broke others. Results:
+
+  | Variant | Score |
+  |---|---|
+  | Aggregate return | 180 |
+  | Swapped forms | 166 |
+  | View type | 465 |
+
+  None is kept.
+- Probe sources are in `.analysis/anm-update-ra/cprobe/`, built with
+  `scripts/compile-probe.sh`.
+
+Integer compares do follow source order. Case 63's scan now reads
+`waitFrame == ReadInstructionInteger(marker, 8)`, which matches
+`cmp ebx, [esi + 8]` (m1, score 149).
+
 The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
 color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
 `EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in

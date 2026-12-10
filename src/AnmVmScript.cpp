@@ -1403,7 +1403,7 @@ AnmVmUpdateWaitScan:
         for (;;)
         {
             if (static_cast<short>(marker->opcode) == 0x40 &&
-                ReadInstructionInteger(marker, 8) == waitFrame)
+                waitFrame == ReadInstructionInteger(marker, 8))
             {
                 break;
             }
