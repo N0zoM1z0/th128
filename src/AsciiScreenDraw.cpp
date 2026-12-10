@@ -71,6 +71,10 @@ int __stdcall AsDrawReplayMenu(AsReplayMenu *menu) {
             hdr->lastDigit,
             g_AsRouteNames[hdr->route],
             g_AsDiffNames[hdr->difficulty],
+            // At 0x0044E575..0x0044E57B the filename-entry path pushes
+            // the route/difficulty pair twice before its formatted draw.
+            g_AsRouteNames[hdr->route],
+            g_AsDiffNames[hdr->difficulty],
             (double)hdr->slowRate
         );
         if (menu->slideTimer >= 10) {

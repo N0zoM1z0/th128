@@ -24716,8 +24716,32 @@ What is established:
   - a plain non-LTCG COFF build drops it but adds a `/GS` cookie and other
     registers.
 
-The open question is what makes the original's `CreateTextF` callers stay at
-the dispatcher's 8-byte alignment. Solving it should unlock the replay,
-high-score and player-data draws together. The original `CreateTextF`
-(`0x00401790`) calls `_vsprintf` and takes custom EDI/ESI registers, so it is
-LTCG code too.
+**The replay filename-entry call pushes a duplicate route/difficulty
+pair.** At `0x0044E575..0x0044E57B` the target pushes that pair twice, but
+the replay-list path pushes it once. Both use the same format at `0x004A4434`.
+The maintained state-3 call now retains this target peculiarity instead
+of correcting the format. The cold owner restores its argument setup and
+0x44 stack cleanup and goes from 63 to 54 normalized difference lines;
+it is still 981/950 B. Both exact owners in `AsciiScreenDraw` replayed
+unchanged.
+[Target strings](../.analysis/title-replay-draw-g62/target-literals.txt) ·
+[Cold comparison and scope](../.analysis/title-replay-draw-g62/duplicate-scope.log).
+
+**The 64-byte alignment is a late speed decision.** Ordinary stack
+alignment is reset to 4 in `StkSetStackAlignment`. The read-only trace of
+`MdmDetermineDoubleAlignAndFpo` sees two binary64 stack-argument tuples
+(`0x39D`, operand kind 6/type `0x5008` with the `0x45F` tag), weighted 1
+for state 3 and 10 inside state 2's loop. With `Globopt_flag` and `Speed`
+both set, this count of 11 sets `FUNC+0xB4` bit `0x400`.
+`dop2_CodegenUpdate` then raises the minimum alignment to `0x40`; the
+operand's natural alignment and the callee CRT wrapper do not request
+64 bytes. A direct caller instead of the original probe's escaped
+address, an implicit floating promotion and named float/double arguments
+all retain the late decision. Both original dispatchers at `0x00445C10`
+and `0x00445C90` align only to 8. The still-open question is which original
+caller shape or TU context avoided the weighted argument count without
+losing the target's speed-oriented code. The exact `CreateTextF` owner is
+not a replacement target.
+[Late alignment trace](../.analysis/title-replay-draw-g62/stack-origin.log) ·
+[Trigger trace](../.analysis/title-replay-draw-g62/force-trace.log) ·
+[Direct/context controls](../.analysis/title-replay-draw-g62/).
