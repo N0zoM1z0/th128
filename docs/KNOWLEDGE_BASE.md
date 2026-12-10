@@ -1181,6 +1181,25 @@ field without moving that completion entry. None is adopted.
 [Full owner and case coordinates](../.analysis/anm-frontier-g62/wait-scan-ownership.log) ·
 [Field differences](../.analysis/anm-frontier-g62/wait-scan-fields.log).
 
+The **taken comparison branch** is a useful predecessor: sending it to
+`AnmVmUpdateLoopTop` instead of `continue` moves completion immediately
+after case 39 (correct rank, `+0x59D` vs target `+0x538`). But the wait/hold
+and first rotation block move in front of case 28, making case 81's span
+174 instead of 74 B and case 75's span 59 instead of 159 B. Giving case
+75 a private advance with `continue` restores the hold chain but moves
+completion back to `+0xECE`; sending that advance to `LoopTop` keeps the
+wrong hold placement. Both reach 13,604 B with only four positioned
+fields. Duplicating the hold on either or both real wait-failure paths
+leaves the early placement unchanged. Factoring their shared X rotation
+as an inline helper brings the completion closer (`+0x561`) but leaves
+case 75 at 59 B and changes the complete extent to 13,588 B. Do not adopt
+any of these controls.
+[Rotation continuations](../.analysis/anm-frontier-g62/wait-rotation-continuations.log) ·
+[Predecessor controls](../.analysis/anm-frontier-g62/wait-predecessors.log) ·
+[Case-75 controls](../.analysis/anm-frontier-g62/wait-conditional-chain.log) ·
+[Hold paths](../.analysis/anm-frontier-g62/wait-hold-paths.log) ·
+[Complete field diagnostics](../.analysis/anm-frontier-g62/conditional-predecessor-fields.log).
+
 Commutative x87 operand order in VC10:
 - Source order does not decide it.
 - `LowerFloat` (`0x50FAED4C`) moves a register operand first.
