@@ -755,34 +755,33 @@ reachable again.
   the `__asm` body of commit `92b0f07`. They are methods of a new 12-byte
   `AnmVmEffect10Position` base of the vertex. Recording waits for the
   consumer replay of `AnmVmGeometry.hpp`.
-- `StartEffect10` is 764/764 B with 8 normalized lines left (two x87
-  operand orders and one `mov esi, rng` schedule):
-  - the random helper must be inline (/Ob1) and keep `(float)value * 2^-31 - 1`
-    (the target's `fadd dword 2^32`);
-  - the UV temporary must be the 12-byte position type, which recovers frame
-    `0x2C`;
-  - its EBX receiver and saved ESI/EDI match the target.
+- **`StartEffect10` is exact, 764 B and 46 fields**, in the VC10 RTM
+  `/O2 /Oy- /GL` interpreter registration context. The UV scratch is
+  the 12-byte position type (frame `0x2C`); the receiver is EBX and the
+  inlined signed RNG conversion preserves the binary32 `2^32` bias.
 
-A current VC10 replay of the effect-10 context reproduces that frontier.
-A two-vector center constructor fixes both X operand pairs. Starting the
-cursor at the center and advancing it once before the radial speed draw
-puts the third RNG address at target `+0xAA`. Together, reversing the
-constructor's two vector arguments retains 764 B with three commuted
-x87 pairs (`+0xE4`, `+0x2A9`, `+0x2D9`). The cursor control gets all 46
-field positions, but initially the clamp limit (`+0x25F`) and angle step
-(`+0x2E7`) land on unnamed literal storage. Defining the two existing
-constants with external linkage, using the same angle-step definition
-for both fan paths, binds their identities without changing the 764 B
-code shape. The diagnostic whole-owner replay then validates **all 46
-fields** and leaves **eight byte differences**, all in those three x87
-pairs. Both constant payloads were checked against `0x004A68BC` and
-`0x004A66A8`. The separate new angle-step definition was insufficient:
-LTCG still selected the old private copy. Calling the real inlined
-`Rng::GetFloatSigned` does not resolve the operand orders. No source or
-manifest variant was adopted.
-[Center controls](../.analysis/anm-update-g62/effect10-derived-controls.log) ·
-[Cursor and constructor](../.analysis/anm-update-g62/effect10/advance-reversed-ctor.diff) ·
-[Full field replay](../.analysis/anm-update-g62/effect10/advance-actual-shared-strict.log).
+The center is a two-vector value. Starting the cursor on the center
+vertex and advancing once before the radial speed draw restores the
+third RNG field at `+0xAA`. The constructor with direct component sums
+then leaves eight ordinary differences in three x87 pairs (`+0xE4`,
+`+0x2A9`, `+0x2D9`). Loading its two Y inputs into named floats before
+the sum resolves all three pairs; naming only the result, or copying
+then adding Y, does not. No explicit register or rounding barrier is
+needed.
+
+The clamp limit (`+0x25F`) and angle step (`+0x2E7`) initially had correct
+payloads but no usable MAP identities. Giving the two existing constants
+external linkage and sharing the same step definition across both fan
+paths binds both fields. An additional step definition alone left the
+old private copy selected by LTCG. The two linked payloads match
+`0x004A68BC` and `0x004A66A8` byte for byte.
+[Cold start and three siblings](../.analysis/anm-update-g62/effect10/canonical-cold.log) ·
+[Operand controls](../.analysis/anm-update-g62/effect10-final.log) ·
+[Constant payloads](../.analysis/anm-update-g62/effect10/canonical-data-and-owner.log).
+All **108 affected existing exact units in 27 contexts** still compare
+exact; unchanged linked inputs were reused only after receipt and hash
+checks. [Linked scope](../.analysis/anm-update-g62/effect10/affected-linked.log) ·
+[COFF scope](../.analysis/anm-update-g62/effect10/affected-normal-cold.log).
 
 **Update's coloring now hinges on `StartEffect10`'s receiver:**
 - **EDI receiver** (old body): the cursor is original live range id 38. It

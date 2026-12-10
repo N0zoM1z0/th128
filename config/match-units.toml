@@ -970,7 +970,6 @@ size = 52
 relocations = []
 
 [units.anm-vm-effect10-start]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmVmEffects.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/AnmManager.hpp", "src/AnmDraw.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]
@@ -1027,9 +1026,9 @@ linkages = [
   { offset = 550, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
   { offset = 562, type = "DIR32", symbol = "__real@3fa1111120000000", target = 0x004A68C8 },
   { offset = 580, type = "DIR32", symbol = "__real@bd888889", target = 0x004A68C0 },
-  { offset = 607, type = "DIR32", symbol = "__real@3d888889", target = 0x004A68BC },
+  { offset = 607, type = "DIR32", symbol = "?kEffect10RadialSpeedLimit@@3MB", target = 0x004A68BC },
   { offset = 650, type = "REL32", symbol = "?SetPolar@AnmVmEffect10Position@@QAEXMM@Z", target = 0x00463700 },
-  { offset = 743, type = "DIR32", symbol = "__real@3fc9f187a0000000", target = 0x004A66A8 },
+  { offset = 743, type = "DIR32", symbol = "?kEffect10AngleStep@@3NB", target = 0x004A66A8 },
 ]
 
 [units.anm-vm-effect10-update]
@@ -1049,7 +1048,7 @@ size = 561
 linkages = [
   { offset = 8, type = "DIR32", symbol = "__real@c0490fdb", target = 0x004A66B0 },
   { offset = 439, type = "REL32", symbol = "?SetPolar@AnmVmEffect10Position@@QAEXMM@Z", target = 0x00463700 },
-  { offset = 529, type = "DIR32", symbol = "__real@3fc9f187a0000000", target = 0x004A66A8 },
+  { offset = 529, type = "DIR32", symbol = "?kEffect10AngleStep@@3NB", target = 0x004A66A8 },
 ]
 
 [units.anm-vm-effect10-draw]

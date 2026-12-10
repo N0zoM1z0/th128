@@ -161,6 +161,12 @@ Workflow used for new units (repository scripts only):
 
 ### Other retained baselines
 
+`anm-vm-effect10-start` is now exact (764 B, 46 fields). This changes a
+provider of `anm-vm-update-frame`; rebuild that specific context before
+using its old baseline below. The initializer match does not prove the
+interpreter or the effect's on-frame callback.
+[Evidence](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09).
+
 | Unit | Last comparison and next useful lead |
 | --- | --- |
 | `anm-vm-update-frame` | **13,592/13,604 B**, 460 fields by count, 105 normalized code-only difference lines. Current canonical image binds the real `AddAngles` and `NormalizeAngle`; neither needed a change to Update's instruction shape. Preserve the VM/cursor registers, `0xEC` frame and effect-strip writeback. Next: place the -1/1/2 return after case 39 without moving the case-75 wait/hold chain. The effect-A vertex pointer takes ESI before the mode is colored; the private `strip-pointer-after-segments` control removes the count spill but still uses ESI instead of EBX. The Vec2 callee (`anm-vm-transition-vector2`) is 607/607 B but its `3.0` field and x87 schedule still differ. A live progress caller gives Vec2 the target `0x28` frame by moving the alignment into easing, which then fails its own extent. [Proof](KNOWLEDGE_BASE.md#the-easing-call-graph-adds-the-four-extra-vec2-frame-bytes). [Kit](../.analysis/anm-update-ra/README.md) · [Findings](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09). |

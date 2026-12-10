@@ -152,14 +152,13 @@ typedef char AnmVmRendererBatchPointerOffset[
 ];
 
 extern Rng g_AnmEffectRng; // 0x004D2AE0
+// Both fan paths add the widened binary32 step to their angle.
+extern const double kEffect10AngleStep = (double)0.202683404f;
+extern const float kEffect10RadialSpeedLimit = 1.0f / 15.0f;
 
 namespace
 {
     const float kEffect10Pi = 3.1415927410125732421875f;
-    // The target stores the binary32 step widened to binary64, then adds it
-    // to each float angle; preserve that x87 operand precision in C++.
-    const double kEffect10AngleStep = (double)0.202683404f;
-    const float kEffect10RadialSpeedLimit = 1.0f / 15.0f;
 
     AnmVmRendererState *GetAnmVmRenderer()
     {
@@ -1787,6 +1786,18 @@ int __fastcall DrawAnmVmEffect10(AnmVm *vm)
     return 0;
 }
 
+struct Effect10Center : ZunVec3
+{
+    Effect10Center(const ZunVec3 &primary, const ZunVec3 &secondary)
+    {
+        x = primary.x + secondary.x;
+        const float y1 = primary.y;
+        const float y2 = secondary.y;
+        y = y1 + y2;
+        z = primary.z + secondary.z;
+    }
+};
+
 int AnmVm::StartEffect10()
 {
     if (extraData != 0)
@@ -1803,19 +1814,16 @@ int AnmVm::StartEffect10()
 
     data->uvDeltaU = NextSignedVmRandom() * (double)(1.0f / 120.0f);
     data->uvDeltaV = NextSignedVmRandom() * (double)(1.0f / 120.0f);
-    AnmVmEffect10Vertex *vertex = &data->fan[1];
+    AnmVmEffect10Vertex *vertex = data->fan;
 
     float angle = -kEffect10Pi;
-    ZunVec3 center = {
-        secondaryPosition.x + position.x,
-        position.y + secondaryPosition.y,
-        position.z + secondaryPosition.z,
-    };
-    memcpy(&vertex[-1], &center, sizeof(center));
-    vertex[-1].reciprocalW = 1.0f;
-    vertex[-1].u = 0.5f;
-    vertex[-1].v = 0.5f;
+    Effect10Center center(secondaryPosition, position);
+    memcpy(vertex, &center, sizeof(center));
+    vertex->reciprocalW = 1.0f;
+    vertex->u = 0.5f;
+    vertex->v = 0.5f;
 
+    ++vertex;
     float radialSpeed = NextSignedVmRandom() * (double)kEffect10RadialSpeedLimit;
     for (unsigned int i = 0; i != 31; ++i, ++vertex)
     {
@@ -1845,9 +1853,7 @@ int AnmVm::StartEffect10()
         }
 
         vertex->SetPolar(angle, data->particleRadius[i]);
-        center.x = secondaryPosition.x + position.x;
-        center.y = position.y + secondaryPosition.y;
-        center.z = position.z + secondaryPosition.z;
+        center = Effect10Center(secondaryPosition, position);
         vertex->x += center.x;
         vertex->y += center.y;
         vertex->z += center.z;
