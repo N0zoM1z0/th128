@@ -24696,12 +24696,11 @@ What is established:
   `va_list` to the CRT `vsprintf`. `AsciiInf::CreateTextF` does exactly
   that. The same callee without the forwarding gives only `-8`, and
   `vsprintf` into even an 8-byte buffer still gives `-64`.
-- **Where it surfaces.** Bisection of the draft (`al/`): each `switch` case
-  built alone has no alignment, but the 25-slot list loop (which passes
-  `(double)slowRate`) combined with any other case does. Removing the double
-  removes it; removing `_localtime64` does not. Both builds reuse the
-  `_localtime64` argument slot for the double, so the argument-push shape is
-  not the cause.
+- **Where it surfaces.** In the current packed replay owner, the list-only
+  control still aligns to 64. The filename-only control does not. Removing
+  the double removes the trigger; removing `_localtime64` does not. Both
+  paths reuse the `_localtime64` argument slot for the double, so its
+  placement alone does not explain the difference.
 - **Not the cause:**
   - LTCG visibility (an opaque normal-object `CreateTextF` also triggers it,
     as does the canonical `CreateTextF` context);
@@ -24731,17 +24730,43 @@ unchanged.
 alignment is reset to 4 in `StkSetStackAlignment`. The read-only trace of
 `MdmDetermineDoubleAlignAndFpo` sees two binary64 stack-argument tuples
 (`0x39D`, operand kind 6/type `0x5008` with the `0x45F` tag), weighted 1
-for state 3 and 10 inside state 2's loop. With `Globopt_flag` and `Speed`
-both set, this count of 11 sets `FUNC+0xB4` bit `0x400`.
-`dop2_CodegenUpdate` then raises the minimum alignment to `0x40`; the
-operand's natural alignment and the callee CRT wrapper do not request
-64 bytes. A direct caller instead of the original probe's escaped
-address, an implicit floating promotion and named float/double arguments
-all retain the late decision. Both original dispatchers at `0x00445C10`
-and `0x00445C90` align only to 8. The still-open question is which original
-caller shape or TU context avoided the weighted argument count without
-losing the target's speed-oriented code. The exact `CreateTextF` owner is
-not a replacement target.
+for state 3 and 10 inside state 2's loop. With global and speed optimization
+on, any positive count sets `FUNC+0xB4` bit `0x400`. A second decision
+includes three times the weighted count in its score (cutoff 15 when
+`FMdmFormalsUsed` is set). In the split controls, filename-only scores
+3 and retains `0x401`; list-only scores 30 and adds `0x300`, leaving
+`0x701`. Only the latter gets `and esp,-64` in `dop2_CodegenUpdate`. The
+operand's natural alignment and the CRT callee do not demand 64 bytes.
+
+Both target dispatchers (`0x00445C10`, `0x00445C90`) align only to 8.
+Direct calls, changes to the promotion or loop spelling, and moving the
+load before `_localtime64` did not remove the candidate's alignment.
+Disabling global optimization removed it at the cost of a 1,257 B body.
+The original speed-oriented context is still open; the exact `CreateTextF`
+owner is not a replacement target.
 [Late alignment trace](../.analysis/title-replay-draw-g62/stack-origin.log) ·
-[Trigger trace](../.analysis/title-replay-draw-g62/force-trace.log) ·
-[Direct/context controls](../.analysis/title-replay-draw-g62/).
+[List-only trace](../.analysis/title-replay-draw-g62/rows-only-bits.log) ·
+[Filename-only trace](../.analysis/title-replay-draw-g62/name-only-bits.log) ·
+[Loop controls](../.analysis/title-replay-draw-g62/flow-controls.log).
+
+### Title replay detail draws from typed stage headers
+
+TH128 JP v1.00a, VC10 RTM: all four known calls to `0x0044F430` are
+inside the 1,600 B draw at `0x0044BDB0`. It tests the returned `EAX` for
+null and at `0x0044C002..0x0044C005` reads the stage score at `+0x0C`
+and final digit at `+0x20` through it. The return type is
+`RibStageHeader *`, not an integer score. The selected fields are header
+pointers at `+0x148` in `0x24`-byte playback slots, consistent with
+`RibPlaybackSlot` in `src/ReplayInitBatch.hpp`. The 156 B exact helper
+still compares over its whole body and eight owned table/linkage fields
+with the corrected signature.
+
+The draw itself takes its title receiver in EAX, uses the table of four
+row formats at `0x004B7548`, and selects among 100 replay slots at title
+`+0x5A34` in pages of 25. State 2 draws the page. State 4 draws a selected
+replay and the stage scores after the slide. Its four row paths emit
+binary64 varargs but the prologue is `sub esp,0x24`, not `and esp,-64`.
+Two seven-entry jump tables at `0x0044C3B8` and `0x0044C3D4` belong to
+this owner through `0x0044C3EF`; they are two inlined stage-header lookups,
+not separate functions. [Target call sites](../.analysis/title-draw-stage-g62/refs.txt) ·
+[Typed helper comparison](../.analysis/title-draw-stage-g62/typed-helper-compare.log).

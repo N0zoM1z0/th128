@@ -2,6 +2,8 @@
 
 #include <windows.h>
 
+struct RibStageHeader;
+
 namespace th128 {
 
 struct CblStageHeader {
@@ -171,21 +173,22 @@ struct CblGame2 {
     int valA8;
 };
 
+// Stage-header pointers in the replay manager's 0x24-byte playback slots.
 struct CblStageScoreSlot {
-    int value;
+    RibStageHeader *header;
     int pad[8];
 };
 
 struct CblScoreTable {
     unsigned char pad0[0x148];
-    int field148;
+    RibStageHeader *field148;
     unsigned char pad14c[0x16c - 0x14c];
     CblStageScoreSlot arr16c[5];
     CblStageScoreSlot arr220[5];
     CblStageScoreSlot arr2d4[5];
-    int field388;
+    RibStageHeader *field388;
 
-    int GetStageValue(int mode, int idx);
+    RibStageHeader *GetStageValue(int mode, int idx);
 };
 
 extern int g_CblReplayActive;

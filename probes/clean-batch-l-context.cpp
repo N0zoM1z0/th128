@@ -94,7 +94,7 @@ extern "C" int __stdcall CleanBatchLProbe(int selector, int arg) {
         return a + b;
     }
     if (selector == 7) {
-        return ((CblScoreTable*)arg)->GetStageValue(arg & 7, (arg >> 3) & 3);
+        return reinterpret_cast<int>(((CblScoreTable*)arg)->GetStageValue(arg & 7, (arg >> 3) & 3));
     }
     if (selector == 8) {
         CblFindScoreRank((void*)arg);
