@@ -37,9 +37,9 @@ void __stdcall BindVmScriptKeepState(AnmVm *vm, AnmResource *resource, int scrip
     vm->secondaryColorTransition.duration = 0;
     vm->secondaryEffectTransition.duration = 0;
 
-    const short fileId = (short)resource->fileId;
+    // The binder reads the low word directly from the resource's file ID.
+    memcpy(&vm->anmFileId, &resource->fileId, sizeof(vm->anmFileId));
     vm->flags &= ~0xC00U;
-    vm->anmFileId = fileId;
     vm->resource = resource;
     vm->scriptDataOffset = script;
     vm->scriptDataOffsetCopy = script;

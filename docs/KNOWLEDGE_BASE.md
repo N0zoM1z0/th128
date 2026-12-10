@@ -21502,6 +21502,17 @@ complete matches.
 [Scoped wrappers](../.analysis/anm-frontier-g62/keep-state-aligned-cold.log) ·
 [Field diagnostics](../.analysis/anm-frontier-g62/keep-state-align-strict.log).
 
+**Copy the resource ID's low word before clearing the flip bits.** This
+recovers the `PUSH ECX` / EBX frame, `MOV BX` resource load, a single
+register for both timer sentinel stores, and all four linked fields.
+The owner has 300 B and 70 instructions with **63 ordinary byte
+differences** after replay. It still swaps EDI/ESI and schedules the
+color, final timer stores and script-flag clear differently. Copying after the
+mask also matches the fields but leaves 125 differences. No exact credit.
+[Cold compare](../.analysis/anm-frontier-g62/keep-word-cold-body.json) ·
+[Cold wrappers](../.analysis/anm-frontier-g62/keep-word-cold-wrappers.log) ·
+[Copy lifetime controls](../.analysis/anm-frontier-g62/keep-word-strict-cohort.log).
+
 ## World render-list update uses the full scratch capacity
 
 TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 229B world update
