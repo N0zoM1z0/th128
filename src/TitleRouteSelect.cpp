@@ -91,7 +91,11 @@ int UpdateTitleMode8(TitleFrameView *owner)
         title->routeDisplay = display;
         SetStep(title, 1);
         RefreshTitleRouteDisplay(childVms);
-        childVms->ClearChildVisible(130, TaScoreMgrExact::AreAll6Cleared() ? 128 : 127);
+        const int choiceScript = 130;
+        int hiddenScript = choiceScript - 3;
+        if (TaScoreMgrExact::AreAll6Cleared())
+            hiddenScript = choiceScript - 2;
+        childVms->ClearChildVisible(choiceScript, hiddenScript);
     }
     // Starting the page uses the same wait as an already displayed page.
     case 1:

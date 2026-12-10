@@ -20785,9 +20785,21 @@ that image (113/99/99/89 B, 4/2/2/0 fields). The two existing exact
 `TitleFrame.cpp` consumers (`title-frame-callback`, `title-help-page`)
 passed the earlier scoped replay when the caller was introduced; their
 inputs do not include `TitleRouteMenu.cpp`.
+An explicit locked-label branch (`choiceScript - 3` or `choiceScript - 2`)
+brings route select to **1,104/1,116 B** and **31/78** positioned fields.
+The refresh remains exact. In a private control, the canonical factory's
+runtime argument probe keeps all six arguments live: the whole factory
+matches **79 B/3 fields**, and the route call now pushes five words, puts
+69 in EDI, and keeps the title in ESI. With the locked-label branch the
+control is **1,116/1,116 B** but has only five positioned fields; equal
+extent doesn't resolve the cursor-limit compare, epilogues or table
+coordinates. The argument probe is not retained in the title recipe. The
+next real caller to inspect is replay selection (`0x0044B680`), whose
+factory call at `0x0044BBC4` uses priority 50.
 [Route code](../.analysis/title-large-owner-g62/route-owner-code.txt) ·
 [Tables](../.analysis/title-large-owner-g62/route-owned-tables.txt) ·
-[Whole-cohort proof](../.analysis/title-large-owner-g62/route-cohort-proof.log) ·
+[Cold route comparison](../.analysis/title-large-owner-g62/lock-cold-route-proof.log) ·
+[Factory control](../.analysis/title-large-owner-g62/select-factory-boundary.log) ·
 [Exact caller scope](../.analysis/title-large-owner-g62/route-caller-exact-replay.log).
 
 ## Enemy integer variables have a separate 92-entry dispatch
