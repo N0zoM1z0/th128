@@ -243,6 +243,47 @@ recovering the original operand order by source grouping nor naming a
 weight pair yields the complete owner.
 [Weight lifetime controls](../.analysis/anm-interpreter-dispatch/view-record-next/weight-lifetimes-results.txt).
 
+### The easing call graph adds the four extra Vec2 frame bytes
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `InterpolateScale` at `0x0045DB20`:
+stack packing already stops at `EBP-0x28` in the canonical 607 B owner.
+The spare four bytes are added later by `MdmFixFrameAlignment`, not by a
+sixth local color. It sees alignment 8, frame delta `0x34`, and increments
+`FUNC+0x74` by four. The read-only `CgNewDoubleAlignDecision` trace shows
+the deciding edge: `EaseTransition` is marked `0x200000` and the call adds
+`0x100000` to the scale caller. `CgDoubleAlignCollectInfo` reports weight
+96 for easing's binary64 operands before x87 lowering; the fact that the
+emitted easing body has no double stack locals does not suppress it.
+[Stack colors and frame trace](../.analysis/anm-scale-g62/) ·
+[Call-graph edge](../.analysis/anm-update-ra/g62-scale-edge-gdb.log) ·
+[Early cost](../.analysis/anm-update-ra/g62-ease-align-cost-gdb.log).
+
+Making the real easing definition public connects the existing
+`AnmInterp` calls, but their otherwise unreferenced methods retained by
+`/OPT:NOREF` add no incoming easing edge to this call-graph pass. Adding
+real `TransitionProgress` and the enemy Vec2 twin without reachable
+callers also leaves `0x2C`.
+One diagnostic entry calling the real `AnmInterp<float>::EvalProgress`
+(`0x0045DDC0`) as well as `AnmVm::Update` is enough to recover `0x28`:
+
+| Easing context | Scale frame | Easing complete extent |
+| --- | --- | --- |
+| Canonical anonymous provider | `0x2C` | **728 B**, all 35 fields, zero differences |
+| Public provider, no live extra caller | `0x2C` | **728 B**, all 35 fields, zero differences |
+| Public provider, one live evaluator | `0x28` | **812/728 B**, new `AND ESP,-8` and per-arm restore |
+
+Thus this control transfers alignment from caller to callee; it does not
+remove the original mismatch across the family. In the cold minimal
+image, Scale is still 607 B with the `3.0` field at `+0x152`, and the main
+Update still fails its extent. Retain the current source and exact easing
+context. Seek a graph or source expression that supplies both frames at
+once, not another stack-local rearrangement. Direct scalar products, a
+shared publication result and alternate Hermite groupings fail to recover
+the remaining x87 schedule.
+[Cold diagnostic and full-owner verdicts](../.analysis/anm-scale-g62/minimal-cold-compare.log) ·
+[Minimal entry/source](../.analysis/anm-scale-g62/scale-one-caller.cpp) ·
+[Easing regression](../.analysis/anm-scale-g62/minimal-cold-ease.diff).
+
 ## ANM view corner storage and raw transition copies affect different parts of the frame
 
 JP TH128 v1.00a, VC10 RTM `/GL`: opcode 98 and the post-script
