@@ -1817,8 +1817,21 @@ and marks its weight-5 call edge to `Run` with bit 4. `Run` starts at
 frames, so changing the local spill layout alone cannot fix this decision.
 Naming a binary64 clock input, result or due-time comparison in `Run`
 retains the misplaced alignment; naming the final squared length is neutral.
+The exact polar leaf reduces the runner's second count from 1907 to 1877
+and the scheduler's from 9534 to 9384 (five times the reduction). Neither
+changes the edge decision.
 [Early edge trace](../.analysis/ecl-run-g62/align-cause.log) ·
+[Trace with exact polar leaf](../.analysis/ecl-run-g62/align-current.log) ·
 [Clock and operand controls](../.analysis/ecl-run-g62/controls.log).
+
+The existing rotation provider also needs context: its ECL copy emits
+85/94 B, without the local alignment and with sine/cosine spills in the
+frame rather than an ESP pair. The only target callers are Run and Enemy
+Frame. Named binary64 inputs or products do not recover that frame or
+alter Run's size. The canonical `Ew1bRotateVec2` match is in a different
+caller recipe; do not infer its exactness in the ECL image.
+[Target callers](../.analysis/ecl-run-g62/rotate-target.txt) ·
+[Rotation controls](../.analysis/ecl-run-g62/rotate-cohort.log).
 
 ### CallSub builds the root frame before entering the operand loop
 
@@ -12957,9 +12970,17 @@ fields, in the live ECL caller graph. There is one direct caller, opcode 81
 at `0x0046F892`; `0x004703A0` is a separate no-op hook. In the cold runner
 context, opcode 81 grows from 102 to 108 B (115 B target), other blocks
 also move, and the interpreter emits **7,125/7,453 B** with all 180 fields
-by count. Its `0x134` inherited frame and strict extent rejection remain.
+by count. All 29 instructions and six call identities in opcode 81 now
+agree after normalizing the stack-slot roles and its checked common latch.
+The 144 B normalize-angle and 99 B angle-difference bodies also match in
+this same link after replaying their fields and checking the literals.
+Keep the opcode 81 source; its remaining width is from frame addressing.
+The inherited frame shrinks from `0x134` to `0x12C`; it still lacks the
+local `AND ESP,-8` before the target's `0x130` allocation. Strict replay
+still rejects on extent.
 [Target span and xrefs](../.analysis/ecl-run-g62/from-angle-target.txt) ·
 [Strict leaf comparison](../.analysis/ecl-run-g62/from-angle-cold.json) ·
+[Case/angle provider proof](../.analysis/ecl-run-g62/polar-case-proof.log) ·
 [Runner case changes](../.analysis/ecl-run-g62/from-angle-case-deltas.txt).
 Shared timer literal repairs and native closure remain outstanding;
 including their real source does not restore the withdrawn timer claims. The older `EclVmHelpers` layer also uses a
