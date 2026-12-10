@@ -20732,6 +20732,33 @@ fields** in nine affected families. Debug-menu Update (1201/1228B) and the
 game-thread frame (1221/1227B) remain frontiers.
 [Scope and replay](../.analysis/cursor-set/affected-replay.log).
 
+## Title route display refresh owns the expanded child visibility work
+
+JP v1.00a, VC10 RTM `/GL`: `title-refresh-route-display` at
+`0x0044A440` is a **3,951 B / 29-field** owner. Both target calls from the
+route-selection update push the title menu; the callee returns with `RET 4`.
+It checks six clear bits before showing the extra route, updates the route
+and difficulty labels, and fills two sets of score digits. The extra route
+uses the fifth difficulty record and only the first score. The last digit
+is stored separately as a signed byte. The selection and inlined world/UI
+lookup are owned by this function, not by the visibility helpers.
+
+The maintained [source](../src/TitleRouteMenu.cpp) uses the real child-vm
+and manager methods. The first cold link is **4,063/3,951 B**, with 26 of
+29 field identities; it rejects strict extent. A manager snapshot cuts the
+initial 4,127 B preview to 4,063 B. The remaining three missing fields are
+rank rereads: C2 keeps one load across all four difficulty filters. The
+original also reserves `0x18` bytes instead of the candidate's `0x14`.
+Using a separate countdown as in the target in one or both score loops
+emits 4,079 B; it is a control, not a retained change.
+In this link, the complete child sprite, show, hide and manager lookup
+providers agree after replaying all of their fields (113/99/99/89 B;
+4/2/2/0 fields). The legacy untracked `TitleRouteDisplay` probe uses fake
+helpers and was not used or added.
+[Attested span](../.analysis/title-large-owner-g62/target.txt) ·
+[Cold diff](../.analysis/title-large-owner-g62/cold-owner.norm) ·
+[Whole-field and provider diagnostic](../.analysis/title-large-owner-g62/cold-fields.log).
+
 ## Enemy integer variables have a separate 92-entry dispatch
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `Enemy::GetIntVar`

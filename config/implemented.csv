@@ -1905,6 +1905,7 @@ th128::ReadEnemyFloatArgPtr
 th128::ReadEnemyIntArg
 th128::ReadEnemyIntArg0Ptr
 th128::RebindFontVm
+th128::RefreshTitleRouteDisplay
 th128::RegisterPlayerGraze
 th128::ReleaseAsciiInf
 th128::ReleaseDebugMenuOwner
