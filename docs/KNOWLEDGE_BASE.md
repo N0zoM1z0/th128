@@ -24677,10 +24677,17 @@ TH128 / VC10 RTM `/GL`: the menu-draw drafts in `src/AsciiScreenDraw.cpp`
 (`AsDrawReplayMenu` `0x0044E4D0`, the high-score and player-data draws)
 read `AsReplayHeader` with `__int64 timestamp` at +0x0C. Without
 `#pragma pack(push, 4)`, VC10 moves it to +0x10 and shifts every later field.
-With 4-byte packing all header offsets match the target
-(`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`). What remains is
-`and esp, -64` in the rebuild, where the originals use a plain frame
-(`sub esp, 0x18`). What is established:
+[`AsciiScreenDraw.hpp`](../src/AsciiScreenDraw.hpp) now applies packing just
+to the replay header view. All four exact draw/callback consumers replayed
+unchanged. The replay menu itself is mapped as `as-draw-replay-menu`, with
+**981/950 B** and **48/47** linked fields by count; the strict Oracle rejects
+the extent. It still emits `and esp, -64`, where the original uses a plain
+frame (`sub esp, 0x18`).
+[Attested owner](../.analysis/title-replay-draw-g62/target-span.txt) ·
+[Scoped cold replay](../.analysis/title-replay-draw-g62/pack-scope.log) ·
+[Packed comparison](../.analysis/title-replay-draw-g62/packed.diff).
+
+What is established:
 - **Context.** In the target, the dispatcher `0x00445C10` aligns to 8 and
   calls all four draws directly, so the original callees request no more
   than 8.

@@ -101,9 +101,10 @@ What blocks the rest:
 - **Stack alignment of the title menu draws** (`0x0044E4D0`, `0x0044DBB0`,
   `0x0044D250`). A double passed through `CreateTextF` (which forwards its
   `va_list` to `vsprintf`) makes VC10 align the caller to 64; the original
-  uses only the dispatcher's 8. Highest-value open question: solving it
-  should unlock all three. The replay header also needs `#pragma pack(4)`
-  (`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`).
+  uses only the dispatcher's 8. `as-draw-replay-menu` now has the packed
+  header and a reviewed 950 B owner; the candidate is 981 B. Start with
+  the remaining alignment and the two state-specific format calls.
+  [Evidence](KNOWLEDGE_BASE.md#title-menu-draws-the-replay-header-layout-is-packed-alignment-still-open).
 - **fsincos polar helpers** (`0x0040CF80` and seven twins) and everything that
   calls them, e.g. `DrawRing` `0x00462ED0`, whose only difference is a color
   reload across `SetPolar`. Since 2026-12-09, `AGENTS.md` allows the original

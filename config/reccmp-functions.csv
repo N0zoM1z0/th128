@@ -1401,6 +1401,7 @@ TaRet1_44B3B0,0x0044B3B0,function
 TaRet1_44B3C0,0x0044B3C0,function
 TaRet1_44B3D0,0x0044B3D0,function
 th128::TitleMode11Draw,0x0044B670,function
+th128::AsDrawReplayMenu,0x0044E4D0,function
 th128::UpdateTitleMode16,0x0044E890,function
 th128::UpdateTitleMusicRoom,0x0044E9A0,function
 TaSkipLine,0x0044F350,function

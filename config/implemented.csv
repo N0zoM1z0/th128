@@ -1613,6 +1613,7 @@ th128::AnmSpriteVm::ResetAndBind
 th128::AnmVec2Value::operator+
 th128::AsDrawFreezeHud
 th128::AsDrawNameEntry
+th128::AsDrawReplayMenu
 th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
 th128::AsciiStartup::ScalarDeletingDestructor

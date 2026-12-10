@@ -1,9 +1,13 @@
 #pragma once
 
+#include <stddef.h>
+
 #include "AsciiInf.hpp"
 
 namespace th128 {
 
+// The replay header's timestamp is only DWORD-aligned in the JP v1.00a draw.
+#pragma pack(push, 4)
 struct AsReplayHeader {
     char name[12];          // +0x00
     __int64 timestamp;      // +0x0c
@@ -15,6 +19,10 @@ struct AsReplayHeader {
     int difficulty;         // +0x68
     int lastDigit;          // +0x6c
 };
+#pragma pack(pop)
+static_assert(offsetof(AsReplayHeader, timestamp) == 0x0C, "replay timestamp offset");
+static_assert(offsetof(AsReplayHeader, slowRate) == 0x54, "replay slow rate offset");
+static_assert(sizeof(AsReplayHeader) == 0x70, "replay draw view extent");
 
 struct AsReplaySlot {
     unsigned char pad00[0x1c];
