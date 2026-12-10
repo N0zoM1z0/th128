@@ -3,9 +3,8 @@
 The target is the original Japanese TH12.8 v1.00a, `resources/th128.exe`.
 Read [AGENTS.md](../AGENTS.md), the [workflow](RE_WORKFLOW.md) and the
 [Oracles](ORACLES.md) before editing. [Progress](PROGRESS.md) is generated
-from the ledgers: **1,859** canonical exact functions at handoff
-(2026-12-09). Neither a complete inventory nor a native linked and tested
-product is proven.
+from the ledgers. Neither a complete inventory nor a native linked and
+tested product is proven.
 
 ## Resume a private checkout
 
@@ -26,11 +25,10 @@ case-relative comparison or successful diagnostic link is not an exact match.
 
 ## Choose a frontier and replay only its scope
 
-Widths below are candidate/target in the named image. **`build/wip/` no
-longer exists** (it was cleared before this handoff), so every `build/wip/...`
-image named below and in the knowledge base is gone. Rebuild a scoped image
-from its unit recipe before relying on it. Canonical receipts in
-`build/match-linked/` are intact.
+Widths below are candidate/target in the named image. Private `build/wip/`
+images are disposable and may be gone. Rebuild a scoped image from its
+unit recipe before relying on it. Check canonical receipts in
+`build/match-linked/` before rebuilding.
 For a canonical verdict, first compare, then cold-build **only** the selected
 context if its receipt is missing/stale, and compare again:
 
@@ -103,9 +101,15 @@ What blocks the rest:
   `va_list` to `vsprintf`) makes VC10 align the caller to 64; the original
   uses only the dispatchers' 8. `as-draw-replay-menu` has the packed
   header, the duplicated state-3 format arguments and a reviewed 950 B
-  owner; the candidate is 981 B. Start with the two early C2 double
-  argument tuples that set the late 64-byte speed flag.
+  owner; the candidate is 981 B. The list-only control already reaches
+  the late double-alignment threshold; the filename-only control does not.
   [Evidence](KNOWLEDGE_BASE.md#title-menu-draws-the-replay-header-layout-is-packed-alignment-still-open).
+- **`title-replay-detail-draw`** at `0x0044BDB0`, `src/TitleReplayDetail.cpp`:
+  **1,648/1,600 B**, 79 fields by count, both seven-entry jump tables mapped.
+  It reproduces the four row formats and uses the exact typed stage-header
+  helper. The strict comparison still rejects the owner width. The same
+  64-byte alignment appears; the selected-slot reload before the second
+  stage lookup also differs. [Evidence](KNOWLEDGE_BASE.md#title-replay-detail-draws-from-typed-stage-headers).
 - **fsincos polar helpers** (`0x0040CF80` and seven twins) and everything that
   calls them, e.g. `DrawRing` `0x00462ED0`, whose only difference is a color
   reload across `SetPolar`. Since 2026-12-09, `AGENTS.md` allows the original

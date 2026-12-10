@@ -23097,6 +23097,101 @@ linkages = [
   { offset = 320, type = "DIR32", symbol = "?g_Zc3FieldD60@th128@@3MA", target = 0x004B4D60 },
 ]
 
+[units.title-replay-detail-draw]
+frontier = true # Full draw shape and two owned switch tables mapped; frame realignment differs.
+artifact_kind = "linked-pe"
+source = "src/TitleReplayDetail.cpp"
+inputs = ["src/TitleReplayDetail.hpp", "src/AsciiScreenDraw.hpp", "src/AsciiInf.hpp", "src/CleanBatchL.hpp", "src/OpusWave05.hpp", "src/PlayerReplayHelpers.hpp", "src/ReplayInitBatch.hpp", "src/TitleArchiveHelpers.hpp", "src/ZunTimer.hpp"]
+support_sources = ["probes/title-replay-detail-context.cpp", "src/AsciiInf.cpp", "src/CleanBatchL.cpp", "src/TitleArchiveHelpers.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/TitleReplayDetail"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleReplayDetailProbe@4"
+functions = ["th128::TitleReplayDetail::Draw"]
+symbol = "?Draw@TitleReplayDetail@th128@@QAEHXZ"
+target_address = 0x0044BDB0
+size = 1600
+linkages = [
+  { offset = 0x029, type = "DIR32", symbol = "__real@42680000", target = 0x004A6940 },
+  { offset = 0x038, type = "DIR32", symbol = "__real@42a00000", target = 0x004A6918 },
+  { offset = 0x061, type = "DIR32", symbol = "__real@4024000000000000", target = 0x004A6738 },
+  { offset = 0x07E, type = "DIR32", symbol = "__real@4054000000000000", target = 0x004A6880 },
+  { offset = 0x087, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x09A, type = "REL32", symbol = "__localtime64", target = 0x004738DF },
+  { offset = 0x0B6, type = "DIR32", symbol = "?g_AsDiffNames@th128@@3PAPBDA", target = 0x004B1DB0 },
+  { offset = 0x0C4, type = "DIR32", symbol = "?g_AsRouteNames@th128@@3PAPBDA", target = 0x004B1D24 },
+  { offset = 0x0EE, type = "DIR32", symbol = "?g_TitleReplayDetailFormats@th128@@3PAPBDA", target = 0x004B7548 },
+  { offset = 0x118, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870 },
+  { offset = 0x11E, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870, addend = 4 },
+  { offset = 0x12F, type = "DIR32", symbol = "?g_AsDiffNames@th128@@3PAPBDA", target = 0x004B1DB0 },
+  { offset = 0x13A, type = "DIR32", symbol = "?g_AsRouteNames@th128@@3PAPBDA", target = 0x004B1D24 },
+  { offset = 0x169, type = "DIR32", symbol = "?g_TitleReplayDetailFormats@th128@@3PAPBDA", target = 0x004B7548, addend = 8 },
+  { offset = 0x16F, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870 },
+  { offset = 0x177, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x17F, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x195, type = "DIR32", symbol = "__real@435c0000", target = 0x004A6974 },
+  { offset = 0x1A4, type = "DIR32", symbol = "__real@43200000", target = 0x004A695C },
+  { offset = 0x1D3, type = "REL32", symbol = "?GetStageValue@CblScoreTable@th128@@QAEPAURibStageHeader@@HH@Z", target = 0x0044F430 },
+  { offset = 0x1DC, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x1FF, type = "DIR32", symbol = "?g_Ow5StageNames@th128@@3PAPBDA", target = 0x004B1D50, addend = 4 },
+  { offset = 0x208, type = "DIR32", symbol = "??_C@_0O@DLJABDEF@?$CFs?5?5?9?9?9?9?9?9?9?9?9?$AA@", target = 0x004A4534 },
+  { offset = 0x213, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x23D, type = "REL32", symbol = "?GetStageValue@CblScoreTable@th128@@QAEPAURibStageHeader@@HH@Z", target = 0x0044F430 },
+  { offset = 0x24E, type = "REL32", symbol = "?GetStageValue@CblScoreTable@th128@@QAEPAURibStageHeader@@HH@Z", target = 0x0044F430 },
+  { offset = 0x25F, type = "REL32", symbol = "?TaRouteStageToIndex@@YAHHH@Z", target = 0x00444CC0 },
+  { offset = 0x27E, type = "REL32", symbol = "?GetStageValue@CblScoreTable@th128@@QAEPAURibStageHeader@@HH@Z", target = 0x0044F430 },
+  { offset = 0x294, type = "REL32", symbol = "?TaRouteStageToIndex@@YAHHH@Z", target = 0x00444CC0 },
+  { offset = 0x29E, type = "DIR32", symbol = "?g_Ow5StageNames@th128@@3PAPBDA", target = 0x004B1D50 },
+  { offset = 0x2A4, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x2AD, type = "DIR32", symbol = "??_C@_09HIHNGPJ@?$CFs?5?5?$CF8d?$CFd?$AA@", target = 0x004A4544 },
+  { offset = 0x2B3, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x2C6, type = "DIR32", symbol = "__real@4032000000000000", target = 0x004A68A0 },
+  { offset = 0x2F3, type = "DIR32", local = true, target = 0x0044C3B8 },
+  { offset = 0x31F, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x35B, type = "DIR32", symbol = "?g_Ow5StageNames@th128@@3PAPBDA", target = 0x004B1D50 },
+  { offset = 0x364, type = "DIR32", symbol = "??_C@_0O@DLJABDEF@?$CFs?5?5?9?9?9?9?9?9?9?9?9?$AA@", target = 0x004A4534 },
+  { offset = 0x36F, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x390, type = "DIR32", local = true, target = 0x0044C3D4 },
+  { offset = 0x3C6, type = "DIR32", symbol = "?g_Ow5StageNames@th128@@3PAPBDA", target = 0x004B1D50, addend = 64 },
+  { offset = 0x3D0, type = "DIR32", symbol = "??_C@_09HIHNGPJ@?$CFs?5?5?$CF8d?$CFd?$AA@", target = 0x004A4544 },
+  { offset = 0x3DB, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x3E3, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x409, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x40F, type = "DIR32", symbol = "__real@42680000", target = 0x004A6940 },
+  { offset = 0x428, type = "DIR32", symbol = "__real@42a00000", target = 0x004A6918 },
+  { offset = 0x49A, type = "REL32", symbol = "__localtime64", target = 0x004738DF },
+  { offset = 0x4B6, type = "DIR32", symbol = "?g_AsDiffNames@th128@@3PAPBDA", target = 0x004B1DB0 },
+  { offset = 0x4C4, type = "DIR32", symbol = "?g_AsRouteNames@th128@@3PAPBDA", target = 0x004B1D24 },
+  { offset = 0x4F4, type = "DIR32", symbol = "?g_TitleReplayDetailFormats@th128@@3PAPBDA", target = 0x004B7548 },
+  { offset = 0x4FC, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x506, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x51F, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870 },
+  { offset = 0x525, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870, addend = 4 },
+  { offset = 0x536, type = "DIR32", symbol = "?g_AsDiffNames@th128@@3PAPBDA", target = 0x004B1DB0 },
+  { offset = 0x541, type = "DIR32", symbol = "?g_AsRouteNames@th128@@3PAPBDA", target = 0x004B1D24 },
+  { offset = 0x56C, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x576, type = "DIR32", symbol = "?g_TitleReplayDetailFormats@th128@@3PAPBDA", target = 0x004B7548, addend = 8 },
+  { offset = 0x57C, type = "DIR32", symbol = "?g_PrTagBuf@@3PADA", target = 0x004DB870 },
+  { offset = 0x586, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x5A8, type = "DIR32", symbol = "?g_TitleReplayDetailFormats@th128@@3PAPBDA", target = 0x004B7548 },
+  { offset = 0x5B2, type = "REL32", symbol = "?CreateTextF@AsciiInf@@QAA?AUAsciiTextId@@PBUZunVec3@@PBDZZ", target = 0x00401790 },
+  { offset = 0x5C7, type = "DIR32", symbol = "__real@402e000000000000", target = 0x004A6888 },
+  { offset = 0x5DB, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },
+  { offset = 0x608, type = "DIR32", local = true, target = 0x0044C0A7 },
+  { offset = 0x60C, type = "DIR32", local = true, target = 0x0044C0A7 },
+  { offset = 0x610, type = "DIR32", local = true, target = 0x0044C0AF },
+  { offset = 0x614, type = "DIR32", local = true, target = 0x0044C0AF },
+  { offset = 0x618, type = "DIR32", local = true, target = 0x0044C0B7 },
+  { offset = 0x61C, type = "DIR32", local = true, target = 0x0044C0B7 },
+  { offset = 0x620, type = "DIR32", local = true, target = 0x0044C0BF },
+  { offset = 0x624, type = "DIR32", local = true, target = 0x0044C144 },
+  { offset = 0x628, type = "DIR32", local = true, target = 0x0044C144 },
+  { offset = 0x62C, type = "DIR32", local = true, target = 0x0044C14C },
+  { offset = 0x630, type = "DIR32", local = true, target = 0x0044C14C },
+  { offset = 0x634, type = "DIR32", local = true, target = 0x0044C154 },
+  { offset = 0x638, type = "DIR32", local = true, target = 0x0044C154 },
+  { offset = 0x63C, type = "DIR32", local = true, target = 0x0044C15C },
+]
+
 [units.as-draw-replay-menu]
 frontier = true # Both draw states and fields mapped; local frame and argument setup still differ.
 artifact_kind = "linked-pe"

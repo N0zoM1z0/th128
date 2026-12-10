@@ -24768,5 +24768,14 @@ replay and the stage scores after the slide. Its four row paths emit
 binary64 varargs but the prologue is `sub esp,0x24`, not `and esp,-64`.
 Two seven-entry jump tables at `0x0044C3B8` and `0x0044C3D4` belong to
 this owner through `0x0044C3EF`; they are two inlined stage-header lookups,
-not separate functions. [Target call sites](../.analysis/title-draw-stage-g62/refs.txt) ·
-[Typed helper comparison](../.analysis/title-draw-stage-g62/typed-helper-compare.log).
+not separate functions. The scoped `title-replay-detail-draw` cold build
+has the same 79 fields by count (63 DIR32, 16 REL32), and all four row
+format strings agree byte for byte. It still emits 1,648/1,600 B and
+fails the strict owner check. The guarded list preheader reproduces the
+pointer setup after the initial bound check, but the looped arguments
+still force 64-byte alignment. The next non-frame difference is the
+selected slot reload around the “next stage exists” check: naming the
+receiver did not restore the save/reload at `0x0044BFE9..0x0044BFFB`.
+[Target call sites](../.analysis/title-draw-stage-g62/refs.txt) ·
+[Typed helper cold replay](../.analysis/title-draw-stage-g62/typed-helper-verified.log) ·
+[Owner field diagnostic](../.analysis/title-draw-stage-g62/canonical-fields.log).
