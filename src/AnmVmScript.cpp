@@ -1353,6 +1353,7 @@ int AnmVm::Update()
         }
     }
 
+AnmVmUpdateLoopTop:
     while ((instruction = reinterpret_cast<const AnmVmInstructionHeader *>(scriptDataOffsetCopy)),
            instruction->frame <= timer070.current)
     {
@@ -1364,11 +1365,6 @@ int AnmVm::Update()
 
     switch (static_cast<short>(instruction->opcode))
     {
-    // Both opcode zero and opcode 64 are explicit no-ops in the target's
-    // dispatch table; they advance through the common instruction tail.
-    case 0:
-    case 64:
-        break;
 
     case 4:
         SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 12));
@@ -1827,7 +1823,7 @@ AnmVmUpdateWaitScan:
     case 72:
         flags = (flags & ~0x00000001U) |
             ((unsigned int)ReadInstructionInteger(instruction, 8) & 1U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 65:
     {
@@ -1835,37 +1831,37 @@ AnmVmUpdateWaitScan:
             (((unsigned int)ReadInstructionUnsignedShort(instruction, 8) << 20) & 0x00300000U);
         flags = (flags & ~0x00C00000U) |
             (((unsigned int)ReadInstructionUnsignedShort(instruction, 10) << 22) & 0x00C00000U);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 70:
     {
         const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
         textureOffsetX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 71:
     {
         const AnmVmFloatAssignment &operand = *reinterpret_cast<const AnmVmFloatAssignment *>(instruction);
         textureOffsetY = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.value) : operand.value;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 73:
         flags = (flags & ~0x00001000U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 12) & 0x00001000U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 74:
         flags = (flags & ~0x00004000U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 14) & 0x00004000U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 89:
         stateFlags = (stateFlags & ~4U) |
             (((unsigned int)ReadInstructionInteger(instruction, 8) << 2) & 4U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 56:
     {
@@ -1892,7 +1888,7 @@ AnmVmUpdateWaitScan:
         const ZunVec3 destination = { viewTargetX, viewTargetY, viewTargetZ };
         memcpy(&viewTarget, &destination, sizeof(destination));
         ResetTransitionTimer(&viewPosition);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 100:
@@ -1926,7 +1922,7 @@ AnmVmUpdateWaitScan:
         const ZunVec3 destination = { viewTargetX, viewTargetY, viewTargetZ };
         memcpy(&viewTarget, &destination, sizeof(destination));
         ResetTransitionTimer(&viewPosition);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 57:
@@ -1941,7 +1937,7 @@ AnmVmUpdateWaitScan:
             current, target,
             IntegerSource(*this, instruction, 8, 1U),
             InstructionBytes(instruction)[12]);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 58:
@@ -1951,7 +1947,7 @@ AnmVmUpdateWaitScan:
         const unsigned char mode = InstructionBytes(instruction)[12];
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&color)[3];
         SetEffectState(duration, mode, alpha, parameter1);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 78:
@@ -1966,7 +1962,7 @@ AnmVmUpdateWaitScan:
             current, target,
             IntegerSource(*this, instruction, 8, 1U),
             InstructionBytes(instruction)[12]);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 79:
@@ -1976,7 +1972,7 @@ AnmVmUpdateWaitScan:
         const unsigned char mode = InstructionBytes(instruction)[12];
         const unsigned char alpha = reinterpret_cast<unsigned char *>(&secondaryColor)[3];
         SetSecondaryEffectState(duration, mode, alpha, parameter1);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 59:
@@ -2000,7 +1996,7 @@ AnmVmUpdateWaitScan:
         memcpy(&positionTransition.values[3], target, sizeof(target));
         ResetTransitionTimer(&positionTransition);
         flags |= 4U;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 113:
@@ -2020,7 +2016,7 @@ AnmVmUpdateWaitScan:
         transition.values[1] = goal[0];
         ResetViewTransitionTimer(&transition);
         flags |= 4U;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 60:
@@ -2034,7 +2030,7 @@ AnmVmUpdateWaitScan:
         // The setter reads the VM's live XY pair, not a temporary copy.
         SetScaleTransition(&scaleX, target, duration, mode);
         flags |= 8U;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 107:
@@ -2049,7 +2045,7 @@ AnmVmUpdateWaitScan:
             (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration,
             (unsigned char)op.mode);
         flags |= 0x10U;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 93:
@@ -2065,7 +2061,7 @@ AnmVmUpdateWaitScan:
         textureOffsetXTransition.mode = mode;
         textureOffsetXTransition.values[1] = goal;
         ResetScalarTransitionTimer(&textureOffsetXTransition);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 94:
@@ -2080,7 +2076,7 @@ AnmVmUpdateWaitScan:
         transition.values[0] = textureOffsetY;
         transition.values[1] = goal;
         ResetScalarTransitionTimer(&transition);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 67:
@@ -2089,7 +2085,7 @@ AnmVmUpdateWaitScan:
         {
             StartEffect10();
         }
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 83:
     {
@@ -2098,7 +2094,7 @@ AnmVmUpdateWaitScan:
         position.y = 0.0f;
         position.z = 0.0f;
         secondaryPosition = oldPosition;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 84:
@@ -2106,7 +2102,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xE9FFFFFFU) | 0x09000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 101:
@@ -2114,7 +2110,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xEDFFFFFFU) | 0x0D000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 114:
@@ -2122,17 +2118,17 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xEEFFFFFFU) | 0x0E000000U;
         const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 98:
         UpdateTextureRectFromView();
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 99:
         stateFlags = (stateFlags & ~0x20U) |
             (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 5) & 0x20U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 103:
     {
@@ -2140,7 +2136,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xEFFFFFFFU) | 0x0F000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 108:
@@ -2149,7 +2145,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF3FFFFFFU) | 0x13000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 109:
@@ -2158,7 +2154,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF4FFFFFFU) | 0x14000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 110:
@@ -2167,7 +2163,7 @@ AnmVmUpdateWaitScan:
         flags = (flags & 0xF5FFFFFFU) | 0x15000000U;
         uvScrollX = (operand.header.flags & 1U) != 0 ? ResolveFloatOperand(operand.x) : operand.x;
         uvScrollY = (operand.header.flags & 2U) != 0 ? ResolveFloatOperand(operand.y) : operand.y;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 104:
@@ -2186,24 +2182,24 @@ AnmVmUpdateWaitScan:
     }
 AnmVmUpdateWriteEffectCount:
         integerVariables[0] = IntegerSource(*this, instruction, 12, 2U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 112:
         stateFlags = (stateFlags & ~0x100U) |
             (((unsigned int)IntegerSource(*this, instruction, 8, 1U) << 8) & 0x100U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 6:
         *IntegerDestination(*this, instruction) =
             IntegerSource(*this, instruction, 12, 2U);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
 
     case 7:
     {
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         *FloatDestination(*this, instruction) =
             (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 18:
@@ -2211,7 +2207,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left + right;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 19:
@@ -2220,7 +2216,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left + right;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 20:
@@ -2228,7 +2224,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left - right;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 21:
@@ -2237,7 +2233,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left - right;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 22:
@@ -2245,7 +2241,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left * right;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 23:
@@ -2254,7 +2250,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left * right;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 24:
@@ -2262,7 +2258,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left / right;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 25:
@@ -2271,7 +2267,7 @@ AnmVmUpdateWriteEffectCount:
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         *FloatDestination(*this, instruction) = left / right;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 26:
@@ -2279,7 +2275,7 @@ AnmVmUpdateWriteEffectCount:
         const int left = IntegerSource(*this, instruction, 12, 2U);
         const int right = IntegerSource(*this, instruction, 16, 4U);
         *IntegerDestination(*this, instruction) = left % right;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 27:
@@ -2288,7 +2284,7 @@ AnmVmUpdateWriteEffectCount:
         const float right = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.right) : op.right;
         const float left = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         *FloatDestination(*this, instruction) = fmodf(left, right);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 8:
@@ -2296,7 +2292,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination += operand;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 9:
@@ -2305,7 +2301,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination += operand;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 10:
@@ -2313,7 +2309,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination -= operand;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 11:
@@ -2322,7 +2318,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination -= operand;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 12:
@@ -2330,7 +2326,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination *= operand;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 13:
@@ -2339,7 +2335,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination *= operand;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 14:
@@ -2347,7 +2343,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination /= operand;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 15:
@@ -2356,7 +2352,7 @@ AnmVmUpdateWriteEffectCount:
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
         *floatDestination /= operand;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 16:
@@ -2364,7 +2360,7 @@ AnmVmUpdateWriteEffectCount:
         const int operand = IntegerSource(*this, instruction, 12, 2U);
         integerDestination = IntegerDestination(*this, instruction);
         *integerDestination %= operand;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 17:
@@ -2377,7 +2373,7 @@ AnmVmUpdateWriteEffectCount:
         const float value = fmodf(left, right);
         float *const address = (op.header.flags & 1U) == 0 ? destination : ResolveFloatOperandAddress(destination);
         *address = value;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 40:
@@ -2407,7 +2403,7 @@ AnmVmUpdateWriteEffectCount:
         value = 0;
 AnmVmUpdateStoreRandomInteger:
         *IntegerDestination(*this, instruction) = (int)value;
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 41:
@@ -2423,7 +2419,7 @@ AnmVmUpdateStoreRandomInteger:
             value = g_AnmEffectRng.GetFloat(FlaggedFloatOperand(*this, op.value, (op.header.flags & 2U) != 0));
         }
         *FloatDestination(*this, instruction) = value;
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 42:
@@ -2431,7 +2427,7 @@ AnmVmUpdateStoreRandomInteger:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         *FloatDestination(*this, instruction) = sinf(value);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 43:
@@ -2439,7 +2435,7 @@ AnmVmUpdateStoreRandomInteger:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         *FloatDestination(*this, instruction) = cosf(value);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 44:
@@ -2447,7 +2443,7 @@ AnmVmUpdateStoreRandomInteger:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         *FloatDestination(*this, instruction) = tanf(value);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 45:
@@ -2455,7 +2451,7 @@ AnmVmUpdateStoreRandomInteger:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         *FloatDestination(*this, instruction) = acosf(value);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 46:
@@ -2463,7 +2459,7 @@ AnmVmUpdateStoreRandomInteger:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float value = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         *FloatDestination(*this, instruction) = atanf(value);
-        goto AnmVmUpdateInstructionAdvance;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 47:
@@ -2472,40 +2468,48 @@ AnmVmUpdateStoreRandomInteger:
         const float angle = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         float *destination = FloatDestination(*this, instruction);
         *destination = AddAngles(angle, 0.0f);
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
     case 85:
         flags = (flags & 0x7FFFFFFFU) |
             ((unsigned int)InstructionBytes(instruction)[8] << 31);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 68:
         scriptState = (int)InstructionBytes(instruction)[8];
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 80:
         flags = (flags & ~0x00030000U) |
             (((unsigned int)InstructionBytes(instruction)[8] << 16) & 0x00030000U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 82:
         flags = (flags & ~0x40000000U) |
             (((unsigned int)InstructionBytes(instruction)[8] << 30) & 0x40000000U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
     case 87:
         stateFlags = (stateFlags & ~2U) |
             (((unsigned int)InstructionBytes(instruction)[8] << 1) & 2U);
-        break;
+        goto AnmVmUpdateLateAdvance;
 
+    // Both opcode zero and opcode 64 are explicit no-ops in the target's
+    // dispatch table; they advance through the common instruction tail.
+    case 0:
+    case 64:
     default:
-        break;
+        goto AnmVmUpdateLateAdvance;
     }
 
 AnmVmUpdateInstructionAdvance:
             scriptDataOffsetCopy = NextInstructionAddress(instruction);
             continue;
+
+AnmVmUpdateLateAdvance:
+            scriptDataOffsetCopy = NextInstructionAddress(instruction);
+            goto AnmVmUpdateLoopTop;
 
 AnmVmUpdateConditionalBranch:
             SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 20));
@@ -2556,7 +2560,7 @@ AnmVmUpdateAfterScript:
         }
 
         textureScrollX += textureOffsetX * g_TimeScale;
-        if (1.0f <= textureScrollX)
+        if (textureScrollX >= 1.0f)
         {
             textureScrollX -= 1.0f;
         }
