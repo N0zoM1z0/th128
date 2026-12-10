@@ -2094,6 +2094,30 @@ its extent gate.
 [Scope](../.analysis/enemy-frame-g62/anim-affected.log) ·
 [Cold slices](../.analysis/enemy-frame-g62/anim-cold-slices.log).
 
+### Enemy Frame keeps the interrupted VM across sub lookup
+
+JP v1.00a, VC10 RTM `/GL`: both interrupt paths keep the VM used for
+`FindSub` through the instruction and time writes. Reload `vm` for the
+second scheduler call, as the target does. Name the binary32 argument at
+each scheduler call, evaluate the two defeat predicates as a bitwise
+intersection, and copy the initial mesh phases as a raw two-float pair.
+
+The cold owner is **4,581/4,609 B**, with **65/135 positioned fields**, up
+from 22 without losing a previously positioned field. Both scheduler
+fields land at `+0x382` and `+0x574`. The frame stays `0x54`, both
+motion calls remain positioned, and the damage and clamp spans still
+match after rebasing. The scheduler and mesh snapshots move some stack
+slots; pair and direction no longer agree byte for byte and the timer
+suffix differs in four stack-displacement bytes. Staging the scheduler
+arguments without keeping the VM gives a closer extent (4,596 B) but
+only 35 field positions. Separating the mesh offset from its writable
+normal can restore the pair span in that trial, but grows the frame to
+`0x5C`. These are not exact owner matches.
+[Cold fields](../.analysis/enemy-frame-g62/interrupt-cold-measure.log) ·
+[Scope](../.analysis/enemy-frame-g62/interrupt-affected.log) ·
+[Stack and extent alternatives](../.analysis/enemy-frame-g62/joined-frame-cohort.log) ·
+[VM lifetime alternatives](../.analysis/enemy-frame-g62/vm-lifetime-measure.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and

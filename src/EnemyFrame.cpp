@@ -143,7 +143,8 @@ int EnemyFrameData::Update() {
             flags |= 0x20000U;
         }
     }
-    if (vm->RunAllContexts(*age.gameSpeed) != 0) return -1;
+    const float deltaTime = *age.gameSpeed;
+    if (vm->RunAllContexts(deltaTime) != 0) return -1;
     if (afterScript != 0 && (reinterpret_cast<EnemyAfterScriptOwner *>(this)->*afterScript)() != 0)
         return -1;
     flags &= ~0x400000U;
@@ -174,11 +175,13 @@ int EnemyFrameData::Update() {
                     SetUpdateTimerCurrent(&age, 0);
                     reinterpret_cast<EclHostClean *>(vm)->FreeList();
                     reinterpret_cast<LfaEclVm *>(vm)->Reset();
-                    vm->activeContext->curInstr = vm->resource->FindSub(sub);
-                    vm->activeContext->time = 0.0f;
-                    if (vm->RunAllContexts(*age.gameSpeed) != 0) return -1;
+                    EclRunVm *const script = vm;
+                    script->activeContext->curInstr = script->resource->FindSub(sub);
+                    script->activeContext->time = 0.0f;
+                    const float restartStep = *age.gameSpeed;
+                    if (vm->RunAllContexts(restartStep) != 0) return -1;
                 }
-                if (hp.hp <= 0 && !(flags & 0x80U)) {
+                if ((hp.hp <= 0) & !(flags & 0x80U)) {
                     if (special != 0) drop.Commit();
                     if (FinishEnemyFrameDeath(vm) != 0) return 1;
                 }
@@ -192,8 +195,9 @@ int EnemyFrameData::Update() {
         SetUpdateTimerCurrent(&age, 0);
         reinterpret_cast<EclHostClean *>(vm)->FreeList();
         reinterpret_cast<LfaEclVm *>(vm)->Reset();
-        vm->activeContext->curInstr = vm->resource->FindSub(sub);
-        vm->activeContext->time = 0.0f;
+        EclRunVm *const script = vm;
+        script->activeContext->curInstr = script->resource->FindSub(sub);
+        script->activeContext->time = 0.0f;
     }
     if (!(flags & 0x22U) && collisionProtection.current <= 0 && !(flags & 0x8000000U)) {
         if (collision != NULL) {
@@ -334,8 +338,8 @@ int EnemyFrameData::Update() {
 
     if (mesh != NULL) {
         const float radius = meshRadius;
-        float phaseX = meshPhaseX;
-        float phaseY = meshPhaseY;
+        EmVec2 phase;
+        memcpy(&phase, &meshPhaseX, sizeof(phase));
         EndVec3 *base = mesh->positions;
         if (meshRadius < meshRadiusGoal)
             meshRadius = (float)((double)g_TimeScale * 2.0 + meshRadius);
@@ -368,9 +372,9 @@ int EnemyFrameData::Update() {
                     delta.x = displacement * delta.x;
                     delta.y = displacement * delta.y;
                     delta.z = displacement * delta.z;
-                    const float sx = sinf(phaseX);
+                    const float sx = sinf(phase.x);
                     delta.x = (float)((double)(sx * weight) * 8.0 + delta.x);
-                    const float sy = sinf(phaseY);
+                    const float sy = sinf(phase.y);
                     delta.y = (float)((double)(sy * weight) * 8.0 + delta.y);
                     vertex->pos.x = delta.x + vertex->pos.x;
                     vertex->pos.y = delta.y + vertex->pos.y;
@@ -379,8 +383,8 @@ int EnemyFrameData::Update() {
                 } else {
                     reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
                 }
-                phaseX = EclRunNormalizeAngle((float)((double)phaseX + (double)0.098174773156642913818359375f));
-                phaseY = EclRunNormalizeAngle((float)((double)phaseY - (double)0.0490873865783214569091796875f));
+                phase.x = EclRunNormalizeAngle((float)((double)phase.x + (double)0.098174773156642913818359375f));
+                phase.y = EclRunNormalizeAngle((float)((double)phase.y - (double)0.0490873865783214569091796875f));
                 if (base->x <= 128.0f) {
                     base->x = vertex->pos.x = 129.0f;
                 } else if (base->x >= 512.0f) {
