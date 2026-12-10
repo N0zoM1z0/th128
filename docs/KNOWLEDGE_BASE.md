@@ -2076,6 +2076,24 @@ eight affected exact units pass. No exact credit for Update yet.
 [Rebased spans](../.analysis/enemy-frame-g62/flash-cold-slices.log) ·
 [Scoped replay](../.analysis/enemy-frame-g62/flash-affected.log).
 
+### Enemy Frame keeps one animation manager through the raw position loop
+
+JP v1.00a, VC10 RTM `/GL`: the `0x8000000` branch copies the live position
+as three raw words into each surviving VM, without round-tripping through
+x87. It walks the 14 IDs with a cursor and reuses the branch's manager for
+the final lookup. The other branch reloads the manager after its loop;
+only the final lookup clears a missing ID on the raw-position route.
+
+The cold owner moves **4,549 → 4,564/4,609 B**, with all 135 fields, 22
+positioned, and its `0x54` frame. Both motion calls stay positioned. The
+pair, damage, direction, clamp and timer spans match again after rebasing.
+The ID cursor and manager are still in the opposite callee-saved registers
+from the target. Eight existing exact consumers pass; Update still fails
+its extent gate.
+[Target loop and joined lookup](../.analysis/enemy-frame-stack-results/target-late.txt) ·
+[Scope](../.analysis/enemy-frame-g62/anim-affected.log) ·
+[Cold slices](../.analysis/enemy-frame-g62/anim-cold-slices.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and

@@ -8,6 +8,7 @@
 #include "SoundManager.hpp"
 #include "UpdateTimer.hpp"
 #include <math.h>
+#include <string.h>
 
 extern "C" __declspec(dllimport) CoreFloat3 *__stdcall D3DXVec3Normalize(
     CoreFloat3 *out, const CoreFloat3 *in);
@@ -243,6 +244,7 @@ int EnemyFrameData::Update() {
             main->unknown02C = angle;
         }
     }
+    AnmManager *animationManager;
     if (!(flags & 0x8000000U)) {
         for (int i = 0; i < 14; ++i) {
             AnmVm *child = ResolveAnimation(animations[i]);
@@ -265,18 +267,24 @@ int EnemyFrameData::Update() {
                 child->flags |= 4U;
             }
         }
+        animationManager = g_AnmManager;
     } else {
-        for (int i = 0; i < 14; ++i) {
-            AnmVm *child = g_AnmManager->GetVmById(animations[i]);
+        animationManager = g_AnmManager;
+        const CoreFloat3 &position = motion.pos;
+        const AnmId *id = animations;
+        int left = 14;
+        do {
+            AnmVm *child = animationManager->GetVmById(*id);
             if (child != NULL) {
-                child->position.x = current.pos.x;
-                child->position.y = current.pos.y;
-                child->position.z = current.pos.z;
+                memcpy(&child->position, &position, sizeof(child->position));
             }
-        }
+            ++id;
+        } while (--left != 0);
     }
-    animation = ResolveAnimation(animations[0]);
-    if (animation != NULL) {
+    animation = animationManager->GetVmById(animations[0]);
+    if (animation == NULL) {
+        animations[0].id = 0;
+    } else {
         if (flashTicks == 0) {
             if (flags2 & 1U) {
                 if (age.current % 4 == 0) {
