@@ -86,11 +86,11 @@ int EnemyFrameData::Update() {
         absolute.radius = pair.x;
         absolute.radiusVel = pair.y;
     }
+    float sampledPosition[3];
     CoreMotionState *relativeMotion;
     if (relativePosition.duration != 0) {
-        float temporary[3];
         relativeMotion = &relative;
-        const float *value = InterpolateVector(&relativePosition, temporary);
+        const float *value = InterpolateVector(&relativePosition, sampledPosition);
         const CoreFloat3 velocity = {
             value[0] - relativeMotion->pos.x,
             value[1] - relativeMotion->pos.y,
@@ -103,9 +103,8 @@ int EnemyFrameData::Update() {
     }
     CoreMotionState *absoluteMotion;
     if (absolutePosition.duration != 0) {
-        float temporary[3];
         absoluteMotion = &absolute;
-        const float *value = InterpolateVector(&absolutePosition, temporary);
+        const float *value = InterpolateVector(&absolutePosition, sampledPosition);
         const CoreFloat3 velocity = {
             value[0] - absoluteMotion->pos.x,
             value[1] - absoluteMotion->pos.y,
@@ -199,25 +198,25 @@ int EnemyFrameData::Update() {
         script->activeContext->curInstr = script->resource->FindSub(sub);
         script->activeContext->time = 0.0f;
     }
+    CoreFloat3 positionScratch;
     if (!(flags & 0x22U) && collisionProtection.current <= 0 && !(flags & 0x8000000U)) {
         if (collision != NULL) {
             collision(this);
         } else if (!(flags & 0x8000U)) {
-            g_EnemyFramePlayer->CollideCircle(&current.pos, (float)((double)hitbox[2] * 0.5));
+            g_EnemyFramePlayer->CollideCircle(&motion.pos, (float)((double)hitbox[2] * 0.5));
         } else {
             AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
-            CoreFloat3 center;
-            center.x = 0.0f;
-            center.y = (float)((double)hitbox[3] * 0.5);
-            center.z = 0.0f;
+            positionScratch.x = 0.0f;
+            positionScratch.y = (float)((double)hitbox[3] * 0.5);
+            positionScratch.z = 0.0f;
             const float angle = EclRunNormalizeAngle((float)((double)main->unknown02C +
                 (double)1.57079637050628662109375f));
-            EclRunRotateVec2(reinterpret_cast<EclRunVec2 *>(&center),
-                reinterpret_cast<const EclRunVec2 *>(&center), angle);
-            center.x = current.pos.x + center.x;
-            center.y = current.pos.y + center.y;
-            center.z = current.pos.z + center.z;
-            g_EnemyFramePlayer->CollideBox(&center, main->unknown02C, hitbox[2], hitbox[3]);
+            EclRunRotateVec2(reinterpret_cast<EclRunVec2 *>(&positionScratch),
+                reinterpret_cast<const EclRunVec2 *>(&positionScratch), angle);
+            positionScratch.x = motion.pos.x + positionScratch.x;
+            positionScratch.y = motion.pos.y + positionScratch.y;
+            positionScratch.z = motion.pos.z + positionScratch.z;
+            g_EnemyFramePlayer->CollideBox(&positionScratch, main->unknown02C, hitbox[2], hitbox[3]);
         }
     }
 
@@ -253,19 +252,18 @@ int EnemyFrameData::Update() {
         for (int i = 0; i < 14; ++i) {
             AnmVm *child = ResolveAnimation(animations[i]);
             if (child == NULL) continue;
-            CoreFloat3 position;
-            position.x = animationOffsets[i].x + current.pos.x;
-            position.y = current.pos.y + animationOffsets[i].y;
-            position.z = current.pos.z + animationOffsets[i].z;
+            positionScratch.x = animationOffsets[i].x + current.pos.x;
+            positionScratch.y = current.pos.y + animationOffsets[i].y;
+            positionScratch.z = current.pos.z + animationOffsets[i].z;
             if (animationParents[i] >= 0) {
                 AnmVm *parent = ResolveAnimation(animations[animationParents[i]]);
-                position.x += parent->secondaryPosition.x;
-                position.y = parent->secondaryPosition.y + position.y;
-                position.z = parent->secondaryPosition.z + position.z;
+                positionScratch.x += parent->secondaryPosition.x;
+                positionScratch.y = parent->secondaryPosition.y + positionScratch.y;
+                positionScratch.z = parent->secondaryPosition.z + positionScratch.z;
             }
-            child->position.x = (float)((double)position.x + 128.0 + 192.0);
-            child->position.y = (float)((double)position.y + 16.0);
-            child->position.z = position.z;
+            child->position.x = (float)((double)positionScratch.x + 128.0 + 192.0);
+            child->position.y = (float)((double)positionScratch.y + 16.0);
+            child->position.z = positionScratch.z;
             if (child->flags & 0x40000000U) {
                 child->unknown02C = current.angle;
                 child->flags |= 4U;
@@ -347,15 +345,14 @@ int EnemyFrameData::Update() {
         const CoreFloat3 rectangleOrigin = motion.pos;
         mesh->SetRectangle((float)((double)rectangleOrigin.x - radius - 20.0),
             (float)((double)rectangleOrigin.y - radius - 20.0), extent, extent);
-        const CoreFloat3 center = {
-            (float)((double)current.pos.x + 128.0 + 192.0),
-            (float)((double)current.pos.y + 16.0), current.pos.z
-        };
+        sampledPosition[0] = (float)((double)motion.pos.x + 128.0 + 192.0);
+        sampledPosition[1] = (float)((double)motion.pos.y + 16.0);
+        sampledPosition[2] = motion.pos.z;
         EndMeshVert *nextVertex = mesh->verts;
         for (int column = 0; column < mesh->cols; ++column) {
             for (int row = 0; row < mesh->rows; ++row, ++base) {
                 EndMeshVert *vertex = nextVertex++;
-                CoreFloat3 delta = { base->x - center.x, base->y - center.y, base->z - center.z };
+                CoreFloat3 delta = { base->x - sampledPosition[0], base->y - sampledPosition[1], base->z - sampledPosition[2] };
                 const double radiusSquared = (double)radius * radius;
                 const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
                 float weight = (float)(radiusSquared - (double)distanceSquared);

@@ -2118,6 +2118,29 @@ normal can restore the pair span in that trial, but grows the frame to
 [Stack and extent alternatives](../.analysis/enemy-frame-g62/joined-frame-cohort.log) ·
 [VM lifetime alternatives](../.analysis/enemy-frame-g62/vm-lifetime-measure.log).
 
+### Enemy Frame shares separate sample and transformed-position scratch
+
+JP v1.00a, VC10 RTM `/GL`: one sample buffer serves both motion
+interpolators and the translated mesh center; the rotated collision
+center and attached-animation point share a second buffer. Adding the
+live `motion.pos` after rotation restores the three in-place additions
+and the box call sequence at `+0x70B..+0x757`; the collision buffer still
+lands at `ESP+0x28` instead of `+0x50`.
+
+The cold candidate stays **4,581/4,609 B**, **65/135 positioned fields**,
+and a `0x54` frame. The direction selector now matches at `+0x7BD` and
+the rebased 248-byte timer suffix again matches in full. The pair scratch
+and interpolation output still have wrong displacements. Sharing the
+normalization buffer as well, with a separate copy from the measured
+mesh offset, gives 4,605 B but widens the frame to `0x5C`; explicitly
+sharing the velocity/mesh displacement raises it again to `0x64`. Keep
+those controls private. A parent/offset-cursor control also preserved the
+frame but added 39 bytes and did not improve field positions.
+[Cold slices](../.analysis/enemy-frame-g62/sampled-cold-slices.log) ·
+[Full-field diagnostic](../.analysis/enemy-frame-g62/sampled-cold-measure.log) ·
+[Scope](../.analysis/enemy-frame-g62/sampled-affected.log) ·
+[Scratch controls](../.analysis/enemy-frame-g62/scratch-lanes.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and
