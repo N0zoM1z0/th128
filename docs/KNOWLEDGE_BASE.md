@@ -19956,6 +19956,23 @@ model. Evidence: `.analysis/anm-view-scalar-add/`,
 `.analysis/anm-view-typed-corners/` and their observations in
 `.analysis/anm-view-typed/`.
 
+**Use the live AnmCore caller graph for Mode0.** With `AnmVmView.cpp` as
+primary, `anm-vm-view-corners-mode0-linked` recovers 1,209 B and replays all
+three target linkage fields; seven commuted x87 pairs leave 44 byte
+mismatches. The standalone probe emits 1,107 B. In both links
+`MdmDetermineDoubleAlignAndFpo` counts the same two nonloop `_floor`
+arguments (weighted total 2). Only the joined context has `sym+0xB8`
+bit `0x80000`, which bypasses the local score check and sets
+`FUNC+0xB4` bits `0x300`. The read-only call-graph trace shows edges from
+`Update`, `BuildAnmVmViewCorners`, and `PixelAlignedSprite` carrying the
+alignment decision. Do not infer the stack frame from the body or its CRT
+calls alone. Spelling the final adds as scalar stores makes two pairs match
+but changes three others; named parent references leave the seven pairs
+unchanged. [Call-graph trace](../.analysis/anm-view-g62/joined-edges.log) ·
+[Standalone](../.analysis/anm-view-g62/standalone-force.log) /
+[joined](../.analysis/anm-view-g62/joined-force.log) C2 traces ·
+[current replay](../.analysis/anm-view-g62/cohort-strict.log).
+
 Before adopting the parent getter, both the standalone and ANM Update
 contexts owned 1,020 B and replayed the only field (binary64 half at
 `+0x5E`). All 46 ordinary differences were thirteen commuted `FLD`/`FADD`
