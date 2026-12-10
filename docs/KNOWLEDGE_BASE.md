@@ -1829,9 +1829,17 @@ The existing rotation provider also needs context: its ECL copy emits
 frame rather than an ESP pair. The only target callers are Run and Enemy
 Frame. Named binary64 inputs or products do not recover that frame or
 alter Run's size. The canonical `Ew1bRotateVec2` match is in a different
-caller recipe; do not infer its exactness in the ECL image.
+caller recipe; do not infer its exactness in the ECL image. Relinking the
+receipt-verified `/GL` `EngineWave1B` object into the real Enemy Frame/Run
+graph emits the same 85 B body. The single Run caller alone emits 81 B;
+adding the in-place caller shape restores 85 B but not alignment. In both
+ECL probe links, Run, scheduler, CallSub and SpawnAsync retain all local
+bytes and positioned fields after rebinding the rotation symbol; the real
+Frame join also preserves both Frame owners. No substitution is adopted.
 [Target callers](../.analysis/ecl-run-g62/rotate-target.txt) ·
-[Rotation controls](../.analysis/ecl-run-g62/rotate-cohort.log).
+[Rotation controls](../.analysis/ecl-run-g62/rotate-cohort.log) ·
+[ECL parity](../.analysis/enemy-frame-g62/ecl-shared-rotation-full-parity.log) ·
+[Real Frame join](../.analysis/enemy-frame-g62/ecl-shared-rotation-frame.diff).
 
 ### CallSub builds the root frame before entering the operand loop
 
@@ -2147,8 +2155,8 @@ JP v1.00a, VC10 RTM `/GL`: bind the live motion position and the per-slot
 offset separately before translating the attachment. The named views
 restore the offset cursor's `+0x128` base and the three loads through the
 saved live-motion pointer. Publish the child angle bit using the flag word
-already tested. The X/Y additions relative to the parent still need the
-target x87 operand choice, and the attached loop still swaps the ESI/EDI
+already tested. The initial Y and parent X additions still need the target
+x87 operand choice, and the attached loop still swaps the ESI/EDI
 roles. Swapping the two C++ add operands did not change those instructions.
 
 The cold owner still has **4,581/4,609 B**, **65/135** positioned bindings and
@@ -11877,7 +11885,13 @@ fixes. The early-computation variant separates the loop operand choice from
 the required spill/lifetime layout; equal total size is insufficient.
 The maintained canonical result remains the twelve-byte strict rejection in
 `scene-rectangle-refinement-canonical.log`; it was not rewritten or replayed
-for these private inputs. Original source/TU identity remains unproved.
+for those private inputs. A later cold build after the Enemy Frame attachment
+work reproduces all six fields and the same twelve-byte reject. Width-only
+parameter reuse corrects the X addition but changes the divisor spill;
+height-only reuse corrects the Y load but reverses the two live step values
+on x87. Neither is a fix. [Cold proof](../.analysis/enemy-frame-g62/rectangle-strict.log) ·
+[Argument controls](../.analysis/enemy-frame-g62/rectangle-parameter-steps.log).
+Original source/TU identity remains unproved.
 
 ### Camera cross-product exclusions and mesh member-result recovery
 
