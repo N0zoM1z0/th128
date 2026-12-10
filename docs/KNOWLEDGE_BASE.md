@@ -1612,6 +1612,29 @@ mode-6 fog caller did not change the builder's width.
 [Scratch variants](../.analysis/anm-view-owner-next/projected-shapes.log) ·
 [Fog join](../.analysis/anm-view-owner-next/fog-joined.log).
 
+The adjacent mode-6 `FogSprite` (`0x00460270`, **1,868 B / 51 fields**)
+needs its own owner, not a wrapper around the provisional draw path in
+`AnmVmEffects.cpp`. The only target caller pushes VM then manager;
+the callee reads manager at `EBP+8`, VM at `+0xC`, and returns with `RET 8`.
+It builds the projected quad, rounds the two position sums separately,
+and computes distance to the **active** camera. The fade cutoff and RGB
+inputs are read directly from the default camera at `0x004D3168` and
+`0x004D3170..78`; only the range comes from the active camera. The six
+`__ftol2_sse` calls convert the fog RGB inputs, not the per-vertex blends
+(which truncate inline). The owned table at `+0x73C` has four entries for
+two distinct branches. All successful paths submit with flag 2, which
+preserves the colors just written to the quad.
+
+A private dispatcher/Projection/Fog join reaches **1,672/1,868 B** with
+inlined channel modulation. Its `0x2C` local reservation is right but
+still EBP-based without the target's `AND ESP,-8`; integer conversion and
+slot ordering differ. `short` or byte casts do not change this build, and
+widening the square-root input changes code without recovering alignment.
+No fog source or exact claim was promoted.
+[Target instructions](../.analysis/anm-view-owner-next/460270-prefix.txt) ·
+[Table and address fields](../.analysis/anm-view-owner-next/fog-full-fields.txt) ·
+[Private build controls](../.analysis/anm-view-owner-next/fog-shapes.log).
+
 ## ANM Update's script cursor splits the three effect allocations
 
 JP TH128 v1.00a, VC10 RTM `/GL`: reload the current script record in the
