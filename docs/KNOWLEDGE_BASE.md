@@ -1268,6 +1268,22 @@ layout but misses the target (116). Keep those rewrites private.
 [Loop controls](../.analysis/anm-update-g62/loops.log) ·
 [Uncapped diagnostic counts](../.analysis/anm-update-g62/uncapped.log).
 
+**Recovering Update's extent does not recover its layout.** A cold VC10
+RTM `/GL` build after the effect-10 callback change still emits 13,592 B
+and 460 fields. A bottom-tested loop and a completion label on either
+side of the loop leave the result unchanged. Giving case 75 its own
+explicit instruction advance reaches 13,604 B but leaves the completion
+block at `+0xECE` (target `+0x538`), with just 4 of 460 fields agreeing in
+both position and destination. A nested switch for strip modes 13/14
+also reaches 13,604 B, with 16 matching fields and the wrong mode/pointer
+registers. Rereading the mode directly from `flags` at the second test
+gets 58 coincident fields by moving earlier code but adds a mask and
+still has the wrong registers and extent (13,596 B). None is a match or
+a source change to keep.
+[Cold baseline](../.analysis/anm-frontier-g62/update-current.norm) ·
+[Latch controls](../.analysis/anm-frontier-g62/dispatch-latches.log) ·
+[Full-owner field comparisons](../.analysis/anm-frontier-g62/dispatch-strict-fields.log).
+
 **Child spawn copies one shared registration result, not four.** The
 266-byte `AnmResource::SpawnChildVm` (`0x00467220`) has five callers, all
 in Update. Its prefix through `BindVmScript` has the same instruction
