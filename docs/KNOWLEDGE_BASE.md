@@ -20822,20 +20822,28 @@ then destroys the cached managers. The wrapper provisionally named
 not the text renderer. It ignores the thread argument; its callee
 `0x0044B3E0` reads the global title owner and publishes completion.
 
-The first cold image is **1,760/1,840 B**, 102/103 fields, with all four
-tables and all other external identities; strict extent reject. The one
-missing field is the callback: C2 specializes `ThreadInf::Start` to
-67 B, moving the callback inside the provider. A private join with the
-real ending-image thread in `EndingScript.cpp` restores the 59 B Start
-provider byte-for-byte and puts the callback back in the replay caller
-(**1,768 B**, all 103 fields by count). It also moves the screen factory
-from 50 to 66 B, not the 79 B target. The same cold replay-selection image
-keeps `RefreshTitleRouteDisplay` exact and has route select at **1,108 B**
-with 36 positioned fields. The three exact `TitleFrame.cpp` consumers
-passed their scoped cold replays.
+The maintained cold cohort reaches **1,784/1,840 B**. All 103 fields
+are present, including all 31 table fields, but none is at its target
+coordinate. The first cold image was 1,760 B: C2 specialized
+`ThreadInf::Start` to 67 B and moved the callback into that provider.
+Adding the real ending-image thread in `EndingScript.cpp` restores the
+59 B Start provider byte-for-byte and puts the callback back in the
+caller (+8 B). Setting the stage count through the title, then clamping
+through the live row cursor, recovers the count reload and zero/positive
+comparison (+16 B). Keep the three distinct store paths in view; C2 still
+merges the two zero stores. An inlined stage-lookup helper retains the
+same size and field count without improving the layout.
+
+The original keeps the title on the stack and in EBX; the candidate
+specializes the ABI to EAX and keeps it in ESI. The screen factory reaches
+66/79 B and route select reaches 1,112/1,116 B in this cohort, but only
+three of the route fields are positioned. The complete refresh, callback,
+worker adapter, route-to-stage resolver and cursor operations still match
+in the combined image. The three exact `TitleFrame.cpp` consumers also
+passed their scoped canonical cold replays when that file changed.
 [Code review](../.analysis/title-large-owner-g62/replay-select/code.txt) ·
 [Tables](../.analysis/title-large-owner-g62/replay-select/tables.txt) ·
-[Cold cohort](../.analysis/title-large-owner-g62/replay-select/cold-cohort.log) ·
+[Cold cohort](../.analysis/title-large-owner-g62/replay-select/worker-cold-cohort.log) ·
 [Ending caller control](../.analysis/title-large-owner-g62/replay-select/ending-script.cohort) ·
 [Exact consumer replay](../.analysis/title-large-owner-g62/replay-select/affected-exact.log).
 

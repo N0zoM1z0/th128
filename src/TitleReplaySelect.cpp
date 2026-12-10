@@ -162,7 +162,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
             title->selectedSlot = title->page.value * 25 + row.value;
             row.Push();
             g_SoundManager.PlaySfx(7);
-            row.count = 3;
+            title->row.count = 3;
             ClampSelection(row, 0);
 
             const RibReplayMgr *replay = Playback(title->slots[title->selectedSlot]);
@@ -211,7 +211,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
                     row.disabled[row.disabledCount++] = 2;
             }
             else
-                row.count = 1;
+                title->row.count = 1;
             row.Move(-1);
             row.Move(1);
             return 1;
