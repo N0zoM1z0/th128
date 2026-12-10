@@ -506,8 +506,10 @@ without the diagnostic caller or its stub services.
 
 **Current state (2026-12-10, source m4c): not exact.**
 
-`score.sh` puts the normalized code-only diff at 105 lines (raw 401), down
-from 825 lines in 323 blocks normalized (3,804 raw) at the start.
+`score.sh` puts the normalized code-only diff at 105 lines, down from 825
+lines in 323 blocks at the start. Its raw `401` was the printer limit, not
+an uncapped score. With `fdiff.py --limit 100000 --ctx 0` and the same
+code cutoff (`+0x3341`), the diagnostic raw count is 880.
 
 Settled, so do not reopen:
 - VM in EDI, the cursor split into ESI, prologue `push ebx/esi/edi`;
@@ -1150,11 +1152,21 @@ Integer compares do follow source order. Case 63's scan now reads
 `waitFrame == ReadInstructionInteger(marker, 8)`, which matches
 `cmp ebx, [esi + 8]` (m1, score 149).
 
-The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
-color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
-`EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in
-`TransitionSteps.cpp` are same-size near matches of `0x004065D0`/`0x0045DB20`.
 [Trace logs and patch](../.analysis/anm-update-ra/).
+
+**Resolve the angle calls before tuning their callers.** In JP v1.00a's
+VC10 RTM linked `AnmVmUpdateBinding` context, adding the maintained normal
+COFF `AngleMath.cpp` binds all six `AddAngles` and five `NormalizeAngle`
+fields to executable code, not anchors. Both provider extents and
+normalized instructions agree with the independently exact COFF owners.
+The Update candidate stays **13,592/13,604 B** with **460/460** linked
+fields by count and 105 normalized differences; the strict Oracle still
+rejects its extent. Its Vec2 helper remains **607/607 B** with four fields:
+the `3.0` DIR32 is at `+0x152` instead of `+0x150`. `ResolveAnmVmId` still
+uses the script-local body; the general `IbInterp<IbInt3>::Step` and the
+script-local interpolators do not all have exact linked callees.
+[Scoped cold build and comparisons](../.analysis/anm-update-g62/canonical-angles.log) ·
+[Provider diagnostic](../.analysis/anm-update-g62/angle-provider-bodies.txt).
 
 ## ANM wait scan belongs inside the script loop
 
