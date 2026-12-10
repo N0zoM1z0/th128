@@ -20802,6 +20802,43 @@ factory call at `0x0044BBC4` uses priority 50.
 [Factory control](../.analysis/title-large-owner-g62/select-factory-boundary.log) ·
 [Exact caller scope](../.analysis/title-large-owner-g62/route-caller-exact-replay.log).
 
+## Title replay selection owns four tables and starts the list loader
+
+TH128 JP v1.00a, VC10 RTM `/GL`: `UpdateTitleMode11` at
+`0x0044B680..0x0044BDAF` is a **1,840 B** owner with 103 fields. The
+caller at `0x00445ACC` pushes the title; `RET 4` and EAX=1 hold on each
+exit. The code ends at `0x0044BD43` including alignment. The four tables
+at `0x0044BD44/5C/78/94` contain 6, 7, 7 and 7 entries: every apparent
+external interior reference in the code review is from those tables.
+
+`src/TitleReplaySelect.cpp` uses the row and page cursors at `+0x28/+0x1D8`,
+100 manager slots at `+0x5A34`, the worker at `+0x5BD0`, and the existing
+replay header and `0x24`-byte stage slot types. It disables missing stages
+through three route-indexed switches, preserving the route-6 entries in
+all three. The launch path uses the selected stage at `+0x5A30` and copies
+the path from the replay manager's `+0x3B4`; cancel waits for worker bit 8,
+then destroys the cached managers. The wrapper provisionally named
+`TitleMode11Draw` (`0x0044B670`) is the actual replay loading worker entry,
+not the text renderer. It ignores the thread argument; its callee
+`0x0044B3E0` reads the global title owner and publishes completion.
+
+The first cold image is **1,760/1,840 B**, 102/103 fields, with all four
+tables and all other external identities; strict extent reject. The one
+missing field is the callback: C2 specializes `ThreadInf::Start` to
+67 B, moving the callback inside the provider. A private join with the
+real ending-image thread in `EndingScript.cpp` restores the 59 B Start
+provider byte-for-byte and puts the callback back in the replay caller
+(**1,768 B**, all 103 fields by count). It also moves the screen factory
+from 50 to 66 B, not the 79 B target. The same cold replay-selection image
+keeps `RefreshTitleRouteDisplay` exact and has route select at **1,108 B**
+with 36 positioned fields. The three exact `TitleFrame.cpp` consumers
+passed their scoped cold replays.
+[Code review](../.analysis/title-large-owner-g62/replay-select/code.txt) ·
+[Tables](../.analysis/title-large-owner-g62/replay-select/tables.txt) ·
+[Cold cohort](../.analysis/title-large-owner-g62/replay-select/cold-cohort.log) ·
+[Ending caller control](../.analysis/title-large-owner-g62/replay-select/ending-script.cohort) ·
+[Exact consumer replay](../.analysis/title-large-owner-g62/replay-select/affected-exact.log).
+
 ## Enemy integer variables have a separate 92-entry dispatch
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `Enemy::GetIntVar`
