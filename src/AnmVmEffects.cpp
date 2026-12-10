@@ -1716,15 +1716,15 @@ namespace
 
 static inline ZunVec3 CaptureEffect10FrameCenter(const ZunVec3 &primary, const ZunVec3 &secondary)
 {
-    ZunVec3 center;
-    center.x = primary.x + secondary.x;
-    const float y1 = primary.y;
-    const float y2 = secondary.y;
-    center.y = y1 + y2;
+    const float &y = secondary.y;
+    const float &offsetY = primary.y;
+    ZunVec3 result;
+    result.x = primary.x + secondary.x;
+    result.y = y + offsetY;
     const float z1 = primary.z;
     const float z2 = secondary.z;
-    center.z = z1 + z2;
-    return center;
+    result.z = z1 + z2;
+    return result;
 }
 
 int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
@@ -1740,7 +1740,8 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
         WrapEffect10U(data);
     }
 
-    data->fan[0].v += data->uvDeltaU;
+    const float centerVStep = data->uvDeltaU;
+    data->fan[0].v = centerVStep + data->fan[0].v;
     if (data->fan[0].v < 0.0f)
     {
         WrapEffect10V(data);
@@ -1750,16 +1751,16 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
     AnmVmEffect10Vertex *vertex = &data->fan[1];
     for (unsigned int i = 0; i != 31; ++i)
     {
-        vertex->u += data->uvDeltaU;
+        const float &uvStep = data->uvDeltaU;
+        const float uStep = uvStep;
+        const float oldU = vertex->u;
+        vertex->u = uStep + oldU;
         if (vertex->u < 0.0f)
         {
             WrapEffect10U(data);
         }
 
-        const float vStep = data->uvDeltaU;
-        const float oldV = vertex->v;
-        const float nextV = vStep + oldV;
-        vertex->v = nextV;
+        vertex->v = uvStep + vertex->v;
         if (vertex->v < 0.0f)
         {
             WrapEffect10V(data);

@@ -1174,6 +1174,13 @@ Tried and rejected:
 | Case 4 also uses `goto LoopTop` | 166 | Case 4 leaves the dispatch fall-through; the condition still pads |
 | A `for (pass < 1)` loop around effect A | 151 | Not a source of the header |
 
+In the later 13,592 B baseline, moving the whole wait scan outside the
+script loop still leaves completion at `+0xECE` instead of `+0x538`. An
+explicit shared `return 1` label adds 24 B and one security-cookie call
+field without moving that completion entry. None is adopted.
+[Full owner and case coordinates](../.analysis/anm-frontier-g62/wait-scan-ownership.log) ·
+[Field differences](../.analysis/anm-frontier-g62/wait-scan-fields.log).
+
 Commutative x87 operand order in VC10:
 - Source order does not decide it.
 - `LowerFloat` (`0x50FAED4C`) moves a register operand first.
@@ -13019,6 +13026,26 @@ All 109 affected existing exact units still pass (104 linked, 5 COFF).
 [Pointer versus index controls](../.analysis/anm-frontier-g62/wrap-index-batch.log) ·
 [Register trace](../.analysis/anm-update-ra/g62-update-effect10-gra-gdb.log) ·
 [Operand controls](../.analysis/anm-frontier-g62/vboth-y-cohort.log).
+
+A later cold link reduces the callback to **2 ordinary byte differences**
+with all **561 B and 3 linked fields** retained. Bind the two center Y
+inputs separately, and bind the shared `uvDeltaU` by reference **inside**
+the perimeter loop. This keeps all four UV additions and the two center Y
+pairs in target order. Binding the step at function scope does not work;
+copying it by value per vertex changes the extent. The sole remaining
+pair at `+0x1F1/+0x1F4` loads the rounded center X before adding the finished
+vertex X, instead of the reverse. Reversing the C++ sum or giving either
+operand a simple local name is not a fix. All **109** affected exact units
+pass (104 linked and five COFF), including the initializer, draw and both
+polar leaves. The separately rebuilt Update and Vec2 owners retain every
+ordinary byte and positioned binding, including Update's table.
+[Cold callback comparison](../.analysis/anm-frontier-g62/loop-ref-cold-update.json) ·
+[Remaining X pair](../.analysis/anm-frontier-g62/frame-loop-ref-residual.diff) ·
+[Lifetime controls](../.analysis/anm-frontier-g62/frame-coordinate-lifetimes.log) ·
+[Translation controls](../.analysis/anm-frontier-g62/frame-translation-x.log) ·
+[Linked scope](../.analysis/anm-frontier-g62/loop-ref-affected-linked.log) ·
+[COFF scope](../.analysis/anm-frontier-g62/loop-ref-affected-coff.log) ·
+[Update and Vec2 parity](../.analysis/anm-frontier-g62/loop-ref-main-parity.log).
 
 A private three-float polar temporary and explicit perimeter cursor recover
 Start's EBX receiver and every referenced EBP-local displacement. They emit
