@@ -1308,9 +1308,12 @@ extern Rng g_AnmEffectRng; // 0x004D2AE0
 extern ZunVec3 g_AnmDefaultViewAnchor; // 0x004D2E54
 extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
 
-// Partial reconstruction of the 13,604-byte per-VM update owner at
-// 0x00459D90. This source mapping is not an exact match: the remaining target
-// branches, ordering and side effects still require full control-flow review.
+// The 13,604-byte per-VM update owner at 0x00459D90. Not yet exact; the
+// current residuals are listed under "ANM Update" in docs/KNOWLEDGE_BASE.md.
+// The AnmVmUpdateLoopTop/AnmVmUpdateLateAdvance pair is a layout hypothesis
+// that places the wait/hold chain after case 75. It is not a recovered
+// original structure: it also moves the -1/1/2 return and pads the loop
+// condition, which the target does not.
 typedef th128::IbInterp<th128::IbInt3> AnmColorInterpolator;
 static_assert(sizeof(AnmColorInterpolator) == sizeof(AnmVmColorTransition), "color interpolation extent");
 static_assert(offsetof(AnmColorInterpolator, timer) == offsetof(AnmVmColorTransition, timer), "color timer");
@@ -2766,11 +2769,12 @@ AnmVmUpdateAfterScript:
         }
 
         const unsigned int vertexColor =
-            (flags & 0x00030000U) == 0 ? color : secondaryColor;
+            (flags & 0x00030000U) != 0 ? secondaryColor : color;
 
         if (remaining > 0)
         {
             const float vertexZ = (float)(center.z + 0.0);
+            int left = remaining;
             do
             {
                 pairVertices[0].color = vertexColor;
@@ -2781,19 +2785,20 @@ AnmVmUpdateAfterScript:
                 pairVertices[0].x = center.x + pairVertices[0].x;
                 pairVertices[0].y = center.y + pairVertices[0].y;
                 pairVertices[0].z = vertexZ;
+                ++pairVertices;
 
-                pairVertices[1].color = vertexColor;
-                pairVertices[1].reciprocalW = 1.0f;
-                pairVertices[1].u = textureRect[0][2] + textureScrollX;
-                pairVertices[1].v = v + textureScrollY;
-                pairVertices[1].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
-                pairVertices[1].x = center.x + pairVertices[1].x;
-                pairVertices[1].y = center.y + pairVertices[1].y;
-                pairVertices[1].z = vertexZ;
+                pairVertices[0].color = vertexColor;
+                pairVertices[0].reciprocalW = 1.0f;
+                pairVertices[0].u = textureRect[0][2] + textureScrollX;
+                pairVertices[0].v = v + textureScrollY;
+                pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
+                pairVertices[0].x = center.x + pairVertices[0].x;
+                pairVertices[0].y = center.y + pairVertices[0].y;
+                pairVertices[0].z = vertexZ;
+                ++pairVertices;
                 v = vStep + v;
                 angle = AddAngles(angle, angleStep);
-                pairVertices += 2;
-            } while (--remaining != 0);
+            } while (--left != 0);
         }
 
         // Close the strip by copying the first pair with the final V values.
@@ -2851,6 +2856,7 @@ AnmVmUpdateAfterScript:
         if (remaining > 0)
         {
             const float vertexZ = (float)(center.z + 0.0);
+            int left = remaining;
             do
             {
                 pairVertices[0].color = vertexColor;
@@ -2861,19 +2867,20 @@ AnmVmUpdateAfterScript:
                 pairVertices[0].x = center.x + pairVertices[0].x;
                 pairVertices[0].y = center.y + pairVertices[0].y;
                 pairVertices[0].z = vertexZ;
+                ++pairVertices;
 
-                pairVertices[1].color = vertexColor;
-                pairVertices[1].reciprocalW = 1.0f;
-                pairVertices[1].u = textureScrollX + textureRect[0][2];
-                pairVertices[1].v = textureScrollY + v;
-                pairVertices[1].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
-                pairVertices[1].x = center.x + pairVertices[1].x;
-                pairVertices[1].y = center.y + pairVertices[1].y;
-                pairVertices[1].z = vertexZ;
+                pairVertices[0].color = vertexColor;
+                pairVertices[0].reciprocalW = 1.0f;
+                pairVertices[0].u = textureScrollX + textureRect[0][2];
+                pairVertices[0].v = textureScrollY + v;
+                pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
+                pairVertices[0].x = center.x + pairVertices[0].x;
+                pairVertices[0].y = center.y + pairVertices[0].y;
+                pairVertices[0].z = vertexZ;
+                ++pairVertices;
                 v = vStep + v;
                 angle = AddAngles(angle, angleStep);
-                pairVertices += 2;
-            } while (--remaining != 0);
+            } while (--left != 0);
         }
     }
 

@@ -504,9 +504,49 @@ without the diagnostic caller or its stub services.
 
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 
-JP TH128 v1.00a, `AnmVm::Update` `0x00459D90`, VC10 RTM `/GL`, canonical
-`anm-vm-update-frame` context. **13,600/13,604 B is only the extent.** The
-whole owner differs throughout:
+**Current state (2026-12-10, source m4c): not exact.**
+
+`score.sh` puts the normalized code-only diff at 105 lines (raw 401), down
+from 825 lines in 323 blocks normalized (3,804 raw) at the start.
+
+Settled, so do not reopen:
+- VM in EDI, the cursor split into ESI, prologue `push ebx/esi/edi`;
+- the `0xEC` frame (n53);
+- the real callees: Mode1, both `fsincos` setters, `StartEffect10` and the
+  `IbInterp<IbInt3>::Step` color step;
+- the unary/binary case shapes;
+- the late advance path that places the wait/hold chain after case 75;
+- case 63's compare order;
+- effect 9/A loops that write one vertex at a time with a separate `left`
+  counter.
+
+Open, largest first:
+1. The -1/1/2 return block. It lands after case 75 instead of after case 39,
+   which costs about 30 lines. The target has one shared advance, which
+   suggests an early and a late advance copy that cross-jumping later merged.
+2. The effect tails:
+   - canonical x87 operand order in the center sums;
+   - effect A's geometry mode takes EBX instead of ESI, which pushes
+     `count`/`pairVertices` off EBX.
+3. The condition block's extra 16-byte padding, and the missing padding at
+   the scan loop and at effect A's start and inner loop. All of it follows
+   from the loop structure plus offsets.
+4. Scattered x87 operand orders: rotation X, scale Y, scroll X, position Z
+   and case 75's chain.
+5. Smaller items:
+   - case 113 keeps the constant 4 in EBX;
+   - argument order for `SpawnChildVm` in cases 88 and 96;
+   - load order in case 83;
+   - copy registers in case 63's timer copy.
+
+Item 4 cannot be steered from source order (see "Loop alignment, loop ends
+and operand order" below). The paragraphs that follow are a chronological
+log. Statements in them that were later superseded are marked.
+
+**Initial state (superseded).** JP TH128 v1.00a, `AnmVm::Update` `0x00459D90`,
+VC10 RTM `/GL`, canonical `anm-vm-update-frame` context.
+**13,600/13,604 B was only the extent.** At the start the whole owner
+differed throughout:
 - the VM is in EBX, not EDI;
 - the script cursor is in EDI, not ESI;
 - the frame is `0xCC`, not `0xEC`.
@@ -643,7 +683,8 @@ The Update owner cannot be exact until these callees carry the target ABI and
 register usage, because LTCG derives Update's argument setup and its
 across-call register choices from them.
 
-**Hard blocker under the natural-source rule.** Two of Update's direct
+**Hard blocker under the natural-source rule (resolved 2026-12-09 by the
+`fsincos` exception below).** Two of Update's direct
 callees contain the original inline-assembly `fsincos`. The KB records that
 VC10 cannot emit it from C++ under `/fp:precise`, `/fp:fast` or `/Oi`.
 - Mode1 `0x0045FAD0` has no calls and never writes EAX/EBX/ESI/EDI. It takes
@@ -724,7 +765,8 @@ candidates cleared, private patch `update-cases-c10.patch` on top of
   - the spawn cases' disp32 frame slots.
 
 The frame needs the real color step: the candidate's 719 B stand-in puts its
-output at `ESP+0x74` (19 refs), while the target uses `+0x24`. Next, bind
+output at `ESP+0x74` (19 refs), while the target uses `+0x24`. Next (done in
+the following paragraph), bind
 `th128::IbInterp<IbInt3>::Step` (EAX transition, EBX output) with the real
 `ZunTimer::Increment` and `EaseTransition`, as the earlier donor experiment
 did.
@@ -789,7 +831,8 @@ on the original set of locals and their reference counts.
 - The lowest target local is `0x10` (`0x0C` is free), which suggests an
   8-byte-aligned local in the original frame.
 
-Left after the forced EDI:
+Left after the forced EDI (the frame item was later solved at n53, and the
+VM register without forcing by the real color step):
 - the `0xCC/0xEC` frame (the spawn AnmId temporaries need disp32 at `+0xC0+`;
   88/90/91/92/95 are each 3 B short);
 - the `-1/1/2` return block, which the target keeps in source order;
@@ -894,14 +937,17 @@ Other n53 fixes:
   shared count writeback. Both are now byte-identical apart from addresses.
 
 Effect A still needs the geometry mode in ESI and `count`/`pairVertices` in
-EBX. ChoosePhysReg live range `0x9B` is the mode. Forcing it to ESI
-(`RA_FORCEID=9b:7` in `ra.gdb`) works. Naturally it takes EBX because of a
-+400 ESI penalty from the ESI-only range `0xA9`, which is not identified
+EBX (still open at m4c). At n53, `ChoosePhysReg` live range `0x9B` was the
+mode. Live-range ids change with every source edit, so find the mode again
+in a fresh `ra.gdb` trace before forcing. Forcing it to ESI
+(`RA_FORCEID=<id>:7`) worked. Naturally it took EBX because of a +400 ESI
+penalty from an ESI-only range (`0xA9` at n53), which is not identified
 yet. Operand order of the x87 adds in effect A does not follow source
 order: reversing every sum is byte-identical.
 
-The code-only normalized diff is 270 lines (`score.sh`). The 87 lines after
-`+0x3341` are the jump tables decoded as code.
+At n53 the code-only normalized diff was 270 lines (`score.sh`; 105 at m4c).
+`score.sh` stops at `+0x3341`: the lines after it are the jump tables
+decoded as code.
 
 **Why the candidate moves the -1/1/2 return and the wait/hold block
 (2026-12-10).** Layout is C2's block order, not source order:
@@ -953,8 +999,10 @@ Placing it there needs two changes:
   AnmVmUpdateLoopTop;`, with `AnmVmUpdateLoopTop:` placed just before the
   `while`.
 
-The script loop's end is then the first latch, after case 75, and the chain
-lands there.
+The script loop's end is then the early advance placed after case 75, and the
+chain lands there. Why that latch becomes the end is the irreducible-loop
+rule under "Loop alignment, loop ends and operand order" below: the
+`goto LoopTop` edge sits in the skipped first slot of the predecessor list.
 
 | Variant | Normalized code-only diff |
 |---|---|
@@ -1076,6 +1124,27 @@ Commutative x87 operand order in VC10:
   None is kept.
 - Probe sources are in `.analysis/anm-update-ra/cprobe/`, built with
   `scripts/compile-probe.sh`.
+
+**Effect strip loops write one vertex at a time (m2–m4c, 149 → 105).**
+
+Effects 9 and A now take TH11's `EmitStripPair` shape:
+- Each loop writes `pairVertices[0]` and does `++pairVertices`, twice per
+  iteration. Before, it wrote `[0]`/`[1]` and did `+= 2`.
+- VC10 then folds the two increments into the target's mid-vertex
+  `add ebx, 0x38` / `[ebx - 0x1c]` addressing.
+- The loop runs on a separate counter inside the `if`:
+  `int left = remaining; do { … } while (--left != 0);`. The target spills it
+  to `[esp + 0x14]` after the `jle`, and its `dec`/`jne` tail matches.
+- A `for (left = n; left > 0; --left)` loop instead compiles to a `test`/`jg`
+  tail (123).
+- Effect 9's colour is `(flags & 0x30000) != 0 ? secondaryColor : color`, as
+  in effect A (m2).
+
+Remaining differences in these tails:
+- canonical x87 operand order;
+- effect A's mode in EBX instead of ESI, which moves `count`/`pairVertices`
+  off EBX;
+- the padding at effect A's start.
 
 Integer compares do follow source order. Case 63's scan now reads
 `waitFrame == ReadInstructionInteger(marker, 8)`, which matches

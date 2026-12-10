@@ -106,7 +106,10 @@ What blocks the rest:
   (`.analysis/claude-wave/AsciiScreenDraw.pack4.hpp`).
 - **fsincos polar helpers** (`0x0040CF80` and seven twins) and everything that
   calls them, e.g. `DrawRing` `0x00462ED0`, whose only difference is a color
-  reload across `SetPolar`.
+  reload across `SetPolar`. Since 2026-12-09, `AGENTS.md` allows the original
+  minimal `fsincos` `__asm`; the 32 B `SetPolar`/`SetPolarForUpdate` copies
+  (`0x00463700`, `0x0045E010`) are exact that way. These helpers are not yet
+  retried.
 - **Receiver or register choice:**
   - sound-test panel init/Create, `.analysis/claude-wave/SoundTestPanelCtor.init-draft.*`;
   - the `CStreamingSound` pair `0x0046D6A0`/`0x0046D8B0`;
@@ -154,7 +157,7 @@ Workflow used for new units (repository scripts only):
 
 | Unit | Last comparison and next useful lead |
 | --- | --- |
-| `anm-vm-update-frame` | Callees are now real: Mode1 and both `fsincos` setters are exact, StartEffect10 is 764/764 B, and the color step is the exact `IbInterp<IbInt3>::Step`. C2 now picks the target registers by itself (VM in EDI, cursor split into ESI). Raw diff 3,804 → about 1,550 lines; 27 cases differ, plus the frame (`0xC4` against `0xEC`). Next: the stack-color set (`RA_STACK=1 .analysis/anm-update-ra/ra.py`, `slotmap.py`), then the scratch-register rotation from case 63 onward. Measure with `.analysis/anm-update-ra/expn.sh`. [Findings](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09). |
+| `anm-vm-update-frame` | **Not exact.** Source m4c (`src/AnmVmScript.cpp`) has a normalized code-only diff of **105** lines and 401 raw (`.analysis/anm-update-ra/score.sh`). Solved: the VM/cursor registers, the `0xEC` frame, the real callees, the case shapes, the late advance path, and the effect 9/A strip loops. Open, largest first: (1) the -1/1/2 return block lands after case 75 instead of after 39 (~30 lines; `LgRemoveBreakBlocks1` moves it together with the wait/hold chain, see `lpe4.gdb`); (2) effect A's mode takes EBX instead of ESI, plus canonical x87 operand order in the center sums; (3) the condition block's extra loop padding from the `goto LoopTop` structure; (4) x87 orders that source order cannot steer; (5) small schedules (113, 88/96, 83, 63). Kit and commands: [`.analysis/anm-update-ra/README.md`](../.analysis/anm-update-ra/README.md). [Current state and findings](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09). |
 | `ecl-run-main` / `ecl-run-call-sub` | **7,141/7,453 B** and **680/677 B** in `build/match-linked/EclRunMainCaller`; private consumers in `build/wip/ecl-guarded-operands-consumers`. Recover Run's local alignment and opcode 72's false edge; preserve 54/61 push classes and CallSub's matching 105 B checked-frame suffix. [Proof](KNOWLEDGE_BASE.md#callsub-builds-the-root-frame-before-entering-the-operand-loop). |
 | `enemy-frame-update` | **4,526/4,609 B**, 22/135 positioned fields in `build/wip/core-motion-ellipse-axis-consumers/EnemyFrame`. Recover the position output scratch without widening the `0x54` frame; keep both EAX motion calls, rectangle snapshot and exact ComposePosition. [Proof](KNOWLEDGE_BASE.md#the-mesh-rectangle-uses-a-position-snapshot). |
 | `bullet-ex-process-commands` / `bullet-shoot-single` | **3,796/3,680 B** and **2,200/2,196 B** in `build/wip/enemy-dispatch-polar-publication-consumers/BulletCommands`. Shoot-one's **2,196/2,196 B** in `EnemyExtension` is a different context. EX still needs local alignment and two distinct turn normalizations. [Bullet notes](../.analysis/bullet-ex-dispatch/NEXT.md). |
@@ -177,7 +180,8 @@ receipts in `build/match-linked/`, `.analysis/` evidence, and one archive,
 4,411 superseded binaries, PDBs and objects, checked against
 `.analysis/handoff-2026-12-07-final/archive.sha256`. The older retired
 archives (2026-12-02..07) were unreferenced and have been deleted, and
-`build/wip/` was cleared. Restore only needed members, without replacing
+`build/wip/` was cleared (again on 2026-12-10, removing the ANM Update
+experiment builds). Restore only needed members, without replacing
 anything present:
 
 ```bash
