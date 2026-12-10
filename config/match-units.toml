@@ -34511,7 +34511,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
+support_sources = ["src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -34899,7 +34899,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
+support_sources = ["src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/EnemyFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EnemyFrameProbe@4"
@@ -37643,7 +37643,7 @@ linkages = [
 frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
-support_sources = ["probes/core-motion-position-context.cpp"]
+support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/CoreMotionPosition"
 profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "CoreMotionPositionProbe@8"
@@ -37672,7 +37672,7 @@ linkages = [
 frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
-support_sources = ["probes/core-motion-position-context.cpp"]
+support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/CoreMotionPosition"
 profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "CoreMotionPositionProbe@8"
@@ -37701,7 +37701,7 @@ linkages = [
 frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
-support_sources = ["probes/core-motion-position-context.cpp"]
+support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/CoreMotionPosition"
 profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "CoreMotionPositionProbe@8"
@@ -37716,6 +37716,19 @@ linkages = [
   { offset = 71, type = "REL32", symbol = "_floor", target = 0x48fdf0 },
   { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
 ]
+
+[units.core-motion-from-polar]
+artifact_kind = "linked-pe"
+source = "src/CoreMotionPolar.cpp"
+support_sources = ["src/CoreMathHelpers.cpp", "probes/core-motion-position-context.cpp"]
+output_dir = "build/match-linked/CoreMotionPolar"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CoreMotionPositionProbe@8"
+functions = ["CoreFloat2::FromPolar"]
+symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z"
+target_address = 0x0046C1F0
+size = 32
+linkages = []
 
 [units.card-effect-manager-update]
 frontier = true # Complete source frontier; strict extent and field offsets differ

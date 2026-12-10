@@ -1997,6 +1997,7 @@ Vec2LengthSq,0x0046C0C0,function
 ShortestAngleDifference2,0x0046C0E0,function
 Ew1bAdvanceAngle,0x0046C150,function
 CoreMotionState::QuantizePosition,0x0046C180,function
+CoreFloat2::FromPolar,0x0046C1F0,function
 MultiplyFloatPtr,0x0046C210,function
 DecTimeScaleRef,0x0046C230,function
 Stub46C240,0x0046C240,function

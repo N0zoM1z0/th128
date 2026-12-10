@@ -537,6 +537,7 @@ ChainElem::`scalar deleting destructor'
 ChainElem::~ChainElem
 ClearKeyboardState
 CoreChecksumWords
+CoreFloat2::FromPolar
 CoreMotionState::ApplyPosition
 CoreMotionState::QuantizePosition
 CoreMotionState::StepPosition

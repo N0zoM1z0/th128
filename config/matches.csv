@@ -1782,6 +1782,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046C0C0,Vec2LengthSq,27,exact,100.00,core-math-vec2-length-sq,Cold pinned VC10 /GL linked-PE replay; complete 27-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C0E0,ShortestAngleDifference2,99,exact,100.00,core-math-shortest-angle-diff2,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.
 0x0046C150,Ew1bAdvanceAngle,40,exact,100.00,engine-wave-1b-advance-angle,linked-pe cold replay exact match (40B)
+0x0046C1F0,CoreFloat2::FromPolar,32,exact,100.00,core-motion-from-polar,Cold VC10 RTM /GL full 32-byte primary PDB contribution and exhaustive zero-field replay with zero differences; real support body also matches in CoreMotionPosition and EnemyFrame.
 0x0046C210,MultiplyFloatPtr,18,exact,100.00,core-math-multiply-float-ptr,Cold pinned VC10 /GL linked-PE replay; complete 18-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C230,DecTimeScaleRef,4,exact,100.00,core-math-dec-time-scale-ref,Cold pinned VC10 /GL linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C240,Stub46C240,1,exact,100.00,core-math-stub-46c240,Cold pinned VC10 /GL linked-PE replay; complete 1-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

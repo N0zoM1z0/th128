@@ -2141,6 +2141,28 @@ frame but added 39 bytes and did not improve field positions.
 [Scope](../.analysis/enemy-frame-g62/sampled-affected.log) ·
 [Scratch controls](../.analysis/enemy-frame-g62/scratch-lanes.log).
 
+### Motion callers use the real polar leaf
+
+JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
+uses ECX and two stack arguments. Its 32-byte contribution matches in
+`CoreMotionPolar`, with zero linked fields. The original `FSINCOS` writes
+cosine times radius first, then sine times radius, and returns with `RET 8`.
+Seven calls in five owners identify this entry separately from ECL's
+otherwise byte-identical `FromAngle`.
+
+The outlined `CoreMotionPosition` context now resolves both calls in
+`StepPosition` and both in `ApplyPosition` to code rather than an anchor.
+Those owners remain **362/398 B** and **335/373 B** with all 14 identities
+apiece; the quantizer is **86/99 B** with five identities. The original
+Step/Apply 64-byte alignment is still missing. The cold Frame join leaves
+both Frame contributions unchanged over all ordinary bytes and positioned
+bindings; it is a dependency improvement, not an Update match. Only these
+three contexts were built.
+[Target and callers](../.analysis/core-motion/ellipse-axis-target.txt) ·
+[Strict leaf proof](../.analysis/enemy-frame-g62/polar-strict.log) ·
+[Caller fields](../.analysis/enemy-frame-g62/polar-canonical-motion-fields.log) ·
+[Frame parity](../.analysis/enemy-frame-g62/polar-canonical-frame-fields.log).
+
 ### Orbital motion scales the local X lane before rotation
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `CoreMotionState::StepPosition` and

@@ -2193,7 +2193,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046C0E0,0x0046C142,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0046C0E0..0x0046C142 (99 bytes) ends with ret; then padding-then-start 0x0046C150
 0x0046C150,0x0046C177,reviewed,high,engine-wave-1b-advance-angle-boundary,0x0046c150:40
 0x0046C180,0x0046C1E2,reviewed,high,core-motion-quantize-position-boundary,"Full 0x0046C180..0x0046C1E2; exactly two calls from motion StepPosition/ApplyPosition, no interior entry, thirteen following INT3 bytes. .analysis/core-motion/related-review.txt"
-0x0046C1F0,0x0046C20F,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x0046C1F0..0x0046C20F (32 bytes) ends with ret; then adjacent-start 0x0046C210
+0x0046C1F0,0x0046C20F,reviewed,high,core-motion-from-polar-boundary,"Complete 32-byte owner, seven call sites in five owners, no external interior references, distinct following entry."
 0x0046C210,0x0046C221,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0046C210..0x0046C221 (18 bytes) ends with ret; then padding-then-start 0x0046C230; WEAK: no call, jump, pointer or vtable reference found"
 0x0046C230,0x0046C233,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046C230..0x0046C233 (4 bytes) ends with ret; then padding-then-start 0x0046C240; WEAK: no call, jump, pointer or vtable reference found"
 0x0046C240,0x0046C240,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x0046C240..0x0046C240 (1 bytes) ends with ret; then padding-then-start 0x0046C250; WEAK: no call, jump, pointer or vtable reference found"
