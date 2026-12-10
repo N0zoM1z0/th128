@@ -164,7 +164,10 @@ Workflow used for new units (repository scripts only):
 `anm-vm-effect10-start` is exact (764 B, 46 fields). The latest callback
 change preserves it in the cold registration context. The interpreter
 context was cold-built after the callback change; the strict extent
-failure and its 460-field census are unchanged.
+failure and its 460-field census are unchanged. A private interpreter
+link reproduces the real child-ID resolver and its manager lookup, without
+fixing Update's layout. The maintained interpreter still uses its local
+resolver.
 
 | Unit | Last comparison and next useful lead |
 | --- | --- |

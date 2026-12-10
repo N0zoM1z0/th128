@@ -1278,11 +1278,35 @@ both position and destination. A nested switch for strip modes 13/14
 also reaches 13,604 B, with 16 matching fields and the wrong mode/pointer
 registers. Rereading the mode directly from `flags` at the second test
 gets 58 coincident fields by moving earlier code but adds a mask and
-still has the wrong registers and extent (13,596 B). None is a match or
-a source change to keep.
+still has the wrong registers and extent (13,596 B). Splitting case 67's
+initialized and inactive advances recovers 13,604 B only with the wrong
+bindings (at most 16 positioned fields); its best-ordered version keeps
+the wait/hold chain but still puts completion after case 75 instead of 39.
+None is a match or a source change to keep.
 [Cold baseline](../.analysis/anm-frontier-g62/update-current.norm) ·
 [Latch controls](../.analysis/anm-frontier-g62/dispatch-latches.log) ·
-[Full-owner field comparisons](../.analysis/anm-frontier-g62/dispatch-strict-fields.log).
+[Full-owner field comparisons](../.analysis/anm-frontier-g62/dispatch-strict-fields.log) ·
+[Case 67 fields](../.analysis/anm-frontier-g62/mode-latch-strict.log).
+
+**The real child-ID resolver can stay exact inside Update's link.** The
+script-local duplicate emits 15 B because singleton specialization makes
+`GetVmById` load its own manager. In a private VC10 `/GL` link, route both
+child results to `AnmHelpers::ResolveVmIdPtr` and include the maintained
+`GetVmPosById` (`0x004676F0`), which takes a dynamic manager. The whole
+support contributions match: resolver **21 B / 2 fields**, lookup
+**89 B / no fields**, and position accessor **31 B / 1 field**. Making the
+position accessor reachable from the test entry gives the same result.
+Both interpreter calls still take the ID pointer in ESI, and Update still
+emits **13,592 B / 460 fields**; the result does not fix either call offset.
+
+The full `AnmHelpers.cpp` join first fails on the legacy unresolved
+`BindAnmFileKeepState` spelling. Pointing those three private wrapper
+calls to the existing `th128::BindVmScriptKeepState` and linking
+`AnmBindKeepState.cpp` recovers the same support matches. Keep the join
+private: changing either shared TU reaches many exact contexts and no
+main-owner improvement was demonstrated.
+[Isolated support proof](../.analysis/anm-frontier-g62/id-support-proof.log) ·
+[Full provider proof](../.analysis/anm-frontier-g62/update-full-id.log).
 
 **Child spawn copies one shared registration result, not four.** The
 266-byte `AnmResource::SpawnChildVm` (`0x00467220`) has five callers, all
@@ -12805,8 +12829,13 @@ load the position lanes in the opposite order. No exact credit yet.
   range 9 lands in EBX and radius range `0x36` in ESI. Index triples
   recover ESI payload and EBX radius, plus all four target wrap loops.
 - Name the center's Z inputs and the perimeter V addition's two inputs;
-  V still reads `uvDeltaU`, as the target does. Simply simplifying the Y
-  sum or switching its operands does not solve the two residual pairs.
+  V still reads `uvDeltaU`, as the target does. Naming Y references instead
+  of values fixes both center Y pairs but commutes three UV additions. The
+  best private UV compensation leaves just the perimeter U pair at
+  `+0x104`, eight bytes instead of the maintained four. Changes confined
+  to that U expression did not fix it.
+  [Coupled operand controls](../.analysis/anm-frontier-g62/uv-after-y.log) ·
+  [Perimeter U controls](../.analysis/anm-frontier-g62/frame-final-u.log).
 
 All 109 affected existing exact units still pass (104 linked, 5 COFF).
 [Cold whole-owner comparison](../.analysis/anm-frontier-g62/cold-callback.json) ·
