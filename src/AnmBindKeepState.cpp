@@ -17,7 +17,9 @@ void __stdcall BindVmScriptKeepState(AnmVm *vm, AnmResource *resource, int scrip
     {
         vm->flags |= 8U;
         vm->flags ^= 0x400U;
-        vm->scaleX *= -1.0;
+        // Naming the binary64 intermediate recovers this owner's aligned frame.
+        const double reflected = vm->scaleX * -1.0;
+        vm->scaleX = (float)reflected;
     }
 
     const unsigned short defaultFlags = 7;

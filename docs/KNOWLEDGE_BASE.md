@@ -21489,6 +21489,19 @@ call-and-return sequence. The 5B tail entry has unresolved origin.
 [wrapper replay](../.analysis/anm-interrupt-update/keep-wrapper-canonical.log),
 [body rejection](../.analysis/anm-interrupt-update/keep-state-frontier-reject.log).
 
+**Name the binary64 reflection result to recover the binder's aligned
+frame.** VC10 RTM emits 300 B, up from 291 B, with `push ebp` and
+`and esp,-8`. Using a named input or multiplier gives the same result;
+merely joining the real Update and ID providers does not align it. The
+owner remains a frontier: `PUSH ECX` and the EBX save are missing from
+the prologue, the sentinel still has two immediate stores, and the four
+linkage offsets differ (`+0x4C/+0xF8/+0x117/+0x11C` instead of
+`+0x4E/+0xF7/+0x116/+0x11B`). The three exact wrappers retain their
+complete matches.
+[Cold comparison](../.analysis/anm-frontier-g62/keep-state-aligned-cold.diff) ·
+[Scoped wrappers](../.analysis/anm-frontier-g62/keep-state-aligned-cold.log) ·
+[Field diagnostics](../.analysis/anm-frontier-g62/keep-state-align-strict.log).
+
 ## World render-list update uses the full scratch capacity
 
 TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: the 229B world update
