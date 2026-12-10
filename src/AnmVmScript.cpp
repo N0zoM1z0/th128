@@ -2072,8 +2072,9 @@ AnmVmUpdateWaitScan:
         transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
         transition.values[2] = 0.0f;
         transition.values[3] = 0.0f;
-        transition.mode = op.mode;
+        const unsigned int mode = op.mode;
         transition.values[0] = textureOffsetY;
+        transition.mode = mode;
         transition.values[1] = goal;
         ResetScalarTransitionTimer(&transition);
         goto AnmVmUpdateLateAdvance;
