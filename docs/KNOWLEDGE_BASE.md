@@ -20743,21 +20743,25 @@ uses the fifth difficulty record and only the first score. The last digit
 is stored separately as a signed byte. The selection and inlined world/UI
 lookup are owned by this function, not by the visibility helpers.
 
-The maintained [source](../src/TitleRouteMenu.cpp) uses the real child-vm
-and manager methods. The first cold link is **4,063/3,951 B**, with 26 of
-29 field identities; it rejects strict extent. A manager snapshot cuts the
-initial 4,127 B preview to 4,063 B. The remaining three missing fields are
-rank rereads: C2 keeps one load across all four difficulty filters. The
-original also reserves `0x18` bytes instead of the candidate's `0x14`.
-Using a separate countdown as in the target in one or both score loops
-emits 4,079 B; it is a control, not a retained change.
-In this link, the complete child sprite, show, hide and manager lookup
-providers agree after replaying all of their fields (113/99/99/89 B;
-4/2/2/0 fields). The legacy untracked `TitleRouteDisplay` probe uses fake
-helpers and was not used or added.
+The maintained [source](../src/TitleRouteMenu.cpp) is **exact: 3,951 B,
+29 linked fields, zero differences** in the cold VC10 RTM `/GL` real route
+caller cohort. That cohort restores the three rank rereads lost in the
+standalone link (4,063 B). Each row advances its script and counts down
+from eight, restoring the `0x18` frame. Typed score entries (`0x140` B)
+in paired banks (`0xCD8` B per pair, starting at file offset `0x18`) give
+C2 the target scalar index and a fresh score-file base at each use;
+caching the entry across sprite calls loses the rereads.
+
+With typed banks and a shared countdown the whole owner had just ten
+ordinary byte deltas. The C2 stack trace shows why: two separately named
+scores each have three references and share the last color (`EBP-0x18`),
+while one six-reference countdown lands at `-0xC`. Reuse the score across
+both rows but give each row its own countdown. This puts the score at
+`-0xC` and the countdowns at `-0x18`, keeping rank and its scaled index at
+`-0x10/-0x14`.
 [Attested span](../.analysis/title-large-owner-g62/target.txt) ·
-[Cold diff](../.analysis/title-large-owner-g62/cold-owner.norm) ·
-[Whole-field and provider diagnostic](../.analysis/title-large-owner-g62/cold-fields.log).
+[Read-only C2 slot trace](../.analysis/title-large-owner-g62/refresh-slot-trace.log) ·
+[Strict result](../.analysis/title-large-owner-g62/refresh-exact.json).
 
 The real caller `UpdateTitleMode8` (`0x00449FE0`) is now maintained in
 `src/TitleRouteSelect.cpp`. The update loads the route from the saved
@@ -20774,11 +20778,13 @@ by count and all external identities, but only three positioned fields.
 The title comes in EAX and then lives in EDI rather than target ESI.
 The factory call specializes away constant arguments (`50/79 B` for
 `ScreenEffect::Create`); `AnmResource::CreateVm` is `363/364 B`.
-The same link brings the refresh to **3,935/3,951 B** with all 29 external
-identities, including the three rank loads missing from the standalone
-link. Keep the real caller cohort for diagnosing that owner; the standalone
-recipe has not changed. The two existing exact `TitleFrame.cpp` consumers
-(`title-frame-callback`, `title-help-page`) passed their scoped cold replay.
+The initial caller link brought the refresh to **3,935/3,951 B**. Its exact
+recipe now uses that same call graph with `TitleRouteMenu.cpp` primary.
+Sprite, show, hide and manager lookup providers independently agree in
+that image (113/99/99/89 B, 4/2/2/0 fields). The two existing exact
+`TitleFrame.cpp` consumers (`title-frame-callback`, `title-help-page`)
+passed the earlier scoped replay when the caller was introduced; their
+inputs do not include `TitleRouteMenu.cpp`.
 [Route code](../.analysis/title-large-owner-g62/route-owner-code.txt) ·
 [Tables](../.analysis/title-large-owner-g62/route-owned-tables.txt) ·
 [Whole-cohort proof](../.analysis/title-large-owner-g62/route-cohort-proof.log) ·

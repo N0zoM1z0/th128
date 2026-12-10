@@ -44014,14 +44014,13 @@ linkages = [
 ]
 
 [units.title-refresh-route-display]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleRouteMenu.cpp"
-support_sources = ["probes/title-route-menu-context.cpp", "src/TitleChildVm.cpp", "probes/title-child-vm-context.cpp", "probes/opus-wave06-context.cpp", "src/OpusWave06.cpp", "src/AnmManager.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/ZeroCallMedium8.cpp", "probes/zero-call-medium8-context.cpp"]
-support_profiles = { "src/ZeroCallMedium8.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/zero-call-medium8-context.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleMusicRoom.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteSelect.cpp", "src/TitleChildVm.cpp", "src/OpusWave06.cpp", "src/ZeroCallMedium8.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayInitBatch.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/ZeroCallMedium8.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleRouteMenu"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "TitleRouteMenuProbe@4"
+entry = "TitleDifficultyProbe@20"
 functions = ["th128::RefreshTitleRouteDisplay"]
 symbol = "?RefreshTitleRouteDisplay@th128@@YGHPAUTitleMenuChildVms@1@@Z"
 target_address = 0x0044A440
