@@ -1628,15 +1628,19 @@ inputs are read directly from the default camera at `0x004D3168` and
 two distinct branches. All successful paths submit with flag 2, which
 preserves the colors just written to the quad.
 
-A private dispatcher/Projection/Fog join reaches **1,672/1,868 B** with
-inlined channel modulation. Its `0x2C` local reservation is right but
-still EBP-based without the target's `AND ESP,-8`; integer conversion and
-slot ordering differ. `short` or byte casts do not change this build, and
-widening the square-root input changes code without recovering alignment.
-No fog source or exact claim was promoted.
+In the private dispatcher/Projection/Fog join, the default camera at
+`0x004D306C` stores B/G/R at `+0x104/+0x108/+0x10C`, immediately after the
+range pair. Removing the draft's extra word at `+0x104` fixes all three
+channel bindings. The word-sized saturation variant is **1,680/1,868 B**
+with all 46 external identities and five local table fields, none at the
+target offset. Its `0x2C` reservation is EBP-based; `double` fade emits
+1,652 B and does not restore `AND ESP,-8`. The translated builder and its
+exact wrapper retain their standalone shape in both joins. Keep this
+work private until the dispatcher ABI can be updated and its affected
+exact contexts replayed (`AnmDraw.cpp` is shared by 55 such contexts).
 [Target instructions](../.analysis/anm-view-owner-next/460270-prefix.txt) ·
-[Table and address fields](../.analysis/anm-view-owner-next/fog-full-fields.txt) ·
-[Private build controls](../.analysis/anm-view-owner-next/fog-shapes.log).
+[Target fields](../.analysis/anm-view-owner-next/fog-full-fields.txt) ·
+[Corrected RGB field audit](../.analysis/anm-view-owner-next/projected-stack/fog-camera-rgb.log).
 
 ## ANM Update's script cursor splits the three effect allocations
 
