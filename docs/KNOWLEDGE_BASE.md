@@ -944,8 +944,9 @@ mode. Live-range ids change with every source edit, so find the mode again
 in a fresh `ra.gdb` trace before forcing. Forcing it to ESI
 (`RA_FORCEID=<id>:7`) worked. Naturally it took EBX because of a +400 ESI
 penalty from an ESI-only range (`0xA9` at n53), which is not identified
-yet. Operand order of the x87 adds in effect A does not follow source
-order: reversing every sum is byte-identical.
+yet in that source state. The m4c trace below identifies a different
+and directly observed interference. Operand order of the x87 adds in
+effect A does not follow source order: reversing every sum is byte-identical.
 
 At n53 the code-only normalized diff was 270 lines (`score.sh`; 105 at m4c).
 `score.sh` stops at `+0x3341`: the lines after it are the jump tables
@@ -1167,6 +1168,47 @@ uses the script-local body; the general `IbInterp<IbInt3>::Step` and the
 script-local interpolators do not all have exact linked callees.
 [Scoped cold build and comparisons](../.analysis/anm-update-g62/canonical-angles.log) ·
 [Provider diagnostic](../.analysis/anm-update-g62/angle-provider-bodies.txt).
+
+**Effect A's vertex pointer is colored before its mode.** The m4c C2 tuple
+trace maps `0x81` to the mode compared to 9, 13, and 14, and `0x92` to the
+Effect A pointer passed to both `SetPolarForUpdate` sites. Before choosing
+`0x92`, C2 reports `0x81` as a neighbor with `{EBX, ESI}`. The pointer is
+colored first (`0x209` weight vs `0x3A`), picks ESI on a 0/0 tie, and when
+C2 reaches the mode only EBX is admissible. Do not chase the stale +400
+ESI-penalty hypothesis from n53 in this build. The target reuses EBX:
+first for the count across `NormalizeAngle`, then for the vertex pointer,
+while the mode and later color occupy ESI. Merely sharing the pointer's
+source declaration between strips leaves the result unchanged. Converting
+`count - 1` before loading `extraData` lets C2 reuse one register and removes
+the count spill/reload across `NormalizeAngle` (105 → 103 normalized lines),
+but C2 reuses ESI instead of EBX. Keep this scheduling control private until
+the register choice is fixed.
+[Read-only tuple and coloring trace](../.analysis/anm-update-ra/g62-mode-map-gdb.log) ·
+[Pointer controls](../.analysis/anm-update-g62/pointer-order.log).
+
+Explicit `do` and `if` dispatch headers, exchanging the early and late
+latches, and moving the late-advance cut as early as case 86 did not improve
+on m4c. Moving only the failed comparisons to the late path leaves the 105
+normalized differences. An explicit shared `return 1` label moves other
+layout but misses the target (116). Keep those rewrites private.
+[Loop controls](../.analysis/anm-update-g62/loops.log) ·
+[Uncapped diagnostic counts](../.analysis/anm-update-g62/uncapped.log).
+
+**Child spawn copies one shared registration result, not four.** The
+266-byte `AnmResource::SpawnChildVm` (`0x00467220`) has five callers, all
+in Update. Its prefix through `BindVmScript` has the same instruction
+shape in the 293-byte m4c link. Later, the target keeps the parent in EDI
+and reuses `[EBP+0x10]` (the parent argument's original slot) for the hidden
+registration result. All four registration functions take the child in
+EBX and that result pointer on the stack; all four paths join before
+loading `[EAX]` and publishing the ID through `[EBP+8]`. In the candidate,
+the head callees take EDI and the result pointer in EAX, and VC10 duplicates
+the copy across the paths. A nested conditional expression recovers one
+copy but still has the wrong callee ABI, extra stack slots and a different
+lock-exit schedule even at 265/266 B. Recover the head providers' natural
+return ABI before tuning this factory or compensating in Update's callers.
+[Attested owner](../.analysis/anm-update-g62/child-span.txt) ·
+[Nearest-width diagnostic](../.analysis/anm-update-g62/head-first.diff).
 
 ## ANM wait scan belongs inside the script loop
 
