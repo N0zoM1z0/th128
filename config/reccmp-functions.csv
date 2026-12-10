@@ -1397,6 +1397,7 @@ th128::UpdateTitleMode4,0x00448A20,function
 th128::Tc1UpdateDigitSprites,0x00448D90,function
 CblSwapKey,0x004496F0,function
 th128::UpdateTitleMode5,0x00449CE0,function
+th128::UpdateTitleMode8,0x00449FE0,function
 th128::RefreshTitleRouteDisplay,0x0044A440,function
 TaRet1_44B3B0,0x0044B3B0,function
 TaRet1_44B3C0,0x0044B3C0,function

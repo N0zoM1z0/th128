@@ -20759,6 +20759,31 @@ helpers and was not used or added.
 [Cold diff](../.analysis/title-large-owner-g62/cold-owner.norm) ·
 [Whole-field and provider diagnostic](../.analysis/title-large-owner-g62/cold-fields.log).
 
+The real caller `UpdateTitleMode8` (`0x00449FE0`) is now maintained in
+`src/TitleRouteSelect.cpp`. The update loads the route from the saved
+pair index, creates four ANM VMs, and refreshes the display on entry and
+on a changed choice. Confirm schedules a 14-frame cleanup and a
+24-frame stage handoff; cancel waits six frames and returns to difficulty
+select. Both paths publish twice the menu index as the saved route.
+The 1,116 B target includes both DWORD tables (5 and 7 entries). Its
+caller takes the title in EAX and the handler returns one, so the frame
+binding uses the actual integer return signature.
+
+The real-dispatcher cold link gives **1,096/1,116 B** with all 78 fields
+by count and all external identities, but only three positioned fields.
+The title comes in EAX and then lives in EDI rather than target ESI.
+The factory call specializes away constant arguments (`50/79 B` for
+`ScreenEffect::Create`); `AnmResource::CreateVm` is `363/364 B`.
+The same link brings the refresh to **3,935/3,951 B** with all 29 external
+identities, including the three rank loads missing from the standalone
+link. Keep the real caller cohort for diagnosing that owner; the standalone
+recipe has not changed. The two existing exact `TitleFrame.cpp` consumers
+(`title-frame-callback`, `title-help-page`) passed their scoped cold replay.
+[Route code](../.analysis/title-large-owner-g62/route-owner-code.txt) ·
+[Tables](../.analysis/title-large-owner-g62/route-owned-tables.txt) ·
+[Whole-cohort proof](../.analysis/title-large-owner-g62/route-cohort-proof.log) ·
+[Exact caller scope](../.analysis/title-large-owner-g62/route-caller-exact-replay.log).
+
 ## Enemy integer variables have a separate 92-entry dispatch
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `Enemy::GetIntVar`

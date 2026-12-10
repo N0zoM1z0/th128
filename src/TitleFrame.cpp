@@ -41,7 +41,7 @@ void UpdateTitleMode1(TitleFrameView *title);           // 0x00445E50
 int UpdateTitleMode3(TitleFrameView *title);            // 0x00446950
 int UpdateTitleMode4(TitleFrameView *title);            // 0x00448A20
 int UpdateTitleMode5(TitleFrameView *title);            // 0x00449CE0
-void UpdateTitleMode8(TitleFrameView *title);           // 0x00449FE0
+int UpdateTitleMode8(TitleFrameView *title);            // 0x00449FE0
 void __stdcall UpdateTitleMode10(TitleFrameView *title); // 0x0044C3F0
 void __stdcall UpdateTitleMode11(TitleFrameView *title); // 0x0044B680
 void UpdateTitleMode14(TitleFrameView *title);          // 0x0044D560
