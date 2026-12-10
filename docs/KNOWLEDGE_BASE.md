@@ -23999,6 +23999,43 @@ are therefore caller-side differences in this link. Replacing these
 providers would not fix a different leaf implementation.
 [Leaf comparison](../.analysis/enemy-extension-opcodes/steering-publish-next/provider-parity.txt).
 
+#### The canonical dispatcher preserves the absolute spawn and three packet arms
+
+JP v1.00a, VC10 RTM `/GL`: a fresh canonical `EnemyExtension` image
+reproduces **18,784 B**, **405/838** positioned linked fields, **72/155**
+positioned main-table destinations and the full 360 B selector. Strict
+comparison rejects the complete field set. The 362 B absolute spawn
+(`0x101`) and the 500/422/394 B packet cases (`0x25B/263/266`) agree with
+all ordinary bytes, checked branch edges and field bindings. All four
+existing exact units in this cold context pass. The earlier private
+baseline is not needed for these observations.
+
+In `0x25A`, binding the fixed offset after evaluating X and copying the
+moving origin as an aggregate leaves the depth load before `REP MOVSD`.
+Its **444/445 B** case moves the following packet cases one byte earlier,
+loses 191 positioned fields, and gains just one; `0x263` also loses its
+ordinary-byte parity. Naming the shooter before the copy contracts the
+line case to 422 or 421 B. Changing the early return does not move the
+depth load to the target side of the copy. Keep those changes private.
+
+Raw vector/word snapshots and reversed component copies in the two
+velocity setters leave the dispatcher's complete ordinary bytes, table and
+all positioned bindings unchanged, including its owner-qualified EH field.
+The variants move the setters' first store past the second load, so they
+lose the leaves' target parity without bringing back any caller reloads.
+Separately, a raw reset of the adjacent head-node links retains the generic
+insertion branch (105 B rather than 93 B); splitting the insertion into a
+separate LTCG provider emits 88 B plus a call. Neither yields the original
+119 B owner or the required stack result/EBX receiver in the 200/224 B
+screen/spatial factories. No production source is changed by these trials.
+[Canonical cases](../.analysis/enemy-dispatch-g62/baseline-cases.log) ·
+[Exact siblings](../.analysis/enemy-dispatch-g62/baseline-exact-owners.log) ·
+[Packet controls](../.analysis/enemy-dispatch-g62/line-publication.log) ·
+[Setter controls](../.analysis/enemy-dispatch-g62/steering-vel-complete.log) ·
+[Head registration](../.analysis/enemy-dispatch-g62/register-raw-links-diff.log).
+
+#### Steering publication controls
+
 Preserve the aggregate publication. Reversing `0x131`'s start/end copies
 raises ordered instruction coverage from 465 to 481 B, but worsens its
 29-byte publication block from **8 to 22** ordinary differences when

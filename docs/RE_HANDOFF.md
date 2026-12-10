@@ -44,16 +44,15 @@ support/header consumers. Check those separately when changing shared inputs.
 
 ### Enemy dispatcher and variable interface
 
-- **`enemy-extension-dispatch`**, `src/EnemyExtension.cpp`: the scoped
-  `build/wip/ecl-guarded-operands-consumers/EnemyExtension` has
-  **18,784/18,784 B**, **405/838** positioned fields and **72/155** table
-  destinations. The default `build/match-linked/EnemyExtension` receipt
-  is stale; the scoped whole-owner layout still differs. Start with the
-  saved instruction slot (`ESP+0x14` vs `+0x18`) and caller-side receiver
-  reloads in `0x135/137`, `0x138/139` and `0x141/143`. The getter and
-  setter leaves already match in the joined graph. Preserve `0x145/146`'s
-  nine relative fields, `0x12D/12F`'s 11/13, the `0x131` publication and
-  the shared 362 B `0x101` decode. [Residuals and controls](KNOWLEDGE_BASE.md#the-dispatcher-already-links-the-target-steering-leaf-bodies).
+- **`enemy-extension-dispatch`**, `src/EnemyExtension.cpp`: fresh canonical
+  `build/match-linked/EnemyExtension` has **18,784/18,784 B**, **405/838**
+  positioned fields, **72/155** table destinations, and an exact 360 B
+  selector table. Strict whole-owner comparison rejects the fields; four
+  existing exact owners in this context pass. The saved instruction is at
+  `ESP+0x14` vs target `+0x18`. The steering setter reload gaps are in the
+  caller; changing the setter copies does not recover them. Preserve the
+  `0x131` publication, the 362 B `0x101` case and the `0x25B/263/266` packet
+  cases. [Current proof and controls](KNOWLEDGE_BASE.md#the-canonical-dispatcher-preserves-the-absolute-spawn-and-three-packet-arms).
 - `0x110`'s named-result control (`build/wip/enemy-dispatch-steering-result-discard-named`)
   restores `0x114`, but shifts `0x112/113` and loses positioned fields.
   Keep it diagnostic. `0x25A` still needs the copy before the indexed
@@ -179,9 +178,9 @@ resolver.
 | `gui-dialog-execute-script` / `gui-calc` | Dialogue **6,164/6,204 B** in `build/match-linked/GuiDialogExecute`; `0x07/08` agree after rebasing. Recover the missing manager fields and `0x11` draw-argument order. Calc **5,052/5,438 B** is scoped, not a current canonical byte verdict. Consumers: `build/wip/dialogue-speaker-consumers`. [Dialogue proof](KNOWLEDGE_BASE.md#independent-speaker-resolution-restores-both-dialogue-case-bodies). |
 | `card-effect-manager-update` | **4,384/4,540 B** in `build/wip/card-effect-update-sweep-kept`; no canonical receipt yet. Keep the four radius checks, 18 grid calls, 81 B reload latch and all 20 switch-table bytes. Recover the manager/bullet/point and sweep slots before judging the third cookie exit. Both `freeze-manager-cell-overlap` and `freeze-bullet-vm-clone` are exact in their own canonical contexts. [Proof](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07) · [target landmarks](../.analysis/freeze-manager-next/NEXT.md). |
 
-At handoff, canonical receipts were current for the integer getter/distance,
-ANM Update, ECL Run/CallSub, Enemy Frame and Dialogue. In addition to
-Dispatch, receipts were stale for Bullet EX/shoot-one, GUI Calc and
+At handoff, canonical receipts were current for the dispatcher, integer
+getter/distance, ANM Update, ECL Run/CallSub, Enemy Frame and Dialogue.
+Receipts were stale for Bullet EX/shoot-one, GUI Calc and
 `enemy-laser-spawn-packet`; this does not withdraw their ledger state or
 replace the compared scoped results. Check receipts when using them, not
 as a whole-repo refresh. The [knowledge base](KNOWLEDGE_BASE.md) and
