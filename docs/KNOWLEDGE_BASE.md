@@ -935,6 +935,59 @@ Controls that do not set the flag or keep the blocks in place:
 
 What keeps the target's blocks in place is not identified.
 
+**Late opcodes take a second advance path (n63–n71, committed 16ef2d3 and
+3a1222a).**
+
+`rpo.py` reproduces C2's DFO from `dfo3.gdb`'s successor dump exactly. The
+order is a reverse postorder whose switch successors are visited in reverse
+source order. Each shared block therefore lands after the last source case
+that reaches it:
+- the shared advance (the loop latch) lands after case 87;
+- `LgRemoveBreakBlocks1` then moves the loop-exit blocks after that latch.
+
+The target instead has the wait/hold/x-rotation chain right after case 75.
+Placing it there needs two changes:
+- Cases up to 75 `break` to the shared advance.
+- Every case after 75 (72 … 87, and 0/64 as `default`) jumps to a second
+  label, `AnmVmUpdateLateAdvance: scriptDataOffsetCopy = next; goto
+  AnmVmUpdateLoopTop;`, with `AnmVmUpdateLoopTop:` placed just before the
+  `while`.
+
+The script loop's end is then the first latch, after case 75, and the chain
+lands there.
+
+| Variant | Normalized code-only diff |
+|---|---|
+| n59 | 244 |
+| Late path with plain `continue` | 214 / 191 with later fixes |
+| `goto LoopTop` | 174 |
+
+This structure also fixes the scratch registers of cases 86 and 88.
+
+Costs and open points:
+- The cases -1/1/2 now also move after case 75; the target keeps them after
+  39.
+- The emit-time loop graph gains a dispatch-headed loop, so the condition
+  block gets 16-byte padding the target lacks.
+- The case-63 scan loop and effect A lose their target padding.
+
+The target's padding sits on:
+- the scan-loop top;
+- effect A's first block, which has no visible back edge;
+- effect A's inner loop.
+
+So the original loop structure differs from both trials.
+
+The block-local scratch choices in cases 61, 62, 65, 67, 83 and 101 are not
+ChoosePhysReg decisions. They follow block order, and the layout fixes move
+them.
+
+Other n64–n71 fixes:
+- The texture-scroll wraps are both written `scroll >= 1.0f`. The target
+  keeps the compare 1.0 on the x87 stack for the Y test.
+- Case 94 uses case 93's `const unsigned int mode = op.mode;` ordering, with
+  its `transition` reference kept.
+
 The context still uses script-local stand-ins (`ResolveAnmVmId` 15/21 B,
 color step 719/721 B) and anchors for `AddAngles`, `NormalizeAngle` and
 `EaseTransition`. `TransitionStep<IbVec3>`/`<IbVec2>` in
