@@ -12606,6 +12606,24 @@ then calls the emitter for matching signed interval/phase records.
 [Exact dependency replay](../.analysis/player-active-g42/exact-cold.log) ·
 [Emitter target operands](../.analysis/player-shot-emit-g43/target.txt).
 
+Sound receiver controls do not close the Active ABI. Adding the existing
+sound singleton fixture plus the real dynamic audition caller inlines
+all three stop calls (`1,468 B`, `56/64` target identities). Using the
+item context's outlined SoundManager profile keeps the three calls but
+leaves **six** extra receiver fields (`1,344 B`, `60/64` identities).
+Neither beats the maintained candidate's field coverage. Separating the
+negative fire-timer entry restores its second time-scale address but
+shrinks the owner to `1,322 B`. Keep these controls private.
+
+Reversing the chained text assignments restores the target order of
+**five store pairs**: four X/Y scale publications and one alignment reset.
+Only ten displacement bytes change; all 64 candidate fields and the
+remaining ordinary bytes are unchanged. Carry that change with the next
+adopted Active source update rather than cold-building it in isolation.
+[Singleton controls](../.analysis/player-active-g42/singleton-final-proof.log) ·
+[Fire entry](../.analysis/player-active-g42/forms-proof.log) ·
+[Text store proof](../.analysis/player-active-g42/scale-order-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
