@@ -349,8 +349,8 @@ the original keeps it in EBX across the blue resolver. The red direct path
 also reads one byte instead of the target's full dword. Keeping a full
 red local in the tested spellings changes the frame or branch shape.
 
-The cold owner is **13,592/13,604 B**, with all 460 fields by count and
-all 286 direct-call identities. It keeps opcode 48's six call positions,
+That historical cold owner was **13,592/13,604 B**, with all 460 fields
+by count and all 286 direct-call identities. It keeps opcode 48's six call positions,
 56/59/60's layouts by width and call position, and the wait/alpha/allocation
 arms. The snapshot at `+0x94` returns to `ESP+0x18`; the frame is still
 `0xCC/0xEC`, and the physical VM/cursor roles are wrong. A three-byte
@@ -742,8 +742,9 @@ returned child ID now occupies the target `ESP+0xA4`/`+0x9C` slots at the
 respective call sites. After checking five call targets and the outgoing
 fetch edge, five ordinary bytes remain in that arm: ECX versus EDX for the
 result pointer and script advance. The strip itself still has EBX mode and
-ESI cursor, the reverse of the target. The strict extent gate rejects Update;
-all 165 affected exact units in 61 contexts passed scoped relinks.
+ESI cursor, the reverse of the target. At that checkpoint, the strict extent
+gate rejected Update; all 165 affected exact units in 61 contexts passed
+scoped relinks.
 [Cold comparison](../.analysis/anm-frontier-g62/strip-count-cold-proof.log) ·
 [Case 97](../.analysis/anm-frontier-g62/strip-count-cold-case97.log) ·
 [Exact consumers](../.analysis/anm-frontier-g62/strip-count-affected.log).
@@ -1486,9 +1487,9 @@ VC10 RTM linked `AnmVmUpdateBinding` context, adding the maintained normal
 COFF `AngleMath.cpp` binds all six `AddAngles` and five `NormalizeAngle`
 fields to executable code, not anchors. Both provider extents and
 normalized instructions agree with the independently exact COFF owners.
-The Update candidate stays **13,592/13,604 B** with **460/460** linked
-fields by count and 105 normalized differences; the strict Oracle still
-rejects its extent. Its Vec2 helper remains **607/607 B** with four fields:
+At that checkpoint the Update candidate stayed **13,592/13,604 B** with
+**460/460** linked fields by count and 105 normalized differences; the
+strict Oracle rejected its extent. Its Vec2 helper remains **607/607 B** with four fields:
 the `3.0` DIR32 is at `+0x152` instead of `+0x150`. `ResolveAnmVmId` still
 uses the script-local body; the general `IbInterp<IbInt3>::Step` and the
 script-local interpolators do not all have exact linked callees.

@@ -7,6 +7,9 @@ cleanup. Counts, measurements and next-step language inside these snapshots
 are historical. Use [the current handoff](RE_HANDOFF.md),
 [progress](PROGRESS.md) and canonical ledgers for current state.
 [The knowledge base](KNOWLEDGE_BASE.md) records findings and failed approaches.
+The longer pre-transfer handoff, including its 2026-12-08/09 unstarted-function
+survey, is preserved in Git at `dd78537:docs/RE_HANDOFF.md`; its manual counts
+and receipt statements are historical.
 
 Private filenames below are provenance references, not current build inputs.
 Some older files were pruned; other material is retained directly or in the
