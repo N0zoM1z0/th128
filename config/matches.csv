@@ -933,6 +933,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00432DE0,LmNoOp432DE0,1,exact,100.00,LmNoOp432DE0,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432DF0,th128::TwinHeadingA::Heading,31,exact,100.00,twin-heading-a,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00432E10,LmIsNZ4::IsNonZero4,9,exact,100.00,LmIsNZ4_IsNonZero4,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432E20,ZunVec3::SetPolarXY,32,exact,100.00,zun-vec3-set-polar-xy,Cold VC10 RTM /GL linked-PE replay of the complete 32-byte contribution with zero address fields and zero differences.
 0x00432E40,LmMother::LmMother,58,exact,100.00,LmMother_ctor,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E80,th128::Ow22PreloadFrontAndBulletAnm,89,exact,100.00,ow22-preload-front-and-bullet-anm,Cold VC10 RTM /GL linked-PE comparison in the OpusWave22 context; both same-TU preload helpers inline into the complete 89B owner and all 10 fields replay with zero differences; both helpers stay exact
 0x00432EE0,AnmSlots::ReleaseStage,99,exact,100.00,ow19-release-stage-anms,linked-pe cold replay exact match (99B)

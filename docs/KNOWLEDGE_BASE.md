@@ -16032,6 +16032,15 @@ not evidence for pinning a register in the caller.
 [Polar comparison](../.analysis/enemy-extension-opcodes/curve-tail-cold/initializer-polar-context-audit.txt),
 [caller control](../.analysis/enemy-extension-opcodes/curve-tail-cold/init-line-frame-cohort/relink-final.log).
 
+The original x87 body is now restored under the `AGENTS.md` exception.
+`zun-vec3-set-polar-xy` cold-replays all 32 B with zero fields and zero
+byte differences; `enemy-laser-spawn-packet` still replays 244 B and all
+14 fields. The four 58 B point overrides each replay their only call
+field, but still differ in four bytes of the X addition. This does not
+make any containing laser update exact.
+[Scoped replay](../.analysis/laser-line-cancel-g53/polar-affected-replay.log) ·
+[Point controls](../.analysis/laser-line-cancel-g53/polar-point-controls.log).
+
 Typing the packet's initial-time word at `+0x350` as float in a private
 header overlay recovers the target's `FLD`/`FSTP` pair. It retains the
 trial's **1,567 B** size and all 28 field coordinates, but also swaps integer
