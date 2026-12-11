@@ -69,10 +69,11 @@ namespace
 void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durationFrames)
 {
     CardInf *card = g_CardInf;
-    card->timer.Initialize();
-    card->timer.currentF = 0.0f;
-    card->timer.current = 0;
-    card->timer.previous = -1;
+    ZunTimer &timer = card->timer;
+    timer.Initialize();
+    timer.previous = -1;
+    timer.current = 0;
+    timer.currentF = 0.0f;
     card->unknown078 = cardIndex;
     strcpy(card->name, name);
     card->flags = (card->flags & ~0x30U) | 7U;

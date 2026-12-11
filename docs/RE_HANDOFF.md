@@ -41,6 +41,12 @@ Coordinate-view changes in `0x116` recover X in `0x13C/13D` but
 perturb other cases in the dispatcher; do not select by that one case.
 [Current parity and controls](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
 
+The `0x1A6` activation callee `card-start` (`src/CardInfActions.cpp`) is
+**1,492/1,496 B**, with all **63** field identities and **11** positioned.
+Keep the recovered 55 B timer/name-copy window. The ESI save/restore and
+second switch table still differ.
+[Activation evidence](KNOWLEDGE_BASE.md#card-activation-matches-the-timer-and-first-name-copy-window).
+
 ### ANM update frontier
 
 `anm-vm-update-frame` (`src/AnmVmScript.cpp`, `0x00459D90`) is

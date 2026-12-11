@@ -26866,6 +26866,38 @@ these source forms is retained.
 [Cross-case regression](../.analysis/enemy-g62-next/scale-control-delta.log) ·
 [Combined controls](../.analysis/enemy-g62-next/scale-combo-measure.log).
 
+Further current-provider controls did not resolve the fixed origin. Starting
+with a copy of the offset and accumulating into it grows Dispatch to 18,812 B;
+putting the moving branch first gives 18,788 B; retaining the indexed origin
+reference across its depth check gives 18,744 B. All three lose over 220
+positioned fields; none is retained.
+[Whole-owner measurements](../.analysis/enemy-g66/line-controls-measure.log).
+
+### Card activation matches the timer and first name-copy window
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
+`CardInfActions::Start` at `0x0040DD70`. Resetting the initialized timer
+through its local view and assigning previous/current before the float
+value recovered the **55 B** window at target `+0x3B` / candidate `+0x38`.
+This includes the replay-storage field and the raw name-copy loop branch.
+Fifteen ordinary bytes changed in the full 1,492 B candidate; no linked
+field moved. The same cold link leaves all 374 B and 20 fields of `Finish`
+unchanged. Both strict extent comparisons still reject; no exact credit.
+
+`Start` has all **63** field identities, **11** positioned. Both byte
+selectors match; all four entries of the first destination table match.
+The target reserves eight bytes and saves ESI at entry, while the candidate
+reserves one slot and saves ESI at the history gate, restoring it early.
+The history address registers, manager-load schedule and second table
+still differ. One ID local shared between the three initial factories
+worsens placement; a separate manager snapshot and named duration are
+neutral. Calling `ZunTimer::SetCurrent` loses the target's inline reset.
+
+[Attested code and caller](../.analysis/enemy-g66/card-start-target.txt) ·
+[Cold proof](../.analysis/enemy-g66/card-final-proof.log) ·
+[Lifetime controls](../.analysis/enemy-g66/card-lifetime-measure.log) ·
+[Scoped exact-unit replay](../.analysis/enemy-g66/card-scope.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
