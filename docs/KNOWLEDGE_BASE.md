@@ -545,9 +545,34 @@ without the diagnostic caller or its stub services.
 
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 
-**Current state (2026-12-10, source m4c): not exact.**
+**Current state: 13,592/13,604 B, 59/460 positioned fields; not exact.**
 
-`score.sh` puts the normalized code-only diff at 105 lines, down from 825
+In the pinned VC10 RTM `/GL` Update link, reusing the strip segment count
+for the later pair loop improves the positioned census from 4 to 59 without
+changing the owner extent or losing any of the 338 external identities.
+Earlier opcode 97 becomes 144 B, matching the target length, and its
+returned child ID now occupies the target `ESP+0xA4`/`+0x9C` slots at the
+respective call sites. After checking five call targets and the outgoing
+fetch edge, five ordinary bytes remain in that arm: ECX versus EDX for the
+result pointer and script advance. The strip itself still has EBX mode and
+ESI cursor, the reverse of the target. The strict extent gate rejects Update;
+all 165 affected exact units in 61 contexts passed scoped relinks.
+[Cold comparison](../.analysis/anm-frontier-g62/strip-count-cold-proof.log) ·
+[Case 97](../.analysis/anm-frontier-g62/strip-count-cold-case97.log) ·
+[Exact consumers](../.analysis/anm-frontier-g62/strip-count-affected.log).
+
+The strongest unretained strip control declares the cursor at the positive
+count guard and writes the second vertex relative to the same pair base.
+It gives ESI mode and EBX segment count, but not the later EBX vertex cursor;
+its 13,588 B extent is four bytes shorter than the retained candidate.
+Attaching the advance to case 39 folds other cases into that arm instead of
+recovering the target completion block. Replacing the `while` predicate with
+an explicit fetch-and-exit changes the loop graph, drops more than 300 B
+and adds three fields. Keep the existing fetch loop for further tests.
+[Strip and advance controls](../.analysis/anm-frontier-g62/update-g6213-rebound.log) ·
+[Explicit fetch controls](../.analysis/anm-frontier-g62/fetch-condition.log).
+
+In the preceding baseline, `score.sh` put the normalized code-only diff at 105 lines, down from 825
 lines in 323 blocks at the start. Its raw `401` was the printer limit, not
 an uncapped score. With `fdiff.py --limit 100000 --ctx 0` and the same
 code cutoff (`+0x3341`), the diagnostic raw count is 880.

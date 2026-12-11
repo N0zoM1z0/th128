@@ -2809,10 +2809,10 @@ AnmVmUpdateAfterScript:
     }
     else if (geometryMode == 13U || geometryMode == 14U)
     {
-        const int count = integerVariables[0];
+        int count = integerVariables[0];
         float angle = NormalizeAngle((float)(unknown02C - unknown024 * 0.5));
         AnmVmEffect10Vertex *pairVertices = static_cast<AnmVmEffect10Vertex *>(extraData);
-        const float segments = (float)(count - 1);
+        const float segments = (float)--count;
         const float angleStep = unknown024 / segments;
         float v = 0.0f;
         const float vStep = integerVariables[1] / segments;
@@ -2852,11 +2852,10 @@ AnmVmUpdateAfterScript:
 
         const unsigned int vertexColor =
             (flags & 0x00030000U) != 0 ? secondaryColor : color;
-        int remaining = integerVariables[0];
-        if (remaining > 0)
+        count = integerVariables[0];
+        if (count > 0)
         {
             const float vertexZ = (float)(center.z + 0.0);
-            int left = remaining;
             do
             {
                 pairVertices[0].color = vertexColor;
@@ -2880,7 +2879,7 @@ AnmVmUpdateAfterScript:
                 ++pairVertices;
                 v = vStep + v;
                 angle = AddAngles(angle, angleStep);
-            } while (--left != 0);
+            } while (--count != 0);
         }
     }
 
