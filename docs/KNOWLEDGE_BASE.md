@@ -673,7 +673,41 @@ are still not exact; explicit sharing of mode 3's label tail did not help.
 
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 
-**Current state: 13,604/13,604 B, 185/460 positioned fields; not exact.**
+**Current state: 13,604/13,604 B, 236/460 positioned fields; not exact.**
+
+### One sequential advance restores the first 17 case entries and closes the opcode 97 slice
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: remove the second
+shared sequential advance. Taken script branches re-enter the frame test
+at `+0x8A` (95 direct predecessors); failed comparisons and dispatch
+default use the single advance at `+0x27AF` (the same 13 direct
+predecessor roles as the target). Case 75 retains its own advance. Both
+marker-scan edges reach `+0x140`, and case 63 reaches **206/206 B**; the
+first 17 case entries, through case 39, are at their target offsets.
+
+The cold owner retains all 338 external identities and gains 51 positioned
+fields, losing none. Both table bases still agree; destination counts are
+**64/116 + 4/4**, up from 47/116 + 4/4. After validating the external
+bindings and the fetch edge, opcode 97's **144 B** slice has no ordinary
+byte differences (was five), and opcode 102's **238 B** slice has two
+(was five). The two 75 B arithmetic slices remain unchanged against the
+target. These are slice observations, not exact credit for the owner.
+
+Case 75's 159 B hold/rotation chain now sits at `+0x538`, where the target
+has its completion group. The candidate completion follows that chain at
+`+0x5D7`, instead of preceding it. Sending 75 through the shared advance
+loses 28 bytes; using `continue` only there pulls it to the switch head.
+Neither is a substitute for moving the full chain without disturbing the
+shared advance. The strict Oracle still rejects the field layout.
+All 167 affected exact units pass in 62 linked contexts. The checked
+Vec2, Effect 10 update, keep-state binder, VM-group draw and 18,784 B
+enemy dispatcher retain their ordinary bytes and field identities.
+[Cold owner, tables and slice proof](../.analysis/anm-g25/selected-proof.log) ·
+[Direct edges](../.analysis/anm-g25/advance-edges.log) ·
+[Case placement](../.analysis/anm-g25/late-advance-single.cases) ·
+[Latch controls](../.analysis/anm-g25/latch.py) ·
+[Scoped replay](../.analysis/anm-g25/affected-summary.log) ·
+[Peer parity](../.analysis/anm-g25/peers.log).
 
 Opcode 102 (randomized file) reads the VM's current resource only in the
 nonnegative-index branch; the negative branch loads the default archive

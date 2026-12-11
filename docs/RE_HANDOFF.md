@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
-**Start with `AnmVm::Update` if continuing the latest work.** Checkpoint
-`dd78537` keeps the full 13,604-byte contribution and recovers 26 ordinary
-geometry/timer bytes without losing existing matches. It is **not exact**.
-[Progress](PROGRESS.md) comes from the canonical ledgers. Neither the full
-function inventory nor a linked and runtime-tested native product is proven.
+**Start with `AnmVm::Update`.** Sharing a single sequential advance restores
+the first 17 case entries and closes the case-relative opcode 97 slice.
+The 13,604-byte owner is **not exact**. [Progress](PROGRESS.md) comes from
+the canonical ledgers. Neither the full function inventory nor a linked
+and runtime-tested native product is proven.
 
 ## Resume a private checkout
 
@@ -29,26 +29,24 @@ and Ghidra work serial and use this game's isolated [shared-tool setup](SHARED_T
 
 **`anm-vm-update-frame`**, `src/AnmVmScript.cpp`, `0x00459D90`.
 The current canonical image is `build/match-linked/AnmVmUpdateBinding`:
-**13,604/13,604 B**, **185/460** positioned fields, and **47/116 + 4/4**
+**13,604/13,604 B**, **236/460** positioned fields, and **64/116 + 4/4**
 positioned table destinations. The strict comparison rejects the field
 layout, **not** the extent.
 
-- Retain the 159 B case-75 wait/hold chain while putting the `-1/1/2`
-  completion after case 39. All 95 direct fetch predecessors target the
-  same entry in each image, but the candidate pads that entry to `+0x90`
-  instead of the target `+0x8A`. Inspect the staged C2 loop graph before
-  trying more switch orderings. Moving the taken comparison to `LoopTop`
-  moves the completion but pulls the hold chain into case 81.
+- Keep the fetch at `+0x8A`, marker scan at `+0x140`, and shared advance
+  at `+0x27AF`. The 159 B case-75 wait/hold chain now occupies `+0x538`,
+  the target's completion slot. Move the chain to `+0xE66` without moving
+  the shared advance or losing its width. `continue` only in 75 moves it
+  to the dispatch head; using the shared advance there shrinks the owner.
 - Recover ESI for strip mode, then EBX for the count-to-vertex-cursor
   handoff. A late pair-relative cursor gives the first two roles but not
-  the handoff. The register trace separates this from the temporary cycle:
-  picks 40/41 give ECX/EDX for opcodes 61/62, whose target accumulators are
-  both EAX. A single cycle rotation cannot recover both.
-- Protect opcode 97 (144 B, five fields, five remaining ordinary bytes),
-  opcode 102 (238 B, ten fields, five remaining ordinary bytes), and the
-  positioned add/multiply arms. The Vec2 peer still has its 607 B extent
-  and one unpositioned field. Effect 10 start is exact (764 B/46 fields);
-  the 561 B effect update is a separate frontier with two ordinary bytes left.
+  the handoff. The pre-checkpoint trace separates this from the temporary
+  cycle: opcodes 61/62 choose ECX/EDX, but both target accumulators are EAX.
+- Protect opcode 97 (144 B, five fields, zero remaining case-relative
+  ordinary differences), opcode 102 (238 B, ten fields, two differences),
+  and the positioned add/multiply arms. Effect 10 start is exact
+  (764 B/46 fields); the 561 B effect update is a separate frontier with
+  two ordinary bytes left.
 
 First useful command:
 
@@ -60,9 +58,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit "$unit"
 ```
 
 [Update findings](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09) ·
-[Latest cold byte proof](../.analysis/anm-frontier-g62/g24-snapshot-proof.log) ·
+[Latest cold byte proof](../.analysis/anm-g25/selected-proof.log) ·
 [C2 work kit](../.analysis/anm-update-ra/README.md) ·
-[167 affected exact passes](../.analysis/anm-frontier-g62/g24-snapshots-affected.log).
+[167 affected exact passes](../.analysis/anm-g25/affected-summary.log).
 
 ## Other hard frontiers
 
@@ -74,7 +72,7 @@ that the corresponding canonical receipt is current.
 | `enemy-extension-dispatch` | **18,784/18,784 B**, **407/838** positioned including the qualified EH field, **72/155** destinations. Preserve the checked `0x100/118`, `0x101`, `0x25B`, `0x263`, and `0x266` spans. Fix the inter-setter EAX reloads, `0x265`'s final ECX sub-name, and the indexed depth read after the `0x25A` command copy. The latest scoped ANM link leaves the entire dispatcher unchanged. [Notes](KNOWLEDGE_BASE.md#passing-the-line-packet-recovers-axis-and-boss-read-scheduling) · [Latest parity](../.analysis/anm-frontier-g62/g24-snapshots-dispatch-parity.log). |
 | `ecl-run-main` / `ecl-run-call-sub` | **7,125/7,453 B** and **680/677 B** in `EclRunMainCaller`. Preserve the exact opcode-81 polar leaf, push classes of 54/61, and CallSub's 105 B frame suffix. Recover the aligned `0x130` frame and opcode 72's false edge. [Run trace](../.analysis/ecl-run-g62/align-cause.log) · [CallSub](KNOWLEDGE_BASE.md#callsub-builds-the-root-frame-before-entering-the-operand-loop). |
 | `gui-dialog-execute-script` / `gui-calc` | Dialogue **6,104/6,204 B**, **320/322** fields. Keep the checked speakers, face, countdown, pause and draw order. Case-local manager loads and the shared replay call (`0x15+0x38`, candidate `+0x239`) remain open. [Notes](KNOWLEDGE_BASE.md#the-dialogue-pause-reads-its-duration-from-the-script-record). |
-| `enemy-frame-update` / `enemy-get-int-var` | Frame **4,581/4,609 B**, **65/135** positioned; recover ESI/EDI roles and scratch slots without widening `0x54`. Getter **2,020/2,020 B**, **165/192**, **82/92** destinations; the phase error begins at pick 8 around `-9949`, not in all 29 affected cases independently. [Frame](KNOWLEDGE_BASE.md#attached-animation-uses-the-live-motion-and-a-single-child-flag-value) · [Getter](KNOWLEDGE_BASE.md#enemy-integer-variables-have-a-separate-92-entry-dispatch). |
+| `enemy-frame-update` | **4,581/4,609 B**, **65/135** positioned; recover ESI/EDI roles and scratch slots without widening `0x54`. `Enemy::GetIntVar` is now exact (`1b74d48`), not part of this frontier. [Frame](KNOWLEDGE_BASE.md#attached-animation-uses-the-live-motion-and-a-single-child-flag-value). |
 | Title state handlers | `title-main-menu` **2,820/2,816 B**, **79/118**; recover the final cursor and displaced tables. `title-route-select` **1,104/1,116 B**, **31/78**; recover factory and ESI title. `title-replay-select` **1,820/1,840 B** with all 103 identities; recover EBX title and five factory stack words. Protect the exact route-display and option/key-label owners. [Main](KNOWLEDGE_BASE.md#the-title-main-menu-owns-three-switches-and-the-slot-0-row-refresh) · [Route](KNOWLEDGE_BASE.md#title-route-display-refresh-owns-the-expanded-child-visibility-work) · [Replay](KNOWLEDGE_BASE.md#title-replay-selection-owns-four-tables-and-starts-the-list-loader) · [Labels](KNOWLEDGE_BASE.md#title-label-refreshes-need-both-slot-1-and-slot-2-callers). |
 | Title replay draws | `as-draw-replay-menu` **981/950 B** and `title-replay-detail-draw` **1,648/1,600 B**; both have the wrong 64-byte stack alignment. Preserve the packed header, duplicate state-3 args, and the detail owner's two seven-entry tables. [Menu](KNOWLEDGE_BASE.md#title-menu-draws-the-replay-header-layout-is-packed-alignment-still-open) · [Detail](KNOWLEDGE_BASE.md#title-replay-detail-draws-from-typed-stage-headers). |
 | `anm-build-projected-sprite` | **945/1,171 B**, 22 field identities; preserve the common translated world matrix and both original `FSINCOS` sequences. Local 8-byte alignment and corner x87 order remain. [Evidence](KNOWLEDGE_BASE.md#projected-sprite-both-projections-use-the-translated-world-matrix). |

@@ -1310,10 +1310,9 @@ extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
 
 // The 13,604-byte per-VM update owner at 0x00459D90. Not yet exact; the
 // current residuals are listed under "ANM Update" in docs/KNOWLEDGE_BASE.md.
-// The AnmVmUpdateLoopTop/AnmVmUpdateLateAdvance pair is a layout hypothesis
-// that places the wait/hold chain after case 75. It is not a recovered
-// original structure: it also moves the -1/1/2 return and pads the loop
-// condition, which the target does not.
+// Taken branches re-enter the same frame test; skipped instructions share
+// the sequential advance. The local advance in case 75 keeps its wait/hold
+// chain together, but the compiler still places that chain too early.
 typedef th128::IbInterp<th128::IbInt3> AnmColorInterpolator;
 static_assert(sizeof(AnmColorInterpolator) == sizeof(AnmVmColorTransition), "color interpolation extent");
 static_assert(offsetof(AnmColorInterpolator, timer) == offsetof(AnmVmColorTransition, timer), "color timer");
@@ -1372,7 +1371,7 @@ AnmVmUpdateLoopTop:
     case 4:
         SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 12));
         scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 8);
-        continue;
+        goto AnmVmUpdateLoopTop;
 
     case 5:
         integerDestination = IntegerDestination(*this, instruction);
@@ -1384,7 +1383,7 @@ AnmVmUpdateLoopTop:
         }
         SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 16));
         scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 12);
-        continue;
+        goto AnmVmUpdateLoopTop;
 
     case 69:
         flags &= ~1U;
@@ -1441,20 +1440,20 @@ AnmVmUpdateWaitScan:
         const unsigned int resumeAddress = NextInstructionAddress(marker);
         flags |= 1U;
         scriptDataOffsetCopy = resumeAddress;
-        continue;
+        goto AnmVmUpdateLoopTop;
     }
 
     case 81:
         // Restore the saved active timer, then resume after the wait marker.
         timer070.SetCurrent(timer3FC);
         scriptDataOffsetCopy = waitScriptAddress;
-        continue;
+        goto AnmVmUpdateLoopTop;
 
     case 28:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left == right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left == right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1463,7 +1462,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left == right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left == right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1471,7 +1470,7 @@ AnmVmUpdateWaitScan:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left != right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left != right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1480,7 +1479,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left != right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left != right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1488,7 +1487,7 @@ AnmVmUpdateWaitScan:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left < right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left < right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1497,7 +1496,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left < right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left < right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1505,7 +1504,7 @@ AnmVmUpdateWaitScan:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left <= right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left <= right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1514,7 +1513,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left <= right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left <= right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1522,7 +1521,7 @@ AnmVmUpdateWaitScan:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left > right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left > right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1531,7 +1530,7 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left > right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left > right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1539,7 +1538,7 @@ AnmVmUpdateWaitScan:
     {
         const int left = IntegerSource(*this, instruction, 8, 1U);
         const int right = IntegerSource(*this, instruction, 12, 2U);
-        if (!(left >= right)) goto AnmVmUpdateInstructionAdvance;
+        if (!(left >= right)) goto AnmVmUpdateLateAdvance;
         goto AnmVmUpdateConditionalBranch;
     }
 
@@ -1548,9 +1547,12 @@ AnmVmUpdateWaitScan:
         const AnmVmFloatCompareOperands &op = *reinterpret_cast<const AnmVmFloatCompareOperands *>(instruction);
         const float left = (op.header.flags & 1U) != 0 ? ResolveFloatOperand(op.left) : op.left;
         const float right = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.right) : op.right;
-        if (!(left >= right)) goto AnmVmUpdateInstructionAdvance;
-        goto AnmVmUpdateConditionalBranch;
+        if (!(left >= right)) goto AnmVmUpdateLateAdvance;
     }
+AnmVmUpdateConditionalBranch:
+        SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 20));
+        scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 16);
+        goto AnmVmUpdateLoopTop;
 
     case -1:
     case 1:
@@ -1824,7 +1826,8 @@ AnmVmUpdateWaitScan:
     {
         const int frameOffset = IntegerSource(*this, instruction, 8, 1U);
         timer070.Add((float)-frameOffset);
-        break;
+        scriptDataOffsetCopy = NextInstructionAddress(instruction);
+        goto AnmVmUpdateLoopTop;
     }
 
     case 72:
@@ -2513,18 +2516,9 @@ AnmVmUpdateStoreRandomInteger:
         goto AnmVmUpdateLateAdvance;
     }
 
-AnmVmUpdateInstructionAdvance:
-            scriptDataOffsetCopy = NextInstructionAddress(instruction);
-            continue;
-
 AnmVmUpdateLateAdvance:
-            scriptDataOffsetCopy = NextInstructionAddress(instruction);
-            goto AnmVmUpdateLoopTop;
-
-AnmVmUpdateConditionalBranch:
-            SetUpdateTimerCurrent(&timer070, ReadInstructionInteger(instruction, 20));
-            scriptDataOffsetCopy = scriptDataOffset + ReadInstructionInteger(instruction, 16);
-            continue;
+        scriptDataOffsetCopy = NextInstructionAddress(instruction);
+        goto AnmVmUpdateLoopTop;
     }
     goto AnmVmUpdateAfterScript;
 
