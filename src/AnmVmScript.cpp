@@ -2308,7 +2308,8 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
-        *floatDestination += operand;
+        const float current = *floatDestination;
+        *floatDestination = current + operand;
         goto AnmVmUpdateLateAdvance;
     }
 
@@ -2342,7 +2343,8 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
-        *floatDestination *= operand;
+        const float current = *floatDestination;
+        *floatDestination = current * operand;
         goto AnmVmUpdateLateAdvance;
     }
 

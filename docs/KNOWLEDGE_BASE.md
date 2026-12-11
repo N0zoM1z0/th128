@@ -700,6 +700,40 @@ VM-group draw retain their prior ordinary bytes and field identities.
 [Other peers](../.analysis/anm-frontier-g62/g23-sprite-frontier-parity.log) ·
 [Source controls](../.analysis/anm-frontier-g62/g23-sprite-resource.log).
 
+### Add/multiply snapshots preserve the ANM arithmetic arms and improve geometry
+
+JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update`: snapshot the destination value
+in both opcode 9 and opcode 13 before updating it. Their complete 75 B
+arms retain the same ordinary bytes and bindings. The owner keeps all 460
+field bindings and both table layouts. Only 53 ordinary bytes change, of
+which **26** recover target bytes and **none** lose them. The improvements
+are in the strip's X `FLD`/`FADD` order, first U load, and final timer add;
+the strip mode and cursor registers remain wrong. A single snapshot
+changes the geometry width and displaces fields. Giving opcode 102 two
+branch-local bind expressions restores its default ECX and bind edge, but
+commutes both arithmetic arms and loses ten already matching bytes.
+All 167 affected exact units passed in 62 contexts. The compared Dispatcher,
+Vec2 interpolation, Effect 10 update, keep-state binder and VM-group draw
+retain their ordinary bytes and field identities.
+[Whole cold proof](../.analysis/anm-frontier-g62/g24-snapshot-proof.log) ·
+[One-arm controls](../.analysis/anm-frontier-g62/g24-current-snapshot-delta.log) ·
+[Scoped exact replay](../.analysis/anm-frontier-g62/g24-snapshots-affected.log) ·
+[ANM peer parity](../.analysis/anm-frontier-g62/g24-snapshots-frontier-parity.log) ·
+[Dispatcher parity](../.analysis/anm-frontier-g62/g24-snapshots-dispatch-parity.log).
+
+A read-only C2 trace associates picks 40/41 with the XOR masks `0x400/800`
+(opcodes 61/62): it chooses ECX then EDX, while both target cases use EAX
+and the one-byte-shorter accumulator XOR. One shift of the temporary
+register cycle cannot recover both. Picks 53/54 identify the two writes in
+65; pick 122 identifies the first write in 67. Picks 125 and 127 are the
+101/114 mode masks, not their allocation sizes. Pre-reading 101's raw
+count moves its flag accumulator from EAX to ECX, restoring 87 B in that
+arm but shrinking 114 to 85 B instead of restoring both EDX lanes.
+The trace's Update extent, ordinary bytes and linked fields reproduce the
+stock image. [Trace](../.analysis/anm-frontier-g62/g24-update-near-cycle.log) ·
+[Trace/stock parity](../.analysis/anm-frontier-g62/g24-update-near-cycle-parity.log) ·
+[Allocation controls](../.analysis/anm-frontier-g62/g24-alloc-count.log).
+
 In the preceding pinned VC10 RTM `/GL` Update link, reusing the strip segment count
 for the later pair loop improves the positioned census from 4 to 59 without
 changing the owner extent or losing any of the 338 external identities.
