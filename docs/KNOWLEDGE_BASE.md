@@ -605,6 +605,30 @@ canonical exact units.
 [Helper slots](../.analysis/title-main-menu-g62/create-slots.log) ·
 [Scoped exact replay](../.analysis/title-main-menu-g62/frame-affected-exact.log).
 
+### CreateVm's remaining differences are in the registration join
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `AnmResource::CreateVm` at `0x004670B0`:
+`TitleMainMenu` emits **363/364 B**, all **18 fields**, with 10 positioned.
+Through `+0xF0`, the two short branches to the displaced non-UI-head path
+are the only ordinary differences after checking the 10 external fields.
+Do not reopen the position conversion or bind logic to gain a byte.
+[Prefix](../.analysis/title-main-menu-g62/factory-prefix.log) ·
+[Whole owner](../.analysis/title-main-menu-g62/create-vm-current.norm).
+
+The target supplies the four registrars an EBX VM and a stack result
+pointer, using the dead incoming flags slot. The current link gives two
+registrars EDI/EAX instead. Selecting a scalar ID in the four branches
+restores a shared join and keeps all 18 identities, but produces **367 B**
+and saves the ID in EDI across release. Initializing the return object
+before releasing the lock puts the store before the release call, as in
+the target, but gives **369 B**, with an EAX ID and ESI result pointer
+instead of target EDX/EAX. Grouping the UI branches does not fix either
+ABI. All these private links preserve the 2,820 B main-menu candidate;
+`src/AnmResource.cpp` remains unchanged. Recover the real registrar calling
+contexts before changing the result declaration again.
+[Join controls](../.analysis/title-main-menu-g62/create-vm-joins.log) ·
+[Release order](../.analysis/title-main-menu-g62/resource-word-publish.norm).
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
