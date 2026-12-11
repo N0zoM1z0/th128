@@ -111,7 +111,7 @@ inline const GuiDialogPosition &PortraitAnchor(GuiDialogObject &dialog) {
 }
 
 __forceinline void MoveTextLine(GuiDialogObject &dialog, int line) {
-    if (dialog.field18C > 0) {
+    if (dialog.field18C >= 1) {
         ZunVec3 shifted = TextAnchor(dialog);
         shifted.x = (float)(shifted.x - (dialog.position1A0.z + 30.0));
         SetVmPositionByHandle(&dialog.vmIds[5], shifted);
@@ -289,10 +289,15 @@ int GuiDialogScriptState::ExecuteScript() {
                 if (dialog.field188 == 0) {
                     effect.CreateEffect(EffectIndex(dialog), dialog.field19C, dialog.position1A0.x, dialog.position1A0.z);
                     dialog.position1A0.z = 0.0f;
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[7]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    // The target stages the draw arguments before resolving each handle.
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[7]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
                     dialog.field188 = 1;
                     g_AnmManager->StopVmById(dialog.vmIds[5], 3);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 3);
@@ -311,7 +316,8 @@ int GuiDialogScriptState::ExecuteScript() {
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
                     MoveTextLine(dialog, 5);
                     g_AnmManager->StopVmById(dialog.vmIds[5], 2);
                     ++dialog.field184;
@@ -330,14 +336,16 @@ int GuiDialogScriptState::ExecuteScript() {
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));
-                    TextVm(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))
+                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
                     MoveTextLine(dialog, 6);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 2);
                     ResetTextSequence(dialog);
                     break;
                 }
             }
-            TextVm(AnmHelpers::ResolveVmIdPtr(customId))->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
+            reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
+                ->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
             SetVmPositionByHandle(customId, TextAnchor(dialog));
             g_AnmManager->StopVmById(*customId, 2);
             break;

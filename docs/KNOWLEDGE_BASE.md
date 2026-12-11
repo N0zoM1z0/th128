@@ -22615,6 +22615,40 @@ also changes `0x0E`; splitting just the plain text lookups changes
 [Rich-text controls](../.analysis/gui-script-executor/record-lifetime/rich-argument-proof.txt) ·
 [Partial splits](../.analysis/gui-script-executor/record-lifetime/rich-split-proof.txt).
 
+### Rich dialogue stages six words before each VM lookup
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
+(`0x004231F0`, 6,204 B): putting the text-view cast directly on the
+`ResolveVmIdPtr` result in `0x11` reproduces the target's call order
+at all seven draws (four blanks, two plain lines and one shared custom
+line). All six words reach the stack before the lookup; the returned
+EAX goes straight to ESI for `DrawTextAt`. In contrast, the equivalent
+inline `TextVm` wrapper schedules all six pushes after the lookup.
+Naming the font and color does not alter either schedule. The alternate
+side uses `CMP ...,1` / `JL`; both copies now use that test.
+
+The rich arm is **1,221/1,232 B**, down from 1,278. The complete cold
+owner is **6,100/6,204 B**, with the same 320 field identities
+(322 target), including four dispatch tables with 44 entries. Only
+17 external fields remain at their target offsets, down from 21. The
+replayed `0x07`/`0x08` bodies and their shared success edge still agree.
+The `0x0E` mode-2 prefix now agrees for 34 rather than 48 B, and still
+starts six bytes late. Its extra zero-register setup and the missing
+manager reads in `0x0F`/`0x10`/`0x19` remain open. `0x19` already uses
+four direct record `FILD` operands; changing the operand reader will
+not recover the manager load. Whole-owner strict comparison still
+rejects the contribution size; there is no new exact credit. The four
+consumers (`gui-dialog-result-screen`, `gui-dialog-menu-vm-capture`,
+`gui-dialog-replay-end` and `gui-calc`) retain all ordinary bytes and
+positioned fields between their before/after cold candidates. No
+accepted exact unit depends on the changed source.
+
+[Cold whole-owner and draw proof](../.analysis/gui-dialog-g62/cold-proof.log) ·
+[Instruction windows](../.analysis/gui-dialog-g62/draw-windows.log) ·
+[Mode comparison](../.analysis/gui-dialog-g62/rich-expression-prefix.log) ·
+[Consumer parity](../.analysis/gui-dialog-g62/consumer-parity.log) ·
+[Scoped strict comparisons](../.analysis/gui-dialog-g62/cold-scope.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
