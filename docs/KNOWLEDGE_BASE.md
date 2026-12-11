@@ -700,6 +700,34 @@ VM-group draw retain their prior ordinary bytes and field identities.
 [Other peers](../.analysis/anm-frontier-g62/g23-sprite-frontier-parity.log) ·
 [Source controls](../.analysis/anm-frontier-g62/g23-sprite-resource.log).
 
+### A common fetch edge recovers the front of Update but merges the wrong advance
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: route the taken
+comparisons, jump opcodes and sequential advances through the same fetch
+label. A `while` with explicit re-entry and a `do`/`while` with a tail
+fetch produce the same measured layout. The original fetch at `+0x8A`
+and the marker scan at `+0x140` both return, and all 17 dispatch entries
+through case 39 have their target positions. The 36 external fields in
+`+0x000..+0x537` are positioned; the dispatch table field is still 16
+bytes early. The 45 remaining ordinary instruction mismatches there
+include the waits' copy/register schedule. Eighteen direct edges still
+reach displaced destinations. This is not a byte match for the prefix.
+
+Adding case 75's local sequential advance to that common-fetch form keeps
+its **159 B** wait/hold chain and recovers the full **13,604 B** extent and
+both table bases. However, completion still follows the hold block, and
+failed comparisons jump to `+0xE22` instead of the `+0x27AF` shared tail;
+case 89 grows from 21 to 39 B. Only **56/460** fields are positioned, versus
+**185/460** in the retained source; all 338 external identities survive.
+Reverting just the jump opcodes to `continue` restores the unwanted
+fetch padding. Keep this as a control for the loop graph, not a source
+change. Rewriting only the marker scan as a two-condition `while` did not
+change the measured layout. Next distinguish the early comparison failure
+edge from the reusable late advance without padding the common fetch.
+[Prefix fields and branches](../.analysis/anm-g25/entry-proof.log) ·
+[Case positions](../.analysis/anm-g25/compare75-one-edge.cases) ·
+[Common-fetch source controls](../.analysis/anm-g25/edges.py).
+
 ### Add/multiply snapshots preserve the ANM arithmetic arms and improve geometry
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update`: snapshot the destination value
