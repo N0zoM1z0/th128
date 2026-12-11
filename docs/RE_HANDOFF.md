@@ -55,6 +55,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
   without improving placement. Explicit post-loop outcomes also kept
   rewind at `+0x538` and lost positioned fields. Do not repeat these
   [controls](../.analysis/anm-g58/outcomes.log) without a new hypothesis.
+- `transition-step-int` now matches **335 B and all six fields** in
+  `Update`'s own cold link. This migrates the existing standalone exact
+  record without counting it twice. Update and the exact easing helper
+  did not change. The 607 B Vec2 scale step still has a frame/schedule
+  mismatch; [scope and proof](KNOWLEDGE_BASE.md#anm-integer-interpolation-matches-inside-the-update-context).
 - Rewind needs ESI/EDX after `ZunTimer::Add`. The late strip cursor needs
   ESI for mode and EBX for the count-to-vertex handoff. Opcode 63's first
   109 B agree after checking the two hold exits; its 20-byte timer argument

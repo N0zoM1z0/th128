@@ -1039,6 +1039,7 @@ InitializeSupervisorRenderState
 InitializeTextFonts
 InitializeTextImage
 InterpolateAngle
+InterpolateInteger
 InterpolateLinearScalar
 InterpolateScale
 InterpolateVector
@@ -1561,7 +1562,6 @@ TransitionProgress<IbVec2>::EvalProgress
 TransitionProgress<IbVec3>::EvalProgress
 TransitionProgress<StageFog>::EvalProgress
 TransitionProgress<float>::EvalProgress
-TransitionStep<int>::Step
 UndoAnmQuadAllocation
 UpdateAnmVmEffect10
 UpdateInputSlot

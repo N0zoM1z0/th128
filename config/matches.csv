@@ -1516,7 +1516,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045D360,th128::BindFontVmRange,101,exact,100.00,font-vm-bind-range,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045D3D0,th128::IbInterp<IbInt3>::Step,721,exact,100.00,ib1-interp-int3-step,linked-pe VC10 /GL exact 721B
 0x0045D6B0,AnmInterp<AnmColor3>::GetDuration,4,exact,100.00,anm-interp-color3-get-duration,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 4-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x0045D6C0,TransitionStep<int>::Step,335,exact,100.00,transition-step-int,linked-pe cold replay exact match (335B)
+0x0045D6C0,InterpolateInteger,335,exact,100.00,transition-step-int,Cold VC10 RTM /GL linked Update context; one full primary contribution and all six fields replay with zero differences. Migrates the standalone template proof without duplicate credit.
 0x0045DA70,th128::SetAnmFloatInterpModeA,4,exact,100.00,interp-mode-anm-float-a,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0045DA80,AnmInterp<float>::SetStart,5,exact,100.00,anm-interp-float-set-start,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 5-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045DA90,AnmInterp<float>::SetGoal,6,exact,100.00,anm-interp-float-set-goal,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 6-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

@@ -639,57 +639,47 @@ namespace
 }
 
 
+    inline void SetTransitionTime(ZunTimer &timer, int duration);
+
     int InterpolateInteger(AnmVmIntegerTransition *transition)
     {
-        if (AdvanceTransition(&transition->timer, &transition->duration,
-            transition->mode))
-        {
-            return transition->values[(transition->mode == 7) ? 0 : 1];
+        if (transition->duration > 0) {
+            transition->timer.Increment();
+            if (transition->timer.current >= transition->duration) {
+                SetTransitionTime(transition->timer, transition->duration);
+                transition->duration = 0;
+                if (transition->mode != 7) {
+                    return transition->values[1];
+                }
+                return transition->values[0];
+            }
         }
 
-        unsigned int mode = transition->mode;
-        if (mode == 7)
-        {
-            transition->values[0] += transition->values[1];
+        if (transition->mode == 7) {
+            int cur = transition->values[0];
+            transition->values[0] = transition->values[1] + cur;
+            return transition->values[0];
+        }
+        if (transition->mode == 17) {
+            int cur = transition->values[0];
+            transition->values[0] = transition->values[3] + cur;
+            transition->values[3] = transition->values[1] + transition->values[3];
             return transition->values[0];
         }
 
-        if (mode == 17)
-        {
-            transition->values[0] += transition->values[3];
-            transition->values[3] += transition->values[1];
-            return transition->values[0];
+        float t = transition->timer.currentF / (float)transition->duration;
+        if (transition->mode == 8) {
+            return (int)((float)(t * t * (3.0 - 2.0 * t)) * transition->values[1]
+                + (float)((t - 1.0) * (t - 1.0) * (2.0 * t + 1.0)) * transition->values[0]
+                + (float)((1.0 - t) * (1.0 - t) * t) * transition->values[2]
+                + (float)((t - 1.0) * t * t) * transition->values[3]);
         }
 
-        const double t = (double)transition->timer.currentF /
-            (double)transition->duration;
-        if (mode == 8)
-        {
-            const double tMinusOne = t - 1.0;
-            const float h00 = (float)((t + t + 1.0) * tMinusOne * tMinusOne);
-            const float h01 = (float)(t * t * (3.0 - (t + t)));
-            const float h10 = (float)((1.0 - t) * (1.0 - t) * t);
-            const float h11 = (float)(tMinusOne * t * t);
-            const double h00Extended = (double)h00;
-            const double h01Extended = (double)h01;
-            const double h10Extended = (double)h10;
-            const double h11Extended = (double)h11;
-            const double value =
-                h00Extended * transition->values[0] +
-                h01Extended * transition->values[1] +
-                h10Extended * transition->values[2] +
-                h11Extended * transition->values[3];
-            return (int)value;
-        }
-
-        --mode;
-        float eased = (float)t;
-        if (mode <= 15U)
-        {
-            eased = EaseTransition(mode, eased);
-        }
-        const int delta = transition->values[1] - transition->values[0];
-        return (int)((double)delta * eased + transition->values[0]);
+        unsigned int m = (unsigned int)(transition->mode - 1);
+        float eased = (m <= 15u) ? EaseTransition(m, t) : t;
+        int result;
+        result = (transition->values[1] - transition->values[0]) * eased + transition->values[0];
+        return result;
     }
 
     // Use the existing vector value type: operators round each component.

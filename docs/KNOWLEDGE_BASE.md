@@ -207,8 +207,10 @@ part of it but changes 57/59/60.
 JP TH128 v1.00a / VC10 RTM `/GL`: `0x0045D6C0` is reached twice from
 `AnmVm::Update`. The 326 B script-side draft used a double progress ratio
 and a different Hermite sum. Porting the independently exact integer
-algorithm to the script-side layout recovers **all 335 B and six fields**
-in a receipt-pinned diagnostic relink. Read the ratio as `float`, take
+algorithm to `AnmVmScript.cpp` recovers **all 335 B and six fields**
+in the canonical cold Update link. The stable `transition-step-int`
+unit now uses this provider, not the standalone `TransitionSteps.cpp`
+recipe; no second function is counted. Read the ratio as `float`, take
 `duration` by value before lazy timer initialization, and add the rounded
 goal term before the origin term. Convert to integer only after the whole
 sum. The caller's two fields, its complete bytes after field rebasing,
@@ -216,8 +218,15 @@ and both of its dispatch tables stay unchanged. The 728 B easing provider
 also stays exact there. Making the integer routine a typed member instead
 produces 337 B; the free source helper already gets the target EDI ABI.
 
-[Integer and easing replay](../.analysis/anm-scale-g60/integer-proof.log) ·
-[Complete Update parity](../.analysis/anm-scale-g60/integer-update-full-parity.log).
+All **170 affected exact comparisons** pass: 163 in 63 scoped scratch
+relinks reusing receipt-pinned objects, and seven in the cold
+`AnmTextureLoading` context whose prior primary artifact did not match
+its receipt. These replays do not refresh unrelated receipts.
+
+[Cold strict comparisons](../.analysis/anm-scale-g60/adopted-exact.log) ·
+[Complete Update parity](../.analysis/anm-scale-g60/adopted-update-parity.log) ·
+[Direct consumer replay](../.analysis/anm-scale-g60/scope.log) ·
+[Integer and easing control](../.analysis/anm-scale-g60/integer-proof.log).
 
 ## ANM scale interpolation rounds each vector operation
 
@@ -7284,8 +7293,10 @@ loads differently; a matching size alone is insufficient. Private evidence:
 
 ## Transition template: capture duration before timer initialization (2026-11-30)
 
+Historical standalone recipe, superseded by the
+[Update-local integer provider](#anm-integer-interpolation-matches-inside-the-update-context).
 TH128 Japanese v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`:
-`TransitionStep<int>::Step` at `0x0045D6C0` is a complete 335B match in
+`TransitionStep<int>::Step` at `0x0045D6C0` was a complete 335B match in
 [src/TransitionSteps.cpp](../src/TransitionSteps.cpp). Use the real
 `ZunTimer.cpp` plus the whole OpusWave18 timer probe/context; the easing
 body is copied from the existing exact `AnmVmScript.cpp` implementation,
