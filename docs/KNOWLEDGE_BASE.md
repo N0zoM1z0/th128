@@ -24090,6 +24090,39 @@ widening the dialogue link.
 [Head registration](../.analysis/gui-g28/RegisterUiVmAtHead-proof.log) ·
 [Bind receiver](../.analysis/gui-g28/BindVmScript-proof.log).
 
+### Dialogue line-height mismatch stops at the first VM lookup
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
+(`0x004231F0`): the cold link with the current ANM script dependency
+reproduces the entire previous **6,108 B** candidate, all **320** linked
+records, and all 44 candidate destinations. The target owns 6,204 B and
+322 fields; only 17 external fields and two table entries are positioned.
+
+In `0x19`, the **126 B** from the first null-result comparison through
+the jump to record advance agree after checking three `GetVmById` calls
+and five control-flow edges. The only local differences are before that
+comparison: the target loads the manager into EDI in this case and clears
+EBX after its first VM lookup. The candidate carries both values from
+script entry or the latch. All four direct record `FILD` conversions
+already agree. In `0x06`, the
+combined four stops and deletion are **57 B** with five calls; only the
+saved-dialog stack displacement differs after checking the latch edge.
+`GetVmById` (89 B, no fields) and `StopVmById` (103 B, two fields) agree
+in this same dialogue link, so changing those providers is not needed
+for these differences.
+
+Two explicit next-record controls emit **6,096 B** and restore the
+memory-first time comparison at the latch, but still branch around a
+common manager reload and fall from 17 to 15 positioned external fields.
+Separating the plain-text ID, font and color reads retains the two missing
+manager fields and loses both positioned table destinations. Clamping a
+local choice value loses four positioned external fields; inverting the
+nonzero-count arm is byte-neutral. None is retained. The strict Oracle
+still rejects the contribution extent; no exact credit.
+[Cold scope](../.analysis/gui-g29-next/baseline-cold.log) ·
+[Slice and control proof](../.analysis/gui-g29-next/proof.log) ·
+[Resolver and stop bodies](../.analysis/gui-g29-next/manager-providers.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
