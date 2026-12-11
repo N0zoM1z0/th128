@@ -96,8 +96,6 @@ void CancelPlayerBullets();
 void BeginReplayFailure();
 void BeginGameFailure();
 void __stdcall AdjustPlayerBombGauge(int amount);
-void __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player);
-void __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player);
 int __stdcall UpdatePlayerState(PlayerUpdateState *player);
 int __fastcall PlayerUpdateCallback(void *player);
 }

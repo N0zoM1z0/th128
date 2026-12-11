@@ -12561,6 +12561,51 @@ and five checked support owners unchanged in this link.
 [Peer parity](../.analysis/player-movement-g41/pair-peers-final.log) ·
 [C2 trace](../.analysis/player-movement-g41/align.log).
 
+### The player active system binds the freeze gauge, text and sound paths
+
+JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
+The sole direct caller pushes the player at `0x0043BFF9` and calls at
+`0x0043BFFA`. Both target exits clear EAX before `RET 4`; the player
+update ignores that result. Keep frame-handler declarations separate
+from the shared layout header. The real update can now reach the new
+active owner; the 76 B shot cadence callee at `0x0043F160` remains an
+anchor, not a provider.
+
+The complete **1,454 B** target covers the fire timer, freeze charge and
+release, percent label, indicator VM, and secondary VM tint/scale. It
+pans DirectSound channel 70: `0x004D7A80` is the buffer at
+`g_SoundManager + 0x2018`, and vtable slot `0x40` receives
+`(int)(player.x * 1000.0 / 192.0)`. The cold candidate is **1,332 B**,
+with **60/64** target field identities, no fields positioned, and the
+`0x10` local frame. All four panning fields and **30/32 B** match
+relative to the buffer load; only the dispatch register differs. The
+indicator XYZ store window is **51/54 B** after checking three literals;
+only the player register differs. The `%d%%` payload also agrees.
+
+Four candidate-only sound receiver fields correspond to `PlaySfx` and
+`StopSfx`; the lost target fields are three gauge reloads and one timer
+scale address. The whole-owner extent gate still rejects this build.
+In the new context the real decelerating-shot caller supplies interrupt 2
+alongside the player's 1: `StopVmById` agrees at **103 B** and both
+fields. Movement grows to **1,612/1,682 B** here and retains all three
+verified option spans; its standalone scope is unchanged. The standalone
+initializer and movement retain full parity on scoped cold replay;
+updating the caller's Active alias leaves its 2,744 B/107-field candidate
+otherwise unchanged. All six affected exact units across three contexts
+pass cold replay. None of the new owner/peer comparisons add exact credit.
+
+The next large dependent pair is the 1,164 B shared update at
+`0x0043F760` and 1,023 B shot emitter at `0x0043ED60`. They share the
+256-slot, `0x78`-stride shot pool at player `+0xFA8..+0x87A7`. The
+76 B cadence helper selects rank's relocated shot table at `+0x268`,
+then calls the emitter for matching signed interval/phase records.
+[Complete census and slices](../.analysis/player-active-g42/cold-slices.log) ·
+[Support comparison](../.analysis/player-active-g42/support-parity.log) ·
+[Movement in the active link](../.analysis/player-active-g42/movement-slices.log) ·
+[Update replay](../.analysis/player-active-g42/update-diagnostic.log) ·
+[Exact dependency replay](../.analysis/player-active-g42/exact-cold.log) ·
+[Emitter target operands](../.analysis/player-shot-emit-g43/target.txt).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

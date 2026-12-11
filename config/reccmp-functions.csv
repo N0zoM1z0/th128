@@ -1263,6 +1263,7 @@ PrInputFlags::Get11C0,0x0043E540,function
 PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
 th128::DamageShot::CollectHit,0x0043EB20,function
+th128::UpdatePlayerActiveSystem,0x0043F1B0,function
 th128::CollectEnemyFrameDamage,0x0043FBF0,function
 th128::ClearShotTrackedTargetA,0x0043FFB0,function
 th128::ClearShotHeightAndPlayHit,0x004401E0,function

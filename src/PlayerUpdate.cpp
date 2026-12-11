@@ -1,4 +1,5 @@
 #include "PlayerUpdate.hpp"
+#include "PlayerFrameHandlers.hpp"
 #include "PlayerStageReset.hpp"
 #include "SupervisorPauseHelpers.hpp"
 #include "BombState.hpp"

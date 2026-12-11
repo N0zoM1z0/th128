@@ -112,6 +112,11 @@ VM stores, including the reachable code after `RET`. Recover the focus
 input reload and local `0x20` alignment: VC10 propagates alignment to
 the real update caller, unlike the target.
 [Notes](KNOWLEDGE_BASE.md#player-movement-keeps-the-eight-option-loop-and-its-post-return-tail).
+`player-active-system` (`0x0043F1B0`) is **1,332/1,454 B** and **60/64**
+identities. Preserve the `0x10` frame and the pan/indicator windows;
+recover the sound receiver ABI and gauge reloads. Its real combined
+context restores the 103 B ANM stop callee and grows movement to 1,612 B.
+[Notes](KNOWLEDGE_BASE.md#the-player-active-system-binds-the-freeze-gauge-text-and-sound-paths).
 
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and
