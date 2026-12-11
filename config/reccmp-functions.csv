@@ -1263,6 +1263,8 @@ PrInputFlags::Get11C0,0x0043E540,function
 PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
 th128::DamageShot::CollectHit,0x0043EB20,function
+th128::SpawnPlayerShot,0x0043ED60,function
+th128::FirePlayerChargeShots,0x0043F160,function
 th128::UpdatePlayerActiveSystem,0x0043F1B0,function
 th128::UpdatePlayerSharedSystem,0x0043F760,function
 th128::CollectEnemyFrameDamage,0x0043FBF0,function
@@ -1270,11 +1272,13 @@ th128::ClearShotTrackedTargetA,0x0043FFB0,function
 th128::ClearShotHeightAndPlayHit,0x004401E0,function
 th128::ClearShotTrackedTargetB,0x00440360,function
 th128::ShotCallbackNoOp,0x004404A0,function
+th128::SpawnPlayerShotBurst,0x004404B0,function
 th128::UpdateDeceleratingShot,0x00440580,function
 th128::SetShotVelocityYFromOptionVm,0x004405F0,function
 Spinner::Randomize,0x00440640,function
 PrPlayerExact::ClearTargetId,0x00440720,function
 th128::TwinInterpVec3::EndLength,0x00440790,function
+th128::ShotBurstOffset::FromPolar,0x004407D0,function
 PrBulletHit::AddField18,0x004407C0,function
 PrAngleDiffB,0x004407F0,function
 th128::TwinPointB::HeadingTo,0x00440860,function

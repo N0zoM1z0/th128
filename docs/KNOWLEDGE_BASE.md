@@ -12697,6 +12697,37 @@ using four individual arrays did not change the emitted layout.
 [Parity](../.analysis/player-shared-g45/yz-peers.log) ·
 [Layout controls](../.analysis/player-shared-g45/tail-proof.log).
 
+### Both real shot emitters supply the player shot creation context
+
+`th128::SpawnPlayerShot` (`0x0043ED60`, **1,023 B**) receives the origin
+in ECX and player, definition and tick on the stack. Both returns clear
+EAX and use `RET 12`. The two direct callers are rank cadence at
+`0x0043F199` and the six-shot burst at `0x00440551`. The new linked context
+keeps both, using the actual update callback to reach cadence and the
+shot table's address-taken role to retain the burst.
+
+Creation and shared update use the same 256 slots at player `+0xFA8`.
+Definition bytes `+0/+1` are the signed interval/phase; `+0x1C` selects
+the option and `+0x1D` selects the shot kind. The `995.0` angle sentinel
+uses option heading; `1000.0` begins the jitter path. The original reads
+RNG twice: angle delta is signed random times float-rounded pi divided by
+12 and speed delta is twice a separate signed random. The primary VM
+uses `scriptIndex + 5`, is counted/registered under supervisor lock 9,
+and is recovered by world then UI lookup. Only kind 2 gates the slot and
+creates secondary script 8. The definition's `+0x24` callback runs before
+sound and position publication.
+
+The first cold VC10 RTM `/GL` context yields **868/1,023 B**, **30/42**
+field identities. It outlines the RNG arithmetic and VM scan; the
+cadence body is **76/76 B** but specializes away the gauge receiver and
+uses EAX instead of ECX for the emitter origin. The burst is **201/206 B**;
+its distinct `0x004407D0` `FSINCOS` leaf is **exact, 32 B, zero fields**.
+The remaining three owners are frontiers. Preserve the real burst and
+cadence calls while restoring the emitter's RNG/lookup blocks.
+[Caller evidence](../.analysis/player-shot-emit-g43/callers.txt) ·
+[Field census](../.analysis/player-shot-emit-g43/cold-fields.log) ·
+[Strict verdicts](../.analysis/player-shot-emit-g43/cold-strict.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

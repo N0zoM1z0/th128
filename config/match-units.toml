@@ -38513,6 +38513,126 @@ target_address = 0x0043E3C0
 size = 18
 linkages = []
 
+[units.player-shot-emit]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerShotEmit.cpp"
+support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerShotEmit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "PlayerShotEmissionProbe@28"
+functions = ["th128::SpawnPlayerShot"]
+symbol = "?SpawnPlayerShot@th128@@YGHPBUZunVec3@@PAUPlayerUpdateState@1@PBUPlayerShotDefinition@1@H@Z"
+target_address = 0x43ed60
+size = 1023
+linkages = [
+  { offset = 0x72, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x81, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0xd2, type = "DIR32", symbol = "__real@3f80000000000000", target = 0x4a65f0 },
+  { offset = 0x115, type = "DIR32", symbol = "__real@408f180000000000", target = 0x4a6ab0 },
+  { offset = 0x138, type = "DIR32", symbol = "__real@408f400000000000", target = 0x4a65e0 },
+  { offset = 0x153, type = "DIR32", symbol = "?g_AnmEffectRng@@3URng@@A", target = 0x4d2ae0 },
+  { offset = 0x162, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x46a460 },
+  { offset = 0x172, type = "DIR32", symbol = "__real@4f800000", target = 0x4a6660 },
+  { offset = 0x178, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4a6788 },
+  { offset = 0x17f, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a6588 },
+  { offset = 0x18b, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4a6580 },
+  { offset = 0x191, type = "DIR32", symbol = "__real@4028000000000000", target = 0x4a6aa8 },
+  { offset = 0x1a2, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0x1ab, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0x1b0, type = "DIR32", symbol = "?g_AnmEffectRng@@3URng@@A", target = 0x4d2ae0 },
+  { offset = 0x1b8, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x46a460 },
+  { offset = 0x1c8, type = "DIR32", symbol = "__real@4f800000", target = 0x4a6660 },
+  { offset = 0x1ce, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4a6788 },
+  { offset = 0x1d7, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a6588 },
+  { offset = 0x213, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0x21c, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0x224, type = "REL32", symbol = "?UpdateVelocity@CoreMotionState@@QAEXXZ", target = 0x46ae00 },
+  { offset = 0x233, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x253, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x25e, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x8f0 },
+  { offset = 0x264, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x49a088 },
+  { offset = 0x26a, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x941 },
+  { offset = 0x275, type = "REL32", symbol = "?AllocateAnmVm@@YAPAUAnmVm@@XZ", target = 0x468010 },
+  { offset = 0x2b2, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x4593b0 },
+  { offset = 0x2bd, type = "REL32", symbol = "?RegisterWorldVmAtTail@AnmVm@@QAE?AUAnmId@@XZ", target = 0x466d60 },
+  { offset = 0x2c3, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x2d0, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x8f0 },
+  { offset = 0x2d6, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x2dc, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x941 },
+  { offset = 0x2f2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0x35c, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x370, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x4670b0 },
+  { offset = 0x390, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x3ac, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x3b4, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a65f8 },
+  { offset = 0x3ba, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a65d8 },
+  { offset = 0x3c9, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+]
+
+[units.player-shot-burst]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerShotEmit.cpp"
+support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerShotEmit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "PlayerShotEmissionProbe@28"
+functions = ["th128::SpawnPlayerShotBurst"]
+symbol = "?SpawnPlayerShotBurst@th128@@YIHPAUShotUpdatePlayer@1@PAUPlayerShotSlot@1@H@Z"
+target_address = 0x4404b0
+size = 206
+linkages = [
+  { offset = 0x9, type = "DIR32", symbol = "?g_AnmEffectRng@@3URng@@A", target = 0x4d2ae0 },
+  { offset = 0x10, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x46a460 },
+  { offset = 0x20, type = "DIR32", symbol = "__real@4f800000", target = 0x4a6660 },
+  { offset = 0x26, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x4a6788 },
+  { offset = 0x2d, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a6588 },
+  { offset = 0x39, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x4a6580 },
+  { offset = 0x47, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0x5b, type = "DIR32", symbol = "?g_PlayerShotBurstDefinition@th128@@3UPlayerShotDefinition@1@A", target = 0x4b74f0, addend = 0x14 },
+  { offset = 0x69, type = "DIR32", symbol = "__real@41400000", target = 0x4a6894 },
+  { offset = 0x75, type = "REL32", symbol = "?FromPolar@ShotBurstOffset@th128@@QAEXMM@Z", target = 0x4407d0 },
+  { offset = 0x7d, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x87, type = "DIR32", symbol = "?g_PlayerShotBurstDefinition@th128@@3UPlayerShotDefinition@1@A", target = 0x4b74f0 },
+  { offset = 0xa2, type = "REL32", symbol = "?SpawnPlayerShot@th128@@YGHPBUZunVec3@@PAUPlayerUpdateState@1@PBUPlayerShotDefinition@1@H@Z", target = 0x43ed60 },
+  { offset = 0xac, type = "DIR32", symbol = "__real@3ff0c15240000000", target = 0x4a6bc0 },
+  { offset = 0xba, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+]
+
+[units.player-shot-burst-polar]
+artifact_kind = "linked-pe"
+source = "src/PlayerShotEmit.cpp"
+support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerShotEmit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "PlayerShotEmissionProbe@28"
+functions = ["th128::ShotBurstOffset::FromPolar"]
+symbol = "?FromPolar@ShotBurstOffset@th128@@QAEXMM@Z"
+target_address = 0x4407d0
+size = 32
+linkages = []
+
+[units.player-shot-cadence]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerShotEmit.cpp"
+support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerShotEmit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "PlayerShotEmissionProbe@28"
+functions = ["th128::FirePlayerChargeShots"]
+symbol = "?FirePlayerChargeShots@th128@@YAHPAUPlayerUpdateState@1@H@Z"
+target_address = 0x43f160
+size = 76
+linkages = [
+  { offset = 0x2, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x4b4cc0 },
+]
+
 [units.player-shared-system]
 frontier = true
 artifact_kind = "linked-pe"
