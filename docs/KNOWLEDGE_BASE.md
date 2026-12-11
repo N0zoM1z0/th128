@@ -22728,6 +22728,38 @@ Signed, unsigned and deduced-size constant arrays did not fix the gap.
 [Stack trace](../.analysis/gui-dialog-g62/portrait-array-bounded-gdb.log) ·
 [Scoped links](../.analysis/gui-dialog-g62/face-cold-scope.log).
 
+### The dialogue pause reads its duration from the script record
+
+JP 1.00a / VC10 RTM `/GL`, opcode `0x0B`: a packed `Operand<int>()`
+read restores `MOV EDX,[EAX+4]` and `PUSH EDX`. Naming the duration or
+staging the advance-button test gives the same local code. The cold
+**170/172 B** case agrees after checking nine linked fields, two reads
+of the saved dialog and nine control-flow edges. It still lacks the
+initial `XOR EBX,EBX`. The three failed-hold edges go to the same
+**19 B** zero-return epilogue (cookie call checked), not to the record
+or clock advance.
+
+The whole owner is **6,104/6,204 B**, still 320/322 fields. `0x14` now
+keeps the two portrait results in EAX on reload and uses the target
+EDX/EAX stage/lookup lanes, but its stack slots and two missing factory
+pushes are still wrong. Scoped receipt-backed relinks preserve all four
+consumer owners. No exact credit.
+[Pause proof](../.analysis/gui-dialog-g62/pause-cold-proof.log) ·
+[Factory lanes](../.analysis/gui-dialog-g62/pause-route-delta.log) ·
+[Cold scope](../.analysis/gui-dialog-g62/pause-cold-scope.log).
+
+For `0x15`, follow the five rank-table entries rather than stopping at
+the next physically adjacent opcode. The target reaches **680 B** and
+all three replay paths use a single call at `0x15+0x38`. The cold
+candidate reaches **683 B** with the same external identities; its
+single replay call is at `+0x239`. Three explicit exits move one call
+early but emit two extra `REL32` fields, despite matching the overall
+field count. Returning a completion predicate from an inline stage
+helper leaves one call but moves it later (`+0x2A9`). Neither is retained.
+[Reachability and replay edges](../.analysis/gui-dialog-g62/route-cold-after-pause.log) ·
+[Exit controls](../.analysis/gui-dialog-g62/route-edges.log) ·
+[Predicate control](../.analysis/gui-dialog-g62/route-finish-outcome.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the

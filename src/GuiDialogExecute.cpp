@@ -556,7 +556,7 @@ int GuiDialogScriptState::ExecuteScript() {
         }
         case 0x0B:
             if (dialog.timer02C.current <= 0)
-                SetUpdateTimerCurrent(&dialog.timer02C, cmd.Int());
+                SetUpdateTimerCurrent(&dialog.timer02C, cmd.Operand<int>());
             dialog.timer02C.Add(-1.0f);
             if ((g_GdInput21C & kAdvanceButtons) || dialog.timer02C.current <= 0) {
                 g_SoundManager.PlaySfx(0);
