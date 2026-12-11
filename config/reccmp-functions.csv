@@ -1157,6 +1157,7 @@ PauseMenu::LeaveTo15,0x004382D0,function
 th128::ScoreNameEntry::BeginEntry,0x00438360,function
 th128::PauseResultMenu::TickGameOver,0x004384E0,function
 PauseMenu::LeaveTo1C,0x004391E0,function
+th128::PauseResultMenu::TickStageClear,0x00439270,function
 th128::MenuCursorOperators::operator!=,0x00439E10,function
 th128::MenuCursorOperators::operator<,0x00439E30,function
 th128::MenuCursorOperators::operator+=,0x00439E50,function

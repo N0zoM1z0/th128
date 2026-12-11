@@ -23205,6 +23205,30 @@ setup but still calling an outlined manager constructor (177 B target).
 [Cold census](../.analysis/gameover-g34/cold-census.log) ·
 [Peer comparison](../.analysis/gameover-g34/cold-peers.log).
 
+### Stage clear keeps its own result states and title return
+
+JP v1.00a / VC10 RTM `/GL`: `PauseResultMenu::TickStageClear`
+(`0x00439270`) owns **2,976 B**, including three alignment bytes and a
+seven-DWORD table. Its only direct call is at `0x004367AB`; the seven
+interior references in the code-only query all come from that table.
+`src/PauseResultMenu.cpp` keeps its result states separate from game over:
+state `0x17` sends a rejected score to `0x0F`, while finishing name entry
+in `0x1B` goes to `0x18`. It uses a three-option menu and resets the normal
+stage-label table and stage IDs when returning to title from stage 16 or
+later. The replay save call in `0x1A` passes `finishStage=0`.
+
+The candidate is **2,964/2,976 B** with all **144** target field identities
+and all three literal payloads. Only four fields are positioned; C2 emits
+five extra sound calls and five extra GS checks. The first **60 B** of
+state `0x16` agree after verifying three linked fields and two shared-exit
+edges. In the expanded context, game over, pause Tick, replay save and
+preview load retain their complete ordinary bytes and field identities.
+No exact credit for the stage-clear owner.
+[Code span](../.analysis/stageclear-g35/code.txt) ·
+[Table bytes](../.analysis/stageclear-g35/tables.txt) ·
+[Cold census](../.analysis/stageclear-g35/cold-census.log) ·
+[Peer and prefix proof](../.analysis/stageclear-g35/cold-peers.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
