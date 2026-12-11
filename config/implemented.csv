@@ -1008,6 +1008,7 @@ IlHelpMgr::IlHelpMgr
 IlIsNZ0::IsNonZero
 IlItemEntry::IlItemEntry
 IlItemEntry::~IlItemEntry
+IlItemMgrCalc
 IlLaserMgr::DrawHook
 IlLaserMgr::IlLaserMgr
 IlLaserMgr::PushTail
@@ -1775,6 +1776,7 @@ th128::EnemyFramePlayer::CollideBox
 th128::EnemyFramePlayer::CollideCenteredBox
 th128::EnemyFramePlayer::CollideCircle
 th128::EnemyFramePlayer::CollideRectangle
+th128::EnemyItemVelocity::FromAngle
 th128::EnemyLaserInfinitePacket::EnemyLaserInfinitePacket
 th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape

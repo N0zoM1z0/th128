@@ -12334,6 +12334,31 @@ extent but not byte parity; their standalone recipes were not changed.
 [Provider controls](../.analysis/scene-g36/provider-census.log) ·
 [Peer comparison](../.analysis/scene-g36/final-peers.log).
 
+### Item calc owns the pickup switch and both embedded ANM updates
+
+JP v1.00a / VC10 RTM `/GL`: `IlItemMgrCalc` (`0x00428610`,
+`src/ItemManagerCalc.cpp`) is the full **2,824 B** owner, with a nine-entry
+pickup table at `0x004290F4` and one caller at `0x0042938B`. It clears
+counts at manager `+0x1CAB14/+0x1CAB1C` and visits 716 `0xA40`-byte slots.
+The falling/attracted states use three player bounds at
+`+0x43934/+0x4394C/+0x43964`. Delayed slots decrement the counter at
+`+0xA28`, then reset/bind the main VM and skip the rest of the update for
+that frame. Remaining active items update both embedded ANM VMs, place
+any marker VM and advance the per-item timer. The two calls to
+`__ftol2_sse` convert the player's Y for height-scaled score and the
+fractional age for timer publication; neither is an RNG call.
+
+The first cold link is **2,040/2,824 B**, with **89/113** field identities
+and the full pickup table. Position/homing helpers are outlined and
+several pickup tails are merged. The complete size gate rejects it. The
+related `EnemyItemVelocity::FromAngle` at `0x00429970` is **exact: 32 B,
+no linked fields**. Its minimal original `FSINCOS` block scales and
+stores cosine and sine; two motion calls and two spawn calls target it.
+The compiler emits the frame and the receiver spill. Only the leaf is
+credited. [Full span](../.analysis/item-g38/code.txt) ·
+[First cold census](../.analysis/item-g38/census.log) ·
+[Exact leaf](../.analysis/item-g38/enemy-item-velocity-from-angle.strict).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

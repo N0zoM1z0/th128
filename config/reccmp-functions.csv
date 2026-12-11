@@ -922,6 +922,7 @@ th128::DebugMenuItemPool::~DebugMenuItemPool,0x00428430,function
 EbaCreateLaserMgr,0x00428500,function
 th128::DeleteDebugItemPool,0x004285D0,function
 th128::DestroyDebugItems,0x004285F0,function
+IlItemMgrCalc,0x00428610,function
 th128::Iw1Item::CollectPoint,0x00429120,function
 IlRet0_4293C0,0x004293C0,function
 th128::EnemyDropPosition::CreateItem,0x004293D0,function
@@ -931,6 +932,7 @@ IlIsNZ0::IsNonZero,0x00429900,function
 IlGet4B4D38,0x00429910,function
 IlAddPowerClamped,0x00429920,function
 IlGet4B4D34,0x00429960,function
+th128::EnemyItemVelocity::FromAngle,0x00429970,function
 IlClamp4B4D30Min,0x00429990,function
 IlNoOp4299B0,0x004299B0,function
 IlLaserNode::LinkAfter,0x004299C0,function

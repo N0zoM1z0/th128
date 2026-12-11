@@ -840,6 +840,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00429910,IlGet4B4D38,6,exact,100.00,IlGet4B4D38,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429920,IlAddPowerClamped,49,exact,100.00,IlAddPowerClamped,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429960,IlGet4B4D34,6,exact,100.00,IlGet4B4D34,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
+0x00429970,th128::EnemyItemVelocity::FromAngle,32,exact,100.00,enemy-item-velocity-from-angle,Cold VC10 RTM /GL replay of the complete original FSINCOS velocity leaf with zero differences and no linked fields.
 0x00429990,IlClamp4B4D30Min,19,exact,100.00,IlClamp4B4D30Min,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004299B0,IlNoOp4299B0,1,exact,100.00,IlNoOp4299B0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x004299C0,IlLaserNode::LinkAfter,7,exact,100.00,IlLaserNode_LinkAfter,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe

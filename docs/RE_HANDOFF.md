@@ -95,12 +95,11 @@ receipts. The interpreter retains full parity with its previous link,
 but strict comparison still rejects the target field layout. Enemy GetIntVar, ECL Run,
 the dialogue interpreter, pause Tick, and both title replay draws passed
 receipt checks at their last handoff. Rebuild only the context you select.
-The largest remaining unmapped authored candidate is the item-manager
-update at `0x00428610` (**2,824 B**). It visits 716 slots of stride
-`0xA40`, ticks both embedded ANM VMs and owns a nine-entry pickup table.
-Its sole direct caller is the item calc hook at `0x0042938B`.
-[Attested extent](../.analysis/item-g38/code.txt) ·
-[Callers](../.analysis/item-g38/refs.txt).
+`item-manager-calc` (`0x00428610`) now has a maintained frontier:
+**2,040/2,824 B**, **89/113** fields and one nine-entry pickup table.
+Recover the inlined motion blocks, distinct score calls and per-reward
+rank clamps. The associated 32 B velocity conversion is exact.
+[Notes](KNOWLEDGE_BASE.md#item-calc-owns-the-pickup-switch-and-both-embedded-anm-updates).
 
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and

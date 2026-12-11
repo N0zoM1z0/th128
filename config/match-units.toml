@@ -18735,6 +18735,151 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_Il4B4D38@@3HA", target = 0x004B4D38 },
 ]
 
+[units.item-manager-calc]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ItemManagerCalc.cpp"
+inputs = ["src/ItemLaserHelpers.hpp", "src/ItemWave1.hpp", "src/AnmVm.hpp"]
+support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp"]
+support_profiles = { "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ItemManagerCalc"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ItemManagerCalcProbe@8"
+functions = ["IlItemMgrCalc"]
+symbol = "?IlItemMgrCalc@@YGHPAUIlItemMgr@@@Z"
+target_address = 0x00428610
+size = 2824
+linkages = [
+  { offset = 0xf, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x32, type = "DIR32", symbol = "__real@43000000", target = 0x4a66a0 },
+  { offset = 0x3e, type = "DIR32", symbol = "__real@3f9eb851e0000000", target = 0x4a6be0 },
+  { offset = 0x48, type = "DIR32", symbol = "__real@40000000", target = 0x4a682c },
+  { offset = 0x4e, type = "DIR32", symbol = "__real@407d800000000000", target = 0x4a6bd8 },
+  { offset = 0x76, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x4b8930 },
+  { offset = 0x9d, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x402ea0 },
+  { offset = 0xb1, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x4593b0 },
+  { offset = 0xbb, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x110, type = "DIR32", symbol = "?g_DropGui@@3PAUDropGuiMini@@A", target = 0x4b8950 },
+  { offset = 0x13a, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x190, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x20b, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x261, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x2bf, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x2c7, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x2d4, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x2ee, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x31e, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x43c3a0 },
+  { offset = 0x32c, type = "REL32", symbol = "?FromAngle@EnemyItemVelocity@th128@@QAEXMM@Z", target = 0x429970 },
+  { offset = 0x338, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x38e, type = "DIR32", symbol = "__real@41400000", target = 0x4a6894 },
+  { offset = 0x3a7, type = "DIR32", symbol = "__real@3fc99999a0000000", target = 0x4a67f0 },
+  { offset = 0x3b3, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x3e0, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x43c3a0 },
+  { offset = 0x3ee, type = "REL32", symbol = "?FromAngle@EnemyItemVelocity@th128@@QAEXMM@Z", target = 0x429970 },
+  { offset = 0x3fa, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x450, type = "DIR32", symbol = "__real@41400000", target = 0x4a6894 },
+  { offset = 0x469, type = "DIR32", symbol = "__real@3fc99999a0000000", target = 0x4a67f0 },
+  { offset = 0x474, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x49b, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x561, type = "DIR32", local = true, target = 0x4290f4 },
+  { offset = 0x566, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x4b4cc0 },
+  { offset = 0x56b, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x4271c0 },
+  { offset = 0x571, type = "DIR32", symbol = "?g_Il4B4D34@@3HA", target = 0x4b4d34 },
+  { offset = 0x579, type = "DIR32", symbol = "__real@42c80000", target = 0x4a67bc },
+  { offset = 0x582, type = "REL32", symbol = "?IlAddPowerClamped@@YGXM@Z", target = 0x429920 },
+  { offset = 0x592, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x5a4, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x5ae, type = "DIR32", symbol = "?g_Il4B4D34@@3HA", target = 0x4b4d34 },
+  { offset = 0x5b3, type = "REL32", symbol = "?GtAddGrazeOrPoints@@YAHH@Z", target = 0x427070 },
+  { offset = 0x5be, type = "REL32", symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ", target = 0x43d380 },
+  { offset = 0x5ce, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x5de, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x5e3, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x5eb, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x5f8, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x61e, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x62f, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x467480 },
+  { offset = 0x635, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x647, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x654, type = "REL32", symbol = "?CollectPoint@Iw1Item@th128@@QAEXXZ", target = 0x429120 },
+  { offset = 0x65b, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x4b4cc0 },
+  { offset = 0x660, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x4271c0 },
+  { offset = 0x666, type = "DIR32", symbol = "?g_Il4B4D34@@3HA", target = 0x4b4d34 },
+  { offset = 0x66e, type = "DIR32", symbol = "__real@43480000", target = 0x4a69ec },
+  { offset = 0x677, type = "REL32", symbol = "?IlAddPowerClamped@@YGXM@Z", target = 0x429920 },
+  { offset = 0x68a, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x69c, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x6a6, type = "DIR32", symbol = "?g_Il4B4D38@@3HA", target = 0x4b4d38 },
+  { offset = 0x6ab, type = "REL32", symbol = "?GtAddGrazeOrPoints@@YAHH@Z", target = 0x427070 },
+  { offset = 0x6ba, type = "REL32", symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ", target = 0x43d380 },
+  { offset = 0x6ce, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x4584a0 },
+  { offset = 0x6da, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x6df, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x6f7, type = "DIR32", symbol = "__real@43000000", target = 0x4a66a0 },
+  { offset = 0x722, type = "DIR32", symbol = "?g_Il4B4CDC@@3HA", target = 0x4b4cdc },
+  { offset = 0x74e, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x7ad, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x7b3, type = "REL32", symbol = "?AddScore@CardInfActions@@YGXH@Z", target = 0x40e4e0 },
+  { offset = 0x7c5, type = "DIR32", symbol = "?g_Il4B4CDC@@3HA", target = 0x4b4cdc },
+  { offset = 0x814, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x444010 },
+  { offset = 0x81a, type = "REL32", symbol = "?AddScore@CardInfActions@@YGXH@Z", target = 0x40e4e0 },
+  { offset = 0x824, type = "DIR32", symbol = "?g_GuiRewardState@th128@@3UGuiRewardState@1@A", target = 0x4b4cc0 },
+  { offset = 0x829, type = "REL32", symbol = "?AddLife@GuiRewardState@th128@@QAEXXZ", target = 0x426fe0 },
+  { offset = 0x82e, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x838, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x845, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x85f, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x86d, type = "REL32", symbol = "?AddTwoBombPieces@th128@@YAXXZ", target = 0x427100 },
+  { offset = 0x872, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x87c, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x889, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x897, type = "REL32", symbol = "?Ow8AddBomb@th128@@YAXXZ", target = 0x4270c0 },
+  { offset = 0x89c, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x8a6, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x8b3, type = "DIR32", symbol = "?g_Il4B4D30@@3HA", target = 0x4b4d30 },
+  { offset = 0x8c3, type = "REL32", symbol = "?CbmAddPower@th128@@YGXH@Z", target = 0x427260 },
+  { offset = 0x8ca, type = "REL32", symbol = "?AddScore@CardInfActions@@YGXH@Z", target = 0x40e4e0 },
+  { offset = 0x8ed, type = "DIR32", symbol = "?g_GdInput210@@3IA", target = 0x4db210 },
+  { offset = 0x997, type = "DIR32", symbol = "__real@4008000000000000", target = 0x4a6668 },
+  { offset = 0x9b7, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x459d90 },
+  { offset = 0x9bd, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x9d1, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x459d90 },
+  { offset = 0x9d7, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x9e7, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0x9ed, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x467420 },
+  { offset = 0x9fd, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a65f8 },
+  { offset = 0xa03, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a65d8 },
+  { offset = 0xa15, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+  { offset = 0xa41, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x4a6698 },
+  { offset = 0xa4e, type = "DIR32", symbol = "__real@3f8147ae", target = 0x4a6694 },
+  { offset = 0xa66, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a6588 },
+  { offset = 0xa96, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0xae4, type = "DIR32", local = true, target = 0x428c61 },
+  { offset = 0xae8, type = "DIR32", local = true, target = 0x428cfb },
+  { offset = 0xaec, type = "DIR32", local = true, target = 0x428c6a },
+  { offset = 0xaf0, type = "DIR32", local = true, target = 0x428cfb },
+  { offset = 0xaf4, type = "DIR32", local = true, target = 0x428e7c },
+  { offset = 0xaf8, type = "DIR32", local = true, target = 0x428e33 },
+  { offset = 0xafc, type = "DIR32", local = true, target = 0x428ea6 },
+  { offset = 0xb00, type = "DIR32", local = true, target = 0x428b75 },
+  { offset = 0xb04, type = "DIR32", local = true, target = 0x428ed0 },
+]
+
+[units.enemy-item-velocity-from-angle]
+artifact_kind = "linked-pe"
+source = "src/ItemManagerCalc.cpp"
+inputs = ["src/ItemLaserHelpers.hpp", "src/ItemWave1.hpp", "src/AnmVm.hpp"]
+support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp"]
+support_profiles = { "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ItemManagerCalc"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ItemManagerCalcProbe@8"
+functions = ["th128::EnemyItemVelocity::FromAngle"]
+symbol = "?FromAngle@EnemyItemVelocity@th128@@QAEXMM@Z"
+target_address = 0x00429970
+size = 32
+linkages = []
+
 [units.IlAddPowerClamped]
 artifact_kind = "linked-pe"
 source = "src/ItemLaserHelpers.cpp"
