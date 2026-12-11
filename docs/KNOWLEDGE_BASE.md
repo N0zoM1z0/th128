@@ -25335,6 +25335,53 @@ not change the selected ABI. Keep both sets of controls private.
 [Layer and packet controls](../.analysis/enemy-dispatch-g62/g22-control-summary.log) ·
 [Jump owner and caller](../.analysis/enemy-dispatch-g62/g22-jump-target.txt).
 
+### Returning the receiver does not recover the steering reloads
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: a fresh
+relink with the current ANM support reproduces the **18,784 B** owner,
+**838** linked fields including the qualified EH static, **407** positioned
+fields, and **72/155** positioned destinations. Reordering the setter
+object before, adjacent to or after the other inputs leaves the measured
+owner unchanged. The attested target xrefs record seven calls to each
+setter, all in Dispatch.
+
+Returning the receiver by reference or pointer was a private ABI
+hypothesis to explain the redundant EAX reload after a leaf that does
+not write EAX. Both 19 B setter bodies and their two fields still agree,
+and after checking the renamed call identities the dispatcher retains its
+positions. `0x141/143` remains **650/668 B**: there is still no reload
+between the setters. Calling through constant member pointers does recover
+some reloads, but changes the receiver to ECX and emits **658/668 B**;
+this is not the original ABI. Do not change the setter signatures to
+compensate. Whole-vector copy and link-order controls do not recover the
+omitted reloads either.
+[Target callers](../.analysis/enemy-g27/steering-xrefs.txt) ·
+[Return tests](../.analysis/enemy-g27/velocity-return-receivers.log) ·
+[Member-pointer call windows](../.analysis/enemy-g27/ellipse-receiver-windows.txt) ·
+[Link-order comparison](../.analysis/enemy-g27/full-parity-windows.log).
+
+The only direct caller of `0x004708A0` is `0x265` at `0x0041C4A0`.
+Map the existing `th128::EclRunVm::JumpToSub` source to its **28 B** body;
+no exact credit. The target loads the resource from ESI and pushes ECX
+before calling `SptResourceInf::FindSub`, then publishes the instruction
+and zero time using separate context reads. Routing the candidate through
+that real resource provider and the real context setters retains 28 B
+but still pushes EAX and leaves the four ordinary caller differences.
+Changing the receiver view at the call site only changes its binding,
+not the ordinary dispatcher bytes.
+[Attested extent and call](../.analysis/enemy-g27/jump-target-28.txt) ·
+[Provider controls](../.analysis/enemy-g27/jump-provider.log) ·
+[Caller comparison](../.analysis/enemy-g27/windows-first.log).
+
+The line-origin variants using the curve, special or infinite provider
+still load indexed depth before the command copy and lose positioned
+fields elsewhere. Reading `0x1C8`'s Y as binary32 restores its source type
+but folds two destination-getter calls under VC10; the current wider
+snapshot avoids the fold but cannot match the target spill. None of these
+controls changes maintained executable source.
+[Source controls](../.analysis/enemy-g27/shared-origins.py) ·
+[Y work](../.analysis/enemy-g27/position-y-float.proof).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first

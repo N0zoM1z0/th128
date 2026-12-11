@@ -2092,3 +2092,4 @@ th128::EclRunStack::Push,0x00470780,function
 EclStack::Pop,0x004707D0,function
 EclStack::AllocFrame,0x00470830,function
 EclStack::FreeFrame,0x00470870,function
+th128::EclRunVm::JumpToSub,0x004708A0,function
