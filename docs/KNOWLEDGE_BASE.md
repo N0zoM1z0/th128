@@ -202,6 +202,23 @@ part of it but changes 57/59/60.
 [Complete owner controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-publication-results.txt) ·
 [Isolated controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/custom-view-publication-isolated-results.txt).
 
+## ANM integer interpolation matches inside the Update context
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `0x0045D6C0` is reached twice from
+`AnmVm::Update`. The 326 B script-side draft used a double progress ratio
+and a different Hermite sum. Porting the independently exact integer
+algorithm to the script-side layout recovers **all 335 B and six fields**
+in a receipt-pinned diagnostic relink. Read the ratio as `float`, take
+`duration` by value before lazy timer initialization, and add the rounded
+goal term before the origin term. Convert to integer only after the whole
+sum. The caller's two fields, its complete bytes after field rebasing,
+and both of its dispatch tables stay unchanged. The 728 B easing provider
+also stays exact there. Making the integer routine a typed member instead
+produces 337 B; the free source helper already gets the target EDI ABI.
+
+[Integer and easing replay](../.analysis/anm-scale-g60/integer-proof.log) ·
+[Complete Update parity](../.analysis/anm-scale-g60/integer-update-full-parity.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
