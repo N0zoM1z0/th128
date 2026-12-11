@@ -12302,6 +12302,41 @@ extent but not byte parity; their standalone recipes were not changed.
 [Provider controls](../.analysis/scene-g36/provider-census.log) ·
 [Peer comparison](../.analysis/scene-g36/final-peers.log).
 
+### The STD script-state view restores EBX and the camera publication tails
+
+JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
+single view based at the scene (`src/SceneScript.cpp`) restores **EBX**
+for the scene. Accessing the camera fog at its uses, not caching a
+separate pointer at entry, reduces the local frame from `0xE0` to
+`0xD0`. The real caller link is **2,936/3,056 B**, with all 60 external
+field identities and both 19/7-entry tables retained. The strict extent
+check still rejects the owner; no exact credit.
+
+The three 23 B angle calculations (shake 5/6/7) now have **zero
+ordinary differences** after rebasing their two literal fields; both
+binary64 payloads agree. All three vector steps now publish the result
+with the target's **30 B** sequence after the call, and fog with the
+same **21 B** `REP MOVSD` sequence. These are case-relative results, not
+positioned matches. All seven provider/caller owners in the paired
+comparison preserve ordinary bytes, local targets and linked fields.
+
+The C2 trace shows why the frame is still unaligned: the real Calc edge
+lets `CgNewDoubleAlignDecision` propagate alignment to the caller.
+Rooting the old script owner alone, with the same receipt-hashed object,
+restores `AND ESP,-8` and gives **3,044 B**, but leaves the `0xE0` frame
+and omits the real caller. The new view rooted alone is **3,112 B** with
+an aligned `0xD8` frame. Neither represents the maintained link; the
+target aligns both Calc and the script owner. Simple top-tested iteration,
+shared fog value, and `sin`/`cos` spelling do not fix that relationship.
+The 735 B fog step still has all 16 fields positioned and 16 ordinary
+residuals; capturing the first channel as a float, double or reference
+preserves its field placement but worsens the whole body.
+[Cold census](../.analysis/scene-g37/cold-manifest.log) ·
+[Angles](../.analysis/scene-g37/cold-wave-proof.log) ·
+[Publication tails](../.analysis/scene-g37/cold-tail.log) ·
+[Seven peers](../.analysis/scene-g37/cold-peers.log) ·
+[C2 trace](../.analysis/scene-g37/trace.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain
