@@ -9277,9 +9277,16 @@ in `AppMain.cpp` allows the correct `DIR32` import-slot call. The receiver
 loads for `LoadConfig`/`Shutdown` and two window-flag loads are still
 missing; the target xrefs show only one direct caller for each method.
 
+Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
+where a boundary declaration emitted ECX. Stop's complete 105 B and three
+fields agree in this link too. The device helpers and 12 of the 13 checked
+startup providers are unchanged. `DeleteChain` changes from 147 to 150 B in
+this link; its separate 135 B exact recipe is unaffected.
+
 [Scoped cold build](../.analysis/app-main-g57/cold.log) ·
 [WinMain field comparison and slices](../.analysis/app-main-g57/checked.log) ·
-[Contextual provider parity](../.analysis/app-main-g57/peers.log) ·
+[Real Stop build and comparison](../.analysis/app-main-g57/stop-provider.log) ·
+[Contextual provider comparison after Stop](../.analysis/app-main-g57/stop-peers.log) ·
 [Method references](../.analysis/app-main-g56/xrefs.txt).
 
 The 256-byte helper at `0x00455F50` has only the `0x00453B32` caller. It

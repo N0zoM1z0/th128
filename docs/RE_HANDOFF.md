@@ -97,8 +97,9 @@ frontiers.
   device and the 99 B viewport agree in the WinMain context too.
 - `app-win-main`: **2,377/2,444 B**, **219/223** identities, **23 positioned**.
   The configuration gate keeps common teardown after the frame loop; explicit
-  null branches keep one publication each for Chain and ANM. Keep the 101 B
-  opening and the 69 B clock/registration span now at `+0x292` (target
+  null branches keep one publication each for Chain and ANM. The real
+  `ThreadInf::Stop` recovers the ESI call boundary. Keep the 101 B opening
+  and the 69 B clock/registration span now at `+0x292` (target
   `+0x29C`). Recover the critical-section loop's EBX/ESI assignment and the
   missing receiver and window-flag loads. `app-image-checksum` is **249/256 B**,
   still passing the filename in EAX rather than on the stack.
