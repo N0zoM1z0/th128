@@ -563,21 +563,32 @@ The confirm path sets frame 6 on the root, then walks its children if the
 root's previous link is null, before switching on the selection. The owned extent includes the out-of-range
 epilogue and all tables.
 
-The main link gives **2,784/2,816 B**, all **118 identities** (76 REL32,
-42 DIR32, including 22 local fields), and **47 positioned**. It fails the
-strict extent gate. Initializing each named `CreateVm` result directly
-restores all five call coordinates, their shared `EBP-4` slot and the
-four-byte frame. The earlier assignment form reserved `0x18`, read most
-results through EAX and positioned only 22 fields. The target saves EBX/ESI
-only past the switch bound; the candidate saves them at entry. An explicit
-early guard recovers the conditional saves but moves the return to the
-prologue (21 positioned fields); an enclosing guard is neutral. The
-handoff cursor still re-materializes per arm instead of living in ESI.
-Both exact label refreshes and `SetChildFrame` still match in the joined
-image.
+The main candidate is **2,820/2,816 B**, all **118 identities** (76 REL32,
+42 DIR32, including 22 local fields), **79 positioned**. It still fails the
+strict extent gate. Letting both nested switches break to the same function
+return moves the
+EBX/ESI saves after the entry bound and restores the exit instruction order;
+sharing either exit alone is neutral. The read-only C2 trace gives both shapes the same `MdmCanShrinkWrap` result
+and function flags; the difference is in the subsequent save placement, not
+eligibility. In the cancel clamp, a ternary inside the nonzero-count branch
+preserves the distinct upper, in-range and zero-count stores. It positions
+the confirm jump and all seven case destinations; table placement still
+differs. The case-4 cursor rematerializes in each arm instead of living in
+ESI. Moving it to function scope gives ESI the pointer too early and loses
+all positioned fields.
+[Cold whole-owner comparison](../.analysis/title-main-menu-g62/common-cold-proof.log) ·
+[Regained slices](../.analysis/title-main-menu-g62/common-slices.log) ·
+[Exit controls](../.analysis/title-main-menu-g62/epilogues.log) ·
+[C2 trace](../.analysis/title-main-menu-g62/shrink-traces.log).
+
+The named `CreateVm` initializers retain all five call coordinates, the
+shared `EBP-4` slot and the four-byte frame. The earlier assignment form
+reserved `0x18` and read most results through EAX. An explicit early guard
+had recovered conditional saves but moved the return to the prologue; an
+enclosing guard was neutral. Both exact label refreshes and `SetChildFrame`
+still match in the joined image.
 [Cold result slots](../.analysis/title-main-menu-g62/named-create-result-uses.log) ·
-[Cold whole-owner check](../.analysis/title-main-menu-g62/named-cold-proof.log) ·
-[Entry controls](../.analysis/title-main-menu-g62/entry-lifetimes.log).
+[Cursor controls](../.analysis/title-main-menu-g62/cursor-lanes.log).
 
 `CreateTitleMenuVm` (`0x00444DE0`) is now shared with the real replay selector.
 Two main-menu call sites keep the script variable. EDI owner, ESI script,

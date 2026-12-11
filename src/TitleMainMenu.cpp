@@ -208,10 +208,9 @@ int UpdateTitleMode1(TitleFrameView *owner)
             if (cursor->value == 6)
                 goto leave;
             g_SoundManager.PlaySfx(9);
-            if (cursor->count == 0)
-                cursor->value = 6;
-            else if (cursor->count <= 6)
-                cursor->value = cursor->count - 1;
+            const int count = cursor->count;
+            if (count != 0)
+                cursor->value = (6 >= count) ? count - 1 : 6;
             else
                 cursor->value = 6;
             g_AnmManager->SetInterruptAndUpdate(title->anmIds[0], 3);
@@ -242,7 +241,7 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 title->anmIds[0x66].id = 0;
                 g_AnmManager->StopVmById(title->background, 1);
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             case 3:
                 g_SoundManager.PlaySfx(7);
                 g_AnmManager->StopVmById(title->anmIds[0x65], 1);
@@ -252,11 +251,11 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 g_AnmManager->StopVmById(title->background, 1);
                 Manager(title)->SetSubStateAndResetTimer(4);
                 g_SoundManager.PlaySfx(7);
-                return 1;
+                break;
             case 4:
                 g_SoundManager.PlaySfx(7);
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             case 5:
                 g_SoundManager.PlaySfx(7);
                 g_AnmManager->StopVmById(title->anmIds[0x65], 1);
@@ -264,14 +263,15 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 g_AnmManager->StopVmById(title->anmIds[0x66], 1);
                 title->anmIds[0x66].id = 0;
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             case 6:
-            leave:
-                g_SoundManager.PlaySfx(9);
-                ResetMainMenuStep(title, 4);
-                return 1;
+                goto leave;
             }
         }
+        break;
+    leave:
+        g_SoundManager.PlaySfx(9);
+        ResetMainMenuStep(title, 4);
         break;
     }
     case 3:
@@ -290,30 +290,30 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 const int difficulty = g_TitleDifficulty;
                 reinterpret_cast<EffCursorMini *>(&title->cursor)->ClampSet(difficulty);
                 g_RibGameState.rank = difficulty;
-                return 1;
+                break;
             }
             case 1:
                 g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x61], 3);
                 Ow1SetMode(modeOwner, 11);
                 title->cursor.Push();
-                return 1;
+                break;
             case 2:
                 g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x61], 3);
                 Ow1SetMode(modeOwner, 10);
                 title->cursor.Push();
-                return 1;
+                break;
             case 3:
                 g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x61], 3);
                 Ow1SetMode(modeOwner, 13);
                 title->cursor.Push();
-                return 1;
+                break;
             case 4:
                 Ow1SetMode(modeOwner, 3);
                 title->cursor.Push();
-                return 1;
+                break;
             case 5:
                 Ow1SetMode(modeOwner, 16);
-                return 1;
+                break;
             case 6:
                 Ow1SetMode(modeOwner, 2);
                 break;
