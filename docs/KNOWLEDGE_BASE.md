@@ -9357,11 +9357,15 @@ so the load recipe keeps its verified call boundary.
 
 DirectSound teardown and the RIFF finder remain exact. WinMain now
 references the real thread without moving its 23 positioned fields.
+`SaInitSoundThread` also binds that same callback instead of the older
+stdcall stub. Its nine fields and the other ten exact SoundAnmHelpers
+owners replay unchanged in their canonical context.
 
 [Initializer](../.analysis/sound-startup-g58/initialize.txt) ·
 [Sample loader](../.analysis/sound-startup-g58/wav.txt) ·
 [Cold builds](../.analysis/sound-startup-g58/maintained-cold.log) ·
 [Thread strict result](../.analysis/sound-startup-g58/result-app-sound-startup-thread.json) ·
+[Sibling caller replay](../.analysis/sound-startup-g58/sibling-replay.log) ·
 [Sample-loader strict residual](../.analysis/sound-startup-g58/result-app-sound-load-wave.json).
 
 ## DirectInput startup preserves the owner and presence flags

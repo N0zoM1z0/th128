@@ -15,11 +15,6 @@ SaErrorLog g_SaErrorLog;
 
 volatile int g_SaAnchorSink = 0;
 
-__declspec(noinline) unsigned long __stdcall SaSoundThreadProc(void *param) {
-    g_SaAnchorSink ^= (int)param;
-    return 0;
-}
-
 __declspec(noinline) void *__stdcall SaLoadFile(const char *path, int a, int b) {
     g_SaAnchorSink ^= (int)path ^ a ^ b;
     return (void *)&g_SaAnchorSink;

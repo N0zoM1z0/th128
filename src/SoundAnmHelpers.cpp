@@ -42,13 +42,16 @@ __declspec(dllimport) int __stdcall PeekMessageA(
 
 namespace th128 {
 
+void SoundStartupThread(); // 0x004576E0; no argument consumed, plain RET
+
 void SaNoOp4575C0() {
 }
 
 int __stdcall SaInitSoundThread(void *arg) {
     memset(&g_SaSoundMgr, 0, sizeof(g_SaSoundMgr));
     g_SaSoundArg = arg;
-    g_SaSoundThread = CreateThread(0, 0, SaSoundThreadProc, &g_SaSoundMgr, 0, &g_SaSoundThreadId);
+    g_SaSoundThread = CreateThread(0, 0, reinterpret_cast<SaThreadStartRoutine>(&SoundStartupThread),
+                                  &g_SaSoundMgr, 0, &g_SaSoundThreadId);
     return 0;
 }
 
