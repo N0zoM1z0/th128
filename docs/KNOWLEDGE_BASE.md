@@ -26805,6 +26805,33 @@ these source forms is retained.
 [Cross-case regression](../.analysis/enemy-g62-next/scale-control-delta.log) ·
 [Combined controls](../.analysis/enemy-g62-next/scale-combo-measure.log).
 
+### CallSub separates the popped payload from the decoded argument
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
+(`0x0046DE50`): keep the popped word separate from the integer operand
+until its tag selects a representation. This gives the decoded value
+`EBP-8` and the destination cursor `EBP-4`, as in the target. The
+non-float pop branch now has the target's short displacement and lands
+on the instruction-record reload, not on an extra value spill.
+
+The cold link reproduces the private **680/677 B** candidate and all five
+fields. Only 15 ordinary bytes change from the preceding candidate;
+ordered instruction coverage rises from 570 to 594 B. The first three
+call fields remain one byte late and the last two three bytes late.
+Spelling the root push as the stack member call is neutral. Restoring
+from the captured stack top contracts the body to 672 B but loses
+coverage in the return frame. Neither is retained.
+
+All **23** exact consumers pass in 12 contexts. `Run` (7,125 B), the
+scheduler, async allocator, constructor and checked stack/operand
+providers retain their complete bytes and field maps. The 18,784 B enemy
+dispatcher also retains its prior candidate, including the tables and
+qualified EH field. `CallSub` still fails the strict extent gate; no
+exact credit.
+[Cold byte changes](../.analysis/ecl-g64-call/word-byte-changes.log) ·
+[Scoped replays](../.analysis/ecl-g64-call/scope.log) ·
+[Whole-peer parity](../.analysis/ecl-g64-call/strong-parity.log).
+
 ### Two spawn arms differ only in the tagged-pop SIB byte
 
 JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete

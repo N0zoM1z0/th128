@@ -255,11 +255,10 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                     } else if (val == -1) {
                         if (stack.sp - 4 >= 0) {
                             stack.sp -= 4;
-                            val = *(int *)&stack.data[stack.sp];
+                            union { int word; float real; } popped;
+                            memcpy(&popped.word, stack.data + stack.sp, sizeof(popped.word));
                             stack.sp -= 4;
-                            if (stack.data[stack.sp] == 'f') {
-                                val = (int)(*(float *)&val);
-                            }
+                            val = stack.data[stack.sp] == 'f' ? static_cast<int>(popped.real) : popped.word;
                         }
                     } else {
                         val = owner->GetIntVar(val);
