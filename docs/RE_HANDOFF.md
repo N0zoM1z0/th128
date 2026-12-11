@@ -123,10 +123,11 @@ Keep the callback, motion, lookup and age spans, and the 54 B primary VM
 position publication at `+0x286`. Recover the GS frame (`0x4C` instead of
 `0x50`) and the late culling/secondary publication layout.
 [Notes](KNOWLEDGE_BASE.md#the-player-shared-update-owns-the-shot-culling-table-and-256-slot-loop).
-`player-shot-emit` (`0x0043ED60`) is **868/1,023 B**, with **30/42**
-identities. Restore the two RNG blocks and the inline VM scan while keeping
-both actual callers. Cadence is **76 B** but loses its rank receiver; burst
-is **201/206 B**, and its independent polar leaf is **exact, 32 B**.
+`player-shot-emit` (`0x0043ED60`) is **998/1,023 B**, all **42** fields
+identified and **13** positioned. Keep both real callers and the **83/27 B**
+RNG windows while recovering the ECX origin, initial slot scan and tail.
+Cadence is **76 B**, three positioned fields, six call-setup byte differences.
+Burst is **208/206 B** and its independent polar leaf is **exact, 32 B**.
 [Notes](KNOWLEDGE_BASE.md#both-real-shot-emitters-supply-the-player-shot-creation-context).
 
 The former unstarted-function census and smaller leads are historical:

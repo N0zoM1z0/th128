@@ -4,6 +4,7 @@
 #include "PlayerOptionOrbit.hpp"
 #include "CleanBatchB.hpp"
 #include "AngleMath.hpp"
+#include "AngleConstants.hpp"
 #include "Rng.hpp"
 #include "SoundManager.hpp"
 #include "Supervisor.hpp"
@@ -25,23 +26,8 @@ inline int &OptionShotGate(PlayerUpdateState *player, int option) {
     return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player) + 0x43920 + option * sizeof(int));
 }
 
-inline float SignedShotRandom() {
-    return (float)((float)g_AnmEffectRng.GetU32() * (2.0 / 4294967296.0) - 1.0);
-}
-
-inline AnmVm *FindSpawnedShotVm(AnmId id) {
-    if (id.id != 0) {
-        AnmManager *manager = g_AnmManager;
-        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
-            if (node->vm->id == id.id)
-                return node->vm;
-        }
-        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
-            if (node->vm->id == id.id)
-                return node->vm;
-        }
-    }
-    return 0;
+inline float SignedShotRandom(unsigned int sample) {
+    return (float)((float)sample * (2.0 / 4294967296.0) - 1.0);
 }
 }
 
@@ -88,10 +74,10 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
             reinterpret_cast<const PlayerOptionOrbitState &>(positionOwner->options[option - 1]);
         if (!(definition->angle < 1000.0)) {
             const float heading = start.heading;
-            const float jitter = SignedShotRandom();
-            const float angle = (float)(jitter * (double)3.1415927f / 12.0 + heading);
+            const float jitter = SignedShotRandom(g_AnmEffectRng.GetU32());
+            const float angle = (float)(jitter * kPi / 12.0 + heading);
             motion.angle = NormalizeAngle(NormalizeAngle(angle));
-            const float speedJitter = SignedShotRandom();
+            const float speedJitter = SignedShotRandom(g_AnmEffectRng.GetU32());
             motion.speed = (float)(speedJitter + speedJitter + definition->speed);
         } else if (definition->angle >= 995.0) {
             motion.angle = NormalizeAngle(NormalizeAngle(start.heading));
@@ -115,7 +101,22 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     g_Supervisor.LeaveCriticalSection(9);
     shot->primaryVm = id;
 
-    AnmVm *vm = FindSpawnedShotVm(id);
+    AnmVm *vm = 0;
+    if (id.id != 0) {
+        AnmManager *manager = g_AnmManager;
+        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+            vm = node->vm;
+            if (vm->id == id.id)
+                goto FoundVm;
+        }
+        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+            vm = node->vm;
+            if (vm->id == id.id)
+                goto FoundVm;
+        }
+        vm = 0;
+    }
+FoundVm:
     if (vm == 0)
         shot->primaryVm.id = 0;
     // Registration supplies a live primary VM for the rest of the original path.
@@ -162,13 +163,15 @@ void ShotBurstOffset::FromPolar(float angle, float radius) {
 extern PlayerShotDefinition g_PlayerShotBurstDefinition; // 0x004B74F0
 
 int __fastcall SpawnPlayerShotBurst(ShotUpdatePlayer *, PlayerShotSlot *shot, int) {
-    float angle = NormalizeAngle((float)(SignedShotRandom() * (double)3.1415927f));
+    float angle = NormalizeAngle((float)(SignedShotRandom(g_AnmEffectRng.GetU32()) * kPi));
     for (int remaining = 6; remaining != 0; --remaining) {
         g_PlayerShotBurstDefinition.angle = angle;
-        ShotBurstOffset offset;
-        offset.FromPolar(angle, 12.0f);
-        const ZunVec3 origin = {offset.x + shot->motion.pos.x,
-            offset.y + shot->motion.pos.y, shot->motion.pos.z};
+        ZunVec3 origin;
+        origin.z = 0.0f;
+        reinterpret_cast<ShotBurstOffset &>(origin).FromPolar(angle, 12.0f);
+        origin.x = shot->motion.pos.x + origin.x;
+        origin.y = shot->motion.pos.y + origin.y;
+        origin.z = shot->motion.pos.z + origin.z;
         SpawnPlayerShot(&origin, CurrentPlayer(), &g_PlayerShotBurstDefinition, 0);
         angle = NormalizeAngle((float)(angle + (double)1.0471976f));
     }

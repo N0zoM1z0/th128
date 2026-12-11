@@ -12,9 +12,17 @@ typedef int (__fastcall *PlayerCallback)(void *);
 extern "C" PlayerCallback __stdcall PlayerActiveSystemProbe(AnmResource *resource,
     const ZunVec3 *position, int script, int state, unsigned int flags, th128::ShotUpdateShot *shot);
 
-extern "C" PlayerCallback __stdcall PlayerShotEmissionProbe(ShotBurstCallback *burst,
+struct ShotProbeResults {
+    ShotBurstCallback burst;
+    th128::Ow2Gauge *gauge;
+    int rank;
+};
+
+extern "C" PlayerCallback __stdcall PlayerShotEmissionProbe(ShotProbeResults *results,
     AnmResource *resource, const ZunVec3 *position, int script, int state, unsigned int flags,
     th128::ShotUpdateShot *shot) {
-    *burst = &th128::SpawnPlayerShotBurst;
+    results->burst = &th128::SpawnPlayerShotBurst;
+    // Keep GetRank usable with a runtime receiver as in the item context.
+    results->rank = results->gauge->GetRank();
     return PlayerActiveSystemProbe(resource, position, script, state, flags, shot);
 }

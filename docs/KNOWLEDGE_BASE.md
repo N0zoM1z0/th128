@@ -12728,6 +12728,28 @@ cadence calls while restoring the emitter's RNG/lookup blocks.
 [Field census](../.analysis/player-shot-emit-g43/cold-fields.log) ·
 [Strict verdicts](../.analysis/player-shot-emit-g43/cold-strict.log).
 
+Make the two RNG calls at the use sites and keep the primary VM scan in
+creation. This brings the emitter to **998/1,023 B**, all **42** identities
+and **13** positioned. Both RNG conversion windows at `+0x161` and
+`+0x1B7` now match **83 B** and **27 B**, including twelve fields and
+both signed-conversion edges. The double pi at `0x004A6580` is the same
+shared constant as `NormalizeAngle`'s `_kPi`, not a new literal address.
+
+A runtime receiver in the probe restores `GetRank` to **151 B** and fixes
+all three cadence fields in place. Only six bytes in `+0x32..+0x38`
+differ across the complete cadence owner: the emitter origin is still
+EAX instead of ECX and the player push comes before the LEA. The burst
+updates one XYZ temporary in place, retaining the target's Z addition
+and giving **208/206 B**, all **15** field identities, **12** positioned.
+The polar leaf stays exact; active update, actual player update and nine
+other support contributions retain parity. A counted slot scan shrank
+creation to 991 B and displaced every field; making the option index a
+separate signed-byte test left a 999 B owner with none positioned.
+[Scoped cold slices](../.analysis/player-shot-emit-g43/refined-cold-slices.log) ·
+[Strict verdicts](../.analysis/player-shot-emit-g43/refined-fixed-manifest-strict.log) ·
+[Provider parity](../.analysis/player-shot-emit-g43/refined-cold-peers.log) ·
+[Opening controls](../.analysis/player-shot-emit-g43/opening-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
