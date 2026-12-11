@@ -9276,6 +9276,14 @@ SDK prototype, keeps the thunk call. Suppressing just that SDK declaration
 in `AppMain.cpp` allows the correct `DIR32` import-slot call. The receiver
 loads for `LoadConfig`/`Shutdown` and two window-flag loads are still
 missing; the target xrefs show only one direct caller for each method.
+A diagnostic non-LTCG entry forwarding the WinMain arguments is neutral
+on its own. A typed alternate receiver in the LTCG context recovers both
+address fields but picks EBX for `LoadConfig`. Calling that method across
+the normal-COFF boundary retains its target ECX ABI; the LTCG `Shutdown`
+receiver is EAX. In that diagnostic, the first 313 B retain all 29 fields
+and differ only by the five loop-register bytes and three branch
+displacements. This diagnoses receiver specialization, not the original
+TU partition; the alternate entry is not maintained.
 
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
@@ -9287,6 +9295,7 @@ this link; its separate 135 B exact recipe is unaffected.
 [WinMain field comparison and slices](../.analysis/app-main-g57/checked.log) ·
 [Real Stop build and comparison](../.analysis/app-main-g57/stop-provider.log) ·
 [Contextual provider comparison after Stop](../.analysis/app-main-g57/stop-peers.log) ·
+[Receiver boundary control](../.analysis/app-main-g57/receiver-prefix.log) ·
 [Method references](../.analysis/app-main-g56/xrefs.txt).
 
 The 256-byte helper at `0x00455F50` has only the `0x00453B32` caller. It
