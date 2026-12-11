@@ -1032,7 +1032,6 @@ linkages = [
 ]
 
 [units.anm-vm-effect10-update]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmVmEffects.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/AnmManager.hpp", "src/AnmDraw.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]

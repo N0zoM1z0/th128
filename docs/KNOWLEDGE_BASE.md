@@ -13545,6 +13545,38 @@ private provider-only relink after address replay.
 [Owner field positions](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-positioned-owners.txt) ·
 [Cold/private replay](../.analysis/anm-interpreter-dispatch/effect10/start-cursor-update-cold-proof.txt).
 
+#### Effect 10 frame callback closes with a reference to the translated X
+
+JP v1.00a / VC10 RTM `/GL`: `UpdateAnmVmEffect10` at `0x004634A0` now
+passes all **561 B** and **three fields**. Bind `vertex[-1].x` by reference
+before capturing the new center, then add `center.x` to that reference.
+The only ordinary byte changes are `+0x1F2` and `+0x1F5`: x87 now loads the
+vertex and adds center X from the stack, as in the target. An early
+by-value X read instead changes four bytes; the named V delta and reversed
+U load declarations leave the baseline difference unchanged. The original
+polar helper, callback ABI and all UV paths are untouched. All **104**
+existing exact units in the **26** directly affected contexts still pass.
+For `AnmTextureLoading`, the primary object from the previous scoped
+relink matched the receipt hash; the current scratch object did not.
+The main interpreter's complete **13,604 B** owner retains its ordinary
+bytes and all 460 field identities and destinations in the paired link.
+[Cold strict result](../.analysis/anm-g33/effect-final.json) ·
+[Private controls](../.analysis/anm-g33/effect-variants.log) ·
+[Affected replay, first 62](../.analysis/anm-g33/affected-final.log) ·
+[Remaining 42](../.analysis/anm-g33/affected-rest.log) ·
+[Interpreter parity](../.analysis/anm-g33/update-parity.log).
+
+The main Update wait still differs at two independent sites. After checking
+the two hold exits and rebasing the two call fields, the first 109 B of
+opcode 63 agree; the 37 B by-value timer copy uses only ECX instead of
+alternating EDX/ECX, and the publication after the frame setter uses EAX
+instead of EDX. A carried marker pointer recovers EDX for the size load,
+not the final address. Early frame/address captures and the carried
+pointer all shrink the complete interpreter to 13,576 B and displace later
+cases; keep the 13,604 B baseline.
+[Wait span](../.analysis/anm-g33/wait-target.txt) ·
+[Case and field comparisons](../.analysis/anm-g33/wait-batch.log).
+
 ## Distinct large ECL dispatchers (2026-12-01)
 
 The next large ECL targets are separate owners, not alternate boundaries for

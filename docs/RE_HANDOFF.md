@@ -48,9 +48,10 @@ layout, **not** the extent.
   cycle: opcodes 61/62 choose ECX/EDX, but both target accumulators are EAX.
 - Protect opcode 97 (144 B, five fields, zero remaining case-relative
   ordinary differences), opcode 102 (238 B, ten fields, two differences),
-  and the positioned add/multiply arms. Effect 10 start is exact
-  (764 B/46 fields); the 561 B effect update is a separate frontier with
-  two ordinary bytes left.
+  and the positioned add/multiply arms. Effect 10's initializer (764 B)
+  and frame callback (561 B) are now both exact. The frame fix binds the
+  previous vertex's X coordinate by reference before capturing the
+  center. It does not change the interpreter's geometry or rewind path.
 
 First useful command:
 
@@ -84,11 +85,11 @@ that the corresponding canonical receipt is current.
 | `anm-build-projected-sprite` | **945/1,171 B**, 22 field identities; preserve the common translated world matrix and both original `FSINCOS` sequences. Local 8-byte alignment and corner x87 order remain. [Evidence](KNOWLEDGE_BASE.md#projected-sprite-both-projections-use-the-translated-world-matrix). |
 | `bullet-ex-process-commands` / `card-effect-manager-update` | EX **3,796/3,680 B** in a private `BulletCommands` link; recover alignment and the two distinct turn normalizations. Card update **4,384/4,540 B** in a private link; no complete canonical family. Keep the four radius checks, 18 grid calls, and the 81 B reload latch. [Bullet](../.analysis/bullet-ex-dispatch/NEXT.md) · [Card](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07). |
 
-At this handoff, receipt checks passed for ANM Update, Enemy GetIntVar,
-ECL Run, the dialogue interpreter, pause Tick, and both title replay draws. Receipts
-for the dispatcher, Enemy Frame, GUI Calc, title state handlers, Effect
-10, projected sprite, and Bullet EX were stale. That does not withdraw ledger entries
-or negate a scoped peer comparison. Rebuild only the context you select.
+The Effect 10 exact cohort has a current cold receipt. The interpreter's
+receipt is stale after the Effect 10 source change; a paired relink keeps
+all of its ordinary bytes and field identities. Enemy GetIntVar, ECL Run,
+the dialogue interpreter, pause Tick, and both title replay draws passed
+receipt checks at their last handoff. Rebuild only the context you select.
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and
 [checkpoint notes](RE_CHECKPOINT_NOTES.md), not the old handoff totals.

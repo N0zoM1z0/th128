@@ -1772,8 +1772,9 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
         data->particleRadius[i] += data->particleRadialSpeed[i];
         vertex->SetPolar(angle, data->particleRadius[i]);
         ++vertex;
+        float &x = vertex[-1].x;
         center = CaptureEffect10FrameCenter(vm->secondaryPosition, vm->position);
-        vertex[-1].x += center.x;
+        x += center.x;
         vertex[-1].y += center.y;
         vertex[-1].z += center.z;
 
