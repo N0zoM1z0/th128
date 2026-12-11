@@ -14096,6 +14096,54 @@ cases; keep the 13,604 B baseline.
 [Wait span](../.analysis/anm-g33/wait-target.txt) ·
 [Case and field comparisons](../.analysis/anm-g33/wait-batch.log).
 
+### Title card history keeps the returned VM IDs in a 0x0C frame
+
+JP v1.00a / VC10 RTM `/GL`: title mode 10 (`0x0044C3F0`, **2,812 B**)
+has one caller at `0x00445B26`. The owner returns one in EAX with `RET 4`
+and owns a four-DWORD step table after the code. Its category, filter and
+page cursors are at `+0x28`, `+0x100` and `+0x1D8`; the ten list VMs start
+at `+0x624`. Opening creates the scene and its controls, input changes
+filter/category/page, and the exit stops the row VMs and restores the
+previous menu cursor. The keyboard shortcut tracks newly pressed bits in
+three 256-byte arrays, converts A–Z on the Win32 polling path, and expires
+after 300 frames.
+
+Keep each page-count expression at its actual use site and compute four
+key-edge bytes per loop iteration. This restores the three outlined
+counter calls and nine lost indexed fields. Individual named ANM return
+objects are necessary: they give loads from the hidden result slots
+instead of the returned pointer, reuse the incoming argument slot, and
+shrink the frame from `0x40` to the target's `0x0C`. One shared assigned
+result is neutral; scoped references and scoped values give the same
+candidate. The complete candidate grows **2,568 → 2,760/2,812 B**, with
+all **174** field identities, one positioned, and no extras. The four
+step destinations are present, but the table is `+0xAB8` vs `+0xAEC`.
+
+All four card-count calls and their **22 B** page-count calculations
+match relative to their starts. The **319 B** A–Z conversion run matches
+with fifty fields. The four-byte edge scan matches **101/102 B** and all twelve
+fields with the same back-edge; only `JL` vs `JNE` remains. Score flag
+publication and its sound match **45/45 B**, and the twelve DWORD shortcut
+entries agree. The related `RefreshRows` (`0x0044CEF0`, three real callers)
+reaches **806/851 B** with all **16** identities and one extra manager
+load. It owns the 250-entry difficulty filter, three checked strings
+(including 21 CP932 fullwidth question marks), and a separate blank-row
+loop. Replacing that loop with an explicit remaining count shrinks the
+owner to 792 B and loses one position. The real 1,164 B frame caller
+and eleven checked peers are unchanged in this link. Neither new owner
+is exact; the strict comparator rejects both extents. The separate 772 B
+text draw at `0x0044D250` has two draw callers, not an edge from mode 10's
+update. The unmapped `AsDrawPlayerDataMenu` draft has its control flow.
+Before linking it, check the packed `0x66C` category stride, the five
+play counters at storage `+0x660..+0x670`, and the unsigned time divisions
+from `+0x33B0` (`__aulldiv`, not `__alldiv`).
+[Callers](../.analysis/title-cards-g48/xrefs.txt) ·
+[VM result controls](../.analysis/title-cards-g48/vm-publication-proof.log) ·
+[Scoped cold slices](../.analysis/title-cards-g48/adopted-extended-proof.log) ·
+[Peers](../.analysis/title-cards-g48/adopted-peers.log) ·
+[Strict verdicts](../.analysis/title-cards-g48/adopted-strict.log) ·
+[Five affected exact units cold-replayed](../.analysis/title-cards-g48/exact-cold.log).
+
 ### Projected fog uses four color modes and retains the x87 byte casts
 
 JP v1.00a / VC10 RTM `/GL`: `AnmDrawLeaf::ProjectedFogSprite`
