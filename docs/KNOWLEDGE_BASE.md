@@ -543,39 +543,47 @@ without the diagnostic caller or its stub services.
 [Separate easing TU and aggregate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-schedule-proof.txt) ·
 [Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
 
-## Title option labels repeat the VM lookup for each digit
+## Title label refreshes need both slot 1 and slot 2 callers
 
-JP TH128 v1.00a, VC10 RTM `/GL`, `th128::UpdateTitleOptionLabels` owns
-`0x00446CB0..0x00447B97` (3,816 B), including the short branch after `RET 4`.
-Both calls (`0x00446A6A` and `0x00446AD8`) push the title. There are no
-external interior references or tables. Cursor `+0x28` selects the row, and
-slot 1 at `+0x2CC` owns the option labels. Earlier rows call `SetChildFrame`
-with frame 30; later rows expand the same operation for frame 31. The volume
-bands use scripts `0x1B..0x22` and `0x23..0x2A`; each child runs its callback
-if present, stores the frame, then updates. Do not cache the root VM across those calls. The 50 fields
-are 22 manager loads, 22 VM updates and six outlined child-frame calls.
-[Owner and edges](../.analysis/title-options-labels-g62/target-review.txt) ·
-[Caller ABI](../.analysis/title-options-labels-g62/call-sites.txt).
+JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
+**3,816 B / 50 fields**) and `title-key-labels` (`0x004497C0`,
+**1,308 B / 18 fields**) are **exact** in `build/match-linked/TitleOptionLabels`.
+The cold comparison covers the branch after each `RET 4`; both owners take
+one stack title argument and have no tables or external interior references.
+[Option replay](../.analysis/title-options-labels-g62/exact-title-option-labels.json) ·
+[Key replay](../.analysis/title-options-labels-g62/exact-title-key-labels.json) ·
+[Joined providers](../.analysis/title-options-labels-g62/exact-cold-proof.log).
 
-Using the out-of-line manager lookup added 22 calls and gave only 2,810 B.
-Expanding the two real list searches gives a cold **3,785/3,816 B** with all
-50 field identities, none positioned. After the first inline update, all
-21 intervals between Update calls have the target lengths, at a common
-−16 B displacement. Their ordinary bytes still differ. A separate
-short-index digit finder worsens extent to 4,019 B. The strict comparison
-rejects the owned extent; there is no exact credit.
-[Cold diagnostic](../.analysis/title-options-labels-g62/inline-cold-proof.log) ·
-[Copy intervals](../.analysis/title-options-labels-g62/copy-intervals.log).
+The option refresh reads the cursor at `+0x28`, uses root ID `+0x2CC`
+(slot 1), and expands 22 world/UI searches, each followed by the child
+callback if present, frame store, then update. Its volume bands use
+scripts `0x1B..0x22` and `0x23..0x2A`. The key refresh uses slot 2
+(`+0x2D0`), with six expanded searches and digit-pair updates. Both use
+frame 30 for rows before the cursor and 31 for rows after it. Both keep
+six calls to the outlined `SetChildFrame`.
+[Option owner](../.analysis/title-options-labels-g62/target-review.txt) ·
+[Key owner](../.analysis/title-options-labels-g62/key-owner-review.txt).
 
-The options-only link specializes `SetChildFrame` to slot 1 (115/124 B,
-frame in a register instead of on the stack). The attested main-menu
-`0x00445E50` and `0x004497C0` peers supply the missing slot 0 and slot 2
-arguments. Recover either real caller before treating the first loop and
-four-call suffix as intrinsic label codegen defects. Canonical `SetChildFrame`
-(124 B/3 fields) and `Tb1UpdateOptionsVolume` (3,712 B/110 fields) still pass;
-the latter also agrees in the real label/caller link.
-[24 direct sites](../.analysis/title-options-labels-g62/set-child-frame-xrefs.txt) ·
-[Slot arguments](../.analysis/title-options-labels-g62/set-child-frame-args.log).
+The options-only link specialized `SetChildFrame` to slot 1 (115/124 B),
+put the frame in a register, and left the option refresh at 3,785 B. The
+real slot-2 peer restores the 124 B helper, with title in EDI, slot in EAX,
+script in EBX and frame on the stack. It also restores both refresh extents.
+The original main-menu caller `0x00445E50` supplies slot 0 but is not needed
+for this exact pair. An out-of-line manager lookup produced only 2,810 B
+and 22 extra calls; a separate short-index finder produced 4,019 B.
+[Slot arguments](../.analysis/title-options-labels-g62/set-child-frame-args.log) ·
+[Slot-2 cold control](../.analysis/title-options-labels-g62/slot-two-cold-proof.log).
+
+Comparing the option cursor against the same `1` on both branches lets
+VC10 share flags: `JG`'s complement `JLE` enters the lower path, where
+`JGE` skips the updates for choice 1. Spelling the second test `!= 1`
+positions every field but leaves `JZ` instead of `JGE`. For the key loop,
+expressing each digit as `row * 2 + base` lets strength reduction pick the
+target `0x3A` induction base instead of `0x43`. Both changes were required
+beyond recovering the call ABI. The 864 B mode-3 and 880 B mode-4 callers
+are still not exact; explicit sharing of mode 3's label tail did not help.
+[Source controls](../.analysis/title-options-labels-g62/final-label-residuals.log) ·
+[Mode-3 tails](../.analysis/title-options-labels-g62/mode3-tail.log).
 
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 

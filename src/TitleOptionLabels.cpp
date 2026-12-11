@@ -6,17 +6,19 @@ namespace th128 {
 struct TitleFrameView;
 
 namespace {
-struct OptionLabelsView
+struct TitleLabelsView
 {
     unsigned char unknown000[0x28];
     int choice;
     unsigned char unknown02C[0x2CC - 0x2C];
     AnmId options;
+    AnmId keys;
 };
-static_assert(offsetof(OptionLabelsView, options) == 0x2CC, "options root ID");
+static_assert(offsetof(TitleLabelsView, options) == 0x2CC, "options root ID");
+static_assert(offsetof(TitleLabelsView, keys) == 0x2D0, "keys root ID");
 
 // The expanded paths search both lists anew after each child update.
-__forceinline AnmVm *FindOptionsRoot(AnmId id)
+__forceinline AnmVm *FindLabelRoot(AnmId id)
 {
     if (id.id == 0)
         return 0;
@@ -34,11 +36,11 @@ __forceinline AnmVm *FindOptionsRoot(AnmId id)
     return 0;
 }
 
-__forceinline void SetOptionChildFrame(OptionLabelsView *title, int scriptId, short frame)
+__forceinline void SetLabelChildFrame(AnmId &rootId, int scriptId, short frame)
 {
-    AnmVm *root = FindOptionsRoot(title->options);
+    AnmVm *root = FindLabelRoot(rootId);
     if (root == 0)
-        title->options.id = 0;
+        rootId.id = 0;
     AnmVm *child = Ow6FindChild(root, scriptId);
     if (child->stopCallback != 0)
         child->stopCallback(child, frame);
@@ -50,7 +52,7 @@ __forceinline void SetOptionChildFrame(OptionLabelsView *title, int scriptId, sh
 // 0x00446CB0: refresh the option highlight and the two rows of volume digits.
 void __stdcall UpdateTitleOptionLabels(TitleFrameView *owner)
 {
-    OptionLabelsView *title = reinterpret_cast<OptionLabelsView *>(owner);
+    TitleLabelsView *title = reinterpret_cast<TitleLabelsView *>(owner);
     TitleMenuChildVms *menu = reinterpret_cast<TitleMenuChildVms *>(owner);
     const short inactive = 30;
     const short active = 31;
@@ -62,43 +64,77 @@ void __stdcall UpdateTitleOptionLabels(TitleFrameView *owner)
     }
     for (++row; row < 5; ++row)
     {
-        SetOptionChildFrame(title, row + 17, active);
-        SetOptionChildFrame(title, row + 22, active);
+        SetLabelChildFrame(title->options, row + 17, active);
+        SetLabelChildFrame(title->options, row + 22, active);
     }
 
     if (title->choice > 0)
     {
-        SetOptionChildFrame(title, 0x1B, inactive);
-        SetOptionChildFrame(title, 0x1C, inactive);
-        SetOptionChildFrame(title, 0x1D, inactive);
-        SetOptionChildFrame(title, 0x1E, inactive);
-        SetOptionChildFrame(title, 0x1F, inactive);
-        SetOptionChildFrame(title, 0x20, inactive);
-        SetOptionChildFrame(title, 0x21, inactive);
-        SetOptionChildFrame(title, 0x22, inactive);
+        SetLabelChildFrame(title->options, 0x1B, inactive);
+        SetLabelChildFrame(title->options, 0x1C, inactive);
+        SetLabelChildFrame(title->options, 0x1D, inactive);
+        SetLabelChildFrame(title->options, 0x1E, inactive);
+        SetLabelChildFrame(title->options, 0x1F, inactive);
+        SetLabelChildFrame(title->options, 0x20, inactive);
+        SetLabelChildFrame(title->options, 0x21, inactive);
+        SetLabelChildFrame(title->options, 0x22, inactive);
     }
 
-    if (title->choice >= 2)
+    if (title->choice > 1)
     {
-        SetOptionChildFrame(title, 0x23, inactive);
-        SetOptionChildFrame(title, 0x24, inactive);
-        SetOptionChildFrame(title, 0x25, inactive);
-        SetOptionChildFrame(title, 0x26, inactive);
-        SetOptionChildFrame(title, 0x27, inactive);
-        SetOptionChildFrame(title, 0x28, inactive);
-        SetOptionChildFrame(title, 0x29, inactive);
-        SetOptionChildFrame(title, 0x2A, inactive);
+        SetLabelChildFrame(title->options, 0x23, inactive);
+        SetLabelChildFrame(title->options, 0x24, inactive);
+        SetLabelChildFrame(title->options, 0x25, inactive);
+        SetLabelChildFrame(title->options, 0x26, inactive);
+        SetLabelChildFrame(title->options, 0x27, inactive);
+        SetLabelChildFrame(title->options, 0x28, inactive);
+        SetLabelChildFrame(title->options, 0x29, inactive);
+        SetLabelChildFrame(title->options, 0x2A, inactive);
     }
-    else if (title->choice <= 0)
+    else if (title->choice < 1)
     {
-        SetOptionChildFrame(title, 0x23, active);
-        SetOptionChildFrame(title, 0x24, active);
-        SetOptionChildFrame(title, 0x25, active);
-        SetOptionChildFrame(title, 0x26, active);
+        SetLabelChildFrame(title->options, 0x23, active);
+        SetLabelChildFrame(title->options, 0x24, active);
+        SetLabelChildFrame(title->options, 0x25, active);
+        SetLabelChildFrame(title->options, 0x26, active);
         menu->SetChildFrame(1, 0x27, active);
         menu->SetChildFrame(1, 0x28, active);
         menu->SetChildFrame(1, 0x29, active);
         menu->SetChildFrame(1, 0x2A, active);
+    }
+}
+
+// 0x004497C0: refresh the key-config rows and their two digit pairs.
+void __stdcall UpdateTitleKeyLabels(TitleFrameView *owner)
+{
+    TitleLabelsView *title = reinterpret_cast<TitleLabelsView *>(owner);
+    TitleMenuChildVms *menu = reinterpret_cast<TitleMenuChildVms *>(owner);
+    const short inactive = 30;
+    const short active = 31;
+    int row = 0;
+    for (; row < title->choice; ++row)
+    {
+        menu->SetChildFrame(2, row + 0x2B, inactive);
+        menu->SetChildFrame(2, row + 0x32, inactive);
+        if (row < 5)
+        {
+            menu->SetChildFrame(2, row * 2 + 0x39, inactive);
+            menu->SetChildFrame(2, row * 2 + 0x3A, inactive);
+            menu->SetChildFrame(2, row * 2 + 0x43, inactive);
+            menu->SetChildFrame(2, row * 2 + 0x44, inactive);
+        }
+    }
+    for (++row; row < 7; ++row)
+    {
+        SetLabelChildFrame(title->keys, row + 0x2B, active);
+        SetLabelChildFrame(title->keys, row + 0x32, active);
+    }
+    for (int key = title->choice + 1; key < 5; ++key)
+    {
+        SetLabelChildFrame(title->keys, key * 2 + 0x39, active);
+        SetLabelChildFrame(title->keys, key * 2 + 0x3A, active);
+        SetLabelChildFrame(title->keys, key * 2 + 0x43, active);
+        SetLabelChildFrame(title->keys, key * 2 + 0x44, active);
     }
 }
 } // namespace th128
