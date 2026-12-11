@@ -26,11 +26,6 @@ inline AnmVm *FindShotVm(AnmId id) {
     return 0;
 }
 
-inline bool OutsideShotViewport(const ZunVec3 &point) {
-    return point.x <= 128.0f || point.x >= 512.0f ||
-        point.y <= 16.0f || point.y >= 464.0;
-}
-
 inline void RetireShotWithMissingVm(PlayerShotSlot &shot) {
     shot.state = 0;
     AnmVm *other = g_AnmManager->GetVmById(shot.secondaryVm);
@@ -75,22 +70,24 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
         }
         if (shot->definition->kind != 2) {
             // Normal shot scripts supply one of the four supported view modes.
-            ZunVec3 corners[4];
+            ZunVec3 topLeft, topRight, bottomLeft, bottomRight;
             switch ((vm->flags >> 24) & 0x1Fu) {
             case 0:
-                BuildAnmVmViewCornersMode0(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+                BuildAnmVmViewCornersMode0(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
                 break;
             case 1:
-                BuildAnmVmViewCornersMode1(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+                BuildAnmVmViewCornersMode1(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
                 break;
             case 2:
             case 3:
-                BuildAnmVmViewCornersMode23(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+                BuildAnmVmViewCornersMode23(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
                 break;
             }
-            if (shot->age.current >= 10 && OutsideShotViewport(corners[0]) &&
-                OutsideShotViewport(corners[1]) && OutsideShotViewport(corners[2]) &&
-                OutsideShotViewport(corners[3])) {
+            if (shot->age.current >= 10 &&
+                (topLeft.x <= 128.0f || topLeft.x >= 512.0f || topLeft.y <= 16.0f || topLeft.y >= 464.0) &&
+                (topRight.x <= 128.0f || topRight.x >= 512.0f || topRight.y <= 16.0f || topRight.y >= 464.0) &&
+                (bottomLeft.x <= 128.0f || bottomLeft.x >= 512.0f || bottomLeft.y <= 16.0f || bottomLeft.y >= 464.0) &&
+                (bottomRight.x <= 128.0f || bottomRight.x >= 512.0f || bottomRight.y <= 16.0f || bottomRight.y >= 464.0)) {
                 if (shot->definition->kind != 3 || motion.pos.x <= -224.0 ||
                     motion.pos.x >= 224.0 || motion.pos.y < -64.0f) {
                     AnmHelpers::DeleteVmByIdPtr(&shot->primaryVm);

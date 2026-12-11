@@ -12663,6 +12663,28 @@ canonical cold receipts.
 [Exact replay](../.analysis/player-shared-g44/exact-cold.log) ·
 [Frontier parity](../.analysis/player-shared-g44/frontier-parity.log).
 
+Direct ordered comparisons for four named XYZ corners keep the culling
+logic inside the owner. The scoped cold body now has the full **1,164 B**,
+all **43** field identities, **24** positioned fields, and the four-entry
+table at `+0x47C` with all destinations correct. The GS cookie is back
+at `EBP-4`, but the frame is still `0x50` instead of `0x4C`. The polar
+and radial motion paths now match over **42/54 B** after checking their
+fields. The **16/22 B** fast and slow age steps also agree relative to
+their starts, with both exits using the `0x78` stride latch.
+
+Keeping an array or grouping the points gives **1,160 B** and a displaced
+table. Changing operand order on two bounds adds a `double` 512 field;
+delaying the motion reference changes the loop base to the shot instead
+of its velocity. Reversing the four declarations is byte-neutral. The
+adopted source preserves all eight checked support owners and the complete
+2,808 B actual update caller. Strict comparison still rejects the field
+layout; recover the remaining bounds and late publication scheduling
+without moving the already positioned cases.
+[Adopted probe](../.analysis/player-shared-g44/direct-cold-proof.log) ·
+[Strict comparison](../.analysis/player-shared-g44/direct-strict.log) ·
+[Provider parity](../.analysis/player-shared-g44/direct-peers.log) ·
+[Caller parity](../.analysis/player-shared-g44/direct-caller-parity.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
