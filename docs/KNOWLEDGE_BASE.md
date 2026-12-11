@@ -23119,6 +23119,27 @@ is 493 B, so it does not carry the reader's 494 B exact credit.
 [Caller operands](../.analysis/replay-g32/late-calls.txt) ·
 [Cold linkage census](../.analysis/replay-g32/cold-replay-census.log).
 
+Two private controls narrow the remaining differences without changing
+maintained source:
+
+- Making the existing manager constructor visible inline restores all
+  ten preview-factory linkage identities. Its first **136 target bytes**
+  agree after nine address rebases and one extra candidate `PUSH EDI`.
+  EDI is the destructor receiver in this link; the target uses EAX.
+  The candidate duplicates the EH epilogue (64 B tail versus 41 B),
+  even with one source-level return. Total **201/177 B**; keep the
+  standalone constructor untouched until its full affected scope can
+  be preserved. [Prefix proof](../.analysis/replay-g32/inline-proof.log).
+- Walking both save loops with separate stage and list pointers recovers
+  one stack word (`0x124` versus `0x128`, target `0x120`) but shrinks the
+  candidate to 2,015 B. Changing only the serialization pass moves
+  compression from `+0x3A0` to `+0x3BA` toward target `+0x3D0`; that
+  candidate grows to 2,047 B and still has the `0x128` frame. Both retain
+  the 95 identities. The count pass alone yields 2,006 B and does not
+  narrow the frame. None improves all three of frame, call positions,
+  and extent. [Both loops](../.analysis/replay-g32/save-cursors-census.log) ·
+  [Serialization only](../.analysis/replay-g32/save-pack-cursor.census).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
