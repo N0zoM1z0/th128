@@ -524,6 +524,7 @@ CblSwapKey
 CbmSumU32
 CbnEnemy::~CbnEnemy
 CcwFindRiffChunk
+CcwSoundBuffer::LoadWave
 Chain::CreateAndRegisterCalc
 Chain::CreateAndRegisterCalcImmediate
 Chain::CreateAndRegisterDraw
@@ -1370,6 +1371,7 @@ ShortestAngleDifference
 ShortestAngleDifference2
 SiwSound::FillBufferWithSound
 SmwSoundMgr::FindTrackIndex
+SmwSoundMgr::Initialize
 SmwSoundMgr::Shutdown
 SoundDebugLog
 SoundManager::EnqueueBgmCommand
@@ -2008,6 +2010,7 @@ th128::SmwSoundMgr::OpenBgmByName
 th128::SoundEffectSlotView::LoadSoundEffectSlot
 th128::SoundPlayView::Play
 th128::SoundResumeView::ResumePaused
+th128::SoundStartupThread
 th128::SoundTestMenu::OnTick
 th128::SoundTestMenu::Update
 th128::SoundTestMeterSlot::SoundTestMeterSlot

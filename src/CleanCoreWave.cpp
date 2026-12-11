@@ -1,4 +1,8 @@
 #include "CleanCoreWave.hpp"
+#include "SoundMgrWave.hpp"
+#include "SoundAnmHelpers.hpp"
+#include "GameErrorContext.hpp"
+#include "SoundManager.hpp"
 
 #include <direct.h>
 #include <stdio.h>
@@ -112,47 +116,48 @@ unsigned char *__stdcall CcwFindRiffChunk(unsigned char *data, unsigned int size
 }
 
 int CcwSoundBuffer::LoadWave(const char *name) {
-    if (g_CcwSoundEnabled == 0) {
+    if (g_SmwSoundMgr.csoundMgr10 == NULL) {
         return 0;
     }
     if (buf0 != NULL) {
         buf0->Release();
         buf0 = NULL;
     }
+    const CcwSoundBuffer *slots = reinterpret_cast<const CcwSoundBuffer *>(g_SmwSoundMgr.sfxSlots1988);
     for (int i = 0; i < countC; ++i) {
-        if (g_CcwSfxEntries[i].info8->waveIdx4 == info8->waveIdx4) {
-            g_CcwDSound->DuplicateSoundBuffer(g_CcwSfxEntries[i].buf0, &buf0);
+        if (slots[i].info8->waveIdx4 == info8->waveIdx4) {
+            reinterpret_cast<CcwIDirectSound8 *>(g_SmwSoundMgr.ds0)->DuplicateSoundBuffer(slots[i].buf0, &buf0);
             return 0;
         }
     }
-    while (g_CcwWaveBufs[info8->waveIdx4] == NULL) {
+    while (g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4] == NULL) {
         Sleep(10);
-        if (g_CcwLoadThreadState == 2) {
+        if (g_SaSoundState == 2) {
             return 0;
         }
     }
 
-    unsigned char *raw = (unsigned char *)g_CcwWaveBufs[info8->waveIdx4];
+    unsigned char *raw = (unsigned char *)g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4];
     if (strncmp((const char *)raw, "RIFF", 4) != 0) {
-        g_CcwErrorCtx.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2 %s\r\n", name);
+        g_GameErrorContext.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2 %s\r\n", name);
         goto fail;
     }
     int riffSize = *(int *)(raw + 4);
     raw += 8;
     if (strncmp((const char *)raw, "WAVE", 4) != 0) {
-        g_CcwErrorCtx.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
+        g_GameErrorContext.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
         goto fail;
     }
     unsigned int chunkSize;
     unsigned char *fmtPtr = CcwFindRiffChunk(raw + 4, riffSize - 12, &chunkSize, "fmt ");
     if (fmtPtr == NULL) {
-        g_CcwErrorCtx.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
+        g_GameErrorContext.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
         goto fail;
     }
     WAVEFORMATEX wfx = *(WAVEFORMATEX *)fmtPtr;
     unsigned char *dataPtr = CcwFindRiffChunk(raw + 4, riffSize - 12, &chunkSize, "data");
     if (dataPtr == NULL) {
-        g_CcwErrorCtx.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
+        g_GameErrorContext.Log("Wav \x83t\x83@\x83" "C\x83\x8b\x82\xb6\x82\xe1\x82\xc8\x82\xa2? %s\r\n", name);
         goto fail;
     }
 
@@ -162,7 +167,7 @@ int CcwSoundBuffer::LoadWave(const char *name) {
     desc.dwFlags = 0x80c8;
     desc.dwBufferBytes = chunkSize;
     desc.lpwfxFormat = &wfx;
-    if (g_CcwDSound->CreateSoundBuffer(&desc, &buf0, NULL) < 0) {
+    if (reinterpret_cast<CcwIDirectSound8 *>(g_SmwSoundMgr.ds0)->CreateSoundBuffer(&desc, &buf0, NULL) < 0) {
         goto fail;
     }
 
@@ -179,17 +184,17 @@ int CcwSoundBuffer::LoadWave(const char *name) {
     }
     buf0->Unlock(ptr1, size1, ptr2, size2);
 
-    if (g_CcwWaveBufs[info8->waveIdx4] != NULL) {
-        free(g_CcwWaveBufs[info8->waveIdx4]);
-        g_CcwWaveBufs[info8->waveIdx4] = NULL;
+    if (g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4] != NULL) {
+        free(g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4]);
+        g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4] = NULL;
     }
-    CcwSoundDebugLog("Create Sound Buffer %s\n", name);
+    ::SoundDebugLog("Create Sound Buffer %s\n", name);
     return 0;
 
 fail:
-    if (g_CcwWaveBufs[info8->waveIdx4] != NULL) {
-        free(g_CcwWaveBufs[info8->waveIdx4]);
-        g_CcwWaveBufs[info8->waveIdx4] = NULL;
+    if (g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4] != NULL) {
+        free(g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4]);
+        g_SmwSoundMgr.wavBufs20a8[info8->waveIdx4] = NULL;
     }
     return -1;
 }

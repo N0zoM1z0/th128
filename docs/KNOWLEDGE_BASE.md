@@ -9313,9 +9313,9 @@ widens the checksum to **262 B**; it is not the maintained recipe. The
 helper builds **249/256 B** with all ten field identities (two
 positioned), but neither owner passes strict extent
 comparison. The [device setup](#device-startup-retains-the-display-mode-and-viewport-receiver)
-is now a real source provider, as is [input initialization](#directinput-startup-preserves-the-owner-and-presence-flags).
-The sound startup callback (`0x004576E0`, plain `RET`) remains a boundary
-declaration, not runnable support in this link.
+is now a real source provider, as are
+[input initialization](#directinput-startup-preserves-the-owner-and-presence-flags)
+and [the sound startup callback](#sound-startup-reuses-the-real-sample-loader).
 
 [CRT edge and target owner](../.analysis/app-main-g49/crt-edge.txt) ·
 [Startup and checksum references](../.analysis/app-main-g49/startup-alloc-xrefs.txt) ·
@@ -9324,6 +9324,45 @@ declaration, not runnable support in this link.
 [Thirteen unchanged contextual providers](../.analysis/app-main-g49/adopted-peers.log) ·
 [Stack-ABI control](../.analysis/app-main-g49/checksum-stack-abi.log) ·
 [Strict verdicts](../.analysis/app-main-g49/adopted-strict.log).
+
+## Sound startup reuses the real sample loader
+
+JP v1.00a / VC10 RTM `/GL`: the thread passed to `CreateThread` at
+`0x00453BFE` and `0x004575F6` is `SoundStartupThread` (`0x004576E0`).
+It reads no callback argument, calls the initializer with the singleton
+and saved window handle, polls the stop state with `Sleep(1)`, and sets
+the exit cell at `0x004DAEB8` before a plain `RET`. The dedicated cold
+recipe matches **57 B and seven linked fields**. This confirms codegen,
+not runtime thread startup.
+
+`SmwSoundMgr::Initialize` (`0x00457720`, 737 B) selects each of 76 slot
+descriptors, sets up DirectSound and starts its silent looping buffer.
+The real primary-format helper takes its receiver on the stack; the
+sample loader takes the slot in ESI and a stacked filename. The
+maintained candidate is **733 B**, with **28/28** address identities
+and eight positions. The nullable descriptor scan removes an extra
+absolute test, and indexed slots retain the target's base at `+0x1988`.
+The buffer descriptor schedule and failure epilogue order still differ.
+
+The 746 B sample loader (`0x00458C40`, `CcwSoundBuffer::LoadWave`) now
+uses the same manager and sample storage and binds the real error and
+debug routines. It duplicates an earlier slot for the same sample,
+otherwise waits for its WAV data and searches the RIFF chunks through
+the exact chunk finder. Strict replay accepts all **39** linked fields
+but reports **17 ordinary byte differences**. EBX and EDI exchange
+roles in the polling and RIFF cursor paths; the candidate caches the
+chunk pointer where the target caches its search size. Linking the
+known empty debug body directly drops the format push in this context,
+so the load recipe keeps its verified call boundary.
+
+DirectSound teardown and the RIFF finder remain exact. WinMain now
+references the real thread without moving its 23 positioned fields.
+
+[Initializer](../.analysis/sound-startup-g58/initialize.txt) ·
+[Sample loader](../.analysis/sound-startup-g58/wav.txt) ·
+[Cold builds](../.analysis/sound-startup-g58/maintained-cold.log) ·
+[Thread strict result](../.analysis/sound-startup-g58/result-app-sound-startup-thread.json) ·
+[Sample-loader strict residual](../.analysis/sound-startup-g58/result-app-sound-load-wave.json).
 
 ## DirectInput startup preserves the owner and presence flags
 

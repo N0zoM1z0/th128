@@ -1,45 +1,64 @@
 #include "SoundMgrWave.hpp"
+#include "SoundAnmHelpers.hpp"
+#include "CSoundManager.hpp"
+#include "CleanCoreWave.hpp"
+#include "GameErrorContext.hpp"
 
+#include <new>
 #include <stdlib.h>
 #include <string.h>
 
+extern "C" __declspec(dllimport) HRESULT WINAPI DirectSoundCreate8(
+    const GUID *, th128::ISmwDirectSound8 **, IUnknown *);
+
 namespace th128 {
+
+extern int g_SaSoundExited; // 0x004DAEB8
+static_assert(sizeof(CcwSoundBuffer) == sizeof(SmwSfxSlot), "sound slot extent");
 
 int SmwSoundMgr::Initialize(HWND hwnd) {
     for (int i = 0; i < 0x4c; ++i) {
-        sfxSlots1988[i].field4 = -1;
+        SmwSfxSlot *slot = &sfxSlots1988[i];
+        slot->field4 = -1;
         SmwSfxTableEntry *t = g_SmwSfxTable;
-        while (t->id != i) {
+        while (t != NULL) {
+            if (t->id == i)
+                break;
             ++t;
         }
-        sfxSlots1988[i].indexC = i;
-        sfxSlots1988[i].tbl8 = t;
+        slot->indexC = i;
+        slot->tbl8 = t;
     }
     for (int i = 0; i < 12; ++i) {
         playQueue20[i] = -1;
     }
 
-    csoundMgr10 = new SmwCSoundManager();
-    if (csoundMgr10->ds != NULL) {
-        csoundMgr10->ds->Release();
-        csoundMgr10->ds = NULL;
+    SmwCSoundManager *manager = new SmwCSoundManager;
+    if (manager == NULL)
+        manager = NULL;
+    csoundMgr10 = manager;
+    if (manager->ds != NULL) {
+        manager->ds->Release();
+        manager->ds = NULL;
     }
-    if (FAILED(g_SmwDirectSoundCreate8(NULL, &csoundMgr10->ds, NULL)) ||
-        FAILED(csoundMgr10->ds->SetCooperativeLevel(hwnd, 2))) {
-        g_SmwErrorCtx.Log("DirectSound failed\n");
+    if (FAILED(DirectSoundCreate8(NULL, &manager->ds, NULL)) ||
+        FAILED(manager->ds->SetCooperativeLevel(hwnd, 2))) {
+        g_GameErrorContext.Log(
+            "DirectSound \x83" "I\x83" "u\x83" "W\x83" "F\x83" "N\x83" "g\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xaa\x8e\xb8\x94" "s\x82\xb5\x82\xbd\x82\xe6\r\n");
         if (csoundMgr10 != NULL) {
             delete csoundMgr10;
             csoundMgr10 = NULL;
         }
         return -1;
     }
-    csoundMgr10->SetPrimaryBufferFormat();
+    reinterpret_cast<CSoundManager *>(manager)->SetPrimaryBufferFormat();
     ds0 = csoundMgr10->ds;
 
     SmwBufferDesc dsbd;
     WAVEFORMATEX wfx;
     memset(&dsbd, 0, sizeof(dsbd));
     memset(&wfx, 0, sizeof(wfx));
+    bgmThread18 = NULL;
     dsbd.dwSize = sizeof(dsbd);
     dsbd.dwFlags = 0x8008;
     dsbd.dwBufferBytes = 0x8000;
@@ -52,7 +71,6 @@ int SmwSoundMgr::Initialize(HWND hwnd) {
     wfx.nBlockAlign = 4;
     wfx.wBitsPerSample = 16;
     wfx.cbSize = 0;
-    bgmThread18 = NULL;
 
     if (FAILED(ds0->CreateSoundBuffer(&dsbd, &silentBuf8, NULL))) {
         return -1;
@@ -72,16 +90,27 @@ int SmwSoundMgr::Initialize(HWND hwnd) {
     hwndC = hwnd;
 
     for (int i = 0; i < 0x4c; ++i) {
-        if (g_SmwAudioMode == 2) {
+        if (g_SaSoundState == 2) {
             return -1;
         }
-        if (LoadWav(i, g_SmwWavNames[g_SmwSfxTable[i].wavIdx]) != 0) {
-            g_SmwErrorCtx.Log("wav load failed %s\n", g_SmwWavNames[g_SmwSfxTable[i].wavIdx]);
+        CcwSoundBuffer &channel = reinterpret_cast<CcwSoundBuffer &>(g_SmwSoundMgr.sfxSlots1988[i]);
+        if (channel.LoadWave(g_SmwWavNames[g_SmwSfxTable[i].wavIdx]) != 0) {
+            g_GameErrorContext.Log(
+                "error : Sound \x83" "t\x83" "@\x83" "C\x83\x8b\x82\xaa\x93\xc7\x82\xdd\x8d\x9e\x82\xdf\x82\xc8\x82\xa2" " \x83" "f\x81" "[\x83" "^\x82\xf0\x8a" "m\x94" "F %s\r\n",
+                g_SmwWavNames[g_SmwSfxTable[i].wavIdx]);
             return -1;
         }
     }
-    g_SmwErrorCtx.Log("DirectSound OK\n");
+    g_GameErrorContext.Log("DirectSound \x82\xcd\x90\xb3\x8f\xed\x82\xc9\x8f\x89\x8a\xfa\x89\xbb\x82\xb3\x82\xea\x82\xdc\x82\xb5\x82\xbd\r\n");
     return 0;
+}
+
+void SoundStartupThread()
+{
+    g_SmwSoundMgr.Initialize(static_cast<HWND>(g_SaSoundArg));
+    while (g_SaSoundState == 0)
+        Sleep(1);
+    g_SaSoundExited = 1;
 }
 
 int SmwSoundMgr::Shutdown() {

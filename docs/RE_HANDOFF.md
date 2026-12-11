@@ -52,8 +52,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
   at `+0xE21` (target `+0xE66`) and displaced hold and completion to the
   end. A bottom-tested loop was byte-neutral. Sharing opcode 75's advance
   with the first 1, 2 or 6 eligible cases also displaced the nearby blocks
-  without improving placement. Do not rebuild these controls without a new
-  hypothesis.
+  without improving placement. Explicit post-loop outcomes also kept
+  rewind at `+0x538` and lost positioned fields. Do not repeat these
+  [controls](../.analysis/anm-g58/outcomes.log) without a new hypothesis.
 - Rewind needs ESI/EDX after `ZunTimer::Add`. The late strip cursor needs
   ESI for mode and EBX for the count-to-vertex handoff. Opcode 63's first
   109 B agree after checking the two hold exits; its 20-byte timer argument
@@ -110,6 +111,12 @@ frontiers.
   `app-input-directinput` provider is **439/441 B**, with all 28 identities;
   only the joystick null test and reload at `+0x13F` differ.
 
+- `app-sound-startup-thread` is **exact (57 B, seven fields)**. The real
+  startup initializer is **733/737 B**, with all 28 identities. Its WAV
+  loader is **746/746 B** and replays all 39 fields, leaving 17 ordinary
+  bytes in the EBX/EDI roles and RIFF search-size reuse.
+
+[Sound evidence](KNOWLEDGE_BASE.md#sound-startup-reuses-the-real-sample-loader) ·
 [Input evidence](KNOWLEDGE_BASE.md#directinput-startup-preserves-the-owner-and-presence-flags) ·
 [Device evidence](KNOWLEDGE_BASE.md#device-startup-retains-the-display-mode-and-viewport-receiver) ·
 [WinMain evidence](KNOWLEDGE_BASE.md#winmain-keeps-the-aligned-frame-and-two-clock-samples).

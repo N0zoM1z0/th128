@@ -1666,6 +1666,8 @@ th128::SaNoOp4575C0,0x004575C0,function
 th128::SaInitSoundThread,0x004575D0,function
 th128::SaRequestSoundStop,0x00457620,function
 th128::SaShutdownSoundThreads,0x00457630,function
+th128::SoundStartupThread,0x004576E0,function
+SmwSoundMgr::Initialize,0x00457720,function
 th128::DeleteComInterfaceHolder,0x00457A10,function
 th128::SaSfxLoadThread,0x00457A30,function
 th128::SaStartSfxThread,0x00457AA0,function
@@ -1684,6 +1686,7 @@ SoundManager::SetSfxPan,0x00458550,function
 SoundManager::StopSfx,0x00458590,function
 SubSoundManager::Update,0x00458620,function
 th128::Zc12PlaySfxChannel,0x00458B70,function
+CcwSoundBuffer::LoadWave,0x00458C40,function
 CbdBgmThreadProc,0x00458F30,function
 SoundManager::EnqueueBgmCommand,0x00458FF0,function
 th128::TinyWord459090::Get,0x00459090,function
