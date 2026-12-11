@@ -1,3 +1,10 @@
+// The SDK prototype omits dllimport. Suppress that declaration here so
+// WinMain calls the import slot, as the target does.
+#define Direct3DCreate9 Direct3DCreate9SdkPrototype
+#include <d3d9.h>
+#undef Direct3DCreate9
+extern "C" __declspec(dllimport) IDirect3D9 *WINAPI Direct3DCreate9(UINT sdkVersion);
+
 #include "AppDevice.hpp"
 #include "AppImageChecksum.hpp"
 #include "AnmManager.hpp"
@@ -20,7 +27,6 @@
 #include "Win32SysWave.hpp"
 #include "ZeroCallMedium2.hpp"
 
-#include <d3d9.h>
 #include <mmsystem.h>
 #include <new>
 #include <string.h>

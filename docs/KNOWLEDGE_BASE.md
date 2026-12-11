@@ -9253,7 +9253,7 @@ listed failures (leave the frame loop). Restart drains up to one queued
 message per iteration for 60 iterations, clears supervisor bits `0x180`,
 and jumps back to chain allocation; it does not rerun initial setup.
 
-The maintained owner is **2,377/2,444 B**, with **218/223** target field
+The maintained owner is **2,377/2,444 B**, with **219/223** target field
 identities, five positioned. The **73 B** opening includes the 8-byte
 alignment, `0x112C` probe/GS frame, instance publication and allocation
 call. The two explicit startup cell stores match a further **12 B** at
@@ -9262,10 +9262,17 @@ without making a call from this owner. The **69 B** clock/registration
 slice preserves both elapsed-time calls and all eleven fields. The
 **37 B** message dispatch and **46 B** final two surface releases also
 match relative to their blocks. The branch after startup allocation and
-the placement of common teardown still differ. The SDK emits a call to
-the Direct3D import thunk, not the target's indirect import call; linking
-the real `InitializeDirect3D` did not inline it. The receiver loads for
-`LoadConfig`/`Shutdown` and two window-flag loads are still missing.
+the placement of common teardown still differ. The SDK prototype for
+`Direct3DCreate9` omits `dllimport`. Merely redeclaring it, even before the
+SDK prototype, keeps the thunk call. Suppressing just that SDK declaration
+in `AppMain.cpp` allows the correct `DIR32` import-slot call. The receiver
+loads for `LoadConfig`/`Shutdown` and two window-flag loads are still
+missing; the target xrefs show only one direct caller for each method.
+
+[Import cold build](../.analysis/app-main-g56/adopted-cold.log) ·
+[WinMain field comparison](../.analysis/app-main-g56/adopted-census.log) ·
+[Checked slices](../.analysis/app-main-g56/adopted-slices.log) ·
+[Method references](../.analysis/app-main-g56/xrefs.txt).
 
 The 256-byte helper at `0x00455F50` has only the `0x00453B32` caller. It
 reads the on-disk executable, sums complete DWORDs except the last,
