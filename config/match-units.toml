@@ -41729,6 +41729,73 @@ linkages = [
   { offset = 227, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
 ]
 
+[units.title-option-labels]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleOptionLabels.cpp"
+inputs = ["src/TitleChildVm.hpp"]
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/title-batch1-context.cpp", "src/TitleOptionsMenu.cpp", "src/TitleChildVm.cpp", "src/ZeroCallMedium8.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/TitleBatch1.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "probes/title-batch1-context.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"] }
+output_dir = "build/match-linked/TitleOptionLabels"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleDifficultyProbe@20"
+functions = ["th128::UpdateTitleOptionLabels"]
+symbol = "?UpdateTitleOptionLabels@th128@@YGXPAUTitleFrameView@1@@Z"
+target_address = 0x00446CB0
+size = 3816
+linkages = [
+  { offset = 0x01E, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x02D, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x066, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x103, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x120, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x1B3, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x1E5, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x276, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x291, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x31A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x332, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x3BA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x3D2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x457, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x46F, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x4FA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x512, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x59A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x5B2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x63A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x652, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x6DA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x700, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x796, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x7B1, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x83A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x852, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x8DA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x8F2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x97A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x992, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xA1A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xA32, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xABA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xAD2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xB5A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xB72, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xBFA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xC1F, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xCB6, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xCD1, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xD5A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xD72, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xDFA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xE12, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0xE9A, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0xEAC, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0xEBB, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0xECA, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0xED9, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+]
+
 [units.title-options-menu]
 frontier = true # 864/864B; ESI/EBX receivers and clamp leaves recovered; cross-jumped tails keep the earlier copy (target keeps the later)
 artifact_kind = "linked-pe"

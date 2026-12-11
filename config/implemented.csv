@@ -2061,6 +2061,7 @@ th128::UpdateTitleMode4
 th128::UpdateTitleMode5
 th128::UpdateTitleMode8
 th128::UpdateTitleMusicRoom
+th128::UpdateTitleOptionLabels
 th128::UpdateTitleVmWithInterrupt2
 th128::UpdateTitleVmWithInterrupt3
 th128::UpdateWrappedPlayerOption

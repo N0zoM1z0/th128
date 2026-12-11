@@ -543,6 +543,40 @@ without the diagnostic caller or its stub services.
 [Separate easing TU and aggregate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-schedule-proof.txt) ·
 [Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
 
+## Title option labels repeat the VM lookup for each digit
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `th128::UpdateTitleOptionLabels` owns
+`0x00446CB0..0x00447B97` (3,816 B), including the short branch after `RET 4`.
+Both calls (`0x00446A6A` and `0x00446AD8`) push the title. There are no
+external interior references or tables. Cursor `+0x28` selects the row, and
+slot 1 at `+0x2CC` owns the option labels. Earlier rows call `SetChildFrame`
+with frame 30; later rows expand the same operation for frame 31. The volume
+bands use scripts `0x1B..0x22` and `0x23..0x2A`; each child runs its callback
+if present, stores the frame, then updates. Do not cache the root VM across those calls. The 50 fields
+are 22 manager loads, 22 VM updates and six outlined child-frame calls.
+[Owner and edges](../.analysis/title-options-labels-g62/target-review.txt) ·
+[Caller ABI](../.analysis/title-options-labels-g62/call-sites.txt).
+
+Using the out-of-line manager lookup added 22 calls and gave only 2,810 B.
+Expanding the two real list searches gives a cold **3,785/3,816 B** with all
+50 field identities, none positioned. After the first inline update, all
+21 intervals between Update calls have the target lengths, at a common
+−16 B displacement. Their ordinary bytes still differ. A separate
+short-index digit finder worsens extent to 4,019 B. The strict comparison
+rejects the owned extent; there is no exact credit.
+[Cold diagnostic](../.analysis/title-options-labels-g62/inline-cold-proof.log) ·
+[Copy intervals](../.analysis/title-options-labels-g62/copy-intervals.log).
+
+The options-only link specializes `SetChildFrame` to slot 1 (115/124 B,
+frame in a register instead of on the stack). The attested main-menu
+`0x00445E50` and `0x004497C0` peers supply the missing slot 0 and slot 2
+arguments. Recover either real caller before treating the first loop and
+four-call suffix as intrinsic label codegen defects. Canonical `SetChildFrame`
+(124 B/3 fields) and `Tb1UpdateOptionsVolume` (3,712 B/110 fields) still pass;
+the latter also agrees in the real label/caller link.
+[24 direct sites](../.analysis/title-options-labels-g62/set-child-frame-xrefs.txt) ·
+[Slot arguments](../.analysis/title-options-labels-g62/set-child-frame-args.log).
+
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 
 **Current state: 13,592/13,604 B, 59/460 positioned fields; not exact.**
