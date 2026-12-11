@@ -363,10 +363,11 @@ shutdown:
             DeleteCriticalSection(section++);
         } while (--remaining != 0);
     }
-    SystemParametersInfoA(SPI_SETSCREENSAVETIMEOUT, g_WswSavedScreenSave, 0, SPIF_SENDCHANGE);
-    SystemParametersInfoA(SPI_SETLOWPOWERTIMEOUT, g_WswSavedLowPower, 0, SPIF_SENDCHANGE);
-    SystemParametersInfoA(SPI_SETPOWEROFFTIMEOUT, g_WswSavedPowerOff, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_WswSavedScreenSave, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, g_WswSavedLowPower, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, g_WswSavedPowerOff, 0, SPIF_SENDCHANGE);
     WINNLSEnableIME(0, TRUE);
-    delete g_AppStartupAllocation;
+    if (g_AppStartupAllocation != NULL)
+        delete g_AppStartupAllocation;
     return 0;
 }

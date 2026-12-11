@@ -9253,7 +9253,7 @@ listed failures (leave the frame loop). Restart drains up to one queued
 message per iteration for 60 iterations, clears supervisor bits `0x180`,
 and jumps back to chain allocation; it does not rerun initial setup.
 
-The maintained owner is **2,377/2,444 B**, with **219/223** target field
+The maintained owner is **2,380/2,444 B**, with **219/223** target field
 identities and **23 positioned**. Explicit null publication on allocation
 failure restores the fall-through split, including the target's `xor eax,eax`.
 The first **101 B** match after field replay: 8-byte stack alignment,
@@ -9267,8 +9267,17 @@ the frame loop. The 59 B guard at `+0xB9` then differs only in the two
 branches to teardown. The **69 B** clock/registration slice is at `+0x292`
 (target `+0x29C`) and the **37 B** message dispatch at `+0x31E` (target
 `+0x329`); both still match after rebasing. Explicit null branches keep
-one publication each for Chain and ANM. The final two surface releases
-use EDI for zero instead of EBX (four byte differences in 46 B).
+one publication each for Chain and ANM. The last two surface releases
+(46 B) now match after rebasing with the real sound startup provider.
+
+Final teardown restores the saved screen saver, low-power and power-off
+**active states**, not their timeouts: the target passes `0x11, 0x55, 0x56`,
+the setters paired with InitSystemPathsAndDwm's active-state queries.
+A checked delete of the startup allocation preserves the null branch and
+common GS epilogue. The entire **134 B** suffix from target `+0x906`
+(candidate `+0x8C6`) agrees with all eleven fields replayed.
+[Cold comparison](../.analysis/app-main-g59/suffix.log) ·
+[Device context parity](../.analysis/app-main-g59/device-parity.log).
 
 The SDK prototype for
 `Direct3DCreate9` omits `dllimport`. Merely redeclaring it, even before the
@@ -9283,7 +9292,13 @@ the normal-COFF boundary retains its target ECX ABI; the LTCG `Shutdown`
 receiver is EAX. In that diagnostic, the first 313 B retain all 29 fields
 and differ only by the five loop-register bytes and three branch
 displacements. This diagnoses receiver specialization, not the original
-TU partition; the alternate entry is not maintained.
+TU partition; the alternate entry is not maintained. The
+[attested incoming references](../.analysis/app-main-g59/supervisor-xrefs.txt)
+still show just the WinMain call sites. In the current receipt, byte
+views, bitfield tests, and a separately guarded bottom-tested pump all
+leave both missing flag loads coalesced.
+[Flag controls](../.analysis/app-main-g59/window.log) ·
+[Pump controls](../.analysis/app-main-g59/pump.log).
 
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three

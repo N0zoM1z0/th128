@@ -96,15 +96,18 @@ frontiers.
   loop selects a backend or terminal failure; the ordered post-loop
   publication yields the fatal→REF→software→hardware layout. Both the
   device and the 99 B viewport agree in the WinMain context too.
-- `app-win-main`: **2,377/2,444 B**, **219/223** identities, **23 positioned**.
+- `app-win-main`: **2,380/2,444 B**, **219/223** identities, **23 positioned**.
   The configuration gate keeps common teardown after the frame loop; explicit
   null branches keep one publication each for Chain and ANM. The real
   `ThreadInf::Stop` recovers the ESI call boundary. Keep the 101 B opening
   and the 69 B clock/registration span now at `+0x292` (target
   `+0x29C`). The private receiver control restores ECX/EAX for the two
   `MpwSupervisor` calls; the maintained link still specializes them away.
-  Recover the critical-section EBX/ESI assignment and window-flag loads. `app-image-checksum` is **249/256 B**,
-  still passing the filename in EAX rather than on the stack.
+  The 134 B suffix now agrees after rebasing: restore the three saved
+  power/screen-saver active flags and guard startup-allocation deletion.
+  Recover the critical-section EBX/ESI assignment and window-flag loads.
+  `app-image-checksum` is **249/256 B**, still passing the filename in EAX
+  rather than on the stack.
 
 - `app-input-presence` is **exact (79 B, seven fields)** in the dedicated
   input recipe, not in the singleton-specialized WinMain context. Its
