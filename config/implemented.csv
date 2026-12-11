@@ -1863,6 +1863,7 @@ th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
 th128::Ow10ShakeBCalc
+th128::Ow19PairCalc
 th128::Ow19PairDraw
 th128::Ow20CurveInterval::Sample
 th128::Ow20CurveInterval::SampleFromPrevious
@@ -1883,6 +1884,8 @@ th128::Ow2CancelBullet
 th128::Ow2StampReplayStage
 th128::Ow4EndReplayPlayback
 th128::Ow4ReplayManager::OnTick
+th128::PauseMenuFrame::DispatchFrame
+th128::PauseMenuFrame::Open
 th128::PauseMenuUpdate::Tick
 th128::PauseResultMenu::TickGameOver
 th128::PauseResultMenu::TickStageClear

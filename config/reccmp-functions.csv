@@ -1147,8 +1147,11 @@ SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
 th128::DeletePauseOrReplay,0x00436700,function
 th128::DestroyPauseOrReplay,0x00436720,function
+th128::PauseMenuFrame::DispatchFrame,0x00436740,function
 th128::AsDrawNameEntry,0x00436890,function
+th128::Ow19PairCalc,0x00436EA0,function
 th128::Ow19PairDraw,0x00436EB0,function
+th128::PauseMenuFrame::Open,0x00436EC0,function
 th128::Ow4EndReplayPlayback,0x00437050,function
 PauseMenu::Resume,0x004371B0,function
 th128::PauseMenuUpdate::Tick,0x00437230,function

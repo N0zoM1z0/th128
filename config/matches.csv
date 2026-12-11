@@ -1035,6 +1035,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00436700,th128::DeletePauseOrReplay,19,exact,100.00,lwb-delete-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00436720,th128::DestroyPauseOrReplay,29,exact,100.00,lwb-destroy-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
+0x00436EA0,th128::Ow19PairCalc,7,exact,100.00,pause-menu-frame-callback,Cold VC10 RTM /GL replay of the complete 7-byte calc adapter and its REL32 to the real pause frame dispatcher.
 0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
 0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)

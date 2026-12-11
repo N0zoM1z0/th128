@@ -23229,6 +23229,42 @@ No exact credit for the stage-clear owner.
 [Cold census](../.analysis/stageclear-g35/cold-census.log) ·
 [Peer and prefix proof](../.analysis/stageclear-g35/cold-peers.log).
 
+### The pause chain now reaches all three state handlers
+
+JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
+registered calc callback at `0x00436EA0`, the frame dispatcher at
+`0x00436740`, and the pause-opening owner at `0x00436EC0`. The probe
+roots the real `Ow19TimedPair::Register` path. State groups `1..0xC`,
+`0xD..0x15`, and `0x16..0x1C` call the three maintained state handlers.
+The 329 B frame owner includes four DWORD destinations and a 29-byte
+selector. It advances both timers even when no state handler runs. The
+registered calc callback is **exact: 7 B, one REL32**. It moves the
+chain argument from ECX to EAX, then jumps to the real dispatcher.
+
+The full dispatcher reproduces **329 B**, all **19** positioned fields,
+and both tables. Only eight ordinary bytes differ: each slow timer path
+loads `currentF` and adds `*gameSpeed`, while the target loads the rate
+and adds the accumulated frame count. The target still rounds to float
+before conversion to integer; the fast step and both threshold payloads
+agree. Reversing the sum and naming the rate or accumulated count by
+value or reference does not change those eight bytes.
+
+The opening path reserves a capture using the pause VM's sprite, selects
+script `0x63` or `0x64`, freezes audio, and saves the game speed/input
+mode. Its **378/392 B** contribution lacks two target fields: the
+play-time receiver address and the ANM manager reload before `AllocSlot`.
+Neither the frame dispatcher nor this opening path is yet exact.
+[Frame span](../.analysis/gameover-g34/parent.txt) ·
+[Opening span](../.analysis/pausedriver-g35/entry.txt) ·
+[Strict callback](../.analysis/pausedriver-g35/pause-menu-frame-callback.final) ·
+[Strict dispatcher](../.analysis/pausedriver-g35/pause-menu-frame-dispatch.final) ·
+[Operand controls](../.analysis/pausedriver-g35/operand-controls.log).
+
+The real frame root widens stage clear from 2,964 to 2,968 B and game over
+from 3,328 to 3,348 B in this new link; their separate result context is
+unchanged. Pause Tick, replay save and preview retain the corresponding
+full bytes and fields from the result context. [Peer comparison](../.analysis/pausedriver-g35/cold-peers.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
