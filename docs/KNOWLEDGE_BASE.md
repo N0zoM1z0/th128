@@ -9297,8 +9297,21 @@ TU partition; the alternate entry is not maintained. The
 still show just the WinMain call sites. In the current receipt, byte
 views, bitfield tests, and a separately guarded bottom-tested pump all
 leave both missing flag loads coalesced.
+The two startup loop register assignments can be recovered by keeping
+client height and the caption-adjusted height in separate locals in
+**the later reset block**. That variant also uses EBX for client height
+and emits the target's `lea esi,[ebx+eax]`, but C2 puts common teardown
+immediately after the mutex failure and still reloads the metrics import
+for the caption call. Do not adopt at the cost of the late teardown.
+Binding the real frame dispatch leaves the caller layout unchanged;
+binding `SpReleaseAllSurfaces` alone instead inlines it, unlike the
+original boundary. Explicit checked placement construction does not fix
+the Chain store order or the ANM post-construction test.
 [Flag controls](../.analysis/app-main-g59/window.log) ·
-[Pump controls](../.analysis/app-main-g59/pump.log).
+[Pump controls](../.analysis/app-main-g59/pump.log) ·
+[Caption lifetime](../.analysis/app-main-g59/caption.log) ·
+[Frame providers](../.analysis/app-main-g59/frame-context.log) ·
+[Allocation controls](../.analysis/app-main-g59/allocate.log).
 
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
