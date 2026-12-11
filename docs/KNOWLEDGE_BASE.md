@@ -9307,26 +9307,24 @@ IMMEDIATE before the fatal exit. REF skips the 32-bit texture probe.
 The post-create COM slot `+0xC0` is `GetViewport`, not `SetViewport`;
 the latter follows at `0x00456760`.
 
-An integer retry state, rather than `bool`, recovers EBX as the shared
-zero register. That gives a **99 B** opening and a **39 B** non-60-Hz
-warning block in place. The software HAL and REF setup slices match
-**35/36 B** relative to their current positions. The **54 B** presentation
-copy/tangent calculation and the **253 B** camera-to-capabilities slice
-retain the original x87 spills and all 32 field bindings across the two
-slices. Separate the non-60-Hz warning from the mode selection, then use
-independent shortcut and refresh-mode tests. VC10 coalesces the second
-refresh test on the shortcut path and shares EDI across the swap-effect
-store. The device candidate is now **1,278/1,284 B**, **118/119** identities,
-**56 positioned**. Through `+0x2A9` (681 B), the only differences after
-field rebasing are four bytes in the three `CreateDevice` success edges.
-Both canonical linked contexts emit the same owner. Moving labels alone
-was neutral: LTCG still merges the HAL/REF bit clear, orders the success
-blocks hardware→software→REF instead of REF→software→hardware, and
-moves the fatal return to the end.
+`InitializeAppDevice` is **exact over 1,284 B and all 119 linked fields**.
+The retry loop selects one of hardware HAL, software HAL, REF, or terminal
+failure. A post-loop conditional chain in failure→REF→software→hardware
+order lets VC10 fold each exit directly into the corresponding block.
+It retains the separate HAL/REF flag clears, both epilogues, and the original
+camera register schedule. A switch kept the stores separate but introduced
+dispatch; moving labels without separating selection and publication was
+neutral. Without an explicit failure outcome the fatal return went last.
 
-[Cold device and WinMain build](../.analysis/app-device-g55/adopted-cold.log) ·
-[Opening and success edges](../.analysis/app-device-g55/adopted-opening.log) ·
-[Strict verdicts](../.analysis/app-device-g55/adopted-strict.log).
+An integer retry state recovers EBX as the shared zero. Separating the
+non-60-Hz warning from mode selection and using independent shortcut and
+refresh tests shares EDI across the swap-effect store. That isolated the
+three success edges as the only remaining differences in the first 681 B
+before the backend selection fix.
+
+[Cold device and WinMain build](../.analysis/app-device-g55/exact-cold.log) ·
+[Strict verdicts](../.analysis/app-device-g55/exact-strict.log) ·
+[WinMain provider parity](../.analysis/app-device-g55/exact-peers.log).
 
 `InitializeAppViewport` flushes a non-null renderer, installs the
 640×480 viewport at `0x004D2F44`, and tail-jumps to the real

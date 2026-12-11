@@ -91,14 +91,10 @@ frontiers.
 
 ### Continue the startup checkpoint
 
-- `app-device-initialize`: **1,278/1,284 B**, **118/119** identities,
-  **56 positioned**. Independent warning/mode and shortcut/refresh tests
-  align the first 681 B except for four bytes across the three success
-  edges. Keep that span and the 253 B camera/capability slice. Next recover
-  the fatal exit placement and REF→software→hardware success order; HAL/REF
-  still share one flag clear. The exact viewport also matches in the
-  WinMain context, with the real triangle-fan caller retaining ESI in the
-  canonical viewport recipe.
+- `app-device-initialize` is **exact (1,284 B, all 119 fields)**. The retry
+  loop selects a backend or terminal failure; the ordered post-loop
+  publication yields the fatal→REF→software→hardware layout. Both the
+  device and the 99 B viewport agree in the WinMain context too.
 - `app-win-main`: **2,377/2,444 B**, **218/223** identities. The device
   provider does not disturb the 73 B opening or 69 B clock/registration
   span. Recover startup/teardown layout, the indirect Direct3D import and

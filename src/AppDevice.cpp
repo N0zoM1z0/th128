@@ -48,6 +48,8 @@ int InitializeAppDevice()
     D3DPRESENT_PARAMETERS pp;
     D3DDISPLAYMODE desktop;
     bool checkTextureFormat = true;
+    enum Backend { hardware, software, reference, unavailable };
+    Backend backend;
     memset(&pp, 0, sizeof(pp));
     g_SupervisorD3D9->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &desktop);
     g_AppDesktopMode.Width = desktop.Width;
@@ -112,25 +114,25 @@ int InitializeAppDevice()
             if ((g_Zc2CfgFlags & 2) == 0) {
                 if (SUCCEEDED(g_SupervisorD3D9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
                     g_Supervisor.mainWindow, D3DCREATE_HARDWARE_VERTEXPROCESSING, &pp, &g_Supervisor.d3dDevice))) {
-                    g_GameErrorContext.Log("T&L HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x81\x60\x82\xb7\r\n");
-                    g_Supervisor.flags |= 1;
-                    goto deviceReady;
+                    backend = hardware;
+                    break;
                 }
                 if (retrying)
                     g_GameErrorContext.Log("T&L HAL \x82\xcd\x8e\x67\x97\x70\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n");
 
                 if (SUCCEEDED(g_SupervisorD3D9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
                     g_Supervisor.mainWindow, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &pp, &g_Supervisor.d3dDevice))) {
-                    g_GameErrorContext.Log("HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n");
-                    g_Supervisor.flags &= ~1u;
-                    goto deviceReady;
+                    backend = software;
+                    break;
                 }
                 if (retrying)
                     g_GameErrorContext.Log("HAL \x82\xe0\x8e\x67\x97\x70\x82\xc5\x82\xab\x82\xc8\x82\xa2\x82\xe6\x82\xa4\x82\xc5\x82\xb7\r\n");
             }
             if (SUCCEEDED(g_SupervisorD3D9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF,
-                g_Supervisor.mainWindow, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &pp, &g_Supervisor.d3dDevice)))
+                g_Supervisor.mainWindow, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &pp, &g_Supervisor.d3dDevice))) {
+                backend = reference;
                 break;
+            }
             if (g_MpwSupFlag3e4 == 0) {
                 g_GameErrorContext.Log("\x83\x8a\x83\x74\x83\x8c\x83\x62\x83\x56\x83\x85\x83\x8c\x81\x5b\x83\x67\x82\xaa\x95\xcf\x8d\x58\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
                 pp.FullScreen_RefreshRateInHz = 0;
@@ -139,20 +141,30 @@ int InitializeAppDevice()
             } else if (pp.PresentationInterval == D3DPRESENT_INTERVAL_ONE) {
                 pp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
             } else {
-                g_GameErrorContext.Fatal("Direct3D \x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73\x81\x41\x82\xb1\x82\xea\x82\xc5\x82\xcd\x83\x51\x81\x5b\x83\x80\x82\xcd\x8f\x6f\x97\x88\x82\xdc\x82\xb9\x82\xf1\r\n");
-                if (g_SupervisorD3D9) {
-                    g_SupervisorD3D9->Release();
-                    g_SupervisorD3D9 = 0;
-                }
-                return 1;
+                backend = unavailable;
+                break;
             }
         }
     }
-    g_GameErrorContext.Log("REF \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x82\xaa\x81\x41\x8f\x64\x82\xb7\x82\xac\x82\xc4\x8b\xb0\x82\xe7\x82\xad\x83\x51\x81\x5b\x83\x80\x82\xc9\x82\xc8\x82\xe8\x82\xdc\x82\xb9\x82\xf1...\r\n");
-    g_Supervisor.flags &= ~1u;
-    checkTextureFormat = false;
+    if (backend == unavailable) {
+        g_GameErrorContext.Fatal("Direct3D \x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73\x81\x41\x82\xb1\x82\xea\x82\xc5\x82\xcd\x83\x51\x81\x5b\x83\x80\x82\xcd\x8f\x6f\x97\x88\x82\xdc\x82\xb9\x82\xf1\r\n");
+        if (g_SupervisorD3D9) {
+            g_SupervisorD3D9->Release();
+            g_SupervisorD3D9 = 0;
+        }
+        return 1;
+    } else if (backend == reference) {
+        g_GameErrorContext.Log("REF \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x82\xaa\x81\x41\x8f\x64\x82\xb7\x82\xac\x82\xc4\x8b\xb0\x82\xe7\x82\xad\x83\x51\x81\x5b\x83\x80\x82\xc9\x82\xc8\x82\xe8\x82\xdc\x82\xb9\x82\xf1...\r\n");
+        g_Supervisor.flags &= ~1u;
+        checkTextureFormat = false;
+    } else if (backend == software) {
+        g_GameErrorContext.Log("HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\r\n");
+        g_Supervisor.flags &= ~1u;
+    } else {
+        g_GameErrorContext.Log("T&L HAL \x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x81\x60\x82\xb7\r\n");
+        g_Supervisor.flags |= 1;
+    }
 
-deviceReady:
     {
         ZunVec3 eye;
         eye.x = 320.0f;
