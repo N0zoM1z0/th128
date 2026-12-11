@@ -12541,6 +12541,26 @@ exact contexts: all six units passed. No exact ledger entry was added.
 [Support census](../.analysis/player-movement-g41/movement-peer-census.log) ·
 [Initializer replay](../.analysis/player-movement-g41/init-parity.log).
 
+Keeping the two rounded display coordinates as one XY value restores
+both VM stores in the same iteration. The **42 B** primary store and
+**38 B** late indicator store agree after their three literal fields are
+rebased; the extra `FXCH` before the indicator adds disappears and the
+60 B primary lookup still agrees. Independent operand-order changes
+were neutral. The cold candidate is **1,582 B** and keeps **37/38**
+identities; the unaligned local frame grows to `0x1C`.
+
+The baseline C2 trace shows alignment propagation from movement to its
+real update caller: movement has stats `[15,15,0]`, the update edge gains
+flag 4, and the caller node gains the physical-alignment flag. The
+original update is unaligned (`sub esp,0x1C`), while only movement aligns.
+Taking the real callback's address instead of calling it was byte-neutral
+for movement. Investigate the update/callback context without removing
+its call edge. The paired cold replay leaves the complete 2,804 B update
+and five checked support owners unchanged in this link.
+[Paired cold proof](../.analysis/player-movement-g41/pair-cold-proof.log) ·
+[Peer parity](../.analysis/player-movement-g41/pair-peers-final.log) ·
+[C2 trace](../.analysis/player-movement-g41/align.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

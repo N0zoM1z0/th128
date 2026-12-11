@@ -106,10 +106,11 @@ now has a real source provider: **1,468/1,485 B**, **39/43** identities.
 Keep both registered callbacks and the checked 122 B fixed-point setup.
 Recover the four character reloads and the shared error path layout.
 [Notes](KNOWLEDGE_BASE.md#player-initialization-roots-the-real-shot-and-chain-providers).
-`player-move-from-input` (`0x0043AF80`) is **1,584/1,682 B**, with
-**37/38** identities and two live edges into the indicator tail after
-`RET`. Keep the 60 B primary list scan and 38 B late store span. Recover
-the aligned `0x20` frame, focus input reload and x87 lane order.
+`player-move-from-input` (`0x0043AF80`) is **1,582/1,682 B**, with
+**37/38** identities. Keep the 60 B primary list scan and the 42/38 B
+VM stores, including the reachable code after `RET`. Recover the focus
+input reload and local `0x20` alignment: VC10 propagates alignment to
+the real update caller, unlike the target.
 [Notes](KNOWLEDGE_BASE.md#player-movement-keeps-the-eight-option-loop-and-its-post-return-tail).
 
 The former unstarted-function census and smaller leads are historical:

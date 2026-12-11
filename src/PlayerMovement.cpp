@@ -162,18 +162,18 @@ int PlayerUpdateState::MoveFromInput() {
             }
         }
 
-        const float x = (float)(option.previousPosition.x * pixel);
-        const float y = (float)(option.previousPosition.y * pixel);
+        const PlayerOptionFloatPosition xy = {(float)(option.previousPosition.x * pixel),
+            (float)(option.previousPosition.y * pixel)};
         AnmVm *primary = FindMovingOptionVm(option.primaryVm);
         if (primary != 0) {
-            primary->position.x = (float)(128.0 + x + 192.0);
-            primary->position.y = (float)(y + 16.0);
+            primary->position.x = (float)(128.0 + xy.x + 192.0);
+            primary->position.y = (float)(xy.y + 16.0);
             primary->position.z = 0.0f;
         }
         AnmVm *indicator = FindMovingOptionVm(option.indicatorVm);
         if (indicator != 0) {
-            indicator->position.x = (float)(x + 128.0 + 192.0);
-            indicator->position.y = (float)(y + 16.0);
+            indicator->position.x = (float)(xy.x + 128.0 + 192.0);
+            indicator->position.y = (float)(xy.y + 16.0);
             indicator->position.z = 0.0f;
         }
     }
