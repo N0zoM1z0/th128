@@ -9229,7 +9229,9 @@ GetElapsedSeconds at `0x00453C74`/`0x00453C8B`. A bounded probe reproducing
 that check-before-timing call relationship, using real SupervisorTime.cpp
 with its original profile, still gives the same 353B candidate and keeps
 alignment inside both callees. That disproves the simple sibling-timing-call
-explanation; it does not recover WinMain. Private probe/log:
+explanation; it does not recover WinMain. The subsequent
+[whole-owner reconstruction](#winmain-keeps-the-aligned-frame-and-two-clock-samples)
+uses the real startup call and frame timings. Private probe/log:
 `.analysis/startup-shortcut-timing-probe.cpp` and
 `.analysis/startup-shortcut-timing-caller.log`. The maintained frontier uses
 the smaller original probe without timing support.
@@ -9239,6 +9241,57 @@ the complete PDB extent before field replay, recorded in
 agree with the attested instruction dump; this is not a successful linkage
 replay against a matching candidate. No shared input changed, so no existing
 exact family needed a cold rebuild.
+
+## WinMain keeps the aligned frame and two clock samples
+
+JP v1.00a / VC10 RTM `/GL`: `WinMain` at `0x004539D0` consumes the
+instance argument, returns EAX=0, and pops all four CRT arguments. The
+sole edge is `0x004745B6`. `src/AppMain.cpp` covers mutex/configuration,
+frame dispatch, D3D reset including mode changes, restart, and teardown.
+The reset distinguishes `DEVICELOST` (continue pumping) from the other
+listed failures (leave the frame loop). Restart drains up to one queued
+message per iteration for 60 iterations, clears supervisor bits `0x180`,
+and jumps back to chain allocation; it does not rerun initial setup.
+
+The maintained owner is **2,377/2,444 B**, with **218/223** target field
+identities, five positioned. The **73 B** opening includes the 8-byte
+alignment, `0x112C` probe/GS frame, instance publication and allocation
+call. The two explicit startup cell stores match a further **12 B** at
+`+0x4B`; the nearby `LsZero0Twice::ZeroTwice` gives the same two stores
+without making a call from this owner. The **69 B** clock/registration
+slice preserves both elapsed-time calls and all eleven fields. The
+**37 B** message dispatch and **46 B** final two surface releases also
+match relative to their blocks. The branch after startup allocation and
+the placement of common teardown still differ. The SDK emits a call to
+the Direct3D import thunk, not the target's indirect import call; linking
+the real `InitializeDirect3D` did not inline it. The receiver loads for
+`LoadConfig`/`Shutdown` and two window-flag loads are still missing.
+
+The 256-byte helper at `0x00455F50` has only the `0x00453B32` caller. It
+reads the on-disk executable, sums complete DWORDs except the last,
+logs, frees the buffer, and publishes the sum and size at
+`0x004D3800/+4`. It returns −1 on either open failure. A pointer walk
+with the accumulator initialized before the file open recovers the
+`0x11C` GS frame and VC10's two-way unroll. In the separately rooted
+filesystem context, OpenPath still receives the filename in EAX,
+whereas the target pushes the filename after mode and output size. The checksum
+frame, signed count setup and paired loop can be checked independently
+of that discrepancy. A normal-COFF support-only diagnostic restores
+three stack arguments, but changes register and local allocation and
+widens the checksum to **262 B**; it is not the maintained recipe. The
+helper builds **249/256 B** with all ten field identities (two
+positioned), but neither owner passes strict extent
+comparison. Device setup (`0x00455560`, 1,284 B), input initialization
+(`0x00456620`) and the sound startup callback (`0x004576E0`, plain `RET`)
+remain boundary declarations, not runnable support in this link.
+
+[CRT edge and target owner](../.analysis/app-main-g49/crt-edge.txt) ·
+[Startup and checksum references](../.analysis/app-main-g49/startup-alloc-xrefs.txt) ·
+[Cold build](../.analysis/app-main-g49/adopted-cold.log) ·
+[Checked slices](../.analysis/app-main-g49/adopted-slices.log) ·
+[Thirteen unchanged contextual providers](../.analysis/app-main-g49/adopted-peers.log) ·
+[Stack-ABI control](../.analysis/app-main-g49/checksum-stack-abi.log) ·
+[Strict verdicts](../.analysis/app-main-g49/adopted-strict.log).
 
 ## Joystick merge: real input owners, positive Y and logger boundary (2026-11-30)
 

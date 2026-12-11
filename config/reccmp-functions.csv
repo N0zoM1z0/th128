@@ -1604,6 +1604,7 @@ LsComPair::Get04,0x00453970,function
 LsComPair::GetAddr08,0x00453980,function
 LsComPair::Release04,0x00453990,function
 LsComPair::Release08,0x004539B0,function
+WinMain,0x004539D0,function
 th128::DeleteChain,0x00454360,function
 LsDelete464240,0x004543F0,function
 LsDeleteRaw,0x00454410,function
@@ -1624,6 +1625,7 @@ InitializeSupervisorRenderState,0x00455A70,function
 LsDisableImeDll,0x00455DA0,function
 th128::CheckStartupShortcut,0x00455DD0,function
 LsShowCursorWrap,0x00455F40,function
+th128::ReadAppImageChecksum,0x00455F50,function
 WswResolveShortcut,0x00456050,function
 th128::Zc2ConfigDialogProc,0x00456190,function
 CsdEnumJoysticksCb,0x00456540,function

@@ -1570,6 +1570,7 @@ Vec2LengthSq
 VertexStrip::CopyPairsToVms
 WaveDebugLog
 WfSoundManager::StopStreamingBgm
+WinMain
 WindowProc
 WriteSupervisorScreenshot
 WswResolveShortcut
@@ -1919,6 +1920,7 @@ th128::PlayerUpdateCallback
 th128::PlayerUpdateState::MoveFromInput
 th128::PrepareFrameReplay
 th128::QueryActorsInBox
+th128::ReadAppImageChecksum
 th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr
 th128::ReadEnemyIntArg
