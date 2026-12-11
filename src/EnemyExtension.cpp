@@ -55,6 +55,8 @@ struct EnemyExtensionNode {
     EnemyExtensionNode *next;
 };
 struct EnemyExtensionManager {
+    int RetireActorsInBox(const CoreFloat3 *center, const Ew1bVec2 *size, float angle);
+
     unsigned char unknown00[0x20];
     int contactValue;                     // +0x20
     unsigned char unknown24[0x5C - 0x24];
@@ -670,6 +672,60 @@ __declspec(noinline) void UpdateBossesAfterDialog()
         timer.currentF = value;
         timer.current = (int)value;
     }
+}
+
+// 0x00417800: retire eligible actors whose hit circles overlap the box.
+__declspec(noinline) int EnemyExtensionManager::RetireActorsInBox(const CoreFloat3 *center,
+    const Ew1bVec2 *size, float angle)
+{
+    EnemyExtensionNode *node = first;
+    int retired = 0;
+    while (node != 0)
+    {
+        EnemyExtensionNode *next = node->next;
+        EnemyExtensionActor *actor = node->actor;
+        EnemyExtensionData &data = actor->data;
+        const unsigned int flags = data.flags;
+        if (!(flags & 0x02000000U))
+        {
+            const unsigned int suppressEffect = (flags >> 5) & 1U;
+            if ((!suppressEffect && !(flags & 0x80U) && !(flags & 0x01806400U)) ||
+                ((flags & 0x100U) && !(flags & 0x2000U)))
+            {
+                if (Ew1bCircleIntersectsRotatedRect(center->x, center->y, size->x, size->y, angle,
+                                                    data.current.pos.x, data.current.pos.y, data.hitbox[0]))
+                {
+                    if (data.deathScript >= 0 && !suppressEffect)
+                    {
+                        EnemyWorldAnimationResource *animation = reinterpret_cast<EnemyWorldAnimationResource *>(
+                            g_EnemyExtensionManager->animationResources[data.deathResource]);
+                        animation->Create(4, data.deathScript, &data.current.pos);
+                    }
+                    if (data.deathSub != 0)
+                    {
+                        age.Initialize();
+                        age.currentF = 0.0f;
+                        age.current = 0;
+                        age.previous = -1;
+                        reinterpret_cast<EclHostClean *>(actor)->FreeList();
+                        reinterpret_cast<LfaEclVm *>(actor)->Reset();
+                        SptResourceInf *resource = reinterpret_cast<SptResourceInf *>(actor->resource);
+                        actor->activeContext->curInstr = reinterpret_cast<EclRunInstr *>(resource->FindSub(data.deathSub));
+                        actor->activeContext->time = 0.0f;
+                        actor->RunAllContexts(0.0f);
+                        data.deathSub = 0;
+                    }
+                    else
+                    {
+                        data.flags |= 0x04000000U;
+                    }
+                    ++retired;
+                }
+            }
+        }
+        node = next;
+    }
+    return retired;
 }
 
 static __forceinline AnmVm *GetEnemyAnimation(AnmManager *anm, EnemyExtensionData &enemy)

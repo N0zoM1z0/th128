@@ -2266,6 +2266,33 @@ changes the edge decision.
 [Trace with exact polar leaf](../.analysis/ecl-run-g62/align-current.log) ·
 [Clock and operand controls](../.analysis/ecl-run-g62/controls.log).
 
+### The six scheduler call sites do not move alignment into Run
+
+JP 1.00a / VC10 RTM `/GL`: retaining a caller in the PE is not the same
+as making it visible to `CgNewDoubleAlignDecision`. With dialog retirement
+as the only root, the diagnostic PE emits five actual scheduler calls,
+but the trace sees only the dialog edge. Explicitly rooting the real
+caller functions, including the new box-retirement owner and the Spt
+Test draft, exposes all six sites in five functions (Enemy Frame has
+two). `RunAllContexts` goes from an unaligned **155 B** in the single-root
+control to the usual aligned **163 B**, not the target's unaligned
+163 B. C2 still assigns `[0,9384,0]` to the scheduler and marks its
+weight-five edge to `Run`. The complete **7,125/7,453 B Run** and its
+180 fields and tables agree with the maintained candidate. Do not widen
+the canonical link on the theory that it merely lacks visible callers.
+[Real call sites](../.analysis/ecl-g30/six-caller-edges.log) ·
+[Rooted trace](../.analysis/ecl-g30/six-caller-c2-roots.log) ·
+[Single-root trace](../.analysis/ecl-g30/caller-c2.log) ·
+[Owner parity](../.analysis/ecl-g30/six-caller-c2-parity.log).
+
+For `CallSub`, using the real local-pointer helper recovers the
+`LEA`/`ADD` base construction, but widens the owner to **682/677 B** and
+moves all five fields farther from target. Making the binary32 operand
+choice explicit is neutral. The cold **680 B** owner and exact async
+allocator are unchanged. The two coordinate-pair spellings in Run 86
+shrink Run to **7,113 B** and do not restore its entry alignment.
+[Private comparison](../.analysis/ecl-g30/local-batch.log).
+
 The existing rotation provider also needs context: its ECL copy emits
 85/94 B, without the local alignment and with sine/cosine spills in the
 frame rather than an ESP pair. The only target callers are Run and Enemy
@@ -14915,6 +14942,18 @@ sub name, context or zero tick did not change the 440B trial. See
 `.analysis/enemy-extension-opcodes/box-retire-direct/` and
 `.analysis/ecl-run-continuation/real-scheduler-callers/boss-cleanup-span.txt`.
 No new exact claim for that retirement function.
+
+`RetireActorsInBox` now has a maintained source mapping. The current
+cohort reproduces **440/440 B** and resolves all eight fields at their
+original offsets. The **11** ordinary differences remain in `+0x15A..+0x178`:
+the sub-name load/push order and the registers for the two active-context
+reads. Using one named first tick for both the clock write and scheduler
+argument gives identical code. Scoped relinks preserve the **18,784 B**
+dispatcher and eight existing exact functions in three contexts. No credit
+for the new owner.
+[Attested extent](../.analysis/ecl-g30/retire-target.txt) ·
+[Whole-owner comparison](../.analysis/ecl-g30/retire-maintained.log) ·
+[Scoped replay](../.analysis/ecl-g30/retire-scope.log).
 
 The adjacent query `th128::QueryActorsInBox` (`0x004179C0`) is **613B exact**
 with 14 reviewed fields in the JP v1.00a / VC10 RTM dispatcher context.
