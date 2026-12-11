@@ -40854,9 +40854,9 @@ linkages = [
   { offset = 693, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", addend = 144, target = 0x004B4CC0 },
   { offset = 714, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
   { offset = 720, type = "DIR32", symbol = "?g_TitleStartupRoute@th128@@3HA", target = 0x004D2E30 },
-  { offset = 734, type = "REL32", symbol = "?UpdateTitleMode1@th128@@YAXPAUTitleFrameView@1@@Z", target = 0x00445E50 },
+  { offset = 734, type = "REL32", symbol = "?UpdateTitleMode1@th128@@YAHPAUTitleFrameView@1@@Z", target = 0x00445E50 },
   { offset = 759, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
-  { offset = 773, type = "REL32", symbol = "?UpdateTitleMode1@th128@@YAXPAUTitleFrameView@1@@Z", target = 0x00445E50 },
+  { offset = 773, type = "REL32", symbol = "?UpdateTitleMode1@th128@@YAHPAUTitleFrameView@1@@Z", target = 0x00445E50 },
   { offset = 830, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
   { offset = 842, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
   { offset = 855, type = "DIR32", symbol = "?g_TitleStartupRoute@th128@@3HA", target = 0x004D2E30 },
@@ -41827,6 +41827,159 @@ linkages = [
   { offset = 0x445, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
   { offset = 0x464, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 0x501, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+]
+
+[units.title-main-menu]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleMainMenu.cpp"
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/title-batch1-context.cpp", "src/TitleOptionsMenu.cpp", "src/TitleChildVm.cpp", "src/ZeroCallMedium8.cpp", "src/TitleKeyConfig.cpp", "src/TwoCallBatch1.cpp", "probes/two-call-batch1-context.cpp", "src/CleanBatchL.cpp", "probes/clean-batch-l-context.cpp", "src/CoreInputCollision.cpp", "src/TitleOptionLabels.cpp", "src/EffectBitmapHelpers.cpp", "src/TitleReplaySelect.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/OpusWave06.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/ReplayManagerLifetime.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayInitBatch.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/ZeroCallMedium8.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/TitleBatch1.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "probes/title-batch1-context.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "src/CleanBatchL.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "probes/clean-batch-l-context.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/CoreInputCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+
+output_dir = "build/match-linked/TitleMainMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleDifficultyProbe@20"
+functions = ["th128::UpdateTitleMode1"]
+symbol = "?UpdateTitleMode1@th128@@YAHPAUTitleFrameView@1@@Z"
+target_address = 0x00445E50
+size = 2816
+linkages = [
+  { offset = 0x018, type = "DIR32", local = true, target = 0x00446904 },
+  { offset = 0x02B, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 0x03A, type = "DIR32", symbol = "?g_AsciiStartup@th128@@3PAUAsciiStartup@1@A", target = 0x004B8920 },
+  { offset = 0x051, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 0x07B, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 0x098, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 0x0B9, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x0BF, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 0x0CB, type = "REL32", symbol = "?CreateTitleMenuVm@th128@@YAXPAUTitleFrameView@1@H@Z", target = 0x00444DE0 },
+  { offset = 0x0D7, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x0F0, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x0FC, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x104, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 0x116, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 0x122, type = "REL32", symbol = "?CreateTitleMenuVm@th128@@YAXPAUTitleFrameView@1@H@Z", target = 0x00444DE0 },
+  { offset = 0x12F, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 0x150, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 0x166, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x16B, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 0x187, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
+  { offset = 0x1A8, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x1B4, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x1CF, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x1DA, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x227, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x254, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x268, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x279, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x285, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x2B3, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x354, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x36F, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x402, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x42D, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 0x435, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 0x441, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 0x449, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 0x451, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
+  { offset = 0x45D, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
+  { offset = 0x473, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x484, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x498, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x4AB, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x4B7, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x4D8, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x4E3, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x4EF, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 0x50D, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x541, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x555, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x568, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x574, type = "REL32", symbol = "?SetChildFrame@TitleMenuChildVms@th128@@QAEXHHF@Z", target = 0x00444E80 },
+  { offset = 0x5A3, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x644, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x65F, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x6FA, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x70D, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 0x72B, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x7D7, type = "DIR32", local = true, target = 0x00446918 },
+  { offset = 0x7E1, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x7F2, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x806, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x818, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x822, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 0x838, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x849, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x85D, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x86F, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x879, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 0x881, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x897, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x8A3, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 0x8B9, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x8CA, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x8DE, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
+  { offset = 0x8EE, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444D80 },
+  { offset = 0x904, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x93E, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x98D, type = "DIR32", local = true, target = 0x00446934 },
+  { offset = 0x993, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 144 },
+  { offset = 0x9A5, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x9AF, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0x9B6, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 0x9BC, type = "DIR32", symbol = "?g_TitleDifficulty@th128@@3HA", target = 0x004B1A10 },
+  { offset = 0x9C5, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411CE0 },
+  { offset = 0x9CD, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
+  { offset = 0x9E8, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0x9F2, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0x9F9, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 0xA16, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0xA20, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0xA27, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 0xA44, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
+  { offset = 0xA4E, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0xA55, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 0xA6D, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0xA74, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
+  { offset = 0xA8C, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0xAA4, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
+  { offset = 0xAB4, type = "DIR32", local = true, target = 0x00445E6C },
+  { offset = 0xAB8, type = "DIR32", local = true, target = 0x00445F83 },
+  { offset = 0xABC, type = "DIR32", local = true, target = 0x00446273 },
+  { offset = 0xAC0, type = "DIR32", local = true, target = 0x004468F8 },
+  { offset = 0xAC4, type = "DIR32", local = true, target = 0x004467BE },
+  { offset = 0xAC8, type = "DIR32", local = true, target = 0x0044662B },
+  { offset = 0xACC, type = "DIR32", local = true, target = 0x0044662B },
+  { offset = 0xAD0, type = "DIR32", local = true, target = 0x0044662B },
+  { offset = 0xAD4, type = "DIR32", local = true, target = 0x00446682 },
+  { offset = 0xAD8, type = "DIR32", local = true, target = 0x004466E1 },
+  { offset = 0xADC, type = "DIR32", local = true, target = 0x00446703 },
+  { offset = 0xAE0, type = "DIR32", local = true, target = 0x0044674E },
+  { offset = 0xAE4, type = "DIR32", local = true, target = 0x004467E1 },
+  { offset = 0xAE8, type = "DIR32", local = true, target = 0x0044682B },
+  { offset = 0xAEC, type = "DIR32", local = true, target = 0x00446859 },
+  { offset = 0xAF0, type = "DIR32", local = true, target = 0x00446887 },
+  { offset = 0xAF4, type = "DIR32", local = true, target = 0x004468B5 },
+  { offset = 0xAF8, type = "DIR32", local = true, target = 0x004468D4 },
+  { offset = 0xAFC, type = "DIR32", local = true, target = 0x004468EC },
+]
+
+[units.title-create-menu-vm]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleMainMenu.cpp"
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/title-batch1-context.cpp", "src/TitleOptionsMenu.cpp", "src/TitleChildVm.cpp", "src/ZeroCallMedium8.cpp", "src/TitleKeyConfig.cpp", "src/TwoCallBatch1.cpp", "probes/two-call-batch1-context.cpp", "src/CleanBatchL.cpp", "probes/clean-batch-l-context.cpp", "src/CoreInputCollision.cpp", "src/TitleOptionLabels.cpp", "src/EffectBitmapHelpers.cpp", "src/TitleReplaySelect.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/OpusWave06.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/ReplayManagerLifetime.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayInitBatch.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/ZeroCallMedium8.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/TitleBatch1.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "probes/title-batch1-context.cpp" = ["/O2", "/GL", "/Oy-", "/MT", "/DNDEBUG", "/Isrc"], "src/CleanBatchL.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "probes/clean-batch-l-context.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/CoreInputCollision.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+
+output_dir = "build/match-linked/TitleMainMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleDifficultyProbe@20"
+functions = ["th128::CreateTitleMenuVm"]
+symbol = "?CreateTitleMenuVm@th128@@YAXPAUTitleFrameView@1@H@Z"
+target_address = 0x00444DE0
+size = 39
+linkages = [
+  { offset = 0x015, type = "REL32", symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z", target = 0x004670B0 },
 ]
 
 [units.title-options-menu]
@@ -44117,7 +44270,7 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplaySelect.cpp"
-support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleMusicRoom.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/TitleChildVm.cpp", "src/OpusWave06.cpp", "src/ZeroCallMedium8.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/ReplayManagerLifetime.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp"]
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleMusicRoom.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/TitleChildVm.cpp", "src/OpusWave06.cpp", "src/ZeroCallMedium8.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/ReplayManagerLifetime.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp", "src/TitleMainMenu.cpp"]
 support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayInitBatch.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/ZeroCallMedium8.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleReplaySelect"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -44139,7 +44292,7 @@ linkages = [
   { offset = 0x12c, type = "REL32", symbol = "?Start@ThreadInf@@QAEXP6GIPAX@Z0@Z", target = 0x0046ad60 },
   { offset = 0x138, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004d2e50 },
   { offset = 0x13e, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
-  { offset = 0x14c, type = "REL32", symbol = "?CreateTitleMenuVm@th128@@YAXPAUTitleReplaySelectState@1@H@Z", target = 0x00444de0 },
+  { offset = 0x14c, type = "REL32", symbol = "?CreateTitleMenuVm@th128@@YAXPAUTitleFrameView@1@H@Z", target = 0x00444de0 },
   { offset = 0x15b, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674f0 },
   { offset = 0x176, type = "REL32", symbol = "?SetSubStateAndResetTimer@TaTitleMgrExact@@QAEXH@Z", target = 0x00444d80 },
   { offset = 0x1a1, type = "DIR32", addend = 12, symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004daff8 },

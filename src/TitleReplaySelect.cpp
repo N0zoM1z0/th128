@@ -22,6 +22,7 @@
 
 namespace th128 {
 struct TitleFrameView;
+void CreateTitleMenuVm(TitleFrameView *owner, int script);
 extern char g_TitleReplayPath[]; // 0x004B8958
 extern int g_TitleStartupRoute;  // 0x004D2E30
 extern int g_TitleReplayIndex;   // 0x004D2E34
@@ -54,13 +55,6 @@ static_assert(offsetof(TitleReplaySelectState, timer) == 0x2B4, "replay timer of
 static_assert(offsetof(TitleReplaySelectState, anmIds) == 0x2C8, "replay ANM slot base");
 static_assert(offsetof(TitleReplaySelectState, slots) == 0x5A34, "replay manager slots");
 static_assert(offsetof(TitleReplaySelectState, loader) == 0x5BD0, "replay loader offset");
-
-// 0x00444DE0: the script number doubles as the destination ANM slot.
-__declspec(noinline) void CreateTitleMenuVm(TitleReplaySelectState *title, int script)
-{
-    AnmId id = title->menuAnm->CreateVm(NULL, script, 23, 0);
-    title->anmIds[script] = id;
-}
 
 namespace {
 __forceinline void SetStep(TitleReplaySelectState *title, int step)
@@ -120,7 +114,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
         title->loader.Start(reinterpret_cast<ThreadStartRoutine>(&TitleMode11Draw), title);
         if (g_AnmManager->GetVmById(title->anmIds[0x61]) == NULL)
         {
-            CreateTitleMenuVm(title, 0x61);
+            CreateTitleMenuVm(owner, 0x61);
             g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x61], 3);
         }
     }

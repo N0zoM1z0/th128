@@ -37,7 +37,7 @@ typedef char TitleFrameMusic[(offsetof(TitleFrameView, pendingMusicFrames) == 0x
 
 int __stdcall UpdateTitleMusicRoom(void *title);
 // Names remain provisional until the individual page owners are recovered.
-void UpdateTitleMode1(TitleFrameView *title);           // 0x00445E50
+int UpdateTitleMode1(TitleFrameView *title);            // 0x00445E50
 int UpdateTitleMode3(TitleFrameView *title);            // 0x00446950
 int UpdateTitleMode4(TitleFrameView *title);            // 0x00448A20
 int UpdateTitleMode5(TitleFrameView *title);            // 0x00449CE0

@@ -1365,6 +1365,7 @@ TaRouteStageToIndex,0x00444CC0,function
 TaGetTitleSize,0x00444D10,function
 ModeOwner::SetMode,0x00444D20,function
 TaTitleMgrExact::SetSubStateAndResetTimer,0x00444D80,function
+th128::CreateTitleMenuVm,0x00444DE0,function
 TitleMenu::StopAndClearVm,0x00444E10,function
 th128::UpdateTitleVmWithInterrupt2,0x00444E30,function
 th128::UpdateTitleVmWithInterrupt3,0x00444E50,function
@@ -1391,6 +1392,7 @@ TaTitleMgrExact::DestroyGlobal,0x00445730,function
 TaTitleMgrExact::DestroySelf,0x00445750,function
 th128::TitleFrameView::Update,0x00445770,function
 CbeCb445c80,0x00445C80,function
+th128::UpdateTitleMode1,0x00445E50,function
 th128::UpdateTitleMode3,0x00446950,function
 th128::UpdateTitleOptionLabels,0x00446CB0,function
 Tb1UpdateOptionsVolume,0x00447BA0,function

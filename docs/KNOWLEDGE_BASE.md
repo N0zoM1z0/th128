@@ -543,6 +543,47 @@ without the diagnostic caller or its stub services.
 [Separate easing TU and aggregate controls](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-schedule-proof.txt) ·
 [Corner-buffer control](../.analysis/anm-interpreter-dispatch/wait-layout-next/color-real-donor-follow-proof.txt).
 
+## The title main menu owns three switches and the slot-0 row refresh
+
+JP TH128 v1.00a, VC10 RTM `/GL`: `UpdateTitleMode1`
+(`0x00445E50..0x0044694F`, 2,816 B) takes the title in EAX and returns one.
+The substate switch, confirm selection and final handoff own DWORD tables
+at `0x00446904/18/34` (5/7/7 entries). All 19 apparent interior references
+in the code-only review originate in those tables. Both callers are in
+`TitleFrameView::Update`.
+[Code and references](../.analysis/title-main-menu-g62/code.txt) ·
+[Caller roles](../.analysis/title-main-menu-g62/call-prefixes.txt) ·
+[Table census](../.analysis/title-main-menu-g62/table-edges.log).
+
+`src/TitleMainMenu.cpp` keeps the entrance frame 60, activation after 70,
+and handoff at 20. The ordinary startup branch applies frame 2 to the shared
+backdrop (`+0x44C`); cold boot creates that VM without sending frame 2. The initial and movement row refreshes keep both child-frame
+calls; activation and cancel inline the latter half of the row loop.
+The confirm path sets frame 6 on the root, then walks its children if the
+root's previous link is null, before switching on the selection. The owned extent includes the out-of-range
+epilogue and all tables.
+
+The cold main link gives **2,784/2,816 B**, all **118 identities** (76 REL32,
+42 DIR32, including 22 local fields), and **22 positioned**. It fails the
+strict extent gate. All five target `CreateVm` results reuse `EBP-4`; the
+assignment-form candidate reserves `0x18` and reads most results through
+EAX. The target saves EBX/ESI only past the switch bound; the candidate
+saves them at entry. Recover those lifetimes and the handoff cursor before
+changing table layout. In the same image both exact label refreshes and
+`SetChildFrame` still match.
+
+`CreateTitleMenuVm` (`0x00444DE0`) is now shared with the real replay selector.
+Two main-menu call sites keep the script variable. EDI owner, ESI script,
+stack result at `EBP-4` and all ordinary instructions other than the frame
+allocation agree: **37/39 B**, `PUSH ECX` versus `SUB ESP,8`. No credit.
+The joined and canonical `UpdateTitleMode11` are **1,820/1,840 B** with
+all 103 identities. [Replay peer](../.analysis/title-main-menu-g62/replay-owner-proof.log).
+The return-type correction in `TitleFrame.cpp` passed all five affected
+canonical exact units.
+[Main link](../.analysis/title-main-menu-g62/main-cold-proof.log) ·
+[Helper slots](../.analysis/title-main-menu-g62/create-slots.log) ·
+[Scoped exact replay](../.analysis/title-main-menu-g62/frame-affected-exact.log).
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
