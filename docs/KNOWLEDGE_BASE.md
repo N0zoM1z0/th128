@@ -563,21 +563,31 @@ The confirm path sets frame 6 on the root, then walks its children if the
 root's previous link is null, before switching on the selection. The owned extent includes the out-of-range
 epilogue and all tables.
 
-The cold main link gives **2,784/2,816 B**, all **118 identities** (76 REL32,
-42 DIR32, including 22 local fields), and **22 positioned**. It fails the
-strict extent gate. All five target `CreateVm` results reuse `EBP-4`; the
-assignment-form candidate reserves `0x18` and reads most results through
-EAX. The target saves EBX/ESI only past the switch bound; the candidate
-saves them at entry. Recover those lifetimes and the handoff cursor before
-changing table layout. In the same image both exact label refreshes and
-`SetChildFrame` still match.
+The main link gives **2,784/2,816 B**, all **118 identities** (76 REL32,
+42 DIR32, including 22 local fields), and **47 positioned**. It fails the
+strict extent gate. Initializing each named `CreateVm` result directly
+restores all five call coordinates, their shared `EBP-4` slot and the
+four-byte frame. The earlier assignment form reserved `0x18`, read most
+results through EAX and positioned only 22 fields. The target saves EBX/ESI
+only past the switch bound; the candidate saves them at entry. An explicit
+early guard recovers the conditional saves but moves the return to the
+prologue (21 positioned fields); an enclosing guard is neutral. The
+handoff cursor still re-materializes per arm instead of living in ESI.
+Both exact label refreshes and `SetChildFrame` still match in the joined
+image.
+[Cold result slots](../.analysis/title-main-menu-g62/named-create-result-uses.log) ·
+[Cold whole-owner check](../.analysis/title-main-menu-g62/named-cold-proof.log) ·
+[Entry controls](../.analysis/title-main-menu-g62/entry-lifetimes.log).
 
 `CreateTitleMenuVm` (`0x00444DE0`) is now shared with the real replay selector.
 Two main-menu call sites keep the script variable. EDI owner, ESI script,
 stack result at `EBP-4` and all ordinary instructions other than the frame
 allocation agree: **37/39 B**, `PUSH ECX` versus `SUB ESP,8`. No credit.
-The joined and canonical `UpdateTitleMode11` are **1,820/1,840 B** with
-all 103 identities. [Replay peer](../.analysis/title-main-menu-g62/replay-owner-proof.log).
+`UpdateTitleMode11` is **1,820/1,840 B** with all 103 identities. After the
+named-result change the receipt-backed replay relink preserved its entire
+candidate extent, positioned fields and ordinary bytes.
+[Replay peer](../.analysis/title-main-menu-g62/replay-owner-proof.log) ·
+[Rebound comparison](../.analysis/title-main-menu-g62/named-replay-preserved.log).
 The return-type correction in `TitleFrame.cpp` passed all five affected
 canonical exact units.
 [Main link](../.analysis/title-main-menu-g62/main-cold-proof.log) ·

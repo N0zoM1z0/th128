@@ -130,7 +130,6 @@ int UpdateTitleMode1(TitleFrameView *owner)
     MainMenuTitle *title = reinterpret_cast<MainMenuTitle *>(owner);
     TitleMenuChildVms *menu = reinterpret_cast<TitleMenuChildVms *>(owner);
     Ow1ModeOwner *modeOwner = reinterpret_cast<Ow1ModeOwner *>(owner);
-    AnmId id;
 
     switch (title->step)
     {
@@ -139,15 +138,15 @@ int UpdateTitleMode1(TitleFrameView *owner)
         Manager(title)->SetSubStateAndResetTimer(1);
         if (title->anmIds[0xD6].id == 0)
         {
-            id = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
-            title->anmIds[0xD6] = id;
+            const AnmId header = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
+            title->anmIds[0xD6] = header;
         }
         if ((title->startupFlags & 2U) != 0)
         {
-            id = title->menuAnm->CreateVm(NULL, 0x61, 23, 0);
-            title->anmIds[0x61] = id;
-            id = title->menuAnm->CreateVm(NULL, 0x65, 23, 0);
-            title->anmIds[0x65] = id;
+            const AnmId logo = title->menuAnm->CreateVm(NULL, 0x61, 23, 0);
+            title->anmIds[0x61] = logo;
+            const AnmId entrance = title->menuAnm->CreateVm(NULL, 0x65, 23, 0);
+            title->anmIds[0x65] = entrance;
             title->startupFlags &= ~2U;
         }
         else
@@ -171,13 +170,13 @@ int UpdateTitleMode1(TitleFrameView *owner)
     case 1:
         if (title->timer.current == 60)
         {
-            id = title->menuAnm->CreateVm(NULL, 0, 23, 0);
-            title->anmIds[0] = id;
+            const AnmId rows = title->menuAnm->CreateVm(NULL, 0, 23, 0);
+            title->anmIds[0] = rows;
             if (g_AnmManager->GetVmById(title->background) == 0)
             {
                 title->background.id = 0;
-                id = title->backgroundAnm->CreateVm(NULL, 0, 23, 0);
-                title->background = id;
+                const AnmId background = title->backgroundAnm->CreateVm(NULL, 0, 23, 0);
+                title->background = background;
             }
             RefreshMainMenuRows<false>(title, menu);
         }
