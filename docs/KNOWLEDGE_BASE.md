@@ -25142,6 +25142,36 @@ cold dispatcher and receipt-pinned consumer pairs.
 [Scoped cold replay](../.analysis/enemy-dispatch-g62/g20-camera-cold.log) ·
 [Peer comparisons](../.analysis/enemy-dispatch-g62/g20-frontier-scope.log).
 
+### Passing the line packet recovers axis and boss-read scheduling
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: pass the line
+packet to its start-point initializer, as for the other laser packets.
+The line arm itself stays **445 B** and still loads depth ahead of the
+command copy. All **15** changed ordinary bytes in the 18,784 B owner
+move to target: the `0x13C/13D` Y/Z `FLD`/`FADD` pairs recover 12, and
+`0x265` recovers the three boss-read SIBs. The 119 B axis arm has all
+four fields positioned and seven ordinary bytes left (two for the second
+context reload and five for the X add). The 132 B boss arm has all seven
+fields positioned with four bytes left at the final VM/sub-name setup.
+All 838 field identities and coordinates and all switch destinations are
+unchanged; the checked spawn and three laser spans still agree.
+[Whole-owner proof](../.analysis/enemy-dispatch-g62/g22-packet-proof.log) ·
+[Scoped cold replay](../.analysis/enemy-dispatch-g62/g22-packet-cold.log) ·
+[Peer comparisons](../.analysis/enemy-dispatch-g62/g22-packet-frontier-scope.log).
+
+Naming the layer **including** `+7` in `0x103` gets ESI for the layer and
+restores the target factory setup except for a uniform four-byte shift.
+The earlier delete pointer then spills to `ESP+0x14`; after the factory
+it reloads that pointer instead of rebuilding it from the slot in EDI.
+The arm grows to 215/210 B and loses 101 prior positioned bindings.
+A local slot, scalar ID, or a positive-script block does not remove the
+spill. For `0x265`, a fresh target review confirms `JumpToSub`'s single
+caller and 28 B owner with ESI VM and ECX name. Its call at `+7` binds the
+real `SptResourceInf::FindSub`. Changing the C++ boss/sub locals does
+not change the selected ABI. Keep both sets of controls private.
+[Layer and packet controls](../.analysis/enemy-dispatch-g62/g22-control-summary.log) ·
+[Jump owner and caller](../.analysis/enemy-dispatch-g62/g22-jump-target.txt).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first

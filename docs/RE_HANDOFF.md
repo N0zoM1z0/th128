@@ -51,10 +51,12 @@ support/header consumers. Check those separately when changing shared inputs.
   now at the target `ESP+0x18`; all 729 B of `0x100/118` agree after its
   18 field replays. Camera operand lifetimes restore the fixed-X order
   of `0x266` (all 394 B after six fields) and leave one SIB byte in the
-  560 B `0x10E`. Preserve `0x101`, `0x25B`, `0x263` and `0x266`; tackle
-  the three commuted boss re-reads in `0x265` and the inter-setter reloads.
+  560 B `0x10E`. Passing the line packet to its initializer restores the
+  Y/Z adds in `0x13C/13D` and the three boss re-read SIBs in `0x265`.
+  Preserve `0x101`, `0x25B`, `0x263` and `0x266`; the boss arm still needs
+  its final ECX sub-name and the steering arms need their EAX reloads.
   Whole-owner comparison still rejects exhaustive fields.
-  [Proof and controls](KNOWLEDGE_BASE.md#camera-operand-lifetimes-restore-the-special-laser-x-schedule).
+  [Proof and controls](KNOWLEDGE_BASE.md#passing-the-line-packet-recovers-axis-and-boss-read-scheduling).
 - `0x110`'s named-result control (`build/wip/enemy-dispatch-steering-result-discard-named`)
   restores `0x114`, but shifts `0x112/113` and loses positioned fields.
   Keep it diagnostic. `0x25A` still needs the copy before the indexed

@@ -467,9 +467,10 @@ int EnemyAfterScriptOwner::AccelerateNearbyBullets()
     return 0;
 }
 
-static __forceinline void SetLaserStartPoint(EnemyShooterPosition &destination,
+static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     const EnemyExtensionData &enemy, int id)
 {
+    EnemyShooterPosition &destination = packet.start;
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition point = {
@@ -2226,7 +2227,7 @@ case 0x25a:
     memset(&packet, 0, sizeof(packet));
     const int id = ReadEnemyIntArg(0, this);
     memcpy(packet.commands, shooters[id].commands, sizeof(packet.commands));
-    SetLaserStartPoint(packet.start, *this, id);
+    SetLaserStartPoint(packet, *this, id);
     packet.type = shooters[id].type;
     packet.color = shooters[id].color;
     packet.angle = NormalizeAngle(shooters[id].angle1);
