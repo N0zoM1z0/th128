@@ -30,7 +30,18 @@ isolated [shared tools](SHARED_TOOLS.md).
 
 ## Recommended next work
 
-### Largest running frontier: `AnmVm::Update`
+### Enemy opcode dispatcher
+
+`enemy-extension-dispatch` (`src/EnemyExtension.cpp`, `0x00417FF0`)
+stays **18,784/18,784 B**, **407/838** positioned fields and **72/155**
+main destinations with the current ANM and ECL providers. For line
+creation `0x25A`, preserve the **244 B** suffix from `+0xC9`, including
+its raw exit. The command-copy/depth and fixed-origin blocks remain open.
+Coordinate-view changes in `0x116` recover X in `0x13C/13D` but
+perturb other cases in the dispatcher; do not select by that one case.
+[Current parity and controls](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
+
+### ANM update frontier
 
 `anm-vm-update-frame` (`src/AnmVmScript.cpp`, `0x00459D90`) is
 **13,604/13,604 B**, **236/460** positioned fields, **64/116 + 4/4** positioned

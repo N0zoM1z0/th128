@@ -26740,6 +26740,38 @@ controls changes maintained executable source.
 [Source controls](../.analysis/enemy-g27/shared-origins.py) ·
 [Y work](../.analysis/enemy-g27/position-y-float.proof).
 
+### The line packet's moving tail matches in Dispatch
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+relinking with the current ANM integer step and ECL scalar provider leaves
+all **18,784 B** unchanged after checking all **838** field bindings and
+the table and branch destinations. The owner stays at **407/838** positioned
+fields and **72/155** main destinations. Strict replay is not yet an
+owner match.
+
+In the 445 B line-creation arm `0x25A`, the **244 B** suffix from
+`+0xC9` to `+0x1BD` matches at its target position with two fields
+replayed, including the raw branch to the common exit. The opening 48 B
+has just the EAX/EDX difference in the zero-fill pointer. The remaining
+work is the command-copy/depth schedule and fixed-origin calculation.
+Aggregate zeroing, naming all three sums, and swapping their operands
+are neutral. Sharing the offset view across both origins shrinks the arm
+to 415 B and loses 226 previously positioned fields in the owner;
+retain the exact moving tail and avoid this rewrite.
+
+The `0x13C/13D` X add depends on codegen in another arm: naming the two
+successive active-context values in `0x116` leaves only two ordinary
+differences in the 119 B `0x13C/13D` slice, but breaks the previously
+matching `0x266` moving X schedule. Naming the fixed X in `0x266`
+recovers all 394 B there in the same experiment. The combined result
+still loses twelve ordinary matches and gains eight overall; none of
+these source forms is retained.
+
+[Whole-owner parity and raw line suffix](../.analysis/enemy-g62-next/line-slice-proof.log) ·
+[Line controls](../.analysis/enemy-g62-next/line-measure.log) ·
+[Cross-case regression](../.analysis/enemy-g62-next/scale-control-delta.log) ·
+[Combined controls](../.analysis/enemy-g62-next/scale-combo-measure.log).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first
