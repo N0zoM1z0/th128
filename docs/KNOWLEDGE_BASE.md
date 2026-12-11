@@ -9281,9 +9281,10 @@ three stack arguments, but changes register and local allocation and
 widens the checksum to **262 B**; it is not the maintained recipe. The
 helper builds **249/256 B** with all ten field identities (two
 positioned), but neither owner passes strict extent
-comparison. Device setup (`0x00455560`, 1,284 B), input initialization
-(`0x00456620`) and the sound startup callback (`0x004576E0`, plain `RET`)
-remain boundary declarations, not runnable support in this link.
+comparison. The [device setup](#device-startup-retains-the-display-mode-and-viewport-receiver)
+is now a real source provider. Input initialization (`0x00456620`) and the
+sound startup callback (`0x004576E0`, plain `RET`) remain boundary
+declarations, not runnable support in this link.
 
 [CRT edge and target owner](../.analysis/app-main-g49/crt-edge.txt) ·
 [Startup and checksum references](../.analysis/app-main-g49/startup-alloc-xrefs.txt) ·
@@ -9292,6 +9293,49 @@ remain boundary declarations, not runnable support in this link.
 [Thirteen unchanged contextual providers](../.analysis/app-main-g49/adopted-peers.log) ·
 [Stack-ABI control](../.analysis/app-main-g49/checksum-stack-abi.log) ·
 [Strict verdicts](../.analysis/app-main-g49/adopted-strict.log).
+
+## Device startup retains the display mode and viewport receiver
+
+JP v1.00a / VC10 RTM `/GL`: the single WinMain call at `0x00453C18`
+now reaches `InitializeAppDevice` (`0x00455560`). The owner publishes
+all four words of `D3DDISPLAYMODE` at `0x004D3004`, including the refresh
+rate and format that WinMain reuses on a switch to windowed mode. It
+tries hardware HAL, software HAL, then REF. The non-shortcut fullscreen
+path first tries 60 Hz; the retry removes the forced refresh. When the
+refresh-mode flag is already set, failure with interval ONE retries as
+IMMEDIATE before the fatal exit. REF skips the 32-bit texture probe.
+The post-create COM slot `+0xC0` is `GetViewport`, not `SetViewport`;
+the latter follows at `0x00456760`.
+
+An integer retry state, rather than `bool`, recovers EBX as the shared
+zero register. That gives a **99 B** opening and a **39 B** non-60-Hz
+warning block in place. The software HAL and REF setup slices match
+**35/36 B** relative to their current positions. The **54 B** presentation
+copy/tangent calculation and the **253 B** camera-to-capabilities slice
+retain the original x87 spills and all 32 field bindings across the two
+slices. The device candidate is **1,287/1,284 B**, **118/119** identities,
+13 positioned. Moving just the windowed branch or the three success
+labels was neutral; LTCG still merges the HAL/REF bit-clear store and
+places the failure return at the end.
+
+`InitializeAppViewport` flushes a non-null renderer, installs the
+640×480 viewport at `0x004D2F44`, and tail-jumps to the real
+`LsClearAndPresentTwice` (`0x004566C0`). With only singleton callers,
+LTCG removes the receiver and emits **96 B**. The real `TriangleFan`
+path has one explicit and one singleton receiver. Rooting that path in
+the same link recovers the ESI save/restore and the complete **99 B**
+owner. The strict cold comparison replays all **11** fields, including
+the final REL32, with zero differences. The separate real WinMain link
+emits the same device and viewport bodies, retains WinMain's own slice
+proof and **2,377 B / 218** field identities, and preserves 13 prior
+contextual providers.
+
+[Target references](../.analysis/app-device-g51/xrefs.txt) ·
+[Cold device and WinMain build](../.analysis/app-device-g51/adopted-cold.log) ·
+[Checked slices](../.analysis/app-device-g51/adopted-slices.log) ·
+[Viewport strict verdict](../.analysis/app-device-g51/viewport-strict.json) ·
+[Device owners in WinMain](../.analysis/app-device-g51/device-in-main.log) ·
+[WinMain provider parity](../.analysis/app-device-g51/main-peers.log).
 
 ## Joystick merge: real input owners, positive Y and logger boundary (2026-11-30)
 

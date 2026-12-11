@@ -46503,8 +46503,8 @@ linkages = [
 frontier = true # aligned 0x112C and frame-clock slice match; startup and shutdown layout still differ
 artifact_kind = "linked-pe"
 source = "src/AppMain.cpp"
-support_sources = ["src/AppImageChecksum.cpp", "src/Chain.cpp", "src/SupervisorTime.cpp", "src/GameWindow.cpp", "src/GameErrorContext.cpp", "src/SupervisorDevice.cpp", "src/SupervisorRenderState.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/FileSystem.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp"]
-support_profiles = { "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FlushGameErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/StartupShortcut.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["src/AppDevice.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/Chain.cpp", "src/SupervisorTime.cpp", "src/GameWindow.cpp", "src/GameErrorContext.cpp", "src/SupervisorDevice.cpp", "src/SupervisorRenderState.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/FileSystem.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmViewport.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FlushGameErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/StartupShortcut.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
 output_dir = "build/match-linked/AppMain"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"]
 entry = "WinMain@16"
@@ -46617,11 +46617,11 @@ linkages = [
   { offset = 0x433, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 304 },
   { offset = 0x439, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 284 },
   { offset = 0x445, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 260 },
-  { offset = 0x44d, type = "DIR32", symbol = "?g_PreviousFormat@th128@@3W4_D3DFORMAT@@A", target = 0x4d3010 },
+  { offset = 0x44d, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004, addend = 12 },
   { offset = 0x453, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 260 },
   { offset = 0x459, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 300 },
   { offset = 0x468, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 304 },
-  { offset = 0x473, type = "DIR32", symbol = "?g_PreviousRefresh@th128@@3IA", target = 0x4d300c },
+  { offset = 0x473, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004, addend = 8 },
   { offset = 0x486, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 304 },
   { offset = 0x48c, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 284 },
   { offset = 0x491, type = "REL32", symbol = "?SpReleaseAllSurfaces@@YAXXZ", target = 0x435e00 },
@@ -46763,4 +46763,167 @@ linkages = [
   { offset = 0xdb, type = "DIR32", symbol = "?g_AppImageFileSize@th128@@3HA", target = 0x4d3804 },
   { offset = 0xe6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
   { offset = 0xf8, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
+]
+
+[units.app-device-initialize]
+frontier = true # 1287 B; REF/HAL flag store merges and success/error blocks are displaced
+artifact_kind = "linked-pe"
+source = "src/AppDevice.cpp"
+inputs = ["src/AppDevice.hpp"]
+support_sources = ["src/AppMain.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/SupervisorRenderState.cpp", "src/GameErrorContext.cpp", "probes/app-device-context.cpp", "src/AnmTriangleFan.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmViewport.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/AppDevice"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"]
+entry = "AppDeviceProbe@20"
+functions = ["th128::InitializeAppDevice"]
+symbol = "?InitializeAppDevice@th128@@YAHXZ"
+target_address = 0x455560
+size = 1284
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x4b01f4 },
+  { offset = 0x21, type = "REL32", symbol = "_memset", target = 0x47bb30 },
+  { offset = 0x26, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x45, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004 },
+  { offset = 0x4e, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004, addend = 4 },
+  { offset = 0x53, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004, addend = 8 },
+  { offset = 0x59, type = "DIR32", symbol = "?g_AppDesktopMode@th128@@3U_D3DDISPLAYMODE@@A", target = 0x4d3004, addend = 12 },
+  { offset = 0x5f, type = "DIR32", symbol = "?g_MpwConfig@th128@@3UMpwConfig@1@A", target = 0x4d3030, addend = 29 },
+  { offset = 0x6b, type = "DIR32", symbol = "??_C@_0CJ@PDAGPKKD@?$ID?$IK?$IDt?$ID?$IM?$IDb?$IDV?$ID?$IF?$ID?$IM?$IB?$FL?$IDg?$IC?$KK60Hz?$IC?E?$IC?M?$IC?$KA?$IC?h@", target = 0x4a4ed8 },
+  { offset = 0x70, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x75, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x81, type = "DIR32", symbol = "?g_WindowFlags@@3IA", target = 0x4d59a8 },
+  { offset = 0x88, type = "DIR32", symbol = "?g_MpwConfig@th128@@3UMpwConfig@1@A", target = 0x4d3030, addend = 29 },
+  { offset = 0x94, type = "DIR32", symbol = "?g_Zc2CfgFlags@th128@@3IA", target = 0x4d3068 },
+  { offset = 0xa4, type = "DIR32", symbol = "?g_MpwConfig@th128@@3UMpwConfig@1@A", target = 0x4d3030, addend = 26 },
+  { offset = 0xac, type = "DIR32", symbol = "?g_MpwConfig@th128@@3UMpwConfig@1@A", target = 0x4d3030, addend = 26 },
+  { offset = 0xb5, type = "DIR32", symbol = "??_C@_0CL@GIKICDCA@?$IP?$IJ?$IJ?q?$ILN?$JD?$KO?$IBA?$IJ?f?$JG?J?$IC?p?532Bits?5?$IC?E?$IP?$IJ?$IK?z?$IJ?$LL@", target = 0x4a4f04 },
+  { offset = 0xba, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0xc7, type = "DIR32", symbol = "?g_MpwConfig@th128@@3UMpwConfig@1@A", target = 0x4d3030, addend = 26 },
+  { offset = 0xcc, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0xe4, type = "DIR32", symbol = "?g_WswLaunchedFromShortcut@th128@@3EA", target = 0x4d3998 },
+  { offset = 0xf1, type = "DIR32", symbol = "?g_MpwSupFlag3e4@th128@@3HA", target = 0x4d33e4 },
+  { offset = 0xf9, type = "DIR32", symbol = "?g_MpwSupFlag3e4@th128@@3HA", target = 0x4d33e4 },
+  { offset = 0x101, type = "DIR32", symbol = "?g_WindowFlags@@3IA", target = 0x4d59a8 },
+  { offset = 0x11c, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 499 },
+  { offset = 0x12f, type = "DIR32", symbol = "??_C@_0CL@FEHBGHIA@?$ID?$IK?$IDt?$ID?$IM?$IDb?$IDV?$ID?$IF?$ID?$IM?$IB?$FL?$IDg?$IC?p60Hz?$IC?I?$JF?O?$INX?$IC?p@", target = 0x4a4f30 },
+  { offset = 0x134, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x139, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x154, type = "DIR32", symbol = "??_C@_0CE@JIKEJJOD@VSync?$JE?q?$JD?$KP?$IK?z?$IJ?B?$JE?2?$IC?$KJ?$IC?G?$IC?$KE?$IC?$KJ?$IC?p?$IO?$IO?$IC?$NN?$IC?$NM?$IC@", target = 0x4a4f5c },
+  { offset = 0x159, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x16b, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x176, type = "DIR32", symbol = "?g_WindowFlags@@3IA", target = 0x4d59a8 },
+  { offset = 0x18d, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 499 },
+  { offset = 0x1aa, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x1cc, type = "DIR32", symbol = "?g_RefreshChangeActive@th128@@3HA", target = 0x4d33e8 },
+  { offset = 0x1d4, type = "DIR32", symbol = "?g_Zc2CfgFlags@th128@@3IA", target = 0x4d3068 },
+  { offset = 0x1dc, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x1e6, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x1f0, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2832 },
+  { offset = 0x209, type = "DIR32", symbol = "??_C@_0CB@HJONJGCJ@T?$CGL?5HAL?5?$IC?M?$IOg?$JHp?$IC?E?$IC?$KL?$IC?H?$IC?$KC?$IC?f?$IC?$KE?$IC?E?$IC?$LH?$AN?6@", target = 0x4a4f80 },
+  { offset = 0x20e, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x213, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x21b, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x222, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x22c, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2832 },
+  { offset = 0x248, type = "DIR32", symbol = "??_C@_0BN@MOGPHNON@HAL?5?$IC?$OA?$IOg?$JHp?$IC?E?$IC?$KL?$IC?H?$IC?$KC?$IC?f?$IC?$KE?$IC?E?$IC?$LH?$AN?6?$AA@", target = 0x4a4fa4 },
+  { offset = 0x24d, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x252, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x25a, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x261, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x26b, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 2832 },
+  { offset = 0x281, type = "DIR32", symbol = "?g_MpwSupFlag3e4@th128@@3HA", target = 0x4d33e4 },
+  { offset = 0x288, type = "DIR32", symbol = "??_C@_0CF@LBPNJGON@?$ID?$IK?$IDt?$ID?$IM?$IDb?$IDV?$ID?$IF?$ID?$IM?$IB?$FL?$IDg?$IC?$KK?$JF?O?$INX?$IC?E?$IC?$KL?$IC?$NM?$IC?$LJ@", target = 0x4a4fc4 },
+  { offset = 0x28d, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x292, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x29e, type = "DIR32", symbol = "?g_RefreshChangeActive@th128@@3HA", target = 0x4d33e8 },
+  { offset = 0x2bb, type = "DIR32", symbol = "??_C@_0DG@GMKKEKKO@Direct3D?5?$IC?L?$IP?$IJ?$IK?z?$IJ?$LL?$IC?I?$IO?$LI?$JEs?$IBA?$IC?$LB?$IC?j?$IC?E?$IC@", target = 0x4a4fec },
+  { offset = 0x2c0, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x2c5, type = "REL32", symbol = "?Fatal@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a320 },
+  { offset = 0x2ca, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x2df, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x2f1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
+  { offset = 0x2fa, type = "DIR32", symbol = "??_C@_0DK@JPAFKHID@REF?5?$IC?E?$JD?$KO?$IN?l?$IC?$LF?$IC?$NM?$IC?$LH?$IC?$KK?$IBA?$IPd?$IC?$LH?$IC?$KM?$IC?D?$IL?$LA?$IC?g@", target = 0x4a5024 },
+  { offset = 0x2ff, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x304, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x30d, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x318, type = "DIR32", symbol = "??_C@_0BD@PHDHGENP@HAL?5?$IC?E?$JD?$KO?$IN?l?$IC?$LF?$IC?$NM?$IC?$LH?$AN?6?$AA@", target = 0x4a5060 },
+  { offset = 0x31d, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x322, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x32b, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x333, type = "DIR32", symbol = "??_C@_0BJ@CPCCIPHF@T?$CGL?5HAL?5?$IC?E?$JD?$KO?$IN?l?$IC?$LF?$IC?$NM?$IB?$GA?$IC?$LH?$AN?6?$AA@", target = 0x4a5074 },
+  { offset = 0x338, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x33d, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x346, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x34c, type = "DIR32", symbol = "__real@43a00000", target = 0x4a67d0 },
+  { offset = 0x35d, type = "DIR32", symbol = "__real@c3700000", target = 0x4a67cc },
+  { offset = 0x362, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 252 },
+  { offset = 0x36d, type = "DIR32", symbol = "__real@3e860a92", target = 0x4a67c8 },
+  { offset = 0x376, type = "REL32", symbol = "?AnmViewportTan@@YGMM@Z", target = 0x435ec0 },
+  { offset = 0x37c, type = "DIR32", symbol = "__real@406e000000000000", target = 0x4a67c0 },
+  { offset = 0x38d, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 100 },
+  { offset = 0x39e, type = "DIR32", symbol = "__real@43a00000", target = 0x4a67d0 },
+  { offset = 0x3a7, type = "DIR32", symbol = "__real@c3700000", target = 0x4a67cc },
+  { offset = 0x3c0, type = "DIR32", symbol = "__imp__D3DXMatrixLookAtLH@16", target = 0x49a2d0 },
+  { offset = 0x3c6, type = "DIR32", symbol = "__real@461c4000", target = 0x4a6704 },
+  { offset = 0x3d3, type = "DIR32", symbol = "__real@42c80000", target = 0x4a67bc },
+  { offset = 0x3dd, type = "DIR32", symbol = "__real@3faaaaab", target = 0x4a67b8 },
+  { offset = 0x3e7, type = "DIR32", symbol = "__real@3f060a92", target = 0x4a66f4 },
+  { offset = 0x3ef, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 164 },
+  { offset = 0x3f5, type = "DIR32", symbol = "__imp__D3DXMatrixPerspectiveFovLH@20", target = 0x49a2cc },
+  { offset = 0x3fa, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x407, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 100 },
+  { offset = 0x411, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x41e, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 164 },
+  { offset = 0x428, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x435, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 228 },
+  { offset = 0x43d, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x447, type = "DIR32", symbol = "?g_AppDeviceCaps@th128@@3U_D3DCAPS9@@A", target = 0x4d3404 },
+  { offset = 0x450, type = "DIR32", symbol = "?g_AppDeviceCaps@th128@@3U_D3DCAPS9@@A", target = 0x4d3404, addend = 144 },
+  { offset = 0x458, type = "DIR32", symbol = "??_C@_0FA@EDKBCNAP@D3DTEXOPCAPS_ADD?5?$IC?p?$IDT?$ID?$HM?$IB?$FL?$IDg?$IC?$LF?$IC?D?$IC@", target = 0x4a5090 },
+  { offset = 0x45d, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x462, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x46b, type = "DIR32", symbol = "?g_AppDeviceCaps@th128@@3U_D3DCAPS9@@A", target = 0x4d3404, addend = 88 },
+  { offset = 0x476, type = "DIR32", symbol = "??_C@_0EN@PEBDGCPC@512?5?$II?H?$IP?c?$IC?L?$IDe?$IDN?$IDX?$ID?$GA?$ID?$ID?$IC?p?$IDT?$ID?$HM?$IB?$FL?$IDg?$IC?$LF@", target = 0x4a50e0 },
+  { offset = 0x47b, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x480, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x489, type = "DIR32", symbol = "?g_Zc2CfgFlags@th128@@3IA", target = 0x4d3068 },
+  { offset = 0x499, type = "DIR32", symbol = "?g_SupervisorD3D9@@3PAUIDirect3D9@@A", target = 0x4d2e6c },
+  { offset = 0x4b4, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x4bd, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 1432 },
+  { offset = 0x4c4, type = "DIR32", symbol = "?g_Zc2CfgFlags@th128@@3IA", target = 0x4d3068 },
+  { offset = 0x4ca, type = "DIR32", symbol = "??_C@_0EB@FLMDKII@D3DFMT_A8R8G8B8?5?$IC?p?$IDT?$ID?$HM?$IB?$FL?$IDg?$IC?$LF?$IC?D?$IC?$KC@", target = 0x4a5130 },
+  { offset = 0x4cf, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x4d4, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x4dc, type = "REL32", symbol = "?InitializeSupervisorRenderState@@YGXXZ", target = 0x455a70 },
+  { offset = 0x4e1, type = "REL32", symbol = "?InitializeAppViewport@th128@@YAXXZ", target = 0x456760 },
+  { offset = 0x4ec, type = "DIR32", symbol = "?g_AppQuit@th128@@3HA", target = 0x4d3974 },
+  { offset = 0x4f2, type = "DIR32", symbol = "?g_AppDeviceField58C@th128@@3HA", target = 0x4d33ec },
+  { offset = 0x4fc, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
+]
+
+[units.app-device-viewport]
+artifact_kind = "linked-pe"
+source = "src/AppDevice.cpp"
+inputs = ["src/AppDevice.hpp"]
+support_sources = ["src/AppMain.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/SupervisorRenderState.cpp", "src/GameErrorContext.cpp", "probes/app-device-context.cpp", "src/AnmTriangleFan.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmViewport.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/AppDevice"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"]
+entry = "AppDeviceProbe@20"
+functions = ["th128::InitializeAppViewport"]
+symbol = "?InitializeAppViewport@th128@@YAXXZ"
+target_address = 0x456760
+size = 99
+linkages = [
+  { offset = 0x3, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0xc, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x45ef60 },
+  { offset = 0x13, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 16 },
+  { offset = 0x19, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 244 },
+  { offset = 0x1f, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 228 },
+  { offset = 0x2b, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 232 },
+  { offset = 0x35, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 248 },
+  { offset = 0x3b, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 236 },
+  { offset = 0x45, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 240 },
+  { offset = 0x56, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 228 },
+  { offset = 0x5f, type = "REL32", symbol = "?LsClearAndPresentTwice@@YAXXZ", target = 0x4566c0 },
 ]

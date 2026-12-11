@@ -1,3 +1,4 @@
+#include "AppDevice.hpp"
 #include "AppImageChecksum.hpp"
 #include "AnmManager.hpp"
 #include "AnmManagerCtor.hpp"
@@ -39,7 +40,6 @@ struct ChainShutdownView;
 ChainShutdownView *__stdcall DeleteChain(ChainShutdownView *owner);
 
 void InitializeAppInput();              // 0x00456620
-int InitializeAppDevice();              // 0x00455560
 void SoundStartupThread();              // 0x004576E0; plain RET
 
 extern ThreadInf g_AppStartupThread;    // 0x004B4EF4
@@ -49,8 +49,6 @@ extern HINSTANCE g_RenderInstance;      // 0x004D2E68
 extern int g_AppQuit;                   // 0x004D3974
 extern int g_WindowModeCooldown;        // 0x004D59AC
 extern unsigned int g_ViewportDirty;    // 0x004D33DC
-extern unsigned int g_PreviousRefresh;  // 0x004D300C
-extern D3DFORMAT g_PreviousFormat;       // 0x004D3010
 extern double g_AppFrameTime;           // 0x004D59B0
 extern double g_AppPreviousFrameTime;   // 0x004D59B8
 extern double g_AppNextFrameTime;       // 0x004D59C0
@@ -197,12 +195,12 @@ restart:
                 Presentation().active.Windowed = FALSE;
                 Presentation().active.BackBufferFormat = g_MpwConfig.f1a != 0 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
             } else {
-                Presentation().active.BackBufferFormat = g_PreviousFormat;
+                Presentation().active.BackBufferFormat = g_AppDesktopMode.Format;
                 Presentation().active.FullScreen_RefreshRateInHz = 0;
                 if (g_WindowFlags & 0x10)
                     Presentation().active.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
                 else
-                    Presentation().active.PresentationInterval = g_PreviousRefresh != 60 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                    Presentation().active.PresentationInterval = g_AppDesktopMode.RefreshRate != 60 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
                 Presentation().active.Windowed = TRUE;
             }
         }

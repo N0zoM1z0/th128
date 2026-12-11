@@ -1838,6 +1838,8 @@ th128::Ib1PollInputMain
 th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
+th128::InitializeAppDevice
+th128::InitializeAppViewport
 th128::InitializeEndingOwner
 th128::InitializeGuiResources
 th128::InitializeRegisteredSupervisor
