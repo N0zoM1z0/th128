@@ -12359,6 +12359,31 @@ credited. [Full span](../.analysis/item-g38/code.txt) ·
 [First cold census](../.analysis/item-g38/census.log) ·
 [Exact leaf](../.analysis/item-g38/enemy-item-velocity-from-angle.strict).
 
+Writing the movement lanes in the four state arms and keeping the upper
+rank clamps separate removes the three outlined calls. Rooting a genuine
+`Ow2Gauge::GetRank` call on a dynamic receiver prevents specialization
+on the global gauge. The two pickup calls now load ESI from the intended
+gauge, and the 151 B linked gauge body agrees with its target and both
+fields in this context. The overall cold candidate reaches
+**2,640/2,824 B**, **105/113** field identities, **9** positioned, no
+extra fields. It keeps both `FromAngle` calls and the nine-entry table.
+The local frame aligns but reserves `0x4C` instead of `0x5C`. State 5's
+16 B countdown and x87 cleanup match, as do its next **25 B** of reset,
+font write and script bind at `+0x9C` after replaying the two calls.
+The ordinary bytes and linked destinations of the ANM interpreter in
+this new context are unchanged from the first item link. The polar leaf
+still passes its strict comparison; the item owner still fails on extent.
+
+The remaining differences include one merged post-homing speed clamp,
+one score popup/add pair, a rank field and two player reloads. Recover
+the distinct continuations without perturbing the proven state-5
+window or the dynamic gauge interface. A `goto` after the height-award
+branch alone does not split the score call.
+[Cold census](../.analysis/item-g38/inline-census.log) ·
+[Reset/bind window](../.analysis/item-g38/inline-reset.log) ·
+[Gauge proof](../.analysis/item-g38/gauge-proof.log) ·
+[Scoped peers](../.analysis/item-g38/inline-peers.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

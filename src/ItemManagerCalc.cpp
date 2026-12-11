@@ -22,8 +22,8 @@ struct EnemyItemVelocity {
 };
 
 void EnemyItemVelocity::FromAngle(float angle, float speed) {
-    // 0x0042997A..0x00429989: the original shares one FSINCOS and scales
-    // its two extended-precision results before storing either as a float.
+    // 0x0042997A..0x00429989: one FSINCOS, with each result scaled
+    // in extended precision before its float store.
     __asm {
         mov eax, this
         fld angle
@@ -102,20 +102,6 @@ inline ItemPickupPlayer *PickupPlayer() {
     return reinterpret_cast<ItemPickupPlayer *>(g_PlayerStageReset);
 }
 
-inline void AdvanceItemPosition(ItemCalcEntry &item) {
-    const ZunVec3 step = {item.velocity.x * g_TimeScale,
-        item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-    item.position += step;
-}
-
-inline void ApproachPlayer(ItemCalcEntry &item) {
-    const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
-    item.velocity.FromAngle(angle, item.homingSpeed);
-    AdvanceItemPosition(item);
-    if (item.homingSpeed < 12.0f)
-        item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
-}
-
 inline void AdjustPickupRank(int delta) {
     g_Il4B4D30 += delta;
     if (g_Il4B4D30 > 1024)
@@ -160,7 +146,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
         CheckCollectionGate:
             if (reinterpret_cast<ItemPickupGui *>(g_DropGui)->autoCollect != 0)
                 goto StartHoming;
-            AdvanceItemPosition(item);
+            const ZunVec3 step = {item.velocity.x * g_TimeScale,
+                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
+            item.position += step;
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
             if (item.velocity.y >= 0.0f)
                 item.velocity.x = 0.0f;
@@ -171,7 +159,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 continue;
             }
         } else if (state == 2) {
-            AdvanceItemPosition(item);
+            const ZunVec3 step = {item.velocity.x * g_TimeScale,
+                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
+            item.position += step;
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
             if (item.velocity.y >= 0.0f)
                 goto StartHoming;
@@ -182,14 +172,26 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             }
         } else if (state == 3) {
         ContinueHoming:
-            ApproachPlayer(item);
+            const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
+            item.velocity.FromAngle(angle, item.homingSpeed);
+            const ZunVec3 step = {item.velocity.x * g_TimeScale,
+                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
+            item.position += step;
+            if (item.homingSpeed < 12.0f)
+                item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
             player = PickupPlayer();
             if (player->state == 4) {
                 item.state = 1;
                 item.velocity.x = item.velocity.y = 0.0f;
             }
         } else if (state == 4) {
-            ApproachPlayer(item);
+            const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
+            item.velocity.FromAngle(angle, item.homingSpeed);
+            const ZunVec3 step = {item.velocity.x * g_TimeScale,
+                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
+            item.position += step;
+            if (item.homingSpeed < 12.0f)
+                item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
             player = PickupPlayer();
             if (player->state == 4) {
                 item.state = 1;
@@ -256,20 +258,32 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     break;
                 case 6:
                     g_GuiRewardState.AddLife();
-                    AdjustPickupRank(256);
+                    g_Il4B4D30 += 256;
+                    if (g_Il4B4D30 <= 1024)
+                        goto ClampRewardRank;
+                    g_Il4B4D30 = 1024;
                     break;
                 case 5:
                     AddTwoBombPieces();
-                    AdjustPickupRank(256);
+                    g_Il4B4D30 += 256;
+                    if (g_Il4B4D30 <= 1024)
+                        goto ClampRewardRank;
+                    g_Il4B4D30 = 1024;
                     break;
                 case 7:
                     Ow8AddBomb();
-                    AdjustPickupRank(256);
+                    g_Il4B4D30 += 256;
+                    if (g_Il4B4D30 <= 1024)
+                        goto ClampRewardRank;
+                    g_Il4B4D30 = 1024;
                     break;
                 case 9:
                     CbmAddPower(1);
                     CardInfActions::AddScore(10);
                     break;
+                ClampRewardRank:
+                    if (g_Il4B4D30 < -1024)
+                        g_Il4B4D30 = -1024;
                 }
                 item.state = 0;
                 g_SoundManager.PlaySfxWithPan(0x26, item.position.x);
