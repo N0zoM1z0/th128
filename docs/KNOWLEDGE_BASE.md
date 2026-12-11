@@ -12495,11 +12495,51 @@ with the target in the support comparison. The preload and update adapter
 still have ABI/codegen differences in this link; both standalone callback
 units pass. These support observations grant no exact credit. The next
 related large owner is `0x0043AF80` (1,682 B): the call at `0x0043B836` uses
-it for movement, and its X/Y clamps consume the four initialized limits.
+it for movement. Its focus and direction branches consume the initialized
+speeds, not position limits.
 [Cold census](../.analysis/item-g40/player-init-final-proof.log) ·
 [Support comparison](../.analysis/item-g40/player-init-final-peers.log) ·
 [Root/inline control](../.analysis/item-g40/player-init-chain.log) ·
 [Source controls](../.analysis/item-g40/player-init-forms-proof.log).
+
+### Player movement keeps the eight-option loop and its post-return tail
+
+JP v1.00a / VC10 RTM `/GL`, `player-move-from-input`: the actual
+`UpdatePlayerState` call at `0x0043B836` enters with ESI and does not use
+EAX. The owner's single return clears EAX. At `0x0043B5A2` and
+`0x0043B5B9`, the two indicator-list matches enter code after the `RET`;
+both must be included in the **1,682 B** owner. The full source preserves
+the eight option updates, each option's two independent VM lookups, and
+the signed fixed-point interpolation. It also preserves both outlined
+lookups of the focus effect when that effect is present.
+
+The fields at player `+0xEE0..+0xEEC` are the unfocused/focused straight
+and diagonal **speeds**. The direction table is nine signed XY pairs;
+the clamps use independent literals (`x = ±184`, `y = 32..432` pixels).
+The shared movement view corrects the initializer's old field names
+without changing its full 1,468 B, 39-field normalized result.
+
+The cold movement candidate is **1,584/1,682 B** and **37/38** field
+identities, none positioned. It retains the direction table and the
+actual ANM calls, but reuses the first input read for the focus test.
+The single call from the real update is at `+0x1C7` in its 2,804 B body.
+The support link agrees on the complete VM getter and binder; the stop
+callee specializes away the interrupt argument, and the factory still
+has ABI/codegen differences.
+The primary option's two-list scan is **60/60 B** relative after
+checking the manager field and both miss edges. The indicator's late
+store span is **38/38 B** relative, with three literal fields, both
+incoming edges and the `0xE4` stride exit checked; the candidate still
+enters it with an extra `FXCH`. The strict extent check rejects the
+whole owner. Recover the aligned `0x20` frame (current `0x18` unaligned),
+the focus input reload and the original two-lane x87 stack order.
+The corrected return declaration was cold-replayed in its three affected
+exact contexts: all six units passed. No exact ledger entry was added.
+[Exact dependency replay](../.analysis/player-movement-g41/exact-cold.log) ·
+[Full census and slices](../.analysis/player-movement-g41/movement-slices.log) ·
+[Target operands](../.analysis/player-movement-g41/target.txt) ·
+[Support census](../.analysis/player-movement-g41/movement-peer-census.log) ·
+[Initializer replay](../.analysis/player-movement-g41/init-parity.log).
 
 ### The STD script-state view restores EBX and the camera publication tails
 

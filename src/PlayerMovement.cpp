@@ -1,0 +1,183 @@
+#include "PlayerMovement.hpp"
+#include "PlayerStageReset.hpp"
+#include "CardActivityViews.hpp"
+
+namespace th128 {
+
+extern const PlayerOptionFixedPosition g_PlayerMoveDirections[9] = {
+    {0, 0}, {0, -1}, {0, 1}, {-1, 0}, {1, 0}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}
+};
+
+namespace {
+inline AnmVm *FindMovingOptionVm(AnmId id) {
+    if (id.id != 0) {
+        AnmManager *manager = g_AnmManager;
+        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+            if (node->vm->id == id.id)
+                return node->vm;
+        }
+    }
+    return 0;
+}
+
+typedef int (__fastcall *PlayerOptionMotionCallback)(PlayerOption *);
+inline PlayerOptionMotionCallback MotionCallback(const PlayerOption &option) {
+    return *reinterpret_cast<PlayerOptionMotionCallback const *>(option.unknown0D8 + 4);
+}
+}
+
+int PlayerUpdateState::MoveFromInput() {
+    unsigned int buttons = g_PlayerUpdateButtons;
+    int &directionIndex = *reinterpret_cast<int *>(unknownF64 + 8);
+    if ((buttons & 0x50) == 0x50)
+        directionIndex = 5;
+    else if ((buttons & 0x60) == 0x60)
+        directionIndex = 7;
+    else if ((buttons & 0x90) == 0x90)
+        directionIndex = 6;
+    else if ((buttons & 0xA0) == 0xA0)
+        directionIndex = 8;
+    else if (buttons & 0x20)
+        directionIndex = 2;
+    else if (buttons & 0x10)
+        directionIndex = 1;
+    else if (buttons & 0x40)
+        directionIndex = 3;
+    else if (buttons & 0x80)
+        directionIndex = 4;
+    else
+        directionIndex = 0;
+
+    int &focused = reinterpret_cast<PlayerStageResetState *>(this)->focused;
+    int &blend = PlayerOptionBlendPercent(*this);
+    if (g_PlayerUpdateStage == 0 || !g_PlayerUpdateStage->running || aliveTimer.current < 4) {
+        focused = 0;
+        blend = 30;
+    } else if ((g_PlayerUpdateButtons & 8) != 0 || cooldown.current >= 12) {
+        focused = 1;
+    } else {
+        focused = 0;
+    }
+
+    const PlayerOptionFixedPosition axis = g_PlayerMoveDirections[directionIndex];
+    PlayerMovementData &motion = PlayerMovement(*this);
+    int vx, vy;
+    if (focused) {
+        if (effectId.id == 0)
+            effectId = g_CardEffectResources->resource->CreateVm(0, 0x50, 12, 0);
+        vx = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.x;
+        vy = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.y;
+    } else {
+        if (g_AnmManager->GetVmById(effectId) != 0)
+            g_AnmManager->StopVmById(effectId, 1);
+        effectId.id = 0;
+        vx = (directionIndex < 5 ? motion.straightSpeed : motion.diagonalSpeed) * axis.x;
+        vy = (directionIndex < 5 ? motion.straightSpeed : motion.diagonalSpeed) * axis.y;
+    }
+    vx = (int)(vx * speed);
+    vy = (int)(vy * speed);
+    int &previousX = *reinterpret_cast<int *>(unknownF64);
+    int &previousY = *reinterpret_cast<int *>(unknownF64 + 4);
+    if (vx < 0 && previousX >= 0)
+        resource->BindVmScript(&vms[0], 1);
+    if (vx == 0 && previousX < 0)
+        resource->BindVmScript(&vms[0], 2);
+    if (vx > 0 && previousX <= 0)
+        resource->BindVmScript(&vms[0], 3);
+    else if (vx == 0 && previousX > 0)
+        resource->BindVmScript(&vms[0], 4);
+    previousX = vx;
+    previousY = vy;
+
+    motion.delta.x = (float)vx * g_TimeScale;
+    motion.delta.y = (float)vy * g_TimeScale;
+    if (directionIndex != 0)
+        motion.direction = motion.delta;
+    motion.step.x = (int)motion.delta.x;
+    const int stepY = (int)motion.delta.y;
+    fixedPosition.x += motion.step.x;
+    fixedPosition.y += stepY;
+    motion.step.y = stepY;
+    if (fixedPosition.x < -184 * 128)
+        fixedPosition.x = -184 * 128;
+    else if (fixedPosition.x > 184 * 128)
+        fixedPosition.x = 184 * 128;
+    if (fixedPosition.y < 32 * 128)
+        fixedPosition.y = 32 * 128;
+    else if (fixedPosition.y > 432 * 128)
+        fixedPosition.y = 432 * 128;
+
+    const double pixel = 0.0078125;
+    position.x = (float)(fixedPosition.x * pixel);
+    position.y = (float)(fixedPosition.y * pixel);
+    AnmManager *manager = g_AnmManager;
+    if (manager->GetVmById(effectId) == 0) {
+        effectId.id = 0;
+    } else {
+        const ZunVec3 point = {(float)(position.x + 128.0 + 192.0), (float)(position.y + 16.0), position.z};
+        AnmVm *effect = manager->GetVmById(effectId);
+        if (effect != 0)
+            effect->position = point;
+    }
+
+    unsigned int &collapseFrames = unknown438F0[0];
+    if ((flags & 0x10) != 0)
+        ++collapseFrames;
+    for (int i = 0; i < 8; ++i) {
+        PlayerOption &option = options[i];
+        if (option.state == 0)
+            continue;
+        if ((flags & 0x10) == 0) {
+            const PlayerOptionFixedPosition &offset = focused ? option.focusedOffset : option.unfocusedOffset;
+            option.position.x = fixedPosition.x + offset.x;
+            option.position.y = fixedPosition.y + offset.y;
+            PlayerOptionMotionCallback callback = MotionCallback(option);
+            if (callback != 0)
+                callback(&option);
+        } else {
+            option.position = fixedPosition;
+            if ((int)collapseFrames >= 30) {
+                option.state = 0;
+                g_AnmManager->StopVmById(option.primaryVm, 1);
+                g_AnmManager->StopVmById(option.indicatorVm, 1);
+                previousOptionCount = 0;
+                continue;
+            }
+        }
+        if (option.needsReset) {
+            option.needsReset = 0;
+            option.previousPosition = option.position;
+        } else if (blend >= 30) {
+            const int x = (option.position.x - option.previousPosition.x) * blend / 100;
+            const int y = (option.position.y - option.previousPosition.y) * blend / 100;
+            if (x != 0 || y != 0) {
+                option.previousPosition.x += x;
+                option.previousPosition.y += y;
+            } else {
+                option.previousPosition = option.position;
+            }
+        }
+
+        const float x = (float)(option.previousPosition.x * pixel);
+        const float y = (float)(option.previousPosition.y * pixel);
+        AnmVm *primary = FindMovingOptionVm(option.primaryVm);
+        if (primary != 0) {
+            primary->position.x = (float)(128.0 + x + 192.0);
+            primary->position.y = (float)(y + 16.0);
+            primary->position.z = 0.0f;
+        }
+        AnmVm *indicator = FindMovingOptionVm(option.indicatorVm);
+        if (indicator != 0) {
+            indicator->position.x = (float)(x + 128.0 + 192.0);
+            indicator->position.y = (float)(y + 16.0);
+            indicator->position.z = 0.0f;
+        }
+    }
+    return 0;
+}
+
+} // namespace th128

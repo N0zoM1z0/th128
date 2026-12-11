@@ -1912,6 +1912,7 @@ th128::PlayerStorage::VectorConstructorIterator
 th128::PlayerSubItemA::PlayerSubItemA
 th128::PlayerSubItemB::PlayerSubItemB
 th128::PlayerUpdateCallback
+th128::PlayerUpdateState::MoveFromInput
 th128::PrepareFrameReplay
 th128::QueryActorsInBox
 th128::ReadEnemyFloatArg

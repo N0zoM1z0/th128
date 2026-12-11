@@ -78,7 +78,7 @@ struct PlayerUpdateState {
     ZunVec3 tertiaryMin, tertiaryMax;
     ZunVec3 secondaryMin, secondaryMax;
 
-    void MoveFromInput();
+    int MoveFromInput();
     void HandleDeath();
 };
 typedef char PlayerUpdateVmOffset[(offsetof(PlayerUpdateState, vms) == 0x14) ? 1 : -1];

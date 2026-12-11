@@ -1204,6 +1204,7 @@ EbfPlayer::~EbfPlayer,0x0043ACD0,function
 EbaCreatePlayer,0x0043AEA0,function
 SpPlayer::DestroySelf,0x0043AF40,function
 SpPlayer::DestroyGlobal,0x0043AF60,function
+th128::PlayerUpdateState::MoveFromInput,0x0043AF80,function
 SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
 th128::EmptyHook43B670,0x0043B670,function
 th128::UpdatePlayerState,0x0043B680,function

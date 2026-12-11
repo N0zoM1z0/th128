@@ -5,6 +5,7 @@
 #include "GameErrorContext.hpp"
 #include "ItemLaserHelpers.hpp"
 #include "PlayerDraw.hpp"
+#include "PlayerMovement.hpp"
 
 const char *g_PlayerAnmPaths[] = {"pl00.anm", "pl01.anm", "pl02.anm"};
 const char *g_PlayerShotPaths[] = {
@@ -25,18 +26,13 @@ namespace {
 struct PlayerShotSettings {
     unsigned int headerWord;
     float moveSpeed, focusSpeed, collectionSize;
-    float movementBounds[4];
+    float movementSpeeds[4];
     int powerLevelCount, powerPerLevel;
 };
 
-struct PlayerMovementBounds {
-    int left, top, right, bottom;
-};
-
 static_assert(offsetof(PlayerShotSettings, powerLevelCount) == 0x20 &&
-    offsetof(PlayerShotSettings, movementBounds) == 0x10, "shot header offsets");
+    offsetof(PlayerShotSettings, movementSpeeds) == 0x10, "shot header offsets");
 static_assert(offsetof(th128::PlayerUpdateState, optionData) == 0xF7C &&
-    offsetof(th128::PlayerUpdateState, unknownEE0) == 0xEE0 &&
     offsetof(th128::PlayerUpdateState, halfSecondaryMin) == 0x43934,
     "player initialization view");
 
@@ -91,11 +87,11 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     player->fixedPosition.x = 0;
     player->fixedPosition.y = 400 * 128;
     PlayerShotSettings *shot = ShotSettings(player);
-    PlayerMovementBounds &movement = *reinterpret_cast<PlayerMovementBounds *>(player->unknownEE0);
-    movement.left = (int)(shot->movementBounds[0] * 128.0);
-    movement.top = (int)(shot->movementBounds[1] * 128.0);
-    movement.right = (int)(shot->movementBounds[2] * 128.0);
-    movement.bottom = (int)(shot->movementBounds[3] * 128.0);
+    PlayerMovementData &movement = PlayerMovement(*player);
+    movement.straightSpeed = (int)(shot->movementSpeeds[0] * 128.0);
+    movement.focusedSpeed = (int)(shot->movementSpeeds[1] * 128.0);
+    movement.diagonalSpeed = (int)(shot->movementSpeeds[2] * 128.0);
+    movement.focusedDiagonalSpeed = (int)(shot->movementSpeeds[3] * 128.0);
     shot->powerPerLevel = 100;
     g_Il4B4D34 = ShotSettings(player)->powerPerLevel * ShotSettings(player)->powerLevelCount;
     g_Il4B4D38 = ShotSettings(player)->powerPerLevel;
@@ -140,6 +136,6 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     player->protection.previous = 119;
     player->previousOptionCount = 0;
     player->speed = 1.0f;
-    *reinterpret_cast<int *>(player->unknown4385C + 0x438D4 - 0x4385C) = 30;
+    PlayerOptionBlendPercent(*player) = 30;
     return 0;
 }
