@@ -95,12 +95,13 @@ frontiers.
   loop selects a backend or terminal failure; the ordered post-loop
   publication yields the fatal→REF→software→hardware layout. Both the
   device and the 99 B viewport agree in the WinMain context too.
-- `app-win-main`: **2,393/2,444 B**, **219/223** identities, **16 positioned**.
-  The Direct3D import is indirect and the startup allocation's two exits
-  match. Keep the 101 B opening and the 69 B clock/registration span. Next
-  recover the critical-section loop's EBX/ESI assignment, common teardown
-  placement, and the missing receiver and window-flag loads. `app-image-checksum` is
-  **249/256 B**, still passing the filename in EAX rather than on the stack.
+- `app-win-main`: **2,377/2,444 B**, **219/223** identities, **23 positioned**.
+  The configuration gate keeps common teardown after the frame loop; explicit
+  null branches keep one publication each for Chain and ANM. Keep the 101 B
+  opening and the 69 B clock/registration span now at `+0x292` (target
+  `+0x29C`). Recover the critical-section loop's EBX/ESI assignment and the
+  missing receiver and window-flag loads. `app-image-checksum` is **249/256 B**,
+  still passing the filename in EAX rather than on the stack.
 
 [Device evidence](KNOWLEDGE_BASE.md#device-startup-retains-the-display-mode-and-viewport-receiver) ·
 [WinMain evidence](KNOWLEDGE_BASE.md#winmain-keeps-the-aligned-frame-and-two-clock-samples).

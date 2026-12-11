@@ -85,6 +85,7 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
 {
     using namespace th128;
     int result = 0;
+    bool configured = false;
     MSG msg;
     BYTE keys[256];
     char path[0x1000];
@@ -109,27 +110,37 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     }
     g_GameErrorContext.Log("\x93\x8c\x95\xfb\x93\xae\x8d\xec\x8bL\x98^ --------------------------------------------- \r\n");
     g_WswGlobal4db7e8 = reinterpret_cast<int>(CreateMutexA(0, TRUE, "Touhou 12 App"));
-    if (GetLastError() == ERROR_ALREADY_EXISTS) {
-        g_GameErrorContext.Fatal("\x93\xf1\x82\xc2\x82\xcd\x8bN\x93\xae\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+    do {
+        if (GetLastError() == ERROR_ALREADY_EXISTS) {
+            g_GameErrorContext.Fatal("\x93\xf1\x82\xc2\x82\xcd\x8bN\x93\xae\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+            break;
+        }
+        if (CheckStartupShortcut() == -1)
+            break;
+        g_RenderInstance = instance;
+        g_WswSupervisor.InitSystemPathsAndDwm();
+        if (g_MpwSupervisor.LoadConfig() != 0)
+            break;
+        GetKeyboardState(keys);
+        if ((g_Zc2CfgFlags & 0x100) || (keys[VK_SHIFT] & 0x80)) {
+            DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, Zc2ConfigDialogProc, 0);
+        }
+        if (g_WindowFlags & 0x60)
+            break;
+        g_WindowFlags = (g_WindowFlags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
+        ReadAppImageChecksum();
+        configured = true;
+    } while (false);
+    if (!configured)
         goto shutdown;
-    }
-    if (CheckStartupShortcut() == -1)
-        goto shutdown;
-    g_RenderInstance = instance;
-    g_WswSupervisor.InitSystemPathsAndDwm();
-    if (g_MpwSupervisor.LoadConfig() != 0)
-        goto shutdown;
-    GetKeyboardState(keys);
-    if ((g_Zc2CfgFlags & 0x100) || (keys[VK_SHIFT] & 0x80)) {
-        DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, Zc2ConfigDialogProc, 0);
-    }
-    if (g_WindowFlags & 0x60)
-        goto shutdown;
-    g_WindowFlags = (g_WindowFlags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
-    ReadAppImageChecksum();
 
 restart:
-    g_Chain = new Chain;
+    {
+        Chain *chain = new Chain;
+        if (chain == NULL)
+            chain = NULL;
+        g_Chain = chain;
+    }
     g_SupervisorD3D9 = Direct3DCreate9(D3D_SDK_VERSION);
     if (g_SupervisorD3D9 == 0) {
         g_GameErrorContext.Fatal("Direct3D \x83I\x83u\x83W\x83\x46\x83N\x83g\x82\xcd\x89\xbd\x8c\xcc\x82\xa9\x8d\xec\x90\xac\x8fo\x97\x88\x82\xc8\x82\xa9\x82\xc1\x82\xbd\r\n");
@@ -147,7 +158,12 @@ restart:
                                   &g_SaSoundMgr, 0, &g_SaSoundThreadId);
     if (InitializeAppDevice() != 0)
         goto shutdown;
-    g_AnmManager = reinterpret_cast<AnmManager *>(new AmcAnmManager);
+    {
+        AmcAnmManager *manager = new AmcAnmManager;
+        if (manager == NULL)
+            manager = NULL;
+        g_AnmManager = reinterpret_cast<AnmManager *>(manager);
+    }
     if (!g_Supervisor.cursorAlwaysVisible) {
         WINNLSEnableIME(0, FALSE);
         while (ShowCursor(FALSE) >= 0) {}

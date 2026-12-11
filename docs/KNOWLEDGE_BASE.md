@@ -9253,28 +9253,33 @@ listed failures (leave the frame loop). Restart drains up to one queued
 message per iteration for 60 iterations, clears supervisor bits `0x180`,
 and jumps back to chain allocation; it does not rerun initial setup.
 
-The maintained owner is **2,393/2,444 B**, with **219/223** target field
-identities and **16 positioned**. Explicit null publication on allocation
+The maintained owner is **2,377/2,444 B**, with **219/223** target field
+identities and **23 positioned**. Explicit null publication on allocation
 failure restores the fall-through split, including the target's `xor eax,eax`.
 The first **101 B** match after field replay: 8-byte stack alignment,
 `0x112C` probe/GS frame, instance publication, allocation call and both
 allocation exits. Through `+0xB9`, only five register-encoding bytes
 differ: VC10 swaps EBX and ESI between the critical-section loop count and
 import. A value-initialized `new` with a second store positioned the same
-fields but displaced the null path; it was not retained. The **69 B** clock/registration
-slice preserves both elapsed-time calls and all eleven fields. The
-**37 B** message dispatch and **46 B** final two surface releases also
-match relative to their blocks. The duplicate-process branch still brings
-common teardown forward rather than jumping to its later target position. The SDK prototype for
+fields but displaced the null path; it was not retained. A once-only
+configuration block with a success result keeps common teardown behind
+the frame loop. The 59 B guard at `+0xB9` then differs only in the two
+branches to teardown. The **69 B** clock/registration slice is at `+0x292`
+(target `+0x29C`) and the **37 B** message dispatch at `+0x31E` (target
+`+0x329`); both still match after rebasing. Explicit null branches keep
+one publication each for Chain and ANM. The final two surface releases
+use EDI for zero instead of EBX (four byte differences in 46 B).
+
+The SDK prototype for
 `Direct3DCreate9` omits `dllimport`. Merely redeclaring it, even before the
 SDK prototype, keeps the thunk call. Suppressing just that SDK declaration
 in `AppMain.cpp` allows the correct `DIR32` import-slot call. The receiver
 loads for `LoadConfig`/`Shutdown` and two window-flag loads are still
 missing; the target xrefs show only one direct caller for each method.
 
-[Scoped cold build](../.analysis/app-main-g56/publish-cold.log) ·
-[WinMain field comparison](../.analysis/app-main-g56/publish-census.log) ·
-[Checked slices](../.analysis/app-main-g56/publish-slices.log) ·
+[Scoped cold build](../.analysis/app-main-g57/cold.log) ·
+[WinMain field comparison and slices](../.analysis/app-main-g57/checked.log) ·
+[Contextual provider parity](../.analysis/app-main-g57/peers.log) ·
 [Method references](../.analysis/app-main-g56/xrefs.txt).
 
 The 256-byte helper at `0x00455F50` has only the `0x00453B32` caller. It
