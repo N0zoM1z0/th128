@@ -95,12 +95,12 @@ receipts. The interpreter retains full parity with its previous link,
 but strict comparison still rejects the target field layout. Enemy GetIntVar, ECL Run,
 the dialogue interpreter, pause Tick, and both title replay draws passed
 receipt checks at their last handoff. Rebuild only the context you select.
-`item-manager-calc` (`0x00428610`) is **2,640/2,824 B**, with
-**105/113** field identities, **9** positioned, and one nine-entry pickup
-table. Both homing velocity calls are live and the gauge receiver is now
-ESI. Recover the distinct score, rank and homing exits and grow the aligned
-frame from `0x4C` to `0x5C`. The 32 B velocity conversion stays exact.
-[Notes](KNOWLEDGE_BASE.md#item-calc-owns-the-pickup-switch-and-both-embedded-anm-updates).
+`item-manager-calc` (`0x00428610`) is **2,784/2,824 B**, with
+**108/113** field identities, **8** positioned, and one nine-entry pickup
+table. Keep the aligned `0x5C` frame and all 16 floating spill slots.
+Recover the separate score popup/award pair, rank references and final
+player reload. The 32 B velocity conversion stays exact.
+[Notes](KNOWLEDGE_BASE.md#item-calc-recovers-the-aligned-frame-and-all-sixteen-motionbounds-spill-slots).
 
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and

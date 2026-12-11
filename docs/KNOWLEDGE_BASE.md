@@ -12384,6 +12384,39 @@ branch alone does not split the score call.
 [Gauge proof](../.analysis/item-g38/gauge-proof.log) ·
 [Scoped peers](../.analysis/item-g38/inline-peers.log).
 
+### Item calc recovers the aligned frame and all sixteen motion/bounds spill slots
+
+JP v1.00a / VC10 RTM `/GL`, `item-manager-calc`: the two homing states now
+enter the same release/reload exit after their own speed limits. That
+restores the second limit/step literals and one player load. The two
+attraction tests now read their bounds directly, rather than selecting a
+rectangle pointer or outlining an overlap test. The original x87 tests
+reject separation rather than requiring ordered overlap. Modeling the
+item bounds as two XYZ endpoints preserves that behavior and restores
+all **16** float stack-store offsets: four motion triplets and the X/Y
+lanes of both endpoints. The frame is now aligned `0x5C`, and the first
+**26 B** match after replaying the player global field.
+
+The full cold body reaches **2,784/2,824 B**, **108/113** field identities
+and the nine-entry pickup table; eight fields are positioned. The
+state-5 countdown still agrees over 16 B. The 25 B reset/bind window
+retains both call coordinates and identities; the resource spill operand
+is now `ESP+0x18` instead of `+0x14`, its only byte difference. The strict
+extent check still rejects the owner. The velocity leaf stays exact and
+four related checked owners retain their full normalized bytes and fields
+in this context.
+
+The remaining five external fields are one further player reload, two
+rank-related references and the shared score popup/award pair. Saving
+player Y does not split that pair and loses the target frame; naming the
+homing speed before the angle call is byte-neutral. Keep the proven
+spill lanes when working the score exits and the scalar `ESP+0x0C..0x1C`
+slots. [Frame and bounds](../.analysis/item-g39/cold-frame.log) ·
+[Full census](../.analysis/item-g39/cold-census.log) ·
+[Reset/bind window](../.analysis/item-g39/cold-reset.log) ·
+[Scoped peers](../.analysis/item-g39/cold-peers.log) ·
+[Source controls](../.analysis/item-g39/combo-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

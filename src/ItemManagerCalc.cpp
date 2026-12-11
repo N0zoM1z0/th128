@@ -63,11 +63,6 @@ struct ItemCalcPool {
 
 struct ItemPickupBounds {
     ZunVec3 minimum, maximum;
-
-    bool Overlaps(float left, float top, float right, float bottom) const {
-        return minimum.x <= right && minimum.y <= bottom &&
-            left <= maximum.x && top <= maximum.y;
-    }
 };
 
 struct ItemHomingParameters {
@@ -114,10 +109,9 @@ inline void AdjustPickupRank(int delta) {
 __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
     ItemCalcPool *pool = reinterpret_cast<ItemCalcPool *>(manager);
     ItemPickupPlayer *player = PickupPlayer();
+    ItemCalcEntry *slot = pool->entries;
     pool->specialCount = 0;
     pool->activeCount = 0;
-
-    ItemCalcEntry *slot = pool->entries;
     for (int i = 0; i < 716; ++i, ++slot) {
         ItemCalcEntry &item = *slot;
         const int state = item.state;
@@ -179,32 +173,39 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             item.position += step;
             if (item.homingSpeed < 12.0f)
                 item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
-            player = PickupPlayer();
-            if (player->state == 4) {
-                item.state = 1;
-                item.velocity.x = item.velocity.y = 0.0f;
-            }
+            if (PickupPlayer()->state == 4)
+                goto ReleaseHoming;
+            goto ReloadPlayer;
         } else if (state == 4) {
-            const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
-            item.velocity.FromAngle(angle, item.homingSpeed);
-            const ZunVec3 step = {item.velocity.x * g_TimeScale,
-                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-            item.position += step;
-            if (item.homingSpeed < 12.0f)
-                item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
-            player = PickupPlayer();
-            if (player->state == 4) {
+            {
+                const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
+                item.velocity.FromAngle(angle, item.homingSpeed);
+                const ZunVec3 step = {item.velocity.x * g_TimeScale,
+                    item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
+                item.position += step;
+                if (item.homingSpeed < 12.0f)
+                    item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
+            }
+            if (PickupPlayer()->state == 4) {
+            ReleaseHoming:
                 item.state = 1;
                 item.velocity.x = item.velocity.y = 0.0f;
             }
+        ReloadPlayer:
+            player = PickupPlayer();
         }
 
         if (player->state != 2) {
-            const float left = item.position.x - 0.0f;
-            const float top = item.position.y - 0.0f;
-            const float right = item.position.x + 0.0f;
-            const float bottom = item.position.y + 0.0f;
-            if (player->collect.Overlaps(left, top, right, bottom)) {
+            const ZunVec3 extent = {0.0f, 0.0f, 0.0f};
+            const ItemPickupBounds point = {
+                {item.position.x - extent.x, item.position.y - extent.y, item.position.z - extent.z},
+                {item.position.x + extent.x, item.position.y + extent.y, item.position.z + extent.z}
+            };
+            // The x87 branches reject separation, not unordered coordinates.
+            if (!(player->collect.minimum.x > point.maximum.x ||
+                player->collect.minimum.y > point.maximum.y ||
+                player->collect.maximum.x < point.minimum.x ||
+                player->collect.maximum.y < point.minimum.y)) {
                 const int kind = item.kind;
                 switch (kind) {
                 case 8:
@@ -292,8 +293,15 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 continue;
             }
             if (item.state != 4 && item.state != 3) {
-                const ItemPickupBounds &bounds = (g_GdInput210 & 8) != 0 ? player->focused : player->unfocused;
-                if (bounds.Overlaps(left, top, right, bottom)) {
+                const bool focused = (g_GdInput210 & 8) != 0;
+                if ((focused && !(player->focused.minimum.x > point.maximum.x ||
+                        player->focused.minimum.y > point.maximum.y ||
+                        player->focused.maximum.x < point.minimum.x ||
+                        player->focused.maximum.y < point.minimum.y)) ||
+                    (!focused && !(player->unfocused.minimum.x > point.maximum.x ||
+                        player->unfocused.minimum.y > point.maximum.y ||
+                        player->unfocused.maximum.x < point.minimum.x ||
+                        player->unfocused.maximum.y < point.minimum.y))) {
                     item.state = 4;
                     item.homingSpeed = (float)(player->homing->speed / 3.0);
                 }
