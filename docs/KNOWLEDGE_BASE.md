@@ -14096,6 +14096,44 @@ cases; keep the 13,604 B baseline.
 [Wait span](../.analysis/anm-g33/wait-target.txt) ·
 [Case and field comparisons](../.analysis/anm-g33/wait-batch.log).
 
+### Projected fog uses four color modes and retains the x87 byte casts
+
+JP v1.00a / VC10 RTM `/GL`: `AnmDrawLeaf::ProjectedFogSprite`
+(`0x00460270`) is **1,872/1,868 B** with all **51** field identities and
+no extras. The target's mode-6 call at `0x00461BFF` pushes the VM and
+then the manager; the callee uses `RET 8`. The physical owner includes
+the four DWORDs at `+0x73C`, two to `+0xFC` and two to `+0x342`. The
+candidate's table is four bytes late; its first two destinations agree.
+
+Build projected geometry first. Fog takes its distance from the camera
+position to the sum of the VM's three translation vectors, with float
+spills after each vector stage and before `sqrtf`. The fade factor is
+`(globalFogStart - distance) / (camera.fogStart - camera.fogEnd)`.
+An ordered factor of at least one rejects the sprite. Modes 0/1 broadcast
+one color; 2/3 use both colors on different edges. The target converts
+fog B/G/R to integers once per active branch, but truncates the scaled
+channel differences to bytes at each vertex. The ordinary C++ casts
+recover the `FNSTCW`/`FLDCW`/`FISTP` sequences without assembly.
+
+Keeping modulation as one aggregate helper produced **1,488 B** and
+three extra calls. Explicit channel updates recover the target's aligned
+`0x2C` frame and five `RET 8` exits; carrying the selected solid color
+through the two fade exits removes a duplicate store/call tail. All
+**146 B** of the solid green/red conversions match relative to their start
+with six fields, and the **37 B** square-root tail matches in place with
+its call. The projection builder, non-fog wrapper and submission helper
+retain parity within this new context. The real Draw dispatcher reaches
+the new owner through a source adapter to its old argument order; its
+linked contribution changes around that call. Existing canonical draw
+recipes are unchanged. Recover the four-byte table displacement and the
+VM register and clamp schedules before claiming exactness. The strict
+comparator rejects the full owned extent.
+[Target caller](../.analysis/large-g47/anm-xrefs.txt) ·
+[Scoped cold slices](../.analysis/large-g47/fog-final-slices.log) ·
+[Strict verdict](../.analysis/large-g47/fog-final-strict.log) ·
+[Cold peers](../.analysis/large-g47/fog-final-peers.log) ·
+[Source controls](../.analysis/large-g47/fog-output-proof.log).
+
 ## Distinct large ECL dispatchers (2026-12-01)
 
 The next large ECL targets are separate owners, not alternate boundaries for

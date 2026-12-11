@@ -1782,6 +1782,7 @@ AnmDrawLeaf::RotatedSprite,0x0045FD40,function
 AnmDrawLeaf::AlternateRotatedSprite,0x0045FD70,function
 AnmDrawLeaf::BuildProjectedSprite,0x0045FDA0,function
 AnmDrawLeaf::ProjectedSprite,0x00460240,function
+AnmDrawLeaf::ProjectedFogSprite,0x00460270,function
 AnmDrawLeaf::BuildWorldSpriteMatrix,0x004609C0,function
 AnmDrawLeaf::WorldMatrixBatchSprite,0x00460B50,function
 th128::Zc10BuildRibbonU,0x00461370,function

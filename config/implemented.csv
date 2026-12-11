@@ -26,6 +26,7 @@ AnmDrawLeaf::OutlinedGradientRectangle
 AnmDrawLeaf::OutlinedRectangle
 AnmDrawLeaf::PixelAlignedSprite
 AnmDrawLeaf::ProjectedSprite
+AnmDrawLeaf::ProjectedFogSprite
 AnmDrawLeaf::Rectangle
 AnmDrawLeaf::ResetBuffers
 AnmDrawLeaf::RotatedSprite
