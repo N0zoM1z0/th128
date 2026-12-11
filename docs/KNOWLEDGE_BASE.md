@@ -22923,6 +22923,55 @@ helper leaves one call but moves it later (`+0x2A9`). Neither is retained.
 [Exit controls](../.analysis/gui-dialog-g62/route-edges.log) ·
 [Predicate control](../.analysis/gui-dialog-g62/route-finish-outcome.log).
 
+### Keeping the BGM argument live recovers the dialogue's stage-track call
+
+JP 1.00a / VC10 RTM `/GL`, executor opcode `0x13`: the partial link
+specialized `Ow8BgmPlayHeard` to the dialogue's constant first argument
+and emitted `RET 4`. The game-thread source also calls it with zero.
+Keep both inputs live in `StageRouteProbe`; the provider is now **77 B**
+with `RET 8` and agrees with all eight target fields checked. This is
+parity in the executor's support context, not a new exact claim for the
+already-exact BGM unit. `0x13` is **49/53 B**, with its first **28 B**
+agreeing after three linked-field rebases. The factory call still lacks
+its two stack arguments and uses the wrong frame slot.
+
+The cold executor is **6,108/6,204 B**, **320/322 fields**, 17 positioned
+external fields and **2/44** positioned table destinations. The two
+missing identities are both manager reads: VC10 moved the three case
+loads (`0x0F`, `0x10`, `0x19`) into one at the record latch. Top-tested
+and carried-pointer loop forms still have 320 fields and lose the
+established case layout. The `0x15` shared replay call stays at `+0x239`
+(target `+0x38`): guard labels and inverted mode guards move it later
+(`+0x2A5`); a single `if`/`else` and a trailing label leave it unchanged.
+Index spelling does not recover the memory `CMP`/`INC` of the clear
+counters. The four consumers retain their whole ordinary bytes and
+linked identities; no exact credit.
+[Cold owner and prefix](../.analysis/gui-g28/bgm-cold-proof.log) ·
+[Consumer comparison](../.analysis/gui-g28/bgm-consumer-proof.log) ·
+[Attested route](../.analysis/gui-g28/route-target.txt) ·
+[Guard and latch controls](../.analysis/gui-g28/route-probe.log),
+[loop controls](../.analysis/gui-g28/struct-probe.log).
+
+A separate dynamic factory call restores `AnmResource::CreateVm` to
+`RET 16` and **359/364 B**. The combined context brings `0x13` to
+**52/53 B** but pushes EBX rather than literal zero and changes the
+checked speaker and face code. Keep that control private. In the full
+factory context, staging the registration result as an unsigned ID
+reduces the code-only diagnostic from 51 to 20 differing lines
+(**363/364 B**). Forming the `AnmId` before leaving the critical section
+instead gives **365/364 B**; neither recovers the publication schedule
+or the four registration ABIs. In the scalar control the head inserts
+are **93/119 B** and the tail inserts **118/124 B**. The two bind helpers
+are also three bytes short in this context: they take the VM in ESI,
+not EAX as in their exact contexts. Recover the provider ABIs before
+widening the dialogue link.
+[Call windows](../.analysis/gui-g28/provider-windows.log) ·
+[Provider comparison](../.analysis/gui-g28/provider-proof.log) ·
+[Scalar ID](../.analysis/gui-g28/factory-scalar-proof.log) ·
+[Early result object](../.analysis/gui-g28/factory-publish-then-release-proof.log) ·
+[Head registration](../.analysis/gui-g28/RegisterUiVmAtHead-proof.log) ·
+[Bind receiver](../.analysis/gui-g28/BindVmScript-proof.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
