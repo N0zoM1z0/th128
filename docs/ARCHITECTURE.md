@@ -53,10 +53,11 @@ Source families for navigation:
 
 | Source family | Scope and status |
 | --- | --- |
-| `ReplayLoad.cpp`, `FileSystem.cpp`, `PbgArchive.cpp` | `RibReplayMgr::LoadReplay`, `Pbg::File::Read` and `Pbg::ReadFromPath` are exact; `pbg-archive-read-header` and `pbg-archive-read-entry` are frontiers. FileSystem uses `DebugLog46C320` (`0x0046C320`), while Archive uses `DebugPrint` (`0x0044FD30`). The [OpenPath lifetime trials](OPEN_PATH_LIFETIMES.md) describe a private joined model, not the canonical boundary. |
+| `AppMain.cpp`, `AppDevice.cpp`, `AppImageChecksum.cpp` | WinMain, device creation and image checksum are frontiers. The 99 B startup viewport is exact in the linked context that retains the actual renderer receiver. |
+| `ReplayLoad.cpp`, `FileSystem.cpp`, `PbgArchive.cpp`, `PbgArchivePaths.cpp` | `RibReplayMgr::LoadReplay`, `Pbg::File::Read` and `Pbg::ReadFromPath` are exact; `pbg-archive-read-header` and `pbg-archive-read-entry` are frontiers. FileSystem uses `DebugLog46C320` (`0x0046C320`), while Archive uses `DebugPrint` (`0x0044FD30`). The [OpenPath lifetime trials](OPEN_PATH_LIFETIMES.md) describe a private joined model, not the canonical boundary. |
 | `EnemyFrame.cpp/.hpp`, `EnemyFrameMotion.cpp`, `EclRunMath.cpp` | The enemy frame and dispatcher share one exact position-composition owner. The frame update, pair interpolation and ANM-shared `InterpolateVector` in `AnmVmScript.cpp` remain frontiers. |
 | `EnemyExtension.cpp/.hpp`, `BulletCancel.cpp` | The 18,784 B target dispatcher and bullet-cancellation owners remain frontiers; dialog retirement and the 613 B rotated-box enemy query are exact. |
-| `EnemyGetIntVar.cpp`, `EnemyGetFloatVar.cpp`, `ZeroCallMedium.cpp` | Enemy variable interface: complete integer getter and XY distance are frontiers; the float getter and both lvalue lookups are exact in their canonical contexts. |
+| `EnemyGetIntVar.cpp`, `EnemyGetFloatVar.cpp`, `ZeroCallMedium.cpp` | Enemy variable interface: the integer and float getters and both lvalue lookups are exact in their canonical contexts; XY distance remains a frontier. |
 | `CardEffectUpdate.cpp`, `FreezeManagerGrid.cpp`, `FreezeBulletVm.cpp` | Freeze-manager update is a 4,540 B target frontier. The grid overlap and ANM bullet clone have separate exact owners. |
 | `EclVmRun.cpp/.hpp` | The 7,453B target interpreter, scheduler and `CallSub` remain frontiers. The 150B integer-argument getter and 145B async allocator are exact in the real caller context. |
 | `AnmVmScript.cpp`, `AnmManager.cpp`, `AnmVm.cpp`, `AnmVmCtor.cpp` | The 13,604 B target ANM interpreter remains a frontier. Pool allocation, reuse reset, and the separately compiled VM constructor are exact. |

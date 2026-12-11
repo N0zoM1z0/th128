@@ -758,8 +758,8 @@ volatile argument-address tricks or fake returns to regain credit. Recover
 their actual private ABI through the real draw leaves and link context.
 
 The target helper ZunVec3::SetPolarXY at 0x00432E20 uses x87 FSINCOS. Its
-former inline-assembly implementation has been replaced with natural C++
-cos/sin calls, and its exact ledger row was withdrawn. This deliberately
-reduces the exact count; do not restore inline assembly to recover that count.
-The target codegen mismatch is an honest frontier. The four laser slot-0
-callers remain frontiers as well.
+former inline-assembly implementation was replaced with C++ cos/sin calls,
+and its exact ledger row was withdrawn under the policy in force at that
+checkpoint. The [2026-12-09 rule in AGENTS.md](../AGENTS.md#exact-evidence)
+now permits the minimal original x87 sequence. That permission is not
+exact evidence: `SetPolarXY` and its four slot-0 callers remain frontiers.

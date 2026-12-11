@@ -15863,6 +15863,22 @@ while ESP is eight bytes lower. The private line link measures
 verifies the actual virtual slot; it still duplicates the shared effect
 lookup and has `0x4BC/0x4D4` scratch. [Comparison and draft](../.analysis/laser-line-cancel-box/NEXT.md).
 
+A fresh span review pins the line ABI to ECX with `RET 0x14` and the
+sole direct reference to the slot-8 table cell at `0x004A2C3C`. Although
+Ghidra infers `void`, the normal exit returns the canceled-sample count
+from `ESP+0x28`; the all-hit exit carries the same count in EAX. The
+fifth argument gates the `+0x5B4` protection check (zero return), and the
+fourth stack argument is unread. The matches for types `<17`, `29` and
+`34` spawn script base `0x151`; types `17..25` and `30` use `0x171`.
+Those two arms share the direct ID lookup at `0x00467420`. Types `26..27`
+use `0x181` and the separate ID-pointer resolver at `0x00467780`.
+The later-run spawn tail copies 213 DWORDs, limits the manager's live
+count at `+0x5D4` to 256, and clamps the new ID at `+0x5D8` to at least
+`0x10000` before construction. These observations did not change the
+maintained source or ledger.
+[Target xrefs](../.analysis/bullet-2c180-g52/xrefs.txt) ·
+[Full target span](../.analysis/bullet-2c180-g52/target.asm).
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner
