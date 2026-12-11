@@ -52,6 +52,8 @@ struct AsReplayMenu {
     AsReplaySlot *slots[25];// +0x5a34
 };
 
+// Score routes contain DWORD-aligned timestamps; the route stride is 0x66C.
+#pragma pack(push, 4)
 struct AsScoreEntry {
     int score;              // +0x00
     char stage;             // +0x04
@@ -64,26 +66,24 @@ struct AsScoreEntry {
 
 struct AsRouteScore {
     unsigned char pad00[0x10];
-    AsScoreEntry entries[5][10]; // +0x10 .. +0x650
-    unsigned int pad650[2];
-    int clearCount;         // +0x658
-    int playCounts[5];      // +0x65c..+0x66c? Wait: 0x66c - 0xc = 0x660!
-};
-
-struct AsRouteScoreFixed {
-    unsigned char pad00[0x10];
-    AsScoreEntry entries[5][10]; // +0x10..+0x64f
-    int clearCount;         // +0x650
-    int playCounts[5];      // +0x654..+0x667
-    int pad668;
+    AsScoreEntry entries[5][10]; // +0x10..+0x64F
+    int clearCount;              // +0x650
+    unsigned int unknown654;
+    int playCounts[5];           // +0x658..+0x66B
 };
 
 struct AsScoreData {
     unsigned char pad00[8];
-    AsRouteScoreFixed routes[7]; // +0x08, stride 0x66c -> +0x2cfc
-    unsigned char pad_after[0x33b0 - (8 + 7 * 0x66c)];
-    __int64 totalPlayTime;  // +0x33b0
+    AsRouteScore routes[7];      // +0x08
+    unsigned char pad_after[0x33B0 - (8 + 7 * 0x66C)];
+    unsigned __int64 totalPlayTime;
 };
+#pragma pack(pop)
+static_assert(sizeof(AsScoreEntry) == 0x20 && offsetof(AsScoreEntry, timestamp) == 0x10,
+    "title score entry layout");
+static_assert(sizeof(AsRouteScore) == 0x66C && offsetof(AsRouteScore, playCounts) == 0x658,
+    "title route stride and counters");
+static_assert(offsetof(AsScoreData, totalPlayTime) == 0x33B0, "title time counter");
 
 struct AsScoreMenu {
     unsigned char pad00[0x24];

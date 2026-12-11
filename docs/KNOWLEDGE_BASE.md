@@ -14133,10 +14133,7 @@ owner to 792 B and loses one position. The real 1,164 B frame caller
 and eleven checked peers are unchanged in this link. Neither new owner
 is exact; the strict comparator rejects both extents. The separate 772 B
 text draw at `0x0044D250` has two draw callers, not an edge from mode 10's
-update. The unmapped `AsDrawPlayerDataMenu` draft has its control flow.
-Before linking it, check the packed `0x66C` category stride, the five
-play counters at storage `+0x660..+0x670`, and the unsigned time divisions
-from `+0x33B0` (`__aulldiv`, not `__alldiv`).
+update. Its [packed score layout and draw context](#title-draw-shares-the-packed-score-layout-and-real-dispatch) are now maintained.
 [Callers](../.analysis/title-cards-g48/xrefs.txt) ·
 [VM result controls](../.analysis/title-cards-g48/vm-publication-proof.log) ·
 [Scoped cold slices](../.analysis/title-cards-g48/adopted-extended-proof.log) ·
@@ -26951,6 +26948,40 @@ owner is not a replacement target.
 [List-only trace](../.analysis/title-replay-draw-g62/rows-only-bits.log) ·
 [Filename-only trace](../.analysis/title-replay-draw-g62/name-only-bits.log) ·
 [Loop controls](../.analysis/title-replay-draw-g62/flow-controls.log).
+
+### Title draw shares the packed score layout and real dispatch
+
+JP v1.00a / VC10 RTM `/GL`: `AsDrawPlayerDataMenu` (`0x0044D250`)
+now has the packed **`0x66C`** route stride, five counters at storage
+`+0x660..+0x670`, and the unsigned time at `+0x33B0`. Cast the quotient
+before the signed `% 60` for seconds and minutes; hours use two more
+unsigned divisions. The completed candidate is **774/772 B**, all **35**
+field identities with two positioned. The **34 B** play-count loop is
+identical in place, including the back-edge, and the **37 B** date/score
+argument slice agrees relative. All five `__aulldiv` calls bind, the
+first at its target coordinate. The frame is still aligned to 64 rather
+than the original unaligned `0x24` frame.
+
+`AsDrawHighScoreMenu` (`0x0044DBB0`, **869/844 B**) captures difficulty
+once and rereads route and score storage after `_localtime64`. This
+restores two field identities for **39/40**; one `g_AsciiInf` load remains
+missing. Its shade-driven loop recovers the target's ten-row gate. The
+ordinary replay list, detail draw and seven other peer owners retain
+parity in this link, including the complete real registration.
+
+The two draw dispatch copies at `0x00445C10` and `0x00445C90` now call
+all four maintained providers. The second is the actual chain callback
+published at `0x004453D2`; the first has no observed incoming xref. Both
+candidates are **92 B** (targets **108/112 B**) with all **11** identities
+and six correct mode roles. Putting mode 11 before mode 10 restores the
+target's arm order; explicit case returns are neutral. The target copies
+align by eight before dispatch. The linked candidates lack those frames;
+none of the four new owners passes the strict extent gate.
+[Target callers](../.analysis/title-draw-g49/xrefs.txt) ·
+[Cold slice proof](../.analysis/title-draw-g49/dispatcher-slices.log) ·
+[Provider parity](../.analysis/title-draw-g49/peers.log) ·
+[Strict verdicts](../.analysis/title-draw-g49/strict.log) ·
+[Two affected exact draws](../.analysis/title-draw-g49/final-exact.log).
 
 ### Title replay detail draws from typed stage headers
 

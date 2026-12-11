@@ -125,17 +125,19 @@ int __stdcall AsDrawHighScoreMenu(AsScoreMenu *menu) {
         pos.x = 48.0f;
         pos.y = 160.0f;
         pos.z = 0.0f;
+        const int difficulty = g_AsDifficulty;
         g_AsciiInf->alternateMode = 1;
         int alpha = 255;
-        for (int i = 0; i < 10; ++i) {
+        for (int i = 0; alpha > 0x5F; ++i) {
             if (menu->isViewingOnly != 0) {
-                g_AsciiInf->color.value = (alpha << 16) | (alpha << 8) | 0xff0000ffu;
+                g_AsciiInf->color.value = ((alpha << 8 | alpha) << 8) | 0xff0000ffu;
             } else {
                 g_AsciiInf->color.value = (menu->cursor == i) ? 0xffffffffu : 0xff404040u;
             }
-            AsScoreEntry *e = &g_AsScoreData->routes[g_AsRoute].entries[g_AsDifficulty][i];
+            const AsScoreEntry *e = &g_AsScoreData->routes[g_AsRoute].entries[difficulty][i];
             if (e->timestamp != 0) {
                 struct tm *t = _localtime64(&e->timestamp);
+                e = &g_AsScoreData->routes[g_AsRoute].entries[difficulty][i];
                 g_AsciiInf->CreateTextF(
                     &pos,
                     "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
@@ -214,12 +216,13 @@ int __stdcall AsDrawPlayerDataMenu(AsScoreMenu *menu) {
         int diff = (menu->cursor == 6) ? 4 : menu->diffCursor;
         g_AsciiInf->alternateMode = 1;
         if (menu->hideScores == 0) {
-            int alpha = 255;
+            unsigned int shade = 255;
             for (int i = 0; i < 10; ++i) {
-                g_AsciiInf->color.value = (alpha << 16) | (alpha << 8) | 0xff0000ffu;
-                AsScoreEntry *e = &g_AsScoreData->routes[menu->cursor].entries[diff][i];
+                g_AsciiInf->color.value = ((shade << 8 | shade) << 8) | 0xff0000ffu;
+                const AsScoreEntry *e = &g_AsScoreData->routes[menu->cursor].entries[diff][i];
                 if (e->timestamp != 0) {
                     struct tm *t = _localtime64(&e->timestamp);
+                    e = &g_AsScoreData->routes[menu->cursor].entries[diff][i];
                     g_AsciiInf->CreateTextF(
                         &pos,
                         "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
@@ -247,7 +250,7 @@ int __stdcall AsDrawPlayerDataMenu(AsScoreMenu *menu) {
                     );
                 }
                 pos.y = (float)(pos.y + 18.0);
-                alpha -= 16;
+                shade -= 16;
             }
         }
         g_AsciiInf->color.value = 0xffffffffu;
@@ -259,10 +262,11 @@ int __stdcall AsDrawPlayerDataMenu(AsScoreMenu *menu) {
         }
         g_AsciiInf->CreateTextF(&pos, "    %5d", totalClear);
         pos.y = 396.0f;
-        __int64 totalSec = g_AsScoreData->totalPlayTime / 60;
-        int sec = (int)((g_AsScoreData->totalPlayTime / 100) % 60);
-        int min = (int)((totalSec / 100) % 60);
-        int hour = (int)((totalSec / 60) / 100);
+        const unsigned __int64 time = g_AsScoreData->totalPlayTime;
+        const unsigned __int64 minutes = time / 60;
+        int sec = (int)(time / 100) % 60;
+        int min = (int)(minutes / 100) % 60;
+        int hour = (int)((minutes / 60) / 100);
         g_AsciiInf->CreateTextF(&pos, "%3d:%.2d:%.2d", hour, min, sec);
         pos.y = 414.0f;
         int totalPlay = 0;

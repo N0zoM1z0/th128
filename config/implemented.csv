@@ -507,6 +507,7 @@ CbdReg444240
 CbdUpdateMeterA
 CbdUpdateMeterB
 CbeCb445c80
+CbeCb445c90
 CbeCreate41f8c0
 CbeInit40e820
 CbeInit411e50
@@ -1616,7 +1617,9 @@ th128::AnmRgbValue::operator+
 th128::AnmSpriteVm::ResetAndBind
 th128::AnmVec2Value::operator+
 th128::AsDrawFreezeHud
+th128::AsDrawHighScoreMenu
 th128::AsDrawNameEntry
+th128::AsDrawPlayerDataMenu
 th128::AsDrawReplayMenu
 th128::AsciiNumberText::CreateCommaNumber
 th128::AsciiStartup::Initialize
@@ -2038,6 +2041,7 @@ th128::TinyRecord429C30::operator=
 th128::TinyReturnOne40DD40
 th128::TinyReturnZero40B7C0
 th128::TinyWord459090::Get
+th128::TitleDrawState::Draw
 th128::TitleFrameView::Update
 th128::TitleInf::Create
 th128::TitleInf::TitleInf
