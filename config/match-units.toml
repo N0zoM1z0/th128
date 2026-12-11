@@ -29211,10 +29211,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseMenuUpdate.cpp"
 inputs = ["src/PauseMenuUpdate.hpp"]
-support_sources = ["src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp"]
+support_sources = ["src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/ReplayFile.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ReplayLoad.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ScoreCompression.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ScoreCipher.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 output_dir = "build/match-linked/PauseMenuUpdate"
-entry = "PauseMenuUpdateContextProbe@12"
+entry = "PauseMenuUpdateContextProbe@24"
 functions = ["th128::PauseMenuUpdate::Tick"]
 symbol = "?Tick@PauseMenuUpdate@th128@@QAEXXZ"
 target_address = 0x00437230
@@ -29343,7 +29344,7 @@ linkages = [
   { offset = 0xacf, type = "DIR32", symbol = "??_C@_0P@HOALCEEH@th128_?$CF?42d?4rpy?$AA@", target = 0x004a3728 },
   { offset = 0xad5, type = "REL32", symbol = "_sprintf", target = 0x00472b63 },
   { offset = 0xae7, type = "REL32", symbol = "?ReleaseReplayManager@th128@@YGXPAUReplayManagerView@1@@Z", target = 0x004411b0 },
-  { offset = 0xafa, type = "REL32", symbol = "?SaveReplayFile@th128@@YGXPBD0H@Z", target = 0x00441620 },
+  { offset = 0xafa, type = "REL32", symbol = "?SaveReplay@ReplayPlayerName@th128@@QBEHPBDH@Z", target = 0x00441620 },
   { offset = 0xb06, type = "REL32", symbol = "?LoadReplaySlot@th128@@YGPAUReplayManagerView@1@PBD@Z", target = 0x004410f0 },
   { offset = 0xb1e, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
   { offset = 0xb24, type = "DIR32", symbol = "?g_Ow3ScoreFile@th128@@3PAUOw3ScoreFile@1@A", target = 0x004b8a88 },
@@ -29400,6 +29401,143 @@ linkages = [
   { offset = 0xde8, type = "DIR32", local = true, target = 0x0043748d },
   { offset = 0xdec, type = "DIR32", local = true, target = 0x004374b7 },
   { offset = 0xdf0, type = "DIR32", local = true, target = 0x004374e3 },
+]
+
+[units.replay-load-slot]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayFile.cpp"
+support_sources = ["src/PauseMenuUpdate.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/PauseMenuUpdate.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/HelpInf.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MenuCursor.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave02.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave09.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/pause-menu-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayLoad.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ScoreCompression.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ScoreCipher.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+output_dir = "build/match-linked/ReplayFile"
+entry = "PauseMenuUpdateContextProbe@24"
+functions = ["th128::LoadReplaySlot"]
+symbol = "?LoadReplaySlot@th128@@YGPAUReplayManagerView@1@PBD@Z"
+target_address = 0x004410f0
+size = 177
+linkages = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?LoadReplaySlot@th128@@YGPAUReplayManagerView@1@PBD@Z", target = 0x49976b, eh_static = true },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x4b01f4 },
+  { offset = 0x2b, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x47296c },
+  { offset = 0x43, type = "DIR32", symbol = "??1PrStageEntry24@@QAE@XZ", target = 0x4427f0 },
+  { offset = 0x48, type = "DIR32", symbol = "??0PrStageEntry24@@QAE@XZ", target = 0x4427b0 },
+  { offset = 0x58, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x472df8 },
+  { offset = 0x65, type = "REL32", symbol = "_memset", target = 0x47bb30 },
+  { offset = 0x84, type = "REL32", symbol = "?LoadReplay@RibReplayMgr@@QAEHPBD@Z", target = 0x441e20 },
+  { offset = 0x8f, type = "REL32", symbol = "??1ReplayManagerView@th128@@QAE@XZ", target = 0x440e80 },
+  { offset = 0x95, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x4729ec },
+]
+
+[units.replay-save-file]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayFile.cpp"
+support_sources = ["src/PauseMenuUpdate.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp"]
+support_profiles = { "src/PauseMenuUpdate.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EffectBitmapHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/HelpInf.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MenuCursor.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave02.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave09.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/pause-menu-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayLoad.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ScoreCompression.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ScoreCipher.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+output_dir = "build/match-linked/ReplayFile"
+entry = "PauseMenuUpdateContextProbe@24"
+functions = ["th128::ReplayPlayerName::SaveReplay"]
+symbol = "?SaveReplay@ReplayPlayerName@th128@@QBEHPBDH@Z"
+target_address = 0x00441620
+size = 2033
+linkages = [
+  { offset = 0xa, type = "DIR32", symbol = "___security_cookie", target = 0x4b01f4 },
+  { offset = 0x1a, type = "DIR32", symbol = "?g_ReplayManager@th128@@3PAUReplayManagerView@1@A", target = 0x4b8a84 },
+  { offset = 0xd2, type = "REL32", symbol = "?AllocStageBlock@CbbReplayMgr@@QAEPAUCbbListNode@@H@Z", target = 0x442630 },
+  { offset = 0xec, type = "DIR32", symbol = "??_C@_09ONNEPONB@replay?1?$CFs?$AA@", target = 0x4a3998 },
+  { offset = 0xf2, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x245, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x4b4cc0, addend = 0x4 },
+  { offset = 0x24a, type = "DIR32", symbol = "?g_Ow2FrameStats@th128@@3PAUOw2FrameStats@1@A", target = 0x4b894c },
+  { offset = 0x26f, type = "DIR32", symbol = "__real@4059000000000000", target = 0x4a6590 },
+  { offset = 0x287, type = "REL32", symbol = "_malloc", target = 0x472f6f },
+  { offset = 0x329, type = "REL32", symbol = "_memcpy", target = 0x486fa0 },
+  { offset = 0x382, type = "REL32", symbol = "_memcpy", target = 0x486fa0 },
+  { offset = 0x3d1, type = "REL32", symbol = "?CompressScoreData@th128@@YGPAEPBEHPAI@Z", target = 0x450560 },
+  { offset = 0x3e5, type = "REL32", symbol = "_free", target = 0x47290c },
+  { offset = 0x3ff, type = "REL32", symbol = "?EncryptScoreBlocks@th128@@YGPAEPAEHEEHH@Z", target = 0x469b20 },
+  { offset = 0x413, type = "REL32", symbol = "?EncryptScoreBlocks@th128@@YGPAEPAEHEEHH@Z", target = 0x469b20 },
+  { offset = 0x433, type = "DIR32", symbol = "?g_RswAppDataDir@th128@@3PADA", target = 0x4d3999 },
+  { offset = 0x43b, type = "REL32", symbol = "__chdir", target = 0x473906 },
+  { offset = 0x449, type = "REL32", symbol = "?OpenWriteStream@FileSystem@@YGHPBD@Z", target = 0x469fe0 },
+  { offset = 0x44e, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x463, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x49a0ac },
+  { offset = 0x484, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x48b, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x49a0a4 },
+  { offset = 0x491, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x49c, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x848 },
+  { offset = 0x4a2, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x4a8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x93a },
+  { offset = 0x4ad, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x4d3, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x4da, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x49a0a4 },
+  { offset = 0x4e0, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x4eb, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x848 },
+  { offset = 0x4f1, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x4f7, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x93a },
+  { offset = 0x507, type = "REL32", symbol = "_free", target = 0x47290c },
+  { offset = 0x514, type = "REL32", symbol = "_malloc", target = 0x472f6f },
+  { offset = 0x523, type = "REL32", symbol = "_memset", target = 0x47bb30 },
+  { offset = 0x52b, type = "DIR32", symbol = "??_C@_0CC@MDNEJHLK@?$JD?$IM?$JF?$PL?$JA?$KP?$JI?$EA?$JBD?5?$ID?$IK?$IDv?$ID?$IM?$IDC?$IDt?$ID?$EA?$IDC?$ID?$IL?$IP?n?$JF?q?$AN@", target = 0x4a39e4 },
+  { offset = 0x53b, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x540, type = "DIR32", symbol = "??_C@_05FHEMFMOG@1?400a?$AA@", target = 0x4a3a08 },
+  { offset = 0x547, type = "DIR32", symbol = "??_C@_0N@PFJHPMNJ@Version?5?$CFs?$AN?6?$AA@", target = 0x4a3a10 },
+  { offset = 0x54d, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x55e, type = "DIR32", symbol = "??_C@_09MAEODCLM@Name?5?$CFs?$AN?6?$AA@", target = 0x4a3a20 },
+  { offset = 0x564, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x572, type = "REL32", symbol = "__localtime64", target = 0x4738df },
+  { offset = 0x594, type = "DIR32", symbol = "??_C@_0CA@PEMDKCCK@Date?5?$CF?42d?1?$CF?42d?1?$CF?42d?5?$CF?42d?3?$CF?42d?$AN?6?$AA@", target = 0x4a3a2c },
+  { offset = 0x59a, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x5a9, type = "DIR32", symbol = "?g_ReplayRouteNames@th128@@3PAPBDA", target = 0x4b1d08 },
+  { offset = 0x5b2, type = "DIR32", symbol = "??_C@_0L@FKNGNOFA@Route?5?$CFs?$AN?6?$AA@", target = 0x4a3a4c },
+  { offset = 0x5b8, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x5c7, type = "DIR32", symbol = "?g_AsRouteNames@th128@@3PAPBDA", target = 0x4b1d24 },
+  { offset = 0x5cd, type = "DIR32", symbol = "??_C@_09CDGMCPGE@Rank?5?$CFs?$AN?6?$AA@", target = 0x4a3a58 },
+  { offset = 0x5d3, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x5ef, type = "DIR32", symbol = "??_C@_0BE@IIPNLBOA@Extra?5Stage?5Clear?$AN?6?$AA@", target = 0x4a3a64 },
+  { offset = 0x5f5, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x5ff, type = "DIR32", symbol = "??_C@_0BC@JIKKHNDC@Stage?5All?5Clear?$AN?6?$AA@", target = 0x4a3a78 },
+  { offset = 0x605, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x624, type = "DIR32", symbol = "??_C@_0O@ODIEAHEO@Extra?5Stage?$AN?6?$AA@", target = 0x4a3a8c },
+  { offset = 0x62a, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x635, type = "DIR32", symbol = "??_C@_0L@IKMADBBM@Stage?5?$CFd?$AN?6?$AA@", target = 0x4a3a9c },
+  { offset = 0x63b, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x647, type = "DIR32", symbol = "??_C@_0BB@MMBNCNNE@Stage?5?$CFd?5?$IB?$GA?5?$CFd?$AN?6?$AA@", target = 0x4a3aa8 },
+  { offset = 0x64d, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x65e, type = "DIR32", symbol = "??_C@_0L@LDCLEPFA@Score?5?$CFd?$AN?6?$AA@", target = 0x4a3abc },
+  { offset = 0x664, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x677, type = "DIR32", symbol = "??_C@_0BC@ECJBPDHA@Slow?5Rate?5?$CF2?42f?$AN?6?$AA@", target = 0x4a3ac8 },
+  { offset = 0x67d, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x6a4, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x6c0, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x49a0ac },
+  { offset = 0x6cd, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x6d4, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x49a0a4 },
+  { offset = 0x6da, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x6e5, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x848 },
+  { offset = 0x6eb, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x6f1, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x93a },
+  { offset = 0x6fe, type = "REL32", symbol = "_memset", target = 0x47bb30 },
+  { offset = 0x703, type = "DIR32", symbol = "??_C@_0BD@GNKMFCMG@?$IDR?$ID?$IB?$ID?$JD?$IDg?$IC?p?$IP?$JB?$IC?$KP?$IC?$NM?$IC?$LH?$AA@", target = 0x4a3adc },
+  { offset = 0x716, type = "REL32", symbol = "_sprintf", target = 0x472b63 },
+  { offset = 0x73d, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x75b, type = "DIR32", symbol = "__imp__WriteFile@20", target = 0x49a0ac },
+  { offset = 0x769, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x770, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x49a0a4 },
+  { offset = 0x776, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x781, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x848 },
+  { offset = 0x787, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x78d, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x93a },
+  { offset = 0x793, type = "REL32", symbol = "_free", target = 0x47290c },
+  { offset = 0x798, type = "DIR32", symbol = "?g_StreamFileHandle@@3PAXA", target = 0x4b1260 },
+  { offset = 0x7a7, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x49a0a4 },
+  { offset = 0x7ad, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x598 },
+  { offset = 0x7b8, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x848 },
+  { offset = 0x7be, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x49a08c },
+  { offset = 0x7c4, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x4d2e60, addend = 0x93a },
+  { offset = 0x7c9, type = "DIR32", symbol = "?g_RswGameDir@th128@@3PADA", target = 0x4d4999 },
+  { offset = 0x7ce, type = "REL32", symbol = "__chdir", target = 0x473906 },
+  { offset = 0x7e7, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
 ]
 
 [units.ow9-pause-menu-resume]

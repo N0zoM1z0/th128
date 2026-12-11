@@ -2,6 +2,7 @@
 
 #include "AnmManager.hpp"
 #include "MenuCursor.hpp"
+#include "ReplayFile.hpp"
 #include "ReplayManagerLifetime.hpp"
 #include "ZunTimer.hpp"
 
@@ -23,7 +24,7 @@ struct PauseMenuUpdate {
     int savedInputMode;                     // +0x200
     ReplayManagerView *replaySlots[25];     // +0x204
     unsigned char unknown268[0x2CC - 0x268];
-    char replayName[9];                     // +0x2CC, eight characters and NUL
+    ReplayPlayerName replayName;            // +0x2CC, eight characters and NUL
     unsigned char unknown2D5[3];
     float savedTimeScale;                   // +0x2D8
 

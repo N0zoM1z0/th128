@@ -1843,6 +1843,7 @@ th128::LfbPlayTimeObj::AccumulatePlayTime
 th128::LoadDebugMenuScript
 th128::LoadEndingImage
 th128::LoadEndingImageFromGlobal
+th128::LoadReplaySlot
 th128::LoadSupervisorDataArchive
 th128::LoadingScreenCancelView::Cancel
 th128::LoadingScreenStartupView::Start
@@ -1919,6 +1920,7 @@ th128::ReplayDataHeader::ReplayDataHeader
 th128::ReplayManagerView::DestroySelf
 th128::ReplayManagerView::ReplayManagerView
 th128::ReplayManagerView::~ReplayManagerView
+th128::ReplayPlayerName::SaveReplay
 th128::ReserveMenuVmCapture
 th128::ResetFramePlayerState
 th128::ResetSceneBackgroundObjects

@@ -23080,6 +23080,45 @@ switch. The older untracked pause drafts are untouched.
 [Input and ID controls](../.analysis/pause-g31/id-controls.log) ·
 [Bound probe controls](../.analysis/pause-g31/bound-audit.log).
 
+### Replay save has a complete provider and all 95 linkage identities
+
+JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save
+owner at `0x00441620` and preview factory at `0x004410F0`. The pause tick
+now calls both bodies instead of diagnostic anchors. The saver owns 2,033 B
+with four direct callers and no interior entry. The target takes the player
+name in ECX and two stack words (`RET 8`). Pause passes `finishStage=1`;
+the other three observed callers pass zero. The support probe keeps this
+flag dynamic, so LTCG retains the test instead of specializing it away.
+
+The save path appends the terminal input triple when requested, counts
+all 17 stage lists, serializes inputs and FPS bytes in separate passes,
+compresses and encrypts the payload, and writes both `USER` chunks. The
+stage lists are 17 intrusive heads at `+0x64`; `+0x130` is the separate
+active node, not part of the last head. The date field at `+0x0C` goes to
+the 64-bit CRT time path (`0x004738DF` → `0x00473657`). The Japanese strings
+and all other format payloads agree with the attested bytes; the route
+and rank tables are distinct at `0x004B1D08` and `0x004B1D24`.
+
+The private link that only saw the pause option emitted 2,004 B and 93
+fields. Keeping both option values live and writing the clear branch
+first gives a cold **2,022/2,033 B**, with all **95** field identities and addends
+(**62 DIR32, 33 REL32**) and only the cookie field positioned. The live
+saver still gets a private register ABI; its frame is `0x128` versus
+`0x120`. The target reuses scratch for the stage index, slow-rate spill,
+serialized stage cursor and packed pointer. The next useful control is
+that cursor/size lifetime, not moving format strings around. The preview
+factory invokes the real 494 B reader, but its constructor remains
+outlined (87/177 B); target inlines the 17-slot EH constructor and memset.
+The pause cold build moves from 3,464 B to **3,476 B** and keeps all 180
+identities. All three strict comparisons still reject the extent. The
+reader and the standalone manager constructor, destroy and release still
+pass in their original, untouched contexts. The combined link's reader
+is 493 B, so it does not carry the reader's 494 B exact credit.
+[Save span](../.analysis/replay-g32/save.txt) ·
+[Load span](../.analysis/replay-g32/load.txt) ·
+[Caller operands](../.analysis/replay-g32/late-calls.txt) ·
+[Cold linkage census](../.analysis/replay-g32/cold-replay-census.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the

@@ -16,8 +16,6 @@ namespace th128 {
 extern unsigned int g_PauseInputRepeat;   // 0x004DB000
 extern unsigned int g_PauseInputPressed;  // 0x004DB004
 extern EffMode558 g_FrameEffectMode;      // 0x004D2E68
-ReplayManagerView *__stdcall LoadReplaySlot(const char *path); // 0x004410F0
-void __stdcall SaveReplayFile(const char *name, const char *path, int options); // 0x00441620
 
 extern const char g_PauseNameChars[] =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
@@ -227,13 +225,13 @@ void PauseMenuUpdate::Tick() {
                 nameCursor.count = 0x5b;
                 nameCursor.wraps = 1;
                 Ow2StampReplayStage((replayClearEligible != 0 && !(g_RibGameState.flags & 0x10)) ? 1 : 0);
-                strcpy(replayName, g_Ow3ScoreFile->defaultName);
+                strcpy(replayName.text, g_Ow3ScoreFile->defaultName);
                 nameLength = 0;
-                if (strcmp(replayName, "        ") != 0) {
+                if (strcmp(replayName.text, "        ") != 0) {
                     nameCursor.Move(-1);
                 }
                 int len = 8;
-                while (len > 0 && replayName[len - 1] == ' ') {
+                while (len > 0 && replayName.text[len - 1] == ' ') {
                     --len;
                 }
                 nameLength = len;
@@ -280,30 +278,30 @@ void PauseMenuUpdate::Tick() {
                 int sel = nameCursor.value;
                 if (sel < 0x58) {
                     if (nameLength < 8) {
-                        replayName[nameLength] = g_PauseNameChars[sel];
+                        replayName.text[nameLength] = g_PauseNameChars[sel];
                         ++nameLength;
                         if (nameLength >= 8) {
                             reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5a);
                         }
                     } else {
-                        replayName[nameLength - 1] = g_PauseNameChars[sel];
+                        replayName.text[nameLength - 1] = g_PauseNameChars[sel];
                     }
                     g_SoundManager.PlaySfx(7);
                 } else if (sel == 0x58) {
                     if (nameLength < 8) {
-                        replayName[nameLength] = ' ';
+                        replayName.text[nameLength] = ' ';
                         ++nameLength;
                         if (nameLength >= 8) {
                             reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5a);
                         }
                     } else {
-                        replayName[nameLength - 1] = ' ';
+                        replayName.text[nameLength - 1] = ' ';
                     }
                     g_SoundManager.PlaySfx(7);
                 } else if (sel == 0x59) {
                     if (nameLength != 0) {
                         --nameLength;
-                        replayName[nameLength] = ' ';
+                        replayName.text[nameLength] = ' ';
                         g_SoundManager.PlaySfx(9);
                     }
                     break;
@@ -311,11 +309,11 @@ void PauseMenuUpdate::Tick() {
                     g_SoundManager.PlaySfx(18);
                     sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
                     ReleaseReplayManager(replaySlots[cursor.value]);
-                    SaveReplayFile(replayName, filename, 1);
+                    replayName.SaveReplay(filename, 1);
                     replaySlots[cursor.value] = LoadReplaySlot(filename);
                     state = 9;
                     SetUpdateTimerCurrent(&stateTimer, 0);
-                    strcpy(g_Ow3ScoreFile->defaultName, replayName);
+                    strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
                     break;
                 } else {
                     g_SoundManager.PlaySfx(7);
@@ -328,7 +326,7 @@ void PauseMenuUpdate::Tick() {
                     SetUpdateTimerCurrent(&stateTimer, 0);
                 } else {
                     --nameLength;
-                    replayName[nameLength] = ' ';
+                    replayName.text[nameLength] = ' ';
                 }
             }
         }
