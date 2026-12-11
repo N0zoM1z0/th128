@@ -15923,6 +15923,41 @@ spill still need reconstruction. Slot 4 remains **1,311/1,330 B**.
 [Scoped cold report](../.analysis/laser-line-cancel-g53/nested-report.log) ·
 [Slice comparison](../.analysis/laser-line-cancel-g53/nested-clip-slice.log).
 
+The next TH128 JP v1.00a / VC10 RTM `/GL` checkpoint saves the undoubled
+box Z and publishes the doubled world Z only after its polar call. This
+recovers the target's shared x87 temporary: one `FLDZ/FADD/FSTP` serves
+both strides, and a reload from that temp completes the world triple.
+The cold owner is **1,775/1,773 B**, all **34 identities in order**, one
+positioned. Its rebased 137 B clip slice now differs in three bytes:
+one hit-count slot and two retained-count slot references. Its loop Z
+addition still orders operands differently, and the full extent rejects.
+Slot 4 stays **1,311/1,330 B**. Only this shared context was rebuilt.
+
+The separately rounded first-run length (a TH11 source-shape hypothesis)
+produces 1,773 B, but worsens the same rebased slice to 44 differences.
+The adjacent game's output-vector and append helpers did not change the
+address-normalized instruction listing under TH128's VC10. Moving the
+sample/distance declarations around the scan or restating the ID increment
+also did not improve this candidate. These are negative scope controls,
+not reasons to change the reviewed target contract.
+[Cold report](../.analysis/laser-line-cancel-g54/stride-report.log) ·
+[Clip comparison](../.analysis/laser-line-cancel-g54/stride-clip-slice.log) ·
+[Neighbor-source controls](../.analysis/laser-line-cancel-g54/adjacent.log) ·
+[Counter scopes](../.analysis/laser-line-cancel-g54/scan-scope.log).
+
+A read-only C2 stack trace of the same verified support objects reproduces
+both owners' raw bytes and field lists. In the candidate, `_along`,
+`_cursor`, `_kept` and `_count` already share one color (`ESP+0x14`, target
+`+0x0C` under the saved registers); `_hits` is at `+0x34` instead of
+`+0x28`. `_this$GSCopy` is the receiver's long-lived save, while the two
+input pointers stay in EBP-relative argument slots. The trace groups the
+initial midpoint with both scale outputs, and the sampled point with the
+child-origin output. The target instead uses `+0x40` for the **initial
+midpoint and child-origin output**, and `+0x18` for the scale outputs.
+This distinguishes vector-temporary reuse from declaration-order guesses.
+[Stack observation](../.analysis/laser-line-cancel-g54/line-cancel-g54-gdb.log) ·
+[Cold/trace parity](../.analysis/laser-line-cancel-g54/stack-parity.log).
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner

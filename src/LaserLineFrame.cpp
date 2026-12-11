@@ -215,10 +215,10 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
     const float halfY = (float)(extent->y * 0.5);
     boxPoint.x = boxStep.x + boxPoint.x;
     boxPoint.y = boxStep.y + boxPoint.y;
+    const float halfStepZ = boxStep.z;
     boxStep += boxStep;
 
     ZunVec3 step;
-    step.z = boxStep.z;
     step.SetPolarXY(motion.angle, 8.0f);
     const CoreFloat3 firstPoint = {step.x + motion.position.x,
         step.y + motion.position.y, (float)(motion.position.z + 0.0)};
@@ -226,6 +226,7 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
     point.z = 0.0f; // Effects are on the plane; the saved laser origin is not.
     step.x += step.x;
     step.y += step.y;
+    step.z = halfStepZ + halfStepZ;
 
     if (16.0 <= motion.length)
     {
