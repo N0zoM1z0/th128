@@ -104,6 +104,12 @@ frontiers.
   missing receiver and window-flag loads. `app-image-checksum` is **249/256 B**,
   still passing the filename in EAX rather than on the stack.
 
+- `app-input-presence` is **exact (79 B, seven fields)** in the dedicated
+  input recipe, not in the singleton-specialized WinMain context. Its
+  `app-input-directinput` provider is **439/441 B**, with all 28 identities;
+  only the joystick null test and reload at `+0x13F` differ.
+
+[Input evidence](KNOWLEDGE_BASE.md#directinput-startup-preserves-the-owner-and-presence-flags) ·
 [Device evidence](KNOWLEDGE_BASE.md#device-startup-retains-the-display-mode-and-viewport-receiver) ·
 [WinMain evidence](KNOWLEDGE_BASE.md#winmain-keeps-the-aligned-frame-and-two-clock-samples).
 

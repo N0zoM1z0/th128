@@ -9304,9 +9304,9 @@ widens the checksum to **262 B**; it is not the maintained recipe. The
 helper builds **249/256 B** with all ten field identities (two
 positioned), but neither owner passes strict extent
 comparison. The [device setup](#device-startup-retains-the-display-mode-and-viewport-receiver)
-is now a real source provider. Input initialization (`0x00456620`) and the
-sound startup callback (`0x004576E0`, plain `RET`) remain boundary
-declarations, not runnable support in this link.
+is now a real source provider, as is [input initialization](#directinput-startup-preserves-the-owner-and-presence-flags).
+The sound startup callback (`0x004576E0`, plain `RET`) remains a boundary
+declaration, not runnable support in this link.
 
 [CRT edge and target owner](../.analysis/app-main-g49/crt-edge.txt) ·
 [Startup and checksum references](../.analysis/app-main-g49/startup-alloc-xrefs.txt) ·
@@ -9315,6 +9315,38 @@ declarations, not runnable support in this link.
 [Thirteen unchanged contextual providers](../.analysis/app-main-g49/adopted-peers.log) ·
 [Stack-ABI control](../.analysis/app-main-g49/checksum-stack-abi.log) ·
 [Strict verdicts](../.analysis/app-main-g49/adopted-strict.log).
+
+## DirectInput startup preserves the owner and presence flags
+
+JP v1.00a / VC10 RTM `/GL`: WinMain calls `InitializeAppInput` at
+`0x00456620`. It clears supervisor bits 10/11, calls the DirectInput
+owner, then publishes keyboard and joystick presence from the two COM
+slots. The neighboring unreferenced 79 B wrapper at `0x004564F0`
+contains the same operations and calls the same owner. It has no exact
+claim here.
+
+The cold `AppInput` recipe reproduces all **79 B and seven linked fields**.
+Its probe supplies a typed receiver in addition to the real singleton
+call. This retains the EAX receiver used by the target. In the separate
+WinMain link VC10 specializes the input owner to the singleton and drops
+that load; the wrapper is **74 B** there. That link does not gain context
+exactness from the independent recipe.
+
+The **441 B** owner (`0x00456330`, `WswInputSupervisor::InitDirectInput`)
+now binds the SDK import, real GUID/data-format objects, logger, release
+helper and joystick callbacks. In the same cold `AppInput` context it is
+**439 B**, with **28/28** field identities. The first 319 B and the final
+113 B match byte-for-byte after field replay. The remaining target block
+tests the joystick slot in memory and then reloads it; the candidate loads
+once and tests its register. Local aliases, early-return spelling and a
+typed capabilities view did not separate the two operations. The owner is
+still a frontier.
+
+[Target review](../.analysis/app-main-g57/input-init.txt) ·
+[Duplicate wrapper](../.analysis/app-main-g57/input-duplicate.txt) ·
+[Scoped cold build](../.analysis/app-main-g57/input-cold.log) ·
+[Presence strict result](../.analysis/app-main-g57/input-cold-app-input-presence.json) ·
+[DirectInput slice comparison](../.analysis/app-main-g57/input-pad-split.log).
 
 ## Device startup retains the display mode and viewport receiver
 

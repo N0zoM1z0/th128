@@ -1437,6 +1437,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00456190,th128::Zc2ConfigDialogProc,416,exact,100.00,zc2-config-dialog-proc,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00456540,CsdEnumJoysticksCb,67,exact,100.00,clean-small-wave-d-enum-joysticks-cb,linked-pe cold replay exact match (67B)
 0x00456590,CbjEnumJoyAxisCb,133,exact,100.00,cbj-enum-joy-axis-cb,compare-linked-function.py --unit cbj-enum-joy-axis-cb
+0x00456620,th128::InitializeAppInput,79,exact,100.00,app-input-presence,Cold pinned VC10 RTM /GL linked-PE replay; complete 79-byte primary-TU PDB contribution and all seven linked fields with zero differences.
 0x00456670,LsObj0C::Get0C,4,exact,100.00,LsObj0C_Get0C,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00456680,LsObj0C::Zero0C,8,exact,100.00,LsObj0C_Zero0C,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe
 0x00456690,LsObj0C::GetAddr0C,4,exact,100.00,LsObj0C_GetAddr0C,Cold-replayed VC10 LTCG match via LzssStreamHelpersProbe

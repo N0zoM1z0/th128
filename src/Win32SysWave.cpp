@@ -1,4 +1,16 @@
 #include "Win32SysWave.hpp"
+#include "CleanBatchJ.hpp"
+#include "CleanSmallWaveD.hpp"
+#include "GameErrorContext.hpp"
+#include "MotherPauseWave.hpp"
+#include "Supervisor.hpp"
+#include "SupervisorPauseHelpers.hpp"
+
+#define DIRECTINPUT_VERSION 0x0800
+// Keep the dllimport declaration, not the SDK's thunk-call prototype.
+#define DirectInput8Create DirectInput8CreateSdkPrototype
+#include <dinput.h>
+#undef DirectInput8Create
 
 #include <direct.h>
 #include <objbase.h>
@@ -6,9 +18,11 @@
 #include <string.h>
 
 extern "C" __declspec(dllimport) HRESULT __stdcall DirectInput8Create(
-    HINSTANCE hinst, DWORD dwVersion, const IID &riidltf, LPVOID *ppvOut, void *punkOuter);
+    HINSTANCE hinst, DWORD dwVersion, const IID &riidltf, LPVOID *ppvOut, LPUNKNOWN punkOuter);
 
 namespace th128 {
+
+extern HINSTANCE g_AppInstance; // 0x004D3978
 
 typedef HRESULT (WINAPI *WswDwmEnableCompositionFn)(UINT);
 
@@ -22,42 +36,42 @@ ULONG WswDirectInput::Release() {
     return ((Fn)vtable[2])(this);
 }
 
-HRESULT WswDirectInput::CreateDevice(const GUID &guid, WswDirectInputDevice **dev, void *outer) {
+inline HRESULT WswDirectInput::CreateDevice(const GUID &guid, WswDirectInputDevice **dev, void *outer) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInput *, const GUID &, WswDirectInputDevice **, void *);
     return ((Fn)vtable[3])(this, guid, dev, outer);
 }
 
-HRESULT WswDirectInput::EnumDevices(DWORD devType, void *cb, void *ref, DWORD flags) {
+inline HRESULT WswDirectInput::EnumDevices(DWORD devType, void *cb, void *ref, DWORD flags) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInput *, DWORD, void *, void *, DWORD);
     return ((Fn)vtable[4])(this, devType, cb, ref, flags);
 }
 
-ULONG WswDirectInputDevice::Release() {
+inline ULONG WswDirectInputDevice::Release() {
     typedef ULONG (__stdcall *Fn)(WswDirectInputDevice *);
     return ((Fn)vtable[2])(this);
 }
 
-HRESULT WswDirectInputDevice::GetCapabilities(void *caps) {
+inline HRESULT WswDirectInputDevice::GetCapabilities(void *caps) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInputDevice *, void *);
     return ((Fn)vtable[3])(this, caps);
 }
 
-HRESULT WswDirectInputDevice::EnumObjects(void *cb, void *ref, DWORD flags) {
+inline HRESULT WswDirectInputDevice::EnumObjects(void *cb, void *ref, DWORD flags) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInputDevice *, void *, void *, DWORD);
     return ((Fn)vtable[4])(this, cb, ref, flags);
 }
 
-HRESULT WswDirectInputDevice::Acquire() {
+inline HRESULT WswDirectInputDevice::Acquire() {
     typedef HRESULT (__stdcall *Fn)(WswDirectInputDevice *);
     return ((Fn)vtable[7])(this);
 }
 
-HRESULT WswDirectInputDevice::SetDataFormat(const void *fmt) {
+inline HRESULT WswDirectInputDevice::SetDataFormat(const void *fmt) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInputDevice *, const void *);
     return ((Fn)vtable[11])(this, fmt);
 }
 
-HRESULT WswDirectInputDevice::SetCooperativeLevel(HWND hwnd, DWORD flags) {
+inline HRESULT WswDirectInputDevice::SetCooperativeLevel(HWND hwnd, DWORD flags) {
     typedef HRESULT (__stdcall *Fn)(WswDirectInputDevice *, HWND, DWORD);
     return ((Fn)vtable[13])(this, hwnd, flags);
 }
@@ -302,57 +316,77 @@ WswReplayManager::~WswReplayManager() {
 }
 
 int WswInputSupervisor::InitDirectInput() {
+    const HINSTANCE instance = g_AppInstance;
     if (this->flags200 & 8) {
         return -1;
     }
-    if (FAILED(DirectInput8Create(g_WswInstance, 0x800, g_WswIID_IDirectInput8A,
+    if (FAILED(DirectInput8Create(instance, DIRECTINPUT_VERSION, IID_IDirectInput8A,
                                   (void **)&this->dinput, NULL))) {
         this->dinput = NULL;
-        g_WswErrorCtx.Log("DirectInput \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+        g_GameErrorContext.Log("DirectInput \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
         return -1;
     }
-    if (FAILED(this->dinput->CreateDevice(g_WswGUID_SysKeyboard, &this->keyboard, NULL))) {
+    if (FAILED(this->dinput->CreateDevice(GUID_SysKeyboard, &this->keyboard, NULL))) {
         if (this->dinput != NULL) {
-            this->dinput->Release();
+            reinterpret_cast<IDirectInput8A *>(this->dinput)->Release();
             this->dinput = NULL;
         }
-        g_WswErrorCtx.Log("DirectInput \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+        g_GameErrorContext.Log("DirectInput \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
         return -1;
     }
-    if (FAILED(this->keyboard->SetDataFormat(g_WswDfDIKeyboard))) {
+    if (FAILED(this->keyboard->SetDataFormat(&c_dfDIKeyboard))) {
         if (this->keyboard != NULL) {
             this->keyboard->Release();
             this->keyboard = NULL;
         }
         if (this->dinput != NULL) {
-            this->dinput->Release();
+            reinterpret_cast<IDirectInput8A *>(this->dinput)->Release();
             this->dinput = NULL;
         }
-        g_WswErrorCtx.Log("DirectInput SetDataFormat \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+        g_GameErrorContext.Log("DirectInput SetDataFormat \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
         return -1;
     }
-    if (FAILED(this->keyboard->SetCooperativeLevel(g_WswHwnd, 0x16))) {
+    if (FAILED(this->keyboard->SetCooperativeLevel(g_Supervisor.mainWindow, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND | DISCL_NOWINKEY))) {
         if (this->keyboard != NULL) {
             this->keyboard->Release();
             this->keyboard = NULL;
         }
-        this->ReleaseDirectInput();
-        g_WswErrorCtx.Log("DirectInput SetCooperativeLevel \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
+        reinterpret_cast<SpComHolder *>(this)->Release0C();
+        g_GameErrorContext.Log("DirectInput SetCooperativeLevel \x82\xaa\x8eg\x97p\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
         return -1;
     }
     this->keyboard->Acquire();
-    g_WswErrorCtx.Log("DirectInput \x82\xcd\x90\xb3\x8f\xed\x82\xc9\x8f\x89\x8a\xfa\x89\xbb\x82\xb3\x82\xea\x82\xdc\x82\xb5\x82\xbd\r\n");
-    this->dinput->EnumDevices(4, (void *)WswEnumJoysticksCb, NULL, 1);
+    g_GameErrorContext.Log("DirectInput \x82\xcd\x90\xb3\x8f\xed\x82\xc9\x8f\x89\x8a\xfa\x89\xbb\x82\xb3\x82\xea\x82\xdc\x82\xb5\x82\xbd\r\n");
+    this->dinput->EnumDevices(DI8DEVCLASS_GAMECTRL, (void *)CsdEnumJoysticksCb, NULL, DIEDFL_ATTACHEDONLY);
     if (this->pad != NULL) {
-        this->pad->SetDataFormat(g_WswDfDIJoystick2);
-        this->pad->SetCooperativeLevel(g_WswHwnd, 0x0a);
+        this->pad->SetDataFormat(&c_dfDIJoystick2);
+        this->pad->SetCooperativeLevel(g_Supervisor.mainWindow, DISCL_NONEXCLUSIVE | DISCL_BACKGROUND);
         g_WswDiDevCaps[0] = 0x2c;
         this->pad->GetCapabilities(g_WswDiDevCaps);
-        g_WswPadAxisCount = 0;
-        this->pad->EnumObjects((void *)WswEnumObjectsCb, NULL, 0);
-        g_WswErrorCtx.Log("\x97L\x8c\xf8\x82\xc8\x83p\x83" "b\x83h\x82\xf0\x94\xad\x8c\xa9\x82\xb5\x82\xdc\x82\xb5\x82\xbd\r\n");
+        g_CbjJoyIdx = 0;
+        reinterpret_cast<IDirectInputDevice8A *>(this->pad)->EnumObjects(
+            reinterpret_cast<LPDIENUMDEVICEOBJECTSCALLBACKA>(CbjEnumJoyAxisCb), NULL, 0);
+        g_GameErrorContext.Log("\x97L\x8c\xf8\x82\xc8\x83p\x83" "b\x83h\x82\xf0\x94\xad\x8c\xa9\x82\xb5\x82\xdc\x82\xb5\x82\xbd\r\n");
     }
     return 0;
+}
+
+namespace {
+struct InputPresenceFlags {
+    unsigned int otherLow : 10;
+    unsigned int keyboard : 1;
+    unsigned int joystick : 1;
+    unsigned int otherHigh : 20;
+};
+}
+
+void InitializeAppInput() {
+    WswInputSupervisor &input = reinterpret_cast<WswInputSupervisor &>(g_MpwSupervisor);
+    g_Supervisor.flags &= ~0xc00u;
+    input.InitDirectInput();
+    InputPresenceFlags &flags = reinterpret_cast<InputPresenceFlags &>(g_Supervisor.flags);
+    flags.keyboard = input.keyboard != NULL;
+    flags.joystick = input.pad != NULL;
 }
 
 } // namespace th128

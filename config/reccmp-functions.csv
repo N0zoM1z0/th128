@@ -1630,8 +1630,10 @@ LsShowCursorWrap,0x00455F40,function
 th128::ReadAppImageChecksum,0x00455F50,function
 WswResolveShortcut,0x00456050,function
 th128::Zc2ConfigDialogProc,0x00456190,function
+th128::WswInputSupervisor::InitDirectInput,0x00456330,function
 CsdEnumJoysticksCb,0x00456540,function
 CbjEnumJoyAxisCb,0x00456590,function
+th128::InitializeAppInput,0x00456620,function
 LsObj0C::Get0C,0x00456670,function
 LsObj0C::Zero0C,0x00456680,function
 LsObj0C::GetAddr0C,0x00456690,function

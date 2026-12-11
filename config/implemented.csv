@@ -1839,6 +1839,7 @@ th128::Ib1PollInputRaw
 th128::Ib1PollInputSlot
 th128::IbInterp<IbInt3>::Step
 th128::InitializeAppDevice
+th128::InitializeAppInput
 th128::InitializeAppViewport
 th128::InitializeEndingOwner
 th128::InitializeGuiResources
@@ -2102,6 +2103,7 @@ th128::UpdateTitleVmWithInterrupt2
 th128::UpdateTitleVmWithInterrupt3
 th128::UpdateWrappedPlayerOption
 th128::VmIdOwner68::DeleteVm
+th128::WswInputSupervisor::InitDirectInput
 th128::Zc10BuildRibbonU
 th128::Zc10BuildRibbonV
 th128::Zc10KillEnemiesInBox
