@@ -54,9 +54,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 ```
 
 - Preserve fetch `+0x8A`, marker scan `+0x140`, and shared advance `+0x27AF`.
-  Keep the first 17 correctly positioned case entries and the checked
-  opcode 97 (144 B, no remaining ordinary differences after rebasing) and
-  opcode 102 (238 B, two differences) slices.
+  Keep the first 17 positioned case entries and the two byte-checked
+  windows at `+0x236..+0x518` and `+0x1A9B..+0x284B` (738 B and 3,504 B,
+  with raw branches). Preserve the separately checked opcode 97 (144 B,
+  after rebasing) and opcode 102 (238 B, two differences) slices.
+  [Positioned window evidence](KNOWLEDGE_BASE.md#anm-update-has-two-long-positioned-windows-to-preserve).
 - The rewind/hold chain occupies `+0x538`, the target's completion slot.
   Completion already agrees over 53 B when rebased. C2 loop membership,
   not label order, moves both groups. The outside-switch trial put rewind

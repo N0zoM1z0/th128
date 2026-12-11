@@ -252,8 +252,11 @@ then reuses the duration/ratio slot through the easing call. The mode-8
 factor setup and post-call angle accumulation still differ. A second
 named expiration duration aligns the first three normalization calls but
 changes which stack slot owns the duration and shifts the rest of the
-function. None of the opcode 63/81 wait controls improved Update's field
-layout.
+function. Keeping one mutable progress value through easing and nesting
+all three normalizations produces a **58 B** matching return slice from
+`ShortestAngleDifference` through `RET` (target `+0x21B`, scratch `+0x212`,
+four calls). That scratch owner is only 588 B, so retain the shape as a
+control, not as the maintained body. [Tail comparisons](../.analysis/anm-g65/lanes-measure.log).
 
 Complete cold comparisons preserved Update (including both tables), Vec2
 scale and the exact integer step; the scoped dispatcher comparison was
@@ -266,6 +269,25 @@ cold Update context, 64 receipt-pinned relinks). No exact credit was added.
 [Dispatcher parity](../.analysis/anm-g65/dispatcher-parity.log) ·
 [Scoped replay](../.analysis/anm-g65/angle-scope.log) ·
 [Wait controls](../.analysis/anm-g65/wait-measure.log).
+
+## ANM Update has two long positioned windows to preserve
+
+JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`
+owner, `+0x236..+0x518` and `+0x1A9B..+0x284B` match for **738 B / 24
+fields** and **3,504 B / 103 fields**, respectively (ends exclusive).
+The proof leaves local branch bytes raw. This protects more than just the
+case destinations when changing rewind placement or the early wait path.
+[Raw window proof](../.analysis/anm-g65/window-proof.log) ·
+[Aligned residuals](../.analysis/anm-g65/update-aligned.log).
+
+The scale-Y path at `+0x284B` needs the global rate in ST(0) before the
+flag store. Naming the rate before the store recovers that order but adds
+an eight-byte x87 spill/reload pair and loses 25 positioned fields.
+Direct arithmetic and flag-order controls leave the wrong initial operand;
+changing the view output from `memcpy` to an object assignment displaces the
+later code, while using float arrays is neutral. No source change retained.
+[Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
+[Direct controls](../.analysis/anm-g65/direct-measure.log).
 
 ## ANM scale interpolation rounds each vector operation
 
