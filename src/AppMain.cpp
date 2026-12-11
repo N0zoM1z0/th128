@@ -93,10 +93,10 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     timeBeginPeriod(1);
     LsZero0Twice *startup = new LsZero0Twice;
     if (startup != 0) {
-        // The target has the same two observable stores as the nearby
-        // out-of-line LsZero0Twice::ZeroTwice at 0x004535A0.
         startup->v = 0;
         startup->v = 0;
+    } else {
+        startup = NULL;
     }
     g_Supervisor.flags |= 0x8000;
     g_AppStartupAllocation = startup;
