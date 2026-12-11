@@ -1677,11 +1677,15 @@ AnmVmUpdateWaitScan:
             fileIndex = firstIndex + (int)(randomValue % variantCount);
         }
 
-        AnmResource *fileResource = vm->resource;
+        AnmResource *fileResource;
         if (fileIndex < 0)
         {
             fileIndex = 0x139;
             fileResource = GetDefaultAnmResource();
+        }
+        else
+        {
+            fileResource = vm->resource;
         }
         BindAnmFile(fileResource, fileIndex);
         lastScriptFrame = timer070.current;

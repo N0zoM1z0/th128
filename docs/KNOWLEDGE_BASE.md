@@ -673,9 +673,34 @@ are still not exact; explicit sharing of mode 3's label tail did not help.
 
 ## ANM Update's VM register is decided by C2 coloring, not by the extent (2026-12-09)
 
-**Current state: 13,592/13,604 B, 59/460 positioned fields; not exact.**
+**Current state: 13,604/13,604 B, 185/460 positioned fields; not exact.**
 
-In the pinned VC10 RTM `/GL` Update link, reusing the strip segment count
+Opcode 102 (randomized file) reads the VM's current resource only in the
+nonnegative-index branch; the negative branch loads the default archive
+and index `0x139`. In the JP 1.00a / VC10 RTM `/GL` cold link this restores
+the **238 B** case and all ten case-relative field positions without
+changing either random-operand arm. Five ordinary bytes remain after
+checking the two bind paths and rebasing the fetch jump: EAX instead of
+ECX for `0x139`, the one-byte difference in the jump to the bind setup,
+and three register bytes in the final advance.
+
+The whole owner grows **13,592 → 13,604 B**. Both tables return to the
+target offsets; their destination counts improve **16 → 47 / 116** and
+**0 → 4 / 4**. Of 460 linked fields, 181 gain their target position and
+55 lose it; all 338 external identities survive. Opcode 97 keeps its
+checked five residual bytes. Naming the wait-timer values or reversing
+the lexical order of the stop/complete cases does not fix the wait layout.
+The strict owner now rejects the linked field positions, not the extent.
+All 167 affected exact units pass across 62 receipt-pinned contexts;
+Dispatch, Vec2 interpolation, Effect 10 update, keep-state binding, and
+VM-group draw retain their prior ordinary bytes and field identities.
+[Cold proof](../.analysis/anm-frontier-g62/g23-sprite-proof.log) ·
+[Scoped exact replay](../.analysis/anm-frontier-g62/g23-sprite-affected.log) ·
+[Dispatch parity](../.analysis/anm-frontier-g62/g23-sprite-dispatch-parity.log) ·
+[Other peers](../.analysis/anm-frontier-g62/g23-sprite-frontier-parity.log) ·
+[Source controls](../.analysis/anm-frontier-g62/g23-sprite-resource.log).
+
+In the preceding pinned VC10 RTM `/GL` Update link, reusing the strip segment count
 for the later pair loop improves the positioned census from 4 to 59 without
 changing the owner extent or losing any of the 338 external identities.
 Earlier opcode 97 becomes 144 B, matching the target length, and its
