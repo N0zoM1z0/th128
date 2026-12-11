@@ -12444,6 +12444,29 @@ on the two score exits, rank loads and scalar spill placement next.
 [Slice and peer checks](../.analysis/item-g40/cold-proof.log) ·
 [Controls](../.analysis/item-g40/continuation-proof.log).
 
+The item kind-8 case reads `0x004B4D34` at both `0x00428B7F` (rank
+comparison) and `0x00428BBC` (reward argument); the current link retains
+only one read for those uses. The target writer is the **1,485 B** player
+initializer at `0x0043A550`, called directly only by the exact
+`EbaCreatePlayer`. It publishes the product of the loaded shot data's
+`+0x20` and `+0x24` at `0x0043A6C3`, after setting `+0x24` to 100;
+`0x0043A6D2` publishes the latter to `0x004B4D38`. This proves both
+words are mutable player state, not constants. It does not show why the
+original compiler kept two item loads. `EbaInitPlayer` in the old factory
+probe is only an anchor; do not treat it as a provider.
+
+The initializer has a stdcall stack receiver and 43 candidate fields
+from a complete linear decode. It selects `pl00..02.anm` by character
+and one of six `pl0[0-2][ab].sht` paths by character and shot type, or
+consumes the saved shot pointer. It registers the real update/draw
+callbacks at priorities `0x11/0x19`, initializes two ANM VMs, four
+timers and four bounds (including those consumed by item calc). Start
+with the target operands: decompilation drops the private-register
+arguments to preload and the shot loader.
+[Rank xrefs](../.analysis/item-g40/rank-xrefs.txt) ·
+[Initializer operands](../.analysis/item-g40/player-init-census.txt) ·
+[Tables](../.analysis/item-g40/player-init-values.txt).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
