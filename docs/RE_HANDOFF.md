@@ -117,6 +117,11 @@ identities. Preserve the `0x10` frame and the pan/indicator windows;
 recover the sound receiver ABI and gauge reloads. Its real combined
 context restores the 103 B ANM stop callee and grows movement to 1,612 B.
 [Notes](KNOWLEDGE_BASE.md#the-player-active-system-binds-the-freeze-gauge-text-and-sound-paths).
+`player-shared-system` (`0x0043F760`) is **996/1,164 B** with **39/43**
+identities and all four case destinations already positioned. Keep the
+21 B callback and 63 B lookup while restoring four direct culling tests,
+the GS frame and the secondary-VM publication path.
+[Notes](KNOWLEDGE_BASE.md#the-player-shared-update-owns-the-shot-culling-table-and-256-slot-loop).
 
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and

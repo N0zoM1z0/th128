@@ -12624,6 +12624,45 @@ adopted Active source update rather than cold-building it in isolation.
 [Fire entry](../.analysis/player-active-g42/forms-proof.log) ·
 [Text store proof](../.analysis/player-active-g42/scale-order-proof.log).
 
+### The player shared update owns the shot culling table and 256-slot loop
+
+JP v1.00a / VC10 RTM `/GL`, `player-shared-system` at `0x0043F760`.
+The **1,164 B** extent ends with a NOP and four DWORD case destinations
+(`+0x18F`, `+0x1A4`, `+0x1BB`, `+0x1BB`). Both original calls at
+`0x0043C000` and `0x0043C1A6` pass the player on the stack. The function
+clears EAX before its GS check and `RET 4`. The combined candidate
+update reaches the real provider but merges those two calls; the
+standalone update keeps normalized parity after the declaration change.
+
+[`PlayerShotPool.hpp`](../src/PlayerShotPool.hpp) keeps the private shot
+view separate from shared player layout. Each `0x78`-byte slot has a
+`ZunTimer`, `CoreMotionState` at `+0x14`, state at `+0x48`, two VM IDs,
+and a shot definition at `+0x74`. Its update callback comes from
+record `+0x28` and receives the global player and current slot. Kind 2
+skips corner culling. For other kinds, age must reach 10 and all four
+corners must be outside the ordered `128..512` / `16..464` viewport;
+kind 3 retains shots with `-224 < x < 224` and `y >= -64`.
+
+The initial cold body is **996/1,164 B**, with **39/43** target field
+identities and nine positioned. All four switch destinations are at
+target coordinates even though the table moved to `+0x3D4`. The whole
+21 B callback and 63 B primary lookup agree after checking their fields;
+the polar and radial branches differ only at two temporary stack lanes
+each. Three culling predicates remain outlined. Mode 1, the polar leaf,
+VM getter and deletion helper agree in this support link; the mode-0
+and position-step owners still have major differences. The strict extent
+gate rejects the new owner. No exact credit from the slices or supports.
+The return declaration change cold-replayed four exact units in the one
+affected context. Receipt-checked private relinks of the initializer,
+movement and active owners found full parity without refreshing their
+canonical cold receipts.
+[Target review](../.analysis/player-shared-g44/review.txt) ·
+[Cold census and slices](../.analysis/player-shared-g44/cold-slices.log) ·
+[Provider comparison](../.analysis/player-shared-g44/providers.log) ·
+[Actual caller](../.analysis/player-shared-g44/caller.log) ·
+[Exact replay](../.analysis/player-shared-g44/exact-cold.log) ·
+[Frontier parity](../.analysis/player-shared-g44/frontier-parity.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

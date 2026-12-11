@@ -38513,6 +38513,64 @@ target_address = 0x0043E3C0
 size = 18
 linkages = []
 
+[units.player-shared-system]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerSharedSystem.cpp"
+support_sources = ["probes/player-update-context.cpp", "src/PlayerUpdate.cpp", "src/PlayerMovement.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/AnmVmView.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp"]
+output_dir = "build/match-linked/PlayerSharedSystem"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerUpdateProbe@0"
+functions = ["th128::UpdatePlayerSharedSystem"]
+symbol = "?UpdatePlayerSharedSystem@th128@@YGHPAUPlayerUpdateState@1@@Z"
+target_address = 0x0043F760
+size = 1164
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x4b01f4 },
+  { offset = 0x4a, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
+  { offset = 0x5e, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x75, type = "REL32", symbol = "?FromPolar@CoreFloat2@@QAEXMM@Z", target = 0x46c1f0 },
+  { offset = 0x86, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x95, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0xa6, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0xaf, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
+  { offset = 0xbf, type = "REL32", symbol = "?StepPosition@CoreMotionState@@QAEXXZ", target = 0x46ae80 },
+  { offset = 0xd2, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0xee, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0x121, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0x12d, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x467420 },
+  { offset = 0x18b, type = "DIR32", local = true, target = 0x43fbdc },
+  { offset = 0x19e, type = "REL32", symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z", target = 0x45f110 },
+  { offset = 0x1b5, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x45fad0 },
+  { offset = 0x1c9, type = "REL32", symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z", target = 0x45f610 },
+  { offset = 0x1e2, type = "DIR32", symbol = "__real@43000000", target = 0x4a66a0 },
+  { offset = 0x1f4, type = "DIR32", symbol = "__real@44000000", target = 0x4a6770 },
+  { offset = 0x200, type = "DIR32", symbol = "__real@41800000", target = 0x4a6760 },
+  { offset = 0x21b, type = "DIR32", symbol = "__real@407d000000000000", target = 0x4a6768 },
+  { offset = 0x230, type = "DIR32", symbol = "__real@41800000", target = 0x4a6760 },
+  { offset = 0x236, type = "DIR32", symbol = "__real@44000000", target = 0x4a6770 },
+  { offset = 0x26b, type = "DIR32", symbol = "__real@407d000000000000", target = 0x4a6768 },
+  { offset = 0x28a, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a65f8 },
+  { offset = 0x292, type = "DIR32", symbol = "__real@4068000000000000", target = 0x4a65d8 },
+  { offset = 0x2a5, type = "DIR32", symbol = "__real@4030000000000000", target = 0x4a6610 },
+  { offset = 0x2c7, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x4d2e50 },
+  { offset = 0x2cd, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x467420 },
+  { offset = 0x30d, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x4a6698 },
+  { offset = 0x31e, type = "DIR32", symbol = "__real@3f8147ae", target = 0x4a6694 },
+  { offset = 0x335, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x4a6588 },
+  { offset = 0x34f, type = "DIR32", symbol = "__real@407d000000000000", target = 0x4a6768 },
+  { offset = 0x3d2, type = "DIR32", symbol = "__real@c06c000000000000", target = 0x4a6878 },
+  { offset = 0x3e1, type = "DIR32", symbol = "__real@406c000000000000", target = 0x4a6870 },
+  { offset = 0x3ee, type = "DIR32", symbol = "__real@c2800000", target = 0x4a6868 },
+  { offset = 0x404, type = "REL32", symbol = "?DeleteVmByIdPtr@AnmHelpers@@YGXPAUAnmId@@@Z", target = 0x4679b0 },
+  { offset = 0x447, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x471, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
+  { offset = 0x47c, type = "DIR32", local = true, target = 0x43f8ef },
+  { offset = 0x480, type = "DIR32", local = true, target = 0x43f904 },
+  { offset = 0x484, type = "DIR32", local = true, target = 0x43f91b },
+  { offset = 0x488, type = "DIR32", local = true, target = 0x43f91b },
+]
+
 [units.player-active-system]
 frontier = true
 artifact_kind = "linked-pe"
@@ -38745,7 +38803,7 @@ linkages = [
   { offset = 2367, type = "DIR32", symbol = "?g_PlayerUpdateGame@th128@@3UGtGlobalsObj@@A", target = 0x004B4CC0, addend = 112 },
   { offset = 2386, type = "DIR32", symbol = "?g_PlayerUpdateGame@th128@@3UGtGlobalsObj@@A", target = 0x004B4CC0, addend = 112 },
   { offset = 2427, type = "REL32", symbol = "?UpdatePlayerActiveSystem@th128@@YGHPAUPlayerUpdateState@1@@Z", target = 0x0043F1B0 },
-  { offset = 2433, type = "REL32", symbol = "?UpdatePlayerSharedSystem@th128@@YGXPAUPlayerUpdateState@1@@Z", target = 0x0043F760 },
+  { offset = 2433, type = "REL32", symbol = "?UpdatePlayerSharedSystem@th128@@YGHPAUPlayerUpdateState@1@@Z", target = 0x0043F760 },
   { offset = 2465, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 2508, type = "DIR32", symbol = "__real@bf800000", target = 0x004A6688 },
   { offset = 2616, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68, addend = 32 },
@@ -38755,7 +38813,7 @@ linkages = [
   { offset = 2704, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68, addend = 32 },
   { offset = 2715, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68, addend = 80 },
   { offset = 2739, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 2855, type = "REL32", symbol = "?UpdatePlayerSharedSystem@th128@@YGXPAUPlayerUpdateState@1@@Z", target = 0x0043F760 },
+  { offset = 2855, type = "REL32", symbol = "?UpdatePlayerSharedSystem@th128@@YGHPAUPlayerUpdateState@1@@Z", target = 0x0043F760 },
   { offset = 2876, type = "DIR32", local = true, target = 0x0043B6A2 },
   { offset = 2880, type = "DIR32", local = true, target = 0x0043B784 },
   { offset = 2884, type = "DIR32", local = true, target = 0x0043B862 },

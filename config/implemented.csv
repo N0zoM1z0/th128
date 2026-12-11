@@ -2070,6 +2070,7 @@ th128::UpdateHelpVmWithInterrupt2
 th128::UpdateHelpVmWithInterrupt3
 th128::UpdateOrbitingPlayerOption
 th128::UpdatePlayerActiveSystem
+th128::UpdatePlayerSharedSystem
 th128::UpdatePlayerState
 th128::UpdateTitleKeyLabels
 th128::UpdateTitleMode1
