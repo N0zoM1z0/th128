@@ -741,6 +741,38 @@ the timer argument copy.
 [Rewind-only fetch](../.analysis/anm-g26/rewind-fetch-separate.cases) ·
 [Timer copies](../.analysis/anm-g26/wait-timers-compare.log).
 
+### ANM loop syntax does not explain the displaced rewind
+
+JP v1.00a / VC10 RTM `/GL`: the current `anm-vm-update-frame` cold
+receipt includes the exact Effect 10 callback. `AnmVm::Update` retains its
+complete 13,604 B, all 460 linked-field identities, and all local branch
+and table destinations from the preceding link. The 607 B Vec2 step also
+retains full parity. Neither is exact; both strict runs reject the
+exhaustive field positions.
+
+Replacing the top-tested `while` with a bottom-tested `do` and an initial
+jump to the test preserves the whole Update artifact after rebasing.
+An explicit failure branch instead gives **13,588 B**, **463** fields and
+only **one** positioned field. Starting with the shared advance yields
+**13,116 B**, also with one positioned field. Duplicating the completion
+return in C++ keeps 236 positions but does not move completion ahead of
+rewind. Named resource/index choices in opcode 102 either preserve its
+two ordinary residuals or lose at least 171 positions; capturing the hold
+rate by value loses 182. The maintained source is unchanged.
+
+In the current cold build, opcodes **72/73/74/85/89/111** match their
+complete case-relative slices (**35/41/40/43/21/53 B**), after confirming
+the one integer-resolver identity and each outgoing edge. Opcode 89's
+apparent byte difference is just the displacement from an arm two bytes
+late to the matching state-writeback block at `+0x27A9`, not a mask or
+arithmetic error. Only opcode 85 of this group has its case entry at the
+right position. [Cold parity](../.analysis/anm-g38/full-cold-parity.log) ·
+[Loop controls](../.analysis/anm-g38/forms-proof.log) ·
+[Operand controls](../.analysis/anm-g38/file-proof.log) ·
+[Flag-slice proof](../.analysis/anm-g38/flag-proof.log).
+
+### The rewind and hold instructions are mostly correct in the wrong place
+
 The relocated completion group already agrees over all **53 B** after
 checking the speed-global and cookie-call fields. All three switch
 entries and the early-return edges from the empty script and callback

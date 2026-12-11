@@ -40,8 +40,9 @@ layout, **not** the extent.
   ESI/EDX after `ZunTimer::Add`, not EAX/ECX. Moving rewind outside the
   switch moves it near `+0xE66`, but splits off the 100 B hold path and
   pushes completion to the end. The [C2 trace](../.analysis/anm-g26/g26-loop-members.log)
-  shows the compactor moving both groups; vary loop membership rather
-  than just labels. [Blocks and edges](../.analysis/anm-g29/blocks.log).
+  shows the compactor moving both groups. A bottom-tested loop is
+  byte-neutral; an explicit frame-failure branch regresses the layout.
+  [Latest cold proof and controls](KNOWLEDGE_BASE.md#anm-loop-syntax-does-not-explain-the-displaced-rewind).
 - Recover ESI for strip mode, then EBX for the count-to-vertex-cursor
   handoff. A late pair-relative cursor gives the first two roles but not
   the handoff. The pre-checkpoint trace separates this from the temporary
@@ -63,7 +64,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit "$unit"
 ```
 
 [Update findings](KNOWLEDGE_BASE.md#anm-updates-vm-register-is-decided-by-c2-coloring-not-by-the-extent-2026-12-09) ·
-[Latest cold byte proof](../.analysis/anm-g25/selected-proof.log) ·
+[Latest cold byte proof](../.analysis/anm-g38/full-cold-parity.log) ·
 [C2 work kit](../.analysis/anm-update-ra/README.md) ·
 [167 affected exact passes](../.analysis/anm-g25/affected-summary.log).
 
@@ -89,11 +90,18 @@ that the corresponding canonical receipt is current.
 | `anm-build-projected-sprite` | **945/1,171 B**, 22 field identities; preserve the common translated world matrix and both original `FSINCOS` sequences. Local 8-byte alignment and corner x87 order remain. [Evidence](KNOWLEDGE_BASE.md#projected-sprite-both-projections-use-the-translated-world-matrix). |
 | `bullet-ex-process-commands` / `card-effect-manager-update` | EX **3,796/3,680 B** in a private `BulletCommands` link; recover alignment and the two distinct turn normalizations. Card update **4,384/4,540 B** in a private link; no complete canonical family. Keep the four radius checks, 18 grid calls, and the 81 B reload latch. [Bullet](../.analysis/bullet-ex-dispatch/NEXT.md) · [Card](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07). |
 
-The Effect 10 exact cohort has a current cold receipt. The interpreter's
-receipt is stale after the Effect 10 source change; a paired relink keeps
-all of its ordinary bytes and field identities. Enemy GetIntVar, ECL Run,
+The Effect 10 exact cohort and the interpreter now have current cold
+receipts. The interpreter retains full parity with its previous link,
+but strict comparison still rejects the target field layout. Enemy GetIntVar, ECL Run,
 the dialogue interpreter, pause Tick, and both title replay draws passed
 receipt checks at their last handoff. Rebuild only the context you select.
+The largest remaining unmapped authored candidate is the item-manager
+update at `0x00428610` (**2,824 B**). It visits 716 slots of stride
+`0xA40`, ticks both embedded ANM VMs and owns a nine-entry pickup table.
+Its sole direct caller is the item calc hook at `0x0042938B`.
+[Attested extent](../.analysis/item-g38/code.txt) ·
+[Callers](../.analysis/item-g38/refs.txt).
+
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and
 [checkpoint notes](RE_CHECKPOINT_NOTES.md), not the old handoff totals.
