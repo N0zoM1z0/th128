@@ -1879,6 +1879,7 @@ th128::Ow19PairDraw
 th128::Ow20CurveInterval::Sample
 th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserInfinite::Slot03
+th128::Ow20LaserThreeVm::CancelInBox
 th128::Ow20LaserThreeVm::Slot03
 th128::Ow20LaserThreeVm::Slot04
 th128::Ow20LaserTwoVm::Slot01

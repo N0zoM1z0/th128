@@ -1057,7 +1057,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042BB10,0x0042C041,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042BB10..0x0042C041 (1330 bytes) ends with ret; then padding-then-start 0x0042C050
 0x0042C050,0x0042C16C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C050..0x0042C16C (285 bytes) ends with ret; then padding-then-start 0x0042C170
 0x0042C170,0x0042C172,reviewed,high,LmRet0_42C170-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
-0x0042C180,0x0042C86C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C180..0x0042C86C (1773 bytes) ends with jmp; then padding-then-start 0x0042C870; 1 filler hole(s)
+0x0042C180,0x0042C86C,reviewed,high,laser-line-cancel-box-boundary,"Complete 1773-byte span, including the alignment filler; incoming line vtable slot 8 at 0x004A2C3C, no external interior entry and no owned dispatch table."
 0x0042C870,0x0042CD86,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C870..0x0042CD86 (1303 bytes) ends with ret; then padding-then-start 0x0042CD90
 0x0042CD90,0x0042D308,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042CD90..0x0042D308 (1401 bytes) ends with jmp; then padding-then-start 0x0042D310
 0x0042D310,0x0042D427,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D310..0x0042D427 (280 bytes) ends with ret; then padding-then-start 0x0042D430

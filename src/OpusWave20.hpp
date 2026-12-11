@@ -106,6 +106,11 @@ struct Ow20LaserThreeVm : LfbLaserBase {
     virtual void Slot01();
     virtual int Slot03(const void *packet);
     virtual int Slot04();
+    virtual int Slot05();
+    virtual int Slot06();
+    virtual int Slot07(int unused, int skipProtected);
+    virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
+        float angle, int unused, int skipProtected); // Slot 8 (0x004A2C3C)
 };
 
 struct Ow20LaserInfinite : LfbLaserBase {

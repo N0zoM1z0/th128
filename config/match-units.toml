@@ -42649,7 +42649,8 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserLineFrame.cpp"
-support_sources = ["probes/laser-line-frame-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/ZunTimer.cpp", "src/EnemyCollision.cpp", "src/PlayerGraze.cpp", "src/AnmVmScript.cpp"]
+support_sources = ["probes/laser-line-frame-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/ZunTimer.cpp", "src/EnemyCollision.cpp", "src/PlayerGraze.cpp", "src/AnmVmScript.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AngleMath.cpp", "src/EnemyDeath.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/AnmVmCtor.cpp"]
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
 entry = "LaserLineFrameProbe@4"
 output_dir = "build/match-linked/LaserLineFrame"
@@ -44733,6 +44734,56 @@ linkages = [
   { offset = 91, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 118, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
   { offset = 129, type = "REL32", symbol = "?Increment@ZunTimer@@QAEXXZ", target = 0x00402AC0 },
+]
+
+[units.laser-line-cancel-box]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserLineFrame.cpp"
+support_sources = ["probes/laser-line-frame-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/ZunTimer.cpp", "src/EnemyCollision.cpp", "src/PlayerGraze.cpp", "src/AnmVmScript.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AngleMath.cpp", "src/EnemyDeath.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/AnmVmCtor.cpp"]
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "LaserLineFrameProbe@4"
+output_dir = "build/match-linked/LaserLineFrame"
+functions = ["th128::Ow20LaserThreeVm::CancelInBox"]
+symbol = "?CancelInBox@Ow20LaserThreeVm@th128@@UAEHPBUZunVec3@@0MHH@Z"
+target_address = 0x0042C180
+size = 1773
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 75, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 90, type = "DIR32", symbol = "__real@41000000", target = 0x004A674C },
+  { offset = 145, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 185, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 206, type = "REL32", symbol = "__CIcos", target = 0x004902C0 },
+  { offset = 273, type = "DIR32", symbol = "__real@41000000", target = 0x004A674C },
+  { offset = 299, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 312, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 324, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 412, type = "DIR32", symbol = "__real@41000000", target = 0x004A674C },
+  { offset = 427, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 478, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 529, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 712, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 752, type = "REL32", symbol = "?Create@EnemyWorldAnimationResource@th128@@QAE?AUAnmId@@HHPBUCoreFloat3@@@Z", target = 0x00407EC0 },
+  { offset = 759, type = "REL32", symbol = "?ResolveVmIdPtr@AnmHelpers@@YGPAUAnmVm@@PAUAnmId@@@Z", target = 0x00467780 },
+  { offset = 773, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 813, type = "REL32", symbol = "?Create@EnemyWorldAnimationResource@th128@@QAE?AUAnmId@@HHPBUCoreFloat3@@@Z", target = 0x00407EC0 },
+  { offset = 824, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 829, type = "REL32", symbol = "?GetVmById@AnmManager@@QAEPAUAnmVm@@UAnmId@@@Z", target = 0x00467420 },
+  { offset = 843, type = "DIR32", symbol = "?g_CardEffectResources@@3PAUCardEffectResourceView@@A", target = 0x004B8930 },
+  { offset = 883, type = "REL32", symbol = "?Create@EnemyWorldAnimationResource@th128@@QAE?AUAnmId@@HHPBUCoreFloat3@@@Z", target = 0x00407EC0 },
+  { offset = 989, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 1007, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004A6678 },
+  { offset = 1068, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 1080, type = "DIR32", symbol = "__real@41c00000", target = 0x004A66E8 },
+  { offset = 1264, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 1343, type = "DIR32", symbol = "?g_GlwLaserMgr@th128@@3PAUGlwLaserMgr@1@A", target = 0x004B8A60 },
+  { offset = 1351, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 1669, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 1681, type = "REL32", symbol = "??0Ow20LaserThreeVm@th128@@QAE@XZ", target = 0x0042A500 },
+  { offset = 1740, type = "DIR32", symbol = "__real@41c00000", target = 0x004A66E8 },
+  { offset = 1746, type = "DIR32", symbol = "?g_GlwLaserMgr@th128@@3PAUGlwLaserMgr@1@A", target = 0x004B8A60 },
 ]
 
 [units.laser-line-burst-step]

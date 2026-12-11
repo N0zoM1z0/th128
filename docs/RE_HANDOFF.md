@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
-The latest reconstruction checkpoint is local commit `578c67a`: device setup
-now has a real provider, and `app-device-viewport` is exact (99 B, 11 fields).
-[Progress](PROGRESS.md) is generated from the canonical ledgers; neither the
-complete function inventory nor a native linked/runtime-tested product is proven.
+The line-laser box-cancel owner now has maintained source and a complete
+comparison contract. Its polar helper `ZunVec3::SetPolarXY` is exact (32 B);
+the box-cancel and frame owners remain frontiers. [Progress](PROGRESS.md) is
+generated from the canonical ledgers. Neither the complete inventory nor a
+native linked/runtime-tested product is proven.
 
 ## Resume a private checkout
 
@@ -20,8 +21,10 @@ scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
 Preserve the pre-existing changes to `probes/ecl-vm-run-context.cpp` and
-`resources/progress.svg` and the untracked `src/` and `probes/` drafts.
-The maintained ECL runner probe is `probes/ecl-run-caller-context.cpp`.
+the untracked `src/` and `probes/` drafts. The former local SVG is backed up
+at `.analysis/laser-line-cancel-g53/progress-before-refresh.svg`; the README
+shows the ledger-generated `resources/progress.svg`. The maintained ECL
+runner probe is `probes/ecl-run-caller-context.cpp`.
 Stage explicit paths. Keep Wine and Ghidra work serial and use this game's
 isolated [shared tools](SHARED_TOOLS.md).
 
@@ -59,21 +62,26 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 [C2 work kit](../.analysis/anm-update-ra/README.md) ·
 [Cold parity](../.analysis/anm-g38/full-cold-parity.log).
 
-### Largest reviewed candidate without maintained source: line laser box cancellation
+### Current laser frontier: `Ow20LaserThreeVm::CancelInBox`
 
-`0x0042C180` is a **1,773 B** slot-8 owner, reached via the line-laser
-vtable entry `0x004A2C3C`. Work from the existing
-[private draft and comparison](../.analysis/laser-line-cancel-box/NEXT.md),
-not from a fresh pseudocode transcription. The prior private link produced
-1,713 B with 34 fields by count, three positioned; it has no exact credit.
-The [target observations](KNOWLEDGE_BASE.md#infinite-laser-box-cancel-surviving-runs-become-line-lasers)
-include the rectangle sampler and surviving-run split. The latest
-[local xrefs](../.analysis/bullet-2c180-g52/xrefs.txt) and
-[complete span](../.analysis/bullet-2c180-g52/target.asm) also show ECX,
-`RET 0x14`, an unread fourth stack argument, and the canceled-sample count
-returned in EAX (zero on the protected exit). Keep the real slot-8 caller
-in `src/LaserLineFrame.cpp` and avoid altering shared vtable declarations
-just to link a probe.
+`0x0042C180` (`src/LaserLineFrame.cpp`) is **1,778/1,773 B**, with **34/34**
+field identities in order and **3/34** positioned. The strict Oracle rejects
+its extent. The same cold link includes the real frame caller (slot 8),
+constructor and ECX polar provider. Resume with:
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+```
+
+Keep the shared low/middle effect check, the 0x4D4 frame and the whole
+0x354-byte clone. A per-use packet view restores `[edi+0x5E8]` color loads
+and the target's in-loop packet address, but moves fields farther from
+their target positions. A positive length test fixes the leading-cut
+fall-through without fixing shared-epilogue placement. Use the retained
+controls to isolate that exit from the run scan rather than chasing extent.
+All 16 affected exact consumers passed; the two line owners are frontiers.
+[Findings](KNOWLEDGE_BASE.md#line-laser-box-cancel-keeps-the-first-surviving-run) ·
+[Cold owner report](../.analysis/laser-line-cancel-g53/line-report.log).
 
 ### Continue the startup checkpoint
 

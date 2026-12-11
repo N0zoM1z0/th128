@@ -15849,8 +15849,11 @@ and member-scale trial instead emits **1,559 B** for slot 8 and **860 B**
 for slot 4. Neither control passes the Oracle or changes the maintained
 graph. [Loop-head diagnostic](../.analysis/laser-infinite-cancel-box-loop-head/relink.log).
 
-Line slot 8 (`0x0042C180`, **1,773 B**, **34 fields**) uses the same
-midpoint sampler but a different split policy. All hits mark byte `+0x7C`.
+### Line laser box cancel keeps the first surviving run
+
+JP v1.00a / VC10 RTM `/GL`, line slot 8 (`0x0042C180`, **1,773 B**, **34
+fields**) uses the same midpoint sampler but a different split policy.
+All hits mark byte `+0x7C`.
 Leading hits advance the original origin and reduce its current length;
 above 24 the new length also becomes its growth target and the removed
 distance is stored at `+0x78`. A later hole clips the first surviving
@@ -15878,6 +15881,34 @@ count at `+0x5D4` to 256, and clamps the new ID at `+0x5D8` to at least
 maintained source or ledger.
 [Target xrefs](../.analysis/bullet-2c180-g52/xrefs.txt) ·
 [Full target span](../.analysis/bullet-2c180-g52/target.asm).
+
+The maintained `src/LaserLineFrame.cpp` now builds both the slot-4 caller
+and the real slot-8 owner. A cold link measures **1,778/1,773 B**, all
+**34 field identities in order**, three correctly positioned, and a
+`0x4D4` frame on both sides. The box rotation's in-place XY definition
+with `sinf`/`cosf` schedules the products before `NormalizeAngle`; plain
+separate results moved them past `SetPolarXY`. Preserving the returned
+ID temporary and inlining the two checks restores the shared
+`GetVmById` call. The real polar provider uses ECX at both calls; linking
+the base constructor also restores the allocation-to-constructor EAX
+handoff. The frame is **1,311/1,330 B**, **40/41** identities, and still
+uses an indirect call through slot 8. The emitted line vtable prefix was
+checked, not its unmodeled later slots or native runtime behavior.
+
+Do not optimize for extent alone: the target reloads the complete receiver
+and forms the packet address inside the clone loop. A packet accessor at
+each use recovers both, and reads all three colors via `[edi+0x5E8]` instead
+of a precomputed packet pointer. It shifts other blocks, giving 1,787 B
+with only one positioned field. A positive test for the shortened length
+puts the successful stores on the target fall-through edge, but still
+places the shared epilogue ahead of the run scan. Combining the two changes
+produces 1,783 B; neither trial is retained. The canonical pair rejects on
+complete extent; all 16 existing exact consumers of the vtable header
+passed their scoped cold replay.
+[Cold report](../.analysis/laser-line-cancel-g53/line-report.log) ·
+[Strict results](../.analysis/laser-line-cancel-g53/line-oracle.log) ·
+[Consumer replay](../.analysis/laser-line-cancel-g53/line-affected-replay.log) ·
+[Packet and exit controls](../.analysis/laser-line-cancel-g53/next-forms.log).
 
 ### Line laser frame: the growth threshold and travel cap are distinct
 
