@@ -12685,6 +12685,18 @@ without moving the already positioned cases.
 [Provider parity](../.analysis/player-shared-g44/direct-peers.log) ·
 [Caller parity](../.analysis/player-shared-g44/direct-caller-parity.log).
 
+Read Y/Z directly from the shot, leaving X on the motion reference. VC10
+then uses the target's `EDI-8` and `EDI-4` operands: the primary VM position
+publication now matches all **54 B** at `+0x286`, including three fields.
+The secondary stores gain the same member operands, but their path remains
+misplaced. Only eight operand bytes changed in the complete owner; the
+2,808 B caller and eight support owners retain normalized parity. Moving the
+secondary block to a source label, making kind-3 retention explicit, or
+using four individual arrays did not change the emitted layout.
+[Publication proof](../.analysis/player-shared-g45/yz-cold-proof.log) ·
+[Parity](../.analysis/player-shared-g45/yz-peers.log) ·
+[Layout controls](../.analysis/player-shared-g45/tail-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

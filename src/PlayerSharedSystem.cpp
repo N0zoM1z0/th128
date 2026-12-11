@@ -98,14 +98,14 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
         }
 
         vm->position.x = (float)(motion.pos.x + 128.0 + 192.0);
-        vm->position.y = (float)(motion.pos.y + 16.0);
-        vm->position.z = motion.pos.z;
+        vm->position.y = (float)(shot->motion.pos.y + 16.0);
+        vm->position.z = shot->motion.pos.z;
         if (shot->secondaryVm.id != 0) {
             AnmVm *other = g_AnmManager->GetVmById(shot->secondaryVm);
             if (other != 0) {
                 other->position.x = (float)(motion.pos.x + 128.0 + 192.0);
-                other->position.y = (float)(motion.pos.y + 16.0);
-                other->position.z = motion.pos.z;
+                other->position.y = (float)(shot->motion.pos.y + 16.0);
+                other->position.z = shot->motion.pos.z;
             } else {
                 shot->secondaryVm.id = 0;
             }

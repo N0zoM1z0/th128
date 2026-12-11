@@ -119,8 +119,9 @@ context restores the 103 B ANM stop callee and grows movement to 1,612 B.
 [Notes](KNOWLEDGE_BASE.md#the-player-active-system-binds-the-freeze-gauge-text-and-sound-paths).
 `player-shared-system` (`0x0043F760`) is **1,164/1,164 B** with all **43**
 identities, **24** positioned, and the complete table at `+0x47C`.
-Keep the callback, motion, lookup and age spans. Recover the GS frame
-(`0x4C` instead of `0x50`) and the late culling/publication layout.
+Keep the callback, motion, lookup and age spans, and the 54 B primary VM
+position publication at `+0x286`. Recover the GS frame (`0x4C` instead of
+`0x50`) and the late culling/secondary publication layout.
 [Notes](KNOWLEDGE_BASE.md#the-player-shared-update-owns-the-shot-culling-table-and-256-slot-loop).
 
 The former unstarted-function census and smaller leads are historical:
