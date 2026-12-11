@@ -210,13 +210,14 @@ __declspec(noinline) float EclRunInterpScalar(EclRunInterp *interp) {
 
     // The target rounds the timer ratio before evaluating Hermite terms.
     const float t = static_cast<float>(EclScalarTimer(*interp).currentF / (double)interp->duration);
-    const double u = t;
     if (mode == 8) {
-        const double minusOne = u - 1.0;
-        const float goalWeight = (float)(u * u * (3.0 - (u + u)));
-        const float startWeight = (float)(minusOne * minusOne * (u + u + 1.0));
-        const float startTangent = (float)((1.0 - u) * (1.0 - u) * u);
-        const float goalTangent = (float)(minusOne * u * u);
+        const double minusOne = t - 1.0;
+        const double twice = (double)t + t;
+        const double oneMinus = 1.0 - t;
+        const float goalWeight = (float)((t * t) * (3.0 - twice));
+        const float startWeight = (float)((minusOne * minusOne) * (twice + 1.0));
+        const float startTangent = (float)(oneMinus * oneMinus * t);
+        const float goalTangent = (float)(minusOne * t * t);
         return goalWeight * interp->goal + startWeight * interp->start +
             startTangent * interp->vel1 + goalTangent * interp->vel2;
     }

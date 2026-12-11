@@ -2269,6 +2269,31 @@ units without altering the large dispatcher or Bullet EX owners.
 [Scoped replay](../.analysis/ecl-run-continuation/linear-scalar-ease-scope.log) ·
 [Consumer parity](../.analysis/ecl-run-continuation/linear-scalar-bounded-ease-consumer-parity.txt).
 
+### Scalar Hermite uses one rounded progress value in the ECL link
+
+JP TH128 v1.00a / VC10 RTM `/GL`: use the same binary32 ratio in the
+Hermite and ordinary paths of `EclRunInterpScalar` (`0x0040CCF0`).
+Naming `2*t`, `t-1`, and `1-t` keeps the rounded weights while changing
+their x87 lifetimes. At **332/332 B**, ordered instruction bytes improve
+from 285 to 297; with each image's four address slots cleared, ordinary
+coordinate differences fall from 123 to 118. The 119-byte prefix and
+24-byte return from `+0x134` still agree. The binary64 `3.0` slot remains
+at `+0xC7` (target `+0xCC`). The easing call is positioned but reaches
+the separately compiled ECL body, which still matches **728 B and all
+35 fields**. This is not scalar exactness or a unified easing owner.
+
+Moving the complement construction before the doubled ratio schedules some
+of the products closer, but shrinks the body to 326 B and puts the easing
+call six bytes early. Merely exchanging the product operands or naming the
+final sum does not advance the layout. All 23 scoped exact consumers pass;
+`Run` (7,125/7,453 B, all 180 fields and both tables) and `CallSub`
+retain their full contextual parity.
+
+[Cold scalar](../.analysis/ecl-scalar-g61/adopted-byte-census.log) ·
+[Easing](../.analysis/ecl-scalar-g61/adopted-ease.log) ·
+[Direct consumers](../.analysis/ecl-scalar-g61/scope.log) ·
+[Peer parity](../.analysis/ecl-scalar-g61/adopted-peer-parity.log).
+
 ## CallSub rotates the operand mask and shares the checked frame write
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `EclRunContext::CallSub` (`0x0046DE50`)

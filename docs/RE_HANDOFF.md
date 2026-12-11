@@ -129,6 +129,19 @@ frontiers.
 [Device evidence](KNOWLEDGE_BASE.md#device-startup-retains-the-display-mode-and-viewport-receiver) ·
 [WinMain evidence](KNOWLEDGE_BASE.md#winmain-keeps-the-aligned-frame-and-two-clock-samples).
 
+### ECL interpreter and transition helper
+
+The current real-caller link has `Run` at **7,125/7,453 B** (180 fields)
+and `CallSub` at **680/677 B** (five fields, three one byte late).
+The ECL scalar interpolation provider (`src/EclRunMath.cpp`) keeps the
+332 B extent and recovered prefix/return while reducing Hermite differences
+with one rounded progress value. Its `3.0` field remains five bytes early.
+For `CallSub`, taking a destination stack reference over the whole function
+shrinks it to 676 B but changes the exact async allocator. A late reference
+preserves the peers but does not move the fields. Do not adopt either.
+[Scalar](KNOWLEDGE_BASE.md#scalar-hermite-uses-one-rounded-progress-value-in-the-ecl-link) ·
+[Frame controls](../.analysis/ecl-scalar-g61/call-late-measure.log).
+
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
 player and item). The longer frontier table is preserved at
