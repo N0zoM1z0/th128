@@ -64,8 +64,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 
 ### Current laser frontier: `Ow20LaserThreeVm::CancelInBox`
 
-`0x0042C180` (`src/LaserLineFrame.cpp`) is **1,778/1,773 B**, with **34/34**
-field identities in order and **3/34** positioned. The strict Oracle rejects
+`0x0042C180` (`src/LaserLineFrame.cpp`) is **1,783/1,773 B**, with **34/34**
+field identities in order and **1/34** positioned. The strict Oracle rejects
 its extent. The same cold link includes the real frame caller (slot 8),
 constructor and ECX polar provider. Resume with:
 
@@ -74,14 +74,15 @@ scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-
 ```
 
 Keep the shared low/middle effect check, the 0x4D4 frame and the whole
-0x354-byte clone. A per-use packet view restores `[edi+0x5E8]` color loads
-and the target's in-loop packet address, but moves fields farther from
-their target positions. A positive length test fixes the leading-cut
-fall-through without fixing shared-epilogue placement. Use the retained
-controls to isolate that exit from the run scan rather than chasing extent.
-All 16 affected exact consumers passed; the two line owners are frontiers.
+0x354-byte clone. The packet accessor, positive length test, and a nested
+first-run guard now recover the exit order. Target `+0x4B4..+0x53D` is
+137 B with only five stack-displacement bytes differing after rebasing.
+Focus next on the count/float slot allocation and the earlier protected
+entry: the original saves the receiver, center and extent before the guard.
+All 16 exact consumers of the header passed; the two line owners are
+frontiers.
 [Findings](KNOWLEDGE_BASE.md#line-laser-box-cancel-keeps-the-first-surviving-run) ·
-[Cold owner report](../.analysis/laser-line-cancel-g53/line-report.log).
+[Cold owner report](../.analysis/laser-line-cancel-g53/nested-report.log).
 
 ### Continue the startup checkpoint
 

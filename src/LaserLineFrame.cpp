@@ -13,6 +13,11 @@
 
 namespace th128 {
 namespace {
+inline EnemyLaserLinePacket &LinePacket(Ow20LaserState &state)
+{
+    return reinterpret_cast<EnemyLaserLinePacket &>(state);
+}
+
 __forceinline void ResolveCancelEffect(AnmId &effect)
 {
     if (g_AnmManager->GetVmById(effect) == 0)
@@ -186,7 +191,6 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
         return 0;
 
     LfbLaserSub &motion = subs[0];
-    EnemyLaserLinePacket &shot = reinterpret_cast<EnemyLaserLinePacket &>(state);
     const ZunVec3 origin = motion.position;
     float along = 8.0f;
     int hits = 0;
@@ -238,17 +242,17 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
                 if (type < 17 || type == 29 || type == 34)
                 {
                     EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource);
-                    ResolveCancelEffect(resource->Create(23, shot.color * 2 + 0x151, &point));
+                    ResolveCancelEffect(resource->Create(23, LinePacket(state).color * 2 + 0x151, &point));
                 }
                 else if (type < 26 || type == 30)
                 {
                     EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource);
-                    ResolveCancelEffect(resource->Create(23, shot.color * 2 + 0x171, &point));
+                    ResolveCancelEffect(resource->Create(23, LinePacket(state).color * 2 + 0x171, &point));
                 }
                 else if (type < 28)
                 {
                     EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource);
-                    ResolveCancelEffectPtr(resource->Create(23, shot.color * 2 + 0x181, &point));
+                    ResolveCancelEffectPtr(resource->Create(23, LinePacket(state).color * 2 + 0x181, &point));
                 }
             }
             ++samples;
@@ -278,13 +282,16 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
                 motion.position += offset;
                 const double lost = first * 16.0;
                 motion.length = (float)(motion.length - lost);
-                if (!(motion.length > 24.0f))
+                if (motion.length > 24.0f)
+                {
+                    LinePacket(state).shooterY = motion.length;
+                    *reinterpret_cast<float *>(motion.unknown28) = (float)lost;
+                }
+                else
                 {
                     motion.unknown28[4] = 1;
-                    goto finish;
+                    return hits;
                 }
-                shot.shooterY = motion.length;
-                *reinterpret_cast<float *>(motion.unknown28) = (float)lost;
             }
 
             int kept = 0;
@@ -293,64 +300,63 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
                 ++cursor;
                 ++kept;
             }
-            if (cursor >= samples)
-                goto finish;
-
-            const double keptLength = kept * 16.0;
-            shot.shooterY = (float)(shot.shooterY - (motion.length - keptLength));
-            motion.length = (float)keptLength;
-            if (motion.length < 24.0f)
-                motion.unknown28[4] = 1;
-
-            GlwLaserMgr *manager = g_GlwLaserMgr;
-            while (cursor < samples)
+            if (cursor < samples)
             {
-                while (cursor < samples && canceled[cursor])
-                    ++cursor;
-                if (cursor >= samples)
-                    break;
-                const int first = cursor;
-                int count = 0;
-                do
+                const double keptLength = kept * 16.0;
+                LinePacket(state).shooterY = (float)(LinePacket(state).shooterY - (motion.length - keptLength));
+                motion.length = (float)keptLength;
+                if (motion.length < 24.0f)
+                    motion.unknown28[4] = 1;
+
+                GlwLaserMgr *manager = g_GlwLaserMgr;
+                while (cursor < samples)
                 {
-                    if (canceled[cursor])
+                    while (cursor < samples && canceled[cursor])
+                        ++cursor;
+                    if (cursor >= samples)
                         break;
-                    ++cursor;
-                    ++count;
-                } while (cursor < samples);
+                    const int first = cursor;
+                    int count = 0;
+                    do
+                    {
+                        if (canceled[cursor])
+                            break;
+                        ++cursor;
+                        ++count;
+                    } while (cursor < samples);
 
-                EnemyLaserLinePacket packet = shot;
-                packet.shooterX = (float)(count * 16.0);
-                packet.shooterY = packet.shooterX;
-                if (!(packet.shooterX > 24.0f))
-                    continue;
-                const float start = (float)first;
-                const ZunVec3 offset = {step.x * start, step.y * start, step.z * start};
-                const EnemyShooterPosition startPoint = {origin.x + offset.x,
-                    origin.y + offset.y, origin.z + offset.z};
-                packet.start = startPoint;
+                    EnemyLaserLinePacket packet = LinePacket(state);
+                    packet.shooterX = (float)(count * 16.0);
+                    packet.shooterY = packet.shooterX;
+                    if (!(packet.shooterX > 24.0f))
+                        continue;
+                    const float start = (float)first;
+                    const ZunVec3 offset = {step.x * start, step.y * start, step.z * start};
+                    const EnemyShooterPosition startPoint = {origin.x + offset.x,
+                        origin.y + offset.y, origin.z + offset.z};
+                    packet.start = startPoint;
 
-                int &laserCount = manager->count5d4;
-                if (laserCount < 256)
-                {
-                    ++manager->nextId5d8;
-                    int &id = manager->nextId5d8;
-                    if (id < 0x10000)
-                        id = 0x10000;
-                    LfbLaserBase *laser = new Ow20LaserThreeVm();
-                    laser->subs[0].id = id;
-                    LfbLaserBase *tail = reinterpret_cast<LfbLaserBase *>(manager->tail5d0);
-                    laser->prev04 = tail;
-                    tail->next08 = laser;
-                    ++laserCount;
-                    manager->tail5d0 = reinterpret_cast<GlwLaserBase *>(laser);
-                    laser->Slot03(&packet);
-                    manager = g_GlwLaserMgr;
+                    int &laserCount = manager->count5d4;
+                    if (laserCount < 256)
+                    {
+                        ++manager->nextId5d8;
+                        int &id = manager->nextId5d8;
+                        if (id < 0x10000)
+                            id = 0x10000;
+                        LfbLaserBase *laser = new Ow20LaserThreeVm();
+                        laser->subs[0].id = id;
+                        LfbLaserBase *tail = reinterpret_cast<LfbLaserBase *>(manager->tail5d0);
+                        laser->prev04 = tail;
+                        tail->next08 = laser;
+                        ++laserCount;
+                        manager->tail5d0 = reinterpret_cast<GlwLaserBase *>(laser);
+                        laser->Slot03(&packet);
+                        manager = g_GlwLaserMgr;
+                    }
                 }
             }
         }
     }
-finish:
     return hits;
 }
 } // namespace th128

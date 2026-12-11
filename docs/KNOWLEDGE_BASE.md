@@ -15910,6 +15910,19 @@ passed their scoped cold replay.
 [Consumer replay](../.analysis/laser-line-cancel-g53/line-affected-replay.log) ·
 [Packet and exit controls](../.analysis/laser-line-cancel-g53/next-forms.log).
 
+Nesting the post-scan work under `cursor < samples` changes the outcome
+of those controls: together with the per-use packet accessor and the
+positive length test, it recovers the successful fall-through, scan,
+shared epilogue, short exit and clipping block in target order. The
+cold candidate's **137 B** slice at `+0x4AF` has just five stack-slot
+bytes differing against target `+0x4B4..+0x53D`, after rebasing its
+single cookie-check call. This is a diagnostic slice, not a match. The
+retained whole owner is **1,783/1,773 B**, **34/34** field identities,
+one positioned. The early receiver/argument loads and later manager
+spill still need reconstruction. Slot 4 remains **1,311/1,330 B**.
+[Scoped cold report](../.analysis/laser-line-cancel-g53/nested-report.log) ·
+[Slice comparison](../.analysis/laser-line-cancel-g53/nested-clip-slice.log).
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner
