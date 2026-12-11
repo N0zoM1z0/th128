@@ -12417,6 +12417,33 @@ slots. [Frame and bounds](../.analysis/item-g39/cold-frame.log) ·
 [Scoped peers](../.analysis/item-g39/cold-peers.log) ·
 [Source controls](../.analysis/item-g39/combo-proof.log).
 
+### Item calc recovers the height-score arithmetic
+
+JP v1.00a / VC10 RTM `/GL`, `item-manager-calc`: calculate the signed
+falloff from `(remainder - value) * 3 / 4` before computing the positive
+scale. Negating the completed scale instead makes C2 share the two
+quotients, unlike the target. From `__ftol2_sse` through the minimum
+score, all **77 B** now agree after verifying and rebasing that call
+(target `+0x74D`, candidate `+0x714`). Expressing the scale as a quotient
+of `value / 10` loses the recovered arithmetic.
+
+The scoped cold link is **2,800/2,824 B**, **108/113** identities and
+**9** positioned fields. The aligned `0x5C` frame and all 16 motion/bounds
+spill offsets are unchanged, as are the State 5 reset and bind bytes.
+The age step agrees over **126/128 B** relative to its start, including
+all four field positions and both latch exits. Only its slow-path float
+store/load displacements differ (`ESP+0x18` instead of `+0x1C`). The
+velocity leaf passes strict comparison and the four checked peers retain
+parity. Item calc still fails the extent check.
+
+Moving the rank clamp label does not split the merged rank exit, and
+keeping a named player Y widens the frame to `0x64` without recovering
+the missing score calls. Keep the separate falloff and scale, and focus
+on the two score exits, rank loads and scalar spill placement next.
+[Cold census](../.analysis/item-g40/cold-census.log) ·
+[Slice and peer checks](../.analysis/item-g40/cold-proof.log) ·
+[Controls](../.analysis/item-g40/continuation-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

@@ -241,9 +241,11 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 case 4:
                     if (!(player->y <= 128.0f) && item.state != 3) {
                         const int value = g_Il4B4CDC / 100;
-                        const int rounded = value - value % 10;
-                        const int scaled = rounded * 3 / 4;
-                        int score = ((-scaled * ((int)player->y - 128)) / 450 + scaled) / 10 * 10;
+                        const int remainder = value % 10;
+                        const int falloff = (remainder - value) * 3 / 4;
+                        const int correction = falloff * ((int)player->y - 128) / 450;
+                        const int scaled = (value - remainder) * 3 / 4;
+                        int score = (correction + scaled) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, -1);
