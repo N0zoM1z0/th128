@@ -12266,6 +12266,42 @@ Secondary draw/callback remain diagnostically 865B/10B with zero normalized
 differences; no maintained executable input changed, so no cold replay was
 needed for these private rejected variants.
 
+### The STD interpreter now links the real scene and effect callers
+
+JP v1.00a / VC10 RTM `/GL`, `scene-script-execute`: the maintained
+`src/SceneScript.cpp` covers the complete `0x004055F0` command loop,
+interpolation and shake owner. Calc is its only direct caller
+(`0x00403B25`); scene reset initializes the command pointer at `+0x4C`.
+The cold link is **2,868/3,056 B**. It keeps all **60 external linked
+fields by identity** and both physical tables (**19/7** entries), with no
+positioned fields. The strict oracle rejects the extent; no exact credit.
+
+Rooting the actual 16-column effect allocation alongside the two
+17-column script allocations restores the constructor's EAX column
+argument, ESI receiver and one stack row argument. Without the effect
+caller the compiler specializes the columns to 17 and drops EAX. The
+first script branch still obtains 17 with `LEA` rather than the target's
+`MOV`. Joining the timer resets for the two pairs of interpolation
+commands recovers the six time-scale references without duplicating a
+reset. `StageFogStep` is real in this link; `PackRgba` stays an unresolved
+link anchor here because bringing in `StageInterp.cpp` alongside it
+collides with the existing inline fog operators. Its separate exact
+context is unchanged.
+
+Modes 5/6/7 each reproduce the full 23 B angle calculation after two
+literal rebases except for the scene register (ESI rather than EBX).
+The frame is still unaligned `0xE0` versus aligned `0xA0`. The real
+`NormalizeAngle` body lets C2 fold away the `minimumRadius > 0` reload
+before the mesh allocations. With the angle body hidden in a diagnostic
+link the ordered x87 check reappears; the maintained context keeps the
+real provider. The existing rectangle candidate retains all bytes and
+linked fields in this context. Calc and the effect factory retain their
+extent but not byte parity; their standalone recipes were not changed.
+[Cold census](../.analysis/scene-g36/final-census.log) ·
+[Angle slices](../.analysis/scene-g36/final-wave.log) ·
+[Provider controls](../.analysis/scene-g36/provider-census.log) ·
+[Peer comparison](../.analysis/scene-g36/final-peers.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain
@@ -26152,7 +26188,8 @@ in `0x00406350` (scene background reset) and `0x00406E40`
 (`RebindFontVm`). It also appears in the frontiers `enemy-item-create`
 (`0x004293D0`) and `laser-line-initialize` (`0x0042A890`); their punned
 `unsigned short` store is not what keeps them from matching. Unmapped users:
-`0x004055F0`, `0x00428610`, `0x0042AC10`. `AnmVm.hpp` still covers
+`0x00428610`, `0x0042AC10`. The STD interpreter at `0x004055F0` now
+uses the two byte stores in its maintained frontier. `AnmVm.hpp` still covers
 +0x4CC..+0x4DB as `unknown4CC`; splitting it is layout-neutral but touches
 every ANM consumer.
 `BindFontVmRange` (`0x0045D360`, stdcall) is the same idiom over a VM run.

@@ -1780,6 +1780,7 @@ th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnemyWorldAnimationResource::Create
 th128::EnsurePauseVm
+th128::ExecuteSceneScript
 th128::ExitMotherScenes
 th128::FindFreezeCellOverlap
 th128::FindTitleChildId
