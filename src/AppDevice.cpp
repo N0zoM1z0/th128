@@ -60,45 +60,45 @@ int InitializeAppDevice()
             g_GameErrorContext.Log("\x83\x8a\x83\x74\x83\x8c\x83\x62\x83\x56\x83\x85\x83\x8c\x81\x5b\x83\x67\x82\xaa" "60Hz" "\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1\r\n");
             g_WindowFlags &= ~0x10u;
         }
-        if (g_MpwConfig.f1d != 0) {
-            pp.BackBufferFormat = desktop.Format;
-            pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
-            pp.PresentationInterval = (g_WindowFlags & 0x10) || g_Supervisor.configFrameSkip == 3 || desktop.RefreshRate != 60
-                ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-            pp.Windowed = TRUE;
-            goto parametersReady;
+    }
+
+    if (g_MpwConfig.f1d == 0) {
+        if (g_Zc2CfgFlags & 1) {
+            pp.BackBufferFormat = D3DFMT_R5G6B5;
+            g_MpwConfig.f1a = 1;
+        } else if (g_MpwConfig.f1a == 0xff) {
+            pp.BackBufferFormat = D3DFMT_X8R8G8B8;
+            g_MpwConfig.f1a = 0;
+            g_GameErrorContext.Log("\x8f\x89\x89\xf1\x8b\x4e\x93\xae\x81\x41\x89\xe6\x96\xca\x82\xf0 32Bits \x82\xc5\x8f\x89\x8a\xfa\x89\xbb\x82\xb5\x82\xdc\x82\xb5\x82\xbd\r\n");
+        } else {
+            pp.BackBufferFormat = g_MpwConfig.f1a ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
         }
-    }
 
-    if (g_Zc2CfgFlags & 1) {
-        pp.BackBufferFormat = D3DFMT_R5G6B5;
-        g_MpwConfig.f1a = 1;
-    } else if (g_MpwConfig.f1a == 0xff) {
-        pp.BackBufferFormat = D3DFMT_X8R8G8B8;
-        g_MpwConfig.f1a = 0;
-        g_GameErrorContext.Log("\x8f\x89\x89\xf1\x8b\x4e\x93\xae\x81\x41\x89\xe6\x96\xca\x82\xf0 32Bits \x82\xc5\x8f\x89\x8a\xfa\x89\xbb\x82\xb5\x82\xdc\x82\xb5\x82\xbd\r\n");
-    } else {
-        pp.BackBufferFormat = g_MpwConfig.f1a ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
-    }
-
-    if (g_WswLaunchedFromShortcut) {
-        g_MpwSupFlag3e4 = 1;
-    } else if (g_MpwSupFlag3e4 == 0) {
-        pp.FullScreen_RefreshRateInHz = 60;
-        if (g_WindowFlags & 0x10)
+        if (g_WswLaunchedFromShortcut) {
+            g_MpwSupFlag3e4 = 1;
+        }
+        if (g_MpwSupFlag3e4 == 0) {
+            pp.FullScreen_RefreshRateInHz = 60;
+            if (g_WindowFlags & 0x10)
+                pp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+            else
+                pp.PresentationInterval = g_Supervisor.configFrameSkip == 3 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+            g_GameErrorContext.Log("\x83\x8a\x83\x74\x83\x8c\x83\x62\x83\x56\x83\x85\x83\x8c\x81\x5b\x83\x67\x82\xf0" "60Hz" "\x82\xc9\x95\xcf\x8d\x58\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n");
+            pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
+        } else {
+            pp.FullScreen_RefreshRateInHz = 0;
+            pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
             pp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-        else
-            pp.PresentationInterval = g_Supervisor.configFrameSkip == 3 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
-        g_GameErrorContext.Log("\x83\x8a\x83\x74\x83\x8c\x83\x62\x83\x56\x83\x85\x83\x8c\x81\x5b\x83\x67\x82\xf0" "60Hz" "\x82\xc9\x95\xcf\x8d\x58\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n");
+            g_GameErrorContext.Log("VSync\x94\xf1\x93\xaf\x8a\xfa\x89\xc2\x94\x5c\x82\xa9\x82\xc7\x82\xa4\x82\xa9\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n");
+        }
+    } else {
+        pp.BackBufferFormat = desktop.Format;
         pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
-        goto parametersReady;
+        pp.PresentationInterval = (g_WindowFlags & 0x10) || g_Supervisor.configFrameSkip == 3 || desktop.RefreshRate != 60
+            ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+        pp.Windowed = TRUE;
     }
-    pp.FullScreen_RefreshRateInHz = 0;
-    pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
-    pp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-    g_GameErrorContext.Log("VSync\x94\xf1\x93\xaf\x8a\xfa\x89\xc2\x94\x5c\x82\xa9\x82\xc7\x82\xa4\x82\xa9\x82\xf0\x8e\x8e\x82\xdd\x82\xdc\x82\xb7\r\n");
 
-parametersReady:
     g_Supervisor.flags |= 2;
     pp.BackBufferWidth = 640;
     pp.BackBufferHeight = 480;

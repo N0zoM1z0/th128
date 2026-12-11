@@ -46816,7 +46816,7 @@ linkages = [
 ]
 
 [units.app-device-initialize]
-frontier = true # 1287 B; REF/HAL flag store merges and success/error blocks are displaced
+frontier = true # 1278 B; first 681 B differ only at three success edges after field replay
 artifact_kind = "linked-pe"
 source = "src/AppDevice.cpp"
 inputs = ["src/AppDevice.hpp"]

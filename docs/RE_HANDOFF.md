@@ -50,8 +50,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
   Completion already agrees over 53 B when rebased. C2 loop membership,
   not label order, moves both groups. The outside-switch trial put rewind
   at `+0xE21` (target `+0xE66`) and displaced hold and completion to the
-  end. A bottom-tested loop was byte-neutral. Do not rebuild these controls
-  without a new hypothesis.
+  end. A bottom-tested loop was byte-neutral. Sharing opcode 75's advance
+  with the first 1, 2 or 6 eligible cases also displaced the nearby blocks
+  without improving placement. Do not rebuild these controls without a new
+  hypothesis.
 - Rewind needs ESI/EDX after `ZunTimer::Add`. The late strip cursor needs
   ESI for mode and EBX for the count-to-vertex handoff. Opcode 63's first
   109 B agree after checking the two hold exits; its 20-byte timer argument
@@ -89,10 +91,12 @@ frontiers.
 
 ### Continue the startup checkpoint
 
-- `app-device-initialize`: **1,287/1,284 B**, **118/119** identities.
-  Keep the unaligned `0x7C` frame, 99 B opening, both `CreateDevice` slices
-  and 253 B camera/capability slice. HAL/REF still share one flag clear;
-  the fatal exit is misplaced. The exact viewport also matches in the
+- `app-device-initialize`: **1,278/1,284 B**, **118/119** identities,
+  **56 positioned**. Independent warning/mode and shortcut/refresh tests
+  align the first 681 B except for four bytes across the three success
+  edges. Keep that span and the 253 B camera/capability slice. Next recover
+  the fatal exit placement and REF→software→hardware success order; HAL/REF
+  still share one flag clear. The exact viewport also matches in the
   WinMain context, with the real triangle-fan caller retaining ESI in the
   canonical viewport recipe.
 - `app-win-main`: **2,377/2,444 B**, **218/223** identities. The device
