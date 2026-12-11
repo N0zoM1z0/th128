@@ -238,10 +238,13 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                 operandMask = _rotl(operandMask, 1), byteOff += 8) {
             unsigned char srcType = curInstr->bargs[byteOff];
             if (srcType == 'f' || srcType == 'g') {
-                float val = curInstr->fargs[(byteOff + 4) >> 2];
-                if ((curInstr->paramMask & operandMask) != 0) {
-                    val = GetFloatVar(val);
-                }
+                const unsigned short usedMask = curInstr->paramMask;
+                const float operand = curInstr->fargs[(byteOff + 4) >> 2];
+                float val;
+                if ((usedMask & operandMask) != 0)
+                    val = GetFloatVar(operand);
+                else
+                    val = operand;
                 if (curInstr->bargs[byteOff + 1] == 'f') {
                     *(float *)dstPtr = val;
                 } else {
@@ -254,9 +257,10 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                         val = *(int *)((unsigned char *)&stack + stack.bp + val);
                     } else if (val == -1) {
                         if (stack.sp - 4 >= 0) {
-                            stack.sp -= 4;
+                            const int wordOffset = stack.sp - 4;
+                            stack.sp = wordOffset;
                             union { int word; float real; } popped;
-                            memcpy(&popped.word, stack.data + stack.sp, sizeof(popped.word));
+                            memcpy(&popped.word, stack.data + wordOffset, sizeof(popped.word));
                             stack.sp -= 4;
                             val = stack.data[stack.sp] == 'f' ? static_cast<int>(popped.real) : popped.word;
                         }

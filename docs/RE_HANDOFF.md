@@ -147,11 +147,14 @@ and `CallSub` at **680/677 B** (five fields, three one byte late).
 The ECL scalar interpolation provider (`src/EclRunMath.cpp`) keeps the
 332 B extent and recovered prefix/return while reducing Hermite differences
 with one rounded progress value. Its `3.0` field remains five bytes early.
-For `CallSub`, taking a destination stack reference over the whole function
-shrinks it to 676 B but changes the exact async allocator. A late reference
-preserves the peers but does not move the fields. Do not adopt either.
-[Scalar](KNOWLEDGE_BASE.md#scalar-hermite-uses-one-rounded-progress-value-in-the-ecl-link) ·
-[Frame controls](../.analysis/ecl-scalar-g61/call-late-measure.log).
+`CallSub` now has the target's `EBP-4` write cursor and `EBP-8` decoded
+operand. Its 71 B float arm matches one byte late after replaying the two
+calls. Preserve that arm and the exact async allocator while recovering
+the integer payload/frame addressing and root versus nested frame writes.
+For `Run`, the independent `61` push is useful evidence, not a retained
+rewrite: it displaces `72` and does not restore the aligned frame.
+[CallSub proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument) ·
+[Scalar](KNOWLEDGE_BASE.md#scalar-hermite-uses-one-rounded-progress-value-in-the-ecl-link).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

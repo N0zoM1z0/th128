@@ -26832,6 +26832,29 @@ exact credit.
 [Scoped replays](../.analysis/ecl-g64-call/scope.log) ·
 [Whole-peer parity](../.analysis/ecl-g64-call/strong-parity.log).
 
+The float-operand arm now keeps the instruction mask and binary32 operand
+separate before resolving the value. The cold **71 B** window from
+`+0x10A` in the target and `+0x10B` in the candidate agrees through both
+result stores after replaying `GetFloatVar` and `__ftol2_sse`; all branch
+bytes are raw. Naming the popped-word offset also recovers the five-byte
+integer tag compare, although the payload load's SIB encoding still differs.
+Together the changes raise ordered coverage from 594 to **608 B**, still
+**680/677 B** with the five call fields at the same offsets. The strict
+extent rejection, unchanged whole Run and Dispatch, and all 23 exact
+consumer passes are reproduced.
+[Cold slice and peer evidence](../.analysis/ecl-g64-call/combined-proof.log) ·
+[Scoped replays](../.analysis/ecl-g64-call/combined-scope.log).
+
+For `Run`, spelling only the `61` tagged push inline restores its own
+183-byte arm (target 191 B), but makes `72` enter `68` on both outcomes.
+Routing `68` explicitly through that result moves the shared push into
+`68` instead. Separating `72` into two local pushes grows the owner to
+7,285 B by adding two capacity checks and tag stores where the target
+shares the push. Neither the closer extent nor the recovered `61` arm
+justifies retaining these changes. Keep the two target push groups
+separate. [Boolean controls](../.analysis/ecl-g64-call/run-tail-measure.log) ·
+[Single-edge controls](../.analysis/ecl-g64-call/run-edges-measure.log).
+
 ### Two spawn arms differ only in the tagged-pop SIB byte
 
 JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete
