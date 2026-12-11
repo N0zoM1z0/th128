@@ -23042,6 +23042,44 @@ widening the dialogue link.
 [Head registration](../.analysis/gui-g28/RegisterUiVmAtHead-proof.log) ·
 [Bind receiver](../.analysis/gui-g28/BindVmScript-proof.log).
 
+### Pause Tick owns two tables and the replay-name state machine
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
+(`0x00437230`) has one direct caller (`0x00436799`). Its **3,572 B**
+owned extent comprises 3,503 instruction bytes, one alignment byte,
+the 12-entry state table, and the five-entry menu-choice table. Decode
+instructions through `0x00437FDE`; the bytes after that are not control
+instructions. State 5 and 7 share confirmation, state 11 is a no-op, and
+state 12 runs the help overlay. No timer is advanced inside this owner.
+[Attested code and references](../.analysis/pause-g31/code-span.txt) ·
+[Physical tables](../.analysis/pause-g31/tables.txt).
+
+The maintained source models the live cursors, 25 replay slots,
+eight-character name plus terminator, menu VM interrupts and shared
+cancel path.
+The cold candidate is **3,464/3,572 B**. It retains all **180** reviewed
+field identities and addends (**115 REL32**, **65 DIR32**, including 17
+table destinations and two table operands), and all three literal payloads
+agree. Only two field positions agree. The canonical Oracle rejects the
+owner extent; no new exact credit. Replay load at `0x004410F0` and replay
+save at `0x00441620` are declared but not implemented in this context.
+Their diagnostic anchors neither execute nor prove provider ABI closure.
+[Canonical census](../.analysis/pause-g31/canonical-census.log) ·
+[Strict result](../.analysis/pause-g31/canonical-strict.log).
+
+Using the low byte for direction tests restores the five repeat and two
+pressed fields that VC10 merged when testing full words. The dynamic
+`SetMode558` receiver in the probe keeps the last missing linkage live;
+without it VC10 specializes the callee to the global effect object. The
+remaining `0x50` candidate frame versus target `0x74` is not a missing
+filename buffer: both use the same 64 B slot at `EBP-0x44`. The target
+has nine distinct output IDs for child lookup. Explicit per-call IDs and
+a by-value wrapper did not reproduce those slots. Compare the child-ID
+lifetimes and replay provider calling conventions before reordering the
+switch. The older untracked pause drafts are untouched.
+[Input and ID controls](../.analysis/pause-g31/id-controls.log) ·
+[Bound probe controls](../.analysis/pause-g31/bound-audit.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
