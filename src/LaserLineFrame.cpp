@@ -198,14 +198,14 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
     unsigned char canceled[256];
     memset(canceled, 0, sizeof(canceled));
 
-    ZunVec3 boxPoint;
-    boxPoint.x = motion.position.x - center->x;
-    boxPoint.y = motion.position.y - center->y;
+    const float dx = motion.position.x - center->x;
+    const float dy = motion.position.y - center->y;
     const float rotation = -angle;
     const float sine = sinf(rotation);
     const float cosine = cosf(rotation);
-    const float rotatedX = boxPoint.x * cosine - boxPoint.y * sine;
-    boxPoint.y = boxPoint.x * sine + boxPoint.y * cosine;
+    const float rotatedX = dx * cosine - dy * sine;
+    CoreFloat2 boxPoint;
+    boxPoint.y = dx * sine + dy * cosine;
     boxPoint.x = rotatedX;
 
     ZunVec3 boxStep;
@@ -220,9 +220,9 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
 
     ZunVec3 step;
     step.SetPolarXY(motion.angle, 8.0f);
-    const CoreFloat3 firstPoint = {step.x + motion.position.x,
+    CoreFloat3 positionScratch = {step.x + motion.position.x,
         step.y + motion.position.y, (float)(motion.position.z + 0.0)};
-    CoreFloat3 point = firstPoint;
+    CoreFloat3 point = positionScratch;
     point.z = 0.0f; // Effects are on the plane; the saved laser origin is not.
     step.x += step.x;
     step.y += step.y;
@@ -333,9 +333,10 @@ int Ow20LaserThreeVm::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
                         continue;
                     const float start = (float)first;
                     const ZunVec3 offset = {step.x * start, step.y * start, step.z * start};
-                    const EnemyShooterPosition startPoint = {origin.x + offset.x,
-                        origin.y + offset.y, origin.z + offset.z};
-                    packet.start = startPoint;
+                    positionScratch.x = origin.x + offset.x;
+                    positionScratch.y = origin.y + offset.y;
+                    positionScratch.z = origin.z + offset.z;
+                    memcpy(&packet.start, &positionScratch, sizeof(positionScratch));
 
                     int &laserCount = manager->count5d4;
                     if (laserCount < 256)

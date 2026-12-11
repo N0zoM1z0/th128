@@ -15958,6 +15958,24 @@ This distinguishes vector-temporary reuse from declaration-order guesses.
 [Stack observation](../.analysis/laser-line-cancel-g54/line-cancel-g54-gdb.log) ·
 [Cold/trace parity](../.analysis/laser-line-cancel-g54/stack-parity.log).
 
+Giving the input deltas scalar lifetimes and the rotated rectangle an XY
+result moves the high color effect and the sampling/clip tail onto nine
+native field positions. Reusing the midpoint's scratch for the child
+origin also recovers the target's single output triple and keeps the integer
+copies into the child packet. Component assignments instead used x87
+loads/stores for the copy. The kept source's **1,784/1,773 B** extent is
+farther away, but target `+0x4B4..+0x53D` now compares at its **own offset**
+with only three ordinary stack displacements after replaying the cookie
+call. All 34 linked identities are retained in order. The X rotation still
+schedules past the first `SetPolarXY`, the protected entrance does not
+preserve both pointer arguments in the native locations, and the spawn
+path spills its manager too early. There is no exact credit for either
+line owner.
+[Scalar shape controls](../.analysis/laser-line-cancel-g54/scalar-transforms.log) ·
+[Position-copy controls](../.analysis/laser-line-cancel-g54/position-copy.log) ·
+[Cold report](../.analysis/laser-line-cancel-g54/scalar-report.log) ·
+[Clip comparison](../.analysis/laser-line-cancel-g54/scalar-clip-slice.log).
+
 ### Line laser frame: the growth threshold and travel cap are distinct
 
 JP v1.00a / VC10 RTM `/GL`, `0x0042BB10`: the 1,330-byte slot-4 owner

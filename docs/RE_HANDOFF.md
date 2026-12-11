@@ -64,8 +64,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 
 ### Current laser frontier: `Ow20LaserThreeVm::CancelInBox`
 
-`0x0042C180` (`src/LaserLineFrame.cpp`) is **1,775/1,773 B**, with **34/34**
-field identities in order and **1/34** positioned. The strict Oracle rejects
+`0x0042C180` (`src/LaserLineFrame.cpp`) is **1,784/1,773 B**, with **34/34**
+field identities in order and **9/34** positioned. The strict Oracle rejects
 its extent. The same cold link includes the real frame caller (slot 8),
 constructor and ECX polar provider. Resume with:
 
@@ -76,15 +76,16 @@ scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-
 Keep the shared low/middle effect check, the 0x4D4 frame and the whole
 0x354-byte clone. The packet accessor, positive length test, and a nested
 first-run guard recover the exit order. Assigning world stride Z after the
-polar call recovers the shared doubled-Z temporary. Target
-`+0x4B4..+0x53D` is 137 B with three stack-displacement bytes differing
-once rebased. Focus on the count/distance slots and the original's early
-receiver, center and extent saves; changing declaration scope alone did not
-improve those slots.
+polar call recovers the shared doubled-Z temporary. Scalar rectangle inputs
+and one reusable position scratch put `+0x4B4..+0x53D` at its **target
+position**, with three ordinary stack-displacement bytes differing after
+replaying the cookie call. Keep that alignment while recovering the X
+rotation scheduled too late, the early receiver/argument saves, and the
+late manager spill. Moving counter declarations alone did not improve them.
 All 16 exact consumers of the header passed; the two line owners are
 frontiers.
 [Findings](KNOWLEDGE_BASE.md#line-laser-box-cancel-keeps-the-first-surviving-run) ·
-[Cold owner report](../.analysis/laser-line-cancel-g54/stride-report.log).
+[Cold owner report](../.analysis/laser-line-cancel-g54/scalar-report.log).
 
 ### Continue the startup checkpoint
 
