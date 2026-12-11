@@ -1579,21 +1579,22 @@ case 0x139:
     else if (current.pos.y > boundsCenterY + yMargin)
         angle = (float)-fabs(angle);
 
+    float guidedAngle = angle;
     if (fabs((float)(angle + static_cast<double>(1.5707963705062866f))) < (double)0.05f)
     {
-        angle = angle < -static_cast<double>(1.5707963705062866f) ? -1.6207963228225708f : -1.5207964181900024f;
+        guidedAngle = angle < -static_cast<double>(1.5707963705062866f) ? -1.6207963228225708f : -1.5207964181900024f;
     }
     else if (fabs((float)(angle - static_cast<double>(1.5707963705062866f))) < 0.05)
     {
-        angle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
+        guidedAngle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
     }
 
     steering->mode = ReadEnemyIntArg(1, this);
     EmVec2 end;
-    end.x = angle;
+    end.x = guidedAngle;
     end.y = 0.0f;
     EmVec2 start;
-    start.x = angle;
+    start.x = guidedAngle;
     start.y = ReadEnemyFloatArg(2, this);
     steering->duration = ReadEnemyIntArg(0, this);
     steering->SetVel0Global();

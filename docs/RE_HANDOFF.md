@@ -45,14 +45,14 @@ support/header consumers. Check those separately when changing shared inputs.
 ### Enemy dispatcher and variable interface
 
 - **`enemy-extension-dispatch`**, `src/EnemyExtension.cpp`: fresh canonical
-  `build/match-linked/EnemyExtension` has **18,784/18,784 B**, **405/838**
-  positioned fields, **72/155** table destinations, and an exact 360 B
-  selector table. Strict whole-owner comparison rejects the fields; four
-  existing exact owners in this context pass. The saved instruction is at
-  `ESP+0x14` vs target `+0x18`. The steering setter reload gaps are in the
-  caller; changing the setter copies does not recover them. Preserve the
-  `0x131` publication, the 362 B `0x101` case and the `0x25B/263/266` packet
-  cases. [Current proof and controls](KNOWLEDGE_BASE.md#the-canonical-dispatcher-preserves-the-absolute-spawn-and-three-packet-arms).
+  `build/match-linked/EnemyExtension` has **18,784/18,784 B**, **407/838**
+  positioned fields including the qualified EH field, **72/155** table
+  destinations, and an exact 360 B selector. The saved instruction is
+  now at the target `ESP+0x18`; all 729 B of `0x100/118` agree after its
+  18 field replays. Preserve `0x101`, `0x25B` and `0x263`. Restore the
+  commuted fixed-X operands in `0x266` (four bytes) and the missing
+  inter-setter receiver reloads. All eight affected exact units cold-pass;
+  whole-owner comparison still rejects exhaustive fields. [Proof and controls](KNOWLEDGE_BASE.md#steerings-cone-output-restores-the-relative-spawns-stack-slots).
 - `0x110`'s named-result control (`build/wip/enemy-dispatch-steering-result-discard-named`)
   restores `0x114`, but shifts `0x112/113` and loses positioned fields.
   Keep it diagnostic. `0x25A` still needs the copy before the indexed
@@ -185,9 +185,9 @@ resolver.
 | `card-effect-manager-update` | **4,384/4,540 B** in `build/wip/card-effect-update-sweep-kept`; no canonical receipt yet. Keep the four radius checks, 18 grid calls, 81 B reload latch and all 20 switch-table bytes. Recover the manager/bullet/point and sweep slots before judging the third cookie exit. Both `freeze-manager-cell-overlap` and `freeze-bullet-vm-clone` are exact in their own canonical contexts. [Proof](KNOWLEDGE_BASE.md#freeze-manager-update-has-a-complete-linked-source-frontier-2026-12-07) · [target landmarks](../.analysis/freeze-manager-next/NEXT.md). |
 
 At handoff, canonical receipts were current for the dispatcher, integer
-getter/distance, ANM Update, ECL Run/CallSub, Enemy Frame and Dialogue.
-Canonical receipts were stale for Bullet EX/shoot-one, GUI Calc and
-`enemy-laser-spawn-packet`; this does not withdraw their ledger state or
+getter/distance, ANM Update, ECL Run/CallSub, Enemy Frame, Dialogue and
+`enemy-laser-spawn-packet`. Canonical receipts were stale for Bullet
+EX/shoot-one and GUI Calc; this does not withdraw their ledger state or
 replace the compared scoped results. Check receipts when using them, not
 as a whole-repo refresh. The [knowledge base](KNOWLEDGE_BASE.md) and
 [archived checkpoints](RE_CHECKPOINT_NOTES.md) retain historical trials.

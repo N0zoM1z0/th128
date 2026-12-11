@@ -25080,6 +25080,39 @@ peers agree in full with the prior link. No new exact credit.
 [Scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped.log) ·
 [peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-peer-parity.txt).
 
+### Steering's cone output restores the relative spawn's stack slots
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: in
+`0x138/139` keep the post-boundary input angle separate from the angle
+published after the two vertical cone tests. Both conditions still read
+the same input; only the selected destination changes. VC10 now saves
+the instruction at `ESP+0x18` and uses `ESP+0x14` for the projected X/Y
+base. This fixes all five residual bytes of the **729 B** `0x100/118`
+span. The complete span agrees after replaying **18 positioned fields**
+without masking or rebasing ordinary branch displacements. `0x101`,
+`0x25B` and `0x263` retain their corresponding raw-span proofs.
+
+The whole cold owner is **18,784 B**, **407/838** positioned fields
+including the separately qualified EH handler (406 using the earlier
+census without it), and **72/155** main destinations. The 360 B selector
+remains exact. The gained field is the steering endpoint speed read.
+`0x138` has a new angle handoff store and the inter-setter reload is still
+missing. `0x266` keeps its 394 B and all six positioned fields, but the
+fixed X operands exchange `FLD`/`FADD`, leaving four ordinary bytes at
+`+0x65/66/6E/6F`. Named-X and operand-order controls did not preserve both
+this laser slice and the restored spawn. Assigning at the cone exits or
+using a ternary fixes the spill displacements but loses 240 previously
+positioned fields. Eight affected exact units pass cold replay. Four
+frontier peers in the dispatcher context and 15 peers in five historical
+receipt-pinned context pairs preserve their ordinary bytes and positioned
+fields. No whole-owner exact credit.
+[Cold byte/field and sibling proof](../.analysis/enemy-dispatch-g62/g19-cone-proof.log) ·
+[Cone controls](../.analysis/enemy-dispatch-g62/g19-cone-lanes.log) ·
+[Laser controls](../.analysis/enemy-dispatch-g62/g19-cone-laser-x.log) ·
+[Scoped cold replay](../.analysis/enemy-dispatch-g62/g19-cone-cold.log) ·
+[Cold peers](../.analysis/enemy-dispatch-g62/g19-dispatch-peer-parity.log) ·
+[Paired peers](../.analysis/enemy-dispatch-g62/g19-frontier-parity.log).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first
