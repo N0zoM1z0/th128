@@ -58,10 +58,10 @@ private and never committed.
 
 ## Current status
 
-Current ledger-derived counts and exact bytes are in
-[docs/PROGRESS.md](docs/PROGRESS.md). `scripts/repo-python scripts/progress.py`
-regenerates the Markdown and the optional SVG. Use the Markdown rather
-than an older image to report exact progress.
+[![TH128 reconstruction progress](resources/progress.svg)](docs/PROGRESS.md)
+
+The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
+`scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
 
 [docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the latest
 verified baselines, unresolved differences and focused comparison commands.
