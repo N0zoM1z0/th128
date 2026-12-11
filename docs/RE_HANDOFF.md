@@ -49,10 +49,12 @@ support/header consumers. Check those separately when changing shared inputs.
   positioned fields including the qualified EH field, **72/155** table
   destinations, and an exact 360 B selector. The saved instruction is
   now at the target `ESP+0x18`; all 729 B of `0x100/118` agree after its
-  18 field replays. Preserve `0x101`, `0x25B` and `0x263`. Restore the
-  commuted fixed-X operands in `0x266` (four bytes) and the missing
-  inter-setter receiver reloads. All eight affected exact units cold-pass;
-  whole-owner comparison still rejects exhaustive fields. [Proof and controls](KNOWLEDGE_BASE.md#steerings-cone-output-restores-the-relative-spawns-stack-slots).
+  18 field replays. Camera operand lifetimes restore the fixed-X order
+  of `0x266` (all 394 B after six fields) and leave one SIB byte in the
+  560 B `0x10E`. Preserve `0x101`, `0x25B`, `0x263` and `0x266`; tackle
+  the three commuted boss re-reads in `0x265` and the inter-setter reloads.
+  Whole-owner comparison still rejects exhaustive fields.
+  [Proof and controls](KNOWLEDGE_BASE.md#camera-operand-lifetimes-restore-the-special-laser-x-schedule).
 - `0x110`'s named-result control (`build/wip/enemy-dispatch-steering-result-discard-named`)
   restores `0x114`, but shifts `0x112/113` and loses positioned fields.
   Keep it diagnostic. `0x25A` still needs the copy before the indexed

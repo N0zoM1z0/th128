@@ -25113,6 +25113,35 @@ fields. No whole-owner exact credit.
 [Cold peers](../.analysis/enemy-dispatch-g62/g19-dispatch-peer-parity.log) ·
 [Paired peers](../.analysis/enemy-dispatch-g62/g19-frontier-parity.log).
 
+### Camera operand lifetimes restore the special-laser X schedule
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: name the
+coordinate and integer operand bases in camera spawn `0x10E`, and read
+its last raw operand before decoding it. The **560 B** camera arm keeps
+all ten fields and drops to one ordinary byte at `+0x1AD` (commuted SIB
+base and index on the tagged pop). In the same linked context `0x266`
+again has all **394 B / six fields** after replaying only the fields:
+its fixed-X operands load in target order, and the moving branch is
+unchanged from the target. The `0x100/118`, `0x101`, `0x25B` and `0x263`
+span proofs survive without branch rebasing.
+
+In whole-owner coordinates, 37 ordinary bytes change, with 15 new raw
+matches and three lost. The three losses are commuted SIBs in
+`0x265`'s boss re-reads (`+0x2E/5A/67`); its final receiver/sub register
+differences predate the change. All 838 field coordinates and identities
+are unchanged; 407 are positioned against the target with the EH field
+qualified. Whole-owner strict comparison still rejects. A coordinate
+base alone expands `0x101` to 396 B. Inline moving-Y controls can make
+`0x10E` locally exact, but leave 33 ordinary differences in `0x266`.
+Neither is retained. All eight affected exact units pass cold replay;
+19 frontier peers retain their ordinary bytes and linked fields in the
+cold dispatcher and receipt-pinned consumer pairs.
+[Whole cold and raw-slice comparisons](../.analysis/enemy-dispatch-g62/g20-camera-proof.log) ·
+[Camera controls](../.analysis/enemy-dispatch-g62/g20-camera-and-moving-lanes.log) ·
+[Boss SIBs](../.analysis/enemy-dispatch-g62/g20-laser265-window.log) ·
+[Scoped cold replay](../.analysis/enemy-dispatch-g62/g20-camera-cold.log) ·
+[Peer comparisons](../.analysis/enemy-dispatch-g62/g20-frontier-scope.log).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first
