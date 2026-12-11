@@ -26805,6 +26805,39 @@ these source forms is retained.
 [Cross-case regression](../.analysis/enemy-g62-next/scale-control-delta.log) ·
 [Combined controls](../.analysis/enemy-g62-next/scale-combo-measure.log).
 
+### Two spawn arms differ only in the tagged-pop SIB byte
+
+JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete
+`0x104` (**356 B**, seven fields) and `0x10E` (**560 B**, ten fields)
+spans, including their raw branches, each differ in one byte. At `+0xAF`
+and `+0x1AD` respectively, VC10 encodes the tagged payload load with EAX
+as base and ECX as index; the target uses ECX as base and EAX as index.
+Both read the same address. The tag load, float conversion, and packet
+store are already in place. Reversing the source pointer addition or
+copying into the whole payload union is byte-neutral. A named cell or
+an object-byte view loses 14 ordinary matches without recovering either
+byte. Returning the popped value instead of updating the operand in
+place widens the owner to **18,912 B** and breaks the absolute spawn joins.
+
+A named moving Y with assignment to the special laser's start vector
+recovers the last `0x10E` byte, but reverses `FLD`/`FADD` operands for all
+three axes of `0x266` and loses 33 previously matching bytes. Grouping the
+line command copy and origin calculation in one inline helper keeps the
+445 B `0x25A` body unchanged after rebasing but moves it 32 bytes late.
+That control loses 368 prior positioned fields and gains seven. None of
+these rewrites is retained.
+
+The current card-name loop aligns at owner `+0x3430` in both images.
+The **133 B** through pushing the last getter result (up to `+0x34B5`,
+exclusive) agree after checking six fields, with branch bytes unchanged.
+The candidate case starts seven bytes early, with those seven bytes
+reappearing as compiler alignment. Recover the preceding spans rather
+than changing the decoder. The later card-start setup and HP stores
+still differ. No exact credit.
+[Spawn and card proof](../.analysis/enemy-g63-cases/spawn-proof.log) ·
+[Special-laser control](../.analysis/enemy-g63-cases/special-moving-proof.log) ·
+[Line controls](../.analysis/enemy-g63-cases/line-audit.log).
+
 ## Unstarted-function wave: title difficulty select and aliasing context (2026-12-08, claude-opus-5.5)
 
 JP v1.00a / VC10 RTM `/GL`. Three reusable context findings from the first
