@@ -22649,6 +22649,31 @@ accepted exact unit depends on the changed source.
 [Consumer parity](../.analysis/gui-dialog-g62/consumer-parity.log) ·
 [Scoped strict comparisons](../.analysis/gui-dialog-g62/cold-scope.log).
 
+### Dialogue base expressions count down in memory
+
+JP 1.00a / VC10 RTM `/GL`, executor opcode `0x0E`, mode 0: advance
+through the three base slots even when an entry's sign bit disables the
+bind. A bottom-tested countdown plus the sign-bit test recovers
+`TEST ECX,ECX` / `JS` and the in-memory `DEC` / `JNE` chain. The loop
+body and exit now agree for **76 B** after validating and rebasing four
+linked fields, five frame references and three branch edges. The skip
+edge lands after the call-only reloads. That is not raw-byte parity:
+the count/slot initialization is reversed, the body starts eleven bytes
+late within the opcode, and the target frame is `0xB4` versus `0xA8`.
+
+The cold opcode is **334/323 B**, down from 342. The full owner is
+**6,092/6,204 B**, retaining 320 fields, 17 positioned external fields and
+all 44 table entries. The complete `0x11` case-relative comparison and
+both speaker arms are unchanged. Replacing the sign test with an
+unsigned range comparison grows the opcode to 350 B; putting the other
+two loops in bottom-tested form is neutral. Their extra EBX clearing and
+the record latch's ANM-manager read are not fixed by this change. All
+four downstream frontier owners keep their complete ordinary bytes and
+positioned fields across the affected cold contexts; no exact credit.
+[Loop proof](../.analysis/gui-dialog-g62/portrait-cold-proof.log) ·
+[Controls](../.analysis/gui-dialog-g62/portrait-countdown.log) ·
+[Cold scope](../.analysis/gui-dialog-g62/portrait-cold-scope.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the

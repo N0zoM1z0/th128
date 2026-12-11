@@ -503,18 +503,21 @@ int GuiDialogScriptState::ExecuteScript() {
             switch (dialog.unknown1AC) {
             case 0: {
                 int slot = stage * 3;
+                int left = 3;
                 const int *expressions = reinterpret_cast<const int *>(g_DialogBaseExpressions);
                 const int *children = reinterpret_cast<const int *>(g_DialogBaseExpressionChildren);
-                for (int left = 3; left != 0; --left, ++slot) {
+                do {
                     const int expression = expressions[slot];
-                    if (expression >= 0) {
+                    // A set sign bit disables this slot, but it still counts toward the three slots.
+                    if ((static_cast<unsigned int>(expression) & 0x80000000u) == 0) {
                         const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + expression;
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
                             AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC],
                                 children[slot])), script);
                     }
-                }
+                    ++slot;
+                } while (--left);
                 break;
             }
             case 1: {
