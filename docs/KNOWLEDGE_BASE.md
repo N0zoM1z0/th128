@@ -228,6 +228,20 @@ its receipt. These replays do not refresh unrelated receipts.
 [Direct consumer replay](../.analysis/anm-scale-g60/scope.log) ·
 [Integer and easing control](../.analysis/anm-scale-g60/integer-proof.log).
 
+## The ANM angular step is owned by the Update link
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `InterpolateAngle` (`0x0045D810`)
+occupies **597 B**, with one direct `AnmVm::Update` caller and no interior
+references. The receiver is EDI, the output pointer is EBX, and EAX returns
+that pointer. The new linked recipe replaces the obsolete normal-COFF
+frontier. It reviews all **19 fields**: 16 direct calls and three data
+references. Both angle callees come from the real `AngleMath.cpp` object.
+The initial cold candidate is 583 B at this checkpoint and reads the
+binary64 `1.0` constant one extra time; strict replay rejects its extent.
+[Attested span and xrefs](../.analysis/anm-g65/angle-target.txt) ·
+[Field inventory](../.analysis/anm-g65/angle-baseline.log) ·
+[Strict comparison](../.analysis/anm-g65/angle-strict-before.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
