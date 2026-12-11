@@ -71,6 +71,12 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
   record without counting it twice. Update and the exact easing helper
   did not change. The 607 B Vec2 scale step still has a frame/schedule
   mismatch; [scope and proof](KNOWLEDGE_BASE.md#anm-integer-interpolation-matches-inside-the-update-context).
+- `anm-vm-transition-angle` now uses the same linked context. The cold
+  candidate covers **597 B** and all **19** field identities, but only two
+  positions match. Preserve the binary32 ratio and Hermite weights. The
+  timer spill, x87 factor setup, and post-call accumulation still differ.
+  Update and both tables stayed unchanged; all 171 affected exact units
+  passed. [Angular-step evidence](KNOWLEDGE_BASE.md#the-anm-angular-step-is-owned-by-the-update-link).
 - Rewind needs ESI/EDX after `ZunTimer::Add`. The late strip cursor needs
   ESI for mode and EBX for the count-to-vertex handoff. Opcode 63's first
   109 B agree after checking the two hold exits; its 20-byte timer argument

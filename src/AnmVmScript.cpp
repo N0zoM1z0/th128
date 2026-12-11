@@ -486,30 +486,6 @@ namespace
         return 0.0f;
     }
 
-    __forceinline bool AdvanceTransition(
-        ZunTimer *timer,
-        int *duration,
-        unsigned int mode)
-    {
-        if (*duration <= 0)
-        {
-            return false;
-        }
-
-        timer->Increment();
-        if (timer->current < *duration)
-        {
-            return false;
-        }
-
-        timer->Initialize();
-        timer->previous = *duration - 1;
-        timer->current = *duration;
-        timer->currentF = (float)*duration;
-        *duration = 0;
-        return true;
-    }
-
     int *InterpolateColorVector(AnmVmColorTransition *transition, int result[3])
     {
         volatile int *const durationValue = &transition->duration;
@@ -837,64 +813,72 @@ namespace {
     // and ordinary interpolation follows the shortest signed arc.
     float *InterpolateAngle(AnmVmScalarTransition *transition, float *result)
     {
-        if (AdvanceTransition(&transition->timer, &transition->duration,
-            transition->mode))
+        int duration = transition->duration;
+        if (duration > 0)
         {
-            *result = transition->values[(transition->mode == 7) ? 0 : 1];
-            return result;
+            transition->timer.Increment();
+            duration = transition->duration;
+            if (transition->timer.current >= duration)
+            {
+                SetTransitionTime(transition->timer, duration);
+                transition->duration = 0;
+                if (transition->mode != 7)
+                {
+                    memcpy(result, &transition->values[1], sizeof(*result));
+                    return result;
+                }
+                memcpy(result, &transition->values[0], sizeof(*result));
+                return result;
+            }
         }
 
         unsigned int mode = transition->mode;
         if (mode == 7)
         {
+            float current;
+            memcpy(&current, &transition->values[0], sizeof(current));
             transition->values[0] = NormalizeAngle(
-                transition->values[0] + transition->values[1]);
-            *result = transition->values[0];
+                transition->values[1] + current);
+            memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
         if (mode == 17)
         {
+            float current;
+            memcpy(&current, &transition->values[0], sizeof(current));
             transition->values[0] = NormalizeAngle(
-                transition->values[0] + transition->values[3]);
+                transition->values[3] + current);
             transition->values[3] = NormalizeAngle(
                 transition->values[3] + transition->values[1]);
-            *result = transition->values[0];
+            memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
-        const double t = (double)transition->timer.currentF /
-            (double)transition->duration;
+        const float t = (float)((double)transition->timer.currentF / (double)duration);
         if (mode == 8)
         {
-            const double tMinusOne = t - 1.0;
-            const float targetTerm = NormalizeAngle(
-                (float)(t * t * (3.0 - (t + t)) * transition->values[1]));
-            const float startTerm = NormalizeAngle(
-                (float)(tMinusOne * tMinusOne * (t + t + 1.0) *
-                transition->values[0]));
-            float angle = NormalizeAngle(startTerm + targetTerm);
-            const float startTangentTerm = NormalizeAngle(
-                (float)((1.0 - t) * (1.0 - t) * t * transition->values[2]));
-            angle = NormalizeAngle(startTangentTerm + angle);
-            const float targetTangentTerm = NormalizeAngle(
-                (float)(tMinusOne * t * t * transition->values[3]));
-            *result = NormalizeAngle(targetTangentTerm + angle);
+            // The ratio and the four weights round before the angle products.
+            const double twice = (double)t + t;
+            const double tMinusOne = (double)t - 1.0;
+            const double complement = 1.0 - (double)t;
+            const float endWeight = (float)(t * t * (3.0 - twice));
+            const float endTerm = NormalizeAngle(endWeight * transition->values[1]);
+            const float startWeight = (float)((twice + 1.0) * tMinusOne * tMinusOne);
+            float angle = NormalizeAngle(NormalizeAngle(startWeight * transition->values[0]) + endTerm);
+            const float startTangentWeight = (float)(complement * complement * t);
+            angle = NormalizeAngle(NormalizeAngle(startTangentWeight * transition->values[2]) + angle);
+            const float endTangentWeight = (float)(tMinusOne * t * t);
+            *result = NormalizeAngle(NormalizeAngle(endTangentWeight * transition->values[3]) + angle);
             return result;
         }
 
         --mode;
-        float eased = (float)t;
-        if (mode <= 15U)
-        {
-            eased = EaseTransition(mode, eased);
-        }
-        const float difference = ShortestAngleDifference(
-            transition->values[1], transition->values[0]);
-        const float normalizedDifference = NormalizeAngle(difference);
-        const float scaledDifference = NormalizeAngle(
-            normalizedDifference * eased);
-        *result = NormalizeAngle(scaledDifference + transition->values[0]);
+        const float eased = mode <= 15U ? EaseTransition(mode, t) : t;
+        const float change = NormalizeAngle(ShortestAngleDifference(
+            transition->values[1], transition->values[0]));
+        const float step = NormalizeAngle(change * eased);
+        *result = NormalizeAngle(step + transition->values[0]);
         return result;
     }
 

@@ -236,11 +236,36 @@ references. The receiver is EDI, the output pointer is EBX, and EAX returns
 that pointer. The new linked recipe replaces the obsolete normal-COFF
 frontier. It reviews all **19 fields**: 16 direct calls and three data
 references. Both angle callees come from the real `AngleMath.cpp` object.
-The initial cold candidate is 583 B at this checkpoint and reads the
-binary64 `1.0` constant one extra time; strict replay rejects its extent.
+The duration stays live across the increment and lazy timer initialization.
+Expiration and the two accumulator paths publish the selected angle as a
+32-bit copy. The ratio rounds to binary32; mode 8 rounds its four Hermite
+weights before the angle products and normalizes each term and partial sum.
+Separating those weights removes the extra binary64 `1.0` reference.
+
+The cold candidate improved from **583 B / 20 fields** to **597 B / 19**,
+with every field identity and **two fields at the target offsets**. The
+ordered instruction diagnostic rose from 309 to 508 B; that metric masks
+local branch displacements and is not exact credit. The strict comparison
+now rejects field placement rather than extent. The first timer path is
+three bytes short: the target spills ECX after loading the timer flags,
+then reuses the duration/ratio slot through the easing call. The mode-8
+factor setup and post-call angle accumulation still differ. A second
+named expiration duration aligns the first three normalization calls but
+changes which stack slot owns the duration and shifts the rest of the
+function. None of the opcode 63/81 wait controls improved Update's field
+layout.
+
+Complete cold comparisons preserved Update (including both tables), Vec2
+scale and the exact integer step; the scoped dispatcher comparison was
+also unchanged. **171 exact units in 65 affected contexts** passed (one
+cold Update context, 64 receipt-pinned relinks). No exact credit was added.
 [Attested span and xrefs](../.analysis/anm-g65/angle-target.txt) ·
-[Field inventory](../.analysis/anm-g65/angle-baseline.log) ·
-[Strict comparison](../.analysis/anm-g65/angle-strict-before.log).
+[Cold comparison](../.analysis/anm-g65/angle-cold-measure.log) ·
+[Strict verdicts](../.analysis/anm-g65/angle-cold-strict.log) ·
+[Cold parity](../.analysis/anm-g65/cold-parity.log) ·
+[Dispatcher parity](../.analysis/anm-g65/dispatcher-parity.log) ·
+[Scoped replay](../.analysis/anm-g65/angle-scope.log) ·
+[Wait controls](../.analysis/anm-g65/wait-measure.log).
 
 ## ANM scale interpolation rounds each vector operation
 
