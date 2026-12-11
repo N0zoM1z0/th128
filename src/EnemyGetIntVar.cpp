@@ -15,12 +15,14 @@ extern EgfGameplayState *g_EgfGameplayState; // 0x004B8954
 extern Ow2Gauge g_EnemyVarGauge;             // 0x004B4CC0
 
 float EgfVec3::DistanceTo(const EgfVec3 *other) const {
-    return sqrtf((x - other->x) * (x - other->x) +
-                 (y - other->y) * (y - other->y));
+    float distSq = (x - other->x) * (x - other->x) +
+                   (y - other->y) * (y - other->y);
+    double value = distSq;
+    double length = sqrt(value);
+    return (float)length;
 }
 
 int EgfEnemy::GetIntVar(int varId) {
-    const EgfEnemy *enemy = this;
     switch (varId) {
     case -10000:
         return g_Ow16Rng.GetU32() & 0x7FFFFFFF;
@@ -31,6 +33,9 @@ int EgfEnemy::GetIntVar(int varId) {
     case -9997:
     case -9977:
         return (int)pos.x;
+    case -9996:
+    case -9976:
+        return (int)pos.y;
     case -9995:
     case -9975:
         return (int)pos2.x;
@@ -72,11 +77,7 @@ int EgfEnemy::GetIntVar(int varId) {
     case -9963:
         return (int)g_EgfEnemyManager->boss->pos.x;
     case -9962:
-        enemy = g_EgfEnemyManager->boss;
-        // fall through to the Y read with the replacement receiver
-    case -9996:
-    case -9976:
-        return (int)enemy->pos.y;
+        return (int)g_EgfEnemyManager->boss->pos.y;
     case -9961:
         return AnmHelpers::ResolveVmIdPtr(&primaryAnimation)->anmScriptIndex;
     case -9960:

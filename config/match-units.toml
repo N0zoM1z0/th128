@@ -28005,7 +28005,6 @@ support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Is
 
 [units.enemy-get-int-var]
 artifact_kind = "linked-pe"
-frontier = true
 source = "src/EnemyGetIntVar.cpp"
 support_sources = ["probes/enemy-get-int-var-context.cpp", "src/Rng.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/OpusWave02.cpp"]
 output_dir = "build/match-linked/EnemyGetIntVar"
