@@ -1,0 +1,382 @@
+#include "PauseResultMenu.hpp"
+
+#include "AnmHelpers.hpp"
+#include "EffectBitmapHelpers.hpp"
+#include "HelpInf.hpp"
+#include "MenuAnmResource.hpp"
+#include "OpusWave02.hpp"
+#include "OpusWave03.hpp"
+#include "OpusWave08.hpp"
+#include "OpusWave09.hpp"
+#include "OpusWave21.hpp"
+#include "ReplayInitBatch.hpp"
+#include "ScoreNameEntry.hpp"
+#include "SupervisorPauseHelpers.hpp"
+#include "UpdateTimer.hpp"
+#include <stdio.h>
+#include <string.h>
+
+namespace th128 {
+extern unsigned int g_PauseInputPressed;
+extern unsigned int g_PauseInputRepeat;
+extern const char g_PauseNameChars[];
+extern EffMode558 g_FrameEffectMode;
+
+static_assert(offsetof(PauseResultMenu, menuResource) == 0x2DC, "result menu ANM resource");
+
+namespace {
+const unsigned int kConfirm = 0x80201;
+const unsigned int kCancel = 0x102;
+
+__forceinline bool Direction(unsigned char mask)
+{
+    return (reinterpret_cast<const unsigned char &>(g_PauseInputPressed) & mask) ||
+           (reinterpret_cast<const unsigned char &>(g_PauseInputRepeat) & mask);
+}
+
+__forceinline void Select(MenuCursor &cursor, int selection)
+{
+    if (cursor.count == 0)
+        cursor.value = selection;
+    else if (selection >= cursor.count)
+        cursor.value = cursor.count - 1;
+    else
+        cursor.value = selection;
+}
+
+__forceinline void ReadNameDirections(MenuCursor &cursor)
+{
+    cursor.previous = cursor.value;
+    if (Direction(0x10)) cursor.Move(-13);
+    if (Direction(0x20)) cursor.Move(13);
+    if (Direction(0x40)) cursor.Move(cursor.value % 13 == 0 ? 12 : -1);
+    if (Direction(0x80)) cursor.Move(cursor.value % 13 == 12 ? -12 : 1);
+    if (cursor.previous != cursor.value)
+        g_SoundManager.PlaySfx(10);
+}
+
+__forceinline void ResultMenuInterrupt(AnmId id, int value)
+{
+    g_AnmManager->StopVmById(id, static_cast<short>(value));
+}
+}
+
+// After a failed run, handle score naming, retry, replay saving and help.
+void PauseResultMenu::TickGameOver()
+{
+    char filename[64];
+    ScoreNameEntry &score = reinterpret_cast<ScoreNameEntry &>(*this);
+    switch (state) {
+    case 0xD:
+        if (stateTimer.current >= 10 && (g_PauseInputPressed & kConfirm)) {
+            g_SoundManager.PlaySfx(7);
+            state = 0xE;
+            ResultMenuInterrupt(menuVm, 2);
+            SetUpdateTimerCurrent(&stateTimer, 0);
+        }
+        break;
+
+    case 0xE:
+        if (stateTimer.current < 10)
+            break;
+        SpGuiMgr::SyncScore();
+        score.BeginEntry();
+        SetUpdateTimerCurrent(&stateTimer, 0);
+        if (!score.rejected) {
+            state = 0x13;
+            AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
+            break;
+        }
+        menuVm = menuResource->CreateMenuVm(0x6D);
+        state = 0xF;
+        cursor.count = 5;
+        cursor.wraps = 1;
+        if (g_RibGameState.field68 > 0)
+            cursor.disabled[cursor.disabledCount++] = 2;
+        if (g_RibGameState.field68 > 4) {
+            cursor.disabled[cursor.disabledCount++] = 0;
+            Select(cursor, 1);
+        } else {
+            Select(cursor, 0);
+        }
+        goto ShowResultOptions;
+
+    case 0xF:
+        cursor.previous = cursor.value;
+        if (Direction(0x10)) cursor.Move(-1);
+        if (Direction(0x20)) cursor.Move(1);
+        if (cursor.previous != cursor.value) {
+            ResultMenuInterrupt(menuVm, cursor.value + 7);
+            g_SoundManager.PlaySfx(10);
+        }
+        if (g_PauseInputPressed & kConfirm) {
+            AnmId child;
+            const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &menuVm, cursor.value + 0x68);
+            g_AnmManager->StopVmById(*reinterpret_cast<const AnmId *>(id), 6);
+            g_SoundManager.PlaySfx(7);
+            state = 0x15;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            SpGuiMgr::SyncScore();
+            switch (cursor.value) {
+            case 1:
+            case 4:
+                state = 0x15;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+                g_SoundManager.PlaySfx(7);
+                break;
+            case 2: {
+                state = 0x11;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+                AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
+                cursor.Push();
+                cursor.count = 25;
+                cursor.wraps = 1;
+                Select(cursor, 0);
+                ReplayManagerView **slot = replaySlots;
+                for (int i = 1; i < 26; ++i, ++slot) {
+                    sprintf(filename, "th128_%.2d.rpy", i);
+                    *slot = LoadReplaySlot(filename);
+                }
+                break;
+            }
+            case 3:
+                state = 0x14;
+                break;
+            }
+        }
+        if (g_PauseInputPressed & kCancel) {
+            g_SoundManager.PlaySfx(9);
+            if (cursor.value != 1) {
+                Select(cursor, 1);
+                ResultMenuInterrupt(menuVm, cursor.value + 7);
+            }
+        }
+        break;
+
+    case 0x10:
+        break;
+
+    case 0x11:
+        if (stateTimer.current < 10)
+            break;
+        cursor.previous = cursor.value;
+        if (Direction(0x10)) cursor.Move(-1);
+        if (Direction(0x20)) cursor.Move(1);
+        if (cursor.previous != cursor.value)
+            g_SoundManager.PlaySfx(10);
+        if (g_PauseInputPressed & kConfirm) {
+            state = 0x12;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            Select(nameCursor, 0);
+            nameCursor.count = 0x5B;
+            nameCursor.wraps = 1;
+            Ow2StampReplayStage(replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0);
+            strcpy(replayName.text, g_Ow3ScoreFile->defaultName);
+            nameLength = 0;
+            if (strcmp(replayName.text, "        ") != 0)
+                nameCursor.Move(-1);
+            int length = 8;
+            while (length > 0 && replayName.text[length - 1] == ' ')
+                --length;
+            nameLength = length;
+            goto ConfirmName;
+        }
+        if (g_PauseInputPressed & kCancel) {
+            state = 0xF;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
+            cursor.Pop();
+            cursor.count = 5;
+            cursor.wraps = 1;
+            ResultMenuInterrupt(menuVm, cursor.value + 7);
+            for (int i = 0; i < 25; ++i) {
+                delete replaySlots[i];
+                replaySlots[i] = 0;
+            }
+            state = 0xF;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            g_SoundManager.PlaySfx(9);
+        }
+        break;
+
+    case 0x12:
+        if (stateTimer.current < 10)
+            break;
+        ReadNameDirections(nameCursor);
+        if (g_PauseInputPressed & kConfirm) {
+            const int key = nameCursor.value;
+            if (key < 0x58) {
+                if (nameLength < 8) {
+                    replayName.text[nameLength] = g_PauseNameChars[key];
+                    goto GrowReplayName;
+                }
+                replayName.text[nameLength - 1] = g_PauseNameChars[key];
+            } else if (key == 0x58) {
+                if (nameLength < 8) {
+                    replayName.text[nameLength] = ' ';
+                    goto GrowReplayName;
+                }
+                replayName.text[nameLength - 1] = ' ';
+            } else if (key == 0x59) {
+                if (nameLength != 0) {
+                    replayName.text[--nameLength] = ' ';
+                    g_SoundManager.PlaySfx(9);
+                }
+                break;
+            } else if (key == 0x5A) {
+                g_SoundManager.PlaySfx(18);
+                sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
+                ReleaseReplayManager(replaySlots[cursor.value]);
+                replayName.SaveReplay(filename, 0);
+                replaySlots[cursor.value] = LoadReplaySlot(filename);
+                state = 0x11;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+                strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+                break;
+            }
+            goto ReplayNameConfirm;
+        GrowReplayName:
+            ++nameLength;
+            if (nameLength >= 8)
+                reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+        ReplayNameConfirm:
+            g_SoundManager.PlaySfx(7);
+        }
+        if (g_PauseInputPressed & kCancel) {
+            g_SoundManager.PlaySfx(9);
+            if (nameLength == 0) {
+                state = 0x11;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+            } else {
+                replayName.text[--nameLength] = ' ';
+            }
+        }
+        break;
+
+    case 0x13:
+        if (stateTimer.current < 10)
+            break;
+        if (!score.rejected)
+            ReadNameDirections(nameCursor);
+        if (g_PauseInputPressed & kConfirm) {
+            if (!score.rejected) {
+                const int key = nameCursor.value;
+                if (key < 0x58) {
+                    if (nameLength < 8) {
+                        replayName.text[nameLength] = g_PauseNameChars[key];
+                        goto GrowScoreName;
+                    }
+                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    goto ConfirmName;
+                }
+                if (key == 0x58) {
+                    if (nameLength < 8) {
+                        replayName.text[nameLength] = ' ';
+                        goto GrowScoreName;
+                    }
+                    replayName.text[nameLength - 1] = ' ';
+                    goto ConfirmName;
+                }
+                if (key == 0x59) {
+                    if (nameLength != 0) {
+                        replayName.text[--nameLength] = ' ';
+                        goto ConfirmName;
+                    }
+                    break;
+                }
+                if (key != 0x5A)
+                    goto ConfirmName;
+                char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
+                entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
+                strcpy(entry, replayName.text);
+                strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+            }
+            goto OpenResultMenu;
+        }
+        if (g_PauseInputPressed & kCancel) {
+            if (cursor.value < 0)
+                goto OpenResultMenu;
+            if (nameLength != 0) {
+                g_SoundManager.PlaySfx(9);
+                replayName.text[--nameLength] = ' ';
+            }
+        }
+        break;
+
+    GrowScoreName:
+        ++nameLength;
+        if (nameLength >= 8)
+            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+        goto ConfirmName;
+
+    case 0x14:
+        if (stateTimer.current == 20) {
+            AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
+            HelpInf::Create();
+        }
+        if (g_HelpInf != 0 && g_HelpInf->exitRequested != 0) {
+            HelpInf::Destroy();
+            state = 0xF;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
+        }
+        break;
+
+    case 0x15:
+        if (stateTimer.current < 12)
+            break;
+        reinterpret_cast<Ow21PauseMenu *>(this)->LeaveTo15();
+        state = 0x1D;
+        switch (cursor.value) {
+        case 0:
+            if (replayClearEligible == 0) {
+                if (g_RibGameState.stageNum == 16) {
+                    g_Sp4D33C0 = 14;
+                    break;
+                }
+                ++g_RibGameState.field68;
+                g_RibGameState.fieldA4 = 20000;
+                g_RibGameState.fieldA8 = 0;
+                if (g_RibGameState.field68 > 9)
+                    g_RibGameState.field68 = 9;
+                g_RibGameState.score = 0;
+                g_Ow9Gameplay->flags &= ~0x10U;
+                SpResumeAllSoundBuffers();
+                Ow8BgmUnpause();
+                g_Ow9TimeScale = savedTimeScale;
+                if (g_Ow9Gui->panel != 0)
+                    Oc1ShowGuiAnms(g_Ow9Gui->panel);
+                g_Ow9InputMode = savedInputMode;
+                state = 0;
+                break;
+            }
+            // A cleared run cannot be continued.
+        case 4:
+            g_Sp4D33C0 = 10;
+            break;
+        case 1:
+        case 2:
+            g_FrameEffectMode.SetMode558(4);
+            break;
+        }
+        break;
+    }
+    return;
+
+ConfirmName:
+    g_SoundManager.PlaySfx(7);
+    return;
+
+OpenResultMenu:
+    menuVm = menuResource->CreateMenuVm(0x6D);
+    AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
+    state = 0xF;
+    cursor.count = 5;
+    cursor.wraps = 1;
+    Select(cursor, 0);
+
+ShowResultOptions:
+    ResultMenuInterrupt(menuVm, 3);
+    ResultMenuInterrupt(menuVm, cursor.value + 7);
+}
+} // namespace th128

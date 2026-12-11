@@ -1,0 +1,12 @@
+#include "EffectBitmapHelpers.hpp"
+#include "PauseResultMenu.hpp"
+
+extern "C" void __stdcall PauseResultMenuContextProbe(th128::PauseResultMenu *menu,
+    EffMode558 *effect, int action)
+{
+    if (menu->state >= 0xD && menu->state <= 0x15)
+        menu->TickGameOver();
+    else if (menu->state > 0 && menu->state < 0xD)
+        menu->Tick();
+    effect->SetMode558(action);
+}

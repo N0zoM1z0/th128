@@ -1884,6 +1884,7 @@ th128::Ow2StampReplayStage
 th128::Ow4EndReplayPlayback
 th128::Ow4ReplayManager::OnTick
 th128::PauseMenuUpdate::Tick
+th128::PauseResultMenu::TickGameOver
 th128::PlayerDrawCallback
 th128::PlayerOptionFocusState::UpdateFocus
 th128::PlayerOptionOrbitPoint::SetPolar

@@ -23172,6 +23172,39 @@ maintained source:
   and extent. [Both loops](../.analysis/replay-g32/save-cursors-census.log) ·
   [Serialization only](../.analysis/replay-g32/save-pack-cursor.census).
 
+### The game-over menu supplies the zero-option replay-save call
+
+JP v1.00a / VC10 RTM `/GL`: `PauseResultMenu::TickGameOver` at `0x004384E0`
+is the 3,324 B sibling of pause Tick. The sole direct call is at
+`0x004367A2` in the pause dispatcher. The owner ends with two alignment
+bytes and 18 DWORD destinations in three switches (9/4/5 entries). The
+18 apparent interior xrefs from a code-only query are those owned table
+entries, not entries from other functions.
+
+`src/PauseResultMenu.cpp` reconstructs states `0xD`–`0x15`: the score name
+keyboard and rejected-score path, the five-option result menu, all 25
+replay slots and their cleanup, help, and the continue/title transition.
+The UI resource is the pointer at `+0x2DC`. State `0x12` calls the existing
+saver with `finishStage=0`; pause Tick supplies 1. The combined context now
+keeps both values through real call sites without synthesizing a saver
+argument in its probe.
+
+The frontier retains all three tables and all three literal payloads.
+The compact by-value keyboard helper happened to emit 3,324 B but removed
+two target character-table loads. Sharing the increment path while keeping
+the append and overwrite reads separate restores both fields, for
+a cold **3,328/3,324 B** and **176/177** target identities (eight are
+positioned). The missing field is a `g_RibGameState.field68` reload;
+the candidate also duplicates five sound calls and five GS checks.
+The strict comparison rejects the owner extent. No exact credit. The combined link
+retains the complete ordinary bytes and address identities of pause Tick
+and replay save; the preview factory grows from 87 to 158 B, gaining EH
+setup but still calling an outlined manager constructor (177 B target).
+[Code span](../.analysis/gameover-g34/code.txt) ·
+[Table bytes](../.analysis/gameover-g34/tables.txt) ·
+[Cold census](../.analysis/gameover-g34/cold-census.log) ·
+[Peer comparison](../.analysis/gameover-g34/cold-peers.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
