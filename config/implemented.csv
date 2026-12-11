@@ -630,6 +630,7 @@ EbaCreatePlayer
 EbaCreateReplayA
 EbaCreateScoreMgr
 EbaCreateStage
+EbaInitPlayer
 EbbTitleSub::~EbbTitleSub
 EbcMainMgr::~EbcMainMgr
 EbcScoreMgr::~EbcScoreMgr

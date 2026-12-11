@@ -12467,6 +12467,40 @@ arguments to preload and the shot loader.
 [Initializer operands](../.analysis/item-g40/player-init-census.txt) ·
 [Tables](../.analysis/item-g40/player-init-values.txt).
 
+### Player initialization roots the real shot and chain providers
+
+JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
+in [`PlayerInitialization.cpp`](../src/PlayerInitialization.cpp) is
+reachable through the actual `EbaCreatePlayer` factory. It binds the real
+ANM preload, shot loader, chain registrations and update/draw callbacks.
+A second genuine registration, `Ow22BulletManager::Initialize`, keeps
+both loaded callback addresses and keeps the preload slot from becoming a
+constant. Its slot is 6; the player uses 7. Use the existing game-thread
+startup `/Ob1` context for `Chain.cpp`: with `/Ob2` the two chain bodies
+inline into the player even though the callback addresses return.
+
+The scoped cold candidate is **1,468/1,485 B**, with **39/43** field
+identities, two at target coordinates, and no extras. The four missing
+fields are repeated reads of the global character index. The fixed-point
+setup agrees over all **122 B** relative to its start, including six
+field coordinates, four `__ftol2_sse` calls and the shot-step store.
+The two path tables, four float tables, and Japanese error literal were
+also checked. Two separate error branches restore the early error
+layout but emit a second log call, unlike the target. Binding both VMs
+by reference loses the `0x10` frame; retain the current version.
+
+The strict extent gate still rejects player initialization. The shot
+loader, VM reset/bind, both chain registrations, and draw adapter agree
+with the target in the support comparison. The preload and update adapter
+still have ABI/codegen differences in this link; both standalone callback
+units pass. These support observations grant no exact credit. The next
+related large owner is `0x0043AF80` (1,682 B): the call at `0x0043B836` uses
+it for movement, and its X/Y clamps consume the four initialized limits.
+[Cold census](../.analysis/item-g40/player-init-final-proof.log) ·
+[Support comparison](../.analysis/item-g40/player-init-final-peers.log) ·
+[Root/inline control](../.analysis/item-g40/player-init-chain.log) ·
+[Source controls](../.analysis/item-g40/player-init-forms-proof.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

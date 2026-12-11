@@ -101,6 +101,11 @@ table. Keep the aligned `0x5C` frame, 16 motion/bounds spill offsets and
 77 B height-score arithmetic. Recover the separate popup/award pair,
 rank references and final player reload. The 32 B velocity leaf stays exact.
 [Notes](KNOWLEDGE_BASE.md#item-calc-recovers-the-height-score-arithmetic).
+`player-initialize` (`0x0043A550`), the writer of the two item thresholds,
+now has a real source provider: **1,468/1,485 B**, **39/43** identities.
+Keep both registered callbacks and the checked 122 B fixed-point setup.
+Recover the four character reloads and the shared error path layout.
+[Notes](KNOWLEDGE_BASE.md#player-initialization-roots-the-real-shot-and-chain-providers).
 
 The former unstarted-function census and smaller leads are historical:
 use the ledgers, [knowledge base](KNOWLEDGE_BASE.md), and

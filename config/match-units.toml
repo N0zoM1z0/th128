@@ -38630,6 +38630,65 @@ linkages = [
   { offset = 2892, type = "DIR32", local = true, target = 0x0043B843 },
 ]
 
+[units.player-initialize]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PlayerInitialization.cpp"
+support_sources = ["probes/player-initialization-context.cpp", "src/EhBatchA.cpp", "src/CleanBatchB.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerUpdate.cpp", "src/PlayerDraw.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/OpusWave22.cpp", "src/BulletPoolFrame.cpp", "src/BulletPoolDraw.cpp"]
+support_profiles = { "src/EhBatchA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/PlayerInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PlayerInitializationProbe@4"
+functions = ["EbaInitPlayer"]
+symbol = "?EbaInitPlayer@@YGHPAUEbaPlayerObj@@@Z"
+target_address = 0x0043A550
+size = 1485
+linkages = [
+  { offset = 0x4, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0xf, type = "DIR32", symbol = "?g_PlayerAnmPaths@@3PAPBDA", target = 0x4b731c },
+  { offset = 0x1a, type = "REL32", symbol = "?PreloadAnm@AnmManager@@SAPAUAnmResource@@HPBD@Z", target = 0x465600 },
+  { offset = 0x29, type = "DIR32", symbol = "?g_PlayerInitError@@3QBDB", target = 0x4a37e0 },
+  { offset = 0x2e, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x4b4f50 },
+  { offset = 0x33, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x46a250 },
+  { offset = 0x46, type = "DIR32", symbol = "?g_EbfSavedBuf@th128@@3PAXA", target = 0x4d2e28 },
+  { offset = 0x56, type = "DIR32", symbol = "?g_EbfSavedBuf@th128@@3PAXA", target = 0x4d2e28 },
+  { offset = 0x62, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x68, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x38 },
+  { offset = 0x72, type = "DIR32", symbol = "?g_PlayerShotPaths@@3PAPBDA", target = 0x4b7328 },
+  { offset = 0x77, type = "REL32", symbol = "?Load@CbbStageLoader@@QAEHPBD@Z", target = 0x43c280 },
+  { offset = 0x82, type = "DIR32", symbol = "?PlayerUpdateCallback@th128@@YIHPAX@Z", target = 0x43c260 },
+  { offset = 0x8c, type = "REL32", symbol = "?CreateAndRegisterCalc@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x468830 },
+  { offset = 0x92, type = "DIR32", symbol = "?PlayerDrawCallback@th128@@YIHPAX@Z", target = 0x43c270 },
+  { offset = 0x9f, type = "REL32", symbol = "?CreateAndRegisterDraw@Chain@@QAEPAUChainElem@@P6IHPAX@Z0H@Z", target = 0x468890 },
+  { offset = 0xb2, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x402ea0 },
+  { offset = 0xc7, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x4593b0 },
+  { offset = 0xd8, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x402ea0 },
+  { offset = 0xe8, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x4593b0 },
+  { offset = 0xf9, type = "DIR32", symbol = "__real@43c80000", target = 0x4a6c48 },
+  { offset = 0x11e, type = "DIR32", symbol = "__real@4060000000000000", target = 0x4a65f8 },
+  { offset = 0x127, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x137, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x147, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x155, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
+  { offset = 0x175, type = "DIR32", symbol = "?g_Il4B4D34@@3HA", target = 0x4b4d34 },
+  { offset = 0x184, type = "DIR32", symbol = "?g_Il4B4D38@@3HA", target = 0x4b4d38 },
+  { offset = 0x194, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x4b6f58 },
+  { offset = 0x1bf, type = "DIR32", symbol = "__real@bf800000", target = 0x4a6688 },
+  { offset = 0x21b, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x222, type = "DIR32", symbol = "?g_PlayerMoveSpeed@@3PAMA", target = 0x4b7340 },
+  { offset = 0x231, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x238, type = "DIR32", symbol = "?g_PlayerCollectionSize@@3PAMA", target = 0x4b734c },
+  { offset = 0x247, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x24e, type = "DIR32", symbol = "?g_PlayerFocusSpeed@@3PAMA", target = 0x4b7364 },
+  { offset = 0x266, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a65a8 },
+  { offset = 0x282, type = "DIR32", symbol = "__real@40a00000", target = 0x4a6730 },
+  { offset = 0x28d, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x294, type = "DIR32", symbol = "?g_PlayerCollectionSize@@3PAMA", target = 0x4b734c },
+  { offset = 0x2b3, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x4b4cc0, addend = 0x34 },
+  { offset = 0x2ba, type = "DIR32", symbol = "?g_PlayerAttractionSize@@3PAMA", target = 0x4b7358 },
+  { offset = 0x58d, type = "DIR32", symbol = "__real@42f00000", target = 0x4a6774 },
+]
+
 [units.player-update-callback]
 artifact_kind = "linked-pe"
 source = "src/PlayerUpdateCallback.cpp"
