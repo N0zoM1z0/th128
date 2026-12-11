@@ -491,7 +491,8 @@ int GuiDialogScriptState::ExecuteScript() {
             break;
         case 0x0D:
             for (int i = 0; i < 2; ++i) {
-                const int sprite = g_DialogFaceSprites[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Int();
+                const DialogInstruction &record = *reinterpret_cast<const DialogInstruction *>(dialog.script);
+                const int sprite = g_DialogFaceSprites[i] + record.Operand<int>();
                 AnmId child;
                 AnmId *found = reinterpret_cast<AnmId *>(
                     AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[0], g_DialogFaceChildren[i]));

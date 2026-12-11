@@ -22703,6 +22703,31 @@ comparison still rejects; no exact credit.
 [Frame and array operands](../.analysis/gui-dialog-g62/portrait-factory-window.log) ·
 [Consumer checks](../.analysis/gui-dialog-g62/third-cold-scope.log).
 
+### Dialogue face-sprite loop reads its packed operand directly
+
+JP 1.00a / VC10 RTM `/GL`, opcode `0x0D`: `Operand<int>()` restores
+`ADD EAX,[EDX+4]` rather than staging the int in ECX. This also restores
+the `FindChildIdByIdPtr` result in EAX through the separate manager load
+and push. All **108 reachable bytes** agree after checking six linked
+fields, four control-flow edges and ten stack references. The target
+owns **119 B**: the unreachable `0x00424205..0x0042420F` gap precedes
+the aligned loop entry, and a target-bound xref check finds no inbound
+reference to it. The candidate lacks that gap and still uses different
+frame offsets; this is not an exact comparison.
+
+The cold owner remains **6,108/6,204 B, 320/322 fields**. `0x0E` retains
+the mode-0 countdown; its mode-B setup now uses more of the target's
+ECX/EDX roles, and mode A gains two padding bytes. Receipt-backed
+relinks of the two affected contexts preserve all four downstream
+frontier owners. VC10's read-only stack trace places the **0x44-byte,
+GS class-4** `scripts` color at `-0x48`, followed by `_this$GSCopy` at
+`-0x4C`; the trace does not account for the target's extra two words.
+Signed, unsigned and deduced-size constant arrays did not fix the gap.
+[Reachable-loop proof](../.analysis/gui-dialog-g62/face-cold-proof.log) ·
+[Gap xrefs](../.analysis/gui-dialog-g62/face-padding-xrefs.txt) ·
+[Stack trace](../.analysis/gui-dialog-g62/portrait-array-bounded-gdb.log) ·
+[Scoped links](../.analysis/gui-dialog-g62/face-cold-scope.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the
