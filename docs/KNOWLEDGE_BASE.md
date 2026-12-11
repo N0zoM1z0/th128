@@ -22674,6 +22674,35 @@ positioned fields across the affected cold contexts; no exact credit.
 [Controls](../.analysis/gui-dialog-g62/portrait-countdown.log) ·
 [Cold scope](../.analysis/gui-dialog-g62/portrait-cold-scope.log).
 
+### The third speaker owns its reset tail
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`: unlike
+`0x07/08`, opcode `0x09` does not branch into a shared reset. Expressing
+its two sequence resets before marking the third speaker dissuades VC10
+from merging the exit. The emitted tail clears EAX, sets the flag, then
+stores zero to `+0x184` and `+0x188` and returns to the record latch.
+Reversing the assignment chain also outlines a tail but reverses the
+actual stores. Naming the last VM alone does not restore the tail.
+
+The complete **273 B** slice has all **15** case-relative fields (11
+calls) and all five branches checked. Only the saved-dialog displacement
+at `+0x3C` differs: `[EBP-0x54]` in the target, `[EBP-0x4C]` in the
+candidate. The `0x14` stack array gives a lead on that shift: its 17
+indexed entries run from `-0x50` to `-0x10` in the target and `-0x48`
+to `-0x08` in the candidate, with the cookie at `-4` in both. The
+target's two-word gap before the cookie has no direct operand; its
+cause is not established. Do not pad the array to force the frame.
+
+The whole cold owner grows from **6,092 to 6,108 B** against 6,204 B,
+retains all 320 candidate fields and preserves `0x07/08`, `0x0E` and
+`0x11` in case-relative comparisons. All four dependent frontier owners
+retain their ordinary bytes and positioned fields. Strict whole-owner
+comparison still rejects; no exact credit.
+[Cold scope and case proof](../.analysis/gui-dialog-g62/third-cold-proof.log) ·
+[Tail controls](../.analysis/gui-dialog-g62/speaker-nine-tail-windows.log) ·
+[Frame and array operands](../.analysis/gui-dialog-g62/portrait-factory-window.log) ·
+[Consumer checks](../.analysis/gui-dialog-g62/third-cold-scope.log).
+
 ### GUI calc reconstructs the genuine executor call and its embedded timer
 
 JP 1.00a / VC10 RTM `/GL`: `src/GuiCalc.cpp` reconstructs the

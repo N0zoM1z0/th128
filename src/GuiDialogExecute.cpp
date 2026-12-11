@@ -479,9 +479,11 @@ int GuiDialogScriptState::ExecuteScript() {
             SetVmPositionByHandle(&dialog.vmIds[7], PortraitAnchor(dialog));
             SetVmPositionByHandle(&dialog.vmIds[8], PortraitAnchor(dialog));
             Resolve(g_AnmManager, dialog.vmIds[7])->alternatePosition.y = 0.0f;
-            Resolve(g_AnmManager, dialog.vmIds[8])->alternatePosition.y = 0.0f;
+            AnmVm *lastSpeakerLine = Resolve(g_AnmManager, dialog.vmIds[8]);
+            lastSpeakerLine->alternatePosition.y = 0.0f;
+            dialog.field184 = 0;
+            dialog.field188 = 0;
             dialog.flags |= 2;
-            ResetTextSequence(dialog);
             break;
         }
         case 0x0A:
