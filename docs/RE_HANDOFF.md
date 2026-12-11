@@ -34,14 +34,14 @@ positioned table destinations. The strict comparison rejects the field
 layout, **not** the extent.
 
 - Keep the fetch at `+0x8A`, marker scan at `+0x140`, and shared advance
-  at `+0x27AF`. The 159 B case-75 wait/hold chain now occupies `+0x538`,
-  the target's completion slot. Move the chain to `+0xE66` without moving
-  the shared advance or losing its width. `continue` only in 75 moves it
-  to the dispatch head; using the shared advance there shrinks the owner.
-  The [C2 membership trace](../.analysis/anm-g26/g26-loop-members.log)
-  shows the compactor pulling rewind block 358 after comparison block
-  179, then moving the nonmember completion block. Vary loop membership,
-  not just the source labels.
+  at `+0x27AF`. The 159 B rewind/hold chain still occupies the target's
+  completion slot at `+0x538`. The displaced completion body already
+  agrees across all 53 B after rebasing. The 59 B rewind itself needs
+  ESI/EDX after `ZunTimer::Add`, not EAX/ECX. Moving rewind outside the
+  switch moves it near `+0xE66`, but splits off the 100 B hold path and
+  pushes completion to the end. The [C2 trace](../.analysis/anm-g26/g26-loop-members.log)
+  shows the compactor moving both groups; vary loop membership rather
+  than just labels. [Blocks and edges](../.analysis/anm-g29/blocks.log).
 - Recover ESI for strip mode, then EBX for the count-to-vertex-cursor
   handoff. A late pair-relative cursor gives the first two roles but not
   the handoff. The pre-checkpoint trace separates this from the temporary

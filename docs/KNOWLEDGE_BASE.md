@@ -741,6 +741,37 @@ the timer argument copy.
 [Rewind-only fetch](../.analysis/anm-g26/rewind-fetch-separate.cases) ·
 [Timer copies](../.analysis/anm-g26/wait-timers-compare.log).
 
+The relocated completion group already agrees over all **53 B** after
+checking the speed-global and cookie-call fields. All three switch
+entries and the early-return edges from the empty script and callback
+are accounted for. Do not rewrite the completion body to fix its location.
+The **59 B** opcode 75 rewind proper has four ordinary differences, all
+in the post-`ZunTimer::Add` instruction reload and address publication:
+target ESI/EDX, candidate EAX/ECX. Its two call bindings and branch to
+the common fetch agree. Of the remaining **100 B**, **88 B** agree in
+three runs after validating three fields and two exit edges; the 12 B
+exception is the `g_TimeScale`/X-velocity `FLD` and `FMUL` order around
+the stack reservation. The no-frame and no-marker edges enter at
+`+0xEA1` and `+0xEAB` in the target; a failed frame test skips the hold.
+[Block comparison](../.analysis/anm-g29/blocks.log) ·
+[Target xrefs](../.analysis/anm-g29/wait-target-xrefs.txt).
+
+Moving the entire rewind case outside the switch places its **59 B**
+body at `+0xE21`, but sends the hold to `+0x2714` and completion to
+`+0x2771`. The owner shrinks to **13,572 B** with only **37/460**
+positioned fields. Putting completion beside rewind inside the switch
+instead leaves rewind at `+0x538` and moves completion alone to `+0xED2`;
+keeping the same width and field count does not recover the layout.
+Separate frame/address temporaries and commuted X-rotation products do
+not fix the register or x87 schedules. The strip count split reaches
+**88** positioned fields at the same extent, versus **236** retained;
+spelling the offset additions in target operand order is byte-neutral.
+No source changes are adopted.
+[Outside-switch edge map](../.analysis/anm-g29/flow-edges.log) ·
+[In-switch controls](../.analysis/anm-g29/case-owners.log) ·
+[Advance and rotation](../.analysis/anm-g29/rewind-batch.log) ·
+[Strip controls](../.analysis/anm-g29/first-batch.log).
+
 In the same context, branch-local file binding brings opcode 102's
 238 B slice to zero ordinary differences after the ten fields and
 fetch edge are checked. It commutes the floating add/multiply in 9/13
