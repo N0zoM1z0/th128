@@ -709,6 +709,47 @@ enemy dispatcher retain their ordinary bytes and field identities.
 [Scoped replay](../.analysis/anm-g25/affected-summary.log) ·
 [Peer parity](../.analysis/anm-g25/peers.log).
 
+### VC10 loop compaction moves both the rewind and completion blocks
+
+JP TH128 v1.00a / VC10 RTM `/GL`, current `AnmVm::Update` context:
+`LgRemoveBreakBlocks1` sees the completion group in the intended lexical
+position before moving it. With header 13/end 606, the flags clear and
+script-null return (blocks 138/139) have no loop membership. The pass
+moves the following member (140) into their gap, then relocates the
+completion group. In the next graph (header 13/end 361), the rewind
+entry 358 and its continuation through 361 are members. They originally
+follow the earlier opcodes in physical order, but the same pass moves 358
+after the taken comparison block 179 and moves completion block 180 out.
+The problem is the selected loop membership, not where the labels are
+written in C++. The read-only trace relink reproduces all ordinary bytes
+and all 460 field bindings, including both tables.
+[Physical order, membership and `FgMoveBlock` callers](../.analysis/anm-g26/g26-loop-members.log) ·
+[Trace parity](../.analysis/anm-g26/loop-members-parity.log).
+
+Sharing the rewind's advance with the earlier *executed* opcodes restores
+the 159 B chain after opcode 48, but also moves completion after the chain;
+the owner shrinks to 13,596 B. Keeping the shared advance and building a
+separate rewind-only frame check instead moves rewind to the dispatch
+head and shrinks the owner to 13,588 B. Neither changes the maintained
+loop. The split initial/inside wait scan preserves semantics but does not
+merge all bindings back to the target's single scan. Timer snapshot forms
+retain 206 B for case 63 but leave its 40 byte differences after linked
+fields and the fetch edge are rebased. Outside the displaced hold edges,
+the marker scan agrees; the remaining instructions differ in and after
+the timer argument copy.
+[Executed advance](../.analysis/anm-g26/executed-advance-all.cases) ·
+[Rewind-only fetch](../.analysis/anm-g26/rewind-fetch-separate.cases) ·
+[Timer copies](../.analysis/anm-g26/wait-timers-compare.log).
+
+In the same context, branch-local file binding brings opcode 102's
+238 B slice to zero ordinary differences after the ten fields and
+fetch edge are checked. It commutes the floating add/multiply in 9/13
+(five differing bytes in each) and regresses geometry. Local destination
+references or value-expression forms in those two opcodes do not restore
+the two checked arms. Leave the retained source and exact ledger alone.
+[File and arithmetic slices](../.analysis/anm-g26/file-compare.log) ·
+[Arithmetic follow-ups](../.analysis/anm-g26/file-arithmetic-window.log).
+
 Opcode 102 (randomized file) reads the VM's current resource only in the
 nonnegative-index branch; the negative branch loads the default archive
 and index `0x139`. In the JP 1.00a / VC10 RTM `/GL` cold link this restores

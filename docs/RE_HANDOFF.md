@@ -38,6 +38,10 @@ layout, **not** the extent.
   the target's completion slot. Move the chain to `+0xE66` without moving
   the shared advance or losing its width. `continue` only in 75 moves it
   to the dispatch head; using the shared advance there shrinks the owner.
+  The [C2 membership trace](../.analysis/anm-g26/g26-loop-members.log)
+  shows the compactor pulling rewind block 358 after comparison block
+  179, then moving the nonmember completion block. Vary loop membership,
+  not just the source labels.
 - Recover ESI for strip mode, then EBX for the count-to-vertex-cursor
   handoff. A late pair-relative cursor gives the first two roles but not
   the handoff. The pre-checkpoint trace separates this from the temporary
