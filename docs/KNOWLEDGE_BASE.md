@@ -24928,6 +24928,32 @@ across dispatch. No source or exact-ledger change.
 [Manager census](../.analysis/gui-dialog-g78/manager-census.log) ·
 [Caller parity](../.analysis/gui-dialog-g78/caller-parity.log).
 
+#### A loop-boundary call isolates dialogue's ANM receiver lifetime
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogRegistered`: a scratch pre-test
+`while (dialog.timer018 >= record.time)` using the existing out-of-line
+`ZunTimer::operator>=` restores all 14 manager reads (three case-local
+loads restored, one loop-back reload gone). With the field identities and
+branch destinations checked, the prologue through `SetUpdateTimerCurrent`
+(**161 B**) and all of `0x0F` (**109 B**), `0x10` (**109 B**) and `0x19`
+(**145 B**) agree after rebasing. The prologue now loads EDX directly;
+the `0x19` first lookup keeps its EDI receiver and clears EBX afterward.
+The existing 57 B `0x06` arm still agrees, and the `0x00` termination
+arm agrees through its 40 B return (up from a matching return suffix).
+
+Do not adopt this control: its **6,200 B / 324-field** body has two calls
+to the comparison operator absent from the target. Both have to disappear
+without consolidating manager loads again. The same pre-test structure with
+an inline field comparison or an inline record method retains the 12-load
+baseline. A single call at either side of the maintained post-test loop,
+or both calls with that loop shape, also retains 12. The result isolates a
+combined loop-layout and call-visibility effect; it does not identify the
+original source of the manager lifetime.
+[Dispatch and complete arm proofs](../.analysis/gui-dialog-g79/dispatch-proof.log) ·
+[Manager census](../.analysis/gui-dialog-g79/manager-census.log) ·
+[Loop forms](../.analysis/gui-dialog-g79/loop-measure.log) ·
+[Single-call controls](../.analysis/gui-dialog-g79/clock-call-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

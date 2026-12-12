@@ -182,9 +182,13 @@ fields and 2 of 44 table destinations. Keep the five `0x15` rank prefixes,
 Three more `0x15` windows agree after rebasing (72 B bonus, 40 B completion,
 29 B stage advance); the counter update and shared replay block still differ.
 The manager delta is three missing case-local reads (`0x0F`/`0x10`/`0x19`)
-and one extra loop-back reload. Work on dispatch lifetime, not height math.
+and one extra loop-back reload. A pre-test loop with the out-of-line timer
+comparison restores the prologue and all three arms, but adds two calls
+absent from the target. Do not adopt it; recover that receiver lifetime
+with direct comparisons.
 [Registered caller proof](KNOWLEDGE_BASE.md#the-registered-gui-caller-recovers-dialogues-slow-clock-and-state-arguments) ·
-[Route and manager evidence](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update).
+[Route and manager evidence](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update) ·
+[Loop control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime).
 `anm-resource-create-vm` uses `AnmFactoryGui`: **363/364 B**, with a
 byte-checked 234 B prefix and both binding callees intact. Registration
 ABIs and result publication still differ. In the registered dialogue
