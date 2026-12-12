@@ -17093,6 +17093,40 @@ emit two extra fields and change shoot-one, so the recipe is unchanged.
 [Binding controls](../.analysis/bullet-ex-g106/aim-bindings-audit.log) ·
 [EX and peer comparison](../.analysis/bullet-ex-g106/aim-proof.log).
 
+#### The bullet volley cancel tail regains both calls at one relative position
+
+JP TH128 v1.00a, VC10 RTM `/GL`, bullet `ProcessExInstructions`:
+interpret the packed volley word as signed, as in the line variant.
+The `0x2000` tail now uses the target's five-byte comparison against
+zero; the candidate still tests the sign rather than equality of a
+masked word. Across **45 B** (`+0x738..+0x765` target versus candidate
+`+0x73C`), both call fields match at the same relative positions and only
+**four** ordinary bytes differ: the packet stack displacement, the
+conditional opcode and two branch-displacement bytes. The previous body
+had 17 differences in this window and the cancel call was three bytes
+late relative to the volley call. This also moves the **50 B** polar
+setup at `+0xC0C..+0xC3E` to its exact position. The jump at `+0xC3E`
+still lands one byte early (`+0x169` instead of `+0x16A`). The cold owner
+stays **3,652/3,680 B** with **85** identities, the same three field
+positions, and the same selector. Both turn calls survive. All ten
+scoped exact consumers pass and the checked frontier peers retain parity.
+[Cold proof](../.analysis/bullet-ex-g107/sign-proof.log) ·
+[Positioned polar setup](../.analysis/bullet-ex-g107/backedge-position.log) ·
+[Scoped replay](../.analysis/bullet-ex-g107/sign-scope.log) ·
+[Peer parity](../.analysis/bullet-ex-g107/sign-peer.log).
+
+Calling the real aim function directly inside `0x40000` prepares the
+second `AddAngles` argument before the aim call and writes the aim result
+directly to the first argument slot. A trace of this control shows one
+extra color instead of two, but the frame stays `0x3EC`: the `_result`
+word remains and the main scratch offset moves. A scalar saved-heading
+store combined with that direct call produces the target `0x3E4` frame
+and improves ordered coverage to **2,817 B**, but folds the second turn
+normalization again. Adding a constructor or publishing the result by
+value does not escape this trade-off. Keep the 85-field source.
+[Direct-call slots](../.analysis/bullet-ex-g106/frame-aim-direct-with-offset-gdb.log) ·
+[Frame controls](../.analysis/bullet-ex-g107/heading-audit.log).
+
 #### The real line-laser EX caller does not change the aim ABI
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,

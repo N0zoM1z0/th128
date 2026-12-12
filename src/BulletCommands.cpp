@@ -297,8 +297,7 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.speed1 = command.r;
             shooter.speed2 = command.s;
             memcpy(&shooter.position, &position, sizeof(shooter.position));
-            const unsigned int packed = command.operand[0];
-            const unsigned int erase = packed & 0x80000000U;
+            const int packed = command.operand[0];
             const unsigned char *components = reinterpret_cast<const unsigned char *>(&command.operand[0]);
             shooter.type = components[2];
             shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
@@ -315,7 +314,7 @@ void BulletFrameOwner::ProcessExInstructions()
             memcpy(shooter.commands, descriptors, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++cursor;
-            if (!erase)
+            if (packed >= 0)
                 continue;
             CancelBulletImmediately(this);
             break;

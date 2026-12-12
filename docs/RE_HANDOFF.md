@@ -33,9 +33,11 @@ Preserve the actual `Ow22BulletCalc` root, the recovered polar edge into
 is two scratch colors, not packet size: the aim return/timeout slot and
 the saved-heading result slot. The two bullet calls now bind real
 `::AddAngles`. Retaining aim explicitly restores ECX in a diagnostic
-link but does not remove either scratch color. Start with the [frame and
-binding evidence](KNOWLEDGE_BASE.md#bullet-ex-uses-the-real-angle-adder-the-extra-frame-words-are-identified)
-and replay only the affected context:
+link but does not remove either scratch color. A direct aim call and a
+scalar turn result reproduce the target frame only by folding the second
+turn call. Preserve the maintained 85 fields and the improved `0x2000`
+[volley tail](KNOWLEDGE_BASE.md#the-bullet-volley-cancel-tail-regains-both-calls-at-one-relative-position).
+Replay only the affected context:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
