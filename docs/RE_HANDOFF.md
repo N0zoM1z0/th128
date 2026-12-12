@@ -186,15 +186,14 @@ ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
-**5,406/5,438 B** with the aligned `0x54` frame. The **2,184 B** suffix
-from the first ID clear through both returns differs only in 12 uses of
-the shared scratch slot after checking all 17 fields and raw branches.
-Preserve it, the fade, positioned countdown, 110 B rotation window and
-55 B fast timer. All 87 field identities are bound. The seven factory
-sites are **237/278 B**; two pushes per site and the stack result fetch
-still differ. Keep both far/near position samples; indexing the marker
-loop folded two reads.
-[Late tail and factory proof](KNOWLEDGE_BASE.md#active-low-indicator-gates-restore-the-entire-late-branch-layout).
+**5,438/5,438 B**, with **33/87** positioned fields and the aligned
+`0x54` frame. The **2,184 B** tail is now positioned at `+0xCB6`; it
+still differs in 12 uses of the shared scratch slot. Keep the fade,
+positioned countdown, 93 B ratio/clamp, 110 B rotation and 55 B fast timer.
+The real layer-29 mesh caller brings the seven factory sites to
+**272/278 B**, but state is still in EAX, flags are pruned and the result
+fetch still uses EAX. Keep both far/near position samples.
+[Layer and extent proof](KNOWLEDGE_BASE.md#a-real-layer-29-caller-restores-the-gui-calc-extent).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

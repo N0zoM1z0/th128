@@ -243,7 +243,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 gui.rings[i].target = (float)gui.rings[i].health / (float)enemy->maxHealth;
                 if (gui.rings[i].shown < gui.rings[i].target)
                     gui.rings[i].shown = (float)(gui.rings[i].shown + (double)0.025f);
-                if (gui.rings[i].target < gui.rings[i].shown)
+                if (gui.rings[i].shown > gui.rings[i].target)
                     gui.rings[i].shown = gui.rings[i].target;
                 if (!gui.rings[i].initialized) {
                     gui.rings[i].ids[0] = gui.resource->CreateVm(NULL, 0xA2, 23, 0);

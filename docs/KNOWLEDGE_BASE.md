@@ -24765,6 +24765,40 @@ the gate before the factory is five bytes short; the fill lookup through
 [GUI binding proof](../.analysis/gui-calc-g73/tau-cold-proof.log) ·
 [Remaining spans](../.analysis/gui-calc-g73/remaining-spans.log).
 
+#### A real layer-29 caller restores the GUI calc extent
+
+`SceneScriptMesh::CreateVm` (`0x00435BC0`) passes 29 to the same factory
+that receives 23 from the seven health-ring sites. Retain this real caller
+in the registered `GdGuiCalc` `/GL` link. VC10 now retains state in EAX
+and puts the position on the stack; it still prunes flags. The factory
+is **208 B / `RET 12`**, not the target **364 B / `RET 16`**. The ring call
+window grows from 237 to **272/278 B** and still reads result IDs through
+EAX. The independent mesh owner is 167 B in this link, one byte larger
+than its ledgered 166 B canonical context, which is not replaced here.
+
+The cold GUI owner covers the full **5,438 B**, all **87** field identities
+and **33** positioned fields. The **2,184 B** tail now starts at target
+`+0xCB6`, so all 17 of its fields and every branch are at their original
+positions; the same 12 stack-displacement bytes still differ. Expressing
+the ring's upper clamp as `shown > target` also recovers the rebased
+**93 B** ratio/regrowth/clamp region, its increment field, and both raw
+parity branches. The strict oracle now accepts the contribution size
+but rejects the exhaustive field layout. No exact credit.
+
+Two unreferenced forwarding owners at `0x00407E90` and `0x00414280`
+forward runtime state but explicitly push zero flags. Their private
+natural-source candidates independently recover the same callee
+specialization as the mesh test; they are not part of the maintained link.
+The six factory sites missed by the bounded fallthrough screen all resolve
+to zero flags: the two wrappers, mesh, the card gate's shared pushes and
+the dialogue gate's two branches after a shared push pair. No new
+nonzero-flags caller was found.
+[Attested caller slices](../.analysis/gui-calc-g74/factory-six-owners.txt) ·
+[Wrapper xrefs](../.analysis/gui-calc-g74/factory-wrapper-refs.txt) ·
+[Cold parity](../.analysis/gui-calc-g74/cold-proof.log) ·
+[Factory ABI](../.analysis/gui-calc-g74/cold-factory.log) ·
+[Positioned tail](../.analysis/gui-calc-g74/cold-tail.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
