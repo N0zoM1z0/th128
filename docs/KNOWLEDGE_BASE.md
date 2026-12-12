@@ -17363,6 +17363,33 @@ call. Neither solves the second mode load.
 [Transition input controls](../.analysis/bullet-ex-g110/transition-locals-audit.log) ·
 [Scoped replay](../.analysis/bullet-ex-g110/scope.log).
 
+### The EX volley preserves the masked cancellation word across the call
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, pool-rooted `BulletExProcessor`.
+Copy the 32-bit cancellation flag's representation out of the packed
+volley word before preparing the two-record packet. VC10 preserves the
+high-bit mask in the local across `ShootEnemyVolley`; after advancing the
+cursor it compares that local with zero and takes the original `JE`.
+Testing the masked expression directly, or returning it from an inline
+helper, folds the mask into a late test instead. Clearing the aim field
+via the cancel mask keeps that mask but introduces extra arithmetic and
+does not reproduce the packet.
+
+The positioned `+0x619..+0x765` window is now **332 B / four fields**, with
+zero ordinary differences including the raw backward branches. The cold
+owner is **3,676/3,680 B**, **46/85** positioned (previously 37), with the
+original `0x3E4` frame, both turn calls, and all field identities. The
+second mode read in `0x20000` is now the sole four-byte extent deficit:
+`MOVZX` where the target uses a full-word load followed by `AND`. The
+first X addition in that same arm exchanges its `FLD`/`FADD` inputs;
+spelling either operand first in scalar C++ did not change those four
+bytes. The ABI handoffs and saved-motion schedule remain separate gaps;
+strict whole-owner replay still rejects the extent.
+
+[Cold window and peer proof](../.analysis/bullet-ex-g122/proof.log) ·
+[Scoped dependent replay](../.analysis/bullet-ex-g122/scope-current.log) ·
+[Mask controls](../.analysis/bullet-ex-g122/mask-tune-audit.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before

@@ -293,6 +293,10 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.speed2 = command.s;
             memcpy(&shooter.position, &position, sizeof(shooter.position));
             const unsigned int packed = command.operand[0];
+            const unsigned int cancelBits = packed & 0x80000000U;
+            int cancel;
+            // Carry the packed cancellation bit, not the signed launch word, across the volley.
+            memcpy(&cancel, &cancelBits, sizeof(cancel));
             const unsigned char *components = reinterpret_cast<const unsigned char *>(&command.operand[0]);
             shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
             shooter.type = components[2];
@@ -308,7 +312,7 @@ void BulletFrameOwner::ProcessExInstructions()
             memcpy(shooter.commands, unknownA44, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++cursor;
-            if ((int)packed >= 0)
+            if (cancel == 0)
                 continue;
             CancelBulletImmediately(this);
             break;
