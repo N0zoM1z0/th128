@@ -523,8 +523,8 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     ZunTimer &lifetime = bullet->lifetime;
     lifetime.Initialize();
     lifetime.currentF = 0.0f;
-    lifetime.previous = -1;
     lifetime.current = 0;
+    lifetime.previous = -1;
     bullet->scale = 1.0f;
     bullet->cooldown = 0;
     bullet->scaleTransition.duration = 0;

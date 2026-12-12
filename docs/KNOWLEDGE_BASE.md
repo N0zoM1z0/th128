@@ -17014,6 +17014,37 @@ and field positions aligned. The fresh cold link removed that ambiguity.
 [Affected replay](../.analysis/enemy-g96/ex-initial-consumers.log) ·
 [Frontier parity](../.analysis/enemy-g96/ex-initial-peers.log).
 
+In shoot-one, resetting lifetime current before previous restores the
+post-initialization store order. The primary owner changes only **10**
+ordinary bytes; ordered agreement goes from **2,017 to 2,023 B** while all
+49 positioned fields survive. The joined polar diagnostic also restores
+the `FLD1` schedule around those stores. The command operand still uses
+`LEA` with the embedded array offset instead of the target `ADD`; raw
+address controls miss the target extent or disturb earlier fields. The
+four scoped consumers keep the complete dispatcher, volley, EX and cancel
+candidates; nine exact units and the cold polar owner pass.
+[Timer comparison](../.analysis/enemy-g96/shoot-lifetime-audit.log) ·
+[Peer parity](../.analysis/enemy-g96/shoot-lifetime-parity.log) ·
+[Scoped replay](../.analysis/enemy-g96/shoot-lifetime-scope.log).
+
+#### The real music-room calls keep the bullet timer's camera argument
+
+JP 1.00a / VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
+the usual 1,744 B candidate drops both `g_Zc11CamPos` fields because the
+visible `Zc11InitBulletTimer` callers always pass that global. The same
+target helper also serves two music-room calls, which pass a VM position
+and different duration/mode values. Adding the real music-room owner to
+the scoped link restores both fields. Separately writing the two cancel
+motion scales as explicit rounded triplets recovers the two time-scale
+reads, removing both extra vector-helper calls. Together they give all
+**63** identities, but the combined candidate is **1,876/1,804 B**, with
+only one positioned field. Keep these diagnostic controls separate from
+maintained code; the target resolves the effect before either triplet, and
+the combined link still sinks that lookup after the triplets.
+[Attested callers](../.analysis/enemy-g96/bullet-timer-callers.txt) ·
+[Scoped comparison](../.analysis/enemy-g96/frame-title-motion-audit.log) ·
+[Cancel slices](../.analysis/enemy-g96/frame-cancel-slices.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
