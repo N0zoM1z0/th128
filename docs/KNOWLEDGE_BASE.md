@@ -24303,6 +24303,25 @@ and `SpawnChildVm` was **268/266 B** in the joined diagnostic.
 [GUI parity](../.analysis/anm-head-g84/gui-parity.log) ·
 [ANM Update parity](../.analysis/anm-head-g84/update-parity.log).
 
+#### UI-head receiver restores the spawn-child candidate in a private link
+
+JP 1.00a / VC10 RTM `/GL`, joined factory/caller link: making the same
+embedded-node change in `RegisterUiVmAtHead` restores its stack result
+ABI and produces **266 B / 14 fields** for `SpawnChildVm`, all matching
+in the diagnostic. `CreateVm` reaches **364 B**, with all 18 field
+identities and 15 positioned. Its first **331 B** agree after replaying
+those fields, including all four registration calls; moving the three
+saved-register pops accounts for the remaining ordered difference. The
+value guard, scalar/copy materialization, and explicit/early unlock trials
+did not fix the epilogue. The tail variants alone did not move the factory.
+
+The UI-head edit was reverted before handoff. Test the one-line variant at
+the canonical source path; preserve the newly exact world-head callers
+and cold-check the spawn-child primary before acceptance. No new exact
+credit. [Retained private variant](../.analysis/anm-reg-g85/RegisterUiVmAtHead.cpp) ·
+[Owned comparison](../.analysis/anm-reg-g85/handoff-proof.log) ·
+[Controls](../.analysis/anm-reg-g85/factory-forms-measure.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
