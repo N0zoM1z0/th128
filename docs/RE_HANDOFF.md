@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
-Dialogue's replay-end callee is cold exact (**342 B, 24 fields**); its two
-large linked callers retain full candidate parity. The recent ANM child
-factory is also exact (**266 B, 14 fields**), while ANM Update remains a
-frontier with three positioned windows. Inventory closure and a linked,
+Dialogue's replay-end callee is cold exact (**342 B, 24 fields**). The
+executor now places **142 of 322** fields and has a **954 B** positioned
+choice-handler window; its whole owner is not exact. The ANM child factory
+is also exact (**266 B, 14 fields**). Inventory closure and a linked,
 runtime-tested native product are still unproved. Use [generated progress](PROGRESS.md)
 for ledger counts.
 
@@ -26,38 +26,37 @@ build products. The maintained ECL caller probe is
 `probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep this game's
 [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy work serially.
 
-## Next useful checkpoint: ANM Update loop and arc cursor
+## Next useful checkpoint: dialogue portrait factory ABI
 
-Preserve the three positioned windows. The frame loop still places the
-rewind, hold and completion blocks out of order; the arc setup has the
-right mode/count registers but not the cursor. See [the arc proof](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots)
-and [the loop membership trace](KNOWLEDGE_BASE.md#vc10-loop-compaction-moves-both-the-rewind-and-completion-blocks).
-Compile `src/AnmVmScript.cpp` at its canonical path when replaying exact
-consumers: alternate input paths change the VC10 anonymous-namespace key
-for `transition-step-int`.
+Keep the case-local manager reads, pre-test loop and three-leaf cursor
+clamp. The ten portrait factory calls need EAX for position, not initial
+state. Verify a real caller graph before changing `CreateVm`'s native
+return or declaration; the earlier thin dialogue link emitted the correct
+argument lane. Preserve the exact replay-end callee, whose capture must
+read the manager before publishing the result ID.
+[Dialogue evidence](KNOWLEDGE_BASE.md#a-copied-manager-snapshot-recovers-the-three-dialogue-opcode-reads).
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
+scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
 ```
 
-The related world/UI head providers are **113/119 B** each. Update's
-`SpawnChildVm` callee is exact, but `CreateVm` is not. The earlier joined
-factory variant agrees over its first **331/364 B**; next account for the
-saved-register pops around unlock/result publication rather than changing
-the four known registration calls. [Factory evidence](KNOWLEDGE_BASE.md#the-ui-head-receiver-makes-spawnchildvm-cold-exact).
+For the related `AnmResource::CreateVm` owner, the joined variant agrees
+over **331/364 B**. Its remaining differences are the three register pops
+around unlock and result publication. [Factory evidence](KNOWLEDGE_BASE.md#the-ui-head-receiver-makes-spawnchildvm-cold-exact).
+Build `src/AnmVmScript.cpp` at its canonical path for scoped exact replay;
+alternate paths change the anonymous-namespace key for `transition-step-int`.
 
 ## Other large owners
 
-These are comparison leads, not exact claims. The UI-head change preserves
-ANM Update's preceding cold result in a scoped relink, not a receipt refresh.
-Rebuild only the context being resumed.
+These are comparison leads, not exact claims. A scoped relink preserves a
+comparison, not a canonical receipt. Rebuild only the context being resumed.
 
 | Owner / unit | Where to resume |
 | --- | --- |
 | Enemy dispatcher (`enemy-extension-dispatch`) | The cold `EnemyExtension` receipt is current. Preserve the recovered `0x25A` line-packet suffix; command-copy/depth, fixed-origin schedules and the card/HP joins remain. [Line-packet evidence](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch). |
 | ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
-| GUI calc and dialogue (`gui-calc`, `gui-dialog-execute-script`) | Scoped parity is still **5,438 B / 63 of 87 positioned fields** and **6,172/6,204 B**, respectively. In calc, preserve the positioned countdown/fill/inner windows and marker loop; the embedded slow-timer add still differs in four bytes. In dialogue, three case-local manager loads are missing and a loop-back reload is extra. The replay-end callee is exact without changing that caller's layout. [Calc proof](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude) · [Dialogue lifetime control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime). |
+| GUI calc (`gui-calc`) | The new dialogue context drops four manager loads (**5,442 B / 83 fields, 14 positioned**). Compare against the previous **5,438 B / 87 / 63** artifact before retuning the slow timer. [Scoped delta](../.analysis/gui-dialog-g90/combined-calc-fields.log). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | Preserve the proven float-arm and publication windows in `CallSub`. Work on `Run`'s aligned frame before reshaping the nine late math arms. [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |
 
 [Source map](ARCHITECTURE.md) · [knowledge base](KNOWLEDGE_BASE.md).

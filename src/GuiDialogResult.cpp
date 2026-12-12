@@ -36,6 +36,13 @@ typedef char ResultMenuFields[(offsetof(DialogueResultMenu, replayStatusVm) == 0
                               offsetof(DialogueResultMenu, savedTimeScale) == 0x2D8 &&
                               sizeof(DialogueResultMenu) == 0x2E0) ? 1 : -1];
 
+inline AnmVm *ResolveReplayFrame(DialogueResultMenu &menu, AnmId id)
+{
+    AnmManager *manager = g_AnmManager;
+    menu.resultVm = id;
+    return manager->GetVmById(id);
+}
+
 inline void ResetResultTimer(ZunTimer &timer)
 {
     timer.Initialize();
@@ -99,8 +106,8 @@ void Ow4EndReplayPlayback()
     ResetResultTimer(menu->timer24);
     g_GtGameThread->flags60 |= 0x10;
 
-    menu->resultVm = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75);
-    AnmVm *vm = g_AnmManager->GetVmById(menu->resultVm);
+    AnmVm *vm = ResolveReplayFrame(*menu,
+        static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75));
     const AnmFileEntry &sprite = *vm->anmFileEntry;
     reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
         sprite.textureIndex, (int)sprite.left, (int)sprite.top,

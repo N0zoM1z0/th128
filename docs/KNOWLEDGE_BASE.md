@@ -25205,6 +25205,51 @@ volatile access requirement in the dialogue loop.
 [Choice control](../.analysis/gui-dialog-g90/sections-proof.log) ·
 [Global references](../.analysis/gui-dialog-g90/manager-refs.txt).
 
+#### A copied manager snapshot recovers the three dialogue opcode reads
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`:
+copy the manager pointer at entry to `0x0F`, `0x10` and `0x19`. With the
+pre-test clock loop, C2 emits all 14 target manager reads and no extra
+clock calls. The rebased 161-byte prologue, three lookup arms and `0x00`
+termination agree with checked edges. A post-test loop also restores the
+field census but loses these complete arm matches. Copying the record
+cursor or timestamp instead does not have the same effect.
+
+For the adjacent choice handler, reuse the known three-leaf ternary
+clamp. It preserves the separate count-zero and in-range stores even for
+constant choices. In the combined link, **6,208/6,204 B**, the first
+`0x1A`, `0x0F` and `0x10` case entries land at target offsets. All **322**
+fields are present with matching external identities; **141** external
+fields and one local field have the right position. The previous candidate
+positioned 19. The **954 B / 31-field** window `+0xE0..+0x49A` agrees
+with raw local branches. No exact credit. The portrait factories still
+place the constant initial state in EAX where the target sets the position
+argument there. Rooting the real scene-mesh caller alone does not change
+that ABI.
+[Pre-test/copy controls](../.analysis/gui-dialog-g90/packet-copy-proof.log) ·
+[Arm proof](../.analysis/gui-dialog-g90/copied-manager-dispatch.log) ·
+[Clamp controls](../.analysis/gui-dialog-g90/choice-clamp-proof.log) ·
+[Cold owner comparison](../.analysis/gui-dialog-g90/executor-cold-proof.log).
+
+The manager-slot copy also affects the replay-end callee in the joined
+link: it initially moved that callee's first manager load from field 138
+to 144. Resolve and publish the capture frame in a single inline helper:
+accept the native by-value `AnmId`, snapshot the manager, publish the ID,
+then look it up. This keeps the original receiver load and returned EAX
+transfer. A named result before the manager read instead uses the stack
+slot and gives 343 B; a compound assignment argument leaves the displaced
+field. [Coupled caller proof](../.analysis/gui-dialog-g90/executor-final-proof.log) ·
+[Resolved replay-end cold proof](../.analysis/gui-dialog-g90/combined-replay.json).
+
+The same joined context changes the **nonexact** `GuiCalc` peer from
+5,438 B / 87 fields (63 positioned) to 5,442 B / 83 (14 positioned). The
+four missing fields are manager reads: three world-to-UI lookup fallbacks
+and the first rotated-marker lookup. Keep the earlier calc artifact for
+comparison. The exact replay-end owner, its result/capture siblings and
+its real menu factory retain full parity after the capture helper change.
+[Calc field delta](../.analysis/gui-dialog-g90/combined-calc-fields.log) ·
+[Replay peers](../.analysis/gui-dialog-g90/combined-peers.log).
+
 #### Replay end is exact with the native menu factory return
 
 JP 1.00a / VC10 RTM `/GL`: `Ow4EndReplayPlayback` at `0x00437050` is

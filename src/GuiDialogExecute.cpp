@@ -65,6 +65,13 @@ typedef char DialogInstructionSize[sizeof(DialogInstruction) == 4 ? 1 : -1];
 
 const unsigned int kAdvanceButtons = 0x80201;
 
+// Take the manager-slot snapshot for the current record.
+inline AnmManager *ReadDialogManager() {
+    AnmManager *manager;
+    memcpy(&manager, &g_AnmManager, sizeof(manager));
+    return manager;
+}
+
 inline AnmVm *Resolve(AnmManager *manager, AnmId &id) {
     AnmVm *vm = manager->GetVmById(id);
     if (vm == NULL)
@@ -151,10 +158,8 @@ inline void SetShownStage(int stage) {
 }
 
 inline void SelectChoice(MenuCursor &menu, int choice) {
-    if (menu.count == 0)
-        menu.value = choice;
-    else if (choice >= menu.count)
-        menu.value = menu.count - 1;
+    if (menu.count != 0)
+        menu.value = choice >= menu.count ? menu.count - 1 : (choice < 0 ? 0 : choice);
     else
         menu.value = choice;
 }
@@ -253,9 +258,7 @@ int GuiDialogScriptState::ExecuteScript() {
          ((g_GdInput210 & 1) && (unsigned int)g_GdHold18C[0] >= 20)))
         SetUpdateTimerCurrent(&dialog.timer018, reinterpret_cast<const DialogInstruction *>(dialog.script)->time);
 
-    if (dialog.timer018.current < reinterpret_cast<const DialogInstruction *>(dialog.script)->time)
-        goto advanceClock;
-    do {
+    while (dialog.timer018.current >= reinterpret_cast<const DialogInstruction *>(dialog.script)->time) {
         const DialogInstruction &cmd = *reinterpret_cast<const DialogInstruction *>(dialog.script);
         // Keep independent cases in the observed dispatch layout.
         switch (cmd.opcode) {
@@ -263,14 +266,14 @@ int GuiDialogScriptState::ExecuteScript() {
             dialog.flags |= 2;
             break;
         case 0x0F: {
-            AnmVm *vm = Resolve(g_AnmManager, dialog.vmIds[5]);
+            AnmVm *vm = Resolve(ReadDialogManager(), dialog.vmIds[5]);
             const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
             TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
             g_AnmManager->StopVmById(dialog.vmIds[5], 2);
             break;
         }
         case 0x10: {
-            AnmVm *vm = Resolve(g_AnmManager, dialog.vmIds[6]);
+            AnmVm *vm = Resolve(ReadDialogManager(), dialog.vmIds[6]);
             const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
             TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
             g_AnmManager->StopVmById(dialog.vmIds[6], 2);
@@ -398,7 +401,7 @@ int GuiDialogScriptState::ExecuteScript() {
             }
             break;
         case 0x19: {
-            AnmManager *manager = g_AnmManager;
+            AnmManager *manager = ReadDialogManager();
             SetLineHeight(dialog, manager, dialog.vmIds[5]);
             SetLineHeight(dialog, manager, dialog.vmIds[6]);
             SetLineHeight(dialog, manager, dialog.vmIds[7]);
@@ -672,11 +675,11 @@ int GuiDialogScriptState::ExecuteScript() {
             g_GuiDialogProgress = 0;
             return -1;
         }
-        const DialogInstruction *next = reinterpret_cast<const DialogInstruction *>(dialog.script);
-        dialog.script += sizeof(*next) + next->operandSize;
-    } while (reinterpret_cast<const DialogInstruction *>(dialog.script)->time <= dialog.timer018.current);
+        const DialogInstruction *record = reinterpret_cast<const DialogInstruction *>(dialog.script);
+        const unsigned char *const following = dialog.script + sizeof(*record) + record->operandSize;
+        dialog.script = following;
+    }
 
-advanceClock:
     ZunTimer &clock = dialog.timer018;
     clock.previous = clock.current;
     if (*clock.gameSpeed > (double)0.99f && *clock.gameSpeed < 1.01f) {
