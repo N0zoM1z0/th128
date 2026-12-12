@@ -24843,6 +24843,31 @@ both windows while recovering the factory ABI and the middle of the owner.
 [Rotation](../.analysis/gui-calc-g75/cold-rotation.log) ·
 [Combined controls](../.analysis/gui-calc-g75/combined-tail.log).
 
+#### Fill arc and center publication recover another 102-byte window
+
+Assign the fill VM's arc before updating its flags in C++. VC10 RTM
+schedules the read of `shown`, flag OR, and x87 arc calculation in the
+original order, without rounding a separate temporary. In the JP 1.00a
+registered `/GL` link, **102 B** now agree from the `shown` load through
+the fill position's Z store (target `+0x5DF`, candidate `+0x5E1`), with
+four checked data fields. The cold owner is still **5,438 B**, with all
+87 field identities and 47 positions. Only ten ordinary bytes change
+from the preceding candidate; the positioned 557 B and 2,889 B windows,
+93 B clamp, and bounded marker rotation are retained. No exact credit.
+
+A named binary32 `shown` snapshot introduces an extra spill and moves
+the tail. A wide named arc achieves the local order but perturbs the
+outer timer. Explicit marker-ID cursors fold two data references from the
+independent hysteresis arms; explicit carried-Z temporaries move the late
+window. Three direct spellings of the visibility-flag reload still widen
+the owner to 5,477 B. Keep the maintained marker and factory shapes while
+recovering the remaining lookup and loop entry differences.
+[Cold fill window](../.analysis/gui-calc-g76/cold-arc.log) ·
+[Whole candidate delta](../.analysis/gui-calc-g76/arc-byte-delta.log) ·
+[Arc controls](../.analysis/gui-calc-g76/arc-measure.log) ·
+[Cursor controls](../.analysis/gui-calc-g76/cursor-measure.log) ·
+[Resolve controls](../.analysis/gui-calc-g76/ring-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

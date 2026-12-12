@@ -192,9 +192,11 @@ Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
 (**2,889 B**, 29 fields). The latter includes the near arm, rejected-boss
 release, teardown and both timer returns. Named factory IDs recover the
 shared `ESP+0x44` scratch, but the factory still prunes flags and receives
-state in EAX. Work on that ABI and the preceding ring/marker region
-without moving the two windows.
-[Indexed release and tail proof](KNOWLEDGE_BASE.md#ring-result-slots-and-indexed-releases-recover-the-complete-gui-tail).
+state in EAX. Keep the rebased 102 B fill arc/center window and work on
+that ABI and the other lookup/marker edges without moving the two
+positioned windows.
+[Indexed release and tail proof](KNOWLEDGE_BASE.md#ring-result-slots-and-indexed-releases-recover-the-complete-gui-tail) ·
+[Fill arc proof](KNOWLEDGE_BASE.md#fill-arc-and-center-publication-recover-another-102-byte-window).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

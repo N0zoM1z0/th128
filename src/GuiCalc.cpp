@@ -266,8 +266,8 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 // A failed lookup clears its ID, but does not skip the
                 // position update. This pass expects the ring parts to live.
                 AnmVm *fill = ResolveVm(g_AnmManager, gui.rings[i].ids[0]);
-                fill->flags |= 4u;
                 fill->unknown024 = (float)(-gui.rings[i].shown * kTwoPi);
+                fill->flags |= 4u;
                 ZunVec3 center;
                 center.x = (float)(enemy->position.x + 128.0 + 192.0);
                 center.y = (float)(enemy->position.y + 16.0);
