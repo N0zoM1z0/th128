@@ -28493,6 +28493,24 @@ changing bank copy notation again.
 [Infinite-helper controls](../.analysis/enemy-dispatch-g127/fixed-audit.log) ·
 [Shooter lifetime controls](../.analysis/enemy-dispatch-g127/line-audit.log).
 
+In the current link, C2 builds an edge from the copy to the depth address
+in **both** `0x25A` and `0x25B` (type `0x6`), and the copy has static
+priority 16 in both. That does not explain the opposite output order.
+The line case has an extra indexed LEA feeding the depth-address LEA
+and the x87 load. `SchmdBreakDep` (C2 RVA `0x161D60`) breaks the
+**depth-address LEA → FLD** edge (type `0x1`, flags `0x05`), adding an
+index to the previously single-register load address. C2 issues that
+load and comparison before the copy, leaving the LEA after it. `0x25B`
+has only the post-copy LEA in this chain. `0x263` is a separate case:
+its copy has no edge to the depth-address LEA and has priority 2.
+Whole-owner comparison of the traced links preserves the 18,784 B
+extent, ordinary bytes and all 838 field bindings. Look for the extra
+shared address **before** the scheduler rather than reordering source
+copy calls.
+[Dependency graphs](../.analysis/enemy-dispatch-g127/canonical-dag-gdb.log) ·
+[Broken edge](../.analysis/enemy-dispatch-g127/line-edge-break-gdb.log) ·
+[Trace parity](../.analysis/enemy-dispatch-g127/break-parity.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
@@ -28528,6 +28546,19 @@ both keeps all 126 delay bytes after rebasing, but does not undo the setter's
 in `0x101` loses a field elsewhere; doing it in both cases retains all 838
 fields but gives only 42 positioned. Neither substitutes for the paired
 cursor experiment above. [Last operand controls](../.analysis/enemy-dispatch-g127/clock-effect-audit.log).
+
+Two independent local edits—copying the animation ID through an inline
+helper in `0x111` and naming the updated time in `0x1C0`—leave their
+own arms unchanged but produce identical whole-dispatch output. Both
+reverse the x87 `FLD`/`FADD` operands in **three other arms**: the
+motion sum (`0x12C/12E`), moving-origin X (`0x1F5`), and fixed-origin X
+(`0x25B`). The 32 changed ordinary bytes lose 13 target matches; all
+838 field positions/bindings and both tables agree with the baseline.
+Naming the spawn payload's byte base produces those same 32 changes
+plus a single SIB change. This reproduces a dispatcher-wide operand
+choice, not a dependency between effect creation and laser positions.
+Score both the complete owner and the protected case spans when changing
+any of those expressions. [Whole-owner A/B parity](../.analysis/enemy-dispatch-g127/coupled-slices.log).
 
 ### Card activation matches the timer and first name-copy window
 
