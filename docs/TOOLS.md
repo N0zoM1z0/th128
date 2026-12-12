@@ -20,7 +20,7 @@ compiler or Capstone.
 | Query Ghidra | `scripts/repo-python scripts/ghidra.py query .analysis/q.txt OPERATION ARGS...` |
 | Decompile | `scripts/repo-python scripts/ghidra.py decompile .analysis/f.c 0x0047460E` |
 | Compile a probe | `scripts/compile-probe.sh SOURCE build/probe/x.obj /TP /O2 /Ob1 /Oy- /Gy /MT /Isrc /GL` |
-| Build exact unit | `scripts/repo-python scripts/build-match-unit.py --unit NAME` |
+| Cold-build a selected recipe | `scripts/repo-python scripts/build-match-unit.py --unit NAME` |
 | Compare normal COFF unit | `scripts/repo-python scripts/compare-coff-function.py --unit NAME --json` |
 | Compare linked unit | `scripts/repo-python scripts/compare-linked-function.py --unit NAME` |
 | Cold-replay an exact unit | `scripts/repo-python scripts/replay-exact-units.py --unit NAME` |
@@ -37,9 +37,11 @@ compiler or Capstone.
 
 Use the selected unit's full profile and support profiles when compiling;
 the probe example is a game-code `/GL` profile, not a replacement for every
-owner's recipe. `--source` selects exact owners by primary source; name
-frontiers and other affected consumers explicitly with `--unit`. Record an
-exact claim only after its strict comparator has passed.
+owner's recipe. In `replay-exact-units.py`, `--source` selects exact owners
+by primary source, not by included or linked dependencies. Name affected
+consumers explicitly with `--unit`. Omitting both selectors cold-replays all
+configured exact units. Record an exact claim only after its strict
+comparator has passed.
 
 Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
@@ -53,8 +55,9 @@ provenance and hashes verify.
 
 Source snapshots, logs and MAPs help recreate selected retired trials.
 See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) to find archived
-build members and restore them without overwriting live artifacts. Keep the
-target, compiler prefix, analyzer project and active donors out of cleanup.
+build members and restore them without overwriting live artifacts. A MAP or
+log alone is not a replayable linked family. Keep the target, compiler
+prefix, analyzer project, canonical builds and active donors out of cleanup.
 Storage and prose cleanup do not require a cold replay.
 
 ## Local tool selection

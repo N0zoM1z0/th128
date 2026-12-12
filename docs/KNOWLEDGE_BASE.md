@@ -9,9 +9,10 @@ present status; later findings supersede earlier hypotheses.
 
 Find older experiments by owner name, target address or opcode. Use
 [historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase summaries.
-Some retired dispatcher dumps are compressed under `.analysis/archive/`;
-see [storage and recovery](RE_HANDOFF.md#storage-and-recovery) for the
-inventory and extraction instructions. Private evidence is not tracked in Git.
+Older scratch PE/PDB/object files may be in `.analysis/archive/` even when
+nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
+for the member inventories and extraction instructions. Private evidence is
+not tracked in Git.
 
 ## ANM texture transitions resolve the goal before the duration
 
@@ -351,15 +352,12 @@ field. No source change retained.
 
 ## ANM Update has two long positioned windows to preserve
 
-JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`
-owner, `+0x236..+0x518` and `+0x1A9B..+0x284B` match for **738 B / 24
-fields** and **3,504 B / 103 fields**, respectively (ends exclusive).
-The proof leaves local branch bytes raw. This protects more than just the
-case destinations when changing rewind placement or the early wait path.
-[Raw window proof](../.analysis/anm-g65/window-proof.log) ·
-[Aligned residuals](../.analysis/anm-g65/update-aligned.log).
+JP TH128 v1.00a / VC10 RTM `/GL`: preserve the positioned windows
+`+0x236..+0x518` (**738 B / 24 fields**), `+0x1A9B..+0x2885`
+(**3,562 B / 105 fields**) and `+0x2B64..+0x2D88` (**548 B / 12 fields**),
+ends exclusive. The proof leaves local branch bytes raw.
 
-**Scale Y extends the long window to 3,562 B / 105 fields.** Snapshot the
+**Scale Y extends the 3,504 B window by 58 B.** Snapshot the
 binary32 game rate into a `double`, set the dirty bit, then round the sum
 when publishing `scaleY`. VC10 RTM keeps the rate on the x87 stack across
 `OR [EDI+0x4B0],8`; the binary32 local spills instead. The cold owner
@@ -377,6 +375,7 @@ Update field layout.
 Earlier direct arithmetic and flag-order controls left the wrong initial
 operand. Changing the view output from `memcpy` to an object assignment
 displaced later code; using float arrays was neutral.
+[Earlier 3,504 B proof](../.analysis/anm-g65/window-proof.log) ·
 [Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
 [Direct controls](../.analysis/anm-g65/direct-measure.log).
 
