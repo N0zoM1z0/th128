@@ -27923,6 +27923,21 @@ rest of the owned extent does not.
 [Grouped control](../.analysis/scalar-g97/group-tag-asm.log) ·
 [Subgroup controls](../.analysis/scalar-g97/div-subgroup-edges.log).
 
+A narrower control decodes the numerator's word/float view in `56` and
+publishes each quotient as a separate value. It needs no explicit joins
+in the other opcodes. This reaches **151 B / two divides** and binds both
+paths to `42`, but only the integer path enters at the push head. The
+float path duplicates the guard and tag store, then enters at `+0x1A`
+within the push. Both divides use `ESI` instead of the target frame slot.
+The 7,097 B candidate preserves the selector, all 180 fields by count,
+and the complete scheduler, `CallSub`, and exact async allocator. Within
+`Run` it moves several existing float and boolean push joins, so keep it
+private. The next discriminating check is whether both quotient paths can
+reach the guard while using the same denominator home.
+[Typed control and edges](../.analysis/scalar-g97/div-type-edges.log) ·
+[Operands and entry points](../.analysis/scalar-g97/div-in-place-asm.log) ·
+[Other arms and peers](../.analysis/scalar-g97/div-typed-other-arms.log).
+
 The real scheduler link is byte-neutral if its noinline annotation is
 removed, the published context or delta is named, or the successful main
 result is used to clear the main flag. A binary flag makes the scheduler
