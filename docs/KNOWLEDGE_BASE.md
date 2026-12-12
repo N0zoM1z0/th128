@@ -28474,6 +28474,25 @@ other arms and preserves the same incomplete `0x25A` body after rebasing.
 The three laser peers and the **244 B** suffix remain intact in the
 maintained source. [Current copy controls](../.analysis/bullet-ex-g104/dispatch-line-audit.log).
 
+The line and infinite laser cases have the **same target command-copy and
+fixed-origin schedule**, apart from packet offsets. Transplanting the
+infinite helper, sharing it as a template, or returning the fixed point
+from a three-component add does **not** transplant that schedule. All
+four variants retain 18,784 B but drop from **407 to 382** positioned
+fields and disturb the matching `0x25B` arm. The cold baseline also
+confirms that the line path reuses its depth address in the fixed Z sum;
+`0x25B` and target `0x25A` address that term from the branch-local base.
+Copying depth into a local word before the comparison does move `REP MOVSD`
+before `FCOMP`, but inserts an integer round trip through the stack and
+moves the arm 32 B late. Naming the shooter for the later metadata reads
+contracts the case from 445 to 422 B and loses 226 positioned fields.
+Keep the current source; the shared depth address is a better lead than
+changing bank copy notation again.
+[Cold audit](../.analysis/enemy-dispatch-g127/base-audit.log) ·
+[Prefix and depth controls](../.analysis/enemy-dispatch-g127/prefix-controls.log) ·
+[Infinite-helper controls](../.analysis/enemy-dispatch-g127/fixed-audit.log) ·
+[Shooter lifetime controls](../.analysis/enemy-dispatch-g127/line-audit.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
@@ -28502,6 +28521,13 @@ not an independent exact owner.
 [Duplicated operand pop](../.analysis/enemy-g99/inline-clock-controls.txt) ·
 [Recovered positioned arm](../.analysis/enemy-g99/delay-proof.log) ·
 [Ordinary-byte losses](../.analysis/enemy-g99/clock-tag-loss.txt).
+
+In the current support link, naming the raw last operand, its context, or
+both keeps all 126 delay bytes after rebasing, but does not undo the setter's
+32 B owner growth. Resolving the last operand with a separate explicit mask
+in `0x101` loses a field elsewhere; doing it in both cases retains all 838
+fields but gives only 42 positioned. Neither substitutes for the paired
+cursor experiment above. [Last operand controls](../.analysis/enemy-dispatch-g127/clock-effect-audit.log).
 
 ### Card activation matches the timer and first name-copy window
 
