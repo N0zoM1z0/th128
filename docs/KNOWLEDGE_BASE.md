@@ -26954,13 +26954,16 @@ Neither control is retained.
 [Frame controls](../.analysis/ecl-g67/frame-measure.log) ·
 [Scoped replay](../.analysis/ecl-g67/scope.log).
 
-For `Run`, the **42 B** aggregate deficit in `79` (sine), `80` (cosine),
-and `88` (square root) is entirely from six local memory operands per arm.
-The target's aligned ESP slots and the candidate's EBP slots give different
-instruction widths; the operators, CRT identities and local edges agree.
-All three arms enter the same checked float push, with exactly two local
-operand differences there. Recover the frame, not the arithmetic in these
-cases. [Instruction-by-instruction audit](../.analysis/ecl-g67/run-math-proof.log).
+For `Run`, **89 B of the 328 B deficit** are accounted for by local-frame
+encoding alone in nine arms: `79`, `80`, `81`, `87`, `88`, `89`, `90`, `91`,
+and `92`. Comparing their instructions after pairing aligned ESP slots
+with candidate EBP slots leaves the operators, checked destinations and
+call identities unchanged. Sine, cosine and square root also share the
+same checked float push, with only two frame operands differing there.
+Recover the frame before changing these arms. Opcode `86` is not part of
+this proof: its second coordinate still lacks the explicit float spill
+before binary64 widening. [Nine-arm audit](../.analysis/ecl-g67/run-late-proof.log) ·
+[Squared-length residual](../.analysis/ecl-g67/run-late-arms.log).
 
 For `Run`, spelling only the `61` tagged push inline restores its own
 183-byte arm (target 191 B), but makes `72` enter `68` on both outcomes.
