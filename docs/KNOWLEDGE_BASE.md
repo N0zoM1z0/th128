@@ -359,12 +359,24 @@ case destinations when changing rewind placement or the early wait path.
 [Raw window proof](../.analysis/anm-g65/window-proof.log) ·
 [Aligned residuals](../.analysis/anm-g65/update-aligned.log).
 
-The scale-Y path at `+0x284B` needs the global rate in ST(0) before the
-flag store. Naming the rate before the store recovers that order but adds
-an eight-byte x87 spill/reload pair and loses 25 positioned fields.
-Direct arithmetic and flag-order controls leave the wrong initial operand;
-changing the view output from `memcpy` to an object assignment displaces the
-later code, while using float arrays is neutral. No source change retained.
+**Scale Y extends the long window to 3,562 B / 105 fields.** Snapshot the
+binary32 game rate into a `double`, set the dirty bit, then round the sum
+when publishing `scaleY`. VC10 RTM keeps the rate on the x87 stack across
+`OR [EDI+0x4B0],8`; the binary32 local spills instead. The cold owner
+finally matches `+0x1A9B..+0x2885`, including both scale arms and raw
+branches. It remains **13,604 B / 460 fields**, with **256 positioned**
+(up from 255), both tables unchanged and the other positioned windows
+preserved. Later vertex and timer additions change operand order; the
+whole-owner ordinary-difference count is unchanged. All **177** affected
+exact units replayed successfully. The strict Oracle still rejects the
+Update field layout.
+[Cold window and residual proof](../.analysis/anm-update-g120/cold-proof.log) ·
+[Scoped replay](../.analysis/anm-update-g120/scope.log) ·
+[Dependent owner parity](../.analysis/anm-update-g120/peers.log).
+
+Earlier direct arithmetic and flag-order controls left the wrong initial
+operand. Changing the view output from `memcpy` to an object assignment
+displaced later code; using float arrays was neutral.
 [Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
 [Direct controls](../.analysis/anm-g65/direct-measure.log).
 

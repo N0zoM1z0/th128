@@ -2526,8 +2526,9 @@ AnmVmUpdateAfterScript:
 
         if (unknown054 != 0.0f)
         {
-            scaleY += unknown054 * g_TimeScale;
+            const double rate = g_TimeScale;
             flags |= 8U;
+            scaleY = (float)(rate * unknown054 + scaleY);
         }
 
         if (unknown050 != 0.0f)
