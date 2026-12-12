@@ -24614,6 +24614,24 @@ separate caller-graph problem.
 [Cold proof](../.analysis/gui-calc-g70/cold-proof.log) ·
 [Position controls](../.analysis/gui-calc-g70/position-measure.log).
 
+With the current ring code and providers, adding just the real callback
+body still produces **5,084 B**, `PUSH EAX` at the callback and no ESP
+alignment. Linking the real `GuiStageState::Initialize` and resources
+alongside it yields **5,251 B / 87 fields**, **14 positioned** versus one
+in the canonical link. The seven callback bytes and call identity agree;
+the first 38 B of calc differ only in the frame immediate `0x5C` vs `0x54`
+after checking the timer call. The dialogue executor in this private link
+is **6,140 B**, not the old registration control's 6,232 B.
+
+Reintroducing the real replay registration, loading and logging keeps
+those calc/callback results and restores the complete **121 B initializer**
+and **92 B chain helper** against their existing manifests. This is a
+private registration cohort, not a change to `gui-calc`'s recipe or a
+second exact record for either helper. Use that cohort to study the
+remaining aligned stack slots before changing the canonical caller graph.
+[Registration proof](../.analysis/gui-calc-g70/registration-proof.log) ·
+[Whole calc observations](../.analysis/gui-calc-g70/registration-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

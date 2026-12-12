@@ -187,10 +187,12 @@ specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`) is **5,084/5,438 B**. Preserve
 both marker visibility branches and the staged `sinf`/`cosf` results.
-Next recheck true callback registration with current providers: the
-canonical candidate still has no aligned stack frame, and the seven
-ring factory calls still lack target stack arguments.
-[Ring marker proof](KNOWLEDGE_BASE.md#ring-visibility-and-trig-result-staging).
+The current private registration link reaches **5,251 B**, restores
+ESP alignment, and reproduces the seven-byte callback. Calc's frame is
+`0x5C` vs target `0x54`; the seven factory calls still lack target stack
+arguments. Use the replay/resource cohort from the proof to inspect the
+aligned live ranges without replacing the canonical contexts yet.
+[Ring marker and registration proof](KNOWLEDGE_BASE.md#ring-visibility-and-trig-result-staging).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
