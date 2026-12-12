@@ -997,6 +997,7 @@ LmLaserMgr::CancelAll,0x0042A820,function
 LmLaserMgr::CheckAll30,0x0042A850,function
 th128::Ow20LaserThreeVm::Slot03,0x0042A890,function
 ZcaGetBulletParam32,0x0042ABD0,function
+LaserLineInf::Slot01,0x0042AC10,function
 th128::LaserLineBurst::BurstStep,0x0042B8A0,function
 LaserA::MoveStep,0x0042BA20,function
 th128::Ow20LaserThreeVm::Slot04,0x0042BB10,function

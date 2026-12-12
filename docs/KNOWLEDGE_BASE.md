@@ -17019,12 +17019,48 @@ The joined polar control with the real pool entry emits **3,756 B**: the
 first polar field is three bytes late and the fourth call still remains.
 Binding the true item-manager caller independently adds both of its aim
 calls but leaves the old unrooted EAX aim provider and EX byte shape
-unchanged. The target's line-laser EX caller remains a separate lead.
+unchanged. The real line-laser caller also leaves them unchanged (below).
 [Cold build and complete parity](../.analysis/bullet-ex-g101/pool-entry-cold-parity.log) ·
 [Code and field audit](../.analysis/bullet-ex-g101/pool-entry-cold-audit.log) ·
 [Compiler trace](../.analysis/bullet-ex-g101/align-rooted.log) ·
 [Real entry controls](../.analysis/bullet-ex-g101/native-entry-measure.log) ·
 [Item caller](../.analysis/bullet-ex-g101/item-aim-census.log).
+
+#### The real line-laser EX caller does not change the aim ABI
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,
+vtable slot at `0x004A2C20`): its 18-entry EX bank is at `+0x5F4`, not
+`+0x61C` as in the infinite-laser view. Opcode `0x4` calls the shared aim
+helper with `this+0x50` in ECX. Opcode `0x2000` builds the same `0x380`-byte
+volley packet as bullet EX, using the line endpoint and its own command bank.
+
+The cold `laser-line-commands` candidate has **1,732/1,734 B** with all
+**23** field identities and **10** positions. Using the real bank and keeping the embedded VM
+receiver local to the rebind arm removes two spilled addresses and recovers
+frame size **`0x394`** from `0x39C`. A binary32 angle selected before storing
+it restores the second timer and polar/sound call positions. The turn arm
+matches for **143 B / two fields** at target `+0x284` versus candidate
+`+0x285`. The code is not whole-owner exact: the `0x200` rebind sequence,
+loop latch/epilogue placement and volley packet schedule still differ. The
+strict check rejects on extent. Both exact consumers of `Laser.hpp`,
+`zun-vec3-set-polar-xy` and `enemy-laser-spawn-packet`, still pass cold.
+
+Including the real line method alongside the actual bullet-pool root emits
+the line aim call but leaves the **102 B / EAX** provider and the complete
+EX, shoot-one and immediate-cancel bodies and linked fields unchanged.
+Thus this real caller does not reproduce target ECX in that graph. The
+line frame result is a separate clue, not proof of the two extra spill
+slots in bullet EX. Recomputing the physical descriptor address or
+writing the mode flags in one expression leaves the bullet frame at
+`0x3EC` and still misses the second normalization. The 3,736 B flag control
+loses ordered agreement despite shrinking. Split cooldown controls also
+regress; none is retained.
+[Attested target](../.analysis/bullet-ex-g102/line-laser-ex-target.txt) ·
+[Whole-owner comparison](../.analysis/bullet-ex-g102/line-cold-audit.log) ·
+[Scoped cold build](../.analysis/bullet-ex-g102/line-canonical-build.log) ·
+[Joined comparison](../.analysis/bullet-ex-g102/line-join-parity.log) ·
+[Dispatch controls](../.analysis/bullet-ex-g102/dispatch-audit.log) ·
+[Bullet frame controls](../.analysis/bullet-ex-g102/owner-views.log).
 
 #### Initial-speed EX now matches with its real polar callee
 

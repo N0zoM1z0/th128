@@ -2017,6 +2017,45 @@ target_address = 0x0042EEB0
 size = 170
 linkages = []
 
+[units.laser-line-commands]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserLineEx.cpp"
+support_sources = ["src/LaserPoint.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmManager.cpp", "src/EnemyExtension.cpp", "src/BulletCommands.cpp"]
+support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/LaserLineEx"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "?Slot01@LaserLineInf@@UAEXXZ"
+functions = ["LaserLineInf::Slot01"]
+symbol = "?Slot01@LaserLineInf@@UAEXXZ"
+target_address = 0x0042AC10
+size = 1734
+linkages = [
+  { offset = 0x00D, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 0x0DC, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x120, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x143, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x004A6718 },
+  { offset = 0x158, type = "DIR32", symbol = "__real@408ef00000000000", target = 0x004A6AD0 },
+  { offset = 0x169, type = "REL32", symbol = "?Ow7AngleFromPointToPlayer@th128@@YIMPBUOw7Vec2@1@@Z", target = 0x0043C3A0 },
+  { offset = 0x1AF, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x1F5, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x20C, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
+  { offset = 0x24D, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x291, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x004A6A30 },
+  { offset = 0x2DB, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x34B, type = "DIR32", symbol = "?g_EnemyBulletManager@th128@@3PAUEnemyExtensionBullets@1@A", target = 0x004B8930 },
+  { offset = 0x35D, type = "DIR32", symbol = "?g_BulletLaunchTypes@th128@@3PAUBulletLaunchType@1@A", target = 0x004B24D0 },
+  { offset = 0x36F, type = "REL32", symbol = "?ResetForReuse@AnmVm@@QAEXXZ", target = 0x00402EA0 },
+  { offset = 0x385, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+  { offset = 0x3B3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 0x466, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 0x48A, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x53E, type = "REL32", symbol = "?ShootEnemyVolley@th128@@YAHPAUEnemyShooter@1@@Z", target = 0x0040A8F0 },
+  { offset = 0x5A3, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+  { offset = 0x5DC, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+  { offset = 0x653, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
+]
+
 # SptInf: normal-COFF codegen context.
 
 [units.spt-slot00]
