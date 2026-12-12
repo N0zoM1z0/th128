@@ -24632,6 +24632,38 @@ remaining aligned stack slots before changing the canonical caller graph.
 [Registration proof](../.analysis/gui-calc-g70/registration-proof.log) ·
 [Whole calc observations](../.analysis/gui-calc-g70/registration-measure.log).
 
+#### GUI calc matches the aligned frame and result-fade schedule
+
+`gui-calc` now uses the real callback, initializer and replay registration
+in `GuiCalcRegistered`. Reuse the marker's Y and Z lanes for the translated
+result and use a scalar rounded X offset instead of copying a second
+vector. This yields the target's aligned `0x54` frame. In JP 1.00a / VC10
+RTM `/GL`, the first **38 B** now agree with the timer call replayed. The
+entire **331 B** result-fade/startup region differs only by the omitted
+five-byte `MOV EBX,15` before calc registration and three corresponding
+branch displacements. All 16 linkage fields in that region are bound,
+including the real replay-state symbol with addend `0x54`.
+
+The marker rotation/translation window (`0x004218F5..0x00421963`) is
+**110 B** and differs only in five ESP-displacement bytes after the one
+binary64 constant field. The next raw jump also agrees. The sine and
+rotated X still share candidate `ESP+0x28` rather than target `ESP+0x44`;
+the final Z add loads its two stack operands in the opposite order.
+
+The **5,117 B / 87 fields** cold candidate agrees with the complete
+scratch candidate, still **14** positioned against the target and two
+unbound tau operands. All **121/92/7 B** of the real initializer, chain
+registration and callback agree in this link; their existing canonical
+contexts are unchanged, with no duplicate credit. Keep the 55 B fast
+dialogue timer. The deregistration span between `__ftol2_sse` and `delete`
+becomes 130 B shorter in the aligned `0x54` controls than in the prior
+`0x5C` experiment. Recover its ten inlined releases without trading away
+the entry and marker windows. The strict calc extent remains open.
+[Cold parity](../.analysis/gui-calc-g71/cold-proof.log) ·
+[Fade](../.analysis/gui-calc-g71/cold-fade.log) ·
+[Rotation](../.analysis/gui-calc-g71/cold-rotation.log) ·
+[Frame controls](../.analysis/gui-calc-g71/frame-proof.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

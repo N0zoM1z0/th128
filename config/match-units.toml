@@ -43157,9 +43157,10 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/GuiCalc.cpp"
-support_sources = ["src/GuiDialogExecute.cpp", "src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/GuiDialogResult.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp", "src/EffectBitmapHelpers.cpp", "src/ZeroCallBatchA.cpp", "src/ZeroCallMedium.cpp", "probes/gui-dialog-stage-route-context.cpp", "src/GameThreadHelpers.cpp", "src/Chain.cpp", "src/AngleMath.cpp", "src/OpusWave10.cpp"]
+support_sources = ["src/GuiDialogExecute.cpp", "src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/GuiDialogResult.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp", "src/EffectBitmapHelpers.cpp", "src/ZeroCallBatchA.cpp", "src/ZeroCallMedium.cpp", "probes/gui-dialog-stage-route-context.cpp", "src/GameThreadHelpers.cpp", "src/Chain.cpp", "src/AngleMath.cpp", "src/OpusWave10.cpp", "src/GuiConstruction.cpp", "src/GuiResources.cpp", "src/AnmLoading.cpp", "src/GameErrorContext.cpp", "src/ReplayInitBatch.cpp"]
+support_profiles = { "src/GuiConstruction.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/GuiResources.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/Ob1"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayInitBatch.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"] }
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-output_dir = "build/match-linked/GuiCalc"
+output_dir = "build/match-linked/GuiCalcRegistered"
 entry = "StageRouteProbe@44"
 functions = ["GdGuiCalc"]
 symbol = "?GdGuiCalc@@YGHPAUGdGuiObj@@@Z"

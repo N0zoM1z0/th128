@@ -287,12 +287,12 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                         marker->unknown02C = angle;
                         float sine = sinf(angle);
                         float cosine = cosf(angle);
-                        offset.x = (float)(cosine * 0.0 - 56.0 * sine);
                         offset.y = (float)(cosine * 56.0 + sine * 0.0);
-                        ZunVec3 position = center;
-                        position += offset;
-                        offset.z = position.z;
-                        marker->position = position;
+                        const float x = (float)(cosine * 0.0 - 56.0 * sine);
+                        offset.x = x + center.x;
+                        offset.y += center.y;
+                        offset.z = center.z + offset.z;
+                        marker->position = offset;
                     }
                 }
 
@@ -387,4 +387,10 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
     }
     AdvanceEmbeddedTimer(gui.timer);
     return 1;
+}
+
+namespace th128 {
+int __fastcall GuiCalcCallback(void *gui) {
+    return GdGuiCalc(static_cast<GdGuiObj *>(gui));
+}
 }

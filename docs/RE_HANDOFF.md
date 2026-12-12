@@ -185,14 +185,14 @@ byte-checked 234 B prefix and both binding callees intact. The registration
 ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
-Its parent `gui-calc` (`src/GuiCalc.cpp`) is **5,084/5,438 B**. Preserve
-both marker visibility branches and the staged `sinf`/`cosf` results.
-The current private registration link reaches **5,251 B**, restores
-ESP alignment, and reproduces the seven-byte callback. Calc's frame is
-`0x5C` vs target `0x54`; the seven factory calls still lack target stack
-arguments. Use the replay/resource cohort from the proof to inspect the
-aligned live ranges without replacing the canonical contexts yet.
-[Ring marker and registration proof](KNOWLEDGE_BASE.md#ring-visibility-and-trig-result-staging).
+Its parent `gui-calc` (`src/GuiCalc.cpp`) now uses `GuiCalcRegistered`:
+**5,117/5,438 B**, with the target's aligned `0x54` frame. Preserve the fade
+prefix (only calc priority and three rebased branches differ), both marker
+visibility branches, the 110 B rotation window with five spill-byte
+differences, and the 55 B fast timer. The seven factory calls still lack
+target stack arguments. Next compare the ten inlined dialogue releases;
+that span shortened by 130 B compared with the private `0x5C` frame trial.
+[Aligned frame and fade proof](KNOWLEDGE_BASE.md#gui-calc-matches-the-aligned-frame-and-result-fade-schedule).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
