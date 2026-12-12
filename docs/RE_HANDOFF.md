@@ -28,10 +28,13 @@ build products. The maintained ECL caller probe is
 
 ## Next useful checkpoint: keep EX caller and provider effects separate
 
-Preserve the actual `Ow22BulletCalc` root; extra card or aim roots lose
-bullet EX's local alignment. Keep the recovered polar edge into `0x4`
-and both turn-normalization calls while resolving the `0x3EC` vs `0x3E4`
-frame and remaining case layout. Start with the [current EX evidence](KNOWLEDGE_BASE.md#bullet-ex-regains-the-early-shared-polar-edge-and-both-turn-calls)
+Preserve the actual `Ow22BulletCalc` root, the recovered polar edge into
+`0x4` and both turn-normalization calls. The `0x3EC` vs `0x3E4` frame delta
+is two scratch colors, not packet size: the aim return/timeout slot and
+the saved-heading result slot. The two bullet calls now bind real
+`::AddAngles`. Retaining aim explicitly restores ECX in a diagnostic
+link but does not remove either scratch color. Start with the [frame and
+binding evidence](KNOWLEDGE_BASE.md#bullet-ex-uses-the-real-angle-adder-the-extra-frame-words-are-identified)
 and replay only the affected context:
 
 ```bash

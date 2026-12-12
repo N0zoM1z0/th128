@@ -17056,6 +17056,43 @@ retain raw ordinary bytes and field bindings in their checked contexts.
 [Scope](../.analysis/bullet-ex-g105/scope.log) ·
 [Peer parity](../.analysis/bullet-ex-g105/peer-proof.log).
 
+#### Bullet EX uses the real angle adder; the extra frame words are identified
+
+JP TH128 v1.00a, VC10 RTM, `BulletCommands.cpp`: both direct calls to
+`AddAngles` (`0x0040956F` and `0x0040A4F7`, target `0x0046A660`) now select
+the global implementation, not the unresolved `th128` declaration. The
+pool-rooted link uses the real normal-COFF provider, matching **153 B / three
+fields**. The complete **3,652 B** EX and **2,200 B** shoot-one bodies keep
+all ordinary bytes and field positions; only the two call bindings change.
+All ten affected exact consumers pass, and Dispatch, volley, line EX and
+the cancel peers retain whole normalized parity. This does not establish
+whole-owner exactness or a native product build.
+[Target and callee replay](../.analysis/bullet-ex-g106/add-proof-cold.log) ·
+[Scoped exact replay](../.analysis/bullet-ex-g106/add-scope.log) ·
+[Peer parity](../.analysis/bullet-ex-g106/add-peer-proof.log).
+
+A read-only trace of the stock pool link reproduces the whole EX body and
+all fields. Its frame has one common four-byte scratch color at
+`ESP+0xC` after saving registers, plus two extra four-byte colors. The
+x87 aim return in `0x40000` and the integer timeout conversion use
+`ESP+0x10`; the saved-heading result uses `ESP+0x14`. The shooter and
+spawn records still use separate `0x380` and `0x54` colors. In the target,
+the aim result goes straight to `AddAngles`' outgoing argument area,
+and the timeout uses the common scratch word. The target also stores
+the saved-heading result directly into the angle field. Avoid treating
+the frame delta as a change in the packet layouts.
+[Stack-color trace](../.analysis/bullet-ex-g106/frame-gdb.log) ·
+[Stock and target slots](../.analysis/bullet-ex-g106/stock-slots.log).
+
+In the newer sound-tail graph, retaining the real aim symbol explicitly
+restores its **108 B / ECX** body without losing EX alignment. EX then
+changes exactly five ordinary bytes at its five aim sites and keeps
+all 85 fields. The isolated ECX boundary gives the same complete code;
+neither frees either spill color. The paired real aim and polar objects
+emit two extra fields and change shoot-one, so the recipe is unchanged.
+[Binding controls](../.analysis/bullet-ex-g106/aim-bindings-audit.log) ·
+[EX and peer comparison](../.analysis/bullet-ex-g106/aim-proof.log).
+
 #### The real line-laser EX caller does not change the aim ABI
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,

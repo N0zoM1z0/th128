@@ -353,7 +353,7 @@ void BulletFrameOwner::ProcessExInstructions()
             if ((double)command.r >= 990.0)
             {
                 const float offset = (float)((double)command.r - 999.0);
-                heading = AddAngles(AimFromBullet(position), offset);
+                heading = ::AddAngles(AimFromBullet(position), offset);
             }
             else if ((double)command.r >= -990.0)
                 heading = command.r;
@@ -509,7 +509,7 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     }
 
     bullet->speed = speed;
-    bullet->heading = AddAngles(angle, 0.0f);
+    bullet->heading = ::AddAngles(angle, 0.0f);
     memcpy(&bullet->position, &shooter->position, sizeof(bullet->position));
     // Launch applies the polar XY offset; the first command can rewind all three axes.
     struct LaunchDisplacement : BulletPolarVelocity { float z; };
