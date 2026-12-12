@@ -342,6 +342,21 @@ loop counter moves the rewind to its target position.
 [174 affected exact units](../.analysis/anm-update-g87/scope.log) ·
 [Whole-owner peer parity](../.analysis/anm-update-g87/peers.log).
 
+**The separate arc tests are reproducible; their join still isn't.** In
+`AnmVm::Update` (`0x00459D90`, JP 1.00a / VC10 RTM `/GL`), guarding the arc
+with the two inequalities or giving the modes explicit entries emits
+`cmp esi,13; je; cmp esi,14; jne` at the original `+0x301A`. Both enter at
+`+0x3028`; the target jumps over compiler alignment to `+0x3030`. Both
+variants drop to **13,592 B / 173 positioned fields** against the maintained
+**13,604 / 255**, so neither replaces the switch. Moving the cursor lookup
+earlier is no help to the allocator: it swaps the mode/count registers. A
+flat switch also moves the arc before the ring. Separately reordering the
+mode-9 position sums and using `+=` on the vertex Y updates leaves their x87
+load order unchanged. Keep the current source and look at the shared entry
+and live values, rather than permuting individual adds again.
+[Arc branch and extent comparison](../.analysis/anm-update-g88/arc-equality-aligned.log) ·
+[Ring operand controls](../.analysis/anm-update-g88/ring-order-aligned.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
