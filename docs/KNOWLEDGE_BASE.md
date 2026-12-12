@@ -289,6 +289,32 @@ later code, while using float arrays is neutral. No source change retained.
 [Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
 [Direct controls](../.analysis/anm-g65/direct-measure.log).
 
+### Branch-local view receivers recover the late interpolation layout
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
+form the `viewPosition` transition receiver separately on the alternate
+and secondary position paths. VC10 now branches before adding `0xA4`
+to EDI and emits both receiver setups. The complete cold **13,604 B**
+owner keeps both tables, **460** fields and all **338** external
+identities; **255** fields have the right position and binding, up from
+**236**. The two existing positioned windows are unchanged. In
+`+0x2B64..+0x2D7E`, only 12 of 538 bytes differ after binding the
+address fields to their reviewed targets: the vector, RGB and scale result
+slots are four bytes too high. Direct casts in both calls give the same
+code. Strict full-owner comparison still rejects the field layout.
+
+Moving the mode-13/14 buffer lookup into the positive-count guard fixes
+those result slots and restores ESI mode / EBX segment count, but emits
+ESI for the vertex cursor and shortens the owner to **13,592 B**. Keep it
+as a stack-coloring control. Re-reading the VM cursor after the rewind
+call did not move the wait/hold chain and reduced the positioned-field
+count to 72. A native `break` on the failed comparisons is neutral.
+[Cold owner and fields](../.analysis/anm-update-g86/cold-proof.log) ·
+[Strip controls](../.analysis/anm-update-g86/tail.log) ·
+[Fetch controls](../.analysis/anm-update-g86/forms.log) ·
+[174 affected exact units passed](../.analysis/anm-update-g86/scope.log) ·
+[Whole-owner parity for the neighboring frontiers](../.analysis/anm-update-g86/peer-parity.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`

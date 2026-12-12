@@ -2611,16 +2611,19 @@ AnmVmUpdateAfterScript:
 
     if (viewMode != 0)
     {
-        AnmVmVectorTransition *transition =
-            reinterpret_cast<AnmVmVectorTransition *>(&viewPosition);
+        // Each position path forms its own transition receiver.
         if ((flags & 0x200U) == 0)
         {
+            AnmVmVectorTransition *transition =
+                reinterpret_cast<AnmVmVectorTransition *>(&viewPosition);
             ZunVec3 value;
             memcpy(&secondaryPosition, InterpolateVector(transition, &value.x),
                 sizeof(secondaryPosition));
         }
         else
         {
+            AnmVmVectorTransition *transition =
+                reinterpret_cast<AnmVmVectorTransition *>(&viewPosition);
             ZunVec3 value;
             memcpy(&alternatePosition, InterpolateVector(transition, &value.x),
                 sizeof(alternatePosition));
