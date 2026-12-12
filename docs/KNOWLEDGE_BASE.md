@@ -17448,6 +17448,41 @@ shape-scale store order (14) and aim receiver handoffs (5).
 [Scoped dependent replay](../.analysis/bullet-ex-g124/scope.log) ·
 [Snapshot controls](../.analysis/bullet-ex-g123/motion-measure.log).
 
+### VC10's EX scheduler sees a scale-store dependency and a position-load tie
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, pool-rooted `BulletExProcessor`.
+Read-only compiler traces reproduce the maintained **3,680 B / 85 fields**
+without changing a byte or binding. In `0x200`, the tuple for `FSTP [bullet
++A00]` already precedes the `MOVSX [bullet+11B0]` before scheduling, and
+VC10's DAG gives it a `0x20` edge to the load even though the two fields
+do not overlap. The target places `MOVSX` and the first `LEA` between the
+scale `FLD` and `FSTP`. Giving both fields direct typed members in a scratch
+view is byte-neutral; spelling a separate bound index schedules its load
+too early and changes downstream registers. The next source form needs to
+change the pre-schedule tuple order, not just name the index.
+
+For `0x800000`, X has static priority 8 while the saved Y/Z loads both
+have 7 and no ordering edge between them. The maintained input tuple
+order is Z/X/Y and the scheduler emits X/Z/Y. Starting with Y does recover
+the target's X/Y/Z order, but puts Y in EAX and Z in EDX instead of the
+other way around. Keep the current allocation until both choices agree.
+[Schedule tuples](../.analysis/bullet-ex-g125/schedule-gdb.log) ·
+[Dependency graph](../.analysis/bullet-ex-g125/dag-gdb.log) ·
+[Whole-link parity](../.analysis/bullet-ex-g125/trace-parity.log) ·
+[Typed-field controls](../.analysis/bullet-ex-g125/direct-audit.log) ·
+[Position copy controls](../.analysis/bullet-ex-g125/motion-audit.log).
+
+Combining the real turn, item, line, and float-variable callers in one
+private link covers all 16 known target aim call sites (23 emitted calls
+including clones and helpers). `Ow7AngleFromPointToPlayer` still takes EAX
+and is still 102 B; EX loses local alignment. Retaining the aim symbol or
+using the unresolved typed boundary restores ECX, but each turns the
+`0x40000` outgoing reservation into two one-word pushes. Neither context
+belongs in the maintained recipe on the strength of the handoffs alone.
+[Combined caller census](../.analysis/bullet-ex-g125/aim-census-callers.log) ·
+[Whole EX control](../.analysis/bullet-ex-g125/aim-census-audit.log) ·
+[Stack reservation control](../.analysis/bullet-ex-g124/aim-residual.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before
