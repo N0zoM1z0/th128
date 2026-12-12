@@ -31,10 +31,12 @@ build products. The maintained ECL caller probe is
 Keep the case-local manager reads, pre-test loop and three-leaf cursor
 clamp. The ten portrait factory calls need EAX for position, not initial
 state. Verify a real caller graph before changing `CreateVm`'s native
-return or declaration; the earlier thin dialogue link emitted the correct
-argument lane. Preserve the exact replay-end callee, whose capture must
-read the manager before publishing the result ID.
-[Dialogue evidence](KNOWLEDGE_BASE.md#a-copied-manager-snapshot-recovers-the-three-dialogue-opcode-reads).
+return or declaration. The varied GUI probe shows what that buys:
+**6,204 B / 248 of 322 positioned fields** and a **980 B** choice window,
+but the early replay branch still jumps to a late shared block. The probe
+itself is not a target caller. Preserve the exact replay-end callee, whose
+capture reads the manager before publishing the result ID.
+[Factory ABI and manager controls](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
@@ -56,7 +58,7 @@ comparison, not a canonical receipt. Rebuild only the context being resumed.
 | --- | --- |
 | Enemy dispatcher (`enemy-extension-dispatch`) | The cold `EnemyExtension` receipt is current. Preserve the recovered `0x25A` line-packet suffix; command-copy/depth, fixed-origin schedules and the card/HP joins remain. [Line-packet evidence](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch). |
 | ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
-| GUI calc (`gui-calc`) | The new dialogue context drops four manager loads (**5,442 B / 83 fields, 14 positioned**). Compare against the previous **5,438 B / 87 / 63** artifact before retuning the slow timer. [Scoped delta](../.analysis/gui-dialog-g90/combined-calc-fields.log). |
+| GUI calc (`gui-calc`) | The dialogue manager-slot read drops four calc loads (**5,442 B / 83 fields, 14 positioned**). Removing the body restores **5,438 B / 87 / 63** in a scratch link; a local dialogue snapshot does the same but regresses the executor. Resolve the shared manager behavior before retuning the slow timer. [Isolation controls](../.analysis/gui-calc-g93/isolate-measure.log). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | Preserve the proven float-arm and publication windows in `CallSub`. Work on `Run`'s aligned frame before reshaping the nine late math arms. [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |
 
 [Source map](ARCHITECTURE.md) · [knowledge base](KNOWLEDGE_BASE.md).

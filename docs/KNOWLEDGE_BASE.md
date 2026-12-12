@@ -28453,3 +28453,45 @@ receiver did not restore the save/reload at `0x0044BFE9..0x0044BFFB`.
 [Target call sites](../.analysis/title-draw-stage-g62/refs.txt) ·
 [Typed helper cold replay](../.analysis/title-draw-stage-g62/typed-helper-verified.log) ·
 [Owner field diagnostic](../.analysis/title-draw-stage-g62/canonical-fields.log).
+
+### The dialogue factory ABI explains most of the positional loss, not exactness
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
+(`0x004231F0`): adding the existing varied `GuiVmActionsProbe` inputs to the
+current registered link restores EAX position and both state and flags on
+stack. It produces **6,204 B**, all **322** field identities, **248** fields
+at target positions (including 214 external), and **32/44** table destinations
+at target offsets. The positioned choice window grows from **954 to 980 B**
+with raw branches; the first **123 B** of `0x14`, covering its stack table and
+first portrait creation, now also agree in place. Rooting the probe or leaving
+it unrooted gives the same result. The single replay-end call still lands
+after the rank work, rather than falling through from the early replay test.
+The probe is a diagnostic only: it accepts flags not identified in the target
+caller census. Do not use its matching extent to promote either owner.
+[Window and field proof](../.analysis/gui-calc-g93/dialogue-windows.log) ·
+[Replay branch comparison](../.analysis/gui-dialog-g90/g93-abi-factory-unrooted-15.log).
+
+**The four missing calc reads depend on how dialogue reads the manager slot.**
+In `GdGuiCalc` (`0x004210B0`), removing the executor body from the private
+link restores **5,438 B / 87 fields / 63 positioned**. The pair of TUs in one
+TU, in either order, still produces **5,442 B / 83 / 14**. Defining the
+zero-initialized manager slot instead of resolving it through an anchor is
+also neutral. A direct reference to the global inside `ReadDialogManager`
+keeps both current candidates; copying from a local pointer or value wrapper
+restores the calc but makes dialogue **6,248 B / 320 fields / 5 positioned
+external fields**. Local calc lookup and marker snapshots did not recover
+all four reads in the joined link. Keep the maintained dialogue source and
+use the saved isolated calc as a diagnostic, not an alternate exact graph.
+[Slot and removal controls](../.analysis/gui-calc-g93/isolate-measure.log) ·
+[TU controls](../.analysis/gui-calc-g93/joint-calc.log) ·
+[Snapshot controls](../.analysis/gui-calc-g93/dialogue-calc.log) and
+[dialogue deltas](../.analysis/gui-calc-g93/dialogue-executor.log).
+
+The registration helper `0x00468770` takes priority in EBX at all ten
+attested direct sites: nine immediate 15s and the bomb path's `lea ebx,
+[edi+15]` (EDI already zero there). This is an independent calc ABI problem:
+the existing varied-priority probe moves 14 more fields into place without
+restoring a single manager read. Use the real screen-effect callers to
+investigate that ABI, not the probe's arbitrary priority.
+[Target sites](../.analysis/gui-calc-g93/chain-call-sites.txt) ·
+[Independent ABI controls](../.analysis/gui-calc-g93/abi-measure.log).
