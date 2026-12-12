@@ -17483,6 +17483,17 @@ belongs in the maintained recipe on the strength of the handoffs alone.
 [Whole EX control](../.analysis/bullet-ex-g125/aim-census-audit.log) ·
 [Stack reservation control](../.analysis/bullet-ex-g124/aim-residual.log).
 
+In the maintained pool link, `MdmFlexParams` already sees a move from the
+point formal to EAX. `MdmAllocateFlexParam` assigns parameter 0 to that
+same register, index 1; it does not choose between EAX and ECX at the call
+site. The trace reproduces both EX and the 102 B aim body. Recasting the
+provider as an internal const vector member or taking the point by const
+reference leaves the same five EX handoffs. Further ABI work should inspect
+the earlier parameter move rather than add more copies of the known callers.
+[Parameter trace](../.analysis/bullet-ex-g125/flex-gdb.log) ·
+[Trace parity](../.analysis/bullet-ex-g125/flex-parity.log) ·
+[Declaration controls](../.analysis/bullet-ex-g125/aim-method-audit.log).
+
 ### The three EX turn owners recover their complete timer tails
 
 JP 1.00a, VC10 RTM `/GL`: `StepExMode0/1/2` (`0x0040AE90`, `0x0040B050`,
