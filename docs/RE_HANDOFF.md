@@ -30,9 +30,10 @@ build products. The maintained ECL caller probe is
 
 The common advance restores **54 B / two call fields** of the rebased
 rewind (opcode `0x4B`), and the backedge still lands at `+0x8A`. It moves
-wait/hold to `+0x538` and drops from
-**255 to 43** positioned fields. Keep the maintained body while separating
-those paths. See the [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
+wait/hold to `+0x538`, merges the opcode 86/87 flag stores, and drops
+from **255 to 43** positioned fields. Separating the flag stores recovers
+the extent, not the layout. Keep the maintained body; see the
+[rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
 The current source has whole parity with the previous scoped build; refresh
 the stale canonical receipt only when cold replaying this owner:
 

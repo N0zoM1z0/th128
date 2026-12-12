@@ -375,9 +375,22 @@ offsets from **64 to 17**. Moving the genuine wait exits beside rewind,
 inside the loop, or next to the common latch gives the same layout.
 Giving the null-script and completion exits an explicit common return is
 neutral; routing the late callback through it grows to **13,624 B** and
-introduces an extra field. Recover separate placement of the wait exits
-without undoing the shared cursor reload.
+introduces an extra field.
 
+The shared rewind latch also causes a specific, unrelated merge: opcode
+86 jumps into opcode 87's `XOR [EDI+0x4B4],ECX` write and then the common
+advance. In the maintained link, opcode 86 already reproduces the target
+**45 B / one call field** after rebasing (`+0x60C` versus `+0x56D`), and
+its final branch goes directly to `+0x8A`. Snapshotting `stateFlags` before
+writing separates those tails and recovers the whole extent, but only
+**70 fields** are positioned and only **17** dispatch destinations agree
+at their target offsets. Neither a structured wait-success block nor a
+separate pre-test restores the wait placement. Keep the maintained source;
+correlate the compiler's placement of the separated tails rather than
+trying more spellings of the same register reload.
+
+[Opcode 86/87 branch and store comparison](../.analysis/anm-update-g113/op86-proof.log) ·
+[State snapshot delta](../.analysis/anm-update-g113/delta.log) ·
 [Rebased rewind comparison](../.analysis/anm-update-g112/rewind-proof.log) ·
 [Dispatch order](../.analysis/anm-update-g112/schedule.log) ·
 [Wait-exit controls](../.analysis/anm-update-g112/hold-loop-edges.log) ·
