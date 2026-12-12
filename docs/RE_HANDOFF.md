@@ -36,9 +36,10 @@ the extent, not the layout. Keep the maintained body; see the
 [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
 `InterpolateAngle` now has positioned **184 B / four-field** and
 **40 B / two-field** windows; the complete Update body did not change.
-A private product-order control also restores the target frame and the
-Hermite return but moves the `3.0` field. Resume at the expiry slot or
-Hermite setup before changing the Update caller. `ZunTimer::Add`'s scaled
+A private product-order control restores the target frame and the
+Hermite return but moves `3.0`. Stack tracing places the extra eight
+bytes in the fourth coefficient's stack slot, not the late alignment
+pass. Resume at the coefficient lifetimes or expiry slot. `ZunTimer::Add`'s scaled
 arm matches without `volatile`; the fast arm still needs the target load
 order without merging the tails.
 

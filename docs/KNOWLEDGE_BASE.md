@@ -333,6 +333,22 @@ ordering after its second call.
 [Whole Update parity](../.analysis/anm-update-g118/update-delta.log) ·
 [Publication controls](../.analysis/anm-update-g118/pub-delta.log).
 
+**The fourth Hermite qword costs eight bytes before frame repair.**
+Read-only VC10 RTM traces reproduce the stock `InterpolateAngle` bodies.
+The target stores `(t−1)` in two qwords (`EBP-0x2C` and `EBP-0x1C`),
+`2t` at `EBP-0x14`, and `(1−t)` at `EBP-0x24`. Separate start/end
+factors recover the duplicate `FST`/`FSTP`, but the compiler assigns four
+8-aligned colors ending at `EBP-0x30`, as it does when keeping the square
+live. The three-qword control ends at `EBP-0x28`. Both candidates enter
+`MdmFixFrameAlignment` with the same alignment and get the same four-byte
+adjustment, so that late pass does not account for the eight-byte delta.
+A normal array or coefficient record does not recover the target slots;
+inlining all basis expressions instead drops the linked binary64 `1.0`
+field. No source change retained.
+[Trace-to-stock parity and slots](../.analysis/anm-update-g119/trace-proof.log) ·
+[Aggregate controls](../.analysis/anm-update-g119/factors-delta.log) ·
+[Expression controls](../.analysis/anm-update-g119/express-delta.log).
+
 ## ANM Update has two long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`
