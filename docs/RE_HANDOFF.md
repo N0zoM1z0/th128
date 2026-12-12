@@ -1,7 +1,7 @@
 # TH128 reconstruction handoff
 
 Resume exact reconstruction of the original Japanese 1.00a with VC10 RTM.
-The latest source change recovers the positioned bullet EX volley path.
+The latest bullet EX source reaches the full extent and all linkage positions.
 See [generated progress](PROGRESS.md) for the ledger totals. The inventory
 is still provisional, and the reconstructed Windows product has not been
 linked or runtime-validated. No frontier below grants exact credit.
@@ -59,7 +59,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 
 | Unit | Maintained baseline and next lead |
 | --- | --- |
-| `bullet-ex-process-commands` | `0x00409A90`, **3,676/3,680 B**, **46/85** positioned, `0x3E4` frame. Preserve the pool root, both turn calls, and the positioned **332 B / four-field** volley path. The remaining extent deficit is the second `0x20000` mode load (`MOVZX` for full-word load and mask); that arm also exchanges X's x87 operands. The strict comparison rejects the extent. [Cold proof](../.analysis/bullet-ex-g122/proof.log) · [Volley finding](KNOWLEDGE_BASE.md#the-ex-volley-preserves-the-masked-cancellation-word-across-the-call). |
+| `bullet-ex-process-commands` | `0x00409A90`, **3,680/3,680 B**, **85/85** positioned, `0x3E4` frame, **60 ordinary byte differences**. Preserve the pool root, 332 B volley window and signed `0x20000` mode. The largest residual is the `0x800000` saved-motion schedule (34 B), followed by sprite rebind scale publication (14 B). The five aim handoffs, X's x87 operand order, and three EX flag OR operands are separate. [Cold proof](../.analysis/bullet-ex-g123/mode-proof.log) · [Signed mode finding](KNOWLEDGE_BASE.md#a-signed-transition-mode-restores-all-85-ex-linkage-positions). |
 | `enemy-extension-dispatch` | **18,784 B / 838 fields**. Keep the paired spawn-pop work and the real `EclVm::JumpToSub` link at `0x265`; the helper's register ABI is still frontier. The private `0x1C0` clock-setter control restores a positioned **126 B / five-field** slice but regresses neighboring arms. At `0x25A`, preserve the **244 B** suffix and move the copied command packet before the depth comparison, as at `0x266` (not `0x263`). [Delay results](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm) · [Jump proof](../.analysis/enemy-g100/jump-verified.log). |
 | `bullet-shoot-single`, `laser-line-commands` | Shoot-one is **2,200/2,196 B**, **49/73** positioned; preserve the speed slots and **219 B** rebased rewind. The XY polar leaf and EX initial-speed step are canonical exact. Line EX is **1,752/1,734 B**, **11/23** positioned; the masked cancel is restored, but the packet schedule and duplicate rebind cursor check remain. Private aim retention or another volley root changes other ABI/frame choices; keep it out of the pool recipe. [Line/aim findings](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi). |
 | `ecl-run-main`, `ecl-run-call-sub` | `Run` is **7,125/7,453 B**. Its aligned target `0x130` frame remains unresolved. The private opcode-56 checked-word path recovers both `IDIV` and both opcode-42 push edges, but the divisor is in ESI and opcode 72 regresses. Preserve the scheduler/async context and `CallSub`'s float publication. [Division proof](KNOWLEDGE_BASE.md#both-ecl-division-paths-enter-opcode-42s-integer-push). |

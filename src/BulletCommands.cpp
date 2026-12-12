@@ -21,6 +21,15 @@ typedef char BulletScaleTimerOffsetMatchesEcl[
     offsetof(AnmVmScalarTransition, timer) == offsetof(EclRunInterp, timer) ? 1 : -1];
 
 namespace {
+// The bullet move command publishes a signed mode in the vector transition layout.
+struct BulletMoveTransition {
+    float values[12];
+    ZunTimer timer;
+    int duration;
+    int mode;
+};
+typedef char BulletMoveTransitionSize[sizeof(BulletMoveTransition) == sizeof(AnmVmVectorTransition) ? 1 : -1];
+
 struct BulletCommandState {
     float initialSpeedClock;                 // +D8C
     unsigned char unknownD90[0x14];
@@ -62,7 +71,7 @@ struct BulletCommandState {
     float savedSpeed, savedHeading;           // +10D0
     ZunVec3 savedPosition;
     unsigned char unknown10E4[0x24];
-    AnmVmVectorTransition moveToTransition;   // +1108
+    BulletMoveTransition moveToTransition;    // +1108
 };
 typedef char BulletCommandStateSize[sizeof(BulletCommandState) == 0x1154 - 0xD8C ? 1 : -1];
 typedef char BulletCommandMoveOffset[offsetof(BulletCommandState, moveToTimer) == 0xF9C - 0xD8C ? 1 : -1];
@@ -336,7 +345,7 @@ void BulletFrameOwner::ProcessExInstructions()
             commands.moveToDuration = command.operand[0];
             commands.moveToMode = command.operand[1] & 0xFF;
             SetBulletCommandTimer(commands.moveToTimer, 0);
-            AnmVmVectorTransition &transition = commands.moveToTransition;
+            BulletMoveTransition &transition = commands.moveToTransition;
             memcpy(transition.values, &position, sizeof(position));
             memcpy(transition.values + 3, &commands.moveToTarget, sizeof(commands.moveToTarget));
             memcpy(transition.values + 6, &g_Zc11CamPos, sizeof(g_Zc11CamPos));

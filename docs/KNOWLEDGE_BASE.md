@@ -17404,6 +17404,28 @@ The pool-rooted bullet EX owner is unchanged in the paired links.
 [Cold line comparison](../.analysis/bullet-ex-g123/line-cold-proof.log) ·
 [Line controls](../.analysis/bullet-ex-g123/line-proof.log).
 
+### A signed transition mode restores all 85 EX linkage positions
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, pool-rooted `BulletExProcessor`.
+The second mode publication in `0x20000` uses a signed destination, like
+its first. With an unsigned destination VC10 narrows the load to `MOVZX`;
+changing the source cast, using a shift, and copying the word through an
+object do not change that. A signed member in the bullet's local transition
+view preserves the target's full-word `MOV` and `AND`. This records the
+producer's codegen distinction without changing the other consumers of
+`AnmVmVectorTransition`. Published modes are still in `[0, 255]`.
+
+The owner reaches the full **3,680 B** extent with the target `0x3E4` frame,
+**85/85** fields at the original offsets and targets, and the positioned
+**144 B** physical dispatch tail. The complete replay has **60 ordinary
+byte differences**: saved-motion scheduling (34), rebind scale publication
+(14), aim handoffs (5), relative X's x87 order (4), and three type-source
+register operands. This is not whole-owner exactness.
+
+[Full cold proof](../.analysis/bullet-ex-g123/mode-proof.log) ·
+[Destination-type controls](../.analysis/bullet-ex-g123/mode-type-audit.log) ·
+[Scoped dependent replay](../.analysis/bullet-ex-g123/mode-scope.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before
