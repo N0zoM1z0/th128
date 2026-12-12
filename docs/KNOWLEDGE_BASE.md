@@ -24893,6 +24893,41 @@ rejects; no exact credit.
 [Rank and clock](../.analysis/gui-dialog-g77/cold-ranks.log) ·
 [Factory operands](../.analysis/gui-dialog-g77/swapped-slot-abi.log).
 
+#### Dialogue route matches isolate replay placement and the clear-counter update
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogRegistered`, `ExecuteScript` opcode
+`0x15`: three complete rebased windows agree in the receipt-checked cold
+executor, scratch link and registered calc caller:
+
+| Window | Target / candidate offset | Bytes / named fields |
+| --- | --- | ---: |
+| Stage 16 bonus, score publication and replay-mode branch | `+0x13E4` / `+0x13B9` | 72 / 4 |
+| Stage 16 completion publication after the capped clear counter | `+0x1460` / `+0x1433` | 40 / 4 |
+| Non-ending stage advance | `+0x1488` / `+0x145B` | 29 / 3 |
+
+The comparison checks the branch encodings and verifies their destinations
+(replay end or record latch) before rebasing the displacements. Between the
+stage-16 windows the target compares the counter directly in memory and
+conditionally increments through the computed pointer. The candidate loads,
+compares and stores the incremented register. Naming the index or indexing
+through `rankTables` does not restore the target schedule. The single replay
+call sits at case-relative `+0x38` in the target but `+0x239` in the current
+link. Spelling all three calls separately gets the first to `+0x37` but
+leaves two extra calls. A normal-route-first branch still puts the shared
+call late (`+0x211`). Keep the shared call and the three verified windows.
+
+The **14 target versus 12 candidate manager loads** are three missing at the
+first lookup in `0x0F`, `0x10`, `0x19`, plus one extra on the candidate's
+taken loop-back path at `+0x16C1` (`mov edi,[g_AnmManager]`). All other case
+counts agree. Inlining the two text-case lookups or spelling the prologue
+name lookup directly does not change this load count. Preserve
+`0x19`'s already matched 126 B suffix while recovering the receiver lifetime
+across dispatch. No source or exact-ledger change.
+[Route windows](../.analysis/gui-dialog-g78/stage-proof.log) ·
+[Replay call layout](../.analysis/gui-dialog-g78/replay-merge-edges.log) ·
+[Manager census](../.analysis/gui-dialog-g78/manager-census.log) ·
+[Caller parity](../.analysis/gui-dialog-g78/caller-parity.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

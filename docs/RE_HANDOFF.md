@@ -179,8 +179,12 @@ not restore alignment; do not retain it in isolation.
 `GuiDialogRegistered`: **6,172/6,204 B**, with 19 positioned external
 fields and 2 of 44 table destinations. Keep the five `0x15` rank prefixes,
 126 B `0x19` height suffix, 57 B `0x06` arm and 41 B slow-clock tail.
-The replay block placement and two net missing ANM-manager reads remain
-open. [Registered caller proof](KNOWLEDGE_BASE.md#the-registered-gui-caller-recovers-dialogues-slow-clock-and-state-arguments).
+Three more `0x15` windows agree after rebasing (72 B bonus, 40 B completion,
+29 B stage advance); the counter update and shared replay block still differ.
+The manager delta is three missing case-local reads (`0x0F`/`0x10`/`0x19`)
+and one extra loop-back reload. Work on dispatch lifetime, not height math.
+[Registered caller proof](KNOWLEDGE_BASE.md#the-registered-gui-caller-recovers-dialogues-slow-clock-and-state-arguments) ·
+[Route and manager evidence](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update).
 `anm-resource-create-vm` uses `AnmFactoryGui`: **363/364 B**, with a
 byte-checked 234 B prefix and both binding callees intact. Registration
 ABIs and result publication still differ. In the registered dialogue
