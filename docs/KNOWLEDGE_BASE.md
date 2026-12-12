@@ -17127,6 +17127,37 @@ value does not escape this trade-off. Keep the 85-field source.
 [Direct-call slots](../.analysis/bullet-ex-g106/frame-aim-direct-with-offset-gdb.log) ·
 [Frame controls](../.analysis/bullet-ex-g107/heading-audit.log).
 
+#### The physical EX record dispatch recovers the frame without folding the turn calls
+
+JP TH128 v1.00a, VC10 RTM `/GL`, pool-rooted bullet EX (`0x00409A90`):
+form the command address from the embedded byte bank and record stride,
+and dispatch on the record's own `type` field. This changes the compiler's
+live cursor/type placement and makes the scalar saved-heading publication
+viable again. With the direct aim call in `0x40000`, the cold owner has the
+original **`0x3E4`** frame, both turn calls at target positions, and the
+shared polar call at `+0x16D`. The `0x200000` edge lands exactly at the
+original argument store (`+0x16A`), but its source is 12 bytes early.
+The temporary `BulletTurnAngle` record is no longer needed.
+
+The complete owner is **3,644/3,680 B**, with all **85** field identities
+and **37** positioned, up from three. The **418 B / eight-field** window
+`+0x24E..+0x3F0` agrees at target positions. The **535 B** window
+`+0x400..+0x617` agrees in ordinary bytes (including raw branches) and
+all **17 external fields**; its local sprite-table pointer still follows
+the table 36 bytes early. Ordered
+instruction agreement rises **2,674 → 3,355 B**; strict replay still
+rejects the extent. Holding the bank address as a typed array or merely
+splitting the wait checks was neutral. Capturing active flags earlier
+lost the recovered polar call position. All ten affected exact consumers
+pass and the checked whole peers preserve their preimages. Next compare
+the saved-state packet at `0x800000`, the high timeout/spawn joins and the
+aim consumers; do not restore the old result spill or add padding.
+[Cold windows](../.analysis/bullet-ex-g108/bank-proof.log) ·
+[Frame controls](../.analysis/bullet-ex-g108/frame-audit.log) ·
+[Remaining instruction groups](../.analysis/bullet-ex-g108/bank-remaining.log) ·
+[Scoped exact replay](../.analysis/bullet-ex-g108/bank-scope.log) ·
+[Peer parity](../.analysis/bullet-ex-g108/bank-peers.log).
+
 #### The real line-laser EX caller does not change the aim ABI
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,

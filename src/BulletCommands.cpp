@@ -21,10 +21,6 @@ typedef char BulletScaleTimerOffsetMatchesEcl[
     offsetof(AnmVmScalarTransition, timer) == offsetof(EclRunInterp, timer) ? 1 : -1];
 
 namespace {
-struct BulletTurnAngle {
-    float value;
-};
-
 struct BulletCommandState {
     float initialSpeedClock;                 // +D8C
     unsigned char unknownD90[0x14];
@@ -35,8 +31,7 @@ struct BulletCommandState {
     int accelDuration;
     unsigned char unknownDDC[0x58];
     ZunTimer turnTimer;                      // +E34
-    float turnSpeed;
-    BulletTurnAngle turnAngle;               // +E4C
+    float turnSpeed, turnAngle;
     unsigned char unknownE50[0x18];
     int turnDuration, turnRepeat, turnCount, turnMode, turnBasis;
     unsigned char unknownE7C[0xC4];
@@ -151,17 +146,17 @@ __declspec(noinline) int CancelBulletImmediately(BulletFrameOwner *bullet)
 void BulletFrameOwner::ProcessExInstructions()
 {
     BulletCommandState &commands = *reinterpret_cast<BulletCommandState *>(&unknownD70[0x1C]);
-    EnemyShooterCommand *descriptors = reinterpret_cast<EnemyShooterCommand *>(unknownA44);
     int &cursor = reinterpret_cast<int &>(unknownA3C);
     while (cursor < 18)
     {
         const int index = cursor;
-        const EnemyShooterCommand &command = descriptors[index];
+        const EnemyShooterCommand &command = *reinterpret_cast<const EnemyShooterCommand *>(
+            unknownA44 + index * sizeof(EnemyShooterCommand));
         const unsigned int type = command.type;
         if (type == 0 || (command.asyncFlag == 0 && (exFlags & ~0x100U) != 0) || (type & exFlags) != 0)
             return;
 
-        switch (type)
+        switch (command.type)
         {
         case 1:
             exFlags |= 1U;
@@ -190,23 +185,22 @@ void BulletFrameOwner::ProcessExInstructions()
             switch (command.operand[3])
             {
             case 0:
-                commands.turnAngle.value = ResolveCommandAngle(*this, command.r);
+                commands.turnAngle = ResolveCommandAngle(*this, command.r);
                 break;
             case 1:
             {
                 const double aim = AimFromBullet(commands.savedPosition);
-                commands.turnAngle.value = NormalizeAngle((float)(aim + command.r));
+                commands.turnAngle = NormalizeAngle((float)(aim + command.r));
                 break;
             }
             case 2:
             {
                 const float heading = commands.savedHeading + command.r;
-                const BulletTurnAngle result = { NormalizeAngle(heading) };
-                commands.turnAngle = result;
+                commands.turnAngle = NormalizeAngle(heading);
                 break;
             }
             case 3:
-                commands.turnAngle.value = command.r;
+                commands.turnAngle = command.r;
                 break;
             }
             commands.turnSpeed = (double)command.s > -999.0 ? command.s : speed;
@@ -311,7 +305,7 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.flags36C = motion.operand[1];
             shooter.angle2 = motion.s;
             shooter.field374 = -1;
-            memcpy(shooter.commands, descriptors, sizeof(shooter.commands));
+            memcpy(shooter.commands, unknownA44, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++cursor;
             if (packed >= 0)
@@ -352,7 +346,8 @@ void BulletFrameOwner::ProcessExInstructions()
             if ((double)command.r >= 990.0)
             {
                 const float offset = (float)((double)command.r - 999.0);
-                heading = ::AddAngles(AimFromBullet(position), offset);
+                heading = ::AddAngles(
+                    Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&position)), offset);
             }
             else if ((double)command.r >= -990.0)
                 heading = command.r;
