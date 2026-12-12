@@ -27899,6 +27899,45 @@ justifies retaining these changes. Keep the two target push groups
 separate. [Boolean controls](../.analysis/ecl-g64-call/run-tail-measure.log) ·
 [Single-edge controls](../.analysis/ecl-g64-call/run-edges-measure.log).
 
+### Both ECL division paths enter opcode 42's integer push
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+integer divide (`56`) converts the numerator only for tag `f`. It emits two
+`CDQ`/`IDIV` sequences and jumps from `+0x0696` and `+0x06AE` to the
+checked integer push at `+0x0305`, immediately after `42`'s `GetIntArg`.
+The target has nine direct jumps to this push: two each from `50`, `52`, and
+`56`, and one each from `75`, `76`, and `77`. The current 7,125/7,453 B
+owner has the other seven but folds `56` into one divide and emits a separate
+push. Its `56` arm is 181/151 B.
+
+A private tagged-numerator branch with an explicit result join for the
+whole group restores two divides in 152 B, but VC10 relocates the common
+push from `42` into `77`. Leaving `77` implicit moves it into `76`; grouping
+only `42`, `50`, `52`, and `56` folds the divide back to one. The split
+numerator switch with local pushes retains the other seven edges and both
+divides but bloats `56` to 251 B. Keep the canonical source: the goal is
+both short divide paths **and** their original destination, not just the
+instruction count. The 93-byte selector agrees in these controls; the
+rest of the owned extent does not.
+[Direct edges](../.analysis/scalar-g97/push-42-edges.log) ·
+[Grouped control](../.analysis/scalar-g97/group-tag-asm.log) ·
+[Subgroup controls](../.analysis/scalar-g97/div-subgroup-edges.log).
+
+The real scheduler link is byte-neutral if its noinline annotation is
+removed, the published context or delta is named, or the successful main
+result is used to clear the main flag. A binary flag makes the scheduler
+160/163 B but leaves `Run` unchanged; it does not recover local alignment.
+In the same link, naming accumulated Hermite sums, reversing the goal
+coefficient's two product operands, and spelling the mode-7 assignment
+three ways are neutral for the 332 B scalar helper (`0x0040CCF0`). Mixed
+float/double progress copies move the `3.0` field from `+0xC7` to `+0xC9`,
+still short of the target `+0xCC`. Only the timer call and time-scale load
+are positioned in this copy; it also calls the separate ECL easing copy.
+The full normalized `Run` body, raw branches and field map are unchanged in
+these scalar links. No new exact credit.
+[Scheduler controls](../.analysis/scalar-g97/schedule-audit.log) ·
+[Scalar controls](../.analysis/scalar-g97/hermite-audit-2.log).
+
 ### Two spawn arms differ only in the tagged-pop SIB byte
 
 JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete
