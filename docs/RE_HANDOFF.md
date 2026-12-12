@@ -173,6 +173,14 @@ not restore alignment; do not retain it in isolation.
 [CallSub proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument) ·
 [Scalar](KNOWLEDGE_BASE.md#scalar-hermite-uses-one-rounded-progress-value-in-the-ecl-link).
 
+### Dialogue executor
+
+`gui-dialog-execute-script` (`src/GuiDialogExecute.cpp`) remains
+**6,108/6,204 B**. Keep the five matched `0x15` rank-arithmetic prefixes
+and the 126 B `0x19` height suffix. The replay call still belongs earlier
+in `0x15`; the manager reads, factory arguments and frame layout remain
+open. [Route and clock evidence](KNOWLEDGE_BASE.md#dialogue-route-rank-arithmetic-already-agrees).
+
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
 player and item). The longer frontier table is preserved at

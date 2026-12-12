@@ -24184,6 +24184,34 @@ still rejects the contribution extent; no exact credit.
 [Slice and control proof](../.analysis/gui-g29-next/proof.log) ·
 [Resolver and stop bodies](../.analysis/gui-g29-next/manager-providers.log).
 
+### Dialogue route rank arithmetic already agrees
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`:
+follow opcode `0x15` through all five entries of the physical rank table.
+Each entry's first **27 B** agrees after replaying the score input at
+`g_RibGameState+0xA4`. Rank 2 also keeps its raw short jump. Ranks 0/2 share
+the final add, ranks 1/3 join at the push and rank 4 falls through to that
+same `AddScore` call. The remaining rank differences are EBX versus EDI for
+the bonus, and rank 1's five-byte jump where the target uses two. Do not
+rewrite the division or the five multipliers to compensate.
+
+The **41 B** slow-clock path through `RET` has only two stack-displacement
+bytes differing (`EBP-0x5C` instead of `EBP-0x64`) after binding both calls.
+The current-support scratch baseline reproduces all **6,108 B**, 320 fields
+and all 44 candidate destinations. It is not a new cold receipt. Making
+normal endings lexical-first moves the shared replay call from `+0x239`
+to `+0x211` (target `+0x38`) but shortens the owner to 6,088 B. First-line
+ID staging does not restore the missing manager load and commutes the
+slow-clock operands. Explicit `0x1E` clamps can prevent merging the zero
+paths, but change their order and leave the factory arguments missing.
+The ranked locals, portrait argument forms and clock controls did not
+advance the maintained owner. No source or ledger change retained.
+[Rank and clock windows](../.analysis/gui-g68/windows.log) ·
+[Replay edges](../.analysis/gui-g68/route-edges.log) ·
+[Manager and route controls](../.analysis/gui-g68/whole-measure.log) ·
+[Name clamp](../.analysis/gui-g68/name-measure.log) ·
+[Rank controls](../.analysis/gui-g68/rank-measure.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
