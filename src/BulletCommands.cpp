@@ -492,12 +492,13 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     bullet->speed = speed;
     bullet->heading = AddAngles(angle, 0.0f);
     memcpy(&bullet->position, &shooter->position, sizeof(bullet->position));
+    // The launch offset and the first command's rewind reuse the XY displacement.
+    BulletPolarVelocity shift;
     if (shooter->distance != 0.0f)
     {
-        BulletPolarVelocity offset;
-        offset.SetPolar(bullet->heading, shooter->distance);
-        bullet->position.x = offset.x + bullet->position.x;
-        bullet->position.y += offset.y;
+        shift.SetPolar(bullet->heading, shooter->distance);
+        bullet->position.x = shift.x + bullet->position.x;
+        bullet->position.y += shift.y;
     }
     bullet->position.z = 0.1f;
     const float &cancelRadiusSquared = *reinterpret_cast<const float *>(&pool->unknown060);
@@ -601,12 +602,14 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     {
         InterruptBulletVm(bullet->animation, (short)(firstCommand.operand[0] + 7));
         bullet->state = 2;
-        const ZunVec3 movement = {
-            (float)(bullet->velocity.x * 4.0), (float)(bullet->velocity.y * 4.0), (float)(bullet->velocity.z * 4.0)
-        };
-        bullet->position.x -= movement.x;
-        bullet->position.y -= movement.y;
-        bullet->position.z -= movement.z;
+        const ZunVec3 &velocity = bullet->velocity;
+        shift.x = (float)(velocity.x * 4.0);
+        shift.y = (float)(velocity.y * 4.0);
+        const float shiftZ = (float)(velocity.z * 4.0);
+        ZunVec3 &position = bullet->position;
+        position.x = position.x - shift.x;
+        position.y = position.y - shift.y;
+        position.z = position.z - shiftZ;
         ++bullet->unknownA3C;
     }
     else

@@ -16920,6 +16920,19 @@ cancel frontiers retain whole-owner parity. No ledger changes.
 [Full scope](../.analysis/enemy-g94/shoot-scope.log) ·
 [Before/after peer proof](../.analysis/enemy-g94/shoot-peer-parity.log).
 
+Reusing the launch XY displacement for the first-command rewind, with a
+separate rounded Z, restores the **48 B** from the state store through the
+XY products (target `+0x76C`, candidate `+0x76E`, one bound constant). It
+also moves the command-index advance back after the position writes. Both
+owner lengths and all 49 previously positioned primary fields survive;
+ordered instruction coverage grows by 33 B. Z still uses the released
+argument slot instead of `EBP-0xC`. A single addressable XYZ scratch
+introduces a security cookie, and the raw indexed-command view loses 43
+field positions; neither is retained. The nine affected exact units pass
+again and the full dispatcher, volley, EX and cancel owners retain parity.
+[Rewind window and parity](../.analysis/enemy-g94/shoot-rewind-parity.log) ·
+[Scoped replay](../.analysis/enemy-g94/shoot-rewind-scope.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
