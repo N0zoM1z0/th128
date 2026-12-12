@@ -9,6 +9,10 @@ Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.m
     alt="Original Japanese TH12.8 1.00a title screen">
 </p>
 
+<p align="center">
+  <img src="resources/progress.svg" alt="TH128 reconstruction progress">
+</p>
+
 This project reconstructs the original Japanese TH12.8 version 1.00a
 executable. It starts from an independently versioned, hash-attested target and
 tracks boundary, origin, source presence, codegen exactness, native-product
@@ -57,8 +61,6 @@ databases, decompiler output, compiler payloads and downloaded tools are
 private and never committed.
 
 ## Current status
-
-[![TH128 reconstruction progress](resources/progress.svg)](docs/PROGRESS.md)
 
 The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 `scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
