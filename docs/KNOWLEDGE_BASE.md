@@ -293,6 +293,32 @@ changes the extent, so neither is retained.
 [Scoped replay](../.analysis/anm-update-g116/scope.log) ·
 [Dependent owner parity](../.analysis/anm-update-g116/peers.log).
 
+**Separate the terminal count from progress, then reuse the Hermite
+square.** Reading the terminal count in the expiration arm restores the
+three-byte spill and positions the existing modes 7/17 window, but alone
+emits **600 B**. Using one squared binary64 progress value for the end
+weight and end tangent, and nesting the final two ordinary normalizations,
+returns the owner to **597 B**. The cold link gains six positioned fields
+without losing either existing position: **8 of 19**, including the `3.0`
+constant at `+0x128`. Positioned spans `+0x2A..+0xE2` (**184 B / four
+fields**) and `+0x22D..+0x255` (**40 B / two fields**) agree through raw
+branches and the return. The strict comparison still rejects the complete
+field layout.
+
+The early duration slot remains `EBP-8` instead of `EBP-4`; the terminal
+spill is at `+0x1F` rather than `+0x27`. Keeping the square live adds a
+qword at `EBP-0x30` and regresses the frame from target `0x2C` to `0x34`.
+The target recomputes the end-tangent product in x87. Restore that product
+and its rounding order while preserving the positioned windows; nesting
+the normalizations alone emits **594 B** and moves the epilogue. All
+**177** affected exact units pass; the checked Update, bullet, Dispatch
+and GUI bodies retain whole parity.
+[Cold proof](../.analysis/anm-update-g117/proof.log) ·
+[Instruction residual](../.analysis/anm-update-g117/residual.log) ·
+[Combined controls](../.analysis/anm-update-g117/recover-measure.log) ·
+[Scoped replay](../.analysis/anm-update-g117/scope.log) ·
+[Dependent owner parity](../.analysis/anm-update-g117/peers.log).
+
 ## ANM Update has two long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`

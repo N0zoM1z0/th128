@@ -34,11 +34,11 @@ wait/hold to `+0x538`, merges the opcode 86/87 flag stores, and drops
 from **255 to 43** positioned fields. Separating the flag stores recovers
 the extent, not the layout. Keep the maintained body; see the
 [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
-`InterpolateAngle` now has a rebased **101 B / three-call** mode 7/17
-span; the complete Update body did not change. Resume at the angular
-expiry spill and Hermite schedule or the Update wait layout. The scaled
-`ZunTimer::Add` arm matches without `volatile`; the fast arm still needs
-the target load order without merging the conversion tails.
+`InterpolateAngle` now has positioned **184 B / four-field** and
+**40 B / two-field** windows; the complete Update body did not change.
+Resume at the remaining expiry slot, Hermite schedule or Update wait
+layout. The scaled `ZunTimer::Add` arm matches without `volatile`; the
+fast arm still needs the target load order without merging the tails.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit anm-vm-transition-angle
