@@ -319,6 +319,20 @@ and GUI bodies retain whole parity.
 [Scoped replay](../.analysis/anm-update-g117/scope.log) ·
 [Dependent owner parity](../.analysis/anm-update-g117/peers.log).
 
+Recomputing `(t−1)*t*t` and retaining one mutable sample through easing
+recovers the **0x2C** frame at **597 B**, preserves both positioned
+windows, and restores **54 B / two fields** from the end-tangent multiply
+through the Hermite return (`+0x1C4..+0x1FA` versus `+0x1BB`). This control
+loses the positioned `3.0` field (`+0x128` → `+0x123`), so keep it private.
+Separately, re-reading the terminal frame only in the expiry arm recovers
+the spill at `+0x27` but also makes `FILD` read `EBP-8`, breaking the
+184-byte window at `+0x4F`. The slot, not placement alone, must move.
+Plain or copied publication of mode 17's result does not restore the
+ordering after its second call.
+[Rebased and positioned proof](../.analysis/anm-update-g118/proof.log) ·
+[Whole Update parity](../.analysis/anm-update-g118/update-delta.log) ·
+[Publication controls](../.analysis/anm-update-g118/pub-delta.log).
+
 ## ANM Update has two long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`

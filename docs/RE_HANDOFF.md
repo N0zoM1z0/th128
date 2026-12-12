@@ -36,9 +36,11 @@ the extent, not the layout. Keep the maintained body; see the
 [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
 `InterpolateAngle` now has positioned **184 B / four-field** and
 **40 B / two-field** windows; the complete Update body did not change.
-Resume at the remaining expiry slot, Hermite schedule or Update wait
-layout. The scaled `ZunTimer::Add` arm matches without `volatile`; the
-fast arm still needs the target load order without merging the tails.
+A private product-order control also restores the target frame and the
+Hermite return but moves the `3.0` field. Resume at the expiry slot or
+Hermite setup before changing the Update caller. `ZunTimer::Add`'s scaled
+arm matches without `volatile`; the fast arm still needs the target load
+order without merging the tails.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit anm-vm-transition-angle
