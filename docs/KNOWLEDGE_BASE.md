@@ -16896,6 +16896,30 @@ getter itself, so the independent exact getter recipe is untouched.
 [Paired primary replay](../.analysis/bullet-ex-dispatch/shoot-one-speed-primary-return.txt) ·
 [Real caller control](../.analysis/bullet-ex-dispatch/aim-real-getters-results.txt).
 
+### Shoot-one activation and flag publication restore 18 linked field positions
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ShootSingleEnemyBullet` (`0x004091F0`):
+publish the active state before setting the active flag, use a local view of
+its lifetime timer, and snapshot the new launch flags before publishing the
+launch type. The primary context stays **2,200/2,196 B** but places **49/73**
+fields instead of **31/73**, without losing a previous position or changing
+any external identity. The restored **272 B** window at `+0x3DD..+0x4ED`
+covers rejection, activation, and two timer gates. The **175 B** and
+**282 B** windows at `+0x55B..+0x60A` and `+0x611..+0x72B` include both VM
+resets, script binding and sprite publication. These compare the fields and
+leave ordinary local branches raw. The angle/speed stack slots are still
+one word too low; the indexed first-command base and rewind keep the
+remaining four-byte extent difference. Do not promote the owner.
+
+The paired current-input links preserve all **18,784 B / 838 fields** of
+`Dispatch`, including its tables, EH binding and branches. `ShootEnemyVolley`
+retains all 140 B and four fields in that same context. The nine affected
+exact units pass across the two exact consumer families; the EX and three
+cancel frontiers retain whole-owner parity. No ledger changes.
+[Positioned windows](../.analysis/enemy-g94/shoot-positioned-windows.log) ·
+[Full scope](../.analysis/enemy-g94/shoot-scope.log) ·
+[Before/after peer proof](../.analysis/enemy-g94/shoot-peer-parity.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at

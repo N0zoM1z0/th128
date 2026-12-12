@@ -512,16 +512,17 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
             return -1;
     }
 
-    bullet->flags |= 1U;
     bullet->state = 1;
+    bullet->flags |= 1U;
     bullet->age.Initialize();
     bullet->age.currentF = 0.0f;
     bullet->age.current = 0;
     bullet->age.previous = -1;
-    bullet->lifetime.Initialize();
-    bullet->lifetime.currentF = 0.0f;
-    bullet->lifetime.previous = -1;
-    bullet->lifetime.current = 0;
+    ZunTimer &lifetime = bullet->lifetime;
+    lifetime.Initialize();
+    lifetime.currentF = 0.0f;
+    lifetime.previous = -1;
+    lifetime.current = 0;
     bullet->scale = 1.0f;
     bullet->cooldown = 0;
     bullet->scaleTransition.duration = 0;
@@ -530,9 +531,10 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     bullet->exFlags = shooter->flags36C;
     BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(bullet->unknown11AC);
     identity.color = (short)shooter->color;
+    const unsigned int launchFlags = (bullet->flags & ~0xCU) | 2U;
     identity.type = (short)shooter->type;
     bullet->unknownA34 = 0;
-    bullet->flags = (bullet->flags & ~0xCU) | 2U;
+    bullet->flags = launchFlags;
 
     bullet->animation.ResetForReuse();
     bullet->animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
