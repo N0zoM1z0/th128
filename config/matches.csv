@@ -224,6 +224,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00408D50,th128::BulletPoolFrame::Update,281,exact,100.00,bullet-pool-update,Cold VC10 RTM /GL complete primary PDB owner and six linked fields; zero differences.
 0x004091A0,th128::Ow22BulletCalc,40,exact,100.00,bullet-pool-calc,Cold VC10 RTM /GL complete primary PDB owner and two linked fields; zero differences.
 0x004091D0,th128::Ow22BulletDraw,29,exact,100.00,bullet-pool-draw-callback,Cold VC10 RTM /GL complete primary PDB owner and two linked fields; zero differences.
+0x0040AB10,th128::BulletFrameOwner::StepExFlag1,116,exact,100.00,bullet-ex-initial-speed,Cold VC10 RTM /GL complete 116-byte owner and four linked fields with zero differences.
 0x0040AB90,Bullet::AccelStep,317,exact,100.00,ow18-bullet-accel-step,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0040ACD0,Bullet::AccelStepEx,273,exact,100.00,ow18-bullet-accel-step-ex,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0040ADF0,th128::BulletFrameOwner::StepExFlag8,158,exact,100.00,bullet-ex-angular-acceleration,Complete cold pinned VC10 RTM /GL primary-TU PDB contribution; all five exhaustive linked fields and all 158 owned bytes replay with zero differences.

@@ -16994,6 +16994,26 @@ call's early placement and the turn split before adopting the shared tail.
 [Target EX flow](../.analysis/bullet-ex-dispatch/target.asm) ·
 [Shared-tail controls](../.analysis/enemy-g95/ex-polar-audit.log).
 
+#### Initial-speed EX now matches with its real polar callee
+
+JP 1.00a / VC10 RTM `/GL`, `BulletFrameOwner::StepExFlag1` (`0x0040AB10`):
+linking the exact XY writer restores the private EDX receiver and the
+116-byte extent. Writing the `current <= 16` path first puts the clear-and-
+repeat block at the end without changing either outcome. That restores all
+four linkage positions and the raw forward branch. The canonical cold
+`BulletFrameEx` build matches **116 B / four fields / zero differences**.
+The neighboring angular step still matches **158 B / five fields** with the
+same real provider. Other recipes continue to use their existing bindings.
+
+Six previously exact consumers pass; the current-input controls preserve
+all **1,744 B / 61 fields** of the bullet-frame dispatcher candidate and
+all **163 B / 11 fields** of graze. A private relink with obsolete aliases
+could not uniquely resolve the real provider, even when the complete code
+and field positions aligned. The fresh cold link removed that ambiguity.
+[Cold exact result](../.analysis/enemy-g96/bullet-ex-initial-speed-cold.json) ·
+[Affected replay](../.analysis/enemy-g96/ex-initial-consumers.log) ·
+[Frontier parity](../.analysis/enemy-g96/ex-initial-peers.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
