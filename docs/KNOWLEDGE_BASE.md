@@ -28514,6 +28514,17 @@ computed references or the need to model the original compiler context.
 [Attested overlay bytes](../.analysis/gui-calc-g93/factory-overlay-site.txt) ·
 [Decoded call](../.analysis/gui-calc-g93/factory-overlay-disasm.log).
 
+A scoped GUI link rooting ten real related owners (including the overlay,
+row/player actions, ending, damage, bomb, and shutdown) leaves the dialogue
+at **6,208 B / 142 positioned** and calc at **5,442 B / 14 positioned**.
+The factory remains specialized to **208 B / 11 fields**. Adding these
+callers reproduces neither the varied probe's argument lane nor the target
+factory's flags paths. Keep their bodies as real consumers, not a replacement
+binding recipe.
+[Caller experiment](../.analysis/gui-calc-g93/real-callers.py) ·
+[Dialogue proof](../.analysis/gui-calc-g93/real-callers-dialogue.log) ·
+[Factory proof](../.analysis/gui-calc-g93/real-callers-factory.log).
+
 In the VC10 `/GL` GUI factory link, separately copying or reconstructing
 the returned `AnmId` moves result publication past the unlock. Those
 natural controls produce **365–367 B** and only **13** positioned fields;

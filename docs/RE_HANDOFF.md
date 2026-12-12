@@ -33,10 +33,13 @@ clamp. The ten portrait factory calls need EAX for position, not initial
 state. Verify a real caller graph before changing `CreateVm`'s native
 return or declaration. The varied GUI probe shows what that buys:
 **6,204 B / 248 of 322 positioned fields** and a **980 B** choice window,
-but the early replay branch still jumps to a late shared block. The probe
-itself is not a target caller. Preserve the exact replay-end callee, whose
-capture reads the manager before publishing the result ID.
-[Factory ABI and manager controls](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness).
+but the early replay branch still jumps to a late shared block. Ten real
+callers, including the attested overlay call absent from Ghidra's xrefs,
+leave the ABI unchanged. The fresh declared build is **6,208/6,204 B**;
+the strict extent check rejects it. Replay-end still passes **342 B / 24
+fields**, with zero differences.
+[ABI controls](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness) ·
+[Cold parity](../.analysis/gui-calc-g93/cold-dialogue-parity.log).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
