@@ -24247,6 +24247,18 @@ strict replay still rejects extent and receives no exact credit.
 [Registration TU control](../.analysis/anm-factory-g69/reg-home-measure.log) ·
 [Lock controls](../.analysis/anm-factory-g69/scoped-measure.log).
 
+World-head registration (`0x00466DE0`) has five attested direct calls.
+The factory link reaches it from `CreateVm` and `SpawnChildVm`; the current
+EnemyExtension link reaches it from `SpawnChildVm`, both real enemy-effect
+factories, and `CreateIndicatorVm`. The complete 93 B candidates and their
+one binding agree across the two links. Both still pass the result buffer
+in EAX and the VM in EDI, rather than the target's stack buffer and EBX.
+The target's 119 B body also retains the conditional node-link block after
+clearing the new node. Exposing the additional real enemy callers alone
+therefore does not recover the body or ABI; the full five-caller joined
+context is not yet proved. [Target head](../.analysis/anm-factory-g69/world-head-target.txt) ·
+[Complete cross-context proof](../.analysis/anm-factory-g69/head-proof.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
