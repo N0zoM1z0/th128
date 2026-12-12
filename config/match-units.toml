@@ -699,14 +699,15 @@ linkages = [
 ]
 
 [units.anm-resource-create-vm]
-frontier = true
+frontier = true # Both BindVm calls match in the GUI factory context; registration still differs.
 artifact_kind = "linked-pe"
 source = "src/AnmResource.cpp"
 inputs = ["src/AnmResource.hpp", "src/AnmManager.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]
-support_sources = ["src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmResource"
+support_sources = ["probes/gui-vm-actions-context.cpp", "src/GuiVmActions.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp"]
+support_profiles = { "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/AnmFactoryGui"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "GuiVmActionsProbe@36"
 functions = ["AnmResource::CreateVm"]
 symbol = "?CreateVm@AnmResource@@QAE?AUAnmId@@PBUZunVec3@@HHI@Z"
 target_address = 0x004670B0

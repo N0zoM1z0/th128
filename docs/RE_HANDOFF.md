@@ -180,6 +180,11 @@ not restore alignment; do not retain it in isolation.
 and the 126 B `0x19` height suffix. The replay call still belongs earlier
 in `0x15`; the manager reads, factory arguments and frame layout remain
 open. [Route and clock evidence](KNOWLEDGE_BASE.md#dialogue-route-rank-arithmetic-already-agrees).
+`anm-resource-create-vm` now uses `AnmFactoryGui`: **363/364 B**, with a
+byte-checked 234 B prefix and both binding callees intact. The registration
+ABIs and result publication still differ. The dialogue link itself still
+specializes the factory to 199 B.
+[Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

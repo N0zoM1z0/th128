@@ -24212,6 +24212,41 @@ advance the maintained owner. No source or ledger change retained.
 [Name clamp](../.analysis/gui-g68/name-measure.log) ·
 [Rank controls](../.analysis/gui-g68/rank-measure.log).
 
+### The GUI factory graph restores both VM binding calls
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmResource::CreateVm`
+(`0x004670B0`): the new `AnmFactoryGui` frontier reuses the existing
+GUI row/player callers' graph, with `AnmResource.cpp` as the primary
+object. It restores the generic `RET 16` factory and a complete **234 B**
+entry window with **ten** positioned fields, including both binding
+calls. The cold candidate is **363/364 B** and has all 18 field identities.
+The legacy resource candidate was 359 B with nine positioned fields; in
+`GuiDialogExecute`, the constant arguments still specialize it to 199 B.
+
+Both VM bindings (262 B and 295 B) and the two existing exact GUI callers
+(49 B and 55 B) independently agree against the target in the new link.
+Including only the real VM constructor/reuse providers in the legacy
+resource context also recovers the factory prefix, but not the complete
+binding bodies. The four registration calls remain the factory's boundary
+problem: head inserts are 93/119 B with a specialized result-pointer ABI,
+and tails are 118/124 B. Moving the four definitions to the manager TU
+without changing their code leaves those results unchanged. A lock scope
+with a scalar ID restores more of the joined publication but yields 369 B;
+a value scope alone is neutral, and direct UI returns duplicate unlock
+fields. None of these source controls is retained.
+
+The full attested xref query has **128** direct factory calls, not the 80
+shown in the capped span review. A bounded argument screen did not identify
+a confirmed nonzero-flags call. Register-fed and branch-shared pushes need
+separate review; do not infer that every caller uses zero or change the
+factory's signature. Only this frontier context was cold-built; its
+strict replay still rejects extent and receives no exact credit.
+[Cold owner and peers](../.analysis/anm-factory-g69/cold-proof.log) ·
+[Attested xrefs](../.analysis/anm-factory-g69/factory-refs.txt) ·
+[Candidate contexts](../.analysis/anm-factory-g69/baseline-measure.log) ·
+[Registration TU control](../.analysis/anm-factory-g69/reg-home-measure.log) ·
+[Lock controls](../.analysis/anm-factory-g69/scoped-measure.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`
