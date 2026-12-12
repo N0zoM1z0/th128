@@ -34,14 +34,15 @@ wait/hold to `+0x538`, merges the opcode 86/87 flag stores, and drops
 from **255 to 43** positioned fields. Separating the flag stores recovers
 the extent, not the layout. Keep the maintained body; see the
 [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
-The maintained `ZunTimer::Add` scaled arm now matches without `volatile`,
-with full ANM caller parity. Add stays frontier: the fast arm still needs
-the target load order without merging the conversion tails. Refresh the
-ANM canonical receipt only when cold replaying that owner:
+`InterpolateAngle` now has a rebased **101 B / three-call** mode 7/17
+span; the complete Update body did not change. Resume at the angular
+expiry spill and Hermite schedule or the Update wait layout. The scaled
+`ZunTimer::Add` arm matches without `volatile`; the fast arm still needs
+the target load order without merging the conversion tails.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+scripts/repo-python scripts/build-match-unit.py --unit anm-vm-transition-angle
+scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-transition-angle
 ```
 
 For bullet EX, preserve `Ow22BulletCalc`, the `0x3E4` frame and physical

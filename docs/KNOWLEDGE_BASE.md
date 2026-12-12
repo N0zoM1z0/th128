@@ -270,6 +270,29 @@ cold Update context, 64 receipt-pinned relinks). No exact credit was added.
 [Scoped replay](../.analysis/anm-g65/angle-scope.log) ·
 [Wait controls](../.analysis/anm-g65/wait-measure.log).
 
+**One sample recovers the rounded accumulators in modes 7 and 17.** In
+`InterpolateAngle` (`0x0045D810`), assign each sum back to the binary32
+sample before normalizing it, and use the same sample for the progress
+ratio on the other paths. This restores the `EBP-4` operand loads and
+rounding stores: cold **101 B / three calls** at target `+0x7D..+0xE2`
+agree at candidate `+0x7A`, including the raw conditional displacements.
+Exactly **10** ordinary bytes change in the **597 B** owner; all **19**
+field identities and positions survive. The timer prologue still lacks the
+three-byte duration store. The Hermite schedule, the mode-17 publication
+order after its second call, and the ordinary tail remain unresolved.
+
+The complete Update body, Vec2/Vec3, scalar and easing are unchanged;
+**177** affected exact units pass, and the checked bullet, Dispatch and
+GUI owners retain whole parity. Naming the expiry frame before or after
+timer initialization is inert; re-reading it moves the duration slot.
+Squaring Hermite terms separately or using a mutable easing sample
+changes the extent, so neither is retained.
+[Cold slice and peer proof](../.analysis/anm-update-g116/proof.log) ·
+[Strict verdict](../.analysis/anm-update-g116/angle-strict.log) ·
+[Lifetime controls](../.analysis/anm-update-g116/accum-measure.log) ·
+[Scoped replay](../.analysis/anm-update-g116/scope.log) ·
+[Dependent owner parity](../.analysis/anm-update-g116/peers.log).
+
 ## ANM Update has two long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in the cold 13,604 B `AnmVm::Update`

@@ -833,48 +833,47 @@ namespace {
         }
 
         unsigned int mode = transition->mode;
+        float sample;
         if (mode == 7)
         {
-            float current;
-            memcpy(&current, &transition->values[0], sizeof(current));
-            transition->values[0] = NormalizeAngle(
-                transition->values[1] + current);
+            memcpy(&sample, &transition->values[0], sizeof(sample));
+            sample = transition->values[1] + sample;
+            transition->values[0] = NormalizeAngle(sample);
             memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
         if (mode == 17)
         {
-            float current;
-            memcpy(&current, &transition->values[0], sizeof(current));
-            transition->values[0] = NormalizeAngle(
-                transition->values[3] + current);
-            transition->values[3] = NormalizeAngle(
-                transition->values[3] + transition->values[1]);
+            memcpy(&sample, &transition->values[0], sizeof(sample));
+            sample = transition->values[3] + sample;
+            transition->values[0] = NormalizeAngle(sample);
+            sample = transition->values[3] + transition->values[1];
+            transition->values[3] = NormalizeAngle(sample);
             memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
-        const float t = (float)((double)transition->timer.currentF / (double)duration);
+        sample = (float)((double)transition->timer.currentF / (double)duration);
         if (mode == 8)
         {
             // The ratio and the four weights round before the angle products.
-            const double twice = (double)t + t;
-            const double tMinusOne = (double)t - 1.0;
-            const double complement = 1.0 - (double)t;
-            const float endWeight = (float)(t * t * (3.0 - twice));
+            const double twice = (double)sample + sample;
+            const double tMinusOne = (double)sample - 1.0;
+            const double complement = 1.0 - (double)sample;
+            const float endWeight = (float)(sample * sample * (3.0 - twice));
             const float endTerm = NormalizeAngle(endWeight * transition->values[1]);
             const float startWeight = (float)((twice + 1.0) * tMinusOne * tMinusOne);
             float angle = NormalizeAngle(NormalizeAngle(startWeight * transition->values[0]) + endTerm);
-            const float startTangentWeight = (float)(complement * complement * t);
+            const float startTangentWeight = (float)(complement * complement * sample);
             angle = NormalizeAngle(NormalizeAngle(startTangentWeight * transition->values[2]) + angle);
-            const float endTangentWeight = (float)(tMinusOne * t * t);
+            const float endTangentWeight = (float)(tMinusOne * sample * sample);
             *result = NormalizeAngle(NormalizeAngle(endTangentWeight * transition->values[3]) + angle);
             return result;
         }
 
         --mode;
-        const float eased = mode <= 15U ? EaseTransition(mode, t) : t;
+        const float eased = mode <= 15U ? EaseTransition(mode, sample) : sample;
         const float change = NormalizeAngle(ShortestAngleDifference(
             transition->values[1], transition->values[0]));
         const float step = NormalizeAngle(change * eased);
