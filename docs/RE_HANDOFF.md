@@ -186,14 +186,15 @@ ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
-**5,438/5,438 B**, with **33/87** positioned fields and the aligned
-`0x54` frame. The **2,184 B** tail is now positioned at `+0xCB6`; it
-still differs in 12 uses of the shared scratch slot. Keep the fade,
-positioned countdown, 93 B ratio/clamp, 110 B rotation and 55 B fast timer.
-The real layer-29 mesh caller brings the seven factory sites to
-**272/278 B**, but state is still in EAX, flags are pruned and the result
-fetch still uses EAX. Keep both far/near position samples.
-[Layer and extent proof](KNOWLEDGE_BASE.md#a-real-layer-29-caller-restores-the-gui-calc-extent).
+**5,438/5,438 B**, with **47/87** positioned fields and the aligned
+`0x54` frame. Keep the two positioned byte-exact windows:
+`+0x180..+0x3AD` (**557 B**, 12 fields) and `+0x9F5..+0x153E`
+(**2,889 B**, 29 fields). The latter includes the near arm, rejected-boss
+release, teardown and both timer returns. Named factory IDs recover the
+shared `ESP+0x44` scratch, but the factory still prunes flags and receives
+state in EAX. Work on that ABI and the preceding ring/marker region
+without moving the two windows.
+[Indexed release and tail proof](KNOWLEDGE_BASE.md#ring-result-slots-and-indexed-releases-recover-the-complete-gui-tail).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

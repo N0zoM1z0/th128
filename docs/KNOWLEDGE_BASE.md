@@ -24810,6 +24810,39 @@ fields. None of these private forms is retained; the result-slot lifetimes
 and the factory ABI need to be solved together.
 [Result controls](../.analysis/gui-calc-g74/result-tail.log).
 
+#### Ring result slots and indexed releases recover the complete GUI tail
+
+Keep each of the seven factory returns in its own `AnmId` until it is
+published, and pass the GUI object plus boss slot to `ReleaseRing`.
+The named results recover `ESP+0x44`; keeping the GUI-relative addressing
+through the release removes the additional 16 B drift seen with named
+results alone. The cold JP 1.00a / VC10 `/GL` calc remains **5,438 B**,
+with all **87** fields bound and **47** positioned (previously 33).
+
+- **557 B** at `+0x180..+0x3AD` agree, with 12 positioned fields and raw
+  branches. This covers both update loops, countdown, and the entire
+  null-boss path including its old stack-slot and branch differences.
+- **2,889 B** at `+0x9F5..+0x153E` agree, with 29 positioned fields and
+  raw branches. The window begins just after the far-arm loop edge,
+  includes the near arm and the 173 B rejected-boss release, and ends
+  after dialogue teardown, boss indicator and both timer returns. The
+  preceding far-arm callback core `+0x960..+0x9EF` also agrees raw;
+  its following loop edge still goes to `+0x942` rather than `+0x940`.
+- The rebased **110 B** marker rotation has only the two exchanged Z-add
+  stack operands left; the 93 B ratio/clamp still matches. Giving only
+  the rejected-boss path the indexed release left seven differences in
+  the outer slow-timer operand order. Explicitly reloading the shown flag
+  after setting it recovers the marker's `OR [mem],2` schedule in isolation,
+  but the combined form grows the owner to 5,477 B and loses the late
+  window. Neither control is retained.
+
+The strict comparator still rejects the exhaustive field layout. Preserve
+both windows while recovering the factory ABI and the middle of the owner.
+[Cold parity](../.analysis/gui-calc-g75/cold-proof.log) ·
+[Positioned windows](../.analysis/gui-calc-g75/cold-windows.log) ·
+[Rotation](../.analysis/gui-calc-g75/cold-rotation.log) ·
+[Combined controls](../.analysis/gui-calc-g75/combined-tail.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

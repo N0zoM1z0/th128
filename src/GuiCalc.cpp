@@ -147,11 +147,11 @@ __forceinline void InterruptTree(AnmManager *manager, AnmId id, short value) {
     }
 }
 
-__forceinline void ReleaseRing(HealthRing &ring) {
-    if (ring.initialized) {
+__forceinline void ReleaseRing(GuiCalcState &gui, int slot) {
+    if (gui.rings[slot].initialized) {
         for (int i = 0; i < 7; ++i)
-            ReleaseVm(g_AnmManager, ring.ids[i]);
-        ring.initialized = 0;
+            ReleaseVm(g_AnmManager, gui.rings[slot].ids[i]);
+        gui.rings[slot].initialized = 0;
     }
 }
 
@@ -231,11 +231,11 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     gui.rings[i].markers[1].fraction = 0.0f;
                     gui.rings[i].markers[2].fraction = 0.0f;
                     gui.rings[i].markers[3].fraction = 0.0f;
-                    ReleaseRing(gui.rings[i]);
+                    ReleaseRing(gui, i);
                     continue;
                 }
                 if (enemy->health >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
-                    ReleaseRing(gui.rings[i]);
+                    ReleaseRing(gui, i);
                     continue;
                 }
 
@@ -246,13 +246,20 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 if (gui.rings[i].shown > gui.rings[i].target)
                     gui.rings[i].shown = gui.rings[i].target;
                 if (!gui.rings[i].initialized) {
-                    gui.rings[i].ids[0] = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
-                    gui.rings[i].ids[1] = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
-                    gui.rings[i].ids[2] = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
-                    gui.rings[i].ids[3] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    gui.rings[i].ids[4] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    gui.rings[i].ids[5] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    gui.rings[i].ids[6] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    AnmId fillId = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
+                    gui.rings[i].ids[0] = fillId;
+                    AnmId innerId = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
+                    gui.rings[i].ids[1] = innerId;
+                    AnmId outerId = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
+                    gui.rings[i].ids[2] = outerId;
+                    AnmId marker0 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[3] = marker0;
+                    AnmId marker1 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[4] = marker1;
+                    AnmId marker2 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[5] = marker2;
+                    AnmId marker3 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[6] = marker3;
                     gui.rings[i].initialized = 1;
                 }
 
