@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-The pool-rooted bullet EX dispatcher now has the target frame, both turn
-calls, and the early shared polar edge. Its real line-laser caller still has a rebased
-**69 B** volley cancellation tail three bytes off. Neither whole owner is
-exact. Inventory closure and a linked,
-runtime-tested native product are still unproved. Use [generated progress](PROGRESS.md)
-for ledger counts.
+The pool-rooted bullet EX dispatcher is now **12 B** short. The timeout
+and spawn tails agree after rebasing; the target frame and both turn calls
+survive. Its real line-laser caller still has a rebased **69 B** volley
+cancellation tail three bytes off. Neither whole owner is exact.
+Inventory closure and a linked, runtime-tested native product are still
+unproved. Use [generated progress](PROGRESS.md) for ledger counts.
 
 ## Resume safely
 
@@ -30,9 +30,10 @@ build products. The maintained ECL caller probe is
 
 Preserve the `Ow22BulletCalc` root and physical record dispatch. The cold
 body has the `0x3E4` frame, **37 of 85** positioned fields, and a
-**418 B / eight-field** positioned window. The remaining code is **36 B**
-short; resume at the `0x800000` snapshot, timeout/spawn joins and the
-five aim register sites. See the [frame proof](KNOWLEDGE_BASE.md#the-physical-ex-record-dispatch-recovers-the-frame-without-folding-the-turn-calls).
+**418 B / eight-field** positioned window. The remaining **12 B** gap
+accumulates at the `0x2000` volley packet and the second `0x20000` mode
+load. Compare those before revisiting the `0x800000` snapshot schedule
+and five aim register sites. See the [tail proof](KNOWLEDGE_BASE.md#the-timeout-and-spawn-tails-account-for-24-of-exs-remaining-36-bytes).
 Replay only the affected context:
 
 ```bash
@@ -47,7 +48,7 @@ comparison, not a canonical receipt. Rebuild only the context being resumed.
 
 | Owner / unit | Where to resume |
 | --- | --- |
-| Enemy dispatcher (`enemy-extension-dispatch`) | Baseline **18,784 B / 838 fields**. A private VM clock setter and paired spawn-pop cursor restore the positioned **126 B / five-field** delay arm (`0x1C0`), but regress neighboring arms. Keep the baseline while resolving those joins. Shoot-one (**2,200/2,196 B**, **49/73** positioned) has the correct angle/speed stack slots and a **219 B** rebased rewind. Its **32 B** polar callee and the **116 B** initial-speed EX step are cold exact. The pool-rooted EX recipe emits **3,644/3,680 B** with all **85** field identities and the target `0x3E4` frame; both turn normalizations and the early polar edge are present. Line EX (`laser-line-commands`) is **1,744/1,734 B**, with **11/23** positioned fields. The rebased 69 B volley cancel tail is three bytes off, and the rebind epilogue agrees. Retaining aim explicitly restores ECX in a private line link; rooting the real card path aligns volley but passes its shooter on the stack and unaligns bullet EX. Keep the pool recipe unchanged. [Line EX](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi) · [Delay arm](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm) · [EX alignment](KNOWLEDGE_BASE.md#the-actual-pool-callback-restores-exs-local-stack-alignment). |
+| Enemy dispatcher (`enemy-extension-dispatch`) | Baseline **18,784 B / 838 fields**. A private VM clock setter and paired spawn-pop cursor restore the positioned **126 B / five-field** delay arm (`0x1C0`), but regress neighboring arms. Keep the baseline while resolving those joins. Shoot-one (**2,200/2,196 B**, **49/73** positioned) has the correct angle/speed stack slots and a **219 B** rebased rewind. Its **32 B** polar callee and the **116 B** initial-speed EX step are cold exact. The pool-rooted EX recipe emits **3,668/3,680 B** with all **85** field identities and the target `0x3E4` frame; both turn normalizations and the early polar edge are present. Line EX (`laser-line-commands`) is **1,744/1,734 B**, with **11/23** positioned fields. The rebased 69 B volley cancel tail is three bytes off, and the rebind epilogue agrees. Retaining aim explicitly restores ECX in a private line link; rooting the real card path aligns volley but passes its shooter on the stack and unaligns bullet EX. Keep the pool recipe unchanged. [Line EX](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi) · [Delay arm](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm) · [EX alignment](KNOWLEDGE_BASE.md#the-actual-pool-callback-restores-exs-local-stack-alignment). |
 | ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
 | GUI calc (`gui-calc`) | The dialogue manager-slot read drops four calc loads (**5,442 B / 83 fields, 14 positioned**). Removing the body restores **5,438 B / 87 / 63** in a scratch link; a local dialogue snapshot does the same but regresses the executor. Preserve the executor's **954 B** window and prove the portrait factory ABI before changing its native return. Replay-end is cold exact (**342 B / 24 fields**). [Isolation controls](../.analysis/gui-calc-g93/isolate-measure.log) · [Portrait ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | `Run` remains **7,125/7,453 B**. A private checked-word variant restores opcode `56`'s **151 B**, both `IDIV`s, and both entries at the head of `42`'s checked push. It still uses `ESI` for the divisor and regresses other joins, so do not retain it. Work on the local aligned frame before reshaping the late math arms. Preserve `CallSub`'s float-arm and publication windows. [Division evidence](KNOWLEDGE_BASE.md#both-ecl-division-paths-enter-opcode-42s-integer-push) · [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |

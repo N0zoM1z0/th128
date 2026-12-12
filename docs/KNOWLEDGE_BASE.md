@@ -17158,6 +17158,33 @@ aim consumers; do not restore the old result spill or add padding.
 [Scoped exact replay](../.analysis/bullet-ex-g108/bank-scope.log) ·
 [Peer parity](../.analysis/bullet-ex-g108/bank-peers.log).
 
+### The timeout and spawn tails account for 24 of EX's remaining 36 bytes
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, `BulletExProcessor`. In
+`0x80000000`, the nonpositive timeout advances the captured index and
+continues instead of taking the common switch latch. This recovers the
+short `JLE`, its **14 B** cursor tail, and the preceding long spawn branch.
+After the two outgoing pushes in `0x1000000`, `[ESP+0x24/+0x28]` are
+packet offsets `+0x0C/+0x10` (not the flags at `+0x18/+0x1C`). Their
+explicit zero initialization recovers the ESI zero, packet stores, and
+all **135 B / two fields** before the spawn backedge. The timeout and spawn
+backedges land at the same owner offsets even though they start 12 B early.
+
+The whole owner is **3,668/3,680 B**, with **85** field identities,
+**37** positioned, and both normalization calls still positioned. An
+unsigned volley unpack with the signed cancel test and aim-mode assignment
+first restores the logical shift and grows the positioned volley prefix to
+**136 B / two fields**. The natural position assignment improves the
+`0x800000` schedule but is not exact. Checked alternatives that reuse the
+`0x20000` mode operand regress the transition stores instead of restoring
+its second full-word load and mask. The remaining extent gap accumulates at
+the volley packet/cancel path (8 B) and the transition-mode load (4 B).
+
+[Cold windows](../.analysis/bullet-ex-g109/proof.log) ·
+[Move-mode controls](../.analysis/bullet-ex-g109/move-audit.log) ·
+[Scoped replay](../.analysis/bullet-ex-g109/scope.log) ·
+[Peer parity](../.analysis/bullet-ex-g109/peers.log).
+
 #### The real line-laser EX caller does not change the aim ABI
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,

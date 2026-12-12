@@ -291,10 +291,10 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.speed1 = command.r;
             shooter.speed2 = command.s;
             memcpy(&shooter.position, &position, sizeof(shooter.position));
-            const int packed = command.operand[0];
+            const unsigned int packed = command.operand[0];
             const unsigned char *components = reinterpret_cast<const unsigned char *>(&command.operand[0]);
-            shooter.type = components[2];
             shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
+            shooter.type = components[2];
             shooter.field378 = packed & 0xFF;
             shooter.color = (signed char)components[1];
             shooter.ways = (short)command.operand[1];
@@ -308,7 +308,7 @@ void BulletFrameOwner::ProcessExInstructions()
             memcpy(shooter.commands, unknownA44, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++cursor;
-            if (packed >= 0)
+            if ((int)packed >= 0)
                 continue;
             CancelBulletImmediately(this);
             break;
@@ -391,12 +391,9 @@ void BulletFrameOwner::ProcessExInstructions()
             flags |= 0x40U;
             break;
         case 0x800000:
-            // Save the position words verbatim; heading and speed are float stores.
-            memcpy(&commands.savedPosition.x, &position.x, sizeof(position.x));
+            commands.savedPosition = position;
             commands.savedHeading = heading;
-            memcpy(&commands.savedPosition.y, &position.y, sizeof(position.y));
             commands.savedSpeed = speed;
-            memcpy(&commands.savedPosition.z, &position.z, sizeof(position.z));
             cursor = index + 1;
             continue;
         case 0x1000000:
@@ -405,6 +402,8 @@ void BulletFrameOwner::ProcessExInstructions()
             memset(&spawn, 0, sizeof(spawn));
             memcpy(&spawn.pos, &position, sizeof(spawn.pos));
             spawn.hp = 10000;
+            spawn.field0C = 0;
+            spawn.field10 = 0;
             memcpy(spawn.ex.integers, command.operand, sizeof(command.operand));
             spawn.ex.scalars[0] = command.r;
             spawn.ex.scalars[1] = command.s;
@@ -418,6 +417,11 @@ void BulletFrameOwner::ProcessExInstructions()
             {
                 exFlags |= type;
                 SetBulletCommandTimer(timeout, command.operand[0]);
+            }
+            else
+            {
+                cursor = index + 1;
+                continue;
             }
             break;
         }
