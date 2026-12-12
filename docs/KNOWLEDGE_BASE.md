@@ -379,6 +379,33 @@ displaced later code; using float arrays was neutral.
 [Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
 [Direct controls](../.analysis/anm-g65/direct-measure.log).
 
+### The texture scroll residual is only the first X multiply
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: the **136 B** two-axis
+scroll block starts at `+0x2885`. From `+0x2891` onward, **124 B** and the
+Y-axis `g_TimeScale` field agree, including every raw branch. The first
+12 B differ: the target loads `g_TimeScale` and multiplies by X offset,
+while the candidate loads the offset and multiplies by `g_TimeScale`.
+That moves the X rate field from target `+0x2887` to `+0x288D`.
+
+Just before `X87MapGFxToSTx`, C2 loads each offset into the virtual
+floating-point destination of the multiply and the global rate into a
+second virtual register. The mapper keeps the two loads in that order
+and multiplies the x87 registers. By the time `Schedule` runs, C2 has
+folded the second load into a memory `FMUL`. The traced 13,604 B owner
+agrees with the cold baseline across all 460 fields. Investigate operand
+selection before x87 mapping, not late issue order.
+
+By-value scalar/result helpers and the full wrap helper leave the X
+multiply unchanged. Passing the destination by reference can lose 32
+positioned fields and the 548 B late window; sharing the rate with scale
+X drops one field and also breaks the long scale window. None is retained.
+[Attested scroll span](../.analysis/anm-update-g128/scroll-target.txt) ·
+[Whole-owner proof](../.analysis/anm-update-g128/scroll-map-proof.log) ·
+[x87 mapper input/output](../.analysis/anm-update-g128/g128-scroll-map-gdb.log) ·
+[Helper controls](../.analysis/anm-update-g128/scroll-audit.log) ·
+[Snapshot controls](../.analysis/anm-update-g128/snapshot-audit.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):

@@ -33,10 +33,11 @@ across the dirty-bit write. All 177 affected exact units passed.
 [Cold proof](../.analysis/anm-update-g120/cold-proof.log) ·
 [Dependent owners](../.analysis/anm-update-g120/peers.log).
 
-- **Next residual:** at `+0x2885`, X scroll loads the offset before the
-  rate; the target loads the rate first. Plain operand swaps and widening
-  were neutral. A rate shared between X and Y removes the target's second
-  load, so don't keep it. [Controls](../.analysis/anm-update-g120/scroll-next-measure.log).
+- **Next residual:** the two-axis scroll block is 136 B; its last 124 B
+  and the Y-axis rate field agree. At `+0x2885`, X loads the offset before
+  the rate, unlike the target. This choice is visible before scheduling.
+  Inlining a shared axis helper still leaves the X load unchanged, and
+  sharing a rate snapshot removes a required load. [Scroll proof and trace](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply).
 - **Larger layout issue:** sharing rewind's advance restores **54 B / two
   call fields** after rebasing, but moves wait/hold to `+0x538` and folds
   the opcode 86/87 stores. Keep the maintained latch until rewind and
