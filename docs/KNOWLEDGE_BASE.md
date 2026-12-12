@@ -24954,6 +24954,40 @@ owner comparison still rejects; no exact-ledger change.
 [Control relinks](../.analysis/gui-calc-g82/combined-measure.log) ·
 [Cold and consumer parity](../.analysis/gui-calc-g82/cold-proof.log).
 
+#### Existing ABI probes isolate two specializations in the GUI caller
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc`: adjoining the existing
+`GuiVmActionsProbe` and its two real GUI actions to receipt-checked calc
+objects restores flags and state on the stack and position in EAX. The
+**377 B** target clamp/factory block matches five bytes early with all
+**eight** fields, raw internal branches, seven call setups, and seven
+result fetches/stores. Rooting the partial link at either probe yields the
+same whole **5,429 B** calc. The factory is **359/364 B** there and the
+dialogue executor shrinks to **6,164 B**; do not treat a matching caller
+block as an exact factory or a validated registered graph.
+
+The existing `ChainThreadProbe` independently makes calc pass priority 15
+in EBX. This restores the entire positioned **331 B** fade/result prefix
+with 16 fields and all raw jumps. The next **53 B** through the capture
+check differ only by `CMP EAX,ESI` versus `TEST EAX,EAX`; the whole
+**5,054 B** suffix from `+0x180` is unchanged from the maintained
+candidate after replaying its 69 fields. In this same link the **84 B**
+calc-registration helper and both call identities agree with the target
+(existing exact credit). Both restored regions coexist in the combined
+probe. Its factory block is still five bytes early; fixing priority does
+not position it.
+
+These are scoped ABI controls, not new maintained recipes. The probes
+accept inputs not established for the actual target caller populations;
+keep the original graph until the interface lifetime is explained. Direct
+health-gate label variants did not recover the five-byte lead, and timer
+spelling variants did not repair the four embedded add bytes. No source,
+recipe or exact-ledger change.
+[ABI block proofs](../.analysis/gui-calc-g83/abi-proof.log) ·
+[Whole-suffix and helper parity](../.analysis/gui-calc-g83/abi-parity.log) ·
+[Gate controls](../.analysis/gui-calc-g83/gate-measure.log) ·
+[Timer controls](../.analysis/gui-calc-g83/timer-proof.log).
+
 #### The registered GUI caller recovers dialogue's slow clock and state arguments
 
 `GuiDialogScriptState::ExecuteScript` (`0x004231F0`, JP 1.00a / VC10 RTM

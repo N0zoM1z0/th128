@@ -201,10 +201,14 @@ and 220 B fill/inner window. Marker visibility through its loop-back
 (`+0x7A3`, 301 B) is positioned except the branch to the slightly early
 ID load and two Z-add stack operands. From `+0x8D0` through the return only
 four bytes differ, in the embedded dialogue slow-timer add. The seven
-factory result slots and stores agree; fix argument placement and the
-outer/marker lookup entry without rewriting result fetches.
+factory result slots and stores agree. Existing ABI-probe controls
+recover the entire 331 B fade/result prefix and the 377 B clamp/factory
+block (the latter remains five bytes early). They are not the maintained
+caller graph. Resolve real ABI ownership, the health gate and the outer
+lookup before adjusting any result fetches.
 [Positioned fill and factory slots](KNOWLEDGE_BASE.md#fill-handle-resolution-positions-the-arc-and-center-stores) ·
-[Marker and tail evidence](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude).
+[Marker and tail evidence](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude) ·
+[ABI controls](KNOWLEDGE_BASE.md#existing-abi-probes-isolate-two-specializations-in-the-gui-caller).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
