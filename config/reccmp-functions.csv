@@ -247,6 +247,9 @@ th128::BulletFrameOwner::StepExFlag1,0x0040AB10,function
 Bullet::AccelStep,0x0040AB90,function
 Bullet::AccelStepEx,0x0040ACD0,function
 th128::BulletFrameOwner::StepExFlag8,0x0040ADF0,function
+th128::BulletFrameOwner::StepExMode0,0x0040AE90,function
+th128::BulletFrameOwner::StepExMode1,0x0040B050,function
+th128::BulletFrameOwner::StepExMode2,0x0040B200,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
 th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function

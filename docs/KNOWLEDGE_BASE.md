@@ -17483,6 +17483,30 @@ belongs in the maintained recipe on the strength of the handoffs alone.
 [Whole EX control](../.analysis/bullet-ex-g125/aim-census-audit.log) ·
 [Stack reservation control](../.analysis/bullet-ex-g124/aim-residual.log).
 
+### The three EX turn owners recover their complete timer tails
+
+JP 1.00a, VC10 RTM `/GL`: `StepExMode0/1/2` (`0x0040AE90`, `0x0040B050`,
+`0x0040B200`) now have maintained source in `src/BulletTurnSteps.cpp`.
+The real pool-to-frame caller roots all three without an artificial turn
+entry. Their cold extents are **433/427/453 B**, with **9/9/11** linked fields
+at the target positions and **39/25/36** ordinary byte differences. They
+remain frontiers, not additions to `matches.csv`.
+
+Use the locals and publication order of the independently exact
+`ZunTimer::Increment` for the inline tick. That restores the late x87
+`FLD currentF; FADD [speed]` and removes all seven slow-tick differences
+in each turn owner. Swapping the expression alone, including widening
+one operand, does not. Putting the base heading store in both saved-aim
+branches recovers the comparison schedule, most notably in mode 1.
+The remaining groups are the saved-aim handoffs and heading publication,
+and the count load scheduled before the timer reset. A retained-aim
+control reproduces the EX dispatcher's two-push reservation regression
+in mode 2 as well. The existing `BulletExProcessor` recipe is unchanged.
+
+[Cold comparison](../.analysis/bullet-ex-g126/cold-proof.log) ·
+[Turn forms](../.analysis/bullet-ex-g126/turn-reset-audit.log) ·
+[Shared aim context control](../.analysis/bullet-ex-g126/turn-root-audit.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before
