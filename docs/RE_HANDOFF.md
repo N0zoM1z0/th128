@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-The pool-rooted bullet EX dispatcher is now **12 B** short. The timeout
-and spawn tails agree after rebasing; the target frame and both turn calls
-survive. Its real line-laser caller still has a rebased **69 B** volley
-cancellation tail three bytes off. Neither whole owner is exact.
-Inventory closure and a linked, runtime-tested native product are still
-unproved. Use [generated progress](PROGRESS.md) for ledger counts.
+In ANM Update, the shared script latch restores the opcode-75 rewind
+registers and rebased bytes, but moves the wait path and regresses the
+whole dispatch. Keep the maintained source. The pool-rooted bullet EX
+still lacks 12 B and its equal-size diagnostic is not exact. Inventory
+closure and a linked, runtime-tested native product are still unproved.
+Use [generated progress](PROGRESS.md) for ledger counts.
 
 ## Resume safely
 
@@ -26,23 +26,25 @@ build products. The maintained ECL caller probe is
 `probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep this game's
 [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy work serially.
 
-## Next useful checkpoint: keep EX caller and provider effects separate
+## Next useful checkpoint: ANM wait and rewind placement
 
-Preserve the `Ow22BulletCalc` root and physical record dispatch. The cold
-body has the `0x3E4` frame, **37 of 85** positioned fields, and a
-**418 B / eight-field** positioned window. The remaining **12 B** gap
-accumulates at the `0x2000` volley packet and the second `0x20000` mode
-load. Compare those before revisiting the `0x800000` snapshot schedule
-and five aim register sites. The private **3,680 B** aim-retention link
-verifies the entire **144 B / 20-field** table tail but regresses the frame;
-keep the maintained body. See the [timeout/spawn proof](KNOWLEDGE_BASE.md#the-timeout-and-spawn-tails-account-for-24-of-exs-remaining-36-bytes)
-and [equal-extent audit](KNOWLEDGE_BASE.md#an-equal-extent-ex-link-verifies-the-144-byte-tail-not-the-body).
-Replay only the affected context:
+The common advance restores **54 B / two call fields** of the rebased
+rewind (opcode `0x4B`), and the backedge still lands at `+0x8A`. It moves
+wait/hold to `+0x538` and drops from
+**255 to 43** positioned fields. Keep the maintained body while separating
+those paths. See the [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
+The current source has whole parity with the previous scoped build; refresh
+the stale canonical receipt only when cold replaying this owner:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
-scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
+scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
+scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
 ```
+
+For bullet EX, preserve `Ow22BulletCalc`, the `0x3E4` frame and physical
+record dispatch. The missing bytes are in the `0x2000` volley packet and
+second `0x20000` mode load. The [equal-size audit](KNOWLEDGE_BASE.md#an-equal-extent-ex-link-verifies-the-144-byte-tail-not-the-body)
+verifies its **144 B / 20-field** table tail but regresses the frame.
 
 ## Other large owners
 

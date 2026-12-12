@@ -357,6 +357,32 @@ and live values, rather than permuting individual adds again.
 [Arc branch and extent comparison](../.analysis/anm-update-g88/arc-equality-aligned.log) ·
 [Ring operand controls](../.analysis/anm-update-g88/ring-order-aligned.log).
 
+### The shared ANM script advance restores the rewind's register schedule
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`). Letting
+opcode 75 advance through the existing instruction latch restores **54 B /
+two call fields** at candidate `+0xEBA` versus target `+0xE66`. The remaining
+five-byte branch has the same destination, `+0x8A`, from its rebased site.
+The shared latch reloads the instruction into ESI and computes the next
+address in EDX. The maintained local advance instead uses EAX/ECX, with
+four ordinary byte differences in this window. Moving rewind outside the
+loop only changes placement; it doesn't recover those registers.
+
+Keep the maintained **13,604 B / 255 positioned fields**. The shared
+latch emits **13,588 B / 43 positioned fields**: it puts wait/hold at
+`+0x538`, completion at `+0x59C`, and drops table destinations at target
+offsets from **64 to 17**. Moving the genuine wait exits beside rewind,
+inside the loop, or next to the common latch gives the same layout.
+Giving the null-script and completion exits an explicit common return is
+neutral; routing the late callback through it grows to **13,624 B** and
+introduces an extra field. Recover separate placement of the wait exits
+without undoing the shared cursor reload.
+
+[Rebased rewind comparison](../.analysis/anm-update-g112/rewind-proof.log) ·
+[Dispatch order](../.analysis/anm-update-g112/schedule.log) ·
+[Wait-exit controls](../.analysis/anm-update-g112/hold-loop-edges.log) ·
+[Current scoped baseline parity](../.analysis/anm-update-g112/baseline-parity.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
