@@ -185,6 +185,12 @@ byte-checked 234 B prefix and both binding callees intact. The registration
 ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
+Its parent `gui-calc` (`src/GuiCalc.cpp`) is **5,084/5,438 B**. Preserve
+both marker visibility branches and the staged `sinf`/`cosf` results.
+Next recheck true callback registration with current providers: the
+canonical candidate still has no aligned stack frame, and the seven
+ring factory calls still lack target stack arguments.
+[Ring marker proof](KNOWLEDGE_BASE.md#ring-visibility-and-trig-result-staging).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

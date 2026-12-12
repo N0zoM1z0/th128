@@ -24576,6 +24576,44 @@ credit.
 [Peer comparison](../.analysis/gui-calc-owner/dialogue-release/peer-comparison-final.txt),
 [three ordinary bytes](../.analysis/gui-calc-owner/dialogue-release/initialize-three-bytes.txt).
 
+#### Ring visibility and trig result staging
+
+In JP 1.00a `GdGuiCalc`, the fill, inner, outer and marker resolution
+paths clear a failed ID and join the same update as a successful lookup.
+They do not skip the update on a null result. Preserve the original live
+ring-parts invariant; this is not a graceful allocation-failure path.
+The fill publishes its arc before computing the shared center. The
+marker compares the original fraction twice, clears flag `0x2` on hide,
+and publishes `0x2` and `0x4` separately around `NormalizeAngle`. `sinf` and
+`cosf` recover the binary32 staging before rotation and translation.
+Keep a separate translated position and carry only its Z into the next
+visible marker.
+
+The pinned VC10 `/GL` candidate moves from **5,052 B / 89 fields** to
+**5,084 B / 87 fields** against **5,438 B / 87 fields**. The 10 B
+marker lookup-result/ID-clear join agrees raw (`+0x7A1` in the target,
+`+0x698` in the candidate). Both visibility branches reach the hide arm
+with the original x87 status masks. A further 13 instructions after
+normalization agree in order, call identity and stack roles, not raw
+stack operands. Two tau loads have the right binary64 constant but not
+the declared public binding; equal field counts are not exactness.
+The sole cold build reproduces all candidate bytes and fields, including
+the prior 55 B embedded dialogue timer window. The dialogue executor,
+calc hook and 199 B specialized factory retain all their bytes and fields
+after rebasing. The strict comparator still rejects the contribution size.
+No exact credit.
+
+Lifting just the four guards did not change the 5,052 B extent. A scalar
+translation with the same flag staging shrank to 4,988 B. Reusing one
+vector for both the translated position and the next local offset grew
+to 5,100 B, but copying the whole previous position is not needed for the
+observed Z recurrence. True callback registration restored ESP alignment
+in the earlier link, but matching the target's `0x54` frame remains a
+separate caller-graph problem.
+[Target listing](../.analysis/gui-calc-owner/code.txt) ·
+[Cold proof](../.analysis/gui-calc-g70/cold-proof.log) ·
+[Position controls](../.analysis/gui-calc-g70/position-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

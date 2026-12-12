@@ -234,7 +234,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     ReleaseRing(ring);
                     continue;
                 }
-                if (enemy->health > 99999 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
+                if (enemy->health >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
                     ReleaseRing(ring);
                     continue;
                 }
@@ -256,46 +256,43 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     ring.initialized = 1;
                 }
 
+                // A failed lookup clears its ID, but does not skip the
+                // position update. This pass expects the ring parts to live.
                 AnmVm *fill = ResolveVm(g_AnmManager, ring.ids[0]);
-                const float shown = ring.shown;
+                fill->flags |= 4u;
+                fill->unknown024 = (float)(-ring.shown * kTwoPi);
                 ZunVec3 center;
                 center.x = (float)(enemy->position.x + 128.0 + 192.0);
                 center.y = (float)(enemy->position.y + 16.0);
                 center.z = enemy->position.z;
-                // Created ring parts are normally live through this pass.
-                if (fill != NULL) {
-                    fill->flags |= 4u;
-                    fill->unknown024 = (float)(-shown * kTwoPi);
-                    fill->position = center;
-                }
+                fill->position = center;
                 AnmVm *inner = ResolveVm(g_AnmManager, ring.ids[1]);
-                if (inner != NULL)
-                    inner->position = center;
+                inner->position = center;
                 AnmVm *outer = ResolveVm(g_AnmManager, ring.ids[2]);
-                if (outer != NULL)
-                    outer->position = center;
+                outer->position = center;
 
-                float markerZ = 0.0f;
+                // Preserve the accumulated Z between successive visible markers.
+                ZunVec3 offset;
+                offset.z = 0.0f;
                 for (int j = 0; j < 4; ++j) {
                     AnmVm *marker = ResolveVm(g_AnmManager, ring.ids[j + 3]);
-                    if (marker == NULL)
-                        continue;
-                    const float fraction = ring.markers[j].fraction;
-                    if (fraction == 0.0f || ring.shown <= fraction) {
+                    const HealthMarker &point = ring.markers[j];
+                    if (point.fraction == 0.0f || point.fraction >= ring.shown) {
                         marker->flags &= ~2u;
                     } else {
-                        marker->flags |= 2u;
-                        float angle = NormalizeAngle((float)(-kPi - fraction * kTwoPi));
-                        marker->flags |= 4u;
+                        const unsigned int shownFlags = marker->flags | 2u;
+                        marker->flags = shownFlags;
+                        float angle = NormalizeAngle((float)(-kPi - point.fraction * kTwoPi));
+                        marker->flags = shownFlags | 4u;
                         marker->unknown02C = angle;
-                        float sine = (float)sin((double)angle);
-                        float cosine = (float)cos((double)angle);
-                        float x = (float)(cosine * 0.0 - 56.0 * sine);
-                        float y = (float)(cosine * 56.0 + sine * 0.0);
-                        markerZ = center.z + markerZ;
-                        marker->position.x = center.x + x;
-                        marker->position.y = y + center.y;
-                        marker->position.z = markerZ;
+                        float sine = sinf(angle);
+                        float cosine = cosf(angle);
+                        offset.x = (float)(cosine * 0.0 - 56.0 * sine);
+                        offset.y = (float)(cosine * 56.0 + sine * 0.0);
+                        ZunVec3 position = center;
+                        position += offset;
+                        offset.z = position.z;
+                        marker->position = position;
                     }
                 }
 
