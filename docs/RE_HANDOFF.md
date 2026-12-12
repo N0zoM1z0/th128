@@ -190,9 +190,10 @@ Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
 from the first ID clear through both returns differs only in 12 uses of
 the shared scratch slot after checking all 17 fields and raw branches.
 Preserve it, the fade, positioned countdown, 110 B rotation window and
-55 B fast timer. The seven factory sites are **237/278 B**; two pushes per
-site and the stack result fetch still differ. Keep both far/near position
-samples; indexing the marker loop folded two reads.
+55 B fast timer. All 87 field identities are bound. The seven factory
+sites are **237/278 B**; two pushes per site and the stack result fetch
+still differ. Keep both far/near position samples; indexing the marker
+loop folded two reads.
 [Late tail and factory proof](KNOWLEDGE_BASE.md#active-low-indicator-gates-restore-the-entire-late-branch-layout).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)

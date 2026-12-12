@@ -24748,6 +24748,23 @@ shared `kTwoPi` recovers the declared `__real` binding in this context.
 [Factory census](../.analysis/gui-calc-g73/factory-proof.log) ·
 [Flag, state and constant controls](../.analysis/gui-calc-g73/forms-measure.log).
 
+The two tau data references now bind to `_kTwoPi` from `AngleMath.cpp`,
+not a private folded copy. The hash-attested target shows both GUI
+multiplications and `NormalizeAngle` reading the same address
+`0x004A6578`. The existing exact 144 B `normalize-angle` comparison
+independently binds `_kTwoPi` to that address. Only those two GUI field
+identities change; their offsets, targets and addends remain the same.
+All **87** cold GUI fields now have their real public identities; the
+candidate is still **5,406 B**, not exact. The prior 2,184 B tail and
+surrounding windows remain unchanged. Of the remaining extent drift,
+the gate before the factory is five bytes short; the fill lookup through
+`__CIcos` keeps the target width, and `__CIcos` to `ExecuteScript` gains
+15 B. These landmark deltas are placement diagnostics, not matches.
+[Tau xrefs](../.analysis/gui-calc-g73/tau-xrefs.txt) ·
+[Exact constant provider](../.analysis/gui-calc-g73/tau-normalize-exact.json) ·
+[GUI binding proof](../.analysis/gui-calc-g73/tau-cold-proof.log) ·
+[Remaining spans](../.analysis/gui-calc-g73/remaining-spans.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

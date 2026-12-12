@@ -17,6 +17,8 @@
 
 using namespace th128;
 
+extern "C" const double kTwoPi;
+
 namespace {
 struct HealthMarker {
     float fraction;
@@ -159,7 +161,6 @@ __forceinline void MoveIndicator(GuiCalcState &gui, short frame, unsigned int st
 }
 
 const double kPi = (double)3.1415927f;
-const double kTwoPi = kPi * 2.0;
 }
 
 int __stdcall GdGuiCalc(GdGuiObj *object) {
