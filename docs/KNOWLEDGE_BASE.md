@@ -16982,6 +16982,18 @@ joined shoot-one is not an accepted owner.
 [Peer and field comparison](../.analysis/enemy-g95/polar-join-parity.log) ·
 [Exact sibling replay](../.analysis/enemy-g95/polar-join-scope.log).
 
+The EX call mismatch is localized: target command `0x200000` jumps to
+`0x00409BFA`, the final argument store of command `0x4`'s polar call.
+The private joined EX places that early call correctly at field `+0x16E`
+but also emits a separate `0x200000` call. A C++ shared tail with value,
+address or mixed operands restores the target's count of three polar
+calls, but VC10 places the shared call in the **late** arm, not `0x4`.
+Those three candidates are **3,816 / 3,784 / 3,800 B** against **3,680 B**,
+and still fold one turn normalization. None is retained. Recover the
+call's early placement and the turn split before adopting the shared tail.
+[Target EX flow](../.analysis/bullet-ex-dispatch/target.asm) ·
+[Shared-tail controls](../.analysis/enemy-g95/ex-polar-audit.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
