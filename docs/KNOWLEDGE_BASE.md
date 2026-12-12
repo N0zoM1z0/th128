@@ -11031,8 +11031,9 @@ The frame is still `0xB0` instead of `0xB4`, and the strict field gate rejects.
 The diagnostic caller is not evidence of a nonzero flags caller in the target.
 [Ten call windows and whole-owner comparison](../.analysis/gui-script-executor/record-lifetime/factory-context-proof.txt).
 
-A fresh attested census found **128 direct calls** to `0x004670B0`, not
-just the ten in dialogue. Of the flags pushes, 84 are immediate zero and
+The attested Ghidra census found **128 direct calls** to `0x004670B0`,
+not just the ten in dialogue. The [raw PE cross-check](#the-factory-has-129-direct-calls-and-no-literal-pointer)
+later found one more. In the 128-site set, 84 flags pushes are immediate zero and
 six load a locally zeroed register within the same straight-line path.
 Four more use pushes shared across the preceding branch (card and
 portrait setup). Three use the null lookup result after a `TEST`/`JNZ`
@@ -24288,8 +24289,9 @@ with a scalar ID restores more of the joined publication but yields 369 B;
 a value scope alone is neutral, and direct UI returns duplicate unlock
 fields. None of these source controls is retained.
 
-The full attested xref query has **128** direct factory calls, not the 80
-shown in the capped span review. A bounded argument screen did not identify
+The attested xref query reports **128** direct factory calls, not the 80
+shown in the capped span review. The [raw PE cross-check](#the-factory-has-129-direct-calls-and-no-literal-pointer)
+later found one additional call. A bounded argument screen did not identify
 a confirmed nonzero-flags call. Register-fed and branch-shared pushes need
 separate review; do not infer that every caller uses zero or change the
 factory's signature. Only this frontier context was cold-built; its
@@ -28495,3 +28497,26 @@ restoring a single manager read. Use the real screen-effect callers to
 investigate that ABI, not the probe's arbitrary priority.
 [Target sites](../.analysis/gui-calc-g93/chain-call-sites.txt) ·
 [Independent ABI controls](../.analysis/gui-calc-g93/abi-measure.log).
+
+### The factory has 129 direct calls and no literal pointer
+
+JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the
+hash-attested executable finds all 128 Ghidra xrefs and a **129th call at
+`0x00435C80`**. It belongs to the already exact
+`SceneMeshPeerView::CreateOverlayVm`; this Ghidra database has no function
+at `0x00435C70`. The byte-backed operands are flags **0**, state **30**,
+script **85**, result buffer in **EBX**, and null position in **EAX**. The
+exact mesh recipe already includes this call; no ledger row needs changing.
+The PE search found no `E9 rel32` to the entry and no literal `0x004670B0`
+in any section. This rules out a simple static address escape, not all
+computed references or the need to model the original compiler context.
+[PE census](../.analysis/gui-calc-g93/factory-incoming-scan.log) ·
+[Attested overlay bytes](../.analysis/gui-calc-g93/factory-overlay-site.txt) ·
+[Decoded call](../.analysis/gui-calc-g93/factory-overlay-disasm.log).
+
+In the VC10 `/GL` GUI factory link, separately copying or reconstructing
+the returned `AnmId` moves result publication past the unlock. Those
+natural controls produce **365–367 B** and only **13** positioned fields;
+they do not recover the target's pre-unlock store with late register pops.
+Retain the **364 B / 15 positioned** baseline.
+[Publication controls](../.analysis/anm-update-g88/create-publication-results.log).
