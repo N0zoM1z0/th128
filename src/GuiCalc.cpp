@@ -281,7 +281,14 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 center.y = (float)(enemy->position.y + 16.0);
                 center.z = enemy->position.z;
                 fill->position = center;
-                AnmVm *inner = ResolveVm(g_AnmManager, gui.rings[i].ids[1]);
+                AnmId &innerHandle = gui.rings[i].ids[1];
+                AnmVm *inner;
+                if (innerHandle.id == 0)
+                    inner = NULL;
+                else
+                    inner = FindVm(g_AnmManager, innerHandle);
+                if (inner == NULL)
+                    innerHandle.id = 0;
                 inner->position = center;
                 AnmVm *outer = ResolveVm(g_AnmManager, gui.rings[i].ids[2]);
                 outer->position = center;

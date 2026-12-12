@@ -195,16 +195,16 @@ ABIs and result publication still differ. In the registered dialogue
 link the factory is **208 B**, with state in EAX but flags pruned.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
-**5,438/5,438 B**, with **51/87** positioned fields and the aligned
+**5,438/5,438 B**, with **54/87** positioned fields and the aligned
 `0x54` frame. Keep the positioned windows at `+0x180..+0x3AD` (**557 B**),
-`+0x5DF..+0x645` (**102 B**), `+0x960..+0x9EF` (**143 B**), and
-`+0x9F5..+0x153E` (**2,889 B**, including teardown and both timer returns).
-Before the fill arc, `+0x5A0..+0x5DF` differs only in one jump displacement
-because the zero stub starts two bytes late. The seven result slots and
-stores agree; address factory state/flag placement and lookup/marker
-edges without rewriting result fetches.
-[Indexed release and tail proof](KNOWLEDGE_BASE.md#ring-result-slots-and-indexed-releases-recover-the-complete-gui-tail) ·
-[Positioned fill and factory slots](KNOWLEDGE_BASE.md#fill-handle-resolution-positions-the-arc-and-center-stores).
+`+0x5DF..+0x6BB` (**220 B**, fill and inner lookup), and `+0x940..+0x153E`
+(**3,070 B**, far loop through both timer returns). The far-loop edge now
+lands at `+0x940`; the 112 B prelude agrees six bytes early. Before the
+fill arc, `+0x5A0..+0x5DF` differs only in the jump to the late zero stub.
+The seven factory result slots and stores agree; fix argument placement
+and the outer and marker lookups without rewriting result fetches.
+[Positioned fill and factory slots](KNOWLEDGE_BASE.md#fill-handle-resolution-positions-the-arc-and-center-stores) ·
+[Inner lookup and far loop](KNOWLEDGE_BASE.md#inner-ring-lookup-restores-the-far-ring-loop-edge).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

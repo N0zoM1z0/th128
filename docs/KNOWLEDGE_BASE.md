@@ -24894,6 +24894,33 @@ comparison still rejects field positions; this is not an exact promotion.
 [Timer and lookup controls](../.analysis/gui-calc-g80/combo-proof.log) ·
 [Cold and consumer parity](../.analysis/gui-calc-g80/cold-proof.log).
 
+#### Inner-ring lookup restores the far-ring loop edge
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` in `GuiCalcRegistered`: preserve
+an explicit zero-handle path for the inner VM as well as for the fill VM.
+The inner world/UI lookup, shared clear-on-miss and first two coordinate
+stores now agree at `+0x645..+0x6BB` (**118 B**, one field). The preceding
+fill arc and center still match, making `+0x5DF..+0x6BB` a single
+**220 B** positioned window with five checked fields. The outer-address
+calculation still starts on the wrong side of the inner Z store.
+
+The far-ring iteration now starts at `+0x940`, not `+0x942`. Its raw
+back edge at `+0x9EF` agrees, extending the positioned tail from **2,889**
+to **3,070 B** with 30 fields. Its preceding **112 B** prelude agrees
+six bytes early after checking three fields and both branch destinations;
+the candidate's six-byte alignment fill absorbs that lead. The owner
+remains **5,438 B**, now **54/87** fields positioned. Keep the exact raw
+windows while fixing outer/marker scheduling and the factory ABI.
+
+Inlining both explicit paths through a common helper keeps the inner
+lookup but puts the far-ring entry late again. Applying the same split
+indiscriminately to the outer and marker lookups does not preserve the
+new windows. Neither control was retained. The complete owner still
+fails the strict linked-field comparison, with no exact-ledger addition.
+[Positioned windows](../.analysis/gui-calc-g81/cold-windows.log) ·
+[Factor controls](../.analysis/gui-calc-g81/factor-measure.log) ·
+[Cold and consumer parity](../.analysis/gui-calc-g81/cold-proof.log).
+
 #### The registered GUI caller recovers dialogue's slow clock and state arguments
 
 `GuiDialogScriptState::ExecuteScript` (`0x004231F0`, JP 1.00a / VC10 RTM
