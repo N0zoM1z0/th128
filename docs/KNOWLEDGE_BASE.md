@@ -24799,6 +24799,17 @@ nonzero-flags caller was found.
 [Factory ABI](../.analysis/gui-calc-g74/cold-factory.log) ·
 [Positioned tail](../.analysis/gui-calc-g74/cold-tail.log).
 
+Naming each of the seven `AnmId` results moves the shared float scratch
+from `ESP+0x28` to the target `ESP+0x44` without changing the frame.
+The 110 B rotation then differs only in the two exchanged Z-add operands;
+the 2,184 B tail agrees except for the commuted two-load order in the
+outer slow timer. But the owner becomes 5,454 B with only 22 positioned
+fields, moving the tail 16 B late. Naming only six keeps 5,438 B but
+moves scratch to `ESP+0x40`, not `0x44`. A single reused result loses two
+fields. None of these private forms is retained; the result-slot lifetimes
+and the factory ABI need to be solved together.
+[Result controls](../.analysis/gui-calc-g74/result-tail.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
