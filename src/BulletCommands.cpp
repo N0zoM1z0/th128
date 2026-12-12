@@ -288,7 +288,7 @@ void BulletFrameOwner::ProcessExInstructions()
             g_SoundManager.PlaySfxWithPan(command.operand[0], position.x);
             break;
         case 0x1000:
-            exFlags |= 0x1000U;
+            exFlags |= type;
             commands.frameInterval = command.operand[0];
             commands.frameCounter = 0;
             commands.frameLimit = command.operand[1];
@@ -369,7 +369,7 @@ void BulletFrameOwner::ProcessExInstructions()
             SetBulletPolar(velocity, heading, speed);
             break;
         case 0x80000:
-            exFlags |= type;
+            exFlags |= 0x80000U;
             SetBulletPolar(commands.timedMovement, command.r, command.s);
             commands.timedMovement.z = 0.0f;
             commands.timedMoveAngle = command.r;
@@ -393,7 +393,7 @@ void BulletFrameOwner::ProcessExInstructions()
             PlayBulletCommandSound(cursor, exSound);
             break;
         case 0x400000:
-            exFlags |= type;
+            exFlags |= 0x400000U;
             scaleTransition.values[0] = command.r;
             scaleTransition.values[1] = command.s;
             scaleTransition.values[2] = 0.0f;
@@ -404,11 +404,21 @@ void BulletFrameOwner::ProcessExInstructions()
             flags |= 0x40U;
             break;
         case 0x800000:
-            commands.savedPosition = position;
+        {
+            // Capture the position lanes before publishing the saved motion.
+            unsigned int x, y, z;
+            memcpy(&z, &position.z, sizeof(z));
+            memcpy(&x, &position.x, sizeof(x));
+            memcpy(&y, &position.y, sizeof(y));
             commands.savedHeading = heading;
+            memcpy(&commands.savedPosition.x, &x, sizeof(x));
+            const int next = index + 1;
             commands.savedSpeed = speed;
-            cursor = index + 1;
+            memcpy(&commands.savedPosition.y, &y, sizeof(y));
+            memcpy(&commands.savedPosition.z, &z, sizeof(z));
+            cursor = next;
             continue;
+        }
         case 0x1000000:
         {
             EspSpawnData spawn;

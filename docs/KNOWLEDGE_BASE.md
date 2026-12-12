@@ -17426,6 +17426,28 @@ register operands. This is not whole-owner exactness.
 [Destination-type controls](../.analysis/bullet-ex-g123/mode-type-audit.log) ·
 [Scoped dependent replay](../.analysis/bullet-ex-g123/mode-scope.log).
 
+### EX flag operands and the motion snapshot eliminate 37 more byte differences
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, pool-rooted `BulletExProcessor`.
+Use the captured descriptor type in `0x1000`, but the opcode constants
+in `0x80000` and `0x400000`. VC10 then selects the target's EDX and ECX
+values at the three OR sites. Changing just `0x1000` also restores the
+first relative-X x87 addition in `0x20000`, without rewriting the add.
+The positioned move window `+0x7C2..+0x976` is **436 B / eight fields**.
+
+In `0x800000`, capture the position lanes as words before publishing
+heading, speed, and the saved position. This recovers the target's
+interleaved x87 stores and cursor increment. Across that **78 B** arm,
+only four bytes differ: the Y and Z loads have the right registers but
+execute in the opposite order. The complete owner stays **3,680 B /
+85 positioned fields** with **23 ordinary differences**, down from 60
+with no new mismatch positions. The remaining 19 bytes are the rebind
+shape-scale store order (14) and aim receiver handoffs (5).
+
+[Cold proof](../.analysis/bullet-ex-g124/proof.log) ·
+[Scoped dependent replay](../.analysis/bullet-ex-g124/scope.log) ·
+[Snapshot controls](../.analysis/bullet-ex-g123/motion-measure.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before
