@@ -24664,6 +24664,23 @@ the entry and marker windows. The strict calc extent remains open.
 [Rotation](../.analysis/gui-calc-g71/cold-rotation.log) ·
 [Frame controls](../.analysis/gui-calc-g71/frame-proof.log).
 
+The release deficit is repeated layout, not missing IDs. All ten stores
+clear `dialog+0x40..+0x64` in order before the genuine `delete` call.
+Seven interior clear-to-clear intervals are **128 B** in the target and
+in the private `0x5C` frame, versus **112 B** in the canonical `0x54`
+frame. Measured from the teardown branch destination to `delete`, the
+three extents are **1,291 / 1,287 / 1,157 B** respectively. The `0x5C`
+variant also uses the target's EBX GUI receiver and ESI zero register;
+the kept `0x54` form uses EDI and EBX. The distant teardown change thus
+tracks register allocation and block spacing, not release count. Keep the
+`0x54` frame and recover those register lifetimes; do not start by
+rewriting the ten releases as a loop. A separate retired pointer and an
+inline dialogue owner leave the observed layout unchanged. Splitting
+stop from ID publication moves stores by three bytes but leaves the
+112 B stride, while testing teardown first moves the fast timer.
+[Store census](../.analysis/gui-calc-g71/close-baseline.log) ·
+[Teardown controls](../.analysis/gui-calc-g71/close-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
