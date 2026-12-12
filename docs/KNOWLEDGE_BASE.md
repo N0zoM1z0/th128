@@ -28787,6 +28787,34 @@ these scalar links. No new exact credit.
 [Scheduler controls](../.analysis/scalar-g97/schedule-audit.log) ·
 [Scalar controls](../.analysis/scalar-g97/hermite-audit-2.log).
 
+### ECL opcode 86 recovers the float spill without fixing alignment
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+separating the second coordinate's binary32 lifetime from its binary64
+value recovers the `FSTP m32` / `FLD m32` before widening. The named
+reference spelling changes the arm from **64/78 B** to **70/78 B** and
+matches the target's scheduling of these conversions around the destination
+lookup, but keeps EBP homes. It also changes other stack locals and the
+end of the runner. A copied float recovers the spill with an unchanged
+**7,125 B** total, but shortens opcode 72 from 79 to 63 B by moving its
+status-word test out of the arm. An inline reference-taking conversion
+helper is byte-neutral. None restores the target entry's `AND ESP,-8`
+and `0x130` frame; keep the source unchanged.
+[Target and caller](../.analysis/ecl-run-g130/run-caller-review.txt) ·
+[Spill and peer arms](../.analysis/ecl-run-g130/length-deltas.log) ·
+[Reference controls](../.analysis/ecl-run-g130/ref-audit.log).
+
+The cold real-caller link still emits a **680/677 B `CallSub`**. Its last
+**208 B** match after rebasing, with both resolved calls and raw local
+branches. Replacing the inline integer resolution with `GetIntVar` is
+not a local refactor at codegen time: it loses one `__ftol2_sse` field in
+`CallSub`, one reset-helper call in `Run`, and changes the exact async
+allocator from 145 to 149 B. Using member `Pop` only keeps these peers
+unchanged but does not improve the five field positions. Keep the
+checked, inline integer resolution and the existing float publication.
+[Cold comparison](../.analysis/ecl-run-g130/strict.log) ·
+[CallSub and peers](../.analysis/ecl-run-g130/operand-peers.log).
+
 ### Two spawn arms differ only in the tagged-pop SIB byte
 
 JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete
