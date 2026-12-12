@@ -186,14 +186,14 @@ ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
-**5,388/5,438 B** with the aligned `0x54` frame. The **1,215 B** teardown
-suffix agrees from the first ID clear through the final pointer clear,
-including raw internal branches and the `delete` call identity. Preserve
-that suffix, the fade and positioned countdown, the 110 B rotation window
-(five stack-byte differences) and the 55 B fast timer. Next isolate the
-seven factory argument losses and the two tau bindings. Keep the separate
-far/near position samples; indexing the marker loop folded two reads.
-[Indexed ring and teardown proof](KNOWLEDGE_BASE.md#indexed-boss-ring-setup-restores-the-dialogue-teardown-tail).
+**5,406/5,438 B** with the aligned `0x54` frame. The **2,184 B** suffix
+from the first ID clear through both returns differs only in 12 uses of
+the shared scratch slot after checking all 17 fields and raw branches.
+Preserve it, the fade, positioned countdown, 110 B rotation window and
+55 B fast timer. The seven factory sites are **237/278 B**; two pushes per
+site and the stack result fetch still differ. Keep both far/near position
+samples; indexing the marker loop folded two reads.
+[Late tail and factory proof](KNOWLEDGE_BASE.md#active-low-indicator-gates-restore-the-entire-late-branch-layout).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

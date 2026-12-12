@@ -350,9 +350,9 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
     DropEnemyMgr *manager = g_DropEnemyMgr;
     if (manager != NULL) {
         GuiCalcEnemy *enemy = Boss(manager, 0);
-        if (enemy != NULL && !(enemy->flags & 0x20u) && !(enemy->flags & 1u)) {
-            unsigned int state = (gui.flags >> 1) & 3u;
+        if (enemy != NULL && (~(enemy->flags >> 5) & 1u) && (~enemy->flags & 1u)) {
             if (g_CardInf->flags & 1u) {
+                unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 2000)
                     MoveIndicator(gui, 7, 2);
                 else if (state == 1 && enemy->displayHealth < 1000)
@@ -362,6 +362,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 else if (state == 3 && enemy->displayHealth > 400)
                     MoveIndicator(gui, 10, 0);
             } else {
+                unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 700)
                     MoveIndicator(gui, 7, 2);
                 else if (state == 1 && enemy->displayHealth < 400)

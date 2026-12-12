@@ -24719,6 +24719,35 @@ public binding. [Cold parity](../.analysis/gui-calc-g72/cold-proof.log) ·
 [Null-boss](../.analysis/gui-calc-g72/cold-null.log) ·
 [Active-ring controls](../.analysis/gui-calc-g72/active-measure.log).
 
+#### Active-low indicator gates restore the entire late branch layout
+
+`GdGuiCalc`'s boss indicator reads the two active-low enemy bits by
+complementing their shifted values, and masks the two-bit indicator state
+inside each card-mode arm. VC10 RTM `/GL` then reproduces the original
+physical branch layout. In the registered cold link the owner grows to
+**5,406/5,438 B**, with 87 fields and 16 positioned. The **2,184 B** from
+the first dialogue ID clear to the end (target `+0xCB6`, candidate `+0xC96`)
+differ only in **12** displacement bytes for the shared `ESP+0x44` scratch
+(candidate `ESP+0x28`), after checking 17 linkages. All local edges stay
+raw; both timer returns, the opacity publication and the ten ID clears
+are in that extent. Bitfield spelling did not recover the complementary
+tests. Masking before the card-mode split left a one-byte schedule shift.
+[Complete tail proof](../.analysis/gui-calc-g73/cold-tail.log) ·
+[Cold candidate parity](../.analysis/gui-calc-g73/cold-proof.log).
+
+The seven factory calls account for a **41 B** local deficit
+(**237/278 B**), not the whole owner's 32 B deficit. Each candidate site
+omits the two immediate pushes (flags 0 and state 23: **28 B** in all)
+and reads the result through EAX instead of from one of the seven target
+slots (`ESP+0x24..0x3C`). Even after accounting for those pushes, call
+placement drifts by up to eleven bytes through the site group. The
+provider is still **199 B / `RET 8`**, against the target's **364 B /
+`RET 16`**. This does not justify artificial flag variability or a new
+argument ABI. Neither spelling tau as a literal nor referring to the
+shared `kTwoPi` recovers the declared `__real` binding in this context.
+[Factory census](../.analysis/gui-calc-g73/factory-proof.log) ·
+[Flag, state and constant controls](../.analysis/gui-calc-g73/forms-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
