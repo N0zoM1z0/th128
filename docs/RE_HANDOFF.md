@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-Last factory exact checkpoint: `261b7ff`. The screen-effect, spatial-effect,
-and player-indicator factories are cold exact (**601 B, 36 fields in total**).
-The newer ANM Update checkpoints are frontier-only: branch-local view
-receivers and arc-strip setup recover a third positioned window. Inventory
-closure and a linked, runtime-tested native product are still unproved.
-Use [generated progress](PROGRESS.md) for ledger counts.
+`AnmResource::SpawnChildVm` is cold exact (**266 B, 14 fields**) after
+recovering the UI-head registration ABI. The newer ANM Update checkpoints
+are frontier-only: branch-local view receivers and arc-strip setup recover
+a third positioned window. Inventory closure and a linked, runtime-tested
+native product are still unproved. Use [generated progress](PROGRESS.md)
+for ledger counts.
 
 ## Resume safely
 
@@ -26,38 +26,32 @@ build products. The maintained ECL caller probe is
 `probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep this game's
 [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy work serially.
 
-## Next useful checkpoint: ANM registration and factory callers
+## Next useful checkpoint: ANM Update loop and arc cursor
 
-- `AnmVm::RegisterWorldVmAtHead` now passes its actual embedded
-  `&managerNode` to insertion. This recovers the original EBX receiver and
-  stack result/`RET 4` for its callers. The owner itself is **113/119 B**;
-  its insertion scratch registers and counter update still differ.
-- The analogous **UI-head** change is a private trial, not in tracked source.
-  It gives `anm-vm-spawn-child` **266 B / 14 fields** with zero differences
-  across the complete candidate in the joined link. `anm-resource-create-vm`
-  becomes **364/364 B**, all **18** identities and **15** positioned fields.
-  Its first **331 B** agree; the remaining difference is the placement of
-  the three saved-register pops around the unlock and result publication.
-  The tail-node expression changes alone are neutral. The ordinary return
-  scope and explicit unlock controls did not restore the epilogue.
-- Resume from `.analysis/anm-reg-g85/RegisterUiVmAtHead.cpp` and
-  [the ABI notes](KNOWLEDGE_BASE.md#the-embedded-node-receiver-restores-the-world-head-call-abi).
-  If retaining the UI-head change, check the affected exact consumers,
-  including the three new factory owners, then cold-build the **spawn-child
-  primary** and run the strict comparison. Its scratch pass is not credit.
-  Compile `src/AnmVmScript.cpp` at its canonical path: alternate input paths
-  change the VC10 anonymous-namespace key for `transition-step-int`.
+Preserve the three positioned windows. The frame loop still places the
+rewind, hold and completion blocks out of order; the arc setup has the
+right mode/count registers but not the cursor. See [the arc proof](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots)
+and [the loop membership trace](KNOWLEDGE_BASE.md#vc10-loop-compaction-moves-both-the-rewind-and-completion-blocks).
+Compile `src/AnmVmScript.cpp` at its canonical path when replaying exact
+consumers: alternate input paths change the VC10 anonymous-namespace key
+for `transition-step-int`.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit anm-vm-spawn-child
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-spawn-child
+scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
+scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
 ```
+
+The related world/UI head providers are **113/119 B** each. Update's
+`SpawnChildVm` callee is exact, but `CreateVm` is not. The earlier joined
+factory variant agrees over its first **331/364 B**; next account for the
+saved-register pops around unlock/result publication rather than changing
+the four known registration calls. [Factory evidence](KNOWLEDGE_BASE.md#the-ui-head-receiver-makes-spawnchildvm-cold-exact).
 
 ## Other large owners
 
-These are comparison leads, not exact claims. ANM Update has a current
-cold comparison; scoped relinks of other contexts do not refresh their
-canonical receipts. Rebuild only the context being resumed.
+These are comparison leads, not exact claims. The UI-head change preserves
+ANM Update's preceding cold result in a scoped relink, not a receipt refresh.
+Rebuild only the context being resumed.
 
 | Owner / unit | Where to resume |
 | --- | --- |

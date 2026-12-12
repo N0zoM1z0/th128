@@ -1257,7 +1257,7 @@ AnmId AnmVm::RegisterUiVmAtHead()
     }
     else
     {
-        InsertAnmVmNodeAfter(node, head);
+        InsertAnmVmNodeAfter(&managerNode, head);
     }
     manager->uiVms = node;
 
