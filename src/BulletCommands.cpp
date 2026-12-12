@@ -21,6 +21,10 @@ typedef char BulletScaleTimerOffsetMatchesEcl[
     offsetof(AnmVmScalarTransition, timer) == offsetof(EclRunInterp, timer) ? 1 : -1];
 
 namespace {
+struct BulletTurnAngle {
+    float value;
+};
+
 struct BulletCommandState {
     float initialSpeedClock;                 // +D8C
     unsigned char unknownD90[0x14];
@@ -31,7 +35,8 @@ struct BulletCommandState {
     int accelDuration;
     unsigned char unknownDDC[0x58];
     ZunTimer turnTimer;                      // +E34
-    float turnSpeed, turnAngle;
+    float turnSpeed;
+    BulletTurnAngle turnAngle;               // +E4C
     unsigned char unknownE50[0x18];
     int turnDuration, turnRepeat, turnCount, turnMode, turnBasis;
     unsigned char unknownE7C[0xC4];
@@ -100,6 +105,16 @@ __forceinline void SetBulletPolar(ZunVec3 &out, float angle, float speed)
     reinterpret_cast<BulletPolarVelocity *>(&out)->SetPolar(angle, speed);
 }
 
+inline void PlayBulletCommandSound(const int &cursor, const int &cue)
+{
+    if (cursor != 0)
+    {
+        const int sound = cue;
+        if (sound >= 0)
+            g_SoundManager.PlaySfx(sound);
+    }
+}
+
 __forceinline void InterruptBulletVm(AnmVm &vm, short interrupt)
 {
     if (vm.stopCallback != NULL)
@@ -160,35 +175,38 @@ void BulletFrameOwner::ProcessExInstructions()
             SetUpdateTimerCurrent(&commands.accelTimer, 0);
             commands.accelDuration = command.operand[0];
             SetBulletPolar(commands.acceleration, commands.accelAngle, commands.accelSpeed);
-            goto PlayCommandSound;
+            PlayBulletCommandSound(cursor, exSound);
+            break;
         case 8:
             exFlags |= 8U;
             angularAcceleration = command.r;
             angularVelocity = command.s;
             SetUpdateTimerCurrent(&angularTimer, 0);
             angularDuration = command.operand[0];
-        PlayCommandSound:
-            if (cursor != 0 && exSound >= 0)
-                g_SoundManager.PlaySfx(exSound);
+            PlayBulletCommandSound(cursor, exSound);
             break;
         case 0x10:
             exFlags |= type;
             switch (command.operand[3])
             {
             case 0:
-                commands.turnAngle = ResolveCommandAngle(*this, command.r);
+                commands.turnAngle.value = ResolveCommandAngle(*this, command.r);
                 break;
             case 1:
             {
                 const double aim = AimFromBullet(commands.savedPosition);
-                commands.turnAngle = NormalizeAngle((float)(aim + command.r));
+                commands.turnAngle.value = NormalizeAngle((float)(aim + command.r));
                 break;
             }
             case 2:
-                commands.turnAngle = NormalizeAngle(commands.savedHeading + command.r);
+            {
+                const float heading = commands.savedHeading + command.r;
+                const BulletTurnAngle result = { NormalizeAngle(heading) };
+                commands.turnAngle = result;
                 break;
+            }
             case 3:
-                commands.turnAngle = command.r;
+                commands.turnAngle.value = command.r;
                 break;
             }
             commands.turnSpeed = (double)command.s > -999.0 ? command.s : speed;
@@ -365,7 +383,8 @@ void BulletFrameOwner::ProcessExInstructions()
             SetBulletCommandTimer(commands.speedToTimer, 0);
             commands.speedToDuration = command.operand[0];
             SetBulletPolar(commands.speedToVector, commands.speedToAngle, commands.speedToAcceleration);
-            goto PlayCommandSound;
+            PlayBulletCommandSound(cursor, exSound);
+            break;
         case 0x400000:
             exFlags |= type;
             scaleTransition.values[0] = command.r;

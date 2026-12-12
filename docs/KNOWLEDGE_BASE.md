@@ -16989,8 +16989,8 @@ but also emits a separate `0x200000` call. A C++ shared tail with value,
 address or mixed operands restores the target's count of three polar
 calls, but VC10 places the shared call in the **late** arm, not `0x4`.
 Those three candidates are **3,816 / 3,784 / 3,800 B** against **3,680 B**,
-and still fold one turn normalization. None is retained. Recover the
-call's early placement and the turn split before adopting the shared tail.
+and still fold one turn normalization. None is retained. The later
+sound-tail control (below) recovers both without sharing the inputs.
 [Target EX flow](../.analysis/bullet-ex-dispatch/target.asm) ·
 [Shared-tail controls](../.analysis/enemy-g95/ex-polar-audit.log).
 
@@ -16999,7 +16999,7 @@ call's early placement and the turn split before adopting the shared tail.
 JP TH128 v1.00a, VC10 RTM `/GL`, `ProcessExInstructions` (`0x00409A90`):
 rooting the real `Ow22BulletCalc` callback exposes the pool-to-frame path
 and restores `AND ESP,-8` and the ESP-relative cookie. The dedicated cold
-`BulletExProcessor` recipe now yields **3,752/3,680 B**, **84/85 fields**,
+`BulletExProcessor` recipe initially yielded **3,752/3,680 B**, **84/85 fields**,
 and frame **`0x3EC`** (target `0x3E4`). The selector is unchanged; ordered
 instruction coverage rises from 2,387 to 2,417 B. The cookie positions at
 `+0xD` but the old timer field at `+0x144` moves. Strict replay still rejects
@@ -17025,6 +17025,36 @@ unchanged. The real line-laser caller also leaves them unchanged (below).
 [Compiler trace](../.analysis/bullet-ex-g101/align-rooted.log) ·
 [Real entry controls](../.analysis/bullet-ex-g101/native-entry-measure.log) ·
 [Item caller](../.analysis/bullet-ex-g101/item-aim-census.log).
+
+#### Bullet EX regains the early shared polar edge and both turn calls
+
+JP TH128 v1.00a, VC10 RTM `/GL`, pool-rooted `ProcessExInstructions`
+(`0x00409A90`): call the same inline guarded sound reader from `0x4`,
+`0x8`, and `0x200000`, rather than branching to a C++ sound label. VC10
+then puts the shared polar call back in `0x4`, with `0x200000` joining at
+the final argument store (`+0x169` vs target `+0x16A`). The previous link
+had exactly the reverse ownership. Pairing the command cases and sharing
+a value or input record still emits the call late. Joining the real
+polar object at this stage emits an extra polar and sound call, and
+changes shoot-one; keep its exact provider recipe separate.
+
+Publish the saved-heading result as a `BulletTurnAngle` value. A scalar
+assignment still folds the two `NormalizeAngle` calls; the typed result
+keeps both without changing the stored angle type or layout. The cold
+owner is **3,652/3,680 B**, frame `0x3EC` (target `0x3E4`), and has all
+**85** field identities, with **three** at target positions. The
+normalization fields are at `+0x267/+0x28E` instead of `+0x264/+0x289`.
+The selector is unchanged and the **206 B / five-field** and **149 B /
+two-field** rebased windows agree with raw branches. Ordered instruction
+coverage improves **2,417 → 2,663 B**, but complete strict replay still
+rejects the extent. All ten affected exact units pass. The complete
+shoot-one, immediate cancel, pool, Dispatch, volley and line EX peers
+retain raw ordinary bytes and field bindings in their checked contexts.
+[Cold build](../.analysis/bullet-ex-g105/cold.log) ·
+[Polar and turn edge audit](../.analysis/bullet-ex-g105/cold-edge-audit.log) ·
+[Cold windows](../.analysis/bullet-ex-g105/cold-windows.log) ·
+[Scope](../.analysis/bullet-ex-g105/scope.log) ·
+[Peer parity](../.analysis/bullet-ex-g105/peer-proof.log).
 
 #### The real line-laser EX caller does not change the aim ABI
 

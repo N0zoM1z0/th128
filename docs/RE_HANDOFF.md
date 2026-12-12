@@ -1,9 +1,9 @@
 # TH128 reconstruction handoff
 
-The current EX work is on the pool-rooted bullet dispatcher and its real
-line-laser caller. The line command drain has a rebased **69 B** volley
-cancellation tail three bytes off, with the turn and rebind epilogue windows
-intact. Neither whole owner is exact. Inventory closure and a linked,
+The pool-rooted bullet EX dispatcher now recovers both turn calls and the
+early shared polar edge. Its real line-laser caller still has a rebased
+**69 B** volley cancellation tail three bytes off. Neither whole owner is
+exact. Inventory closure and a linked,
 runtime-tested native product are still unproved. Use [generated progress](PROGRESS.md)
 for ledger counts.
 
@@ -29,16 +29,14 @@ build products. The maintained ECL caller probe is
 ## Next useful checkpoint: keep EX caller and provider effects separate
 
 Preserve the actual `Ow22BulletCalc` root; extra card or aim roots lose
-bullet EX's local alignment. The target's two turn normalizations and the
-interior edge from `0x200000` into the `0x4` polar-call setup are still open.
-For line EX, the exact reset and bind providers already match in the cold
-line context. Work on the rebind argument schedule/extra cursor check and the
-volley packet, not on those callees. Use the maintained [EX evidence](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi)
-and replay only the context changed:
+bullet EX's local alignment. Keep the recovered polar edge into `0x4`
+and both turn-normalization calls while resolving the `0x3EC` vs `0x3E4`
+frame and remaining case layout. Start with the [current EX evidence](KNOWLEDGE_BASE.md#bullet-ex-regains-the-early-shared-polar-edge-and-both-turn-calls)
+and replay only the affected context:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit laser-line-commands
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
+scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
+scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
 ```
 
 ## Other large owners
@@ -48,7 +46,7 @@ comparison, not a canonical receipt. Rebuild only the context being resumed.
 
 | Owner / unit | Where to resume |
 | --- | --- |
-| Enemy dispatcher (`enemy-extension-dispatch`) | Baseline **18,784 B / 838 fields**. A private VM clock setter and paired spawn-pop cursor restore the positioned **126 B / five-field** delay arm (`0x1C0`), but regress neighboring arms. Keep the baseline while resolving those joins. Shoot-one (**2,200/2,196 B**, **49/73** positioned) has the correct angle/speed stack slots and a **219 B** rebased rewind. Its **32 B** polar callee and the **116 B** initial-speed EX step are cold exact. The pool-rooted EX recipe emits **3,752/3,680 B**, still one turn-normalization call short. Line EX (`laser-line-commands`) is **1,744/1,734 B**, with **11/23** positioned fields. The rebased 69 B volley cancel tail is three bytes off, and the rebind epilogue agrees. Retaining aim explicitly restores ECX in a private line link; rooting the real card path aligns volley but passes its shooter on the stack and unaligns bullet EX. Keep the pool recipe unchanged. [Line EX](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi) · [Delay arm](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm) · [EX alignment](KNOWLEDGE_BASE.md#the-actual-pool-callback-restores-exs-local-stack-alignment). |
+| Enemy dispatcher (`enemy-extension-dispatch`) | Baseline **18,784 B / 838 fields**. A private VM clock setter and paired spawn-pop cursor restore the positioned **126 B / five-field** delay arm (`0x1C0`), but regress neighboring arms. Keep the baseline while resolving those joins. Shoot-one (**2,200/2,196 B**, **49/73** positioned) has the correct angle/speed stack slots and a **219 B** rebased rewind. Its **32 B** polar callee and the **116 B** initial-speed EX step are cold exact. The pool-rooted EX recipe emits **3,652/3,680 B** with all **85** field identities; both turn normalizations and the early polar edge are present. Line EX (`laser-line-commands`) is **1,744/1,734 B**, with **11/23** positioned fields. The rebased 69 B volley cancel tail is three bytes off, and the rebind epilogue agrees. Retaining aim explicitly restores ECX in a private line link; rooting the real card path aligns volley but passes its shooter on the stack and unaligns bullet EX. Keep the pool recipe unchanged. [Line EX](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi) · [Delay arm](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm) · [EX alignment](KNOWLEDGE_BASE.md#the-actual-pool-callback-restores-exs-local-stack-alignment). |
 | ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
 | GUI calc (`gui-calc`) | The dialogue manager-slot read drops four calc loads (**5,442 B / 83 fields, 14 positioned**). Removing the body restores **5,438 B / 87 / 63** in a scratch link; a local dialogue snapshot does the same but regresses the executor. Preserve the executor's **954 B** window and prove the portrait factory ABI before changing its native return. Replay-end is cold exact (**342 B / 24 fields**). [Isolation controls](../.analysis/gui-calc-g93/isolate-measure.log) · [Portrait ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | `Run` remains **7,125/7,453 B**. A private checked-word variant restores opcode `56`'s **151 B**, both `IDIV`s, and both entries at the head of `42`'s checked push. It still uses `ESI` for the divisor and regresses other joins, so do not retain it. Work on the local aligned frame before reshaping the late math arms. Preserve `CallSub`'s float-arm and publication windows. [Division evidence](KNOWLEDGE_BASE.md#both-ecl-division-paths-enter-opcode-42s-integer-push) · [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |
