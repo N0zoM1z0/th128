@@ -175,15 +175,16 @@ not restore alignment; do not retain it in isolation.
 
 ### Dialogue executor
 
-`gui-dialog-execute-script` (`src/GuiDialogExecute.cpp`) remains
-**6,108/6,204 B**. Keep the five matched `0x15` rank-arithmetic prefixes
-and the 126 B `0x19` height suffix. The replay call still belongs earlier
-in `0x15`; the manager reads, factory arguments and frame layout remain
-open. [Route and clock evidence](KNOWLEDGE_BASE.md#dialogue-route-rank-arithmetic-already-agrees).
-`anm-resource-create-vm` now uses `AnmFactoryGui`: **363/364 B**, with a
-byte-checked 234 B prefix and both binding callees intact. The registration
-ABIs and result publication still differ. The dialogue link itself still
-specializes the factory to 199 B.
+`gui-dialog-execute-script` (`src/GuiDialogExecute.cpp`) now uses
+`GuiDialogRegistered`: **6,172/6,204 B**, with 19 positioned external
+fields and 2 of 44 table destinations. Keep the five `0x15` rank prefixes,
+126 B `0x19` height suffix, 57 B `0x06` arm and 41 B slow-clock tail.
+The replay block placement and two net missing ANM-manager reads remain
+open. [Registered caller proof](KNOWLEDGE_BASE.md#the-registered-gui-caller-recovers-dialogues-slow-clock-and-state-arguments).
+`anm-resource-create-vm` uses `AnmFactoryGui`: **363/364 B**, with a
+byte-checked 234 B prefix and both binding callees intact. Registration
+ABIs and result publication still differ. In the registered dialogue
+link the factory is **208 B**, with state in EAX but flags pruned.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
 **5,438/5,438 B**, with **47/87** positioned fields and the aligned

@@ -24868,6 +24868,31 @@ recovering the remaining lookup and loop entry differences.
 [Cursor controls](../.analysis/gui-calc-g76/cursor-measure.log) ·
 [Resolve controls](../.analysis/gui-calc-g76/ring-measure.log).
 
+#### The registered GUI caller recovers dialogue's slow clock and state arguments
+
+`GuiDialogScriptState::ExecuteScript` (`0x004231F0`, JP 1.00a / VC10 RTM
+`/GL`) uses the actual registered calc caller in `GuiDialogRegistered`.
+Swapping which of the two source files is primary keeps the entire
+5,438 B calc and all 87 of its fields. No source body changes. The
+executor grows from **6,108 to 6,172 B** against the target's **6,204 B**;
+external field positions improve from 17 to 19. All **320** candidate
+fields and all 44 physical destinations survive the cold/private replay.
+Two table destinations remain positioned against the target. The ten
+factory calls retain state 23, but in EAX; flags are still pruned.
+
+The registered context restores the original `EBP-0x64` scratch in both
+uses in the slow clock: its **41 B** through the return agree with the
+two checked calls. The saved-dialog stack byte in opcode `0x06` also
+agrees, completing that **57 B** rebased arm with its five call identities
+and latch edge. The 126 B `0x19` height suffix and five rank-arithmetic
+windows remain intact. Two net ANM-manager reads, the replay block
+placement and the factory ABI remain open. The strict extent gate still
+rejects; no exact credit.
+[Cold parity](../.analysis/gui-dialog-g77/cold-proof.log) ·
+[Height and interrupt arms](../.analysis/gui-dialog-g77/cold-height.log) ·
+[Rank and clock](../.analysis/gui-dialog-g77/cold-ranks.log) ·
+[Factory operands](../.analysis/gui-dialog-g77/swapped-slot-abi.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and
