@@ -17390,6 +17390,20 @@ strict whole-owner replay still rejects the extent.
 [Scoped dependent replay](../.analysis/bullet-ex-g122/scope-current.log) ·
 [Mask controls](../.analysis/bullet-ex-g122/mask-tune-audit.log).
 
+The same representation copy also restores line EX's mask, logical shift,
+and zero-test branch (`LaserLineInf::Slot01`, JP 1.00a `0x0042AC10`). The
+**31 B** mask-and-aim prefix `+0x49C..+0x4BB` agrees after rebasing, and
+`+0x528..+0x561` (**57 B / one field**) differs only in one ordinary byte
+of the backward branch displacement. The line owner grows from **1,744**
+to **1,752 B** (target 1,734), because the old sign check omitted the
+mask. All 23 fields and the original 11 positions survive. The duplicate
+rebind cursor comparison and the rest of the volley packet schedule
+remain unresolved. Dispatching on the physical type in a private control
+shortens the line owner by two bytes but loses one positioned field.
+The pool-rooted bullet EX owner is unchanged in the paired links.
+[Cold line comparison](../.analysis/bullet-ex-g123/line-cold-proof.log) ·
+[Line controls](../.analysis/bullet-ex-g123/line-proof.log).
+
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
 With the aim helper retained, naming the `0x40000` aim result before

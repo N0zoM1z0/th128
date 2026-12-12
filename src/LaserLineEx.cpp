@@ -167,7 +167,11 @@ void LaserLineInf::Slot01()
             shooter.field374 = -1;
             ZunVec3 &start = reinterpret_cast<ZunVec3 &>(shooter.position);
             start.SetPolarXY(angle, length);
-            const int packed = command.operand[0];
+            const unsigned int packed = command.operand[0];
+            const unsigned int cancelBits = packed & 0x80000000U;
+            int cancel;
+            // Keep the cancellation bit separate from the packed launch fields.
+            memcpy(&cancel, &cancelBits, sizeof(cancel));
             const unsigned char *lanes = reinterpret_cast<const unsigned char *>(&command.operand[0]);
             start.x += position.x;
             shooter.type = lanes[2];
@@ -188,7 +192,7 @@ void LaserLineInf::Slot01()
             memcpy(shooter.commands, bytes + 0x5F4, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++commandIndex;
-            if (packed >= 0)
+            if (cancel == 0)
                 continue;
             Slot07(0, 0);
             break;
