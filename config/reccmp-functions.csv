@@ -280,6 +280,7 @@ CardAnmVmMini::SetBlendMode1,0x0040D080,function
 CardAnmVmMini::SetInterrupt2,0x0040D0A0,function
 CardVec3::SubInPlace,0x0040D0D0,function
 th128::TwinDistanceSq,0x0040D0F0,function
+th128::BulletPolarVelocity::SetPolar,0x0040D110,function
 Rng::GetFloatScaled,0x0040D130,function
 CardGetStatusBit2,0x0040D170,function
 CardGetStatusBit0Or2,0x0040D180,function

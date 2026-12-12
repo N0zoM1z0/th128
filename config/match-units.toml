@@ -40588,6 +40588,19 @@ linkages = [
   { offset = 25, type = "REL32", symbol = "?Draw@BulletPoolFrame@th128@@QAEHXZ", target = 0x00408E70 },
 ]
 
+[units.bullet-polar-velocity-set-polar]
+artifact_kind = "linked-pe"
+source = "src/BulletPolarVelocity.cpp"
+support_sources = ["probes/bullet-polar-velocity-context.cpp", "src/BulletCommands.cpp"]
+output_dir = "build/match-linked/BulletPolarVelocity"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "BulletPolarVelocityProbe@20"
+functions = ["th128::BulletPolarVelocity::SetPolar"]
+symbol = "?SetPolar@BulletPolarVelocity@th128@@QAEXMM@Z"
+target_address = 0x0040D110
+size = 32
+linkages = []
+
 [units.bullet-shoot-single]
 frontier = true
 artifact_kind = "linked-pe"

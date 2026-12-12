@@ -1646,6 +1646,7 @@ th128::BulletFrameOwner::StepExFlag100
 th128::BulletFrameOwner::StepExFlag40
 th128::BulletFrameOwner::StepExFlag8
 th128::BulletFrameOwner::Update
+th128::BulletPolarVelocity::SetPolar
 th128::BulletPoolFrame::Draw
 th128::BulletPoolFrame::Update
 th128::Bz2LzssAddString

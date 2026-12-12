@@ -16959,6 +16959,29 @@ pass again; `Dispatch`, volley, EX and cancel peers retain full parity.
 [Current stack trace](../.analysis/enemy-g95/g95-shoot-xyz-slots-gdb.log) ·
 [Byte-offset controls](../.analysis/enemy-g95/command-audit.log).
 
+#### The real XY polar helper is exact and returns with EDX intact
+
+JP 1.00a / VC10 RTM `/GL`, `BulletPolarVelocity::SetPolar` (`0x0040D110`)
+is **32 B cold exact**, with no linkage fields. Its only inline assembly
+is the original `FSINCOS` sequence that scales and writes the two output
+lanes. The complete audited target has 15 direct calls and no external
+interior references. The canonical probe reaches the helper through the
+real `ShootSingleEnemyBullet` body and does not supply extra polar calls.
+[Target review](../.analysis/enemy-g95/polar-target.txt) ·
+[Cold comparison](../.analysis/enemy-g95/polar-cold-proof.json).
+
+Joining this real callee in the larger private context keeps the zero in
+EDX across the second polar call in shoot-one. The primary stays **2,200 B
+/ 49 positioned**, with ordered instruction coverage **2,017 → 2,057 B**.
+`Dispatch` and volley retain complete parity and all six exact siblings
+pass. The shared EX processor, however, gains one `SetPolar` call not in
+its manifest and still lacks one `NormalizeAngle` call. Keep the exact
+polar recipe separate until the shared EX context is reconciled; the
+joined shoot-one is not an accepted owner.
+[Joined comparison](../.analysis/enemy-g95/polar-join-audit.log) ·
+[Peer and field comparison](../.analysis/enemy-g95/polar-join-parity.log) ·
+[Exact sibling replay](../.analysis/enemy-g95/polar-join-scope.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at

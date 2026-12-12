@@ -254,6 +254,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040D0A0,CardAnmVmMini::SetInterrupt2,45,exact,100.00,card-anm-set-interrupt2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D0D0,CardVec3::SubInPlace,25,exact,100.00,card-vec3-sub-in-place,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D0F0,th128::TwinDistanceSq,32,exact,100.00,twin-distance-sq,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0040D110,th128::BulletPolarVelocity::SetPolar,32,exact,100.00,bullet-polar-velocity-set-polar,Cold VC10 RTM /GL complete 32-byte owner with zero fields and zero byte differences.
 0x0040D130,Rng::GetFloatScaled,52,exact,100.00,rng-get-float-scale,Cold pinned VC10 /GL linked-PE build; complete 52-byte primary-TU PDB owner and all three reviewed REL32/DIR32 fields replay with zero byte differences.
 0x0040D170,CardGetStatusBit2,15,exact,100.00,card-get-status-bit2,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D180,CardGetStatusBit0Or2,19,exact,100.00,card-get-status-bit0or2,exact VC10 /GL linked-PE match via replay-exact-units.py
