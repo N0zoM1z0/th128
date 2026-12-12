@@ -17528,10 +17528,13 @@ separate 108 B exact provider context, the gate returns 0: symbol flags
 at `+0x20` are `0x802824` instead of `0x800824`, and the `0x2000` bit
 triggers the gate's `0x2400` mask. The backend then has the ECX entry
 move before register allocation. Both read-only runs preserve full owner
-bytes and fields. The exact context takes the function's address; the
-original target review identifies direct call sites, not an address
-escape. Do not infer one or retain the symbol in the pool link without
-also solving the outgoing argument layout.
+bytes and fields. Removing only the address escape from the exact
+fixture reproduces the **entire 102 B pool provider and its three field
+bindings**; the three other owners in that fixture retain parity.
+The target review identifies direct calls, not an address escape. Do not
+infer one or retain the symbol in the pool link without also solving the
+outgoing argument layout.
+[Address-escape A/B](../.analysis/bullet-ex-g129/aim-causal-proof.log) ·
 [Pool gate](../.analysis/bullet-ex-g129/aim-phase-gate-ex-gdb.log) ·
 [Exact provider gate](../.analysis/bullet-ex-g129/aim-phase-gate-exact-gdb.log) ·
 [Map write](../.analysis/bullet-ex-g129/aim-phase-watch-gdb.log) ·
@@ -17560,6 +17563,15 @@ in mode 2 as well. The existing `BulletExProcessor` recipe is unchanged.
 [Cold comparison](../.analysis/bullet-ex-g126/cold-proof.log) ·
 [Turn forms](../.analysis/bullet-ex-g126/turn-reset-audit.log) ·
 [Shared aim context control](../.analysis/bullet-ex-g126/turn-root-audit.log).
+
+A widened relative angle captured before the count increment still
+issues its load too late and adds seven ordinary differences. Copying
+and resetting the timer as a value or through `memcpy` grows each owner
+by 17 B; passing the live count and limit by reference to the inlined
+reset helper is byte-neutral. Preserve the three timer tails and the
+current heading publication until a source form also fixes the load
+schedule. [Heading controls](../.analysis/bullet-ex-g129/turn-angle-audit.log) ·
+[Reset controls](../.analysis/bullet-ex-g129/turn-state-audit.log).
 
 ### An equal-extent EX link verifies the 144-byte tail, not the body
 
