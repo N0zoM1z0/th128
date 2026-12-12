@@ -26938,6 +26938,30 @@ consumer passes are reproduced.
 [Cold slice and peer evidence](../.analysis/ecl-g64-call/combined-proof.log) ·
 [Scoped replays](../.analysis/ecl-g64-call/combined-scope.log).
 
+Publishing the active context's instruction and time before reading back the
+instruction restores `FSTP` before `CMP`. The cold link changes only six
+ordinary bytes and now matches the whole **208 B** suffix (target `+0x1D5`,
+candidate `+0x1D8`), including both frame paths, two calls and raw branches.
+The float window is unchanged, and the full owner still rejects its
+680/677 B extent. The scoped replay keeps all 23 exact units and the whole
+`Run` and enemy dispatcher unchanged. Using the existing frame-local getter
+recovers the local address calculation but adds two bytes; aggregating the
+saved words reaches 677 B by losing the loop's three alignment bytes,
+changes the frame from `0x18` to `0x1C` and breaks the exact async allocator.
+Neither control is retained.
+[Cold proof](../.analysis/ecl-g67/whole-parity.log) ·
+[Local-address controls](../.analysis/ecl-g67/forms-measure.log) ·
+[Frame controls](../.analysis/ecl-g67/frame-measure.log) ·
+[Scoped replay](../.analysis/ecl-g67/scope.log).
+
+For `Run`, the **42 B** aggregate deficit in `79` (sine), `80` (cosine),
+and `88` (square root) is entirely from six local memory operands per arm.
+The target's aligned ESP slots and the candidate's EBP slots give different
+instruction widths; the operators, CRT identities and local edges agree.
+All three arms enter the same checked float push, with exactly two local
+operand differences there. Recover the frame, not the arithmetic in these
+cases. [Instruction-by-instruction audit](../.analysis/ecl-g67/run-math-proof.log).
+
 For `Run`, spelling only the `61` tagged push inline restores its own
 183-byte arm (target 191 B), but makes `72` enter `68` on both outcomes.
 Routing `68` explicitly through that result moves the shared push into

@@ -312,9 +312,8 @@ frame_complete:
     EclRunVm *vm = owner;
     EclRunInstr *entry = vm->resource->FindSub((const char *)&curInstr->iargs[1]);
     vm->activeContext->curInstr = entry;
-    EclRunContext *active = vm->activeContext;
-    active->time = 0.0f;
-    if (active->curInstr == NULL) {
+    vm->activeContext->time = 0.0f;
+    if (vm->activeContext->curInstr == NULL) {
         EclRunSubNotFoundLog((const char *)&curInstr->iargs[1]);
         curInstr = NULL;
         return -1;

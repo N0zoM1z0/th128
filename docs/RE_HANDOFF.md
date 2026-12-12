@@ -163,10 +163,12 @@ The ECL scalar interpolation provider (`src/EclRunMath.cpp`) keeps the
 with one rounded progress value. Its `3.0` field remains five bytes early.
 `CallSub` now has the target's `EBP-4` write cursor and `EBP-8` decoded
 operand. Its 71 B float arm matches one byte late after replaying the two
-calls. Preserve that arm and the exact async allocator while recovering
-the integer payload/frame addressing and root versus nested frame writes.
-For `Run`, the independent `61` push is useful evidence, not a retained
-rewrite: it displaces `72` and does not restore the aligned frame.
+calls. A separate time publication also recovers the complete 208 B suffix
+(three bytes late). Preserve both windows and the exact async allocator while
+recovering the integer addressing and frame writes that precede the suffix.
+For `Run`, the 42 B deficit across `79`, `80` and `88` comes from local
+addressing, not different computation. The independent `61` push displaces
+`72` and does not restore the aligned frame; do not retain it in isolation.
 [CallSub proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument) ·
 [Scalar](KNOWLEDGE_BASE.md#scalar-hermite-uses-one-rounded-progress-value-in-the-ecl-link).
 
