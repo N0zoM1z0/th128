@@ -185,14 +185,15 @@ byte-checked 234 B prefix and both binding callees intact. The registration
 ABIs and result publication still differ. The dialogue link itself still
 specializes the factory to 199 B.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
-Its parent `gui-calc` (`src/GuiCalc.cpp`) now uses `GuiCalcRegistered`:
-**5,117/5,438 B**, with the target's aligned `0x54` frame. Preserve the fade
-prefix (only calc priority and three rebased branches differ), both marker
-visibility branches, the 110 B rotation window with five spill-byte
-differences, and the 55 B fast timer. The seven factory calls still lack
-target stack arguments. Next compare the ten inlined dialogue releases;
-that span shortened by 130 B compared with the private `0x5C` frame trial.
-[Aligned frame and fade proof](KNOWLEDGE_BASE.md#gui-calc-matches-the-aligned-frame-and-result-fade-schedule).
+Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
+**5,388/5,438 B** with the aligned `0x54` frame. The **1,215 B** teardown
+suffix agrees from the first ID clear through the final pointer clear,
+including raw internal branches and the `delete` call identity. Preserve
+that suffix, the fade and positioned countdown, the 110 B rotation window
+(five stack-byte differences) and the 55 B fast timer. Next isolate the
+seven factory argument losses and the two tau bindings. Keep the separate
+far/near position samples; indexing the marker loop folded two reads.
+[Indexed ring and teardown proof](KNOWLEDGE_BASE.md#indexed-boss-ring-setup-restores-the-dialogue-teardown-tail).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,

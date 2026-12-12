@@ -24681,6 +24681,44 @@ stop from ID publication moves stores by three bytes but leaves the
 [Store census](../.analysis/gui-calc-g71/close-baseline.log) ·
 [Teardown controls](../.analysis/gui-calc-g71/close-measure.log).
 
+#### Indexed boss-ring setup restores the dialogue teardown tail
+
+For `GdGuiCalc` (JP 1.00a / VC10 RTM `/GL`), retain the indexed GUI
+slot through the absent-boss and rejected-boss exits, health ratio, seven
+VM allocations and three center stores. Bind the ring reference only for
+markers and hysteresis. This restores the teardown's EBX GUI receiver,
+ESI zero register and 128 B repeated blocks without losing the target
+`0x54` frame. The registered cold candidate is **5,388/5,438 B**
+(previously 5,117 B), with **87** fields, **85** public identities and
+**16** positioned fields. No exact promotion: the full extent differs.
+
+- The **1,215 B** suffix from the first dialogue ID clear to the final
+  GUI dialog clear agrees after one checked `delete` call (target
+  `+0xCB6`, candidate `+0xC96`); all internal branches are raw. The
+  teardown before `delete` is **1,290/1,291 B**. Its entry still has
+  one byte of alignment drift before the seven equal-spaced releases.
+- Two positioned update/countdown windows, **67 B** and **206 B**,
+  agree with all seven fields and raw local branches. The far JE
+  between them reaches the same shifted dialogue prologue. The
+  following **278 B** null-boss region retains all five positioned
+  fields, differing only in two slot displacement bytes (`0x10` in
+  the candidate vs `0x14`) and four checked outgoing branches.
+- The aligned fade, 55 B fast timer and 110 B rotation evidence are
+  preserved. Rotation has the same five stack-byte differences. The
+  initializer/registration/callback still agree (121/92/7 B).
+
+Binding the reference immediately after the health ratio yielded 5,340 B;
+after allocating the parts, 5,356 B with both null-boss slot operands
+matching. Indexing through the marker loop loses two separate globals
+from the far/near player tests and drops to 85 fields; do not keep that
+form merely to change the extent. The seven factory calls still lose
+the same stack arguments, and the two tau fields still lack the declared
+public binding. [Cold parity](../.analysis/gui-calc-g72/cold-proof.log) ·
+[Teardown](../.analysis/gui-calc-g72/cold-teardown.log) ·
+[Countdown](../.analysis/gui-calc-g72/cold-countdown.log) ·
+[Null-boss](../.analysis/gui-calc-g72/cold-null.log) ·
+[Active-ring controls](../.analysis/gui-calc-g72/active-measure.log).
+
 The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
 menu mode 2, resets both timer lanes, captures menu VM script 75, and
 creates status script 101 in the GUI resource before stopping sound and

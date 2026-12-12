@@ -223,54 +223,54 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
         }
         if (g_DropEnemyMgr != NULL && !(g_DropEnemyMgr->flags7C & 1u)) {
             for (int i = 0; i < 3; ++i) {
-                HealthRing &ring = gui.rings[i];
                 GuiCalcEnemy *enemy = Boss(g_DropEnemyMgr, i);
                 if (enemy == NULL) {
-                    ring.shown = 0.0f;
-                    ring.markers[0].fraction = 0.0f;
-                    ring.markers[1].fraction = 0.0f;
-                    ring.markers[2].fraction = 0.0f;
-                    ring.markers[3].fraction = 0.0f;
-                    ReleaseRing(ring);
+                    gui.rings[i].shown = 0.0f;
+                    gui.rings[i].markers[0].fraction = 0.0f;
+                    gui.rings[i].markers[1].fraction = 0.0f;
+                    gui.rings[i].markers[2].fraction = 0.0f;
+                    gui.rings[i].markers[3].fraction = 0.0f;
+                    ReleaseRing(gui.rings[i]);
                     continue;
                 }
                 if (enemy->health >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
-                    ReleaseRing(ring);
+                    ReleaseRing(gui.rings[i]);
                     continue;
                 }
 
-                ring.health = enemy->health;
-                ring.target = (float)ring.health / (float)enemy->maxHealth;
-                if (ring.shown < ring.target)
-                    ring.shown = (float)(ring.shown + (double)0.025f);
-                if (ring.target < ring.shown)
-                    ring.shown = ring.target;
-                if (!ring.initialized) {
-                    ring.ids[0] = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
-                    ring.ids[1] = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
-                    ring.ids[2] = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
-                    ring.ids[3] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    ring.ids[4] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    ring.ids[5] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    ring.ids[6] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
-                    ring.initialized = 1;
+                gui.rings[i].health = enemy->health;
+                gui.rings[i].target = (float)gui.rings[i].health / (float)enemy->maxHealth;
+                if (gui.rings[i].shown < gui.rings[i].target)
+                    gui.rings[i].shown = (float)(gui.rings[i].shown + (double)0.025f);
+                if (gui.rings[i].target < gui.rings[i].shown)
+                    gui.rings[i].shown = gui.rings[i].target;
+                if (!gui.rings[i].initialized) {
+                    gui.rings[i].ids[0] = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
+                    gui.rings[i].ids[1] = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
+                    gui.rings[i].ids[2] = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
+                    gui.rings[i].ids[3] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[4] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[5] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].ids[6] = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    gui.rings[i].initialized = 1;
                 }
 
                 // A failed lookup clears its ID, but does not skip the
                 // position update. This pass expects the ring parts to live.
-                AnmVm *fill = ResolveVm(g_AnmManager, ring.ids[0]);
+                AnmVm *fill = ResolveVm(g_AnmManager, gui.rings[i].ids[0]);
                 fill->flags |= 4u;
-                fill->unknown024 = (float)(-ring.shown * kTwoPi);
+                fill->unknown024 = (float)(-gui.rings[i].shown * kTwoPi);
                 ZunVec3 center;
                 center.x = (float)(enemy->position.x + 128.0 + 192.0);
                 center.y = (float)(enemy->position.y + 16.0);
                 center.z = enemy->position.z;
                 fill->position = center;
-                AnmVm *inner = ResolveVm(g_AnmManager, ring.ids[1]);
+                AnmVm *inner = ResolveVm(g_AnmManager, gui.rings[i].ids[1]);
                 inner->position = center;
-                AnmVm *outer = ResolveVm(g_AnmManager, ring.ids[2]);
+                AnmVm *outer = ResolveVm(g_AnmManager, gui.rings[i].ids[2]);
                 outer->position = center;
 
+                HealthRing &ring = gui.rings[i];
                 // Preserve the accumulated Z between successive visible markers.
                 ZunVec3 offset;
                 offset.z = 0.0f;
