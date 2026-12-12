@@ -315,6 +315,33 @@ count to 72. A native `break` on the failed comparisons is neutral.
 [174 affected exact units passed](../.analysis/anm-update-g86/scope.log) ·
 [Whole-owner parity for the neighboring frontiers](../.analysis/anm-update-g86/peer-parity.log).
 
+### The arc-strip dispatch recovers the interpolation result slots
+
+JP TH128 v1.00a / VC10 RTM `/GL`, cold `anm-vm-update-frame`: select
+modes 13 and 14 with their own switch after the ring path and read the
+arc vertex buffer after the mode-specific angle. The interpolation and
+mode-selection window `+0x2B64..+0x2D88` now agrees across all **548 B**
+and **12** linked fields with local branch bytes left raw. The two earlier
+positioned windows and inline tables survive. The owner still has **13,604
+B** and **255/460** positioned fields: the strip constant moves to its
+position `+0x31B3`, while the mode-14 angle call moves off `+0x30F4`.
+The strip has ESI mode and EBX segment count, but the cursor still takes
+ESI. The range tests emitted for the switch do not match the target's
+separate equality branches. The whole-owner Oracle still rejects it.
+
+Moving the buffer to the positive-count guard *inside* this switch keeps
+the result slots but loses ordinary bytes in the strip. Moving it near the
+segment conversion keeps the extent in the switch but swaps the mode and
+count registers; using the same move with the earlier if/else dispatch
+loses 12 B. Reusing a single pair base rather than advancing after each
+vertex also changes the extent. Neither that write shape nor the scoped
+loop counter moves the rewind to its target position.
+[Cold complete-owner delta](../.analysis/anm-update-g87/cold-proof.log) ·
+[Buffer/dispatch controls](../.analysis/anm-update-g86/strip-graphs.log) ·
+[Pair controls](../.analysis/anm-update-g86/strip-emit.log) ·
+[174 affected exact units](../.analysis/anm-update-g87/scope.log) ·
+[Whole-owner peer parity](../.analysis/anm-update-g87/peers.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`

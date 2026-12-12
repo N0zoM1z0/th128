@@ -2,10 +2,10 @@
 
 Last factory exact checkpoint: `261b7ff`. The screen-effect, spatial-effect,
 and player-indicator factories are cold exact (**601 B, 36 fields in total**).
-The newer ANM Update checkpoint is frontier-only: branch-local view
-receivers recover 19 field positions without moving the two known matching
-windows. Inventory closure and a linked, runtime-tested native product are
-still unproved. Use [generated progress](PROGRESS.md) for ledger counts.
+The newer ANM Update checkpoints are frontier-only: branch-local view
+receivers and arc-strip setup recover a third positioned window. Inventory
+closure and a linked, runtime-tested native product are still unproved.
+Use [generated progress](PROGRESS.md) for ledger counts.
 
 ## Resume safely
 
@@ -62,7 +62,7 @@ canonical receipts. Rebuild only the context being resumed.
 | Owner / unit | Where to resume |
 | --- | --- |
 | Enemy dispatcher (`enemy-extension-dispatch`) | The cold `EnemyExtension` receipt is current. Preserve the recovered `0x25A` line-packet suffix; command-copy/depth, fixed-origin schedules and the card/HP joins remain. [Line-packet evidence](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch). |
-| ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B and 3,504 B windows and the branch-local view receivers. The interpolation window now differs only in its result slots. The scoped-buffer control fixes those slots but still misses the strip's EBX cursor and full extent; rewind/hold remains displaced. [View and strip evidence](KNOWLEDGE_BASE.md#branch-local-view-receivers-recover-the-late-interpolation-layout). |
+| ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
 | GUI calc and dialogue (`gui-calc`, `gui-dialog-execute-script`) | Scoped parity is still **5,438 B / 63 of 87 positioned fields** and **6,172/6,204 B**, respectively. In calc, preserve the positioned countdown/fill/inner windows and marker loop; the embedded slow-timer add still differs in four bytes. In dialogue, three case-local manager loads are missing and a loop-back reload is extra. [Calc proof](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude) · [Dialogue lifetime control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | Preserve the proven float-arm and publication windows in `CallSub`. Work on `Run`'s aligned frame before reshaping the nine late math arms. [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |
 

@@ -2784,79 +2784,87 @@ AnmVmUpdateAfterScript:
         pairVertices[1] = static_cast<AnmVmEffect10Vertex *>(extraData)[1];
         pairVertices[1].v = v + textureScrollY;
     }
-    else if (geometryMode == 13U || geometryMode == 14U)
+    else
     {
-        int count = integerVariables[0];
-        float angle = NormalizeAngle((float)(unknown02C - unknown024 * 0.5));
-        AnmVmEffect10Vertex *pairVertices = static_cast<AnmVmEffect10Vertex *>(extraData);
-        const float segments = (float)--count;
-        const float angleStep = unknown024 / segments;
-        float v = 0.0f;
-        const float vStep = integerVariables[1] / segments;
-
-        const ZunVec3 localOffset = {
-            alternatePosition.x + secondaryPosition.x,
-            alternatePosition.y + secondaryPosition.y,
-            alternatePosition.z + secondaryPosition.z
-        };
-        ZunVec3 center = {
-            position.x + localOffset.x,
-            position.y + localOffset.y,
-            position.z + localOffset.z
-        };
-
-        if (geometryMode == 14U)
+        switch (geometryMode)
         {
-            angle = NormalizeAngle(unknown02C);
-        }
-
-        if (const AnmVm *parent = parentVm)
+        case 13:
+        case 14:
         {
-            const ZunVec3 parentOffset = {
-                parent->alternatePosition.x + parent->secondaryPosition.x,
-                parent->alternatePosition.y + parent->secondaryPosition.y,
-                parent->alternatePosition.z + parent->secondaryPosition.z
+            int count = integerVariables[0];
+            float angle = NormalizeAngle((float)(unknown02C - unknown024 * 0.5));
+            const float segments = (float)--count;
+            const float angleStep = unknown024 / segments;
+            float v = 0.0f;
+            const float vStep = integerVariables[1] / segments;
+
+            const ZunVec3 localOffset = {
+                alternatePosition.x + secondaryPosition.x,
+                alternatePosition.y + secondaryPosition.y,
+                alternatePosition.z + secondaryPosition.z
             };
-            const ZunVec3 parentCenter = {
-                parent->position.x + parentOffset.x,
-                parent->position.y + parentOffset.y,
-                parent->position.z + parentOffset.z
+            ZunVec3 center = {
+                position.x + localOffset.x,
+                position.y + localOffset.y,
+                position.z + localOffset.z
             };
-            center.x = parentCenter.x + center.x;
-            center.y = parentCenter.y + center.y;
-            center.z = parentCenter.z + center.z;
-        }
 
-        const unsigned int vertexColor =
-            (flags & 0x00030000U) != 0 ? secondaryColor : color;
-        count = integerVariables[0];
-        if (count > 0)
-        {
-            const float vertexZ = (float)(center.z + 0.0);
-            do
+            if (geometryMode == 14U)
             {
-                pairVertices[0].color = vertexColor;
-                pairVertices[0].reciprocalW = 1.0f;
-                pairVertices[0].u = textureRect[0][0] + textureScrollX;
-                pairVertices[0].v = textureScrollY + v;
-                pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
-                pairVertices[0].x = center.x + pairVertices[0].x;
-                pairVertices[0].y = center.y + pairVertices[0].y;
-                pairVertices[0].z = vertexZ;
-                ++pairVertices;
+                angle = NormalizeAngle(unknown02C);
+            }
 
-                pairVertices[0].color = vertexColor;
-                pairVertices[0].reciprocalW = 1.0f;
-                pairVertices[0].u = textureScrollX + textureRect[0][2];
-                pairVertices[0].v = textureScrollY + v;
-                pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
-                pairVertices[0].x = center.x + pairVertices[0].x;
-                pairVertices[0].y = center.y + pairVertices[0].y;
-                pairVertices[0].z = vertexZ;
-                ++pairVertices;
-                v = vStep + v;
-                angle = AddAngles(angle, angleStep);
-            } while (--count != 0);
+            AnmVmEffect10Vertex *pairVertices = static_cast<AnmVmEffect10Vertex *>(extraData);
+            if (const AnmVm *parent = parentVm)
+            {
+                const ZunVec3 parentOffset = {
+                    parent->alternatePosition.x + parent->secondaryPosition.x,
+                    parent->alternatePosition.y + parent->secondaryPosition.y,
+                    parent->alternatePosition.z + parent->secondaryPosition.z
+                };
+                const ZunVec3 parentCenter = {
+                    parent->position.x + parentOffset.x,
+                    parent->position.y + parentOffset.y,
+                    parent->position.z + parentOffset.z
+                };
+                center.x = parentCenter.x + center.x;
+                center.y = parentCenter.y + center.y;
+                center.z = parentCenter.z + center.z;
+            }
+
+            const unsigned int vertexColor =
+                (flags & 0x00030000U) != 0 ? secondaryColor : color;
+            count = integerVariables[0];
+            if (count > 0)
+            {
+                const float vertexZ = (float)(center.z + 0.0);
+                do
+                {
+                    pairVertices[0].color = vertexColor;
+                    pairVertices[0].reciprocalW = 1.0f;
+                    pairVertices[0].u = textureRect[0][0] + textureScrollX;
+                    pairVertices[0].v = textureScrollY + v;
+                    pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
+                    pairVertices[0].x = center.x + pairVertices[0].x;
+                    pairVertices[0].y = center.y + pairVertices[0].y;
+                    pairVertices[0].z = vertexZ;
+                    ++pairVertices;
+
+                    pairVertices[0].color = vertexColor;
+                    pairVertices[0].reciprocalW = 1.0f;
+                    pairVertices[0].u = textureScrollX + textureRect[0][2];
+                    pairVertices[0].v = textureScrollY + v;
+                    pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
+                    pairVertices[0].x = center.x + pairVertices[0].x;
+                    pairVertices[0].y = center.y + pairVertices[0].y;
+                    pairVertices[0].z = vertexZ;
+                    ++pairVertices;
+                    v = vStep + v;
+                    angle = AddAngles(angle, angleStep);
+                } while (--count != 0);
+            }
+            break;
+        }
         }
     }
 
