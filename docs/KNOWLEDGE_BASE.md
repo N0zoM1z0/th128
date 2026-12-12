@@ -27929,14 +27929,30 @@ in the other opcodes. This reaches **151 B / two divides** and binds both
 paths to `42`, but only the integer path enters at the push head. The
 float path duplicates the guard and tag store, then enters at `+0x1A`
 within the push. Both divides use `ESI` instead of the target frame slot.
-The 7,097 B candidate preserves the selector, all 180 fields by count,
-and the complete scheduler, `CallSub`, and exact async allocator. Within
-`Run` it moves several existing float and boolean push joins, so keep it
-private. The next discriminating check is whether both quotient paths can
-reach the guard while using the same denominator home.
-[Typed control and edges](../.analysis/scalar-g97/div-type-edges.log) ·
-[Operands and entry points](../.analysis/scalar-g97/div-in-place-asm.log) ·
-[Other arms and peers](../.analysis/scalar-g97/div-typed-other-arms.log).
+[Typed control](../.analysis/scalar-g97/div-type-edges.log) ·
+[Operands and entry points](../.analysis/scalar-g97/div-in-place-asm.log).
+
+Using the real untagged `Pop` before consuming the type word removes that
+duplicate guard. When both reads use the checked raw API and the quotient
+reuses the numerator word, `56` again occupies **151 B**. Both `IDIV`
+paths store to that word and jump to the exact logical head of `42`'s
+push. Using that API for just the numerator preserves the same two head
+edges and result stores in **147 B**. Neither recovers the denominator
+home: the target uses `[ESP+0x48]`, both controls use `ESI`. Reusing the
+post-pop tag offset in a new local folds the divides back to one.
+
+The 151 B control's whole `Run` is **7,093/7,453 B** with 180 fields. The
+external field inventory and selector agree with the baseline, as do the
+complete scheduler, `CallSub`, and async allocator. `Run` nevertheless
+loses ordered coverage and moves
+other tails: notably `72` jumps away before `FNSTSW` instead of issuing
+its own status test and branch. Changing only `72`'s result spelling does
+not recover both of its original destinations. Keep these links private.
+[Guard and slot controls](../.analysis/ecl-g98/division-slot-edges.log) ·
+[Instruction audit](../.analysis/ecl-g98/raw-pop-slot-asm.txt) ·
+[Case deltas](../.analysis/ecl-g98/peer-case-score.log) ·
+[Linked peers](../.analysis/ecl-g98/linked-peers.log) ·
+[Zero-test controls](../.analysis/ecl-g98/zero-edges.log).
 
 The real scheduler link is byte-neutral if its noinline annotation is
 removed, the published context or delta is named, or the successful main
