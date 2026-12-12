@@ -24868,6 +24868,32 @@ recovering the remaining lookup and loop entry differences.
 [Cursor controls](../.analysis/gui-calc-g76/cursor-measure.log) ·
 [Resolve controls](../.analysis/gui-calc-g76/ring-measure.log).
 
+#### Fill-handle resolution positions the arc and center stores
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc`, `GuiCalcRegistered`: distinguish
+an absent fill handle from the world/UI search, then keep the shared
+clear-on-miss and unconditional position update. This places the **102 B**
+arc and center window at its target offset (`+0x5DF`), bringing the
+**5,438 B** body from **47 to 51/87 positioned fields**. The complete
+`+0x5A0..+0x645` span (165 B, five fields) differs only at `+0x5BB`:
+the UI-empty branch reaches the same zero-and-clear sequence, but its
+zero stub is two bytes late. Sampling the speed before the embedded
+slow-timer add preserves the existing **2,889 B** late window with raw
+branches; without the sample the lookup change commutes two x87 loads
+there and changes seven bytes. The 557 B and 143 B positioned windows,
+93 B clamp and fade proof also hold.
+
+The seven factory calls already read their results from the target's
+`ESP+0x24..0x3C` slots and publish to the same destinations. Each call
+interval is one byte longer (285 B total vs 278 B), cumulatively moving the
+fill lookup two bytes late after the earlier five-byte lead. The candidate
+passes state 23 in EAX, position on the stack and prunes flags; fix argument
+placement rather than replacing the verified result fetches. The strict
+comparison still rejects field positions; this is not an exact promotion.
+[Cold windows and result slots](../.analysis/gui-calc-g80/cold-windows.log) ·
+[Timer and lookup controls](../.analysis/gui-calc-g80/combo-proof.log) ·
+[Cold and consumer parity](../.analysis/gui-calc-g80/cold-proof.log).
+
 #### The registered GUI caller recovers dialogue's slow clock and state arguments
 
 `GuiDialogScriptState::ExecuteScript` (`0x004231F0`, JP 1.00a / VC10 RTM

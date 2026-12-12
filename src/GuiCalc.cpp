@@ -91,7 +91,8 @@ __forceinline void AdvanceEmbeddedTimer(ZunTimer &timer) {
         timer.current = current + 1;
         timer.currentF = (float)(timer.currentF + 1.0);
     } else {
-        float next = *speed + timer.currentF;
+        const float currentSpeed = *speed;
+        float next = currentSpeed + timer.currentF;
         timer.currentF = next;
         timer.current = (int)next;
     }
@@ -265,7 +266,14 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
 
                 // A failed lookup clears its ID, but does not skip the
                 // position update. This pass expects the ring parts to live.
-                AnmVm *fill = ResolveVm(g_AnmManager, gui.rings[i].ids[0]);
+                AnmId &fillHandle = gui.rings[i].ids[0];
+                AnmVm *fill;
+                if (fillHandle.id == 0)
+                    fill = NULL;
+                else
+                    fill = FindVm(g_AnmManager, fillHandle);
+                if (fill == NULL)
+                    fillHandle.id = 0;
                 fill->unknown024 = (float)(-gui.rings[i].shown * kTwoPi);
                 fill->flags |= 4u;
                 ZunVec3 center;

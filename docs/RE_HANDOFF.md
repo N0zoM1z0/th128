@@ -195,17 +195,16 @@ ABIs and result publication still differ. In the registered dialogue
 link the factory is **208 B**, with state in EAX but flags pruned.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
-**5,438/5,438 B**, with **47/87** positioned fields and the aligned
-`0x54` frame. Keep the two positioned byte-exact windows:
-`+0x180..+0x3AD` (**557 B**, 12 fields) and `+0x9F5..+0x153E`
-(**2,889 B**, 29 fields). The latter includes the near arm, rejected-boss
-release, teardown and both timer returns. Named factory IDs recover the
-shared `ESP+0x44` scratch, but the factory still prunes flags and receives
-state in EAX. Keep the rebased 102 B fill arc/center window and work on
-that ABI and the other lookup/marker edges without moving the two
-positioned windows.
+**5,438/5,438 B**, with **51/87** positioned fields and the aligned
+`0x54` frame. Keep the positioned windows at `+0x180..+0x3AD` (**557 B**),
+`+0x5DF..+0x645` (**102 B**), `+0x960..+0x9EF` (**143 B**), and
+`+0x9F5..+0x153E` (**2,889 B**, including teardown and both timer returns).
+Before the fill arc, `+0x5A0..+0x5DF` differs only in one jump displacement
+because the zero stub starts two bytes late. The seven result slots and
+stores agree; address factory state/flag placement and lookup/marker
+edges without rewriting result fetches.
 [Indexed release and tail proof](KNOWLEDGE_BASE.md#ring-result-slots-and-indexed-releases-recover-the-complete-gui-tail) ·
-[Fill arc proof](KNOWLEDGE_BASE.md#fill-arc-and-center-publication-recover-another-102-byte-window).
+[Positioned fill and factory slots](KNOWLEDGE_BASE.md#fill-handle-resolution-positions-the-arc-and-center-stores).
 
 The [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 cover other large owners (Enemy Dispatch, ECL Run, dialogue, pause, title,
