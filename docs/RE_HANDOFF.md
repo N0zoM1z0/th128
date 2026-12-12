@@ -33,7 +33,10 @@ body has the `0x3E4` frame, **37 of 85** positioned fields, and a
 **418 B / eight-field** positioned window. The remaining **12 B** gap
 accumulates at the `0x2000` volley packet and the second `0x20000` mode
 load. Compare those before revisiting the `0x800000` snapshot schedule
-and five aim register sites. See the [tail proof](KNOWLEDGE_BASE.md#the-timeout-and-spawn-tails-account-for-24-of-exs-remaining-36-bytes).
+and five aim register sites. The private **3,680 B** aim-retention link
+verifies the entire **144 B / 20-field** table tail but regresses the frame;
+keep the maintained body. See the [timeout/spawn proof](KNOWLEDGE_BASE.md#the-timeout-and-spawn-tails-account-for-24-of-exs-remaining-36-bytes)
+and [equal-extent audit](KNOWLEDGE_BASE.md#an-equal-extent-ex-link-verifies-the-144-byte-tail-not-the-body).
 Replay only the affected context:
 
 ```bash

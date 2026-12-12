@@ -17205,6 +17205,30 @@ call. Neither solves the second mode load.
 [Transition input controls](../.analysis/bullet-ex-g110/transition-locals-audit.log) ·
 [Scoped replay](../.analysis/bullet-ex-g110/scope.log).
 
+### An equal-extent EX link verifies the 144-byte tail, not the body
+
+With the aim helper retained, naming the `0x40000` aim result before
+`AddAngles` produces **3,680 B**, and the full `+0xDD0..+0xE60` tail
+matches: zero ordinary differences and all **20** table destination fields
+at their target offsets and destinations. This is a diagnostic, not a new
+maintained graph. The body restores **61 of 85** positioned fields but
+still has **1,641** ordinary byte differences outside the union of the
+candidate and target fields. Its frame regresses to `0x3EC`; only the
+maintained `0x3E4` frame preserves the earlier packet and spawn windows.
+Both exact turn-call positions and checked shoot/cancel/pool peers survive.
+
+Retaining aim alone recovers its **108 B / ECX** form but changes the
+`AddAngles` argument staging in EX to two `PUSH ECX` reservations instead
+of `SUB ESP,8`. An isolated aim boundary gives the same EX body. Volley
+still takes the shooter in ESI and emits **140/147 B** without its local
+alignment. A typed aggregate motion snapshot instead emits **3,700 B**
+and regresses the body; simply nesting the saved members is neutral.
+
+[Equal-size body audit](../.analysis/bullet-ex-g111/equal-size-proof.log) ·
+[Tail replay](../.analysis/bullet-ex-g111/equal-size-tables.log) ·
+[Aim and volley ABI](../.analysis/bullet-ex-g111/aim-peer-volley.log) ·
+[Snapshot controls](../.analysis/bullet-ex-g111/capture-audit.log).
+
 #### The real line-laser EX caller does not change the aim ABI
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`,
