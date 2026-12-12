@@ -17034,16 +17034,25 @@ vtable slot at `0x004A2C20`): its 18-entry EX bank is at `+0x5F4`, not
 helper with `this+0x50` in ECX. Opcode `0x2000` builds the same `0x380`-byte
 volley packet as bullet EX, using the line endpoint and its own command bank.
 
-The cold `laser-line-commands` candidate has **1,732/1,734 B** with all
-**23** field identities and **10** positions. Using the real bank and keeping the embedded VM
-receiver local to the rebind arm removes two spilled addresses and recovers
-frame size **`0x394`** from `0x39C`. A binary32 angle selected before storing
-it restores the second timer and polar/sound call positions. The turn arm
-matches for **143 B / two fields** at target `+0x284` versus candidate
-`+0x285`. The code is not whole-owner exact: the `0x200` rebind sequence,
-loop latch/epilogue placement and volley packet schedule still differ. The
-strict check rejects on extent. Both exact consumers of `Laser.hpp`,
-`zun-vec3-set-polar-xy` and `enemy-laser-spawn-packet`, still pass cold.
+The first cold `laser-line-commands` build had **1,732/1,734 B**, all
+**23** field identities and **10** positions. Using the real bank and
+keeping the embedded VM receiver local to the rebind arm removed two
+spilled addresses and recovered frame size **`0x394`** from `0x39C`.
+Selecting a binary32 angle before publication restored the second timer
+and polar/sound field positions. Both exact consumers of the declaration
+change, `zun-vec3-set-polar-xy` and `enemy-laser-spawn-packet`, passed cold.
+
+Checking the incremented cursor explicitly in `0x200` moves the loop
+latch and epilogue directly after the rebind arm, as in the target. The
+cold candidate is now **1,747 B**, with **11 of 23** fields positioned:
+`ResetForReuse` gains `+0x36F` without losing a previous position. The
+**143 B / two-field** turn window still agrees (`+0x284` target versus
+`+0x285` candidate). The **23 B / one-field** epilogue agrees at `+0x3A4`
+versus `+0x3AE`. The extra cursor comparison and rebind register order
+still move the latch, and the volley packet stores still differ. Strict
+comparison rejects the whole extent. Reordering the switch labels was
+neutral; the explicit post-test loop lost the early field positions, and
+splitting the dispatch introduced a foreign table.
 
 Including the real line method alongside the actual bullet-pool root emits
 the line aim call but leaves the **102 B / EAX** provider and the complete
@@ -17060,7 +17069,33 @@ regress; none is retained.
 [Scoped cold build](../.analysis/bullet-ex-g102/line-canonical-build.log) ·
 [Joined comparison](../.analysis/bullet-ex-g102/line-join-parity.log) ·
 [Dispatch controls](../.analysis/bullet-ex-g102/dispatch-audit.log) ·
-[Bullet frame controls](../.analysis/bullet-ex-g102/owner-views.log).
+[Bullet frame controls](../.analysis/bullet-ex-g102/owner-views.log) ·
+[Rebind latch controls](../.analysis/bullet-ex-g103/exit-results.log) ·
+[Cold whole-owner audit](../.analysis/bullet-ex-g103/rebind-cold-audit.log) ·
+[Cold window proof](../.analysis/bullet-ex-g103/rebind-final-proof.log).
+
+#### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
+
+JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
+symbol (`0x0043C3A0`) in the diagnostic line-only link restores its **108 B /
+ECX** body. The first **638 B / ten positioned fields** then leave only
+**nine** ordinary bytes different, all direct branch displacements
+(**15** before the latch change). Volley in the line-only control is still
+unaligned at **140 B**, receiving the shooter in ESI. Retaining aim alongside the pool root instead aligns volley
+but passes the shooter on the stack, and bullet EX loses its local alignment.
+These are visibility controls, not evidence of a source-level address escape
+or of whole-owner exactness.
+
+Rooting the real card calculation path (`CardEffectCalcView::Update`,
+`0x0040EAA0`) also aligns `ShootEnemyVolley` (`0x0040A8F0`), but emits a
+**152 B** stack-argument body with frame `0xC` instead of target **147 B**,
+frame `0x8`, and ESI. With all six attested volley callers present, the
+same misbinding remains. Both card controls leave aim at **102 B / EAX**,
+move bullet EX back to an unaligned **3,796 B**, and change shoot-one.
+Do not fold these visibility changes into the maintained pool recipe.
+[Real caller census and binding](../.analysis/bullet-ex-g103/volley-body-audit.log) ·
+[Entry controls](../.analysis/bullet-ex-g103/volley-entry-audit.log) ·
+[Line prefix proof](../.analysis/bullet-ex-g103/rebind-final-proof.log).
 
 #### Initial-speed EX now matches with its real polar callee
 
