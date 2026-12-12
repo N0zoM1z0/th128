@@ -1,5 +1,7 @@
 #include "ZunTimer.hpp"
 
+#include <string.h>
+
 __declspec(noinline) void ZunTimer::Increment()
 {
     int nextCurrent = current;
@@ -101,7 +103,8 @@ void ZunTimer::Add(float value)
     else
     {
         value *= *gameSpeed;
-        *reinterpret_cast<volatile float *>(&currentF) = value + currentF;
+        value = value + currentF;
+        memcpy(&currentF, &value, sizeof(value));
         current = (int)currentF;
     }
 }

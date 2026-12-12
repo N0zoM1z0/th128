@@ -34,11 +34,10 @@ wait/hold to `+0x538`, merges the opcode 86/87 flag stores, and drops
 from **255 to 43** positioned fields. Separating the flag stores recovers
 the extent, not the layout. Keep the maintained body; see the
 [rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
-A private `ZunTimer::Add` scaled arm now matches without `volatile`, with
-full ANM caller parity. The fast arm still needs the target load order
-without merging the conversion tails. The current ANM source has whole
-parity with the previous scoped build; refresh
-the stale canonical receipt only when cold replaying this owner:
+The maintained `ZunTimer::Add` scaled arm now matches without `volatile`,
+with full ANM caller parity. Add stays frontier: the fast arm still needs
+the target load order without merging the conversion tails. Refresh the
+ANM canonical receipt only when cold replaying that owner:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
