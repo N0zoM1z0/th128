@@ -17043,16 +17043,25 @@ and polar/sound field positions. Both exact consumers of the declaration
 change, `zun-vec3-set-polar-xy` and `enemy-laser-spawn-packet`, passed cold.
 
 Checking the incremented cursor explicitly in `0x200` moves the loop
-latch and epilogue directly after the rebind arm, as in the target. The
-cold candidate is now **1,747 B**, with **11 of 23** fields positioned:
+latch and epilogue directly after the rebind arm, as in the target.
 `ResetForReuse` gains `+0x36F` without losing a previous position. The
 **143 B / two-field** turn window still agrees (`+0x284` target versus
 `+0x285` candidate). The **23 B / one-field** epilogue agrees at `+0x3A4`
-versus `+0x3AE`. The extra cursor comparison and rebind register order
-still move the latch, and the volley packet stores still differ. Strict
-comparison rejects the whole extent. Reordering the switch labels was
-neutral; the explicit post-test loop lost the early field positions, and
-splitting the dispatch introduced a foreign table.
+versus `+0x3AE`. The actual reset and script-binding providers in this link
+have complete parity with their exact contexts; the remaining register
+schedule belongs to the caller. Taking the back edge directly changes the
+loop shape and outlines two timer writes; do not keep it.
+
+Reading the volley word as signed uses its sign to choose cancellation.
+This restores the target's five-byte comparison against zero and takes
+**1,747 → 1,744 B**, with all **23** field identities and all **11** positions
+retained. The **69 B / one-field** region `+0x528..+0x56D`, at candidate
+`+0x52C`, now differs in **three** ordinary bytes instead of 34: the
+conditional opcode and two branch displacements. The target stores a
+masked word and uses equality; the candidate stores the original word
+and uses its sign. Packet scheduling and the extra rebind cursor check
+still prevent an exact replay. Selecting a timer across both clock commands
+was shorter but removed one required scale field.
 
 Including the real line method alongside the actual bullet-pool root emits
 the line aim call but leaves the **102 B / EAX** provider and the complete
@@ -17071,8 +17080,9 @@ regress; none is retained.
 [Dispatch controls](../.analysis/bullet-ex-g102/dispatch-audit.log) ·
 [Bullet frame controls](../.analysis/bullet-ex-g102/owner-views.log) ·
 [Rebind latch controls](../.analysis/bullet-ex-g103/exit-results.log) ·
-[Cold whole-owner audit](../.analysis/bullet-ex-g103/rebind-cold-audit.log) ·
-[Cold window proof](../.analysis/bullet-ex-g103/rebind-final-proof.log).
+[Rebind window proof](../.analysis/bullet-ex-g103/rebind-final-proof.log) ·
+[ANM provider comparison](../.analysis/bullet-ex-g104/anm-provider-audit.log) ·
+[Volley comparison](../.analysis/bullet-ex-g104/packed-sign-final.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
@@ -27939,6 +27949,14 @@ target prefixes.
 [Current target/candidate prefixes](../.analysis/enemy-g99/laser-prefixes.txt) ·
 [Whole-owner controls](../.analysis/enemy-g99/line-audit-2.log) ·
 [Peer instruction deltas](../.analysis/enemy-g99/laser-peer-diff.txt).
+
+With the current dispatcher support, assigning a typed `0x318`-byte
+command record instead of calling `memcpy` is neutral across the whole
+owner. Putting the copy after the position calculation loses **227**
+positioned fields; copying from inside the position helper also moves
+other arms and preserves the same incomplete `0x25A` body after rebasing.
+The three laser peers and the **244 B** suffix remain intact in the
+maintained source. [Current copy controls](../.analysis/bullet-ex-g104/dispatch-line-audit.log).
 
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
