@@ -16994,6 +16994,38 @@ call's early placement and the turn split before adopting the shared tail.
 [Target EX flow](../.analysis/bullet-ex-dispatch/target.asm) ·
 [Shared-tail controls](../.analysis/enemy-g95/ex-polar-audit.log).
 
+#### The actual pool callback restores EX's local stack alignment
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `ProcessExInstructions` (`0x00409A90`):
+rooting the real `Ow22BulletCalc` callback exposes the pool-to-frame path
+and restores `AND ESP,-8` and the ESP-relative cookie. The dedicated cold
+`BulletExProcessor` recipe now yields **3,752/3,680 B**, **84/85 fields**,
+and frame **`0x3EC`** (target `0x3E4`). The selector is unchanged; ordered
+instruction coverage rises from 2,387 to 2,417 B. The cookie positions at
+`+0xD` but the old timer field at `+0x144` moves. Strict replay still rejects
+on extent. Both shoot-one and immediate cancel retain their complete
+baseline parity. Their declared recipes and existing exact pools are
+unchanged.
+
+The old actor-only entry emits both EX callers but C2 does not expose EX
+as a node in `CgNewDoubleAlignDecision`. Rooting both real callers exposes
+it, sets the local alignment flag, and also aligns shoot-one, which is
+wrong. Rooting just the pool path aligns EX without changing shoot-one.
+The real registration owner also reproduces this result as a separate
+root; a single shim calling both registration and actor dispatch does not.
+Do not infer graph visibility from emitted calls alone.
+
+The joined polar control with the real pool entry emits **3,756 B**: the
+first polar field is three bytes late and the fourth call still remains.
+Binding the true item-manager caller independently adds both of its aim
+calls but leaves the old unrooted EAX aim provider and EX byte shape
+unchanged. The target's line-laser EX caller remains a separate lead.
+[Cold build and complete parity](../.analysis/bullet-ex-g101/pool-entry-cold-parity.log) ·
+[Code and field audit](../.analysis/bullet-ex-g101/pool-entry-cold-audit.log) ·
+[Compiler trace](../.analysis/bullet-ex-g101/align-rooted.log) ·
+[Real entry controls](../.analysis/bullet-ex-g101/native-entry-measure.log) ·
+[Item caller](../.analysis/bullet-ex-g101/item-aim-census.log).
+
 #### Initial-speed EX now matches with its real polar callee
 
 JP 1.00a / VC10 RTM `/GL`, `BulletFrameOwner::StepExFlag1` (`0x0040AB10`):
