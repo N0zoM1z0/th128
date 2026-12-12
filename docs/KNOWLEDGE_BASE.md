@@ -17515,11 +17515,27 @@ point formal to EAX. `MdmAllocateFlexParam` assigns parameter 0 to that
 same register, index 1; it does not choose between EAX and ECX at the call
 site. The trace reproduces both EX and the 102 B aim body. Recasting the
 provider as an internal const vector member or taking the point by const
-reference leaves the same five EX handoffs. Further ABI work should inspect
-the earlier parameter move rather than add more copies of the known callers.
+reference leaves the same five EX handoffs.
 [Parameter trace](../.analysis/bullet-ex-g125/flex-gdb.log) ·
 [Trace parity](../.analysis/bullet-ex-g125/flex-parity.log) ·
 [Declaration controls](../.analysis/bullet-ex-g125/aim-method-audit.log).
+
+The calling convention diverges **before global register allocation**.
+In the pool-rooted link, `MscAllowCallingConventionChange` returns 1;
+`MscProcessParams` writes map `1` at C2 RVA `0x13C55E`. After global
+allocation the point is in EAX and the player load uses ECX. In the
+separate 108 B exact provider context, the gate returns 0: symbol flags
+at `+0x20` are `0x802824` instead of `0x800824`, and the `0x2000` bit
+triggers the gate's `0x2400` mask. The backend then has the ECX entry
+move before register allocation. Both read-only runs preserve full owner
+bytes and fields. The exact context takes the function's address; the
+original target review identifies direct call sites, not an address
+escape. Do not infer one or retain the symbol in the pool link without
+also solving the outgoing argument layout.
+[Pool gate](../.analysis/bullet-ex-g129/aim-phase-gate-ex-gdb.log) ·
+[Exact provider gate](../.analysis/bullet-ex-g129/aim-phase-gate-exact-gdb.log) ·
+[Map write](../.analysis/bullet-ex-g129/aim-phase-watch-gdb.log) ·
+[Whole-owner parity](../.analysis/bullet-ex-g129/aim-all-parity.log).
 
 ### The three EX turn owners recover their complete timer tails
 
