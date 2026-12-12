@@ -27764,6 +27764,16 @@ new exact credit.
 [Bullet peers](../.analysis/enemy-g100/jump-bullet-parity.log) ·
 [Laser peers](../.analysis/enemy-g100/laser-compare-check.log).
 
+An independent rel32 byte scan finds only the dispatch call at
+`0x0041C4A0`, no direct jump, and no literal jump-helper address in the
+original executable. This does not exclude computed references. The
+current Dispatch link also has just one emitted direct caller of the
+helper. Inlining the lookup and write in the older parallel `CallSub`
+source leaves the full Dispatch bytes and the 28 B jump body unchanged.
+Do not add a caller to change the register choice.
+[Target edge census](../.analysis/enemy-g100/jump-edge-census.log) ·
+[Parallel `CallSub` controls](../.analysis/enemy-g100/jump-callgraph-bodies.log).
+
 The line-origin variants using the curve, special or infinite provider
 still load indexed depth before the command copy and lose positioned
 fields elsewhere. Reading `0x1C8`'s Y as binary32 restores its source type
