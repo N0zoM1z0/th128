@@ -17179,9 +17179,13 @@ first restores the logical shift and grows the positioned volley prefix to
 `0x20000` mode operand regress the transition stores instead of restoring
 its second full-word load and mask. The remaining extent gap accumulates at
 the volley packet/cancel path (8 B) and the transition-mode load (4 B).
+Subtracting the cancel bit before extracting aim mode recovers the masked
+cancel test, but the **3,676 B** control spills live x87 state at `+0x3F0`
+and changes the `0x20000` XY addition schedule; keep it private.
 
 [Cold windows](../.analysis/bullet-ex-g109/proof.log) ·
 [Move-mode controls](../.analysis/bullet-ex-g109/move-audit.log) ·
+[Packed-word control](../.analysis/bullet-ex-g109/packed-sub-residual.log) ·
 [Scoped replay](../.analysis/bullet-ex-g109/scope.log) ·
 [Peer parity](../.analysis/bullet-ex-g109/peers.log).
 
