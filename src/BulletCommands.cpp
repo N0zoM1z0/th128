@@ -492,8 +492,9 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     bullet->speed = speed;
     bullet->heading = AddAngles(angle, 0.0f);
     memcpy(&bullet->position, &shooter->position, sizeof(bullet->position));
-    // The launch offset and the first command's rewind reuse the XY displacement.
-    BulletPolarVelocity shift;
+    // Launch applies the polar XY offset; the first command can rewind all three axes.
+    struct LaunchDisplacement : BulletPolarVelocity { float z; };
+    LaunchDisplacement shift;
     if (shooter->distance != 0.0f)
     {
         shift.SetPolar(bullet->heading, shooter->distance);
@@ -605,11 +606,11 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
         const ZunVec3 &velocity = bullet->velocity;
         shift.x = (float)(velocity.x * 4.0);
         shift.y = (float)(velocity.y * 4.0);
-        const float shiftZ = (float)(velocity.z * 4.0);
+        shift.z = (float)(velocity.z * 4.0);
         ZunVec3 &position = bullet->position;
         position.x = position.x - shift.x;
         position.y = position.y - shift.y;
-        position.z = position.z - shiftZ;
+        position.z = position.z - shift.z;
         ++bullet->unknownA3C;
     }
     else

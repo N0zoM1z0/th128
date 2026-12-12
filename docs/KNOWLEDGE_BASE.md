@@ -16933,6 +16933,32 @@ again and the full dispatcher, volley, EX and cancel owners retain parity.
 [Rewind window and parity](../.analysis/enemy-g94/shoot-rewind-parity.log) ·
 [Scoped replay](../.analysis/enemy-g94/shoot-rewind-scope.log).
 
+#### Extending the polar XY local restores the launch frame
+
+JP 1.00a / VC10 RTM `/GL`: `ShootSingleEnemyBullet` can use one XYZ
+launch displacement whose base is the existing XY polar receiver. The
+initial polar call still writes only X/Y; the four-frame rewind fills all
+three lanes. The compiler trace puts the **12 B** object at `EBP-0x14`
+with Z at `EBP-0xC`, retaining angle and speed at `EBP-4`/`EBP-8`.
+In the previous source, the 8-byte object left a four-byte hole in the
+final frame and C2 reused `way`'s stack slot for the separate Z. Both
+traces reproduce their untraced owner bytes and fields. An addressable
+plain `ZunVec3` view emits a cookie, unlike the typed XY base.
+
+The primary candidate still has **2,200 B / 49 of 73 positioned fields**.
+The first **305 B** and the next **304 B** include the target's scan,
+layer-speed and early aim paths, split only at the displaced jump-table
+binding. The complete **219 B** rewind through the end of the instruction
+stream agrees two bytes late, with four fields and ordinary branch bytes.
+The remaining extent excess starts at the first-command LEA, before the
+rewind. Raw byte-offset indexing loses the target's cursor readback and
+jumps past the desired extent to **2,192 B**. The nine affected exact units
+pass again; `Dispatch`, volley, EX and cancel peers retain full parity.
+[Full owner and window proof](../.analysis/enemy-g95/displacement-parity.log) ·
+[Scoped replay](../.analysis/enemy-g95/displacement-scope.log) ·
+[Current stack trace](../.analysis/enemy-g95/g95-shoot-xyz-slots-gdb.log) ·
+[Byte-offset controls](../.analysis/enemy-g95/command-audit.log).
+
 ### Enemy extension dispatch owns four table ranges and 270 operand reads
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 18,784-byte dispatcher at
