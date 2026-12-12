@@ -396,6 +396,31 @@ trying more spellings of the same register reload.
 [Wait-exit controls](../.analysis/anm-update-g112/hold-loop-edges.log) ·
 [Current scoped baseline parity](../.analysis/anm-update-g112/baseline-parity.log).
 
+**The rewind timer's scaled arm no longer needs a volatile store in a
+private link.** JP 1.00a `ZunTimer::Add` (`0x0046AA20`), VC10 RTM `/GL`:
+round the scaled increment in `value`, add the floating current, and copy
+that binary32 value into `currentF` before converting it to integer.
+`memcpy` inlines to the original `FSTP`/`FLD` of the member. With the
+inherited fast arm unchanged, the probe reproduces **97 B / four fields**
+and the ANM caller retains all **13,604 B / 460 fields** of its preimage.
+The natural fast-only copy produces the member store/reload but reverses
+the two arithmetic operands; using the copy in both arms merges the
+conversion tail (**78 B / three fields**). Keep the repair private until
+the fast arm can drop its inherited `volatile` without changing either
+path. The independent `Increment` remains **88 B / four fields** exact.
+
+[Timer probe results](../.analysis/anm-update-g114/timer-hybrid.log) ·
+[Split natural arms](../.analysis/anm-update-g114/timer-copy-split.log) ·
+[ANM caller parity](../.analysis/anm-update-g114/timer-anm-parity.log) ·
+[Timer provider parity in ANM](../.analysis/anm-update-g114/timer-provider-parity.log).
+
+Changing only the conditional jump to a typed record recovers several
+post-script x87 operations but breaks the **3,504 B** positioned window.
+Moving the ordinary advance into both opcode 48 arms recovers the whole
+extent and **253** positioned fields with the shared rewind, but moves
+wait/hold to `+0x687` and changes the owned field inventory. Neither is
+retained. [Whole-owner delta](../.analysis/anm-update-g114/delta.log).
+
 ## ANM scale interpolation rounds each vector operation
 
 JP TH128 v1.00a, VC10 RTM `/GL`: the scale interpolator at `0x0045DB20`
