@@ -43112,7 +43112,6 @@ linkages = [
 ]
 
 [units.gui-dialog-replay-end]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/GuiDialogResult.cpp"
 support_sources = ["src/GuiDialogExecute.cpp", "src/GuiDialogTick.cpp", "probes/gui-dialog-tick-context.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmResource.cpp", "src/GuiScriptEvents.cpp", "src/AnmPositionSetters.cpp", "src/AnmText.cpp", "src/AnmVmScript.cpp", "src/TinyWave01.cpp", "src/SoundManager.cpp", "src/ZeroCallMedium8.cpp", "src/GuiDialogHelpers.cpp", "src/LowFpuWaveB.cpp", "src/MenuAnmResource.cpp", "src/OpusWave08.cpp", "src/SupervisorPauseHelpers.cpp", "probes/gui-dialog-result-context.cpp", "src/EffectBitmapHelpers.cpp", "src/ZeroCallBatchA.cpp", "src/ZeroCallMedium.cpp", "probes/gui-dialog-stage-route-context.cpp", "src/GameThreadHelpers.cpp"]

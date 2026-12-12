@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
-`AnmResource::SpawnChildVm` is cold exact (**266 B, 14 fields**) after
-recovering the UI-head registration ABI. The newer ANM Update checkpoints
-are frontier-only: branch-local view receivers and arc-strip setup recover
-a third positioned window. Inventory closure and a linked, runtime-tested
-native product are still unproved. Use [generated progress](PROGRESS.md)
+Dialogue's replay-end callee is cold exact (**342 B, 24 fields**); its two
+large linked callers retain full candidate parity. The recent ANM child
+factory is also exact (**266 B, 14 fields**), while ANM Update remains a
+frontier with three positioned windows. Inventory closure and a linked,
+runtime-tested native product are still unproved. Use [generated progress](PROGRESS.md)
 for ledger counts.
 
 ## Resume safely
@@ -57,7 +57,7 @@ Rebuild only the context being resumed.
 | --- | --- |
 | Enemy dispatcher (`enemy-extension-dispatch`) | The cold `EnemyExtension` receipt is current. Preserve the recovered `0x25A` line-packet suffix; command-copy/depth, fixed-origin schedules and the card/HP joins remain. [Line-packet evidence](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch). |
 | ANM update (`anm-vm-update-frame`) | Cold **13,604 B / 255 of 460 positioned fields**. Preserve the 738 B, 3,504 B and new 548 B windows. The arc setup has the right mode and segment-count registers. Its equality branches, vertex cursor and earlier rewind/hold still differ. [Strip evidence](KNOWLEDGE_BASE.md#the-arc-strip-dispatch-recovers-the-interpolation-result-slots). |
-| GUI calc and dialogue (`gui-calc`, `gui-dialog-execute-script`) | Scoped parity is still **5,438 B / 63 of 87 positioned fields** and **6,172/6,204 B**, respectively. In calc, preserve the positioned countdown/fill/inner windows and marker loop; the embedded slow-timer add still differs in four bytes. In dialogue, three case-local manager loads are missing and a loop-back reload is extra. [Calc proof](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude) · [Dialogue lifetime control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime). |
+| GUI calc and dialogue (`gui-calc`, `gui-dialog-execute-script`) | Scoped parity is still **5,438 B / 63 of 87 positioned fields** and **6,172/6,204 B**, respectively. In calc, preserve the positioned countdown/fill/inner windows and marker loop; the embedded slow-timer add still differs in four bytes. In dialogue, three case-local manager loads are missing and a loop-back reload is extra. The replay-end callee is exact without changing that caller's layout. [Calc proof](KNOWLEDGE_BASE.md#explicit-marker-lookup-positions-the-rotation-and-far-prelude) · [Dialogue lifetime control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime). |
 | ECL (`ecl-run-main`, `ecl-run-call-sub`) | Preserve the proven float-arm and publication windows in `CallSub`. Work on `Run`'s aligned frame before reshaping the nine late math arms. [Call proof](KNOWLEDGE_BASE.md#callsub-separates-the-popped-payload-from-the-decoded-argument). |
 
 [Source map](ARCHITECTURE.md) · [knowledge base](KNOWLEDGE_BASE.md).

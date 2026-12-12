@@ -25196,20 +25196,38 @@ original source of the manager lifetime.
 [Loop forms](../.analysis/gui-dialog-g79/loop-measure.log) ·
 [Single-call controls](../.analysis/gui-dialog-g79/clock-call-measure.log).
 
-The replay-end owner at `0x00437050` (342 B, 24 fields, five callers) enters
-menu mode 2, resets both timer lanes, captures menu VM script 75, and
-creates status script 101 in the GUI resource before stopping sound and
-changing input mode. These are separate from the dialogue result route's
-BGM and mode 23. The real by-value menu-provider cold link yields
-**344/342 B** with all 24 reference identities by count; both result reads
-use `[ebp-4]` where the target uses the returned EAX pointer. An explicit
-output-pointer trial reusing the same slot reaches **342 B / 24 fields**
-with 22 positions and a 300-byte common prefix after replaying those
-positioned fields. Its timing-save schedule still differs, and its menu
-provider does not preserve the existing complete 181-byte exact match.
-Keep the previously exact by-value provider until that dependency closes.
-[Replay owner attestation](../.analysis/gui-script-executor/result-providers.txt),
-[output-slot diagnostics](../.analysis/gui-dialog-result/explicit-reuse-measure.txt).
+In the current dialogue link, bytewise publication of the record cursor,
+bytewise reads of its packed timestamp, and a separately inlined choice
+handler do not recover those loads. The attested manager slot has direct
+writes only in application startup/shutdown; it does not establish a
+volatile access requirement in the dialogue loop.
+[Cursor controls](../.analysis/gui-dialog-g90/loop-proof.log) ·
+[Choice control](../.analysis/gui-dialog-g90/sections-proof.log) ·
+[Global references](../.analysis/gui-dialog-g90/manager-refs.txt).
+
+#### Replay end is exact with the native menu factory return
+
+JP 1.00a / VC10 RTM `/GL`: `Ow4EndReplayPlayback` at `0x00437050` is
+cold exact over all **342 B / 24 fields**. Assign the factory results to
+`resultVm` and `replayStatusVm` directly and use those IDs for capture and
+stop. VC10 consumes the returned EAX pointer for both IDs without changing
+`CreateMenuVm`'s by-value ABI. Snapshot the input latch with a four-byte
+`memcpy` read after saving the time scale and before resetting it. A plain
+integer read reschedules the final stores; changing only the copy into
+`savedInputMode` is neutral. The read copy reproduces the complete tail.
+
+The scoped links of `ExecuteScript` and `GuiCalc` preserve both whole
+owners; no previously exact recipe consumes `GuiDialogResult.cpp`. The
+adjacent result-screen candidate gains four positioned fields (**13 → 17**),
+with **8** remaining byte/field differences over `+0xBF..RET`, down from
+53 in the prior same-context control. `ReserveMenuVmCapture` and the real
+menu factory are unchanged in this link. The older explicit-output trial
+was useful for locating the returned EAX read, but must not replace the
+independently exact factory declaration.
+[Strict cold proof](../.analysis/gui-dialog-g90/strict.json) ·
+[Read/write copy controls](../.analysis/gui-dialog-g90/replay-copy-proof.log) ·
+[Caller and provider parity](../.analysis/gui-dialog-g90/peers.log) ·
+[Result tail delta](../.analysis/gui-dialog-g90/result-window.log).
 
 ## Enemy ECL extension: replay/failure branch and the restart call
 

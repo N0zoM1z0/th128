@@ -7,6 +7,7 @@
 #include "OpusWave08.hpp"
 #include "ReplayInitBatch.hpp"
 #include "SupervisorPauseHelpers.hpp"
+#include <string.h>
 
 namespace th128 {
 namespace {
@@ -98,9 +99,8 @@ void Ow4EndReplayPlayback()
     ResetResultTimer(menu->timer24);
     g_GtGameThread->flags60 |= 0x10;
 
-    const AnmId &frame = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75);
-    menu->resultVm = frame;
-    AnmVm *vm = g_AnmManager->GetVmById(frame);
+    menu->resultVm = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75);
+    AnmVm *vm = g_AnmManager->GetVmById(menu->resultVm);
     const AnmFileEntry &sprite = *vm->anmFileEntry;
     reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
         sprite.textureIndex, (int)sprite.left, (int)sprite.top,
@@ -108,14 +108,15 @@ void Ow4EndReplayPlayback()
 
     AnmResource *resource = g_GuiStageState->resource;
     menu->resource = resource;
-    const AnmId &status = static_cast<MenuAnmResource *>(resource)->CreateMenuVm(101);
-    menu->replayStatusVm = status;
-    g_AnmManager->StopVmById(status, 3);
+    menu->replayStatusVm = static_cast<MenuAnmResource *>(resource)->CreateMenuVm(101);
+    g_AnmManager->StopVmById(menu->replayStatusVm, 3);
     GtStopAllSoundBuffers();
     g_SoundManager.EnqueueBgmCommand(6, 0, "Pause");
 
     menu->savedTimeScale = g_TimeScale;
-    const int inputMode = g_Gt4D59E8;
+    // Snapshot the input latch before freezing the game clock.
+    int inputMode;
+    memcpy(&inputMode, &g_Gt4D59E8, sizeof(inputMode));
     g_TimeScale = 1.0f;
     menu->savedInputMode = inputMode;
     g_Gt4D59E8 = 0;
