@@ -1199,7 +1199,7 @@ AnmId AnmVm::RegisterWorldVmAtHead()
     }
     else
     {
-        InsertAnmVmNodeAfter(node, head);
+        InsertAnmVmNodeAfter(&managerNode, head);
     }
     manager->worldVms = node;
 

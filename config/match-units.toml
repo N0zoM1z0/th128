@@ -34075,7 +34075,6 @@ linkages = [
 ]
 
 [units.player-indicator-create]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerOptions.cpp"
 inputs = ["src/PlayerOptions.hpp", "src/PlayerStageReset.hpp"]
@@ -41879,7 +41878,6 @@ linkages = [
 ]
 
 [units.enemy-extension-create-screen-effect]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]
@@ -41908,7 +41906,6 @@ linkages = [
 ]
 
 [units.enemy-extension-create-spatial-effect]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyExtension.cpp"
 inputs = ["src/EnemyExtension.hpp"]

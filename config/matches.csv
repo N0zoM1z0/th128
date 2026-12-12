@@ -632,6 +632,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F0A0,GmMoveObj::ClearFlag1,5,exact,100.00,gm-move-clear-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F0B0,GmMoveObj::ClearFlags01,5,exact,100.00,gm-move-clear-flags01,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F0C0,GmCopyVec3::CopyFrom,17,exact,100.00,gm-copy-vec3,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F0E0,th128::EnemyEffectResource::CreateScreenEffect,201,exact,100.00,enemy-extension-create-screen-effect,Cold pinned VC10 RTM /GL linked-PE replay; complete 201-byte primary-TU contribution and all 11 linked fields match.
+0x0041F1B0,th128::EnemyEffectResource::CreateSpatialEffect,225,exact,100.00,enemy-extension-create-spatial-effect,Cold pinned VC10 RTM /GL linked-PE replay; complete 225-byte primary-TU contribution and all 14 linked fields match.
+0x0041F2A0,th128::PlayerOptionResource::CreateIndicatorVm,175,exact,100.00,player-indicator-create,Cold pinned VC10 RTM /GL linked-PE replay; complete 175-byte primary-TU contribution and all 11 linked fields match.
 0x0041F350,GmMoveObj::Get08,4,exact,100.00,gm-move-get08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F360,GmNoOp41F360,1,exact,100.00,gm-noop-41f360,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F370,Geometry::RectsOverlap,150,exact,100.00,ow2-rects-overlap,linked-pe cold replay exact match (150B)

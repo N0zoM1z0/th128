@@ -189,15 +189,14 @@ with direct comparisons.
 [Registered caller proof](KNOWLEDGE_BASE.md#the-registered-gui-caller-recovers-dialogues-slow-clock-and-state-arguments) ·
 [Route and manager evidence](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update) ·
 [Loop control](KNOWLEDGE_BASE.md#a-loop-boundary-call-isolates-dialogues-anm-receiver-lifetime).
-`anm-resource-create-vm` uses `AnmFactoryGui`: **363/364 B**, with a
-byte-checked 234 B prefix and both binding callees intact. Registration
-ABIs and result publication still differ. In the registered dialogue
-link the factory is **208 B**, with state in EAX but flags pruned.
-In a private five-caller link, using `&managerNode` directly for world-head
-insertion restores EBX/stack-result/`RET 4` and the complete screen-effect,
-spatial-effect and player-indicator factories. Next: replay the affected
-`AnmVmScript.cpp` exact scope and cold-build both caller primaries before
-keeping that one-line change or promoting the callers.
+`anm-resource-create-vm` is **359/364 B** in the latest scoped
+`AnmFactoryGui` relink, with the 234 B prefix and both binding callees
+intact. The registered dialogue link is still **208 B**, with state in EAX
+and flags pruned. Direct embedded-node world-head insertion restores
+EBX/stack-result/`RET 4`; the screen-effect, spatial-effect and player
+indicator factories are now cold exact. World-head itself is **113/119 B**.
+The 171 affected exact units passed. Next, recover the other registration
+ABIs and result publication without disturbing the three exact callers.
 [Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls) ·
 [Recovered world-head ABI](KNOWLEDGE_BASE.md#the-embedded-node-receiver-restores-the-world-head-call-abi).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now

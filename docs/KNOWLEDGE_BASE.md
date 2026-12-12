@@ -24274,29 +24274,34 @@ result separately reaches **119 B** and extends that window to 70 B, but
 still schedules the counter guard and publication differently. Matching
 extent is not sufficient; keep the simpler receiver expression for replay.
 
-Both private variants reproduce the complete **201 B** screen effect,
-**225 B** spatial effect and **175 B** player indicator factory, including
-all 36 positioned fields and raw bytes. Each now pushes the hidden result
-and passes the VM in EBX. Both script-binding bodies remain exact in the
-same link; `CreateVm` and `SpawnChildVm` still differ (359/364 B and
-268/266 B). This is a source-backed ABI recovery, not three accepted
-matches: the controls kept `AnmResource.cpp` primary and used a private
-`AnmVmScript.cpp` variant. Cold-build the two caller primaries and verify
-all **171** affected exact units in **65** contexts before retaining the
-one-line change or promoting the three callers. The existing
-`EnemyExtension` primary also reproduces all three in a scratch replay.
-A scoped smoke covers **42** existing exact units: 41 passed from the
-scratch TU, and `transition-step-int` passed after compiling the same edit
-at the canonical source path. Its anonymous-namespace key changes under
-both alternate scratch paths. Use the canonical source path for the full
-replay. No maintained source or ledger change yet.
+The one-line embedded-node change is retained. The **201 B** screen
+effect, **225 B** spatial effect and **175 B** player indicator factory
+are exact in cold `EnemyExtension` and `PlayerOptions` primary links:
+**601 B and 36 fields**, including the world-head calls. Each pushes the
+hidden result and passes the VM in EBX. The 113 B registration provider
+itself is still a frontier. The 119 B counter variant was not retained;
+equal extent did not restore the counter schedule.
+
+The complete affected replay passed **171** prior exact units in **65**
+contexts (170 in the initial pass; `ItemManagerCalc` after recompiling
+its stale `CardInfActions.cpp` support). Compile the changed TU at its
+canonical path: the anonymous-namespace key for `transition-step-int`
+differs under alternate scratch paths. `AnmVm::Update`, the checked
+interpolation peers, GUI calc and dialogue kept their full candidate
+bytes and bindings. Factory-only scoped relink retains both script-binding
+matches; `CreateVm` remains **359/364 B** (all 18 identities, ten positioned)
+and `SpawnChildVm` was **268/266 B** in the joined diagnostic.
 [Joined callsites](../.analysis/anm-head-g84/join-proof.log) ·
 [Whole caller proofs](../.analysis/anm-head-g84/recovered-callers.log) ·
 [Provider comparison](../.analysis/anm-head-g84/provider-scope.log) ·
 [Four target counter paths](../.analysis/anm-head-g84/target-counter-neighbors.log) ·
-[Existing enemy primary trial](../.analysis/anm-head-g84/existing-enemy-context.log) ·
-[First consumer replay](../.analysis/anm-head-g84/consumer-smoke.log) ·
-[Canonical-path integer replay](../.analysis/anm-head-g84/consumer-canonical.log).
+[Cold screen](../.analysis/anm-head-g84/enemy-extension-create-screen-effect-cold.json) ·
+[Cold spatial](../.analysis/anm-head-g84/enemy-extension-create-spatial-effect-cold.json) ·
+[Cold indicator](../.analysis/anm-head-g84/player-indicator-create-cold.json) ·
+[Affected replay](../.analysis/anm-head-g84/full-scope.log) and
+[stale-support retry](../.analysis/anm-head-g84/full-scope-retry.log) ·
+[GUI parity](../.analysis/anm-head-g84/gui-parity.log) ·
+[ANM Update parity](../.analysis/anm-head-g84/update-parity.log).
 
 ### Pause Tick owns two tables and the replay-name state machine
 
