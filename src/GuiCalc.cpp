@@ -91,8 +91,8 @@ __forceinline void AdvanceEmbeddedTimer(ZunTimer &timer) {
         timer.current = current + 1;
         timer.currentF = (float)(timer.currentF + 1.0);
     } else {
-        const float currentSpeed = *speed;
-        float next = currentSpeed + timer.currentF;
+        const double currentSpeed = *speed;
+        float next = (float)(currentSpeed + timer.currentF);
         timer.currentF = next;
         timer.current = (int)next;
     }
@@ -298,15 +298,21 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 ZunVec3 offset;
                 offset.z = 0.0f;
                 for (int j = 0; j < 4; ++j) {
-                    AnmVm *marker = ResolveVm(g_AnmManager, ring.ids[j + 3]);
+                    AnmId &id = ring.ids[j + 3];
+                    AnmVm *marker;
+                    if (id.id == 0)
+                        marker = NULL;
+                    else
+                        marker = FindVm(g_AnmManager, id);
+                    if (marker == NULL)
+                        id.id = 0;
                     const HealthMarker &point = ring.markers[j];
                     if (point.fraction == 0.0f || point.fraction >= ring.shown) {
                         marker->flags &= ~2u;
                     } else {
-                        const unsigned int shownFlags = marker->flags | 2u;
-                        marker->flags = shownFlags;
+                        marker->flags |= 2u;
                         float angle = NormalizeAngle((float)(-kPi - point.fraction * kTwoPi));
-                        marker->flags = shownFlags | 4u;
+                        marker->flags |= 4u;
                         marker->unknown02C = angle;
                         float sine = sinf(angle);
                         float cosine = cosf(angle);

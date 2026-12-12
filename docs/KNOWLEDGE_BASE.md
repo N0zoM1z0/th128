@@ -24921,6 +24921,39 @@ fails the strict linked-field comparison, with no exact-ledger addition.
 [Factor controls](../.analysis/gui-calc-g81/factor-measure.log) ·
 [Cold and consumer parity](../.analysis/gui-calc-g81/cold-proof.log).
 
+#### Explicit marker lookup positions the rotation and far prelude
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` in `GuiCalcRegistered`: use an
+explicit zero-handle path for the marker and update the visibility and
+rotation flags separately in place. Neither change alone restores this
+layout. Together they position **nine more fields** (**63/87**), with
+all 87 identities and the **5,438 B** extent unchanged. Ordinary byte
+differences at the same offsets fall from 1,070 to 752, excluding the
+same union of target and candidate field bytes from both counts.
+
+The **301 B** marker block starts at target `+0x7A3`: after replaying all
+seven fields, both visibility exits and the hide skip agree raw. The
+back edge reaches the same ID-load/test at `+0x761` instead of `+0x764`;
+there are two other differing bytes, the exchanged Z-add stack slots
+`+0x896` and `+0x8A0`. The preceding 43 B of lookup agree after checking
+three short branches; four alignment bytes instead of one absorb the
+three-byte lead before the exact UI-loop suffix at `+0x790`. Fix the
+outer-to-marker setup rather than rewriting either list walk. The 112 B
+far prelude moves to its target offset `+0x8D0` and no longer needs the
+six-byte candidate alignment fill.
+
+This advances the middle at the cost of a localized tail regression.
+A wide speed sample followed by the existing binary32 round restores the
+outer slow-timer add. The embedded dialogue slow-timer add still exchanges
+its operands: four ordinary bytes at `+0xC40..+0xC44`. The positioned spans
+`+0x8D0..+0xC3F` and `+0xC44..+0x153E` agree with all 33 fields and raw
+branches; the earlier 557 B and 220 B windows remain. The strict whole
+owner comparison still rejects; no exact-ledger change.
+[Cold marker and tail proof](../.analysis/gui-calc-g82/cold-windows.log) ·
+[Positioned byte delta](../.analysis/gui-calc-g82/positioned-delta.log) ·
+[Control relinks](../.analysis/gui-calc-g82/combined-measure.log) ·
+[Cold and consumer parity](../.analysis/gui-calc-g82/cold-proof.log).
+
 #### The registered GUI caller recovers dialogue's slow clock and state arguments
 
 `GuiDialogScriptState::ExecuteScript` (`0x004231F0`, JP 1.00a / VC10 RTM
