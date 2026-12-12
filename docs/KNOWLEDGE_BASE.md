@@ -17180,14 +17180,30 @@ first restores the logical shift and grows the positioned volley prefix to
 its second full-word load and mask. The remaining extent gap accumulates at
 the volley packet/cancel path (8 B) and the transition-mode load (4 B).
 Subtracting the cancel bit before extracting aim mode recovers the masked
-cancel test, but the **3,676 B** control spills live x87 state at `+0x3F0`
-and changes the `0x20000` XY addition schedule; keep it private.
+cancel test, but the **3,676 B** control emits a foreign `SUB`, changes the
+packet schedule, and reverses the `0x20000` XY addition operands. The
+`FSTP` at `+0x3F0` appears in both candidate bodies; the target schedules
+that same store at `+0x3FA`, not as an additional spill.
 
 [Cold windows](../.analysis/bullet-ex-g109/proof.log) ·
 [Move-mode controls](../.analysis/bullet-ex-g109/move-audit.log) ·
 [Packed-word control](../.analysis/bullet-ex-g109/packed-sub-residual.log) ·
 [Scoped replay](../.analysis/bullet-ex-g109/scope.log) ·
 [Peer parity](../.analysis/bullet-ex-g109/peers.log).
+
+Initializing the volley packet's `field374` sentinel immediately after
+clearing the packet restores the ordering of three stores. The cold
+**150 B / one-field** rebased span `+0x6BD..+0x753` now agrees through
+the cancel comparison, excluding its still different branch. Only **25**
+ordinary bytes in those three stores change in the whole owner; link
+fields, extent, and the previous windows survive. Capturing both inputs
+before the `0x20000` transition copies keeps the byte load and changes the
+copy register, and an ordinary inline packet initializer outlines a new
+call. Neither solves the second mode load.
+
+[Cold comparison](../.analysis/bullet-ex-g110/proof.log) ·
+[Transition input controls](../.analysis/bullet-ex-g110/transition-locals-audit.log) ·
+[Scoped replay](../.analysis/bullet-ex-g110/scope.log).
 
 #### The real line-laser EX caller does not change the aim ABI
 

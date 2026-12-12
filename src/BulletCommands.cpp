@@ -288,6 +288,7 @@ void BulletFrameOwner::ProcessExInstructions()
         {
             EnemyShooter shooter;
             memset(&shooter, 0, sizeof(shooter));
+            shooter.field374 = -1;
             shooter.speed1 = command.r;
             shooter.speed2 = command.s;
             memcpy(&shooter.position, &position, sizeof(shooter.position));
@@ -304,7 +305,6 @@ void BulletFrameOwner::ProcessExInstructions()
             shooter.angle1 = motion.r;
             shooter.flags36C = motion.operand[1];
             shooter.angle2 = motion.s;
-            shooter.field374 = -1;
             memcpy(shooter.commands, unknownA44, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);
             ++cursor;
