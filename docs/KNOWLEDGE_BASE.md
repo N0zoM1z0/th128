@@ -27797,6 +27797,46 @@ reference across its depth check gives 18,744 B. All three lose over 220
 positioned fields; none is retained.
 [Whole-owner measurements](../.analysis/enemy-g66/line-controls-measure.log).
 
+The current-support link confirms a useful distinction: target `0x25A`
+uses `REP MOVSD` before the depth `FCOMP`, just like `0x266`; `0x263`
+compares depth before the copy. These are separate schedules for the same
+size command bank, not separate comparison semantics. Sharing the real
+`0x266` position helper or just naming both branch-local inputs in `0x25A`
+does not move its compare. It swaps the copy/compare orders in `0x263`
+and `0x266` and loses 25 positioned fields across Dispatch despite the
+unchanged 18,784 B extent. Naming one input coordinate or passing a
+binary64 depth snapshot after the copy also leaves `0x25A` unchanged and
+regresses `0x266`. Do not share the helper on the strength of the similar
+target prefixes.
+[Current target/candidate prefixes](../.analysis/enemy-g99/laser-prefixes.txt) ·
+[Whole-owner controls](../.analysis/enemy-g99/line-audit-2.log) ·
+[Peer instruction deltas](../.analysis/enemy-g99/laser-peer-diff.txt).
+
+### The inline VM clock setter recovers the full difficulty-delay arm
+
+JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
+delay as a read and write through the same VM, not as a write directly to
+the active context. The inlined VM setter restores the target's `EBX` VM
+receiver across the `FSTP`. All **126 B** and **five fields** of the arm
+agree, including raw internal branches and its exit, initially at
+`+0x4244` instead of target `+0x4224`. Passing the context to the setter
+instead is byte-neutral and leaves the original two differences.
+
+The VM setter alone causes C2 to duplicate the final spawn operand's
+pop path in `0x101`, and Dispatch changes from 18,784 to 18,816 B.
+Using the checked payload/tag cursor for **both** last-operand paths
+(`0x100/0x118` and `0x101`) restores the shared tail and positions the delay
+at `+0x4224`. The full **18,784 B**, **838-field** candidate keeps the
+field map and both tables and matches the whole delay arm at its original
+position. It still loses ordinary matches in `0x100/0x118`, `0x12C/0x12E`,
+`0x13C/0x13D`, and `0x266`. Restoring `0x266` in a control moves the loss
+to `0x25B`. Keep the source unchanged until those regressions are resolved.
+This is a matched case slice, not an independent exact owner.
+[Setter comparison](../.analysis/enemy-g99/delay-case-2.log) ·
+[Duplicated operand pop](../.analysis/enemy-g99/inline-clock-controls.txt) ·
+[Recovered positioned arm](../.analysis/enemy-g99/delay-proof.log) ·
+[Ordinary-byte losses](../.analysis/enemy-g99/clock-tag-loss.txt).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
