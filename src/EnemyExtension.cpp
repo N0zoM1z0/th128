@@ -1,3 +1,4 @@
+#include "EclVmHelpers.hpp"
 #include "SceneSecondaryDraw.hpp"
 #include "EnemyExtension.hpp"
 #include "EnemyFrame.hpp"
@@ -2708,7 +2709,7 @@ case 0x265:
         boss = g_EnemyExtensionManager->bosses[i];
         reinterpret_cast<LfaEclVm *>(boss)->Reset();
         boss = g_EnemyExtensionManager->bosses[i];
-        boss->JumpToSub(ExtensionInterrupts(boss)[slot].hpSub);
+        reinterpret_cast<EclVm *>(boss)->JumpToSub(ExtensionInterrupts(boss)[slot].hpSub);
     }
     break;
 }

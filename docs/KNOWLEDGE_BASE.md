@@ -27749,6 +27749,21 @@ not the ordinary dispatcher bytes.
 [Provider controls](../.analysis/enemy-g27/jump-provider.log) ·
 [Caller comparison](../.analysis/enemy-g27/windows-first.log).
 
+Dispatch now calls the existing `EclVm::JumpToSub` through the matching VM
+view, rather than the parallel `EclRunVm` implementation. This binds the
+28 B jump body to the real `SptResourceInf::FindSub`; the complete 133 B
+finder matches in this link. At Dispatch `+0x44B1`, only that call identity
+changes. Its full **18,784 B**, the other **837** fields, both tables and
+ordinary branches retain baseline parity. The jump still takes the name
+in EAX rather than ECX. Scoped replay covers eight contexts, and all ten
+exact consumers pass. The complete shoot, EX, cancel and nine laser
+frontier bodies also retain parity with their respective preimages. No
+new exact credit.
+[Call identity and provider](../.analysis/enemy-g100/jump-verified.log) ·
+[Exact consumers](../.analysis/enemy-g100/jump-exact-scope.log) ·
+[Bullet peers](../.analysis/enemy-g100/jump-bullet-parity.log) ·
+[Laser peers](../.analysis/enemy-g100/laser-compare-check.log).
+
 The line-origin variants using the curve, special or infinite provider
 still load indexed depth before the command copy and lose positioned
 fields elsewhere. Reading `0x1C8`'s Y as binary32 restores its source type
@@ -27831,7 +27846,11 @@ field map and both tables and matches the whole delay arm at its original
 position. It still loses ordinary matches in `0x100/0x118`, `0x12C/0x12E`,
 `0x13C/0x13D`, and `0x266`. Restoring `0x266` in a control moves the loss
 to `0x25B`. Keep the source unchanged until those regressions are resolved.
-This is a matched case slice, not an independent exact owner.
+Reusing one signed cursor through a reference to `stack.sp` reduces the
+losses from 34 to 23 ordinary bytes and preserves the delay and field
+map, still short of a source checkpoint. This is a matched case slice,
+not an independent exact owner.
+[Cursor follow-up](../.analysis/enemy-g100/pop-ref-delta.log) ·
 [Setter comparison](../.analysis/enemy-g99/delay-case-2.log) ·
 [Duplicated operand pop](../.analysis/enemy-g99/inline-clock-controls.txt) ·
 [Recovered positioned arm](../.analysis/enemy-g99/delay-proof.log) ·

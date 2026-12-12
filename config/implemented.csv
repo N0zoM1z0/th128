@@ -1741,7 +1741,7 @@ th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunContext::Run
 th128::EclRunStack::Push
 th128::EclRunVec2::FromAngle
-th128::EclRunVm::JumpToSub
+EclVm::JumpToSub
 th128::EclRunVm::RunAllContexts
 th128::EclRunVm::SpawnAsyncContext
 th128::EclRunVmArgs::GetIntArg
