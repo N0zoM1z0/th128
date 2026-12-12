@@ -193,7 +193,13 @@ with direct comparisons.
 byte-checked 234 B prefix and both binding callees intact. Registration
 ABIs and result publication still differ. In the registered dialogue
 link the factory is **208 B**, with state in EAX but flags pruned.
-[Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls).
+In a private five-caller link, using `&managerNode` directly for world-head
+insertion restores EBX/stack-result/`RET 4` and the complete screen-effect,
+spatial-effect and player-indicator factories. Next: replay the affected
+`AnmVmScript.cpp` exact scope and cold-build both caller primaries before
+keeping that one-line change or promoting the callers.
+[Factory context proof](KNOWLEDGE_BASE.md#the-gui-factory-graph-restores-both-vm-binding-calls) ·
+[Recovered world-head ABI](KNOWLEDGE_BASE.md#the-embedded-node-receiver-restores-the-world-head-call-abi).
 Its parent `gui-calc` (`src/GuiCalc.cpp`, `GuiCalcRegistered`) is now
 **5,438/5,438 B**, with **63/87** positioned fields and the aligned
 `0x54` frame. Preserve the positioned 557 B countdown/absent-boss window

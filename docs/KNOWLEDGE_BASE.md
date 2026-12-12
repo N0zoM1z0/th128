@@ -24254,10 +24254,49 @@ factories, and `CreateIndicatorVm`. The complete 93 B candidates and their
 one binding agree across the two links. Both still pass the result buffer
 in EAX and the VM in EDI, rather than the target's stack buffer and EBX.
 The target's 119 B body also retains the conditional node-link block after
-clearing the new node. Exposing the additional real enemy callers alone
-therefore does not recover the body or ABI; the full five-caller joined
-context is not yet proved. [Target head](../.analysis/anm-factory-g69/world-head-target.txt) ·
-[Complete cross-context proof](../.analysis/anm-factory-g69/head-proof.log).
+clearing the new node. [Target head](../.analysis/anm-factory-g69/world-head-target.txt) ·
+[Separate-context proof](../.analysis/anm-factory-g69/head-proof.log).
+
+#### The embedded-node receiver restores the world-head call ABI
+
+JP 1.00a / VC10 RTM `/GL`, `RegisterWorldVmAtHead` (`0x00466DE0`): a
+single scratch link now contains all five attested callers from
+`AnmResource.cpp`, `EnemyExtension.cpp`, and `PlayerOptions.cpp`. The
+unchanged source still emits the same **93 B** and sole manager field;
+joining the real callers does not by itself restore the interface.
+
+Passing `&managerNode` directly to `InsertAnmVmNodeAfter` rather than
+passing the local `node` alias changes the result. The **113 B** candidate
+uses the target's EBX receiver, stack result pointer and `RET 4`, restores
+the conditional link block, and differs in only two register operand bytes
+in its first 64 B after the positioned manager field. Naming the increment
+result separately reaches **119 B** and extends that window to 70 B, but
+still schedules the counter guard and publication differently. Matching
+extent is not sufficient; keep the simpler receiver expression for replay.
+
+Both private variants reproduce the complete **201 B** screen effect,
+**225 B** spatial effect and **175 B** player indicator factory, including
+all 36 positioned fields and raw bytes. Each now pushes the hidden result
+and passes the VM in EBX. Both script-binding bodies remain exact in the
+same link; `CreateVm` and `SpawnChildVm` still differ (359/364 B and
+268/266 B). This is a source-backed ABI recovery, not three accepted
+matches: the controls kept `AnmResource.cpp` primary and used a private
+`AnmVmScript.cpp` variant. Cold-build the two caller primaries and verify
+all **171** affected exact units in **65** contexts before retaining the
+one-line change or promoting the three callers. The existing
+`EnemyExtension` primary also reproduces all three in a scratch replay.
+A scoped smoke covers **42** existing exact units: 41 passed from the
+scratch TU, and `transition-step-int` passed after compiling the same edit
+at the canonical source path. Its anonymous-namespace key changes under
+both alternate scratch paths. Use the canonical source path for the full
+replay. No maintained source or ledger change yet.
+[Joined callsites](../.analysis/anm-head-g84/join-proof.log) ·
+[Whole caller proofs](../.analysis/anm-head-g84/recovered-callers.log) ·
+[Provider comparison](../.analysis/anm-head-g84/provider-scope.log) ·
+[Four target counter paths](../.analysis/anm-head-g84/target-counter-neighbors.log) ·
+[Existing enemy primary trial](../.analysis/anm-head-g84/existing-enemy-context.log) ·
+[First consumer replay](../.analysis/anm-head-g84/consumer-smoke.log) ·
+[Canonical-path integer replay](../.analysis/anm-head-g84/consumer-canonical.log).
 
 ### Pause Tick owns two tables and the replay-name state machine
 
