@@ -26,7 +26,7 @@ selected by the maintained recipes; the maintained ECL caller is
 
 ## Current owner: enemy extension dispatch (`0x00417FF0`)
 
-`enemy-extension-dispatch` is **18,784 B**, with **423/838** positioned
+`enemy-extension-dispatch` is **18,784 B**, with **425/838** positioned
 fields and **75/155** positioned main switch entries. The maintained
 animation change matches the full **46 B / three-field** `0x113` at
 `+0xF88` and realigns `0x10D`, `0x112`, and `0x114`. The camera helper
@@ -53,11 +53,13 @@ rebased branch bytes. Fix the preceding motion widths before tuning
 this region.
 [Steering proof](KNOWLEDGE_BASE.md#the-current-steering-arm-needs-only-the-five-receiver-reloads-and-placement) ·
 [Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).
-`0x12C/12E` now matches all **181 B / four fields** at `+0x10A1`, while
-`0x13C/13D` has seven ordinary differences. All previously matched spawn,
-laser, animation and delay windows are preserved.
-[Motion publication proof](KNOWLEDGE_BASE.md#the-two-axis-motion-publication-matches-at-its-target-position).
-`0x265` still passes the name in EAX rather than ECX.
+Both `0x12C/12E` (**181 B / four fields** at `+0x10A1`) and
+`0x12D/12F` (**307 B / 13 fields** at `+0x11CD`) match in place.
+Keep both duration reads in `0x12D`; operand resolution can pop the stack.
+`0x145/146` still needs the tangent and goal publication schedule.
+`0x13C/13D` has seven ordinary differences; `0x265` has three reversed
+boss-read SIBs in addition to the final jump's EAX/ECX argument mismatch.
+[Motion transition proof](KNOWLEDGE_BASE.md#the-regular-motion-transition-matches-its-full-307-bytes).
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
@@ -65,7 +67,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-[Cold comparison and affected scope](../.analysis/enemy-dispatch-g152/cold.log) ·
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g153/cold.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
 [Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).

@@ -29455,6 +29455,31 @@ All ten affected exact units pass, and private Bullet EX retains all
 [Laser balance controls](../.analysis/enemy-dispatch-g152/motion-laser-balance.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g152/bullet-peer.log).
 
+#### The regular motion transition matches its full 307 bytes
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: capture the
+VM for the second float read in `0x12D/12F`. This recovers its EAX
+context load and the EDX/EAX/ECX lanes for the two default tangents,
+initial position, and goal. The **307 B and 13 linked fields** all agree
+at `+0x11CD`, including both distinct duration reads. The two default-X
+fields at `+0x123D` and `+0x1257` move into place; the 18,784 B owner has
+**425/838** positioned fields and the same two tables.
+
+This alone exchanges the special laser's moving X operands. Use the
+existing moving-point helper again and stage the infinite laser's fixed
+X before binding its other lanes; together they preserve all checked
+windows, including `0x12C`, the laser peers, and the line depth field.
+Outside `0x12D`, only three ordinary bytes change: the boss-read SIBs
+at `0x265+0x2E/5A/67`. They reverse base/index order without changing
+address arithmetic; the final jump argument ABI still differs. All ten
+scoped exact units and the private EX parity check pass. The strict
+Dispatch Oracle still rejects the complete field set.
+
+[Cold owner and affected scope](../.analysis/enemy-dispatch-g153/cold.log) ·
+[Private field and window proof](../.analysis/enemy-dispatch-g153/axis-transition-verified.log) ·
+[Laser balance controls](../.analysis/enemy-dispatch-g153/transition-balance.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g153/bullet-peer.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

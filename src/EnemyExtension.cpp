@@ -591,10 +591,7 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
     }
     else
     {
-        const float worldX = enemy.shooterOffsets[id].x + enemy.current.pos.x;
-        const CoreFloat3 &origin = enemy.current.pos;
-        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const EnemyShooterPosition point = {worldX, offset.y + origin.y, offset.z + origin.z};
+        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
         memcpy(&packet.start, &point, sizeof(point));
     }
 }
@@ -604,10 +601,11 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
+        const float fixedX = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            offset.x + origin.x,
+            fixedX,
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -1317,7 +1315,8 @@ case 0x12f:
     CoreMotionState *motion = instruction->opcode == 0x12d ? &relative : &absolute;
     AnmVmVectorTransition *transition = instruction->opcode == 0x12d ? &relativePosition : &absolutePosition;
     const float x = vm->activeContext->GetFloatArg(2);
-    const float y = vm->activeContext->GetFloatArg(3);
+    EclRunVm *const yArgs = vm;
+    const float y = yArgs->activeContext->GetFloatArg(3);
     if (ReadEnemyIntArg(0, this) <= 0)
     {
         transition->duration = 0;
