@@ -49,9 +49,12 @@ ordinary differences; the private **104 B** exact `0x114` control still
 regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`
 is uniformly 16 B early: all 162 linked fields agree after rebasing.
 `0x141/143` pairs cleanly apart from five missing EAX reloads and two
-rebased branch bytes. Fix the preceding motion widths before tuning
-this region.
+rebased branch bytes. Two more reloads are missing in `0x135/137`; the
+`0x138/139` width is a four-byte cone handoff minus one missing reload.
+All 14 and 32 fields respectively pair after rebasing. Fix the preceding
+motion widths before tuning this region.
 [Steering proof](KNOWLEDGE_BASE.md#the-current-steering-arm-needs-only-the-five-receiver-reloads-and-placement) ·
+[Orbit and cone proof](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).
 Both `0x12C/12E` (**181 B / four fields** at `+0x10A1`) and
 `0x12D/12F` (**307 B / 13 fields** at `+0x11CD`) match in place.

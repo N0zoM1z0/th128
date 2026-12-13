@@ -29509,6 +29509,30 @@ private Bullet EX remains unchanged. Dispatch stays a frontier.
 [Register allocation trace](../.analysis/enemy-dispatch-g154/hermite-register-proof.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g154/bullet-peer.log).
 
+#### Orbit and cone widths depend on the same missing setter reload
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: the current
+`0x135/137` is **460/464 B**, two bytes early. Pair the duration stores
+and receiver moves (scheduled in opposite order), then account for the
+two missing inter-setter `MOV EAX` instructions at case `+0x149/+0x187`.
+All **14 linked fields** and branch edges pair. The four missing bytes
+explain the arm's width, but the paired code still has 30 ordinary byte
+differences, mainly the two endpoint publication schedules.
+
+The current `0x138/139` is **648/646 B**, 24 bytes early. Its net two
+extra bytes are a **four-byte `FST`** at `+0x172` to carry the separate
+cone result, minus the two-byte inter-setter reload at target `+0x250`.
+Pairing the remaining instructions validates **all 32 linked fields**
+and every branch edge. Apart from the checked exit byte, only five
+float stack displacements remain (`+0x28` versus `+0x18`). Updating the
+input angle in place removes the `FST` but gives **644 B**, not 646 B:
+the reload is still missing and one other positioned field is lost.
+Do not use the two surplus bytes to compensate the upstream deficit.
+
+[Orbit pairing](../.analysis/enemy-dispatch-g157/orbit-receiver-proof.log) ·
+[Cone pairing](../.analysis/enemy-dispatch-g157/steering-cone-proof.log) ·
+[Private controls](../.analysis/enemy-dispatch-g157/motion-scratch.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
