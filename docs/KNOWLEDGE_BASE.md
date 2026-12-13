@@ -602,6 +602,13 @@ elapsed value do not prevent that merge.
 [Fast-arm branch and capture controls](../.analysis/anm-update-g115/layout.log) ·
 [Split natural arms](../.analysis/anm-update-g114/timer-copy-split.log).
 
+Using the local elapsed value for integer conversion keeps both call
+identities but adds a stack rounding store and publishes the member
+from x87, giving **100 B** instead of 97. Reading back the member
+following a bytewise publication still folds the tails to **78 B**.
+All controls leave the exact Increment owner intact.
+[Fast-arm instruction and field comparison](../.analysis/anm-update-g133/timer-proof.log).
+
 Changing only the conditional jump to a typed record recovers several
 post-script x87 operations but breaks the **3,504 B** positioned window.
 Moving the ordinary advance into both opcode 48 arms recovers the whole
@@ -28726,6 +28733,17 @@ last-operand decode has recovered that join so far.
 [Target and candidate branches](../.analysis/enemy-dispatch-g132/spawn-last-shared.log) ·
 [Shared packet controls](../.analysis/enemy-dispatch-g132/shared-fixed-deltas.log) ·
 [Decoder helper controls](../.analysis/enemy-dispatch-g132/tail-deltas.log).
+
+A fresh relink of the checked-cursor control reproduces the full
+18,784-byte owner and 838 fields. Using a signed, float-indexed depth
+address is byte-neutral. Moving the command copy into the line start
+helper leaves `0x25A` unchanged yet loses exactly 20 ordinary matches in
+`0x25B+0xB1..+0xC4`, with no other change to the owner or its tables.
+Binding one shooter reference instead moves the line case to **422 B**
+and regresses to **181/838** positioned fields. These are not ways to
+restore copy-before-depth-index order without losing the laser peers.
+[Whole-owner control](../.analysis/enemy-dispatch-g134/depth-parity.log) ·
+[Isolated infinite-arm delta](../.analysis/enemy-dispatch-g134/copy-isolation.log).
 
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
