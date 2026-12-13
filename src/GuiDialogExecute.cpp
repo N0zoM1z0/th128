@@ -335,7 +335,8 @@ int GuiDialogScriptState::ExecuteScript() {
                     custom = strchr(spacing, ',') + 1;
                     customId = &dialog.vmIds[8];
                 } else {
-                    const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
+                    const unsigned int &alignedWidth = (strlen(text) * 10) & ~15u;
+                    const float width = (float)alignedWidth - 16.0f;
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));

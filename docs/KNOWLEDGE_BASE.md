@@ -25712,6 +25712,39 @@ accepted exact unit depends on the changed source.
 [Consumer parity](../.analysis/gui-dialog-g62/consumer-parity.log) ·
 [Scoped strict comparisons](../.analysis/gui-dialog-g62/cold-scope.log).
 
+#### The second rich-text width controls the position and clear tails
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogRegistered`: bind the
+second plain line's aligned pixel count to `const unsigned int &` before
+converting to float. The width calculation still uses the same mask and
+x87 rounding. The temporary changes register allocation: the **125 B /
+six-field** position-update suffix of `0x11` (`+0x9E3..+0xA60`) and the
+**57 B / five-field** `0x12` clear arm now pair after resolving each jump
+to the same record latch. In particular the position snapshot loads
+X/Y/Z into EDX/EAX/ECX, and the clear arm passes its four IDs in
+EAX/ECX/EDX/EAX. The 954 B choice, 1,043 B speaker, and 187 B wait
+windows retain all bytes and bindings relative to the previous candidate.
+
+The owner remains **6,208/6,204 B** with all 322 field identities and four
+tables. Two destinations move one byte later because the player-portrait
+entry uses the target's six-byte load of `g_DialogPlayerPortrait` into ECX
+instead of a five-byte load into EAX. The entry is one byte late, so this
+costs one positioned field (**142 → 141**); `0x01` still needs the
+four-argument factory ABI. Of **108** changed ordinary bytes, **32** gain
+a target match and **14** lose one. The exact **342 B / 24-field** replay
+end passes cold; result-screen, menu-capture and Calc bytes and bindings
+are unchanged. The full executor still fails its extent gate.
+
+Binding only the first line's width, or using an inline reference helper
+for both lines, does not restore the tails. Naming the flags and effect
+inputs is neutral for the effect prelude. Capturing the parsed custom
+text in a record or holding its color by reference grows the owner to
+6,220 B. The custom-draw schedule and fourth blank's string push remain
+open; neither is explained by the aligned pixel count.
+[Attested target](../.analysis/gui-dialog-g225/target-gui.log) ·
+[Cold window and peer verification](../.analysis/gui-dialog-g225/width-cold.log) ·
+[Width and capture controls](../.analysis/gui-dialog-g225/score.log).
+
 ### Dialogue base expressions count down in memory
 
 JP 1.00a / VC10 RTM `/GL`, executor opcode `0x0E`, mode 0: advance

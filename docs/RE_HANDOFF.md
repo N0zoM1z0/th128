@@ -205,10 +205,12 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   cursor check without disturbing the recovered cancel mask. The canonical
   XY polar and EX initial-speed leaves are separate exact owners.
   [Line and aim findings](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi).
-- **`gui-dialog-execute-script`: 6,208/6,204 B**, including a 954 B positioned
-  slice. The 273 B third-speaker arm `0x09` now pairs in full and closes
-  a **1,043 B / 54-field** region at `+0x0BF5..+0x1008`, six bytes late.
-  Fix the portrait factory ABI and widths before that region; don't pad
+- **`gui-dialog-execute-script`: 6,208/6,204 B, 141 of 322 fields positioned.**
+  Keep the 954 B choice slice, 1,043 B rebased speaker region and the
+  new **125 B rich-text position tail / 57 B clear arm**, which pair after
+  rebasing the latch jumps. The second line's width reference restores
+  their register assignment but moves one already-late portrait field.
+  Fix the portrait factory ABI and widths before the speaker region; don't pad
   the face loop to compensate. The `0x0E` mode-1 script push now precedes
   the parent address in its 323 B arm; ECX/EDX and stack-slot differences
   remain. In `0x15`, C2's depth-first block reorder moves the shared replay
@@ -220,6 +222,7 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   three restores too early; the exact menu factory keeps its return address
   live across release. **`gui-calc`: 5,442/5,438 B, 14 positioned.**
   Continue with world-to-UI reads and marker lookup.
+  [Rich-text tails](KNOWLEDGE_BASE.md#the-second-rich-text-width-controls-the-position-and-clear-tails) ·
   [Portrait transfer](KNOWLEDGE_BASE.md#alternate-portrait-a-pushes-the-script-before-forming-the-parent-address) ·
   [Factory ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness) ·
   [Replay layout](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update).
