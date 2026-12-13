@@ -29710,6 +29710,18 @@ not change the arm. No source change.
 [Allocation timeline](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt) ·
 [Traced link parity](../.analysis/enemy-dispatch-g149/trace-parity.log).
 
+In a current Dispatch relink, copying the ID through the animation
+array's byte view changes the hidden return slot but still reuses the
+saved delete pointer. With the raw layer the arm is **213/210 B**; with
+`layer + 7` captured before script resolution it is **217/210 B**. A byte
+view for deletion or an unsigned index for publication leaves the biased
+control at **215/210 B** with the same pointer spill before the delete.
+The slot-specific finalizer taking the published pointer also gives 217 B.
+Neither separating the source address forms nor changing the output copy
+makes the post-factory address independent. Keep the maintained arm.
+[Whole-owner controls](../.analysis/enemy-dispatch-g209/allocation-trial.log) ·
+[Allocation and publication instructions](../.analysis/enemy-dispatch-g209/allocation-pairs.log).
+
 #### The line depth field is positioned without losing any laser peer
 
 JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: use the
