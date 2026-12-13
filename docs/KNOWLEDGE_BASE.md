@@ -29173,6 +29173,41 @@ originally chose them.
 [Transition controls](../.analysis/enemy-dispatch-g143/transition-controls.log) ·
 [Whole-owner deltas](../.analysis/enemy-dispatch-g143/final-rank.log).
 
+### The Dispatch animation cluster realigns but trades a spawn byte for a laser schedule
+
+JP 1.00a `EnemyExtensionData::Dispatch` (`0x00417FF0`), VC10 RTM `/GL`,
+private relinks of `d66a07f`. Publishing the scalar `CreateIndicatorVm`
+ID with its script/resource binding in one inline helper, taking the
+interrupt as a signed short, and naming the discarded `0x110` factory
+result puts `0x114`, `0x10D`, `0x112` and `0x113` at their target entries.
+The complete 18,784 B extent and 838 decoded fields remain; 15 additional
+fields are positioned (422/838, none lost), and main switch entries rise
+from 72 to 75/155. External field identities and their order are unchanged.
+
+`0x113` agrees for all **46 B and three bound fields**. `0x114` still has
+six ordinary differences: the returned ID, script and resource loads
+use EAX/ECX/EDX instead of ECX/EDX/EAX, reflected in the three stores.
+`0x112` still has two differences in 97 B: the LEA base/index encoding
+and the backward jump to the animation finalizer. It is not enough to
+fix the lengths independently; the scalar-ID control without the binding
+helper compacts the manager load in `0x112` and displaces `0x113` by 1 B.
+
+The first 422-field link reverses the stack-pop SIB in `0x104` at `+0xAF`
+and the fixed-origin X loads in `0x1F5`. Naming both the active context
+and raw operand in `0x104` recovers those bytes, but reverses the fixed
+X `FLD`/`FADD` offsets in the **394 B `0x266`** arm instead (`+0x65/66`
+and `+0x6E/6F`). Reordering the source X addition or permuting the
+binding helper arguments does not fix the tradeoff. Changing the shared
+pop to a typed read alone also changes the camera spawn; computing a
+named pop offset before updating `sp` grows the absolute spawn by 48 B.
+Keep the maintained source until one link preserves all three windows.
+These are diagnostic case proofs, not new exact-function credit.
+
+[Field replay and whole-candidate delta](../.analysis/enemy-dispatch-g144/paired-proof.log) ·
+[Animation controls](../.analysis/enemy-dispatch-g144/metadata-controls.log) ·
+[Laser controls](../.analysis/enemy-dispatch-g144/special-controls.log) ·
+[Pop controls](../.analysis/enemy-dispatch-g144/pop-controls.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

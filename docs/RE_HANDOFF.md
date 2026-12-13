@@ -38,6 +38,14 @@ Neither preserves all of the nearby matched cases. Do not repeat the
 constructor or copy-spelling controls. Keep the spawn join and preserve the
 three laser windows. `0x265` still passes the name in EAX rather than ECX.
 
+The best private animation link restores the **46 B** `0x113` case with
+all three bindings at the original position, and aligns `0x114`/`0x112`
+(6/2 ordinary differences). It gains 15 positioned fields, but restoring
+the `0x104` stack-pop SIB leaves the `0x266` fixed-X x87 operands reversed.
+Do not promote it until the protected windows all pass together.
+[Animation case proof](../.analysis/enemy-dispatch-g144/paired-proof.log) ·
+[Source and failed controls](KNOWLEDGE_BASE.md#the-dispatch-animation-cluster-realigns-but-trades-a-spawn-byte-for-a-laser-schedule).
+
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 # Only if missing or stale, then compare again:
