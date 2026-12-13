@@ -3537,6 +3537,28 @@ interleave. Keep the aggregate copy.
 [Instruction pair](../.analysis/enemy-frame-g214/factory-pair.txt) ·
 [Copy scheduling controls](../.analysis/enemy-frame-g214/factory-lanes.log).
 
+### The named parent position restores the attachment's X add
+
+JP 1.00a / VC10 RTM `/GL`, primary `enemy-frame-update`: bind the resolved
+parent's `secondaryPosition` once. This restores `FLD` from the attachment
+scratch and `FADD` from the parent's X, with no other ordinary changes
+across the 4,596 B owner. The **42 B** parent translation pairs after
+rebasing except for six stack operands, at `ESP+0x28/2C/30` instead of
+`+0x50/54/58`. All 135 field identities and the 65 positioned fields
+survive. Those same nine bytes are the only changes in the primary link's
+65,488 mapped `.text` bytes; all public addresses and PE relocation sites
+are unchanged. The cold Adapter and five receipt-checked relinks pass
+all nine affected exact owners. Update still fails the extent gate.
+
+Capturing the parent index separately is not a substitute: it changes
+the child ID cursor from the target's parent-based address to an ID-based
+address, shrinks the owner by 11 B, and gains one unrelated field by
+placement. Changing the X operation from compound to simple assignment
+without naming the position is byte-neutral.
+[Cold owner and same-link peers](../.analysis/enemy-frame-g214/parent-cold.log) ·
+[Whole `.text` comparison](../.analysis/enemy-frame-g214/parent-image.log) ·
+[Parent index comparison](../.analysis/enemy-frame-g214/attachment-parent-pair.txt).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`

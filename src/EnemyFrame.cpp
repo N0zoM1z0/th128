@@ -262,9 +262,10 @@ int EnemyFrameData::Update() {
             positionScratch.z = origin.z + offset.z;
             if (animationParents[i] >= 0) {
                 AnmVm *parent = ResolveAnimation(animations[animationParents[i]]);
-                positionScratch.x += parent->secondaryPosition.x;
-                positionScratch.y = parent->secondaryPosition.y + positionScratch.y;
-                positionScratch.z = parent->secondaryPosition.z + positionScratch.z;
+                const ZunVec3 &secondary = parent->secondaryPosition;
+                positionScratch.x += secondary.x;
+                positionScratch.y = secondary.y + positionScratch.y;
+                positionScratch.z = secondary.z + positionScratch.z;
             }
             child->position.x = (float)((double)positionScratch.x + 128.0 + 192.0);
             child->position.y = (float)((double)positionScratch.y + 16.0);

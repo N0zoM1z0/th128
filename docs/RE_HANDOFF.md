@@ -145,10 +145,12 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 
 - **`enemy-frame-update`: 4,596/4,609 B in the cold primary link.** All
   135 field identities resolve, 65 at target positions. The by-value heading
-  publisher restores both float stores before the VM lookup. The animation
-  path still reloads the ID receiver, and the mesh scratch slots differ.
-  Keep the `0x54` frame: the mesh control with the right extent widens it
-  to `0x5C`. Compare in the primary `enemy-frame-update` recipe.
+  publisher restores both float stores before the VM lookup. Binding the
+  parent's secondary position restores the X add; that 42 B translation
+  still has six wrong scratch displacements. The animation path reloads
+  the ID receiver, and the mesh scratch slots differ. Keep the `0x54`
+  frame: the mesh control with the right extent widens it to `0x5C`.
+  Compare in the primary `enemy-frame-update` recipe.
   [Heading and scratch evidence](KNOWLEDGE_BASE.md#a-by-value-heading-publisher-keeps-the-targets-two-float-rounds).
 - **`anm-vm-transition-angle`: 597 B / 8 of 19 positioned fields.**
   Retain the expiry spill at `+0x27`. Its packed-basis control recovers
