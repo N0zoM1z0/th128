@@ -70,6 +70,15 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 | `ecl-run-main`, `ecl-run-call-sub` | `Run` is **7,125/7,453 B**. Its aligned target `0x130` frame remains unresolved. The scalar/easing edge contributes 1,635 of Run's 1,787 alignment score. The Dispatch-rooted graph propagates alignment through the 155 B scheduler into Run but does not count the target's virtual reentry path. [Reentry path and constructor lead](KNOWLEDGE_BASE.md#the-six-scheduler-call-sites-do-not-move-alignment-into-run). The private opcode-56 checked-word path recovers both `IDIV` and both opcode-42 push edges, but the divisor is in ESI and opcode 72 regresses. Opcode 86's binary32 Y spill is recoverable, but changes other arms while leaving EBP homes. Preserve the scheduler/async context and `CallSub`'s 208 B rebased suffix. [Division proof](KNOWLEDGE_BASE.md#both-ecl-division-paths-enter-opcode-42s-integer-push) · [Spill and async controls](KNOWLEDGE_BASE.md#ecl-opcode-86-recovers-the-float-spill-without-fixing-alignment). |
 | `gui-dialog-execute-script`, `gui-calc` | Executor **6,208/6,204 B**, including a positioned **954 B** slice; replay-end is a separate exact **342 B** owner. Calc **5,442/5,438 B**, **14 positioned**. Restore the world-to-UI manager reads and marker lookup without regressing the executor or inventing a factory result ABI. [Portrait ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness). |
 
+**ECL construction lead:** the private spawn-rooted actor constructor
+(`0x00415A70`) is **1,091 B / 15 positioned roles**, with **32 ordinary
+byte differences** confined to the hitbox/drop initialization schedule.
+Spawn still compares at **636 B**. The real context constructor and lookup
+match, and the reset clears duration, not mode. To test the reentry graph,
+join the six-slot actor vtable, including the deleting destructor, rather
+than counting the private constructor's placeholder virtuals.
+[Constructor proof](KNOWLEDGE_BASE.md#the-real-spawn-caller-preserves-the-actor-constructor-abi).
+
 Use the [source map](ARCHITECTURE.md) to find owners and the
 [knowledge base](KNOWLEDGE_BASE.md) for older experiments. Historical
 sizes and receipts there are not current acceptance claims.

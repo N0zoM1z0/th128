@@ -2845,6 +2845,48 @@ Frame join also preserves both Frame owners. No substitution is adopted.
 [ECL parity](../.analysis/enemy-frame-g62/ecl-shared-rotation-full-parity.log) ·
 [Real Frame join](../.analysis/enemy-frame-g62/ecl-shared-rotation-frame.diff).
 
+### The real spawn caller preserves the actor constructor ABI
+
+TH128 JP v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: a private typed
+constructor at `0x00415A70` keeps **1,091 B** and all **15 positioned
+linkage roles** under `SpawnEnemy`, which still strictly compares at
+**636 B / 13 fields**, including the switch tail. The allocator now calls
+the constructor body, not the spawn probe's placeholder. It retains the
+ESI receiver, stack name argument, and `RET 4`. The maintained `EclRunContext`
+constructor and resource lookup reproduce **116 B** and **133 B** in
+this link. The VM reset port reproduces **124 B** only when it clears
+interpolator **duration** at actor `+0x104C + i*0x2C`; clearing mode moves
+all eight destinations four bytes later.
+
+All **32 ordinary byte differences** are in `+0x176..+0x19C`. The target
+schedules the hitbox zero-fill's `PUSH 0x34`, receiver `LEA`, and `PUSH 0`
+18, six, and six bytes later respectively among the four `24.0f` stores.
+Moving the independent list/default stores in the old draft does not fix
+this. Indexed and chained initialization keep 1,091 B without improving
+parity; using the maintained drop-reset order inline produces 1,098 B
+and moves three fields. The **678 B** suffix from
+`+0x19D` holds in the best spawn-rooted control. In C2's scheduling
+DAG, the first zero-fill push has priority **16** against the four
+stores' **14/13/12/11**, with no store-to-push edge. The `LEA` waits on
+the `bossSlot` write via EDI reuse, not on an x87 store. The trace
+preserves **10,752 raw `.text` bytes / 94 HIGHLOW sites** against the
+identical-input plain link. This locates the candidate's lead; it does
+not establish the target's priority calculation.
+
+The attested tables have **six** slots, not five. The last entries at
+`0x004A26FC` and `0x004A2718` go to deleting destructors `0x00414630` and
+`0x00414B50`; the latter calls the independently exact body `0x00415EC0`.
+The control still uses a separate base view and placeholder hook and
+lifetime providers, so positioned vtable materializations do **not**
+prove either table or the ECL reentry graph. Join those six providers on
+the shared actor before testing `Run` alignment; don't change the virtual
+call into a direct edge. No maintained source or ledger changed.
+[Target tables](../.analysis/enemy-ctor-g137/base-table.txt) ·
+[Whole constructor delta](../.analysis/enemy-ctor-g137/joined-variants-delta.log) ·
+[Spawn and provider parity](../.analysis/enemy-ctor-g137/restored-duration-parity.log) ·
+[Scheduler DAG](../.analysis/enemy-ctor-g137/ctor-dag.log) ·
+[Trace parity](../.analysis/enemy-ctor-g137/ctor-trace-parity.log).
+
 ### CallSub builds the root frame before entering the operand loop
 
 JP TH128 v1.00a / VC10 RTM `/GL`: in `EclRunContext::CallSub`
