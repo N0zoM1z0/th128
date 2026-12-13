@@ -2742,15 +2742,18 @@ AnmVmUpdateAfterScript:
 
         if (parent != 0)
         {
+            const ZunVec3 &base = parent->position;
+            const ZunVec3 &alternate = parent->alternatePosition;
+            const ZunVec3 &secondary = parent->secondaryPosition;
             const ZunVec3 parentOffset = {
                 parent->alternatePosition.x + parent->secondaryPosition.x,
-                parent->secondaryPosition.y + parent->alternatePosition.y,
-                parent->secondaryPosition.z + parent->alternatePosition.z
+                secondary.y + alternate.y,
+                secondary.z + alternate.z
             };
             const ZunVec3 parentCenter = {
-                parentOffset.x + parent->position.x,
-                parent->position.y + parentOffset.y,
-                parent->position.z + parentOffset.z
+                parentOffset.x + base.x,
+                base.y + parentOffset.y,
+                base.z + parentOffset.z
             };
             center.x = center.x + parentCenter.x;
             center.y = parentCenter.y + center.y;

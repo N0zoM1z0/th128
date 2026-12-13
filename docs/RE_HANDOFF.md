@@ -57,9 +57,11 @@ match after rebasing; fix rewind placement and the one-byte accumulator
 XOR expansions in 61/62 before revisiting those slices. X texture scroll
 still loads the offset first rather than the rate. Do not touch the
 matched 124 B scroll suffix. Opcode 80's separate color-mask staging
-closes the **312 B / five-field** ring loop and tail at `+0x2EE2`; the
-center setup still has five x87 operand-order pairs to resolve.
-[Ring proof](KNOWLEDGE_BASE.md#staging-the-color-mask-closes-the-rings-vertex-loop-and-tail) ·
+closes the **312 B / five-field** ring loop and tail at `+0x2EE2`. The
+named parent position views restore **78 B** of the center setup; only
+two X operand-order pairs remain there. The arc still swaps the live
+vertex cursor and color registers.
+[Ring/center proof](KNOWLEDGE_BASE.md#separate-parent-position-views-recover-three-ring-center-adds) ·
 [Rebased opcode 102 and plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102) ·
 [Rewind layout](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule) ·
 [Scroll](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply).

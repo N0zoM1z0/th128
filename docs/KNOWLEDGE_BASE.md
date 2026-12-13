@@ -468,6 +468,31 @@ vertex loop. Keep the established center expressions for now.
 [Center setup instruction pair](../.analysis/anm-update-g210/ring-center-pair.txt) ·
 [Whole-owner center controls](../.analysis/anm-update-g210/ring-center-score.log).
 
+### Separate parent position views recover three ring center adds
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: bind the parent's base
+position and both offset vectors while keeping its X offset expression
+in the original member form. The Y/Z offset sums and the parent's final
+X sum now load in the target order. The **78 B** at `+0x2E40..+0x2E8E`
+match; the setup falls from 24 to 11 differing bytes. Only the VM's own
+center X and the final parent-to-center X joins still have reversed adds.
+
+The cold primary owner keeps **13,604 B**, all **460 fields**, both tables,
+and every previously matched window. There are 30 changed ordinary
+bytes, 28 now matching and none regressing. The other two changes were
+already wrong: both arc X adds recover their x87 operand order but still
+use ESI for the vertex cursor rather than EBX. Binding all parent axes
+uniformly reverses the already correct first X sum; binding the VM's own
+base instead loses 38 matching vertex-loop bytes. The 111 selected exact
+comparisons across 15 contexts pass. The complete Dispatch, Enemy Frame
+and Bullet EX frontier comparisons are unchanged. No whole-owner exact
+credit.
+[Cold Update](../.analysis/anm-update-g216/center-cold.log) ·
+[Scoped exact and peer results](../.analysis/anm-update-g216/center-scoped.log) ·
+[Bullet EX](../.analysis/anm-update-g216/bullet-peer.log) ·
+[Center and arc pairs](../.analysis/anm-update-g216/center-final-pair.txt) ·
+[Binding controls](../.analysis/anm-update-g216/center-compose.log).
+
 ### The texture scroll residual is only the first X multiply
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: the **136 B** two-axis
