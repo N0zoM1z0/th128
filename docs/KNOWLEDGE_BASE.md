@@ -2850,7 +2850,7 @@ Frame join also preserves both Frame owners. No substitution is adopted.
 TH128 JP v1.00a, VC10 RTM `/O2 /Ob1 /Oy- /GL`: a private typed
 constructor at `0x00415A70` keeps **1,091 B** and all **15 positioned
 linkage roles** under `SpawnEnemy`, which still strictly compares at
-**636 B / 13 fields**, including the switch tail. The allocator now calls
+**636 B / 14 fields**, including the switch tail. The allocator now calls
 the constructor body, not the spawn probe's placeholder. It retains the
 ESI receiver, stack name argument, and `RET 4`. The maintained `EclRunContext`
 constructor and resource lookup reproduce **116 B** and **133 B** in
@@ -2886,6 +2886,50 @@ call into a direct edge. No maintained source or ledger changed.
 [Spawn and provider parity](../.analysis/enemy-ctor-g137/restored-duration-parity.log) ·
 [Scheduler DAG](../.analysis/enemy-ctor-g137/ctor-dag.log) ·
 [Trace parity](../.analysis/enemy-ctor-g137/ctor-trace-parity.log).
+
+### Constructing the six-slot actor still leaves ECL Run incoming-aligned
+
+In the TH128 JP v1.00a / VC10 RTM LTCG diagnostic, `SpawnEnemy` now
+constructs the same `EnemyExtensionActor` whose first slot enters
+Dispatch. Both six-slot tables point to emitted bodies, not data
+anchors. Adding the available `EnemyFrameData::Update` also connects
+the spawn path to the scheduler. This matches the target's direct
+call at `0x00415180` to `0x00416160`, whose calls at `0x004164E1`
+and `0x004166D3` enter the scheduler. No virtual call was made direct.
+
+**Neither link changes Run.** The full Frame link adds a weight-two
+Frame edge into the scheduler; the latter still contributes its
+weight-five edge to Run. `CgNewDoubleAlignDecision` marks incoming
+alignment on both. Run stays **7,125 B / 180 fields**, with its
+`0x12C` frame, and the scheduler stays **155 B**, matching the
+previous Dispatch-rooted candidate in full. The graph still has no
+outgoing `Run → OnSubHook` edge, even though the hook's vtable is
+constructed. This rules out an absent constructor or absent Frame
+edge as the explanation in this link, not in the unseen original C2
+build. The trace and plain links agree throughout the reviewed owners,
+with the same **2,431 HIGHLOW sites**; only three raw `.text` bytes
+change, for compiler EH records and their unwind maps rebased by eight
+bytes without changing the action addresses.
+
+The typed spawn caller keeps **636 B / 14 fields** and both deleting
+destructors agree at **74 B / four fields** and **35 B / two fields**.
+The explicit registered-boss bitfield (or its equivalent byte test)
+restores the derived destructor's **344 B / nine fields**. A named
+`DropArea` reference retains the reset receiver in EDI, bringing the
+joined constructor back from 1,098 B to **1,091 B / 15 positioned
+roles**, with the same 32 ordinary byte differences. The two variable
+lvalue getters retain complete parity by role; the integer and float
+value getters are still **2,008/2,020 B** and **2,264/2,392 B**. The
+Frame link also grows Dispatch to **18,868 B / 840 fields**. Keep this
+join private; the graph result is not evidence to replace the maintained
+recipes or award exact credit.
+[Target spawn call](../.analysis/ecl-run-g138/target-spawn-frame.txt) ·
+[Owner and slot census](../.analysis/ecl-run-g138/dtor-forms-parity.log) ·
+[Deleting destructors](../.analysis/ecl-run-g138/dtor-forms-delta.log) ·
+[Lifetime peer parity](../.analysis/ecl-run-g138/lifetime-peer-parity.log) ·
+[Alignment graph](../.analysis/ecl-run-g138/g138-actor-frame-gdb.log) ·
+[Trace parity](../.analysis/ecl-run-g138/trace-delta-proof.log) ·
+[EH rebase](../.analysis/ecl-run-g138/trace-eh-proof.log).
 
 ### CallSub builds the root frame before entering the operand loop
 
