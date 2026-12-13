@@ -156,17 +156,18 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   Fix the portrait factory ABI and widths before that region; don't pad
   the face loop to compensate. The `0x0E` mode-1 script push now precedes
   the parent address in its 323 B arm; ECX/EDX and stack-slot differences
-  remain. A private link
-  expressing real menu-tail behavior restores the four-argument factory
-  ABI but regresses the separate exact 342 B replay-end owner; do not use
-  that wrapper. No nonzero flags were found among 129 direct calls. In the
-  separate 364 B factory link, shrink-wrapping inserts three restores too
-  early; the exact menu factory runs the same pass but keeps the return
-  address live across release. **`gui-calc`: 5,442/5,438 B, 14 positioned.**
+  remain. In `0x15`, C2's depth-first block reorder moves the shared replay
+  call after both score calls. Reversing guards and swapping loop syntax
+  cannot restore the target placement. Do not duplicate the replay exit.
+  The menu-tail wrapper restores the four-argument factory ABI but regresses
+  the exact 342 B replay-end owner. No nonzero flags were found among 129
+  direct calls. In the separate 364 B factory link, shrink-wrapping inserts
+  three restores too early; the exact menu factory keeps its return address
+  live across release. **`gui-calc`: 5,442/5,438 B, 14 positioned.**
   Continue with world-to-UI reads and marker lookup.
   [Portrait transfer](KNOWLEDGE_BASE.md#alternate-portrait-a-pushes-the-script-before-forming-the-parent-address) ·
   [Factory ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness) ·
-  [Register restores](KNOWLEDGE_BASE.md#createvms-early-register-restores-are-inserted-by-shrink-wrapping).
+  [Replay layout](KNOWLEDGE_BASE.md#dialogue-route-matches-isolate-replay-placement-and-the-clear-counter-update).
 
 Use the [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 for full evidence and rejected alternatives. Both candidate and target extents

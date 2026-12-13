@@ -26561,6 +26561,29 @@ link. Spelling all three calls separately gets the first to `+0x37` but
 leaves two extra calls. A normal-route-first branch still puts the shared
 call late (`+0x211`). Keep the shared call and the three verified windows.
 
+In the current **6,208 B / 322-field** link, read-only VC10 tracing puts
+one replay call before both score calls through `FgThreadDFOAndFreeDeadCode`.
+`FgChangeNextToDFOEx` at RVA `0x132000` moves that same call tuple after both
+score calls; the loop graph and final scheduler inherit the order. All
+four traced links preserve the whole dialogue contribution, its bindings
+and all 44 table destinations. Inverting the later mode guards moves the
+call another 104 bytes later (`+0x159C` to `+0x1604`), while explicitly
+splitting early and late exits gives one extra call. A `for` increment
+for the record latch changes no bytes; separate `continue` exits still
+leave two extra calls. These controls do not recover the target's single
+call at `+0x1396`. Determine whether the target's placement came from a
+later tail merge rather than trying more spellings of the pre-DFO goto.
+
+Staging the cap test before taking the counter address recovers an
+indexed memory compare and memory increment in the ending-route copy,
+but drops its intervening `LEA`. In the stage-16 copy it also materializes
+mode `1` in EDX and reuses it for `ADD [counter],EDX`, disturbing the
+already matched bonus suffix. No source change was kept.
+[DFO boundaries and link parity](../.analysis/gui-dialog-g203/route-trace-proof.log) ·
+[Stage-16 pair](../.analysis/gui-dialog-g203/route-pair.txt) ·
+[Counter and replay controls](../.analysis/gui-dialog-g203/trials.log) ·
+[Duplicated exits](../.analysis/gui-dialog-g203/trials4.log).
+
 The **14 target versus 12 candidate manager loads** are three missing at the
 first lookup in `0x0F`, `0x10`, `0x19`, plus one extra on the candidate's
 taken loop-back path at `+0x16C1` (`mov edi,[g_AnmManager]`). All other case
