@@ -459,6 +459,15 @@ exact-function credit.
 [Late staging controls](../.analysis/anm-update-g210/late-stage-score.log) ·
 [Arithmetic controls](../.analysis/anm-update-g210/flow-operand-score.log).
 
+In that cold context, applying the three-component addition directly
+when publishing the parent center is byte-neutral. Using a component
+accumulator to build either center or the parent offset adds 16 B to the
+owner and displaces fields. Staging only the own or parent X sum changes
+none of the 24 setup differences and loses eight bytes from the matched
+vertex loop. Keep the established center expressions for now.
+[Center setup instruction pair](../.analysis/anm-update-g210/ring-center-pair.txt) ·
+[Whole-owner center controls](../.analysis/anm-update-g210/ring-center-score.log).
+
 ### The texture scroll residual is only the first X multiply
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: the **136 B** two-axis
