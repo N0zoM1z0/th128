@@ -18514,6 +18514,18 @@ neutral; the two independent position sums still need attention.
 [Cold owner and peer proof](../.analysis/laser-line-g227/latch-cold.log) ·
 [Packet and latch controls](../.analysis/laser-line-g227/score.log).
 
+Forming the VM view after the resource and script inputs restores ESI
+for the VM and EDI for the script across reset. Combining that order with
+the byte writes produces a **77 B / three-call** exact-shaped reset,
+bind and latch tail, two bytes early. That **1,741 B / 13 positioned**
+control still loses the positioned reset call and regresses the packet
+window. Its 42 B rebind setup has the target width but reads the pool
+before the script index; the missing two bytes originate in the switch
+prefix, where the target subtracts from ECX and keeps the type in EAX.
+Fix those inputs rather than padding the recovered tail.
+[Receiver and flag ordering](../.analysis/laser-line-g227/receiver-pairs.log) ·
+[Rebased tail proof](../.analysis/laser-line-g227/receiver-proof.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
