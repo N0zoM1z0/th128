@@ -29822,6 +29822,59 @@ this proof: its second coordinate still lacks the explicit float spill
 before binary64 widening. [Nine-arm audit](../.analysis/ecl-g67/run-late-proof.log) ·
 [Squared-length residual](../.analysis/ecl-g67/run-late-arms.log).
 
+### Run's interpolation tail is short because of frame and loop encoding
+
+JP 1.00a / VC10 RTM `/GL`, `ecl-run-main`: in the current cold link,
+`Run` is **7,125/7,453 B** with 180 decoded fields and the same 93-byte
+selector. From the ordinary advance at `+0x1AE5`, the target tail is
+**219 B**, versus **198 B** at candidate `+0x19B2`. The gap is nine
+one-byte ESP-vs-EBP operand encodings, an eight-byte loop-entry jump
+and alignment sequence, and a four-byte expansion of the final JNE.
+The back edge needs −130 in a short encoding in the target but −124
+in the candidate. After accounting for those three causes, all 69 paired
+instructions, three linked roles and seven raw branches agree. Do not
+rewrite interpolation arithmetic or add padding to repair this span.
+The early `20` async-write arm likewise pairs all 52 B after following
+its two latch edges and replaying its three calls. The complete owner
+still fails the extent gate; the same cold link passes the exact
+constructor, async allocator and integer getter.
+[Exit proof](../.analysis/ecl-run-g190/exit-proof.log) ·
+[Opcode 20 proof](../.analysis/ecl-run-g190/rounding-proof.log) ·
+[Exact peers](../.analysis/ecl-run-g190/exact-siblings.log) ·
+[Cold link](../.analysis/ecl-run-g190/cold.log).
+
+Writing the tail as a count-down pointer loop makes the back edge long
+for the wrong reason: it expands the target's one memory `DEC` into a
+register reload, decrement, store and test. The Y-only snapshot trial
+places the loop header on a 16-byte boundary and emits the target's
+jump/`LEA` sequence even without rewriting the loop. The header sequence
+therefore depends on earlier placement, not the interpolation loop's
+source syntax. Neither form fixes the frame.
+[Loop and table coordinates](../.analysis/ecl-run-g194/loop-and-table-positions.log) ·
+[Count-down instruction delta](../.analysis/ecl-run-g194/counted-order.log).
+
+The opcode `86` rounding fix can be isolated without enlarging the
+frame. A bitwise binary32 snapshot of **Y only** before widening recovers
+all 22 instruction shapes, three call roles and the latch edge after
+mapping eight stack operands. This gives **70/78 B** at frame `0x12C`;
+using a two-lane vector instead gives **82/78 B** at `0x134`. The Y
+snapshot is not retained: it moves `72`'s status test into a different
+arm. A local `if` restores its status test but sends both outcomes to
+the wrong integer-push group. Explicit shared boolean labels duplicate
+other portions of `72`. Keep the rounded input separate from the
+unresolved tail sharing.
+[Round and widen proof](../.analysis/ecl-run-g190/rounding-proof.log) ·
+[Boolean destinations](../.analysis/ecl-run-g190/boolean-joins.log) ·
+[Scope deltas](../.analysis/ecl-run-g190/scope-deltas.log).
+
+In the same recipe, `CallSub` remains **680/677 B**. Five direct local
+address/root-write forms retain all five call coordinates, at
+`+0xE0/+0x12D/+0x149/+0x261/+0x280`. Separating literal and resolved
+integer operands grows the body to 686 B rather than recovering the
+prefix. Both `Run` tables and its complete candidate bytes after binding
+replay are unchanged in these controls.
+[Caller and helper comparisons](../.analysis/ecl-run-g192/callsub-results.log).
+
 For `Run`, spelling only the `61` tagged push inline restores its own
 183-byte arm (target 191 B), but makes `72` enter `68` on both outcomes.
 Routing `68` explicitly through that result moves the shared push into

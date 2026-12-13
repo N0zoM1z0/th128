@@ -122,9 +122,14 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   not change Run. C2's
   weight five is CFG loop depth, not five call sites; the loop spellings
   tested do not remove it. Keep the scheduler/async graph and 79/80/88 math
-  shapes; work on independent opcode residuals. `ecl-run-call-sub` keeps its
-  208 B rebased suffix; restoring the local-pointer helper worsens prefix
-  field placement. [Alignment trace](KNOWLEDGE_BASE.md#the-schedulers-weight-five-comes-from-cfg-loop-depth) ·
+  shapes. The **219 B** interpolation tail is short by **21 B** from
+  frame operands, its aligned entry and a widened back edge; its 69
+  instruction roles already pair. Capturing just Y rounds opcode 86
+  correctly but regresses opcode 72's shared boolean result. `ecl-run-call-sub`
+  keeps its 208 B rebased suffix; restoring the local-pointer helper
+  worsens prefix field placement.
+  [Tail and rounding evidence](KNOWLEDGE_BASE.md#runs-interpolation-tail-is-short-because-of-frame-and-loop-encoding) ·
+  [Alignment trace](KNOWLEDGE_BASE.md#the-schedulers-weight-five-comes-from-cfg-loop-depth) ·
   [Actor join](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
   [CallSub controls](../.analysis/ecl-run-g139/callsub-suffix-proof.log).
 - **`bullet-ex-process-commands` (`0x00409A90`): 3,680 B / 85 of 85 fields.**
