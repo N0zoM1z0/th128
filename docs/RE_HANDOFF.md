@@ -39,17 +39,14 @@ Neither preserves all of the nearby matched cases. Do not repeat the
 constructor or copy-spelling controls. Keep the spawn join and preserve the
 three laser windows. `0x265` still passes the name in EAX rather than ECX.
 
-The best private animation link restores the **46 B** `0x113` case with
-all three bindings at the original position, and aligns `0x114`/`0x112`
-(6/2 ordinary differences). It gains 15 positioned fields, but restoring
-the `0x104` stack-pop SIB leaves the `0x266` fixed-X operands reversed.
-The laser sources are already reversed at pre-lowering entry. For
-`0x104`, the payload's separate SIB base reference, not the final encoder,
-accounts for its one-byte residual. Publishing the animation ID before
-clearing flags matches all **104 B** of `0x114` in a different private
-link. That form regresses `0x112` and the maintained **235 B `0x147`**
-window; preserve `0x147` along with spawn and laser cases.
-[Animation case proof](../.analysis/enemy-dispatch-g144/paired-proof.log) ·
+The best private animation link restores the **46 B** `0x113` case at its
+original position and aligns `0x114`/`0x112` (6/2 ordinary differences).
+With the named pop cursor and camera result it gains 15 positioned fields
+without regressing `0x104`, `0x147`, the laser windows, or the rebased
+volley. It still loses the camera SIB at `0x10E+0x1AD`; do not promote
+it yet. The separate **104 B** exact `0x114` control still regresses
+`0x112` and `0x147`.
+[Best animation comparison](../.analysis/enemy-dispatch-g147/animation-preservation-proof.log) ·
 [ID publication and SIB proof](KNOWLEDGE_BASE.md#publishing-the-animation-id-first-closes-0x114-in-a-private-link).
 
 ```bash

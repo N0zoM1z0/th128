@@ -28758,6 +28758,15 @@ omitted reloads either.
 [Member-pointer call windows](../.analysis/enemy-g27/ellipse-receiver-windows.txt) ·
 [Link-order comparison](../.analysis/enemy-g27/full-parity-windows.log).
 
+A private VC10 `/GL` variant passes the actual global velocity by
+`const EmVec2 &` to both real word-copy setters at all seven sites. C2
+eliminates the argument and reproduces both 19 B bodies and their two
+fields each. Dispatch retains the same full ordinary code and all
+838 corresponding fields, including the 14 calls to the two renamed
+setters. `0x141/143` stays 650/668 B. This rules out that explicit-source
+specialization as a way to restore the conservative caller reloads.
+[Whole-owner and callee proof](../.analysis/enemy-dispatch-g147/steering-verified.log).
+
 The only direct caller of `0x004708A0` is `0x265` at `0x0041C4A0`.
 Map the existing `th128::EclRunVm::JumpToSub` source to its **28 B** body;
 no exact credit. The target loads the resource from ESI and pushes ECX
@@ -29284,6 +29293,17 @@ preserves all 3,680 bytes after field replay. Dispatch remains a frontier.
 [Cold comparison and exact consumers](../.analysis/enemy-dispatch-g147/cold.log) ·
 [Private isolation](../.analysis/enemy-dispatch-g147/camera-isolation.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g147/bullet-peer.log).
+
+With the camera change as a base, name the `PopSpawnInt` cursor by
+reference and publish the camera's final decoded word from a local in
+the 422-field animation control. `0x104`, `0x113`, `0x147`, and all
+three laser windows agree at their original positions in this link.
+It also preserves the rebased `0x1F5` window, including the known exit
+residual. The only lost byte in those checked windows plus `0x10E` is
+the camera's `+0x1AD` SIB. This is the next animation control to build
+on; it is not maintained yet.
+[Protected windows](../.analysis/enemy-dispatch-g147/animation-preservation-proof.log) ·
+[Full candidate delta](../.analysis/enemy-dispatch-g147/animation-return-delta.log).
 
 ### Card activation matches the timer and first name-copy window
 
