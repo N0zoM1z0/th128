@@ -3433,6 +3433,40 @@ eight affected exact consumers replayed cleanly; Update remains a frontier.
 [Scope](../.analysis/enemy-frame-g62/attached-affected.log) ·
 [Rectangle and flash controls](../.analysis/enemy-frame-g62/rectangle-and-flash-paths.log).
 
+### Changing Frame scratch types recovers only the collision and attachment buffer
+
+JP 1.00a / VC10 RTM `/GL`: the fresh `EnemyFrameAdapter` link still
+emits the support-owned Update as **4,581/4,609 B**, with all 135 linked
+identities and 65 at target positions. In the first interpolation lane,
+its sample destination is `ESP+0x50` (target `+0x38`) and the velocity
+scratch starts at `+0x44` (target `+0x28`); the rotated and attached
+position uses `+0x28` (target `+0x50`).
+
+Representing just the interpolation sample as a typed vector is
+byte-neutral. Changing both roles (typed sample, array for the rotated
+and attached position) preserves the extent and field coordinates. It
+places the latter at `+0x50`, but the sample only moves to `+0x44` and the
+velocity to `+0x38`. It changes 248 ordinary bytes overall, including
+25 gains and 139 losses in the aligned instruction-role pairs. Using
+explicit array lanes instead of the reference view is byte-neutral.
+None of these controls improves the full owner; keep the current roles.
+[Attested Frame](../.analysis/enemy-frame-g213/target.txt) ·
+[Cold Adapter diagnostic](../.analysis/enemy-frame-g213/frame-adapter-pair.txt) ·
+[Scratch controls](../.analysis/enemy-frame-g213/scratch-score.log).
+
+In the same link, spelling the spell and non-spell flash paths as
+exclusive alternatives grows Update by five bytes without positioning
+a new field; factoring the two thresholds through one helper shrinks
+it by seven. Staging the flag word before color publication instead
+leaves the extent and fields unchanged and loses sixteen matched bytes
+in the earlier damage block. Reversing the age-modulo branch moves
+the clear to a different block but leaves the duplicated active-spell
+tests missing. Binding the direction-animation ID for the whole guard
+is byte-neutral. No source change from these controls.
+[Threshold and stage comparisons](../.analysis/enemy-frame-g213/flash-gates.log) ·
+[Ordinary and field changes](../.analysis/enemy-frame-g213/flash-gate-score.log) ·
+[Direction controls](../.analysis/enemy-frame-g213/shape-score.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
@@ -30057,6 +30091,14 @@ C2 alignment decision from the Dispatch route alone.
 [Target caller stack paths](../.analysis/enemy-dispatch-g212/drop-caller-stack.txt) ·
 [Full emitter and wrapper comparisons](../.analysis/enemy-dispatch-g212/drop.log) ·
 [Width and caller controls](../.analysis/enemy-dispatch-g212/drop-align.log).
+
+The real `Rng::GetFloatSigned` and `GetFloat` methods stay outlined in
+this `/Ob1` context. Using either removes the in-place conversion
+sequence without changing `SUB ESP,0x20`; using both also changes seven
+wrapper bytes. Naming the already rounded phase values is neutral, and
+hoisting `kind + 1` out of the inner loop gives 427 rather than 431 B.
+None addresses the frame word.
+[Random and counted-loop controls](../.analysis/enemy-frame-g213/queued.log).
 
 #### The two-axis motion publication matches at its target position
 
