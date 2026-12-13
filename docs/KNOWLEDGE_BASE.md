@@ -28581,6 +28581,14 @@ the prefix and can regress the 244 B suffix. Keep the source unchanged.
 [Source controls](../.analysis/enemy-dispatch-g131/line-audit.log) ·
 [Value controls](../.analysis/enemy-dispatch-g131/value-audit.log).
 
+At the first `AddrModes` entry, the `0x25A` depth load's base symbol has
+no recorded definition at `+0x14`. The `0x25B` base records an add tuple
+(`0x488`) there. The source EA path checks that pointer before calling
+`BuildAddr` at C2 `+0x99A9A`: the line load has no definition for the pass
+to fold. This narrows further work to how pre-lowering represents the
+depth address, not to new `memcpy` placements or x87 schedules.
+[Definition snapshots and linked parity](../.analysis/enemy-dispatch-g131/defs-proof.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
