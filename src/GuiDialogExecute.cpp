@@ -299,8 +299,10 @@ int GuiDialogScriptState::ExecuteScript() {
                         ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
                     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[7]))
                         ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    const COLORREF *const colors = reinterpret_cast<const COLORREF *>(&dialog.field190);
+                    const int font = TextFont(dialog);
                     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                        ->DrawTextAt(colors[dialog.field18C], 0, font, 0, 1, " ");
                     dialog.field188 = 1;
                     g_AnmManager->StopVmById(dialog.vmIds[5], 3);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 3);

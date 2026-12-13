@@ -25739,11 +25739,33 @@ Binding only the first line's width, or using an inline reference helper
 for both lines, does not restore the tails. Naming the flags and effect
 inputs is neutral for the effect prelude. Capturing the parsed custom
 text in a record or holding its color by reference grows the owner to
-6,220 B. The custom-draw schedule and fourth blank's string push remain
-open; neither is explained by the aligned pixel count.
+6,220 B. The custom-draw schedule is not explained by the aligned pixel
+count.
 [Attested target](../.analysis/gui-dialog-g225/target-gui.log) ·
 [Cold window and peer verification](../.analysis/gui-dialog-g225/width-cold.log) ·
 [Width and capture controls](../.analysis/gui-dialog-g225/score.log).
+
+#### The fourth blank pushes its literal before reading the color
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogRegistered`: bind the fourth
+blank draw's color-array base and font, not the color value. VC10 emits
+the previous draw's cleanup before pushing the blank literal, and reads
+the indexed color after the font push. The **8 B cleanup/string** and
+**28 B color/draw** slices at `+0x6AA` and `+0x6C5` match with all three
+bindings. The font still uses EAX instead of EDX, and the handle spill
+uses `EBP-0x60` instead of `-0x5C`.
+
+Only **31** ordinary bytes change, all in the fourth blank; **21** match
+where they did not before, with no loss. The literal's `DIR32` moves from
+`+0x6C3` to `+0x6AE`; the other 321 bindings, all table entries and the
+**6,208 B** extent stay fixed. This restores **142** positioned fields.
+Applying the same color view to any of the first three blank draws
+loses a previously positioned field. The 342 B replay end passes cold
+again; result-screen, menu-capture and Calc retain their full bytes and
+bindings. Keep the change local.
+[Fourth-blank operands](../.analysis/gui-dialog-g225/fourth-style-delta.log) ·
+[Cold owner and affected checks](../.analysis/gui-dialog-g225/fourth-cold.log) ·
+[Grouped controls](../.analysis/gui-dialog-g225/fourth-style-score.log).
 
 ### Dialogue base expressions count down in memory
 
