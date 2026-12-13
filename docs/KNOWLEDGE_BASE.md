@@ -28641,6 +28641,25 @@ ordinary bytes in `0x100/0x118`, eight in `0x12C/0x12E`, and two across
 [Extent deltas](../.analysis/enemy-dispatch-g132/growth.log) ·
 [Checked cursor controls](../.analysis/enemy-dispatch-g132/joint-deltas.log).
 
+The compact 408-field control's reversed X is already present after
+`dop2_GlobalRegAlloc` (`EmitFunction+0x160`): the origin load feeds the
+first virtual ADD source, the offset the second. At `X87MapGFxToSTx`
+entry the ADD destination aliases the first source. Scheduling cannot
+recover the target's offset-first choice on its own. A bounded reverse
+walk of the compiler's tuples reaches the real infinite laser call;
+the traced relinks preserve all 18,784 bytes, 838 fields and both tables
+of the corresponding untraced control.
+[Read-only tuple and parity proof](../.analysis/enemy-dispatch-g132/x-proof.log).
+
+A common packet local for `0x100/0x101` does not restore the target's
+selective join after the last-operand mask test. Sharing the whole
+suffix removes an `__ftol2_sse` call field. Naming just the decoded value leaves
+`0x101` long. Preserve the separate packet paths; only the checked
+last-operand decode has recovered that join so far.
+[Target and candidate branches](../.analysis/enemy-dispatch-g132/spawn-last-shared.log) ·
+[Shared packet controls](../.analysis/enemy-dispatch-g132/shared-fixed-deltas.log) ·
+[Decoder helper controls](../.analysis/enemy-dispatch-g132/tail-deltas.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
