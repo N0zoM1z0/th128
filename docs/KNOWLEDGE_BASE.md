@@ -29208,6 +29208,33 @@ These are diagnostic case proofs, not new exact-function credit.
 [Laser controls](../.analysis/enemy-dispatch-g144/special-controls.log) ·
 [Pop controls](../.analysis/enemy-dispatch-g144/pop-controls.log).
 
+#### The `0x266` X add is already reversed at pre-lowering entry
+
+Read-only hardware stops on the pinned VC10 backend compare the two
+422-field links above. Identify the special packet by the real
+`GlwLaserMgr::Spawn` call with mode 3, then follow the fixed-X `OPADD`
+sources through their conversions and address definitions. At entry to
+`dop2_PreLowerGlobalOpts` (C2 RVA `0x6C370`), the link matching `0x266`
+already takes the offset at `+0x3CA0` first and the origin at `+0x3D60`
+second. The `0x104` snapshot link has the opposite input order and
+opposite load order at that same stop, with identical `0x266` source.
+`AddrModes` and global allocation preserve the distinction. The two
+`TupSwapSrcs` calls on this add in the x87 mapper (sites `0x16339F`
+and `0x163618`) cancel in both links. The final x87 order is therefore
+not a new register-allocation or scheduling choice in this A/B pair.
+The earlier cause and the original source spelling remain unknown.
+
+Both traced links reproduce all 18,784 raw owner bytes, 838 candidate
+bindings and both tables of their untraced counterparts. Using the
+existing `ZunVec3::operator+=` for either fixed vector grows this stretch
+to 455/394 B and regresses the spawn window; changing only the aggregate
+type leaves the four fixed-X differences. No source or ledger changes.
+
+[Pre-lowering and x87 dataflow](../.analysis/enemy-dispatch-g145/fixed-x.log) ·
+[Swap callsites](../.analysis/enemy-dispatch-g145/swap-trace.log) ·
+[Traced owner parity](../.analysis/enemy-dispatch-g145/trace-parity.log) ·
+[Vector controls](../.analysis/enemy-dispatch-g145/vector-controls.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
