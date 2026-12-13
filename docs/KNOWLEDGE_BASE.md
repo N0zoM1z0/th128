@@ -18271,6 +18271,24 @@ capture adds eight bytes, with either Y/speed publication order. Keep the
 normal-COFF angle provider and the three-word position capture here.
 [Provider and lane controls](../.analysis/bullet-ex-g212/trial.log).
 
+A fresh primary cold build with the current ANM and enemy-death sources
+still has **3,680 B, 85 positioned fields and nine differences**. Copying the
+Y/Z pair together before or after the X capture restores the exact load and
+publication *order*, but allocates EAX/ECX/EDX to X/Y/Z instead of
+ECX/EDX/EAX; the six affected register bytes replace the four load
+residuals. Binding the destination separately regresses publication;
+a helper for both saved position and speed doesn't fix it.
+
+In the same cold context, six real callback forms all emit the 108 B ECX
+aim provider. Staging the aim and offset as a pair or taking the aim result
+by value still reserves eight bytes **after** aim (3,692 B). Passing the
+function itself by reference or the pointer by reference takes the two-push
+path (3,676 B). None keeps the original reservation and extent together.
+[Cold receipt and comparison](../.analysis/bullet-ex-g218/cold.log) ·
+[Capture and publication checks](../.analysis/bullet-ex-g218/save.log) ·
+[Grouped copies](../.analysis/bullet-ex-g218/save-grouped.log) ·
+[Nested call instructions](../.analysis/bullet-ex-g218/aim-entry.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
@@ -25692,6 +25710,27 @@ credit for the executor.
 [Consumer parity](../.analysis/gui-dialog-g197/scope-parity.log) ·
 [Rejected controls](../.analysis/gui-dialog-g195/score.log).
 
+#### The wait opcode's five differences are only displaced exits
+
+JP TH128 v1.00a / VC10 RTM `/GL`, fresh `GuiDialogRegistered` link:
+`ExecuteScript` still has **6,208/6,204 B**, all 322 fields and four tables,
+with **142 fields positioned**. The **172 B / nine-field** `0x0B` at `+0x11C2`
+has five differing bytes, all in branches. Both the pending return and the
+record latch are seven bytes late. The pending return still clears EAX and
+calls the same cookie check; the latch advances the same record before
+testing its time. Don't rewrite the wait op to compensate for those edges.
+
+In `0x0E`, a packed operand view, named expression reference, paired portrait
+selection or inline script-computation helper is byte-neutral. An explicit
+copy of the unaligned operand, or splitting the child result from the bind,
+grows the 323 B arm to 333 B and loses field positions. The `0x12` four-stop
+loop variant reaches the target owner size but drops three call fields;
+keep the four unrolled stops.
+[Cold owner and case positions](../.analysis/gui-dialog-g219/baseline.log) ·
+[Verified wait exits](../.analysis/gui-dialog-g219/wait-proof.log) ·
+[Portrait controls](../.analysis/gui-dialog-g219/portrait-retry.log) ·
+[Line-stop controls](../.analysis/gui-dialog-g219/speaker-stop.log).
+
 ### The third speaker owns its reset tail
 
 JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`: unlike
@@ -26119,6 +26158,16 @@ but moves result publication past the unlock (**365 B**), so it is not
 the general factory's target shape.
 [Exact menu comparison and trace](../.analysis/gui-dialog-g202/menu-proof.log) ·
 [Return placement controls](../.analysis/gui-dialog-g202/release-forms.log).
+
+A fresh factory-only cold build reproduces the 364 B baseline, including
+its matched 331 B prefix. Declaring the result before locking, with or
+without scoped unlock, leaves the same three early pops. Returning a
+registration-and-unlock helper, or writing the unlock in a comma return
+expression, delays the pops but also moves the hidden-result store after
+unlock and emits 365 B. Keep the pre-unlock result publication.
+[Cold result](../.analysis/anm-factory-g220/cold.log) ·
+[Register/return controls](../.analysis/anm-factory-g220/controls.log) ·
+[Result lifetime controls](../.analysis/anm-factory-g220/result-lifetime.log).
 
 ### Pause Tick owns two tables and the replay-name state machine
 
@@ -26914,7 +26963,12 @@ Staging the cap test before taking the counter address recovers an
 indexed memory compare and memory increment in the ending-route copy,
 but drops its intervening `LEA`. In the stage-16 copy it also materializes
 mode `1` in EDX and reuses it for `ADD [counter],EDX`, disturbing the
-already matched bonus suffix. No source change was kept.
+already matched bonus suffix. Splitting out only the ending-route cap
+check preserves the stage-16 arm, but still produces a directly indexed
+increment instead of the target's `LEA` and `INC [EAX]`. The 2D row
+spelling instead multiplies by `0x66C` and retains the register update.
+No source change was kept.
+[Ending-route counter comparisons](../.analysis/gui-dialog-g219/route-ending-counters.log) ·
 [DFO boundaries and link parity](../.analysis/gui-dialog-g203/route-trace-proof.log) ·
 [Stage-16 pair](../.analysis/gui-dialog-g203/route-pair.txt) ·
 [Counter and replay controls](../.analysis/gui-dialog-g203/trials.log) ·
