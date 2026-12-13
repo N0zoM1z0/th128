@@ -73,13 +73,15 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 **ECL construction result:** a private join builds the six-slot actor
 through `SpawnEnemy` and connects the Frame update to the scheduler. Run
 still receives incoming alignment and is byte-identical to the prior
-candidate. Don't add more constructor roots to address this. Inspect how
-C2 assigns weight five to the scheduler's loop call before the alignment
-decision. Spawn retains **636 B / 14 fields**; the typed derived destructor
-restores **344 B / nine fields**. The constructor still has **32 ordinary
-differences**, and Dispatch regresses in this scope, so the join stays
-private.
-[Graph and lifetime proof](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned).
+candidate. C2 assigns weight five from depth one in its loop graph;
+`for`, post-test, and explicit back-edge forms don't remove it. Keep the
+scheduler and recover independent opcode residuals; 79/80/88 already have
+matching shapes after naming stack slots. Spawn retains **636 B / 14 fields**;
+the typed derived destructor restores **344 B / nine fields**. The constructor
+still has **32 ordinary differences**, and Dispatch regresses in this scope,
+so the join stays private.
+[Graph and lifetime proof](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
+[Loop weight proof](KNOWLEDGE_BASE.md#the-schedulers-weight-five-comes-from-cfg-loop-depth).
 
 Use the [source map](ARCHITECTURE.md) to find owners and the
 [knowledge base](KNOWLEDGE_BASE.md) for older experiments. Historical

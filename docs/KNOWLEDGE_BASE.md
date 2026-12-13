@@ -2811,9 +2811,15 @@ is the grounded way to test a larger graph.
 For `CallSub`, using the real local-pointer helper recovers the
 `LEA`/`ADD` base construction, but widens the owner to **682/677 B** and
 moves all five fields farther from target. Making the binary32 operand
-choice explicit is neutral. The cold **680 B** owner and exact async
-allocator are unchanged. The two coordinate-pair spellings in Run 86
-shrink Run to **7,113 B** and do not restore its entry alignment.
+choice explicit is neutral. Sharing one union word across the integer
+load, pop and conversion keeps **680 B** without improving the prefix;
+using member `Push` only on root entry is byte-neutral. All four controls
+retain the rebased **208 B** suffix, whole Run and the exact async allocator.
+[Suffix and field offsets](../.analysis/ecl-run-g139/callsub-suffix-proof.log) ·
+[Peer parity](../.analysis/ecl-run-g139/callsub-peer-parity.log).
+
+The two coordinate-pair spellings in Run 86 shrink Run to **7,113 B** and do
+not restore its entry alignment.
 [Private comparison](../.analysis/ecl-g30/local-batch.log).
 
 Reusing the argument index's storage for the saved stack top and
@@ -2930,6 +2936,37 @@ recipes or award exact credit.
 [Alignment graph](../.analysis/ecl-run-g138/g138-actor-frame-gdb.log) ·
 [Trace parity](../.analysis/ecl-run-g138/trace-delta-proof.log) ·
 [EH rebase](../.analysis/ecl-run-g138/trace-eh-proof.log).
+
+### The scheduler's weight five comes from CFG loop depth
+
+TH128 JP v1.00a / VC10 RTM `/GL`, maintained `ecl-run-main` caller:
+`LgFindExitBlocks1` at C2 `+0x12032F` writes **depth 1** over zero in
+the scheduler's loop block at `block+0x182`. `CgDoubleAlignCollectInfo`
+reads depth from that same block at `+0x4832D` and adds `5^depth` to
+an initially zero caller edge at `+0x4822E`. The three scalar calls in
+`Run` likewise add five each. This is loop recognition on C2's control
+flow graph, not a weight from source-recipe roots or call counts alone.
+
+The equivalent `for` and explicit back-edge forms retain the complete
+**163 B** aligned scheduler. The guarded post-test loop emits **166 B**;
+its call is still depth one, and all three keep the **7,125 B / 180-field**
+`Run` unchanged. Moving the main-flag clear to the shared latch emits
+**168 B** and also leaves Run unchanged. Four traced links each retain
+**13,312 raw `.text` bytes and 127 HIGHLOW sites** against their own
+identical-input plain link, plus full byte and field parity for eight
+reviewed owners. The actual original C2 graph remains unknown; don't
+rewrite a natural loop just to change the weight.
+
+The downstream size cost can be isolated for Run opcodes **79, 80, 88**:
+each has the same 23 instruction shapes, math binding and internal
+branch destinations after naming the two stack slots. All three still
+join opcode 44's push sequence. The **42 B** combined deficit here is
+entirely stack-address encoding, not missing math calls or rounding.
+Keep their source shape while recovering the frame.
+[Block store and edge trace](../.analysis/ecl-run-g139/collect-cold-loop-store.log) ·
+[Loop controls](../.analysis/ecl-run-g139/forms-parity.log) ·
+[Whole parity](../.analysis/ecl-run-g139/trace-proof.log) ·
+[Math-arm shapes](../.analysis/ecl-run-g139/math-shapes-proof.log).
 
 ### CallSub builds the root frame before entering the operand loop
 
