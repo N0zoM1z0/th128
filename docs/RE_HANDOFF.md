@@ -55,8 +55,11 @@ is uniformly 16 B early: all 162 linked fields agree after rebasing.
 `0x141/143` pairs cleanly apart from five missing EAX reloads and two
 rebased branch bytes. Two more reloads are missing in `0x135/137`; the
 `0x138/139` width is a four-byte cone handoff minus one missing reload.
-All 14 and 32 fields respectively pair after rebasing. Fix the preceding
-motion widths before tuning this region.
+All 14 and 32 fields respectively pair after rebasing. The maintained
+VC10 backend consumes the EAX-preserving summary at all 14 setter calls;
+materializing the velocity global does not change the missing reloads.
+Fix the preceding motion widths before tuning the volley region.
+[Scratch-mask trace](../.analysis/enemy-dispatch-g165/velocity-consume-proof.log) ·
 [Steering proof](KNOWLEDGE_BASE.md#the-current-steering-arm-needs-only-the-five-receiver-reloads-and-placement) ·
 [Orbit and cone proof](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).

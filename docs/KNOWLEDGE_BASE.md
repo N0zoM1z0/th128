@@ -28069,8 +28069,26 @@ saved spawn instruction, so it is not just an interpolator-local issue.
 [slot audit](../.analysis/enemy-extension-opcodes/pop-eh-cold/stack-slot-cohorts.txt).
 A second [phase-order trace](../.analysis/enemy-extension-opcodes/absolute-pop-cold/steering-phase-owner-check.txt)
 shows both summaries are present before `Lower`, not just before emission.
-The read watchpoints still did not capture the 14 call-scratch reads;
-that negative trace does not prove the summaries go unused.
+A later read-only trace stops on the successful summary path in
+`LoAddCallScratchRegs` (C2 RVA `0x7A3C0`). **All 14 Dispatch setter
+calls consume mask `0xC`**, seven per setter, before the late forwarding
+pass. The traced link reproduces all 18,784 raw caller bytes, all 838
+bindings, both tables, and both exact 19 B callees. This rules out an
+unused-summary explanation for the maintained link; it does not prove
+how the original caller was compiled.
+[Direct scratch-mask reads](../.analysis/enemy-dispatch-g165/velocity-consume.log) ·
+[Traced link parity](../.analysis/enemy-dispatch-g165/velocity-consume-proof.log).
+
+Replacing the synthetic velocity anchor with the probe's actual
+zero-initialized `EmVec2`, in the provider TU or in a separate `/GL` TU,
+leaves the whole Dispatch candidate and both setter bodies unchanged.
+The target words are in the zero-filled tail of `.data`; the attested
+Ghidra query finds only the four direct setter reads. The provisional
+Supervisor base has the same number, but that alone does not identify
+these words as Supervisor members or prove that indirect writes are
+absent.
+[Data xrefs](../.analysis/enemy-dispatch-g165/velocity-data-xrefs.txt) ·
+[Real storage controls](../.analysis/enemy-dispatch-g165/velocity-storage-proof.log).
 
 There is one `MOV` tuple between the setters in all seven pairs after
 `dop2_CodegenUpdate`, and none at the entry to `Schedule`. A watchpoint on
