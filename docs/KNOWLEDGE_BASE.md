@@ -28616,9 +28616,15 @@ late. The **18,784 B** owner gains one positioned field (**408/838**) and
 retains the **244 B** suffix. Within `0x25A` it gains five ordinary
 matches without losing any. It reverses the fixed X add in `0x25B`
 (four bytes lost) and the moving X add in `0x263` (twenty bytes lost).
-Keep this form private until those peer spans are restored.
+Naming the infinite arm's fixed X sum restores all 422 B of `0x263`
+without touching its source. This leaves only the five gains in `0x25A`
+and the four losses in `0x25B` across the whole owner, plus the new field
+position. Reversing, accumulating, or widening that named X sum does
+not restore its operand order. Keep the link private; trace the fixed
+X operand selection before x87 mapping rather than changing the curve.
 [Owner delta](../.analysis/enemy-dispatch-g131/xy-record-proof.log) ·
-[Peer disassembly](../.analysis/enemy-dispatch-g131/record-peer-asm.log).
+[Restored curve](../.analysis/enemy-dispatch-g131/peer-deltas.log) ·
+[Infinite X controls](../.analysis/enemy-dispatch-g131/infinite-deltas.log).
 
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
