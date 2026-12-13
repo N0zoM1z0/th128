@@ -531,11 +531,11 @@ int GuiDialogScriptState::ExecuteScript() {
                 for (int i = 0; i < 3; ++i, ++enabled) {
                     if (*enabled >= 0) {
                         const int script = g_DialogAltExpressionsA[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Operand<int>();
-                        AnmId *parent = &dialog.vmIds[1 + dialog.unknown1AC];
+                        const int portrait = dialog.unknown1AC;
                         const int childScript = g_DialogAltChildrenA[i];
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, parent, childScript)), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + portrait], childScript)), script);
                     }
                 }
                 break;

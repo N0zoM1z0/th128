@@ -25335,6 +25335,27 @@ positioned fields across the affected cold contexts; no exact credit.
 [Controls](../.analysis/gui-dialog-g62/portrait-countdown.log) ·
 [Cold scope](../.analysis/gui-dialog-g62/portrait-cold-scope.log).
 
+#### Alternate portrait A pushes the script before forming the parent address
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`:
+read the mode-1 portrait index as a separate value, then form
+`&dialog.vmIds[1 + portrait]` at the child lookup. In the **323 B** opcode
+`0x0E` at `+0x107F`, the script push now precedes the parent-address
+`LEA`, as in the target, with all **15** fields at their target offsets.
+The current ECX/EDX choice and frame slots still differ. The cold
+**6,208 B** owner reproduces the private link: exactly five ordinary
+bytes changed, three target matches gained and none lost. All 322
+bindings and four tables are unchanged. Passing the parent address
+inline without the index snapshot instead moves a field; naming the
+record delta alone is byte-neutral. The scoped cold link passes the
+exact **342 B / 24-field** replay-end owner; result screen, menu capture
+and Calc retain their complete bytes and bindings. No whole-owner exact
+credit for the executor.
+[Paired transfers](../.analysis/gui-dialog-g197/mode-a-transfer.log) ·
+[Cold owner proof](../.analysis/gui-dialog-g197/cold-owner-proof.log) ·
+[Consumer parity](../.analysis/gui-dialog-g197/scope-parity.log) ·
+[Rejected controls](../.analysis/gui-dialog-g195/score.log).
+
 ### The third speaker owns its reset tail
 
 JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`: unlike
@@ -30749,6 +30770,22 @@ The probe is a diagnostic only: it accepts flags not identified in the target
 caller census. Do not use its matching extent to promote either owner.
 [Window and field proof](../.analysis/gui-calc-g93/dialogue-windows.log) ·
 [Replay branch comparison](../.analysis/gui-dialog-g90/g93-abi-factory-unrooted-15.log).
+
+The real menu-tail policy also produces the **6,204 B / 322 fields / 248
+positioned / 32 table entries** result in the current registered link.
+Replacing the already observed menu creation sequence with its equivalent
+`CreateVm(NULL, script, -1, 4)` supplies real UI-tail behavior rather than
+arbitrary flags. The `CreateVm` contribution changes from **208 B / RET 0xC**
+to **360 B / RET 0x10** (target **364 B / RET 0x10**). `0x13` matches all
+53 B except one byte of its verified latch displacement; the first 123 B
+of `0x14` agree in place. Do not adopt the wrapper: it reduces the separate
+menu provider from 179 B to 16 B in this link, moves Calc from 5,442 B to
+5,426 B, and moves the 342 B replay-end peer to 355 B. This is a real input
+for diagnosing specialization, not evidence of a direct nonzero flags
+call in the original.
+[Factory and caller ABI](../.analysis/gui-dialog-g196/provider-abi.log) ·
+[Latch edge](../.analysis/gui-dialog-g196/bg-branch-proof.log) ·
+[Windows and peer extents](../.analysis/gui-dialog-g196/positioned-proof.log).
 
 **The four missing calc reads depend on how dialogue reads the manager slot.**
 In `GdGuiCalc` (`0x004210B0`), removing the executor body from the private
