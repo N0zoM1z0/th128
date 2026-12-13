@@ -44,6 +44,10 @@ In `0x103`, keep the matching 69 B prefix and 58 B rebased
 finalizer. The target keeps the layer in ESI across the third argument
 read; the candidate keeps the slot pointer there and spills the layer.
 [Allocation proof](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt).
+The private menu UI-tail context restores all four raw factory stack
+arguments in `0x110`, but changes the owner extent and animation peers;
+do not use it as the dispatch recipe.
+[Factory proof](KNOWLEDGE_BASE.md#a-real-nonzero-factory-policy-recovers-the-raw-animation-abi-not-the-arm).
 `0x112`/`0x114` have two/six
 ordinary differences; the private **104 B** exact `0x114` control still
 regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`

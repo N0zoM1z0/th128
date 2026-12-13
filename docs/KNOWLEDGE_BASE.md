@@ -29533,6 +29533,30 @@ Do not use the two surplus bytes to compensate the upstream deficit.
 [Cone pairing](../.analysis/enemy-dispatch-g157/steering-cone-proof.log) ·
 [Private controls](../.analysis/enemy-dispatch-g157/motion-scratch.log).
 
+#### A real nonzero factory policy recovers the raw animation ABI, not the arm
+
+JP 1.00a / VC10 RTM `/GL`, Dispatch `0x110`: adding just the real
+`AnmResource::CreateVm` yields a **211 B** factory with `RET 0xC`.
+The caller gets the expected 130 B span and eight case-relative fields,
+but omits flags and passes state in EDI and resource in EAX. Rooting the
+observed menu UI-tail behavior expressed through the same factory makes
+flags live again: the factory is **362/364 B**, returns with `RET 0x10`,
+and the dispatcher passes position in EAX, resource in ECX, and all four
+stack arguments. This menu body represents behavior inlined in the
+original, not another observed direct call.
+
+With explicit script and position locals in `0x110`, this link still
+lacks the two-byte `MOV ECX,EAX` before the script push (128/130 B).
+The result slot also differs. The full link grows to **18,832 B / 840
+fields** and breaks the `0x103`, `0x10D`, and `0x112` layouts. Keep it
+private; correct ABI shape does not establish the right compile context.
+The original link with no real provider can recover the seventh relative
+field by naming the script, but it stays 129/130 B and loses checked
+spawn or laser bytes. That is a separate scheduling control, not an ABI
+fix.
+[Target argument setup](../.analysis/enemy-dispatch-g160/target-factory-abi.txt) ·
+[Provider and UI-tail relinks](../.analysis/enemy-dispatch-g160/factory-context.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
