@@ -28586,8 +28586,39 @@ no recorded definition at `+0x14`. The `0x25B` base records an add tuple
 (`0x488`) there. The source EA path checks that pointer before calling
 `BuildAddr` at C2 `+0x99A9A`: the line load has no definition for the pass
 to fold. This narrows further work to how pre-lowering represents the
-depth address, not to new `memcpy` placements or x87 schedules.
-[Definition snapshots and linked parity](../.analysis/enemy-dispatch-g131/defs-proof.log).
+depth address, not to new `memcpy` placements or x87 schedules. A full
+pre-pass destination scan sees one add writing each base symbol despite
+that difference in recorded definitions.
+[Definition snapshots](../.analysis/enemy-dispatch-g131/defs-proof.log) ·
+[Destination scan and parity](../.analysis/enemy-dispatch-g131/uses-proof.log).
+
+Passing the two arrays as independent inputs for the predicate and
+fixed branch does recover copy-before-compare without a float spill.
+The moving branch can continue to read the real owner; passing its
+position separately is not necessary. This still emits a separate
+address load, changes the moving path, and shortens `0x25A` to
+**422/445 B**. Dispatch drops to **181/838** positioned fields and loses
+the positioned laser tails. The separated inputs move the copy, but do
+not replace the maintained helper.
+Keeping the split inputs for only Z (or only X/Y) moves `REP MOVSD`
+and the depth `FLD` to their exact offsets `+0x42` and `+0x4F`. The load
+uses a seven-byte displacement form rather than the target three-byte
+SIB, leaving the compare operand four bytes late and the full arm short.
+[Array inputs](../.analysis/enemy-dispatch-g131/array-audit.log) ·
+[Branch-local controls](../.analysis/enemy-dispatch-g131/narrow-depth.log) ·
+[Axis scope](../.analysis/enemy-dispatch-g131/axes-depth.log).
+
+In the split-Z source, walking the owner record for the depth field
+with its `offsetof` and typed stride restores the three-byte SIB load,
+the compare field at `0x25A+0x54`, and the full 445 B case. The copy now
+precedes both the load and compare, although it is still eleven bytes
+late. The **18,784 B** owner gains one positioned field (**408/838**) and
+retains the **244 B** suffix. Within `0x25A` it gains five ordinary
+matches without losing any. It reverses the fixed X add in `0x25B`
+(four bytes lost) and the moving X add in `0x263` (twenty bytes lost).
+Keep this form private until those peer spans are restored.
+[Owner delta](../.analysis/enemy-dispatch-g131/xy-record-proof.log) ·
+[Peer disassembly](../.analysis/enemy-dispatch-g131/record-peer-asm.log).
 
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
