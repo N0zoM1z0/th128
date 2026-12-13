@@ -48,7 +48,10 @@ read; the candidate keeps the slot pointer there and spills the layer.
 ordinary differences; the private **104 B** exact `0x114` control still
 regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`
 is uniformly 16 B early: all 162 linked fields agree after rebasing.
-Fix the preceding motion widths before tuning this region.
+`0x141/143` pairs cleanly apart from five missing EAX reloads and two
+rebased branch bytes. Fix the preceding motion widths before tuning
+this region.
+[Steering proof](KNOWLEDGE_BASE.md#the-current-steering-arm-needs-only-the-five-receiver-reloads-and-placement) ·
 [Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).
 `0x12C/12E` now matches all **181 B / four fields** at `+0x10A1`, while
 `0x13C/13D` has seven ordinary differences. All previously matched spawn,

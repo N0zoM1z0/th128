@@ -28114,6 +28114,34 @@ and two branch operands with verified destinations. The operand reads,
 threshold tests and stores need no further reordering in this case.
 [Full case audit](../.analysis/enemy-extension-opcodes/curve-origin-cold/line-tail-cold/steering-141-owner-audit.txt).
 
+#### The current steering arm needs only the five receiver reloads and placement
+
+JP 1.00a / VC10 RTM `/GL`: in the current `0x141/143`, pair the 650 B
+candidate with the 668 B target after excluding the five target-only
+EAX reloads. All **17** fields bind and every branch reaches the paired
+instruction, including the preceding arm's interior motion finalizer.
+Only two jump-displacement bytes differ in the paired instructions;
+the formerly different stack slots now agree. The arm is still short
+and starts six bytes early. The `0x131` arm is 2 B short for the same
+inter-setter reload; its rebased residuals include the second getter,
+mirror tests and endpoint copy order.
+
+Read-only stops bracket the removal in the current C2 pre-encode
+wrapper (`0x1267FF`–`0x126804`): seven inter-setter and two post-setter
+reloads enter, none leave. The four stack reloads in `0x141/143` all
+get EAX as their source at RVA `0xAF91D` and unlink as self-copies at
+`0x158A02`, including the loads *after* the second setter. The trace
+preserves all 18,784 B, 838 bindings and tables, and the two full 19 B
+setter bodies with both fields each. Marking both setters `noinline`
+also preserves that complete code without restoring a reload. Passing
+the actual velocity by value instead gets two 17 B stack-argument
+bodies and a 753 B case; those are not the target ABI. No provider change.
+
+[Steering instruction and edge proof](../.analysis/enemy-dispatch-g152/steering-window-proof.log) ·
+[Forwarding trace](../.analysis/enemy-dispatch-g152/steering-forward.log) ·
+[Whole-owner and setter parity](../.analysis/enemy-dispatch-g152/steering-trace-parity.log) ·
+[Polar residuals](../.analysis/enemy-dispatch-g153/polar-window-proof.log).
+
 ### The dispatcher already links the target steering leaf bodies
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the current `EnemyExtension` graph
