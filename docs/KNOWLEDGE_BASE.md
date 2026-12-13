@@ -29821,6 +29821,26 @@ closure and the full Dispatch match remain separate.
 [Cold wrapper](../.analysis/enemy-dispatch-g207/drop-wrapper-exact.json) ·
 [Cold counted emitter](../.analysis/enemy-dispatch-g207/drop-count-frontier.json).
 
+Capturing the center X/Y before scaling the offset recovers the target
+Y add order in the 431 B emitter. Naming only the Y sum, using `+=`,
+or retaining both real callers does not change the original five
+mismatches. The center snapshot leaves **one**: target `SUB ESP,0x24`,
+candidate `SUB ESP,0x20`, at `+5`, with all 25 fields bound.
+
+The attested 32 B polar leaf at `0x0041F7C0` writes XY only. A constructor
+spelling adds a redundant EAX return move and emits 34 B. An ordinary
+`SetEllipseOffset` method with the original `FSINCOS` sequence matches all
+32 B and has no fields. A trivial position local raises the caller to
+460 B and adds the two security-cookie fields. The private user-defined
+default-construction model avoids that change; with the real polar
+method and center snapshot, the emitter again has all 25 bindings and
+only the frame-size residual. No source adoption or exact credit for
+these two owners yet; do not add stack space just to match the frame.
+[Center controls](../.analysis/enemy-dispatch-g208/drop-scale-trials.log) ·
+[Two direct callers](../.analysis/enemy-dispatch-g208/drop-variants.log) ·
+[Attested polar leaf](../.analysis/enemy-dispatch-g208/drop-polar-review.txt) ·
+[Real polar link and bound emitter comparison](../.analysis/enemy-dispatch-g208/polar-method-bounds.log).
+
 #### The two-axis motion publication matches at its target position
 
 JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: bind the

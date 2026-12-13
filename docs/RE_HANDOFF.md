@@ -40,9 +40,10 @@ and fourteen in the scoped cold replay. Dispatch remains a frontier.
 
 The **53 B drop wrapper is now exact** in a smaller primary recipe
 with the real Dispatch caller and `Rng.cpp`. The counted emitter in that
-image is **431 B / 25 of 25 fields**, with five ordinary differences:
-frame size and the Y add order. Do not switch either recipe back to the
-larger enemy-frame context.
+image is **431 B / 25 of 25 fields**, with five ordinary differences.
+A private center snapshot and real 32 B polar method leave only the
+`0x24` versus `0x20` frame allocation. Do not add padding or switch
+back to the larger enemy-frame recipe.
 [Wrapper and counted emitter proof](KNOWLEDGE_BASE.md#the-dispatch-caller-and-real-rng-close-the-drop-wrapper).
 
 ## ANM VM update frontier (`0x00459D90`)
