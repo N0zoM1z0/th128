@@ -235,52 +235,6 @@ void BulletFrameOwner::ProcessExInstructions()
             SetBulletCommandTimer(commands.delayTimer, command.operand[0]);
             commands.delayMode = command.operand[1];
             break;
-        case 0x200:
-        {
-            BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(unknown11AC);
-            identity.type = (short)command.operand[0];
-            identity.color = (short)(command.operand[1] & 0x7FFF);
-            const float radius = g_BulletLaunchTypes[command.operand[0]].hitboxRadius;
-            hitbox.y = radius;
-            hitbox.x = radius;
-            *reinterpret_cast<float *>(unknownA00) = g_BulletLaunchTypes[command.operand[0]].shapeScale;
-            identity.info = &g_BulletLaunchTypes[identity.type];
-            layer = identity.info->layer;
-            animation.ResetForReuse();
-            animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
-            animation.unknown4E4 = reinterpret_cast<unsigned int>(this);
-            BindPreparedBulletAnimation(ActiveBulletResource(),
-                g_BulletLaunchTypes[command.operand[0]].mainScript, &animation);
-            flags |= 0x10U;
-            shadow.ResetForReuse();
-            shadow.flags &= ~1U;
-            if (g_BulletLaunchTypes[command.operand[0]].shadowScript != 0)
-            {
-                shadow.flags |= 1U;
-                BindPreparedBulletAnimation(ActiveBulletResource(),
-                    g_BulletLaunchTypes[command.operand[0]].shadowScript, &shadow);
-            }
-            switch (g_BulletLaunchTypes[identity.type].spriteMode)
-            {
-            case 0: cancelScript = identity.color * 2 + 4; break;
-            case 1: cancelScript = g_BulletLaunchSpriteByColor[identity.color]; break;
-            case 2: cancelScript = -1; goto UseFixedSprite;
-            case 3: cancelScript = 16; break;
-            case 4: cancelScript = 6; break;
-            case 5: cancelScript = 12; break;
-            case 6: cancelScript = g_BulletLaunchTypes[identity.type].colorSprites[identity.color * 4]; goto UseFixedSprite;
-            case 7: cancelScript = 0x177; goto UseFixedSprite;
-            case 8: cancelScript = 0x173; goto UseFixedSprite;
-            case 9:
-                cancelScript = 0x17D;
-            UseFixedSprite:
-                flags |= 0x10U;
-                break;
-            }
-            if (command.operand[1] & 0x8000)
-                reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt2();
-            break;
-        }
         case 0x400:
             CancelBulletImmediately(this);
             break;
@@ -377,6 +331,55 @@ void BulletFrameOwner::ProcessExInstructions()
             commands.timedMoveDuration = command.operand[0];
             SetBulletCommandTimer(commands.timedMoveTimer, 0);
             break;
+        case 0x200:
+        {
+            BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(unknown11AC);
+            identity.type = (short)command.operand[0];
+            identity.color = (short)(command.operand[1] & 0x7FFF);
+            const float radius = g_BulletLaunchTypes[command.operand[0]].hitboxRadius;
+            hitbox.y = radius;
+            hitbox.x = radius;
+            // Scale uses the command operand; the binding reads the stored signed type.
+            struct ShapeChoice { double scale; int type; };
+            const ShapeChoice shape = { g_BulletLaunchTypes[command.operand[0]].shapeScale, identity.type };
+            *reinterpret_cast<float *>(unknownA00) = (float)shape.scale;
+            identity.info = &g_BulletLaunchTypes[shape.type];
+            layer = identity.info->layer;
+            animation.ResetForReuse();
+            animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
+            animation.unknown4E4 = reinterpret_cast<unsigned int>(this);
+            BindPreparedBulletAnimation(ActiveBulletResource(),
+                g_BulletLaunchTypes[command.operand[0]].mainScript, &animation);
+            flags |= 0x10U;
+            shadow.ResetForReuse();
+            shadow.flags &= ~1U;
+            if (g_BulletLaunchTypes[command.operand[0]].shadowScript != 0)
+            {
+                shadow.flags |= 1U;
+                BindPreparedBulletAnimation(ActiveBulletResource(),
+                    g_BulletLaunchTypes[command.operand[0]].shadowScript, &shadow);
+            }
+            switch (g_BulletLaunchTypes[identity.type].spriteMode)
+            {
+            case 0: cancelScript = identity.color * 2 + 4; break;
+            case 1: cancelScript = g_BulletLaunchSpriteByColor[identity.color]; break;
+            case 2: cancelScript = -1; goto UseFixedSprite;
+            case 3: cancelScript = 16; break;
+            case 4: cancelScript = 6; break;
+            case 5: cancelScript = 12; break;
+            case 6: cancelScript = g_BulletLaunchTypes[identity.type].colorSprites[identity.color * 4]; goto UseFixedSprite;
+            case 7: cancelScript = 0x177; goto UseFixedSprite;
+            case 8: cancelScript = 0x173; goto UseFixedSprite;
+            case 9:
+                cancelScript = 0x17D;
+            UseFixedSprite:
+                flags |= 0x10U;
+                break;
+            }
+            if (command.operand[1] & 0x8000)
+                reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt2();
+            break;
+        }
         case 0x100000:
             if (command.operand[0] != 0)
                 animation.flags = (animation.flags & ~0xC0U) | 0x20U;

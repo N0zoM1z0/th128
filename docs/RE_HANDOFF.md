@@ -166,18 +166,14 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   [Actor join](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
   [CallSub controls](../.analysis/ecl-run-g139/callsub-suffix-proof.log).
 - **`bullet-ex-process-commands` (`0x00409A90`): 3,680 B / 85 of 85 fields.**
-  Keep the pool root, 332 B volley window, 436 B move transition and `0x3E4`
-  frame. The 23 ordinary differences are rebind scale scheduling (14),
-  aim receiver operands (5) and saved Y/Z load order (4). Fixing ECX alone
-  also removes the nested stack reservation in `0x40000`. The three EX
-  turn peers match all 29 fields and still differ in 39/25/36 bytes. The
-  last cold pool link reproduced all 85 bindings and all 23 residuals.
-  The private relink with both the count-base and volley changes keeps
-  those 85 bindings and all ordinary bytes.
-  [Peer relink](../.analysis/enemy-dispatch-g209/bullet-peer.log).
-  Passing the narrowed type by value puts the shape store in the target
-  order but widens the type read into two instructions; do not promote it.
-  [Current EX cold baseline](../.analysis/bullet-ex-g204/cold-parity.log) ·
+  The wide scale/type snapshot and animation-case grouping close the
+  **487 B / 18-field** `0x200` arm. Keep the pool root, 332 B volley,
+  436 B move transition and `0x3E4` frame. Only **nine** ordinary differences
+  remain: five aim receiver operands and four saved Y/Z load operands.
+  Fixing ECX alone removes the nested stack reservation in `0x40000`;
+  do not trade that match for the receiver. The last measured three EX
+  turn peers match all 29 fields and differ in 39/25/36 bytes.
+  [Cold rebind proof](KNOWLEDGE_BASE.md#a-wide-rebind-snapshot-closes-the-full-0x200-ex-arm) ·
   [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
   [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
 - **`bullet-shoot-single`: 2,200/2,196 B, 49/73 positioned.** Preserve the

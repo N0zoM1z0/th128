@@ -18022,6 +18022,35 @@ reserve 8 B only **after** the inner call and widen the frame to `0x3EC`
 [Capture controls](../.analysis/bullet-ex-g204/variants.log) ·
 [Nested call and reservation](../.analysis/bullet-ex-g204/wrapper-expanded.log).
 
+### A wide rebind snapshot closes the full `0x200` EX arm
+
+JP TH128 1.00a / VC10 RTM `/GL`, pool-rooted `ProcessExInstructions`
+(`0x00409A90`). Capture the scale and signed binding type together, using
+`double` for the scale snapshot and converting to `float` at the store.
+This keeps the scale on x87 across the signed memory load and first
+address calculation. A `float` snapshot finds the order but adds a
+store and reload through a local slot. The shape still comes from the
+full EX operand; info and layer use the sign-extended stored type.
+
+Group `0x200` with the animation visibility command in source. The
+snapshot alone reverses the first relative-X add in `0x20000`. Grouping
+the cases restores those four bytes without changing switch entry or
+block placement; doing the same move only as far as the volley doesn't.
+The complete **487 B / 18-field** rebind arm at `+0x39D..+0x584` and the
+existing **436 B / eight-field** move arm at `+0x7C2..+0x976` both match.
+The **3,680 B** owner keeps **85 positioned fields** and the 144 B table
+tail. All 14 changed ordinary bytes now match, leaving nine differences:
+five aim receiver operands and four saved Y/Z load operands. Those 14
+bytes are also the only changes in the pool link's 98,342 B `.text`;
+its public symbol addresses and PE base relocations are unchanged. All
+**10** affected exact units replay in three cold images. The cold Dispatch
+peer retains its full 18,784 B, all 838 field identities and both tables.
+The strict EX whole-owner result is still a mismatch.
+[Cold replay](../.analysis/bullet-ex-g211/rebind-cold.log) ·
+[Pool `.text` comparison](../.analysis/bullet-ex-g211/same-image-text.log) ·
+[Rebind and move instruction pairs](../.analysis/bullet-ex-g211/record-double-delta.log) ·
+[Case grouping controls](../.analysis/bullet-ex-g211/semantic-group.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
