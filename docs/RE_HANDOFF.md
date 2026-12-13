@@ -151,8 +151,12 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   XY polar and EX initial-speed leaves are separate exact owners.
   [Line and aim findings](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi).
 - **`gui-dialog-execute-script`: 6,208/6,204 B**, including a 954 B positioned
-  slice. The `0x0E` mode-1 script push now precedes the parent address in
-  its 323 B arm; ECX/EDX and stack-slot differences remain. A private link
+  slice. The 273 B third-speaker arm `0x09` now pairs in full and closes
+  a **1,043 B / 54-field** region at `+0x0BF5..+0x1008`, six bytes late.
+  Fix the portrait factory ABI and widths before that region; don't pad
+  the face loop to compensate. The `0x0E` mode-1 script push now precedes
+  the parent address in its 323 B arm; ECX/EDX and stack-slot differences
+  remain. A private link
   expressing real menu-tail behavior restores the four-argument factory
   ABI but regresses the separate exact 342 B replay-end owner; do not use
   that wrapper. **`gui-calc`: 5,442/5,438 B, 14 positioned.** Continue

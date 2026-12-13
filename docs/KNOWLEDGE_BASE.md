@@ -25385,6 +25385,37 @@ comparison still rejects; no exact credit.
 [Frame and array operands](../.analysis/gui-dialog-g62/portrait-factory-window.log) ·
 [Consumer checks](../.analysis/gui-dialog-g62/third-cold-scope.log).
 
+With the current JP 1.00a / VC10 RTM `/GL` dialogue frame, take the
+fresh manager snapshot for each second lookup before zeroing the prior
+line's Y. Do this for both lookup pairs: correcting only the first lets
+VC10 choose a different late tail. The combined form moves exactly two
+manager DIR32s nine bytes earlier, to case-relative `+0x6D` and `+0xD5`,
+and eliminates 14 ordinary differences. No field or ordinary byte
+outside `0x09` changes, and both snapshot spellings preserve all four
+tables and the new mode-1 transfer in `0x0E`.
+
+All **273 B / 15 fields / five branches** of `0x09` pair at target
+`+0xEDF` and candidate `+0xEE5`. This closes the **1,043 B** region
+`+0x0BF5..+0x1008`, uniformly six bytes late. Across the region, all
+**54 bindings and 26 branch destinations** agree, including the interior
+`0x08 → 0x07` jump. Ten displacement bytes differ after the verified
+edges are paired; no other byte differs. Fix the widths before the
+region rather than compensating inside it. The scoped replay again
+passes the 342 B replay-end owner and preserves result screen, menu
+capture and Calc in full. This does not make the executor exact.
+[Manager transfers](../.analysis/gui-dialog-g198/speaker-proof.log) ·
+[Cold whole-owner delta](../.analysis/gui-dialog-g198/cold-owner-proof.log) ·
+[Rebased region](../.analysis/gui-dialog-g198/cold-plateau.log) ·
+[Scoped consumer parity](../.analysis/gui-dialog-g198/scope-parity.log).
+
+The six-byte lead-in growth is accounted for before `0x19`: `0x03`
+is one byte long, portrait `0x02/0` is two long, and `0x02/1..3` are
+one byte long each. The private menu-tail factory control restores those
+widths except for a one-byte exchange between `0x01` and `0x02/0`;
+`0x19` returns to its target address. This confirms where to work, not
+that the menu wrapper belongs in the maintained link.
+[Exact case-boundary census](../.analysis/gui-dialog-g198/portrait-widths.log).
+
 ### Dialogue face-sprite loop reads its packed operand directly
 
 JP 1.00a / VC10 RTM `/GL`, opcode `0x0D`: `Operand<int>()` restores
