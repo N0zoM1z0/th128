@@ -431,6 +431,34 @@ displaced later code; using float arrays was neutral.
 [Motion/view controls](../.analysis/anm-g65/late-measure.log) ·
 [Direct controls](../.analysis/anm-g65/direct-measure.log).
 
+### Staging the color mask closes the ring's vertex loop and tail
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: snapshot the preserved
+flag bits in opcode 80 before replacing the color mode. The opcode's
+ordinary bytes are unchanged, but both mode-9 strip X additions now
+load the saved center before adding the vertex coordinate. These are the
+only **17** ordinary changes in the **13,604 B** owner, and every one
+matches the target. All 460 bindings and both tables are unchanged.
+The **312 B / five-field** window `+0x2EE2..+0x301A` is now positioned
+and byte-matching after replay, including its raw branches. The remaining
+24 ordinary bytes in the 658 B geometry span are five add operand-order
+pairs in the center setup, not in the vertex loop.
+
+A wide reflection intermediate or staged mode-67 write makes the same
+X changes but reverses already matching arithmetic operands in opcodes
+9 and 13. Staging the later mode-80 write avoids that regression. Direct
+rewrites of the vertex X assignment did not reproduce the X changes
+without losses in the strip or arc. The ten cold images selected for
+Update callers and same-source owners pass all 99 exact checks. Private
+Dispatch and Bullet EX relinks retain their previous bodies and bindings.
+Strict whole-owner comparison still rejects; the slice is not
+exact-function credit.
+[Cold proof and selected replay](../.analysis/anm-update-g210/ring-cold.log) ·
+[Peer relinks](../.analysis/anm-update-g210/ring-peers.log) ·
+[Operand comparison](../.analysis/anm-update-g210/ring-region-audit.log) ·
+[Late staging controls](../.analysis/anm-update-g210/late-stage-score.log) ·
+[Arithmetic controls](../.analysis/anm-update-g210/flow-operand-score.log).
+
 ### The texture scroll residual is only the first X multiply
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: the **136 B** two-axis

@@ -2476,9 +2476,12 @@ AnmVmUpdateStoreRandomInteger:
         goto AnmVmUpdateLateAdvance;
 
     case 80:
-        flags = (flags & ~0x00030000U) |
-            (((unsigned int)InstructionBytes(instruction)[8] << 16) & 0x00030000U);
+    {
+        const unsigned int preserved = flags & ~0x00030000U;
+        const unsigned int colorMode = (unsigned int)InstructionBytes(instruction)[8] << 16;
+        flags = preserved | (colorMode & 0x00030000U);
         goto AnmVmUpdateLateAdvance;
+    }
 
     case 82:
         flags = (flags & ~0x40000000U) |
