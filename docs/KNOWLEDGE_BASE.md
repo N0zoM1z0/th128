@@ -383,6 +383,25 @@ EX, Bullet Frame, and GUI frontier bodies retained whole-owner parity.
 [Peer parity](../.analysis/anm-update-g133/peers.log) ·
 [Strict verdict](../.analysis/anm-update-g133/angle-strict.log).
 
+**Four Hermite qwords can fit the target frame.** A private four-aligned
+coefficient record lets VC10 RTM use the target `0x2C` frame with all
+four live binary64 values, rather than dropping a value to get three
+stack colors. In reverse declaration order, the end distance, complement,
+start distance and `2t` have the original homes (`-0x2C`, `-0x24`,
+`-0x1C`, `-0x14` from EBP). The first distance store and the `3.0` field
+are also positioned at `+0x10E` and `+0x128`. The ratio reload and the
+rest of the x87 schedule differ: the helper is **602/597 B** with **6 of
+19 positioned fields**; both ordinary-tail calls are five bytes late.
+Copying one distance into the other yields 597 B but coalesces their
+homes and moves `3.0` again. The checked controls keep all of Update;
+retain the 597-byte maintained helper until the Hermite schedule and
+ordinary tail can agree together.
+[Slot uses](../.analysis/anm-update-g133/angle-reversed-use.log) ·
+[Packed controls](../.analysis/anm-update-g133/packed-deltas.log) ·
+[Order and lifetime controls](../.analysis/anm-update-g133/pack-order-deltas.log),
+[part two](../.analysis/anm-update-g133/pack-live-deltas.log) ·
+[Whole Update parity](../.analysis/anm-update-g133/packing-whole-update.log).
+
 ## ANM Update has three long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: preserve the positioned windows
@@ -426,8 +445,14 @@ floating-point destination of the multiply and the global rate into a
 second virtual register. The mapper keeps the two loads in that order
 and multiplies the x87 registers. By the time `Schedule` runs, C2 has
 folded the second load into a memory `FMUL`. The traced 13,604 B owner
-agrees with the cold baseline across all 460 fields. Investigate operand
-selection before x87 mapping, not late issue order.
+agrees with the cold baseline across all 460 fields. The offset-first order is already
+in both axes on entry to `Opeq` (C2 `+0x6C476`): the `0x474` offset load
+supplies source one of the `0x48A` multiply, and the global load supplies
+source two. Both triples survive the pass unchanged. The new read-only
+link again preserves the full owner and 460 fields, so `Opeq` and late
+issue order are not the first place to investigate.
+[Early tuples](../.analysis/anm-update-g133/g133-scroll-opeq-operands-gdb.log) ·
+[Trace parity](../.analysis/anm-update-g133/scroll-opeq-proof.log).
 
 By-value scalar/result helpers and the full wrap helper leave the X
 multiply unchanged. Passing the destination by reference can lose 32

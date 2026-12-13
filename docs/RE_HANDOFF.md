@@ -35,8 +35,8 @@ across the dirty-bit write. All 177 affected exact units passed.
 
 - **Next residual:** the two-axis scroll block is 136 B; its last 124 B
   and the Y-axis rate field agree. At `+0x2885`, X loads the offset before
-  the rate, unlike the target. This choice is visible before scheduling.
-  Inlining a shared axis helper still leaves the X load unchanged, and
+  the rate, unlike the target. Both axes already use offset-first before
+  C2's `Opeq` pass. Inlining a shared axis helper leaves X unchanged, and
   sharing a rate snapshot removes a required load. [Scroll proof and trace](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply).
 - **Larger layout issue:** sharing rewind's advance restores **54 B / two
   call fields** after rebasing, but moves wait/hold to `+0x538` and folds
@@ -46,12 +46,13 @@ across the dirty-bit write. All 177 affected exact units passed.
 - **Direct dependencies:** `InterpolateAngle` is **597 B / 8 of 19
   positioned fields**. It recovers the expiry spill at `+0x27` and keeps
   the **184 B** and **40 B** positioned windows. The pre-expiry duration
-  and ratio still use `EBP-8` instead of `EBP-4`. Four qword stack colors
-  explain the extra eight frame bytes; the three-qword control moves
-  `3.0` off its target field. `ZunTimer::Add`'s zero-difference diagnostic
-  uses the inherited volatile fast arm and is not canonical credit.
+  and ratio still use `EBP-8` instead of `EBP-4`. A private packed basis
+  restores all four target qword homes and the `0x2C` frame, but grows the
+  helper to **602 B** and shifts the ordinary tail. `ZunTimer::Add`'s
+  zero-difference diagnostic uses the inherited volatile fast arm and is
+  not canonical credit.
   [Cold helper proof](../.analysis/anm-update-g133/cold-proof.log) ·
-  [Stack proof](../.analysis/anm-update-g119/trace-proof.log).
+  [Packed basis](../.analysis/anm-update-g133/angle-reversed-use.log).
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
