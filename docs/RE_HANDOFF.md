@@ -35,8 +35,11 @@ windows, 126 B difficulty delay, 235 B `0x147`, and 500/422/394 B laser
 windows. The strict whole-owner Oracle still rejects the fields.
 [Animation and spawn proof](KNOWLEDGE_BASE.md#the-animation-interrupt-matches-with-both-spawn-sibs-preserved).
 
-Continue with the shared `0x103` finalizer: the factory call is eight
-bytes late and the finalizer one byte late. `0x112`/`0x114` have two/six
+Continue with `0x103`: keep the matching 69 B prefix and 58 B rebased
+finalizer. The target keeps the layer in ESI across the third argument
+read; the candidate keeps the slot pointer there and spills the layer.
+[Allocation proof](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt).
+`0x112`/`0x114` have two/six
 ordinary differences; the private **104 B** exact `0x114` control still
 regresses `0x112` and `0x147`. `0x1F5` is 16 B early, with only its
 checked exit displacement left after rebasing. In `0x12C/12E`, early

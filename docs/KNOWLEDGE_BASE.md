@@ -29337,6 +29337,24 @@ still rejects exhaustive fields; no whole-function credit.
 [Tag controls](../.analysis/enemy-dispatch-g148/pop-forms.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g148/bullet-peer.log).
 
+In the maintained link, `0x103` matches a **69 B / four-field** prefix.
+The shared finalizer is **58 B / two fields**, one byte late at case
+`+0x99` instead of `+0x98`; both exit branches reach owner `+0x453C`.
+In between, the target keeps the layer in ESI across the third argument
+read and recomputes the slot pointer after the factory. The candidate
+keeps the slot pointer in ESI and spills both layer and resource; its
+factory call is eight bytes late. C2's allocation snapshots show the
+layer spill and ESI slot-pointer reuse before final scheduling. Moving
+the layer load after the argument avoids the spill but reverses the
+required load order, contracts the arm to 203/210 B, and drops the
+owner to 70 positioned fields. Inlining just the argument read does
+not change the arm. No source change.
+
+[Prefix and finalizer proof](../.analysis/enemy-dispatch-g149/initial-animation-proof.log) ·
+[Target and candidate instructions](../.analysis/enemy-dispatch-g149/animation-103.txt) ·
+[Allocation timeline](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt) ·
+[Traced link parity](../.analysis/enemy-dispatch-g149/trace-parity.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
