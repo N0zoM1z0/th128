@@ -30667,6 +30667,33 @@ fix.
 [Target argument setup](../.analysis/enemy-dispatch-g160/target-factory-abi.txt) ·
 [Provider and UI-tail relinks](../.analysis/enemy-dispatch-g160/factory-context.log).
 
+### Dispatch's card loop is positioned despite the early case entry
+
+JP TH128 v1.00a / VC10 RTM `/GL`, the cold `EnemyExtensionData::Dispatch`
+link places `0x1A6` seven bytes early, but its seven-byte compiler pad
+aligns the decoder loop at the target address. **134 B / six fields** at
+`+0x3430..+0x34B6` replay at their actual coordinates, with all six raw
+branch encodings matching. The first remaining instruction difference is
+the name-pointer register before `CardInfActions::Start`; the following
+HP flag and multiply schedule also differ. Naming the argument or health
+value does not fix the tail. Holding the health flags by reference shifts
+more than 200 positioned fields out of place. Do not infer that the loop
+needs rewriting from the case-entry-relative score.
+[Attested motion and card windows](../.analysis/enemy-dispatch-g228/target-motion.txt) ·
+[Positioned card proof](../.analysis/enemy-dispatch-g228/card-plateau-proof.log).
+
+In `0x140/142`, naming the VM reads for operands 0, 2 and 3 restores the
+velocity copy's EAX/ECX/EDX roles and both target EAX receiver loads. The
+**347 B / 13-field** rebased arm drops from 13 to five ordinary differences,
+but `0x104` loses its pop SIB and `0x1F5` loses 24 target matches. Naming all
+four instead regresses the special laser window. Repairing the `0x1F5`
+source sums in isolation does not preserve the laser peers. The cold
+maintained owner remains **18,784 B / 838 fields / 425 positioned**;
+keep these controls private.
+[Receiver deltas](../.analysis/enemy-dispatch-g228/orbit-023-delta.log) ·
+[Operand subsets](../.analysis/enemy-dispatch-g228/subsets.log) ·
+[Spawn and volley recovery controls](../.analysis/enemy-dispatch-g228/recovery.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
