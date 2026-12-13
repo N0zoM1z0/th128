@@ -29137,6 +29137,42 @@ all 85 fields and the original 23 ordinary differences.
 [Absolute pop controls](../.analysis/enemy-dispatch-g142/typed-controls.log) ·
 [Shared-tail controls](../.analysis/enemy-dispatch-g142/join-controls.log).
 
+### The three Dispatch motion publications use the same rotated word registers
+
+JP 1.00a `EnemyExtensionData::Dispatch`, VC10 RTM `/GL`, checkpoint
+`44f06c1`. The attested `0x12C/12E`, `0x12D/12F`, and `0x145/146`
+publications each spill XYZ at `ESP+0x6C/+0x70/+0x74` and read the
+three words into **EDX/EAX/ECX**. The maintained link uses EAX/ECX/EDX
+at all three motion publications, even though the same link correctly
+uses the target rotation in the `0x263` fixed laser origin.
+
+Binding the `0x12C` output position before resolving its two operands
+puts both XY stores after Z's add, as in the target. Its **181 B / four
+fields** go from 28 to eight ordinary differences. The remaining six
+publication bytes are the three load/store register pairs; the other two
+belong to the second getter's VM reload. A typed word copy with independent
+Y/Z/X assignment produces the target's three load registers and moves
+X/Y stores to the correct pair of positions, but emits Y before X, leaving
+four store bytes and the same two getter bytes. Capturing the words in
+that order while publishing X/Y/Z instead reverts the register rotation.
+The vector constructor, output-parameter sum and float-array controls do
+not recover both properties.
+
+The same typed publication order agrees for **41 raw bytes** in each of
+`0x12D` and `0x145`, up to but excluding `ResetTransitionTimer`. This is
+not a full case match: either control reverses distant x87 operands, and
+the paired control loses the flagged-spawn SIB and the rebased volley X.
+The best six-difference `0x12C` control also loses that SIB and the special
+laser's Y order. Keep the maintained source until the local publication
+and the protected windows agree in one link. This identifies separate
+load allocation and store-order problems, not the compiler phase that
+originally chose them.
+
+[Whole baseline parity and case proofs](../.analysis/enemy-dispatch-g143/phase-proof.log) ·
+[Register and copy controls](../.analysis/enemy-dispatch-g143/capture-controls.log) ·
+[Transition controls](../.analysis/enemy-dispatch-g143/transition-controls.log) ·
+[Whole-owner deltas](../.analysis/enemy-dispatch-g143/final-rank.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

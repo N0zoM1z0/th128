@@ -31,9 +31,12 @@ original positions. The maintained typed `0x101` pop keeps the complete
 729/362 B spawn windows and recovers the **126 B** difficulty delay and
 **356 B** flagged spawn. The 500/422/394 B laser windows are unchanged.
 `0x1F5` is still 16 B early, with only its checked exit displacement
-remaining after field replay and rebasing. Work next on `0x12C/12E`'s X/Y
-publication and integer copy registers; keep the new spawn join. The
-`0x265` jump ABI still passes the name in EAX rather than ECX.
+remaining after field replay and rebasing. In `0x12C/12E`, early output
+binding recovers the store schedule (eight differences); typed word copies
+recover the register rotation but swap the X/Y stores (six differences).
+Neither preserves all of the nearby matched cases. Do not repeat the
+constructor or copy-spelling controls. Keep the spawn join and preserve the
+three laser windows. `0x265` still passes the name in EAX rather than ECX.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
@@ -43,6 +46,7 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 
 [Cold comparison and affected scope](../.analysis/enemy-dispatch-g142/cold-scope.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
+[Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
 
 ## Other large owners
