@@ -30105,9 +30105,12 @@ the last two ranks with `0x116` keeps both call sets and the owner's field
 positions, but moves the two values to `+0x38/+0x3C`, not `+0x40/+0x10`.
 Neither changes the fallback's `+0x10` home. Naming only the higher-rank
 destination or wrapping that scalar leaves the two original residuals and
-regresses a laser prefix. Keep the maintained source.
+regresses a laser prefix. An inline coordinate publisher (value or const
+reference, also force-inlined) loses three fields and yields 18,720 or
+18,756 B with or without the shared rank scalar. Keep the maintained source.
 [Rank layouts](../.analysis/enemy-dispatch-g215/rank-cohort.log) ·
-[Axis call counts and homes](../.analysis/enemy-dispatch-g215/axis-case.log).
+[Axis call counts and homes](../.analysis/enemy-dispatch-g215/axis-case.log) ·
+[Publisher controls](../.analysis/enemy-dispatch-g215/axis-inline.log).
 
 [Binding census](../.analysis/enemy-dispatch-g209/rank-scalar-scope.log) ·
 [Folded rank tail](../.analysis/enemy-dispatch-g209/rank-scalar-tail-pair.log) ·
