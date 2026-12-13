@@ -28804,6 +28804,19 @@ and `0x130` frame; keep the source unchanged.
 [Spill and peer arms](../.analysis/ecl-run-g130/length-deltas.log) ·
 [Reference controls](../.analysis/ecl-run-g130/ref-audit.log).
 
+The cold build and both recovered-spill variants reach
+`CgNewDoubleAlignDecision` with exactly the same scores: `Run`
+`[47,1787,0]`, scheduler `[0,8934,0]`. The scheduler has no local
+binary64 score; its one weight-five edge to `Run` accounts for the
+inherited estimate (`1 + 5 × 1787`). At C2 RVA `0x36749` the scheduler
+gets the local alignment bit `0x80000`. At `0x36713` the compiler then
+marks the call edge and gives `Run` incoming alignment. The recovered
+spill changes neither decision. In each read-only link the complete
+`.text`, code relocation locations, and all eight inspected ECL owner
+field maps agree with the corresponding untraced build.
+[Cold alignment trace](../.analysis/ecl-run-g130/align-cold.log) ·
+[Trace parity](../.analysis/ecl-run-g130/align-parity.log).
+
 The cold real-caller link still emits a **680/677 B `CallSub`**. Its last
 **208 B** match after rebasing, with both resolved calls and raw local
 branches. Replacing the inline integer resolution with `GetIntVar` is
