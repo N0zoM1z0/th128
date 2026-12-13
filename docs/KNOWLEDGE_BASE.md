@@ -18488,6 +18488,32 @@ regress; none is retained.
 [ANM provider comparison](../.analysis/bullet-ex-g104/anm-provider-audit.log) ·
 [Volley comparison](../.analysis/bullet-ex-g104/packed-sign-final.log).
 
+#### Line laser rebind uses the common cursor test
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`):
+after rebinding the animation, increment the live cursor and continue
+through the common loop check. The previous explicit exit tested it
+again. The cold owner is **1,743/1,734 B**, down from 1,752 B: only a
+seven-byte cursor compare and its two-byte exit branch disappear. The
+other 388 decoded instructions, all 59 remaining local branch edges and
+all 23 bindings pair after rebasing. The same 11 fields stay positioned.
+The **50 B / one-field** rebind latch and epilogue at target `+0x389`
+now pair in full at candidate `+0x38A`, with the same loop-head destination.
+Nine relevant same-link peers retain their entire bodies and field
+identities, including the 3,692 B Bullet EX in this graph. Its primary
+pool context is separate. The line owner still fails the complete extent
+gate.
+
+An explicit bottom-tested loop moves the epilogue and loses ten
+positions. Splitting the rebind word into byte writes recovers the
+immediate word store and three field positions, but worsens the
+rebased packet and cancel windows. Keep the single word
+write. Naming the first endpoint sum or reversing its operands is
+neutral; the two independent position sums still need attention.
+[Attested target](../.analysis/laser-line-g227/target.log) ·
+[Cold owner and peer proof](../.analysis/laser-line-g227/latch-cold.log) ·
+[Packet and latch controls](../.analysis/laser-line-g227/score.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim

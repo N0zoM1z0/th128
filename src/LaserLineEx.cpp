@@ -145,8 +145,7 @@ void LaserLineInf::Slot01()
             vm.ResetForReuse();
             *reinterpret_cast<unsigned short *>(vm.unknown4CC + 4) = 0x1010;
             resource->BindVmScript(&vm, script);
-            if (++commandIndex >= 18)
-                return;
+            ++commandIndex;
             continue;
         }
         case 0x400:

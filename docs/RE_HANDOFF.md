@@ -200,10 +200,12 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
   [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
 - **`bullet-shoot-single`: 2,200/2,196 B, 49/73 positioned.** Preserve the
-  speed slots and 219 B rebased rewind. **`laser-line-commands`: 1,752/1,734 B,
-  11/23 positioned.** Continue with the packet schedule and duplicate rebind
-  cursor check without disturbing the recovered cancel mask. The canonical
-  XY polar and EX initial-speed leaves are separate exact owners.
+  speed slots and 219 B rebased rewind. **`laser-line-commands`: 1,743/1,734 B,
+  11/23 positioned.** The common cursor latch removes the redundant rebind
+  check; its **50 B / one-field** tail pairs one byte late. Continue with
+  the rebind receiver and volley packet schedule. Keep the recovered cancel
+  mask and the separate exact XY polar and EX initial-speed leaves.
+  [Line latch proof](KNOWLEDGE_BASE.md#line-laser-rebind-uses-the-common-cursor-test).
   [Line and aim findings](KNOWLEDGE_BASE.md#the-real-line-laser-ex-caller-does-not-change-the-aim-abi).
 - **`gui-dialog-execute-script`: 6,208/6,204 B, 142 of 322 fields positioned.**
   Keep the 954 B choice slice, 1,043 B rebased speaker region and the
