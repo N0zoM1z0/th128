@@ -3516,6 +3516,27 @@ whole owner, as are scalar and full-copy helper controls. C2 still
 schedules the compare at `+0x33`, whereas the target waits until `+0x6F`.
 [Entry instruction checks](../.analysis/enemy-frame-g214/prefix-direct.log).
 
+After the heading change, staging the mesh's red channel delta before
+setting alpha, reusing the distance scalar for the weight, or combining
+both changes is byte-neutral. A local array for the in-place normalizer
+moves the frame to `0x64`. Fieldwise initialization of the rectangle
+snapshot drops seven bytes and changes the rectangle/loop boundary;
+reusing the interpolation buffer for it preserves width but loses mesh
+matches. Keep the XYZ snapshot across `SetRectangle` distinct from the
+live motion read after that call.
+[Whole-owner controls](../.analysis/enemy-frame-g214/controls-parity.log) ·
+[Rectangle controls](../.analysis/enemy-frame-g214/rectangle-cohort.log).
+
+The same primary link's **162 B** direction-animation factory at
+`0x0041F520` already matches outside `+0x3E..+0x5C`, including all 11 linked
+fields. The residual is the schedule of the VM flag set, the bitwise XYZ
+copy and the script push, not the return ABI. An explicit bitwise X copy
+followed by a Y/Z snapshot improves 30 → 24 ordinary differences, but
+still loads Z before the flag write and lacks the target's Y/script/Z
+interleave. Keep the aggregate copy.
+[Instruction pair](../.analysis/enemy-frame-g214/factory-pair.txt) ·
+[Copy scheduling controls](../.analysis/enemy-frame-g214/factory-lanes.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
