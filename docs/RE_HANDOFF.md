@@ -46,8 +46,11 @@ read; the candidate keeps the slot pointer there and spills the layer.
 [Allocation proof](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt).
 `0x112`/`0x114` have two/six
 ordinary differences; the private **104 B** exact `0x114` control still
-regresses `0x112` and `0x147`. `0x1F5` is 16 B early, with only its
-checked exit displacement left after rebasing. In `0x12C/12E`, early
+regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`
+is uniformly 16 B early: all 162 linked fields agree after rebasing.
+Fix the preceding motion widths before tuning this region.
+[Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).
+In `0x12C/12E`, early
 output binding restores the store schedule (eight differences); typed
 word copies recover the register rotation but swap X/Y stores (six).
 Neither preserves all nearby matched cases. `0x265` still passes the

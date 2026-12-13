@@ -29383,6 +29383,26 @@ relink remains unchanged. No whole-function exact credit.
 [Laser lifetime controls](../.analysis/enemy-dispatch-g150/line-balance.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g150/bullet-peer.log).
 
+#### Dispatch's volley region is uniformly sixteen bytes early
+
+JP 1.00a / VC10 RTM `/GL`: the **3,931 B** target range from `0x196`
+(owner `+0x23F2`) to just before `0x1A0` (`+0x334D`) has **42 distinct
+case entries**, all 16 B early in the maintained link. All **162** fields
+bind at their rebased offsets, including the two local table pointers
+whose destinations are already in place. After field replay, 56 of 63
+differing bytes are in jumps to the same owner-relative destinations.
+The other seven are the `0x199` LEA register and float spill/load slots
+in `0x1B4` and `0x209`. The line-depth change leaves this result unchanged.
+
+Fix the preceding unequal widths rather than rewriting these 42 cases.
+`0x141/143` accounts for the largest width error (18 B short). Together
+with smaller motion errors and later expansions, the deficit is 16 B
+at the start of this region. This is placement evidence, not exact credit.
+
+[Rebased fields and jump proof](../.analysis/enemy-dispatch-g151/volley-plateau-proof.log) ·
+[Seven remaining instructions](../.analysis/enemy-dispatch-g151/volley-plateau-residuals.log) ·
+[Unequal widths](../.analysis/enemy-dispatch-g151/placement-pressure.txt).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
