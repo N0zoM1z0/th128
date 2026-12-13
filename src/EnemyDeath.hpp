@@ -13,7 +13,8 @@ struct EnemyWorldAnimationResource {
 struct EnemyDroppedItem;
 struct EnemyDropPosition {
     float x, y, z;
-    EnemyDropPosition(float angle, float radiusX, float radiusY);
+    EnemyDropPosition() {}
+    void SetEllipseOffset(float angle, float radiusX, float radiusY);
     EnemyDroppedItem *CreateItem(int kind, float angle, float speed) const;
     void Emit(DropArea *area) const;
 };

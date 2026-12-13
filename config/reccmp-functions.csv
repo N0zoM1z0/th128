@@ -731,6 +731,7 @@ GmGet08::Get,0x0041F740,function
 th128::TinyObject41F770::TinyObject41F770,0x0041F770,function
 th128::TwinInterpVec3::StartAngle,0x0041F780,function
 th128::TwinInterpVec3::EndAngle,0x0041F7A0,function
+th128::EnemyDropPosition::SetEllipseOffset,0x0041F7C0,function
 GmFpsCounter::GmFpsCounter,0x0041F7E0,function
 Owner::RegisterDraw,0x0041F800,function
 CsbFogMgr::~CsbFogMgr,0x0041F860,function

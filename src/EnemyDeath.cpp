@@ -96,13 +96,16 @@ void EnemyDropPosition::Emit(DropArea *area) const {
     int *count = counts;
     for (int kind = 0; kind < 9; ++kind, ++count) {
         for (int item = 0; item < *count; ++item) {
-            EnemyDropPosition point(angle, area->radiusX, area->radiusY);
+            EnemyDropPosition point;
+            point.SetEllipseOffset(angle, area->radiusX, area->radiusY);
             const float random = (float)((float)g_SceneCalcRng.GetU32() / 4294967296.0);
             const float scale = (float)((double)random * 0.5 + 0.5);
+            const float originX = x;
+            const float originY = y;
             point.x *= scale;
             point.y *= scale;
-            point.x = x + point.x;
-            point.y = y + point.y;
+            point.x = originX + point.x;
+            point.y = originY + point.y;
             point.z = (float)((double)z + 0.0);
             point.CreateItem(kind + 1, -1.5707963705062866f, 2.2f);
             const float jitter = (float)((double)SignedRandom() *
@@ -118,5 +121,20 @@ void EmitAllEnemyDrops(DropArea *area, const EnemyDropPosition *position) {
         position->CreateItem(area->mainItem, -1.5707963705062866f, 2.2f);
     position->Emit(area);
     area->mainItem = 0;
+}
+
+void EnemyDropPosition::SetEllipseOffset(float angle, float radiusX, float radiusY)
+{
+    // JP 1.00a 0x0041F7C0: the original FSINCOS sequence writes XY, not Z.
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul radiusX
+        fstp dword ptr [eax]
+        fmul radiusY
+        fstp dword ptr [eax + 4]
+    }
 }
 }

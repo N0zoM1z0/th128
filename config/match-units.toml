@@ -36418,7 +36418,7 @@ linkages = [
   { offset = 36, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x004A6788 },
   { offset = 51, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
   { offset = 73, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x004A6580 },
-  { offset = 123, type = "REL32", symbol = "??0EnemyDropPosition@th128@@QAE@MMM@Z", target = 0x0041F7C0 },
+  { offset = 123, type = "REL32", symbol = "?SetEllipseOffset@EnemyDropPosition@th128@@QAEXMMM@Z", target = 0x0041F7C0 },
   { offset = 128, type = "DIR32", symbol = "?g_SceneCalcRng@th128@@3URng@@A", target = 0x004D2AE0 },
   { offset = 133, type = "REL32", symbol = "?GetU32@Rng@@QAEIXZ", target = 0x0046A460 },
   { offset = 149, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
@@ -36458,6 +36458,21 @@ linkages = [
   { offset = 35, type = "REL32", symbol = "?CreateItem@EnemyDropPosition@th128@@QBEPAUEnemyDroppedItem@2@HMM@Z", target = 0x004293D0 },
   { offset = 41, type = "REL32", symbol = "?Emit@EnemyDropPosition@th128@@QBEXPAUDropArea@@@Z", target = 0x004148E0 },
 ]
+
+[units.enemy-drop-set-ellipse-offset]
+artifact_kind = "linked-pe"
+source = "src/EnemyDeath.cpp"
+inputs = ["src/EnemyDeath.hpp"]
+support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/Rng.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "probes/enemy-extension-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/EnemyDeathDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyExtensionProbe@4"
+functions = ["th128::EnemyDropPosition::SetEllipseOffset"]
+symbol = "?SetEllipseOffset@EnemyDropPosition@th128@@QAEXMMM@Z"
+target_address = 0x0041F7C0
+size = 32
+linkages = []
 
 [units.enemy-item-create]
 frontier = true

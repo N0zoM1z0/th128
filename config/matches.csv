@@ -669,6 +669,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F770,th128::TinyObject41F770::TinyObject41F770,3,exact,100.00,tiny-object-ctor-41f770,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x0041F780,th128::TwinInterpVec3::StartAngle,31,exact,100.00,twin-interp-vec3-start-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F7A0,th128::TwinInterpVec3::EndAngle,32,exact,100.00,twin-interp-vec3-end-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0041F7C0,th128::EnemyDropPosition::SetEllipseOffset,32,exact,100.00,enemy-drop-set-ellipse-offset,Cold VC10 RTM /GL linked-PE primary contribution matches all 32 bytes with no fields; rooted by the actual counted emitter
 0x0041F7E0,GmFpsCounter::GmFpsCounter,28,exact,100.00,gm-fps-counter-ctor,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F800,Owner::RegisterDraw,86,exact,100.00,ow19-owner-register-draw,linked-pe cold replay exact match (86B)
 0x0041F860,CsbFogMgr::~CsbFogMgr,95,exact,100.00,csb_fog_mgr_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

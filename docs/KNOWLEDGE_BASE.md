@@ -29972,6 +29972,15 @@ for the cross-jump in these controls has not been isolated.
 [Target and candidate `0x11B`](../.analysis/enemy-dispatch-g209/axis-shared-exit.log) ·
 [Joint controls](../.analysis/enemy-dispatch-g209/rank-axis-cohorts.log).
 
+The wide-Y form used by the nonnullable `0x1C8` does not separate the
+nullable `0x11B` tails: widening the fallback alone drops one field, and
+combining wide actor/fallback results with the shared rank scalar loses
+more fields. Moving `0x11B` next to `0x1C8`, the animation cases, or the
+rank block also fails to preserve both getter sets. Widening only `higher`
+keeps the 838 fields but loses already matching bytes elsewhere and fixes
+neither high-rank operand. Keep the two residual stack homes separate.
+[Width and case-placement controls](../.analysis/enemy-dispatch-g212/rank-live.log).
+
 #### The Dispatch caller and real RNG close the drop wrapper
 
 JP 1.00a / VC10 RTM `/GL`: root `EnemyDeath.cpp` in the actual `0x199`
@@ -29999,15 +30008,21 @@ or retaining both real callers does not change the original five
 mismatches. The center snapshot leaves **one**: target `SUB ESP,0x24`,
 candidate `SUB ESP,0x20`, at `+5`, with all 25 fields bound.
 
-The attested 32 B polar leaf at `0x0041F7C0` writes XY only. A constructor
-spelling adds a redundant EAX return move and emits 34 B. An ordinary
-`SetEllipseOffset` method with the original `FSINCOS` sequence matches all
-32 B and has no fields. A trivial position local raises the caller to
-460 B and adds the two security-cookie fields. The private user-defined
-default-construction model avoids that change; with the real polar
-method and center snapshot, the emitter again has all 25 bindings and
-only the frame-size residual. No source adoption or exact credit for
-these two owners yet; do not add stack space just to match the frame.
+The **32 B** polar leaf at `0x0041F7C0` is now exact as a primary owner
+in `EnemyDeath.cpp`, rooted by the real counted emitter. It writes XY
+only and has no linked fields. The constructor spelling emitted an extra
+EAX return move; the maintained `SetEllipseOffset` uses the original
+`FSINCOS` sequence. A trivial position local added the security cookie
+and grew the caller to 460 B; its user-defined default construction
+keeps the correct caller frame layout apart from `SUB ESP,0x20` vs
+`0x24`. The cold **431 B / 25-field** emitter now calls the real method
+with only that one-byte difference. The 53 B wrapper and the other 22
+affected exact owners all pass. Full Dispatch stays byte- and field-identical
+in its cold link; the private Bullet EX relink preserves all 85 fields and
+its nine existing differences. Do not add stack space to match the frame.
+[Cold primary, counted and affected comparisons](../.analysis/enemy-dispatch-g212/drop-scope.log) ·
+[Exact polar owner](../.analysis/enemy-dispatch-g212/enemy-drop-set-ellipse-offset-cold.json) ·
+[Dispatch and EX peers](../.analysis/enemy-dispatch-g212/drop-peers.log).
 [Center controls](../.analysis/enemy-dispatch-g208/drop-scale-trials.log) ·
 [Two direct callers](../.analysis/enemy-dispatch-g208/drop-variants.log) ·
 [Attested polar leaf](../.analysis/enemy-dispatch-g208/drop-polar-review.txt) ·
@@ -30028,6 +30043,17 @@ wrapper unchanged. Separate offset and placement objects instead reserve
 `0x2C` and change four local references. Joining the real `CreateItem`
 changes the emitter and wrapper to 432/52 B without recovering the frame.
 Do not infer an extra member of the XYZ point from the unused stack word.
+On the attested Dispatch `0x199` → wrapper route, the emitter enters at
+`ESP mod 8 = 4`. The target's `0x24` reserve leaves its base at 4, so
+pushing 12 bytes for polar/item or four for normalization puts those
+calls at `ESP mod 8 = 0`. The Frame → `FinishEnemyFrameDeath` route
+enters the same emitter at phase 0 instead: Frame's aligned base is 0,
+and the death helper's saved registers and pushed area leave 4 before its
+call. Substituting `0x20` reverses both phases, so the target reservation
+is not a universal eight-byte call-alignment requirement. Don't infer a
+C2 alignment decision from the Dispatch route alone.
+[Dispatch prologue and call](../.analysis/enemy-dispatch-g141/target.txt) ·
+[Frame prologue and death calls](../.analysis/enemy-frame-g213/target.txt) ·
 [Target caller stack paths](../.analysis/enemy-dispatch-g212/drop-caller-stack.txt) ·
 [Full emitter and wrapper comparisons](../.analysis/enemy-dispatch-g212/drop.log) ·
 [Width and caller controls](../.analysis/enemy-dispatch-g212/drop-align.log).

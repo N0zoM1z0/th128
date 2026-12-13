@@ -38,13 +38,12 @@ and fourteen in the scoped cold replay. Dispatch remains a frontier.
 [Cold owner proof](../.analysis/enemy-dispatch-g206/drop-owner-proof.log) ·
 [Affected exact replay](../.analysis/enemy-dispatch-g206/drop-scope.log).
 
-The **53 B drop wrapper is now exact** in a smaller primary recipe
-with the real Dispatch caller and `Rng.cpp`. The counted emitter in that
-image is **431 B / 25 of 25 fields**, with five ordinary differences.
-A private center snapshot and real 32 B polar method leave only the
-`0x24` versus `0x20` frame allocation. Do not add padding or switch
-back to the larger enemy-frame recipe.
-[Wrapper and counted emitter proof](KNOWLEDGE_BASE.md#the-dispatch-caller-and-real-rng-close-the-drop-wrapper).
+The **53 B drop wrapper** and **32 B ellipse offset** are exact in the
+primary recipe with the real Dispatch caller and `Rng.cpp`. The counted
+emitter calls the real polar method, binds all **25 fields over 431 B**,
+and now differs only in the `0x24` versus `0x20` frame allocation.
+Do not add padding or switch back to the larger enemy-frame recipe.
+[Wrapper, ellipse and counted emitter proof](KNOWLEDGE_BASE.md#the-dispatch-caller-and-real-rng-close-the-drop-wrapper).
 
 ## ANM VM update frontier (`0x00459D90`)
 

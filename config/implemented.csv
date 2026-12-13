@@ -1775,6 +1775,7 @@ th128::EnemyAfterScriptOwner::FireVolleyFromMatureBullets
 th128::EnemyAfterScriptOwner::TurnNearbyBullets
 th128::EnemyDropPosition::CreateItem
 th128::EnemyDropPosition::Emit
+th128::EnemyDropPosition::SetEllipseOffset
 th128::EnemyEffectResource::CreateScreenEffect
 th128::EnemyEffectResource::CreateSpatialEffect
 th128::EnemyExtensionActor::OnSubHook
