@@ -3477,6 +3477,24 @@ inputs, vector helper, and one-word ID publication are byte-neutral.
 [Heading call order and field changes](../.analysis/enemy-frame-g213/heading-positioned.log) ·
 [Whole-owner shape controls](../.analysis/enemy-frame-g213/heading-score.log).
 
+A cold primary `EnemyFrame` build confirms the 4,581 B / 65-position
+baseline. In that recipe, keeping the measured mesh offset separate and
+copying it into the rotation/normalization buffer gives **4,605 B** with
+correct velocity-delta slots. Declaring that shared destination as an
+array reaches **4,609 B / 82 positioned fields** but still reserves
+`0x5C` rather than `0x54` and puts the interpolator output at `+0x58`, not
+`+0x38`. Moving the vertex increment back to the latch in its typed-sample
+variant grows to 4,630 B. These are not source candidates to keep. The
+normalizer's input and output alias in the target.
+[Primary and mesh comparisons](../.analysis/enemy-frame-g214/mesh-score.log) ·
+[Scratch combinations](../.analysis/enemy-frame-g214/scratch-cohort-score.log).
+
+In the same primary link, staging the first duration as a bool or int
+at five points in the previous-motion copy is byte-neutral over the
+whole owner, as are scalar and full-copy helper controls. C2 still
+schedules the compare at `+0x33`, whereas the target waits until `+0x6F`.
+[Entry instruction checks](../.analysis/enemy-frame-g214/prefix-direct.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
