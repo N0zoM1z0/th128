@@ -28566,6 +28566,21 @@ copy calls.
 [Broken edge](../.analysis/enemy-dispatch-g127/line-edge-break-gdb.log) ·
 [Trace parity](../.analysis/enemy-dispatch-g127/break-parity.log).
 
+The first `AddrModes` call (C2 `+0x6C524` → `+0x6C529`) is where the
+predicates diverge. On entry both cases' load tuples use a single base.
+On return `0x25B` uses base plus index; `0x25A` still consumes a separate
+address tuple. The distinction survives the second `AddrModes` call,
+`Peeps`, and global allocation. Neither the x87 mapper nor the scheduler
+creates the initial difference. Two read-only relinks reproduce the
+whole dispatcher, including all 838 bindings and both tables. Passing
+the origin array separately is byte-neutral; naming a branch-local sum
+with position references or passing coordinates by value does not fix
+the prefix and can regress the 244 B suffix. Keep the source unchanged.
+[Target span](../.analysis/enemy-dispatch-g131/target-line-full.txt) ·
+[Address forms and whole-owner parity](../.analysis/enemy-dispatch-g131/addr-proof.log) ·
+[Source controls](../.analysis/enemy-dispatch-g131/line-audit.log) ·
+[Value controls](../.analysis/enemy-dispatch-g131/value-audit.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
