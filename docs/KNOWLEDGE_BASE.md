@@ -29235,6 +29235,38 @@ type leaves the four fixed-X differences. No source or ledger changes.
 [Traced owner parity](../.analysis/enemy-dispatch-g145/trace-parity.log) ·
 [Vector controls](../.analysis/enemy-dispatch-g145/vector-controls.log).
 
+#### Publishing the animation ID first closes `0x114` in a private link
+
+In the same TH128 / VC10 RTM `/GL` Dispatch context, write the returned
+ID before clearing the flags in the inline binding helper. C2 still
+emits the flag clear before the ID store, but now puts the result,
+script and resource in the target ECX/EDX/EAX order. All **104 B and
+three bound fields** agree at `+0xE73` after field replay. The link has
+only 348/838 positioned fields: `0x112` compacts to 96/97 B, moving
+`0x113` a byte early. Binding the adjusted sum separately returns those
+entries to position and gives 417/838, but leaves 35 ordinary differences
+in `0x112` and 28 in `0x147`. Protect `0x147`: the maintained link and the
+422-field animation control both match all **235 B and nine fields** at
+`+0xFB6`. None of the ID-first alternatives preserves all checked windows.
+
+The `0x104` one-byte residual is a different compiler choice from
+`0x266`. Before `AddrModes`, the payload has a single-address descriptor;
+after address folding both links have a two-term SIB descriptor. The
+base selection survives global allocation and final scheduling. After
+allocation both payload descriptors list EAX/ECX in the same order, but
+the dedicated base reference points to EAX in the failing link and ECX
+in the recovered link. The tag compare uses ECX as base in both. The
+emitted `MOV` and `CMP` confirm the descriptor roles. These stops reproduce
+all 18,784 bytes, 838 candidate fields and both tables of each untraced
+link. Publishing HP at the spawn callsites or naming the stack cursor
+can restore that SIB, but the tested links still trade it for the laser
+X order or lose the shared absolute-spawn tail. No source adopted.
+
+[Animation case and whole-owner comparison](../.analysis/enemy-dispatch-g146/animation-window-proof.log) ·
+[`0x147` replay](../.analysis/enemy-dispatch-g146/animation-illumination-proof.log) ·
+[Payload and tag descriptors](../.analysis/enemy-dispatch-g146/pop-sib-proof.log) ·
+[Publication controls](../.analysis/enemy-dispatch-g146/hp-publish.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
