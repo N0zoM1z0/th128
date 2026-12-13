@@ -18071,6 +18071,15 @@ one-word pushes. These controls do not require an invented indirect call
 in the target, but neither shape is viable for the nested arm.
 [Nested aim instruction pairs](../.analysis/bullet-ex-g211/nested-aim.log).
 
+Giving the EX link the real `/GL` `AddAngles` provider used by the exact
+angular-step recipe does not restore the nested layout. With the real aim
+callback both forms now take the 3,676 B path; without the callback the
+layout stays 3,680 B and still uses EAX, losing four matched move bytes.
+Changing any one saved position lane from a word copy to ordinary float
+capture adds eight bytes, with either Y/speed publication order. Keep the
+normal-COFF angle provider and the three-word position capture here.
+[Provider and lane controls](../.analysis/bullet-ex-g212/trial.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
@@ -29867,6 +29876,17 @@ position are separate problems.
 [Branch and address pair](../.analysis/enemy-dispatch-g207/line-z-branch-proof.log) ·
 [Whole-owner and suffix deltas](../.analysis/enemy-dispatch-g207/line-score.log).
 
+In the 425-positioned-field baseline, empty aggregate initialization, a
+typed command-array copy helper, and a separately passed depth reference
+all leave `REP MOVSD` at `+0x4D`. Value-initializing through a temporary
+moves it to `+0x27` but grows the arm to 466 B and places the depth compare
+21 bytes late. Keeping the whole origin reference in the depth helper
+contracts it to 415 B and loses 107 ordinary matches in the moving suffix.
+None of the same-layout alternatives gains an ordinary byte, including in
+other cases. Keep the maintained copy, depth reference and peer windows.
+[Copy and branch measurements](../.analysis/enemy-dispatch-g212/line-score.log) ·
+[Whole-owner side effects](../.analysis/enemy-dispatch-g212/line-side-effects.log).
+
 #### Dispatch's volley region is uniformly sixteen bytes early
 
 JP 1.00a / VC10 RTM `/GL`: the **3,931 B** target range from `0x196`
@@ -29998,6 +30018,19 @@ Replacing the provisional angle provider by the real normal-COFF
 literal and named `_kPi` forms bind all 25 emitter fields, preserve the
 exact wrapper, and leave only `+5` in the center-snapshot control.
 [Normal-COFF dependency A/B](../.analysis/enemy-dispatch-g209/drop-angle-trial.log).
+
+With the real polar method, one unreferenced low frame word still
+separates the 431 B emitter from the target. Moving the point's lifetime
+outside either loop, placing polar in the emitter TU, rooting both real
+callers, and widening the seed/jitter/scale intermediates before their
+explicit binary32 conversions all leave `SUB ESP,0x20` and the exact
+wrapper unchanged. Separate offset and placement objects instead reserve
+`0x2C` and change four local references. Joining the real `CreateItem`
+changes the emitter and wrapper to 432/52 B without recovering the frame.
+Do not infer an extra member of the XYZ point from the unused stack word.
+[Target caller stack paths](../.analysis/enemy-dispatch-g212/drop-caller-stack.txt) ·
+[Full emitter and wrapper comparisons](../.analysis/enemy-dispatch-g212/drop.log) ·
+[Width and caller controls](../.analysis/enemy-dispatch-g212/drop-align.log).
 
 #### The two-axis motion publication matches at its target position
 
