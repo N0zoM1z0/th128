@@ -582,6 +582,16 @@ scroll multiply and whole-owner placement still fail.
 [Cold whole-image changes](../.analysis/anm-update-g223/world-image.log) ·
 [Scoped checks](../.analysis/anm-update-g223/cold-scope.log).
 
+The receiver reference does not generalize to scroll or ring center.
+Using it throughout the X wrap preserves the new window but leaves the
+multiply offset-first; using it only for accumulation loses 12 bytes of
+owner extent. Binding just the ring's own X base keeps the extent and
+fields but loses 59 ordinary matches without fixing either X add.
+Binding the local offset instead grows the owner to 13,700 B. Keep the
+ring and scroll source unchanged.
+[Scroll prefix and window](../.analysis/anm-update-g223/scroll-view-pairs.log) ·
+[Ring center controls](../.analysis/anm-update-g223/ring-center-score.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
