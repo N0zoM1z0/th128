@@ -3467,6 +3467,16 @@ is byte-neutral. No source change from these controls.
 [Ordinary and field changes](../.analysis/enemy-frame-g213/flash-gate-score.log) ·
 [Direction controls](../.analysis/enemy-frame-g213/shape-score.log).
 
+Combining a named main ID with `atan2f` gives **4,599 B / 70 positioned
+fields** in the same cold Adapter context, but those five gains are
+all in the rectangle setup. The heading block now spills both inputs
+and calls `__CIatan2` *after* `ResolveVmIdPtr` and the VM flag write.
+The target calls it before either. This is a width compensation, not
+recovery of the heading or its double float store. The named double
+inputs, vector helper, and one-word ID publication are byte-neutral.
+[Heading call order and field changes](../.analysis/enemy-frame-g213/heading-positioned.log) ·
+[Whole-owner shape controls](../.analysis/enemy-frame-g213/heading-score.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
