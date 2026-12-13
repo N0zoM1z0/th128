@@ -29098,6 +29098,45 @@ predicate does not preserve all other positions. Keep the baseline.
 [Jump controls](../.analysis/enemy-dispatch-g141/jump-retry.log) ·
 [Static method controls](../.analysis/enemy-dispatch-g141/jump-static.log).
 
+### An indexed absolute-spawn word preserves both spawn tails and restores the delay
+
+JP 1.00a `EnemyExtensionData::Dispatch` (`0x00417FF0`), VC10 RTM `/GL`.
+Read the final absolute-spawn operand's payload as an indexed stack dword,
+like `EclRunStack::Pop`. Keep the relative spawn's existing decoder. This
+makes `0x101` join all three original entries of `0x100/118`, including
+the negative path, even with the VM-based `0x1C0` time write. Merely
+commuting the pointer addition or naming the payload address emitted the
+same duplicated 396 B absolute arm. A shared packet with explicit labels
+moved code between the two arms instead of recovering their layout.
+
+The isolated word change recovers the delay and moving volley X but
+reverses sums elsewhere. Materializing `0x12C/12E`'s combined position in
+one aggregate protects the three laser windows. The maintained cold owner
+reproduces the complete **18,784 B**, all **838** candidate fields and
+bindings, the selector and destination tables, and **407** positioned
+fields. Exact field replay without touching ordinary branches verifies the
+**126 B** delay `0x1C0` and **356 B** flagged spawn `0x104`, while preserving
+the **729/362 B** ordinary spawns and **500/422/394 B** laser windows. The
+**262 B** volley `0x1F5` is still 16 B early: after rebasing and replaying
+its five fields, the only ordinary difference is a displacement to the
+verified shared exit.
+
+Across corresponding case coordinates the new owner gains 29 ordinary
+matches and loses 21, all losses in `0x12C/12E`. Its X arithmetic now
+agrees, but X/Y publication runs early and the three integer copy
+registers do not match. Recover that aggregate publication without
+undoing the spawn join, camera path, or laser windows. These are slice
+proofs, not whole-owner exactness; the strict field gate still rejects.
+All **10** affected exact owners in three contexts pass cold replay. A
+private Bullet EX consumer relink preserves its full 3,680 B owner,
+all 85 fields and the original 23 ordinary differences.
+
+[Canonical comparison and scoped replay](../.analysis/enemy-dispatch-g142/cold-scope.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g142/bullet-peer.log) ·
+[Per-case delta](../.analysis/enemy-dispatch-g142/rank.log) ·
+[Absolute pop controls](../.analysis/enemy-dispatch-g142/typed-controls.log) ·
+[Shared-tail controls](../.analysis/enemy-dispatch-g142/join-controls.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

@@ -24,30 +24,26 @@ selected by the maintained recipes; the maintained ECL caller is
 `probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep TH128's
 [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy jobs serially.
 
-## First restart: bullet EX (`0x00409A90`)
+## Current owner: enemy extension dispatch (`0x00417FF0`)
 
-A fresh selected cold build of `bullet-ex-process-commands` reproduced
-**3,680/3,680 B**, **85/85** positioned fields, `0x3E4` frame, and **23
-ordinary differences**. Compare first; if the private family or receipt is
-absent or stale, allow several minutes for the 32-support-source cold build.
+`enemy-extension-dispatch` is **18,784 B**, with **407/838** fields at their
+original positions. The maintained typed `0x101` pop keeps the complete
+729/362 B spawn windows and recovers the **126 B** difficulty delay and
+**356 B** flagged spawn. The 500/422/394 B laser windows are unchanged.
+`0x1F5` is still 16 B early, with only its checked exit displacement
+remaining after field replay and rebasing. Work next on `0x12C/12E`'s X/Y
+publication and integer copy registers; keep the new spawn join. The
+`0x265` jump ABI still passes the name in EAX rather than ECX.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 # Only if missing or stale, then compare again:
-scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
+scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-Keep the pool root, 332 B volley window and 436 B move transition. The
-remaining groups are rebind scale-store scheduling (14 B), five aim receiver
-operands, and the swapped saved Y/Z loads (4 B). Retaining the ECX aim symbol
-also removes the nested stack pad at opcode `0x40000`; it is not a usable
-fix on its own. The three turn peers (`bullet-ex-turn-relative`,
-`bullet-ex-turn-absolute`, `bullet-ex-turn-aimed`) have all 29 fields
-positioned, matching timer tails and **39/25/36** ordinary differences.
-[Current EX cold baseline](../.analysis/bullet-ex-g140/baseline.log) ·
-[EX residual controls](KNOWLEDGE_BASE.md#ex-scale-preparation-and-position-capture-do-not-fix-register-allocation) ·
-[EX scheduler and ABI findings](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
-[Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g142/cold-scope.log) ·
+[Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
+[Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
 
 ## Other large owners
 
@@ -75,15 +71,18 @@ positioned, matching timer tails and **39/25/36** ordinary differences.
   field placement. [Alignment trace](KNOWLEDGE_BASE.md#the-schedulers-weight-five-comes-from-cfg-loop-depth) ·
   [Actor join](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
   [CallSub controls](../.analysis/ecl-run-g139/callsub-suffix-proof.log).
-- **`enemy-extension-dispatch`: 18,784 B / 407 of 838 positioned fields.**
-  Fresh cold baseline and all six exact siblings in this context verified.
-  Preserve the 729 B and 362 B spawn windows and the 500/422/394 B laser
-  windows. A checked last-operand pair puts the full 126 B `0x1C0` delay
-  at its target offset with the baseline field map, but regresses the
-  relative spawn pop. The real `0x265` jump ABI remains open: changing
-  source calling convention or making it static leaves the EAX name.
-  [Current proof and controls](KNOWLEDGE_BASE.md#the-dispatch-delay-can-be-positioned-without-moving-any-fields) ·
-  [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
+- **`bullet-ex-process-commands` (`0x00409A90`): 3,680 B / 85 of 85 fields.**
+  Keep the pool root, 332 B volley window, 436 B move transition and `0x3E4`
+  frame. The 23 ordinary differences are rebind scale scheduling (14),
+  aim receiver operands (5) and saved Y/Z load order (4). Fixing ECX alone
+  also removes the nested stack reservation in `0x40000`. The three EX
+  turn peers match all 29 fields and still differ in 39/25/36 bytes. A
+  private relink with the new Dispatch object preserves EX; its canonical
+  receipt predates the source change.
+  [EX cold baseline](../.analysis/bullet-ex-g140/baseline.log) ·
+  [Dispatch consumer relink](../.analysis/enemy-dispatch-g142/bullet-peer.log) ·
+  [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
+  [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
 - **`bullet-shoot-single`: 2,200/2,196 B, 49/73 positioned.** Preserve the
   speed slots and 219 B rebased rewind. **`laser-line-commands`: 1,752/1,734 B,
   11/23 positioned.** Continue with the packet schedule and duplicate rebind

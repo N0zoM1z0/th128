@@ -251,6 +251,44 @@ __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int va
     return value;
 }
 
+// The absolute spawn's last operand uses the stack's indexed dword read.
+// With the word read isolated here, the negative path joins the relative
+// spawn's decoder rather than gaining a separate pop in the linked owner.
+__forceinline void PopSpawnTailInt(EclRunStack &stack, int &out)
+{
+    if (stack.sp - 4 < 0)
+        return;
+
+    stack.sp -= 4;
+    union {
+        int word;
+        float floating;
+    } payload;
+    payload.word = *reinterpret_cast<const int *>(&stack.data[stack.sp]);
+    stack.sp -= 4;
+    out = stack.data[stack.sp] == 'f' ? static_cast<int>(payload.floating) : payload.word;
+}
+
+__forceinline int DecodeSpawnTailInt(EclRunContext *context, int index, int value)
+{
+    if ((context->curInstr->paramMask & (1 << index)) != 0)
+    {
+        if (value >= 0)
+        {
+            EclRunStack *stack = &context->stack;
+            const unsigned char *frame = stack->data + stack->bp;
+            return *reinterpret_cast<const int *>(frame + value);
+        }
+        if (value == -1)
+        {
+            PopSpawnTailInt(context->stack, value);
+            return value;
+        }
+        return context->owner->GetIntVar(value);
+    }
+    return value;
+}
+
 // The absolute spawn has already tested the operand mask when it resolves
 // one of its first two trailing operands.
 __forceinline int DecodeIndirectSpawnInt(EclRunContext *context, int value)
@@ -904,7 +942,7 @@ case 0x101:
     const int rawField = instruction->iargs[nameWords + 3];
     spawn.field0C = (mask & (1U << 4))
         ? DecodeIndirectSpawnInt(fieldContext, rawField) : rawField;
-    spawn.field10 = DecodeSpawnIntResult(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
+    spawn.field10 = DecodeSpawnTailInt(vm->activeContext, 5, instruction->iargs[nameWords + 4]);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.field50 = ExtensionActor(vm)->id;
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
@@ -1226,7 +1264,9 @@ case 0x12e:
     if (y > -999999.0)
         motion.pos.y = y;
     motion.flags &= ~3U;
-    current.pos = AddMotionPositions(absolute.pos, relative.pos);
+    const CoreFloat3 base = {relative.pos.x + absolute.pos.x,
+        absolute.pos.y + relative.pos.y, absolute.pos.z + relative.pos.z};
+    current.pos = base;
     ComposePosition();
     break;
 }
@@ -2641,8 +2681,9 @@ case 0x1c0:
         amount = (float)hard;
     else
         amount = (float)higher;
-    EclRunContext *context = vm->activeContext;
-    context->time -= amount;
+    EclRunVm *const owner = vm;
+    const float nextTime = owner->activeContext->time - amount;
+    owner->activeContext->time = nextTime;
     break;
 }
 case 0x20e:
