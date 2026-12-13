@@ -216,17 +216,26 @@ __forceinline int DecodeInlineSpawnInt(EclRunContext *context, int index, int va
 // the operand unchanged; only a float-tagged word needs conversion.
 __forceinline void PopSpawnInt(EclRunStack &stack, int &out)
 {
-    if (stack.sp - 4 < 0)
+    int &sp = stack.sp;
+    if (sp - 4 < 0)
         return;
 
-    stack.sp -= 4;
+    sp -= 4;
     union {
         int word;
         float floating;
     } payload;
-    memcpy(&payload.word, stack.data + stack.sp, sizeof(payload.word));
-    stack.sp -= 4;
-    out = stack.data[stack.sp] == 'f' ? static_cast<int>(payload.floating) : payload.word;
+    memcpy(&payload.word, stack.data + sp, sizeof(payload.word));
+    sp -= 4;
+    switch (stack.data[sp])
+    {
+    case 'f':
+        out = static_cast<int>(payload.floating);
+        break;
+    default:
+        out = payload.word;
+        break;
+    }
 }
 
 // Return frame reads and variable lookups directly. The camera spawn and
@@ -304,6 +313,15 @@ __forceinline int DecodeIndirectSpawnInt(EclRunContext *context, int value)
         return value;
     }
     return context->owner->GetIntVar(value);
+}
+
+__forceinline void SetDirectionAnimationBinding(EnemyExtensionData &enemy, int index, unsigned int id, int script)
+{
+    enemy.flags &= ~0x00200000U;
+    enemy.animations[0].id = id;
+    enemy.direction = 0;
+    enemy.boundAnimationScript = script;
+    enemy.boundAnimationResource = index;
 }
 
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
@@ -862,6 +880,28 @@ __forceinline void SpawnFlaggedEnemy(EnemyExtensionData *owner, EclArgEnemyView 
     SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
 }
 
+__forceinline void SpawnFromCamera(EnemyExtensionData &enemy,
+                                  EclArgEnemyView *spawnArgs, const EclRunInstr *instruction, int nameWords)
+{
+    const SceneRenderCamera &camera = reinterpret_cast<const SceneRenderCamera &>(g_SupervisorMini.viewports[0]);
+    EspSpawnData spawn;
+    memset(&spawn, 0, sizeof(spawn));
+    const float *const coordinates = &instruction->fargs[nameWords];
+    spawn.pos.x = spawnArgs->DecodeFloat(1, coordinates[0]) + camera.pos.x;
+    spawn.pos.y = spawnArgs->DecodeFloat(2, coordinates[1]) + camera.pos.y;
+    spawn.pos.z = spawnArgs->DecodeFloat(3, coordinates[2]);
+    const int *const parameters = &instruction->iargs[nameWords + 3];
+    spawn.hp = DecodeSpawnIntResult(enemy.vm->activeContext, 4, parameters[0]);
+    spawn.field0C = DecodeSpawnIntResult(enemy.vm->activeContext, 5, parameters[1]);
+    const int lastOperand = parameters[2];
+    const int finalValue = DecodeSpawnTailInt(enemy.vm->activeContext, 6, lastOperand);
+    spawn.field10 = finalValue;
+    memcpy(spawn.extra, enemy.spawnDefaults, sizeof(spawn.extra));
+    spawn.flag27 |= 1;
+    spawn.field50 = ExtensionActor(enemy.vm)->id;
+    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+}
+
 // Opcode 0x208 calls a separate float wrapper; its body is still a frontier.
 __declspec(noinline) float __stdcall EnemyAngleFromDelta(float y, float x)
 {
@@ -954,26 +994,9 @@ case 0x10f:
         break;
     // fall through
 case 0x10e:
-{
     nameWords = (instruction->iargs[0] + 4) / 4;
-    const SceneRenderCamera &camera = reinterpret_cast<const SceneRenderCamera &>(g_SupervisorMini.viewports[0]);
-    EspSpawnData spawn;
-    memset(&spawn, 0, sizeof(spawn));
-    const float *const coordinates = &instruction->fargs[nameWords];
-    spawn.pos.x = spawnArgs->DecodeFloat(1, coordinates[0]) + camera.pos.x;
-    spawn.pos.y = spawnArgs->DecodeFloat(2, coordinates[1]) + camera.pos.y;
-    spawn.pos.z = spawnArgs->DecodeFloat(3, coordinates[2]);
-    const int *const parameters = &instruction->iargs[nameWords + 3];
-    spawn.hp = DecodeSpawnIntResult(vm->activeContext, 4, parameters[0]);
-    spawn.field0C = DecodeSpawnIntResult(vm->activeContext, 5, parameters[1]);
-    const int lastOperand = parameters[2];
-    spawn.field10 = DecodeSpawnTailInt(vm->activeContext, 6, lastOperand);
-    memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
-    spawn.flag27 |= 1;
-    spawn.field50 = ExtensionActor(vm)->id;
-    SpawnEnemy(reinterpret_cast<const char *>(&instruction->iargs[1]), &spawn);
+    SpawnFromCamera(*this, spawnArgs, instruction, nameWords);
     break;
-}
 
 case 0x10b:
     if (g_EnemyExtensionManager->bosses[0] != 0)
@@ -1121,7 +1144,7 @@ case 0x110:
     else
     {
         AnmResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
-        resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
+        const AnmId result = resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
     }
     break;
 case 0x108:
@@ -1187,14 +1210,8 @@ case 0x114:
     AnmId &id = animations[0];
     AnmHelpers::DeleteVmByIdPtr(&id);
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
-    const AnmId newId = resource->CreateIndicatorVm(directionScript, 8);
-    const int script = directionScript;
-    const int resourceIndex = animationResourceIndex;
-    flags &= ~0x00200000U;
-    id = newId;
-    direction = 0;
-    boundAnimationScript = script;
-    boundAnimationResource = resourceIndex;
+    const unsigned int newId = resource->CreateIndicatorVm(directionScript, 8).id;
+    SetDirectionAnimationBinding(*this, animationResourceIndex, newId, directionScript);
     break;
 }
 case 0x10d:
@@ -1222,8 +1239,8 @@ case 0x112:
 case 0x113:
 {
     const int slot = ReadEnemyIntArg(0, this);
-    const int interrupt = ReadEnemyIntArg(1, this);
-    g_AnmManager->StopVmById(animations[slot], (short)interrupt);
+    const short interrupt = static_cast<short>(ReadEnemyIntArg(1, this));
+    g_AnmManager->StopVmById(animations[slot], interrupt);
     break;
 }
 

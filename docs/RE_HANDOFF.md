@@ -26,28 +26,24 @@ selected by the maintained recipes; the maintained ECL caller is
 
 ## Current owner: enemy extension dispatch (`0x00417FF0`)
 
-`enemy-extension-dispatch` is **18,784 B**, with **407/838** fields at their
-original positions. The indexed last-operand read now matches the full
-**560 B** camera spawn (`0x10E`). It preserves the 729/362/356 B spawn
+`enemy-extension-dispatch` is **18,784 B**, with **422/838** positioned
+fields and **75/155** positioned main switch entries. The maintained
+animation change matches the full **46 B / three-field** `0x113` at
+`+0xF88` and realigns `0x10D`, `0x112`, and `0x114`. The camera helper
+and explicit stack-tag switch preserve the 729/362/356/560 B spawn
 windows, 126 B difficulty delay, 235 B `0x147`, and 500/422/394 B laser
-windows. [Camera proof](KNOWLEDGE_BASE.md#the-indexed-tail-read-closes-the-camera-spawn).
-`0x1F5` is still 16 B early, with only its checked exit displacement
-remaining after field replay and rebasing. In `0x12C/12E`, early output
-binding recovers the store schedule (eight differences); typed word copies
-recover the register rotation but swap the X/Y stores (six differences).
-Neither preserves all of the nearby matched cases. Do not repeat the
-constructor or copy-spelling controls. Keep the spawn join and preserve the
-three laser windows. `0x265` still passes the name in EAX rather than ECX.
+windows. The strict whole-owner Oracle still rejects the fields.
+[Animation and spawn proof](KNOWLEDGE_BASE.md#the-animation-interrupt-matches-with-both-spawn-sibs-preserved).
 
-The best private animation link restores the **46 B** `0x113` case at its
-original position and aligns `0x114`/`0x112` (6/2 ordinary differences).
-With the named pop cursor and camera result it gains 15 positioned fields
-without regressing `0x104`, `0x147`, the laser windows, or the rebased
-volley. It still loses the camera SIB at `0x10E+0x1AD`; do not promote
-it yet. The separate **104 B** exact `0x114` control still regresses
-`0x112` and `0x147`.
-[Best animation comparison](../.analysis/enemy-dispatch-g147/animation-preservation-proof.log) ·
-[ID publication and SIB proof](KNOWLEDGE_BASE.md#publishing-the-animation-id-first-closes-0x114-in-a-private-link).
+Continue with the shared `0x103` finalizer: the factory call is eight
+bytes late and the finalizer one byte late. `0x112`/`0x114` have two/six
+ordinary differences; the private **104 B** exact `0x114` control still
+regresses `0x112` and `0x147`. `0x1F5` is 16 B early, with only its
+checked exit displacement left after rebasing. In `0x12C/12E`, early
+output binding restores the store schedule (eight differences); typed
+word copies recover the register rotation but swap X/Y stores (six).
+Neither preserves all nearby matched cases. `0x265` still passes the
+name in EAX rather than ECX.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
@@ -55,7 +51,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-[Cold comparison and affected scope](../.analysis/enemy-dispatch-g142/cold-scope.log) ·
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g148/cold.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
 [Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).

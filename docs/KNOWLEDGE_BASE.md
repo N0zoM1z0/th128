@@ -29300,10 +29300,42 @@ the 422-field animation control. `0x104`, `0x113`, `0x147`, and all
 three laser windows agree at their original positions in this link.
 It also preserves the rebased `0x1F5` window, including the known exit
 residual. The only lost byte in those checked windows plus `0x10E` is
-the camera's `+0x1AD` SIB. This is the next animation control to build
-on; it is not maintained yet.
+the camera's `+0x1AD` SIB.
 [Protected windows](../.analysis/enemy-dispatch-g147/animation-preservation-proof.log) ·
 [Full candidate delta](../.analysis/enemy-dispatch-g147/animation-return-delta.log).
+
+#### The animation interrupt matches with both spawn SIBs preserved
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: publish the
+scalar animation ID and binding together, keep the discarded factory
+result local, and decode the interrupt as a signed short. The **46 B /
+three-field** `0x113` matches at `+0xF88`. `0x114` contracts to its
+104 B target span with six ordinary differences; `0x10D` and `0x112`
+return to position. The full 18,784 B owner gains 15 positioned fields
+without losing any (**422/838**), plus three main switch entries
+(**75/155**); the selector and external binding order stay unchanged.
+
+Putting the camera packet in a single inline helper restores the
+`0x10E` SIB but leaves `0x104+0xAF` wrong. With that helper, switching
+on the popped tag restores `0x104` as well. An equivalent `if/else`, a
+named float payload, and copying the full payload union did not restore
+it. In the pre-helper comparison, read-only C2 snapshots show that
+`0x10E`'s payload `OPADD` already reverses cursor/context order on entry
+to `AddrModes`. It folds to cursor/EAX base in that link, versus
+context/ECX in the matching link; the tag uses context/ECX in both.
+Global allocation preserves the choice. Both traced links reproduce
+their untraced owner bytes, bindings, and tables.
+
+The maintained cold link preserves the full existing spawn, delay,
+`0x147`, laser, and rebased volley checks. All ten affected exact units
+pass, and a private Bullet EX relink preserves all 3,680 B and 85
+bindings, with 23 target differences. The strict Dispatch comparison
+still rejects exhaustive fields; no whole-function credit.
+
+[Cold comparison and affected replay](../.analysis/enemy-dispatch-g148/cold.log) ·
+[Camera addressing trace](../.analysis/enemy-dispatch-g148/camera-sib-proof.log) ·
+[Tag controls](../.analysis/enemy-dispatch-g148/pop-forms.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g148/bullet-peer.log).
 
 ### Card activation matches the timer and first name-copy window
 
