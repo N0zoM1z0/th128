@@ -1123,6 +1123,39 @@ enemy dispatcher retain their ordinary bytes and field identities.
 [Scoped replay](../.analysis/anm-g25/affected-summary.log) ·
 [Peer parity](../.analysis/anm-g25/peers.log).
 
+### Branch-local resource binding closes the displaced ANM opcode 102
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
+bind the default archive with file `0x139` on the negative-index path,
+and the VM's live resource with the resolved index on the other path.
+The late optimizer still shares the call. It now loads the negative-path
+index straight into ECX and joins after the positive-path `MOV ECX,EAX`.
+The **238 B / ten-field** case at target `+0x887` matches after rebasing
+from candidate `+0x926` and checking the exit to the common fetch.
+
+This closes the only two residual bytes in the **1,501 B** plateau from
+`+0x0538` to before `+0x0B15`, apart from 26 displacement bytes on
+verified edges. All **50** linked fields and **60** direct jump edges
+agree after rebasing by **159 B**. Two other plateaus also pair in full:
+`+0x0B77..+0x0E66`, **751 B / 16 fields / 23 jumps**, 161 B late;
+`+0x0F05..+0x1651`, **1,868 B / 51 fields / 55 jumps**, two bytes late.
+The extra two bytes come from opcodes 61/62 using non-EAX XOR encodings.
+Fix layout and those widths instead of tuning individual already paired
+cases.
+
+The cold branch-local resource link preserves the 13,604 B owner, all
+460 field identities and their prior positions, both tables, and all
+three checked positioned windows. Only candidate `+0x9E0/+0x9E6` change.
+The call-site spelling without the two resource locals gets the same
+rebased case but loses ten bytes in the earlier arithmetic window.
+Seventeen scoped cold exact checks and six receipt-bound Dispatch
+sibling checks pass; the complete Dispatch and Bullet EX candidates
+are unchanged. Neither the slice match nor the placement proof is
+whole-function exact credit.
+[Cold owner and affected scope](../.analysis/anm-update-g176/cold-scope.log) ·
+[Case and plateau proof](../.analysis/anm-update-g176/file-case-proof.log) ·
+[Whole-owner effects](../.analysis/anm-update-g176/file-collateral.log).
+
 ### VC10 loop compaction moves both the rewind and completion blocks
 
 JP TH128 v1.00a / VC10 RTM `/GL`, current `AnmVm::Update` context:

@@ -1656,17 +1656,16 @@ AnmVmUpdateConditionalBranch:
             fileIndex = firstIndex + (int)(randomValue % variantCount);
         }
 
-        AnmResource *fileResource;
         if (fileIndex < 0)
         {
-            fileIndex = 0x139;
-            fileResource = GetDefaultAnmResource();
+            AnmResource *const fallback = GetDefaultAnmResource();
+            BindAnmFile(fallback, 0x139);
         }
         else
         {
-            fileResource = vm->resource;
+            AnmResource *const current = vm->resource;
+            BindAnmFile(current, fileIndex);
         }
-        BindAnmFile(fileResource, fileIndex);
         lastScriptFrame = timer070.current;
         break;
     }

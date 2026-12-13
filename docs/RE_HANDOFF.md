@@ -24,7 +24,27 @@ selected by the maintained recipes; the maintained ECL caller is
 `probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep TH128's
 [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy jobs serially.
 
-## Current owner: enemy extension dispatch (`0x00417FF0`)
+## Current owner: ANM VM update (`0x00459D90`)
+
+`anm-vm-update-frame` is **13,604 B / 256 of 460 positioned fields**.
+Keep the 738 B, 3,562 B and 548 B positioned windows. Branch-local
+resource binding makes opcode 102's 238 B match after rebasing and
+closes the only ordinary residual in its 1,501 B plateau. The plateau is
+still 159 B late because the rewind/hold block is placed before rather
+than after it. Two additional slices (**751 B** and **1,868 B**) also
+match after rebasing; fix rewind placement and the one-byte accumulator
+XOR expansions in 61/62 before revisiting those slices. X texture scroll
+still loads the offset first rather than the rate. Do not touch the
+matched 124 B scroll suffix.
+[Rebased opcode 102 and plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102) ·
+[Rewind layout](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule) ·
+[Scroll](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply).
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+```
+
+## Enemy extension dispatch (`0x00417FF0`)
 
 `enemy-extension-dispatch` is **18,784 B**, with **425/838** positioned
 fields and **75/155** positioned main switch entries. The maintained
@@ -91,17 +111,9 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 
 ## Other large owners
 
-- **`anm-vm-update-frame` (`0x00459D90`): 13,604 B / 256 of 460 positioned
-  fields.** Preserve the 738 B, 3,562 B, and 548 B windows. At `+0x2885`, the
-  X scroll update loads offset before rate, unlike the target; the last
-  124 B of the 136 B two-axis block already agree. Rewind sharing recovers
-  54 B after rebasing but folds opcode 86/87 stores and moves the wait latch.
-  The `anm-vm-transition-angle` peer is **597 B / 8 of 19**; retain the expiry
-  spill at `+0x27`. Its private packed-basis control recovers four qword
-  homes but shifts the tail. `ZunTimer::Add`'s volatile diagnostic is not
-  canonical. [Update baseline](../.analysis/anm-update-g120/cold-proof.log) ·
-  [Scroll](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply) ·
-  [Rewind](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule) ·
+- **`anm-vm-transition-angle`: 597 B / 8 of 19 positioned fields.**
+  Retain the expiry spill at `+0x27`. Its packed-basis control recovers
+  four qword homes but shifts the tail.
   [Angle peer](../.analysis/anm-update-g133/cold-proof.log).
 - **`ecl-run-main`: 7,125/7,453 B.** Run still gets incoming alignment instead
   of its target `0x130` local frame. The maintained scheduler is **163 B**
