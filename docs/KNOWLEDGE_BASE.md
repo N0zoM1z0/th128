@@ -510,10 +510,15 @@ placement. The 111 selected exact comparisons pass, and the complete
 Dispatch, Enemy Frame and Bullet EX peers are unchanged. Capturing the
 vertex buffer earlier breaks the mode-selection window. The arc parent
 reference controls fix Y/Z only by reversing the already-matching X, and
-extracting a common translation enlarges the owner.
+extracting a common translation enlarges the owner. Moving the mutable
+cursor to a separate local inside the guard and spelling the color choice
+as a branch are byte-neutral. Binding the color source by reference
+instead regresses 14 bytes at the color select and changes neither register
+role.
 [Cold Update and scoped replay](../.analysis/anm-update-g217/arc-cold.log) ·
 [Arc and timer pairs](../.analysis/anm-update-g216/arc-count-pair.txt) ·
-[Arc and parent controls](../.analysis/anm-update-g216/center-arc-followup.log).
+[Arc and parent controls](../.analysis/anm-update-g216/center-arc-followup.log) ·
+[Cursor and color lifetimes](../.analysis/anm-update-g217/arc-lifetime.log).
 
 ### The texture scroll residual is only the first X multiply
 
@@ -1341,6 +1346,14 @@ normal exit gives 13,596 B / nine positioned fields, while inlining the
 restoration as a shared helper is neutral. Keep the current graph.
 [Latch positions](../.analysis/anm-update-g210/flow-offsets.log) ·
 [Grouping and completion controls](../.analysis/anm-update-g210/group-score.log).
+
+After the arc countdown change, inlining a timer/advance helper or only
+the instruction publication in opcode 75 is byte-neutral. Inlining the
+whole rewind still leaves its 59 B body at `+0x538` unchanged and loses
+32 matching ordinary bytes in the ring and arc. Do not change the
+rewind helper just to affect the backend's register allocation.
+[Rewind body coordinates](../.analysis/anm-update-g217/rewind-helper-case.log) ·
+[Whole-owner checks](../.analysis/anm-update-g217/rewind-helper.log).
 
 ### The rewind and hold instructions are mostly correct in the wrong place
 
