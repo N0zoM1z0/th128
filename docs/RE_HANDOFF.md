@@ -50,11 +50,11 @@ regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`
 is uniformly 16 B early: all 162 linked fields agree after rebasing.
 Fix the preceding motion widths before tuning this region.
 [Placement proof](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early).
-In `0x12C/12E`, early
-output binding restores the store schedule (eight differences); typed
-word copies recover the register rotation but swap X/Y stores (six).
-Neither preserves all nearby matched cases. `0x265` still passes the
-name in EAX rather than ECX.
+`0x12C/12E` now matches all **181 B / four fields** at `+0x10A1`, while
+`0x13C/13D` has seven ordinary differences. All previously matched spawn,
+laser, animation and delay windows are preserved.
+[Motion publication proof](KNOWLEDGE_BASE.md#the-two-axis-motion-publication-matches-at-its-target-position).
+`0x265` still passes the name in EAX rather than ECX.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
@@ -62,7 +62,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-[Cold comparison and affected scope](../.analysis/enemy-dispatch-g150/cold.log) ·
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g152/cold.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
 [Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).

@@ -29403,6 +29403,30 @@ at the start of this region. This is placement evidence, not exact credit.
 [Seven remaining instructions](../.analysis/enemy-dispatch-g151/volley-plateau-residuals.log) ·
 [Unequal widths](../.analysis/enemy-dispatch-g151/placement-pressure.txt).
 
+#### The two-axis motion publication matches at its target position
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: bind the
+output position before reading the operands and capture the VM again
+for the second read. Together these produce the target's EAX receiver
+reload, EDX/EAX/ECX publication, and X/Y/Z store order. All **181 B and
+four linked fields** of `0x12C/12E` agree at `+0x10A1`.
+
+Naming the popped word address preserves the `0x104` payload SIB. Using
+both bound vectors for the infinite laser's fixed X, and naming the
+special laser's moving X before binding its Y/Z inputs, preserve both
+packet schedules. The 423 positioned fields and both tables are
+unchanged. Only 33 ordinary bytes changed in the entire owner: 28 gains
+in `0x12C` and five losses from the X `FLD`/`FADD` exchange in `0x13C`
+(now seven differences). No other case changed. The line depth field,
+rebased volley, and all previously matched windows are preserved.
+All ten affected exact units pass, and private Bullet EX retains all
+3,680 B and 85 bindings. The whole Dispatch remains a frontier.
+
+[Cold owner and affected scope](../.analysis/enemy-dispatch-g152/cold.log) ·
+[Full candidate comparison](../.analysis/enemy-dispatch-g152/motion-protected-proof.log) ·
+[Laser balance controls](../.analysis/enemy-dispatch-g152/motion-laser-balance.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g152/bullet-peer.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

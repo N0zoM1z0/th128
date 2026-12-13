@@ -225,7 +225,8 @@ __forceinline void PopSpawnInt(EclRunStack &stack, int &out)
         int word;
         float floating;
     } payload;
-    memcpy(&payload.word, stack.data + sp, sizeof(payload.word));
+    const unsigned char *const entry = stack.data + sp;
+    memcpy(&payload.word, entry, sizeof(payload.word));
     sp -= 4;
     switch (stack.data[sp])
     {
@@ -590,7 +591,10 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
     }
     else
     {
-        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        const float worldX = enemy.shooterOffsets[id].x + enemy.current.pos.x;
+        const CoreFloat3 &origin = enemy.current.pos;
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {worldX, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
     }
 }
@@ -600,11 +604,10 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const float fixedX = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            fixedX,
+            offset.x + origin.x,
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -1278,8 +1281,10 @@ case 0x12c:
 case 0x12e:
 {
     CoreMotionState &motion = instruction->opcode == 0x12c ? relative : absolute;
+    CoreFloat3 &combined = current.pos;
     const float x = vm->activeContext->GetFloatArg(0);
-    const float y = vm->activeContext->GetFloatArg(1);
+    EclRunVm *const args = vm;
+    const float y = args->activeContext->GetFloatArg(1);
     if (-999999.0 < x)
         motion.pos.x = x;
     if (y > -999999.0)
@@ -1287,7 +1292,7 @@ case 0x12e:
     motion.flags &= ~3U;
     const CoreFloat3 base = {relative.pos.x + absolute.pos.x,
         absolute.pos.y + relative.pos.y, absolute.pos.z + relative.pos.z};
-    current.pos = base;
+    combined = base;
     ComposePosition();
     break;
 }
