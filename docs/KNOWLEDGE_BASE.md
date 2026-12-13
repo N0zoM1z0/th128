@@ -29835,6 +29835,23 @@ comparison still rejects; no new exact credit.
 [Rank spill controls](../.analysis/enemy-dispatch-g209/volley-rank-score.log) ·
 [Shared float controls](../.analysis/enemy-dispatch-g209/volley-rank-float-score.log).
 
+Sharing the decoded float with **either** animation arm `0x115` or `0x116`
+moves `0x1B4`'s higher-rank value to the target `ESP+0x10` while keeping
+its other three homes. But C2 then cross-jumps from the fourth rank
+entry into `0x11B`'s final fallback store, losing one destination getter
+and 16 B of whole-owner extent. The target uses `ESP+0x1C` for both the
+found-actor and fallback coordinates in `0x11B`; the maintained fallback
+uses `ESP+0x10`. Sharing one scalar in `0x11B` instead gives both paths
+`ESP+0x18` and keeps four calls in `0x1B4`, but folds a getter within
+`0x11B` (101/121 B). Separate locals, destination naming and early
+breaks also fail to keep both call sets. A closer stack slot alone is
+not enough; preserve all four calls in each arm. The phase responsible
+for the cross-jump in these controls has not been isolated.
+[Binding census](../.analysis/enemy-dispatch-g209/rank-scalar-scope.log) ·
+[Folded rank tail](../.analysis/enemy-dispatch-g209/rank-scalar-tail-pair.log) ·
+[Target and candidate `0x11B`](../.analysis/enemy-dispatch-g209/axis-shared-exit.log) ·
+[Joint controls](../.analysis/enemy-dispatch-g209/rank-axis-cohorts.log).
+
 #### The Dispatch caller and real RNG close the drop wrapper
 
 JP 1.00a / VC10 RTM `/GL`: root `EnemyDeath.cpp` in the actual `0x199`
@@ -29875,6 +29892,12 @@ these two owners yet; do not add stack space just to match the frame.
 [Two direct callers](../.analysis/enemy-dispatch-g208/drop-variants.log) ·
 [Attested polar leaf](../.analysis/enemy-dispatch-g208/drop-polar-review.txt) ·
 [Real polar link and bound emitter comparison](../.analysis/enemy-dispatch-g208/polar-method-bounds.log).
+
+Replacing the provisional angle provider by the real normal-COFF
+`NormalizeAngle` at `0x0046A700` does not recover the frame. Both the
+literal and named `_kPi` forms bind all 25 emitter fields, preserve the
+exact wrapper, and leave only `+5` in the center-snapshot control.
+[Normal-COFF dependency A/B](../.analysis/enemy-dispatch-g209/drop-angle-trial.log).
 
 #### The two-axis motion publication matches at its target position
 

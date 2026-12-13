@@ -104,7 +104,9 @@ In the cold Dispatch link, the 3,931 B volley region is uniformly
 16 B early: all 162 linked fields agree after rebasing. `0x209`'s two
 speed spill/load pairs now match, with the whole spawn and laser windows
 preserved. The remaining ordinary residuals in the volley region are
-only the two higher-rank stack operands in `0x1B4`. `0x141/143` pairs
+only the two higher-rank stack operands in `0x1B4`. A shared scalar in
+`0x115` or `0x116` recovers the slot but folds the fourth destination
+getter into `0x11B`; preserve their separate tails. `0x141/143` pairs
 cleanly apart from five missing EAX reloads and two rebased branch bytes.
 Two more reloads are missing in `0x135/137`; the
 `0x138/139` width is a four-byte cone handoff minus one missing reload.
@@ -166,10 +168,12 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   aim receiver operands (5) and saved Y/Z load order (4). Fixing ECX alone
   also removes the nested stack reservation in `0x40000`. The three EX
   turn peers match all 29 fields and still differ in 39/25/36 bytes. The
-  last cold pool link reproduced all 85 bindings and all 23 residuals; it
-  predates the `EnemyDeath.cpp` count-base change. Passing the narrowed
-  type by value puts the shape store in the target order, but
-  widens the type read into two instructions; do not promote it.
+  last cold pool link reproduced all 85 bindings and all 23 residuals.
+  The private relink with both the count-base and volley changes keeps
+  those 85 bindings and all ordinary bytes.
+  [Peer relink](../.analysis/enemy-dispatch-g209/bullet-peer.log).
+  Passing the narrowed type by value puts the shape store in the target
+  order but widens the type read into two instructions; do not promote it.
   [Current EX cold baseline](../.analysis/bullet-ex-g204/cold-parity.log) ·
   [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
   [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
