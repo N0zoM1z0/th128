@@ -30697,6 +30697,42 @@ unresolved tail sharing.
 [Boolean destinations](../.analysis/ecl-run-g190/boolean-joins.log) ·
 [Scope deltas](../.analysis/ecl-run-g190/scope-deltas.log).
 
+### Binding ECL opcode 86's Y temporary preserves opcode 72
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`: bind the Y getter result
+as `const float &` before widening. VC10 materializes this temporary in
+binary32, then widens it. All **22 instruction roles, three call bindings
+and the advance edge** pair across the **70/78 B** squared-length arm after
+mapping eight frame operands. The earlier bitwise snapshot lost opcode
+72's local status test; the reference leaves that entire 79 B case
+byte-identical. The rebased 52 B opcode 20 also still matches.
+
+The owner is **7,141/7,453 B**, with all 180 fields, three positioned, and
+the same 93-byte selector. The frame is still incoming-aligned `0x12C`.
+The six additional bytes in opcode 86 move the interpolation header to
+`+0x1A00`, recovering its eight-byte jump/alignment sequence. The footer
+is now **208/219 B**: all 71 instruction roles, three fields and branch
+edges pair after mapping frame operands, with a two-byte compiler pad
+before the candidate table. Later math arms change scratch homes, not
+instructions or call bindings. All **26** affected exact checks across
+**14** contexts pass, and the complete Dispatch, Bullet EX and Enemy Frame
+peers are unchanged. The whole-owner extent gate still fails.
+[Attested target arms](../.analysis/ecl-run-g224/target-arms.txt) ·
+[Cold proof and exact siblings](../.analysis/ecl-run-g224/scoped-verify.log) ·
+[Linkage and slot deltas](../.analysis/ecl-run-g224/square-scope.log).
+
+An explicit relational join can restore `72/73/74`'s push destinations
+alongside the Y spill, but folds opcode 68 into 70 and moves opcode 61's
+push to 62. Giving 61 its own tagged push restores its body width modulo
+the frame, but VC10 sinks `SETNE` past the capacity guard. Grouping both
+integer pushes can collapse the arithmetic group into 42. Keep these
+controls private: none recovers the target branch groups as a whole.
+[Push-family census](../.analysis/ecl-run-g224/push-family.log) ·
+[Joined edge controls](../.analysis/ecl-run-g224/relation-edges.log) ·
+[Opcode 61 instruction order](../.analysis/ecl-run-g224/one-arm-lines.log).
+
+### CallSub's local and resolved operand controls
+
 In the same recipe, `CallSub` remains **680/677 B**. Five direct local
 address/root-write forms retain all five call coordinates, at
 `+0xE0/+0x12D/+0x149/+0x261/+0x280`. Separating literal and resolved

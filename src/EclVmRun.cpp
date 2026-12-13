@@ -719,8 +719,8 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 86: {
                 float x = GetFloatArg(1);
-                float y = GetFloatArg(2);
-                double dy = y;
+                const float &y = GetFloatArg(2);
+                const double dy = y;
                 double dx = x;
                 float *destination = GetFloatArgPtr(0);
                 *destination = (float)(dx * dx + dy * dy);

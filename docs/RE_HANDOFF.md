@@ -171,20 +171,20 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   Retain the expiry spill at `+0x27`. Its packed-basis control recovers
   four qword homes but shifts the tail.
   [Angle peer](../.analysis/anm-update-g133/cold-proof.log).
-- **`ecl-run-main`: 7,125/7,453 B.** Run still gets incoming alignment instead
-  of its target `0x130` local frame. The maintained scheduler is **163 B**
+- **`ecl-run-main`: 7,141/7,453 B, 3 of 180 fields positioned.** Run still
+  gets incoming alignment instead of its target `0x130` local frame.
+  The maintained scheduler is **163 B**
   but differs from the target's frame; the private Dispatch-rooted scheduler
   shrinks to **155 B**. Joining the six-slot actor and real Frame path does
   not change Run. C2's
   weight five is CFG loop depth, not five call sites; the loop spellings
   tested do not remove it. Keep the scheduler/async graph and 79/80/88 math
-  shapes. The **219 B** interpolation tail is short by **21 B** from
-  frame operands, its aligned entry and a widened back edge; its 69
-  instruction roles already pair. Capturing just Y rounds opcode 86
-  correctly but regresses opcode 72's shared boolean result. `ecl-run-call-sub`
-  keeps its 208 B rebased suffix; restoring the local-pointer helper
-  worsens prefix field placement.
-  [Tail and rounding evidence](KNOWLEDGE_BASE.md#runs-interpolation-tail-is-short-because-of-frame-and-loop-encoding) ·
+  shapes. The Y reference in opcode 86 restores the binary32 round and
+  preserves the full opcode 72 body. The interpolation tail is **208/219 B**
+  with the target loop-entry jump/alignment restored; frame operands and
+  the back edge still differ. `ecl-run-call-sub` keeps its 208 B rebased
+  suffix; restoring the local-pointer helper worsens prefix field placement.
+  [Y rounding evidence](KNOWLEDGE_BASE.md#binding-ecl-opcode-86s-y-temporary-preserves-opcode-72) ·
   [Alignment trace](KNOWLEDGE_BASE.md#the-schedulers-weight-five-comes-from-cfg-loop-depth) ·
   [Actor join](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
   [CallSub controls](../.analysis/ecl-run-g139/callsub-suffix-proof.log).
