@@ -27,9 +27,10 @@ selected by the maintained recipes; the maintained ECL caller is
 ## Current owner: enemy extension dispatch (`0x00417FF0`)
 
 `enemy-extension-dispatch` is **18,784 B**, with **407/838** fields at their
-original positions. The maintained typed `0x101` pop keeps the complete
-729/362 B spawn windows and recovers the **126 B** difficulty delay and
-**356 B** flagged spawn. The 500/422/394 B laser windows are unchanged.
+original positions. The indexed last-operand read now matches the full
+**560 B** camera spawn (`0x10E`). It preserves the 729/362/356 B spawn
+windows, 126 B difficulty delay, 235 B `0x147`, and 500/422/394 B laser
+windows. [Camera proof](KNOWLEDGE_BASE.md#the-indexed-tail-read-closes-the-camera-spawn).
 `0x1F5` is still 16 B early, with only its checked exit displacement
 remaining after field replay and rebasing. In `0x12C/12E`, early output
 binding recovers the store schedule (eight differences); typed word copies

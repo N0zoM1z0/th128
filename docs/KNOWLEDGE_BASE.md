@@ -29267,6 +29267,24 @@ X order or lose the shared absolute-spawn tail. No source adopted.
 [Payload and tag descriptors](../.analysis/enemy-dispatch-g146/pop-sib-proof.log) ·
 [Publication controls](../.analysis/enemy-dispatch-g146/hp-publish.log).
 
+#### The indexed tail read closes the camera spawn
+
+JP 1.00a `EnemyExtensionData::Dispatch`, VC10 RTM `/GL`: route only the
+last `0x10E` operand through the indexed dword decoder already used for
+the last `0x101` operand. Its payload `MOV` now uses ECX as SIB base and
+EAX as index, matching the tag access. The only ordinary change in the
+entire owner is at `+0x69D` (`0x10E+0x1AD`). The full **560 B / ten
+fields** agree at `+0x4F0`; all 838 candidate bindings, both tables, and
+the established spawn, delay, `0x147` and laser windows are unchanged.
+Using the typed decoder for this call is sufficient; changing the context
+or output lifetime alone did not fix the SIB. All ten affected exact
+units pass in three cold-built contexts; the private Bullet EX relink
+preserves all 3,680 bytes after field replay. Dispatch remains a frontier.
+
+[Cold comparison and exact consumers](../.analysis/enemy-dispatch-g147/cold.log) ·
+[Private isolation](../.analysis/enemy-dispatch-g147/camera-isolation.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g147/bullet-peer.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
@@ -29494,10 +29512,12 @@ checked, inline integer resolution and the existing float publication.
 [Cold comparison](../.analysis/ecl-run-g130/strict.log) ·
 [CallSub and peers](../.analysis/ecl-run-g130/operand-peers.log).
 
-### Two spawn arms differ only in the tagged-pop SIB byte
+### Two spawn arms differed only in the tagged-pop SIB byte
 
-JP TH128 v1.00a / VC10 RTM `/GL`, current-support `Dispatch`: the complete
-`0x104` (**356 B**, seven fields) and `0x10E` (**560 B**, ten fields)
+Historical JP 1.00a / VC10 RTM `/GL` comparison, before the
+[absolute](#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay)
+and [camera](#the-indexed-tail-read-closes-the-camera-spawn) tail changes:
+the complete `0x104` (**356 B**, seven fields) and `0x10E` (**560 B**, ten fields)
 spans, including their raw branches, each differ in one byte. At `+0xAF`
 and `+0x1AD` respectively, VC10 encodes the tagged payload load with EAX
 as base and ECX as index; the target uses ECX as base and EAX as index.

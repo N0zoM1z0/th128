@@ -251,9 +251,9 @@ __forceinline int DecodeSpawnIntResult(EclRunContext *context, int index, int va
     return value;
 }
 
-// The absolute spawn's last operand uses the stack's indexed dword read.
-// With the word read isolated here, the negative path joins the relative
-// spawn's decoder rather than gaining a separate pop in the linked owner.
+// The last absolute and camera operands use the stack's indexed dword read.
+// In the absolute spawn this also joins the relative spawn's negative
+// decode path instead of emitting a separate pop in the linked owner.
 __forceinline void PopSpawnTailInt(EclRunStack &stack, int &out)
 {
     if (stack.sp - 4 < 0)
@@ -967,7 +967,7 @@ case 0x10e:
     spawn.hp = DecodeSpawnIntResult(vm->activeContext, 4, parameters[0]);
     spawn.field0C = DecodeSpawnIntResult(vm->activeContext, 5, parameters[1]);
     const int lastOperand = parameters[2];
-    spawn.field10 = DecodeSpawnIntResult(vm->activeContext, 6, lastOperand);
+    spawn.field10 = DecodeSpawnTailInt(vm->activeContext, 6, lastOperand);
     memcpy(spawn.extra, spawnDefaults, sizeof(spawn.extra));
     spawn.flag27 |= 1;
     spawn.field50 = ExtensionActor(vm)->id;
