@@ -18,13 +18,31 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The modified `probes/ecl-vm-run-context.cpp` and 184 untracked `src/` and
-`probes/` drafts were preserved byte-for-byte. That modified probe is not
-selected by the maintained recipes; the maintained ECL caller is
-`probes/ecl-run-caller-context.cpp`. Stage explicit paths. Keep TH128's
-[Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy jobs serially.
+Keep TH128's [Wine and Ghidra state](SHARED_TOOLS.md) isolated and run heavy
+jobs serially. Stage explicit paths. Preserve the unrelated
+`probes/ecl-vm-run-context.cpp` edit and the untracked `src/` and `probes/`
+drafts (184 at handoff). The maintained ECL caller is
+`probes/ecl-run-caller-context.cpp`; the modified probe is not selected.
+Check the live worktree before staging. The transfer patches in
+`.analysis/handoff-2026-12-13-transfer/` describe the old pre-checkpoint
+worktree; do not reapply them over these commits.
 
-## Current owner: ANM VM update (`0x00459D90`)
+## Latest Dispatch checkpoint
+
+`src/EnemyDeath.cpp` retains the count-array base across emission and
+clears all ten counts through it. The cold Dispatch link verifies the
+19 B `0x199` arm after rebasing by 16 B. Only one ordinary byte changed
+in the 18,784 B owner; all 838 bindings and both jump tables stayed put.
+The 53 B wrapper matches as a Dispatch support object, not in the older
+52 B primary recipe. Dispatch and the counted emitter remain frontiers.
+All **20** affected exact units passed: six in the same Dispatch image
+and fourteen in the scoped cold replay. No whole-function exact credit
+from this source checkpoint.
+[Cold owner proof](../.analysis/enemy-dispatch-g206/drop-owner-proof.log) ·
+[Provider comparison](../.analysis/enemy-dispatch-g206/drop-canonical-provider.log) ·
+[Affected exact replay](../.analysis/enemy-dispatch-g206/drop-scope.log).
+
+## ANM VM update frontier (`0x00459D90`)
 
 `anm-vm-update-frame` is **13,604 B / 256 of 460 positioned fields**.
 Keep the 738 B, 3,562 B and 548 B positioned windows. Branch-local
@@ -73,12 +91,13 @@ for each head insert, **124 B** for each tail insert, one field each.
 Keep the separate ID snapshot for the zero guard. The scoped replay
 preserved Update, Dispatch, and Bullet EX and passed 20 exact peers.
 [Registration proof](KNOWLEDGE_BASE.md#the-world-head-registrations-zero-id-guard-needs-an-id-snapshot).
-`0x112`/`0x114` have two/six
-ordinary differences; the private **104 B** exact `0x114` control still
-regresses `0x112` and `0x147`. The 3,931 B region containing `0x1F5`
-is uniformly 16 B early: all 162 linked fields agree after rebasing.
-`0x141/143` pairs cleanly apart from five missing EAX reloads and two
-rebased branch bytes. Two more reloads are missing in `0x135/137`; the
+`0x112`/`0x114` have two/six ordinary differences; the private **104 B**
+exact `0x114` control still regresses `0x112` and `0x147`.
+
+In the cold Dispatch link, the 3,931 B volley region is uniformly
+16 B early: all 162 linked fields agree after rebasing and the six remaining
+ordinary bytes are spill slots in `0x1B4` and `0x209`. `0x141/143` pairs
+cleanly apart from five missing EAX reloads and two rebased branch bytes. Two more reloads are missing in `0x135/137`; the
 `0x138/139` width is a four-byte cone handoff minus one missing reload.
 All 14 and 32 fields respectively pair after rebasing. The maintained
 VC10 backend consumes the EAX-preserving summary at all 14 setter calls;
@@ -137,10 +156,10 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   frame. The 23 ordinary differences are rebind scale scheduling (14),
   aim receiver operands (5) and saved Y/Z load order (4). Fixing ECX alone
   also removes the nested stack reservation in `0x40000`. The three EX
-  turn peers match all 29 fields and still differ in 39/25/36 bytes. A
-  current cold pool link with the new Dispatch source reproduces all 85
-  bindings and all 23 residuals. Passing the narrowed type by value puts
-  the shape store at the desired point in the instruction order, but
+  turn peers match all 29 fields and still differ in 39/25/36 bytes. The
+  last cold pool link reproduced all 85 bindings and all 23 residuals; it
+  predates the `EnemyDeath.cpp` count-base change. Passing the narrowed
+  type by value puts the shape store in the target order, but
   widens the type read into two instructions; do not promote it.
   [Current EX cold baseline](../.analysis/bullet-ex-g204/cold-parity.log) ·
   [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
@@ -158,8 +177,8 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   the face loop to compensate. The `0x0E` mode-1 script push now precedes
   the parent address in its 323 B arm; ECX/EDX and stack-slot differences
   remain. In `0x15`, C2's depth-first block reorder moves the shared replay
-  call after both score calls. Reversing guards and swapping loop syntax
-  cannot restore the target placement. Do not duplicate the replay exit.
+  call after both score calls. Tested guard and loop rewrites did not
+  restore the target placement; duplicating the exit adds call sites.
   The menu-tail wrapper restores the four-argument factory ABI but regresses
   the exact 342 B replay-end owner. No nonzero flags were found among 129
   direct calls. In the separate 364 B factory link, shrink-wrapping inserts
@@ -188,28 +207,31 @@ require no rebuild.
 
 ## Storage and recovery
 
-On 2026-12-13, **1,479** old `g112`–`g118` experiment binaries and objects
-were archived from `build/wip/`, saving about **155 MiB** net. The archive was
-compared byte-for-byte with its originals before the loose files were removed.
-Source snapshots, logs, MAPs, receipt directories, symlink targets and the
-live `g117-angle-consumers` donor were excluded. Canonical `build/match*`, the
-target, compiler, prefix, Ghidra project and drafts were untouched by cleanup.
-**Never use `git clean -fdx`.**
+The handoff cleanup archived **2,069** generated binaries/objects/PDBs
+and **62** raw compiler tuple dumps from selected retired Dispatch `g141`–`g154`
+trials. Net reclaimed: **805.1 MiB**. Both archives were checked against the
+loose files before deletion. Source snapshots, logs, MAPs, named baselines,
+receipts, and the current `g206` trials remain. Cleanup did not touch
+canonical `build/match*`, the target, compiler, Wine prefix, Ghidra project,
+or drafts. **Never use `git clean -fdx`.**
 
-Verify the relevant archive and locate exact member paths before restoring.
-Recover the matching PE/MAP/PDB family and any receipt-bound inputs together;
-a retained MAP or log alone cannot be replayed.
+Local archive hashes and member lists live in
+`.analysis/handoff-2026-12-13-transfer/`. Validate and extract only the
+needed members from the repository root. Restore the matching PE/MAP/PDB
+family and any receipt-bound inputs together; a MAP alone is not replayable.
 
 ```bash
-bundle=.analysis/handoff-2026-12-13
-archive=.analysis/archive/retired-wip-2026-12-13.tar.zst
+bundle=.analysis/handoff-2026-12-13-transfer
 sha256sum -c "$bundle/archive.sha256"
-rg 'g116-angle-consumers/AnmCore/' "$bundle/archive-members.txt"
-# Then extract only the chosen members, from the repository root:
+rg 'enemy-dispatch-g145/' "$bundle/archive-members.txt" "$bundle/tuple-members.txt"
+# Binaries: .analysis/archive/retired-dispatch-wip-g141-g154.tar.zst
+# Tuples:   .analysis/archive/retired-dispatch-tuples-g141-g154.tar.zst
 # tar -I zstd -xf "$archive" --keep-old-files -- PATH...
 ```
 
-Older archives have separate manifests under `.analysis/handoff-2026-12-12-agent/`,
-`.analysis/handoff-2026-12-12/`, and `.analysis/handoff-2026-12-07-final/`.
-Git does not transfer private archives, original binaries, tools or uncommitted
-drafts; provision those separately through the approved private route.
+Older archive references, including `retired-wip-2026-12-13.tar.zst` for
+`g112`–`g118`, are historical and were not present in this checkout at
+handoff. Treat missing evidence as unavailable locally, not as a failed
+comparison. Git does not transfer private archives, original binaries,
+tools, or uncommitted work; provision or transfer those separately through
+the approved private route.

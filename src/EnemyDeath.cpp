@@ -4,6 +4,8 @@
 #include "Rng.hpp"
 #include "Supervisor.hpp"
 
+#include <string.h>
+
 namespace th128 {
 struct EnemyDeathOwner {
     EclRunVm ecl;                                 // +0000
@@ -90,7 +92,8 @@ inline float SignedRandom() {
 }
 void EnemyDropPosition::Emit(DropArea *area) const {
     float angle = (float)((double)SignedRandom() * (double)3.14159265358979323846f);
-    int *count = area->counts;
+    int *const counts = area->counts;
+    int *count = counts;
     for (int kind = 0; kind < 9; ++kind, ++count) {
         for (int item = 0; item < *count; ++item) {
             EnemyDropPosition point(angle, area->radiusX, area->radiusY);
@@ -108,7 +111,7 @@ void EnemyDropPosition::Emit(DropArea *area) const {
                 (double)1.57079632679489661923f + (double)jitter * 0.25));
         }
     }
-    for (int i = 0; i < 10; ++i) area->counts[i] = 0;
+    memset(counts, 0, sizeof(area->counts));
 }
 void EmitAllEnemyDrops(DropArea *area, const EnemyDropPosition *position) {
     if (area->mainItem != 0)
