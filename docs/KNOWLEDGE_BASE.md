@@ -350,6 +350,21 @@ field. No source change retained.
 [Aggregate controls](../.analysis/anm-update-g119/factors-delta.log) ·
 [Expression controls](../.analysis/anm-update-g119/express-delta.log).
 
+Reusing one duration through the ratio gives the target `EBP-4` slot;
+explicitly overlapping it with the later float sample in a time-word
+union gives the same code. Both remove the required expiry store at
+`+0x27`, making the helper **594/597 B**. Re-reading duration in the
+expiry arm restores the store but adds a two-byte `MOV ECX,EAX`: the
+comparison used EAX instead of ECX. It makes the helper **599 B**, not
+597 B. In the four-qword link this happens to position six later Hermite
+fields but displaces seven other fields that already agreed. The three
+positioned Update windows and all 460 Update field coordinates/bindings
+are unchanged in these controls. Keep the maintained helper.
+[Expiry instructions](../.analysis/anm-update-g133/expiry-asm.log) ·
+[Duration, union and setter comparisons](../.analysis/anm-update-g133/angle-deltas.log) ·
+[Late re-read controls](../.analysis/anm-update-g133/lifetime-deltas.log) ·
+[Full Update parity](../.analysis/anm-update-g133/update-full-parity.log).
+
 ## ANM Update has two long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: preserve the positioned windows
