@@ -1204,6 +1204,16 @@ the timer argument copy.
 [Rewind-only fetch](../.analysis/anm-g26/rewind-fetch-separate.cases) ·
 [Timer copies](../.analysis/anm-g26/wait-timers-compare.log).
 
+Reloading the cursor from `scriptDataOffsetCopy` after the timer call is
+not equivalent to the target spill reload: it emits a six-byte member
+load into EAX rather than a four-byte stack load into ESI. This keeps
+rewind early, grows its chain by two bytes, and drops the owner to 71
+positioned fields. Inlining a separate interpreter with either placement
+of the speed restore keeps the extent but drops to 2/23 positioned fields.
+Neither is a basis for changing the maintained graph.
+[Cursor variants](../.analysis/anm-update-g183/case-delta.log) ·
+[Interpreter split](../.analysis/anm-update-g182/interpreter-split.log).
+
 ### ANM loop syntax does not explain the displaced rewind
 
 JP v1.00a / VC10 RTM `/GL`: the current `anm-vm-update-frame` cold
@@ -1856,6 +1866,17 @@ they are made loop-live.
   turns into a call the target does not have.
 - `float x[1]` is a plausible, not proven, source shape. Find the natural
   aggregate before claiming it.
+
+On the current JP 1.00a / VC10 RTM `/GL` baseline, grouping opcode 113's
+three normalized angles in a local record preserves the `0xEC` frame.
+It does not recover the target's **173 B** arm (still **174 B**) and
+introduces three ordinary differences in the positioned geometry window.
+Three plain scalar locals instead produce a `0xDC` frame and 41 positioned
+fields. Moving normalization inside each decoding branch shrinks the arm
+to 166 B while losing the positioned windows. Keep the partial definitions;
+their frame effect does not require three independently allocated arrays.
+[Frame/listing proof](../.analysis/anm-update-g185/aggregate-layout.log) ·
+[Whole-owner comparison](../.analysis/anm-update-g185/view-goal.log).
 
 Other n53 fixes:
 - The secondary scale transition stores to `+0x058/+0x05C`
@@ -17904,6 +17925,15 @@ experiments changes the maintained source or earns exact credit.
 [Position and index controls](../.analysis/bullet-ex-g140/variants.log) ·
 [Width and retained-aim controls](../.analysis/bullet-ex-g140/residual-controls.log) ·
 [Snapshot controls](../.analysis/bullet-ex-g140/capture-controls.log).
+
+Moving Y or Z capture after publication begins is not a fix for the
+scheduler tie: all 85 fields still match, but ordinary differences rise
+from 23 to 46–73 bytes. Binding scale and launch type as separate typed
+references keeps 3,680 B but loses field positions; doing the two
+publications in the alternate order grows to 3,688 B. Keep the existing
+capture order and look for the target's pre-schedule allocation rather
+than changing publication order.
+[Full diagnostic links](../.analysis/bullet-ex-g184/schedule.log).
 
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
