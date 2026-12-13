@@ -30132,6 +30132,19 @@ other cases. Keep the maintained copy, depth reference and peer windows.
 [Copy and branch measurements](../.analysis/enemy-dispatch-g212/line-score.log) ·
 [Whole-owner side effects](../.analysis/enemy-dispatch-g212/line-side-effects.log).
 
+A fresh primary cold link reproduces 18,784 B, 838 fields and 425
+positioned fields. Naming just the fixed X offset or the command bank's
+shooter plus its type leaves the 445 B `0x25A` arm unchanged but loses
+four ordinary matches in `0x25B`. Binding both fixed Z inputs makes
+the line arm 440 B and loses 230 previously positioned fields overall.
+In `0x13C/13D`, inlining a translator by value or reference can move the
+correct EAX context reload from Z to Y, but does not fix the X operand
+order or improve the seven ordinary residuals. Changing the neighboring
+`0x116` context bindings does not recover those bytes in this cold graph.
+[Fresh cold rejection](../.analysis/enemy-dispatch-g221/cold.log) ·
+[Line deltas](../.analysis/enemy-dispatch-g221/line-control-delta.log) ·
+[Axis and scale controls](../.analysis/enemy-dispatch-g221/scope-deltas.log).
+
 #### Dispatch's volley region is uniformly sixteen bytes early
 
 JP 1.00a / VC10 RTM `/GL`: the **3,931 B** target range from `0x196`
@@ -30239,6 +30252,29 @@ rank block also fails to preserve both getter sets. Widening only `higher`
 keeps the 838 fields but loses already matching bytes elsewhere and fixes
 neither high-rank operand. Keep the two residual stack homes separate.
 [Width and case-placement controls](../.analysis/enemy-dispatch-g212/rank-live.log).
+
+Sharing `0x1C8`'s binary32 **X** temporary with the `0x11B` fallback
+prevents the higher-rank getter fold when the `0x115`/`0x1B4` scalar is
+also shared. Both arms retain their full **157 B / ten fields** and
+**121 B / six fields**. The fourth rank spill now uses the target
+`ESP+0x10`, and the fallback uses `+0x1C`. The cost is that the two
+found-actor samples move to `+0x20` and ranks easy and hard move to
+`+0x20/+0x38` instead of `+0x1C/+0x40`. All **425** positioned fields
+stay put, but prior ordinary matches including laser peers regress.
+Sharing the same output temporary with rank easy instead loses two
+fields; sharing it with `0x208`, `0x1AF`, or `0x1C8` Y loses one.
+This separates the getter fold from the stack-home problem; no source
+change is retained.
+[Store coordinates and call counts](../.analysis/enemy-dispatch-g221/output-homes.log) ·
+[Whole-owner deltas](../.analysis/enemy-dispatch-g221/scope-deltas.log).
+
+For `0x1A0`, inline scalar X accessors retain the pre-getter read but
+still spill then reload the pan (34/26 B); the position-reference
+accessor reaches 26 B by moving the read after the getter. For `0x103`,
+combining the precomputed `layer + 7` with an explicit result copy or
+standalone slot/finalizer does not free the delete pointer as needed: the
+arm grows to 215–217/210 B and leaves only two of nine fields positioned
+within it. [Pan and factory controls](../.analysis/enemy-dispatch-g221/pan-factory.log).
 
 #### The Dispatch caller and real RNG close the drop wrapper
 

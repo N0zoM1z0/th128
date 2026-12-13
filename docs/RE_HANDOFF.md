@@ -112,8 +112,11 @@ speed spill/load pairs now match, with the whole spawn and laser windows
 preserved. The remaining ordinary residuals in the volley region are
 only the two higher-rank stack operands in `0x1B4`. A shared scalar in
 `0x115` or `0x116` recovers the slot but folds the fourth destination
-getter into `0x11B`; preserve their separate tails. `0x141/143` pairs
-cleanly apart from five missing EAX reloads and two rebased branch bytes.
+getter into `0x11B`. Sharing `0x1C8` X with the `0x11B` fallback also
+recovers that getter in a private control, but moves the found-actor,
+easy-rank and hard-rank spills and regresses the laser peers. Preserve
+the maintained tails. `0x141/143` pairs cleanly apart from five missing
+EAX reloads and two rebased branch bytes.
 Two more reloads are missing in `0x135/137`; the
 `0x138/139` width is a four-byte cone handoff minus one missing reload.
 All 14 and 32 fields respectively pair after rebasing. The maintained
