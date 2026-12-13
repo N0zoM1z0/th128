@@ -17935,6 +17935,27 @@ capture order and look for the target's pre-schedule allocation rather
 than changing publication order.
 [Full diagnostic links](../.analysis/bullet-ex-g184/schedule.log).
 
+With current Dispatch in the cold pool link, EX still has **3,680 B /
+85 fields / 23 differences**. Passing the signed type as a separate
+`short` argument to an inline geometry publisher gets the desired
+`FLD → sign extension → LEA → FSTP → SHL` order. It does so by adding an
+early seven-byte `MOVZX` and using a late three-byte `MOVSX EAX,CX` instead
+of the target's single seven-byte `MOVSX` from memory. That adds three
+code bytes and one table-alignment byte (**3,684 B**). Passing by `int`
+or preparing the sign extension before the store hoists the memory load
+and loses positioned fields; passing by reference is neutral when the
+body reads it after the store. The shape store order alone is not a win.
+
+Moving `next` around the Y-first snapshot leaves the swapped Y/Z register
+operands. Copying XY together on input is neutral; copying them together
+on output adds 23 ordinary differences. The retained-ECX aim wrappers
+reserve 8 B only **after** the inner call and widen the frame to `0x3EC`
+(**3,692 B**); the target reserves it before the call. No source kept.
+[Cold and scratch parity](../.analysis/bullet-ex-g204/cold-parity.log) ·
+[Scale operand widths](../.analysis/bullet-ex-g204/scale-pair2.log) ·
+[Capture controls](../.analysis/bullet-ex-g204/variants.log) ·
+[Nested call and reservation](../.analysis/bullet-ex-g204/wrapper-expanded.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to

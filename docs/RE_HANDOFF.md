@@ -138,10 +138,11 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   aim receiver operands (5) and saved Y/Z load order (4). Fixing ECX alone
   also removes the nested stack reservation in `0x40000`. The three EX
   turn peers match all 29 fields and still differ in 39/25/36 bytes. A
-  private relink with the new Dispatch object preserves EX; its canonical
-  receipt predates the source change.
-  [EX cold baseline](../.analysis/bullet-ex-g140/baseline.log) ·
-  [Dispatch consumer relink](../.analysis/enemy-dispatch-g142/bullet-peer.log) ·
+  current cold pool link with the new Dispatch source reproduces all 85
+  bindings and all 23 residuals. Passing the narrowed type by value puts
+  the shape store at the desired point in the instruction order, but
+  widens the type read into two instructions; do not promote it.
+  [Current EX cold baseline](../.analysis/bullet-ex-g204/cold-parity.log) ·
   [Scheduling and ABI](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
   [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
 - **`bullet-shoot-single`: 2,200/2,196 B, 49/73 positioned.** Preserve the
