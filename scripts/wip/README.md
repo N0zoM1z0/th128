@@ -34,4 +34,4 @@ scripts/repo-python scripts/ghidra.py query \
 recipe, primary PDB/COFF ownership and exhaustive field comparison. Preserve
 all directly affected header/support consumers. Regenerate progress only when
 relevant ledgers change, review the diff, and make the checkpoint explicitly.
-The required commit format is `gpt-6.1-sol: <English summary>`.
+The required commit format is `gpt-6.2-sol: <English summary>`.

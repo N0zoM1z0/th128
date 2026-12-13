@@ -1373,6 +1373,21 @@ stock image. [Trace](../.analysis/anm-frontier-g62/g24-update-near-cycle.log) ·
 [Trace/stock parity](../.analysis/anm-frontier-g62/g24-update-near-cycle-parity.log) ·
 [Allocation controls](../.analysis/anm-frontier-g62/g24-alloc-count.log).
 
+An inline reflection helper that returns the new flag word after updating
+scale gives **both** 61/62 the target's 49 B widths and EAX XORs. It still
+stores scale before flags, unlike the original. The following 751 B
+plateau remains 159 B late, and the 1,868 B plateau moves into position;
+its remaining jump-byte difference goes to the matching writeback block
+now two bytes early. The short 67/101 encodings then leave the 3,562 B
+window two bytes early. Do not promote merely to gain width agreement.
+Capturing the advance in both reflection cases changes loop layout
+instead: the reflections take `+0x538/+0x56A`, ahead of rewind. In the
+geometry controls, two forms pair both complete 101 and 114 bodies
+but change 67's width and register schedule. No source retained.
+[Reflection cases](../.analysis/anm-update-g205/case-proof.log) ·
+[Plateau and exit edges](../.analysis/anm-update-g205/reflect-plateaus.log) ·
+[Geometry pairs](../.analysis/anm-update-g205/geometry-case.log).
+
 In the preceding pinned VC10 RTM `/GL` Update link, reusing the strip segment count
 for the later pair loop improves the positioned census from 4 to 59 without
 changing the owner extent or losing any of the 338 external identities.
@@ -29742,6 +29757,31 @@ at the start of this region. This is placement evidence, not exact credit.
 [Rebased fields and jump proof](../.analysis/enemy-dispatch-g151/volley-plateau-proof.log) ·
 [Seven remaining instructions](../.analysis/enemy-dispatch-g151/volley-plateau-residuals.log) ·
 [Unequal widths](../.analysis/enemy-dispatch-g151/placement-pressure.txt).
+
+Retaining the count-array base in `EnemyDropPosition::Emit` and clearing
+those ten words through it changes the related private call interface.
+In the Dispatch link, the 431 B counted emitter takes its area on the
+stack and returns with `RET 4`; the 53 B wrapper takes ESI/EAX and matches
+all four field bindings and every byte. Its sole attested direct caller
+is Dispatch `0x199`. The caller's 19 B arm now forms the area in ESI,
+not ECX. This removes one of the seven ordinary differences in the rebased
+volley region without changing the drift. The separately rooted
+`EnemyDeath` recipe emits **52/432 B** instead; it passes the item-creation
+receiver on the stack. The support-object match is not strict primary
+owner credit. The counted emitter in the private Dispatch link still has
+five ordinary differences (frame size and the Y add order) and two pooled
+pi references whose bytes match but lack the required symbol binding.
+
+Separate speed values or conditional expressions recover both `0x209`
+spill/load pairs at `ESP+0x14`, but reverse the already exact moving X add
+in `0x266`. Staging `0x266`'s moving X separately recovers that window in
+one control but still changes the `0x104` payload SIB byte. Do not retain
+these forms without complete parity. The `0x1B4` aggregate forms move all
+four spill homes rather than fixing the higher-rank slot alone.
+[Target callers](../.analysis/enemy-dispatch-g206/drop-xrefs.txt) ·
+[Provider replay](../.analysis/enemy-dispatch-g206/counts-provider-proof.log) ·
+[Full volley region](../.analysis/enemy-dispatch-g206/counts-plateau.log) ·
+[Speed and sibling controls](../.analysis/enemy-dispatch-g206/speed3-score.log).
 
 #### The two-axis motion publication matches at its target position
 
