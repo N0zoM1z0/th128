@@ -1244,6 +1244,20 @@ right position. [Cold parity](../.analysis/anm-g38/full-cold-parity.log) ·
 [Operand controls](../.analysis/anm-g38/file-proof.log) ·
 [Flag-slice proof](../.analysis/anm-g38/flag-proof.log).
 
+With the later JP 1.00a / VC10 RTM `/GL` 256-position baseline, the
+bottom-test spelling still produces the same owner. Splitting the
+ordinary latch into a `continue` and a separate late `goto` moves the
+dispatch blocks even with the bottom test: **13,592 B / four positioned
+fields**, preserving the 460-field count but no positioned main table
+entries. Making rewind use that early latch restores 13,604 B, not the
+table entries. Grouping rewind with the wait cases moves it to `+0x1F1`,
+instead of target `+0xE66`; placing it by completion or by the no-ops
+is byte-neutral. A common rate-restoration label for completion and
+normal exit gives 13,596 B / nine positioned fields, while inlining the
+restoration as a shared helper is neutral. Keep the current graph.
+[Latch positions](../.analysis/anm-update-g210/flow-offsets.log) ·
+[Grouping and completion controls](../.analysis/anm-update-g210/group-score.log).
+
 ### The rewind and hold instructions are mostly correct in the wrong place
 
 The relocated completion group already agrees over all **53 B** after
