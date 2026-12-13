@@ -28626,6 +28626,21 @@ X operand selection before x87 mapping rather than changing the curve.
 [Restored curve](../.analysis/enemy-dispatch-g131/peer-deltas.log) ·
 [Infinite X controls](../.analysis/enemy-dispatch-g131/infinite-deltas.log).
 
+Computing the infinite arm's X sum directly from the indexed members
+before binding both vector references restores all **500 B / six fields**
+of `0x25B` after rebasing. The same result holds when one reference is
+used for its origin X. This triggers the other `0x101` pop layout:
+`0x101` grows from 362 to 396 B and `0x192` loses two alignment bytes.
+The extra 32 bytes shift the laser spans; keep these layouts private.
+Using the checked cursor decoder in both spawn tails eliminates the
+shift and retains the extra line field (**408/838**), the 244 B line
+suffix, and the three positioned laser peers. It still loses nine
+ordinary bytes in `0x100/0x118`, eight in `0x12C/0x12E`, and two across
+`0x10E` and `0x1F5`. No source change or exact credit yet.
+[Peer arm comparison](../.analysis/enemy-dispatch-g132/shape-audit.log) ·
+[Extent deltas](../.analysis/enemy-dispatch-g132/growth.log) ·
+[Checked cursor controls](../.analysis/enemy-dispatch-g132/joint-deltas.log).
+
 ### The inline VM clock setter recovers the full difficulty-delay arm
 
 JP TH128 v1.00a, VC10 RTM `/GL`, Dispatch `0x1C0`: express the rounded
