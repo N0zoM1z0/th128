@@ -30731,6 +30731,17 @@ controls private: none recovers the target branch groups as a whole.
 [Joined edge controls](../.analysis/ecl-run-g224/relation-edges.log) ·
 [Opcode 61 instruction order](../.analysis/ecl-run-g224/one-arm-lines.log).
 
+After the Y fix, routing only 59 through 54's explicit result jump gives
+61 its own push **and** restores `SETNE` before the guard. All **41**
+instruction roles, two conversions and six checked branches then pair in
+61's **183/191 B** arm, apart from mapped frame operands and commuted
+SIBs. But the shared 54/59 tail joins 42, and 72's decisions move into
+70. Copying a raw predicate alone keeps 72's status test but still sinks
+61's `SETNE`. The useful next condition is a separate 54 push, not
+another rewrite of 61's comparison.
+[Rebased opcode 61 proof](../.analysis/ecl-run-g224/separate59-proof.log) ·
+[Post-Y branch and schedule controls](../.analysis/ecl-run-g224/post-y-edges.log).
+
 ### CallSub's local and resolved operand controls
 
 In the same recipe, `CallSub` remains **680/677 B**. Five direct local
