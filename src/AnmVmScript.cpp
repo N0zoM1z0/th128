@@ -1175,8 +1175,10 @@ AnmId AnmVm::RegisterWorldVmAtTail()
     }
     manager->worldVmsTail = node;
 
-    ++manager->nextVmId;
-    if (manager->nextVmId == 0)
+    unsigned int &next = manager->nextVmId;
+    ++next;
+    const AnmId issued = { g_AnmManager->nextVmId };
+    if (issued.id == 0)
     {
         ++manager->nextVmId;
     }
@@ -1235,8 +1237,10 @@ AnmId AnmVm::RegisterUiVmAtTail()
     }
     manager->uiVmsTail = node;
 
-    ++manager->nextVmId;
-    if (manager->nextVmId == 0)
+    unsigned int &next = manager->nextVmId;
+    ++next;
+    const AnmId issued = { g_AnmManager->nextVmId };
+    if (issued.id == 0)
     {
         ++manager->nextVmId;
     }
@@ -1264,8 +1268,10 @@ AnmId AnmVm::RegisterUiVmAtHead()
     }
     manager->uiVms = node;
 
-    ++manager->nextVmId;
-    if (manager->nextVmId == 0)
+    unsigned int &next = manager->nextVmId;
+    ++next;
+    const AnmId issued = { g_AnmManager->nextVmId };
+    if (issued.id == 0)
     {
         ++manager->nextVmId;
     }

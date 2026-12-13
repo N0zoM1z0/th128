@@ -68,10 +68,10 @@ The private menu UI-tail context restores all four raw factory stack
 arguments in `0x110`, but changes the owner extent and animation peers;
 do not use it as the dispatch recipe.
 [Factory proof](KNOWLEDGE_BASE.md#a-real-nonzero-factory-policy-recovers-the-raw-animation-abi-not-the-arm).
-The related `AnmVm::RegisterWorldVmAtHead` is exact: **119 B / one
-field**. Cold Dispatch and the private Bullet EX consumer are unchanged;
-17 scoped exact checks passed. Keep the separate ID snapshot for the
-zero guard.
+All four related ANM world/UI registration owners are exact: **119 B**
+for each head insert, **124 B** for each tail insert, one field each.
+Keep the separate ID snapshot for the zero guard. The scoped replay
+preserved Update, Dispatch, and Bullet EX and passed 20 exact peers.
 [Registration proof](KNOWLEDGE_BASE.md#the-world-head-registrations-zero-id-guard-needs-an-id-snapshot).
 `0x112`/`0x114` have two/six
 ordinary differences; the private **104 B** exact `0x114` control still

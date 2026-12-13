@@ -25611,8 +25611,17 @@ zero test on both guard reads, or a counter reference with a direct
 member test, already had the correct 119 B extent, but folded the second
 `ADD` to `MOV` at `+0x5A`. A plain integer snapshot instead uses a
 register increment and retains 40 ordinary differences. No volatile
-access or calling-convention change is needed. The three other world/UI
-registration functions remain separate frontiers.
+access or calling-convention change is needed.
+
+The same counter guard now matches the other three members in one cold
+link: world tail (`0x00466D60`, **124 B**), UI tail (`0x00466E60`,
+**124 B**), and UI head (`0x00466EE0`, **119 B**). Each owns the same
+`g_AnmManager` DIR32 at `+5`. Keep their differing list insertion paths.
+The scoped replay preserved Update, Dispatch, and Bullet EX completely
+relative to their prior linked candidates. Its 20 already-exact checks
+cover ten registration-context peers, the Update step, six Dispatch
+peers, and the three separate consumer contexts.
+[Shared cold link and consumer evidence](../.analysis/anm-update-g181/registration-cold.log).
 
 The 17 scoped exact checks pass: nine ANM same-context siblings, six
 Dispatch siblings, the separate indicator factory, and the exact timer
