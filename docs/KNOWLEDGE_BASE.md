@@ -28772,6 +28772,20 @@ not recover both of its original destinations. Keep these links private.
 [Linked peers](../.analysis/ecl-g98/linked-peers.log) ·
 [Zero-test controls](../.analysis/ecl-g98/zero-edges.log).
 
+Opcode `72`'s target `JP` goes to the false result in `73` (`Run+0x128F`);
+its true path sets ECX to 1 and enters the integer push in `54`
+(`Run+0x5E2`). `73` branches back to that true path; `74` reuses the false
+origin. The cold candidate's `72` still has a local status test and the
+`54` push, but takes the false edge into `68`. Making the boolean tails
+explicit can restore the status test alongside both checked `56` divides,
+but grows `72` to 131/83 B by duplicating its push. Sharing the push in
+`54` instead folds the two divides back together. A divisor reference,
+pointer, or by-value copy did not change either `IDIV` operand from ESI.
+[Branch destinations](../.analysis/ecl-run-g130/zero-group.log) ·
+[Divisor controls](../.analysis/ecl-run-g130/divisor-proof.log) ·
+[Shared-result controls](../.analysis/ecl-run-g130/logical-proof.log) ·
+[False-only controls](../.analysis/ecl-run-g130/false-proof.log).
+
 The real scheduler link is byte-neutral if its noinline annotation is
 removed, the published context or delta is named, or the successful main
 result is used to clear the main flag. A binary flag makes the scheduler
