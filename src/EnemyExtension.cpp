@@ -225,8 +225,7 @@ __forceinline void PopSpawnInt(EclRunStack &stack, int &out)
         int word;
         float floating;
     } payload;
-    const unsigned char *const entry = stack.data + sp;
-    memcpy(&payload.word, entry, sizeof(payload.word));
+    memcpy(&payload.word, stack.data + sp, sizeof(payload.word));
     sp -= 4;
     switch (stack.data[sp])
     {
@@ -601,11 +600,10 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const float fixedX = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            fixedX,
+            offset.x + origin.x,
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -1343,13 +1341,20 @@ case 0x146:
     CoreMotionState *motion = instruction->opcode == 0x145 ? &relative : &absolute;
     AnmVmVectorTransition *transition = instruction->opcode == 0x145 ? &relativePosition : &absolutePosition;
     const float x = vm->activeContext->GetFloatArg(3);
-    const float y = vm->activeContext->GetFloatArg(4);
-    const float startTangentX = vm->activeContext->GetFloatArg(1);
-    const float startTangentY = vm->activeContext->GetFloatArg(2);
-    const CoreFloat3 startTangent = { startTangentX, startTangentY, 0.0f };
-    const float endTangentX = vm->activeContext->GetFloatArg(5);
-    const float endTangentY = vm->activeContext->GetFloatArg(6);
-    const CoreFloat3 endTangent = { endTangentX, endTangentY, 0.0f };
+    EclRunVm *const yArgs = vm;
+    const float y = yArgs->activeContext->GetFloatArg(4);
+    CoreFloat3 startTangent;
+    EclRunVm *const startXArgs = vm;
+    startTangent.x = startXArgs->activeContext->GetFloatArg(1);
+    EclRunVm *const startArgs = vm;
+    startTangent.y = startArgs->activeContext->GetFloatArg(2);
+    startTangent.z = 0.0f;
+    CoreFloat3 endTangent;
+    EclRunVm *const endXArgs = vm;
+    endTangent.x = endXArgs->activeContext->GetFloatArg(5);
+    EclRunVm *const endArgs = vm;
+    endTangent.y = endArgs->activeContext->GetFloatArg(6);
+    endTangent.z = 0.0f;
     transition->duration = ReadEnemyIntArg(0, this);
     memcpy(transition->values + 6, &startTangent, sizeof(startTangent));
     memcpy(transition->values + 9, &endTangent, sizeof(endTangent));
@@ -1920,7 +1925,11 @@ case 0x1f5:
     }
     else
     {
-        shooters[id].position = AddShooterOffset(shooterOffsets[id], current.pos);
+        const float worldX = shooterOffsets[id].x + current.pos.x;
+        const CoreFloat3 &origin = current.pos;
+        const EnemyShooterPosition &offset = shooterOffsets[id];
+        const EnemyShooterPosition point = {worldX, offset.y + origin.y, offset.z + origin.z};
+        shooters[id].position = point;
     }
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
     ShootEnemyVolley(&shooters[id]);

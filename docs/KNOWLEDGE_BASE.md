@@ -29480,6 +29480,35 @@ Dispatch Oracle still rejects the complete field set.
 [Laser balance controls](../.analysis/enemy-dispatch-g153/transition-balance.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g153/bullet-peer.log).
 
+#### The Hermite transition matches with direct tangent reads
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: capture the
+fresh VM at the reloads in `0x145/146` and read directly into each
+component of the two local tangents. The **375 B and nine linked fields**
+match at `+0x1300`, including the `3,4,1,2,5,6,0` operand order and all
+three rotated word publications. Naming the VM while keeping separate
+tangent-X scalar results instead inserts two `FLD`/`FSTP` spill pairs
+and grows the case to 391 B. In a read-only control, storing directly
+into tangent lanes gives operands 2 and 6 physical EAX VM reloads
+before the x87 wrapper, where the baseline still has virtual registers.
+Both traced links preserve the whole owner, bindings, and tables.
+
+The matching Hermite arm initially reversed moving X in two siblings.
+Name the moving X sum in the volley, use the bound vector inputs again
+for infinite laser X, and copy the popped payload directly from the
+stack. This preserves every checked spawn and motion window, both
+laser schedules, the line packet, and the rebased volley. The complete
+owner is still **18,784 B / 425 of 838 positioned fields**. Its only
+ordinary changes are the 42 recovered bytes in `0x145` and the three
+recovered boss-read SIBs in `0x265`. All ten affected exact units pass;
+private Bullet EX remains unchanged. Dispatch stays a frontier.
+
+[Cold owner and affected scope](../.analysis/enemy-dispatch-g154/cold.log) ·
+[Protected windows](../.analysis/enemy-dispatch-g154/hermite-window-proof.log) ·
+[Extra spill pairs](../.analysis/enemy-dispatch-g154/145-named-reload-shape.txt) ·
+[Register allocation trace](../.analysis/enemy-dispatch-g154/hermite-register-proof.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g154/bullet-peer.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

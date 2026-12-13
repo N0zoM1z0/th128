@@ -56,10 +56,12 @@ this region.
 Both `0x12C/12E` (**181 B / four fields** at `+0x10A1`) and
 `0x12D/12F` (**307 B / 13 fields** at `+0x11CD`) match in place.
 Keep both duration reads in `0x12D`; operand resolution can pop the stack.
-`0x145/146` still needs the tangent and goal publication schedule.
-`0x13C/13D` has seven ordinary differences; `0x265` has three reversed
-boss-read SIBs in addition to the final jump's EAX/ECX argument mismatch.
-[Motion transition proof](KNOWLEDGE_BASE.md#the-regular-motion-transition-matches-its-full-307-bytes).
+`0x145/146` also matches all **375 B / nine fields** at `+0x1300`.
+`0x13C/13D` still has seven ordinary differences; the three boss-read
+SIBs in `0x265` now match, but the final jump still takes the name in
+EAX instead of ECX.
+[Regular transition proof](KNOWLEDGE_BASE.md#the-regular-motion-transition-matches-its-full-307-bytes) ·
+[Hermite proof](KNOWLEDGE_BASE.md#the-hermite-transition-matches-with-direct-tangent-reads).
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
@@ -67,7 +69,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-[Cold comparison and affected scope](../.analysis/enemy-dispatch-g153/cold.log) ·
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g154/cold.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
 [Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
