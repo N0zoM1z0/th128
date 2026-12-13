@@ -18051,6 +18051,26 @@ The strict EX whole-owner result is still a mismatch.
 [Rebind and move instruction pairs](../.analysis/bullet-ex-g211/record-double-delta.log) ·
 [Case grouping controls](../.analysis/bullet-ex-g211/semantic-group.log).
 
+In this nine-difference context, publishing saved Y before saved speed
+keeps the desired ECX/EDX/EAX word assignments **and** restores X/Y/Z
+load order in `0x800000`. It then schedules the Y store, speed load, and
+cursor increment in that order, rather than the target's increment,
+speed load, and Y store. This trades four load differences for eleven
+publication differences. Moving only the increment's source expression
+is neutral, and a separate wide speed snapshot reverts the good load
+order and the relative-X add. Keep the maintained save arm.
+[Load/store pair](../.analysis/bullet-ex-g211/publication-pairs.log) ·
+[Snapshot and cursor controls](../.analysis/bullet-ex-g211/save-balance.log).
+
+An aim callback used for the actual call, not just retained for its
+address, also causes VC10 to emit the 108 B ECX provider with direct
+call instructions. The default, local, and template forms still defer
+`SUB ESP,8` until after the aim and grow EX to **3,692 B**. Passing the
+callback to the helper that adds the angle emits **3,676 B** with two
+one-word pushes. These controls do not require an invented indirect call
+in the target, but neither shape is viable for the nested arm.
+[Nested aim instruction pairs](../.analysis/bullet-ex-g211/nested-aim.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
