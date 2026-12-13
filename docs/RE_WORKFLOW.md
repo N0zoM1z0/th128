@@ -21,11 +21,11 @@ For each coherent subsystem:
    decorated symbol's complete extent and exhaustive relocation list.
    Source candidates may have `frontier = true` recipes. Remove that flag
    and enter `matches.csv` only after the complete zero-difference replay.
-5. Replay only affected canonical exact units and directly impacted
-   dependencies; do not run a full cold replay for routine changes. Update
-   ledgers and generated progress only when those inputs change, review the
-   diff, and checkpoint substantive work as
-   `gpt-6.1-sol: <English summary>`.
+5. Compare changed frontiers through their selected recipes and replay only
+   affected canonical exact units. `--source` selects primary owners, not
+   consumers of changed headers or support sources; select those with `--unit`.
+   Update ledgers and generated progress only when relevant inputs change,
+   review the diff, and checkpoint using the format in [AGENTS.md](../AGENTS.md).
 
 Static CRT and STL code (`libcmt.lib`, `libcpmt.lib`) is classified with
 `scan-library-code.py` against the pinned VC10 archives rather than

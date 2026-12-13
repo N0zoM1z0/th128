@@ -65,8 +65,8 @@ private and never committed.
 The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 `scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
 
-[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the latest
-verified baselines, unresolved differences and focused comparison commands.
+[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: last measured
+frontiers, known local artifact gaps, and focused comparison commands.
 [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) preserves findings and
 failed approaches from earlier checkpoints, not current acceptance claims.
 The candidate inventory is not proven complete, and the native Windows
