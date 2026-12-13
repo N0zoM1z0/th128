@@ -17614,6 +17614,31 @@ outgoing argument layout.
 [Map write](../.analysis/bullet-ex-g129/aim-phase-watch-gdb.log) ·
 [Whole-owner parity](../.analysis/bullet-ex-g129/aim-all-parity.log).
 
+**The lost eight-byte reservation is a separate alignment decision.** In
+`0x40000`, `MdmAlignCallTree` sees four pending outgoing bytes in both
+links. The pool aim node has `+0xB8 = 0x600101`; bit `0x200000` makes C2
+insert a four-byte pad around the nested call. The retained ECX provider's
+node instead has `0x480101` (bit `0x80000`, no incoming alignment), so the
+pad is absent. `LoProcessArgs` creates two four-byte argument reservations
+in both cases. After local allocation the pool still has three subtracts
+and one add; before `Schedule` they have folded to one `SUB ESP,8`. With
+ECX fixed by the retained symbol, the two reservations instead become two
+`PUSH ECX` tuples. Do not try fixing this at the scheduler or take a symbol
+address to force ECX. `CgNewDoubleAlignDecision` also tests symbol bit
+`0x2000` (mask `0x2040`) in the path that selects incoming alignment.
+
+All six read-only relinks reproduce their corresponding complete EX and
+aim contributions and fields. The pool is still **3,680 B / 85 fields**;
+the fixed control is **3,676 B / 85 fields, 49 positioned**. The signed
+byte-offset rebind controls and the position lane records do not improve
+full-owner parity. Y-first lane records match the load displacements but
+move the wrong registers into the Y/Z stores.
+[Trace parity and counts](../.analysis/bullet-ex-g135/aim-reservation-proof.log) ·
+[Pool lowering](../.analysis/bullet-ex-g135/frame-stock-gdb.log) ·
+[Fixed alignment decision](../.analysis/bullet-ex-g135/align-fixed-gdb.log) ·
+[Rebind controls](../.analysis/bullet-ex-g135/scale-delta.log) ·
+[Lane controls](../.analysis/bullet-ex-g135/lanes-delta.log).
+
 ### The three EX turn owners recover their complete timer tails
 
 JP 1.00a, VC10 RTM `/GL`: `StepExMode0/1/2` (`0x0040AE90`, `0x0040B050`,
