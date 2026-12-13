@@ -59,9 +59,11 @@ still loads the offset first rather than the rate. Do not touch the
 matched 124 B scroll suffix. Opcode 80's separate color-mask staging
 closes the **312 B / five-field** ring loop and tail at `+0x2EE2`. The
 named parent position views restore **78 B** of the center setup; only
-two X operand-order pairs remain there. The arc still swaps the live
-vertex cursor and color registers.
+two X operand-order pairs remain there. A separate arc countdown closes
+its **37 B** count guard and the **117 B** timer epilogue. The arc still
+swaps the live vertex cursor and color registers.
 [Ring/center proof](KNOWLEDGE_BASE.md#separate-parent-position-views-recover-three-ring-center-adds) ·
+[Arc and timer proof](KNOWLEDGE_BASE.md#a-separate-arc-countdown-restores-the-count-guard-and-timer-epilogue) ·
 [Rebased opcode 102 and plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102) ·
 [Rewind layout](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule) ·
 [Scroll](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply).

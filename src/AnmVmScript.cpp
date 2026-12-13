@@ -2849,9 +2849,10 @@ AnmVmUpdateAfterScript:
 
             const unsigned int vertexColor =
                 (flags & 0x00030000U) != 0 ? secondaryColor : color;
-            count = integerVariables[0];
-            if (count > 0)
+            const int vertexCount = integerVariables[0];
+            if (vertexCount > 0)
             {
+                int remaining = vertexCount;
                 const float vertexZ = (float)(center.z + 0.0);
                 do
                 {
@@ -2876,7 +2877,7 @@ AnmVmUpdateAfterScript:
                     ++pairVertices;
                     v = vStep + v;
                     angle = AddAngles(angle, angleStep);
-                } while (--count != 0);
+                } while (--remaining != 0);
             }
             break;
         }

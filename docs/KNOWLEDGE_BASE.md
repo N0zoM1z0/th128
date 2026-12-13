@@ -493,6 +493,28 @@ credit.
 [Center and arc pairs](../.analysis/anm-update-g216/center-final-pair.txt) ·
 [Binding controls](../.analysis/anm-update-g216/center-compose.log).
 
+### A separate arc countdown restores the count guard and timer epilogue
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: use a separate countdown
+inside the positive vertex-count guard instead of reassigning the count
+used to compute the segment angle. VC10 now tests the count before
+storing the loop counter. The **37 B / one-field** arc entry at
+`+0x319B..+0x31C0` matches. This also restores the final scaled timer add,
+closing the **117 B / six-field** epilogue at `+0x32CF..+0x3344` after
+replay. The earlier callback exit still leads to the displaced return
+block; it is outside that window.
+
+All 18 changed ordinary bytes match. The full 13,604 B owner, 460 fields,
+both tables, and existing matched spans are unchanged in size and
+placement. The 111 selected exact comparisons pass, and the complete
+Dispatch, Enemy Frame and Bullet EX peers are unchanged. Capturing the
+vertex buffer earlier breaks the mode-selection window. The arc parent
+reference controls fix Y/Z only by reversing the already-matching X, and
+extracting a common translation enlarges the owner.
+[Cold Update and scoped replay](../.analysis/anm-update-g217/arc-cold.log) ·
+[Arc and timer pairs](../.analysis/anm-update-g216/arc-count-pair.txt) ·
+[Arc and parent controls](../.analysis/anm-update-g216/center-arc-followup.log).
+
 ### The texture scroll residual is only the first X multiply
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: the **136 B** two-axis
