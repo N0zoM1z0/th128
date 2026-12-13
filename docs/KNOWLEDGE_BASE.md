@@ -29812,6 +29812,29 @@ four spill homes rather than fixing the higher-rank slot alone.
 [Full volley region](../.analysis/enemy-dispatch-g206/counts-plateau.log) ·
 [Speed and sibling controls](../.analysis/enemy-dispatch-g206/speed3-score.log).
 
+The cold JP 1.00a / VC10 RTM `/GL` Dispatch now matches both **0x209**
+speed spill/load pairs at `ESP+0x14`. Keep separate speed values and
+both rank reads. Stage the special laser's moving X from the two
+bound inputs, and pass the `0x104` HP decode directly into the flagged
+spawn helper. That preserves both the special laser's 394 B window
+and the flagged spawn's 356 B window. A direct indexed read in the
+pop helper gives an identical private result; the maintained shape
+keeps its existing `memcpy`.
+
+Only four ordinary bytes change in the entire **18,784 B** Dispatch;
+all **838** bindings, both tables and all previously positioned fields
+stay put. All **162** fields in the **3,931 B** volley region still pair
+16 B early. The only remaining ordinary residuals after checking edges
+are the two higher-rank stack operands in `0x1B4`. Grouping two rank
+values or sharing a float temporary with the cancel-circle arms does
+not recover its `ESP+0x10` home without regressions. All 11 affected exact
+units pass, including the separate drop wrapper. Strict whole-owner
+comparison still rejects; no new exact credit.
+[Scoped cold proof](../.analysis/enemy-dispatch-g209/volley-cold.log) ·
+[Spawn and laser controls](../.analysis/enemy-dispatch-g209/volley-score.log) ·
+[Rank spill controls](../.analysis/enemy-dispatch-g209/volley-rank-score.log) ·
+[Shared float controls](../.analysis/enemy-dispatch-g209/volley-rank-float-score.log).
+
 #### The Dispatch caller and real RNG close the drop wrapper
 
 JP 1.00a / VC10 RTM `/GL`: root `EnemyDeath.cpp` in the actual `0x199`

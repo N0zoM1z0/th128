@@ -101,9 +101,12 @@ preserved Update, Dispatch, and Bullet EX and passed 20 exact peers.
 exact `0x114` control still regresses `0x112` and `0x147`.
 
 In the cold Dispatch link, the 3,931 B volley region is uniformly
-16 B early: all 162 linked fields agree after rebasing and the six remaining
-ordinary bytes are spill slots in `0x1B4` and `0x209`. `0x141/143` pairs
-cleanly apart from five missing EAX reloads and two rebased branch bytes. Two more reloads are missing in `0x135/137`; the
+16 B early: all 162 linked fields agree after rebasing. `0x209`'s two
+speed spill/load pairs now match, with the whole spawn and laser windows
+preserved. The remaining ordinary residuals in the volley region are
+only the two higher-rank stack operands in `0x1B4`. `0x141/143` pairs
+cleanly apart from five missing EAX reloads and two rebased branch bytes.
+Two more reloads are missing in `0x135/137`; the
 `0x138/139` width is a four-byte cone handoff minus one missing reload.
 All 14 and 32 fields respectively pair after rebasing. The maintained
 VC10 backend consumes the EAX-preserving summary at all 14 setter calls;

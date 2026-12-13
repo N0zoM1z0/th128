@@ -590,7 +590,10 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
     }
     else
     {
-        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        const CoreFloat3 &origin = enemy.current.pos;
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const float x = origin.x + offset.x;
+        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
     }
 }
@@ -1014,8 +1017,8 @@ case 0x104:
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
-    const int hpOperand = DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
-    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn, hpOperand);
+    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn,
+        DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]));
     break;
 }
 case 0x10c:
@@ -2002,27 +2005,28 @@ case 0x1fa:
 case 0x209:
 {
     const int id = ReadEnemyIntArg(0, this);
-    float value;
+    float firstSpeed;
     const int initialDifficulty = g_RibGameState.rank;
     if (initialDifficulty == 0)
-        value = ReadEnemyFloatArg(1, this);
+        firstSpeed = ReadEnemyFloatArg(1, this);
     else if (initialDifficulty == 1)
-        value = ReadEnemyFloatArg(2, this);
+        firstSpeed = ReadEnemyFloatArg(2, this);
     else if (initialDifficulty == 2)
-        value = ReadEnemyFloatArg(3, this);
+        firstSpeed = ReadEnemyFloatArg(3, this);
     else
-        value = ReadEnemyFloatArg(4, this);
-    shooters[id].speed1 = value;
+        firstSpeed = ReadEnemyFloatArg(4, this);
+    shooters[id].speed1 = firstSpeed;
     const int finalDifficulty = g_RibGameState.rank;
+    float secondSpeed;
     if (finalDifficulty == 0)
-        value = ReadEnemyFloatArg(5, this);
+        secondSpeed = ReadEnemyFloatArg(5, this);
     else if (finalDifficulty == 1)
-        value = ReadEnemyFloatArg(6, this);
+        secondSpeed = ReadEnemyFloatArg(6, this);
     else if (finalDifficulty == 2)
-        value = ReadEnemyFloatArg(7, this);
+        secondSpeed = ReadEnemyFloatArg(7, this);
     else
-        value = ReadEnemyFloatArg(8, this);
-    shooters[id].speed2 = value;
+        secondSpeed = ReadEnemyFloatArg(8, this);
+    shooters[id].speed2 = secondSpeed;
     break;
 }
 case 0x20a:
