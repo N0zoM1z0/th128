@@ -18337,6 +18337,20 @@ initialization do not preserve both allocation and schedule.
 [Cold aim exact result](../.analysis/bullet-ex-g222/aim-strict.json) ·
 [Snapshot and cursor controls](../.analysis/bullet-ex-g222/cursor.log).
 
+With the post-ECL cold pool receipt, the nine EX differences and all 85
+fields are unchanged. Returning each captured word through a const
+reference or publishing Y/Z together both reintroduce the four matched
+relative-X add bytes in `0x20000` as differences. Y/X/Z capture with
+Z-before-Y publication stays at nine differences but writes the two saved
+positions in the reverse order, so it is not a fix. With the real aim
+callback confined to saved aim, binding the offset by reference is neutral
+for the nested frame; binding the `AddAngles` result by reference adds
+an x87 spill/reload **after** that call and grows EX to 3,684 B. Neither
+restores the pre-aim reservation. Keep the maintained source.
+[Cold EX and exhaustive fields](../.analysis/bullet-ex-g226/current.json) ·
+[Capture controls](../.analysis/bullet-ex-g226/capture-parity.log) ·
+[Nested stack instructions](../.analysis/bullet-ex-g226/layout.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
