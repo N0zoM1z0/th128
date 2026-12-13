@@ -3477,7 +3477,28 @@ inputs, vector helper, and one-word ID publication are byte-neutral.
 [Heading call order and field changes](../.analysis/enemy-frame-g213/heading-positioned.log) ·
 [Whole-owner shape controls](../.analysis/enemy-frame-g213/heading-score.log).
 
-A cold primary `EnemyFrame` build confirms the 4,581 B / 65-position
+### A by-value heading publisher keeps the target's two float rounds
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyFrameData::Update` (`0x00416160`): pass
+`atan2f(vel.y, vel.x)` to an inline heading publisher by value. The compiler
+now rounds twice through `ESP+0x0C` before resolving the VM again. It still
+calls `__CIatan2` before the lookup, unlike using `atan2f` directly at the
+store. All **42 B and two call identities** pair after rebasing past the
+extra six-byte ESI reload; the enclosing animation branch is not exact.
+
+The primary cold owner goes **4,581 → 4,596/4,609 B**, with all 135 field
+identities and all 65 positioned coordinates preserved. The `0x54` frame,
+221 B pair, 39 B damage, 50 B selector, 151 B clamp, and 248 B timer spans
+still match after replay and rebasing where needed. Its 162 B factory
+sibling, both ECL owners, the composer and pair step are unchanged in
+this link. All **nine** affected exact owners pass in the cold Adapter
+and five relinks using their verified unchanged objects. No new exact
+credit for Update or the factory.
+[Cold owner, slices and scoped exact results](../.analysis/enemy-frame-g214/heading-cold.log) ·
+[Same-link peers](../.analysis/enemy-frame-g214/linked-peers.log) ·
+[Argument/receiver controls](../.analysis/enemy-frame-g214/heading-bind.log).
+
+A pre-heading cold primary `EnemyFrame` build confirms the 4,581 B / 65-position
 baseline. In that recipe, keeping the measured mesh offset separate and
 copying it into the rotation/normalization buffer gives **4,605 B** with
 correct velocity-delta slots. Declaring that shared destination as an

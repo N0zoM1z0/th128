@@ -143,13 +143,13 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 
 ## Other large owners
 
-- **`enemy-frame-update`: 4,581/4,609 B in the cold Adapter link.** All
-  135 field identities resolve, 65 at target positions. Changing the two
-  scratch types puts the collision/attachment buffer in place but regresses
-  the surrounding code. Keep the `0x54` frame and work on the direction-VM
-  publication and heading conversion just after `+0x086B`. Confirm any
-  improvement in the primary `enemy-frame-update` recipe.
-  [Current Frame diagnostics](KNOWLEDGE_BASE.md#changing-frame-scratch-types-recovers-only-the-collision-and-attachment-buffer).
+- **`enemy-frame-update`: 4,596/4,609 B in the cold primary link.** All
+  135 field identities resolve, 65 at target positions. The by-value heading
+  publisher restores both float stores before the VM lookup. The animation
+  path still reloads the ID receiver, and the mesh scratch slots differ.
+  Keep the `0x54` frame: the mesh control with the right extent widens it
+  to `0x5C`. Compare in the primary `enemy-frame-update` recipe.
+  [Heading and scratch evidence](KNOWLEDGE_BASE.md#a-by-value-heading-publisher-keeps-the-targets-two-float-rounds).
 - **`anm-vm-transition-angle`: 597 B / 8 of 19 positioned fields.**
   Retain the expiry spill at `+0x27`. Its packed-basis control recovers
   four qword homes but shifts the tail.

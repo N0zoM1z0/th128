@@ -20,6 +20,12 @@ inline AnmVm *ResolveAnimation(AnmId &id) {
     if (animation == NULL) id.id = 0;
     return animation;
 }
+__forceinline void PublishMotionHeading(AnmId &id, float heading) {
+    AnmVm *main = AnmHelpers::ResolveVmIdPtr(&id);
+    main->flags |= 4U;
+    main->unknown02C = heading;
+}
+
 inline void TickFrameTimer(ZunTimer &timer) {
     timer.previous = timer.current;
     if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
@@ -241,10 +247,7 @@ int EnemyFrameData::Update() {
         }
         animation = ResolveAnimation(animations[0]);
         if (animation != NULL && (AnmHelpers::ResolveVmIdPtr(&animations[0])->flags & 0x40000000U)) {
-            const float angle = (float)atan2((double)current.vel.y, (double)current.vel.x);
-            AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
-            main->flags |= 4U;
-            main->unknown02C = angle;
+            PublishMotionHeading(animations[0], atan2f(current.vel.y, current.vel.x));
         }
     }
     AnmManager *animationManager;
