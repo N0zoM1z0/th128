@@ -442,10 +442,10 @@ int EnemyAfterScriptOwner::FireVolleyFromMatureBullets()
             {
                 if (enemy->shooterOrigins[0].z > static_cast<double>(0.9f))
                 {
+                    const float x = enemy->shooterOffsets[0].x + enemy->shooterOrigins[0].x;
                     const EnemyShooterPosition &origin = enemy->shooterOrigins[0];
                     const EnemyShooterPosition &offset = enemy->shooterOffsets[0];
-                    const EnemyShooterPosition point = { origin.x + offset.x,
-                        offset.y + origin.y, offset.z + origin.z };
+                    const EnemyShooterPosition point = { x, offset.y + origin.y, offset.z + origin.z };
                     memcpy(&enemy->shooters[0].position, &point, sizeof(point));
                     enemy->shooters[0].position.z = 0.0f;
                 }

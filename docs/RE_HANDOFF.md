@@ -45,6 +45,12 @@ and now differs only in the `0x24` versus `0x20` frame allocation.
 Do not add padding or switch back to the larger enemy-frame recipe.
 [Wrapper, ellipse and counted emitter proof](KNOWLEDGE_BASE.md#the-dispatch-caller-and-real-rng-close-the-drop-wrapper).
 
+The mature-bullet volley callback now has the target fixed-origin X add.
+In `EnemyDeathDispatch` it is **293 B / three fields**, with ten ordinary
+byte differences due to the cursor/count initialization order.
+The primary Dispatch graph still emits 319 B. All twelve affected exact
+units pass. [Callback evidence](../.analysis/bullet-ex-g222/mature-drop-pair.log).
+
 ## ANM VM update frontier (`0x00459D90`)
 
 `anm-vm-update-frame` is **13,604 B / 256 of 460 positioned fields**.

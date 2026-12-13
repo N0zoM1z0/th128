@@ -29333,6 +29333,24 @@ peers agree in full with the prior link. No new exact credit.
 [Scoped replay](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-scoped.log) ·
 [peer audit](../.analysis/enemy-extension-opcodes/polar-transition-next/mature-peer-parity.txt).
 
+Stage the fixed-origin X sum before binding the vector views in
+`FireVolleyFromMatureBullets`. VC10 now loads the offset at `+0x3D60`
+and adds the origin at `+0x3CA0`, matching the target's entire **12 B**
+add pair. Just reversing the operands inside the aggregate is neutral.
+The four changed bytes are confined to this callback in the cold
+Dispatch, `EnemyDeathDispatch` and Bullet EX images (**125,100 B**,
+**26,316 B** and **98,406 B** of `.text`). All public addresses and
+relocation sites are unchanged; the full Dispatch and Bullet EX owners
+are unchanged. In `EnemyDeathDispatch`,
+the complete **293 B / three-field** callback now has **ten** differences
+(was fourteen), all in the order of the cursor `LEA` and count store.
+The primary Dispatch graph still emits 319 B. All twelve affected exact
+units pass; the callback is not promoted.
+[Attested instructions](../.analysis/bullet-ex-g222/volley-target.txt) ·
+[Cold image comparison](../.analysis/bullet-ex-g222/mature-image.log) ·
+[Callback extent and fields](../.analysis/bullet-ex-g222/mature-drop-pair.log) ·
+[Affected exact replay](../.analysis/bullet-ex-g222/mature-cold.log).
+
 ### Steering's cone output restores the relative spawn's stack slots
 
 JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: in
