@@ -17826,6 +17826,36 @@ move the wrong registers into the Y/Z stores.
 [Rebind controls](../.analysis/bullet-ex-g135/scale-delta.log) ·
 [Lane controls](../.analysis/bullet-ex-g135/lanes-delta.log).
 
+### EX scale preparation and position capture do not fix register allocation
+
+JP 1.00a `0x00409A90`, VC10 RTM `/GL`, pool-rooted `BulletExProcessor`.
+A fresh cold build and full Oracle comparison reproduce **3,680 B / 85
+fields / 23 ordinary differences**; an unchanged scratch relink also
+reproduces the comparison. The Ghidra-attested target confirms that in
+`0x200`, EAX has already been freed by the table-scale `FLD` when the
+signed type load reuses it. The scale store sits between the subsequent
+`LEA` and `SHL`. Preparing the narrowed index or info pointer before the
+scale store is not equivalent for codegen: VC10 moves the type load
+*ahead* of the scale table calculation, assigns that calculation ECX,
+and changes positioned fields despite retaining the 3,680 B extent.
+Widening the scale temporary does not recover the original allocation.
+
+In `0x800000`, the three-word snapshot and the split YZ snapshots all
+lower to the same changed schedule (25 ordinary differences). A Y/X/Z
+capture with Z-before-Y publication also has 23 differences, but trades
+the four original load differences for two load operands and two store
+displacements; the store order is wrong. Keep the maintained snapshot.
+With the aim symbol retained as a diagnostic, inlining the offset
+expression or naming the aim result gives 3,692 B, and widening the
+offset gives 3,704 B; neither recovers the 3,680 B owner. None of these
+experiments changes the maintained source or earns exact credit.
+
+[Cold replay](../.analysis/bullet-ex-g140/baseline.log) ·
+[Attested target listing](../.analysis/bullet-ex-g140/target.txt) ·
+[Position and index controls](../.analysis/bullet-ex-g140/variants.log) ·
+[Width and retained-aim controls](../.analysis/bullet-ex-g140/residual-controls.log) ·
+[Snapshot controls](../.analysis/bullet-ex-g140/capture-controls.log).
+
 ### The three EX turn owners recover their complete timer tails
 
 JP 1.00a, VC10 RTM `/GL`: `StepExMode0/1/2` (`0x0040AE90`, `0x0040B050`,

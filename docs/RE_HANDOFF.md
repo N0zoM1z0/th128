@@ -26,16 +26,15 @@ selected by the maintained recipes; the maintained ECL caller is
 
 ## First restart: bullet EX (`0x00409A90`)
 
-`bullet-ex-process-commands` last measured **3,680/3,680 B**, **85/85**
-positioned fields, `0x3E4` frame, and **23 ordinary differences**. A selected
-cold build timed out after an already stale receipt was detected. The local
-`build/match-linked/BulletExProcessor/` currently lacks the PE/MAP/PDB and
-receipt; its remaining objects are not a replayable family. Restore it with
-one selected build (allow several minutes for the 32 support sources):
+A fresh selected cold build of `bullet-ex-process-commands` reproduced
+**3,680/3,680 B**, **85/85** positioned fields, `0x3E4` frame, and **23
+ordinary differences**. Compare first; if the private family or receipt is
+absent or stale, allow several minutes for the 32-support-source cold build.
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
 scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
+# Only if missing or stale, then compare again:
+scripts/repo-python scripts/build-match-unit.py --unit bullet-ex-process-commands
 ```
 
 Keep the pool root, 332 B volley window and 436 B move transition. The
@@ -45,7 +44,8 @@ also removes the nested stack pad at opcode `0x40000`; it is not a usable
 fix on its own. The three turn peers (`bullet-ex-turn-relative`,
 `bullet-ex-turn-absolute`, `bullet-ex-turn-aimed`) have all 29 fields
 positioned, matching timer tails and **39/25/36** ordinary differences.
-[EX cold baseline](../.analysis/bullet-ex-g124/proof.log) ·
+[Current EX cold baseline](../.analysis/bullet-ex-g140/baseline.log) ·
+[EX residual controls](KNOWLEDGE_BASE.md#ex-scale-preparation-and-position-capture-do-not-fix-register-allocation) ·
 [EX scheduler and ABI findings](KNOWLEDGE_BASE.md#vc10s-ex-scheduler-sees-a-scale-store-dependency-and-a-position-load-tie) ·
 [Turn findings](KNOWLEDGE_BASE.md#the-three-ex-turn-owners-recover-their-complete-timer-tails).
 
