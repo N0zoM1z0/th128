@@ -813,14 +813,17 @@ namespace {
     // and ordinary interpolation follows the shortest signed arc.
     float *InterpolateAngle(AnmVmScalarTransition *transition, float *result)
     {
-        int duration = transition->duration;
-        if (duration > 0)
+        // The duration and subsequent binary32 sample occupy one word at 0x0045D810.
+        union AngleProgress { int duration; float progress; } state;
+        state.duration = transition->duration;
+        if (state.duration > 0)
         {
             transition->timer.Increment();
-            const int terminal = transition->duration;
-            if (transition->timer.current >= terminal)
+            state.duration = transition->duration;
+            if (transition->timer.current >= state.duration)
             {
-                SetTransitionTime(transition->timer, terminal);
+                state.duration = transition->duration;
+                SetTransitionTime(transition->timer, state.duration);
                 transition->duration = 0;
                 if (transition->mode != 7)
                 {
@@ -833,40 +836,39 @@ namespace {
         }
 
         unsigned int mode = transition->mode;
-        float sample;
         if (mode == 7)
         {
-            memcpy(&sample, &transition->values[0], sizeof(sample));
-            sample = transition->values[1] + sample;
-            transition->values[0] = NormalizeAngle(sample);
+            memcpy(&state.progress, &transition->values[0], sizeof(state.progress));
+            state.progress = transition->values[1] + state.progress;
+            transition->values[0] = NormalizeAngle(state.progress);
             memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
         if (mode == 17)
         {
-            memcpy(&sample, &transition->values[0], sizeof(sample));
-            sample = transition->values[3] + sample;
-            transition->values[0] = NormalizeAngle(sample);
-            sample = transition->values[3] + transition->values[1];
-            transition->values[3] = NormalizeAngle(sample);
+            memcpy(&state.progress, &transition->values[0], sizeof(state.progress));
+            state.progress = transition->values[3] + state.progress;
+            transition->values[0] = NormalizeAngle(state.progress);
+            state.progress = transition->values[3] + transition->values[1];
+            transition->values[3] = NormalizeAngle(state.progress);
             memcpy(result, &transition->values[0], sizeof(*result));
             return result;
         }
 
-        sample = (float)((double)transition->timer.currentF / (double)transition->duration);
+        state.progress = (float)((double)transition->timer.currentF / (double)transition->duration);
         if (mode == 8)
         {
             // The ratio and the four weights round before the angle products.
-            const double twice = (double)sample + sample;
-            const double tMinusOne = (double)sample - 1.0;
-            const double complement = 1.0 - (double)sample;
-            const double squared = (double)sample * sample;
+            const double twice = (double)state.progress + state.progress;
+            const double tMinusOne = (double)state.progress - 1.0;
+            const double complement = 1.0 - (double)state.progress;
+            const double squared = (double)state.progress * state.progress;
             const float endWeight = (float)((3.0 - twice) * squared);
             const float endTerm = NormalizeAngle(endWeight * transition->values[1]);
             const float startWeight = (float)((twice + 1.0) * tMinusOne * tMinusOne);
             float angle = NormalizeAngle(NormalizeAngle(startWeight * transition->values[0]) + endTerm);
-            const float startTangentWeight = (float)(complement * complement * sample);
+            const float startTangentWeight = (float)(complement * complement * state.progress);
             angle = NormalizeAngle(NormalizeAngle(startTangentWeight * transition->values[2]) + angle);
             const float endTangentWeight = (float)(tMinusOne * squared);
             *result = NormalizeAngle(NormalizeAngle(endTangentWeight * transition->values[3]) + angle);
@@ -874,7 +876,7 @@ namespace {
         }
 
         --mode;
-        const float eased = mode <= 15U ? EaseTransition(mode, sample) : sample;
+        const float eased = mode <= 15U ? EaseTransition(mode, state.progress) : state.progress;
         const float change = NormalizeAngle(ShortestAngleDifference(
             transition->values[1], transition->values[0]));
         *result = NormalizeAngle(NormalizeAngle(change * eased) + transition->values[0]);

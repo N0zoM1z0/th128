@@ -365,7 +365,25 @@ are unchanged in these controls. Keep the maintained helper.
 [Late re-read controls](../.analysis/anm-update-g133/lifetime-deltas.log) ·
 [Full Update parity](../.analysis/anm-update-g133/update-full-parity.log).
 
-## ANM Update has two long positioned windows to preserve
+**Reuse the expiry counter's word for angular progress.** In VC10 RTM
+`/GL`, re-reading the terminal counter in the expiry arm and overlapping
+that counter with the later binary32 progress sample recovers the target
+spill at `+0x27` with no extra register move. Cold `InterpolateAngle`
+(`0x0045D810`) remains **597 B / 8 of 19 positioned fields** and gains
+**11 ordinary bytes**, with no loss. Its `+0x2A..+0xE2` and
+`+0x22D..+0x255` windows hold. The first two duration stores and the
+ratio divisor still use `EBP-8`, not `EBP-4`, and the four-qword frame
+is still `0x34` instead of `0x2C`. Strict comparison still rejects the
+helper. Cold Update is unchanged across all **13,604 B / 460 fields** and
+both tables; the vector2 transition and integer step are unchanged too.
+All **177** affected exact units passed, and the checked Dispatch, Bullet
+EX, Bullet Frame, and GUI frontier bodies retained whole-owner parity.
+[Cold proof](../.analysis/anm-update-g133/cold-proof.log) ·
+[Scoped replay](../.analysis/anm-update-g133/scope.log) ·
+[Peer parity](../.analysis/anm-update-g133/peers.log) ·
+[Strict verdict](../.analysis/anm-update-g133/angle-strict.log).
+
+## ANM Update has three long positioned windows to preserve
 
 JP TH128 v1.00a / VC10 RTM `/GL`: preserve the positioned windows
 `+0x236..+0x518` (**738 B / 24 fields**), `+0x1A9B..+0x2885`
@@ -420,6 +438,15 @@ X drops one field and also breaks the long scale window. None is retained.
 [x87 mapper input/output](../.analysis/anm-update-g128/g128-scroll-map-gdb.log) ·
 [Helper controls](../.analysis/anm-update-g128/scroll-audit.log) ·
 [Snapshot controls](../.analysis/anm-update-g128/snapshot-audit.log).
+
+Accumulating X's step in a binary64 local is neutral. Byte-copying the
+rate moves the first load but changes it to an integer `MOV` and loses
+44 positioned fields; copying the offset loses 109. Neither recovers the
+x87 sequence. Copying the saved wait clock or publishing the resume
+address before the wait flag also shifts the entire late layout. Keep the
+original wait and scroll forms.
+[Scroll controls](../.analysis/anm-update-g133/scroll-partial.log) ·
+[Wait controls](../.analysis/anm-update-g133/wait-deltas.log).
 
 ### Branch-local view receivers recover the late interpolation layout
 

@@ -1,8 +1,8 @@
 # TH128 reconstruction handoff
 
 Resume exact reconstruction of the original Japanese 1.00a with VC10 RTM.
-The latest bullet EX source reaches the full extent and all linkage positions.
-See [generated progress](PROGRESS.md) for the ledger totals. The inventory
+The angular transition helper now restores its expiry spill without moving
+Update. See [generated progress](PROGRESS.md) for the ledger totals. The inventory
 is still provisional, and the reconstructed Windows product has not been
 linked or runtime-validated. No frontier below grants exact credit.
 
@@ -43,12 +43,14 @@ across the dirty-bit write. All 177 affected exact units passed.
   the opcode 86/87 stores. Keep the maintained latch until rewind and
   completion (`+0x538` in the target) can land correctly without that merge.
   [Rewind proof](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
-- **Direct dependencies:** `InterpolateAngle` has positioned **184 B** and
-  **40 B** windows. Four qword stack colors, not the late alignment pass,
-  explain the extra eight frame bytes in the maintained helper. The
-  three-qword alternative moves `3.0` off its target field. `ZunTimer::Add`
-  has a natural scaled arm but still uses the inherited volatile fast arm;
-  its zero-difference diagnostic is not canonical credit.
+- **Direct dependencies:** `InterpolateAngle` is **597 B / 8 of 19
+  positioned fields**. It recovers the expiry spill at `+0x27` and keeps
+  the **184 B** and **40 B** positioned windows. The pre-expiry duration
+  and ratio still use `EBP-8` instead of `EBP-4`. Four qword stack colors
+  explain the extra eight frame bytes; the three-qword control moves
+  `3.0` off its target field. `ZunTimer::Add`'s zero-difference diagnostic
+  uses the inherited volatile fast arm and is not canonical credit.
+  [Cold helper proof](../.analysis/anm-update-g133/cold-proof.log) ·
   [Stack proof](../.analysis/anm-update-g119/trace-proof.log).
 
 ```bash
