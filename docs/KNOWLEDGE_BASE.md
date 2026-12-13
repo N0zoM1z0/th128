@@ -25441,6 +25441,15 @@ Signed, unsigned and deduced-size constant arrays did not fix the gap.
 [Stack trace](../.analysis/gui-dialog-g62/portrait-array-bounded-gdb.log) ·
 [Scoped links](../.analysis/gui-dialog-g62/face-cold-scope.log).
 
+On the current 6,208 B executor, the face loop's branch targets are
+already at `+0x1020/+0x1023` and its reachable body still has the saved
+parent and sprite spill colors exchanged. Moving just the named parent
+outside the loop or naming the record operand is byte-neutral; copying
+the found ID regresses the following expression case. The remaining
+loop gap starts with the six-byte drift from earlier portraits, not a
+missing loop operation.
+[Current source controls](../.analysis/gui-dialog-g199/score.log).
+
 ### The dialogue pause reads its duration from the script record
 
 JP 1.00a / VC10 RTM `/GL`, opcode `0x0B`: a packed `Operand<int>()`
@@ -25740,6 +25749,40 @@ trials did not fix the epilogue. The tail variants alone did not move the
 factory. This is a useful joined context, not exact credit.
 [Scoped owner proof](../.analysis/anm-update-g88/create-proof.log) ·
 [Controls](../.analysis/anm-reg-g85/factory-forms-measure.log).
+
+#### CreateVm's early register restores are inserted by shrink-wrapping
+
+JP 1.00a / VC10 RTM `/GL`, `AnmResource::CreateVm` (`0x004670B0`),
+current canonical `anm-resource-create-vm` link: the full **364 B**
+contribution repeats the first **331 B** with **15 of 18** fields in place.
+Only the three lock-release fields are three bytes late. Pairing all
+branches and all field identities leaves exactly the three EBX/ESI/EDI
+restores out of order; result publication is already before the release.
+
+Read-only C2 tracing finds no `_epop` at entry to `MscShrinkWrap`
+(`0x600A0`). Its return to `0x52B0D` has all three `_epop` tuples ahead
+of the release in physical order. `MdmGenEpilog` carries these tuples
+forward, and the final scheduler only interleaves them with the result
+store and flag test. The shrink-wrap trace reproduces all 364 bytes
+and all 18 bindings of the ordinary link. Changing the later x87 or
+integer scheduler inputs is not a solution. A scoped creation lock with
+either a global or referenced supervisor leaves the same restores;
+initializing the ID to zero grows the owner to 379 B. No exact credit.
+[Whole contribution and trace parity](../.analysis/gui-dialog-g202/factory-proof.log) ·
+[Pass boundaries](../.analysis/gui-dialog-g202/shrink-trace.log) ·
+[Scoped lock controls](../.analysis/gui-dialog-g202/lock-forms.log).
+
+The exact **181 B / 11-field** `MenuAnmResource::CreateMenuVm` also runs
+`MscShrinkWrap`, but all three restores stay in the epilogue after the
+release. Its result address stays live in EDI up to `MOV EAX,EDI`.
+The target general factory instead reloads `[EBP+8]` at both result
+publication and return. This distinguishes liveness from shrink-wrap
+eligibility: do not try to disable the pass for the whole module. A
+wrapper returning the ID after releasing the lock retains late pops
+but moves result publication past the unlock (**365 B**), so it is not
+the general factory's target shape.
+[Exact menu comparison and trace](../.analysis/gui-dialog-g202/menu-proof.log) ·
+[Return placement controls](../.analysis/gui-dialog-g202/release-forms.log).
 
 ### Pause Tick owns two tables and the replay-name state machine
 
@@ -30858,6 +30901,21 @@ computed references or the need to model the original compiler context.
 [PE census](../.analysis/gui-calc-g93/factory-incoming-scan.log) ·
 [Attested overlay bytes](../.analysis/gui-calc-g93/factory-overlay-site.txt) ·
 [Decoded call](../.analysis/gui-calc-g93/factory-overlay-disasm.log).
+
+A fresh JP 1.00a flag audit follows the fourth outgoing push back along
+bounded caller paths rather than treating the nearest register definition
+in listing order as dominating. The 128 attested Ghidra calls and the
+additional overlay call decode at the expected instruction boundaries.
+With reviewed register-preserving callees, **123 of 129** flag words
+resolve to zero; six are left opaque at sound or animation callback
+paths. Modeling the ordinary nonvolatile-register ABI for those paths
+also resolves all six to zero. None exhibits a nonzero flag. The second
+result depends on the callback ABI and neither result excludes computed
+calls. Do not look for an arbitrary nonzero direct caller to justify the
+GUI factory context; the unspecialized ABI still needs an explanation.
+[Attested xrefs](../.analysis/gui-dialog-g200/factory-xrefs.txt) ·
+[Conservative paths](../.analysis/gui-dialog-g200/flags-conservative.log) ·
+[ABI control](../.analysis/gui-dialog-g200/flags-abi-control.log).
 
 A scoped GUI link rooting ten real related owners (including the overlay,
 row/player actions, ending, damage, bomb, and shutdown) leaves the dialogue

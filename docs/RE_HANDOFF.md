@@ -159,10 +159,14 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
   remain. A private link
   expressing real menu-tail behavior restores the four-argument factory
   ABI but regresses the separate exact 342 B replay-end owner; do not use
-  that wrapper. **`gui-calc`: 5,442/5,438 B, 14 positioned.** Continue
-  with world-to-UI reads and marker lookup.
+  that wrapper. No nonzero flags were found among 129 direct calls. In the
+  separate 364 B factory link, shrink-wrapping inserts three restores too
+  early; the exact menu factory runs the same pass but keeps the return
+  address live across release. **`gui-calc`: 5,442/5,438 B, 14 positioned.**
+  Continue with world-to-UI reads and marker lookup.
   [Portrait transfer](KNOWLEDGE_BASE.md#alternate-portrait-a-pushes-the-script-before-forming-the-parent-address) ·
-  [Factory ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness).
+  [Factory ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness) ·
+  [Register restores](KNOWLEDGE_BASE.md#createvms-early-register-restores-are-inserted-by-shrink-wrapping).
 
 Use the [source map](ARCHITECTURE.md) and [knowledge base](KNOWLEDGE_BASE.md)
 for full evidence and rejected alternatives. Both candidate and target extents
