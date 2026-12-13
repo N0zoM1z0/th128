@@ -29058,6 +29058,46 @@ choice, not a dependency between effect creation and laser positions.
 Score both the complete owner and the protected case spans when changing
 any of those expressions. [Whole-owner A/B parity](../.analysis/enemy-dispatch-g127/coupled-slices.log).
 
+### The Dispatch delay can be positioned without moving any fields
+
+JP 1.00a `0x00417FF0`, pinned VC10 RTM `/GL`, `EnemyExtension` context.
+The cold baseline reproduced **18,784 B / 838 fields / 407 positioned**
+and **72/155** positioned switch destinations. The six exact siblings in
+that link still pass. Field replay alone (no branch rewriting) proves the
+**729/362 B** spawn windows and the **500/422/394 B** laser windows at
+their original offsets. The whole dispatcher still rejects its field set.
+
+The VM-based delay write plus a paired tagged-word read on the last
+`0x100/118` and `0x101` operands recovers all **126 B / five fields** of
+`0x1C0` at `+0x4224`. Keep the original mask/frame/virtual returns and
+use separate payload/tag offsets, with a reference to the signed stack
+cursor. This control keeps all 838 candidate field coordinates,
+identities and destinations, the switch table, all case entries, and the
+three laser windows. It trades two delay differences for eight differences
+in the previously matching relative-spawn pop: the cursor begins in EDX,
+then gets a new EAX value for the tag, instead of remaining EAX through
+both decrements. It also regresses the relative axis sum and camera tag
+load. Do not retain it without recovering those schedules. Merely
+naming the clock value grows the full owner by 32 B; changing the last
+pop's guard or conflating the two offsets loses positioned fields.
+
+In `0x265`, the target loads the boss into EAX, reads its sub-name into
+ECX, then moves the boss to ESI. The candidate exchanges the EAX/ECX
+roles, accounting for all four ordinary differences in the 132 B arm.
+Using the real VM setters inside the helper, making it a static method
+with either formal order, or explicitly declaring `__fastcall` leaves its
+28 B body and the caller's name in EAX. The calling convention spelling
+alone is not the missing original context. In `0x25A`, taking an origin or
+offset value snapshot grows the arm to 482 B; staged X or a separate
+predicate does not preserve all other positions. Keep the baseline.
+
+[Cold owner and strict rejection](../.analysis/enemy-dispatch-g141/baseline.log) ·
+[Exact siblings](../.analysis/enemy-dispatch-g141/exact-siblings.log) ·
+[Verified windows and full field map](../.analysis/enemy-dispatch-g141/window-proof.log) ·
+[Tagged pop and delay controls](../.analysis/enemy-dispatch-g141/paired-pop-controls.log) ·
+[Jump controls](../.analysis/enemy-dispatch-g141/jump-retry.log) ·
+[Static method controls](../.analysis/enemy-dispatch-g141/jump-static.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

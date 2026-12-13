@@ -76,12 +76,14 @@ positioned, matching timer tails and **39/25/36** ordinary differences.
   [Actor join](KNOWLEDGE_BASE.md#constructing-the-six-slot-actor-still-leaves-ecl-run-incoming-aligned) ·
   [CallSub controls](../.analysis/ecl-run-g139/callsub-suffix-proof.log).
 - **`enemy-extension-dispatch`: 18,784 B / 407 of 838 positioned fields.**
-  Split-Z gains one field in a private control; the checked spawn tail
-  restores the three laser peers but regresses earlier arms. The private
-  `0x1C0` clock setter recovers 126 B / five fields at the expense of nearby
-  arms. Keep the real `EclVm::JumpToSub` link at `0x265`; its ABI is still open.
-  [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch) ·
-  [Difficulty delay](KNOWLEDGE_BASE.md#the-inline-vm-clock-setter-recovers-the-full-difficulty-delay-arm).
+  Fresh cold baseline and all six exact siblings in this context verified.
+  Preserve the 729 B and 362 B spawn windows and the 500/422/394 B laser
+  windows. A checked last-operand pair puts the full 126 B `0x1C0` delay
+  at its target offset with the baseline field map, but regresses the
+  relative spawn pop. The real `0x265` jump ABI remains open: changing
+  source calling convention or making it static leaves the EAX name.
+  [Current proof and controls](KNOWLEDGE_BASE.md#the-dispatch-delay-can-be-positioned-without-moving-any-fields) ·
+  [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).
 - **`bullet-shoot-single`: 2,200/2,196 B, 49/73 positioned.** Preserve the
   speed slots and 219 B rebased rewind. **`laser-line-commands`: 1,752/1,734 B,
   11/23 positioned.** Continue with the packet schedule and duplicate rebind
