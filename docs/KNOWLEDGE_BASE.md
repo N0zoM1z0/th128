@@ -17856,6 +17856,28 @@ experiments changes the maintained source or earns exact credit.
 [Width and retained-aim controls](../.analysis/bullet-ex-g140/residual-controls.log) ·
 [Snapshot controls](../.analysis/bullet-ex-g140/capture-controls.log).
 
+### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
+
+JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
+`0x0043C3A0` and no address reference. In a private EX pool relink, bind
+the three real `Enemy::GetFloatVar` aim calls to the maintained provider.
+Using the getter's LTCG profile is neutral for EX (3,680 B, all 85 fields,
+23 differences) and still emits the 102 B / EAX provider. Compiling just
+that getter as an opaque normal object for the external-reference
+control emits the 108 B / ECX provider **without** `/INCLUDE` or an
+invented address escape. But the nested `0x40000` call again gets two
+`PUSH ECX`, and EX shrinks to 3,676 B. This opaque-caller boundary does
+not fix both effects, and the control does not establish original TU
+ownership. The maintained getter and provider remain `/GL`.
+Adding `noinline` to the provider definition or EX-visible declaration
+also leaves the EAX handoff and EX body unchanged. Binary64 locals in the
+provider with explicit binary32 delta rounding shrink it to 100 B,
+without changing EX.
+
+[Attested incoming references](../.analysis/bullet-ex-g140/angle-incoming.txt) ·
+[Getter A/B](../.analysis/bullet-ex-g140/getter-controls.log) ·
+[Linked entries and nested calls](../.analysis/bullet-ex-g140/aim-context.log).
+
 ### The three EX turn owners recover their complete timer tails
 
 JP 1.00a, VC10 RTM `/GL`: `StepExMode0/1/2` (`0x0040AE90`, `0x0040B050`,
