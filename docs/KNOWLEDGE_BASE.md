@@ -29738,6 +29738,23 @@ relink remains unchanged. No whole-function exact credit.
 [Laser lifetime controls](../.analysis/enemy-dispatch-g150/line-balance.log) ·
 [Bullet EX consumer](../.analysis/enemy-dispatch-g150/bullet-peer.log).
 
+In the JP 1.00a / VC10 RTM `/GL` Dispatch link, addressing **only the
+fixed Z sum** through the slot's byte-stride base removes the otherwise
+shared post-compare LEA. `FNSTSW`, `TEST`, and `JNE` then land at
+`+0x58`, `+0x5A`, and `+0x5D`, and the branch lands at `+0xBF`, as in
+the target. Doing this for X/Y alone leaves the line arm unchanged.
+Using the byte base for all three terms, reversing the add operands,
+or staging X also leaves the Z control's fixed-branch prefix unchanged:
+its first load still uses the origin rather than the offset. None
+moves `REP MOVSD` from `+0x4D` to `+0x42`. The Z-only control loses 64
+ordinary byte matches in the 244 B moving suffix and one positioned
+field in each of the three laser peers (422/838 overall). Binding the
+shooter only for the metadata loses 95 suffix matches. Do not retain
+these forms; the post-compare address reuse and pre-compare copy
+position are separate problems.
+[Branch and address pair](../.analysis/enemy-dispatch-g207/line-z-branch-proof.log) ·
+[Whole-owner and suffix deltas](../.analysis/enemy-dispatch-g207/line-score.log).
+
 #### Dispatch's volley region is uniformly sixteen bytes early
 
 JP 1.00a / VC10 RTM `/GL`: the **3,931 B** target range from `0x196`

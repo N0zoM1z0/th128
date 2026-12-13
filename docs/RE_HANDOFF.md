@@ -74,9 +74,11 @@ windows. The strict whole-owner Oracle still rejects the fields.
 [Animation and spawn proof](KNOWLEDGE_BASE.md#the-animation-interrupt-matches-with-both-spawn-sibs-preserved).
 
 In `0x25A`, the depth comparison now follows the command copy and its
-literal field is in place. `REP MOVSD` is still 11 B late; keep the 244 B
-moving suffix and all three exact laser-peer windows.
-[Line packet proof](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
+literal field is in place. `REP MOVSD` is still 11 B late. Separating the
+fixed Z address alone fixes the branch immediately after `FCOMP`, not
+the copy position, and loses the 244 B moving suffix and laser-peer
+fields. Do not repeat the byte-stride controls; keep all three peers.
+[Line packet proof and Z controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
 
 In `0x103`, keep the matching 69 B prefix and 58 B rebased
 finalizer. The target keeps the layer in ESI across the third argument
