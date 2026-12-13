@@ -530,7 +530,10 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     const EnemyExtensionData &enemy, int id)
 {
     EnemyShooterPosition &destination = packet.start;
-    if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
+    const unsigned char *const record = reinterpret_cast<const unsigned char *>(&enemy);
+    const float *const depth = reinterpret_cast<const float *>(record + offsetof(EnemyExtensionData, shooterOrigins)
+        + id * sizeof(EnemyShooterPosition) + offsetof(EnemyShooterPosition, z));
+    if (*depth > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition point = {
             enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x,
@@ -597,10 +600,11 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
+        const float fixedX = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {
-            offset.x + origin.x,
+            fixedX,
             offset.y + origin.y,
             offset.z + origin.z
         };

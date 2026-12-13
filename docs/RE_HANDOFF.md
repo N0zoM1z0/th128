@@ -26,7 +26,7 @@ selected by the maintained recipes; the maintained ECL caller is
 
 ## Current owner: enemy extension dispatch (`0x00417FF0`)
 
-`enemy-extension-dispatch` is **18,784 B**, with **422/838** positioned
+`enemy-extension-dispatch` is **18,784 B**, with **423/838** positioned
 fields and **75/155** positioned main switch entries. The maintained
 animation change matches the full **46 B / three-field** `0x113` at
 `+0xF88` and realigns `0x10D`, `0x112`, and `0x114`. The camera helper
@@ -35,7 +35,12 @@ windows, 126 B difficulty delay, 235 B `0x147`, and 500/422/394 B laser
 windows. The strict whole-owner Oracle still rejects the fields.
 [Animation and spawn proof](KNOWLEDGE_BASE.md#the-animation-interrupt-matches-with-both-spawn-sibs-preserved).
 
-Continue with `0x103`: keep the matching 69 B prefix and 58 B rebased
+In `0x25A`, the depth comparison now follows the command copy and its
+literal field is in place. `REP MOVSD` is still 11 B late; keep the 244 B
+moving suffix and all three exact laser-peer windows.
+[Line packet proof](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
+
+In `0x103`, keep the matching 69 B prefix and 58 B rebased
 finalizer. The target keeps the layer in ESI across the third argument
 read; the candidate keeps the slot pointer there and spills the layer.
 [Allocation proof](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt).
@@ -54,7 +59,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-di
 scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
-[Cold comparison and affected scope](../.analysis/enemy-dispatch-g148/cold.log) ·
+[Cold comparison and affected scope](../.analysis/enemy-dispatch-g150/cold.log) ·
 [Spawn and delay findings](KNOWLEDGE_BASE.md#an-indexed-absolute-spawn-word-preserves-both-spawn-tails-and-restores-the-delay) ·
 [Motion publication](KNOWLEDGE_BASE.md#the-three-dispatch-motion-publications-use-the-same-rotated-word-registers) ·
 [Laser packets](KNOWLEDGE_BASE.md#the-line-packets-moving-tail-matches-in-dispatch).

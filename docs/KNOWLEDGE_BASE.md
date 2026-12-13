@@ -29355,6 +29355,34 @@ not change the arm. No source change.
 [Allocation timeline](../.analysis/enemy-dispatch-g149/103-layer-timeline.txt) ·
 [Traced link parity](../.analysis/enemy-dispatch-g149/trace-parity.log).
 
+#### The line depth field is positioned without losing any laser peer
+
+JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: use the
+owner record and typed stride to read the line origin's depth, and
+compute the infinite packet's fixed X before binding its vector inputs.
+In `0x25A`, the copy now precedes the compare, the `FLD`/`FCOMP` land at
+`+0x4F`/`+0x52`, and the binary64 threshold field moves from `+0x4B`
+to `+0x54` with the correct payload. `REP MOVSD` is still 11 B late
+(`+0x4D` vs `+0x42`). The **244 B / two-field** moving suffix matches
+including its raw exit branch. The 445 B arm is not exact.
+
+The cold link keeps the **18,784 B** extent, the **75/155** main switch
+positions, both tables, and all other field coordinates and identities.
+Positioned fields rise to **423/838**; every ordinary byte outside
+`0x25A` is unchanged. The depth access alone loses 20 ordinary matches
+in infinite laser `0x25B`; staging X restores all **500 B / six fields**
+there. Splitting only the line Z inputs instead trades for the four
+fixed-X bytes in curve laser `0x263`; naming or swapping the curve's
+inputs does not restore them. The maintained pair keeps all three
+laser windows. Ten affected exact units pass, and the Bullet EX private
+relink remains unchanged. No whole-function exact credit.
+
+[Cold owner and affected replay](../.analysis/enemy-dispatch-g150/cold.log) ·
+[Depth and line-tail proof](../.analysis/enemy-dispatch-g150/line-pair-proof.log) ·
+[Isolated depth control](../.analysis/enemy-dispatch-g150/line-window-proof.log) ·
+[Laser lifetime controls](../.analysis/enemy-dispatch-g150/line-balance.log) ·
+[Bullet EX consumer](../.analysis/enemy-dispatch-g150/bullet-peer.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
