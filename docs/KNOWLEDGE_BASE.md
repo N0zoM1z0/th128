@@ -562,6 +562,26 @@ original wait and scroll forms.
 [Scroll controls](../.analysis/anm-update-g133/scroll-partial.log) ·
 [Wait controls](../.analysis/anm-update-g133/wait-deltas.log).
 
+### The world-position Z add closes a 1,271-byte ANM window
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: bind the position
+view for the Z write after the two already matching X/Y writes. VC10 now
+loads the VM's Z before adding `g_AnmPositionOffset.z`, rather than the
+reverse. Only ordinary bytes `+0x293E/+0x2944` change, both to target.
+The sole moved field is `DIR32 g_AnmPositionOffset + 8`, from `+0x293F`
+to `+0x2945`. The full mapped `.text` differs only in this add's operands;
+all public addresses, the owner extent of **13,604 B**, all **460** field
+bindings, and both tables are preserved. The positioned count is now
+**257/460**. The whole **1,271 B / 22-field** window `+0x2891..+0x2D88`
+matches after field replay, with branch displacements compared raw.
+All **111** selected exact checks across **15** contexts pass; complete
+Dispatch, Enemy Frame and Bullet EX peers are unchanged. The first X
+scroll multiply and whole-owner placement still fail.
+[Attested target](../.analysis/anm-update-g223/world-target.txt) ·
+[Candidate controls](../.analysis/anm-update-g223/position-compare.log) ·
+[Cold whole-image changes](../.analysis/anm-update-g223/world-image.log) ·
+[Scoped checks](../.analysis/anm-update-g223/cold-scope.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):

@@ -2573,7 +2573,8 @@ AnmVmUpdateAfterScript:
         {
             position.x += g_AnmPositionOffset.x;
             position.y += g_AnmPositionOffset.y;
-            position.z += g_AnmPositionOffset.z;
+            ZunVec3 &translated = position;
+            translated.z += g_AnmPositionOffset.z;
         }
     }
 
