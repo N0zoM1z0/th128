@@ -2682,6 +2682,13 @@ retain their full contextual parity.
 [Direct consumers](../.analysis/ecl-scalar-g61/scope.log) ·
 [Peer parity](../.analysis/ecl-scalar-g61/adopted-peer-parity.log).
 
+Sharing one mutable binary32 sample for the ratio and every Hermite
+weight preserves the 119 B prefix but gives **331 B**, leaves `3.0` at
+`+0xC7`, and moves the easing field to `+0x12F`. Computing the complement
+before `2t` gives 327 B. All five forms leave the runner's complete extent
+and fields unchanged; retain the maintained scalar.
+[Scalar controls](../.analysis/ecl-run-g136/scalar-measure.log).
+
 ## CallSub rotates the operand mask and shares the checked frame write
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `EclRunContext::CallSub` (`0x0046DE50`)
@@ -2755,6 +2762,23 @@ the canonical link on the theory that it merely lacks visible callers.
 [Rooted trace](../.analysis/ecl-g30/six-caller-c2-roots.log) ·
 [Single-root trace](../.analysis/ecl-g30/caller-c2.log) ·
 [Owner parity](../.analysis/ecl-g30/six-caller-c2-parity.log).
+
+**Most of the current runner alignment score comes from scalar easing.**
+In the real-caller VC10 RTM `/GL` link, `CgComputeAccumWeight` adds each
+callee's accumulated score times the edge weight, then adds the caller's
+local score (or subtracts one if the local score is zero). The three
+scalar-interpolation calls have aggregate weight 15. They contribute
+**1,635 of Run's 1,787**, including **1,440** from the easing leaf. The
+rest is 47 local plus 105 from other callees. `RunAllContexts` therefore
+reaches `5 × 1,787 − 1 = 8,934`. Even removing the entire scalar edge in
+that calculation leaves 759, still above the pass's `> 6` score check;
+a single spill in opcode 86 or a scalar spelling change cannot by itself
+explain why the original aligns in `Run` instead. Do not remove real
+callee bodies to lower this score. The read-only trace reproduces
+**13,312 B** of `.text`, all **127** relocation sites there, and complete
+body/field parity for eight inspected owners.
+[Cost breakdown](../.analysis/ecl-run-g136/align-breakdown.log) ·
+[Parity and arithmetic](../.analysis/ecl-run-g136/align-proof.log).
 
 For `CallSub`, using the real local-pointer helper recovers the
 `LEA`/`ADD` base construction, but widens the owner to **682/677 B** and
