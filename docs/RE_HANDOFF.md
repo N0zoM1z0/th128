@@ -33,14 +33,17 @@ worktree; do not reapply them over these commits.
 clears all ten counts through it. The cold Dispatch link verifies the
 19 B `0x199` arm after rebasing by 16 B. Only one ordinary byte changed
 in the 18,784 B owner; all 838 bindings and both jump tables stayed put.
-The 53 B wrapper matches as a Dispatch support object, not in the older
-52 B primary recipe. Dispatch and the counted emitter remain frontiers.
 All **20** affected exact units passed: six in the same Dispatch image
-and fourteen in the scoped cold replay. No whole-function exact credit
-from this source checkpoint.
+and fourteen in the scoped cold replay. Dispatch remains a frontier.
 [Cold owner proof](../.analysis/enemy-dispatch-g206/drop-owner-proof.log) ·
-[Provider comparison](../.analysis/enemy-dispatch-g206/drop-canonical-provider.log) ·
 [Affected exact replay](../.analysis/enemy-dispatch-g206/drop-scope.log).
+
+The **53 B drop wrapper is now exact** in a smaller primary recipe
+with the real Dispatch caller and `Rng.cpp`. The counted emitter in that
+image is **431 B / 25 of 25 fields**, with five ordinary differences:
+frame size and the Y add order. Do not switch either recipe back to the
+larger enemy-frame context.
+[Wrapper and counted emitter proof](KNOWLEDGE_BASE.md#the-dispatch-caller-and-real-rng-close-the-drop-wrapper).
 
 ## ANM VM update frontier (`0x00459D90`)
 

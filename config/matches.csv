@@ -518,6 +518,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00414860,DropSet0::Set,3,exact,100.00,drop-set-0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414870,DropGet0::Get,3,exact,100.00,drop-get-0,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414880,DropState::Commit,25,exact,100.00,drop-state-commit,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
+0x004148A0,th128::EmitAllEnemyDrops,53,exact,100.00,enemy-drop-emit-all,VC10 RTM linked-PE cold replay in the Dispatch and Rng context
 0x00414A90,DropArea::Reset,32,exact,100.00,drop-area-reset,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414AB0,DropArea::ClearCounts,33,exact,100.00,drop-area-clear-counts,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp
 0x00414AE0,DropOff34::Get,4,exact,100.00,drop-off-34-get,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyDropHelpers.cpp

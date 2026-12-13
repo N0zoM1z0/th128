@@ -29782,9 +29782,9 @@ stack and returns with `RET 4`; the 53 B wrapper takes ESI/EAX and matches
 all four field bindings and every byte. Its sole attested direct caller
 is Dispatch `0x199`. The caller's 19 B arm now forms the area in ESI,
 not ECX. This removes one of the seven ordinary differences in the rebased
-volley region without changing the drift. The separately rooted
-`EnemyDeath` recipe emits **52/432 B** instead; it passes the item-creation
-receiver on the stack. The support-object match is not strict primary
+volley region without changing the drift. The old enemy-frame recipe
+emitted **52/432 B** instead and passed the item-creation receiver on
+the stack. The support-object match is not strict primary
 owner credit. The counted emitter in the private Dispatch link still has
 five ordinary differences (frame size and the Y add order) and two pooled
 pi references whose bytes match but lack the required symbol binding.
@@ -29799,6 +29799,27 @@ four spill homes rather than fixing the higher-rank slot alone.
 [Provider replay](../.analysis/enemy-dispatch-g206/counts-provider-proof.log) ·
 [Full volley region](../.analysis/enemy-dispatch-g206/counts-plateau.log) ·
 [Speed and sibling controls](../.analysis/enemy-dispatch-g206/speed3-score.log).
+
+#### The Dispatch caller and real RNG close the drop wrapper
+
+JP 1.00a / VC10 RTM `/GL`: root `EnemyDeath.cpp` in the actual `0x199`
+caller and include `Rng.cpp`. Without the RNG body, LTCG gives the RNG
+call ECX and the primary wrapper is 56 B. With it, the counted emitter
+gets the ESI RNG receiver and stack area, and `EmitAllEnemyDrops`
+(`0x004148A0`) matches **all 53 B and four fields** as a primary owner.
+This is the wrapper's only attested direct caller. The old enemy-frame
+context put the item receiver on the stack; that is not the target ABI.
+
+In the same cold image, `EnemyDropPosition::Emit` has **431 B, all 25
+bindings, and five ordinary differences**: reserves `0x20` instead of
+`0x24` and reads the point's Y spill before adding the receiver Y.
+Adding the real `EclRunMath` TU preserves the wrapper but pools the two
+pi references under an unnamed CIL contribution, so the smaller Rng
+context is preferable for the counted emitter too. Native product
+closure and the full Dispatch match remain separate.
+[Provider A/B](../.analysis/enemy-dispatch-g207/drop-provider-trials.log) ·
+[Cold wrapper](../.analysis/enemy-dispatch-g207/drop-wrapper-exact.json) ·
+[Cold counted emitter](../.analysis/enemy-dispatch-g207/drop-count-frontier.json).
 
 #### The two-axis motion publication matches at its target position
 
