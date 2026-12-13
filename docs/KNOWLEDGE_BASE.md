@@ -29351,6 +29351,13 @@ units pass; the callback is not promoted.
 [Callback extent and fields](../.analysis/bullet-ex-g222/mature-drop-pair.log) ·
 [Affected exact replay](../.analysis/bullet-ex-g222/mature-cold.log).
 
+In that 293 B support context, count-controlled `for`/`while` loops and a
+byte-stride position cursor retain the same ten-byte initialization
+residual. Advancing an explicit typed position pointer up to the sentinel
+changes the contribution to 290 B instead of restoring the original `LEA`.
+[Cursor comparison](../.analysis/bullet-ex-g222/mature-cursor-pair.log) ·
+[Sentinel and raw position controls](../.analysis/bullet-ex-g222/mature-cursor-sentinel-pair.log).
+
 ### Steering's cone output restores the relative spawn's stack slots
 
 JP 1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: in
