@@ -28961,6 +28961,15 @@ new exact credit.
 [Bullet peers](../.analysis/enemy-g100/jump-bullet-parity.log) ·
 [Laser peers](../.analysis/enemy-g100/laser-compare-check.log).
 
+A free-function hypothesis for the same jump operation does not restore
+ECX in the current VC10 RTM `/GL` link. VM-first pointer and reference
+parameters retain the 132 B `0x265` slice and the same EAX name handoff;
+name-first variants grow the slice to 146 B and lose positioned fields.
+Each helper still emits the same 28 B shape, pushing EAX before loading
+its resource. The source-level method/free-function distinction alone
+is not the missing argument allocation.
+[Caller and callee listings](../.analysis/enemy-dispatch-g187/boss-abi.log).
+
 An independent rel32 byte scan finds only the dispatch call at
 `0x0041C4A0`, no direct jump, and no literal jump-helper address in the
 original executable. This does not exclude computed references. The
@@ -29011,6 +29020,23 @@ these source forms is retained.
 [Line controls](../.analysis/enemy-g62-next/line-measure.log) ·
 [Cross-case regression](../.analysis/enemy-g62-next/scale-control-delta.log) ·
 [Combined controls](../.analysis/enemy-g62-next/scale-combo-measure.log).
+
+On the current JP 1.00a / VC10 RTM `/GL` link, the `0x13C/13D` X add
+already has **getter result first, live position second** at
+`dop2_PreLowerGlobalOpts` (`0x6C370`). Both reaching definitions are
+visible and the order holds through `AddrModes` and entry to global
+allocation. Evaluating the sum before the third getter keeps that order
+and spills the result, growing the arm from **119 to 127 B**. Copying the
+position word to a local does put the old position first, but uses an
+extra integer load and stack slot and changes Y/Z allocation. A typed
+whole-position snapshot has the same tradeoff at **141 B**. Using a fresh
+VM reference for Y instead fixes its EAX reload but moves the EDX reload
+to Z and regresses exact laser windows. None improves the maintained
+owner. Both traced links retain their complete untraced bytes, 838
+bindings and two tables.
+[Operand definitions and trace parity](../.analysis/enemy-dispatch-g188/axis-proof.log) ·
+[Snapshot instruction deltas](../.analysis/enemy-dispatch-g189/position-order.log) ·
+[Whole-owner controls](../.analysis/enemy-dispatch-g186/score.log).
 
 Further current-provider controls did not resolve the fixed origin. Starting
 with a copy of the offset and accumulating into it grows Dispatch to 18,812 B;
@@ -29120,6 +29146,15 @@ SIB, leaving the compare operand four bytes late and the full arm short.
 [Array inputs](../.analysis/enemy-dispatch-g131/array-audit.log) ·
 [Branch-local controls](../.analysis/enemy-dispatch-g131/narrow-depth.log) ·
 [Axis scope](../.analysis/enemy-dispatch-g131/axes-depth.log).
+
+Inlining the entire line-start helper text at the `0x25A` call site
+preserves every byte, field and table of the current 18,784 B Dispatch
+candidate. Moving just the depth predicate to the caller keeps the field
+positions but loses 20 ordinary matches. Binding the fixed origin alone
+moves the arm boundaries. The helper's source boundary is not the cause
+of the late copy.
+[Controlled relinks](../.analysis/enemy-dispatch-g186/score.log) ·
+[Raw parity](../.analysis/enemy-dispatch-g186/inline-parity.log).
 
 In the split-Z source, walking the owner record for the depth field
 with its `offsetof` and typed stride restores the three-byte SIB load,
