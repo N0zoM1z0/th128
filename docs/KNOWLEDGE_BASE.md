@@ -3554,10 +3554,15 @@ Capturing the parent index separately is not a substitute: it changes
 the child ID cursor from the target's parent-based address to an ID-based
 address, shrinks the owner by 11 B, and gains one unrelated field by
 placement. Changing the X operation from compound to simple assignment
-without naming the position is byte-neutral.
+without naming the position is byte-neutral. Staging the initial Y
+operands separately or using `+=` still loads the offset first, not the
+origin. Reusing the surrounding animation pointer for child lookup in
+one or both loops does not swap the cursor and child registers.
 [Cold owner and same-link peers](../.analysis/enemy-frame-g214/parent-cold.log) ·
 [Whole `.text` comparison](../.analysis/enemy-frame-g214/parent-image.log) ·
-[Parent index comparison](../.analysis/enemy-frame-g214/attachment-parent-pair.txt).
+[Parent index comparison](../.analysis/enemy-frame-g214/attachment-parent-pair.txt) ·
+[Y operand](../.analysis/enemy-frame-g214/attachment-y-pair.log) and
+[VM lifetime](../.analysis/enemy-frame-g214/attachment-vm-pair.log) controls.
 
 ### Motion callers use the real polar leaf
 
@@ -30093,6 +30098,17 @@ uses `ESP+0x10`. Sharing one scalar in `0x11B` instead gives both paths
 breaks also fail to keep both call sets. A closer stack slot alone is
 not enough; preserve all four calls in each arm. The phase responsible
 for the cross-jump in these controls has not been isolated.
+
+Grouping the four ranks as an array or record preserves the calls but
+moves all four values to `ESP+0x6C..+0x78`. Sharing a two-float record for
+the last two ranks with `0x116` keeps both call sets and the owner's field
+positions, but moves the two values to `+0x38/+0x3C`, not `+0x40/+0x10`.
+Neither changes the fallback's `+0x10` home. Naming only the higher-rank
+destination or wrapping that scalar leaves the two original residuals and
+regresses a laser prefix. Keep the maintained source.
+[Rank layouts](../.analysis/enemy-dispatch-g215/rank-cohort.log) ·
+[Axis call counts and homes](../.analysis/enemy-dispatch-g215/axis-case.log).
+
 [Binding census](../.analysis/enemy-dispatch-g209/rank-scalar-scope.log) ·
 [Folded rank tail](../.analysis/enemy-dispatch-g209/rank-scalar-tail-pair.log) ·
 [Target and candidate `0x11B`](../.analysis/enemy-dispatch-g209/axis-shared-exit.log) ·
