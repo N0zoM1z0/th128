@@ -2780,6 +2780,34 @@ body/field parity for eight inspected owners.
 [Cost breakdown](../.analysis/ecl-run-g136/align-breakdown.log) ·
 [Parity and arithmetic](../.analysis/ecl-run-g136/align-proof.log).
 
+**The dialogue-retirement path can reenter Run through the virtual hook.**
+In the Japanese target, Run's default arm calls slot zero. EnemyInf's
+vtable at `0x004A2704` binds that slot to `OnSubHook` (`0x00417FE0`),
+which enters Dispatch. Dispatch's `0x1A9` calls `UpdateBossesAfterDialog`
+at `0x0041B3AB`; retirement calls the scheduler at `0x004175CA`, which
+calls Run at `0x0046FE52`. This is a static path, not a measured nested
+execution or evidence that the original compiler counted the virtual edge.
+
+The current Dispatch-rooted link retains that entire direct chain, but
+C2 has no outgoing `Run → OnSubHook` edge in its alignment graph. It
+marks local alignment in Dispatch and propagates incoming alignment
+through retirement and scheduler into Run. That gives an unaligned
+**155 B** scheduler, not the target's **163 B**, and leaves Run at
+**7,125 B**. The trace reproduces all **124,416** raw `.text` bytes and
+**1,983** relocation sites of the identical-input untraced link. Do not
+make the virtual call direct to create a compiler edge. The actual
+1,091 B actor constructor (`0x00415A70`) writes the vtable at `0x00415AC3`.
+Its sole reviewed call is `SpawnEnemy` at `0x00415016`. That caller still
+strictly passes all 636 B but binds a placeholder `EspEnemy` constructor
+from its probe. Recovering the actual constructor in that call path
+is the grounded way to test a larger graph.
+[Target calls](../.analysis/ecl-run-g136/recursive-calls.txt) ·
+[Vtable references](../.analysis/ecl-run-g136/hook-vtable-refs.txt) ·
+[Actor construction](../.analysis/ecl-run-g136/actor-construction.txt) ·
+[Exact spawn](../.analysis/ecl-run-g136/spawn-exact.json) ·
+[Rooted decision](../.analysis/ecl-run-g136/retirement-graph.log) ·
+[Parity](../.analysis/ecl-run-g136/retirement-parity.log).
+
 For `CallSub`, using the real local-pointer helper recovers the
 `LEA`/`ADD` base construction, but widens the owner to **682/677 B** and
 moves all five fields farther from target. Making the binary32 operand
@@ -2787,6 +2815,18 @@ choice explicit is neutral. The cold **680 B** owner and exact async
 allocator are unchanged. The two coordinate-pair spellings in Run 86
 shrink Run to **7,113 B** and do not restore its entry alignment.
 [Private comparison](../.analysis/ecl-g30/local-batch.log).
+
+Reusing the argument index's storage for the saved stack top and
+selecting the restored top before the push are both byte-neutral.
+An inlined integer decoder still increases the extent to 692 B. In Run,
+putting both opcode-56 operands in one record retains both divides and
+both opcode-42 edges, but gives a **139/151 B** arm and still uses ESI.
+Overlapping the opcode-86 coordinate widths can allocate a larger
+record without restoring Y's binary32 spill or local alignment. None
+changes the checked exact async allocator or warrants a source change.
+[CallSub cohort](../.analysis/ecl-run-g136/call-audit.log) ·
+[Division](../.analysis/ecl-run-g136/run-division-proof.log) ·
+[Coordinate storage](../.analysis/ecl-run-g136/run-local-delta.log).
 
 The existing rotation provider also needs context: its ECL copy emits
 85/94 B, without the local alignment and with sine/cosine spills in the
