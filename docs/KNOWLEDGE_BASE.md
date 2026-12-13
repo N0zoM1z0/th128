@@ -1173,6 +1173,22 @@ and all 460 field bindings, including both tables.
 [Physical order, membership and `FgMoveBlock` callers](../.analysis/anm-g26/g26-loop-members.log) ·
 [Trace parity](../.analysis/anm-g26/loop-members-parity.log).
 
+After the opcode 102 checkpoint, a paired read-only trace isolates the
+change caused by letting rewind take an executed `break`: the earlier
+loop still has header 13/end 606 and joins physical blocks `137→140` at
+C2 RVA `0x13D8DF`. In the later loop, the maintained source has end 361
+and joins `179→358`; the `break` variant ends the loop at 179, so that
+join disappears. This does not anchor completion: it moves from `+0x5D7`
+to `+0x59C`, with only 43 fields positioned. Both traced links reproduce
+all ordinary bytes and bindings of their untraced links. Giving opcode
+86 its own advance puts its shortened 32 B slice at the original
+completion address `+0x538`, ahead of rewind, and loses the 738 B window.
+These controls change which block fills the gap, not the reason that
+completion is removed. Do not promote either one.
+[Backend rule sites](../.analysis/anm-update-g179/rule-edges.log) ·
+[Trace parity](../.analysis/anm-update-g179/trace-parity.log) ·
+[Scope and placement controls](../.analysis/anm-update-g180/advance-edges.log).
+
 Sharing the rewind's advance with the earlier *executed* opcodes restores
 the 159 B chain after opcode 48, but also moves completion after the chain;
 the owner shrinks to 13,596 B. Keeping the shared advance and building a
