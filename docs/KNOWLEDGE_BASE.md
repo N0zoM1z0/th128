@@ -18289,6 +18289,24 @@ path (3,676 B). None keeps the original reservation and extent together.
 [Grouped copies](../.analysis/bullet-ex-g218/save-grouped.log) ·
 [Nested call instructions](../.analysis/bullet-ex-g218/aim-entry.log).
 
+A callback used **only in the separate saved-aim branch** is enough to
+select the 108 B ECX provider. Leaving the `0x40000` nested expression
+unchanged still gives two pushes and **3,676 B**; forwarding the real
+`AddAngles` call through an inline helper instead gives **3,692 B** with
+a post-aim reservation. This ties the width change to the shared call
+context, not to replacing the nested aim expression. The separately
+cold-built aim owner still passes **108 B / three fields** exactly;
+no EX variant is accepted.
+
+Reading the saved position in Y/X/Z source order emits the target X/Y/Z
+load order and keeps X in ECX, but uses EAX for Y and EDX for Z. The four
+wrong load bytes become two load-register and two store-register bytes.
+Separate value returns, packed two-word copies, and early or late `next`
+initialization do not preserve both allocation and schedule.
+[Receipt-checked pool and call windows](../.analysis/bullet-ex-g222/context-pairs.log) ·
+[Cold aim exact result](../.analysis/bullet-ex-g222/aim-strict.json) ·
+[Snapshot and cursor controls](../.analysis/bullet-ex-g222/cursor.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
