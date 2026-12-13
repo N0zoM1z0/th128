@@ -25544,6 +25544,38 @@ and `SpawnChildVm` was **268/266 B** in the joined diagnostic.
 [GUI parity](../.analysis/anm-head-g84/gui-parity.log) ·
 [ANM Update parity](../.analysis/anm-head-g84/update-parity.log).
 
+#### The world-head registration's zero-ID guard needs an ID snapshot
+
+JP 1.00a / VC10 RTM `/GL`, `AnmVm::RegisterWorldVmAtHead`
+(`0x00466DE0`): increment the selected manager's counter, then observe
+its new value as an `AnmId` through the global manager view before
+conditionally skipping the reserved zero ID. The canonical primary TU
+matches **all 119 B** and the `g_AnmManager` DIR32 at `+5`. The original
+clears and links the embedded node before issuing the ID; the matched
+counter tail uses two memory `ADD`s with a separate memory `CMP` between
+them. Assignment order and the stack result pointer are unchanged.
+
+A scratch relink with the same Dispatch support matched the complete
+helper, all **18,784** Dispatch bytes after binding replay, all **838**
+field coordinates and identities, and both switch tables. A raw global
+zero test on both guard reads, or a counter reference with a direct
+member test, already had the correct 119 B extent, but folded the second
+`ADD` to `MOV` at `+0x5A`. A plain integer snapshot instead uses a
+register increment and retains 40 ordinary differences. No volatile
+access or calling-convention change is needed. The three other world/UI
+registration functions remain separate frontiers.
+
+The 17 scoped exact checks pass: nine ANM same-context siblings, six
+Dispatch siblings, the separate indicator factory, and the exact timer
+step in the ANM Update link. Cold Dispatch preserves all ordinary bytes,
+bindings and tables; private Bullet EX also retains all 3,680 B and 85
+fields. Neither large owner receives new exact credit.
+
+[Cold owner Oracle](../.analysis/enemy-dispatch-g172/registration-cold.log) ·
+[Scoped peers](../.analysis/enemy-dispatch-g172/cold-scope.log) ·
+[Private exact proof](../.analysis/enemy-dispatch-g172/world-head-private-proof.log) ·
+[One-byte controls](../.analysis/enemy-dispatch-g172/near-world-head-proof.log).
+
 #### The UI-head receiver makes SpawnChildVm cold exact
 
 JP 1.00a / VC10 RTM `/GL`: pass the actual embedded `&managerNode` in

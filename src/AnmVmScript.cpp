@@ -1204,8 +1204,10 @@ AnmId AnmVm::RegisterWorldVmAtHead()
     }
     manager->worldVms = node;
 
-    ++manager->nextVmId;
-    if (manager->nextVmId == 0)
+    unsigned int &next = manager->nextVmId;
+    ++next;
+    const AnmId issued = { g_AnmManager->nextVmId };
+    if (issued.id == 0)
     {
         ++manager->nextVmId;
     }
