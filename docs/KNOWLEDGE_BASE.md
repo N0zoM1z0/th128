@@ -88,6 +88,35 @@ its positioned Step call.
 [Narrow caller trials](../.analysis/player-update-g262/contexts.log) ·
 [Shared caller comparison](../.analysis/player-update-g262/death-providers.log).
 
+## Player Update's temporary bounds and caller cohort control its frame
+
+TH128 JP v1.00a / VC10 RTM `/GL`, `UpdatePlayerState` (`0x0043B680`,
+2,896 B target): replacing value-returning box arithmetic with local XYZ
+results (or output references) removes the cookie and restores the `0x1C`
+local size, but keeps `AND ESP,-8` in the narrow link. Direct lane stores
+shrink the bounds region too far, to a `0x14` frame. Equivalent timer
+threshold spellings and a borrowed time-scale reference leave alignment
+unchanged. Adding the real option reset and laser wrappers selects ESI
+for the player and EDI for the motion velocity in the shared-shot link;
+it still displaces Step. Death and its binder retain their whole bodies
+in these private controls.
+[Bounds trials](../.analysis/player-update-g262/bounds-trial.log) ·
+[Timer trials](../.analysis/player-update-g262/clock-trial.log) ·
+[Death peer comparison](../.analysis/player-update-g262/bounds-peer-proof.log).
+
+The real Dispatch callers stop specializing away a stack argument of
+`CancelInCircle` (the support body is **96 B** rather than 94). With the
+local bounds form this cohort also restores Player Update's unaligned
+`0x1C` frame and both first-state fields at `+0x58/+0x63`. The full Player
+Update body is **2,864/2,896 B**, 104 observed fields and **13/102**
+positioned. Its circle arm still precedes CancelAll, unlike the target;
+inverting the source test is neutral. This cohort drops Dispatch from
+**763 to 81** positions and changes Death to **734/737 B**. Keep both
+maintained recipes; isolate the alignment and real cancel argument without
+bringing in the whole Dispatcher. No new credit for Player Update.
+[Coupled control](../.analysis/player-update-g262/dispatch-caller.log) ·
+[Target entry](../.analysis/player-update-g262/target-update.txt).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`

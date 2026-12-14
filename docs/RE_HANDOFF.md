@@ -85,8 +85,12 @@ EAX receiver; this caller alone does not select Step's aligned frame.
 Its death handler (`0x0043CDD0`) is now separately cold exact (**737 B / 18
 fields**) in the shared-shot caller context. Do not substitute that context
 for Player Update: it displaces the Step call. For the Player Update extent,
-resolve the frame and first state arm while protecting the real motion edge.
-[Death caller and exact replay](KNOWLEDGE_BASE.md#player-death-matches-with-the-option-id-cursor-and-timer-reset-helper).
+local XYZ results remove the cookie; the real Dispatch caller cohort also
+restores the unaligned `0x1C` frame, but regresses Dispatch and Death.
+Isolate that frame and the two real circle-call argument packs without
+losing the positioned motion edge.
+[Death replay](KNOWLEDGE_BASE.md#player-death-matches-with-the-option-id-cursor-and-timer-reset-helper) ·
+[Frame controls](KNOWLEDGE_BASE.md#player-updates-temporary-bounds-and-caller-cohort-control-its-frame).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 
