@@ -13550,6 +13550,43 @@ output is not complete evidence. Use separate code and data queries, retaining
 the whole extent for the Oracle. Decompiled output in
 `.analysis/player-rebuild-decompile.c` is only a source hypothesis.
 
+### Pair publication restores the option rebuild frame and indicator table
+
+JP v1.00a / VC10 RTM `/GL`, `player-options-rebuild`: the canonical
+**1,908/2,168 B** owner outlines the ID-delete and stop-tree helpers. In a
+private relink, inlining both restores the target's per-slot VM walks;
+assigning the indicator's returned ID directly restores three shared
+factory calls instead of six. Capture the computed fixed-point position as
+one pair, then publish it to the current and previous positions. Together
+these changes restore **2,168 B**, the target `AND ESP,-8` and `0x40`
+frame, and all **68** observed fields. Publishing two named scalars instead
+emits 2,084 B without that frame.
+
+Binding the initial character and shot type by reference fixes the two
+root fields and the SIB, restoring the **223 B** entry through `+0xDF`.
+The **209 B** indicator switch and continuation (`+0xF3..+0x1C4`), its six
+owned destinations, and the **71 B** epilogue at `+0x801` also match. All
+these windows include their address fields. The binary64 `128.0` payload
+matches. The full candidate has **25 positioned code fields and 7/12
+positioned destinations**. Strict replay still rejects displaced fields;
+`player-indicator-create` remains 175 B / 11 fields with zero differences
+in the private link.
+
+Next recover the main options loop's base: target ESI points at the
+focused Y word (`+0x8824` for slot zero), the candidate ESI at the primary
+ID (`+0x8864`). This costs the two missing bytes before the second switch
+and changes lane accesses throughout its six arms. Explicit slot-pointer
+iteration, a focused-offset reference, and a by-value player-origin copy
+do not recover that base. Keep this private pending the main loop and
+scoped caller checks. A receipt-backed object swap into Dispatch preserves
+its complete body, all 838 field identities and tables.
+[Canonical pair](../.analysis/player-options-g269/canonical-pair.log) ·
+[Inline and pair controls](../.analysis/player-options-g269/position.log) ·
+[Named row controls](../.analysis/player-options-g269/row.log) ·
+[Window and literal proof](../.analysis/player-options-g269/selector-ref-windows.log) ·
+[Cursor controls](../.analysis/player-options-g269/cursor.log) ·
+[Dispatch peer](../.analysis/player-options-g269/dispatch-peer-ref.log).
+
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
 binds its script and registers at the world-list head. Its resource is ECX,
