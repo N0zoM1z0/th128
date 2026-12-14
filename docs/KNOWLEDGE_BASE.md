@@ -18386,6 +18386,22 @@ restores the pre-aim reservation. Keep the maintained source.
 [Capture controls](../.analysis/bullet-ex-g226/capture-parity.log) ·
 [Nested stack instructions](../.analysis/bullet-ex-g226/layout.log).
 
+With the ANM scroll change present, a new cold pool link still gives
+**3,680 B / 85 replayed fields / nine ordinary differences**. Grouping
+`0x800000` with saved aim, cursor, or move leaves the save block's choice
+unchanged: the X/Y/Z load order trades the original four differences for
+four register bytes in the loads and stores. Passing the three words by
+value or capturing an adjacent pair as an unsigned 64-bit word does not
+recover both decisions and also reverses the previously matched relative-X
+add. Copying the whole position at once changes the save schedule. In the
+fixed-ECX control, separate common heading writeback adds 12 B over the
+two-push link, not a pre-aim reservation; an argument pair reserves eight
+bytes only after aim. Keep both source arms unchanged.
+[Cold result](../.analysis/bullet-ex-g231/baseline.json) ·
+[Case grouping and staged loads](../.analysis/bullet-ex-g231/lanes2.log) ·
+[Pair widths](../.analysis/bullet-ex-g231/pair64.log) ·
+[Aim stack instructions](../.analysis/bullet-ex-g231/aim-layout.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
