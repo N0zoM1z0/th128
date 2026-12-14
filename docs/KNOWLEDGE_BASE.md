@@ -13651,6 +13651,28 @@ are unchanged.
 [Selected-pair control](../.analysis/player-options-g270/blend-from-selected.windows) ·
 [Dispatch parity](../.analysis/player-options-g270/dispatch-named-y.log).
 
+In the same `/GL` graph, constructing the mixed pair `{position.x,
+offset->y}` for cases 0–1, then adding the other two lanes with `+=`,
+leaves seven bytes per arm. Case 2 instead takes the whole selected
+pair first and adds the two origin lanes. These shapes combine to
+**2,168 B / 68 positioned fields / 12 destinations / 14 ordinary bytes**.
+Cases 2–5, both tables and the complete entry and tail match. The
+indicator creator stays **175 B / 11 exact fields**. Both `128.0`
+payload uses were verified.
+
+For the two remaining arms, allocation entry already reads offset Y
+before adding offset X. Allocation exit retains the selected-pair
+pointer in EDX across that read instead of allowing the target's ECX
+pointer to become the Y value. Final scheduling preserves this order;
+it is not a late swap. Splitting or borrowing the float-offset source,
+or selecting a pair by reference, does not fix it. Replacing the
+conversion anchor with the pinned `libcmt.lib` `ftol2.obj` member also
+keeps all 14 residuals; only its genuine SSE2 feature global needs an
+anchor in the private link. Keep the prior field and store wins.
+[Strict private replay](../.analysis/player-options-g271/mixed-ref-strict.log) ·
+[Load and allocation trace](../.analysis/player-options-g271/mixed-roles.log) ·
+[Real CRT control](../.analysis/player-options-g271/real-ftol-windows.log).
+
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
 binds its script and registers at the world-list head. Its resource is ECX,
