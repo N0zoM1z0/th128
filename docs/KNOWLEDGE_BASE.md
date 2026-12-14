@@ -978,6 +978,35 @@ reuse identical support compilations without refreshing their receipts.
 [Corner controls](../.analysis/anm-update-g249/corners-probe.log) ·
 [Affected comparisons](../.analysis/anm-update-g249/view-scope-cache.log).
 
+### Direct view-transition stores free EBX and close opcode 113 privately
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: write each field of
+`viewTransition` directly and pass `&viewTransition` to the existing timer
+reset. The private relink matches opcode 113 at `+0x1651` (**173 B / six
+fields**), and positions the already matching opcode 60 immediately after
+it (**136 B / four fields**).
+
+The read-only C2 pairs reproduce the full untraced artifacts. The named
+transition reference produces an early address live across duration
+resolution; allocation homes that address in EBX. Direct fields remove
+that live address, and allocation now materializes the shared mask 4 into
+EBX. Encoding puts the input FLD before `MOV EBX,4; TEST ...,BL` and stores
+the first angle through the EAX timer-owner address. Passing the goal
+through a by-value reader instead adds a stack publish/reload and reaches
+182 B, without recovering the mask register.
+
+Do not adopt the direct stores alone. Opcode 67 is still **69/70 B**
+(EAX rather than ECX), shifting the following plateau a byte early and
+leaving **156/460** fields positioned. A single endpoint `memcpy` in the
+direct-store version restores 67's width with **EDX**, not ECX. It gets
+**351/460** fields and **86/116 + 4/4** table destinations, but loses the
+113/60 byte matches and trades two bytes from opcode 84 to 101. Prefer a
+solution that preserves the exact 173 B arm and fixes 67's register
+choice, rather than retaining this balancing side effect.
+[Positioned arm proof](../.analysis/anm-update-g250/direct-owner-proof.log) ·
+[C2 allocation and encode tuples](../.analysis/anm-update-g250/tuples.log) ·
+[Endpoint-copy controls](../.analysis/anm-update-g250/tail.log).
+
 ### XYZ copies recover opcode 48's full width and resolver offsets
 
 In JP TH128 v1.00a, both branches of opcode 48 resolve Z/Y/X, then
