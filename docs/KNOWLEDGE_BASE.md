@@ -29029,6 +29029,14 @@ difference is the card decoder's SIB. Specializing this fixed input does
 not explain the reloads; no provider or ABI change was retained.
 [Specialization comparison](../.analysis/enemy-dispatch-g235/velocity-probe-proof.log).
 
+With the maintained signatures, whole-object `memcpy`, assignment from a
+const reference, and reference-based lane copies all reproduce both 19 B
+bodies and the complete Dispatch owner. Direct scalar assignments change
+the leaf bytes and 90 ordinary caller bytes, but none of the four
+steering arm widths. The provider copy spelling does not restore the
+reloads.
+[Setter source controls](../.analysis/enemy-dispatch-g237/setter-forms.log).
+
 There is one `MOV` tuple between the setters in all seven pairs after
 `dop2_CodegenUpdate`, and none at the entry to `Schedule`. A watchpoint on
 the fourth pair sees `MdmFixOpcodeForMemToReg` unlink the tuple at C2 RVA
@@ -30935,13 +30943,14 @@ Bind the curve packet's fixed origin and offset before invoking its
 shared helper. This keeps the curve's X load/add order without undoing
 the heading or orbit gains. The full Dispatch owner gains 14 ordinary
 matches, with no other ordinary changes and all 838 bindings and table
-positions unchanged. Six siblings and six dependent exact units pass;
-the paired Bullet EX relink retains all 3,680 B, 85 fields and nine
-residual bytes. The missing reload is still real; this is not
-whole-owner exact credit.
+positions unchanged. Six siblings and six dependent exact units pass.
+Paired relinks retain Bullet EX's 3,680 B, 85 fields and nine residual
+bytes, and Line EX's 1,743 B and 23 field bindings. The missing reload is
+still real; this is not whole-owner exact credit.
 [Cold polar proof](../.analysis/enemy-dispatch-g236/polar-cold-proof.log) ·
 [Dependent replay](../.analysis/enemy-dispatch-g236/polar-cold-scope.log) ·
 [Bullet EX comparison](../.analysis/enemy-dispatch-g236/polar-bullet-peer.log) ·
+[Line EX comparison](../.analysis/enemy-dispatch-g236/polar-line-peer.log) ·
 [Endpoint and receiver comparisons](../.analysis/enemy-dispatch-g236/polar-local-proof.log) ·
 [Curve balance controls](../.analysis/enemy-dispatch-g236/polar-curve.log).
 
