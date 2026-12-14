@@ -4702,6 +4702,38 @@ reading X after the getter. Do not trade away the observed read order.
 [Target and controls](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/ratio-and-pan-target.txt),
 [private links](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/outgoing-controls.log).
 
+On the **18,784 B / 763 positioned fields / 139 of 155 destinations**
+Dispatch, `0x1AB` still starts in place at `+0x2248`. Its two extra bytes
+shift both hitbox setters and the visibility entry points; the one-byte
+rather than three-byte `0x193` loop alignment absorbs them. Inlining a
+ratio object (explicit member or implicit conversion) keeps all 838 field
+identities and both tables but leaves the gauge arm unchanged and loses
+8 ordinary matches elsewhere. The reference-parameter helper with both
+saved values is byte-neutral. A float reference inside the call loses one
+positioned field; the double reference grows the owner to 18,800 B. None
+emits the target's immediate gauge push or finishes writing the binary32
+outgoing slot before reading the column.
+[Gauge and visibility window](../.analysis/enemy-dispatch-g268/gauge-pair.log) ·
+[Whole-owner deltas](../.analysis/enemy-dispatch-g268/gauge-whole-delta.log).
+
+The `0x103` indicator call already has **ECX resource / EAX state** in
+this graph. Account for the two pushes when reading its loads: the EAX
+reload is the layer home and the ECX reload is the resource. The complete
+175 B support body and all 11 field identities match; explicitly rooting
+`RebuildOptions` changes its own extent from 2,000 to 2,004 B but changes
+no Dispatch bytes, field identities, or tables. The target recomputes the
+slot after the factory call, freeing ESI to carry the layer; the candidate
+keeps ESI as the delete/result slot, with an extra layer spill. Publishing
+the new ID through an inline rvalue-reference helper does not change that
+window and loses 16–17 ordinary matches elsewhere. Adding the real
+`CreateVm` provider regresses Dispatch to **18,844 B / 840 fields / 74
+positioned**. Do not conflate the slot lifetime in `0x103` with the missing
+position-register ABI in `0x110`.
+[Paired arm disassembly](../.analysis/enemy-dispatch-g268/animation-pair.log) ·
+[Indicator support parity](../.analysis/enemy-dispatch-g268/indicator-support-proof.log) ·
+[Root and provider controls](../.analysis/enemy-dispatch-g268/indicator.log) ·
+[Publication deltas](../.analysis/enemy-dispatch-g268/animation-whole-delta.log).
+
 ## The direct screen-effect callers all pass zero for `param28`
 
 JP v1.00a, VC10 RTM `/GL`: in the five attested direct calls to
