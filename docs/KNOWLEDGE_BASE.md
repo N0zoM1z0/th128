@@ -30841,6 +30841,41 @@ keep these controls private.
 [Operand subsets](../.analysis/enemy-dispatch-g228/subsets.log) ·
 [Spawn and volley recovery controls](../.analysis/enemy-dispatch-g228/recovery.log).
 
+#### A fresh VM receiver closes the heading arm without losing laser X order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `enemy-extension-dispatch`: read the
+`0x130/132/148/14A` speed through an inline helper taking the freshly
+loaded VM by reference. The **227 B / nine-field** arm matches at
+`+0x1477`, including the VM load and the mirror test's ECX/EDX roles.
+Directly naming the VM also closes the arm but loses the `0x104` payload
+SIB. The helper preserves that SIB but on its own reverses both lasers'
+fixed-X load/add. Balancing the laser expressions independently restores
+only one. Share their fixed-origin calculation by reference and stage X
+before constructing the vector: both `0x25B` and `0x263` now stay exact
+in place. The **18,784 B** Dispatch owner changes only six ordinary
+bytes, all in the heading arm and all to target. Both binary64 constants
+and their four references also verify. All 838 candidate bindings and
+table contents are unchanged; 425 fields and 75/155 main entries are
+positioned. The whole owner is still a frontier. All six exact siblings
+and six dependent exact units pass. The paired Bullet EX relink retains
+all 3,680 B, 85 fields and nine residual bytes; its saved inputs are not a
+current cold receipt.
+[Cold comparison](../.analysis/enemy-dispatch-g233/heading-cold-proof.log) ·
+[Dependent replay](../.analysis/enemy-dispatch-g233/heading-scope.log) ·
+[Bullet EX comparison](../.analysis/enemy-dispatch-g233/bullet-peer.log) ·
+[Isolated receiver and X-order controls](../.analysis/enemy-dispatch-g233/heading-window.log) ·
+[Shared origin controls](../.analysis/enemy-dispatch-g233/focused.log).
+
+In `0x13C/13D`, making all three VM loads explicit corrects the Y reload
+but not the X `FLD`/`FADD` order. It loses one `0x104` SIB byte and 24
+bytes in `0x1F5`; pairing it with the matching heading instead loses
+32 bytes in `0x266`. In `0x103`, packaging the resource and layer as a
+factory input still preserves the delete-slot pointer rather than keeping
+the layer across the getter. Capturing `layer + 7` moves more fields out
+of place. No translation or initial-animation source change was retained.
+[Translation comparison](../.analysis/enemy-dispatch-g233/translate-012-delta.log) ·
+[Animation and translation controls](../.analysis/enemy-dispatch-g233/cohort.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

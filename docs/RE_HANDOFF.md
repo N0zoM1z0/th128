@@ -81,7 +81,10 @@ sharing the fallback with `0x1C8` X also regresses neighboring laser peers.
 Solve the earlier steering/orbit widths and receiver lifetimes rather than
 padding the volley region. In `0x25A`, keep the 244 B moving suffix; its
 `REP MOVSD` is 11 B late. In `0x103`, preserve the prefix and finalizer;
-the layer/slot-pointer lifetime is wrong across the getter.
+the layer/slot-pointer lifetime is wrong across the getter. The heading
+`0x130` now matches **227 B / nine fields** at `+0x1477`; the shared
+fixed-origin calculation keeps both laser peers positioned.
+[Heading and laser proof](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
 [Volley placement](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early) ·
 [Motion receiver widths](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).

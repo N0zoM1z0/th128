@@ -349,6 +349,11 @@ inline EnemyShooterPosition AddShooterOffset(const EnemyShooterPosition &offset,
     return p;
 }
 
+__forceinline float ReadMotionFloat(const EclRunVm &args, int index)
+{
+    return args.activeContext->GetFloatArg(index);
+}
+
 __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
 {
     GmSetDoubleWrapped1C(reinterpret_cast<GmMoveObj *>(motion), angle);
@@ -549,20 +554,21 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     }
 }
 
+static __forceinline EnemyShooterPosition AddFixedShooterOrigin(
+    const EnemyShooterPosition &offset, const EnemyShooterPosition &origin)
+{
+    const float x = offset.x + origin.x;
+    const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
+    return point;
+}
+
 template<class Packet>
 static __forceinline void SetPacketLaserStartPoint(Packet &packet,
     const EnemyExtensionData &enemy, int id)
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
-        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
-        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const EnemyShooterPosition point = {
-            x,
-            offset.y + origin.y,
-            offset.z + origin.z
-        };
+        const EnemyShooterPosition point = AddFixedShooterOrigin(enemy.shooterOffsets[id], enemy.shooterOrigins[id]);
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
     }
@@ -603,13 +609,7 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
-        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const EnemyShooterPosition point = {
-            offset.x + origin.x,
-            offset.y + origin.y,
-            offset.z + origin.z
-        };
+        const EnemyShooterPosition point = AddFixedShooterOrigin(enemy.shooterOffsets[id], enemy.shooterOrigins[id]);
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
     }
@@ -1379,7 +1379,7 @@ case 0x14a:
 {
     CoreMotionState &motion = (instruction->opcode == 0x130 || instruction->opcode == 0x148) ? relative : absolute;
     float angle = vm->activeContext->GetFloatArg(0);
-    const float speed = vm->activeContext->GetFloatArg(1);
+    const float speed = ReadMotionFloat(*vm, 1);
     if (angle > -999999.0)
     {
         if ((flags & 0x100000U) && (instruction->opcode == 0x130 || instruction->opcode == 0x132))
