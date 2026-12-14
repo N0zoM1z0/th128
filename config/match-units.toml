@@ -39104,10 +39104,10 @@ linkages = [
 ]
 
 [units.player-update-state]
-frontier = true # Complete 2896B target owner; private providers and codegen remain open
+frontier = true # Complete 2896B target owner; other private providers and codegen remain open
 artifact_kind = "linked-pe"
 source = "src/PlayerUpdate.cpp"
-support_sources = ["probes/player-update-context.cpp"]
+support_sources = ["probes/player-update-context.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp"]
 output_dir = "build/match-linked/PlayerUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "PlayerUpdateProbe@0"

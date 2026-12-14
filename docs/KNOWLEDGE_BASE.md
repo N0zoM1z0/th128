@@ -27,13 +27,25 @@ pairs after stepping position; it is not the separate 256-slot shot loop.
 [Polar call and velocity lanes](../.analysis/core-motion-g261/player-motion-target.txt) ·
 [Step call and volume updates](../.analysis/core-motion-g261/player-step-target.txt).
 
-With the existing opaque-provider recipe, the complete primary contribution
-stays **2,744/2,896 B with 107 candidate fields**. Comparing the two candidate
-images leaves the ordinary bytes and all field coordinates unchanged;
-only the two call identities change. The `StepPosition` receiver is still
-ECX in this opaque link, so the new identities do not establish ABI parity
-or exactness. The strict gate still rejects the primary contribution size.
-[Whole candidate delta](../.analysis/core-motion-g261/player-ordinary-delta.log).
+The opaque-provider control stays **2,744/2,896 B with 107 candidate
+fields**: ordinary bytes and field coordinates are unchanged; only the two
+call identities change. It still passes the Step receiver in ECX. The
+maintained Player Update recipe now links both real motion providers and
+emits **2,808/2,896 B with 107 fields**. The real Step call uses EAX and
+its REL32 is at target offset `+0x3FE`. The polar body matches all 32 B,
+but its call is still two bytes early (`+0x3B7` vs `+0x3B9`). The primary
+owner still fails the strict extent gate. The independent shared-shot loop
+retains **1,164 B / 43 fields** and its candidate bytes and bindings.
+[Opaque delta](../.analysis/core-motion-g261/player-ordinary-delta.log) ·
+[Cold primary](../.analysis/core-motion-g261/player-real-cold-body.log) ·
+[Shared-loop delta](../.analysis/core-motion-g261/shared-delta.log).
+
+A real Player Update caller alone is not sufficient to select the target
+Step frame. Rooting Player Update with Step as primary leaves Step at
+**362/398 B**; the best aligned-shot source variant is only **360/398 B**
+in this context. Both pass the receiver in EAX, but neither aligns ESP
+as in the shot link. Do not substitute this caller for the shot context.
+[Direct-caller isolation](../.analysis/core-motion-g261/real-player.log).
 Nine affected exact owners pass strict cold replay. The complete Dispatch
 candidate retains its ordinary bytes, all 838 field identities and both
 tables (763 positioned fields and 139/155 positioned switch destinations).
