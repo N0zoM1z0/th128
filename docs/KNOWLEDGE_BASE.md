@@ -1251,6 +1251,31 @@ and 23 in the arc loop and epilogue. Wait enter/resume and opcodes 113,
 [Residual census](../.analysis/anm-update-g266/rewind-projected-ordinary.log) ·
 [Arc initializer pair](../.analysis/anm-update-g266/arc-init-pair.log).
 
+Per-invocation tracing narrows the physical reorder to the second loop
+analysis. The maintained four tuples enter that round in **hold →
+completion → fallback → rewind** order. `LgRemoveBreakBlocks1`, called
+from `LgBuildLoopGraph` (return RVA `0x120708`), reorders them to **rewind →
+hold → completion → fallback** on invocation 6. The `continue` control
+moves rewind ahead of the other three in `LgRemoveBreakBlocks` instead,
+before the larger loop's repeated advance-trampoline moves.
+Both instrumented links preserve their complete normalized owner, fields
+and tables. This distinguishes the actual reorder from the trampoline
+that moves repeatedly in the same pass.
+
+Extracting the rewind into an inline operation or cursor-returning helper
+and placing its label at the in-loop tail are byte-neutral. The native
+hold `break` also preserves the existing layout, while making the shared
+advance a native loop latch gives **13,716 B / five positioned fields**.
+An inline wait transition at both entry sites keeps the size but leaves
+16 fields positioned. Separate arc equality tests restore the two CMPs,
+not the aligned join; coupling an early buffer read recovers the mode-14
+call position but loses 276 positioned fields overall. Retain the cold
+baseline.
+[Compaction order and parity](../.analysis/anm-update-g266/compaction-order.log) ·
+[Rewind helper comparisons](../.analysis/anm-update-g266/interpreter-helpers-score.log) ·
+[Loop exits](../.analysis/anm-update-g266/loop-exits.log) ·
+[Arc controls](../.analysis/anm-update-g266/arc-entry.log).
+
 A compound update of the rewind cursor retains the full extent and
 field inventory but leaves only 65 positioned fields. A named cursor,
 local explicit advance, and float tick local are neutral. Reversing the
