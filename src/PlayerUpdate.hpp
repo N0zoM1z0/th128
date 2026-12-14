@@ -1,24 +1,15 @@
 #pragma once
 #include "AnmManager.hpp"
+#include "CoreMathHelpers.hpp"
 #include "PlayerOptions.hpp"
 #include "GameThreadHelpers.hpp"
 
 // Partial JP target views; original class names and private callee contexts remain provisional.
 namespace th128 {
-struct PlayerUpdateVector : ZunVec3 {
-    void SetPolar(float angle, float radius);
-};
-struct PlayerUpdateMotion {
-    ZunVec3 position;
-    PlayerUpdateVector velocity;
-    float step, angle, radius, radialStep, axisAngle, factor;
-    unsigned int flags;
-    void Update();
-};
 struct PlayerUpdateVolume {
     float radius, radiusStep, secondaryRadius, secondaryStep;
     unsigned char unknown010[8];
-    PlayerUpdateMotion motion;
+    CoreMotionState motion;
     ZunTimer timer;
     int kind, counter, limit, mode, parameter;
     unsigned int flags;
@@ -84,6 +75,8 @@ struct PlayerUpdateState {
 typedef char PlayerUpdateVmOffset[(offsetof(PlayerUpdateState, vms) == 0x14) ? 1 : -1];
 typedef char PlayerUpdatePositionOffset[(offsetof(PlayerUpdateState, position) == 0xECC) ? 1 : -1];
 typedef char PlayerUpdateVolumeSize[(sizeof(PlayerUpdateVolume) == 0x78) ? 1 : -1];
+static_assert(offsetof(PlayerUpdateVolume, motion) == 0x18 && offsetof(PlayerUpdateVolume, flags) == 0x74,
+    "player update volume motion and flag offsets");
 typedef char PlayerUpdateVolumesOffset[(offsetof(PlayerUpdateState, volumes) == 0x8EDC) ? 1 : -1];
 typedef char PlayerUpdateProtectionOffset[(offsetof(PlayerUpdateState, protection) == 0x438D8) ? 1 : -1];
 

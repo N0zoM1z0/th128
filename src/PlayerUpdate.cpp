@@ -190,15 +190,15 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
     for (int i = 0; i < 2000; ++i) {
         PlayerUpdateVolume &volume = player->volumes[i];
         if ((volume.flags & 1u) == 0) continue;
-        PlayerUpdateMotion &motion = volume.motion;
+        CoreMotionState &motion = volume.motion;
         if ((motion.flags & 1u) == 0) {
-            motion.velocity.SetPolar(motion.angle, motion.step * g_TimeScale);
-            motion.velocity.z = 0.0f;
+            reinterpret_cast<CoreFloat2 *>(&motion.vel)->FromPolar(motion.angle, motion.speed * g_TimeScale);
+            motion.vel.z = 0.0f;
         } else {
-            motion.radius += motion.radialStep * g_TimeScale;
-            motion.angle = NormalizeAngle(NormalizeAngle(motion.step * g_TimeScale + motion.angle));
+            motion.radius += motion.radiusVel * g_TimeScale;
+            motion.angle = NormalizeAngle(NormalizeAngle(motion.speed * g_TimeScale + motion.angle));
         }
-        motion.Update();
+        motion.StepPosition();
         volume.radius += volume.radiusStep;
         volume.secondaryRadius += volume.secondaryStep;
         SubtractPlayerTimer(volume.timer, 1.0f);

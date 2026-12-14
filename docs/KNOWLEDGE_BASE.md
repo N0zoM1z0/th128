@@ -14,6 +14,32 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## The player volume loop uses the shared motion owner
+
+TH128 JP v1.00a / VC10 RTM `/GL`: the 2,000-volume loop in
+`UpdatePlayerState` (`0x0043B680`, 2,896 B target) calls the already exact
+`CoreFloat2::FromPolar` at `0x0043BA38` and `CoreMotionState::StepPosition`
+at `0x0043BA7D`. The former receives the velocity subobject in ECX; the
+latter receives its enclosing motion in EAX (`LEA EAX,[EDI-0xC]`).
+`PlayerUpdateVolume` now uses `CoreMotionState` at `+0x18`, preserving the
+`0x78` stride and flag at `+0x74`. The loop still updates the two radius
+pairs after stepping position; it is not the separate 256-slot shot loop.
+[Polar call and velocity lanes](../.analysis/core-motion-g261/player-motion-target.txt) ·
+[Step call and volume updates](../.analysis/core-motion-g261/player-step-target.txt).
+
+With the existing opaque-provider recipe, the complete primary contribution
+stays **2,744/2,896 B with 107 candidate fields**. Comparing the two candidate
+images leaves the ordinary bytes and all field coordinates unchanged;
+only the two call identities change. The `StepPosition` receiver is still
+ECX in this opaque link, so the new identities do not establish ABI parity
+or exactness. The strict gate still rejects the primary contribution size.
+[Whole candidate delta](../.analysis/core-motion-g261/player-ordinary-delta.log).
+Nine affected exact owners pass strict cold replay. The complete Dispatch
+candidate retains its ordinary bytes, all 838 field identities and both
+tables (763 positioned fields and 139/155 positioned switch destinations).
+[Scoped replay](../.analysis/core-motion-g261/strict.log) ·
+[Dispatch delta](../.analysis/core-motion-g261/body-delta.log).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
