@@ -13609,7 +13609,11 @@ selects the target `+0x8824` base and positions **all 68 fields** in the
 **2,168 B** owner. Binding the whole focused pair instead chooses X
 (`+0x8820`); a per-case Y reference is neutral, and a reference before the
 initial previous-position copy regresses the frame. Keep the direct
-indexing and the measured reference lifetime together.
+indexing and the measured reference lifetime together. Read-only relinks
+put all three cursor choices in `GlobalOptimize`'s output, before address
+lowering and register allocation. Taking the focused-Y reference changes
+six separate focused-Y address expressions to one before that pass;
+allocating a different register would not repair the previous bias.
 
 Strict private replay leaves **169 ordinary bytes**, all in the six
 main case arms after the offset conversions. The full prefix `+0..+0x282`,
@@ -13617,16 +13621,35 @@ tail `+0x6EB..+0x848`, and both owned tables match. The real indicator
 creator still matches **175 B / 11 fields** in the private image. Naming
 a snapshot of the published current position for the previous-position
 copy reduces the main-arm differences to **140**, with all fields still
-positioned. Final C2 scheduling moves the baseline's previous-X write
-ahead of current Y in every arm; allocation exit still has current X/Y
-then previous X/Y. Find a natural publication form that retains that
-schedule alongside argument staging, not a change to the proven cursor.
-The source and exact ledger are unchanged.
+positioned. Final C2 scheduling moves previous X ahead of current Y in
+both forms; allocation exit still has current X/Y then previous X/Y.
+Passing the current and previous destinations as **separate writable
+references** to the inline publisher restores the target's four stores
+and factory-argument schedule for all six arms. Strict private replay
+then leaves **73 ordinary bytes**, confined to selecting the focused
+pair and ordering its two integer additions with the player position.
+Binding the selected Y by reference before constructing the translated
+pair reduces that to **36**: cases 3–5 now match their **562 B and 15
+fields**, leaving only 13, 13 and 10 differences in cases 0–2. Computing
+both sums in named scalars instead matches case 2 but loses the late cases;
+splicing its source into the 36-byte candidate does not transfer its code.
+Starting the pair from the selected offset gives cases 0–1 the target ECX
+selector but reads both offset components before adding the player origin.
+That is case 2's target sequence, not cases 0–1's; the control leaves
+6 fewer residuals in 0–1 and 7 more in case 2. The 36-byte object's swap
+into the receipt-verified Dispatch graph leaves its complete bytes, all
+838 field identities and tables unchanged. The source and exact ledger
+are unchanged.
 [Offset controls](../.analysis/player-options-g270/indexed.log) ·
 [Direct-index field shifts](../.analysis/player-options-g270/direct-index-windows.log) ·
 [Focused Y strict replay](../.analysis/player-options-g270/focus-y-strict.log) ·
-[Publication snapshot](../.analysis/player-options-g270/schedule-snapshot-from-position.windows) ·
-[Scheduled store order](../.analysis/player-options-g270/publication-phases.log).
+[Cursor formation](../.analysis/player-options-g270/global-cursor-forms.log) ·
+[Scheduled store order](../.analysis/player-options-g270/phase-summary.log) ·
+[Two-reference replay](../.analysis/player-options-g270/two-refs-strict.log) ·
+[36-byte replay and literal payload](../.analysis/player-options-g270/named-y-strict.log) ·
+[Residual windows](../.analysis/player-options-g270/sum-named-y.windows) ·
+[Selected-pair control](../.analysis/player-options-g270/blend-from-selected.windows) ·
+[Dispatch parity](../.analysis/player-options-g270/dispatch-named-y.log).
 
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
