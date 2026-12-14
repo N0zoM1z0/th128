@@ -8,6 +8,7 @@
 #include "ZeroCallMedium3.hpp"
 #include "CleanSmallWaveD.hpp"
 #include "UpdateTimer.hpp"
+#include "NumericPopupLifecycle.hpp"
 #include <windows.h>
 
 namespace th128 {
@@ -19,13 +20,11 @@ struct StartupOwner407700;
 struct StartupEnemyManager;
 struct StartupOwner42A0A0;
 struct StartupPauseManager;
-struct StartupTextManager;
 StartupOwner412020 *CreateStartupOwner412020();
 StartupOwner407700 *CreateStartupOwner407700();
 StartupEnemyManager *__stdcall CreateStartupEnemyManager(const char *script);
 StartupOwner42A0A0 *CreateStartupOwner42A0A0();
 StartupPauseManager *CreateStartupPauseManager();
-StartupTextManager *CreateStartupTextManager();
 
 void FrameThreadState::EnableChains() {
     if (calcElement != NULL)
@@ -131,7 +130,7 @@ int RunGameThreadStartup() {
             EbaCreateStage(g_StartupStageInfo->stageArgument) == NULL ||
             GuiStageState::Create() == NULL || EbaCreateBulletMgr() == NULL ||
             EbaCreateLaserMgr() == NULL || CreateStartupOwner42A0A0() == NULL ||
-            CreateStartupPauseManager() == NULL || CreateStartupTextManager() == NULL)
+            CreateStartupPauseManager() == NULL || CreateNumericPopupPanel() == NULL)
             goto failed;
     } else {
         Zc3ReplayStageInit();

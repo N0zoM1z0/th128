@@ -1,3 +1,4 @@
+#include "NumericPopupLifecycle.hpp"
 #include "AnmSpriteResourceView.hpp"
 #include "AsciiStartup.hpp"
 #include "Chain.hpp"

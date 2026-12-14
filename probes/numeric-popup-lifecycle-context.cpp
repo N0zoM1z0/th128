@@ -1,7 +1,4 @@
-namespace th128 {
-struct NumericPopupPanel;
-NumericPopupPanel *CreateNumericPopupPanel();
-}
+#include "NumericPopupLifecycle.hpp"
 
 extern "C" void *__stdcall NumericPopupLifecycleProbe()
 {

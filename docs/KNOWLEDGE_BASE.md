@@ -176,6 +176,14 @@ translation unit remains `/GL`. The real draw body is still a frontier.
 [Cold create](../.analysis/anm-update-g257/lifecycle-canonical-create.json) ·
 [Normal constructor replay](../.analysis/anm-update-g257/lifecycle-ctor-support.json).
 
+The two target callers at `0x004112E7` and `0x00426252` now name the
+same factory in source and their linked manifests. In their comparison
+recipes it remains an opaque, target-bound call; the exact factory has
+its own cold owner. Debug-menu load stays exact (**109 B / ten fields**).
+Startup keeps its full **1,422 B / 144-field** candidate and exact
+five-byte entry; its factory call is not yet positioned in the target
+1,467 B owner. [Caller comparisons](../.analysis/anm-update-g257/lifecycle-caller-proof.log).
+
 ## Three-float corner rows close ANM opcode 98
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): keep
@@ -211,10 +219,9 @@ raw count read before opcode 84's mode write keeps both 84 and 101 at
 **87 B** and raises placement from **330 to 354/460** fields and **82 to
 87/116** main destinations. It gains 457 ordinary positions but loses 30:
 6 in 113, 22 in 84's count/flag schedule, and 2 in the arc parent-X add.
-No positioned field is lost. It is not maintained: keep exact 98 and
-recover the allocation order without trading those windows. Rewriting the
-arc X expression as a reversed sum, a bound float, or a widened sum did
-not change that private result.
+No positioned field is lost. That version was not retained: its two
+mode-9 parent-X bytes differ. The later [cold plateau control](#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link)
+restores those two bytes and retains the positioning gain.
 [Allocation controls](../.analysis/anm-update-g254/balance.log) ·
 [Positioned gains and losses](../.analysis/anm-update-g254/early84-deltas.log).
 
@@ -238,6 +245,11 @@ alignment control reaches **32/180** positioned fields,
 but it still uses `0x128` and is not a production call graph.
 [Predicate and branch proof](../.analysis/ecl-run-g254/boolean-proof.log) ·
 [Aligned control](../.analysis/ecl-run-g254/boolean-groups.log).
+A bool-parameter helper calling the real tagged `Push` is not equivalent
+for this split: it places the full push in 63 and redirects 61 to 54.
+An explicit bool-valued join instead places it in 59 and still misses
+61's target edge. Both keep the exact 74 B `Push` body, but neither is
+retained. [Typed predicate controls](../.analysis/ecl-run-g257/predicates.log).
 
 The attested target still has one direct `Run` caller and six scheduler
 sites. Storing the successful main result into the main flag, trying the
@@ -248,7 +260,10 @@ reproduces the 677 B root-word extent and two positioned suffix calls, but
 also the same three early operand fields. Adding the root-word change as
 well differs from the root-only control by just the SIB at `+0x1C1`.
 Explicitly restoring from the captured cursor shrinks the owner to 669 B
-and loses those suffix positions. No source change retained.
+and loses those suffix positions. A two-word frame record, a constructor,
+and copying its root word all still give the same **677 B** control with
+three fields two bytes too early, and unchanged whole `Run`. No source
+change retained. [Record controls](../.analysis/ecl-run-g257/record.log).
 [Target callers](../.analysis/ecl-run-g254/incoming.txt) ·
 [Scheduler controls](../.analysis/ecl-run-g254/scheduler.log) ·
 [Frame controls](../.analysis/ecl-run-g254/frame.log).

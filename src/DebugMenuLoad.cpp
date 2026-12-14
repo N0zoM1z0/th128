@@ -1,9 +1,9 @@
 #include "DebugMenu.hpp"
 #include "EhBatchA.hpp"
 #include "GuiStageCleanup.hpp"
+#include "NumericPopupLifecycle.hpp"
 namespace th128 {
 extern DebugMenu *g_DebugMenu;
-void CreateDebugText();
 void __stdcall CreateDebugEnemies(const char *filename);
 unsigned int LoadDebugMenuScript()
 {
@@ -11,7 +11,7 @@ unsigned int LoadDebugMenuScript()
     EbaCreatePlayer();
     EbaCreateBulletMgr();
     EbaCreateLaserMgr();
-    CreateDebugText();
+    CreateNumericPopupPanel();
     CreateDebugEnemies(menu->files[menu->file.value]);
     GuiStageState::Create();
     menu->subroutine.count = g_DebugMenuEnemies->scripts->subCount;
