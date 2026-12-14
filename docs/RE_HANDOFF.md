@@ -144,14 +144,14 @@ not the 319 B primary Dispatch body.
 
 | Primary unit | Last measured | Next constraint |
 | --- | --- | --- |
-| `ecl-run-main` | **7,149/7,453 B**, 2/180 positioned | `Push` is exact (74 B). Both 56 divisions reach 42's push; 59 and 72 recover their target routes. Solve incoming `0x12C` vs local `0x130` alignment and the 61/68/70 push ownership without losing the 86 Y round. |
+| `ecl-run-main` | **7,141/7,453 B**, 1/180 positioned | `Push` is exact (74 B). Opcode 16 matches after rebasing; 50 and 56 each recover both exits to 42. Solve incoming `0x12C` vs local `0x130` alignment and 61/68/70 push ownership without losing 72 or the 86 Y round. |
 | `gui-dialog-execute-script` | **6,208/6,204 B**, 142/322 positioned | Solve portrait factory ABI and placement before speaker; keep choice, speaker, wait and rich-text tails and fourth blank. Separate `anm-resource-create-vm`: 364 B, first 331 B match, unlock/pop order unresolved. Menu wrapper regresses exact replay-end. |
 | `enemy-frame-update` | **4,596/4,609 B**, 65/135 positioned | Fix receiver lifetime near `+0x086B`, mesh scratch and attachment Y. Keep the `0x54` frame, both heading rounds before lookup, and recovered parent X read order. |
 | `bullet-ex-process-commands` | **3,680/3,680 B**, 85/85 positioned, **9 ordinary differences** | Five aim receiver bytes and four saved Y/Z load bytes. ECX alone loses the pre-aim stack reservation. Preserve pool context, 332 B volley, 436 B move, 487 B rebind and `0x3E4` frame. |
 | `laser-line-commands` | **1,743/1,734 B**, 11/23 positioned | `46db454` restores common `0x200` latch. Keep 50 B tail and cancel mask while recovering switch type lifetime, animation rebind schedule and volley packet. |
 | `ending-script-run` | **1,696/1,696 B**, 50/88 positioned | Opcode 3 reloads the first VM slot after drawing. All previous entries and the fractional tick tail survive the timer update; recover the five displaced text fields without moving the wait arms. |
 
-[ECL Push and recovered division paths](KNOWLEDGE_BASE.md#capturing-the-ecl-stack-word-restores-push-and-both-division-exits) ·
+[ECL async arm and stack ownership](KNOWLEDGE_BASE.md#selecting-the-ecl-async-id-before-spawning-restores-opcode-16) ·
 [Dialogue tails](KNOWLEDGE_BASE.md#the-second-rich-text-width-controls-the-position-and-clear-tails) ·
 [Factory ABI](KNOWLEDGE_BASE.md#the-dialogue-factory-abi-explains-most-of-the-positional-loss-not-exactness) ·
 [Frame heading](KNOWLEDGE_BASE.md#a-by-value-heading-publisher-keeps-the-targets-two-float-rounds) ·

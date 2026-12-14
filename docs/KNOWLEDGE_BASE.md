@@ -14,6 +14,39 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## Selecting the ECL async ID before spawning restores opcode 16
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`: select the resolved or
+immediate ID with one conditional expression before calling the async
+allocator. C2 duplicates the call and routes the immediate ID through EAX
+before pushing it, as in the target. Opcode **16** matches all **67 B**
+after rebasing three bindings and checking all three branches. Separate
+source calls use `PUSH ECX` directly and are two bytes short; the mutable
+ID form merges a call and drops a field. Opcode **50** now also reaches
+**42+9** along both addition paths, with 32 instruction roles and six
+verified edges. Keep the recovered 56/59/72 routes and 86's binary32 round.
+The cold owner is **7,141/7,453 B**, with one of 180 fields positioned;
+the strict extent gate still rejects it. Both tables and the full external
+binding multiset are preserved.
+[Cold branch and binding proof](../.analysis/ecl-run-g253/async-canonical-proof.log) ·
+[Consumer replay](../.analysis/ecl-run-g253/scope.log).
+
+In a private direct-caller control, the same source puts 10/16/20/42/44
+in position and increases field placement from seven to 29 of 180, but
+still aligns a `0x128` frame instead of `0x130` and leaves a 7,501 B owner.
+Do not add the probe call to production. In that control, publishing the
+float math result via a bit copy returns 79/80/88 to 44's push. All 23
+roles, the math binding and four branches pair per arm. The two shorter
+arms miss 12 B each solely from a scratch displacement; SIB order still
+differs. Combining the float bit copy with the async fix retains 29 positioned
+fields in the private link but displaces 54 another nine bytes. Reordering the comparison
+cases can move the push into 61 but folds opcode 72's status test into 60;
+explicit shared labels also merge the wrong tails. None of these controls
+is maintained.
+[Alignment control](../.analysis/ecl-run-g253/combined.log) ·
+[Float controls](../.analysis/ecl-run-g253/joins-direct.log) ·
+[Comparison ordering](../.analysis/ecl-run-g253/order.log).
+
 ## Capturing the ECL stack word restores Push and both division exits
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-stack-push` (`0x00470780`):

@@ -359,12 +359,8 @@ int EclRunContext::Run(float deltaTime) {
             case 16: {
                 const unsigned int operandOffset = static_cast<unsigned int>(curInstr->iargs[0]) + 4;
                 const int id = curInstr->iargs[operandOffset >> 2];
-                if ((curInstr->paramMask & 2) != 0) {
-                    const int asyncId = GetIntVar(id);
-                    owner->SpawnAsyncContext(asyncId, 1);
-                    break;
-                }
-                owner->SpawnAsyncContext(id, 1);
+                const int asyncId = (curInstr->paramMask & 2) != 0 ? GetIntVar(id) : id;
+                owner->SpawnAsyncContext(asyncId, 1);
                 break;
             }
             case 17: {
