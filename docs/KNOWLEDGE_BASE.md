@@ -114,6 +114,36 @@ differences but replaces 13 matching bytes, so that shape is not retained.
 [Real caller parity](../.analysis/anm-update-g256/corner-both.log) ·
 [Affected comparisons](../.analysis/anm-update-g256/view-scope-resume.log) ·
 [Other operand forms](../.analysis/anm-update-g256/corner-second.log).
+The byte-equivalent C2 traces show the swapped parent-X inputs already
+at allocation exit, not just in final scheduling.
+[Allocation trace](../.analysis/anm-update-g256/mode0-trace-proof.log).
+
+## The seventh Mode0 call is in the numeric popup draw owner
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the **827 B** owner at `0x00443CB0`,
+currently named `DrawSoundTestPanel` by its exact callback recipe, draws
+numeric popups. Its only entry xref is the call at `0x00444001`; the
+complete span ends in `RET 4` with no external interior references. The
+`0x004B8A90` object is the same manager used by `ShowNumericPopup`. Draw
+visits thirteen `0x40`-byte entries from `+0x500` versus Show's ten-slot
+ring, binds digit sprites 196/207/217 plus glyph, and sets the alpha from
+squared distance to the player. The Mode0 call at `0x00443F8A` writes the
+shared sprite vertices before `AnmDrawLeaf::SubmitSprite`.
+
+A private C++ primary contribution linked through the real callback
+emits **867/827 B**, all **22** field identities (including six literal
+uses), none positioned. The callback remains **7 B / one field / zero
+differences** with a real callee, and Mode0 stays **1,209 B / 42
+ordinary differences**. A separate digit cursor restores the outer
+entry base (`+0x500` rather than `+0x524`); taking the entry before the
+fog check also moves the LEA to the target side of that check. Both
+controls cost seven bytes. The local frame still aligns ESP to eight
+bytes while the target uses EBP-relative locals without that alignment.
+No new owner or caller recipe is maintained yet.
+[Target span](../.analysis/anm-update-g256/mode0-extra-caller.txt) ·
+[Attested direct callers](../.analysis/anm-update-g256/mode-xrefs.txt) ·
+[Corrected UV control](../.analysis/anm-update-g256/panel-uv-proof.log) ·
+[Cursor controls](../.analysis/anm-update-g256/panel-forms.log).
 
 ## Three-float corner rows close ANM opcode 98
 
