@@ -14,6 +14,41 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## Two ECL predicate bindings move the integer push back into opcode 61
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`: binding the comparison
+as `bool` before publishing the tagged integer in **61/63** recovers 61's
+push and the **63/65 → 61** edges. Binding **67/69** instead, or all six
+integer predicates, emits the same complete candidate. Each single binding
+only retargets the branch at `+0xCD8` to 54, changing two ordinary bytes
+without moving a field or table. The result demonstrates a compiler
+interaction, not evidence for the original spelling.
+
+In the two-binding link, **61** has 41 paired instruction roles, two
+bindings and six branches; it is eight bytes short from frame addressing
+and has one commuted payload-store SIB. **63/65** each pair all 31 roles,
+two bindings and five branches, also eight bytes short. The 16, 50/56, 72
+and 86 recoveries still pair in this control, but 60's exits move to 71 and
+67/69/68/70 still go to 54. Leave it private. The private direct-caller
+alignment control reaches **32/180** positioned fields,
+but it still uses `0x128` and is not a production call graph.
+[Predicate and branch proof](../.analysis/ecl-run-g254/boolean-proof.log) ·
+[Aligned control](../.analysis/ecl-run-g254/boolean-groups.log).
+
+The attested target still has one direct `Run` caller and six scheduler
+sites. Storing the successful main result into the main flag, trying the
+status branch first, or giving the saved successor a distinct lifetime all
+leave the whole **7,141 B** runner unchanged and the scheduler locally
+aligned. In `CallSub`, using the real `Push` for the saved cursor alone
+reproduces the 677 B root-word extent and two positioned suffix calls, but
+also the same three early operand fields. Adding the root-word change as
+well differs from the root-only control by just the SIB at `+0x1C1`.
+Explicitly restoring from the captured cursor shrinks the owner to 669 B
+and loses those suffix positions. No source change retained.
+[Target callers](../.analysis/ecl-run-g254/incoming.txt) ·
+[Scheduler controls](../.analysis/ecl-run-g254/scheduler.log) ·
+[Frame controls](../.analysis/ecl-run-g254/frame.log).
+
 ## Selecting the ECL async ID before spawning restores opcode 16
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`: select the resolved or
