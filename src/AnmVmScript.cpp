@@ -2549,7 +2549,9 @@ AnmVmUpdateAfterScript:
             flags |= 0x0CU;
         }
 
-        textureScrollX += textureOffsetX * g_TimeScale;
+        // The X multiply loads the rate first; Y loads the offset first.
+        const double &scrollRate = (double)g_TimeScale;
+        textureScrollX += scrollRate * textureOffsetX;
         if (textureScrollX >= 1.0f)
         {
             textureScrollX -= 1.0f;
@@ -2751,8 +2753,9 @@ AnmVmUpdateAfterScript:
                 secondary.y + alternate.y,
                 secondary.z + alternate.z
             };
+            const double &parentX = parentOffset.x;
             const ZunVec3 parentCenter = {
-                parentOffset.x + base.x,
+                (float)(parentX + base.x),
                 base.y + parentOffset.y,
                 base.z + parentOffset.z
             };
@@ -2772,7 +2775,10 @@ AnmVmUpdateAfterScript:
             {
                 pairVertices[0].color = vertexColor;
                 pairVertices[0].reciprocalW = 1.0f;
-                pairVertices[0].u = textureScrollX + textureRect[0][0];
+                {
+                    const float &leftU = textureRect[0][0];
+                    pairVertices[0].u = textureScrollX + leftU;
+                }
                 pairVertices[0].v = v + textureScrollY;
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                 pairVertices[0].x = center.x + pairVertices[0].x;
@@ -2782,7 +2788,10 @@ AnmVmUpdateAfterScript:
 
                 pairVertices[0].color = vertexColor;
                 pairVertices[0].reciprocalW = 1.0f;
-                pairVertices[0].u = textureRect[0][2] + textureScrollX;
+                {
+                    const double &rightU = (double)textureRect[0][2];
+                    pairVertices[0].u = (float)(rightU + textureScrollX);
+                }
                 pairVertices[0].v = v + textureScrollY;
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
                 pairVertices[0].x = center.x + pairVertices[0].x;
@@ -2862,17 +2871,24 @@ AnmVmUpdateAfterScript:
                     pairVertices[0].u = textureRect[0][0] + textureScrollX;
                     pairVertices[0].v = textureScrollY + v;
                     pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
-                    pairVertices[0].x = center.x + pairVertices[0].x;
+                    {
+                        const double &vertexX = (double)pairVertices[0].x;
+                        pairVertices[0].x = (float)(vertexX + center.x);
+                    }
                     pairVertices[0].y = center.y + pairVertices[0].y;
                     pairVertices[0].z = vertexZ;
                     ++pairVertices;
 
                     pairVertices[0].color = vertexColor;
                     pairVertices[0].reciprocalW = 1.0f;
-                    pairVertices[0].u = textureScrollX + textureRect[0][2];
+                    const double &rightU = (double)textureRect[0][2];
+                    pairVertices[0].u = (float)(rightU + textureScrollX);
                     pairVertices[0].v = textureScrollY + v;
                     pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
-                    pairVertices[0].x = center.x + pairVertices[0].x;
+                    {
+                        const double &vertexX = (double)pairVertices[0].x;
+                        pairVertices[0].x = (float)(vertexX + center.x);
+                    }
                     pairVertices[0].y = center.y + pairVertices[0].y;
                     pairVertices[0].z = vertexZ;
                     ++pairVertices;

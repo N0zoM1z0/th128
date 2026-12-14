@@ -592,6 +592,41 @@ ring and scroll source unchanged.
 [Scroll prefix and window](../.analysis/anm-update-g223/scroll-view-pairs.log) ·
 [Ring center controls](../.analysis/anm-update-g223/ring-center-score.log).
 
+### A widened X-scroll rate closes the 1,283-byte ANM window
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: widening the X rate
+through a `const double &` makes `FLD` load `g_TimeScale` before the
+`FMUL` from the VM's offset. The Y path remains offset-first. The full
+**1,283 B / 23-field** window `+0x2885..+0x2D88` now matches, including
+raw branches. The sole field move is `g_TimeScale` `+0x288D → +0x2887`;
+positioned fields increase to **258/460**. Across all **49,939 B** of cold
+`.text`, only eight raw bytes change (two ordinary and six affected by
+the field move), and all 434 public addresses stay put.
+
+Widening just the rate reverses shared x87 adds in the ring and arc;
+compound assignment limits this to three sites. Binding the ring parent
+X, each arc vertex X, and the arc right U as widened inputs restores their
+original schedules. The ring's two U inputs must be bound together: the
+right widened edge alone does not fix the add, and widening both edges
+reverses the left add. A binary32 reference on the left retains both.
+These source changes emit no additional rounds; the entire late geometry
+and timer code, both tables, and the other 459 bindings are unchanged.
+
+All 129 selected exact checks in 28 contexts passed. This includes the
+other locally available links that contain Update and cold replays of
+its keep-state and startup callers. Dispatch, Enemy Frame, Bullet EX,
+Line EX and Card Start retain their entire candidate extents and
+bindings. The strict Update field gate still fails; no exact credit. Pointer views for texture normalization were byte-neutral; the
+word-wise opcode 83 snapshot can also gain a field position, but loses
+ten ordinary matches and is not retained.
+[Cold proof](../.analysis/anm-update-g230/scroll-cold.log) ·
+[Cold image](../.analysis/anm-update-g230/scroll-image.log) ·
+[Affected exact and frontier peers](../.analysis/anm-update-g230/scoped-final.log) ·
+[Other linked peers](../.analysis/anm-update-g230/extra-peers.log) ·
+[Direct caller cold replays](../.analysis/anm-update-g230/direct-cold.log) ·
+[Geometry controls](../.analysis/anm-update-g230/ring-uv-left-score.log) ·
+[Opcode controls](../.analysis/anm-update-g230/cohort.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):

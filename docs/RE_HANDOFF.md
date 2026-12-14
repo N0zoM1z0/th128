@@ -53,17 +53,18 @@ units pass. [Callback evidence](../.analysis/bullet-ex-g222/mature-drop-pair.log
 
 ## ANM VM update frontier (`0x00459D90`)
 
-`anm-vm-update-frame` is **13,604 B / 257 of 460 positioned fields**.
-Keep the 738 B, 3,562 B and 1,271 B positioned windows. The last now
-covers `+0x2891..+0x2D88` after restoring the world-position Z add.
+`anm-vm-update-frame` is **13,604 B / 258 of 460 positioned fields**.
+Keep the 738 B, 3,562 B and 1,283 B positioned windows. The last now
+covers `+0x2885..+0x2D88`: the X texture multiply loads the rate first,
+and the ring and arc retain their previous operand order.
+[Cold scroll checkpoint](KNOWLEDGE_BASE.md#a-widened-x-scroll-rate-closes-the-1283-byte-anm-window).
 Branch-local resource binding makes opcode 102's 238 B match after rebasing and
 closes the only ordinary residual in its 1,501 B plateau. The plateau is
 still 159 B late because the rewind/hold block is placed before rather
 than after it. Two additional slices (**751 B** and **1,868 B**) also
 match after rebasing; fix rewind placement and the one-byte accumulator
-XOR expansions in 61/62 before revisiting those slices. X texture scroll
-still loads the offset first rather than the rate; preserve the matched
-scroll suffix and view/position code. Opcode 80's separate color-mask staging
+XOR expansions in 61/62 before revisiting those slices. Preserve the
+matched scroll and view/position code. Opcode 80's separate color-mask staging
 closes the **312 B / five-field** ring loop and tail at `+0x2EE2`. The
 named parent position views restore **78 B** of the center setup; only
 two X operand-order pairs remain there. A separate arc countdown closes
@@ -73,7 +74,6 @@ swaps the live vertex cursor and color registers.
 [Arc and timer proof](KNOWLEDGE_BASE.md#a-separate-arc-countdown-restores-the-count-guard-and-timer-epilogue) ·
 [Rebased opcode 102 and plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102) ·
 [Rewind layout](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule) ·
-[Scroll](KNOWLEDGE_BASE.md#the-texture-scroll-residual-is-only-the-first-x-multiply) ·
 [World Z](KNOWLEDGE_BASE.md#the-world-position-z-add-closes-a-1271-byte-anm-window).
 
 ```bash
