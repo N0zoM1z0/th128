@@ -147,17 +147,15 @@ from a distinct binary32 time-scaled velocity triplet and binary64 `10.0`
 multiply. This is not the radius sweep (state 4) or the 366 B single-bullet
 EX cancellation. [Attested extent and five call sites](../.analysis/player-update-g263/player-bullet-clear-span.txt).
 
-The cold `cancel-player-bullets` primary is **411/411 B**, with **10/10
-identities decoded and eight positioned**. Using the returned AnmId
-as a temporary recovers the EAX result pointer in EDI and the EBX zero
-in the scan and age tail. Indexing the callback instead of decrementing
-an explicit source cursor restores the memory `DEC` and the six-byte loop
-exit. After replaying the observed fields the entire **187 B suffix from
-`+0xE0` through RET** matches. Strict replay rejects two displaced fields:
-the bullet-manager load (`+0xB1` versus `+0xAA`) and ANM-manager load
-(`+0xD1` versus `+0xCC`). Outside those fields there are 16 differing
-bytes (frame `0x20` versus `0x24`, plus argument setup before the motion
-work). The candidate therefore receives no exact credit.
+The cold `cancel-player-bullets` primary is **411/411 B**, with all
+**ten fields replayed and one ordinary difference**. Taking the returned
+AnmId as a temporary recovers the EAX result pointer in EDI and the EBX
+zero in the scan and age tail. Indexing the callback restores the memory
+`DEC` and final loop width. That version still misplaced two manager
+loads. Naming the script, binding the resource before the position, and
+keeping the temporary result restore both (`+0xAA`, `+0xCC`) and all the
+ordinary argument setup. The sole residual is `+0x05`: `SUB ESP,0x20`
+instead of `SUB ESP,0x24`. No exact credit.
 
 Opaque calls give 446 B and a cookie; the smaller real-provider link gives
 418 B but one positioned field. Combining the documented callers recovers
@@ -165,10 +163,10 @@ ECX/EAX for world create, EDX for VM lookup, and the two real motion
 pointers. A by-value or hoisted named ID loses positions despite a smaller
 extent. Keep this frontier separate from the maintained Player Update and
 Dispatch recipes.
-[Cold field comparison](../.analysis/player-update-g263/sweep-indexed-proof.log) ·
-[Residuals and suffix](../.analysis/player-update-g263/sweep-residuals.log) ·
+[Cold comparison including the sole byte](../.analysis/player-update-g263/sweep-resource-strict.json) ·
 [Provider controls](../.analysis/player-update-g263/clear-shape.log) ·
-[Temporary-ID and cursor controls](../.analysis/player-update-g263/clear-loop.log).
+[Temporary-ID and cursor controls](../.analysis/player-update-g263/clear-loop.log) ·
+[Manager and resource staging](../.analysis/player-update-g263/sweep-staging.log).
 
 ## The real shot caller isolates StepPosition's final position stores
 

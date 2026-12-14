@@ -92,10 +92,10 @@ losing the positioned motion edge.
 [Death replay](KNOWLEDGE_BASE.md#player-death-matches-with-the-option-id-cursor-and-timer-reset-helper) ·
 [Frame controls](KNOWLEDGE_BASE.md#player-updates-temporary-bounds-and-caller-cohort-control-its-frame).
 The shared cleanup called by Player Update and Dispatch at `0x0040C9F0`
-now has a `cancel-player-bullets` primary: **411/411 B**, eight of ten
-fields positioned, and a matching suffix from `+0xE0`. Resolve the stack
-frame and the two manager-load schedules without losing the temporary ID
-and indexed callback cursor.
+now has a `cancel-player-bullets` primary: **411/411 B**, all ten fields
+replayed, one difference at `+0x05` (stack allocation `0x20` vs `0x24`).
+Resolve the frame without artificial locals; preserve the resource lookup,
+temporary ID and indexed callback cursor.
 [Enemy-bullet sweep](KNOWLEDGE_BASE.md#player-and-dialogue-share-the-full-enemy-bullet-sweep).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).

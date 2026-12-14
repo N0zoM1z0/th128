@@ -41,10 +41,12 @@ void CancelPlayerBullets()
         if (bullet.shadow.flags & 1U)
             StopCancelAnimation(bullet.shadow);
 
-        if (bullet.cancelScript >= 0) {
+        const int script = bullet.cancelScript;
+        if (script >= 0) {
             BulletPoolFrame *active = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager);
-            AnmVm *effect = ResolveCancelEffect(reinterpret_cast<EnemyWorldAnimationResource *>(active->resource)->Create(
-                23, bullet.cancelScript, reinterpret_cast<const CoreFloat3 *>(&bullet.position)));
+            EnemyWorldAnimationResource &resource = *reinterpret_cast<EnemyWorldAnimationResource *>(active->resource);
+            const CoreFloat3 &position = *reinterpret_cast<const CoreFloat3 *>(&bullet.position);
+            AnmVm *effect = ResolveCancelEffect(resource.Create(23, script, &position));
             const Zc11Float3 step = {
                 bullet.velocity.x * g_TimeScale, g_TimeScale * bullet.velocity.y, g_TimeScale * bullet.velocity.z
             };
