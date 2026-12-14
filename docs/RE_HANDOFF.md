@@ -72,8 +72,9 @@ while solving them.
 
 ### `EnemyExtensionData::Dispatch` (`enemy-extension-dispatch`, `0x00417FF0`)
 
-**18,784/18,784 B**, **749/838** fields and **134/155** main destinations
-positioned. Eight motion arms `0x130/131/134/135/138/13E/140/141` match in
+**18,784/18,784 B**, **763/838** fields and **139/155** main destinations
+positioned. The primary artifact is now `build/match-linked/EnemyExtensionDispatch`,
+rooted in all five original direct screen-effect paths. Eight motion arms `0x130/131/134/135/138/13E/140/141` match in
 place: **3,270 B / 117 fields / 31 literal references**. Lane-template
 setters retain both 19 B callee bodies and restore nine caller reloads.
 The **3,931 B / 162-field** volley region is now in place, with two
@@ -89,8 +90,10 @@ Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
 ratio staged after the column getter. Its two surplus bytes shift the
 `0x190/191` hitbox arms and shorten the padding in `0x193`. Passing a
 `DropGuiCell` by value keeps the 44 B setter but makes the caller 77 B
-and still stages the arguments too late. The other width islands are
-`0x103/110` (+1/−1 B) and `0x1A1/1A6` (−1/+1 B).
+and still stages the arguments too late. The other width island is
+`0x103/110` (+1/−1 B). The live screen-effect factory restores `0x1A1`'s
+55 B span, but still puts the type in EDI instead of draw priority and
+drops the zero stack word. `0x1A2/1A9/1A3/1A4` match in place.
 In `0x103`, keep the prefix and shared finalizer while fixing the
 layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix.
 The depth load enters PreEncode with a separate address in ECX, leaving
@@ -104,9 +107,9 @@ The strict whole-owner field gate still rejects Dispatch.
 [Setter scratch-mask trace](KNOWLEDGE_BASE.md#template-setters-restore-all-nine-dispatch-receiver-reloads) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
 
-The decoder/rank loop of `0x1A6` matches **134 B / six fields** in place
-at `+0x3430`, despite its arm entering one byte early. The name input to
-`CardInfActions::Start` is the first remaining local mismatch. In the
+`0x1A6` now enters at `+0x3410` with all seven fields positioned. Its
+decoder/rank loop still matches **134 B / six fields** at `+0x3430`.
+The name input to `CardInfActions::Start` remains a local mismatch. In the
 separate `card-start` recipe, **1,492/1,496 B**, **12/63** positioned;
 `5085e30` restores duration before stage read. Keep the 24 B duration,
 202 B bonus and rebased 157 B route windows while fixing the frame/save

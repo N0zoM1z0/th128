@@ -4089,6 +4089,29 @@ owner is 384/478 B. None of these cohorts is retained.
 [Case and provider sizes](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-factory-link-audit.txt),
 [frame and bomb control](../.analysis/enemy-extension-opcodes/steering-lifetimes-next/screen-frame-and-bomb-audit.txt).
 
+The canonical Dispatch link now uses the real end-stage, game-thread,
+title-route and title-replay callers alongside Dispatch. All five direct
+edges live in one PE without changing game source or adding a fabricated
+factory call. This restores `0x1A1`'s 55 B span and makes the adjacent
+`0x1A2/1A9/1A3/1A4` region match in place (**114 B / eight fields**). The
+card arm enters at `+0x3410` with all seven fields positioned. The **18,784 B**
+owner improves **749→763/838** positioned fields and **134→139/155** main
+destinations. All 104 ordinary gains and remaining ordinary changes are
+confined to `0x1A1` through `0x1A6`, with no prior matches lost. The six
+same-source exact owners also replay in this image; their canonical
+recipe stays in `EnemyExtension`.
+
+The **74/79 B** support factory still takes type in EDI, keeps priority
+on the stack and drops the zero argument (`RET 0x10` vs `0x14`). The
+dynamic factory probe can recover the correct register role and `RET
+0x14`, but has a 57 B Dispatch arm and loses 227 positioned fields
+relative to the five-real-caller link. Adding the inlined bomb path as
+an actual factory call keeps type in EDI and also regresses the owner.
+The exhaustive Dispatch comparison still fails; no full-function credit.
+[Attested caller list](../.analysis/enemy-dispatch-g248/screen-factory-xrefs.tsv) ·
+[Cold owner and six exact siblings](../.analysis/enemy-dispatch-g248/cold-screen-proof.log) ·
+[Factory controls](../.analysis/enemy-dispatch-g248/screen.log).
+
 ## The menu UI-tail path keeps all four `CreateVm` stack words live
 
 JP v1.00a, VC10 RTM `/GL`: the exact `MenuAnmResource::CreateMenuVm`
@@ -18544,6 +18567,22 @@ No source or ABI change was retained.
 [Provider body comparison](../.analysis/bullet-ex-g238/aim-provider-comparison.log) ·
 [Two-word call shapes](../.analysis/bullet-ex-g238/aim-pair.log).
 
+A new cold pool link still has nine ordinary differences. A const vector
+member, static method, and const-reference point all specialize to the
+same 102 B EAX body and preserve the nine differences. Keeping the real
+member callback live recovers the 108 B ECX body and its self-alignment
+prologue, but shortens EX to 3,676 B. Before allocation, both nested arm
+variants have separate four-byte reservations for the two `AddAngles`
+operands. Only the EAX link also surrounds the aim call with a separate
+four-byte stack adjustment. By PreEncode scheduling, that version has
+one eight-byte reserve while the ECX version uses two pushes. Both traced
+images reproduce their complete untraced owners. Changing the vector
+snapshot's cursor lifetime or publishing the cursor earlier does not
+remove the four saved-lane residuals. No source change is retained.
+[Cold comparison](../.analysis/bullet-ex-g248/current.json) ·
+[Tuple and artifact parity](../.analysis/bullet-ex-g248/aim-tuple-check.log) ·
+[Cursor controls](../.analysis/bullet-ex-g248/lane-cursor.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
@@ -31185,6 +31224,10 @@ traced current link reproduces the complete cold owner under binding
 replay. Look for an earlier operand-formation difference, not a different
 register choice or an instruction scheduling workaround.
 [Tuple order and trace parity](../.analysis/enemy-dispatch-g246/curve-order.log).
+Earlier snapshots place the reversal already at C2 prelower entry: the
+HIR Z `OPADD` consumes origin then offset, before `AddrModes` or register
+allocation. Neither public register rewriting nor a late scheduler change
+can explain the reversal. [HIR and trace parity](../.analysis/enemy-dispatch-g248/curve-cil.log).
 
 Ordinary value or reference spellings of the curve Z sum, a typed curve
 helper, and an output-position parameter all retain the four-byte
