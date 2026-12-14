@@ -25,6 +25,13 @@ inline ViewVector GetViewParentTranslation(const AnmVm *parent)
         AddViewVectors(parent->secondaryPosition, parent->position),
         parent->alternatePosition);
 }
+
+inline void TranslateViewCorner(ZunVec3 &corner, const ZunVec3 &offset)
+{
+    corner.x = offset.x + corner.x;
+    corner.y = offset.y + corner.y;
+    corner.z = offset.z + corner.z;
+}
 }
 
 void __stdcall BuildAnmVmViewCornersMode0(
@@ -97,10 +104,10 @@ void __stdcall BuildAnmVmViewCornersMode0(
 
     if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        *tl += GetViewParentTranslation(vm->parentVm);
-        *tr += GetViewParentTranslation(vm->parentVm);
-        *bl += GetViewParentTranslation(vm->parentVm);
-        *br += GetViewParentTranslation(vm->parentVm);
+        TranslateViewCorner(*tl, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*tr, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*bl, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*br, GetViewParentTranslation(vm->parentVm));
     }
 
     tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;
@@ -173,10 +180,10 @@ void __stdcall BuildAnmVmViewCornersMode23(
 
     if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
-        *tl += GetViewParentTranslation(vm->parentVm);
-        *tr += GetViewParentTranslation(vm->parentVm);
-        *bl += GetViewParentTranslation(vm->parentVm);
-        *br += GetViewParentTranslation(vm->parentVm);
+        TranslateViewCorner(*tl, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*tr, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*bl, GetViewParentTranslation(vm->parentVm));
+        TranslateViewCorner(*br, GetViewParentTranslation(vm->parentVm));
     }
 
     tl->z = tr->z = bl->z = br->z = vm->position.z + vm->secondaryPosition.z + vm->alternatePosition.z;

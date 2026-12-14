@@ -92,6 +92,29 @@ emit, cadence, burst and shared-loop owners remain frontiers.
 [StepPosition pair](../.analysis/anm-update-g255/shot-motion-pair.log) ·
 [Scoped polar replay](../.analysis/anm-update-g255/shot-scope-polar.json).
 
+## Explicit corner translation restores one Mode0 x87 pair
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BuildAnmVmViewCornersMode0`
+(`0x0045F110`): use the rounded parent offset as the left input to each
+corner sum, still fetching the parent separately for each corner. The
+cold primary owner stays **1,209 B / three linked fields**. The second
+corner's nested parent-X `FLD`/`FADD` bytes at `+0x31F/+0x325` now match;
+**44 → 42** ordinary differences, no losses. The only other code changes
+are in the unreferenced helper prefix that replaces `ZunVec3::operator+=`.
+The two-real-caller shot link gives the same Mode0 residuals. Mode23
+retains **1,020 B / 34 differences** in both the standalone and shot
+links. All **114 exact consumers in 30 affected contexts** pass; Update
+keeps all 13,604 B, both tables, 460 bindings and opcode 98, and Card
+Start keeps 1,492 B and 63 bindings.
+
+Passing the offset by value shrinks Mode0 to 1,207 B; borrowing its result
+expands it to 1,241 B. Taking fresh parent pointer locals reaches 39
+differences but replaces 13 matching bytes, so that shape is not retained.
+[Cold primary code and bindings](../.analysis/anm-update-g256/mode0-proof.log) ·
+[Real caller parity](../.analysis/anm-update-g256/corner-both.log) ·
+[Affected comparisons](../.analysis/anm-update-g256/view-scope-resume.log) ·
+[Other operand forms](../.analysis/anm-update-g256/corner-second.log).
+
 ## Three-float corner rows close ANM opcode 98
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): keep

@@ -62,8 +62,11 @@ using three-float input rows restores the first normalization's LEA order.
 [Opcode 98 evidence](KNOWLEDGE_BASE.md#three-float-corner-rows-close-anm-opcode-98).
 The dispatcher’s other direct caller, `player-shot-tick` (`0x0043E870`),
 is now exact (**688 B / 25 fields**). Linking both real callers recovers
-Mode0's 1,209 B extent but leaves 44 ordinary differences; it does not
-change Update. [Two-caller evidence](KNOWLEDGE_BASE.md#the-second-anm-view-caller-is-an-exact-player-shot-tick).
+Mode0's 1,209 B extent and all three fields. Explicit per-corner
+translation reduces its ordinary differences **44 → 42** in the cold
+Mode0 primary owner; it does not change Update.
+[Two-caller evidence](KNOWLEDGE_BASE.md#the-second-anm-view-caller-is-an-exact-player-shot-tick) ·
+[Mode0 proof](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair).
 The same shot link recovers `StepPosition`'s aligned frame. Its private
 **398 B** control has only the final **26 B** store schedule left, including
 one displaced literal field. C2 tracing identifies the final scheduler as
