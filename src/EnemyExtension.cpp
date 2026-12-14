@@ -568,7 +568,9 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const EnemyShooterPosition point = AddFixedShooterOrigin(enemy.shooterOffsets[id], enemy.shooterOrigins[id]);
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = AddFixedShooterOrigin(offset, origin);
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
     }
@@ -1406,7 +1408,7 @@ case 0x14b:
     EmInterp2D &transition = (instruction->opcode == 0x131 || instruction->opcode == 0x149)
         ? relativePolar : absolutePolar;
     const float angle = vm->activeContext->GetFloatArg(2);
-    const float speed = vm->activeContext->GetFloatArg(3);
+    const float speed = ReadMotionFloat(*vm, 3);
     if (ReadEnemyIntArg(0, this) <= 0)
     {
         transition.duration = 0;

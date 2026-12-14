@@ -26,13 +26,13 @@ Do not apply the old transfer patches in `.analysis/handoff-2026-12-13-transfer/
 over this worktree. Recent checkpoints are local; do not assume they were pushed.
 
 Compare first with the current receipt; rebuild only if the selected family
-is missing/stale or the executable inputs changed. For the recommended
-restart in `AnmVm::Update`:
+is missing/stale or the executable inputs changed. To resume the current
+`EnemyExtensionData::Dispatch` work:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 # If missing or stale, build just this context and repeat the comparison:
-scripts/repo-python scripts/build-match-unit.py --unit anm-vm-update-frame
+scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
 For source changes, compare the whole affected owner (including tables and
@@ -73,7 +73,7 @@ while solving them.
 ### `EnemyExtensionData::Dispatch` (`enemy-extension-dispatch`, `0x00417FF0`)
 
 **18,784/18,784 B**, **425/838** fields and **75/155** main destinations
-positioned. Both tables are included in the comparison. The 3,931 B volley
+positioned. The main and nested tables are included. The 3,931 B volley
 region is 16 B early; 162 fields pair rebased. Two higher-rank stack
 operands in `0x1B4` remain after accounting for the branch edges. Sharing
 with `0x115`/`0x116` can recover the home but folds the `0x11B` getters;
@@ -85,12 +85,14 @@ the layer/slot-pointer lifetime is wrong across the getter. The heading
 `0x130` now matches **227 B / nine fields** at `+0x1477`; the shared
 fixed-origin calculation keeps both laser peers positioned. The cold
 `0x134` arm pairs **251 B / nine fields** two bytes early; the card loop
-and `0x104` remain unchanged. Recover the preceding `0x131` setter reload
-without changing the independently matching setter bodies. Explicit
-pointer/reference inputs specialize to those same bodies but do not
-restore any caller reloads.
+and `0x104` remain unchanged. `0x131` now pairs **545/547 B / 18 fields**
+with only the two-byte inter-setter EAX reload absent. Recover that
+reload without changing the independently matching setter bodies.
+Explicit pointer/reference inputs specialize to those same bodies but
+do not restore any caller reloads.
 [Heading and laser proof](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
 [Orbit proof](KNOWLEDGE_BASE.md#the-orbit-center-arm-matches-after-rebasing-with-the-spawn-and-card-paths-intact) ·
+[Polar proof](KNOWLEDGE_BASE.md#one-receiver-reload-remains-in-the-preceding-polar-arm) ·
 [Volley placement](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early) ·
 [Motion receiver widths](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).

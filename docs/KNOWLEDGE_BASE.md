@@ -30459,8 +30459,13 @@ position are separate problems.
 
 In the 425-positioned-field baseline, empty aggregate initialization, a
 typed command-array copy helper, and a separately passed depth reference
-all leave `REP MOVSD` at `+0x4D`. Value-initializing through a temporary
-moves it to `+0x27` but grows the arm to 466 B and places the depth compare
+all leave `REP MOVSD` at `+0x4D`. A native assignment of the entire fixed
+command bank also leaves that coordinate and the 244 B tail unchanged;
+changing the copy spelling does not delay the computed depth address.
+[Command-bank comparison](../.analysis/enemy-dispatch-g236/bank-score.log).
+
+Value-initializing through a temporary moves it to `+0x27` but grows the
+arm to 466 B and places the depth compare
 21 bytes late. Keeping the whole origin reference in the depth helper
 contracts it to 415 B and loses 107 ordinary matches in the moving suffix.
 None of the same-layout alternatives gains an ordinary byte, including in
@@ -30912,6 +30917,33 @@ The whole Dispatch owner is not exact.
 [Decoder forms](../.analysis/enemy-dispatch-g235/card-decode.log) ·
 [Three-read control](../.analysis/enemy-dispatch-g235/orbit-134-min-proof.log) ·
 [Four-read control](../.analysis/enemy-dispatch-g235/orbit-134-full-proof.log).
+
+#### One receiver reload remains in the preceding polar arm
+
+JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch `0x131/133/149/14B`:
+read speed through the freshly loaded VM, leaving angle on the initial
+receiver. The resulting **545/547 B** at `+0x155A` pair completely
+except for the target-only `MOV EAX,ESI` between the two velocity
+setters. All **18 fields and 23 branch edges** agree after accounting
+for that instruction, including the four binary64 constants. The VM
+binding also restores the mirror tests and the endpoint publication
+schedule; no separate rewrite of those stores is needed. Explicit
+endpoint member assignments instead produce a 543 B arm and push the
+matched orbit center farther out of position.
+
+Bind the curve packet's fixed origin and offset before invoking its
+shared helper. This keeps the curve's X load/add order without undoing
+the heading or orbit gains. The full Dispatch owner gains 14 ordinary
+matches, with no other ordinary changes and all 838 bindings and table
+positions unchanged. Six siblings and six dependent exact units pass;
+the paired Bullet EX relink retains all 3,680 B, 85 fields and nine
+residual bytes. The missing reload is still real; this is not
+whole-owner exact credit.
+[Cold polar proof](../.analysis/enemy-dispatch-g236/polar-cold-proof.log) ·
+[Dependent replay](../.analysis/enemy-dispatch-g236/polar-cold-scope.log) ·
+[Bullet EX comparison](../.analysis/enemy-dispatch-g236/polar-bullet-peer.log) ·
+[Endpoint and receiver comparisons](../.analysis/enemy-dispatch-g236/polar-local-proof.log) ·
+[Curve balance controls](../.analysis/enemy-dispatch-g236/polar-curve.log).
 
 ### Card activation matches the timer and first name-copy window
 
