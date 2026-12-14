@@ -3178,7 +3178,6 @@ size = 623
 relocations = []
 
 [units.anm-vm-view-corners-dispatch]
-frontier = true # The real Update caller recovers the input ABI, not the complete owner.
 artifact_kind = "linked-pe"
 source = "src/AnmVmView.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]

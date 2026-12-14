@@ -55,7 +55,10 @@ restores the later entry positions and the **1,868 B / 51-field** window
 `+0x0F05..+0x1651`. The earlier 738 B, 3,562 B and 1,283 B windows and
 late geometry retain parity. The strict field gate still rejects Update.
 `ZunTimer::Add`, called by rewind and hold, is separately exact without
-`volatile`; the complete Update candidate is unchanged.
+`volatile`; the complete Update candidate is unchanged. The opcode 98
+corner dispatcher `BuildAnmVmViewCorners` is now exact (**104 B / eight
+fields**). Opcode 98 itself still exchanges the first normalization
+call's receiver and input LEAs.
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 

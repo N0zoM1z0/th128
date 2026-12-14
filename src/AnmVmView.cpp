@@ -268,22 +268,18 @@ void __stdcall BuildAnmVmViewCornersMode1(
 
 void BuildAnmVmViewCorners(const AnmVm *vm, float *corners)
 {
-    float *topLeft = corners;
-    float *topRight = corners + 3;
-    float *bottomLeft = corners + 6;
-    float *bottomRight = corners + 9;
-
+    // Each builder receives the four corners through its own LTCG call setup.
     switch ((vm->flags >> 24) & 0x1FU)
     {
     case 0:
-        BuildAnmVmViewCornersMode0(vm, topLeft, topRight, bottomLeft, bottomRight);
+        BuildAnmVmViewCornersMode0(vm, corners, corners + 3, corners + 6, corners + 9);
         break;
     case 1:
-        BuildAnmVmViewCornersMode1(vm, topLeft, topRight, bottomLeft, bottomRight);
+        BuildAnmVmViewCornersMode1(vm, corners, corners + 3, corners + 6, corners + 9);
         break;
     case 2:
     case 3:
-        BuildAnmVmViewCornersMode23(vm, topLeft, topRight, bottomLeft, bottomRight);
+        BuildAnmVmViewCornersMode23(vm, corners, corners + 3, corners + 6, corners + 9);
         break;
     }
 }

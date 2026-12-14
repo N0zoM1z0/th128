@@ -952,6 +952,32 @@ are leads, not maintained source or exact credit.
 [56 field/addend comparison](../.analysis/anm-interpreter-dispatch/wait-layout-next/raw-fields.txt),
 [combined frame trials](../.analysis/anm-interpreter-dispatch/wait-layout-next/frames.txt).
 
+### Case-local corner arguments close the opcode 98 dispatcher
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BuildAnmVmViewCorners` (`0x00462070`):
+pass the four corner addresses directly inside each switch arm. Computing
+shared pointer locals above the switch gives a **100 B** owner with two
+addresses formed before dispatch. The case-local form gives the target's
+**104 B / eight linked fields**, including the complete four-slot table,
+and the reviewed EAX VM / ECX output inputs. The canonical primary cold
+replay has zero differences. The branch-local named equivalents also
+match privately; naming just the mode does not change the 100 B owner.
+
+The complete cold `AnmVm::Update` candidate preserves **13,604 B**, all
+**460** bindings, both tables, and every ordinary byte. Opcode 98 still
+has seven ordinary differences from the exchanged LEAs before its first
+normalization call. Changing the source/destination references, replacing
+the flat corners with vectors, or binding the output before the corner
+build changes neither that exchange nor the complete Update artifact. No
+whole-Update credit. All **112** existing exact owners in the **28**
+contexts containing `AnmVmView.cpp` still compare exactly. The direct
+siblings use their canonical cold builds; the remaining scoped relinks
+reuse identical support compilations without refreshing their receipts.
+[Cold exact dispatcher](../.analysis/anm-update-g249/cold-anm-vm-view-corners-dispatch.json) ·
+[Cold Update parity](../.analysis/anm-update-g249/update-parity.log) ·
+[Corner controls](../.analysis/anm-update-g249/corners-probe.log) ·
+[Affected comparisons](../.analysis/anm-update-g249/view-scope-cache.log).
+
 ### XYZ copies recover opcode 48's full width and resolver offsets
 
 In JP TH128 v1.00a, both branches of opcode 48 resolve Z/Y/X, then
