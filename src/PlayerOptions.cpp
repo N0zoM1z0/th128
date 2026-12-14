@@ -20,7 +20,7 @@ AnmId PlayerOptionResource::CreateIndicatorVm(int scriptIndex, int initialState)
     return id;
 }
 
-static inline AnmVm *FindOptionVm(AnmId id) {
+static __forceinline AnmVm *FindOptionVm(AnmId id) {
     if (id.id == 0)
         return NULL;
     for (AnmVmListNode *node = g_AnmManager->worldVms; node != NULL; node = node->next) {
@@ -34,7 +34,7 @@ static inline AnmVm *FindOptionVm(AnmId id) {
     return NULL;
 }
 
-static inline void DeleteOptionVm(AnmId *id) {
+static __forceinline void DeleteOptionVm(AnmId *id) {
     AnmVm *vm = FindOptionVm(*id);
     if (vm != NULL) {
         vm->flags |= 0x20000000u;
@@ -46,7 +46,7 @@ static inline void DeleteOptionVm(AnmId *id) {
     id->id = 0;
 }
 
-static inline void StopOptionVm(AnmId id) {
+static __forceinline void StopOptionVm(AnmId id) {
     AnmVm *vm = FindOptionVm(id);
     if (vm != NULL) {
         if (vm->stopCallback != NULL)
@@ -63,41 +63,44 @@ static inline void StopOptionVm(AnmId id) {
     }
 }
 
+static __forceinline void PublishMainOptionPositions(PlayerOptionFixedPosition &position, PlayerOptionFixedPosition &previous, const PlayerOptionFixedPosition &value)
+{
+    position = value;
+    const PlayerOptionFixedPosition published = position;
+    previous = published;
+}
+
 void PlayerStageResetState::RebuildOptions() {
-    const int *starts = g_PlayerOptionPositionStarts[g_PlayerOptionGame.shotType + g_PlayerOptionGame.character * 2];
+    const int &character = g_PlayerOptionGame.character;
+    const int &shotType = g_PlayerOptionGame.shotType;
+    const int *starts = g_PlayerOptionPositionStarts[shotType + character * 2];
     int count = g_PlayerOptionGame.power / g_PlayerOptionGame.powerDivisor78;
     if (g_PlayerOptionGauge.GetRank() >= g_PlayerOptionGame.rankThreshold74) {
         for (int i = 0; i < count; ++i) {
             DeleteOptionVm(&options[i].indicatorVm);
             switch (g_PlayerOptionGame.shotType + g_PlayerOptionGame.character * 2) {
             case 0: {
-                AnmId id = resource->CreateIndicatorVm(14, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(14, 12);
                 break;
             }
             case 1: {
-                AnmId id = resource->CreateIndicatorVm(15, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(15, 12);
                 break;
             }
             case 2: {
-                AnmId id = resource->CreateIndicatorVm(13, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(13, 12);
                 break;
             }
             case 3: {
-                AnmId id = resource->CreateIndicatorVm(14, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(14, 12);
                 break;
             }
             case 4: {
-                AnmId id = resource->CreateIndicatorVm(17, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(17, 12);
                 break;
             }
             case 5: {
-                AnmId id = resource->CreateIndicatorVm(18, 12);
-                options[i].indicatorVm = id;
+                options[i].indicatorVm = resource->CreateIndicatorVm(18, 12);
                 break;
             }
             }
@@ -112,103 +115,108 @@ void PlayerStageResetState::RebuildOptions() {
         return;
     int i = 0;
     for (; i < count; ++i) {
-        PlayerOption *option = &options[i];
-        option->previousPosition = position;
-        DeleteOptionVm(&option->primaryVm);
-        option->index = i;
+        options[i].previousPosition = position;
+        DeleteOptionVm(&options[i].primaryVm);
+        options[i].index = i;
+        int &focusedY = options[i].focusedOffset.y;
         switch (g_PlayerOptionGame.shotType + g_PlayerOptionGame.character * 2) {
         case 0: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = position.x + offset->x;
-            option->position.y = position.y + offset->y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            const int &originY = position.y;
+            PlayerOptionFixedPosition current = {position.x, offset->y};
+            current.x += offset->x;
+            current.y += originY;
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 11, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         case 1: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = position.x + offset->x;
-            option->position.y = position.y + offset->y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            const int &originY = position.y;
+            PlayerOptionFixedPosition current = {position.x, offset->y};
+            current.x += offset->x;
+            current.y += originY;
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 12, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         case 2: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = offset->x + position.x;
-            option->position.y = offset->y + position.y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            PlayerOptionFixedPosition current = *offset;
+            current.x += position.x;
+            current.y += position.y;
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 11, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         case 3: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = position.x + offset->x;
-            option->position.y = position.y + offset->y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            const int &dy = offset->y;
+            const PlayerOptionFixedPosition current = {position.x + offset->x, dy + position.y};
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 12, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         case 4: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = position.x + offset->x;
-            option->position.y = position.y + offset->y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            const int &dy = offset->y;
+            const PlayerOptionFixedPosition current = {position.x + offset->x, dy + position.y};
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 15, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         case 5: {
             const PlayerOptionFloatPosition *p = &optionPositionData->unfocused[starts[count - 1] + i];
-            option->unfocusedOffset.x = (int)(p->x * 128.0);
-            option->unfocusedOffset.y = (int)(p->y * 128.0);
+            options[i].unfocusedOffset.x = (int)(p->x * 128.0);
+            options[i].unfocusedOffset.y = (int)(p->y * 128.0);
             p = &optionPositionData->focused[starts[count - 1] + i];
-            option->focusedOffset.x = (int)(p->x * 128.0);
-            option->focusedOffset.y = (int)(p->y * 128.0);
-            const PlayerOptionFixedPosition *offset = focused != 0 ? &option->focusedOffset : &option->unfocusedOffset;
-            option->position.x = position.x + offset->x;
-            option->position.y = position.y + offset->y;
-            option->previousPosition = option->position;
+            options[i].focusedOffset.x = (int)(p->x * 128.0);
+            focusedY = (int)(p->y * 128.0);
+            const PlayerOptionFixedPosition *offset = focused != 0 ? &options[i].focusedOffset : &options[i].unfocusedOffset;
+            const int &dy = offset->y;
+            const PlayerOptionFixedPosition current = {position.x + offset->x, dy + position.y};
+            PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
             AnmId id = resource->CreateVm(NULL, 16, 12, 0);
-            option->primaryVm = id;
+            options[i].primaryVm = id;
             break;
         }
         }
-        option->state = 2;
+        options[i].state = 2;
     }
     for (; i < 8; ++i) {
         options[i].state = 0;

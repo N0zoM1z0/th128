@@ -13677,11 +13677,25 @@ The earlier selected-Y-reference form localizes the remaining arithmetic
 choice further. At `GlobalOptimize` entry, both case 0 and the matching
 case 3 still carry two memory terms in the Y add. At exit, case 0 has
 materialized player Y (`+0xEDC`), but case 3 has materialized offset Y
-(`+4` from its selected pair). The order survives `Opeq` and register
-allocation. In contrast, the mixed pair chooses offset Y in case 0 but
-loads it too early for ECX reuse. Neither moving the offset and current
-locals across the switch nor publishing each axis directly recovers
-both choices. [Operand-role proof](../.analysis/player-options-g271/y-roles-proof.log).
+(`+4` from its selected pair). Both enter `GoptSingleUseCopyProp` in
+origin-first order; only case 3 leaves it selected-first. SSA, `Opeq`
+and register allocation preserve that choice. In contrast, the mixed
+pair chooses offset Y in case 0 but loads it too early for ECX reuse.
+Moving the offset and current locals across the switch or publishing
+each axis directly does not recover both choices.
+[Operand-role proof](../.analysis/player-options-g271/y-roles-proof.log) ·
+[Single-use trace](../.analysis/player-options-g271/single-use-proof.log).
+
+The 14-byte frontier is now maintained in `src/PlayerOptions.cpp`. Its
+cold primary comparison replays all 68 fields in 2,168 B and verifies
+both uses of binary64 `128.0`. The exact 175 B indicator creator and all
+18 other exact consumers of this source pass scoped cold replay. The
+receipt-checked Dispatch object swap preserves its whole body and all
+838 field identities and tables. `RebuildOptions` remains a frontier;
+no exact row was added.
+[Cold primary](../.analysis/player-options-g271/cold-extent-proof.log) ·
+[Scoped consumers](../.analysis/player-options-g271/cold-consumers.log) ·
+[Dispatch parity](../.analysis/player-options-g271/dispatch-peer.log).
 
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
