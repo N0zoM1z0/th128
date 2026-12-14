@@ -19581,6 +19581,18 @@ bytes gained at the loads.
 [LTCG AddAngles replay](../.analysis/bullet-ex-g260/aim-real-math.log) ·
 [Saved-motion pair](../.analysis/bullet-ex-g260/motion-pair.log).
 
+The cold rebuild after option exactness preserves the **entire 3,680 B
+EX owner** after replaying all 85 fields, with the same nine residuals.
+Pairing saved Y/Z through two words or a 64-bit snapshot lands at 15
+residuals: seven in the motion arm and four extra earlier in the owner.
+An inline helper that owns the complete capture and cursor advance
+keeps the original four lane residuals and adds those four earlier ones;
+passing heading and speed by value grows the owner to 3,688 B. Neither
+shape is retained.
+[Cold rebuild parity](../.analysis/bullet-ex-g260/post-options-parity.log) ·
+[Paired lanes](../.analysis/bullet-ex-g260/save-yz.log) ·
+[Complete motion controls](../.analysis/bullet-ex-g260/save-complete.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
