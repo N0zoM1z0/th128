@@ -47,6 +47,19 @@ is maintained.
 [Float controls](../.analysis/ecl-run-g253/joins-direct.log) ·
 [Comparison ordering](../.analysis/ecl-run-g253/order.log).
 
+The new `Push` also gives a useful `CallSub` control. Use it for the first
+untagged root word as well as the later return word, and `CallSub` reaches
+**677/677 B** without changing `Run`'s bytes, fields or tables. The final
+lookup and error-call fields move into place (`+0x25E/+0x27D`), but all
+three operand fields move two bytes *before* target, and the normal frame
+restore and error-exit scheduling differ. The strict field gate rejects
+it. Separating the literal from the resolved integer widens the owner to
+**686 B**, or **693 B** when the empty-stack fallback is separated. Keep
+the cold **680/677 B** implementation and recover the operand publication
+and frame restore together rather than accepting the correct size alone.
+[Root-word and operand controls](../.analysis/ecl-run-g253/call-operand.log) ·
+[Field and byte delta](../.analysis/ecl-run-g253/call-root-pair.log).
+
 ## Capturing the ECL stack word restores Push and both division exits
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-stack-push` (`0x00470780`):
