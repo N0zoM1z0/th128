@@ -35,10 +35,19 @@ shot tick remains unchanged in the best private links. Constructors,
 aggregate and bit-copy forms of the final vector do not fix the stores;
 a returned vector or a bound result reference can add a cookie and
 perturb the shot. Inlining `ApplyPosition` instead gives **406 B**.
+A byte- and field-equivalent C2 trace puts all three destination MOVs
+*after* the arithmetic before final scheduling. The final scheduler
+moves the X store between the Y load and add and the Y store between
+the Z load and add. The target delays each store by one lane. Changing
+only the final copy to three integer words preserves that scheduler
+result; copying XY separately makes four more ordinary bytes differ.
+Ghidra records seven direct Step callers and four Apply callers, so the
+shot link establishes a real context, not the full original caller set.
 Making Step the primary object still fails the exhaustive field gate.
 No Step source or recipe change is maintained yet.
-[Three-lane proof](../.analysis/anm-update-g255/step-offset3-proof.log) ·
-[Publication controls](../.analysis/anm-update-g255/step-publish.log) ·
+[Scheduler and trace parity](../.analysis/anm-update-g256/step-sched-proof.log) ·
+[Publication controls](../.analysis/anm-update-g256/latest-store-proof.log) ·
+[Direct references](../.analysis/anm-update-g256/step-callers.txt) ·
 [Primary-owner control](../.analysis/anm-update-g255/step-primary.log).
 
 ## The second ANM view caller is an exact player-shot tick
