@@ -30915,6 +30915,16 @@ X order or lose the shared absolute-spawn tail. No source adopted.
 [Payload and tag descriptors](../.analysis/enemy-dispatch-g146/pop-sib-proof.log) ·
 [Publication controls](../.analysis/enemy-dispatch-g146/hp-publish.log).
 
+The current five-caller Dispatch recipe still reproduces the exact
+`0x114` window with ID-first publication. The one-byte contraction in
+`0x112` starts earlier than its script sum: the manager load becomes
+`MOV EAX,[abs]` rather than `MOV EDX,[abs]`. Naming the resource or ID
+leaves that load unchanged. A separately indexed sum restores `0x112`'s
+width but loses five positioned fields (**758/838** vs 763), so neither
+variant replaces the maintained owner.
+[Paired instructions](../.analysis/enemy-dispatch-g258/id-first-pair.log) ·
+[Current link controls](../.analysis/enemy-dispatch-g258/direction-balance.log).
+
 #### The indexed tail read closes the camera spawn
 
 JP 1.00a `EnemyExtensionData::Dispatch`, VC10 RTM `/GL`: route only the
@@ -31809,6 +31819,30 @@ or history lifetimes.
 [Cold owner and exact consumers](../.analysis/card-start-g229/duration-cold.log) ·
 [Rebased route proof](../.analysis/card-start-g229/route-control.log) ·
 [Manager timing controls](../.analysis/card-start-g229/track-score.log).
+
+#### The real Dispatch caller restores Card Start's full extent
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `0x0041B4AE`, in Dispatch opcode
+`0x1A6`, is the only observed direct call to `CardInfActions::Start`
+(`0x0040DD70`). Replace only the Start recipe's direct probe call by the
+existing `EnemyExtensionProbe` → `OnSubHook` → `Dispatch` path. The cold
+primary now has **1,496/1,496 B** and **62/63** positioned fields, up
+from 1,492 B and 12 positioned in the refreshed old context. Both
+selectors and both destination tables match. `g_AnmManager` at `+0x2CD`
+should be at `+0x2C1`; the contribution still has 26 ordinary residual
+bytes across the history inputs, gate and first VM result registers,
+and the tracked-position setup. The whole function is not exact.
+
+Adding the real Card TU to the Dispatch context alone leaves its
+**207 B / seven-field** `0x1A6` arm at 13 ordinary differences. Card's
+provider body there is a 1,592 B support-owned copy, not the Card
+primary. The combined provider graph did not improve the bounded Card
+primary beyond the two-source addition, and changes Dispatch's layout.
+Keep the separate Dispatch and Finish/score recipes.
+[Target xref](../.analysis/enemy-dispatch-g258/related-callers.txt) ·
+[Cold primary](../.analysis/enemy-dispatch-g258/card-cold-proof.log) ·
+[Provider control](../.analysis/enemy-dispatch-g258/provider-retry.log) ·
+[Trimmed caller parity with real symbols preferred](../.analysis/enemy-dispatch-g258/card-trim-binding.log).
 
 ### CallSub separates the popped payload from the decoded argument
 
