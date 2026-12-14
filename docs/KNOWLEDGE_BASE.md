@@ -1291,6 +1291,29 @@ hold result across the interpreter boundary loses positioned fields.
 [Later backedges](../.analysis/anm-update-g266/later-backedge.log) ·
 [Shared advance](../.analysis/anm-update-g266/wait-hold-shared-score.log).
 
+Putting the pending wait in the loop header instead of entering the
+scan with a `goto` does not restore the order. A pending flag or the
+frame value itself adds three fields and loses every positioned switch
+destination. A native fetch loop with the pending check before it keeps
+the 13,604 B extent but also adds three fields and positions only three.
+Keep the stock interpreter entry.
+[Pending-entry comparisons](../.analysis/anm-update-g273/wait-entry.log).
+
+In the arc initializer, binding both input vectors before assigning the
+three offset lanes restores **48 B** after a `+0xA` rebase (candidate
+`+0x3083`, target `+0x308D`). The six corrected load/add displacement
+bytes are the only ordinary changes in the owner; all 460 field
+identities and both tables are unchanged. Separate lane assignments
+without vector bindings, with or without widened reads, are byte-neutral.
+Grouping the buffer with the count or segment span loses at least 261
+positioned fields. A single mode-9/13/14 switch puts the arc before the
+ring and gives 13,596 B with 242 fields positioned. Keep the
+vector-reference candidate private until its placement and affected
+consumers are verified.
+[Arc vector pair](../.analysis/anm-update-g273/arc-bound-pair.log) ·
+[Arc setup deltas](../.analysis/anm-update-g273/arc-setup-score.log) ·
+[Geometry switch controls](../.analysis/anm-update-g273/arc-switch.log).
+
 Both 61 B timer setters match in the same primary Update image after
 replaying their respective time-scale fields. The remaining wait
 residuals are caller-side: outgoing 20-byte value staging and the cursor
@@ -32423,6 +32446,16 @@ remaining ordinary differences, respectively.
 [Cold curve proof](../.analysis/enemy-dispatch-g272/curve-cold-proof.log) ·
 [Scoped exact replay](../.analysis/enemy-dispatch-g272/curve-consumers.log) ·
 [Whole-owner control deltas](../.analysis/enemy-dispatch-g272/curve-xyz-delta.log).
+
+Do not apply the same point-construction rewrite to the `0x25A` line
+packet. With branch-local row references and three widened lanes, it
+gets the fixed-Z pair at `+0x8A/+0x90` and nets nine ordinary matches in
+that 445 B arm, but leaves the copy at `+0x4D` and loses the matching
+`0x25B` and `0x263` windows. Assigning the three line lanes without
+changing their input forms is byte-neutral. The curve fix is specific
+to that arm's operand formation, not a fix for line copy scheduling.
+[Line instruction pairs](../.analysis/enemy-dispatch-g272/line-point-pair.log) ·
+[Whole-owner line deltas](../.analysis/enemy-dispatch-g272/line-bound-offsets.log).
 
 ### Card activation matches the timer and first name-copy window
 
