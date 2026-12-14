@@ -30876,6 +30876,22 @@ of place. No translation or initial-animation source change was retained.
 [Translation comparison](../.analysis/enemy-dispatch-g233/translate-012-delta.log) ·
 [Animation and translation controls](../.analysis/enemy-dispatch-g233/cohort.log).
 
+With the heading change as the baseline, send all four `0x134/136`
+operands through `ReadMotionFloat` and copy the starting position as a
+whole. The private arm agrees for **251 B, nine fields and 11 branch
+edges** after rebasing. Its only raw residual is the exit displacement:
+`0x131` is still two bytes short, so `0x134` enters two bytes early.
+The `memcpy` form preserves the positioned `0x104` spawn window but
+reverses the card decoder's SIB at owner `+0x343D`. Using an indexed dword
+read for the tagged spawn payload restores that card byte but reverses
+all three `0x265` boss reload SIBs instead. The card byte-view and boss
+lookup controls did not preserve both windows. Keep this orbit change
+private until the coupling is resolved.
+[Rebased arm and whole-owner comparison](../.analysis/enemy-dispatch-g234/orbit-134-copy-proof.log) ·
+[Spawn-slot control](../.analysis/enemy-dispatch-g234/orbit-134-slot-delta.log) ·
+[Card payload views](../.analysis/enemy-dispatch-g234/card-view.log) ·
+[Boss reload controls](../.analysis/enemy-dispatch-g234/boss-balance.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

@@ -83,8 +83,11 @@ padding the volley region. In `0x25A`, keep the 244 B moving suffix; its
 `REP MOVSD` is 11 B late. In `0x103`, preserve the prefix and finalizer;
 the layer/slot-pointer lifetime is wrong across the getter. The heading
 `0x130` now matches **227 B / nine fields** at `+0x1477`; the shared
-fixed-origin calculation keeps both laser peers positioned.
-[Heading and laser proof](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
+fixed-origin calculation keeps both laser peers positioned. The next
+`0x134` arm pairs **251 B / nine fields** two bytes early in a private
+link. Recover the preceding `0x131` setter reload and preserve the card
+loop's SIB at `+0x343D` before adopting it.
+[Heading, orbit and laser evidence](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
 [Volley placement](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early) ·
 [Motion receiver widths](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
