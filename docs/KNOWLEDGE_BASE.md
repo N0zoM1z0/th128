@@ -1198,6 +1198,34 @@ rewind after the loop and reordering completion cases still gives a
 [Loop controls](../.analysis/anm-update-g247/entries.log) ·
 [Joint layout controls](../.analysis/anm-update-g247/joint-entries.log).
 
+On the 354-position baseline, the maintained **rewind → hold → completion
+→ opcode 102 fallback** order is already present at C2's pre-lowering
+entry and survives allocation and scheduling. Both `ZunTimer::Add` calls,
+the completion zero store, and the file fallback operand were followed
+by tuple identity through all four captures. Replacing only opcode 75's
+`goto` with `continue` moves rewind to the dispatch front **before
+lowering**, but the hold, completion and file fallback keep their
+relative order. The alternative is **13,572 B / 460 fields / six
+positioned**, with no main-table destination at its target offset. The
+traced and untraced images agree over the complete owner, with all field
+identities and both tables checked in each pair. The 159 B displacement
+is not introduced by final instruction scheduling. In the stock
+`LgRemoveBreakBlocks1` trace, one exit block is moved 16 times in pass 6;
+with `continue`, the pass-6 head changes and the repeated exit-block
+moves happen in pass 8. These are earlier than pre-lowering. The trace
+locates the changing loop structure, not yet the original source form.
+
+A compound update of the rewind cursor retains the full extent and
+field inventory but leaves only 65 positioned fields. A named cursor,
+local explicit advance, and float tick local are neutral. Reversing the
+last comparison's branch spelling is also neutral; branch-local timer
+and offset names lose two ordinary matches elsewhere. Three alternate
+hold/marker joins do not move the blocks. Keep the canonical candidate.
+[Tuple identities and order](../.analysis/anm-update-g266/order-proof.log) ·
+[Trace parity](../.analysis/anm-update-g266/order-trace.log) ·
+[Loop layout phases](../.analysis/anm-update-g266/loop-blockmap.log) ·
+[Control-flow and whole-owner deltas](../.analysis/anm-update-g266/branch-wait-score.log).
+
 On that same JP v1.00a / VC10 RTM baseline, opcode 113 is **174/173 B**
 despite the original putting the first five calls four bytes later.
 The original loads `4` into EBX before resolving the goal and reuses it

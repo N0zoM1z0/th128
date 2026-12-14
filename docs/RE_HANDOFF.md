@@ -104,9 +104,10 @@ call edges leaves the residual unchanged.
 Next solve rewind/hold placement: opcode 75 starts at candidate `+0x538`,
 target `+0xE66`; completion `-1/2` starts at `+0x5D7/+0x5DE` instead of
 `+0x538/+0x53F`. All six fields and four edges of the 159 B rewind chain
-pair after rebasing, leaving four cursor-register bytes. Moving the hold
-inside the switch or giving completion its own exit does not move it.
-The 1,501 B plateau containing opcode 102 is still 159 B late. The
+pair after rebasing, leaving four cursor-register bytes. A C2 trace puts
+this displacement before lowering; an explicit rewind `continue` moves
+rewind independently of hold but destroys the main table positions. The
+1,501 B plateau containing opcode 102 is still 159 B late. The
 maintained endpoint copy and count snapshot position 113, 60, 67 and
 107 without losing any positioned field. A binary64 input reference
 in geometry mode 9 preserves the prior strip bytes. The 28 lost ordinary
@@ -117,7 +118,7 @@ current plateau with either control.
 [Cold plateau proof](../.analysis/anm-update-g257/ring-canonical-proof.log) ·
 [Count-allocation controls](KNOWLEDGE_BASE.md#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link) ·
 [113 probe and 67 constraint](KNOWLEDGE_BASE.md#direct-view-transition-stores-free-ebx-and-close-opcode-113-privately).
-[Rewind controls](../.analysis/anm-update-g231/entry-parity.log) ·
+[Rewind order trace](../.analysis/anm-update-g266/order-proof.log) ·
 [Case widths](../.analysis/anm-update-g231/cold-cases.log) ·
 [Rebased plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102).
 
