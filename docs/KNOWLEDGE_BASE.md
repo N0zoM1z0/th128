@@ -4007,7 +4007,12 @@ arm to 88 B. On the later 748-positioned-field graph, three parameter
 orders retain the same 44 B setter and its field. They only reschedule the
 outgoing writes after the column getter (12 ordinary changes, all in the
 caller); the arm is still 80/78 B. Inlining the ratio into the argument
-again grows it to 88 B. [Current controls](../.analysis/enemy-dispatch-g242/gauge-proof.log).
+again grows it to 88 B. A by-value `DropGuiCell` with scalar member stores
+also keeps the 44 B setter. The caller shrinks to 77/78 B by pushing the
+rounded ratio as a word, but still pushes both outgoing values after the
+column getter. Assigning the whole cell changes the setter to 36 B.
+[Parameter order](../.analysis/enemy-dispatch-g242/gauge-proof.log) ·
+[By-value cell](../.analysis/enemy-dispatch-g243/gauge-cell-proof.log).
 The earlier strict comparison was not established: 290 raw dispatcher
 bytes change in the split trial, the 3 B gain becomes loop alignment in
 `0x192`, and the dispatcher retains **305/838** positioned fields and
@@ -31091,6 +31096,32 @@ read until the remaining register pair is understood.
 [Arm, literal and peer proof](../.analysis/enemy-dispatch-g242/cold-proof.log) ·
 [Dependent exact replay](../.analysis/enemy-dispatch-g242/cold-scope.log) ·
 [Receiver controls](../.analysis/enemy-dispatch-g242/orbit-final-controls.log).
+
+#### Fresh receivers close the adjacent motion arms
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `Dispatch`: bind a freshly loaded VM
+for the second read in **both** `0x13E/13F` and `0x140/142`. Binding only
+the first arm fixes its 120 B but rotates the three vector publication
+registers in `0x140`. The paired binding fixes both; it initially shrinks
+the line arm by five bytes by reversing the moving X add. Stage that X
+before binding the moving origin and offset to preserve the 244 B suffix.
+Separate moving-X staging for the volley and the offset-first fixed
+calculation for the curve preserve those peer windows too.
+
+Both motion arms match **467 B / 18 fields / four literal uses / 20
+edges** in place. Six ordinary bytes change to target. Across the rest
+of Dispatch, the only ordinary change is the flagged-spawn SIB at
+`+0x07DF`: `ECX+EAX+8` becomes `EAX+ECX+8`. Its effective address, load
+and all seven linked fields are unchanged, but the arm is no longer raw
+exact. The 18,784 B extent, all 838 bindings and both table levels stay
+fixed; there is no whole-Dispatch exact credit. Outside Dispatch, `.text`
+changes only in the two emitted static laser-helper copies (28 bytes).
+Neither image has a direct relative call/jump or relocated pointer to
+those entries, and all 1,833 public addresses stay fixed.
+[Cold motion pair and SIB proof](../.analysis/enemy-dispatch-g243/cold-pair.log) ·
+[Static copy scope](../.analysis/enemy-dispatch-g243/cold-private-copies.log) ·
+[Peer controls](../.analysis/enemy-dispatch-g243/final-peer.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-g243/cold-scope.log).
 
 ### Card activation matches the timer and first name-copy window
 

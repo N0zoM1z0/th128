@@ -550,7 +550,11 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     }
     else
     {
-        destination = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        const float x = enemy.shooterOffsets[id].x + enemy.current.pos.x;
+        const CoreFloat3 &origin = enemy.current.pos;
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
+        destination = point;
     }
 }
 
@@ -568,9 +572,9 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
-        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
-        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const float x = offset.x + enemy.shooterOrigins[id].x;
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
@@ -1544,7 +1548,8 @@ case 0x13f:
 {
     CoreMotionState &motion = instruction->opcode == 0x13e ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
-    const float y = vm->activeContext->GetFloatArg(1);
+    EclRunVm *const args = vm;
+    const float y = args->activeContext->GetFloatArg(1);
     if (-999999.0 < x)
         motion.vel.x = x;
     if (y > -999999.0)
@@ -1559,7 +1564,8 @@ case 0x142:
 {
     CoreMotionState &motion = instruction->opcode == 0x140 ? relative : absolute;
     const float angle = ReadMotionFloat(*vm, 0);
-    const float speed = vm->activeContext->GetFloatArg(1);
+    EclRunVm *const speedVm = vm;
+    const float speed = speedVm->activeContext->GetFloatArg(1);
     const float radius = ReadMotionFloat(*vm, 2);
     const float radialSpeed = ReadMotionFloat(*vm, 3);
     const float ellipseAngle = ReadEnemyFloatArg(4, this);
@@ -1937,7 +1943,10 @@ case 0x1f5:
     }
     else
     {
-        const EnemyShooterPosition point = AddShooterOffset(shooterOffsets[id], current.pos);
+        const float x = shooterOffsets[id].x + current.pos.x;
+        const CoreFloat3 &origin = current.pos;
+        const EnemyShooterPosition &offset = shooterOffsets[id];
+        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         shooters[id].position = point;
     }
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;
