@@ -84,7 +84,10 @@ maintained change: 67's EAX update is still one byte short and pulls the
 later plateau forward. An endpoint bit copy plus the early raw count read
 in 84 reaches **354/460** positioned fields and closes the 124 B opcode 107
 privately while preserving exact 98. It still regresses 113, 84's count
-schedule and the arc parent-X add, so it is not maintained.
+schedule and the arc parent-X add, so it is not maintained. A follow-up
+puts opcode 101's **87 B / two calls** in place at `+0x19D2` but moves
+its previous byte-mask schedule into 84 and regresses 41 ordinary bytes
+across the owner. [Count-allocation controls](KNOWLEDGE_BASE.md#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link).
 [Paired control](../.analysis/anm-update-g255/private-plateau-proof.log) ·
 [113 probe and 67 constraint](KNOWLEDGE_BASE.md#direct-view-transition-stores-free-ebx-and-close-opcode-113-privately).
 [Rewind controls](../.analysis/anm-update-g231/entry-parity.log) ·

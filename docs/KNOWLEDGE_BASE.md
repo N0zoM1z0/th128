@@ -1242,6 +1242,30 @@ choice, rather than retaining this balancing side effect.
 [C2 allocation and encode tuples](../.analysis/anm-update-g250/tuples.log) ·
 [Endpoint-copy controls](../.analysis/anm-update-g250/tail.log).
 
+### A typed count operand closes ANM opcode 101 in a private link
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: decode opcode 101's
+count from a typed instruction view after setting the mode. With the
+endpoint-copy control for 113, C2 selects the target's EDX flags update,
+then emits the operand test, EAX count load and ECX allocation size.
+The resulting **87 B / two calls / two branches** match after rebasing
+from `+0x19D0`; opcode 84 is two bytes short because it uses EAX's short
+`AND` and `OR` encodings.
+
+Capturing opcode 84's indirect bit as a `bool` before the mode write
+restores both 87 B extents. Opcode 101 now matches in place at `+0x19D2`,
+with 107 and 98 still matching. The full candidate retains **13,604 B**,
+460 bindings and the external identity multiset, with **354** positioned
+fields and **87/116 + 4/4** destinations.
+But 84 gets the old 101 byte-mask schedule, and 41 previously matching
+ordinary bytes regress in 113, 84, and the arc. Keep the maintained owner.
+Typed decoding of 101 alone uses EAX, shrinks 101 to 85 B and displaces
+the plateau. For 83, whole-vector bit copies are neutral; split word
+copies keep its 73 B but worsen its seven residual bytes.
+[Position and regression proof](../.analysis/anm-update-g256/alloc-plateau-proof.log) ·
+[Rebased arms and snapshot controls](../.analysis/anm-update-g256/arm-proof-final.log) ·
+[C2 trace and full parity](../.analysis/anm-update-g256/alloc-trace-final-proof.log).
+
 ### XYZ copies recover opcode 48's full width and resolver offsets
 
 In JP TH128 v1.00a, both branches of opcode 48 resolve Z/Y/X, then
