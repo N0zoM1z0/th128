@@ -52,7 +52,10 @@ Cold owner: **13,604/13,604 B**, **330/460** positioned fields and
 restores the later entry positions and the **1,868 B / 51-field** window
 `+0x0F05..+0x1651`. The earlier 738 B, 3,562 B and 1,283 B windows and
 late geometry retain parity. The strict field gate still rejects Update.
-[Cold evidence and controls](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau).
+`ZunTimer::Add`, called by rewind and hold, is separately exact without
+`volatile`; the complete Update candidate is unchanged.
+[Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
+[Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 
 Next solve rewind/hold placement: opcode 75 starts at candidate `+0x538`,
 target `+0xE66`; completion `-1/2` starts at `+0x5D7/+0x5DE` instead of
@@ -110,6 +113,7 @@ not the 319 B primary Dispatch body.
 | `enemy-frame-update` | **4,596/4,609 B**, 65/135 positioned | Fix receiver lifetime near `+0x086B`, mesh scratch and attachment Y. Keep the `0x54` frame, both heading rounds before lookup, and recovered parent X read order. |
 | `bullet-ex-process-commands` | **3,680/3,680 B**, 85/85 positioned, **9 ordinary differences** | Five aim receiver bytes and four saved Y/Z load bytes. ECX alone loses the pre-aim stack reservation. Preserve pool context, 332 B volley, 436 B move, 487 B rebind and `0x3E4` frame. |
 | `laser-line-commands` | **1,743/1,734 B**, 11/23 positioned | `46db454` restores common `0x200` latch. Keep 50 B tail and cancel mask while recovering switch type lifetime, animation rebind schedule and volley packet. |
+| `ending-script-run` | **1,696/1,696 B**, 50/88 positioned | Opcode 3 reloads the first VM slot after drawing. All previous entries and the fractional tick tail survive the timer update; recover the five displaced text fields without moving the wait arms. |
 
 [ECL Y round and push graph](KNOWLEDGE_BASE.md#binding-ecl-opcode-86s-y-temporary-preserves-opcode-72) ·
 [Dialogue tails](KNOWLEDGE_BASE.md#the-second-rich-text-width-controls-the-position-and-clear-tails) ·

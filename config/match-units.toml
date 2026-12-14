@@ -2165,7 +2165,6 @@ relocations = [
 ]
 
 [units.zun-timer-add]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ZunTimer.cpp"
 inputs = ["src/ZunTimer.hpp"]

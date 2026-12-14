@@ -96,9 +96,13 @@ void ZunTimer::Add(float value)
     previous = current;
     if (*gameSpeed > (double)0.99f && *gameSpeed < 1.01f)
     {
-        volatile float &storedCurrentF = currentF;
-        storedCurrentF = storedCurrentF + value;
-        current = (int)storedCurrentF;
+        // Keep both operands binary32; a widened local changes LTCG caller alignment.
+        struct FractionalStep { const float &elapsed; const float &increment; };
+        const FractionalStep step = { currentF, value };
+        const float updated = step.elapsed + step.increment;
+        // Publish the binary32 result before converting it to the integer tick.
+        memcpy(&currentF, &updated, sizeof(updated));
+        current = (int)currentF;
     }
     else
     {

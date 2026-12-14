@@ -3869,6 +3869,40 @@ The full Dispatch, ANM Update, ECL Run, dialogue, GUI Calc, bullet update,
 and scalar/vector transition candidates are unchanged after relocation
 normalization. [Scoped proof](../.analysis/zun-timer-threshold-next/consumer-proof.txt).
 
+## Binary32 input references recover `ZunTimer::Add` without volatile
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `zun-timer-add` (`0x0046AA20`):
+bind elapsed time and increment as a pair of `const float &` operands.
+Publish the rounded binary32 sum before converting `currentF`. The cold
+**97 B / four-field** owner matches, including the two real threshold
+payloads. A plain named sum folds both conversion tails to 78 B. A
+widened reference gives the same 97 B leaf but aligns its callers: the
+rewind wrapper grows from 25 to 27 B and the dialogue interpreter from
+6,208 to 6,380 B. Neither is the original context. The binary32 pair
+keeps the 25 B wrapper and leaves the complete ANM Update and dialogue
+owners unchanged after replaying their fields.
+[Cold Add](../.analysis/zun-timer-g232/strict-final.json) ·
+[Actual literal payloads](../.analysis/zun-timer-g232/literals.log) ·
+[Widened-call failures](../.analysis/zun-timer-g232/wide-rewind-code.log) ·
+[Caller controls](../.analysis/zun-timer-g232/float-cohort.log).
+
+The binary32 timer still displaced Ending Script's code until both text
+paths in opcode 3 used the same inline renderer. That restores all prior
+case entry positions and the **36 B** fractional tick window. The
+1,696 B owner keeps all 88 fields; positioned fields recover from 12 to
+50 (55 before the timer edit). The remaining regression is confined to
+opcode 3: five fields and 53 ordinary bytes, with the first VM slot
+reloaded after drawing. The whole Ending Script interpreter remains a
+frontier. All **142** selected existing exact checks pass, including cold
+replays of the Ending loaders and the direct rewind and scene callers.
+The other 30 measured linked contexts retain executable bytes and field
+bindings after relocation normalization; some noncode RTTI moves.
+[Case layouts](../.analysis/zun-timer-g232/shared-line-entries.log) ·
+[Cold Ending proof](../.analysis/zun-timer-g232/ending-final-proof-replay.log) ·
+[Scoped exact checks](../.analysis/zun-timer-g232/scoped-final.log) ·
+[Direct replays](../.analysis/zun-timer-g232/direct-exact.log) ·
+[Other executable scopes](../.analysis/zun-timer-g232/parity-except-ending-with-fields.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
