@@ -225,7 +225,7 @@ __forceinline void PopSpawnInt(EclRunStack &stack, int &out)
         int word;
         float floating;
     } payload;
-    memcpy(&payload.word, stack.data + sp, sizeof(payload.word));
+    payload.word = *reinterpret_cast<const int *>(&stack.data[sp]);
     sp -= 4;
     switch (stack.data[sp])
     {
@@ -1465,11 +1465,11 @@ case 0x136:
 {
     CoreMotionState &motion = instruction->opcode == 0x134 ? relative : absolute;
     const float angle = vm->activeContext->GetFloatArg(0);
-    const float speed = vm->activeContext->GetFloatArg(1);
-    const float radius = vm->activeContext->GetFloatArg(2);
-    const float radialSpeed = vm->activeContext->GetFloatArg(3);
+    const float speed = ReadMotionFloat(*vm, 1);
+    const float radius = ReadMotionFloat(*vm, 2);
+    const float radialSpeed = ReadMotionFloat(*vm, 3);
     if (!(motion.flags & 1U))
-        motion.vel = motion.pos;
+        memcpy(&motion.vel, &motion.pos, sizeof(motion.vel));
     if (-999999.0 < angle)
         WrappedMotionAngle(&motion, angle);
     if (speed > -999999.0)
@@ -2315,11 +2315,12 @@ case 0x1b7:
     // accounts for its stack position; the consumer stores 0x40 bytes.
     char decodedCardName[0x80];
     const unsigned char *name = reinterpret_cast<const unsigned char *>(instruction) + 0x20;
+    char *out = decodedCardName;
     unsigned char key = 0x77;
     unsigned char step = 7;
     for (int i = 0; i < instruction->iargs[3]; ++i)
     {
-        decodedCardName[i] = name[i] ^ key;
+        *out++ = name[i] ^ key;
         key += step;
         step += 0x10;
     }

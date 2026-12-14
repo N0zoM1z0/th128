@@ -29020,6 +29020,15 @@ absent.
 [Data xrefs](../.analysis/enemy-dispatch-g165/velocity-data-xrefs.txt) ·
 [Real storage controls](../.analysis/enemy-dispatch-g165/velocity-storage-proof.log).
 
+Passing that global as an explicit **pointer or const reference** to an
+ordinary setter lets VC10 LTCG specialize the value away. Both private
+links reproduce both 19 B EAX leaf bodies and their four mapped global
+references, but all 838 Dispatch bindings and destinations remain at the
+same coordinates; no receiver reload returns. Their only ordinary caller
+difference is the card decoder's SIB. Specializing this fixed input does
+not explain the reloads; no provider or ABI change was retained.
+[Specialization comparison](../.analysis/enemy-dispatch-g235/velocity-probe-proof.log).
+
 There is one `MOV` tuple between the setters in all seven pairs after
 `dop2_CodegenUpdate`, and none at the entry to `Schedule`. A watchpoint on
 the fourth pair sees `MdmFixOpcodeForMemToReg` unlink the tuple at C2 RVA
@@ -30876,21 +30885,33 @@ of place. No translation or initial-animation source change was retained.
 [Translation comparison](../.analysis/enemy-dispatch-g233/translate-012-delta.log) ·
 [Animation and translation controls](../.analysis/enemy-dispatch-g233/cohort.log).
 
-With the heading change as the baseline, send all four `0x134/136`
-operands through `ReadMotionFloat` and copy the starting position as a
-whole. The private arm agrees for **251 B, nine fields and 11 branch
-edges** after rebasing. Its only raw residual is the exit displacement:
-`0x131` is still two bytes short, so `0x134` enters two bytes early.
-The `memcpy` form preserves the positioned `0x104` spawn window but
-reverses the card decoder's SIB at owner `+0x343D`. Using an indexed dword
-read for the tagged spawn payload restores that card byte but reverses
-all three `0x265` boss reload SIBs instead. The card byte-view and boss
-lookup controls did not preserve both windows. Keep this orbit change
-private until the coupling is resolved.
-[Rebased arm and whole-owner comparison](../.analysis/enemy-dispatch-g234/orbit-134-copy-proof.log) ·
-[Spawn-slot control](../.analysis/enemy-dispatch-g234/orbit-134-slot-delta.log) ·
-[Card payload views](../.analysis/enemy-dispatch-g234/card-view.log) ·
-[Boss reload controls](../.analysis/enemy-dispatch-g234/boss-balance.log).
+#### The orbit-center arm matches after rebasing, with the spawn and card paths intact
+
+JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch `0x134/136`: read operands
+**1–3** through `ReadMotionFloat`, leaving operand 0 on the initial VM
+receiver, and copy the center as one vector. In the cold owner, **251 B,
+nine fields and 11 branch edges** agree after rebasing, including the
+threshold payload and the `ComposePosition` call. `0x131` is still two
+bytes short, so `0x134` enters at `+0x177B` instead of `+0x177D` and the
+raw common-exit displacement differs. The ten recovered ordinary bytes
+are the only ordinary changes in the 18,784 B owner. All 838 bindings,
+main and nested tables, and the positioned card window are unchanged.
+
+Use the indexed dword read for the tagged spawn payload and advance the
+card decoder's **output** pointer. Advancing its input pointer or just
+extracting the decoder to an inline helper retains the wrong `+0x343D`
+SIB. Four explicit orbit reads can also close the arm, but require a
+separate curve fixed-X rewrite to preserve `0x263`. With three reads,
+the paired spawn/card changes suffice, leaving both laser origin helpers
+unchanged. Six exact siblings and six dependent exact units pass. A paired
+relink of the saved Bullet EX context retains all 3,680 B and 85 fields.
+The whole Dispatch owner is not exact.
+[Cold owner comparison](../.analysis/enemy-dispatch-g235/cold-proof.log) ·
+[Dependent replay](../.analysis/enemy-dispatch-g235/cold-scope.log) ·
+[Bullet EX comparison](../.analysis/enemy-dispatch-g235/bullet-peer.log) ·
+[Decoder forms](../.analysis/enemy-dispatch-g235/card-decode.log) ·
+[Three-read control](../.analysis/enemy-dispatch-g235/orbit-134-min-proof.log) ·
+[Four-read control](../.analysis/enemy-dispatch-g235/orbit-134-full-proof.log).
 
 ### Card activation matches the timer and first name-copy window
 
