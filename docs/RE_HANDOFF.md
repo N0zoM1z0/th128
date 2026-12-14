@@ -67,10 +67,12 @@ translation reduces its ordinary differences **44 → 42** in the cold
 Mode0 primary owner; it does not change Update.
 [Two-caller evidence](KNOWLEDGE_BASE.md#the-second-anm-view-caller-is-an-exact-player-shot-tick) ·
 [Mode0 proof](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair).
-The remaining real Mode0 cohort includes the **827 B** numeric popup
-renderer called by the exact `SoundTestPanelDraw` adapter. The private
-candidate is **867 B / 22 fields**, with the adapter and Mode0 unchanged.
-[Popup draw owner](KNOWLEDGE_BASE.md#the-seventh-mode0-call-is-in-the-numeric-popup-draw-owner).
+The **827 B** numeric popup renderer called by `SoundTestPanelDraw`
+remains **856 B / 22 fields** in the private link. Its real creator and
+registrar are now cold exact (**118 B / seven fields** and **230 B / nine
+fields**) in `src/NumericPopupLifecycle.cpp`. The creator requires the
+proven normal-COFF ANM constructor's ECX ABI; its primary owner remains
+`/GL`. [Popup draw and lifecycle](KNOWLEDGE_BASE.md#the-seventh-mode0-call-is-in-the-numeric-popup-draw-owner).
 The shot link also recovers `StepPosition`'s aligned frame. Its private
 **398 B** control has only the final **26 B** store schedule left, including
 one displaced literal field. C2 tracing identifies the final scheduler as

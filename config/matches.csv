@@ -1215,7 +1215,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00443910,th128::EmptyHook443910,1,exact,100.00,empty-hook-443910,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
 0x00443920,th128::SoundTestPanelState::SoundTestPanelState,56,exact,100.00,sound-test-panel-ctor,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00443960,th128::SoundTestMeterSlot::SoundTestMeterSlot,7,exact,100.00,sound-test-meter-ctor,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00443970,th128::NumericPopupPanel::Register,230,exact,100.00,numeric-popup-panel-register,Cold VC10 RTM /GL complete primary PDB contribution and nine linked fields; zero differences.
 0x00443A60,McwSoundTest::~McwSoundTest,209,exact,100.00,mcw_sound_test_dtor,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00443B40,th128::CreateNumericPopupPanel,118,exact,100.00,numeric-popup-panel-create,Cold VC10 RTM /GL complete primary PDB contribution and seven linked fields; zero differences.
 0x00443BE0,th128::DestroySoundTest,27,exact,100.00,sound-test-destroy-global,Cold pinned VC10 RTM /GL replay; complete 27-byte primary-TU PDB contribution and three linked fields with zero differences.
 0x00443FF0,th128::SoundTestPanelOnTick,7,exact,100.00,sound-test-panel-on-tick,Cold VC10 RTM /GL linked-PE comparison; complete 7B fastcall callback and its REL32 to the panel Update replayed with zero differences
 0x00444000,th128::SoundTestPanelDraw,7,exact,100.00,chain-adapter-sound-test-panel-draw,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution and all fields replayed with zero differences

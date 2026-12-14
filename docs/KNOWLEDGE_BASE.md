@@ -139,11 +139,42 @@ entry base (`+0x500` rather than `+0x524`); taking the entry before the
 fog check also moves the LEA to the target side of that check. Both
 controls cost seven bytes. The local frame still aligns ESP to eight
 bytes while the target uses EBP-relative locals without that alignment.
-No new owner or caller recipe is maintained yet.
+An eight-bit alpha and an explicit primary-glyph branch compose to
+**856 B / all 22 identities**. Adding the real panel registration and
+its creator to the link leaves Draw at 856 B; substituting an unresolved
+`SubmitSprite` provider gives 855 B but keeps `AND ESP,-8`. Neither was
+adopted: the misalignment is not explained by either call graph change.
 [Target span](../.analysis/anm-update-g256/mode0-extra-caller.txt) ·
 [Attested direct callers](../.analysis/anm-update-g256/mode-xrefs.txt) ·
 [Corrected UV control](../.analysis/anm-update-g256/panel-uv-proof.log) ·
-[Cursor controls](../.analysis/anm-update-g256/panel-forms.log).
+[Cursor controls](../.analysis/anm-update-g256/panel-forms.log) ·
+[Joined controls](../.analysis/anm-update-g257/cohort-registered.log) ·
+[856 B field proof](../.analysis/anm-update-g257/panel-combo-proof.log).
+
+### The popup renderer's real registration and allocation pair
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the 230 B initializer at `0x00443970`
+uses the ASCII object's resource at `+0x1C894`. It registers the panel's
+real update and draw callbacks at priorities 16 and 45, resets the
+embedded VM, and binds glyph 196. Its only observed caller is the
+118 B allocator `0x00443B40`. There, the constructor is inlined before
+registration; the failure path destroys and frees the panel.
+
+Both owners are now exact in `src/NumericPopupLifecycle.cpp`: **230 B /
+nine fields** for registration and **118 B / seven fields** for creation.
+Binding the embedded VM by reference frees the panel register before
+reset, allowing the initializer to receive EAX instead of EDI. This
+removes the creator's extra push/pop. Calling the real resource-side
+sprite binder restores the final EAX/EDX move order at `+0xD2/+0xD4`.
+The independently matched normal-COFF ANM constructor preserves the
+creator's ECX constructor call; the `/GL` support control instead
+specializes it to ESI and moves the constructor loop. The new primary
+translation unit remains `/GL`. The real draw body is still a frontier.
+[Initializer span](../.analysis/anm-update-g257/popup-register-span.txt) ·
+[Allocator span](../.analysis/anm-update-g257/popup-allocation-span.txt) ·
+[Cold register](../.analysis/anm-update-g257/lifecycle-canonical-register.json) ·
+[Cold create](../.analysis/anm-update-g257/lifecycle-canonical-create.json) ·
+[Normal constructor replay](../.analysis/anm-update-g257/lifecycle-ctor-support.json).
 
 ## Three-float corner rows close ANM opcode 98
 
@@ -1318,6 +1349,17 @@ copies keep its 73 B but worsen its seven residual bytes.
 [Position and regression proof](../.analysis/anm-update-g256/alloc-plateau-proof.log) ·
 [Rebased arms and snapshot controls](../.analysis/anm-update-g256/arm-proof-final.log) ·
 [C2 trace and full parity](../.analysis/anm-update-g256/alloc-trace-final-proof.log).
+
+The parent's X sum at `+0x2E34` belongs to geometry **mode 9**, not the
+subsequent 13/14 switch. Binding the alternate X as a binary64 input in
+that block restores both parent-add bytes, with 354 positions and 98/107
+unchanged. In the 101-exact control the two strip writes still commute
+their X operands around stack reservation. In the earlier raw-count
+control the strip returns to the maintained bytes; its 28 lost ordinary
+bytes are confined to the already nonexact 113/84 arms. Do not repeat
+13/14 operand variants for these mode-9 differences.
+[Mode-9 comparison](../.analysis/anm-update-g257/ring-proof.log) ·
+[Target/candidate x87 pairs](../.analysis/anm-update-g257/arc-coupling.log).
 
 ### XYZ copies recover opcode 48's full width and resolver offsets
 

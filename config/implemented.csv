@@ -1679,6 +1679,7 @@ th128::CreateDebugMenuOwner
 th128::CreateGameThread
 th128::CreateItemManager
 th128::CreateLaserManager
+th128::CreateNumericPopupPanel
 th128::CreateTitleMenuVm
 th128::CrossProduct
 th128::CullSceneObject
@@ -1879,6 +1880,7 @@ th128::MenuCursorOperators::operator==
 th128::MergeJoystickInput
 th128::MotherDrawState::Draw
 th128::MotherLifecycle::~MotherLifecycle
+th128::NumericPopupPanel::Register
 th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
