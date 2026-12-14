@@ -8276,7 +8276,26 @@ these bridges or LTCG emitted convention adapters. The padding between
 the two entries belongs to neither accepted extent.
 Independent entry/span review (`.analysis/card-lifecycle-and-callback-spans.txt`).
 
-CardInf::Update (`0x0040D850`) now has a complete 507B / 16-field frontier.
+`CardInf::Update` (`0x0040D850`) now matches the complete **507 B**
+primary owner and all **16 fields** in the JP v1.00a / VC10 RTM `/GL`
+`card-update` context. Keep the rounded delta and step vectors; in the
+inline step publisher, bind Y and Z to widened references before adding
+and writing each lane. This selects the target step-first `FLD` on both
+lanes while keeping X destination-first. An inline explicit cast alone
+recovers Y only; binding just the Z reference recovers Z and loses Y.
+Expanding the writes in Update retains a rounded X across VM lookup and
+emits 511 B. The accepted publisher changes only the two eight-byte
+operand windows, with all six literal payloads verified. Seven exact
+siblings in `CardInf` and seven exact consumers in the viewport, present,
+ASCII and score contexts all pass scoped cold replay. A separate
+receipt-backed object swap preserves all 1,496 B of the Card Start
+candidate, 63 field bindings and all four tables.
+[Card Start parity](../.analysis/card-start-g267/update-start-peer.log) ·
+[Whole primary comparison](../.analysis/card-start-g267/update-canonical-exact.json) ·
+[Literal payloads](../.analysis/card-start-g267/update-literal-proof.log) ·
+[Paired lane controls](../.analysis/card-start-g267/update-yz.log) ·
+[Consumer replay](../.analysis/card-start-g267/update-consumers.log).
+
 It advances active frames, clears an auxiliary flag at pre-increment
 frame 60 or later, decays the bonus from frame 300 unless flag 0x10 is set,
 and rounds the result toward a multiple of ten using signed remainder. The
@@ -8291,15 +8310,11 @@ Complete Update review (`.analysis/card-update-active-interval-review.txt`),
 constant reads (`.analysis/card-update-constants.txt`).
 
 Capturing the ANM manager before vector arithmetic restores its target load
-position. The remaining ordinary differences are +375..+382 and +390..+397:
-the Y/Z adds load tracked coordinates before the temporary, whereas the
-target loads the temporary first. All 16 fields replay; no exact credit is
-given. Expanding scalar assignments produced 511B and retained an x87 value
-across VM lookup. A vector-by-value sum produced 525B; a pointer-output vector
-helper returned to 507B with the same 16-byte mismatch. These natural source
-shapes did not resolve the operand-order frontier. The four accessed global
-roots are represented only as observed partial views; their original class
-identities remain unresolved.
+position. In the older 507 B frontier, `+0x177..+0x17E` and `+0x186..+0x18D`
+loaded the tracked fields before the steps; these are the two closed
+windows. A vector-by-value sum emitted 525 B, and the un-widened output
+helper returned to 507 B with the same mismatch. The four global roots
+remain observed partial views, not original-class identifications.
 Scalar diagnostic (`.analysis/card-callbacks-structured-update.json`),
 value diagnostic (`.analysis/card-callbacks-value-update.json`),
 pointer diagnostic (`.analysis/card-callbacks-pointer-update.json`),

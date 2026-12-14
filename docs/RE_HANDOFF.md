@@ -174,7 +174,9 @@ the `g_AnmManager` load (`+0x2CD` vs `+0x2C1`) and the remaining ordinary
 bytes in history, gate and initial VM result setup. Keep the duration,
 bonus and route windows. Use `--unit card-start` for
 `build/match-linked/CardInfActionsStart`; Finish and score remain in the
-old family.
+old family. The related `card-update` is now exact (**507 B / 16 fields**):
+widened Y/Z step references restore the smoothing stores. This does not
+resolve Start's manager-load order.
 [Dispatch card loop](../.analysis/enemy-dispatch-g228/card-plateau-proof.log) ·
 [Card Start caller and remaining fields](KNOWLEDGE_BASE.md#the-real-dispatch-caller-restores-card-starts-full-extent).
 

@@ -43,6 +43,15 @@ extern CardGateStateView *g_CardGateState;                       // 0x004B892C
 
 namespace
 {
+    inline void AddTrackedStep(ZunVec3 &trackedPosition, const ZunVec3 &step)
+    {
+        trackedPosition.x += step.x;
+        const double &yStep = step.y;
+        trackedPosition.y = (float)(yStep + trackedPosition.y);
+        const double &zStep = step.z;
+        trackedPosition.z = (float)(zStep + trackedPosition.z);
+    }
+
     inline AnmVm *ResolveCardVmId(AnmId *id)
     {
         AnmVm *vm = g_AnmManager->GetVmById(*id);
@@ -215,7 +224,7 @@ int CardInf::Update()
     step.x = delta.x * 0.05f;
     step.y = delta.y * 0.05f;
     step.z = delta.z * 0.05f;
-    trackedPosition += step;
+    AddTrackedStep(trackedPosition, step);
 
     AnmVm *vm = manager->GetVmById(positionVmId);
     if (vm != 0)
