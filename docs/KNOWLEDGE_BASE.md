@@ -31844,6 +31844,22 @@ Keep the separate Dispatch and Finish/score recipes.
 [Provider control](../.analysis/enemy-dispatch-g258/provider-retry.log) ·
 [Trimmed caller parity with real symbols preferred](../.analysis/enemy-dispatch-g258/card-trim-binding.log).
 
+The tracked-position load is not a field-binding ambiguity. Before final
+scheduling, the cold body orders the ID reload/store, ANM manager load,
+actor-manager load and actor walk. The scheduler advances the actor walk
+and delays the ANM manager load until after the first position read. Moving
+both snapshots into the creation block makes the ANM manager load precede
+the ID reload **before** scheduling. This puts it at `+0x2B8` and moves the
+actor-manager field from `+0x2BB` to `+0x2C1`. Both traces preserve full
+untraced PE parity. That private form reduces ordinary differences to 19
+but displaces a second field; scalar/aggregate publication can reproduce
+the same trade, not the target's ID → actor manager → ANM manager order.
+A direct character-copy loop moves the name load earlier but reverses the
+copy cursor; it gains eight ordinary bytes and loses six. Keep `strcpy`
+and the 62-position baseline.
+[C2 phase order](../.analysis/enemy-dispatch-g258/card-schedule.log) ·
+[Tracked-position and copy controls](../.analysis/enemy-dispatch-g258/card-copy.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
