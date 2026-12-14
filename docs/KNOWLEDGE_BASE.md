@@ -178,6 +178,17 @@ original compiler frame decision is still unobserved.
 [Sweep cohort trace](../.analysis/player-update-g263/sweep-frame-c2.log) ·
 [Player Update trace](../.analysis/player-update-g263/update-frame-c2.log).
 
+Binding all five real calls in one private link (two Player Update, two
+Dispatch, one dialogue constructor) retains the same **411 B / ten fields /
+one byte at `+0x05`**. The compiler still emits `SUB ESP,0x20`. Vector
+construction, in-place scaling and an inline effect helper retain that
+residual; returning the complete vector instead yields 455 B. Neither
+reconnecting these call edges nor respelling the velocity copy supplies
+the missing frame word. Keep the primary recipe unchanged.
+[Five emitted call sites](../.analysis/bullet-frame-g264/sweep-five-calls.log) ·
+[Complete Sweep diagnostics](../.analysis/bullet-frame-g264/sweep-five-edges.log) ·
+[Motion forms](../.analysis/bullet-frame-g264/sweep-variants.log).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
@@ -21367,6 +21378,39 @@ context emits 1684B; neither support nor private measurements replace primary
 Oracle evidence. Final full observations are
 `bullet-frame-final-<unit>-observations.{json,asm}`; rechecked inventories are
 `bullet-frame-*-final-inventory.json`.
+
+### The registered bullet calculation link restores the frame and scale ABI
+
+JP TH128 v1.00a / VC10 RTM `/GL`: a new scoped cold replay still rejects
+`bullet-frame-update` on its **1,744/1,804 B** complete primary extent.
+It has **61/63** fields (three positioned). In the private registered
+bullet calculation link, adding the real title Music Room caller of the
+effect timer restores its CamPos argument and yields an unaligned frame.
+Adding the real collision/graze providers removes six unresolved player
+slot loads; explicit two-stage effect scaling recovers the two missing
+TimeScale reads. Exposing the real ANM scalar implementation under one
+external name gives the target **EDI** convention, removing the stack
+argument and its cleanup. Testing the scale bit before the hitbox kind,
+as both target collision blocks do, recovers the full **1,804 B** extent
+and **63** fields, but only four are positioned. The table base is at
+`+0x6F8` as in the target; its five destinations still differ.
+
+The entire **114 B** lifetime prefix matches in place. The **72 B**
+scale arm initially matches 12 bytes early: VC10 put the shared removal
+block at the end. A direct early reset and return (rather than a jump to
+the shared label) puts the block before scale; VC10 merges the two later
+failures back into it. Adding the real `BulletHelpers.cpp` provider then
+recovers EAX for reset. The first **207 B**, through the scale arm, and
+the **127 B / seven-field** active-state cancel effect at `+0x491..+0x510`
+now agree in place. This variant is **1,808/1,804 B**, with **18/63**
+fields positioned. The state-2 destination is correct, but the remaining
+case destinations and most EX fields are displaced. Both diagnostic
+variants are support-owned in the registered link, not exact. Keep the
+existing primary until those remaining regions and known consumers pass.
+[Cold owner](../.analysis/bullet-frame-g264/frame-cold-score.log) ·
+[Caller and collision controls](../.analysis/bullet-frame-g264/frame-collision-scalar.log) ·
+[Real reset and field inventory](../.analysis/bullet-frame-g264/real-reset-rebound.log) ·
+[Replayed windows](../.analysis/bullet-frame-g264/cleanup-windows.log).
 
 Graze's primary context is **163B / 11 fields**, rejected on field positions;
 full private diagnostic `bullet-frame-final-graze-diagnostic.json` confirms

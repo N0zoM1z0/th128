@@ -95,7 +95,8 @@ The shared cleanup called by Player Update and Dispatch at `0x0040C9F0`
 now has a `cancel-player-bullets` primary: **411/411 B**, all ten fields
 replayed, one difference at `+0x05` (stack allocation `0x20` vs `0x24`).
 Resolve the frame without artificial locals; preserve the resource lookup,
-temporary ID and indexed callback cursor.
+temporary ID and indexed callback cursor. Reconnecting all five real
+call edges leaves the residual unchanged.
 [Enemy-bullet sweep](KNOWLEDGE_BASE.md#player-and-dialogue-share-the-full-enemy-bullet-sweep).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
@@ -192,6 +193,7 @@ not the 319 B primary Dispatch body.
 | `gui-dialog-execute-script` | **6,208/6,204 B**, 142/322 positioned | Solve portrait factory ABI and placement before speaker; keep choice, speaker, wait and rich-text tails and fourth blank. Separate `anm-resource-create-vm`: 364 B, first 331 B match, unlock/pop order unresolved. Menu wrapper regresses exact replay-end. |
 | `enemy-frame-update` | **4,596/4,609 B**, 65/135 positioned | Fix receiver lifetime near `+0x086B`, mesh scratch and attachment Y. Keep the `0x54` frame, both heading rounds before lookup, and recovered parent X read order. |
 | `bullet-ex-process-commands` | **3,680/3,680 B**, 85/85 positioned, **9 ordinary differences** | Five aim receiver bytes and four saved Y/Z load bytes. ECX alone loses the pre-aim stack reservation. Preserve pool context, 332 B volley, 436 B move, 487 B rebind and `0x3E4` frame. |
+| `bullet-frame-update` | **1,744/1,804 B**, 61 fields, 3 positioned | Private registered calc link: **1,808 B / 18 of 63 positioned**, matching the first 207 B and the 127 B cancel-effect window. Keep the early shared removal and EDI scale call; recover state-2 collision, EX and remaining table destinations. [Frame controls](KNOWLEDGE_BASE.md#the-registered-bullet-calculation-link-restores-the-frame-and-scale-abi). |
 | `laser-line-commands` | **1,743/1,734 B**, 11/23 positioned | `46db454` restores common `0x200` latch. Keep 50 B tail and cancel mask while recovering switch type lifetime, animation rebind schedule and volley packet. |
 | `ending-script-run` | **1,696/1,696 B**, 50/88 positioned | Opcode 3 reloads the first VM slot after drawing. All previous entries and the fractional tick tail survive the timer update; recover the five displaced text fields without moving the wait arms. |
 
