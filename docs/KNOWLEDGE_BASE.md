@@ -13741,7 +13741,10 @@ and VM creation in cases 0, 1, 3, 4 and 5. Pass the caller's focused-Y
 reference; keep case 2's whole-offset copy. The cold primary contribution
 matches **2,168 B / 68 fields / zero differences**, including all 12 table
 entries and both verified uses of binary64 `128.0`. The same-image indicator
-creator still matches **175 B / 11 fields**.
+creator still matches **175 B / 11 fields**, and all **18 affected exact
+consumers** pass scoped cold replay. Swapping the receipt-verified option
+object into the Dispatch diagnostic preserves the complete normalized body,
+all 838 field identities and its tables.
 
 The key control was the scope of inlining, not another expression rewrite.
 Moving only the conversion into a helper leaves the original seven-byte
@@ -13754,7 +13757,9 @@ retains its own allocation. Passing the focused Y by writing the indexed
 member inside the helper instead shifts 12 conversion call fields.
 [Case controls](../.analysis/player-options-g271/whole-arm-tail.log) ·
 [Cold primary](../.analysis/player-options-g271/whole-arm-cold-primary.json) ·
-[Literal and indicator proof](../.analysis/player-options-g271/whole-arm-cold-literals.log).
+[Literal and indicator proof](../.analysis/player-options-g271/whole-arm-cold-literals.log) ·
+[Scoped replay](../.analysis/player-options-g271/whole-arm-cold-consumers.log) ·
+[Dispatch parity](../.analysis/player-options-g271/whole-arm-dispatch.log).
 
 ### Earlier resource and caller controls
 

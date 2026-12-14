@@ -34020,7 +34020,6 @@ linkages = [
 ]
 
 [units.player-options-rebuild]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerOptions.cpp"
 inputs = ["src/PlayerOptions.hpp", "src/PlayerStageReset.hpp"]
