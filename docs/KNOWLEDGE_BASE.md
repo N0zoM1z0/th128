@@ -29618,6 +29618,26 @@ source change was kept.
 [Frame trace](../.analysis/enemy-dispatch-g251/leaf-frame-maintained.log) ·
 [Trace parity](../.analysis/enemy-dispatch-g251/leaf-trace-parity.log).
 
+### Fresh VM bindings close 0x115 and 0x116 separately after rebasing
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: bind
+`vm` afresh for 0x115's angle read or 0x116's Y read. Each private link
+restores EBX instead of EDX in its receiver path. The complete arms
+match after rebasing by one byte: **73 B / three fields** and **103 B /
+four fields**, with two checked branches apiece. Combining the bindings
+moves later destinations and does not preserve the maintained owner.
+
+Individually the links preserve both tables and all 838 binding identities
+but reverse one X addition in `0x25B` (20 bytes) and one Y addition in
+`0x263` (four bytes). In the 0x116 control, computing moving X after
+binding both position rows restores `0x25B` exactly. That still leaves
+the curve Y loss and exchanges 0x117's index-address residuals for two
+wrong VM receiver loads. Do not carry the rebased matches into the ledger
+or maintain the regressions.
+[Arm and branch proof](../.analysis/enemy-dispatch-g251/peer-rebased-proof.log) ·
+[Infinite-arm balance](../.analysis/enemy-dispatch-g251/peer-balance.log) ·
+[Curve Y controls](../.analysis/enemy-dispatch-g251/peer-curve.log).
+
 ### Last spawn mask staging does not separate the shared tests
 
 JP 1.00a `Dispatch`, VC10 RTM `/GL`: the target places the absolute
