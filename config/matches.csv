@@ -1096,6 +1096,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C330,Player::AngleToPoint,103,exact,100.00,ow7-player-angle-to-point,linked-pe cold replay exact match (103B)
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043C410,th128::EnemyFramePlayer::CollideRectangle,350,exact,100.00,enemy-collision-rectangle,Cold VC10 RTM /GL /Ob1 complete 350B PDB owner; all five fields replay with zero byte differences; both literal payloads checked. .analysis/enemy-rectangle-replay-enemy-collision-rectangle.json; .analysis/enemy-rectangle-canonical-literals.json
+0x0043CDD0,th128::PlayerUpdateState::HandleDeath,737,exact,100.00,player-handle-death,"Cold VC10 RTM /GL 737B primary contribution, all 18 address fields and binary32 literal validated, zero differences. .analysis/player-update-g262/death-exact.json"
 0x0043DC00,th128::UpdateWrappedPlayerOption,8,exact,100.00,player-option-dispatch-wrapped,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0043DD10,th128::UpdateOrbitingPlayerOption,8,exact,100.00,player-option-dispatch-orbit,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0043DF10,th128::UpdateFocusedPlayerOption,8,exact,100.00,player-option-dispatch-focus,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.

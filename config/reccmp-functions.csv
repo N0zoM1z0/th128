@@ -1225,6 +1225,7 @@ th128::EnemyFramePlayer::CollideRectangle,0x0043C410,function
 th128::EnemyFramePlayer::CollideCircle,0x0043C570,function
 th128::EnemyFramePlayer::CollideBox,0x0043C660,function
 th128::EnemyFramePlayer::CollideCenteredBox,0x0043CB30,function
+th128::PlayerUpdateState::HandleDeath,0x0043CDD0,function
 th128::EnemyFramePlayer::ApplyCollisionHit,0x0043D0C0,function
 th128::PlayerStageResetState::RebuildOptions,0x0043D380,function
 th128::UpdateWrappedPlayerOption,0x0043DC00,function

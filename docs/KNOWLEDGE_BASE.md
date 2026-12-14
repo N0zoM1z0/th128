@@ -52,27 +52,41 @@ tables (763 positioned fields and 139/155 positioned switch destinations).
 [Scoped replay](../.analysis/core-motion-g261/strict.log) ·
 [Dispatch delta](../.analysis/core-motion-g261/body-delta.log).
 
-## Player death duplicates both ANM stop expansions
+## Player Death matches with the option-ID cursor and timer reset helper
 
 TH128 JP v1.00a / VC10 RTM `/GL`: `PlayerUpdateState::HandleDeath`
-(`0x0043CDD0`, 737 B) has one direct caller at `0x0043B84E`. The routine
-updates the two gauges and protection timers, binds script zero, then
-clears eight option states and interrupts each option's two ANM IDs.
-Each interrupt includes its own world/UI lookup and child traversal.
-A real outlined `StopVmById` gives a **401 B** private primary and ordinary
-`inline` gives **404 B**. Expanding both inline lookups/stops gives
-**751 B with 18 decoded fields**, including four indirect callbacks as in
-the target. Adding the real `BindVmScript` TU shortens Death to **738/737 B**
-with all 18 fields still decoded but only three field offsets positioned.
-The caller formerly passed Death's receiver in EBX and now passes it on the
-stack; the target receives it in EAX and saves it in ESI. The binder itself
-is **259/262 B** with the VM in ESI rather than EAX. Work on these interfaces
-before tuning the loop cursor. The private source is not maintained and
-carries no exact credit.
-[Attested extent and references](../.analysis/core-motion-g261/player-death-span.txt) ·
-[Outlined sizes](../.analysis/core-motion-g261/player-death-provider.log) ·
-[Expanded body](../.analysis/core-motion-g261/expanded-stop.asm) ·
-[Binder and field positions](../.analysis/core-motion-g261/player-death-binder-delta.log).
+(`0x0043CDD0`, `src/PlayerDeath.cpp`) is cold exact: **737 B / 18 fields**,
+including the binary32 `180.0f` literal. Its sole caller at `0x0043B84E`
+passes the player in EAX; Death saves it in ESI. The routine
+updates the gauges and timers, binds script zero, clears eight option
+states, then interrupts both ANM IDs in each record. Each interrupt has
+its own world/UI lookup and child traversal. The linked shared-shot
+cohort restores the Death and binder interfaces; the support-owned
+`BindVmScript` compares at **262 B / six fields**, without new credit.
+[Canonical Death replay](../.analysis/player-update-g262/death-final.json) ·
+[Literal and binder comparison](../.analysis/player-update-g262/canonical-proof.log) ·
+[Target extent and references](../.analysis/core-motion-g261/player-death-span.txt).
+
+The full shared cohort first gives **752 B / 11 of 18 positioned fields**.
+Indexing the IDs from the primary-ID member of the option array biases
+EBX to the target `+0x8864` (record stride `0xE4`). The three-byte
+secondary-ID load and associated loop alignment restore the full
+**737 B and 18 positioned fields**. The common inline timer reset then
+puts the two protection counter stores before the binder's receiver
+setup, eliminating the final 33 bytes at `+0xD3..+0xF5`. The indexed
+cursor stays within the array's byte view; the indicator ID is read after
+the first interrupt callback.
+[Cursor and timer controls](../.analysis/player-update-g262/cursor-proof.log).
+
+An outlined stop or ordinary inline spelling gives **401/404 B** instead
+of duplicating both walks. Expanding the stops in the narrow real-binder
+link gives 738 B but passes Death on the stack and positions only three
+fields. Real movement, option, and callback controls and same-TU placement
+do not fix that ABI without the shared cohort. The maintained Player
+Update recipe remains separate: the private shared link does not preserve
+its positioned Step call.
+[Narrow caller trials](../.analysis/player-update-g262/contexts.log) ·
+[Shared caller comparison](../.analysis/player-update-g262/death-providers.log).
 
 ## The real shot caller isolates StepPosition's final position stores
 

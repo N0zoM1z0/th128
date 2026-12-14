@@ -81,10 +81,12 @@ where the two writes move ahead of the corresponding target positions.
 [Motion control](KNOWLEDGE_BASE.md#the-real-shot-caller-isolates-steppositions-final-position-stores).
 The 2,000-volume `player-update-state` now links the real Step and Polar
 providers. Its **2,808/2,896 B** primary places the Step call with the target
-EAX receiver; this caller alone does not select Step's aligned frame. For the
-Player Update extent, the death handler (`0x0043CDD0`, 737 B) is the next large
-missing private provider; its attested span is in
-[the caller investigation](../.analysis/core-motion-g261/player-death-span.txt).
+EAX receiver; this caller alone does not select Step's aligned frame.
+Its death handler (`0x0043CDD0`) is now separately cold exact (**737 B / 18
+fields**) in the shared-shot caller context. Do not substitute that context
+for Player Update: it displaces the Step call. For the Player Update extent,
+resolve the frame and first state arm while protecting the real motion edge.
+[Death caller and exact replay](KNOWLEDGE_BASE.md#player-death-matches-with-the-option-id-cursor-and-timer-reset-helper).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 
