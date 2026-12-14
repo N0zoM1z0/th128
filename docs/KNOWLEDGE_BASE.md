@@ -117,6 +117,24 @@ bringing in the whole Dispatcher. No new credit for Player Update.
 [Coupled control](../.analysis/player-update-g262/dispatch-caller.log) ·
 [Target entry](../.analysis/player-update-g262/target-update.txt).
 
+A controlled relink separates this frame change from `/EHsc`: exchanging
+only that switch between the two observed contexts changes neither frame.
+With the wide Dispatch root unchanged, adding the probe that takes
+`UpdatePlayerState`'s address changes **2,864 B unaligned → 2,960 B
+aligned**. Switching the entry to that probe changes neither result nor
+size; rooting the real seven-byte adapter reaches the same 2,960 B body.
+The narrow Dispatch cohort also gives 2,864 B unaligned, but only with both
+Update-referencing probe/adapter inputs absent. The actual registered
+adapter is attested to push ECX and call Update at `0x0043C261`; retaining
+an unreferenced Update body is not an equivalent caller context. Trace the
+alignment decision with the adapter present, rather than adopting the
+unreferenced body. The known 2,808 B primary and exact Death unit remain
+unchanged.
+[Same-profile and registered-root controls](../.analysis/player-update-g263/frame-contexts.log) ·
+[Address retained with Dispatch root](../.analysis/player-update-g263/address-control.log) ·
+[Narrow control](../.analysis/player-update-g263/narrow-bare.log) ·
+[Attested adapter](../.analysis/player-update-g263/target-registered-adapter.txt).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
