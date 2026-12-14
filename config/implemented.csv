@@ -1923,6 +1923,7 @@ th128::PlayerOptionPairCopy::operator-
 th128::PlayerOptionPairCopy::operator=
 th128::PlayerOptionResource::CreateIndicatorVm
 th128::PlayerOptionVmView::GetOptionPrimaryVm
+th128::PlayerShotSlot::Tick
 th128::PlayerStageResetState::RebuildOptions
 th128::PlayerStorage::PlayerStorage
 th128::PlayerStorage::VectorConstructorIterator

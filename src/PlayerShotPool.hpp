@@ -34,6 +34,8 @@ struct PlayerShotSlot {
     float width, height;
     unsigned char unknown070[4];
     const PlayerShotDefinition *definition;
+
+    int Tick();
 };
 
 static_assert(sizeof(PlayerShotDefinition) == 0x34 &&

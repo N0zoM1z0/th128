@@ -60,6 +60,10 @@ corner dispatcher `BuildAnmVmViewCorners` is exact (**104 B / eight
 fields**). Opcode 98 now matches all **103 B / five calls** in place:
 using three-float input rows restores the first normalization's LEA order.
 [Opcode 98 evidence](KNOWLEDGE_BASE.md#three-float-corner-rows-close-anm-opcode-98).
+The dispatcher’s other direct caller, `player-shot-tick` (`0x0043E870`),
+is now exact (**688 B / 25 fields**). Linking both real callers recovers
+Mode0's 1,209 B extent but leaves 44 ordinary differences; it does not
+change Update. [Two-caller evidence](KNOWLEDGE_BASE.md#the-second-anm-view-caller-is-an-exact-player-shot-tick).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 
@@ -72,9 +76,11 @@ The 1,501 B plateau containing opcode 102 is still 159 B late. Direct
 `viewTransition` member stores privately close opcode 113 (**173 B / six
 fields**) and position 60. Keep that source shape as a probe, not a
 maintained change: 67's EAX update is still one byte short and pulls the
-later plateau forward. A single endpoint copy gets 67's width with the
-wrong register and regresses 113; recover ECX while preserving 84/101's
-87 B widths and the arc tail.
+later plateau forward. An endpoint bit copy plus the early raw count read
+in 84 reaches **354/460** positioned fields and closes the 124 B opcode 107
+privately while preserving exact 98. It still regresses 113, 84's count
+schedule and the arc parent-X add, so it is not maintained.
+[Paired control](../.analysis/anm-update-g255/private-plateau-proof.log) ·
 [113 probe and 67 constraint](KNOWLEDGE_BASE.md#direct-view-transition-stores-free-ebx-and-close-opcode-113-privately).
 [Rewind controls](../.analysis/anm-update-g231/entry-parity.log) ·
 [Case widths](../.analysis/anm-update-g231/cold-cases.log) ·

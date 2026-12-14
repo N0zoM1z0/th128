@@ -1134,6 +1134,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E540,PrInputFlags::Get11C0,7,exact,100.00,PrInputFlags_Get11C0,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E550,PrEnemyMgr::Get6B218,12,exact,100.00,PrEnemyMgr_Get6B218,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E560,PrComputeBoxBounds,47,exact,100.00,PrComputeBoxBounds,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
+0x0043E870,th128::PlayerShotSlot::Tick,688,exact,100.00,player-shot-tick,Cold pinned VC10 RTM /GL complete primary PDB contribution with all 25 linked fields and zero byte differences.
 0x0043FFB0,th128::ClearShotTrackedTargetA,11,exact,100.00,player-shot-clear-tracked-target-a,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x004401E0,th128::ClearShotHeightAndPlayHit,35,exact,100.00,player-shot-clear-height-play-hit,Cold VC10 /GL primary-TU full 35B owner and both exhaustive fields match; callback ABI and table slot reviewed.
 0x00440360,th128::ClearShotTrackedTargetB,11,exact,100.00,player-shot-clear-tracked-target-b,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.

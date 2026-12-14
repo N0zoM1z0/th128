@@ -1269,6 +1269,7 @@ PrInputFlags::IsFlag50ACSet,0x0043E520,function
 PrInputFlags::Get11C0,0x0043E540,function
 PrEnemyMgr::Get6B218,0x0043E550,function
 PrComputeBoxBounds,0x0043E560,function
+th128::PlayerShotSlot::Tick,0x0043E870,function
 th128::DamageShot::CollectHit,0x0043EB20,function
 th128::SpawnPlayerShot,0x0043ED60,function
 th128::FirePlayerChargeShots,0x0043F160,function

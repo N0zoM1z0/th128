@@ -14,6 +14,48 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## The second ANM view caller is an exact player-shot tick
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `PlayerShotSlot::Tick` (`0x0043E870`):
+match the complete **688 B** and **25 fields**, including ten verified
+literal payloads and all three cookie checks. The shot definition supplies
+an optional update callback; the real motion helpers move the shot before
+the primary VM lookup. The routine tests the old sprite corners before
+publishing both VM positions, then updates the primary angle and age.
+The EDI receiver and the plain return match without a calling-convention
+annotation. No registered entry xref was found; the source identity and
+reason the original retains this body remain provisional.
+
+Binding the live motion member once keeps ESI for the motion and EBX for
+the VM. Handling the missing secondary VM first moves the positive position
+copy out of line and shrinks **696 B to 688 B**, with eight ordinary bytes
+left. Rejecting the original outside comparisons individually (rather than
+negating a positive interior test) restores the x87 status masks and
+branches, including their unordered-input behavior. Reading the angle and
+lower Y bound directly from the shot restores their EDI operands.
+[Canonical replay](../.analysis/anm-update-g255/shot-canonical.json) ·
+[Target extent](../.analysis/anm-update-g254/view-other-caller.txt) ·
+[Source and field controls](../.analysis/anm-update-g255/shot-proof.log).
+
+Rooting both real view-dispatch callers in the same private cohort grows
+Mode0 from **1,107 to 1,209 B**; its three fields match, but 44 ordinary
+bytes still differ. Mode23 stays **1,020 B / 34 differences**. The exact
+Mode1, dispatcher and normalization support bodies still match; the
+complete Update, all 460 bindings, both tables and opcode 98 are unchanged.
+This is evidence about the caller cohort, not new credit for its support
+functions. The directly called `CoreMotionState::StepPosition` in this
+link also gains the target's local 64-byte alignment and `0x3C` frame. It
+is **404/398 B**: the six-byte surplus is entirely in the linear section;
+the elliptic section has the target width but uses different scratch homes.
+Preserve the separate switch/loop in `UpdatePlayerSharedSystem`; it is not
+just a call to the recovered tick.
+The header addition required two existing contexts: the **32 B**
+`ShotBurstOffset::FromPolar` still passes strict comparison, and the shot
+emit, cadence, burst and shared-loop owners remain frontiers.
+[Cohort comparison](../.analysis/anm-update-g255/cohort-proof.log) ·
+[StepPosition pair](../.analysis/anm-update-g255/shot-motion-pair.log) ·
+[Scoped polar replay](../.analysis/anm-update-g255/shot-scope-polar.json).
+
 ## Three-float corner rows close ANM opcode 98
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): keep
