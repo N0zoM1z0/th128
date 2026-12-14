@@ -36,7 +36,9 @@ scripts/repo-python scripts/build-match-unit.py --unit enemy-extension-dispatch
 ```
 
 For source changes, compare the whole affected owner (including tables and
-fields) and known exact consumers of changed inputs. On `replay-exact-units.py`,
+fields) and known exact consumers of changed inputs. Dispatch now has its
+own output directory; rebuilding it does not refresh the six exact sibling
+receipts in `EnemyExtension` after a source edit. On `replay-exact-units.py`,
 `--source` selects primary owners only; name support/header consumers with
 `--unit`. Omitting both selectors requests all exact units. An extent/field
 failure after a valid receipt is a codegen diagnostic; a stale receipt is

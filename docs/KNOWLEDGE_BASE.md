@@ -4103,14 +4103,28 @@ recipe stays in `EnemyExtension`.
 
 The **74/79 B** support factory still takes type in EDI, keeps priority
 on the stack and drops the zero argument (`RET 0x10` vs `0x14`). The
-dynamic factory probe can recover the correct register role and `RET
-0x14`, but has a 57 B Dispatch arm and loses 227 positioned fields
-relative to the five-real-caller link. Adding the inlined bomb path as
-an actual factory call keeps type in EDI and also regresses the owner.
-The exhaustive Dispatch comparison still fails; no full-function credit.
+dynamic factory probe reproduces the complete **79 B / three-field**
+factory and **400 B / 37-field** `Start` as support-owned copies. Its
+draw-priority EDI contract is therefore a usable caller diagnostic. But
+its `0x1A1` is 57 B: the first getter result goes through ESI, and the
+zero and first result are pushed only after the second getter. The
+push is already late on entry to register allocation; the final
+scheduler leaves the getter/push order unchanged. The traced links
+reproduce both controls. The dynamic link loses 227 positioned fields
+relative to the five-real-caller link. Adding
+the inlined bomb path as an actual factory call keeps type in EDI and
+also regresses the owner. Moving the priority parameter first, with
+matching declarations and real callers, positions one more getter in
+`0x1A1` but still gives the 74 B factory with type in EDI. Reordering
+`Start` along with the factory does not change that result. No prototype
+change is retained. The exhaustive Dispatch comparison still fails;
+no full-function credit.
 [Attested caller list](../.analysis/enemy-dispatch-g248/screen-factory-xrefs.tsv) ·
 [Cold owner and six exact siblings](../.analysis/enemy-dispatch-g248/cold-screen-proof.log) ·
-[Factory controls](../.analysis/enemy-dispatch-g248/screen.log).
+[Factory controls](../.analysis/enemy-dispatch-g248/screen.log) ·
+[Support-copy bindings](../.analysis/enemy-dispatch-g248/probe-factory-proof.log) ·
+[Argument tuples](../.analysis/enemy-dispatch-g248/screen-tuple-check.log) ·
+[Priority-first control](../.analysis/enemy-dispatch-g248/order-0s.log).
 
 ## The menu UI-tail path keeps all four `CreateVm` stack words live
 
@@ -31238,6 +31252,10 @@ the script inline leave the same 211 B arm; an explicit ID word or
 copy makes it 213 B. For `0x1AB`, an explicit fastcall declaration does
 not recover the target's early pushes; naming a ratio helper inside the
 argument expression gives the same 80 B caller as the maintained form.
+Constructing the gauge cell directly in the argument expression still
+produces the 77 B caller with late pushes. A memberwise copy constructor
+raises it to 79 B without positioning the getters.
+[Gauge construction controls](../.analysis/enemy-dispatch-g248/gauge-retry.log).
 For `0x25A`, putting the selected-row predicate inline emits the same arm
 as the helper, and value-initializing the packet loses the suffix.
 
