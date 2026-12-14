@@ -627,6 +627,49 @@ ten ordinary matches and is not retained.
 [Geometry controls](../.analysis/anm-update-g230/ring-uv-left-score.log) ·
 [Opcode controls](../.analysis/anm-update-g230/cohort.log).
 
+### ANM's mirror snapshot restores both 49-byte arms and a positioned plateau
+
+JP v1.00a / VC10 RTM `/GL`, `anm-vm-update-frame` (`0x00459D90`):
+build a snapshot `{ unsigned flags; double scale; }` in each mirror
+opcode, then publish its flags before the rounded scale. Both **49 B**
+arms now agree after rebasing their `-1.0` field and common fetch jump;
+the old return-flags helper reversed the stores. The mirror arms still
+start 159 B late. Alone the snapshot moves everything after them two
+bytes earlier, dropping the full-owner field count to 138 positioned.
+
+Capture opcode 101's indirect-count bit before publishing its geometry
+mode. It becomes **87 B**, restoring the entry to 114 and the exact
+**1,868 B / 51-field** interval `+0x0F05..+0x1651`, including raw
+internal branches. The operand read in 101 still differs. Widen both
+inputs in opcodes 9/13 and bind the widened Z-rotation rate, X-scale
+velocity, world Y, left U scroll and scaled clock rate. This restores
+all changes to the previously matched tail, including the x87 load order.
+The cold **13,604 B** owner is now **330/460 positioned fields** and
+**82/116 + 4/4 positioned destinations**, with all 338 external bindings
+retained. The prefix through `+0x538` and the body `+0x1A29..+0x3344`
+retain full prior parity. Rewind is still displaced, but its 159 B
+chain now pairs all six fields and all four branches after rebasing;
+only the four cursor-register bytes differ. The canonical image changes
+only inside Update, with all 434 public addresses unchanged. **129**
+selected exact checks in **28** contexts pass; the Dispatch, Enemy Frame,
+Bullet EX, Line EX and Card Start diagnostics retain full parity. The
+strict owner remains a mismatch; no exact entry.
+[Cold proof](../.analysis/anm-update-g231/cold-proof.log) ·
+[Image delta](../.analysis/anm-update-g231/cold-image-delta.log) ·
+[Cases and edges](../.analysis/anm-update-g231/cold-cases.log) ·
+[Literal](../.analysis/anm-update-g231/mirror-literal.log) ·
+[Scope and peers](../.analysis/anm-update-g231/scoped.log) ·
+[Other linked peers](../.analysis/anm-update-g231/extras.log) ·
+[Direct cold replay](../.analysis/anm-update-g231/direct.log) ·
+[Clock controls](../.analysis/anm-update-g231/clock-delta.log).
+
+Separate rewind-layout controls put the genuine hold block in four
+places inside the switch without changing a byte or binding. Moving the
+scan before the loop instead puts rewind at `+0xE21` and completion at
+`+0x2771` in a 13,572 B owner, as when moving rewind below the loop.
+Deferring completion through a local status word does not recover its
+position. [Compared entries](../.analysis/anm-update-g231/entry-parity.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):

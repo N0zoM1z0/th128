@@ -1727,16 +1727,23 @@ AnmVmUpdateConditionalBranch:
     }
 
     case 61:
-        flags ^= 0x400U;
-        flags |= 8U;
-        scaleX *= -1.0f;
+    {
+        // Publish the mirrored flags before rounding the reflected scale.
+        struct Reflection { unsigned int flags; double scale; };
+        const Reflection reflected = { (flags ^ 0x400U) | 8U, (double)scaleX * -1.0 };
+        flags = reflected.flags;
+        scaleX = (float)reflected.scale;
         break;
+    }
 
     case 62:
-        flags ^= 0x800U;
-        flags |= 8U;
-        scaleY *= -1.0f;
+    {
+        struct Reflection { unsigned int flags; double scale; };
+        const Reflection reflected = { (flags ^ 0x800U) | 8U, (double)scaleY * -1.0 };
+        flags = reflected.flags;
+        scaleY = (float)reflected.scale;
         break;
+    }
 
     case 49:
     {
@@ -2100,8 +2107,11 @@ AnmVmUpdateConditionalBranch:
 
     case 101:
     {
+        const AnmVmInstructionHeader &op = *instruction;
+        const bool indirect = (op.flags & 1U) != 0;
         flags = (flags & 0xEDFFFFFFU) | 0x0D000000U;
-        const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
+        const int operand = ReadInstructionInteger(&op, 8);
+        const int vertexCount = indirect ? ResolveIntegerOperand(operand) : operand;
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         goto AnmVmUpdateLateAdvance;
     }
@@ -2293,8 +2303,9 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
-        const float current = *floatDestination;
-        *floatDestination = current + operand;
+        const double &input = (double)operand;
+        const double &current = (double)*floatDestination;
+        *floatDestination = (float)(current + input);
         goto AnmVmUpdateLateAdvance;
     }
 
@@ -2328,8 +2339,9 @@ AnmVmUpdateWriteEffectCount:
         const AnmVmFloatUpdateOperands &op = *reinterpret_cast<const AnmVmFloatUpdateOperands *>(instruction);
         const float operand = (op.header.flags & 2U) != 0 ? ResolveFloatOperand(op.value) : op.value;
         floatDestination = FloatDestination(*this, instruction);
-        const float current = *floatDestination;
-        *floatDestination = current * operand;
+        const double &input = (double)operand;
+        const double &current = (double)*floatDestination;
+        *floatDestination = (float)(current * input);
         goto AnmVmUpdateLateAdvance;
     }
 
@@ -2531,8 +2543,8 @@ AnmVmUpdateAfterScript:
 
         if (scriptVector.z != 0.0f)
         {
-            unknown02C = AddAngles(
-                unknown02C, g_TimeScale * scriptVector.z);
+            const double &rate = (double)g_TimeScale;
+            unknown02C = AddAngles(unknown02C, (float)(rate * scriptVector.z));
             flags |= 4U;
         }
 
@@ -2545,7 +2557,8 @@ AnmVmUpdateAfterScript:
 
         if (unknown050 != 0.0f)
         {
-            scaleX += unknown050 * g_TimeScale;
+            const double &scaleVelocity = (double)unknown050;
+            scaleX += scaleVelocity * g_TimeScale;
             flags |= 0x0CU;
         }
 
@@ -2574,7 +2587,8 @@ AnmVmUpdateAfterScript:
         if ((flags & 0x4000U) != 0)
         {
             position.x += g_AnmPositionOffset.x;
-            position.y += g_AnmPositionOffset.y;
+            const double &worldY = (double)position.y;
+            position.y = (float)(worldY + g_AnmPositionOffset.y);
             ZunVec3 &translated = position;
             translated.z += g_AnmPositionOffset.z;
         }
@@ -2776,8 +2790,8 @@ AnmVmUpdateAfterScript:
                 pairVertices[0].color = vertexColor;
                 pairVertices[0].reciprocalW = 1.0f;
                 {
-                    const float &leftU = textureRect[0][0];
-                    pairVertices[0].u = textureScrollX + leftU;
+                    const double &scrollU = (double)textureScrollX;
+                    pairVertices[0].u = (float)(scrollU + textureRect[0][0]);
                 }
                 pairVertices[0].v = v + textureScrollY;
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
@@ -2868,7 +2882,8 @@ AnmVmUpdateAfterScript:
                 {
                     pairVertices[0].color = vertexColor;
                     pairVertices[0].reciprocalW = 1.0f;
-                    pairVertices[0].u = textureRect[0][0] + textureScrollX;
+                    const double &scrollU = (double)textureScrollX;
+                    pairVertices[0].u = (float)(scrollU + textureRect[0][0]);
                     pairVertices[0].v = textureScrollY + v;
                     pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                     {
@@ -2922,7 +2937,8 @@ AnmVmUpdateAfterScript:
     }
     else
     {
-        timer070.currentF += *timer070.gameSpeed;
+        const double &rate = (double)*timer070.gameSpeed;
+        timer070.currentF += rate;
         // Preserve VC10's __ftol2_sse conversion and its runtime rounding mode.
         timer070.current = (int)timer070.currentF;
     }

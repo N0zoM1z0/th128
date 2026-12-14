@@ -46,28 +46,26 @@ not. The linked comparator emits JSON on completion without `--json`.
 
 ### `AnmVm::Update` (`anm-vm-update-frame`, `0x00459D90`)
 
-`c667984` closes the **1,283 B / 23-field** scroll and world-position window
-`+0x2885..+0x2D88`. Cold owner: **13,604/13,604 B**, **258/460** positioned
-fields and **64/116 + 4/4** positioned switch entries. Only the first X
-multiply changes in the linked `.text`; ring, arc and timer matches stay
-intact. **129 selected exact checks / 28 contexts** passed; the strict
-whole-owner field gate still rejects Update.
-[Cold evidence and scoped commands](KNOWLEDGE_BASE.md#a-widened-x-scroll-rate-closes-the-1283-byte-anm-window).
+Cold owner: **13,604/13,604 B**, **330/460** positioned fields and
+**82/116 + 4/4** positioned switch entries. Both mirror arms match their
+**49 B** bodies after rebasing. The geometry-count read in opcode 101
+restores the later entry positions and the **1,868 B / 51-field** window
+`+0x0F05..+0x1651`. The earlier 738 B, 3,562 B and 1,283 B windows and
+late geometry retain parity. The strict field gate still rejects Update.
+[Cold evidence and controls](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau).
 
 Next solve rewind/hold placement: opcode 75 starts at candidate `+0x538`,
 target `+0xE66`; completion `-1/2` starts at `+0x5D7/+0x5DE` instead of
-`+0x538/+0x53F`. The 1,501 B plateau containing opcode 102 is 159 B late but
-already matches rebased. Moving completion below rewind shifts completion
-late rather than moving rewind. Moving rewind outside the switch destroys
-prefix placement and shrinks the owner; saving the instruction reference
-regresses the late arithmetic window. Source was not changed for these
-trials. The opcode 61/62 helper recovers both 49 B widths but reverses the
-flags/scale stores; the arc still swaps cursor/color registers. Preserve the
-738 B and 3,562 B positioned windows plus the recovered scroll and geometry.
-[Block entries](../.analysis/anm-update-g230/rewind-entries.log) ·
-[Layout controls](../.analysis/anm-update-g230/rewind-trial.log) ·
-[Rebased plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102) ·
-[Rewind schedule](KNOWLEDGE_BASE.md#the-shared-anm-script-advance-restores-the-rewinds-register-schedule).
+`+0x538/+0x53F`. All six fields and four edges of the 159 B rewind chain
+pair after rebasing, leaving four cursor-register bytes. Moving the hold
+inside the switch or giving completion its own exit does not move it.
+The 1,501 B plateau containing opcode 102 is still 159 B late. The paired
+widths of `113` (one byte long) and `67` (one byte short) are the next
+localized layout constraint; keep opcode 101's 87 B width and the arc tail
+while solving them.
+[Rewind controls](../.analysis/anm-update-g231/entry-parity.log) ·
+[Case widths](../.analysis/anm-update-g231/cold-cases.log) ·
+[Rebased plateaus](KNOWLEDGE_BASE.md#branch-local-resource-binding-closes-the-displaced-anm-opcode-102).
 
 ### `EnemyExtensionData::Dispatch` (`enemy-extension-dispatch`, `0x00417FF0`)
 
