@@ -30645,7 +30645,11 @@ accessor reaches 26 B by moving the read after the getter. For `0x103`,
 combining the precomputed `layer + 7` with an explicit result copy or
 standalone slot/finalizer does not free the delete pointer as needed: the
 arm grows to 215–217/210 B and leaves only two of nine fields positioned
-within it. [Pan and factory controls](../.analysis/enemy-dispatch-g221/pan-factory.log).
+within it. Explicitly sharing the exit across `0x103/10D/112` moves the
+finalizer into `0x112` instead of keeping it in `0x103`. Grouping layer,
+resource and script as one request keeps the same 211 B residual.
+[Pan and factory controls](../.analysis/enemy-dispatch-g221/pan-factory.log) ·
+[Shared exit and request controls](../.analysis/enemy-dispatch-g240/slot.log).
 
 #### The Dispatch caller and real RNG close the drop wrapper
 
@@ -31004,8 +31008,14 @@ EAX bodies and all four global-velocity fields, but restore the seven
 inter-setter and two post-setter receiver reloads. Both a free template
 and an `EmInterp2D` member template work with definitions in the provider
 TU. Ordinary out-of-line free functions produce the exact bodies but
-preserve the baseline caller byte-for-byte. The distinction is in the
-linked compiler context, not the copied data or the receiver's final ABI.
+preserve the baseline caller byte-for-byte. Read-only C2 stops explain
+why: all 14 ordinary calls consume register mask `0xC` in
+`LoAddCallScratchRegs`; the 14 member-template calls reach the same
+lookup with a null record and consume no mask. All nine receiver moves
+then survive the PreEncode wrapper (zero forwarded or unlinked). Both
+traced Dispatch owners retain every ordinary byte, field binding and main
+table entry of their untraced controls. This explains the compiler
+behavior in the two links, not the target's original declaration.
 
 With the `0x138/139` cone limit applied to `angle` in place, the private
 link positions six whole motion arms (`0x130`, `0x131`, `0x134`, `0x135`,
@@ -31016,12 +31026,17 @@ with **440/838** positioned fields and **89/155** positioned main entries.
 The remaining +16 B comes from the pan spill (+8), effect setup (+1), and
 card-loop alignment (+7). Passing X directly restores the 18,784 B
 extent but reads X after decoding the sound ID and leaves the late laser
-entries one byte off. The curve Y add order also regresses, so the
-template is not yet the maintained source or proof of original ownership.
+entries one byte off. Copying the sampled X by representation preserves
+the read order and restores curve Y, but leaves the 34 B pan arm and the
+16 B layout shift. The real screen factory alone overspecializes the
+caller to 50/55 B; adding the real Ending and Game Thread callers can get
+55 B but displaces `0x103/106` and adds two fields. Keep these private.
 [Template and ordinary controls](../.analysis/enemy-dispatch-g240/setter-contexts.log) ·
-[Member instantiation](../.analysis/enemy-dispatch-g240/member-overlay.log) ·
+[Scratch-mask trace](../.analysis/enemy-dispatch-g240/scratch-phase.log) and
+[owner parity](../.analysis/enemy-dispatch-g240/scratch-parity.log) ·
+[Receiver survival](../.analysis/enemy-dispatch-g240/reload-relocated.log) ·
 [Motion positions and exit proof](../.analysis/enemy-dispatch-g240/motion-proof.log) ·
-[Pan and peer widths](../.analysis/enemy-dispatch-g240/motion-balance.log).
+[Pan and curve proof](../.analysis/enemy-dispatch-g240/pan-proof.log).
 
 ### Card activation matches the timer and first name-copy window
 
