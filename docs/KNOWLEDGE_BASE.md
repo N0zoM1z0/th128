@@ -13673,6 +13673,16 @@ anchor in the private link. Keep the prior field and store wins.
 [Load and allocation trace](../.analysis/player-options-g271/mixed-roles.log) ·
 [Real CRT control](../.analysis/player-options-g271/real-ftol-windows.log).
 
+The earlier selected-Y-reference form localizes the remaining arithmetic
+choice further. At `GlobalOptimize` entry, both case 0 and the matching
+case 3 still carry two memory terms in the Y add. At exit, case 0 has
+materialized player Y (`+0xEDC`), but case 3 has materialized offset Y
+(`+4` from its selected pair). The order survives `Opeq` and register
+allocation. In contrast, the mixed pair chooses offset Y in case 0 but
+loads it too early for ECX reuse. Neither moving the offset and current
+locals across the switch nor publishing each axis directly recovers
+both choices. [Operand-role proof](../.analysis/player-options-g271/y-roles-proof.log).
+
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
 binds its script and registers at the world-list head. Its resource is ECX,
