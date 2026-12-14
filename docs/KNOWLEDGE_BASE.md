@@ -1276,6 +1276,29 @@ baseline.
 [Loop exits](../.analysis/anm-update-g266/loop-exits.log) ·
 [Arc controls](../.analysis/anm-update-g266/arc-entry.log).
 
+The moving loop's end block **is the rewind call** (stock block 361 in
+pass 6). Hold, completion and the opcode-102 fallback are outside that
+loop. `continue` adds a separate loop first, whose end is again the
+rewind call; in the later `LgBuildLoopGraph` invocation the rewind is
+inside but no longer the end. Giving opcodes 72, 65, 70, 71 or 87 their
+own backedge moves the selected opcode just after the early rewind,
+not the rewind with its late neighbors. Sharing the advance instead
+matches the rebased **59 B** rewind arm including its two callees and
+fetch edge, but puts the **100 B** hold path before completion. Moving
+or splitting the hold labels does not change that layout. Passing a
+hold result across the interpreter boundary loses positioned fields.
+[Loop membership](../.analysis/anm-update-g266/compaction-members.log) ·
+[Later backedges](../.analysis/anm-update-g266/later-backedge.log) ·
+[Shared advance](../.analysis/anm-update-g266/wait-hold-shared-score.log).
+
+Both 61 B timer setters match in the same primary Update image after
+replaying their respective time-scale fields. The remaining wait
+residuals are caller-side: outgoing 20-byte value staging and the cursor
+register. Borrowing, copying, or packing the saved timer does not close
+them. Keep the real providers.
+[Same-image timer proof](../.analysis/anm-update-g266/wait-provider-proof.log) ·
+[Wait-copy controls](../.analysis/anm-update-g266/mode-wait-parity-score.log).
+
 A compound update of the rewind cursor retains the full extent and
 field inventory but leaves only 65 positioned fields. A named cursor,
 local explicit advance, and float tick local are neutral. Reversing the
