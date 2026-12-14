@@ -13697,6 +13697,31 @@ no exact row was added.
 [Scoped consumers](../.analysis/player-options-g271/cold-consumers.log) ·
 [Dispatch parity](../.analysis/player-options-g271/dispatch-peer.log).
 
+### Inlining the complete option arm restores the X-before-Y schedule
+
+JP v1.00a / VC10 RTM `/GL`, `player-options-rebuild` (`0x0043D380`): share
+an inline script-index template for offset conversion, position publication
+and VM creation in cases 0, 1, 3, 4 and 5. Pass the caller's focused-Y
+reference; keep case 2's whole-offset copy. The cold primary contribution
+matches **2,168 B / 68 fields / zero differences**, including all 12 table
+entries and both verified uses of binary64 `128.0`. The same-image indicator
+creator still matches **175 B / 11 fields**.
+
+The key control was the scope of inlining, not another expression rewrite.
+Moving only the conversion into a helper leaves the original seven-byte
+residuals in cases 0 and 1. Moving the whole early arms closes both, but
+changes the leading Y operand in the next unfactored scalar arm: using the
+helper in 0–1 leaves 13 differences in case 3, adding case 3 shifts them to
+case 4, and adding case 4 shifts them to case 5. Factoring all five scalar
+arms eliminates that residual without changing case 2, whose copied pair
+retains its own allocation. Passing the focused Y by writing the indexed
+member inside the helper instead shifts 12 conversion call fields.
+[Case controls](../.analysis/player-options-g271/whole-arm-tail.log) ·
+[Cold primary](../.analysis/player-options-g271/whole-arm-cold-primary.json) ·
+[Literal and indicator proof](../.analysis/player-options-g271/whole-arm-cold-literals.log).
+
+### Earlier resource and caller controls
+
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
 binds its script and registers at the world-list head. Its resource is ECX,
