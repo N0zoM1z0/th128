@@ -1215,6 +1215,19 @@ with `continue`, the pass-6 head changes and the repeated exit-block
 moves happen in pass 8. These are earlier than pre-lowering. The trace
 locates the changing loop structure, not yet the original source form.
 
+Joining the move trace to the pre-lowering tuple snapshot identifies
+that recurring block as a **trampoline to the shared cursor advance**, not
+rewind, hold or completion itself. Both variants still have 79 `OPGOTO`
+predecessors to the advance label: load instruction size at `+2`, update
+the VM cursor at `+0x424`, and jump back. In the cold binary, all **13**
+direct branches to the shared advance at `+0x27AF` match the target's
+positions and mnemonics. The **95** direct branches to fetch at `+0x8A`
+also retain their per-arm counts even where displaced. Keep these routes;
+changing which opcodes reach the shared advance is not needed to explain
+the observed layout difference.
+[Trampoline identity](../.analysis/anm-update-g266/advance-move-proof.log) ·
+[Cold direct-edge census](../.analysis/anm-update-g266/advance-edges-proof.log).
+
 A compound update of the rewind cursor retains the full extent and
 field inventory but leaves only 65 positioned fields. A named cursor,
 local explicit advance, and float tick local are neutral. Reversing the
