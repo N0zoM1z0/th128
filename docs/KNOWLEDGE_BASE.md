@@ -13560,13 +13560,22 @@ factory calls instead of six. Capture the computed fixed-point position as
 one pair, then publish it to the current and previous positions. Together
 these changes restore **2,168 B**, the target `AND ESP,-8` and `0x40`
 frame, and all **68** observed fields. Publishing two named scalars instead
-emits 2,084 B without that frame.
+emits 2,084 B without that frame. A pair-only A/B trace (no row-reference
+change) sets node bit `0x80000` and summary bit `4` **before**
+`CgHoistForceAlign`, where the scalar stores set neither. Stack alignment
+enters at 8 versus 0; both leave `StkSetStackAlignment` at 4. The graph
+bit thus distinguishes the two prologues even though the local exit value
+is the same. The traced images reproduce the full rebuild and indicator
+bodies and their fields.
+[Scalar and reference traces](../.analysis/player-options-g269/trace.log) ·
+[Pair-only trace](../.analysis/player-options-g269/trace-pair-only.log).
 
 Binding the initial character and shot type by reference fixes the two
 root fields and the SIB, restoring the **223 B** entry through `+0xDF`.
 The **209 B** indicator switch and continuation (`+0xF3..+0x1C4`), its six
-owned destinations, and the **71 B** epilogue at `+0x801` also match. All
-these windows include their address fields. The binary64 `128.0` payload
+owned destinations, and the **264 B** stop-loop body and epilogue
+(`+0x740..+0x848`) also match. All these windows include their address
+fields. The binary64 `128.0` payload
 matches. The full candidate has **25 positioned code fields and 7/12
 positioned destinations**. Strict replay still rejects displaced fields;
 `player-indicator-create` remains 175 B / 11 fields with zero differences
@@ -13583,7 +13592,7 @@ its complete body, all 838 field identities and tables.
 [Canonical pair](../.analysis/player-options-g269/canonical-pair.log) ·
 [Inline and pair controls](../.analysis/player-options-g269/position.log) ·
 [Named row controls](../.analysis/player-options-g269/row.log) ·
-[Window and literal proof](../.analysis/player-options-g269/selector-ref-windows.log) ·
+[Window and literal proof](../.analysis/player-options-g269/selector-ref-tail.log) ·
 [Cursor controls](../.analysis/player-options-g269/cursor.log) ·
 [Dispatch peer](../.analysis/player-options-g269/dispatch-peer-ref.log).
 
