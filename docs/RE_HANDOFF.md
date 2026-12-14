@@ -136,9 +136,10 @@ higher-rank stack operands left in `0x1B4`. Sharing with `0x115/116` can
 fix those operands but folds `0x11B`'s destination call. The common return
 and `0x104/1F5/25B/266` remain positioned and match. A fresh VM binding
 in `0x111` closes that arm and `0x106` in place (**383 B / 19 fields**).
-It also reverses the fixed-origin Z add inputs in `0x263` (four bytes);
-all other ordinary changes are improvements. Keep both animation arms
-and restore the curve's operand order.
+Sequential fixed-origin point construction with a widened offset Z read
+also closes the curve arm `0x263` in place (**422 B / five fields**),
+without changing any other ordinary bytes, fields, or table entries.
+[Cold curve proof](../.analysis/enemy-dispatch-g272/curve-cold-proof.log).
 
 Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
 ratio staged after the column getter. Its two surplus bytes shift the

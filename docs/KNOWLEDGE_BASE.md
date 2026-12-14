@@ -32397,6 +32397,33 @@ as the helper, and value-initializing the packet loses the suffix.
 [Joint controls](../.analysis/enemy-dispatch-g246/paired.log) ·
 [Line controls](../.analysis/enemy-dispatch-g246/line-cohort-score.log).
 
+#### Sequential point construction closes Dispatch's curve arm
+
+JP TH128 v1.00a / VC10 RTM `/GL`: in `EnemyExtensionData::Dispatch`
+(`0x00417FF0`), the fixed-origin curve builder now assigns X and Y before
+binding the offset Z as `const double &` and narrowing the sum into
+`point.z`. This keeps the target's three binary32 stores and changes only
+the two Z load/add displacements (`+0x3B0F/10`, `+0x3B15/16` in Dispatch).
+The complete `0x263` arm at `+0x3A83` matches **422 B / five fields**,
+including the widened `0.9f` threshold's literal payload. The cold
+primary keeps all 838 field identities and both table levels fixed,
+with no ordinary losses elsewhere. Whole Dispatch is still a frontier.
+
+With an aggregate initializer the same widened reference hoists the Z
+load ahead of X/Y and loses 29 previously matching bytes. Separate X/Y
+values without field assignments do not prevent that motion. Widening
+origin instead of offset after assigning X and Y is byte-identical to
+baseline. A compound assignment control leaves the curve mismatch and
+also loses 12 bytes in `0x13C`.
+
+All 12 affected exact units pass cold replay. Substituting the new
+Dispatch object into the saved Bullet EX and player-bullet sweep links
+preserves their complete normalized owners and their nine and one
+remaining ordinary differences, respectively.
+[Cold curve proof](../.analysis/enemy-dispatch-g272/curve-cold-proof.log) ·
+[Scoped exact replay](../.analysis/enemy-dispatch-g272/curve-consumers.log) ·
+[Whole-owner control deltas](../.analysis/enemy-dispatch-g272/curve-xyz-delta.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

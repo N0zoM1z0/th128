@@ -574,7 +574,11 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const float x = offset.x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
-        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
+        EnemyShooterPosition point;
+        point.x = x;
+        point.y = offset.y + origin.y;
+        const double &offsetZ = offset.z;
+        point.z = static_cast<float>(offsetZ + origin.z);
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
     }
