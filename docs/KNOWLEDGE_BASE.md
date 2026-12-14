@@ -1354,10 +1354,18 @@ The parent's X sum at `+0x2E34` belongs to geometry **mode 9**, not the
 subsequent 13/14 switch. Binding the alternate X as a binary64 input in
 that block restores both parent-add bytes, with 354 positions and 98/107
 unchanged. In the 101-exact control the two strip writes still commute
-their X operands around stack reservation. In the earlier raw-count
-control the strip returns to the maintained bytes; its 28 lost ordinary
-bytes are confined to the already nonexact 113/84 arms. Do not repeat
-13/14 operand variants for these mode-9 differences.
+their X operands around stack reservation. In the earlier raw-count control the strip returns to the prior maintained
+bytes. Do not repeat 13/14 operand variants for these mode-9 differences.
+The cold primary owner now retains that control: **13,604 B**, **330 →
+354/460** positioned fields and **82 → 87/116 + 4/4** destinations. Opcode
+107 matches **124 B / four fields** at `+0x1786`; opcode 98 and the protected
+interpreter and geometry windows retain parity. Of the ordinary changes,
+457 bytes reach the target and the 28 losses are confined to the already
+nonexact 113/84 arms. Opcode 101 itself is not exact in this decision.
+All **183 scoped exact owners** and seven frontier peers pass across
+74 affected contexts. The whole Update still fails the strict field gate.
+[Cold primary proof](../.analysis/anm-update-g257/ring-canonical-proof.log) ·
+[Scope](../.analysis/anm-update-g257/ring-scope-resume.log) ·
 [Mode-9 comparison](../.analysis/anm-update-g257/ring-proof.log) ·
 [Target/candidate x87 pairs](../.analysis/anm-update-g257/arc-coupling.log).
 

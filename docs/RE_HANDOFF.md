@@ -48,8 +48,9 @@ not. The linked comparator emits JSON on completion without `--json`.
 
 ### `AnmVm::Update` (`anm-vm-update-frame`, `0x00459D90`)
 
-Cold owner: **13,604/13,604 B**, **330/460** positioned fields and
-**82/116 + 4/4** positioned switch entries. Both mirror arms match their
+Cold owner: **13,604/13,604 B**, **354/460** positioned fields and
+**87/116 + 4/4** positioned switch entries. Opcode 107 matches its
+**124 B / four fields** in place. Both mirror arms match their
 **49 B** bodies after rebasing. The geometry-count read in opcode 101
 restores the later entry positions and the **1,868 B / 51-field** window
 `+0x0F05..+0x1651`. The earlier 738 B, 3,562 B and 1,283 B windows and
@@ -86,18 +87,16 @@ target `+0xE66`; completion `-1/2` starts at `+0x5D7/+0x5DE` instead of
 `+0x538/+0x53F`. All six fields and four edges of the 159 B rewind chain
 pair after rebasing, leaving four cursor-register bytes. Moving the hold
 inside the switch or giving completion its own exit does not move it.
-The 1,501 B plateau containing opcode 102 is still 159 B late. Direct
-`viewTransition` member stores privately close opcode 113 (**173 B / six
-fields**) and position 60. Keep that source shape as a probe, not a
-maintained change: 67's EAX update is still one byte short and pulls the
-later plateau forward. An endpoint bit copy plus the early raw count read
-in 84 reaches **354/460** positioned fields and closes the 124 B opcode 107
-privately while preserving exact 98. It still regresses 113, 84's count
-schedule and the arc parent-X add, so it is not maintained. A follow-up
-puts opcode 101's **87 B / two calls** in place at `+0x19D2` but moves
-its previous byte-mask schedule into 84 and regresses 41 ordinary bytes
-across the owner. [Count-allocation controls](KNOWLEDGE_BASE.md#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link).
-[Paired control](../.analysis/anm-update-g255/private-plateau-proof.log) ·
+The 1,501 B plateau containing opcode 102 is still 159 B late. The
+maintained endpoint copy and count snapshot position 113, 60, 67 and
+107 without losing any positioned field. A binary64 input reference
+in geometry mode 9 preserves the prior strip bytes. The 28 lost ordinary
+bytes are confined to the already nonexact 113/84 arms. Direct float
+stores privately close 113 but leave 67 one byte short; the newer
+101-exact control regresses the mode-9 strip instead. Do not replace the
+current plateau with either control.
+[Cold plateau proof](../.analysis/anm-update-g257/ring-canonical-proof.log) ·
+[Count-allocation controls](KNOWLEDGE_BASE.md#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link) ·
 [113 probe and 67 constraint](KNOWLEDGE_BASE.md#direct-view-transition-stores-free-ebx-and-close-opcode-113-privately).
 [Rewind controls](../.analysis/anm-update-g231/entry-parity.log) ·
 [Case widths](../.analysis/anm-update-g231/cold-cases.log) ·

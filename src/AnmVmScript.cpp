@@ -2005,14 +2005,13 @@ AnmVmUpdateConditionalBranch:
         goal[0] = NormalizeAngle(input);
         origin[0] = NormalizeAngle(unknown02C);
         tangent[0] = NormalizeAngle(0.0f);
-        AnmVmScalarTransition &transition = viewTransition;
-        transition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
-        transition.values[2] = tangent[0];
-        transition.values[3] = tangent[0];
-        transition.mode = op.mode;
-        transition.values[0] = origin[0];
-        transition.values[1] = goal[0];
-        ResetViewTransitionTimer(&transition);
+        viewTransition.duration = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration;
+        viewTransition.values[2] = tangent[0];
+        viewTransition.values[3] = tangent[0];
+        viewTransition.mode = op.mode;
+        viewTransition.values[0] = origin[0];
+        memcpy(&viewTransition.values[1], goal, sizeof(goal));
+        ResetViewTransitionTimer(&viewTransition);
         flags |= 4U;
         goto AnmVmUpdateLateAdvance;
     }
@@ -2098,8 +2097,9 @@ AnmVmUpdateConditionalBranch:
 
     case 84:
     {
+        const int count = ReadInstructionInteger(instruction, 8);
         flags = (flags & 0xE9FFFFFFU) | 0x09000000U;
-        const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
+        const int vertexCount = (instruction->flags & 1U) != 0 ? ResolveIntegerOperand(count) : count;
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         goto AnmVmUpdateLateAdvance;
     }
@@ -2761,8 +2761,9 @@ AnmVmUpdateAfterScript:
             const ZunVec3 &base = parent->position;
             const ZunVec3 &alternate = parent->alternatePosition;
             const ZunVec3 &secondary = parent->secondaryPosition;
+            const double &alternateX = (double)parent->alternatePosition.x;
             const ZunVec3 parentOffset = {
-                parent->alternatePosition.x + parent->secondaryPosition.x,
+                (float)(alternateX + parent->secondaryPosition.x),
                 secondary.y + alternate.y,
                 secondary.z + alternate.z
             };
