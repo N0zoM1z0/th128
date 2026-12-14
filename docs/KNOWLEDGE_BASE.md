@@ -375,6 +375,15 @@ strict Update comparison still rejects the extent.
 [Cold proof](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-cold-proof.txt) ·
 [Scoped replay](../.analysis/anm-interpreter-dispatch/wait-layout-next/texture-order-scope.log).
 
+On the later 13,604 B / 354-position owner, 93's two residual bytes
+select the mode register (ECX instead of EDX); 94's eight exchange its
+mode store and origin `FSTP`. Publishing Y mode before origin in C++
+keeps overall width but leaves only 156 fields positioned. Binding X's
+origin by reference keeps both tables while losing 20 matching bytes in
+the X arm and the geometry strip. Keep the distinct maintained forms.
+[Positioned target comparison](../.analysis/anm-update-g259/cases.log) ·
+[Current relink controls](../.analysis/anm-update-g259/uv-score.log).
+
 The same order error also occurred in 58/79 and 113. The selected 58/113
 shape restores 58's integer goal before its duration and 113's floating
 goal plus three angle normalizations before its duration. 58 is **79/79 B**
@@ -31859,6 +31868,20 @@ copy cursor; it gains eight ordinary bytes and loses six. Keep `strcpy`
 and the 62-position baseline.
 [C2 phase order](../.analysis/enemy-dispatch-g258/card-schedule.log) ·
 [Tracked-position and copy controls](../.analysis/enemy-dispatch-g258/card-copy.log).
+
+In the separate Dispatch owner, binding `hp.hp` by reference before
+setting the active-card flag restores the flag-before-load order.
+`0x1A6` keeps 207 B and all seven fields, with **13 → 5** ordinary
+residuals. The remaining bytes select the name-pointer register and the
+raw-HP multiply destination. Across all 18,784 B and 838 bindings the
+only other changes are four lost Y-add operand bytes in the already
+nonexact `0x263` fixed-origin branch. Naming or commuting that Y sum does
+not recover the four bytes; an earlier raw Y read shortens the curve case
+and displaces later fields. Keep this control private pending a form
+that preserves the curve window.
+[Paired instructions](../.analysis/enemy-dispatch-g258/card-hp-pair.log) ·
+[Whole-owner delta](../.analysis/enemy-dispatch-g258/card-dispatch-deltas.log) ·
+[Balance controls](../.analysis/enemy-dispatch-g258/card-hp-final.log).
 
 ### CallSub separates the popped payload from the decoded argument
 
