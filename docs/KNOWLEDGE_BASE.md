@@ -52,6 +52,24 @@ tables (763 positioned fields and 139/155 positioned switch destinations).
 [Scoped replay](../.analysis/core-motion-g261/strict.log) ·
 [Dispatch delta](../.analysis/core-motion-g261/body-delta.log).
 
+## Player death duplicates both ANM stop expansions
+
+TH128 JP v1.00a / VC10 RTM `/GL`: `PlayerUpdateState::HandleDeath`
+(`0x0043CDD0`, 737 B) has one direct caller at `0x0043B84E`. The routine
+updates the two gauges and protection timers, binds script zero, then
+clears eight option states and interrupts each option's two ANM IDs.
+Each interrupt includes its own world/UI lookup and child traversal.
+A real outlined `StopVmById` gives a **401 B** private primary and ordinary
+`inline` gives **404 B**. Expanding both inline lookups/stops gives
+**751 B with 18 decoded fields**, including four indirect callbacks as in
+the target. This is still a frontier: target EAX enters via ESI, while the
+private caller supplies EBX; `BindVmScript` is also still opaque in that
+control. Work on those interfaces before tuning the loop cursor. The
+private source is not maintained and carries no exact credit.
+[Attested extent and references](../.analysis/core-motion-g261/player-death-span.txt) ·
+[Outlined sizes](../.analysis/core-motion-g261/player-death-provider.log) ·
+[Expanded body](../.analysis/core-motion-g261/expanded-stop.asm).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
