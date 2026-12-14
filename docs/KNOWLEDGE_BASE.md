@@ -19616,6 +19616,42 @@ shape is retained.
 [Paired lanes](../.analysis/bullet-ex-g260/save-yz.log) ·
 [Complete motion controls](../.analysis/bullet-ex-g260/save-complete.log).
 
+#### The saved-position registers are already right before scheduling
+
+JP 1.00a / VC10 RTM `/GL`, `BulletFrameOwner::ProcessExInstructions`
+(`0x00409A90`): a cold rebuild after the Dispatch curve change preserves
+**3,680 B / 85 positioned fields / nine residual bytes**. For `0x800000`,
+allocation exits with loads **Z→EAX, X→ECX, Y→EDX**. All three registers
+agree with the target, but scheduling issues **X, Z, Y** instead of
+**X, Y, Z**. With Y/X/Z source capture, scheduling issues X/Y/Z, but
+allocation trades Y's and Z's registers and the two stores are now
+wrong. Both traced links reproduce their complete untraced owners and
+bindings. Keep the baseline allocation and investigate the scheduler
+edges around the three x87 pops instead of swapping the source reads.
+Earlier heading/speed publication loses ordinary bytes, and borrowing the
+Y or Z lane does not uncouple the two effects.
+
+Consistent `__cdecl` and `__stdcall` declarations and definitions for
+the internally linked aim provider leave the same 102 B EAX body and
+the same nine EX residuals; binding the point lvalue additionally loses
+four previously correct move bytes. In the same pool link, widening
+volley's saved aim stores a real binary64 value and grows its body
+**140→146 B**, but still uses EBP-relative slots without `AND ESP,-8`.
+An opaque ECX aim edge does not align that widened frame either. Adding
+just the real line or curve caller to the pool link, separately or
+jointly, does align volley, but gives a **152 B** stack-argument body
+instead of **147 B / ESI**, and grows EX to **3,728 B**. Both added
+edges are verified direct calls. The frame and incoming ABI remain
+coupled; keep the current calling convention and binary32 cache.
+
+[Cold EX parity](../.analysis/bullet-ex-g274/cold-parity.log) ·
+[Allocation and scheduling parity](../.analysis/bullet-ex-g274/motion-phase-proof.log) ·
+[Publication order](../.analysis/bullet-ex-g274/motion-stages.log) ·
+[Source conventions](../.analysis/bullet-ex-g274/aim-source-convention.log) ·
+[Volley stack controls](../.analysis/bullet-ex-g274/volley-frames.log) ·
+[Line/curve caller controls](../.analysis/bullet-ex-g274/volley-caller-cohorts.log) ·
+[Direct edges](../.analysis/bullet-ex-g274/volley-real-edges.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
