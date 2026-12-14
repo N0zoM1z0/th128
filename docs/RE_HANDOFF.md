@@ -64,6 +64,9 @@ The dispatcher’s other direct caller, `player-shot-tick` (`0x0043E870`),
 is now exact (**688 B / 25 fields**). Linking both real callers recovers
 Mode0's 1,209 B extent but leaves 44 ordinary differences; it does not
 change Update. [Two-caller evidence](KNOWLEDGE_BASE.md#the-second-anm-view-caller-is-an-exact-player-shot-tick).
+The same shot link recovers `StepPosition`'s aligned frame. Its private
+**398 B** control has only the final **26 B** store schedule left, including
+one displaced literal field. [Motion control](KNOWLEDGE_BASE.md#the-real-shot-caller-isolates-steppositions-final-position-stores).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 

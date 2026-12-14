@@ -14,6 +14,33 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## The real shot caller isolates StepPosition's final position stores
+
+TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
+(`0x0046AE80`): the exact shot tick supplies a real caller that selects
+`AND ESP,-64` and the target `0x3C` local frame. The maintained source
+emits **404/398 B** in that link, with six extra bytes in the linear arm.
+Binding position and velocity as a pair and quantizing via a reference
+helper restores the early XYZ writes and the 398 B extent. Representing
+the orbital offset as a three-lane vector with the real zero Z operand
+also restores every shifted scratch home. The complete **135 B** linear
+arm now matches.
+
+The remaining **26 B at `+0x15F..+0x179`** are publication order. VC10
+stores X before finishing the Y expression and stores Y before adding
+the zero Z offset; the original stages both results longer. The zero
+literal field is three bytes late (`+0x175` versus `+0x172`); the other
+13 fields and all bytes outside this window match. The exact **688 B**
+shot tick remains unchanged in the best private links. Constructors,
+aggregate and bit-copy forms of the final vector do not fix the stores;
+a returned vector or a bound result reference can add a cookie and
+perturb the shot. Inlining `ApplyPosition` instead gives **406 B**.
+Making Step the primary object still fails the exhaustive field gate.
+No Step source or recipe change is maintained yet.
+[Three-lane proof](../.analysis/anm-update-g255/step-offset3-proof.log) ·
+[Publication controls](../.analysis/anm-update-g255/step-publish.log) ·
+[Primary-owner control](../.analysis/anm-update-g255/step-primary.log).
+
 ## The second ANM view caller is an exact player-shot tick
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `PlayerShotSlot::Tick` (`0x0043E870`):
