@@ -155,8 +155,7 @@ struct EmInterp2D
     void SetMode(int m);
     void SetStart(const EmVec2 *v);
     void SetEnd(const EmVec2 *v);
-    void SetVel0Global();
-    void SetVel1Global();
+    template<int lane> void SetInterpVelocity();
     void SetDuration(int d);
     void ResetTimer();
     int GetDuration();

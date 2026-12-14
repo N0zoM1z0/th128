@@ -39,7 +39,7 @@ extern "C" int __stdcall EnemyMgrMathHelpersProbe(
     EmNoOp41E450();
 
     ip->SetMode(a); ip->SetStart(v2b); ip->SetEnd(v2b);
-    ip->SetVel0Global(); ip->SetVel1Global();
+    ip->SetInterpVelocity<0>(); ip->SetInterpVelocity<1>();
     ip->SetDuration(a); ip->ResetTimer(); acc += ip->GetDuration(); ip->ClearDuration();
 
     EmVec2Sub(v2a, v2b, v2c);

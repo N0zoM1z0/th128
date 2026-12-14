@@ -1453,8 +1453,8 @@ case 0x14b:
             goal.x = (float)(goal.x + kTwoPi);
     }
     transition.duration = ReadEnemyIntArg(0, this);
-    transition.SetVel0Global();
-    transition.SetVel1Global();
+    transition.SetInterpVelocity<0>();
+    transition.SetInterpVelocity<1>();
     memcpy(&transition.start, &start, sizeof(start));
     memcpy(&transition.end, &goal, sizeof(goal));
     transition.ResetTimer();
@@ -1514,16 +1514,16 @@ case 0x137:
     }
 
     polar.duration = duration;
-    polar.SetVel0Global();
-    polar.SetVel1Global();
+    polar.SetInterpVelocity<0>();
+    polar.SetInterpVelocity<1>();
     polar.mode = mode;
     polar.start = polarStart;
     polar.end = polarEnd;
     polar.ResetTimer();
 
     orbit.duration = duration;
-    orbit.SetVel0Global();
-    orbit.SetVel1Global();
+    orbit.SetInterpVelocity<0>();
+    orbit.SetInterpVelocity<1>();
     orbit.mode = mode;
     orbit.start = orbitStart;
     orbit.end = orbitEnd;
@@ -1622,24 +1622,24 @@ case 0x143:
     }
 
     polar.duration = duration;
-    polar.SetVel0Global();
-    polar.SetVel1Global();
+    polar.SetInterpVelocity<0>();
+    polar.SetInterpVelocity<1>();
     polar.mode = mode;
     polar.start = polarStart;
     polar.end = polarEnd;
     polar.ResetTimer();
 
     orbit.duration = duration;
-    orbit.SetVel0Global();
-    orbit.SetVel1Global();
+    orbit.SetInterpVelocity<0>();
+    orbit.SetInterpVelocity<1>();
     orbit.mode = mode;
     orbit.start = orbitStart;
     orbit.end = orbitEnd;
     orbit.ResetTimer();
 
     ellipse.duration = duration;
-    ellipse.SetVel0Global();
-    ellipse.SetVel1Global();
+    ellipse.SetInterpVelocity<0>();
+    ellipse.SetInterpVelocity<1>();
     ellipse.mode = mode;
     ellipse.start = ellipseStart;
     ellipse.end = ellipseEnd;
@@ -1716,26 +1716,25 @@ case 0x139:
     else if (current.pos.y > boundsCenterY + yMargin)
         angle = (float)-fabs(angle);
 
-    float guidedAngle = angle;
     if (fabs((float)(angle + static_cast<double>(1.5707963705062866f))) < (double)0.05f)
     {
-        guidedAngle = angle < -static_cast<double>(1.5707963705062866f) ? -1.6207963228225708f : -1.5207964181900024f;
+        angle = angle < -static_cast<double>(1.5707963705062866f) ? -1.6207963228225708f : -1.5207964181900024f;
     }
     else if (fabs((float)(angle - static_cast<double>(1.5707963705062866f))) < 0.05)
     {
-        guidedAngle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
+        angle = static_cast<double>(1.5707963705062866f) > angle ? 1.5207964181900024f : 1.6207963228225708f;
     }
 
     steering->mode = ReadEnemyIntArg(1, this);
     EmVec2 end;
-    end.x = guidedAngle;
+    end.x = angle;
     end.y = 0.0f;
     EmVec2 start;
-    start.x = guidedAngle;
+    start.x = angle;
     start.y = ReadEnemyFloatArg(2, this);
     steering->duration = ReadEnemyIntArg(0, this);
-    steering->SetVel0Global();
-    steering->SetVel1Global();
+    steering->SetInterpVelocity<0>();
+    steering->SetInterpVelocity<1>();
     steering->start = start;
     steering->end = end;
     steering->ResetTimer();
@@ -2277,7 +2276,7 @@ case 0x1fe:
     break;
 case 0x1a0:
 {
-    const float x = current.pos.x;
+    const float &x = static_cast<float>(current.pos.x);
     g_SoundManager.PlaySfxWithPan(ReadEnemyIntArg(0, this), x);
     break;
 }
@@ -2285,8 +2284,7 @@ case 0x1a1:
 {
     const int param24 = ReadEnemyIntArg(2, this);
     const int param20 = ReadEnemyIntArg(1, this);
-    const int duration = ReadEnemyIntArg(0, this);
-    Ow10CreateScreenEffect(1, duration, param20, param24, 0, 75);
+    Ow10CreateScreenEffect(1, ReadEnemyIntArg(0, this), param20, param24, 0, 75);
     break;
 }
 case 0x1a2:
@@ -2786,8 +2784,8 @@ case 0x265:
         if (interrupt.hp < 0 || interrupt.hpSub == 0)
             continue;
         reinterpret_cast<EclHostClean *>(boss)->FreeList();
-        boss = g_EnemyExtensionManager->bosses[i];
-        reinterpret_cast<LfaEclVm *>(boss)->Reset();
+        EclRunVm *const toReset = g_EnemyExtensionManager->bosses[i];
+        reinterpret_cast<LfaEclVm *>(toReset)->Reset();
         boss = g_EnemyExtensionManager->bosses[i];
         reinterpret_cast<EclVm *>(boss)->JumpToSub(ExtensionInterrupts(boss)[slot].hpSub);
     }

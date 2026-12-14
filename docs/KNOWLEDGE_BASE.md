@@ -31038,6 +31038,36 @@ caller to 50/55 B; adding the real Ending and Game Thread callers can get
 [Motion positions and exit proof](../.analysis/enemy-dispatch-g240/motion-proof.log) ·
 [Pan and curve proof](../.analysis/enemy-dispatch-g240/pan-proof.log).
 
+#### Lane templates and argument lifetimes position the motion and volley regions
+
+JP TH128 v1.00a / VC10 RTM `/GL`, cold Dispatch: use the two velocity-lane
+instantiations and limit the cone angle in place. Bind the binary32 pan
+snapshot to a reference and resolve the effect duration in its call. The
+26 B pan and 54 B effect cases let the card loop align at `+0x3430` and the
+common return at `+0x453C`. Binding the reset receiver separately in the
+boss path preserves the curve Y add order. The pan load still follows the
+ID getter in emitted code, and the effect width and factory ABI still
+mismatch; neither arm is exact.
+
+The **18,784 B** owner moves from **425 to 748/838** positioned fields
+(324 gained, one lost) and from **75 to 134/155** main destinations. At
+fixed coordinates 4,462 ordinary bytes gain parity and 33 lose it. The
+six motion arms match **2,803 B / 99 fields / 27 literal references / 92
+edges**, and the **3,931 B / 162-field** volley region now matches in place
+apart from `0x1B4`'s two spills at `+0x2631/+0x2689`. Both nested tables,
+the **134 B / six-field** card loop, and the matching spawn and laser
+windows were checked. The lost field at `+0x2346` belongs to the hitbox arm
+after the two extra bytes in `0x1AB`. All 55 scoped strict checks pass
+(38 helper owners, 6 same-image siblings and 11 consumers). Paired
+relinks preserve all Bullet EX and Line EX bytes and bindings without
+claiming fresh frontier receipts. The strict whole-owner comparison
+still rejects exhaustive fields; no Dispatch exact credit.
+
+[Cold motion and literal proof](../.analysis/enemy-dispatch-g241/cold-motion.log) ·
+[Whole-owner and table comparison](../.analysis/enemy-dispatch-g241/cold-positioned.log) ·
+[Setter primary scope](../.analysis/enemy-dispatch-g241/cold-helpers.log) ·
+[Dependent exact replay](../.analysis/enemy-dispatch-g241/cold-consumers.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

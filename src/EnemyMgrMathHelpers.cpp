@@ -294,19 +294,6 @@ void EmNoOp41E450() {}
 void EmInterp2D::SetMode(int m) { mode = m; }
 void EmInterp2D::SetStart(const EmVec2 *v) { start = *v; }
 void EmInterp2D::SetEnd(const EmVec2 *v) { end = *v; }
-// Copy each component's representation without a floating-point load.
-void EmInterp2D::SetVel0Global()
-{
-    memcpy(&vel0.x, &g_EmGlobalVel.x, sizeof(vel0.x));
-    memcpy(&vel0.y, &g_EmGlobalVel.y, sizeof(vel0.y));
-}
-
-void EmInterp2D::SetVel1Global()
-{
-    memcpy(&vel1.x, &g_EmGlobalVel.x, sizeof(vel1.x));
-    memcpy(&vel1.y, &g_EmGlobalVel.y, sizeof(vel1.y));
-}
-
 void EmInterp2D::SetDuration(int d) { duration = d; }
 
 void EmInterp2D::ResetTimer()
@@ -384,3 +371,14 @@ void __stdcall EmSetWrapped28(EmFloat28 *obj, float angle)
 {
     obj->f28 = EmWrapAngle(angle);
 }
+
+// Copy each component's representation without a floating-point load.
+template<int lane> void EmInterp2D::SetInterpVelocity()
+{
+    EmVec2 &velocity = lane == 0 ? vel0 : vel1;
+    memcpy(&velocity.x, &g_EmGlobalVel.x, sizeof(velocity.x));
+    memcpy(&velocity.y, &g_EmGlobalVel.y, sizeof(velocity.y));
+}
+
+template void EmInterp2D::SetInterpVelocity<0>();
+template void EmInterp2D::SetInterpVelocity<1>();

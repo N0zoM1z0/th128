@@ -72,39 +72,30 @@ while solving them.
 
 ### `EnemyExtensionData::Dispatch` (`enemy-extension-dispatch`, `0x00417FF0`)
 
-**18,784/18,784 B**, **425/838** fields and **75/155** main destinations
-positioned. The main and nested tables are included. The 3,931 B volley
-region is 16 B early; 162 fields pair rebased. Two higher-rank stack
-operands in `0x1B4` remain after accounting for the branch edges. Sharing
-with `0x115`/`0x116` can recover the home but folds the `0x11B` getters;
-sharing the fallback with `0x1C8` X also regresses neighboring laser peers.
-Solve the earlier steering/orbit widths and receiver lifetimes rather than
-padding the volley region. In `0x25A`, keep the 244 B moving suffix; its
-`REP MOVSD` is 11 B late. In `0x103`, preserve the prefix and finalizer;
-the layer/slot-pointer lifetime is wrong across the getter. The heading
-`0x130` now matches **227 B / nine fields** at `+0x1477`; the shared
-fixed-origin calculation keeps both laser peers positioned. The cold
-`0x134` arm pairs **251 B / nine fields** two bytes early; the card loop
-and `0x104` remain unchanged. `0x131` now pairs **545/547 B / 18 fields**
-with only the two-byte inter-setter EAX reload absent. The radial
-`0x135/137` arm similarly pairs **460/464 B / 14 fields** with only its
-two inter-setter reloads absent, and still enters two bytes early. Recover
-those reloads without changing the independently matching setter bodies.
-A private lane-template instantiation does this and positions six motion
-arms with the cone limit applied in place. Before adopting it, recover
-the pan/effect/card widths that move the common return 16 B late and keep
-the curve Y add order. Ordinary free setters keep the old caller.
-[Heading and laser proof](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
-[Orbit proof](KNOWLEDGE_BASE.md#the-orbit-center-arm-matches-after-rebasing-with-the-spawn-and-card-paths-intact) ·
-[Polar proof](KNOWLEDGE_BASE.md#one-receiver-reload-remains-in-the-preceding-polar-arm) ·
-[Radial proof](KNOWLEDGE_BASE.md#the-radial-arm-matches-apart-from-both-setter-reloads) ·
-[Template setter controls](KNOWLEDGE_BASE.md#template-setters-restore-all-nine-dispatch-receiver-reloads) ·
-[Volley placement](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early) ·
-[Motion receiver widths](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
+**18,784/18,784 B**, **748/838** fields and **134/155** main destinations
+positioned. The six motion arms `0x130/131/134/135/138/141` match in place:
+**2,803 B / 99 fields / 27 literal references**. Lane-template setters
+retain both 19 B callee bodies and restore nine caller reloads. The
+**3,931 B / 162-field** volley region is now in place, with two higher-rank
+stack operands left in `0x1B4`. Sharing with `0x115/116` can fix those
+operands but folds `0x11B`'s destination call. The common return and
+`0x104/25B/263/266` remain positioned and match.
+
+Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
+ratio staged after the column getter. Its two surplus bytes shift the
+`0x190/191` hitbox arms and shorten the padding in `0x193`. The other
+width islands are `0x103/110` (+1/−1 B) and `0x1A1/1A6` (−1/+1 B).
+In `0x103`, keep the prefix and shared finalizer while fixing the
+layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix
+while moving `REP MOVSD` 11 B earlier. `0x1A0` still samples X too late
+in generated code; `0x1A1` still lacks the target factory ABI.
+The strict whole-owner field gate still rejects Dispatch.
+[Cold motion and volley proof](KNOWLEDGE_BASE.md#lane-templates-and-argument-lifetimes-position-the-motion-and-volley-regions) ·
+[Setter scratch-mask trace](KNOWLEDGE_BASE.md#template-setters-restore-all-nine-dispatch-receiver-reloads) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
 
 The decoder/rank loop of `0x1A6` matches **134 B / six fields** in place
-at `+0x3430`, despite its arm entering seven bytes early. The name input to
+at `+0x3430`, despite its arm entering one byte early. The name input to
 `CardInfActions::Start` is the first remaining local mismatch. In the
 separate `card-start` recipe, **1,492/1,496 B**, **12/63** positioned;
 `5085e30` restores duration before stage read. Keep the 24 B duration,

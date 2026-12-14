@@ -765,9 +765,9 @@ EmInterp2D::GetDuration
 EmInterp2D::ResetTimer
 EmInterp2D::SetDuration
 EmInterp2D::SetEnd
+EmInterp2D::SetInterpVelocity<0>
+EmInterp2D::SetInterpVelocity<1>
 EmInterp2D::SetStart
-EmInterp2D::SetVel0Global
-EmInterp2D::SetVel1Global
 EmItemMgrMini::FindById
 EmNoOp41E450
 EmRet0_415610
