@@ -104,7 +104,13 @@ and still stages the arguments too late. The other width island is
 55 B span, but still puts the type in EDI instead of draw priority and
 drops the zero stack word. `0x1A2/1A9/1A3/1A4` match in place.
 In `0x103`, keep the prefix and shared finalizer while fixing the
-layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix.
+layer/slot-pointer lifetime. The `0x110` anchor puts position on the stack;
+a private dynamic factory link restores EAX position and ECX resource.
+Staging script then moves the constant pushes after the getter, but still
+loses two bytes and displaces the owner. The separate world creator's new
+cold receipt confirms only `SUB ESP`'s immediate differs (228 B / 14
+fields). [Factory and frame controls](KNOWLEDGE_BASE.md#the-live-createvm-input-control-separates-the-0x110-abi-from-push-order).
+In `0x25A`, preserve the 244 B moving suffix.
 The depth load enters PreEncode with a separate address in ECX, leaving
 its EAX index free to move before `REP MOVSD`; recover the single indexed
 load as in `0x25B`. `0x1A0` still samples X too late

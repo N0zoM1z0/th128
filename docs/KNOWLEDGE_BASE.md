@@ -29582,6 +29582,42 @@ The extra four reserved bytes are not evidence for adding a dummy local.
 [Saved-image comparison (stale receipt)](../.analysis/enemy-dispatch-g245/saved-world-frame.log),
 [receipt-bound controls](../.analysis/enemy-world-creator-frame/trials.log).
 
+### The live CreateVm input control separates the 0x110 ABI from push order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, current `EnemyExtensionDispatch`:
+`0x110`'s 129 B canonical candidate reaches an unresolved `CreateVm`
+anchor. It passes position on the stack, unlike the target's EAX position
+and ECX resource. Adding only the real provider produces **211 B / RET
+0xC**: the flags argument is specialized away and the caller puts state
+in EDI and resource in EAX. Its 130 B arm is a width coincidence.
+
+Rooting the existing dynamic `GuiVmActionsProbe` as a private control gives
+**362 B / RET 0x10** and restores the target's position/resource register
+roles. With that ABI, reading script into a local moves both constant
+pushes after `ReadEnemyIntArg`, as in the target. The arm is still
+**128/130 B**: it pushes EAX directly instead of routing through ECX and
+uses a different result-buffer offset. The complete control is
+**18,848 B / 840 fields / 74 positioned**, not a candidate for adoption.
+The same local with the unresolved anchor changes the ABI nowhere and
+regresses the owner. Keep provider specialization separate from early
+outgoing-argument lowering.
+[Live candidate and external controls](../.analysis/enemy-dispatch-g251/world.log) ·
+[Real provider](../.analysis/enemy-dispatch-g251/world-real.log) ·
+[Dynamic input and staged script](../.analysis/enemy-dispatch-g251/world-rest.log).
+
+The current cold `enemy-world-animation-create` strict comparison now
+reproduces the older saved-image result: full **228 B / 14 fields**, with
+only frame byte `+5` different. Read-only C2 tracing sees `MdmGenProlog`
+request `0xC` directly from `symbol+0x60`; it is not an encoder shortening
+of an existing `0x10` request. The zero constructor also requests `0xC`.
+One shared position across both branches with a copy reference requests
+`0x18`, but grows to 242 B and adds two fields. All three traced owners
+reproduce the untraced bytes and fields. No artificial stack local or
+source change was kept.
+[Cold leaf](../.analysis/enemy-dispatch-g251/world-leaf-strict.json) ·
+[Frame trace](../.analysis/enemy-dispatch-g251/leaf-frame-maintained.log) ·
+[Trace parity](../.analysis/enemy-dispatch-g251/leaf-trace-parity.log).
+
 ### Last spawn mask staging does not separate the shared tests
 
 JP 1.00a `Dispatch`, VC10 RTM `/GL`: the target places the absolute
