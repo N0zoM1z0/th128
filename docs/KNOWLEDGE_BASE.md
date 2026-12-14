@@ -670,6 +670,16 @@ scan before the loop instead puts rewind at `+0xE21` and completion at
 Deferring completion through a local status word does not recover its
 position. [Compared entries](../.analysis/anm-update-g231/entry-parity.log).
 
+On the current 330-field baseline, sharing the early and completion
+return, or inlining a completion helper, preserves every byte and
+binding but does not move either block. An explicit guard inside an
+infinite `while` or `do` produces 463 fields instead of 460. Moving
+rewind after the loop and reordering completion cases still gives a
+13,572 B owner with rewind at `+0x0E1F` and completion at either
+`+0x2714` or `+0x2771`. The 159 B chain does not match in place.
+[Loop controls](../.analysis/anm-update-g247/entries.log) ·
+[Joint layout controls](../.analysis/anm-update-g247/joint-entries.log).
+
 On that same JP v1.00a / VC10 RTM baseline, opcode 113 is **174/173 B**
 despite the original putting the first five calls four bytes later.
 The original loads `4` into EBX before resolving the goal and reuses it
@@ -31164,8 +31174,17 @@ positioned fields rise **748→749/838**, with both table levels and the
 other 837 bindings unchanged. Four ordinary bytes regress in `0x263`:
 the fixed Z `FLD` and `FADD` exchange inputs. The 14 gains are confined
 to the animation pair. No bytes outside Dispatch change in the cold
-image’s `.text`. The spawn, adjacent motion, infinite/special laser arms
+image's `.text`. The spawn, adjacent motion, infinite/special laser arms
 and line suffix retain parity. Whole Dispatch still fails strict replay.
+
+The read-only C2 trace finds the Z reversal **before register allocation**:
+the first Z `_fmov` already takes the origin base (`+0x3D60`) rather than
+the offset base (`+0x3CA0`). X and Y retain their input order. The later
+fold to `[EAX+0x3D68]` and final scheduler preserve that decision. The
+traced current link reproduces the complete cold owner under binding
+replay. Look for an earlier operand-formation difference, not a different
+register choice or an instruction scheduling workaround.
+[Tuple order and trace parity](../.analysis/enemy-dispatch-g246/curve-order.log).
 
 Ordinary value or reference spellings of the curve Z sum, a typed curve
 helper, and an output-position parameter all retain the four-byte
