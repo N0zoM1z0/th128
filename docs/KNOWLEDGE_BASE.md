@@ -1234,9 +1234,22 @@ rewind at `+0xE66` match: **68** linked fields, **85** direct internal
 edges and **28** main-table destinations. The reciprocal **159 B**
 rewind/hold slide accounts for the remaining six fields, four internal
 edges and one table destination, with only the four rewind cursor-register
-bytes differing. This is a positional diagnosis, not exact credit; it
-rules out rewriting the completion-through-opcode-48 bodies to fix layout.
-[Complete two-window comparison](../.analysis/anm-update-g266/rewind-rebase-proof.log).
+bytes differing. Across the whole owner, the same projection accounts for
+**457/460** linked fields and all **116 + 4** destinations. The three remaining
+fields are the arc initializer's `0.5` and two `NormalizeAngle` calls. The
+first two are four bytes early after a range test instead of the target's
+separate equality tests. The mode-14 call is ten bytes early: the shared
+six-byte buffer load has also moved past that call. This is a positional
+diagnosis, not exact credit; do not rewrite the completion-through-opcode-48
+bodies to fix layout.
+Excluding linked field spans and recognized internal branch operands,
+386 raw differences remain in this projection: 178 in the
+interpreter, 30 between it and the arc initializer, 155 in that initializer,
+and 23 in the arc loop and epilogue. Wait enter/resume and opcodes 113,
+84, and 101 dominate the unresolved interpreter bytes.
+[Complete two-window comparison](../.analysis/anm-update-g266/rewind-rebase-proof.log) ·
+[Residual census](../.analysis/anm-update-g266/rewind-projected-ordinary.log) ·
+[Arc initializer pair](../.analysis/anm-update-g266/arc-init-pair.log).
 
 A compound update of the rewind cursor retains the full extent and
 field inventory but leaves only 65 positioned fields. A named cursor,
