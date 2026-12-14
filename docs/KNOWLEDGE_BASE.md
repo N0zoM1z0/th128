@@ -18395,6 +18395,21 @@ pass again; `Dispatch`, volley, EX and cancel peers retain full parity.
 [Current stack trace](../.analysis/enemy-g95/g95-shoot-xyz-slots-gdb.log) ·
 [Byte-offset controls](../.analysis/enemy-g95/command-audit.log).
 
+The current cold pool link reproduces the **2,200 B / 73 fields**
+shoot-one body. The first-command `LEA` incorporates `commands+0x28`,
+where the target adds only the record stride and leaves the displacement
+in the type and operand loads. The rewind linkage then runs two bytes
+late; alignment moves both destination tables four bytes late. Distinct
+byte-displacement reads recover `+0x48/+0x38` and retain the cursor
+readback, but rearrange the preceding loads and shorten shoot-one to
+**2,192 B**. Separate typed opcode reads fold the cursor readback and
+shorten it to **2,188 B**. These controls leave EX's nine residual bytes
+and 85 fields unchanged; neither replaces the maintained source. Some
+shoot-one π references in this pool context are anonymous CIL literals;
+payload parity is diagnostic only, not a substitute for the strict gate.
+[First-command and rewind comparison](../.analysis/bullet-ex-g260/shoot-rewind.log) ·
+[Displacement controls](../.analysis/bullet-ex-g260/shoot-score-final.log).
+
 #### The real XY polar helper is exact and returns with EDX intact
 
 JP 1.00a / VC10 RTM `/GL`, `BulletPolarVelocity::SetPolar` (`0x0040D110`)
@@ -19037,6 +19052,23 @@ remove the four saved-lane residuals. No source change is retained.
 [Cold comparison](../.analysis/bullet-ex-g248/current.json) ·
 [Tuple and artifact parity](../.analysis/bullet-ex-g248/aim-tuple-check.log) ·
 [Cursor controls](../.analysis/bullet-ex-g248/lane-cursor.log).
+
+A fresh pool cold replay after the ANM and ECL changes still gives all
+**3,680 B / 85 fields**, with the same nine ordinary differences. Giving
+`Ow7AngleFromPointToPlayer` real C linkage under `/GL` is byte-neutral in
+EX after binding the renamed calls: the callee is still **102 B / EAX**.
+The opaque COFF provider gives ECX but is only **101/108 B** and changes
+the reserve to two pushes; EX is **3,676 B**. Linking the real `AddAngles`
+as LTCG neither changes that result nor restores ECX on its own. With the
+EAX provider it keeps the frame and call positions but loses four already
+matching x87 bytes in the move window. Neither linkage nor that support
+profile is adopted. A const-word Y/X/Z capture restores the lane load
+order, but assigns EAX to Y and EDX to Z; the two store encodings lose the
+bytes gained at the loads.
+[Cold Oracle](../.analysis/bullet-ex-g260/cold.json) ·
+[Provider and reservation controls](../.analysis/bullet-ex-g260/aim-link.log) ·
+[LTCG AddAngles replay](../.analysis/bullet-ex-g260/aim-real-math.log) ·
+[Saved-motion pair](../.analysis/bullet-ex-g260/motion-pair.log).
 
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
