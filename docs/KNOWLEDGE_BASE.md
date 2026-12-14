@@ -670,6 +670,25 @@ scan before the loop instead puts rewind at `+0xE21` and completion at
 Deferring completion through a local status word does not recover its
 position. [Compared entries](../.analysis/anm-update-g231/entry-parity.log).
 
+On that same JP v1.00a / VC10 RTM baseline, opcode 113 is **174/173 B**
+despite the original putting the first five calls four bytes later.
+The original loads `4` into EBX before resolving the goal and reuses it
+for the one-byte-shorter dirty OR. It also forms the transition receiver
+before storing the initial angle, yielding `FSTP [EAX]` and recovering
+the four bytes from the entry. Named masks, operand
+references, and using the value array as the timer receiver do not
+recover those choices. A bit-copy of the initial angle changes later
+allocation: 67 becomes **70 B** with EDX rather than the target's ECX,
+84 shrinks to **85 B**, and 101 grows to **89 B**. This is coupled register
+allocation, not a local one-byte fix. Moving advance/reload into `for`
+headers leaves only 4–6 positioned fields and no positioned switch
+entries. Value-initializing opcode 83's zero vector gains one positioned
+field but loses 261 ordinary matches. None is retained.
+[Bounded cases](../.analysis/anm-update-g232/entry-pairs.log) ·
+[Width controls](../.analysis/anm-update-g232/cohort-cases.log) ·
+[Loop controls](../.analysis/anm-update-g232/for.log) ·
+[Whole-owner deltas](../.analysis/anm-update-g232/local-deltas.log).
+
 ### Branch-local view receivers recover the late interpolation layout
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
