@@ -18498,6 +18498,28 @@ bytes only after aim. Keep both source arms unchanged.
 [Pair widths](../.analysis/bullet-ex-g231/pair64.log) ·
 [Aim stack instructions](../.analysis/bullet-ex-g231/aim-layout.log).
 
+With the current Dispatch and timer sources, the cold pool recipe still
+has **3,680 B / 85 fields / nine differences**. Grouping the destination
+as a saved-motion record does not uncouple Y/Z load order from register
+assignment. Taking speed as a separate float snapshot usually adds eight
+bytes; using a double can retain the width but loses the matched move
+bytes. Caching the switch word by value instead of rereading the current
+command loses 32 bytes; its reference form leaves the same save residuals.
+
+As a private control, pass the actual player slot by pointer or const
+reference, before or after the point argument. LTCG specializes it away
+in all four cases and emits the same 102 B EAX aim body and the same nine
+EX differences. A real two-float aggregate passed to a two-word stdcall
+with the 108 B ECX aim provider instead pushes the words **after** aim;
+none of the five initializers reproduces the target's pre-aim reservation.
+No source or ABI change was retained.
+[Cold replay](../.analysis/bullet-ex-g238/baseline.json) ·
+[Snapshot forms](../.analysis/bullet-ex-g238/snapshot.log) ·
+[Staged writes](../.analysis/bullet-ex-g238/stages.log) ·
+[Player-slot specialization](../.analysis/bullet-ex-g238/aim-slot.log) ·
+[Provider body comparison](../.analysis/bullet-ex-g238/aim-provider-comparison.log) ·
+[Two-word call shapes](../.analysis/bullet-ex-g238/aim-pair.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
