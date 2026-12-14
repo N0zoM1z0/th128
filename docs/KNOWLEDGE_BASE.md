@@ -30705,8 +30705,9 @@ Fifteen ordinary bytes changed in the full 1,492 B candidate; no linked
 field moved. The same cold link leaves all 374 B and 20 fields of `Finish`
 unchanged. Both strict extent comparisons still reject; no exact credit.
 
-`Start` has all **63** field identities, **11** positioned. Both byte
-selectors match; all four entries of the first destination table match.
+`Start` has all **63** field identities. In that link, **11** are
+positioned. Both byte selectors match; all four entries of the first
+destination table match.
 The target reserves eight bytes and saves ESI at entry, while the candidate
 reserves one slot and saves ESI at the history gate, restoring it early.
 The history address registers, manager-load schedule and second table
@@ -30718,6 +30719,36 @@ neutral. Calling `ZunTimer::SetCurrent` loses the target's inline reset.
 [Cold proof](../.analysis/enemy-g66/card-final-proof.log) ·
 [Lifetime controls](../.analysis/enemy-g66/card-lifetime-measure.log) ·
 [Scoped exact-unit replay](../.analysis/enemy-g66/card-scope.log).
+
+#### Card activation publishes the duration before selecting the bonus
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `card-start`: bind the replay stage
+by `const int &` for the first stage switch. VC10 now writes
+`bonusDurationFrames` before loading `g_CurrentReplayStage`, matching
+**24 B / one field** at `+0x3A7..+0x3BF`. The moved `DIR32` goes from
+`+0x3B0` to `+0x3B6`. Exactly three ordinary bytes change, all to target;
+the other 62 fields and all four tables are fixed. The cold Card link
+also keeps all 788 public addresses and every byte outside this pair in
+its 71,834 B `.text`. The Item Manager link makes the same local change
+with all 889 public addresses fixed. `score-add` and
+`enemy-item-velocity-from-angle` both pass strict cold replay.
+The function stays **1,492/1,496 B** with **12** positioned fields.
+A scalar stage snapshot
+is neutral. Moving the animation-manager snapshot into the VM creation
+block makes it too early; pulling the ID word out of the temporary
+instead grows the extent gap to eight bytes. Neither restores the
+tracked-position input order.
+
+The **202 B / ten-field** bonus publication and VM creation window
+`+0x3E2..+0x4AC` stays positioned. The later stage/card selection
+`+0x4E9..+0x586` also pairs at a one-byte rebase (**157 B / two fields /
+15 branches**), including the shared factory call. Its preceding early
+restores still disagree. Keep both regions when changing the prologue
+or history lifetimes.
+[Attested Start](../.analysis/card-start-g229/target.log) ·
+[Cold owner and exact consumers](../.analysis/card-start-g229/duration-cold.log) ·
+[Rebased route proof](../.analysis/card-start-g229/route-control.log) ·
+[Manager timing controls](../.analysis/card-start-g229/track-score.log).
 
 ### CallSub separates the popped payload from the decoded argument
 

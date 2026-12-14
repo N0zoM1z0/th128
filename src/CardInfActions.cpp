@@ -140,8 +140,9 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
     FindCardChild(ResolveCardVm(manager, &card->positionVmId), 0x9D)->integerVariables[2] = durationFrames;
     card->bonusDurationFrames = durationFrames;
 
+    const int &stage = g_CurrentReplayStage;
     int startingBonus;
-    switch (g_CurrentReplayStage)
+    switch (stage)
     {
     case 0: case 1: case 6: case 11:
         startingBonus = (g_Difficulty + 1) * 100000;

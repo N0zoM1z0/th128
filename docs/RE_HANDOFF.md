@@ -145,6 +145,15 @@ EAX instead of ECX.
 [Regular transition proof](KNOWLEDGE_BASE.md#the-regular-motion-transition-matches-its-full-307-bytes) ·
 [Hermite proof](KNOWLEDGE_BASE.md#the-hermite-transition-matches-with-direct-tangent-reads).
 
+`0x1A6` enters seven bytes early, but its decoder and rank paths already
+match **134 B / six fields** in place. In its own recipe, the target
+callee `CardInfActions::Start` is **1,492/1,496 B**, with **12/63**
+positioned after recovering
+the duration store before the first stage read. Preserve the **202 B**
+positioned bonus window and the **157 B** rebased route window while
+fixing the frame and manager-load order.
+[Card evidence](KNOWLEDGE_BASE.md#card-activation-publishes-the-duration-before-selecting-the-bonus).
+
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 # Only if missing or stale, then compare again:
