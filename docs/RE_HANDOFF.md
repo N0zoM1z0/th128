@@ -86,13 +86,16 @@ the layer/slot-pointer lifetime is wrong across the getter. The heading
 fixed-origin calculation keeps both laser peers positioned. The cold
 `0x134` arm pairs **251 B / nine fields** two bytes early; the card loop
 and `0x104` remain unchanged. `0x131` now pairs **545/547 B / 18 fields**
-with only the two-byte inter-setter EAX reload absent. Recover that
-reload without changing the independently matching setter bodies.
+with only the two-byte inter-setter EAX reload absent. The radial
+`0x135/137` arm similarly pairs **460/464 B / 14 fields** with only its
+two inter-setter reloads absent, and still enters two bytes early. Recover
+those reloads without changing the independently matching setter bodies.
 Explicit pointer/reference inputs specialize to those same bodies but
 do not restore any caller reloads.
 [Heading and laser proof](KNOWLEDGE_BASE.md#a-fresh-vm-receiver-closes-the-heading-arm-without-losing-laser-x-order) ·
 [Orbit proof](KNOWLEDGE_BASE.md#the-orbit-center-arm-matches-after-rebasing-with-the-spawn-and-card-paths-intact) ·
 [Polar proof](KNOWLEDGE_BASE.md#one-receiver-reload-remains-in-the-preceding-polar-arm) ·
+[Radial proof](KNOWLEDGE_BASE.md#the-radial-arm-matches-apart-from-both-setter-reloads) ·
 [Volley placement](KNOWLEDGE_BASE.md#dispatchs-volley-region-is-uniformly-sixteen-bytes-early) ·
 [Motion receiver widths](KNOWLEDGE_BASE.md#orbit-and-cone-widths-depend-on-the-same-missing-setter-reload) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).

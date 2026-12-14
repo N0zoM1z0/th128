@@ -1492,9 +1492,10 @@ case 0x137:
     CoreMotionState &motion = instruction->opcode == 0x135 ? relative : absolute;
     EmInterp2D &polar = instruction->opcode == 0x135 ? relativePolar : absolutePolar;
     EmInterp2D &orbit = instruction->opcode == 0x135 ? relativeOrbit : absoluteOrbit;
-    const float speed = vm->activeContext->GetFloatArg(2);
-    const float radius = vm->activeContext->GetFloatArg(3);
-    const float radiusVel = vm->activeContext->GetFloatArg(4);
+    EclRunContext *const args = vm->activeContext;
+    const float speed = args->GetFloatArg(2);
+    const float radius = ReadMotionFloat(*vm, 3);
+    const float radiusVel = ReadMotionFloat(*vm, 4);
 
     const float chosenSpeed = -999999.0 < speed ? speed : motion.speed;
     const EmVec2 polarEnd = { 0.0f, chosenSpeed };
@@ -1930,10 +1931,7 @@ case 0x1f5:
     }
     else
     {
-        const float worldX = shooterOffsets[id].x + current.pos.x;
-        const CoreFloat3 &origin = current.pos;
-        const EnemyShooterPosition &offset = shooterOffsets[id];
-        const EnemyShooterPosition point = {worldX, offset.y + origin.y, offset.z + origin.z};
+        const EnemyShooterPosition point = AddShooterOffset(shooterOffsets[id], current.pos);
         shooters[id].position = point;
     }
     g_EnemyBulletManager->cancelRadiusSquared = pointBlankRadiusSquared;

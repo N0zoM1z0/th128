@@ -30976,6 +30976,26 @@ still real; this is not whole-owner exact credit.
 [Endpoint and receiver comparisons](../.analysis/enemy-dispatch-g236/polar-local-proof.log) ·
 [Curve balance controls](../.analysis/enemy-dispatch-g236/polar-curve.log).
 
+#### The radial arm matches apart from both setter reloads
+
+JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch `0x135/137`: bind the first
+argument's active context and read the two radial arguments through the
+fresh-VM helper. After rebasing and accounting for the two target-only
+`MOV EAX` reloads, the **460/464 B** arm pairs with **14 fields and ten
+branch edges**. The threshold payload, both duration stores, and both
+endpoint publication sequences agree. The arm still enters two bytes
+early; no whole-owner exact credit.
+
+Three identical VM-helper reads also recover the arm but reverse the
+card decoder SIB at `+0x343D`. A direct context binding for the first
+read keeps that SIB but changes moving X in `0x1F5`. Reuse the ordinary
+moving-origin helper there: the maintained combination retains the
+whole volley arm, the card decoder, and the other established windows.
+All 838 bindings and table positions remain unchanged. The cold
+comparison records 38 ordinary changes, all confined to `0x135`.
+[Cold radial proof](../.analysis/enemy-dispatch-g239/cold-verified.log) ·
+[Receiver, card and volley comparisons](../.analysis/enemy-dispatch-g239/radial-controls-proof.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
