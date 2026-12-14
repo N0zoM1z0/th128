@@ -13596,6 +13596,38 @@ its complete body, all 838 field identities and tables.
 [Cursor controls](../.analysis/player-options-g269/cursor.log) ·
 [Dispatch peer](../.analysis/player-options-g269/dispatch-peer-ref.log).
 
+#### Direct option indexing and the focused-Y reference position both tables
+
+JP v1.00a / VC10 RTM `/GL`, private `player-options-rebuild`: keeping
+`options[i]` at the use sites rather than binding a slot pointer changes
+C2's induction base from the primary ID (`+0x8864`) to unfocused Y
+(`+0x881C`). This positions **56/68 fields**, including all **12** table
+destinations; **12** conversion calls are still one byte early because
+unfocused Y is stored at the zero displacement. Binding focused Y by
+reference **after assigning the slot index and before the second switch**
+selects the target `+0x8824` base and positions **all 68 fields** in the
+**2,168 B** owner. Binding the whole focused pair instead chooses X
+(`+0x8820`); a per-case Y reference is neutral, and a reference before the
+initial previous-position copy regresses the frame. Keep the direct
+indexing and the measured reference lifetime together.
+
+Strict private replay leaves **169 ordinary bytes**, all in the six
+main case arms after the offset conversions. The full prefix `+0..+0x282`,
+tail `+0x6EB..+0x848`, and both owned tables match. The real indicator
+creator still matches **175 B / 11 fields** in the private image. Naming
+a snapshot of the published current position for the previous-position
+copy reduces the main-arm differences to **140**, with all fields still
+positioned. Final C2 scheduling moves the baseline's previous-X write
+ahead of current Y in every arm; allocation exit still has current X/Y
+then previous X/Y. Find a natural publication form that retains that
+schedule alongside argument staging, not a change to the proven cursor.
+The source and exact ledger are unchanged.
+[Offset controls](../.analysis/player-options-g270/indexed.log) ·
+[Direct-index field shifts](../.analysis/player-options-g270/direct-index-windows.log) ·
+[Focused Y strict replay](../.analysis/player-options-g270/focus-y-strict.log) ·
+[Publication snapshot](../.analysis/player-options-g270/schedule-snapshot-from-position.windows) ·
+[Scheduled store order](../.analysis/player-options-g270/publication-phases.log).
+
 The 175B resource method uses the real Supervisor lock 9, increments active
 VM count, allocates a VM, applies nonnegative initial state, zeros position,
 binds its script and registers at the world-list head. Its resource is ECX,
