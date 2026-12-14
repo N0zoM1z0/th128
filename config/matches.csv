@@ -1889,6 +1889,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004706A0,LfcSptResourceInf::CreateVm,130,exact,100.00,low-fpu-wave-c-spt-create-vm,linked-pe cold replay exact match (130B)
 0x00470730,EclVm::BindSub,28,exact,100.00,ecl-vm-bind-sub,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470750,EclVm::ResetToSub,39,exact,100.00,ecl-vm-reset-to-sub,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x00470780,th128::EclRunStack::Push,74,exact,100.00,ecl-run-stack-push,Cold pinned VC10 RTM /GL primary PDB contribution in the real caller context; exhaustive empty linked-field set and zero differences.
 0x004707D0,EclStack::Pop,83,exact,100.00,ecl-stack-pop,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470830,EclStack::AllocFrame,64,exact,100.00,ecl-stack-alloc-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470870,EclStack::FreeFrame,41,exact,100.00,ecl-stack-free-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.

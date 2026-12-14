@@ -14,6 +14,40 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## Capturing the ECL stack word restores Push and both division exits
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-stack-push` (`0x00470780`):
+capture the payload offset and word together after the optional tag write,
+then store the word and advance `sp` in memory. This restores the target's
+ECX-base/EAX-index payload store at `+0x3C`. The real-caller cold link
+matches the complete **74 B** primary contribution, with no linked fields.
+Commuting the addition alone did not change the SIB. Staging and explicitly
+advancing a cursor got the SIB in **72 B**, but no longer emitted the target
+memory add. Splitting the generic leaf and constant-tag helpers either
+removed or specialized the leaf, or kept its old SIB.
+[Canonical comparison](../.analysis/ecl-run-g252/push-canonical.json) ·
+[Split-helper controls](../.analysis/ecl-run-g252/push-retain.log).
+
+The local record constructor also changes the inlined interpreter. Both
+signed divides in opcode **56** now enter **42+9**; all 34 instruction roles,
+two field identities and six branch edges pair, with a **141/151 B** span
+because of frame operands. **59** now enters 54's push. **72** retains the
+status test and reaches 54's push or 73's shared false tail, and **86**
+keeps its binary32 Y round. Plain record assignment also closes `Push` but
+loses 72's status test. The retained full `Run` is **7,149/7,453 B**, with
+all 180 fields accounted for but only two positioned; both tables and the
+selector are present. The incoming-aligned `0x12C` frame and 61's push
+ownership remain unresolved. A private direct-call probe before the record
+change restored local alignment but chose a `0x128` frame and did not match
+`Run`; it is not evidence for a new production caller.
+[Cold arm and edge proof](../.analysis/ecl-run-g252/push-canonical-proof.log) ·
+[Alignment control](../.analysis/ecl-run-g252/align-context.log).
+
+All 26 known exact consumers passed across 12 affected contexts. Dispatch,
+Bullet EX and Enemy Frame kept their full ordinary bytes and field bindings
+in isolated relinks. Only the primary ECL receipt was refreshed.
+[Affected replay](../.analysis/ecl-run-g252/affected.log).
+
 ## ANM texture transitions resolve the goal before the duration
 
 JP TH128 v1.00a / VC10 RTM `/GL`: opcodes 93/94 at `0x0045B592` and

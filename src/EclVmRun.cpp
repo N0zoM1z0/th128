@@ -37,7 +37,12 @@ __forceinline int EclRunStack::Push(const void *val, char typeTag) {
         data[sp] = (unsigned char)typeTag;
         sp += 4;
     }
-    *(int *)&data[sp] = *(const int *)val;
+    struct WordTransfer {
+        int offset, value;
+        WordTransfer(int cursor, int word) : offset(cursor), value(word) {}
+    };
+    const WordTransfer transfer(sp, *static_cast<const int *>(val));
+    *reinterpret_cast<int *>(transfer.offset + data) = transfer.value;
     sp += 4;
     return 0;
 }
