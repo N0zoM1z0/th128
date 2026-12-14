@@ -30996,6 +30996,33 @@ comparison records 38 ordinary changes, all confined to `0x135`.
 [Cold radial proof](../.analysis/enemy-dispatch-g239/cold-verified.log) ·
 [Receiver, card and volley comparisons](../.analysis/enemy-dispatch-g239/radial-controls-proof.log).
 
+#### Template setters restore all nine Dispatch receiver reloads
+
+JP TH128 v1.00a / VC10 RTM `/GL`: in private relinks, explicit
+instantiations of a velocity-lane template produce the same two **19 B**
+EAX bodies and all four global-velocity fields, but restore the seven
+inter-setter and two post-setter receiver reloads. Both a free template
+and an `EmInterp2D` member template work with definitions in the provider
+TU. Ordinary out-of-line free functions produce the exact bodies but
+preserve the baseline caller byte-for-byte. The distinction is in the
+linked compiler context, not the copied data or the receiver's final ABI.
+
+With the `0x138/139` cone limit applied to `angle` in place, the private
+link positions six whole motion arms (`0x130`, `0x131`, `0x134`, `0x135`,
+`0x138`, `0x141`): **2,803 B / 99 fields / 27 literal references / 92
+branch edges**. The only differing bytes in these arms are branches to
+the verified common return, now 16 B late. Dispatch is **18,800/18,784 B**
+with **440/838** positioned fields and **89/155** positioned main entries.
+The remaining +16 B comes from the pan spill (+8), effect setup (+1), and
+card-loop alignment (+7). Passing X directly restores the 18,784 B
+extent but reads X after decoding the sound ID and leaves the late laser
+entries one byte off. The curve Y add order also regresses, so the
+template is not yet the maintained source or proof of original ownership.
+[Template and ordinary controls](../.analysis/enemy-dispatch-g240/setter-contexts.log) ·
+[Member instantiation](../.analysis/enemy-dispatch-g240/member-overlay.log) ·
+[Motion positions and exit proof](../.analysis/enemy-dispatch-g240/motion-proof.log) ·
+[Pan and peer widths](../.analysis/enemy-dispatch-g240/motion-balance.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls
