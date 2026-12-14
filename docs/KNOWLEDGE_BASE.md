@@ -62,13 +62,17 @@ Each interrupt includes its own world/UI lookup and child traversal.
 A real outlined `StopVmById` gives a **401 B** private primary and ordinary
 `inline` gives **404 B**. Expanding both inline lookups/stops gives
 **751 B with 18 decoded fields**, including four indirect callbacks as in
-the target. This is still a frontier: target EAX enters via ESI, while the
-private caller supplies EBX; `BindVmScript` is also still opaque in that
-control. Work on those interfaces before tuning the loop cursor. The
-private source is not maintained and carries no exact credit.
+the target. Adding the real `BindVmScript` TU shortens Death to **738/737 B**
+with all 18 fields still decoded but only three field offsets positioned.
+The caller formerly passed Death's receiver in EBX and now passes it on the
+stack; the target receives it in EAX and saves it in ESI. The binder itself
+is **259/262 B** with the VM in ESI rather than EAX. Work on these interfaces
+before tuning the loop cursor. The private source is not maintained and
+carries no exact credit.
 [Attested extent and references](../.analysis/core-motion-g261/player-death-span.txt) ·
 [Outlined sizes](../.analysis/core-motion-g261/player-death-provider.log) ·
-[Expanded body](../.analysis/core-motion-g261/expanded-stop.asm).
+[Expanded body](../.analysis/core-motion-g261/expanded-stop.asm) ·
+[Binder and field positions](../.analysis/core-motion-g261/player-death-binder-delta.log).
 
 ## The real shot caller isolates StepPosition's final position stores
 
