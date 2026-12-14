@@ -19728,6 +19728,42 @@ for promotion. Evidence: `.analysis/owner-44e9a0/value-transition/`
 `.analysis/owner-44e9a0/motion-live/` and
 `.analysis/bullet-ex-final-steps-review.txt`.
 
+#### Current move-to control isolates the alignment decision
+
+A new attested span confirms the sole call at `0x00408961`, no interior
+references, and the complete **409 B** extent. In the registered bullet
+calc link, a full bullet-relative view, the shared ANM interpolator's
+three-float return, `atan2f`, and a whole copy to initialize the transition
+produce **385/409 B** and all five binding identities. The live delta is
+`sample - oldPosition`; only after that write and the heading test does
+the routine clear velocity.z and tick the move timer at `+0xF9C`. The
+completion path clears EX bit `0x20000`, snaps to the endpoint, and
+rebuilds XY from the saved speed and heading.
+
+With scratch homes, local destinations and all five fields matched by
+role, all **105** instructions pair outside the missing `AND ESP,-8`.
+An assignment to the start vector interleaves two position reads with
+stores; `memcpy` (also with a named snapshot) restores the target order.
+`atan2f` recovers the float spill and reload before the heading store.
+The matched instruction shapes are a diagnostic, not byte parity.
+Binding Scene, Enemy Frame and ANM to the same by-value provider does
+not select the frame; changing the link root to `BulletFrameProbe@4`
+still leaves Move-to at 385 B and shifts the large frame to 1,888 B.
+The registered link preserves its 1,808 B Frame candidate.
+
+A byte- and field-identical C2 relink shows Move-to entering and leaving
+`StkSetStackAlignment` with eight-byte alignment but without graph bit
+`0x80000`. The bit is already clear before `CgHoistForceAlign`'s first
+pass in both contexts. In the probe context, the large caller instead
+has that bit before hoisting and exits stack selection at four. Do not
+infer an emitted `AND ESP,-8` from the stack alignment value alone.
+The earlier 409 B result is historical; the live sources and recipes
+were not changed by these trials.
+[Attested owner](../.analysis/bullet-frame-g264/move-to-target.txt) ·
+[Instruction shapes](../.analysis/bullet-frame-g265/shape-copy.log) ·
+[Caller controls](../.analysis/bullet-frame-g265/cohort.log) ·
+[Graph and parity trace](../.analysis/bullet-frame-g265/frame-trace-fixed.log).
+
 ### Title frame scheduler, callback and Music Room context
 
 JP v1.00a / VC10 RTM: the **10B** title calculation adapter at `0x00445C80`
