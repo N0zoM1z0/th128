@@ -1228,6 +1228,16 @@ the observed layout difference.
 [Trampoline identity](../.analysis/anm-update-g266/advance-move-proof.log) ·
 [Cold direct-edge census](../.analysis/anm-update-g266/advance-edges-proof.log).
 
+The complete affected region is a two-window permutation. Under a local
+slide of `+0x9F`, all **2,350 B** from target completion at `+0x538` to
+rewind at `+0xE66` match: **68** linked fields, **85** direct internal
+edges and **28** main-table destinations. The reciprocal **159 B**
+rewind/hold slide accounts for the remaining six fields, four internal
+edges and one table destination, with only the four rewind cursor-register
+bytes differing. This is a positional diagnosis, not exact credit; it
+rules out rewriting the completion-through-opcode-48 bodies to fix layout.
+[Complete two-window comparison](../.analysis/anm-update-g266/rewind-rebase-proof.log).
+
 A compound update of the rewind cursor retains the full extent and
 field inventory but leaves only 65 positioned fields. A named cursor,
 local explicit advance, and float tick local are neutral. Reversing the

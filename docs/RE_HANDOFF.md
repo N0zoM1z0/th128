@@ -107,8 +107,10 @@ target `+0xE66`; completion `-1/2` starts at `+0x5D7/+0x5DE` instead of
 pair after rebasing, leaving four cursor-register bytes. A C2 trace puts
 this displacement before lowering; an explicit rewind `continue` moves
 rewind independently of hold but destroys the main table positions. The
-1,501 B plateau containing opcode 102 is still 159 B late. The
-maintained endpoint copy and count snapshot position 113, 60, 67 and
+full **2,350 B** completion-through-opcode-48 region is still 159 B late;
+all 68 fields, 85 internal edges and 28 table destinations there agree
+under that slide. [Two-window proof](../.analysis/anm-update-g266/rewind-rebase-proof.log).
+The maintained endpoint copy and count snapshot position 113, 60, 67 and
 107 without losing any positioned field. A binary64 input reference
 in geometry mode 9 preserves the prior strip bytes. The 28 lost ordinary
 bytes are confined to the already nonexact 113/84 arms. Direct float
