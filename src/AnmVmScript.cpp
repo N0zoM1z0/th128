@@ -304,13 +304,12 @@ void __stdcall SetUpdateTimerCurrent(ZunTimer *timer, int value)
 
 __forceinline void AnmVm::UpdateTextureRectFromView()
 {
-    float corners[12];
-    BuildAnmVmViewCorners(this, corners);
-    float *textureCoordinates = &textureRect[0][0];
-    NormalizeAnmCoordinates(textureCoordinates, corners);
-    NormalizeAnmCoordinates(textureCoordinates + 2, corners + 3);
-    NormalizeAnmCoordinates(textureCoordinates + 4, corners + 6);
-    NormalizeAnmCoordinates(textureCoordinates + 6, corners + 9);
+    float corners[4][3];
+    BuildAnmVmViewCorners(this, corners[0]);
+    NormalizeAnmCoordinates(&textureRect[0][0], corners[0]);
+    NormalizeAnmCoordinates(&textureRect[0][2], corners[1]);
+    NormalizeAnmCoordinates(&textureRect[1][0], corners[2]);
+    NormalizeAnmCoordinates(&textureRect[1][2], corners[3]);
 }
 
 __forceinline bool AnmVm::ExecuteWaitCommand(bool clearActiveFlag)

@@ -14,6 +14,48 @@ nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#st
 for the member inventories and extraction instructions. Private evidence is
 not tracked in Git.
 
+## Three-float corner rows close ANM opcode 98
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): keep
+four three-float pixel inputs and normalize each row into its two-float
+texture coordinate pair. This schedules the first destination LEA before
+the input LEA, as for the other three calls. At `+0x1A80`, all **103 B**
+match in place, including five calls and the raw continuation branch.
+A flat-buffer template is byte-neutral; the indexed and advancing loops
+merge the four normalization sites. Read-only C2 snapshots of the flat
+buffer show a separate destination assignment and the first input LEA
+before the final move to ECX, unlike the later three calls.
+[Cold owner proof](../.analysis/anm-update-g254/rect-proof.log) ·
+[Tuple parity](../.analysis/anm-update-g254/rect-tuples.log) ·
+[Source controls](../.analysis/anm-update-g254/matched-score.log).
+
+Only seven ordinary bytes change in the 13,604 B Update; all 460 fields,
+both tables, 434 public addresses and PE base relocations are unchanged.
+The same link also changes eight bytes in the unreferenced 96 B
+out-of-line copy of the helper; its bindings are unchanged. The full
+Update still fails strict field comparison. The target's other view-corner
+caller is a separate 688 B shot-update candidate at `0x0043E870` with no
+registered incoming xrefs. It uses the real motion and VM lookup helpers;
+no extra caller was needed to close opcode 98. All 182 affected exact
+owners passed; Dispatch, Enemy Frame, Bullet EX, Line EX, Card Start and
+Ending retained their complete bytes and bindings in the affected links.
+[Scoped replay](../.analysis/anm-update-g254/scope.log) ·
+[Card Start parity](../.analysis/anm-update-g254/scope-second.log) ·
+[Target call sites](../.analysis/anm-update-g254/rect-target-xrefs.txt) ·
+[Other caller](../.analysis/anm-update-g254/view-other-caller.txt).
+
+For the preceding view region, the private single-endpoint copy plus a
+raw count read before opcode 84's mode write keeps both 84 and 101 at
+**87 B** and raises placement from **330 to 354/460** fields and **82 to
+87/116** main destinations. It gains 457 ordinary positions but loses 30:
+6 in 113, 22 in 84's count/flag schedule, and 2 in the arc parent-X add.
+No positioned field is lost. It is not maintained: keep exact 98 and
+recover the allocation order without trading those windows. Rewriting the
+arc X expression as a reversed sum, a bound float, or a widened sum did
+not change that private result.
+[Allocation controls](../.analysis/anm-update-g254/balance.log) ·
+[Positioned gains and losses](../.analysis/anm-update-g254/early84-deltas.log).
+
 ## Two ECL predicate bindings move the integer push back into opcode 61
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`: binding the comparison

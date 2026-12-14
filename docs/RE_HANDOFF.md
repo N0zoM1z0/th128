@@ -56,9 +56,10 @@ restores the later entry positions and the **1,868 B / 51-field** window
 late geometry retain parity. The strict field gate still rejects Update.
 `ZunTimer::Add`, called by rewind and hold, is separately exact without
 `volatile`; the complete Update candidate is unchanged. The opcode 98
-corner dispatcher `BuildAnmVmViewCorners` is now exact (**104 B / eight
-fields**). Opcode 98 itself still exchanges the first normalization
-call's receiver and input LEAs.
+corner dispatcher `BuildAnmVmViewCorners` is exact (**104 B / eight
+fields**). Opcode 98 now matches all **103 B / five calls** in place:
+using three-float input rows restores the first normalization's LEA order.
+[Opcode 98 evidence](KNOWLEDGE_BASE.md#three-float-corner-rows-close-anm-opcode-98).
 [Cold Update evidence](KNOWLEDGE_BASE.md#anms-mirror-snapshot-restores-both-49-byte-arms-and-a-positioned-plateau) ·
 [Timer recovery](KNOWLEDGE_BASE.md#binary32-input-references-recover-zuntimeradd-without-volatile).
 
