@@ -568,9 +568,10 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
 {
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
+        const float x = enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x;
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const EnemyShooterPosition point = AddFixedShooterOrigin(offset, origin);
+        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
         packet.start.z = 0.0f;
     }
@@ -617,7 +618,10 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
     }
     else
     {
-        const EnemyShooterPosition point = AddShooterOffset(enemy.shooterOffsets[id], enemy.current.pos);
+        const float x = enemy.shooterOffsets[id].x + enemy.current.pos.x;
+        const CoreFloat3 &origin = enemy.current.pos;
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
     }
 }
@@ -1019,8 +1023,8 @@ case 0x104:
     spawn.pos.x = spawnArgs->DecodeFloat(1, instruction->fargs[nameWords]) + baseX;
     const float baseY = current.pos.y;
     spawn.pos.y = spawnArgs->DecodeFloat(2, instruction->fargs[nameWords + 1]) + baseY;
-    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn,
-        DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]));
+    const int hpOperand = DecodeSpawnIntResult(vm->activeContext, 3, instruction->iargs[nameWords + 2]);
+    SpawnFlaggedEnemy(this, spawnArgs, instruction, nameWords, spawn, hpOperand);
     break;
 }
 case 0x10c:
@@ -1554,14 +1558,17 @@ case 0x140:
 case 0x142:
 {
     CoreMotionState &motion = instruction->opcode == 0x140 ? relative : absolute;
-    const float angle = vm->activeContext->GetFloatArg(0);
+    const float angle = ReadMotionFloat(*vm, 0);
     const float speed = vm->activeContext->GetFloatArg(1);
-    const float radius = vm->activeContext->GetFloatArg(2);
-    const float radialSpeed = vm->activeContext->GetFloatArg(3);
+    const float radius = ReadMotionFloat(*vm, 2);
+    const float radialSpeed = ReadMotionFloat(*vm, 3);
     const float ellipseAngle = ReadEnemyFloatArg(4, this);
     const float ellipseScale = ReadEnemyFloatArg(5, this);
     if (!(motion.flags & 1U))
-        motion.vel = motion.pos;
+    {
+        const CoreFloat3 center = motion.pos;
+        motion.vel = center;
+    }
     if (-999999.0 < angle)
         WrappedMotionAngle(&motion, angle);
     if (speed > -999999.0)

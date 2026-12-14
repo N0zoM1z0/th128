@@ -83,7 +83,9 @@ operands but folds `0x11B`'s destination call. The common return and
 
 Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
 ratio staged after the column getter. Its two surplus bytes shift the
-`0x190/191` hitbox arms and shorten the padding in `0x193`. The other
+`0x190/191` hitbox arms and shorten the padding in `0x193`. `0x140/142`
+now has four ordinary residuals in its selector and second VM load; keep
+its 347 B width, vector publication order and laser/spawn peers. The other
 width islands are `0x103/110` (+1/−1 B) and `0x1A1/1A6` (−1/+1 B).
 In `0x103`, keep the prefix and shared finalizer while fixing the
 layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix

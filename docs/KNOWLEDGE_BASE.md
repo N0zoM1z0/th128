@@ -4003,7 +4003,12 @@ It still keeps the marker in ESI and passes the ratio *after* reading the
 column. The target pushes the marker from EAX immediately, performs
 `FIDIV` and stages the rounded ratio in its outgoing slot before the
 column getter. Direct argument expressions postpone `FIDIV` and grow the
-arm to 88 B. The strict comparison is not established: 290 raw dispatcher
+arm to 88 B. On the later 748-positioned-field graph, three parameter
+orders retain the same 44 B setter and its field. They only reschedule the
+outgoing writes after the column getter (12 ordinary changes, all in the
+caller); the arm is still 80/78 B. Inlining the ratio into the argument
+again grows it to 88 B. [Current controls](../.analysis/enemy-dispatch-g242/gauge-proof.log).
+The earlier strict comparison was not established: 290 raw dispatcher
 bytes change in the split trial, the 3 B gain becomes loop alignment in
 `0x192`, and the dispatcher retains **305/838** positioned fields and
 **62/155** positioned table entries. No shared source or ledger changes.
@@ -31067,6 +31072,25 @@ still rejects exhaustive fields; no Dispatch exact credit.
 [Whole-owner and table comparison](../.analysis/enemy-dispatch-g241/cold-positioned.log) ·
 [Setter primary scope](../.analysis/enemy-dispatch-g241/cold-helpers.log) ·
 [Dependent exact replay](../.analysis/enemy-dispatch-g241/cold-consumers.log).
+
+#### A center snapshot recovers the mid-orbit publication registers
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `Dispatch` `0x140/142`: snapshot the
+center vector before assigning it to velocity, and take operands 0, 2
+and 3 through the fresh-VM helper. The positioned **347 B** arm retains
+**13 fields, three literal references, and 15 branch edges**. Ordinary
+residuals drop from 12 to four: the selector and the second VM load use
+EAX/EDX differently. Ten bytes improve and two regress inside the arm.
+
+Staging the infinite moving X and curve fixed X independently restores
+both laser schedules. Naming the flagged spawn's HP operand then keeps
+its decoder SIB. No ordinary byte outside `0x140` changes, and all 838
+bindings and both table levels are retained. Making the speed reader
+use the same VM or context helper regresses the arm; keep its direct
+read until the remaining register pair is understood.
+[Arm, literal and peer proof](../.analysis/enemy-dispatch-g242/cold-proof.log) ·
+[Dependent exact replay](../.analysis/enemy-dispatch-g242/cold-scope.log) ·
+[Receiver controls](../.analysis/enemy-dispatch-g242/orbit-final-controls.log).
 
 ### Card activation matches the timer and first name-copy window
 
