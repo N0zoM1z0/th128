@@ -79,8 +79,9 @@ setters retain both 19 B callee bodies and restore nine caller reloads.
 The **3,931 B / 162-field** volley region is now in place, with two
 higher-rank stack operands left in `0x1B4`. Sharing with `0x115/116` can
 fix those operands but folds `0x11B`'s destination call. The common return
-and `0x1F5/25B/263/266` remain positioned and match. `0x104` differs only
-by the SIB base/index encoding at `+0x07DF`; the effective address agrees.
+and `0x104/1F5/25B/263/266` remain positioned and match. The line depth
+read through its selected origin row restores `0x104`'s SIB without moving
+any field or table.
 
 Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
 ratio staged after the column getter. Its two surplus bytes shift the
@@ -89,8 +90,10 @@ ratio staged after the column getter. Its two surplus bytes shift the
 and still stages the arguments too late. The other width islands are
 `0x103/110` (+1/−1 B) and `0x1A1/1A6` (−1/+1 B).
 In `0x103`, keep the prefix and shared finalizer while fixing the
-layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix
-while moving `REP MOVSD` 11 B earlier. `0x1A0` still samples X too late
+layer/slot-pointer lifetime. In `0x25A`, preserve the 244 B moving suffix.
+The depth load enters PreEncode with a separate address in ECX, leaving
+its EAX index free to move before `REP MOVSD`; recover the single indexed
+load as in `0x25B`. `0x1A0` still samples X too late
 in generated code; `0x1A1` still lacks the target factory ABI.
 The strict whole-owner field gate still rejects Dispatch.
 [Cold motion and volley proof](KNOWLEDGE_BASE.md#lane-templates-and-argument-lifetimes-position-the-motion-and-volley-regions) ·

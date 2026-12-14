@@ -4013,6 +4013,10 @@ rounded ratio as a word, but still pushes both outgoing values after the
 column getter. Assigning the whole cell changes the setter to 36 B.
 [Parameter order](../.analysis/enemy-dispatch-g242/gauge-proof.log) ·
 [By-value cell](../.analysis/enemy-dispatch-g243/gauge-cell-proof.log).
+In a read-only trace of the later graph, the gauge push already follows
+the column getter before register allocation. Allocation assigns ESI to
+that live marker; the final scheduler does not introduce the late push.
+[Gauge tuple order](../.analysis/enemy-dispatch-g244/gauge-order-phases.log).
 The earlier strict comparison was not established: 290 raw dispatcher
 bytes change in the split trial, the 3 B gain becomes loop alignment in
 `0x192`, and the dispatcher retains **305/838** positioned fields and
@@ -29449,16 +29453,15 @@ or GUI objects.
 [Isolation audit](../.analysis/enemy-extension-opcodes/last-mask-stage/world-first-isolation.txt),
 [Scalar binding layout](../.analysis/enemy-extension-opcodes/opcode-animation-114-direct-binding/whole-switch.txt).
 
-The canonical **228 B** `EnemyWorldAnimationResource::Create` still
-matches all 14 fields and differs only in `SUB ESP` at +5 (`0x0C` vs
-`0x10`). The target uses only `[EBP-0xC..-0x4]` for the null-vector
-scratch and reuses the original position argument slot for the returned
-ID. Aggregate zero initialization, wider vector scope and earlier result
-declaration each retain the same one-byte mismatch; direct value
-initialization instead emits **203 B**. No legitimate fourth local was
-found. Do not add one to round the frame.
+The saved **228 B** `EnemyWorldAnimationResource::Create` matches all 14
+fields and differs only at `+5`: target `SUB ESP,0x10`, candidate
+`SUB ESP,0x0C`. Both use `[EBP-0xC..-0x4]` for the null-vector scratch
+and reuse the position argument slot for the returned ID. Aggregate zero
+initialization, wider vector scope and earlier result declaration each
+retain the mismatch; direct value initialization instead emits **203 B**.
+The extra four reserved bytes are not evidence for adding a dummy local.
 [Attested extent](../.analysis/enemy-world-creator-frame/target.txt),
-[strict canonical result](../.analysis/enemy-world-creator-frame/current.json),
+[Saved-image comparison (stale receipt)](../.analysis/enemy-dispatch-g245/saved-world-frame.log),
 [receipt-bound controls](../.analysis/enemy-world-creator-frame/trials.log).
 
 ### Last spawn mask staging does not separate the shared tests
@@ -30504,6 +30507,19 @@ command bank also leaves that coordinate and the 244 B tail unchanged;
 changing the copy spelling does not delay the computed depth address.
 [Command-bank comparison](../.analysis/enemy-dispatch-g236/bank-score.log).
 
+On the later 748-positioned-field link, both `0x25A` and `0x25B` enter
+PreEncode with `REP MOVSD` before the predicate. Line uses EAX for the
+triplet index and a separate ECX address for `FLD`; infinite already
+loads through EBX plus the ECX index. PreEncode hoists line's EAX index
+and the shooter-base spill before `REP MOVSD`. It folds the `FLD` through
+the index but keeps the address LEA after `FCOMP` for the fixed path.
+Infinite keeps the copy first: its index uses ECX, which the copy still
+needs for the count. The read-only relink preserves the whole Dispatch
+owner. Recover the single indexed depth load before this pass, rather
+than moving the source copy statement.
+[Tuple order and registers](../.analysis/enemy-dispatch-g244/line-order-verified.log) ·
+[Trace parity](../.analysis/enemy-dispatch-g244/line-trace-parity.log).
+
 Value-initializing through a temporary moves it to `+0x27` but grows the
 arm to 466 B and places the depth compare
 21 bytes late. Keeping the whole origin reference in the depth helper
@@ -31122,6 +31138,19 @@ those entries, and all 1,833 public addresses stay fixed.
 [Static copy scope](../.analysis/enemy-dispatch-g243/cold-private-copies.log) ·
 [Peer controls](../.analysis/enemy-dispatch-g243/final-peer.log) ·
 [Scoped replay](../.analysis/enemy-dispatch-g243/cold-scope.log).
+
+Bind the byte address of the selected line origin first, then read its
+`z` member through that view. The later cold build changes only the
+flagged-spawn SIB at `+0x07DF`, restoring the full 356 B spawn arm and its
+seven fields. The 445 B line arm, both adjacent motion arms, all 838
+bindings and both table levels are unchanged. This is also the only byte
+changed in the canonical image's `.text`; all 1,833 public addresses stay
+fixed. Relative to the pre-pair Dispatch image, the two changes together
+fix six ordinary bytes with no other ordinary changes. The line copy is
+still 11 B late.
+[Cold row-binding proof](../.analysis/enemy-dispatch-g244/cold-row-proof.log) ·
+[Image comparison](../.analysis/enemy-dispatch-g244/cold-row-text.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-g244/cold-row-scope.log).
 
 ### Card activation matches the timer and first name-copy window
 

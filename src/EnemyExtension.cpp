@@ -535,9 +535,8 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     const EnemyExtensionData &enemy, int id)
 {
     EnemyShooterPosition &destination = packet.start;
-    const unsigned char *const record = reinterpret_cast<const unsigned char *>(&enemy);
-    const float *const depth = reinterpret_cast<const float *>(record + offsetof(EnemyExtensionData, shooterOrigins)
-        + id * sizeof(EnemyShooterPosition) + offsetof(EnemyShooterPosition, z));
+    const unsigned char *const row = reinterpret_cast<const unsigned char *>(&enemy.shooterOrigins[id]);
+    const float *const depth = reinterpret_cast<const float *>(row + offsetof(EnemyShooterPosition, z));
     if (*depth > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition point = {
