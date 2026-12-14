@@ -31152,6 +31152,40 @@ still 11 B late.
 [Image comparison](../.analysis/enemy-dispatch-g244/cold-row-text.log) ·
 [Scoped replay](../.analysis/enemy-dispatch-g244/cold-row-scope.log).
 
+#### A late VM binding closes two animation arms
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+bind `vm` after `SetPos464` in `0x111`. The angle getter then reloads
+through EBX, as in the target. Without editing `0x106`, the same link
+also loads its resource manager before the index and moves the manager
+DIR32 field from `+0x0DE2` to `+0x0DDC`. Both arms match in place:
+**383 B / 19 fields / eight branch edges**. The owner is still 18,784 B;
+positioned fields rise **748→749/838**, with both table levels and the
+other 837 bindings unchanged. Four ordinary bytes regress in `0x263`:
+the fixed Z `FLD` and `FADD` exchange inputs. The 14 gains are confined
+to the animation pair. No bytes outside Dispatch change in the cold
+image’s `.text`. The spawn, adjacent motion, infinite/special laser arms
+and line suffix retain parity. Whole Dispatch still fails strict replay.
+
+Ordinary value or reference spellings of the curve Z sum, a typed curve
+helper, and an output-position parameter all retain the four-byte
+residual. Putting the `0x106` resource lookup directly in its factory
+call restores the curve, but loses the positioned manager field. In
+`0x103`, narrowing the delete slot's lifetime to the case and passing
+the script inline leave the same 211 B arm; an explicit ID word or
+copy makes it 213 B. For `0x1AB`, an explicit fastcall declaration does
+not recover the target's early pushes; naming a ratio helper inside the
+argument expression gives the same 80 B caller as the maintained form.
+For `0x25A`, putting the selected-row predicate inline emits the same arm
+as the helper, and value-initializing the packet loses the suffix.
+
+[Cold animation proof](../.analysis/enemy-dispatch-g246/cold-animation-proof.log) ·
+[Image comparison](../.analysis/enemy-dispatch-g246/cold-text-parity.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-g246/cold-animation-scope.log) ·
+[Curve controls](../.analysis/enemy-dispatch-g246/curve.log) ·
+[Joint controls](../.analysis/enemy-dispatch-g246/paired.log) ·
+[Line controls](../.analysis/enemy-dispatch-g246/line-cohort-score.log).
+
 ### Card activation matches the timer and first name-copy window
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the `0x1A6` dispatcher arm calls

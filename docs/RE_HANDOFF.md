@@ -72,16 +72,18 @@ while solving them.
 
 ### `EnemyExtensionData::Dispatch` (`enemy-extension-dispatch`, `0x00417FF0`)
 
-**18,784/18,784 B**, **748/838** fields and **134/155** main destinations
+**18,784/18,784 B**, **749/838** fields and **134/155** main destinations
 positioned. Eight motion arms `0x130/131/134/135/138/13E/140/141` match in
 place: **3,270 B / 117 fields / 31 literal references**. Lane-template
 setters retain both 19 B callee bodies and restore nine caller reloads.
 The **3,931 B / 162-field** volley region is now in place, with two
 higher-rank stack operands left in `0x1B4`. Sharing with `0x115/116` can
 fix those operands but folds `0x11B`'s destination call. The common return
-and `0x104/1F5/25B/263/266` remain positioned and match. The line depth
-read through its selected origin row restores `0x104`'s SIB without moving
-any field or table.
+and `0x104/1F5/25B/266` remain positioned and match. A fresh VM binding
+in `0x111` closes that arm and `0x106` in place (**383 B / 19 fields**).
+It also reverses the fixed-origin Z add inputs in `0x263` (four bytes);
+all other ordinary changes are improvements. Keep both animation arms
+and restore the curve's operand order.
 
 Next recover the `0x1AB` gauge arguments: **80/78 B**, with gauge and
 ratio staged after the column getter. Its two surplus bytes shift the
@@ -98,6 +100,7 @@ in generated code; `0x1A1` still lacks the target factory ABI.
 The strict whole-owner field gate still rejects Dispatch.
 [Cold motion and volley proof](KNOWLEDGE_BASE.md#lane-templates-and-argument-lifetimes-position-the-motion-and-volley-regions) ·
 [Adjacent motion pair](KNOWLEDGE_BASE.md#fresh-receivers-close-the-adjacent-motion-arms) ·
+[Animation pair](KNOWLEDGE_BASE.md#a-late-vm-binding-closes-two-animation-arms) ·
 [Setter scratch-mask trace](KNOWLEDGE_BASE.md#template-setters-restore-all-nine-dispatch-receiver-reloads) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
 

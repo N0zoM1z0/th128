@@ -1190,7 +1190,8 @@ case 0x111:
         position = reinterpret_cast<const ZunVec3 *>(GetStageScreenPoint(position));
     // Bind the separate EndVmMini::SetPos464 provider, not a field-store stub.
     reinterpret_cast<EndVmMini *>(animation)->SetPos464(reinterpret_cast<const EndVec3 *>(position));
-    animation->unknown02C = vm->activeContext->GetFloatArg(2);
+    EclRunVm *const args = vm;
+    animation->unknown02C = args->activeContext->GetFloatArg(2);
     animation->flags |= 4U;
     break;
 }
