@@ -32173,6 +32173,19 @@ and the 62-position baseline.
 [C2 phase order](../.analysis/enemy-dispatch-g258/card-schedule.log) ·
 [Tracked-position and copy controls](../.analysis/enemy-dispatch-g258/card-copy.log).
 
+A private single-TU link with `CardInf.cpp` retains the **1,496 B / 62
+positioned fields / 26 ordinary differences** result. Accessing the
+complete tracked-actor or gate type directly in that TU is neutral;
+putting both loads inside the creation block still trades the late ANM
+field for two swapped fields. Passing the created ID by `AnmId &&`, unlike
+in Sweep, also displaces the trailing lookups (56 positioned). Passing the
+actor separately recovers the existing 61-position/19-byte control,
+not actor-before-ANM order. Capturing both managers in a returned or
+constructed pair drops to 1,492 B and moves all four tables. Keep Start
+and the Dispatch caller's primary recipes separate.
+[Same-TU and pair controls](../.analysis/card-start-g267/same-tu-score.log) ·
+[Temporary-ID and history controls](../.analysis/card-start-g267/updated-score.log).
+
 In the separate Dispatch owner, binding `hp.hp` by reference before
 setting the active-card flag restores the flag-before-load order.
 `0x1A6` keeps 207 B and all seven fields, with **13 → 5** ordinary
