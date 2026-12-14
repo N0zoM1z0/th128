@@ -168,6 +168,16 @@ Dispatch recipes.
 [Temporary-ID and cursor controls](../.analysis/player-update-g263/clear-loop.log) ·
 [Manager and resource staging](../.analysis/player-update-g263/sweep-staging.log).
 
+A byte- and field-identical C2 trace shows `StkSetStackAlignment` selecting
+four bytes for Sweep, world creation and the effect-timer helper. In both
+Player Update recipes the same phase enters with eight, exits with four,
+and already has the `0x80000` alignment bit on its call-graph node. Thus
+measuring this phase's outgoing alignment alone does not explain the
+emitted Player Update prologue or the Sweep's missing frame word. The
+original compiler frame decision is still unobserved.
+[Sweep cohort trace](../.analysis/player-update-g263/sweep-frame-c2.log) ·
+[Player Update trace](../.analysis/player-update-g263/update-frame-c2.log).
+
 ## The real shot caller isolates StepPosition's final position stores
 
 TH128 JP v1.00a / VC10 RTM `/GL`, `CoreMotionState::StepPosition`
