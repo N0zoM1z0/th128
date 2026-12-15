@@ -4609,6 +4609,47 @@ rather than renaming the slot again.
 [Bullet Frame](../.analysis/enemy-frame-g284/bullet-peer-fixed.log) ·
 [Slot comparisons](../.analysis/enemy-frame-g284/lease-parity.log).
 
+### Enemy Frame scratch sharing keeps the wrong stack home
+
+For `EnemyFrameData::Update` (`0x00416160`, JP v1.00a / VC10 RTM `/GL`),
+the target's interpolation output, rectangle snapshot, and translated
+mesh center use the same **`ESP+0x38` home**. The rectangle's displacements
+are `+0x48/+0x4C/+0x50` while its 16 B outgoing area is live. Sharing the
+candidate sample array with the rectangle only moves the snapshot to
+its already incorrect **`+0x50` home**. That changes five displacements
+and no linked fields, but does not move the sample. Moving the workspace
+declarations is neutral; giving the two interpolation calls independent
+samples loses the matched velocity and rebind stores. A separate measured
+mesh copy grows the frame to `0x5C` or `0x64`. None is retained.
+[Stack windows](../.analysis/enemy-frame-g285/stack-windows.log) ·
+[Rectangle comparison](../.analysis/enemy-frame-g285/rectangle-parity.log) ·
+[Scratch and home controls](../.analysis/enemy-frame-g285/scratch.log) ·
+[Lifetime controls](../.analysis/enemy-frame-g285/homes.log).
+
+Read-only C2 snapshots of canonical, rectangle-array, and per-call
+sample links reproduce each full **4,596 B / 135-field** image. The two
+`LEA` operations for `animations[0]` (`+0xE0`) around `__CIatan2` are
+absent in this form at allocation entry and present at allocation exit;
+PreEncode repositions them but does not create them. An array-wide slot
+view adds a cursor spill and three bytes, shifting five rectangle fields
+into place without fixing the receiver. Do not retain that width trade.
+[Trace parity](../.analysis/enemy-frame-g285/frame-trace.log) ·
+[LEA timeline](../.analysis/enemy-frame-g285/heading-remat.log) ·
+[Array-wide comparison](../.analysis/enemy-frame-g285/whole-slot-graph.log).
+
+The shared `InterpolateVector` at `0x004065D0` has a **783 B** target
+owner, nine direct call sites across four owners and no external interior
+references. Its real Frame support emits **741 B**, not the older value-return
+control's 780 B. Snapshotting the starting vector restores the **84 B**
+mode-7 width at candidate `+0x96` / target `+0x99`, but the first x87 load
+and result/state stores differ. The combined duration and mode-7/17
+publication control is **782 B / four fields**, only one positioned.
+An inline aggregate-return control uses a stack output instead of EBX.
+Neither is an ABI or source change to carry forward.
+[Attested extent](../.analysis/enemy-frame-g285/vector-target.txt) ·
+[Vector measurements](../.analysis/enemy-frame-g285/vector-trials.log) ·
+[Publication controls](../.analysis/enemy-frame-g285/vector-balance.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`
