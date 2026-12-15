@@ -32784,6 +32784,71 @@ inputs can delay division to after the column getter and grow it to
 cold gauge while solving the caller's outgoing stack lifetimes.
 [Getter and push positions](../.analysis/enemy-dispatch-g279/gauge-staging.log).
 
+#### The general factory changes the bind-script calling convention in Dispatch
+
+JP TH128 v1.00a / VC10 RTM `/GL`: linking the real `CreateVm` into
+Dispatch changes `BindVmScript` from a **257 B EDI/EAX/EBX** body to an
+aligned **289 B / `RET 8`** body. `CreateIndicatorVm` changes from
+**175 B / ECX resource / EAX state** to **172 B / ESI resource / EDI
+result / stack state**. The two extra Dispatch fields are duplicated
+`ResolveVmIdPtr` calls in `0x10D` and `0x112`, whose shared tail splits.
+This is not a local `0x110` argument spelling defect.
+
+The read-only frame traces identify the divergence before constant
+hoisting: `BindVmScript` has node flags `0x110` and summary flags `0`
+in both separate images, versus **`0x180110` and summary `6`** in the
+combined graph. Its stack pass enters with alignment 8 instead of 0.
+All three traces match their ordinary outputs over the complete binder;
+the Dispatch traces also match the whole owner, fields and tables. The
+candidate factory itself has the original unaligned-looking prologue,
+so the binder change is not inferred from its emitted `PUSH` order.
+The binder stays at 289 B with both the 211 B specialized factory and
+the 362 B dynamic-input factory. Adding the real Card and options
+callers, the VM update supports, or the profiled objects from the
+separately verified GUI factory recipe does not restore the old binder
+ABI. Scope controls omitting the raw `0x110`
+edge or dropping the screen, spatial and world factory providers still
+leave the binder at 289 B. In the combined trace the three creation
+callers enter the stack pass at alignment 8, while the child-VM callers
+still enter at 0. The bad binder is not explained by a single `0x110`
+caller or by changing only the constructor profile.
+[Combined frame trace](../.analysis/enemy-dispatch-g280/frame-cohort-proof.log) ·
+[Separate factory](../.analysis/enemy-dispatch-g280/frame-fixed-factory.log) ·
+[Separate Dispatch](../.analysis/enemy-dispatch-g280/frame-fixed-dispatch.log) ·
+[Extra resolver edges](../.analysis/enemy-dispatch-g280/provider-animation-edges.log) ·
+[Real caller cohorts](../.analysis/enemy-dispatch-g280/world-cohort.log) ·
+[Profiled object controls](../.analysis/enemy-dispatch-g280/world-native.log) ·
+[Caller frame trace](../.analysis/enemy-dispatch-g280/frame-callers-cohort.log) ·
+[Effect/world scope controls](../.analysis/enemy-dispatch-g280/world-edges.log) ·
+[Raw-edge control](../.analysis/enemy-dispatch-g280/world-raw-edge.log).
+
+#### Better local motion windows still trade away positioned matches
+
+JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
+X reference in `0x13C/13D` restores its `FLD`/`FADD` order. Widening
+special-packet fixed and moving X inputs restores the otherwise lost
+curve and special laser bytes. The balanced private owner keeps all 838
+fields and both tables, with **five ordinary gains** in the 119 B motion
+arm but loses the exact `0x104` pop SIB at `+0x7DF`. The two remaining
+motion bytes choose the Y getter's context register. Using the motion
+getter helper for all three lanes closes **119 B / four fields** in
+place but loses the pop SIB and infinite/curve laser bytes instead. Do
+not retain it.
+[Complete motion arm](../.analysis/enemy-dispatch-g280/motion-receiver-proof.log) ·
+[Motion and laser window pairs](../.analysis/enemy-dispatch-g280/motion-laser-pairs.log) ·
+[Balanced scopes](../.analysis/enemy-dispatch-g280/motion-balance-delta.log) ·
+[Stack payload and getter controls](../.analysis/enemy-dispatch-g280/motion-typed-delta.log).
+
+Using the existing getter helper for both `0x117` coordinates reproduces
+**81 B / three fields** under its one-byte slide. The only raw residual
+is the displacement to the same `+0x453C` common exit. A fresh X binding
+alone retains two additional Y register bytes. Giving the whole vector
+a name shortens the arm to 69 B, not a better match. The two-getter
+result still loses positioned ordinary bytes elsewhere and does not
+survive the private `0x103` repair. Keep it as a reference window.
+[Rebased arm proof](../.analysis/enemy-dispatch-g280/offset-rebased-proof.log) ·
+[Owner tradeoffs](../.analysis/enemy-dispatch-g280/offset-args-delta.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`

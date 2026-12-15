@@ -154,9 +154,13 @@ Private `anim-delete-flipped-pair.state-ref` closes `0x103` in place
 capturing `layer + 7` before the getter. Keep it private: `0x110` is now
 at the right entry but is still **129/130 B**. Recover that arm's real
 factory ABI and width before adopting the pair. A live factory restores
-EAX position but adds two fields and disrupts the owner.
-[Animation pair evidence](KNOWLEDGE_BASE.md#a-decoded-replacement-record-closes-the-isolated-0x103-animation-arm). The separate world creator's new
-cold receipt confirms only `SUB ESP`'s immediate differs (228 B / 14
+EAX position but changes `BindVmScript`'s pre-hoist frame summary,
+flips the indicator ABI, and duplicates two resolver calls. Reusing the
+GUI factory's profiled objects does not restore those layouts.
+[Animation pair](KNOWLEDGE_BASE.md#a-decoded-replacement-record-closes-the-isolated-0x103-animation-arm) ·
+[Binder ABI trace](KNOWLEDGE_BASE.md#the-general-factory-changes-the-bind-script-calling-convention-in-dispatch).
+The separate world creator's cold receipt confirms only `SUB ESP`'s
+immediate differs (228 B / 14
 fields). [Factory and frame controls](KNOWLEDGE_BASE.md#the-live-createvm-input-control-separates-the-0x110-abi-from-push-order).
 Line `0x25A` now matches **445 B / five fields** in place. The cold link
 keeps `0x104/106/111/25B/263/266` and gains **134** ordinary bytes across
