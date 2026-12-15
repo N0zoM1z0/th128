@@ -57,27 +57,18 @@ the two interpolation windows differ only in their sample output displacement.
 Keep the `0x54` frame, both heading rounds, factory ABI, stage translation,
 parent X and 248 B rebased timer suffix.
 
-**Next:** the sample is at `ESP+0x50` instead of `+0x38`; the rotated and
-attached scratch is at `+0x44` instead of `+0x50`. In the target the sample,
-rectangle snapshot, and translated mesh center occupy `+0x38` after
-accounting for the rectangle call's 16 B argument area. Merging the source
-rectangle snapshot into the sample moves it to the candidate's **wrong** home,
-and moving declarations does not change the sample. The repeated slot LEAs
-around `__CIatan2` appear by C2 register-allocation exit; naming the slot
-or moving declarations is not a fix. The private
-[`color-deficit-lead`](../.analysis/enemy-frame-roi/color-deficit-lead.cpp)
-keeps both vector homes and the recovered low spills (**4,609 B / 107 of
-135 positioned fields**). Taking the child flags snapshot through a reference
-leaves the rebased **327 B / nine-field** attachment span different only in
-one exit displacement. The heading slot's duplicate LEAs still come from
-`TryToRecalc`, and the no-hit mask branch is still short. Keep the maintained
-baseline. [Trace](../.analysis/enemy-frame-roi/nohit-phase-proof.log) shows the
-HP-path retests lost before pre-address optimization, not register assignment.
-The private [`color-publish-mutable-views`](../.analysis/enemy-frame-roi/color-publish-mutable-views.cpp)
-keeps the row-latch EAX and the timer suffix. Its packed green read still
-has a [dependency on the red store](../.analysis/enemy-frame-roi/color-dag.log),
-reversing the target order. Isolate that edge without rebiasing the vertex
-cursor or growing the frame. No private link grants exact credit.
+The private [`motion-copy-angle-ref`](../.analysis/enemy-frame-roi/motion-copy-angle-ref.cpp)
+places the first duration compare at `+0x6F`. The first **2,155 B / 68 fields**
+agree except for the displacement over heading, and the rebased attachment
+span (**327 B / nine fields**) differs only at the flash exit. This candidate
+keeps both target vector homes (`+0x38` for sample/rectangle/mesh center and
+`+0x50` for rotation/attachments), row-latch EAX, and the timer suffix.
+Overall: **4,609 B / 107 of 135 positioned fields**. Keep the maintained baseline.
+
+**Next:** isolate the slot LEAs inserted by `TryToRecalc` around `__CIatan2`.
+The no-hit mask branch is still short, its [HP retests are eliminated early](../.analysis/enemy-frame-roi/nohit-phase-proof.log),
+and the [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
+follows the red store. No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 

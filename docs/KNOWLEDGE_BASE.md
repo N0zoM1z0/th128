@@ -4789,19 +4789,25 @@ view with a BGRA union loses the layout (**4,633 B / 69 fields positioned**).
 [Color comparison](../.analysis/enemy-frame-roi/mesh-color-publish-proof.log) ·
 [PreEncode edges and full trace parity](../.analysis/enemy-frame-roi/color-dag.log).
 
-The `relativePolar.duration` compare still follows the motion copy at C2
-allocation exit and PreEncode entry. PreEncode places it at candidate
-`+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
-scatters the position and velocity stores; disjoint destination still uses
-`+0x33`. Copying the two vectors with `memcpy` is neutral. Sampling the
-first duration into a local bool or int during the motion copy is also neutral.
-The guarded-phase schedule has no edge from the copy to the compare. C2
-picks the compare immediately after the flag `OR`, with weight 8,425,472
-against the copy nodes' smaller weights. This explains the early issue in
-this build, not why the target places it later.
-[Scheduler edges and picks](../.analysis/enemy-frame-roi/prefix-dag-picks.log) ·
-[Compare timeline](../.analysis/enemy-frame-roi/prefix-phase-order.log) ·
-[Copy span trials](../.analysis/enemy-frame-roi/prefix-spans.log).
+**The first duration compare is now in place in the private variant.**
+Binding only the **destination** `previous.angle` as a mutable float reference
+adds a PreEncode dependency from its `FSTP` to the `relativePolar.duration`
+compare. Its scheduling weight stays `0x809000`, but the compare waits for
+that store and lands at **`+0x6F`**. Binding only speed gives `+0x65`; binding
+both gives complete parity with angle alone. Binding the two source reads
+instead, copying the vectors with `memcpy`, or hoisting duration into a
+local bool/int all leave the old `+0x33` placement.
+
+The private `motion-copy-angle-ref` matches the **1,893 B / 61-field** prefix
+before the skip-heading branch. From entry through `+0x86B`, **2,155 B /
+68 fields** agree except for that branch's displacement byte at `+0x767`.
+It retains all 135 field identities, 107 positioned, and the in-place timer
+suffix. The rest of the function is not exact. Binding the ID clear or
+heading output through references did not change the heading window.
+[Prefix proof and controls](../.analysis/enemy-frame-roi/motion-prefix-proof.log) ·
+[New scheduler edge and full parity](../.analysis/enemy-frame-roi/motion-copy-angle-dag.log) ·
+[Baseline DAG](../.analysis/enemy-frame-roi/prefix-dag-picks.log) ·
+[Baseline compare timeline](../.analysis/enemy-frame-roi/prefix-phase-order.log).
 
 The shared `InterpolateVector` at `0x004065D0` has a **783 B** target
 owner, nine direct call sites across four owners and no external interior
