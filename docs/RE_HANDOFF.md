@@ -117,6 +117,11 @@ bytes are confined to the already nonexact 113/84 arms. Direct float
 stores privately close 113 but leave 67 one byte short; the newer
 101-exact control regresses the mode-9 strip instead. Do not replace the
 current plateau with either control.
+Modes 13/14 now match the **126 B parent-center** window in place and
+the **48 B local-offset** window at a `+0xA` rebase. The arc gate and
+buffer register remain open: moving the buffer read nearer the count
+conversion still assigns its pointer to ESI instead of EBX.
+[Arc cold proof](../.analysis/anm-update-g281/cold-proof-projection.log) ·
 [Cold plateau proof](../.analysis/anm-update-g257/ring-canonical-proof.log) ·
 [Count-allocation controls](KNOWLEDGE_BASE.md#a-typed-count-operand-closes-anm-opcode-101-in-a-private-link) ·
 [113 probe and 67 constraint](KNOWLEDGE_BASE.md#direct-view-transition-stores-free-ebx-and-close-opcode-113-privately).

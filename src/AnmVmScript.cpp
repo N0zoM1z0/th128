@@ -2837,11 +2837,12 @@ AnmVmUpdateAfterScript:
             float v = 0.0f;
             const float vStep = integerVariables[1] / segments;
 
-            const ZunVec3 localOffset = {
-                alternatePosition.x + secondaryPosition.x,
-                alternatePosition.y + secondaryPosition.y,
-                alternatePosition.z + secondaryPosition.z
-            };
+            const ZunVec3 &alternate = alternatePosition;
+            const ZunVec3 &secondary = secondaryPosition;
+            ZunVec3 localOffset;
+            localOffset.x = alternate.x + secondary.x;
+            localOffset.y = alternate.y + secondary.y;
+            localOffset.z = alternate.z + secondary.z;
             ZunVec3 center = {
                 position.x + localOffset.x,
                 position.y + localOffset.y,
@@ -2856,11 +2857,12 @@ AnmVmUpdateAfterScript:
             AnmVmEffect10Vertex *pairVertices = static_cast<AnmVmEffect10Vertex *>(extraData);
             if (const AnmVm *parent = parentVm)
             {
-                const ZunVec3 parentOffset = {
-                    parent->alternatePosition.x + parent->secondaryPosition.x,
-                    parent->alternatePosition.y + parent->secondaryPosition.y,
-                    parent->alternatePosition.z + parent->secondaryPosition.z
-                };
+                ZunVec3 parentOffset;
+                parentOffset.x = parent->alternatePosition.x + parent->secondaryPosition.x;
+                const ZunVec3 &alternate = parent->alternatePosition;
+                const ZunVec3 &secondary = parent->secondaryPosition;
+                parentOffset.y = alternate.y + secondary.y;
+                parentOffset.z = alternate.z + secondary.z;
                 const ZunVec3 parentCenter = {
                     parent->position.x + parentOffset.x,
                     parent->position.y + parentOffset.y,

@@ -1299,19 +1299,41 @@ the 13,604 B extent but also adds three fields and positions only three.
 Keep the stock interpreter entry.
 [Pending-entry comparisons](../.analysis/anm-update-g273/wait-entry.log).
 
-In the arc initializer, binding both input vectors before assigning the
-three offset lanes restores **48 B** after a `+0xA` rebase (candidate
-`+0x3083`, target `+0x308D`). The six corrected load/add displacement
-bytes are the only ordinary changes in the owner; all 460 field
-identities and both tables are unchanged. Separate lane assignments
-without vector bindings, with or without widened reads, are byte-neutral.
-Grouping the buffer with the count or segment span loses at least 261
-positioned fields. A single mode-9/13/14 switch puts the arc before the
-ring and gives 13,596 B with 242 fields positioned. Keep the
-vector-reference candidate private until its placement and affected
-consumers are verified.
-[Arc vector pair](../.analysis/anm-update-g273/arc-bound-pair.log) ·
-[Arc setup deltas](../.analysis/anm-update-g273/arc-setup-score.log) ·
+For modes 13 and 14, binding both local offset vectors before assigning
+X/Y/Z restores **48 B** after a `+0xA` rebase (candidate `+0x3083`,
+target `+0x308D`). In the parent path, form X using the parent directly,
+then bind both vectors for Y and Z: the **126 B** parent-center window
+`+0x3103..+0x3181` now matches in place. Binding before X instead fixes
+Y/Z but swaps the already correct X operands. Cold VC10 Update differs
+from the previous candidate only at the six rebased and four positioned
+load/add displacement bytes. All 460 fields, both tables, and protected
+script/strip windows are unchanged; the strict field gate still rejects
+Update.
+Replaying all three arc fields also closes the **50 B** pre-buffer
+window at a `+4` rebase and the **148 B** segment/offset window at
+`+0xA`, including the mode-14 branch to the same parent-lookup block.
+All **186 affected exact units** replayed unchanged, and all seven
+frontier consumers passed same-support parity checks.
+[Cold proof](../.analysis/anm-update-g281/cold-proof-projection.log) ·
+[Parent X controls](../.analysis/anm-update-g281/arc-parent-x-score.log) ·
+[Consumer replay](../.analysis/anm-update-g281/scope-resume.log).
+
+The arc still opens four bytes early. In the target, two equality tests
+lead to the aligned initializer at `+0x3030`, the second via a short
+jump. With an inline strip helper, the two-test form opens at `+0x3028`
+and loses 105 positioned fields; the switch form is neutral. Moving the
+buffer read near the float segment conversion reproduces the early-read
+shape but keeps the pointer in ESI (target EBX) and takes EBX for the
+mode selector (target ESI), losing four previously correct ring-gate
+bytes. In the maintained **249 B / five-field** pair loop, all 21
+ordinary differences are the EBX/ESI exchange (buffer and color).
+Moving the read before the conversion or returning it through an
+output reference displaces the interpreter as well. A single 9/13/14
+switch still puts arc before ring; none of these controls is retained.
+[Loop roles](../.analysis/anm-update-g281/loop-roles.log) ·
+[Gate pair](../.analysis/anm-update-g281/arc-entry-pairs.log) ·
+[Buffer/selector pair](../.analysis/anm-update-g281/buffer-pairs.log) ·
+[Whole-owner lifetime deltas](../.analysis/anm-update-g281/arc-lifetimes-score.log) ·
 [Geometry switch controls](../.analysis/anm-update-g273/arc-switch.log).
 
 Both 61 B timer setters match in the same primary Update image after
