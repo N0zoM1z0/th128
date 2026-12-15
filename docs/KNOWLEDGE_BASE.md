@@ -4778,15 +4778,27 @@ The column latch still differs; reversing the comparison worsens it, and
 an equivalent explicit gate regenerates the same candidate.
 [Latch and timer comparison](../.analysis/enemy-frame-roi/mesh-latch-proof.log).
 
+Binding separate mutable RGB byte references before writing makes the blue
+read follow green publication in the final scheduler. The packed green read
+still depends on the red store in **both** C2 graphs, whereas the target
+reads green before publishing red. The private `color-publish-mutable-views`
+retains the unbiased cursor, `0x54` frame, row latch and timer suffix. It
+reduces ordinary differences in the **216 B** color span from **137 to 113**
+without moving fields. Simply reading green as a byte or replacing the packed
+view with a BGRA union loses the layout (**4,633 B / 69 fields positioned**).
+[Color comparison](../.analysis/enemy-frame-roi/mesh-color-publish-proof.log) ·
+[PreEncode edges and full trace parity](../.analysis/enemy-frame-roi/color-dag.log).
+
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
 `+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
 scatters the position and velocity stores; disjoint destination still uses
-`+0x33`. Copying the two vectors with `memcpy` is neutral. The guarded-phase
-schedule has no edge from the copy to the compare. C2 picks the compare
-immediately after the flag `OR`, with weight 8,425,472 against the copy
-nodes' smaller weights. This explains the early issue in this build, not
-why the target places it later.
+`+0x33`. Copying the two vectors with `memcpy` is neutral. Sampling the
+first duration into a local bool or int during the motion copy is also neutral.
+The guarded-phase schedule has no edge from the copy to the compare. C2
+picks the compare immediately after the flag `OR`, with weight 8,425,472
+against the copy nodes' smaller weights. This explains the early issue in
+this build, not why the target places it later.
 [Scheduler edges and picks](../.analysis/enemy-frame-roi/prefix-dag-picks.log) ·
 [Compare timeline](../.analysis/enemy-frame-roi/prefix-phase-order.log) ·
 [Copy span trials](../.analysis/enemy-frame-roi/prefix-spans.log).
