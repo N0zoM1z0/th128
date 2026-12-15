@@ -32650,6 +32650,16 @@ field bindings.
 [Scoped replay](../.analysis/card-start-g277/scoped-replay.log) ·
 [Frontier peers](../.analysis/card-start-g277/frontier-peers.log).
 
+With the history fix in place, four private controls reduce the remaining
+problem to a single **15 B permutation** at `+0x2B6..+0x2C5`. The target
+loads **ID→ECX, actor manager→EDX, ANM manager→ESI**; the controls load
+**ANM, ID, actor** into those same registers. Comparing the three loads
+by identity and the rest in place accounts for all 1,496 B and 63 fields,
+including all four tables. This explains why the controls show only two
+ordinary differences but lose a second positioned field. Keep the
+canonical variant until the compiler emits the original order.
+[Load permutation proof](../.analysis/card-start-g277/manager-permutation.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
