@@ -4734,7 +4734,30 @@ rematerializations are inserted by **`TryToRecalc`**, in
 Raw slot indexing and reversing the helper's argument order do not keep the
 address live in ESI across the calls.
 [Split live ranges](../.analysis/enemy-frame-roi/heading-final-weights.log) ·
-[Insertion watches and full trace parity](../.analysis/enemy-frame-roi/heading-watch.log).
+[Insertion watches and full trace parity](../.analysis/enemy-frame-roi/heading-watch-arg.log).
+
+Binding the attachment's `child->flags` by reference **before taking its
+value snapshot** moves the flags load after all three position stores.
+The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
+then differs only by one byte of the branch into flash. Replacing the
+snapshot with a memory `|=` instead loses ten bytes and does not match the
+load/test/store sequence.
+[Attachment windows](../.analysis/enemy-frame-roi/attachment-span-proof.log).
+
+On that shape, a positive no-hit tick test with the original spell-word
+snapshot moves the clear arm out of the fall-through path. Two equivalent
+exit-label forms produce the same flash instruction layout. The no-hit
+mask branch is still short (`74 74` vs target `0F 84 7A 00 00 00`), and
+the candidate eliminates the target's two later active-spell tests. In the
+mesh, calculating the red channel's deficit before publishing alpha puts
+its read/subtract before the alpha store without changing the frame. Also
+precomputing green before red publication grows the frame to `0x5C`, so
+that is not the target's cross-channel schedule. The joined private
+`color-deficit-lead` is **4,609 B / all 135 identities / 107 positioned**;
+**1,136 ordinary bytes** still differ at in-place offsets even after masking
+the union of address fields. This is not a full match.
+[Private comparisons against the target bytes](../.analysis/enemy-frame-roi/attached-flash-proof.log) ·
+[Color schedule](../.analysis/enemy-frame-roi/color-deficit-lead.pair).
 
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
