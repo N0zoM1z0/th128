@@ -26,33 +26,23 @@ and `probes/` drafts. The maintained ECL caller is
 `probes/ecl-run-caller-context.cpp`. Do not apply the historical transfer
 patches over this worktree.
 
-Last executable-source checkpoint: `0dd2c87` (Enemy Frame animation
-factory). At handoff the local `origin/main` ref pointed to that same commit;
-check the remote separately if publication status matters. The latest
-private Frame/interpolation experiments (`.analysis/enemy-frame-g285/`)
-were **not** applied to source. No build or analyzer job was pending.
+The latest accepted owner is Bullet EX. The earlier Enemy Frame factory
+checkpoint is `0dd2c87`; its later private Frame/interpolation experiments
+(`.analysis/enemy-frame-g285/`) were **not** applied to source. Check the
+remote separately if publication status matters.
 
-## Active focus: Bullet EX
+## Latest exact: Bullet EX
 
-The current pool receipt reproduces **3,680 B / 85 positioned fields /
-four ordinary differences**, all in the saved-position Y/Z loads. Keep
-this unit first until it is exact:
+The pool-rooted `bullet-ex-process-commands` at `0x00409A90` passes the
+complete **3,680 B**, including the **144 B** dispatch tail and **85**
+address fields. Keep the player-X snapshot in the aim provider, the
+disjoint Y/Z spans in the save arm, and the shared current-position view
+that preserves the move arm's relative X add. Shoot-one and immediate
+cancellation remain frontiers.
+[Cold exact result](../.analysis/bullet-ex-roi/save-accepted.json) ·
+[Source and compiler evidence](KNOWLEDGE_BASE.md#disjoint-lanes-and-the-shared-position-view-make-bullet-ex-exact).
 
-```bash
-scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
-```
-
-Keep the separate player-X snapshot in `Ow7AngleFromPointToPlayer`: it
-recovers ECX at all five EX calls without losing the positioned
-`SUB ESP,8` before the nested call. In `0x800000` the correct registers
-already exist by allocation exit; scheduling still issues X/Z/Y instead
-of X/Y/Z. A paired XY snapshot with Y published first fixes the loads,
-but permutes the following Y store, speed load and cursor increment.
-Keep the relative-X window while reconciling these two schedules.
-[Aim proof](KNOWLEDGE_BASE.md#a-player-x-snapshot-restores-all-five-ex-aim-handoffs) ·
-[Saved-motion trace](KNOWLEDGE_BASE.md#the-saved-position-registers-are-already-right-before-scheduling).
-
-## Enemy Frame resume comparison
+## Next ROI focus: Enemy Frame Update
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-create-animation
@@ -93,7 +83,6 @@ shared ABI based on size. The canonical selector is
 | `anm-vm-update-frame` | **13,604/13,604 B**, **354/460** fields, **87/116 + 4/4** destinations | The **159 B** rewind/hold chain and **2,350 B** completion-through-opcode-48 region are swapped. Target opcode 75 enters at `+0xE66`, candidate at `+0x538`. Moving hold/scan labels is neutral or regressive. Modes 13/14 now have a **126 B** exact parent window and matching rebased 50/148 B setup windows; preserve these while fixing the arc gate and EBX/ESI roles. [Rewind pair](../.analysis/anm-update-g266/rewind-rebase-proof.log) · [Arc proof](../.analysis/anm-update-g281/cold-proof-projection.log). |
 | `ecl-run-main` | **7,141/7,453 B**, **1/180** positioned | `Push` is exact (74 B). Keep both `56` paths into `42+9`. Final flow optimization folds `61` into `54`; a private split instead folds `54` into `42`. Preserve the separate EAX/ECX push inputs and recover the native `0x130` frame. [Flow proof](KNOWLEDGE_BASE.md#ecl-opcode-61-loses-its-push-tail-in-final-flow-optimization). |
 | `gui-dialog-execute-script` | **6,208/6,204 B**, **142/322** positioned | `0x15` has a single early replay call and a matching **206 B** prefix seven bytes late. Fix portrait factory placement without losing those edges. The separate factory matches its first **331/364 B**; the menu wrapper regresses exact replay-end. [Route proof](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call). |
-| `bullet-ex-process-commands` | **3,680/3,680 B**, **85/85** fields, **nine** ordinary differences | Preserve the `0x3E4` frame and the 332 B volley, 436 B move and 487 B rebind. Saved Y/Z have the correct registers at allocation exit but are reordered by scheduling; ECX aim alone loses the pre-call stack reservation. [Trace and caller controls](KNOWLEDGE_BASE.md#the-saved-position-registers-are-already-right-before-scheduling). |
 | `card-start` | **1,496/1,496 B**, **62/63** positioned, four exact tables | Only the ANM manager load is displaced in the maintained owner, with nine ordinary differences. All six call argument orders in private reproduce the same wrong **15 B** load permutation; directly typing the actor global is neutral. [Load ordering](KNOWLEDGE_BASE.md#the-history-copys-return-value-matches-card-start-through-the-first-vm-call) · [Current support parity](../.analysis/card-start-g282/support-parity.log). |
 
 Secondary owners and helper evidence: [architecture map](ARCHITECTURE.md),
@@ -108,7 +97,7 @@ is retained in Git at `0dd2c87:docs/RE_HANDOFF.md`.
 Compare before rebuilding. At handoff, the Enemy Frame, ANM Update, ECL Run,
 and Player Update primary receipts verified. Dispatch, Card Start, and
 GUI Dialogue primary receipts are stale after `src/AnmVmScript.cpp` changed.
-Bullet EX has since been cold-built and compared against the current inputs.
+Bullet EX has since been accepted by a complete cold comparison.
 The vector, Bullet Frame, laser, Ending, and Sweep selectors listed in the
 [local receipt census](../.analysis/handoff-2026-12-15/receipt-status.log)
 likewise include stale inputs. This does not revoke the last verified

@@ -40823,7 +40823,6 @@ linkages = [
 ]
 
 [units.bullet-ex-process-commands]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletCommands.cpp"
 support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/GuiLaserWave.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/AnmBindPrepared.cpp", "src/Rng.cpp", "src/ZeroCallBatchA.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/AngleMath.cpp", "src/BulletFrame.cpp", "src/CoreMathHelpers.cpp", "src/EnemyFrameMotion.cpp", "src/EnemyShooterPolar.cpp", "src/AnmVm.cpp", "src/BulletPoolFrame.cpp"]

@@ -154,6 +154,7 @@ __declspec(noinline) int CancelBulletImmediately(BulletFrameOwner *bullet)
 
 void BulletFrameOwner::ProcessExInstructions()
 {
+    const ZunVec3 &currentPosition = position;
     BulletCommandState &commands = *reinterpret_cast<BulletCommandState *>(&unknownD70[0x1C]);
     int &cursor = reinterpret_cast<int &>(unknownA3C);
     while (cursor < 18)
@@ -293,7 +294,7 @@ void BulletFrameOwner::ProcessExInstructions()
             commands.moveToTarget.x = command.r;
             commands.moveToTarget.y = command.s;
             if (command.operand[1] & 0x100)
-                commands.moveToTarget += position;
+                commands.moveToTarget += currentPosition;
             commands.moveToInitialSpeed = speed;
             commands.moveToTarget.z = 0.0f;
             commands.moveToDuration = command.operand[0];
@@ -408,17 +409,18 @@ void BulletFrameOwner::ProcessExInstructions()
             break;
         case 0x800000:
         {
-            // Capture the position lanes before publishing the saved motion.
-            unsigned int x, y, z;
-            memcpy(&z, &position.z, sizeof(z));
-            memcpy(&x, &position.x, sizeof(x));
-            memcpy(&y, &position.y, sizeof(y));
-            commands.savedHeading = heading;
-            memcpy(&commands.savedPosition.x, &x, sizeof(x));
+            // The live position and saved motion occupy disjoint fields.
+            const float *__restrict sourceY = &currentPosition.y;
+            float *__restrict destY = &commands.savedPosition.y;
+            const float *__restrict sourceZ = &currentPosition.z;
+            float *__restrict destZ = &commands.savedPosition.z;
+            const double headingSample = heading;
+            memcpy(&commands.savedPosition.x, &position.x, sizeof(float));
+            commands.savedHeading = (float)headingSample;
             const int next = index + 1;
             commands.savedSpeed = speed;
-            memcpy(&commands.savedPosition.y, &y, sizeof(y));
-            memcpy(&commands.savedPosition.z, &z, sizeof(z));
+            memcpy(destY, sourceY, sizeof(float));
+            memcpy(destZ, sourceZ, sizeof(float));
             cursor = next;
             continue;
         }

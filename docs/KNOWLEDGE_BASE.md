@@ -19873,7 +19873,7 @@ returns to the Y/Z tie. The paired shape is not required for this effect:
 a by-reference inline publication with individual lane captures does the
 same thing. A complete saved-motion record, earlier cursor publication,
 and mapping only a saved speed or position member were regressive.
-The maintained source still has four differences.
+The maintained source at this checkpoint still had four differences.
 [Complete diagnostics](../.analysis/bullet-ex-roi/save-plane.log) ·
 [Instruction windows](../.analysis/bullet-ex-roi/save-plane-windows.log) ·
 [Parity of publication traces](../.analysis/bullet-ex-roi/motion-publication-parity.log) ·
@@ -19894,6 +19894,35 @@ different local lifetime or scheduling edge, not declarations or address
 spelling. [Allocation and trace parity](../.analysis/bullet-ex-roi/motion-alloc-local-proof.log) ·
 [Layout controls](../.analysis/bullet-ex-roi/save-command-owner.log) ·
 [Flat layout](../.analysis/bullet-ex-roi/save-command-owner-flat.log).
+
+#### Disjoint lanes and the shared position view make Bullet EX exact
+
+JP 1.00a / VC10 RTM `/GL`, `BulletFrameOwner::ProcessExInstructions`
+(`0x00409A90`): the real pool link matches the complete **3,680 B** primary
+PDB contribution, **85 linked fields**, and **144 B physical dispatch
+suffix**, with zero differences. The `0x3E4` frame and the positioned
+volley, movement and rebind windows are unchanged.
+
+The current position (`+0x9D8`) and saved position (`+0x10D8`) are
+nonoverlapping fields. Express the Y/Z source and destination lanes as
+separate local disjoint spans, and sample heading before publishing X.
+This resolves the save-arm dependency conflict without new calls, extra
+rounding stores, register annotations or an assembly substitution.
+Unqualified direct copies retain false ordering dependencies; qualifying
+the inline helper's parameters alone is neutral. Sharing the live
+position reference with relative movement restores its original
+`FLD target.x; FADD position.x` order. Without that reference C2 commutes
+only the X operands before the scheduler, despite an exact save arm.
+
+The canonical cold pool-context relink preserves every other public code
+contribution, including shoot-one and immediate cancellation. This is
+peer parity, not exact credit for either frontier.
+[Cold result](../.analysis/bullet-ex-roi/save-accepted.json) ·
+[Local alias controls](../.analysis/bullet-ex-roi/save-selective-spans.log) ·
+[Operand controls](../.analysis/bullet-ex-roi/save-relative-x-views.log) ·
+[Early relative-X trace](../.analysis/bullet-ex-roi/move-x-early-proof.log) ·
+[Cold pool-context peer parity](../.analysis/bullet-ex-roi/save-cold-peer-parity.log) ·
+[Scoped cold replay: ten exact consumers](../.analysis/bullet-ex-roi/save-exact-scope-comparisons.log).
 
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
