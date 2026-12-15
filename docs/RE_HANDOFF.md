@@ -52,6 +52,20 @@ reviewed fields to `0x004670B0`, and their exact context siblings. Unrelated
 ANM support graphs were not cold-built.
 [Consumer replay](../.analysis/anm-factory-roi/canonical-direct-dependents.log).
 
+## Current ROI focus: `enemy-extension-dispatch`
+
+The fresh pinned build of `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`)
+has the full **18,784 B / 838 fields**, with **763 fields and 139/155 main
+switch destinations** in position. The strict Oracle still rejects the
+field manifest. Do not take the newly exact general ANM factory as a
+context fix: including it still changes the binder and adds two calls.
+
+For the `0x1AB` gauge arm, compare `GlobalOptimize` against the positioned
+`0x208` angle arm: the pass moves the angle's first outgoing argument
+across the second getter, but leaves both gauge stack arguments late.
+[Current baseline and factory controls](../.analysis/enemy-dispatch-roi/provider.log) ·
+[Phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
+
 ## Other units and scoped replay
 
 Use `git show a2b5351:docs/RE_HANDOFF.md` for the earlier frontier table and
@@ -63,9 +77,9 @@ of four fields; do not adopt it or change the ABI based on size. Use
 
 [Bullet EX](KNOWLEDGE_BASE.md#disjoint-lanes-and-the-shared-position-view-make-bullet-ex-exact)
 remains accepted at **3,680 B / 85 fields** including the 144 B dispatch tail.
-Compare other receipts before rebuilding: the older [receipt check](../.analysis/handoff-2026-12-15-relay/receipt-status.log)
-reported stale Dispatch and GUI Dialogue contexts. Cold-build
-only the selected stale context. For shared-input edits, cover the complete
+Compare receipts before rebuilding. GUI Dialogue was stale at the previous
+[receipt check](../.analysis/handoff-2026-12-15-relay/receipt-status.log).
+Cold-build only the selected stale context. For shared-input edits, cover the complete
 owner and use `replay-exact-units.py --unit ...` for each affected
 support/header consumer; `--source` only selects primary owners. No whole-suite replay is
 needed for documentation or for routine owner work.

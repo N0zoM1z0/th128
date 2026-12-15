@@ -34021,6 +34021,27 @@ inputs can delay division to after the column getter and grow it to
 cold gauge while solving the caller's outgoing stack lifetimes.
 [Getter and push positions](../.analysis/enemy-dispatch-g279/gauge-staging.log).
 
+#### GlobalOptimize places the angle argument early but not the gauge arguments
+
+JP 1.00a / VC10 RTM `/GL`, `enemy-extension-dispatch`: the cold owner still
+has **18,784 B / 838 fields**, with **763 fields and 139/155 main table
+destinations** positioned. A read-only trace reproduces the entire owner,
+field bindings and both table levels.
+
+On entry to `GlobalOptimize`, the `0x208` angle call has both `OPARG`
+tuples after its two getters. On exit, the `dx` argument has moved before
+its second getter; allocation and scheduling preserve the early stack
+write in this **108 B / five-field** matching arm. In `0x1AB`, all four
+`SetEntry` arguments stay after the column getter through the same pass.
+The late marker push is already present at allocation entry. A direct
+four-expression call still batches the getters before any outgoing
+argument and moves the division across the column getter, growing the arm
+from 80 to 88 B (target 78 B). Focus on what makes the angle `OPARG`
+movable; this is not just a final instruction scheduler permutation.
+[Gauge trace](../.analysis/enemy-dispatch-roi/arg-global-gauge.log) ·
+[Angle trace](../.analysis/enemy-dispatch-roi/arg-global-angle-peer.log) ·
+[Direct-call control](../.analysis/enemy-dispatch-roi/outgoing-tuples-gauge-direct.log).
+
 #### The general factory changes the bind-script calling convention in Dispatch
 
 JP TH128 v1.00a / VC10 RTM `/GL`: linking the real `CreateVm` into
@@ -34058,6 +34079,12 @@ caller or by changing only the constructor profile.
 [Caller frame trace](../.analysis/enemy-dispatch-g280/frame-callers-cohort.log) ·
 [Effect/world scope controls](../.analysis/enemy-dispatch-g280/world-edges.log) ·
 [Raw-edge control](../.analysis/enemy-dispatch-g280/world-raw-edge.log).
+
+The now-exact GUI-rooted factory object does not remove the coupling: in
+the fresh Dispatch link it emits 211 B alone and 362 B with the dynamic
+GUI caller. Both links still grow the binder from 257 to 289 B, shrink the
+indicator factory from 175 to 172 B, and add two Dispatch fields.
+[Fresh provider controls](../.analysis/enemy-dispatch-roi/provider.log).
 
 #### Better local motion windows still trade away positioned matches
 
