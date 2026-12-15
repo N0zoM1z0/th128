@@ -4650,18 +4650,35 @@ still spills the vertex cursor. Do not adopt these as layout fixes.
 [Grouped workspace](../.analysis/enemy-frame-roi/workspace-mesh-work-r2.pair) ·
 [Difference and cursor trials](../.analysis/enemy-frame-roi/mesh-lifetimes.log).
 
-Moving the vertex increment to the row latch introduces a `vertex+0x12`
-address by C2 allocation entry. The allocator folds that base into the
-whole-color store as `[ESI-2]`; in the baseline and target it is
-`[ESI+0x10]`. This is not a PreEncode ordering problem. Indexing the
-vertex array at the latch reaches **4,609 B / 85 of 135 positioned fields**,
-but still has the red-byte base, a `0x5C` frame and wrong sample home.
-Explicit byte views and snapshots of the old vertex position do not remove
-that bias. Keep the `0x54` baseline rather than trading it for the right
-extent alone.
-[Read-only C2 trace](../.analysis/enemy-frame-roi/cursor-bias.log) ·
-[Store fold and full trace parity](../.analysis/enemy-frame-roi/cursor-watch.log) ·
-[Indexed candidate](../.analysis/enemy-frame-roi/index-tail.pair).
+Moving the vertex increment to the row latch lets `GlobalOptimize` derive
+`vertex+0x12` and the compensating `-2` before `AddrModes` emits the LEAs.
+Allocation folds the latter into the whole-color store. Explicit byte views
+and snapshots of the old vertex position do not remove the bias. But reading
+**red and green** from the packed word, while still publishing individual
+bytes, lets VC10 use the target's unbiased ESI cursor through the entire row,
+including `ADD ESI,0x1C` at the latch. A red-only word read moves the bias to
+`+0x11`, and all three word reads keep `+0x12`. The red/green control retains
+the `0x54` frame but is **4,582 B / 68 of 135 positioned fields**; adding the
+measured difference raises it to **4,606 B** with a `0x5C` frame. Neither
+is a maintained candidate. The older indexed form reaches the right extent
+with the wrong bias and frame.
+[GlobalOptimize and AddrModes](../.analysis/enemy-frame-roi/cursor-lower-proof.log) ·
+[Store fold](../.analysis/enemy-frame-roi/cursor-watch.log) ·
+[Unbiased row](../.analysis/enemy-frame-roi/color-word-rg.latch.pair) ·
+[Measured join](../.analysis/enemy-frame-roi/rg.measure.pair).
+
+For the **134 B** hit sound selection (`+0xB08..+0xB8E`, end exclusive),
+read `spell->flags` per predicate rather than snapshotting its active bit.
+The compiler still loads one word, but preserves both target active-bit
+retests and the low/normal/explicit-sound block order. Rebasing from
+candidate `+0xB18`, all four fields align, with six ordinary differences:
+three EDI vs ESI pan bases and the three jumps to the shared flash exit.
+This is a private **4,611 B** control, not whole-owner parity. A low-byte
+first guard reaches **4,609 B / 85 of 135 positioned fields** and puts the
+248 B timer suffix in place, but drops that sound branch layout; do not
+adopt width alone.
+[Sound and suffix audit](../.analysis/enemy-frame-roi/flash-rebase.log) ·
+[Field-based predicates](../.analysis/enemy-frame-roi/words.pair).
 
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate

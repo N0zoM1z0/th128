@@ -67,10 +67,11 @@ around `__CIatan2` appear by C2 register-allocation exit; naming the slot
 or moving declarations is not a fix. A private grouped mesh workspace gets
 both vector homes but widens the frame and loses a field. The early duration
 compare moves in PreEncode; changing copy spans does not recover the prefix.
-The indexed vertex loop reaches 4,609 B only with a widened frame and a
-red-byte-based cursor. Keep the baseline. The latch-only form already has
-that biased address at allocation entry, so investigate the loop form
-before allocation rather than retuning PreEncode.
+Private controls now recover the unbiased ESI vertex cursor (packed red/green
+reads) and the rebased hit-sound branch layout (separate spell-field
+predicates). Neither recovers the frame homes and complete owner. Use those
+controls to isolate remaining scratch and attachment-register differences;
+keep the maintained baseline until the full comparison improves.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
