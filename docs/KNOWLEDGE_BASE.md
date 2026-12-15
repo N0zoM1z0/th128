@@ -34152,6 +34152,36 @@ versus **763/838**) and is not a replacement for the maintained recipe.
 [Call tuples](../.analysis/enemy-dispatch-roi/animation-pair-tuples.log) ·
 [Forwarding controls](../.analysis/enemy-dispatch-roi/animation-deferred.log).
 
+#### A script-first source declaration closes both Dispatch animation arms
+
+JP 1.00a / pinned VC10 RTM `/GL`: with the update-cycle cut, compile the
+real factory definition and its callers with `scriptIndex` before
+`position`. Both tested source orders (position second or last) emit the
+same complete Dispatch code. The factory itself still matches **364 B /
+18 fields**, retaining its target machine ABI. At `0x110`, the code now
+copies the getter result to ECX before preparing the EAX position; the
+whole **130 B / eight-field** arm matches at `+0xC39`.
+The paired **210 B / nine-field** `0x103` still matches at `+0x9A7`.
+Together they give **804/838** positioned fields (+41, none lost) and
+**146/155** main destinations, compared with the maintained link. The
+proof pairs the renamed diagnostic definition only after checking its
+complete target body; it does not identify a unique original prototype.
+[Complete formal-order proof](../.analysis/enemy-dispatch-roi/animation-formal-proof.log).
+
+The script-first control reverses the moving X load/add in `0x1F5`,
+`0x25A` and `0x263`. Staging the bound offset's X in the curve helper and
+using a widened X snapshot in the volley and line restores all three
+complete windows without moving fields or tables. It costs two ordinary
+bytes in the `0x1FD` command address and leaves the `0x104` SIB and other
+residuals; do not adopt the private recipe as exact. The remaining **34**
+displaced fields are dominated by `0x1AB`'s two-byte width drift up to the
+`0x193` loop. Reordering the `SetEntry` register inputs is not the same fix:
+the staged gauge is still 80/78 B with late pushes, and the nested form is
+88 B.
+[Moving X proof](../.analysis/enemy-dispatch-roi/animation-moving-bound-proof.log) ·
+[Displaced fields](../.analysis/enemy-dispatch-roi/animation-remaining-fields.log) ·
+[Gauge order controls](../.analysis/enemy-dispatch-roi/gauge-formal-order.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination

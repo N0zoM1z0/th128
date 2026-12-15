@@ -65,17 +65,19 @@ higher-rank home remain open.
 [Cold window proof](../.analysis/enemy-dispatch-roi/fallback-cold-proof.log) ·
 [Affected replay](../.analysis/enemy-dispatch-roi/fallback-dependents.log).
 
-In the private animation link, leaving `UpdateVm` symbolically bound
-without its wrapper body prevents the recursive alignment change. The
-real factory, binder and indicator bodies then match together, and
-`0x103` matches with the decoded replacement record. The `0x110` arm is
-still two bytes short: its script push uses EAX instead of the target's
-ECX copy. The private link loses later field positions; keep the canonical
-recipe.
-[Animation pair and cycle proof](KNOWLEDGE_BASE.md#the-dispatch-diagnostic-link-can-expose-the-factory-without-the-update-cycle).
+The private animation link now matches `0x103` (**210 B / nine fields**)
+and `0x110` (**130 B / eight fields**) in place. Break the optimizer's
+update cycle and use the real factory with `scriptIndex` before `position`;
+both tested source orders keep the factory's complete target ABI and
+body. The best private recipe positions **804/838 fields and 146/155 main
+destinations**, with the recovered volley/line/curve X tails. It still
+has ordinary residuals and does not replace the canonical recipe or API.
+[Formal-order proof](KNOWLEDGE_BASE.md#a-script-first-source-declaration-closes-both-dispatch-animation-arms).
 
-For `0x1AB`, `GoptSingleUseCopyPropLegal` still blocks the getter-derived
-values from sinking into the gauge argument block.
+Most of the remaining 34 missing field positions come from the `0x1AB`
+width drift before `0x193`. `GoptSingleUseCopyPropLegal` blocks the getters
+from sinking into the outgoing gauge argument block; reordering the
+setter's register inputs does not fix it.
 [Gauge phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
 
 ## Other units and scoped replay
