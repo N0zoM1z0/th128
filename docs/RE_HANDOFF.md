@@ -71,7 +71,11 @@ keeps both vector homes and the recovered low spills (**4,609 B / 107 of
 leaves the rebased **327 B / nine-field** attachment span different only in
 one exit displacement. The heading slot's duplicate LEAs still come from
 `TryToRecalc`, and the no-hit mask branch is still short. Keep the maintained
-baseline; next isolate those paths without losing the mesh and timer anchors.
+baseline. [Trace](../.analysis/enemy-frame-roi/nohit-phase-proof.log) shows the
+HP-path retests lost before pre-address optimization, not register assignment.
+The private [`mesh-positive-both.inline-timer`](../.analysis/enemy-frame-roi/mesh-positive-both.inline-timer.cpp)
+recovers the row-latch EAX without losing the timer suffix. Use it to isolate
+the remaining column and color differences; no private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 

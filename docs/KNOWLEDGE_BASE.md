@@ -4759,6 +4759,25 @@ the union of address fields. This is not a full match.
 [Private comparisons against the target bytes](../.analysis/enemy-frame-roi/attached-flash-proof.log) ·
 [Color schedule](../.analysis/enemy-frame-roi/color-deficit-lead.pair).
 
+All three active-spell comparisons are present at C2 prelower entry. The
+HP-path retests disappear before pre-address optimization, not at register
+allocation; the first compare survives longer and is absorbed into the bit
+`AND`. Using signed inequalities for both HP gates preserves both retests
+and recovers the ESI/EDX/ECX roles, but emits `JLE` and `CMP ESI,1` / `JGE`
+instead of the target zero branches. This identifies the control-flow
+simplification to investigate, not a replacement for the snapshot.
+[Tuple timeline and trace parity](../.analysis/enemy-frame-roi/nohit-phase-proof.log).
+
+Explicit positive column and row guards with `do`/`while` latches recover
+EAX for the mesh row index, leaving two register-encoding bytes different
+in the **30 B** row latch. The loop rewrite alone moves both `TickFrameTimer`
+calls out of line (**4,403 B / 132 fields**). Making the existing helper
+`__forceinline` in that private variant restores the in-place **248 B /
+six-field** timer suffix, **4,609 B / 135 fields / 107 positioned** overall.
+The column latch still differs; reversing the comparison worsens it, and
+an equivalent explicit gate regenerates the same candidate.
+[Latch and timer comparison](../.analysis/enemy-frame-roi/mesh-latch-proof.log).
+
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
 `+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
