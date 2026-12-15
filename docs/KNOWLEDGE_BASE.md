@@ -32676,6 +32676,42 @@ and moves all four tables. Do not repeat these lifetime controls.
 [Pair controls](../.analysis/card-start-g278/pair-score.log) ·
 [Manager slot](../.analysis/card-start-g278/slot-score.log).
 
+#### The Dispatch card flag store matches without losing the curve lane
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: after
+`CardInfActions::Start`, bind the current HP before setting the active
+flag. This puts the flag store before the HP load. Binding **both** Y
+inputs of `0x263` as binary64 references, then narrowing the sum to
+binary32, preserves the curve's original operand order and its Z lane.
+The HP change alone also perturbs `0x13C`; the paired change restores it.
+Widening one Y input at a time does not keep the curve window.
+
+Cold comparison of the whole **18,784 B / 838-field** owner changes only
+**eight ordinary bytes**, all gains in `0x1A6`. That arm is **207 B /
+seven fields**, with five residual bytes in the name-pointer and raw-HP
+result registers. All positioned fields and table entries are unchanged.
+`0x263` still matches **422 B / five fields**, including the binary64
+threshold, and `0x106`, `0x111`, `0x25B`, and `0x266` are unchanged.
+All 12 affected exact units pass cold; the cold Card Start and
+receipt-checked Bullet EX/Sweep relinks preserve their complete owners.
+[Cold proof](../.analysis/enemy-dispatch-g278/cold-proof.log) ·
+[Arm instructions](../.analysis/enemy-dispatch-g278/paired-arms.log) ·
+[Whole-owner controls](../.analysis/enemy-dispatch-g278/card-curve-deltas.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-g278/consumers.log) ·
+[Card Start](../.analysis/enemy-dispatch-g278/card-proof-pass.log) ·
+[Bullet EX](../.analysis/enemy-dispatch-g278/peer-bullet-ex-process-commands.log) ·
+[Bullet Sweep](../.analysis/enemy-dispatch-g278/peer-cancel-player-bullets.log).
+
+In private, inlining the duration read together with the start call
+matches all **207 B / seven replayed fields** at `+0x3410`. It also
+matches the first **75 B / two linked calls** of line `0x25A`, putting
+`REP MOVSD` at `+0x42`. The next instruction separately materializes
+the depth pointer at `+0x4B` instead of folding it into the `FLD`. The
+line arm contracts one byte and displaces the following cases (571 of
+838 fields remain positioned). Do not substitute it for the cold owner.
+[Private card replay](../.analysis/enemy-dispatch-g278/private-card-window.log) ·
+[Line prefix replay](../.analysis/enemy-dispatch-g278/inline-line-75-byte-prefix.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`

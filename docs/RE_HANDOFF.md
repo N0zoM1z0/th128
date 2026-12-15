@@ -170,8 +170,11 @@ The strict whole-owner field gate still rejects Dispatch.
 
 `0x1A6` now enters at `+0x3410` with all seven fields positioned. Its
 decoder/rank loop still matches **134 B / six fields** at `+0x3430`.
-The name input to `CardInfActions::Start` remains a local mismatch in
-Dispatch. The separate `card-start` primary now uses that real caller:
+The HP reference restores flag-before-HP-load order without losing the
+curve window. Five ordinary bytes remain in the name-pointer register
+and raw-HP product. An inline start helper closes all 207 B in private
+but moves the following laser layout. The separate `card-start` primary
+uses that real caller:
 **1,496/1,496 B**, **62/63** positioned and all four tables exact.
 Using the history copy's return value matches history, gate and first VM
 setup. The nine remaining ordinary differences all surround the

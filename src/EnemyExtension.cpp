@@ -576,7 +576,9 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         EnemyShooterPosition point;
         point.x = x;
-        point.y = offset.y + origin.y;
+        const double &offsetY = offset.y;
+        const double &originY = origin.y;
+        point.y = static_cast<float>(offsetY + originY);
         const double &offsetZ = offset.z;
         point.z = static_cast<float>(offsetZ + origin.z);
         memcpy(&packet.start, &point, sizeof(point));
@@ -2351,8 +2353,9 @@ case 0x1b7:
     }
     vm->activeContext->GetIntArg(2);          // resolution can pop the VM stack
     CardInfActions::Start(card, decodedCardName, vm->activeContext->GetIntArg(1));
+    const int &currentHp = hp.hp;
     hp.flags14 |= 1U;
-    hp.rawHp = hp.hp * 7;
+    hp.rawHp = currentHp * 7;
 }
 // fall through
 case 0x19d:
