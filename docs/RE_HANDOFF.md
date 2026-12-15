@@ -55,7 +55,10 @@ lvalue to investigate what makes C2 share the ID-load base with the slot
 and insert a copy to ESI. The target reads the raw ID and manager before
 materializing the slot; it neither tests a nullable slot nor jumps over
 the late LEA after rebind. The base already has the correct mask layout;
-do not change HP logic, add padding, or reopen the mesh.
+do not change HP logic, add padding, or reopen the mesh. The
+[wide-root trace](KNOWLEDGE_BASE.md#recalculation-still-fires-on-the-width-origin-slot-root)
+now observes recalculation of the shared width-origin root in both
+controls, not the shorter ESI argument temporary.
 [Scope and allocator finding](KNOWLEDGE_BASE.md#the-live-row-predicate-restores-the-color-cycle-and-leaves-one-displaced-lea) ·
 [Whole-owner diagnostic](../.analysis/enemy-frame-roi/heading-only-remainder-proof.log).
 

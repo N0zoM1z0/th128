@@ -5062,6 +5062,39 @@ registers, so its positioned-field count is not an improvement.
 [Allocation and full parity](../.analysis/enemy-frame-roi/heading-final-alloc-proof.log) ·
 [Nullable control](../.analysis/enemy-frame-roi/heading-junction-final-optional-select.pair).
 
+#### Recalculation still fires on the width-origin slot root
+
+JP v1.00a / VC10 RTM `/GL`: the previous no-hook observation was for
+only the temporary selected near `__CIatan2`. Trace every virtual
+`Frame+0xE0` LEA definition entering `AllocRegs` instead. Both the
+4,609 B one-LEA control and the 4,605 B late-conditional control
+recalculate the longer-lived root first defined just after
+`ComposePosition`, in the width/height region (`b=87` in these links).
+The early-default control already folds the heading sample to
+`[EBX+0xE0]` at allocator exit. The late-conditional control still reads
+`[EAX]` from the rematerialized slot and copies it to ESI; the ID-load
+and slot-base uses already share the same virtual root at allocator
+entry. The extra copies on the two incoming paths can merge later, so
+a late unconditional LEA in the linked image alone is not proof the
+slot and value lifetimes were independent. The traces preserve both
+complete diagnostic images and all 135 field identities.
+[Wide-root trace](../.analysis/enemy-frame-roi/heading-all-slot-recalc.log) ·
+[Allocator-entry and exit operands](../.analysis/enemy-frame-roi/heading-junction-values.log).
+
+Two context controls rule out larger changes for this decision. Expanding
+the animation-ID and translation arrays to the 16-slot layout already
+modeled by `EnemyExtensionData`, while retaining the target's 14-slot
+traversal, is neutral over both normalized Frame images. Combining the
+adjacent real `ComposePosition` and `Update` definitions in one primary
+TU is also neutral for Update's complete code and all fields. These
+private controls do not recover the original TU partition or grant new
+layout credit. A width-size output helper and separate rebind sample/slot
+outputs do not join the two candidates. Keep the exact mesh tail and
+investigate the shared slot's allocation and sample folding, rather than
+retesting array cardinality or moving motion code between TUs.
+[Context parity](../.analysis/enemy-frame-roi/heading-layout-and-owner-parity.log) ·
+[Separate output controls](../.analysis/enemy-frame-roi/heading-two-results.log).
+
 #### The shared heading prefix does not inherit the exact measured-vector window
 
 JP v1.00a / VC10 RTM `/GL`, on the 4,621 B shared checked-VM control:
