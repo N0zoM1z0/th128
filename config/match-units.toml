@@ -695,7 +695,6 @@ linkages = [
 ]
 
 [units.anm-resource-create-vm]
-frontier = true # Both BindVm calls match in the GUI factory context; registration still differs.
 artifact_kind = "linked-pe"
 source = "src/AnmResource.cpp"
 inputs = ["src/AnmResource.hpp", "src/AnmManager.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]

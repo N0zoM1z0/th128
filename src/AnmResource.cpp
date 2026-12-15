@@ -127,13 +127,15 @@ AnmId AnmResource::CreateVm(
     {
         id = vm->RegisterUiVmAtHead();
         vm->stateFlags &= ~0xC0U;
+        goto FinishUiCreation;
     }
-    else if ((flags & 4U) != 0)
+    if ((flags & 4U) != 0)
     {
         id = vm->RegisterUiVmAtTail();
         vm->stateFlags &= ~0xC0U;
+        goto FinishUiCreation;
     }
-    else if ((flags & 2U) != 0)
+    if ((flags & 2U) != 0)
     {
         id = vm->RegisterWorldVmAtHead();
     }
@@ -141,7 +143,11 @@ AnmId AnmResource::CreateVm(
     {
         id = vm->RegisterWorldVmAtTail();
     }
+    g_Supervisor.LeaveCriticalSection(9);
+    return id;
 
+FinishUiCreation:
+    // Keep the UI and world exits distinct until VC10 merges the release tail.
     g_Supervisor.LeaveCriticalSection(9);
     return id;
 }

@@ -25,7 +25,7 @@ transfer patches over this worktree. Stage explicit paths. Check publication
 separately with `git ls-remote --heads origin main`; local checkpoints are not
 proof of remote state.
 
-## Latest exact: `card-start`
+## Previous exact: `card-start`
 
 `CardInfActions::Start` (`0x0040DD70`) is exact: **1,496 B / 63 fields**,
 all four tables and zero differences. The source is unchanged. The scoped
@@ -38,24 +38,19 @@ The preceding [Enemy Frame checkpoint](KNOWLEDGE_BASE.md#a-checked-animation-slo
 passed **4,609 B / 135 fields** and its factory plus all nine dependent exact
 units. Preserve the checked slot and live mesh row predicate.
 
-## Current ROI focus: `anm-resource-create-vm`
+## Current checkpoint: `anm-resource-create-vm`
 
-The canonical comparison still rejects three fields. The **364 B** owner
-agrees through the first **331 B**; the only remaining difference is where
-EDI/ESI/EBX are restored relative to release. Keep the result store before
-unlock and the target's stack reload after it.
+`AnmResource::CreateVm` at `0x004670B0` is canonically exact:
+**364 B / 18 fields** (7 REL32, 11 DIR32), zero differences. Keep the separate
+UI and world source exits in `src/AnmResource.cpp`; VC10 merges the release
+and retains the three register restores after the shared result-slot reload.
+[Canonical replay](../.analysis/anm-factory-roi/canonical-exact-replay.log) ·
+[Why the exits matter](KNOWLEDGE_BASE.md#separate-ui-and-world-release-exits-make-createvm-exact).
 
-The 367 B return-cleanup and scalar-ID controls solve both the publication
-and restore order but return via ESI and split the two world arms' outgoing
-slot setup. The exact World/UI updater peers do not shrink-wrap because
-of stack alignment, a route unavailable to the unaligned factory. Typed
-Supervisor storage with real `ThreadInf` is neutral. Continue with the
-result/restore lifetimes at shrink-wrap entry, not further lock spelling
-permutations. Compare via
-`scripts/repo-python scripts/compare-linked-function.py --unit anm-resource-create-vm`;
-cold-build only this context if stale.
-[Current proof](../.analysis/anm-factory-roi/canonical-pair-proof.log) ·
-[Cleanup and peer evidence](KNOWLEDGE_BASE.md#a-full-expression-release-keeps-the-factorys-early-result-and-late-restores-but-changes-its-return-carrier).
+All 18 scoped units passed: other owners in this TU, exact callers with
+reviewed fields to `0x004670B0`, and their exact context siblings. Unrelated
+ANM support graphs were not cold-built.
+[Consumer replay](../.analysis/anm-factory-roi/canonical-direct-dependents.log).
 
 ## Other units and scoped replay
 

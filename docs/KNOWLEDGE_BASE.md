@@ -28757,10 +28757,31 @@ factory. This is a useful joined context, not exact credit.
 [Scoped owner proof](../.analysis/anm-update-g88/create-proof.log) ·
 [Controls](../.analysis/anm-reg-g85/factory-forms-measure.log).
 
+#### Separate UI and world release exits make CreateVm exact
+
+JP 1.00a / pinned VC10 RTM `/GL`: `anm-resource-create-vm` (`0x004670B0`)
+replays the complete **364 B primary contribution and all 18 linked
+fields** with zero differences. `src/AnmResource.cpp` keeps one source
+release-and-return exit for the UI registrations and another for the world
+registrations. Both still publish the ID before release. Merely spelling the
+same single cleanup differently was not enough.
+[Canonical cold replay](../.analysis/anm-factory-roi/canonical-exact-replay.log) ·
+[Structured-exit controls](../.analysis/anm-factory-roi/structured-exits.log).
+
+VC10 merges the two source release sites. At `MscShrinkWrap` entry the
+result stack slot now has **one reload shared by both release-test paths**;
+the old single source exit had separate reload tuples. C2 places EDI/ESI/EBX
+restores after the shared reload, and the final scheduler retains them
+there. This preserves the world arms' common outgoing result-slot setup and
+the target stack reload, unlike the 367 B ESI-carrier control below. The
+read-only trace fully reproduces the cold image and all 18 field targets.
+[Exact tuples](../.analysis/anm-factory-roi/shrink-exact-tail-tuples.log) ·
+[Trace parity](../.analysis/anm-factory-roi/shrink-canonical-exact.log).
+
 #### CreateVm's early register restores are inserted by shrink-wrapping
 
 JP 1.00a / VC10 RTM `/GL`, `AnmResource::CreateVm` (`0x004670B0`),
-current canonical `anm-resource-create-vm` link: the full **364 B**
+old single-exit `anm-resource-create-vm` link: the full **364 B**
 contribution repeats the first **331 B** with **15 of 18** fields in place.
 Only the three lock-release fields are three bytes late. Pairing all
 branches and all field identities leaves exactly the three EBX/ESI/EDI
