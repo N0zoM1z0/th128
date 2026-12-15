@@ -172,16 +172,17 @@ The strict whole-owner field gate still rejects Dispatch.
 decoder/rank loop still matches **134 B / six fields** at `+0x3430`.
 The name input to `CardInfActions::Start` remains a local mismatch in
 Dispatch. The separate `card-start` primary now uses that real caller:
-**1,496/1,496 B**, **62/63** positioned and all four tables exact. Recover
-the `g_AnmManager` load (`+0x2CD` vs `+0x2C1`) and the remaining ordinary
-bytes in history, gate and initial VM result setup. Keep the duration,
-bonus and route windows. Use `--unit card-start` for
+**1,496/1,496 B**, **62/63** positioned and all four tables exact.
+Using the history copy's return value matches history, gate and first VM
+setup. The nine remaining ordinary differences all surround the
+`g_AnmManager` load (`+0x2CD` vs `+0x2C1`). Keep the duration, bonus and
+route windows. Use `--unit card-start` for
 `build/match-linked/CardInfActionsStart`; Finish and score remain in the
 old family. The related `card-update` is now exact (**507 B / 16 fields**):
 widened Y/Z step references restore the smoothing stores. This does not
 resolve Start's manager-load order.
 [Dispatch card loop](../.analysis/enemy-dispatch-g228/card-plateau-proof.log) ·
-[Card Start caller and remaining fields](KNOWLEDGE_BASE.md#the-real-dispatch-caller-restores-card-starts-full-extent).
+[Card Start history and remaining manager field](KNOWLEDGE_BASE.md#the-history-copys-return-value-matches-card-start-through-the-first-vm-call).
 
 The real drop dispatch has an exact **53 B wrapper** and **32 B ellipse
 leaf**. `enemy-drop-emit` differs only in the `0x20` versus `0x24` frame

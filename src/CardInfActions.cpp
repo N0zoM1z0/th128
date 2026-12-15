@@ -79,8 +79,8 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
     card->flags = (card->flags & ~0x30U) | 7U;
     if (ReplayRecordMode() != 1)
     {
-        CardHistoryRecord *history = CardHistory(cardIndex);
-        strcpy(reinterpret_cast<char *>(history->nameArea), name);
+        CardHistoryRecord *history = reinterpret_cast<CardHistoryRecord *>(
+            strcpy(reinterpret_cast<char *>(CardHistory(cardIndex)->nameArea), name));
         if (history->counter08C < 99999)
             ++history->counter08C;
     }

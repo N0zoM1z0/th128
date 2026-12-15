@@ -32616,6 +32616,40 @@ that preserves the curve window.
 [Whole-owner delta](../.analysis/enemy-dispatch-g258/card-dispatch-deltas.log) ·
 [Balance controls](../.analysis/enemy-dispatch-g258/card-hp-final.log).
 
+#### The history copy's return value matches Card Start through the first VM call
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `CardInfActions::Start` (`0x0040DD70`):
+use `strcpy`'s returned destination as the record for the attempt counter.
+The name is the leading member, so this does not change which record is
+updated. VC10 now keeps the index in ECX and history base in EDX, and
+loads the name into EAX before forming the record address. The same
+change also restores the gate's ECX input and the first VM call's EDX
+return-buffer address. All **17** corrected ordinary bytes are in
+`+0x77..+0xF6`, with no lost bytes or bindings. In the read-only C2
+trace, the name use is already before the index on entry to allocation.
+The target register choices are in place before scheduling, which then
+moves the name read between the multiply and LEA. Both trace images
+match their untraced owners over the full contribution.
+
+The cold primary is still **1,496 B / 63 fields / four tables**, with
+only the ANM manager field displaced (`+0x2CD` vs `+0x2C1`). The nine
+remaining ordinary differences are confined to `+0x2BF..+0x2CC`:
+ID and actor-manager loads match, but the ANM manager is still loaded
+after the actor walk begins instead of before the ID store. Capturing
+both managers before publication gets the later stores right but loads
+ANM first and displaces both fields. Binding the `strcpy` return is the
+retained change; merely extracting the history helper or naming the
+counter is not equivalent for codegen. `score-add` and
+`enemy-item-velocity-from-angle` pass scoped cold replay. The same-image
+Finish and Item Manager Calc diagnostics preserve their full bodies and
+field bindings.
+[Cold owner, literals and fields](../.analysis/card-start-g277/final-proof.log) ·
+[Compiler phases](../.analysis/card-start-g277/history-phase.log) ·
+[Instruction pairs](../.analysis/card-start-g277/history-return-pairs.log) ·
+[Manager and history controls](../.analysis/card-start-g277/eval-score.log) ·
+[Scoped replay](../.analysis/card-start-g277/scoped-replay.log) ·
+[Frontier peers](../.analysis/card-start-g277/frontier-peers.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
