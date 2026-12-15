@@ -36,18 +36,23 @@ LEA. Keep it, the live mesh row predicate, and X/Y/Z measurement publication.
 [Scoped replay of all nine dependent exact units](../.analysis/enemy-frame-roi/canonical-frame-consumers.log) ·
 [Compiler finding](KNOWLEDGE_BASE.md#a-checked-animation-slot-view-makes-enemy-frame-update-exact).
 
-## Next ROI focus: `card-start`
+## Current ROI focus: `card-start`
 
-Start with `scripts/repo-python scripts/compare-linked-function.py --unit card-start`.
-If stale, cold-build **only** that context, then recompare. The last verified
-candidate matches the **1,496 B** extent, all four dispatch tables and
-**62 of 63** positioned fields. The open issue is the ANM manager load
-while setting up the tracking VM: the maintained owner had nine ordinary
-differences.
-All six argument orders tested previously gave the same wrong 15 B load
-permutation; directly typing the actor global was neutral.
-[Load ordering](KNOWLEDGE_BASE.md#the-history-copys-return-value-matches-card-start-through-the-first-vm-call) ·
-[Support parity](../.analysis/card-start-g282/support-parity.log).
+The cold receipt is current and the strict comparison rejects one displaced
+ANM manager field. Diagnostic score: **1,496 B**, all four tables,
+**62/63** positioned fields and nine ordinary differences. The closest
+private 1,496 B body differs only by a 15 B load permutation.
+
+`track-input-val` reaches PreEncode in the target's logical order, but
+reads the ID through EAX and also assigns the actor root to EAX; the pass
+then swaps the two globals. A live actor expression recovers EDX without
+recovering the order. Preserve the stack ID and the already-matching
+publication/lookup suffix. Do not repeat argument-order or accessor-only
+controls. Compare the maintained body using
+`scripts/repo-python scripts/compare-linked-function.py --unit card-start`;
+rebuild only its context if stale.
+[Trace and controls](KNOWLEDGE_BASE.md#card-starts-constructor-candidate-loses-its-input-order-in-preencode) ·
+[Canonical diagnostic](../.analysis/card-start-roi/canonical-score.log).
 
 ## Other units and scoped replay
 

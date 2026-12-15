@@ -33797,6 +33797,35 @@ that changes the first PreEncode subpass, not another argument order.
 [Full permutation proof](../.analysis/card-start-g282/call-order-proof.log) ·
 [Tracking and duration controls](../.analysis/card-start-g282/complete-inline-score.log).
 
+#### Card Start's constructor candidate loses its input order in PreEncode
+
+JP 1.00a / VC10 RTM `/GL`: the freshly cold-linked `card-start` still
+has **1,496 B, all four tables, 62 of 63 fields positioned, and nine
+ordinary differences**. The only displaced field remains the ANM manager
+at `+0x2CD` instead of `+0x2C1`. A restricted borrow of the real manager
+slot preserves everything except the already-known 15 B permutation.
+Applying the saved ID as the first lookup's input, or returning the ID
+from the tracking helper, also leaves either that permutation or a
+late manager read. Neither restores the target.
+
+A separate constructor candidate, `track-input-val`, does introduce the
+**ID → actor → ANM → ID store** order at PreEncode entry. It reads the ID
+through the factory return in EAX instead of the target's stack home, and
+assigns the actor root to EAX. The first PreEncode subpass then swaps the
+two globals. Leaving the actor expression live in the publication (`input-actor-live-view`)
+gives the target EDX actor root and keeps the late store, but now ANM is
+already before the actor fetch at entry to the pass. Both bodies are
+1,492 B; their complete traced images agree with the untraced bodies,
+including all 63 field identities and all four tables. Naming the factory
+result can recover its stack load but reverts to the older order. This
+rules out either the initial load order or EDX assignment alone as the fix.
+Keep the maintained source and look for a real value-flow boundary that
+retains the stack ID, EDX actor root, and manager lifetime together.
+[Cold baseline score](../.analysis/card-start-roi/canonical-score.log) ·
+[PreEncode evidence](../.analysis/card-start-roi/preencode-live-root.log) ·
+[Borrow controls](../.analysis/card-start-roi/slot-alias.log) ·
+[Lookup controls](../.analysis/card-start-roi/track-lookup-input.log).
+
 #### The Dispatch card flag store matches without losing the curve lane
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: after
