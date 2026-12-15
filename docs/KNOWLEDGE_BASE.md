@@ -4507,9 +4507,10 @@ live motion read after that call.
 [Whole-owner controls](../.analysis/enemy-frame-g214/controls-parity.log) ·
 [Rectangle controls](../.analysis/enemy-frame-g214/rectangle-cohort.log).
 
-The same primary link's **162 B** direction-animation factory at
-`0x0041F520` already matches outside `+0x3E..+0x5C`, including all 11 linked
-fields. The residual is the schedule of the VM flag set, the bitwise XYZ
+Before the inlined initializer, the primary link's **162 B**
+direction-animation factory at `0x0041F520` matched outside
+`+0x3E..+0x5C`, including all 11 linked fields. The residual was the
+schedule of the VM flag set, the bitwise XYZ
 copy and the script push, not the return ABI. An explicit bitwise X copy
 followed by a Y/Z snapshot improves 30 → 24 ordinary differences, but
 still loads Z before the flag write and lacks the target's Y/script/Z
@@ -4567,6 +4568,46 @@ exact owners also replay without differences in six scoped relinks.
 [Mesh and timer controls](../.analysis/enemy-frame-g283/mesh-timer.log) ·
 [Same-link peers](../.analysis/enemy-frame-g283/peer-proof.log) ·
 [Exact consumers](../.analysis/enemy-frame-g283/scoped.log).
+
+### Enemy Frame shares its mesh scratch and matches the directional factory
+
+`EnemyFrameAnimationResource::Create` (`0x0041F520`) is cold exact in
+`EnemyFrame`: **162 B / eleven fields**, JP v1.00a / VC10 RTM `/GL`.
+The inline `InitializeDirectionalVm` sets script state, flags and XYZ,
+then hands the original position to `BindVmAtPosition` as its argument.
+This retains the locked allocation, hidden `AnmId` return and real bind
+and registration calls. At `+0x3E` the flag OR precedes X; the Y store
+falls between the script load and the Z load. Saving the initializer's
+position result in a separate statement also matches the factory in
+private, but loses the caller's recovered scratch allocation.
+[Canonical factory replay](../.analysis/enemy-frame-g284/factory-exact.json) ·
+[Combined controls](../.analysis/enemy-frame-g284/combined-factory-score.log).
+
+In the caller, compute each mesh delta directly in the reusable rotated
+position vector. Reusing the vector after first making a separate delta
+copy does not give the same frame. Direct reuse places the velocity and
+rebind snapshot at `ESP+0x28`, matching **162 B / four fields** of the
+rebind path at `+0x7BD`. The **102 B** and **98 B** interpolation paths
+now differ only at their output pointer's displacement (`+0x50` vs
+`+0x38`). Widen the attachment origin Y and the accumulated parent X
+inputs separately; the **10 B** Y add and **42 B** parent translation
+then match after rebasing except for the `+0x44` scratch home (target
+`+0x50`). Bind the fractional timer's speed before adding it to preserve
+the **248 B** timer suffix after rebasing. The cold Update keeps its
+`0x54` frame, **4,596 B / 135 fields / 68 positioned** and improves
+**16 positioned ordinary bytes** without losses. Nine exact consumers
+and the same-link ECL, scheduler, composer and pair step pass. In separate
+saved support graphs, Death, world creation and Bullet Frame retain
+complete normalized parity.
+
+Update still fails its 4,609 B extent gate. Naming the main ID slot
+before, after, or outside the direction guard is byte-neutral, including
+the delayed lookup at `+0x86C`; investigate allocator or callee effects
+rather than renaming the slot again.
+[Cold caller and scoped replay](../.analysis/enemy-frame-g284/replay.log) ·
+[Death peers](../.analysis/enemy-frame-g284/death-peer-delta.log) ·
+[Bullet Frame](../.analysis/enemy-frame-g284/bullet-peer-fixed.log) ·
+[Slot comparisons](../.analysis/enemy-frame-g284/lease-parity.log).
 
 ### Motion callers use the real polar leaf
 

@@ -36230,7 +36230,6 @@ linkages = [
 "probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-frame-create-animation]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]

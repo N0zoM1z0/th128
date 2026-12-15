@@ -648,6 +648,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F4E0,GmVec2LenSq,27,exact,100.00,gm-vec2-len-sq,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F500,GmSet3F4::Set,7,exact,100.00,gm-set-3f4,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F510,GmOff1C::Get,4,exact,100.00,gm-off-1c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F520,th128::EnemyFrameAnimationResource::Create,162,exact,100.00,enemy-frame-create-animation,Cold VC10 RTM /GL complete primary PDB contribution; all eleven fields replayed with zero differences. .analysis/enemy-frame-g284/factory-exact.json
 0x0041F5D0,GmOff458::Get,6,exact,100.00,gm-off-458-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F5E0,GmOff0C::Get,4,exact,100.00,gm-off-0c-get,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F5F0,GmMoveObj::Get2C,4,exact,100.00,gm-move-get2c,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp

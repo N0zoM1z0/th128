@@ -26,13 +26,21 @@ __forceinline void PublishMotionHeading(AnmId &id, float heading) {
     main->unknown02C = heading;
 }
 
+__forceinline const ZunVec3 *InitializeDirectionalVm(AnmVm *vm, int state, const ZunVec3 *position) {
+    if (state >= 0) vm->scriptState = state;
+    vm->stateFlags |= 2U;
+    vm->position = *position;
+    return position;
+}
+
 inline void TickFrameTimer(ZunTimer &timer) {
     timer.previous = timer.current;
     if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
         ++timer.current;
         timer.currentF = (float)(timer.currentF + 1.0);
     } else {
-        const float next = *timer.gameSpeed + timer.currentF;
+        const double &rate = (double)*timer.gameSpeed;
+        const float next = (float)(rate + timer.currentF);
         timer.currentF = next;
         timer.current = (int)next;
     }
@@ -45,10 +53,7 @@ AnmId EnemyFrameAnimationResource::Create(const ZunVec3 *position,
     g_Supervisor.EnterCriticalSection(9);
     ++activeVmCount;
     AnmVm *vm = AllocateAnmVm();
-    if (state >= 0) vm->scriptState = state;
-    vm->stateFlags |= 2U;
-    vm->position = *position;
-    resource->BindVmAtPosition(vm, script, position);
+    resource->BindVmAtPosition(vm, script, InitializeDirectionalVm(vm, state, position));
     AnmId id;
     id = vm->RegisterWorldVmAtTail();
     g_Supervisor.LeaveCriticalSection(9);
@@ -263,12 +268,14 @@ int EnemyFrameData::Update() {
             const CoreFloat3 &origin = motion.pos;
             const CoreFloat3 &offset = animationOffsets[i];
             positionScratch.x = offset.x + origin.x;
-            positionScratch.y = origin.y + offset.y;
+            const double &y = (double)origin.y;
+            positionScratch.y = (float)(y + offset.y);
             positionScratch.z = origin.z + offset.z;
             if (animationParents[i] >= 0) {
                 AnmVm *parent = ResolveAnimation(animations[animationParents[i]]);
                 const ZunVec3 &secondary = parent->secondaryPosition;
-                positionScratch.x += secondary.x;
+                const double &local = (double)positionScratch.x;
+                positionScratch.x = (float)(local + secondary.x);
                 positionScratch.y = secondary.y + positionScratch.y;
                 positionScratch.z = secondary.z + positionScratch.z;
             }
@@ -364,7 +371,10 @@ int EnemyFrameData::Update() {
         for (int column = 0; column < mesh->cols; ++column) {
             for (int row = 0; row < mesh->rows; ++row, ++base) {
                 EndMeshVert *vertex = nextVertex++;
-                CoreFloat3 delta = { base->x - sampledPosition[0], base->y - sampledPosition[1], base->z - sampledPosition[2] };
+                CoreFloat3 &delta = positionScratch;
+                delta.x = base->x - sampledPosition[0];
+                delta.y = base->y - sampledPosition[1];
+                delta.z = base->z - sampledPosition[2];
                 const double radiusSquared = (double)radius * radius;
                 const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
                 float weight = (float)(radiusSquared - (double)distanceSquared);
