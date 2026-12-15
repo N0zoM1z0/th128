@@ -4805,6 +4805,22 @@ criterion; the target's provisional layout is still unknown.
 [HP-view relaxation](../.analysis/enemy-frame-roi/flash-width.log) ·
 [Signed control](../.analysis/enemy-frame-roi/flash-width-signed.log).
 
+Passing the **full spell word** into the inlined HP predicate and applying
+bit 0 in each arm recovers **both** retests and the red/clear exit layout.
+Using an unsigned `<= 0U` for just the inactive predicate also gives complete
+private parity. The **130 B / one-field** window after the mask branch
+(target `+0xBAF`, candidate `+0xBBB`) is byte-identical after field replay.
+X-first phase copies also recover the rebased 80 B mesh prelude and keep
+`0x54` and the timer suffix. The joined control is **4,615 B / 69 of 135
+positioned**; keep it separate from `mesh-measured-yzx.word`.
+
+The mask branch is still `74 7A`, not `0F 84 7A 00 00 00`. Its four resize
+estimates are **+122, +122, +115, +122**, below the widening threshold.
+Local exit labels and separately spelling the failed predicates give complete
+parity with the short-branch candidate.
+[Joined flash proof](../.analysis/enemy-frame-roi/flash-inactive-proof.log) ·
+[Resize checks](../.analysis/enemy-frame-roi/flash-inactive-flags-width.log).
+
 Explicit positive column and row guards with `do`/`while` latches recover
 EAX for the mesh row index, leaving two register-encoding bytes different
 in the **30 B** row latch. The loop rewrite alone moves both `TickFrameTimer`
@@ -4860,6 +4876,13 @@ without moving fields. Simply reading green as a byte or replacing the packed
 view with a BGRA union loses the layout (**4,633 B / 69 fields positioned**).
 [Color comparison](../.analysis/enemy-frame-roi/mesh-color-publish-proof.log) ·
 [PreEncode edges and full trace parity](../.analysis/enemy-frame-roi/color-dag.log).
+Separating the disjoint red byte and blue/green halfword **after** the
+packed tint read removes the red-store predecessor. It issues the green
+read before red publication, but too early and still as `MOVZX` word plus
+`SHR` (**4,612 B**). Narrowing that read to a byte changes cursor allocation
+and grows the owner to **4,633 B**. Neither is a replacement for the baseline.
+[Halfword before/after alias separation](../.analysis/enemy-frame-roi/color-halfword-dag.log) ·
+[Disjoint halves](../.analysis/enemy-frame-roi/color-halves-dag.log).
 
 **The first duration compare is now in place in the private variant.**
 Binding only the **destination** `previous.angle` as a mutable float reference

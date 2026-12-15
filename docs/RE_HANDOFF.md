@@ -68,9 +68,10 @@ Overall: **4,609 B / 107 of 135 positioned fields**. Keep the maintained baselin
 **Next:** isolate the slot LEAs inserted by `TryToRecalc` around `__CIatan2`.
 The [shared slot root](../.analysis/enemy-frame-roi/heading-interference-role.log)
 starts at the earlier width lookup, and the split is triggered while coloring
-`this`. Relinking the real CRT wrapper does not change Update. A separate
-[HP-view control](../.analysis/enemy-frame-roi/flash-eligibility-proof.log)
-restores the first no-hit retest but not the second or the long mask branch.
+`this`. Relinking the real CRT wrapper does not change Update. The separate
+[`flash-inactive-flags.phase-x-first`](../.analysis/enemy-frame-roi/flash-inactive-flags.phase-x-first.cpp)
+control matches the **130 B / one-field** no-hit body after the mask branch.
+The branch itself stays short (`74 7A`); keep this 4,615 B control separate.
 The [mesh-header view and measured copies](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log)
 restore the column-test order at `0x54` and match the **147 B / one-field**
 measured-radius span. The row-header reload is still missing, and the
