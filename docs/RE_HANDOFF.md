@@ -68,9 +68,10 @@ Overall: **4,609 B / 107 of 135 positioned fields**. Keep the maintained baselin
 **Next:** isolate the slot LEAs inserted by `TryToRecalc` around `__CIatan2`.
 The [shared slot root](../.analysis/enemy-frame-roi/heading-interference-role.log)
 starts at the earlier width lookup, and the split is triggered while coloring
-`this`. Relinking the real CRT wrapper does not change Update. The no-hit mask
-branch is still short, its [HP retests are eliminated early](../.analysis/enemy-frame-roi/nohit-phase-proof.log),
-and the [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
+`this`. Relinking the real CRT wrapper does not change Update. A separate
+[HP-view control](../.analysis/enemy-frame-roi/flash-eligibility-proof.log)
+restores the first no-hit retest but not the second or the long mask branch.
+The [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
 follows the red store. No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).

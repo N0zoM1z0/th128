@@ -4786,6 +4786,25 @@ instead of the target zero branches. This identifies the control-flow
 simplification to investigate, not a replacement for the snapshot.
 [Tuple timeline and trace parity](../.analysis/enemy-frame-roi/nohit-phase-proof.log).
 
+An inlined HP predicate taking the VM pointer **by reference** and returning
+immediately for the active-spell threshold recovers the first `TEST ESI,ESI`
+and the target's register roles without signed inequalities. Its **40 B /
+one-field** window from target `+0xBAF` differs only in three branch
+displacements. The second active-spell retest still disappears before
+pre-address optimization. Binding the second HP read separately and changing
+the mesh phase initialization do not recover it. Keep this **4,613 B /
+69 positioned** variant separate from the 4,609 B baseline.
+[HP-view proof](../.analysis/enemy-frame-roi/flash-eligibility-proof.log) ·
+[HP-view tuple trace](../.analysis/enemy-frame-roi/flash-eligibility-tuples.log).
+
+The HP-view no-hit mask branch stays short at all four `EncLengthenBranches`
+checks (**+120, +120, +113, +120**); the signed-inequality control checks
+**+126, +126, +119, +126**. Neither crosses the +127 bound. The target's
+six-byte branch has final span +122, so final displacement alone is not the
+criterion; the target's provisional layout is still unknown.
+[HP-view relaxation](../.analysis/enemy-frame-roi/flash-width.log) ·
+[Signed control](../.analysis/enemy-frame-roi/flash-width-signed.log).
+
 Explicit positive column and row guards with `do`/`while` latches recover
 EAX for the mesh row index, leaving two register-encoding bytes different
 in the **30 B** row latch. The loop rewrite alone moves both `TickFrameTimer`
