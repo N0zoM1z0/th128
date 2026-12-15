@@ -95,9 +95,12 @@ against the [in-place red-gap aggregate](../.analysis/enemy-frame-roi/mesh-color
 (**317** ordinary differences). Post-increment with direct byte expressions
 recovers all **64 instructions / two fields** in the rebased **236 B** color
 span; only ESP displacements differ. The local color cycle is EDX/EAX/ECX
-as intended, but the joined post-increment frame is `0x5C` and loses the
-vertex latch. Keep one live vertex cursor and join this phase back to the
-`0x54` stack homes. [Local allocator evidence](KNOWLEDGE_BASE.md#the-unbiased-post-increment-control-recovers-the-local-color-schedule).
+as intended. The separate `guard-mesh.guard-rectangle.guard-entry` join
+keeps `0x54` and leaves only **30** stack bytes in that span, but still
+spills the pending cursor. The scalar measurement control retains `0x54`
+and the intended registers but loses the exact green schedule. A C2
+watchpoint places the one-cursor red-byte bias in `LoptStrengthReduce`,
+not physical allocation. [Cursor and frame evidence](KNOWLEDGE_BASE.md#the-guard-mesh-join-separates-cursor-bias-frame-size-and-color-order).
 Preserve the [six-byte row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
 The [rounded X-word control](../.analysis/enemy-frame-roi/mesh-joined-rounded-word-yxz.x.cpp)
 gets EDX for X without moving either anchor, but swaps Y and Z relative to

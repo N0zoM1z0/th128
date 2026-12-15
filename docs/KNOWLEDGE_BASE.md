@@ -4941,6 +4941,38 @@ promote the post-increment control to source or force physical registers.
 [Existing-link phase inventory](../.analysis/enemy-frame-roi/mesh-local-phase-inventory.log) ·
 [Cursor controls](../.analysis/enemy-frame-roi/mesh-local-phase-cursor-join-inventory.log).
 
+#### The guard-mesh join separates cursor bias, frame size, and color order
+
+JP v1.00a / VC10 RTM `/GL`: with direct guarded color expressions and
+one typed cursor incremented at the row latch, `LoptStrengthReduce`
+reuses a tuple record and `LoptInsertIVUpdates` constructs the `OPADD`
+for vertex `+0x12` (red). `AddrModes` lowers it to the biased LEA.
+The watchpoint at C2 RVA `0x90944` captures the opcode write in
+`TupMakeBinary`, called at `LoptInsertIVUpdates+0x129`. Thus changing
+local GP allocation cannot undo the bias. Byte stride, lane/address
+references, and inlined tint/warp boundaries do not remove it. A packed
+red read does, but produces the wrong color cycle and schedule.
+[Attested C2 phases](../.analysis/enemy-frame-roi/guard-color-cursor-phase.log) ·
+[Watchpoint](../.analysis/enemy-frame-roi/guard-color-iv-watch.log) ·
+[PDB symbol resolution](../.analysis/enemy-frame-roi/guard-color-iv-watch-symbols.log) ·
+[Input controls](../.analysis/enemy-frame-roi/mesh-color-cursor-root-inputs-cycle.log).
+
+Joining the old guard mesh to the current attachment/flash prefix keeps
+**`0x54`** and the 236 B color shape with only **30** stack-displacement
+bytes different. It also tolerates the rectangle X-word snapshot and the
+restricted initial header; `guard-mesh.guard-rectangle.guard-entry`
+is **4,593 B / 85 positioned**. This does not keep the target row or
+vertex latches, and the paired phase homes still differ. Splitting the
+phase pair into distinct locals increases the frame to `0x5C` in the
+otherwise unchanged guard control; copying its two lanes separately into
+one `EmVec2` does not. With separate rounded measurements, native float
+scalars keep `0x54` and the target channel registers (**4,617 B / 85
+positioned**), but green is two bytes early and 56 color bytes differ.
+The float-array measurement keeps the full color instruction shape but
+uses `0x5C`. Both still carry the pending vertex in a separate stack home.
+[Phase and measurement A/B](../.analysis/enemy-frame-roi/mesh-guard-measurement-spans.log) ·
+[Scalar/array window comparison](../.analysis/enemy-frame-roi/mesh-color-scalar-entry-spans.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
