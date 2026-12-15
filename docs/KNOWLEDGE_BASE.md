@@ -4959,6 +4959,30 @@ and grows the owner to **4,633 B**. Neither is a replacement for the baseline.
 [Halfword before/after alias separation](../.analysis/enemy-frame-roi/color-halfword-dag.log) ·
 [Disjoint halves](../.analysis/enemy-frame-roi/color-halves-dag.log).
 
+For JP v1.00a, VC10 RTM `/GL`, a restricted **signed-byte** view of green
+with unsigned widening and unsigned writeback removes the red-store edge
+without biasing ESI or enlarging the `0x54` frame. A plain signed-byte read
+without the restricted view gives full parity with the packed read; a
+signed-byte output instead introduces an outlined conversion. In the
+unsigned-output control green now loads at `+0xDF5` before red publication
+at the target's `+0xE3D`. Its subtraction is in place at `+0xE2E`, but the
+load itself is still too early and uses EDX rather than EAX. The C2 graph
+also permits the blue load too early when blue and green have separate
+views. This reduces the **220 B** color window's ordinary differences
+from **182 to 166** without changing code outside it.
+[Green-byte comparison](../.analysis/enemy-frame-roi/green-borrow-proof.log) ·
+[Dependency changes and trace parity](../.analysis/enemy-frame-roi/green-borrow-final-dag.log).
+
+In the raw attachment loop, copying the ID word before the lookup (or
+initializing the `AnmId` from its scalar `id` field) restores the EAX
+load/push. The join with the green-byte view matches **816 B / 16 fields**
+in place from `+0xA10` through the raw loop, flash and rectangle. It keeps
+the same extent and fields (**4,609 B / 126 of 135 positioned**) and has
+**319** ordinary in-place differences excluding the union of address
+fields. The parented attachment loop and heading entry are still open.
+[Joined window comparison](../.analysis/enemy-frame-roi/raw-id-green-join-proof.log) ·
+[Full-image controls](../.analysis/enemy-frame-roi/green-borrow-complete-parity.log).
+
 **The first duration compare is now in place in the private variant.**
 Binding only the **destination** `previous.angle` as a mutable float reference
 adds a PreEncode dependency from its `FSTP` to the `relativePolar.duration`

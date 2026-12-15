@@ -66,24 +66,27 @@ keeps both target vector homes (`+0x38` for sample/rectangle/mesh center and
 Overall: **4,609 B / 107 of 135 positioned fields**. Keep the maintained baseline.
 
 **Next:** use the private
-[`heading-attach-roles-parent-value`](../.analysis/enemy-frame-roi/heading-attach-roles-parent-value.cpp)
-control (**4,609 B / 126 of 135 positioned / 337 ordinary in-place byte
+[`attachment-raw-id-word.green-borrow`](../.analysis/enemy-frame-roi/attachment-raw-id-word.green-borrow.cpp)
+control (**4,609 B / 126 of 135 positioned / 319 ordinary in-place byte
 differences**, `0x54` frame). Borrowing the manager pointer keeps ESI live
 across the two heading resolves, matching **59 B / three fields** after
 rebasing. Taking the parent index by value makes the mask branch widen
-(initial estimate **+128**, final **+122**), matching **812 B / 16 fields**
-in place from `+0xA14` through the flash and rectangle. The **433 B /
-16-field** suffix from `+0x1050` matches in place as well.
-[Joined windows](../.analysis/enemy-frame-roi/heading-parent-join-proof.log) ·
+(initial estimate **+128**, final **+122**). Copying the raw-loop ID word
+restores its EAX load/push: **816 B / 16 fields** match in place from
+`+0xA10` through the flash and rectangle. The **433 B / 16-field** suffix from
+`+0x1050` matches in place as well.
+[Joined windows](../.analysis/enemy-frame-roi/raw-id-green-join-proof.log) ·
 [Branch relaxation](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
 
-Still needed: hoist the remaining heading LEA before the lookup so the
-null clear uses `[ESI]`, restore the parent-array cursor and ESI child in the
-attachment loop, and fix mesh channel scheduling and the few row/measurement
-register bytes. Keep the six-byte row-header reload recovered by the
-[mesh-member view](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
-The [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
-follows red publication. No private link grants exact credit.
+The restricted green byte view removes the red-store dependency and keeps
+ESI unbiased; the load now issues too early in EDX (`+0xDF5`, target EAX
+at `+0xE2A`). Work on those channel lifetimes, the first heading LEA before
+the lookup and its `[ESI]` null clear, and the parent-array cursor/ESI child
+in the parented attachment loop. Preserve the
+[six-byte row-header reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
+and fix the remaining row/measurement register bytes.
+[Color dependency and image parity](../.analysis/enemy-frame-roi/green-borrow-final-dag.log).
+No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
