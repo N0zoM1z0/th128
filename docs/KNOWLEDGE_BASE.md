@@ -4960,6 +4960,61 @@ lowerings in the same target, not evidence for an extra Frame call.
 [Attested call sites](../.analysis/enemy-frame-roi/heading-peer-sites.txt) ·
 [Peer windows](../.analysis/enemy-frame-roi/heading-peer-windows.txt).
 
+#### The default rebind output joins heading, both attachment loops, and the mask
+
+JP v1.00a / VC10 RTM `/GL`: initialize the real `AnmId *` output to the
+existing slot, and update it from the assignment lvalue only when direction
+changes. Keep the lookup sample separate from this output. The private
+[`heading-rebind-join-out-default`](../.analysis/enemy-frame-roi/heading-rebind-join-out-default.cpp)
+keeps `0x54`, the **4,609 B** owner, all **135** field identities, and **128**
+positioned. The **1,231 B / 29-field** `+0x871..+0xD40` window agrees in place:
+heading after the argument setup, both attachment loops, flash and rectangle.
+The **433 B / 16-field** suffix at `+0x1050` also agrees. The six-byte mask
+JE and one-byte raw-loop pad return without changing HP logic: C2 aligns
+provisional `+0x9BA` to `+0x9C0` without emitting padding, then pads final
+`+0xA0F` to `+0xA10` by one byte. The early-merge rebind control reaches the
+same provisional destination from `+0x9BC` with four bytes, not six; its mask
+stays short. Neither early-slot trace hits `TryToRecalc` for the selected
+heading root.
+
+The remaining heading junction is one misplaced six-byte LEA: candidate
+`+0x775` before the direction gate versus target `+0x86B` after the ID and
+manager loads. The intervening **246 B / seven fields** agree when rebased
+by six, including the separate LEA for the actually rebound arm. Defaulting
+the output in the caller is neutral; late branch-specific defaulting
+restores the jump-over-LEA form. An overlay naming the verified
+`Enemy+0x12A8` primary slot is neutral; using the whole-enemy view for both
+sample and rebind instead coalesces the two LEAs and changes the ID-load
+base. Keep the out-default control rather than choosing extent alone.
+The plain owner still has **353 ordinary in-place differences**, or **351**
+with the red-gap color block, excluding the union of field bytes.
+[Window proof](../.analysis/enemy-frame-roi/heading-out-default-window-proof.log) ·
+[Allocation](../.analysis/enemy-frame-roi/heading-out-default-alloc-proof.log) ·
+[Mask relaxation with full parity](../.analysis/enemy-frame-roi/heading-out-default-mask-proof.log).
+
+#### Paired cursor publication separates mesh color homes from pointer spills
+
+With the same out-default prefix, publish a new pair of position and draw
+cursors together at the row latch. The private `mesh-paired-cursor-latch`
+keeps the unbiased cursor, direct RGB byte operations (no packed-red
+read), `0x54`, both latch sizes, and **4,609 B / 128 positioned fields**.
+Its tint/source/white local allocation is still `ECX/EDX/EAX`, and the
+236 B color window has 175 ordinary differences. Normalization argument
+references and explicit byte stores via `memcpy` do not correct that phase.
+
+In `mesh-paired-cursor-post-draw`, carry the position in the same pair but
+post-increment only the draw member. This preserves the target's
+`EDX/EAX/ECX` allocation and all but **one byte** of the rebased **236 B /
+two-field** color span: `LEA EAX,[ESP+0x58]` instead of `ESP+0x50` for the
+normalize vector. Unlike the older 31-byte post-increment delta, the other
+color spills and the full RGB schedule agree. It still needs a pending
+draw pointer on the stack, grows to **`0x5C`**, and loses `ADD ESI,0x1C`
+at the row latch. Keep both controls; the post form identifies the right
+color lifetimes, but neither is a complete match.
+[Local allocation trace](../.analysis/enemy-frame-roi/mesh-paired-cursor-alloc-proof.log) ·
+[Color windows](../.analysis/enemy-frame-roi/heading-out-default-window-proof.log) ·
+[Post-draw comparison](../.analysis/enemy-frame-roi/mesh-paired-cursor-post-draw.pair).
+
 #### The shared heading prefix does not inherit the exact measured-vector window
 
 JP v1.00a / VC10 RTM `/GL`, on the 4,621 B shared checked-VM control:

@@ -46,38 +46,25 @@ Private controls under `.analysis/enemy-frame-roi/` and `build/wip/enemy-frame-r
 
 | Control | Use it for | Still wrong |
 | --- | --- | --- |
-| [`attachment-raw-id-word.green-borrow`](../.analysis/enemy-frame-roi/attachment-raw-id-word.green-borrow.cpp) and [red-gap variant](../.analysis/enemy-frame-roi/mesh-color-output-borrows-r.signed.ref-gap-r.cpp) | Right total extent (4,609 B), 135 address-field identities, 126 positioned, frame `0x54`, in-place raw/flash/rectangle and final suffix. The red-gap variant has 317 ordinary in-place differences. | First heading lookup and null clear, parented cursor, color and row/measurement allocation. |
-| [`heading-manager-lookup-reuse-shared-room.repeated`](../.analysis/enemy-frame-roi/heading-manager-lookup-reuse-shared-room.repeated.cpp) | Both attachment loops' register roles. The 322 B / nine-field parented span matches when rebased except for the flash-exit displacement. | 4,621 B. The early slot LEA is missing, a later LEA is repeated, and the mask JE is short. |
-| [`heading-live-slot-result-checked.repeated`](../.analysis/enemy-frame-roi/heading-live-slot-result-checked.repeated.cpp) | First ESI LEA and `[ESI]` null clear, and the long mask JE. | Extra nullable-slot test and two LEAs; wrong raw manager/cursor roles. |
-| [`mesh-local-phase-join-post.guard-colors`](../.analysis/enemy-frame-roi/mesh-local-phase-join-post.guard-colors.cpp) | Rebased 236 B / two-field color span has the correct 64 instruction forms and physical registers through normalization; only stack displacements differ. | Frame `0x5C` and spilled next-vertex cursor. The separate [guard-mesh join](../.analysis/enemy-frame-roi/mesh-local-phase-join-guard-mesh.guard-rectangle.guard-entry.cpp) keeps `0x54`, but still spills the cursor and misses the target latches. |
+| [`heading-rebind-join-out-default`](../.analysis/enemy-frame-roi/heading-rebind-join-out-default.cpp) and [red-gap join](../.analysis/enemy-frame-roi/mesh-shared-prefix-out-default.red-gap.cpp) | 4,609 B, 135 field identities, 128 positioned, frame `0x54`. Heading body, both attachment loops, flash/mask, rectangle and suffix agree in place. | Direction-entry LEA is too early; mesh register allocation and RGB schedule. |
+| [`mesh-paired-cursor-latch`](../.analysis/enemy-frame-roi/mesh-paired-cursor-latch.cpp) | Unbiased single draw cursor and direct RGB bytes with the target extent, frame and latch sizes. | Wrong local color register cycle and channel order. |
+| [`mesh-paired-cursor-post-draw`](../.analysis/enemy-frame-roi/mesh-paired-cursor-post-draw.cpp) | Rebased 236 B / two-field color span differs only at the normalize-vector stack displacement. | Frame `0x5C`; carries and spills the next draw pointer, losing the target vertex latch. |
 
-**Next:** join the shared checked-VM attachment loops with the
-[new directional-assignment control](KNOWLEDGE_BASE.md#the-directional-assignments-lvalue-keeps-both-heading-calls-on-one-slot).
-That control (**4,606 B**) has the correct 73 B / four-field heading body
-through the second resolver without another test or LEA. It still hoists
-the first LEA above the ID load, jumps over it after rebind instead of
-sharing the same entry, and swaps the parented loop's two registers.
-Restore the common heading entry, then remeasure mask relaxation.
-`EncSetOffsets` counts six bytes of provisional raw-loop alignment in the
-long-branch controls before emitting any padding. In the original shared-loop
-control the short branch's provisional raw-loop offset is `+0x9C4`;
-recovering ten bytes upstream would reach the aggregate's
-`+0x9BA` if the rest holds. Changing no-hit HP logic or adding padding is not
-the fix. See the [joined windows and alignment proof](KNOWLEDGE_BASE.md#a-shared-checked-lookup-joins-both-attachment-loops-but-leaves-the-short-mask-branch).
-Changing the local handle's spelling or borrowing the owner again was
-neutral; widening `atan2` loses a required round. Continue from the shared
-lookup's receiver/slot lifetime, not from those variants. The [shared-prefix
-mesh controls](KNOWLEDGE_BASE.md#the-shared-heading-prefix-does-not-inherit-the-exact-measured-vector-window)
-also rule out carrying over the measured-vector byte match by copy order alone.
+**Next:** keep the [out-default rebind control](KNOWLEDGE_BASE.md#the-default-rebind-output-joins-heading-both-attachment-loops-and-the-mask)
+and recover the heading junction. C2 emits the six-byte slot LEA at `+0x775`
+instead of after the ID and manager loads at `+0x86B`; the intervening
+246 B / seven fields agree rebased. Restoring only that placement should
+leave the mask layout unchanged, but remeasure it. The out-default already
+hits the correct provisional `+0x9BA` alignment; do not change HP logic or
+add padding. Use the earlier shared-loop and returned-reference controls
+for a contrasting allocator trace, not as the main prefix.
 
-For the mesh, preserve the [live row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
-and the stack homes `ESP+0x38` for rectangle/center and `ESP+0x50` for
-rotation/attachment scratch. The single-cursor direct-color form gets a red
-byte bias in `LoptStrengthReduce`; changing physical allocation alone cannot
-fix it. See the [color and cursor controls](KNOWLEDGE_BASE.md#the-guard-mesh-join-separates-cursor-bias-frame-size-and-color-order).
-Only a complete 4,609 B zero-difference canonical replay with all 135 fields
-can enter the ledger. A private relink, rebased window, or support-owned
-copy is not accepted evidence.
+For the mesh, keep the [live row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
+and the `ESP+0x38/+0x50` vector homes. The [paired cursor controls](KNOWLEDGE_BASE.md#paired-cursor-publication-separates-mesh-color-homes-from-pointer-spills)
+isolate the normalization offset and color order; work from the latch form
+for frame size and the post-draw form for allocation evidence. Only a
+complete 4,609 B zero-difference canonical replay with all 135 fields can
+enter the ledger. A private relink or rebased window is not acceptance.
 
 ## Other units and scoped replay
 
@@ -102,9 +89,8 @@ needed for documentation or for routine owner work.
 
 **Never use `git clean -fdx`.** Keep the scratch inputs and comparisons
 needed for the current frontier, not an archive of obsolete verification
-runs. The old `build/wip/` links, bulk compiler traces and retired archives
-were removed. The **14 current Enemy Frame control families** are still in
-`build/wip/enemy-frame-roi/`, with sources and selected proof logs under
+runs. Keep active Enemy Frame builds in `build/wip/enemy-frame-roi/`,
+with sources and selected proof logs under
 `.analysis/enemy-frame-roi/`. `build/match-linked/` remains a local cache of
 canonical contexts, not the ledger. Drafts, the private target, toolchain,
 Wine prefix and Ghidra project were preserved.
