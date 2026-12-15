@@ -32739,6 +32739,51 @@ owners. Dispatch still rejects exhaustive whole-owner fields.
 [Bullet EX](../.analysis/enemy-dispatch-g279/peer-bullet-ex-process-commands.log) ·
 [Bullet Sweep](../.analysis/enemy-dispatch-g279/peer-cancel-player-bullets.log).
 
+#### A decoded replacement record closes the isolated `0x103` animation arm
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: an
+inline replacement decoder reads slot and script, deletes the old VM,
+and returns both integers. The caller captures `layer + 7` before the
+second script getter, then publishes the new ID. This private link
+matches **210 B / nine fields at `+0x9A7`**. Returning only the slot or
+script is neutral. Returning both gets the desired slot recomputation
+but initially gives ESI to the resource instead of the layer (212 B).
+Capturing the layer first gives the layer ESI and 210 B, with 18 ordinary
+residuals. Capturing the computed state instead fixes all 18.
+
+Read-only C2 traces reproduce all three complete contributions, 838
+fields and both tables. ESI holds the layer by the end of allocation in
+the latter two forms. The matched form reloads the bound resource index
+into EDX before publishing the pair, and keeps the factory's ECX resource
+reload ahead of its outgoing pushes. In the cold Dispatch image the
+actual *Delete*, *CreateIndicator* and *Resolve* support bodies already
+match **70/175/21 B** with their fields; no replacement provider is needed
+for this arm.
+[Private exact arm](../.analysis/enemy-dispatch-g279/animation-exact-private.log) ·
+[Layer controls](../.analysis/enemy-dispatch-g279/animation-layer.log) ·
+[C2 phase proof](../.analysis/enemy-dispatch-g279/animation-phase-proof.log) ·
+[Actual support bodies](../.analysis/enemy-dispatch-g279/animation-leaf-parity.log).
+
+Do not retain the private arm alone. Its one-byte contraction puts
+`0x110` at the right entry, but the latter is still **129/130 B**. Later
+entries move one byte early and whole positions fall to **568/838 fields
+and 117/155 destinations**. A bound result reference reduces `0x110` to
+18 ordinary residuals and seven of eight positioned fields without
+restoring the width. The real `CreateVm` alone restores width but
+specializes to 211 B/`RET 0xC` and adds two fields to Dispatch; the live
+GUI cohort gives 362 B/`RET 0x10`, a 128 B arm, and still adds both fields.
+The next useful closure is the `0x103/0x110` pair, not a ledger change.
+[Width controls](../.analysis/enemy-dispatch-g279/animation-world.log) ·
+[Full branch ownership](../.analysis/enemy-dispatch-g279/world-ownership-fixed.log) ·
+[Real factory controls](../.analysis/enemy-dispatch-g279/world-provider.log).
+
+The post-line `0x1AB` gauge and visibility island remains separate.
+Inlined ratio producers keep the 80/78 B caller. Direct or widened
+inputs can delay division to after the column getter and grow it to
+88 B; neither form moves the marker push ahead of that getter. Keep the
+cold gauge while solving the caller's outgoing stack lifetimes.
+[Getter and push positions](../.analysis/enemy-dispatch-g279/gauge-staging.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`

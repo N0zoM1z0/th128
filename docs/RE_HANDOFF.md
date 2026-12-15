@@ -149,11 +149,13 @@ and still stages the arguments too late. The other width island is
 `0x103/110` (+1/−1 B). The live screen-effect factory restores `0x1A1`'s
 55 B span, but still puts the type in EDI instead of draw priority and
 drops the zero stack word. `0x1A2/1A9/1A3/1A4` match in place.
-In `0x103`, keep the prefix and shared finalizer while fixing the
-layer/slot-pointer lifetime. The `0x110` anchor puts position on the stack;
-a private dynamic factory link restores EAX position and ECX resource.
-Staging script then moves the constant pushes after the getter, but still
-loses two bytes and displaces the owner. The separate world creator's new
+Private `anim-delete-flipped-pair.state-ref` closes `0x103` in place
+(**210 B / nine fields**) by returning the decoded replacement pair and
+capturing `layer + 7` before the getter. Keep it private: `0x110` is now
+at the right entry but is still **129/130 B**. Recover that arm's real
+factory ABI and width before adopting the pair. A live factory restores
+EAX position but adds two fields and disrupts the owner.
+[Animation pair evidence](KNOWLEDGE_BASE.md#a-decoded-replacement-record-closes-the-isolated-0x103-animation-arm). The separate world creator's new
 cold receipt confirms only `SUB ESP`'s immediate differs (228 B / 14
 fields). [Factory and frame controls](KNOWLEDGE_BASE.md#the-live-createvm-input-control-separates-the-0x110-abi-from-push-order).
 Line `0x25A` now matches **445 B / five fields** in place. The cold link
