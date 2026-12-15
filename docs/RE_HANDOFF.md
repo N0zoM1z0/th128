@@ -46,25 +46,22 @@ Private controls under `.analysis/enemy-frame-roi/` and `build/wip/enemy-frame-r
 
 | Control | Use it for | Still wrong |
 | --- | --- | --- |
-| [`heading-rebind-join-out-default`](../.analysis/enemy-frame-roi/heading-rebind-join-out-default.cpp) and [red-gap join](../.analysis/enemy-frame-roi/mesh-shared-prefix-out-default.red-gap.cpp) | 4,609 B, 135 field identities, 128 positioned, frame `0x54`. Heading body, both attachment loops, flash/mask, rectangle and suffix agree in place. | Direction-entry LEA is too early; mesh register allocation and RGB schedule. |
-| [`mesh-paired-cursor-latch`](../.analysis/enemy-frame-roi/mesh-paired-cursor-latch.cpp) | Unbiased single draw cursor and direct RGB bytes with the target extent, frame and latch sizes. | Wrong local color register cycle and channel order. |
-| [`mesh-paired-cursor-post-draw`](../.analysis/enemy-frame-roi/mesh-paired-cursor-post-draw.cpp) | Rebased 236 B / two-field color span differs only at the normalize-vector stack displacement. | Frame `0x5C`; carries and spills the next draw pointer, losing the target vertex latch. |
+| [`mesh-shared-prefix-row-phase.xyz`](../.analysis/enemy-frame-roi/mesh-shared-prefix-row-phase.xyz.cpp) | **4,609 B**, all 135 field identities, `0x54` frame. Complete diagnostic coverage accounts for every byte: only one six-byte slot LEA is displaced. | LEA at `+0x775`, not `+0x86B`; seven direction fields are shifted by six. |
+| [`heading-conditional-lvalue-bound-choice.offset-ref.install-ref`](../.analysis/enemy-frame-roi/heading-conditional-lvalue-bound-choice.offset-ref.install-ref.cpp) | Replaces the early LEA with a late definition shared by both paths. | `LEA EAX; MOV ESI,EAX; MOV EAX,[EAX]`, not a separate ID load and direct ESI LEA. Wrong extent/mask. |
 
-**Next:** keep the [out-default rebind control](KNOWLEDGE_BASE.md#the-default-rebind-output-joins-heading-both-attachment-loops-and-the-mask)
-and recover the heading junction. C2 emits the six-byte slot LEA at `+0x775`
-instead of after the ID and manager loads at `+0x86B`; the intervening
-246 B / seven fields agree rebased. Restoring only that placement should
-leave the mask layout unchanged, but remeasure it. The out-default already
-hits the correct provisional `+0x9BA` alignment; do not change HP logic or
-add padding. Use the earlier shared-loop and returned-reference controls
-for a contrasting allocator trace, not as the main prefix.
+**Next:** recover the heading junction on the first control while preserving
+its exact in-place **2,448 B / 67-field** tail. Use the late conditional
+lvalue to investigate what makes C2 share the ID-load base with the slot
+and insert a copy to ESI. The target reads the raw ID and manager before
+materializing the slot; it neither tests a nullable slot nor jumps over
+the late LEA after rebind. The base already has the correct mask layout;
+do not change HP logic, add padding, or reopen the mesh.
+[Scope and allocator finding](KNOWLEDGE_BASE.md#the-live-row-predicate-restores-the-color-cycle-and-leaves-one-displaced-lea) ·
+[Whole-owner diagnostic](../.analysis/enemy-frame-roi/heading-only-remainder-proof.log).
 
-For the mesh, keep the [live row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
-and the `ESP+0x38/+0x50` vector homes. The [paired cursor controls](KNOWLEDGE_BASE.md#paired-cursor-publication-separates-mesh-color-homes-from-pointer-spills)
-isolate the normalization offset and color order; work from the latch form
-for frame size and the post-draw form for allocation evidence. Only a
-complete 4,609 B zero-difference canonical replay with all 135 fields can
-enter the ledger. A private relink or rebased window is not acceptance.
+Only a complete 4,609 B zero-difference canonical replay with all 135
+fields can enter the ledger. A private relink or rebased window is not
+acceptance.
 
 ## Other units and scoped replay
 

@@ -5015,6 +5015,53 @@ color lifetimes, but neither is a complete match.
 [Color windows](../.analysis/enemy-frame-roi/heading-out-default-window-proof.log) ·
 [Post-draw comparison](../.analysis/enemy-frame-roi/mesh-paired-cursor-post-draw.pair).
 
+#### The live row predicate restores the color cycle and leaves one displaced LEA
+
+JP v1.00a / VC10 RTM `/GL`: use the same inlined `row < rows` predicate
+for entry and continuation, and let each invocation read the live mesh
+through the restricted owner-member borrow. On the paired cursor latch
+control this makes the row-gate `[EBX+0x3F80]` reload a **local** ECX
+allocation in `RegAssign`. The following tint pick rotates from ECX to
+EDX and the RGB reads rotate from EDX to EAX. Both latches and the entire
+**236 B / two-field** color and normalization span now agree in place,
+without a pending draw cursor or a larger frame. Split tail ownership
+also rotates color, but has four wrong row/column-latch register bytes.
+The unified predicate with X/Z/Y measurement publication leaves seven
+measurement bytes; changing just that publication to **X/Y/Z** removes
+all seven and preserves the rest.
+[Allocation and trace parity](../.analysis/enemy-frame-roi/mesh-final-row-phase-allocation.log) ·
+[Row and measure inputs](../.analysis/enemy-frame-roi/mesh-row-local-phase.py).
+
+The private [`mesh-shared-prefix-row-phase.xyz`](../.analysis/enemy-frame-roi/mesh-shared-prefix-row-phase.xyz.cpp)
+is **4,609 B / all 135 field identities / 128 positioned**, frame `0x54`.
+A non-mutating diagnostic partitions the complete owner into four
+corresponding slices: entry **1,909 B / 61 fields**, direction
+**246 B / seven fields**, the **six-byte LEA**, and the in-place tail
+**2,448 B / 67 fields**. Each slice agrees, with the direction slice
+rebased by six and the LEA itself at candidate `+0x775` instead of target
+`+0x86B`. Neither image was rewritten. Those seven displaced fields and
+the LEA position still fail canonical exactness.
+[Complete diagnostic coverage](../.analysis/enemy-frame-roi/heading-only-remainder-proof.log) ·
+[Instruction pairing](../.analysis/enemy-frame-roi/mesh-shared-prefix-row-phase.xyz.pair).
+
+A separate conditional **lvalue** (select the existing ID or the lvalue
+of the replacement assignment) gives a common late LEA, without a jump
+over the definition. Passing the real initialized script-offset local
+by reference and returning the installed ID by reference preserves the
+instruction forms and registers through the rebind stores. This **4,605 B**
+control instead uses
+`LEA EAX,[EBX+0xE0]; MOV ESI,EAX; MOV EAX,[EAX]` after the manager load.
+The target samples the ID directly from `[EBX+0xE0]` before that load
+and needs no EAX-to-ESI copy. Restoring the distinct load and slot live
+ranges is the remaining junction problem. No heading-root recalculation
+hook fired in either traced shape; do not hunt for a compiler flag or
+change the exact mesh tail to compensate. A nullable selected slot is
+**4,609 B / 134 positioned** but adds a `TEST/JNE` and swaps the parented
+registers, so its positioned-field count is not an improvement.
+[Late conditional comparison](../.analysis/enemy-frame-roi/heading-conditional-lvalue-bound-choice.offset-ref.install-ref.pair) ·
+[Allocation and full parity](../.analysis/enemy-frame-roi/heading-final-alloc-proof.log) ·
+[Nullable control](../.analysis/enemy-frame-roi/heading-junction-final-optional-select.pair).
+
 #### The shared heading prefix does not inherit the exact measured-vector window
 
 JP v1.00a / VC10 RTM `/GL`, on the 4,621 B shared checked-VM control:
