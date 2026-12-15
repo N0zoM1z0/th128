@@ -34120,6 +34120,38 @@ GUI caller. Both links still grow the binder from 257 to 289 B, shrink the
 indicator factory from 175 to 172 B, and add two Dispatch fields.
 [Fresh provider controls](../.analysis/enemy-dispatch-roi/provider.log).
 
+#### The Dispatch diagnostic link can expose the factory without the update cycle
+
+JP 1.00a / VC10 RTM `/GL`: omitting only `src/AnmVmUpdateWrapper.cpp` from
+this private link breaks the compiler-visible
+`BindVmScript → UpdateVm → AnmVm::Update → SpawnChildVmAtPosition → BindVmScript`
+cycle. The call to `UpdateVm` stays symbolically bound; no game code or
+calling convention changes. The cut alone preserves the complete
+maintained Dispatch image (ordinary bytes, 838 bindings and both table
+levels). Both uncut Dispatch graphs contain the cycle. Only the joined
+graph marks the binder's summary `2` before weight accumulation and `6` after
+`CgNewDoubleAlignDecision`, changing its node flags from `0x110` to
+`0x180110`. The cut graph stays at `0x110`/summary `0`.
+[Graph snapshots](../.analysis/enemy-dispatch-roi/ipa-align-factory-live-gui.log) ·
+[Cut graph](../.analysis/enemy-dispatch-roi/ipa-align-cut-update-live-gui.log) ·
+[Read-only trace parity](../.analysis/enemy-dispatch-roi/ipa-cycle-parity.log).
+
+With that cut and the live GUI caller, the real `CreateVm`, `BindVmScript`
+and `CreateIndicatorVm` match their respective **364 B / 18 fields**,
+**262 B / six fields**, and **175 B / 11 fields** in the same diagnostic
+link. Dispatch keeps **838 fields** with no duplicate resolver calls. The decoded-replacement `0x103` still matches all
+**210 B / nine fields** at `+0x9A7` alongside the real factory. Naming the
+`0x110` script decode restores seven of eight field positions in the
+128/130 B arm. At allocation entry the script `PUSH` already precedes
+formation of the EAX position argument; no result copy survives to final
+scheduling. The target has `MOV ECX,EAX` and pushes ECX instead. Alternate
+borrows, inline forwarding orders and placement records do not change
+this. The private join loses positioned matches elsewhere (**595/838**
+versus **763/838**) and is not a replacement for the maintained recipe.
+[Complete field diagnostic](../.analysis/enemy-dispatch-roi/ipa-cycle-owner-proof.log) ·
+[Call tuples](../.analysis/enemy-dispatch-roi/animation-pair-tuples.log) ·
+[Forwarding controls](../.analysis/enemy-dispatch-roi/animation-deferred.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination

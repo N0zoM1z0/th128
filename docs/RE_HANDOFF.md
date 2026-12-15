@@ -65,14 +65,18 @@ higher-rank home remain open.
 [Cold window proof](../.analysis/enemy-dispatch-roi/fallback-cold-proof.log) ·
 [Affected replay](../.analysis/enemy-dispatch-roi/fallback-dependents.log).
 
-Including the exact ANM factory still changes the Dispatch binder and
-adds two calls. For `0x1AB`, `GoptSingleUseCopyPropLegal` blocks the getter-derived values
-from sinking into the gauge argument block. The positioned `0x208` angle
-arm instead sinks the `dy` tree across the `dx` argument. Co-locating the
-real setter is neutral; the `DropGuiCell` control changes widths but leaves
-both gauge stack writes late.
-[Current baseline and factory controls](../.analysis/enemy-dispatch-roi/provider.log) ·
-[Phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
+In the private animation link, leaving `UpdateVm` symbolically bound
+without its wrapper body prevents the recursive alignment change. The
+real factory, binder and indicator bodies then match together, and
+`0x103` matches with the decoded replacement record. The `0x110` arm is
+still two bytes short: its script push uses EAX instead of the target's
+ECX copy. The private link loses later field positions; keep the canonical
+recipe.
+[Animation pair and cycle proof](KNOWLEDGE_BASE.md#the-dispatch-diagnostic-link-can-expose-the-factory-without-the-update-cycle).
+
+For `0x1AB`, `GoptSingleUseCopyPropLegal` still blocks the getter-derived
+values from sinking into the gauge argument block.
+[Gauge phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
 
 ## Other units and scoped replay
 
