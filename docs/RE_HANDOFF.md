@@ -84,7 +84,10 @@ seven-field** body before the manager reload differs only in 15 ESI/EDI
 encoding bytes. Break the heading allocation coupling without losing that
 cursor: the heading read and null clear share the slot through
 `FoldTooCheapDefs`, then allocation folds both back to the frame base and
-rematerializes ESI only on success.
+rematerializes ESI only on success. Passing the raw lookup word separately
+restores the parented loop's `+0x904` manager field (**127 positioned**),
+but adds four ordinary differences and leaves the heading machine code
+unchanged. Keep this as an allocation control, not the baseline.
 [Parented and heading evidence](KNOWLEDGE_BASE.md#borrowing-the-manager-and-sampling-the-parent-index-join-heading-and-flash).
 
 The restricted green byte view removes the red-store dependency and keeps

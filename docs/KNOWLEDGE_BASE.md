@@ -4807,6 +4807,21 @@ is short, and the joined 4,609 B image is still the better overall control.
 [Child allocation](../.analysis/enemy-frame-roi/parented-child-physical.log) ·
 [Full normalized controls](../.analysis/enemy-frame-roi/parented-boundary-parity.log).
 
+Passing the heading lookup's **raw `AnmId::id` word** into the inlined
+helper, separately from its owning slot, changes the later parented loop
+without changing the linked heading instructions. The scalar/slot split
+restores the child lookup's `g_AnmManager` load field at `+0x904`, but the
+child still lives in EDI and the cursor still starts at the ID array. The
+4,609 B result has **127** positioned fields and **323** ordinary byte
+differences, versus **126 / 319** with the aggregate lookup. A scalar
+reference or varying the slot argument order gives the same normalized
+result. Both versions still trigger heading-slot recalculation. Keep the
+aggregate join as the overall control; the recovered field on its own
+does not settle the parented loop or the initial heading LEA.
+[Full-image comparison](../.analysis/enemy-frame-roi/heading-lookup-input-proof.log) ·
+[Scalar root](../.analysis/enemy-frame-roi/heading-scalar-slot-root.log) ·
+[Aggregate root](../.analysis/enemy-frame-roi/heading-aggregate-slot-root.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
