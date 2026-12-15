@@ -4637,6 +4637,27 @@ into place without fixing the receiver. Do not retain that width trade.
 [LEA timeline](../.analysis/enemy-frame-g285/heading-remat.log) ·
 [Array-wide comparison](../.analysis/enemy-frame-g285/whole-slot-graph.log).
 
+The mesh prelude keeps radius at `ESP+0x44`, then the row loop spills its
+square at `+0x48`. The `+0x28/+0x2C/+0x30` row difference is rounded and
+copied by integer lanes into `+0x50/+0x54/+0x58` before distance weighting.
+A private workspace grouping center, radius, square and mutable displacement
+hits the `+0x38` and `+0x50` vector homes, but widens the frame to `0x5C` and
+loses one `255.0` reference by changing the loop's floating-point state. Sharing
+an explicit measured difference with the interpolation arms also widens the
+frame; moving the vertex increment to the latch alone adds 10 code bytes and
+still spills the vertex cursor. Do not adopt these as layout fixes.
+[Attested mesh](../.analysis/enemy-frame-roi/mesh-target.txt) ·
+[Grouped workspace](../.analysis/enemy-frame-roi/workspace-mesh-work-r2.pair) ·
+[Difference and cursor trials](../.analysis/enemy-frame-roi/mesh-lifetimes.log).
+
+The `relativePolar.duration` compare still follows the motion copy at C2
+allocation exit and PreEncode entry. PreEncode places it at candidate
+`+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
+scatters the position and velocity stores; disjoint destination still uses
+`+0x33`. Copying the two vectors with `memcpy` is neutral.
+[Compare timeline](../.analysis/enemy-frame-roi/prefix-phase-order.log) ·
+[Copy span trials](../.analysis/enemy-frame-roi/prefix-spans.log).
+
 The shared `InterpolateVector` at `0x004065D0` has a **783 B** target
 owner, nine direct call sites across four owners and no external interior
 references. Its real Frame support emits **741 B**, not the older value-return

@@ -64,8 +64,11 @@ accounting for the rectangle call's 16 B argument area. Merging the source
 rectangle snapshot into the sample moves it to the candidate's **wrong** home,
 and moving declarations does not change the sample. The repeated slot LEAs
 around `__CIatan2` appear by C2 register-allocation exit; naming the slot
-or moving declarations is not a fix. Investigate those lifetimes rather
-than repeating the lexical controls.
+or moving declarations is not a fix. A private grouped mesh workspace gets
+both vector homes but widens the frame and loses a field. The early duration compare moves in PreEncode;
+changing copy spans does not recover the prefix. Keep the baseline and
+investigate the row-difference copy and vertex-cursor lifetime rather than
+repeating the lexical or grouped-storage controls.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
