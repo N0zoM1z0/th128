@@ -15,8 +15,19 @@ extern "C" __declspec(dllimport) CoreFloat3 *__stdcall D3DXVec3Normalize(
 
 namespace th128 {
 namespace {
-inline AnmVm *ResolveAnimation(AnmId &id) {
-    AnmVm *animation = g_AnmManager->GetVmById(id);
+// A checked view keeps the stored handle writable after sampling its ID.
+struct FrameAnimationSlot {
+    AnmId &id;
+
+    __forceinline AnmVm *Lock(AnmManager *const &manager) {
+        AnmVm *vm = manager->GetVmById(id);
+        if (vm == NULL) id.id = 0;
+        return vm;
+    }
+};
+
+inline AnmVm *ResolveAnimation(AnmId &id, AnmManager *const &manager) {
+    AnmVm *animation = manager->GetVmById(id);
     if (animation == NULL) id.id = 0;
     return animation;
 }
@@ -26,6 +37,31 @@ __forceinline void PublishMotionHeading(AnmId &id, float heading) {
     main->unknown02C = heading;
 }
 
+__forceinline AnmId &MakeDirectionalReplacement(EnemyFrameData &frame, AnmId &id, int nextDirection, int &offset) {
+    switch (frame.direction) {
+    case 1: offset = nextDirection != 0 ? 1 : 4; break;
+    case 0: offset = nextDirection == -1 ? 1 : 2; break;
+    case -1: offset = nextDirection != 0 ? 2 : 3; break;
+    }
+    AnmResource *resource = AnmHelpers::ResolveVmIdPtr(&id)->resource;
+    ZunVec3 position = AnmHelpers::ResolveVmIdPtr(&id)->secondaryPosition;
+    frame.direction = nextDirection;
+    AnmHelpers::DeleteVmByIdPtr(&id);
+    return id = reinterpret_cast<EnemyFrameAnimationResource *>(resource)->Create(&position,
+        frame.directionScript + offset, frame.layer + 7);
+}
+
+__forceinline void RebindDirectionalAnimation(EnemyFrameData &frame, AnmId &id, AnmId *&primary) {
+    if (frame.flags & 0x200000U) {
+        int offset = 0;
+        const int nextDirection = frame.current.vel.x < (double)-0.03f ? -1 :
+            (frame.current.vel.x > (double)0.03f ? 1 : 0);
+        primary = &(frame.direction == nextDirection ? id : MakeDirectionalReplacement(frame, id, nextDirection, offset));
+    } else {
+        primary = &id;
+    }
+}
+
 __forceinline const ZunVec3 *InitializeDirectionalVm(AnmVm *vm, int state, const ZunVec3 *position) {
     if (state >= 0) vm->scriptState = state;
     vm->stateFlags |= 2U;
@@ -33,7 +69,18 @@ __forceinline const ZunVec3 *InitializeDirectionalVm(AnmVm *vm, int state, const
     return position;
 }
 
-inline void TickFrameTimer(ZunTimer &timer) {
+__forceinline bool IsAtFlashThreshold(EclRunVm *const &vm, unsigned int spellFlags) {
+    if ((spellFlags & 1U) && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 100) return true;
+    return !(spellFlags & 1U) && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 500;
+}
+
+__forceinline bool MeshHasNextRow(const EnemyFrameData &frame, int row) {
+    // Reload the live row bound from the mesh that the frame owns.
+    EnemyFrameMesh *const *__restrict member = &frame.mesh;
+    return row < (*member)->rows;
+}
+
+__forceinline void TickFrameTimer(ZunTimer &timer) {
     timer.previous = timer.current;
     if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
         ++timer.current;
@@ -67,7 +114,8 @@ int EnemyFrameData::Update() {
     previous.pos = motion.pos;
     previous.vel = motion.vel;
     previous.speed = motion.speed;
-    previous.angle = motion.angle;
+    float &angle = previous.angle;
+    angle = motion.angle;
     previous.radius = motion.radius;
     previous.radiusVel = motion.radiusVel;
     previous.ellipseAngle = motion.ellipseAngle;
@@ -97,11 +145,16 @@ int EnemyFrameData::Update() {
         absolute.radius = pair.x;
         absolute.radiusVel = pair.y;
     }
-    float sampledPosition[3];
+    // The interpolation sample is reused as the radial mesh center.
+    struct RadialMeshInput {
+        float center[3];
+        float radius;
+        double radiusSquared;
+    } radial;
     CoreMotionState *relativeMotion;
     if (relativePosition.duration != 0) {
         relativeMotion = &relative;
-        const float *value = InterpolateVector(&relativePosition, sampledPosition);
+        const float *value = InterpolateVector(&relativePosition, radial.center);
         const CoreFloat3 velocity = {
             value[0] - relativeMotion->pos.x,
             value[1] - relativeMotion->pos.y,
@@ -115,7 +168,7 @@ int EnemyFrameData::Update() {
     CoreMotionState *absoluteMotion;
     if (absolutePosition.duration != 0) {
         absoluteMotion = &absolute;
-        const float *value = InterpolateVector(&absolutePosition, sampledPosition);
+        const float *value = InterpolateVector(&absolutePosition, radial.center);
         const CoreFloat3 velocity = {
             value[0] - absoluteMotion->pos.x,
             value[1] - absoluteMotion->pos.y,
@@ -139,8 +192,9 @@ int EnemyFrameData::Update() {
     }
     absoluteMotion->StepPosition();
     ComposePosition();
+    AnmManager *const &liveManager = g_AnmManager;
 
-    AnmVm *animation = ResolveAnimation(animations[0]);
+    AnmVm *animation = ResolveAnimation(animations[0], liveManager);
     if (animation != NULL) {
         width = fabsf(animation->uvScrollY * animation->scaleY);
         height = fabsf(animation->uvScrollX * animation->scaleX);
@@ -214,7 +268,7 @@ int EnemyFrameData::Update() {
         script->activeContext->curInstr = script->resource->FindSub(sub);
         script->activeContext->time = 0.0f;
     }
-    CoreFloat3 positionScratch;
+    float positionScratch[3];
     if (!(flags & 0x22U) && collisionProtection.current <= 0 && !(flags & 0x8000000U)) {
         if (collision != NULL) {
             collision(this);
@@ -222,80 +276,67 @@ int EnemyFrameData::Update() {
             g_EnemyFramePlayer->CollideCircle(&motion.pos, (float)((double)hitbox[2] * 0.5));
         } else {
             AnmVm *main = AnmHelpers::ResolveVmIdPtr(&animations[0]);
-            positionScratch.x = 0.0f;
-            positionScratch.y = (float)((double)hitbox[3] * 0.5);
-            positionScratch.z = 0.0f;
+            positionScratch[0] = 0.0f;
+            positionScratch[1] = (float)((double)hitbox[3] * 0.5);
+            positionScratch[2] = 0.0f;
             const float angle = EclRunNormalizeAngle((float)((double)main->unknown02C +
                 (double)1.57079637050628662109375f));
-            EclRunRotateVec2(reinterpret_cast<EclRunVec2 *>(&positionScratch),
-                reinterpret_cast<const EclRunVec2 *>(&positionScratch), angle);
-            positionScratch.x = motion.pos.x + positionScratch.x;
-            positionScratch.y = motion.pos.y + positionScratch.y;
-            positionScratch.z = motion.pos.z + positionScratch.z;
-            g_EnemyFramePlayer->CollideBox(&positionScratch, main->unknown02C, hitbox[2], hitbox[3]);
+            EclRunRotateVec2(reinterpret_cast<EclRunVec2 *>(positionScratch),
+                reinterpret_cast<const EclRunVec2 *>(positionScratch), angle);
+            positionScratch[0] = motion.pos.x + positionScratch[0];
+            positionScratch[1] = motion.pos.y + positionScratch[1];
+            positionScratch[2] = motion.pos.z + positionScratch[2];
+            g_EnemyFramePlayer->CollideBox(reinterpret_cast<const CoreFloat3 *>(positionScratch), main->unknown02C, hitbox[2], hitbox[3]);
         }
     }
 
     if (!(g_EnemyFrameSupervisor->flags & 2U)) {
-        if (flags & 0x200000U) {
-            int offset = 0;
-            const int nextDirection = current.vel.x < (double)-0.03f ? -1 :
-                (current.vel.x > (double)0.03f ? 1 : 0);
-            if (direction != nextDirection) {
-                switch (direction) {
-                case 1: offset = nextDirection != 0 ? 1 : 4; break;
-                case 0: offset = nextDirection == -1 ? 1 : 2; break;
-                case -1: offset = nextDirection != 0 ? 2 : 3; break;
-                }
-                AnmResource *resource = AnmHelpers::ResolveVmIdPtr(&animations[0])->resource;
-                ZunVec3 position = AnmHelpers::ResolveVmIdPtr(&animations[0])->secondaryPosition;
-                direction = nextDirection;
-                AnmHelpers::DeleteVmByIdPtr(&animations[0]);
-                animations[0] = reinterpret_cast<EnemyFrameAnimationResource *>(resource)->Create(&position,
-                    directionScript + offset, layer + 7);
-            }
-        }
-        animation = ResolveAnimation(animations[0]);
-        if (animation != NULL && (AnmHelpers::ResolveVmIdPtr(&animations[0])->flags & 0x40000000U)) {
-            PublishMotionHeading(animations[0], atan2f(current.vel.y, current.vel.x));
+        AnmId *primary;
+        RebindDirectionalAnimation(*this, animations[0], primary);
+        FrameAnimationSlot live = { *primary };
+        if (live.Lock(liveManager) != NULL && (AnmHelpers::ResolveVmIdPtr(&live.id)->flags & 0x40000000U)) {
+            PublishMotionHeading(live.id, atan2f(current.vel.y, current.vel.x));
         }
     }
     AnmManager *animationManager;
     if (!(flags & 0x8000000U)) {
         for (int i = 0; i < 14; ++i) {
-            AnmVm *child = ResolveAnimation(animations[i]);
+            AnmVm *child = ResolveAnimation(animations[i], liveManager);
             if (child == NULL) continue;
             const CoreFloat3 &origin = motion.pos;
             const CoreFloat3 &offset = animationOffsets[i];
-            positionScratch.x = offset.x + origin.x;
+            positionScratch[0] = offset.x + origin.x;
             const double &y = (double)origin.y;
-            positionScratch.y = (float)(y + offset.y);
-            positionScratch.z = origin.z + offset.z;
+            positionScratch[1] = (float)(y + offset.y);
+            positionScratch[2] = origin.z + offset.z;
             if (animationParents[i] >= 0) {
-                AnmVm *parent = ResolveAnimation(animations[animationParents[i]]);
+                AnmVm *parent = ResolveAnimation(animations[animationParents[i]], liveManager);
                 const ZunVec3 &secondary = parent->secondaryPosition;
-                const double &local = (double)positionScratch.x;
-                positionScratch.x = (float)(local + secondary.x);
-                positionScratch.y = secondary.y + positionScratch.y;
-                positionScratch.z = secondary.z + positionScratch.z;
+                const double &local = (double)positionScratch[0];
+                positionScratch[0] = (float)(local + secondary.x);
+                positionScratch[1] = secondary.y + positionScratch[1];
+                positionScratch[2] = secondary.z + positionScratch[2];
             }
-            child->position.x = (float)((double)positionScratch.x + 128.0 + 192.0);
-            child->position.y = (float)((double)positionScratch.y + 16.0);
-            child->position.z = positionScratch.z;
-            const unsigned int childFlags = child->flags;
-            if (childFlags & 0x40000000U) {
+            child->position.x = (float)((double)positionScratch[0] + 128.0 + 192.0);
+            child->position.y = (float)((double)positionScratch[1] + 16.0);
+            child->position.z = positionScratch[2];
+            unsigned int &orientation = child->flags;
+            const unsigned int before = orientation;
+            if (before & 0x40000000U) {
                 child->unknown02C = current.angle;
-                child->flags = childFlags | 4U;
+                orientation = before | 4U;
             }
         }
-        animationManager = g_AnmManager;
+        animationManager = liveManager;
     } else {
-        animationManager = g_AnmManager;
+        animationManager = liveManager;
         const CoreFloat3 &position = motion.pos;
         const AnmId *id = animations;
         int left = 14;
         do {
-            AnmVm *child = animationManager->GetVmById(*id);
+            AnmId sample;
+            memcpy(&sample, id, sizeof(sample));
+            AnmVm *child = animationManager->GetVmById(sample);
             if (child != NULL) {
                 memcpy(&child->position, &position, sizeof(child->position));
             }
@@ -323,11 +364,10 @@ int EnemyFrameData::Update() {
                 if (sound < 0) {
                     bool low = false;
                     if (flags & 0x81000000U) {
-                        const unsigned int spell = g_EnemyFrameSpell->flags;
-                        const unsigned int activeSpell = spell & 1U;
-                        if (activeSpell == 0 || !(spell & 0x10U)) {
-                            low = (activeSpell != 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 200) ||
-                                  (activeSpell == 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 900);
+                        const EnemyFrameSpell *spell = g_EnemyFrameSpell;
+                        if (!(spell->flags & 1U) || !(spell->flags & 0x10U)) {
+                            low = ((spell->flags & 1U) && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 200) ||
+                                  (!(spell->flags & 1U) && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 900);
                         }
                     }
                     if (low) g_SoundManager.PlaySfxWithPan(0x24, current.pos.x);
@@ -335,17 +375,17 @@ int EnemyFrameData::Update() {
                 } else {
                     g_SoundManager.PlaySfxWithPan(sound, current.pos.x);
                 }
-            } else if (age.current % 4 != 0) {
-                animation->flags &= 0xFFFCFFFFU;
-            } else if (flags & 0x81000000U) {
-                const unsigned int spell = g_EnemyFrameSpell->flags;
-                const unsigned int activeSpell = spell & 1U;
-                if ((activeSpell == 0 || !(spell & 0x10U)) &&
-                    ((activeSpell != 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 100) ||
-                     (activeSpell == 0 && reinterpret_cast<const EciEnemy *>(vm)->displayHp < 500))) {
-                    animation->secondaryColor = 0xFF0000FFU;
-                    animation->flags = (animation->flags & 0xFFFDFFFFU) | 0x10000U;
+            } else if (age.current % 4 == 0) {
+                if (flags & 0x81000000U) {
+                    const unsigned int spell = g_EnemyFrameSpell->flags;
+                    const unsigned int activeSpell = spell & 1U;
+                    if ((activeSpell == 0 || !(spell & 0x10U)) && IsAtFlashThreshold(vm, spell)) {
+                        animation->secondaryColor = 0xFF0000FFU;
+                        animation->flags = (animation->flags & 0xFFFDFFFFU) | 0x10000U;
+                    }
                 }
+            } else {
+                animation->flags &= 0xFFFCFFFFU;
             }
         } else {
             animation->flags &= 0xFFFCFFFFU;
@@ -354,73 +394,98 @@ int EnemyFrameData::Update() {
     }
 
     if (mesh != NULL) {
-        const float radius = meshRadius;
-        EmVec2 phase;
-        memcpy(&phase, &meshPhaseX, sizeof(phase));
-        EndVec3 *base = mesh->positions;
+        radial.radius = meshRadius;
+        const float &radius = radial.radius;
+        float phaseX, phaseY;
+        memcpy(&phaseX, &meshPhaseX, sizeof(phaseX));
+        memcpy(&phaseY, &meshPhaseY, sizeof(phaseY));
+        struct MeshCursor {
+            EndVec3 *point;
+            EndMeshVert *draw;
+        } cursor;
+        cursor.point = mesh->positions;
         if (meshRadius < meshRadiusGoal)
             meshRadius = (float)((double)g_TimeScale * 2.0 + meshRadius);
         const float extent = (float)((double)radius * 2.0 + 40.0);
-        const CoreFloat3 rectangleOrigin = motion.pos;
-        mesh->SetRectangle((float)((double)rectangleOrigin.x - radius - 20.0),
-            (float)((double)rectangleOrigin.y - radius - 20.0), extent, extent);
-        sampledPosition[0] = (float)((double)motion.pos.x + 128.0 + 192.0);
-        sampledPosition[1] = (float)((double)motion.pos.y + 16.0);
-        sampledPosition[2] = motion.pos.z;
-        EndMeshVert *nextVertex = mesh->verts;
-        for (int column = 0; column < mesh->cols; ++column) {
-            for (int row = 0; row < mesh->rows; ++row, ++base) {
-                EndMeshVert *vertex = nextVertex++;
-                CoreFloat3 &delta = positionScratch;
-                delta.x = base->x - sampledPosition[0];
-                delta.y = base->y - sampledPosition[1];
-                delta.z = base->z - sampledPosition[2];
-                const double radiusSquared = (double)radius * radius;
-                const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
-                float weight = (float)(radiusSquared - (double)distanceSquared);
-                if (weight >= 0.0f) {
-                    weight = (float)((double)weight / radiusSquared);
-                    vertex->color = meshColor;
-                    unsigned char *channels = reinterpret_cast<unsigned char *>(&vertex->color);
-                    channels[3] = 255;
-                    channels[2] = (unsigned char)(int)(255.0 - (double)weight * (255 - channels[2]));
-                    channels[1] = (unsigned char)(int)(255.0 - (double)(255 - channels[1]) * weight);
-                    channels[0] = (unsigned char)(int)(255.0 - (double)(255 - channels[0]) * weight);
-                    const float displacement = (float)((double)weight * 32.0);
-                    D3DXVec3Normalize(&delta, &delta);
-                    delta.x = displacement * delta.x;
-                    delta.y = displacement * delta.y;
-                    delta.z = displacement * delta.z;
-                    const float sx = sinf(phase.x);
-                    delta.x = (float)((double)(sx * weight) * 8.0 + delta.x);
-                    const float sy = sinf(phase.y);
-                    delta.y = (float)((double)(sy * weight) * 8.0 + delta.y);
-                    const double &offsetX = (double)delta.x;
-                    vertex->pos.x = (float)(offsetX + vertex->pos.x);
-                    const double &offsetY = (double)delta.y;
-                    vertex->pos.y = (float)(offsetY + vertex->pos.y);
-                    vertex->pos.z = 0.0f;
-                    base->z = 0.0f;
-                } else {
-                    reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
+        unsigned int word;
+        memcpy(&word, &motion.pos.x, sizeof(word));
+        memcpy(radial.center + 1, &motion.pos.y, sizeof(float));
+        memcpy(radial.center + 0, &word, sizeof(word));
+        memcpy(radial.center + 2, &motion.pos.z, sizeof(float));
+        mesh->SetRectangle((float)((double)radial.center[0] - radius - 20.0),
+            (float)((double)radial.center[1] - radius - 20.0), extent, extent);
+        const EnemyFrameMesh *__restrict dimensions = mesh;
+        radial.center[0] = (float)((double)motion.pos.x + 128.0 + 192.0);
+        radial.center[1] = (float)((double)motion.pos.y + 16.0);
+        radial.center[2] = motion.pos.z;
+        cursor.draw = dimensions->verts;
+        int column = 0;
+        if (dimensions->cols > 0) {
+            do {
+                int row = 0;
+                if (MeshHasNextRow(*this, row)) {
+                    radial.radiusSquared = (double)radius * radius;
+                    do {
+                        EndVec3 *base = cursor.point;
+                        EndMeshVert *vertex = cursor.draw;
+                        const CoreFloat3 measured = {
+                            base->x - radial.center[0], base->y - radial.center[1], base->z - radial.center[2],
+                        };
+                        memcpy(positionScratch + 0, &measured.x, sizeof(float));
+                        memcpy(positionScratch + 1, &measured.y, sizeof(float));
+                        memcpy(positionScratch + 2, &measured.z, sizeof(float));
+                        const double &radiusSquared = radial.radiusSquared;
+                        const float distanceSquared = measured.x * measured.x + measured.y * measured.y;
+                        float weight = (float)(radiusSquared - (double)distanceSquared);
+                        if (weight >= 0.0f) {
+                            weight = (float)((double)weight / radiusSquared);
+                            vertex->color = meshColor;
+                            unsigned char *channels = reinterpret_cast<unsigned char *>(&vertex->color);
+                            channels[3] = 255;
+                            channels[2] = (unsigned char)(int)(255.0 - (double)weight * (255 - channels[2]));
+                            channels[1] = (unsigned char)(int)(255.0 - (double)(255 - channels[1]) * weight);
+                            channels[0] = (unsigned char)(int)(255.0 - (double)(255 - channels[0]) * weight);
+                            const float displacement = (float)((double)weight * 32.0);
+                            CoreFloat3 *const vector = reinterpret_cast<CoreFloat3 *>(positionScratch);
+                            D3DXVec3Normalize(vector, vector);
+                            positionScratch[0] = displacement * positionScratch[0];
+                            positionScratch[1] = displacement * positionScratch[1];
+                            positionScratch[2] = displacement * positionScratch[2];
+                            const float sx = sinf(phaseX);
+                            positionScratch[0] = (float)((double)(sx * weight) * 8.0 + positionScratch[0]);
+                            const float sy = sinf(phaseY);
+                            positionScratch[1] = (float)((double)(sy * weight) * 8.0 + positionScratch[1]);
+                            const double &offsetX = (double)positionScratch[0];
+                            vertex->pos.x = (float)(offsetX + vertex->pos.x);
+                            const double &offsetY = (double)positionScratch[1];
+                            vertex->pos.y = (float)(offsetY + vertex->pos.y);
+                            vertex->pos.z = 0.0f;
+                            base->z = 0.0f;
+                        } else {
+                            reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
+                        }
+                        phaseX = EclRunNormalizeAngle((float)((double)phaseX + (double)0.098174773156642913818359375f));
+                        phaseY = EclRunNormalizeAngle((float)((double)phaseY - (double)0.0490873865783214569091796875f));
+                        if (base->x <= 128.0f) {
+                            base->x = vertex->pos.x = 129.0f;
+                        } else if (base->x >= 512.0f) {
+                            base->x = vertex->pos.x = 511.0f;
+                        }
+                        if (base->y <= 16.0f) {
+                            base->y = vertex->pos.y = 17.0f;
+                        } else if ((double)base->y >= 464.0) {
+                            base->y = vertex->pos.y = 463.0f;
+                        }
+                        vertex->u = (float)((double)base->x / 640.0);
+                        vertex->v = (float)((double)base->y / 480.0);
+                        if (vertex->u < 0.0f) vertex->u = 0.0f;
+                        if (vertex->v < 0.0f) vertex->v = 0.0f;
+                        ++row;
+                        const MeshCursor next = { base + 1, vertex + 1 };
+                        cursor = next;
+                    } while (MeshHasNextRow(*this, row));
                 }
-                phase.x = EclRunNormalizeAngle((float)((double)phase.x + (double)0.098174773156642913818359375f));
-                phase.y = EclRunNormalizeAngle((float)((double)phase.y - (double)0.0490873865783214569091796875f));
-                if (base->x <= 128.0f) {
-                    base->x = vertex->pos.x = 129.0f;
-                } else if (base->x >= 512.0f) {
-                    base->x = vertex->pos.x = 511.0f;
-                }
-                if (base->y <= 16.0f) {
-                    base->y = vertex->pos.y = 17.0f;
-                } else if ((double)base->y >= 464.0) {
-                    base->y = vertex->pos.y = 463.0f;
-                }
-                vertex->u = (float)((double)base->x / 640.0);
-                vertex->v = (float)((double)base->y / 480.0);
-                if (vertex->u < 0.0f) vertex->u = 0.0f;
-                if (vertex->v < 0.0f) vertex->v = 0.0f;
-            }
+            } while (++column < mesh->cols);
         }
         const float stepX = (float)((double)g_TimeScale * (double)0.19634954631328582763671875f);
         meshPhaseX = EclRunNormalizeAngle(stepX + meshPhaseX);

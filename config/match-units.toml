@@ -35842,7 +35842,6 @@ linkages = [
 ]
 
 [units.enemy-frame-update]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrame.cpp"
 inputs = ["src/EnemyFrame.hpp"]

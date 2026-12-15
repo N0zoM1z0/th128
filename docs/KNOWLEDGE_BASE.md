@@ -5062,6 +5062,30 @@ registers, so its positioned-field count is not an improvement.
 [Allocation and full parity](../.analysis/enemy-frame-roi/heading-final-alloc-proof.log) ·
 [Nullable control](../.analysis/enemy-frame-roi/heading-junction-final-optional-select.pair).
 
+#### A checked animation-slot view makes Enemy Frame Update exact
+
+JP v1.00a / pinned VC10 RTM `/GL`: `enemy-frame-update` at `0x00416160`
+replays the complete **4,609 B** primary contribution, including **71
+REL32 and 64 DIR32 fields**, with zero differences. The shared context also
+replays the **162 B / 11-field** animation factory.
+[Canonical cold comparison](../.analysis/enemy-frame-roi/canonical-frame-replay.log).
+
+Keep the conditional lvalue returned by the directional replacement, and
+wrap the selected ID in a **non-owning checked view**. Its `Lock` samples
+that same ID by value, clears the same slot on a miss, and the caller uses
+the view for the two heading resolutions on a hit. The wrapper makes C2
+emit a direct ID read at `+0x85F`, a live manager load at `+0x865`, and
+`LEA ESI,[EBX+0xE0]` at `+0x86B`, shared by the rebind and no-rebind paths.
+An owning slot also matches privately, but is unnecessary: the reference
+and pointer views both preserve the result with no shared layout change.
+In contrast, separating the ID into a different member view, caching the
+manager, or adding the real adapter caller did not close this junction.
+Preserve the existing `0x54` frame, the row predicate and the X/Y/Z
+publication order; no adjustment to the byte-matching mesh tail or the
+mask branch was needed.
+[Local view controls](../.analysis/enemy-frame-roi/heading-slot-view.log) ·
+[Adapter context parity](../.analysis/enemy-frame-roi/heading-caller-context.log).
+
 #### Recalculation still fires on the width-origin slot root
 
 JP v1.00a / VC10 RTM `/GL`: the previous no-hook observation was for
