@@ -19882,6 +19882,19 @@ The maintained source still has four differences.
 [Split publication](../.analysis/bullet-ex-roi/save-speed-piecewise.log) ·
 [Member controls](../.analysis/bullet-ex-roi/save-member-edges.log).
 
+The lane colors are local, not set by `ChoosePhysReg` on the global live
+ranges. The baseline and Y/X/Z capture use the same three temporary
+identities in first-load order through `GlobalRegAlloc`'s initial pass.
+The local pass produces EAX/ECX/EDX in that order, before the scheduler.
+A shared byte address for X/Y does reach allocation as a `LEA` and a
+copy, but both disappear in the local pass and fail to reserve a
+register for the two loads. Nesting or flattening the complete reviewed
+command-state layout did not fix the schedule either. Focus on a genuinely
+different local lifetime or scheduling edge, not declarations or address
+spelling. [Allocation and trace parity](../.analysis/bullet-ex-roi/motion-alloc-local-proof.log) ·
+[Layout controls](../.analysis/bullet-ex-roi/save-command-owner.log) ·
+[Flat layout](../.analysis/bullet-ex-roi/save-command-owner-flat.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
