@@ -65,10 +65,12 @@ rectangle snapshot into the sample moves it to the candidate's **wrong** home,
 and moving declarations does not change the sample. The repeated slot LEAs
 around `__CIatan2` appear by C2 register-allocation exit; naming the slot
 or moving declarations is not a fix. A private grouped mesh workspace gets
-both vector homes but widens the frame and loses a field. The early duration compare moves in PreEncode;
-changing copy spans does not recover the prefix. Keep the baseline and
-investigate the row-difference copy and vertex-cursor lifetime rather than
-repeating the lexical or grouped-storage controls.
+both vector homes but widens the frame and loses a field. The early duration
+compare moves in PreEncode; changing copy spans does not recover the prefix.
+The indexed vertex loop reaches 4,609 B only with a widened frame and a
+red-byte-based cursor. Keep the baseline. The latch-only form already has
+that biased address at allocation entry, so investigate the loop form
+before allocation rather than retuning PreEncode.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 

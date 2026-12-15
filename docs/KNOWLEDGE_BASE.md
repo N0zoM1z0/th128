@@ -4650,6 +4650,19 @@ still spills the vertex cursor. Do not adopt these as layout fixes.
 [Grouped workspace](../.analysis/enemy-frame-roi/workspace-mesh-work-r2.pair) ·
 [Difference and cursor trials](../.analysis/enemy-frame-roi/mesh-lifetimes.log).
 
+Moving the vertex increment to the row latch introduces a `vertex+0x12`
+address by C2 allocation entry. The allocator folds that base into the
+whole-color store as `[ESI-2]`; in the baseline and target it is
+`[ESI+0x10]`. This is not a PreEncode ordering problem. Indexing the
+vertex array at the latch reaches **4,609 B / 85 of 135 positioned fields**,
+but still has the red-byte base, a `0x5C` frame and wrong sample home.
+Explicit byte views and snapshots of the old vertex position do not remove
+that bias. Keep the `0x54` baseline rather than trading it for the right
+extent alone.
+[Read-only C2 trace](../.analysis/enemy-frame-roi/cursor-bias.log) ·
+[Store fold and full trace parity](../.analysis/enemy-frame-roi/cursor-watch.log) ·
+[Indexed candidate](../.analysis/enemy-frame-roi/index-tail.pair).
+
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
 `+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
@@ -4666,7 +4679,12 @@ mode-7 width at candidate `+0x96` / target `+0x99`, but the first x87 load
 and result/state stores differ. The combined duration and mode-7/17
 publication control is **782 B / four fields**, only one positioned.
 An inline aggregate-return control uses a stack output instead of EBX.
-Neither is an ABI or source change to carry forward.
+Neither is an ABI or source change to carry forward. In the current Frame
+link, replacing only the vector provider with the combined duration/mode
+control or either individual mode control leaves all **4,596 B / 135
+fields** of the caller unchanged after address replay. These provider
+changes do not fix the caller's homes.
+[Frame relinks](../.analysis/enemy-frame-roi/vector-caller.log) ·
 [Attested extent](../.analysis/enemy-frame-g285/vector-target.txt) ·
 [Vector measurements](../.analysis/enemy-frame-g285/vector-trials.log) ·
 [Publication controls](../.analysis/enemy-frame-g285/vector-balance.log).
