@@ -78,17 +78,16 @@ restores its EAX load/push: **816 B / 16 fields** match in place from
 [Joined windows](../.analysis/enemy-frame-roi/raw-id-green-join-proof.log) ·
 [Branch relaxation](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
 
-For the parented loop, use the separate `attachment-live-parent-slot-repeated`
-control: the parent-rooted cursor is recovered, and the rebased **303 B /
-seven-field** body before the manager reload differs only in 15 ESI/EDI
-encoding bytes. Break the heading allocation coupling without losing that
-cursor: the heading read and null clear share the slot through
-`FoldTooCheapDefs`, then allocation folds both back to the frame base and
-rematerializes ESI only on success. Passing the raw lookup word separately
-restores the parented loop's `+0x904` manager field (**127 positioned**),
-but adds four ordinary differences and leaves the heading machine code
-unchanged. Keep this as an allocation control, not the baseline.
-[Parented and heading evidence](KNOWLEDGE_BASE.md#borrowing-the-manager-and-sampling-the-parent-index-join-heading-and-flash).
+Keep the separate
+[`heading-live-slot-result-checked.repeated`](../.analysis/enemy-frame-roi/heading-live-slot-result-checked.repeated.cpp)
+control (**4,625 B / 70 positioned**). Returning the checked slot restores
+the first ESI LEA and `[ESI]` null clear (**32 B / two fields**, only the
+exit displacement differs). Its parent-rooted **303 B / seven-field** loop
+matches when rebased from `+0x8BA` to `+0x8CA`. The later slot test/branch
+and two repeated LEAs add 16 B; the raw cursor and manager then use swapped
+registers. Eliminate those extra operations without losing the earlier slot
+or the parented loop's register roles.
+[Checked-slot evidence](KNOWLEDGE_BASE.md#returning-the-checked-slot-recovers-the-heading-entry-and-parented-loop).
 
 The restricted green byte view removes the red-store dependency and keeps
 ESI unbiased; the load issues too early in EDX (`+0xDF5`, target EAX

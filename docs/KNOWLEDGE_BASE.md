@@ -4822,6 +4822,35 @@ does not settle the parented loop or the initial heading LEA.
 [Scalar root](../.analysis/enemy-frame-roi/heading-scalar-slot-root.log) ·
 [Aggregate root](../.analysis/enemy-frame-roi/heading-aggregate-slot-root.log).
 
+#### Returning the checked slot recovers the heading entry and parented loop
+
+In the JP v1.00a VC10 RTM `/GL` private control, use the nullable **slot
+address**, not the returned VM, as the result of the initial heading
+lookup. This places the ESI LEA before `GetVmById` and clears the failed ID
+through `[ESI]`. The in-place **32 B / two-field** entry at `+0x85F` then
+has only the exit jump's displacement byte different. The cost is a second
+pointer `TEST`/branch and two later slot LEAs (**16 B** in total). Returning
+a separate status with an output slot does not retain that early LEA.
+The C2 snapshots show the incoming slot and checked result as separate
+symbols at allocation entry, merged by `FoldTooCheapDefs` exit; physical
+allocation keeps the early slot register but still adds both later LEAs.
+
+Joining that representation with the parent-rooted loop restores both
+ESI/EDI roles: **303 B / seven fields** from target `+0x8BA` match at
+candidate `+0x8CA`. After that body, manager and raw cursor registers are
+swapped, accounting for eight encoding differences in the rebased
+**816 B / 16-field** raw-loop/flash/rectangle span. The **433 B / 16-field**
+suffix matches after rebasing. This **4,625 B / 70 positioned** image is a
+separate control, not the 4,609 B baseline or canonical exact evidence.
+Using a real writable typed `g_AnmManager` instead of the address anchor
+is neutral on the aggregate join; the real CRT wrapper is neutral on the
+checked join as well.
+[Entry and loop comparisons](../.analysis/enemy-frame-roi/heading-checked-slot-proof.log) ·
+[Allocation tuples](../.analysis/enemy-frame-roi/heading-checked-slot-tuples.log) ·
+[Trace parity](../.analysis/enemy-frame-roi/heading-checked-slot-color.log) ·
+[Typed manager](../.analysis/enemy-frame-roi/heading-typed-manager.log) ·
+[CRT control](../.analysis/enemy-frame-roi/heading-checked-crt.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
