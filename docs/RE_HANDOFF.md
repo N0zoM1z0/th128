@@ -57,8 +57,8 @@ the two interpolation windows differ only in their sample output displacement.
 Keep the `0x54` frame, both heading rounds, factory ABI, stage translation,
 parent X and 248 B rebased timer suffix.
 
-The private [`motion-copy-angle-ref`](../.analysis/enemy-frame-roi/motion-copy-angle-ref.cpp)
-places the first duration compare at `+0x6F`. The first **2,155 B / 68 fields**
+The private [`mesh-measured-yzx.word`](../.analysis/enemy-frame-roi/mesh-measured-yzx.word.cpp)
+retains the first duration compare at `+0x6F`. The first **2,155 B / 68 fields**
 agree except for the displacement over heading, and the rebased attachment
 span (**327 B / nine fields**) differs only at the flash exit. This candidate
 keeps both target vector homes (`+0x38` for sample/rectangle/mesh center and
@@ -71,10 +71,11 @@ starts at the earlier width lookup, and the split is triggered while coloring
 `this`. Relinking the real CRT wrapper does not change Update. A separate
 [HP-view control](../.analysis/enemy-frame-roi/flash-eligibility-proof.log)
 restores the first no-hit retest but not the second or the long mask branch.
-The [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
-follows the red store. A [dedicated translated center](../.analysis/enemy-frame-roi/mesh-center-schedule-proof.log)
-restores the rebased column-test order but grows the frame to `0x64`.
-No private link grants exact credit.
+The [mesh-header view and measured copies](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log)
+restore the column-test order at `0x54` and match the **147 B / one-field**
+measured-radius span. The row-header reload is still missing, and the
+[packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
+follows the red store. No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 

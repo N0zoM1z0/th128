@@ -4824,10 +4824,31 @@ four stack-displacement differences and one branch-displacement difference,
 but the whole frame grows from
 `0x54` to `0x64`. Independent scalar lanes and separating the radius and
 rectangle inputs do not recover the frame; a typed union view keeps the
-shared center's late compare. Retain the 0x54-frame baseline.
+shared center's late compare. Scoping interpolation separately lets its
+sample share the translated center's home again at `+0x58`, but the frame
+is still `0x5C` and both vector homes move.
 [Shared-center DAG](../.analysis/enemy-frame-roi/mesh-entry-dag.log) ·
 [Dedicated-center DAG](../.analysis/enemy-frame-roi/mesh-entry-dedicated-dag.log) ·
 [Rebased entry comparison](../.analysis/enemy-frame-roi/mesh-center-schedule-proof.log).
+
+A private read-only `__restrict` view of the mesh header after `SetRectangle`
+removes the false dependency on the **frame-local** center stores without
+moving either vector home or increasing the frame. Read both the initial
+`cols` and `verts` through that view; the rebased **64 B / three-field**
+entry then differs only in its exit displacement byte. Qualifying just the
+local center write is neutral, and another view at the row gate does not
+recover the target's mesh pointer reload. These isolated controls preserve
+the actual dimension reads across loop iterations.
+
+In the same private shape, three measured-component word copies in **Y/Z/X
+source order** generate the target's Y/X/Z stores, with EAX/EDX/ECX assigned
+to Y/X/Z. This matches the in-place **147 B / one-field** span from `+0xD4A`
+through the radius test, just before the positive-weight body. The whole
+`mesh-measured-yzx.word` owner is still **4,609 B / 107 of 135 positioned**
+and not exact. A disjoint blue/green halfword read preserves the vertex
+base but adds a `SHR`, so it does not fix the later green schedule.
+[Full private comparison and controls](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log) ·
+[Mesh-header DAG and full parity](../.analysis/enemy-frame-roi/mesh-entry-dimensions-dag.log).
 
 Binding separate mutable RGB byte references before writing makes the blue
 read follow green publication in the final scheduler. The packed green read
