@@ -25,34 +25,29 @@ transfer patches over this worktree. Stage explicit paths. Check publication
 separately with `git ls-remote --heads origin main`; local checkpoints are not
 proof of remote state.
 
-## Latest exact: `EnemyFrameData::Update`
+## Latest exact: `card-start`
 
-`enemy-frame-update` (`0x00416160`) is exact in `src/EnemyFrame.cpp`:
-**4,609 B / 135 fields**, zero differences. The shared `EnemyFrame`
-context still matches `enemy-frame-create-animation` (**162 B / 11 fields**).
-The non-owning checked slot restores the independent ID sample and final
-LEA. Keep it, the live mesh row predicate, and X/Y/Z measurement publication.
-[Canonical replay](../.analysis/enemy-frame-roi/canonical-frame-replay.log) ·
-[Scoped replay of all nine dependent exact units](../.analysis/enemy-frame-roi/canonical-frame-consumers.log) ·
-[Compiler finding](KNOWLEDGE_BASE.md#a-checked-animation-slot-view-makes-enemy-frame-update-exact).
+`CardInfActions::Start` (`0x0040DD70`) is exact: **1,496 B / 63 fields**,
+all four tables and zero differences. The source is unchanged. The scoped
+ANM context preserves the factory ABI without exposing the address of the
+mutable manager pointer slot, removing spurious scheduler dependencies.
+[Canonical replay](../.analysis/card-start-roi/canonical-exact-replay.log) ·
+[Compiler finding](KNOWLEDGE_BASE.md#a-non-escaping-anm-manager-slot-makes-card-start-exact).
 
-## Current ROI focus: `card-start`
+The preceding [Enemy Frame checkpoint](KNOWLEDGE_BASE.md#a-checked-animation-slot-view-makes-enemy-frame-update-exact)
+passed **4,609 B / 135 fields** and its factory plus all nine dependent exact
+units. Preserve the checked slot and live mesh row predicate.
 
-The cold receipt is current and the strict comparison rejects one displaced
-ANM manager field. Diagnostic score: **1,496 B**, all four tables,
-**62/63** positioned fields and nine ordinary differences. The closest
-private 1,496 B body differs only by a 15 B load permutation.
+## Next ROI focus: `anm-resource-create-vm`
 
-`track-input-val` reaches PreEncode in the target's logical order, but
-reads the ID through EAX and also assigns the actor root to EAX; the pass
-then swaps the two globals. A live actor expression recovers EDX without
-recovering the order. Preserve the stack ID and the already-matching
-publication/lookup suffix. Do not repeat argument-order or accessor-only
-controls. Compare the maintained body using
-`scripts/repo-python scripts/compare-linked-function.py --unit card-start`;
-rebuild only its context if stale.
-[Trace and controls](KNOWLEDGE_BASE.md#card-starts-constructor-candidate-loses-its-input-order-in-preencode) ·
-[Canonical diagnostic](../.analysis/card-start-roi/canonical-score.log).
+Compare `scripts/repo-python scripts/compare-linked-function.py --unit anm-resource-create-vm`;
+if stale, build only that context first. The last full comparison had the
+correct **364 B** extent and first **331 B**, with only the three saved
+register restores placed before rather than after the release. The shared
+factory sits on both GUI and enemy animation paths. Trace the return and
+release lifetimes at shrink-wrap entry; do not reschedule the matched body
+or move result publication after unlocking.
+[Pass trace and controls](KNOWLEDGE_BASE.md#createvms-early-register-restores-are-inserted-by-shrink-wrapping).
 
 ## Other units and scoped replay
 
@@ -66,7 +61,7 @@ of four fields; do not adopt it or change the ABI based on size. Use
 [Bullet EX](KNOWLEDGE_BASE.md#disjoint-lanes-and-the-shared-position-view-make-bullet-ex-exact)
 remains accepted at **3,680 B / 85 fields** including the 144 B dispatch tail.
 Compare other receipts before rebuilding: the older [receipt check](../.analysis/handoff-2026-12-15-relay/receipt-status.log)
-reported stale Dispatch, Card Start and GUI Dialogue contexts. Cold-build
+reported stale Dispatch and GUI Dialogue contexts. Cold-build
 only the selected stale context. For shared-input edits, cover the complete
 owner and use `replay-exact-units.py --unit ...` for each affected
 support/header consumer; `--source` only selects primary owners. No whole-suite replay is

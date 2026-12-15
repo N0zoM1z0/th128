@@ -33797,11 +33797,43 @@ that changes the first PreEncode subpass, not another argument order.
 [Full permutation proof](../.analysis/card-start-g282/call-order-proof.log) ·
 [Tracking and duration controls](../.analysis/card-start-g282/complete-inline-score.log).
 
+#### A non-escaping ANM manager slot makes Card Start exact
+
+JP 1.00a / pinned VC10 RTM `/GL`: `card-start` now replays the complete
+**1,496 B / 63 fields**, including all four tables, with zero differences.
+`src/CardInfActions.cpp` is unchanged. The Card Start link uses
+`probes/card-start-anm-context.cpp` with the real Dispatch caller and a real
+resource creation call with dynamic position, script, state and flags.
+Bare typed globals do not keep that factory ABI. The new context leaves
+`g_AnmManager` mutable without exporting its address. The original Ghidra
+xref inventory has 420 reads and two writes to that slot, with no
+address-taking reference in the inventory. The old general probe exposed
+`&g_AnmManager`; merely moving its definition between translation units or
+between normal COFF and LTCG was neutral while that escape remained.
+[Canonical cold replay](../.analysis/card-start-roi/canonical-exact-replay.log) ·
+[Context controls](../.analysis/card-start-roi/card-context-minimal.log) ·
+[Target references](../.analysis/card-start-roi/anm-manager-xrefs.txt).
+
+The read-only C2 `Schedule` DAG identifies the consequence. In the old
+canonical link, the ID store precedes the manager fetch via a zero-latency
+memory edge. The early-snapshot candidate reverses that edge, raising the
+fetch's priority to **55,296** and putting it ahead of even the stack ID.
+The exact context leaves the fetch dependent on the factory call and
+feeding the outgoing receiver move, with no edge to the ID or XYZ stores.
+Its priority is **41,984**, below the stack ID (**54,272**) and actor root
+(**52,224**) but above the now-ready ID store (**21,504**). C2 chooses the
+four in the target order. The traced exact image preserves the full cold
+owner. This is a linkage-context correction, not a C++ assignment ordering
+fix or a reason to remove address escapes from unrelated probes wholesale.
+[Before DAG](../.analysis/card-start-roi/dag-canonical.log) ·
+[Early-snapshot DAG](../.analysis/card-start-roi/dag-manager-slot.log) ·
+[Exact DAG and full parity](../.analysis/card-start-roi/dag-exact.log).
+
 #### Card Start's constructor candidate loses its input order in PreEncode
 
-JP 1.00a / VC10 RTM `/GL`: the freshly cold-linked `card-start` still
-has **1,496 B, all four tables, 62 of 63 fields positioned, and nine
-ordinary differences**. The only displaced field remains the ANM manager
+JP 1.00a / VC10 RTM `/GL`: before the context correction, the cold-linked
+`card-start` had **1,496 B, all four tables, 62 of 63 fields positioned, and
+nine ordinary differences**. The only displaced field remains the ANM manager
 at `+0x2CD` instead of `+0x2C1`. A restricted borrow of the real manager
 slot preserves everything except the already-known 15 B permutation.
 Applying the saved ID as the first lookup's input, or returning the ID
