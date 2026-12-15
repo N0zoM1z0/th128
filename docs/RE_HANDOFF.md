@@ -51,12 +51,17 @@ Private controls under `.analysis/enemy-frame-roi/` and `build/wip/enemy-frame-r
 | [`heading-live-slot-result-checked.repeated`](../.analysis/enemy-frame-roi/heading-live-slot-result-checked.repeated.cpp) | First ESI LEA and `[ESI]` null clear, and the long mask JE. | Extra nullable-slot test and two LEAs; wrong raw manager/cursor roles. |
 | [`mesh-local-phase-join-post.guard-colors`](../.analysis/enemy-frame-roi/mesh-local-phase-join-post.guard-colors.cpp) | Rebased 236 B / two-field color span has the correct 64 instruction forms and physical registers through normalization; only stack displacements differ. | Frame `0x5C` and spilled next-vertex cursor. The separate [guard-mesh join](../.analysis/enemy-frame-roi/mesh-local-phase-join-guard-mesh.guard-rectangle.guard-entry.cpp) keeps `0x54`, but still spills the cursor and misses the target latches. |
 
-**Next:** start from the shared checked-VM control, keeping both attachment
-loops. Join the early slot LEA and null clear without the second slot test or
-rematerialization. The branch-width cause is known: `EncSetOffsets` counts
-six bytes of provisional raw-loop alignment in the long-branch controls
-before emitting any padding. With the short branch the provisional raw-loop
-offset is `+0x9C4`; recovering ten bytes upstream would reach the aggregate's
+**Next:** join the shared checked-VM attachment loops with the
+[new directional-assignment control](KNOWLEDGE_BASE.md#the-directional-assignments-lvalue-keeps-both-heading-calls-on-one-slot).
+That control (**4,606 B**) has the correct 73 B / four-field heading body
+through the second resolver without another test or LEA. It still hoists
+the first LEA above the ID load, jumps over it after rebind instead of
+sharing the same entry, and swaps the parented loop's two registers.
+Restore the common heading entry, then remeasure mask relaxation.
+`EncSetOffsets` counts six bytes of provisional raw-loop alignment in the
+long-branch controls before emitting any padding. In the original shared-loop
+control the short branch's provisional raw-loop offset is `+0x9C4`;
+recovering ten bytes upstream would reach the aggregate's
 `+0x9BA` if the rest holds. Changing no-hit HP logic or adding padding is not
 the fix. See the [joined windows and alignment proof](KNOWLEDGE_BASE.md#a-shared-checked-lookup-joins-both-attachment-loops-but-leaves-the-short-mask-branch).
 Changing the local handle's spelling or borrowing the owner again was

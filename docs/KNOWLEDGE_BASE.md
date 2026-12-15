@@ -4926,6 +4926,40 @@ const-input and output-reference normalization forms are also neutral.
 [Lane and color comparisons](../.analysis/enemy-frame-roi/checked-branch-window-summary.log) ·
 [Measurement trace parity](../.analysis/enemy-frame-roi/checked-branch-measured-trace.log).
 
+#### The directional assignment's lvalue keeps both heading calls on one slot
+
+JP v1.00a / VC10 RTM `/GL`: the **4,606 B / 135-field**
+`heading-rebind-result-ref.by-ref` control returns the directional
+assignment's `AnmId &` directly on the rebind arm and the existing ID
+reference on the unchanged arm. Refresh receives that live slot and
+borrows the same ID separately for the by-value lookup. It emits
+`MOV EAX,[EBX+0xE0]` for the ID read, `MOV [ESI],EAX` for failure, and
+no rematerializations or extra null test. The rebased **73 B / four-field**
+heading body at `+0x871` → `+0x873` has zero ordinary differences and
+all field identities agree. Returning a pointer to the assignment or
+returning the reference only at a common exit restores the old 4,621 B
+layout. Without the separate input borrow the lookup instead reads
+`[ESI]`, in a 4,605 B control whose corresponding body also agrees.
+
+The new reference form still inserts `JMP +6` at `+0x85F` on the freshly
+bound arm, skipping the LEA that the unchanged arm executes at `+0x861`.
+The target has no jump here and both arms reach the ID and manager loads
+before the LEA at `+0x86B`. The parented loop also swaps its cursor and
+child registers (15 encoding bytes plus one exit-displacement byte), and
+the mask JE remains short. Keep this as a separate **early-slot** control,
+not a replacement for the shared-loop control or canonical source.
+[Paired comparisons and junction bytes](../.analysis/enemy-frame-roi/heading-rebind-result-proof.log) ·
+[Rebind and lifetime inputs](../.analysis/enemy-frame-roi/heading-rebind-result.py).
+
+The direct caller intersection supplies a bounded peer check:
+`0x0042C4BC` and `0x0042DED5` also clear the failed ID through a retained
+pointer, but their pointer is the preceding factory's returned address,
+not a recomputable Frame member LEA. The GUI's `0x00423699` and
+`0x00423706` clear a fixed member directly. These are examples of both
+lowerings in the same target, not evidence for an extra Frame call.
+[Attested call sites](../.analysis/enemy-frame-roi/heading-peer-sites.txt) ·
+[Peer windows](../.analysis/enemy-frame-roi/heading-peer-windows.txt).
+
 #### The shared heading prefix does not inherit the exact measured-vector window
 
 JP v1.00a / VC10 RTM `/GL`, on the 4,621 B shared checked-VM control:
