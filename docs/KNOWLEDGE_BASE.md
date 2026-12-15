@@ -33742,6 +33742,40 @@ investigate that ABI, not the probe's arbitrary priority.
 [Target sites](../.analysis/gui-calc-g93/chain-call-sites.txt) ·
 [Independent ABI controls](../.analysis/gui-calc-g93/abi-measure.log).
 
+### Separate result helpers let final flow retain the early replay call
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
+(`0x004231F0`): split the extra and ranked results into inline helpers
+that report whether replay must stop. In opcode `0x15`, keep a direct
+call at each replay exit in source. C2 merges the three into **one call
+at case `+0x38`**, as in the target, instead of placing it at `+0x237`
+after both score calls. Both later paths now jump backward to it. The
+first **206 B** match after rebasing the arm by seven bytes and checking
+all **12 linked fields and 13 direct edges**. The second score path's
+replay branch is still two bytes early relative to the case.
+
+The read-only trace explains the recovery: all three calls survive the
+DFO reorder and are still present on entry to final flow optimization.
+At the return from `dop2_FinalFlowOpts` (C2 RVA `0x1267EA`) only the early
+tuple survives; both traced images reproduce their complete cold contribution. An explicit
+shared goto with the same helpers instead leaves one call at the tail.
+Duplicating the calls without either helper leaves three; extracting
+just one helper leaves two. The result is an observed late merge, not
+an assumption about the target source's control-flow spelling.
+
+The cold owner is still **6,208/6,204 B**, **142/322** fields positioned
+and **15/44** table destinations in place. All ordinary bytes and field
+coordinates outside the result arm and its five rank destinations are
+unchanged. `gui-dialog-replay-end` passes cold at **342 B / 24 fields**.
+Paired relinks preserve result-screen and menu-capture in the current
+result graph, and Calc in its saved support graph. No whole-owner exact
+credit for `ExecuteScript`.
+[Cold prefix and owner proof](../.analysis/gui-dialog-g276/route-final-proof.log) ·
+[Final-flow trace](../.analysis/gui-dialog-g276/route-flow-direct.log) ·
+[Minimal controls](../.analysis/gui-dialog-g276/clear-route-minimal.log) ·
+[Scoped replay](../.analysis/gui-dialog-g276/route-replay-end.log) ·
+[Peer comparisons](../.analysis/gui-dialog-g276/route-peer-final.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the

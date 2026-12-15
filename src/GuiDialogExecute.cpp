@@ -165,6 +165,46 @@ inline void SelectChoice(MenuCursor &menu, int choice) {
 }
 }
 
+static __forceinline bool FinishDialogueExtraStage() {
+    GuiStageState *gui = g_GuiStageState;
+    gui->flags |= 0x10;
+    const int bonus = (g_RibGameState.fieldA4 / 100 + 250) * 40000;
+    CardInfActions::AddScore(bonus);
+    gui->unknown5A38 += bonus;
+    if (g_RibReplayMgr->mode == 1)
+        return true;
+    AddRouteClear();
+    gui->flags |= 8;
+    gui->field5A3C = 0;
+    g_GdCurStageInfo = reinterpret_cast<GdStageInfo40 *>(g_Ow3ExtraStageNames);
+    SetShownStage(23);
+    return false;
+}
+
+static __forceinline bool FinishDialogueRankedStage() {
+    GuiStageState *gui = g_GuiStageState;
+    gui->flags |= 0x10;
+    int bonus = (g_RibGameState.field1c / 100 - (g_RibGameState.field1c / 100) % 10) * 100;
+    switch (g_RibGameState.rank) {
+    case 0: bonus += (g_RibGameState.fieldA4 / 100) * 5000; break;
+    case 1: bonus += (g_RibGameState.fieldA4 / 100) * 10000; break;
+    case 2: bonus += (g_RibGameState.fieldA4 / 100) * 20000; break;
+    case 3: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
+    case 4: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
+    }
+    CardInfActions::AddScore(bonus);
+    gui->unknown5A38 += bonus;
+    if (g_RibReplayMgr->mode == 1)
+        return true;
+    gui->flags |= 8;
+    gui->field5A3C = 0;
+    AddRouteClear();
+    const int stage = g_RibGameState.route + 17;
+    g_GdCurStageInfo = &g_GdStageTable[stage];
+    SetShownStage(stage);
+    return false;
+}
+
 int GuiDialogScriptState::ExecuteScript() {
     GuiDialogObject &dialog = reinterpret_cast<GuiDialogObject &>(*this);
     if (dialog.field17C > 0)
@@ -607,24 +647,15 @@ int GuiDialogScriptState::ExecuteScript() {
             }
             if (g_GtGameThread->isReplay != 0 &&
                 (reinterpret_cast<const unsigned char *>(g_RibReplayMgr->dataHeader)[10] & 1)) {
-            endReplay:
                 Ow4EndReplayPlayback();
                 break;
             }
             if (!RouteEnding(g_RibGameState.stageNum)) {
                 if (g_RibGameState.stageNum == 16) {
-                    GuiStageState *gui = g_GuiStageState;
-                    gui->flags |= 0x10;
-                    const int bonus = (g_RibGameState.fieldA4 / 100 + 250) * 40000;
-                    CardInfActions::AddScore(bonus);
-                    gui->unknown5A38 += bonus;
-                    if (g_RibReplayMgr->mode == 1)
-                        goto endReplay;
-                    AddRouteClear();
-                    gui->flags |= 8;
-                    gui->field5A3C = 0;
-                    g_GdCurStageInfo = reinterpret_cast<GdStageInfo40 *>(g_Ow3ExtraStageNames);
-                    SetShownStage(23);
+                    if (FinishDialogueExtraStage()) {
+                        Ow4EndReplayPlayback();
+                        break;
+                    }
                 } else {
                     g_FrameEffectMode.SetMode558(12);
                     ZcaAdvanceStage(dialog.cursor.value);
@@ -632,26 +663,10 @@ int GuiDialogScriptState::ExecuteScript() {
                 break;
             }
             {
-                GuiStageState *gui = g_GuiStageState;
-                gui->flags |= 0x10;
-                int bonus = (g_RibGameState.field1c / 100 - (g_RibGameState.field1c / 100) % 10) * 100;
-                switch (g_RibGameState.rank) {
-                case 0: bonus += (g_RibGameState.fieldA4 / 100) * 5000; break;
-                case 1: bonus += (g_RibGameState.fieldA4 / 100) * 10000; break;
-                case 2: bonus += (g_RibGameState.fieldA4 / 100) * 20000; break;
-                case 3: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
-                case 4: bonus += (g_RibGameState.fieldA4 / 100) * 40000; break;
+                if (FinishDialogueRankedStage()) {
+                    Ow4EndReplayPlayback();
+                    break;
                 }
-                CardInfActions::AddScore(bonus);
-                gui->unknown5A38 += bonus;
-                if (g_RibReplayMgr->mode == 1)
-                    goto endReplay;
-                gui->flags |= 8;
-                gui->field5A3C = 0;
-                AddRouteClear();
-                const int stage = g_RibGameState.route + 17;
-                g_GdCurStageInfo = &g_GdStageTable[stage];
-                SetShownStage(stage);
                 break;
             }
         }
