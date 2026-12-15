@@ -32660,6 +32660,22 @@ ordinary differences but lose a second positioned field. Keep the
 canonical variant until the compiler emits the original order.
 [Load permutation proof](../.analysis/card-start-g277/manager-permutation.log).
 
+In the canonical link, `dop2_PreEncode` enters with the ID load/store,
+ANM load, then actor walk. Its call at **C2 RVA `0x5B34B`** (`0x121730`)
+moves the actor root ahead of the ID store and the ANM load past the
+first position read. The two-residual control already enters this pass
+with ANM first; the pass moves only the actor root ahead of the store.
+Neither order changes in the subsequent call at `0x5B369`. Both read-only
+traces agree with the full untraced owner, 63 fields and four tables.
+Capturing the actor root before assigning the ID leaves the canonical body
+unchanged. Pairing it with the ID shortens the body four bytes; binding
+the ANM global slot rather than caching its value adds two global reads
+and moves all four tables. Do not repeat these lifetime controls.
+[PreEncode subpass proof](../.analysis/card-start-g278/inner-order.log) ·
+[Capture controls](../.analysis/card-start-g278/order-score.log) ·
+[Pair controls](../.analysis/card-start-g278/pair-score.log) ·
+[Manager slot](../.analysis/card-start-g278/slot-score.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
