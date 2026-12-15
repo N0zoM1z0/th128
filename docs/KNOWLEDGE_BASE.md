@@ -32708,6 +32708,20 @@ and moves all four tables. Do not repeat these lifetime controls.
 [Pair controls](../.analysis/card-start-g278/pair-score.log) ·
 [Manager slot](../.analysis/card-start-g278/slot-score.log).
 
+After the ANM arc change, the current Card Start support graph still
+produces the same 1,496 B owner, all 63 identities and four tables.
+Using the real `CardTrackedActorManagerView` without the resource-view
+cast is byte-neutral. All six argument orders to an inline
+publish-and-lookup helper (including the assigned ANM snapshot), plus
+ID by reference or readback, produce the same 15 B permutation. Including
+the two child-duration writes in the helper does not repair it; forcing
+that helper inline changes two earlier bytes even when the 1,496 B
+extent survives. Keep the maintained source and look for a dependency
+that changes the first PreEncode subpass, not another argument order.
+[Current support parity](../.analysis/card-start-g282/support-parity.log) ·
+[Full permutation proof](../.analysis/card-start-g282/call-order-proof.log) ·
+[Tracking and duration controls](../.analysis/card-start-g282/complete-inline-score.log).
+
 #### The Dispatch card flag store matches without losing the curve lane
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`: after
