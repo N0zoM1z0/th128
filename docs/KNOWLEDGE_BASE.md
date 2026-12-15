@@ -19864,9 +19864,23 @@ next three operations are permuted: Y store → speed load → cursor increment,
 versus cursor increment → speed load → Y store. The owner keeps its size,
 85 fields and the relative-X window but has 11 differences. Sampling speed
 as a float gets the desired tail order and then spills; sampling as a
-double loses the correct load order. The maintained source still has four
-differences. [Complete diagnostics](../.analysis/bullet-ex-roi/save-plane.log) ·
-[Instruction windows](../.analysis/bullet-ex-roi/save-plane-windows.log).
+double loses the correct load order. The coupling is a real scheduler
+edge: publishing Y first gives its store a weight-zero edge to the speed
+`FLD`, raising the Y store score **3 → 6** and the Y load score **7 → 8**.
+Thus that control cannot put the speed load before the Y store in the
+first scheduling pass. Sampling speed as a double reverses the edge and
+returns to the Y/Z tie. The paired shape is not required for this effect:
+a by-reference inline publication with individual lane captures does the
+same thing. A complete saved-motion record, earlier cursor publication,
+and mapping only a saved speed or position member were regressive.
+The maintained source still has four differences.
+[Complete diagnostics](../.analysis/bullet-ex-roi/save-plane.log) ·
+[Instruction windows](../.analysis/bullet-ex-roi/save-plane-windows.log) ·
+[Parity of publication traces](../.analysis/bullet-ex-roi/motion-publication-parity.log) ·
+[Y-first DAG](../.analysis/bullet-ex-roi/trace-publication-snapshot-plane-y-first.log) ·
+[Double sample DAG](../.analysis/bullet-ex-roi/trace-publication-snapshot-plane-double.log) ·
+[Split publication](../.analysis/bullet-ex-roi/save-speed-piecewise.log) ·
+[Member controls](../.analysis/bullet-ex-roi/save-member-edges.log).
 
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
