@@ -4544,6 +4544,30 @@ one or both loops does not swap the cursor and child registers.
 [Y operand](../.analysis/enemy-frame-g214/attachment-y-pair.log) and
 [VM lifetime](../.analysis/enemy-frame-g214/attachment-vm-pair.log) controls.
 
+### Enemy Frame loads the stage offset before each absolute-position lane
+
+In `EnemyFrameData::Update` (`0x00416160`, JP v1.00a / VC10 RTM `/GL`),
+bind each stage-offset lane as a binary64 input and narrow its sum back
+to binary32. This closes the **36 B** branch and translation at `+0x265`,
+including all three offset fields and their `+0/+4/+8` addends. The
+cold primary stays **4,596/4,609 B**, with **135** identities and **65 → 68**
+positioned. Only ordinary bytes `+0x268/+0x272/+0x27E` change; the extent
+gate still rejects Update.
+
+The stage change on its own reverses two later mesh adds and the first
+age timer's fractional add. Binding only the two mesh displacement
+inputs before writing the vertices restores all three old instruction
+pairs. Widening both stage inputs positions the fields but regresses the
+parent attachment; a timer-only control restores the timer but not the
+mesh pairs. Verify these regions in their own coordinates, not by counting
+raw gains at the wrong offset. The ECL Run, scheduler, composer, pair step
+and animation factory retain complete same-link parity. All nine affected
+exact owners also replay without differences in six scoped relinks.
+[Cold owner proof](../.analysis/enemy-frame-g283/cold-proof.log) ·
+[Mesh and timer controls](../.analysis/enemy-frame-g283/mesh-timer.log) ·
+[Same-link peers](../.analysis/enemy-frame-g283/peer-proof.log) ·
+[Exact consumers](../.analysis/enemy-frame-g283/scoped.log).
+
 ### Motion callers use the real polar leaf
 
 JP v1.00a, VC10 RTM `/GL`: `CoreFloat2::FromPolar` at `0x0046C1F0`

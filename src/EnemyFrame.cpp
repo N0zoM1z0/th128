@@ -123,9 +123,14 @@ int EnemyFrameData::Update() {
     }
     relativeMotion->StepPosition();
     if (flags & 0x8000000U) {
-        absoluteMotion->pos.x = g_EnemyFrameStageOffset.x + absoluteMotion->pos.x;
-        absoluteMotion->pos.y = g_EnemyFrameStageOffset.y + absoluteMotion->pos.y;
-        absoluteMotion->pos.z = g_EnemyFrameStageOffset.z + absoluteMotion->pos.z;
+        CoreFloat3 &position = absoluteMotion->pos;
+        const CoreFloat3 &offset = g_EnemyFrameStageOffset;
+        const double &stageX = (double)offset.x;
+        position.x = (float)(stageX + position.x);
+        const double &stageY = (double)offset.y;
+        position.y = (float)(stageY + position.y);
+        const double &stageZ = (double)offset.z;
+        position.z = (float)(stageZ + position.z);
     }
     absoluteMotion->StepPosition();
     ComposePosition();
@@ -380,8 +385,10 @@ int EnemyFrameData::Update() {
                     delta.x = (float)((double)(sx * weight) * 8.0 + delta.x);
                     const float sy = sinf(phase.y);
                     delta.y = (float)((double)(sy * weight) * 8.0 + delta.y);
-                    vertex->pos.x = delta.x + vertex->pos.x;
-                    vertex->pos.y = delta.y + vertex->pos.y;
+                    const double &offsetX = (double)delta.x;
+                    vertex->pos.x = (float)(offsetX + vertex->pos.x);
+                    const double &offsetY = (double)delta.y;
+                    vertex->pos.y = (float)(offsetY + vertex->pos.y);
                     vertex->pos.z = 0.0f;
                     base->z = 0.0f;
                 } else {
