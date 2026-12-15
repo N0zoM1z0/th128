@@ -28801,6 +28801,40 @@ unlock and emits 365 B. Keep the pre-unlock result publication.
 [Register/return controls](../.analysis/anm-factory-g220/controls.log) ·
 [Result lifetime controls](../.analysis/anm-factory-g220/result-lifetime.log).
 
+#### A full-expression release keeps the factory's early result and late restores, but changes its return carrier
+
+JP 1.00a / VC10 RTM `/GL`, `anm-resource-create-vm`: the fresh canonical
+owner still has only the three displaced restores. A real cleanup object
+whose lifetime ends after initializing the returned ID (`return-full-expression`)
+publishes the result before release and restores all three registers after
+release. It is **367 B**, not exact: the world registration arms no longer
+share the outgoing result-slot setup, and the factory returns via a live
+ESI copy of the result address instead of reloading `[EBP+8]` as the target
+does. Publishing an `AnmId` initialized from the scalar registration word
+finds the same 367 B shape even without a cleanup object. Holding the real
+release condition as a sampled boolean adds an extraction/test; it does
+not recover the final reload.
+
+The read-only trace explains the distinction before final scheduling. The
+canonical factory has stack-to-EAX reloads on both release exits at
+`MscShrinkWrap` entry and receives the restores before the conditional
+release. The cleanup candidate and exact Enemy Frame factory already have
+ESI-to-EAX moves on those exits; their restores are inserted after release.
+The historical exact World and UI updater peers restore late without keeping
+any nonvolatile register live, but they take a different route: their stack
+alignment requirement is 8 and `MdmCanShrinkWrap` rejects them. The general
+factory has no stack realignment. The traced candidates and peers reproduce
+their full input images and all fields; historical peer source receipts
+were not refreshed. A typed Supervisor with the real `ThreadInf` and a
+bounded read of 43 cached factory links did not find the target tail.
+
+[Canonical whole-owner proof](../.analysis/anm-factory-roi/canonical-pair-proof.log) ·
+[Cleanup controls](../.analysis/anm-factory-roi/return-unlock.log) ·
+[Tuple traces](../.analysis/anm-factory-roi/shrink-tail-tuples.log) ·
+[Eligibility: factory](../.analysis/anm-factory-roi/gate-canonical.log),
+[world peer](../.analysis/anm-factory-roi/gate-world-historical.log) ·
+[Typed Supervisor proof](../.analysis/anm-factory-roi/typed-supervisor-pair.log).
+
 ### Pause Tick owns two tables and the replay-name state machine
 
 JP TH128 v1.00a / VC10 RTM `/GL`: `PauseMenuUpdate::Tick`

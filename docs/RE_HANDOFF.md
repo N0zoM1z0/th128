@@ -38,16 +38,24 @@ The preceding [Enemy Frame checkpoint](KNOWLEDGE_BASE.md#a-checked-animation-slo
 passed **4,609 B / 135 fields** and its factory plus all nine dependent exact
 units. Preserve the checked slot and live mesh row predicate.
 
-## Next ROI focus: `anm-resource-create-vm`
+## Current ROI focus: `anm-resource-create-vm`
 
-Compare `scripts/repo-python scripts/compare-linked-function.py --unit anm-resource-create-vm`;
-if stale, build only that context first. The last full comparison had the
-correct **364 B** extent and first **331 B**, with only the three saved
-register restores placed before rather than after the release. The shared
-factory sits on both GUI and enemy animation paths. Trace the return and
-release lifetimes at shrink-wrap entry; do not reschedule the matched body
-or move result publication after unlocking.
-[Pass trace and controls](KNOWLEDGE_BASE.md#createvms-early-register-restores-are-inserted-by-shrink-wrapping).
+The canonical comparison still rejects three fields. The **364 B** owner
+agrees through the first **331 B**; the only remaining difference is where
+EDI/ESI/EBX are restored relative to release. Keep the result store before
+unlock and the target's stack reload after it.
+
+The 367 B return-cleanup and scalar-ID controls solve both the publication
+and restore order but return via ESI and split the two world arms' outgoing
+slot setup. The exact World/UI updater peers do not shrink-wrap because
+of stack alignment, a route unavailable to the unaligned factory. Typed
+Supervisor storage with real `ThreadInf` is neutral. Continue with the
+result/restore lifetimes at shrink-wrap entry, not further lock spelling
+permutations. Compare via
+`scripts/repo-python scripts/compare-linked-function.py --unit anm-resource-create-vm`;
+cold-build only this context if stale.
+[Current proof](../.analysis/anm-factory-roi/canonical-pair-proof.log) ·
+[Cleanup and peer evidence](KNOWLEDGE_BASE.md#a-full-expression-release-keeps-the-factorys-early-result-and-late-restores-but-changes-its-return-carrier).
 
 ## Other units and scoped replay
 
