@@ -4736,6 +4736,24 @@ address live in ESI across the calls.
 [Split live ranges](../.analysis/enemy-frame-roi/heading-final-weights.log) ·
 [Insertion watches and full trace parity](../.analysis/enemy-frame-roi/heading-watch-arg.log).
 
+In the angle-ref candidate, the call to `TryToRecalc` occurs while coloring
+**the `this` receiver**, the base of the shared slot LEA. The allocator's
+first slot definition is just after `ComposePosition`; the width lookup's ID
+load and null clear already use it. The root extends through direction
+rebind, the heading calls and raw attachments. Taking the width lookup ID by
+value changes later register allocation but does not remove this sharing or
+recover heading. Taking an array/pointer view across all attachments still
+leaves the duplicate LEAs and changes extent.
+[Receiver and shared-slot tuple proof](../.analysis/enemy-frame-roi/heading-interference-role.log) ·
+[Width snapshot control](../.analysis/enemy-frame-roi/heading-width-interference.log).
+
+`ResolveVmIdPtr` and `GetVmById` already have their complete target code in
+both Frame links (21 B / two fields and 89 B / zero fields). Supplying the
+pinned normal-COFF `__CIatan2` from `libcmt.lib`'s `_87ctriga_.obj` in place
+of its diagnostic anchor leaves the complete private Frame owner and all
+135 fields unchanged after normalization. None explains the heading split.
+[Provider comparison and CRT link control](../.analysis/enemy-frame-roi/heading-provider-proof.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
