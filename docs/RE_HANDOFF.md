@@ -156,12 +156,9 @@ Staging script then moves the constant pushes after the getter, but still
 loses two bytes and displaces the owner. The separate world creator's new
 cold receipt confirms only `SUB ESP`'s immediate differs (228 B / 14
 fields). [Factory and frame controls](KNOWLEDGE_BASE.md#the-live-createvm-input-control-separates-the-0x110-abi-from-push-order).
-A private follow-up (`line-sib-refs`) matches `0x1A6` and all of `0x25A`
-in place, with **134 gains and no losses**, and keeps the laser peers.
-Its `src/EnemyExtension.cpp` edit is pending canonical proof in
-`.analysis/enemy-dispatch-g279/`. Check `batch.rc`, `cold-proof.log`,
-`consumers.log`, and the Card/Bullet/Sweep comparisons before committing
-source. If the scoped build is live, do not start another one.
+Line `0x25A` now matches **445 B / five fields** in place. The cold link
+keeps `0x104/106/111/25B/263/266` and gains **134** ordinary bytes across
+line and card, with no losses. [Cold line and card proof](../.analysis/enemy-dispatch-g279/cold-proof.log).
 `0x1A0` still samples X too late; `0x1A1` still lacks the target factory ABI.
 The strict whole-owner field gate still rejects Dispatch.
 [Cold motion and volley proof](KNOWLEDGE_BASE.md#lane-templates-and-argument-lifetimes-position-the-motion-and-volley-regions) ·
@@ -170,13 +167,10 @@ The strict whole-owner field gate still rejects Dispatch.
 [Setter scratch-mask trace](KNOWLEDGE_BASE.md#template-setters-restore-all-nine-dispatch-receiver-reloads) ·
 [Line packet controls](KNOWLEDGE_BASE.md#the-line-depth-field-is-positioned-without-losing-any-laser-peer).
 
-`0x1A6` now enters at `+0x3410` with all seven fields positioned. Its
-decoder/rank loop still matches **134 B / six fields** at `+0x3430`.
-The HP reference restores flag-before-HP-load order without losing the
-curve window. Five ordinary bytes remain in the name-pointer register
-and raw-HP product. An inline start helper closes all 207 B in private
-but moves the following laser layout. The separate `card-start` primary
-uses that real caller:
+The complete `0x1A6` card arm at `+0x3410` matches **207 B / seven
+fields**. The inline duration read starts the card with the correct
+name-pointer register and retains the HP write order. The separate
+`card-start` primary uses that real caller:
 **1,496/1,496 B**, **62/63** positioned and all four tables exact.
 Using the history copy's return value matches history, gate and first VM
 setup. The nine remaining ordinary differences all surround the

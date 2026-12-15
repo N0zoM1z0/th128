@@ -225,7 +225,9 @@ __forceinline void PopSpawnInt(EclRunStack &stack, int &out)
         int word;
         float floating;
     } payload;
-    payload.word = *reinterpret_cast<const int *>(&stack.data[sp]);
+    const int valueOffset = sp;
+    const unsigned char *const data = stack.data;
+    payload.word = *reinterpret_cast<const int *>(data + valueOffset);
     sp -= 4;
     switch (stack.data[sp])
     {
@@ -531,6 +533,11 @@ int EnemyAfterScriptOwner::AccelerateNearbyBullets()
     return 0;
 }
 
+static __forceinline void StartDecodedCard(EclRunVm &vm, int card, const char *name)
+{
+    CardInfActions::Start(card, name, vm.activeContext->GetIntArg(1));
+}
+
 static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     const EnemyExtensionData &enemy, int id)
 {
@@ -539,11 +546,18 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     const float *const depth = reinterpret_cast<const float *>(row + offsetof(EnemyShooterPosition, z));
     if (*depth > static_cast<double>(0.9f))
     {
-        const EnemyShooterPosition point = {
-            enemy.shooterOffsets[id].x + enemy.shooterOrigins[id].x,
-            enemy.shooterOffsets[id].y + enemy.shooterOrigins[id].y,
-            enemy.shooterOffsets[id].z + enemy.shooterOrigins[id].z
-        };
+        const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
+        EnemyShooterPosition point;
+        const double &ox = offset.x;
+        const double &rx = origin.x;
+        point.x = static_cast<float>(ox + rx);
+        const double &oy = offset.y;
+        const double &ry = origin.y;
+        point.y = static_cast<float>(oy + ry);
+        const double &oz = offset.z;
+        const double &rz = origin.z;
+        point.z = static_cast<float>(oz + rz);
         memcpy(&destination, &point, sizeof(point));
         destination.z = 0.0f;
     }
@@ -627,7 +641,8 @@ static __forceinline void SetInfiniteLaserStartPoint(EnemyLaserInfinitePacket &p
     }
     else
     {
-        const float x = enemy.shooterOffsets[id].x + enemy.current.pos.x;
+        const double &offsetX = enemy.shooterOffsets[id].x;
+        const float x = static_cast<float>(offsetX + enemy.current.pos.x);
         const CoreFloat3 &origin = enemy.current.pos;
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
@@ -2352,7 +2367,7 @@ case 0x1b7:
     case 0x1b7: card += g_RibGameState.rank - 2; break;
     }
     vm->activeContext->GetIntArg(2);          // resolution can pop the VM stack
-    CardInfActions::Start(card, decodedCardName, vm->activeContext->GetIntArg(1));
+    StartDecodedCard(*vm, card, decodedCardName);
     const int &currentHp = hp.hp;
     hp.flags14 |= 1U;
     hp.rawHp = currentHp * 7;

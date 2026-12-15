@@ -32723,14 +32723,21 @@ its byte offset and stack-data base restores `0x104` (**356 B / seven
 fields**) without trading away the line or card window. Naming either
 point alone or using `memcpy` does not achieve that balance.
 
-The **18,784 B / 838-field** private image preserves both tables and
-changes exactly **134 ordinary bytes**, all gains: 129 line and five
-card. `0x1A6`, `0x25A`, `0x25B`, `0x263`, and `0x266` all replay in
-place. Canonical cold proof and affected consumer replay are still
-required for this follow-up.
+The cold primary reproduces the complete **18,784 B / 838-field**
+private image under field replay. Both tables are unchanged. Exactly
+**134 ordinary bytes** improve: 129 line and five card; no losses.
+`0x1A6`, `0x25A`, `0x25B`, `0x263`, and `0x266` all replay in place, and
+the threshold's binary64 payload is verified in both images. All 12
+affected exact units pass cold replay. The cold Card Start and
+receipt-backed Bullet EX and Sweep comparisons preserve their whole
+owners. Dispatch still rejects exhaustive whole-owner fields.
 [Line/peer positive controls](../.analysis/enemy-dispatch-g278/line-peer-balanced-deltas.log) ·
-[Pop and complete arm replay](../.analysis/enemy-dispatch-g278/line-sib-whole.log) ·
-[Laser literals](../.analysis/enemy-dispatch-g279/private-literals.log).
+[Pop control](../.analysis/enemy-dispatch-g278/line-sib-whole.log) ·
+[Cold owner, arms and literals](../.analysis/enemy-dispatch-g279/cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-g279/consumers.log) ·
+[Card Start](../.analysis/enemy-dispatch-g279/card-proof.log) ·
+[Bullet EX](../.analysis/enemy-dispatch-g279/peer-bullet-ex-process-commands.log) ·
+[Bullet Sweep](../.analysis/enemy-dispatch-g279/peer-cancel-player-bullets.log).
 
 ### CallSub separates the popped payload from the decoded argument
 
