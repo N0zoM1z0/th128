@@ -4926,6 +4926,33 @@ const-input and output-reference normalization forms are also neutral.
 [Lane and color comparisons](../.analysis/enemy-frame-roi/checked-branch-window-summary.log) ·
 [Measurement trace parity](../.analysis/enemy-frame-roi/checked-branch-measured-trace.log).
 
+#### The shared heading prefix does not inherit the exact measured-vector window
+
+JP v1.00a / VC10 RTM `/GL`, on the 4,621 B shared checked-VM control:
+separate velocity references, an array reference, a bound handle with
+`operator->`, and restricted owner or member views all leave the entire
+normalized image and all 135 field tuples unchanged. Giving the handle
+its own by-value ID snapshot changes 21 ordinary bytes after heading, but
+not the misplaced LEAs at `+0x87D` and `+0x8A7`. Using double `atan2`
+then narrowing to float does shorten the owner to 4,606 B, but removes
+the target's second x87 round without removing either LEA. The leading
+LEA at target `+0x86B` is still missing in every control.
+[Target windows](../.analysis/enemy-frame-roi/current-target-attachments.txt) ·
+[Full private parity](../.analysis/enemy-frame-roi/heading-live-handle-parity.log).
+
+Under this same prefix, the previously successful Y/Z/X publication
+leaves seven ordinary differences in the 107 B measured-vector body;
+X/Z/Y and Y/X/Z each leave four, in different lanes. Starting with Z
+shortens the diagnostic owner to 4,613 B but grows its frame to `0x5C`
+and changes the x87 body. Publishing the vector only on the positive
+weight branch preserves `0x54`, but moves the stores past the distance
+test. The live row reload survives equivalent borrowed owner and inline
+count forms. The red-gap color change still recovers two ordinary bytes
+with both field identities unchanged, but explicitly pre-reading blue
+before green publication grows the frame to `0x5C`. Keep the original
+shared control: these are diagnostic comparisons, not exact candidates.
+[Rebased measured and color comparisons](../.analysis/enemy-frame-roi/mesh-shared-prefix-order-windows.log).
+
 #### Scene Calc has the same color pipeline, with two scheduling differences
 
 JP v1.00a target windows at **`0x00416F46..0x00417029`** (Enemy Frame)

@@ -59,6 +59,11 @@ before emitting any padding. With the short branch the provisional raw-loop
 offset is `+0x9C4`; recovering ten bytes upstream would reach the aggregate's
 `+0x9BA` if the rest holds. Changing no-hit HP logic or adding padding is not
 the fix. See the [joined windows and alignment proof](KNOWLEDGE_BASE.md#a-shared-checked-lookup-joins-both-attachment-loops-but-leaves-the-short-mask-branch).
+Changing the local handle's spelling or borrowing the owner again was
+neutral; widening `atan2` loses a required round. Continue from the shared
+lookup's receiver/slot lifetime, not from those variants. The [shared-prefix
+mesh controls](KNOWLEDGE_BASE.md#the-shared-heading-prefix-does-not-inherit-the-exact-measured-vector-window)
+also rule out carrying over the measured-vector byte match by copy order alone.
 
 For the mesh, preserve the [live row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
 and the stack homes `ESP+0x38` for rectangle/center and `ESP+0x50` for
