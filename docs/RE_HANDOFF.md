@@ -90,16 +90,17 @@ ESI/EDI in the parented loop, so do not take it as a join. Eliminate the
 heading extras without losing the early slot or the parented loop's roles.
 [Checked-slot evidence](KNOWLEDGE_BASE.md#returning-the-checked-slot-recovers-the-heading-entry-and-parented-loop).
 
-The restricted green byte view removes the red-store dependency and keeps
-ESI unbiased; the load issues too early in EDX (`+0xDF5`, target EAX
-at `+0xE2A`). Preserve the
-[six-byte row-header reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
-and fix the remaining channel and row/measurement register differences.
+Use the [red-gap control](../.analysis/enemy-frame-roi/mesh-color-output-borrows-r.signed.ref-gap-r.cpp)
+for color: restricting red output only and binding its deficit by reference
+changes only color and lowers the aggregate to **317 ordinary differences**.
+Green still loads early (`+0xDF5`, target EAX at `+0xE2A`); blue now waits
+for green publication. The TH128 Scene Calc target has 59 of the same 62
+instructions from red load through normalization, with two local scheduling
+moves besides alpha. [Target peer and compiler evidence](KNOWLEDGE_BASE.md#scene-calc-has-the-same-color-pipeline-with-two-scheduling-differences).
+Preserve the [six-byte row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
 The [rounded X-word control](../.analysis/enemy-frame-roi/mesh-joined-rounded-word-yxz.x.cpp)
 gets EDX for X without moving either anchor, but swaps Y and Z relative to
-target. Keeping alpha with green is neutral; borrowing blue with green grows
-the mesh. Keep the aggregate baseline for both comparisons.
-[Color dependency and image parity](../.analysis/enemy-frame-roi/green-borrow-final-dag.log).
+target.
 No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).

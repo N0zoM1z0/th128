@@ -4876,6 +4876,39 @@ const-input and output-reference normalization forms are also neutral.
 [Lane and color comparisons](../.analysis/enemy-frame-roi/checked-branch-window-summary.log) ·
 [Measurement trace parity](../.analysis/enemy-frame-roi/checked-branch-measured-trace.log).
 
+#### Scene Calc has the same color pipeline, with two scheduling differences
+
+JP v1.00a target windows at **`0x00416F46..0x00417029`** (Enemy Frame)
+and **`0x00403F0C..0x00403FEF`** (Scene Calc), end-exclusive, both run
+from the red-byte read through the `D3DXVec3Normalize` IAT call. They
+share 59 of 62 instructions in order after normalizing ESP displacements
+only; GP and x87 registers are preserved in the comparison. Besides the
+alpha immediate (`FF` vs `60`), Scene moves the green load ahead of the
+first `FLDCW` and the control-word restore ahead of the blue `MOV ECX,255`.
+Both read green before publishing red and read blue before publishing
+green. This is another TH128 target instance of the schedule, not proof of
+shared source or an exact match for either owner.
+[Attested disassembly](../.analysis/enemy-frame-roi/scene-peer-radial-target.txt) ·
+[Instruction comparison](../.analysis/enemy-frame-roi/scene-peer-color-comparison.log).
+
+Under pinned VC10 RTM `/GL`, put only the red **store** through a restricted
+signed-byte address with unsigned writeback, keep green as an ordinary byte
+read, and bind the red deficit to a `const int &` temporary. The resulting
+`mesh-color-output-borrows-r.signed.ref-gap-r` keeps **4,609 B / 126 positioned
+fields** and all 135 field identities. Compared with the aggregate, only
+`+0xE11..+0xEA2` changes; the 220 B color window drops from 166 to 164
+ordinary differences and the owner from 319 to 317. Green still issues too
+early in EDX, and blue now waits for the green store. C2's 83-node graph
+confirms that the signed red output keeps the red-store predecessor off
+green even though green is no longer restricted. Moving the color block
+into an inline helper with a scale output reintroduces that edge and
+moves green too far, to after red publication. Plain Scene-style byte
+accesses produce **4,637 B / 85 positioned** in Frame. Do not transplant
+Scene Calc's source or assume the inline helper was present in the original.
+[Red-only control](../.analysis/enemy-frame-roi/mesh-color-gap-lanes-proof.log) ·
+[Red-gap DAG](../.analysis/enemy-frame-roi/mesh-scene-peer-red-gap-dag.log) ·
+[Inline boundary DAG](../.analysis/enemy-frame-roi/mesh-scene-peer-color-dag.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
