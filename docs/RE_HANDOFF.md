@@ -156,11 +156,13 @@ Staging script then moves the constant pushes after the getter, but still
 loses two bytes and displaces the owner. The separate world creator's new
 cold receipt confirms only `SUB ESP`'s immediate differs (228 B / 14
 fields). [Factory and frame controls](KNOWLEDGE_BASE.md#the-live-createvm-input-control-separates-the-0x110-abi-from-push-order).
-In `0x25A`, preserve the 244 B moving suffix.
-The depth load enters PreEncode with a separate address in ECX, leaving
-its EAX index free to move before `REP MOVSD`; recover the single indexed
-load as in `0x25B`. `0x1A0` still samples X too late
-in generated code; `0x1A1` still lacks the target factory ABI.
+A private follow-up (`line-sib-refs`) matches `0x1A6` and all of `0x25A`
+in place, with **134 gains and no losses**, and keeps the laser peers.
+Its `src/EnemyExtension.cpp` edit is pending canonical proof in
+`.analysis/enemy-dispatch-g279/`. Check `batch.rc`, `cold-proof.log`,
+`consumers.log`, and the Card/Bullet/Sweep comparisons before committing
+source. If the scoped build is live, do not start another one.
+`0x1A0` still samples X too late; `0x1A1` still lacks the target factory ABI.
 The strict whole-owner field gate still rejects Dispatch.
 [Cold motion and volley proof](KNOWLEDGE_BASE.md#lane-templates-and-argument-lifetimes-position-the-motion-and-volley-regions) ·
 [Adjacent motion pair](KNOWLEDGE_BASE.md#fresh-receivers-close-the-adjacent-motion-arms) ·

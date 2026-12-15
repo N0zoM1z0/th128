@@ -32712,6 +32712,26 @@ line arm contracts one byte and displaces the following cases (571 of
 [Private card replay](../.analysis/enemy-dispatch-g278/private-card-window.log) ·
 [Line prefix replay](../.analysis/enemy-dispatch-g278/inline-line-75-byte-prefix.log).
 
+The follow-up private `line-sib-refs` link matches **all 445 B / five
+fields of `0x25A`**, not just the copy prefix. With the inline card
+start, binding both inputs of each fixed-axis sum as binary64 references
+lets the line compare use EBX plus the ECX index, with no separate
+address. The offset-X reference in the moving infinite packet restores
+all 20 affected `0x25B` bytes and also balances the curve and special
+peers. Only the tagged spawn pop's SIB then regresses. Capturing both
+its byte offset and stack-data base restores `0x104` (**356 B / seven
+fields**) without trading away the line or card window. Naming either
+point alone or using `memcpy` does not achieve that balance.
+
+The **18,784 B / 838-field** private image preserves both tables and
+changes exactly **134 ordinary bytes**, all gains: 129 line and five
+card. `0x1A6`, `0x25A`, `0x25B`, `0x263`, and `0x266` all replay in
+place. Canonical cold proof and affected consumer replay are still
+required for this follow-up.
+[Line/peer positive controls](../.analysis/enemy-dispatch-g278/line-peer-balanced-deltas.log) ·
+[Pop and complete arm replay](../.analysis/enemy-dispatch-g278/line-sib-whole.log) ·
+[Laser literals](../.analysis/enemy-dispatch-g279/private-literals.log).
+
 ### CallSub separates the popped payload from the decoded argument
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::CallSub`
