@@ -4909,6 +4909,38 @@ Scene Calc's source or assume the inline helper was present in the original.
 [Red-gap DAG](../.analysis/enemy-frame-roi/mesh-scene-peer-red-gap-dag.log) ·
 [Inline boundary DAG](../.analysis/enemy-frame-roi/mesh-scene-peer-color-dag.log).
 
+#### The unbiased post-increment control recovers the local color schedule
+
+In JP v1.00a Frame under VC10 RTM `/GL`, use `vertex = nextVertex++`
+with the direct guarded byte expressions (including widened `weight *
+(255 - red)`). At target `+0xDDD` → candidate `+0xDEE`, the **236 B / two-field**
+span through `D3DXVec3Normalize` agrees in all 64 instructions, physical
+registers, and both address fields after rebasing and ignoring ESP
+operand displacements. The only **31 ordinary differences** in that span
+are stack-displacement bytes. This is the **4,623 B / 85 positioned**
+`mesh-local-phase-join-post.guard-colors` control, not the aggregate join.
+An older `guard` control already has the same shape at `+0xDCD`, with
+**30** stack-displacement differences and the right `+0x50` vector home,
+but diverges on the row start, measured-radius region, and latches.
+[Rebased comparison](../.analysis/enemy-frame-roi/mesh-rotated-color-span-proof.log).
+
+The three channel inputs are local temporaries: `RegAssign` selects
+`2/3/1` (ECX/EDX/EAX) for tint / source byte / white in the red-gap join,
+versus target `3/1/2` (EDX/EAX/ECX). In the post-increment control it
+rotates to `3/1/2` before final scheduling; the selected physical EAX
+is already visible for every channel. This is not a scheduler choosing
+one of three register names. Direct guarded expressions with the unbiased
+post-increment then place green and blue at the target-relative **77**
+and **132** byte offsets from tint. Post-increment also makes the pending
+next-vertex cursor live through the body, grows the joined frame to `0x5C`,
+and loses the target's `ADD ESI,0x1C` latch. Simply moving the advance back
+to the latch restores `0x54` but returns to the wrong color phase. Preserve
+one live vertex cursor while reproducing the allocation phase; don't
+promote the post-increment control to source or force physical registers.
+[Local-allocation trace parity](../.analysis/enemy-frame-roi/mesh-post-local-rotation.log) ·
+[Existing-link phase inventory](../.analysis/enemy-frame-roi/mesh-local-phase-inventory.log) ·
+[Cursor controls](../.analysis/enemy-frame-roi/mesh-local-phase-cursor-join-inventory.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)

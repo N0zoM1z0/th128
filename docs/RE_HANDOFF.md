@@ -90,13 +90,14 @@ ESI/EDI in the parented loop, so do not take it as a join. Eliminate the
 heading extras without losing the early slot or the parented loop's roles.
 [Checked-slot evidence](KNOWLEDGE_BASE.md#returning-the-checked-slot-recovers-the-heading-entry-and-parented-loop).
 
-Use the [red-gap control](../.analysis/enemy-frame-roi/mesh-color-output-borrows-r.signed.ref-gap-r.cpp)
-for color: restricting red output only and binding its deficit by reference
-changes only color and lowers the aggregate to **317 ordinary differences**.
-Green still loads early (`+0xDF5`, target EAX at `+0xE2A`); blue now waits
-for green publication. The TH128 Scene Calc target has 59 of the same 62
-instructions from red load through normalization, with two local scheduling
-moves besides alpha. [Target peer and compiler evidence](KNOWLEDGE_BASE.md#scene-calc-has-the-same-color-pipeline-with-two-scheduling-differences).
+For color, compare the [unbiased post-increment control](../.analysis/enemy-frame-roi/mesh-local-phase-join-post.guard-colors.cpp)
+against the [in-place red-gap aggregate](../.analysis/enemy-frame-roi/mesh-color-output-borrows-r.signed.ref-gap-r.cpp)
+(**317** ordinary differences). Post-increment with direct byte expressions
+recovers all **64 instructions / two fields** in the rebased **236 B** color
+span; only ESP displacements differ. The local color cycle is EDX/EAX/ECX
+as intended, but the joined post-increment frame is `0x5C` and loses the
+vertex latch. Keep one live vertex cursor and join this phase back to the
+`0x54` stack homes. [Local allocator evidence](KNOWLEDGE_BASE.md#the-unbiased-post-increment-control-recovers-the-local-color-schedule).
 Preserve the [six-byte row reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
 The [rounded X-word control](../.analysis/enemy-frame-roi/mesh-joined-rounded-word-yxz.x.cpp)
 gets EDX for X without moving either anchor, but swaps Y and Z relative to
