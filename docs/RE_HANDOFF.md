@@ -65,30 +65,25 @@ keeps both target vector homes (`+0x38` for sample/rectangle/mesh center and
 `+0x50` for rotation/attachments), row-latch EAX, and the timer suffix.
 Overall: **4,609 B / 107 of 135 positioned fields**. Keep the maintained baseline.
 
-**Next:** isolate the slot LEAs inserted by `TryToRecalc` around `__CIatan2`.
-The [shared slot root](../.analysis/enemy-frame-roi/heading-interference-role.log)
-starts at the earlier width lookup, and the split is triggered while coloring
-`this`. Relinking the real CRT wrapper does not change Update. The separate
-[`flash-inactive-flags.phase-x-first`](../.analysis/enemy-frame-roi/flash-inactive-flags.phase-x-first.cpp)
-control matches the **130 B / one-field** no-hit body after the mask branch.
-The branch itself stays short (`74 7A`); keep this 4,615 B control separate.
-Snapshotting the rectangle X word before publishing Y/X/Z matches its
-rebased **193 B / five-field** span. The flash/rectangle join stays at
-4,615 B; from after its mask branch through the first mesh guard,
-**401 B / ten fields** differ only in two exit displacements. The separate
-4,609 B rectangle join perturbs measured-lane registers; Y/X/Z or X/Z/Y
-publication leaves four bytes in that span.
-[Rectangle and flash comparisons](../.analysis/enemy-frame-roi/rectangle-joined-proof.log).
-Borrowing the frame's mesh pointer member for row reads restores the six-byte
-row-header reload and the entire **27 B** rebased column latch. The row gate
-and latch each have two register-byte differences. The private
-[`mesh-measured-xzy.row-view.flash.word`](../.analysis/enemy-frame-roi/mesh-measured-xzy.row-view.flash.word.cpp)
-joins those changes at **4,621 B / 69 positioned**; do not treat this as an
-in-place match. [Reload and latch proof](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
-The [mesh-header view and measured copies](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log)
-restore the column-test order at `0x54`. The
-[packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
-follows the red store. No private link grants exact credit.
+**Next:** use the private
+[`heading-attach-roles-parent-value`](../.analysis/enemy-frame-roi/heading-attach-roles-parent-value.cpp)
+control (**4,609 B / 126 of 135 positioned / 337 ordinary in-place byte
+differences**, `0x54` frame). Borrowing the manager pointer keeps ESI live
+across the two heading resolves, matching **59 B / three fields** after
+rebasing. Taking the parent index by value makes the mask branch widen
+(initial estimate **+128**, final **+122**), matching **812 B / 16 fields**
+in place from `+0xA14` through the flash and rectangle. The **433 B /
+16-field** suffix from `+0x1050` matches in place as well.
+[Joined windows](../.analysis/enemy-frame-roi/heading-parent-join-proof.log) ·
+[Branch relaxation](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
+
+Still needed: hoist the remaining heading LEA before the lookup so the
+null clear uses `[ESI]`, restore the parent-array cursor and ESI child in the
+attachment loop, and fix mesh channel scheduling and the few row/measurement
+register bytes. Keep the six-byte row-header reload recovered by the
+[mesh-member view](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
+The [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
+follows red publication. No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 

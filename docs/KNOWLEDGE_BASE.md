@@ -4754,6 +4754,31 @@ of its diagnostic anchor leaves the complete private Frame owner and all
 135 fields unchanged after normalization. None explains the heading split.
 [Provider comparison and CRT link control](../.analysis/enemy-frame-roi/heading-provider-proof.log).
 
+#### Borrowing the manager and sampling the parent index join heading and flash
+
+In the JP v1.00a VC10 RTM `/GL` row-header/flash control, pass the
+`g_AnmManager` pointer **by reference** into the inlined heading helper.
+Passing it by value leaves both rematerializations. The reference keeps the
+slot in ESI across `__CIatan2` and both x87 rounds: the **59 B / three-field**
+heading window (`+0x87F` → `+0x883`) matches. The first LEA still comes after
+the lookup, and its null clear still addresses `[EBX+0xE0]`. The slot root
+is still shared at allocation entry; this change does not remove the
+compiler's recalculation hook.
+[Root trace and image parity](../.analysis/enemy-frame-roi/heading-manager-root.log).
+
+Snapshot the attachment parent index by value, rather than binding a
+reference or reading the subscript twice. This switches the generated
+attachment cursor from the parent array to the ID array, which is itself
+not a match. But the changed provisional layout makes the mask branch
+widen: C2 first estimates **+128**, then settles at **+122** with the
+six-byte `JE` retained. The **812 B / 16-field** window at `+0xA14` through
+the flash and rectangle to the row gate matches in place, as does the
+**433 B / 16-field** suffix at `+0x1050`. The joined control is **4,609 B /
+126 of 135 positioned**, with **337** ordinary in-place differences
+excluding the union of address fields. It is not canonical exact.
+[Window and full-image diagnostics](../.analysis/enemy-frame-roi/heading-parent-join-proof.log) ·
+[Branch estimates and trace parity](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
