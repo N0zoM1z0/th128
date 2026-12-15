@@ -1291,6 +1291,16 @@ hold result across the interpreter boundary loses positioned fields.
 [Later backedges](../.analysis/anm-update-g266/later-backedge.log) ·
 [Shared advance](../.analysis/anm-update-g266/wait-hold-shared-score.log).
 
+The lexical position of the hold path is not the cause. With the cold
+arc changes in place, moving the hold labels immediately before or after
+opcode 75, after wait, before fallback, or before default reproduces all
+13,604 B, 460 fields and both tables. Moving only the scan beside 75 is
+also neutral. Moving both wait cases there positions only 8–13 fields;
+putting the scan before the fetch loop positions 37. Keep the wait entry
+and investigate loop closure rather than moving labels again.
+[Neutral pairs](../.analysis/anm-update-g281/wait-cluster-parity.log) ·
+[Whole-owner layout controls](../.analysis/anm-update-g281/wait-cluster-score.log).
+
 Putting the pending wait in the loop header instead of entering the
 scan with a `goto` does not restore the order. A pending flag or the
 frame value itself adds three fields and loses every positioned switch
