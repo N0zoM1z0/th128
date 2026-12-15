@@ -4637,6 +4637,25 @@ into place without fixing the receiver. Do not retain that width trade.
 [LEA timeline](../.analysis/enemy-frame-g285/heading-remat.log) ·
 [Array-wide comparison](../.analysis/enemy-frame-g285/whole-slot-graph.log).
 
+There are two independent stack-color decisions. The maintained rotation
+scratch is a 43-reference **class-3** color, and the sample array is an
+8-reference **class-4** color. Reversing the types (three scalar lanes in an
+array for the mutable vector, a typed sample) reverses their order: the
+mutable vector reaches `+0x50`, but the sample only reaches `+0x44`.
+Grouping the radial inputs (center, radius, square) separately from that
+array gives a 24-byte class-3 color followed by the 12-byte class-4 array.
+The column-square control then preserves **`0x54`**, gets both sample LEAs at
+**`+0x38`** and puts the rotated scratch at **`+0x50`** with all 135 field
+identities. It still emits **4,597/4,609 B**. The low spills move four bytes
+up (for example the pair moves from `+0x10` to `+0x14`), and the row counter
+shares an earlier color instead of the late 4-byte color used by the baseline.
+Do not add storage to fill the new hole. Separate phase scalars grow the
+frame back to `0x5C`; the combined measured/ESI-cursor control loses one
+field. None is maintained.
+[Color membership, offsets and full trace parity](../.analysis/enemy-frame-roi/stack-class-proof.log) ·
+[Trace parity](../.analysis/enemy-frame-roi/stack-members.log) ·
+[Column-square comparison](../.analysis/enemy-frame-roi/scratch-array-radial-input.r2-column.pair).
+
 The mesh prelude keeps radius at `ESP+0x44`, then the row loop spills its
 square at `+0x48`. The `+0x28/+0x2C/+0x30` row difference is rounded and
 copied by integer lanes into `+0x50/+0x54/+0x58` before distance weighting.

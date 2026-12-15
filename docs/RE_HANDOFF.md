@@ -64,14 +64,12 @@ accounting for the rectangle call's 16 B argument area. Merging the source
 rectangle snapshot into the sample moves it to the candidate's **wrong** home,
 and moving declarations does not change the sample. The repeated slot LEAs
 around `__CIatan2` appear by C2 register-allocation exit; naming the slot
-or moving declarations is not a fix. A private grouped mesh workspace gets
-both vector homes but widens the frame and loses a field. The early duration
-compare moves in PreEncode; changing copy spans does not recover the prefix.
-Private controls now recover the unbiased ESI vertex cursor (packed red/green
-reads) and the rebased hit-sound branch layout (separate spell-field
-predicates). Neither recovers the frame homes and complete owner. Use those
-controls to isolate remaining scratch and attachment-register differences;
-keep the maintained baseline until the full comparison improves.
+or moving declarations is not a fix. A private radial-input record and
+separate coordinate array recover both vector homes **with the `0x54`
+frame and all field identities**, but move the low spills four bytes up.
+Start with that variant's stack colors, not additional scratch storage.
+Keep the maintained baseline. Use the independent packed-color cursor and
+field-based sound predicates only where they preserve the homes and fields.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
