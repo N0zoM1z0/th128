@@ -88,10 +88,13 @@ and two repeated LEAs add 16 B; the raw cursor and manager then use swapped
 registers. The [shared checked-VM control](../.analysis/enemy-frame-roi/heading-manager-lookup-reuse-shared-room.repeated.cpp)
 restores **both** loop roles: the rebased **322 B / nine-field** parented
 span has only the flash-exit displacement wrong, and both raw/flash spans
-agree apart from branches crossing the mask. The no-hit body has identical
-first-pass opcode sizes in both controls; the short/long JE tracks the
-preliminary label and endpoint offsets. Use the VM control for the loops
-and the slot control for the early LEA and null clear.
+agree apart from branches crossing the mask. The six-byte difference in
+its branch estimate is the raw-loop alignment cached by `EncSetOffsets`
+before padding is emitted, not a no-hit HP difference. The short control
+starts that loop provisionally at `+0x9C4`; recovering ten bytes in the
+heading prefix would reach the 4,609 B aggregate's `+0x9BA` if the remaining
+tuples hold. Use the VM control for the loops and the slot control for the
+early LEA and null clear.
 [Joined loops and relaxation](KNOWLEDGE_BASE.md#a-shared-checked-lookup-joins-both-attachment-loops-but-leaves-the-short-mask-branch).
 
 For color, compare the [unbiased post-increment control](../.analysis/enemy-frame-roi/mesh-local-phase-join-post.guard-colors.cpp)

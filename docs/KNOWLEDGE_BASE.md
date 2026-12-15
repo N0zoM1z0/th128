@@ -4886,14 +4886,32 @@ The shortened mask JE is **`74 7A`** instead of target **`0F 84 7A 00 00 00`**.
 `EncLengthenBranches` first estimates **122** here, versus **128** in the
 checked-slot control. The first-pass intervals to the label already have
 **the same 27 emitted opcodes and sizes, totaling 122 B** in both links.
-The unequal estimates follow from the preliminary label offsets relative
-to the current branch endpoints, not from a longer set of no-hit HP
-instructions. The raw-loop alignment is seven bytes in this control and
-one in the checked-slot control, an observed layout difference, not yet
-proof of the cause. Leave HP semantics and padding alone; fix the earlier
-heading/loop layout rather than changing the intended no-hit body.
+The six-byte difference is accounted for at the **earlier raw-loop label**.
+`EncSetOffsets` first aligns the checked-slot loop from provisional
+`+0x9CA` to `+0x9D0` (six bytes, not yet emitted). That six-byte gap
+propagates into the cached HP destination labels but is not in the live
+instruction-length sum used for the branch endpoint. The shared VM control
+would need twelve bytes from `+0x9C4`, so the alignment predicate rejects it
+on that pass and the estimate stays 122. Final emission aligns the two
+loops to the same `+0xA20`, with one and seven bytes respectively. In the
+4,609 B aggregate the same diagnostic six bytes are from `+0x9BA` to
+`+0x9C0`, followed by a single emitted byte from `+0xA0F` to `+0xA10`.
+A ten-byte reduction in the shared VM control before the loop would reach
+that provisional offset if downstream tuples remain unchanged. Recover the
+heading layout naturally; don't add padding or alter HP logic.
 [Branch estimates](../.analysis/enemy-frame-roi/heading-shared-room-flash-width.log) ·
-[First-pass intervals](../.analysis/enemy-frame-roi/shared-room-flash-lengths.log).
+[First-pass intervals](../.analysis/enemy-frame-roi/shared-room-flash-lengths.log) ·
+[Alignment trace and full parity](../.analysis/enemy-frame-roi/heading-flash-enc-align-marked-proof.log).
+
+A read-only signature scan of **751** existing private links found no case
+joining the heading body with the parented loop, or the two attachment
+loops with the long mask. This is a search over the retained images, not a
+whole-owner comparison or an impossibility result. Carrying the checked
+slot through the shared lookup still produces the 4,625 B control;
+separate unmasked flag results and inlined visitor forms did not join the
+remaining heading pieces.
+[Window scan](../.analysis/enemy-frame-roi/heading-window-mask-inventory.log) ·
+[Checked-slot join controls](../.analysis/enemy-frame-roi/heading-checked-shared-lookup-join.log).
 
 On the **4,609 B** aggregate, a separate rounded X word with **Y/X/Z**
 publication swaps the measurement roles from `(ECX, EAX, EDX)` to
