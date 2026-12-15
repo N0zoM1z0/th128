@@ -34029,18 +34029,32 @@ destinations** positioned. A read-only trace reproduces the entire owner,
 field bindings and both table levels.
 
 On entry to `GlobalOptimize`, the `0x208` angle call has both `OPARG`
-tuples after its two getters. On exit, the `dx` argument has moved before
-its second getter; allocation and scheduling preserve the early stack
-write in this **108 B / five-field** matching arm. In `0x1AB`, all four
-`SetEntry` arguments stay after the column getter through the same pass.
-The late marker push is already present at allocation entry. A direct
-four-expression call still batches the getters before any outgoing
-argument and moves the division across the column getter, growing the arm
-from 80 to 88 B (target 78 B). Focus on what makes the angle `OPARG`
-movable; this is not just a final instruction scheduler permutation.
-[Gauge trace](../.analysis/enemy-dispatch-roi/arg-global-gauge.log) ·
-[Angle trace](../.analysis/enemy-dispatch-roi/arg-global-angle-peer.log) ·
-[Direct-call control](../.analysis/enemy-dispatch-roi/outgoing-tuples-gauge-direct.log).
+tuples after its two getters. A read-only watch of the tuple links shows
+that `GoptSingleUseCopyProp` actually **sinks the `dy` tree** through the
+outgoing `dx` argument, rather than hoisting the argument. This gives the
+early `dx` stack write in the **108 B / five-field** matching arm. Sinking
+`dx` instead fails interference on the second getter itself. In `0x1AB`, all three
+getter-derived assignments fail `GoptSingleUseCopyPropLegal` on a synthetic
+`OPSIDEEFFECT` expression summary while moving into `SetEntry`'s argument
+block. The late marker push is already present at allocation entry; final
+scheduling is not the initial cause.
+[Angle watch](../.analysis/enemy-dispatch-roi/arg-move-watch.log) ·
+[Legality](../.analysis/enemy-dispatch-roi/arg-legal.log) ·
+[Interference](../.analysis/enemy-dispatch-roi/arg-interference.log) ·
+[Full trace parity](../.analysis/enemy-dispatch-roi/arg-trace-parity.log).
+
+A direct four-expression call still batches the getters before any outgoing
+argument and moves the division across the column getter (88 B vs the
+80 B baseline and 78 B target). Moving the real setter into the Dispatch TU
+is neutral over the entire linked owner. Passing a real `DropGuiCell` by
+value to the two-store setter retains its **44 B** callee shape and gives a
+**77 B** gauge arm, but both stack writes are still late. The compensating
+`0x193` loop alignment grows from one to four bytes (target three); the
+unchanged total owner size is not closer evidence. No API or profile change
+was retained.
+[Direct-call control](../.analysis/enemy-dispatch-roi/outgoing-tuples-gauge-direct.log) ·
+[Co-location](../.analysis/enemy-dispatch-roi/gauge-colocate.log) ·
+[Cell and loop pairs](../.analysis/enemy-dispatch-roi/gauge-cell-pairs.log).
 
 #### The general factory changes the bind-script calling convention in Dispatch
 

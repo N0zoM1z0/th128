@@ -60,9 +60,11 @@ switch destinations** in position. The strict Oracle still rejects the
 field manifest. Do not take the newly exact general ANM factory as a
 context fix: including it still changes the binder and adds two calls.
 
-For the `0x1AB` gauge arm, compare `GlobalOptimize` against the positioned
-`0x208` angle arm: the pass moves the angle's first outgoing argument
-across the second getter, but leaves both gauge stack arguments late.
+For `0x1AB`, `GoptSingleUseCopyPropLegal` blocks the getter-derived values
+from sinking into the gauge argument block. The positioned `0x208` angle
+arm instead sinks the `dy` tree across the `dx` argument. Co-locating the
+real setter is neutral; the `DropGuiCell` control changes widths but leaves
+both gauge stack writes late.
 [Current baseline and factory controls](../.analysis/enemy-dispatch-roi/provider.log) ·
 [Phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
 
