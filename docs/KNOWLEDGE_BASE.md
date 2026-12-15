@@ -32877,6 +32877,49 @@ these scalar links. No new exact credit.
 [Scheduler controls](../.analysis/scalar-g97/schedule-audit.log) ·
 [Scalar controls](../.analysis/scalar-g97/hermite-audit-2.log).
 
+### ECL opcode 61 loses its push tail in final flow optimization
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+the canonical `SETNE` in opcode 61 still has its own capacity check,
+integer tag and payload stores after register allocation and x87
+lowering. They are present on entry to `dop2_FinalFlowOpts`, absent at
+its return (`C2+0x1267EA`), and the emitted branch enters 54's push.
+The instrumented image matches the complete uninstrumented owner,
+including all 180 bindings and both tables. The target instead gives
+54 and 61 separate tails, with opposite base/index encodings in the tag
+and payload stores. The loss is not due to the frontend choosing a shared
+predicate or the final instruction scheduler.
+[Tuple trace](../.analysis/ecl-run-g275/ne-family-timeline.log) ·
+[Final-flow comparison](../.analysis/ecl-run-g275/branch-final-flow.log) ·
+[Premerge tails](../.analysis/ecl-run-g275/premerge-tails.log).
+
+A cursor snapshot at the product push plus an explicit 59/72/73/74/84
+result family recovers 61's own push. In the aligned probe, 61 is
+**191 B**, with two checked calls and six checked edges and 20 ordinary
+differences after rebasing. Both 68 and 70 then have the target's two
+edges: `60+0x9F` and `61+0x85`. Opcode 42's **67 B** match with one linked
+field and both checked exits; both 56 divides still enter `42+9`. But
+54 now merges into 42 as well, and 72–74 no longer reach 54. The probe
+is **7,445/7,453 B**, with 29/180 fields positioned, not an exact owner.
+Keep 54's ECX result separate from 42's EAX payload instead of sharing
+one result slot. None of these changes is maintained.
+[Family edges](../.analysis/ecl-run-g275/product-paired.log) ·
+[61 comparison](../.analysis/ecl-run-g275/paired-ne-arm.log) ·
+[42 comparison](../.analysis/ecl-run-g275/push42-window.log).
+
+Two independent controls narrow the remaining work. Splitting the
+scheduler alone or with the list operations into a second `/GL` object,
+before or after the Run object, preserves the entire **7,141 B** Run,
+all 180 fields and both tables. It still aligns the 163 B scheduler
+instead of Run. In the private aligned link, explicitly copying opcode
+44's float payload at the checked stack offset matches the target's
+late float spill and reduces its **75 B** arm from 20 to two ordinary
+bytes after replaying one call and checking two exit edges. Both
+residuals are the SIB base/index order. The extra direct caller used
+for that alignment is a probe, not an original call edge.
+[Split and 44 proof](../.analysis/ecl-run-g275/owner-and-float-proof.log) ·
+[44 instruction pairs](../.analysis/ecl-run-g275/arg44-aligned-pairs.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
