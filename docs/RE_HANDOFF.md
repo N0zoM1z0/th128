@@ -85,8 +85,9 @@ the first ESI LEA and `[ESI]` null clear (**32 B / two fields**, only the
 exit displacement differs). Its parent-rooted **303 B / seven-field** loop
 matches when rebased from `+0x8BA` to `+0x8CA`. The later slot test/branch
 and two repeated LEAs add 16 B; the raw cursor and manager then use swapped
-registers. Eliminate those extra operations without losing the earlier slot
-or the parented loop's register roles.
+registers. A raw-branch manager snapshot fixes those raw roles but reverses
+ESI/EDI in the parented loop, so do not take it as a join. Eliminate the
+heading extras without losing the early slot or the parented loop's roles.
 [Checked-slot evidence](KNOWLEDGE_BASE.md#returning-the-checked-slot-recovers-the-heading-entry-and-parented-loop).
 
 The restricted green byte view removes the red-store dependency and keeps
@@ -94,6 +95,10 @@ ESI unbiased; the load issues too early in EDX (`+0xDF5`, target EAX
 at `+0xE2A`). Preserve the
 [six-byte row-header reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
 and fix the remaining channel and row/measurement register differences.
+The [rounded X-word control](../.analysis/enemy-frame-roi/mesh-joined-rounded-word-yxz.x.cpp)
+gets EDX for X without moving either anchor, but swaps Y and Z relative to
+target. Keeping alpha with green is neutral; borrowing blue with green grows
+the mesh. Keep the aggregate baseline for both comparisons.
 [Color dependency and image parity](../.analysis/enemy-frame-roi/green-borrow-final-dag.log).
 No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·

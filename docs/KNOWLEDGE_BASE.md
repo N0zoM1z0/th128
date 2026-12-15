@@ -4851,6 +4851,31 @@ checked join as well.
 [Typed manager](../.analysis/enemy-frame-roi/heading-typed-manager.log) ·
 [CRT control](../.analysis/enemy-frame-roi/heading-checked-crt.log).
 
+Sampling the manager in a raw-branch local and publishing it only after
+that loop restores ESI as raw cursor and EDI as manager, but flips the
+**earlier** parented child and cursor back to EDI/ESI. The checked entry,
+4,625 B extent and all field positions are unchanged; the two images differ
+in 36 ordinary bytes. Treat the two loops' coloring as coupled even across
+mutually exclusive arms. Splitting raw position into three word copies,
+sharing the motion origin with flash pan, and wrapping the heading slot in
+an inlined bound view do not change their respective normalized images.
+[Whole-owner comparisons](../.analysis/enemy-frame-roi/checked-raw-color-control-proof.log) ·
+[Register diff](../.analysis/enemy-frame-roi/attachment-checked-raw-manager-local-snapshot.pair) ·
+[Allocator trace parity](../.analysis/enemy-frame-roi/checked-child-neighbor-color.log).
+
+On the **4,609 B** aggregate, a separate rounded X word with **Y/X/Z**
+publication swaps the measurement roles from `(ECX, EAX, EDX)` to
+`(EDX, ECX, EAX)` for X/Y/Z. Target uses `(EDX, EAX, ECX)`.
+Only six bytes change, all inside the 147 B measured-radius span: two
+X encodings are fixed, two Y encodings regress, and Z remains wrong.
+Both images retain **319 ordinary differences / 126 positioned fields**;
+keep the X-word snapshot as a register-allocation control. Borrowing
+alpha with green is byte- and field-identical on both joins, while borrowing
+blue with green grows the full aggregate contribution to **4,637 B**. The
+const-input and output-reference normalization forms are also neutral.
+[Lane and color comparisons](../.analysis/enemy-frame-roi/checked-branch-window-summary.log) ·
+[Measurement trace parity](../.analysis/enemy-frame-roi/checked-branch-measured-trace.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
