@@ -34021,6 +34021,26 @@ inputs can delay division to after the column getter and grow it to
 cold gauge while solving the caller's outgoing stack lifetimes.
 [Getter and push positions](../.analysis/enemy-dispatch-g279/gauge-staging.log).
 
+#### Separate binary32 snapshots close the nullable coordinate fallback
+
+JP 1.00a / VC10 RTM `/GL`, `enemy-extension-dispatch`: `0x11B` now matches
+its **121 B / six fields at `+0x44C3`**. In `src/EnemyExtension.cpp`, the
+fallback binds each of its two binary32 snapshots to its own const
+reference and uses that snapshot after resolving the destination. The
+explicit conversion binds a temporary value, not a reference into the
+enemy record. This puts both fallback spills and reloads at `ESP+0x1C`,
+without changing the order of the stack-capable getters.
+
+The complete owner changes only four ordinary bytes, all toward target;
+all 838 bindings and both table levels are unchanged. The full Dispatch
+owner still fails strict replay. A borrowed position vector kept the
+wrong fallback slots and regressed 17 other ordinary bytes. The nonnullable
+`0x1C8` is separate: scalar binary32 forms can merge getter calls; a binary32
+copy preserves the spills and second call but emits integer load/store
+instead of the shared x87 tail. Do not adopt that tradeoff.
+[Scoped proof](../.analysis/enemy-dispatch-roi/fallback-cold-proof.log) ·
+[Binary32 controls](../.analysis/enemy-dispatch-roi/coordinate-samples-followup.log).
+
 #### GlobalOptimize places the angle argument early but not the gauge arguments
 
 JP 1.00a / VC10 RTM `/GL`, `enemy-extension-dispatch`: the cold owner still

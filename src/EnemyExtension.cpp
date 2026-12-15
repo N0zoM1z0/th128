@@ -2841,12 +2841,10 @@ case 0x11b:
     }
     else
     {
-        float value = current.pos.x;
-        float *out = ReadEnemyFloatArgPtr(0, this);
-        *out = value;
-        value = current.pos.y;
-        out = ReadEnemyFloatArgPtr(1, this);
-        *out = value;
+        const float &x = static_cast<float>(current.pos.x);
+        *ReadEnemyFloatArgPtr(0, this) = x;
+        const float &y = static_cast<float>(current.pos.y);
+        *ReadEnemyFloatArgPtr(1, this) = y;
     }
     break;
 }

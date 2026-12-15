@@ -57,10 +57,16 @@ ANM support graphs were not cold-built.
 The fresh pinned build of `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`)
 has the full **18,784 B / 838 fields**, with **763 fields and 139/155 main
 switch destinations** in position. The strict Oracle still rejects the
-field manifest. Do not take the newly exact general ANM factory as a
-context fix: including it still changes the binder and adds two calls.
+field manifest. Keep the separate binary32 snapshots in the nullable
+`0x11B` fallback: its **121 B / six fields** now match, with four ordinary
+improvements and no changes outside that window. All 14 affected exact
+units passed in six contexts. The `0x1C8` narrow Y spill and the `0x1B4`
+higher-rank home remain open.
+[Cold window proof](../.analysis/enemy-dispatch-roi/fallback-cold-proof.log) ·
+[Affected replay](../.analysis/enemy-dispatch-roi/fallback-dependents.log).
 
-For `0x1AB`, `GoptSingleUseCopyPropLegal` blocks the getter-derived values
+Including the exact ANM factory still changes the Dispatch binder and
+adds two calls. For `0x1AB`, `GoptSingleUseCopyPropLegal` blocks the getter-derived values
 from sinking into the gauge argument block. The positioned `0x208` angle
 arm instead sinks the `dy` tree across the `dx` argument. Co-locating the
 real setter is neutral; the `DropGuiCell` control changes widths but leaves
