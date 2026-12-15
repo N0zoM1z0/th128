@@ -19790,6 +19790,32 @@ coupled; keep the current calling convention and binary32 cache.
 [Line/curve caller controls](../.analysis/bullet-ex-g274/volley-caller-cohorts.log) ·
 [Direct edges](../.analysis/bullet-ex-g274/volley-real-edges.log).
 
+#### Both original nested bullet aim callers reserve eight bytes
+
+JP 1.00a / VC10 RTM `/GL`: `ProcessExInstructions` (`0x00409A90`) and
+`StepExMode2` (`0x0040B200`) both reserve eight outgoing bytes before their
+nested call to the aim helper `0x0043C3A0`, pass the point in ECX, write
+`[ESP+4]` before aim and `[ESP]` after it, then call `AddAngles`. The
+`StepExMode2` sites are `0x0040B236/243/24B`; its only direct caller is
+`BulletFrameOwner::Update` at `0x00408926`. Neither of those two owners
+has a local stack realignment prologue; the aim helper itself does. The
+reservation is not peculiar to the aligned EX packet frame or to its
+`command.r - 999.0` offset calculation. This is not proof of what the
+compiler assumed about alignment on entry.
+
+The fresh primary EX build still compares **3,680 B / 85 positioned
+fields / nine ordinary differences**. Saving heading or speed in an
+explicit binary64 snapshot does not reorder the Y/Z loads into place;
+heading adds four differences in the separate relative-X arm, and speed
+also regresses the save window. Aggregate motion and scalar-publication
+controls either grow the owner or alter the outcome in both arms. No
+source or ledger change.
+[Target call windows](../.analysis/bullet-ex-roi/target-nested-aim.txt) ·
+[Direct callers](../.analysis/bullet-ex-roi/target-turn-callers.txt) ·
+[Complete cold comparison](../.analysis/bullet-ex-roi/cold.json) ·
+[Snapshot controls](../.analysis/bullet-ex-roi/saved-motion.log) ·
+[Wide controls](../.analysis/bullet-ex-roi/saved-motion-wide.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to

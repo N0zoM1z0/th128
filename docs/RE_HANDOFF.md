@@ -32,7 +32,23 @@ check the remote separately if publication status matters. The latest
 private Frame/interpolation experiments (`.analysis/enemy-frame-g285/`)
 were **not** applied to source. No build or analyzer job was pending.
 
-## First useful comparison
+## Active focus: Bullet EX
+
+The current pool receipt reproduces **3,680 B / 85 positioned fields /
+nine ordinary differences**. Keep this unit first until it is exact:
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
+```
+
+The original repeats the same `SUB ESP,8` → aim in ECX → `AddAngles`
+argument sequence in `StepExMode2`, which has no local realignment
+prologue. Investigate the shared nested call lowering, not just EX's
+`0x3E4` frame. Further saved-motion scalar snapshots and aggregate copies
+did not resolve the Y/Z scheduling tie.
+[Current evidence](KNOWLEDGE_BASE.md#both-original-nested-bullet-aim-callers-reserve-eight-bytes).
+
+## Enemy Frame resume comparison
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-frame-create-animation
@@ -88,8 +104,8 @@ is retained in Git at `0dd2c87:docs/RE_HANDOFF.md`.
 Compare before rebuilding. At handoff, the Enemy Frame, ANM Update, ECL Run,
 and Player Update primary receipts verified. Dispatch, Card Start, and
 GUI Dialogue primary receipts are stale after `src/AnmVmScript.cpp` changed.
-Bullet EX also predates `src/EnemyExtension.cpp`. The vector, Bullet Frame,
-laser, Ending, and Sweep selectors listed in the
+Bullet EX has since been cold-built and compared against the current inputs.
+The vector, Bullet Frame, laser, Ending, and Sweep selectors listed in the
 [local receipt census](../.analysis/handoff-2026-12-15/receipt-status.log)
 likewise include stale inputs. This does not revoke the last verified
 measurements or establish a regression. Cold-build only the selected stale
