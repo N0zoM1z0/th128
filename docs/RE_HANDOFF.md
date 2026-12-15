@@ -78,13 +78,20 @@ restores its EAX load/push: **816 B / 16 fields** match in place from
 [Joined windows](../.analysis/enemy-frame-roi/raw-id-green-join-proof.log) ·
 [Branch relaxation](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
 
+For the parented loop, use the separate `attachment-live-parent-slot-repeated`
+control: the parent-rooted cursor is recovered, and the rebased **303 B /
+seven-field** body before the manager reload differs only in 15 ESI/EDI
+encoding bytes. Break the heading allocation coupling without losing that
+cursor: the heading read and null clear share the slot through
+`FoldTooCheapDefs`, then allocation folds both back to the frame base and
+rematerializes ESI only on success.
+[Parented and heading evidence](KNOWLEDGE_BASE.md#borrowing-the-manager-and-sampling-the-parent-index-join-heading-and-flash).
+
 The restricted green byte view removes the red-store dependency and keeps
-ESI unbiased; the load now issues too early in EDX (`+0xDF5`, target EAX
-at `+0xE2A`). Work on those channel lifetimes, the first heading LEA before
-the lookup and its `[ESI]` null clear, and the parent-array cursor/ESI child
-in the parented attachment loop. Preserve the
+ESI unbiased; the load issues too early in EDX (`+0xDF5`, target EAX
+at `+0xE2A`). Preserve the
 [six-byte row-header reload](../.analysis/enemy-frame-roi/row-header-reload-proof.log)
-and fix the remaining row/measurement register bytes.
+and fix the remaining channel and row/measurement register differences.
 [Color dependency and image parity](../.analysis/enemy-frame-roi/green-borrow-final-dag.log).
 No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·

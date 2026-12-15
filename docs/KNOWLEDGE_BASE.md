@@ -4779,6 +4779,34 @@ excluding the union of address fields. It is not canonical exact.
 [Window and full-image diagnostics](../.analysis/enemy-frame-roi/heading-parent-join-proof.log) ·
 [Branch estimates and trace parity](../.analysis/enemy-frame-roi/heading-parent-flash-width.log).
 
+In VC10 RTM `/GL` on the later JP v1.00a green/ID join, the heading
+lookup load and null clear still use the same virtual slot as the resolver
+at `FoldTooCheapDefs` exit. By allocation exit, both memory operands use
+`this + 0xE0` and the ESI LEA is in the successful-lookup block. The target
+uses `this + 0xE0` for the read, but ESI for the clear.
+A restricted null-path alias, a signed-word zero store, and copying an empty
+ID all produce complete parity with the joined image; none changes that
+allocation decision.
+[Slot tuples and trace parity](../.analysis/enemy-frame-roi/heading-null-root-stages-proof.log) ·
+[Allocation trace parity](../.analysis/enemy-frame-roi/heading-entry-color-stages.log).
+
+Retesting `animationParents[i]` (or sampling it only **inside** the
+nonnegative guard) restores the parent-array cursor in the same join.
+Already at `GlobalOptimize` exit this uses the `+0x1E0` root and an
+`-0x100` displacement for the child ID; sampling before the guard instead
+uses an ID-rooted cursor and `+0x100` for the parent. The parent-rooted
+control's rebased **303 B / seven-field** span before the manager reload
+has only **15 ESI/EDI-encoding bytes** different. Both its child-color
+record and the earlier ESI-child control have weight `0x20` and identical
+EAX preferences, but the physical outcomes differ. Inlining the whole
+loop or only its coordinate publication does not change that choice.
+Keep the **4,608 B** parent-rooted control separate: its flash mask branch
+is short, and the joined 4,609 B image is still the better overall control.
+[Two cursor roots](../.analysis/enemy-frame-roi/parented-cursor-tuples.log) ·
+[Rebased spans](../.analysis/enemy-frame-roi/parented-cursor-window-proof.log) ·
+[Child allocation](../.analysis/enemy-frame-roi/parented-child-physical.log) ·
+[Full normalized controls](../.analysis/enemy-frame-roi/parented-boundary-parity.log).
+
 Binding the attachment's `child->flags` by reference **before taking its
 value snapshot** moves the flags load after all three position stores.
 The **327 B / nine-field** rebased attachment span (`+0x8BA` → `+0x8C4`)
