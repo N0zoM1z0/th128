@@ -4863,6 +4863,38 @@ an inlined bound view do not change their respective normalized images.
 [Register diff](../.analysis/enemy-frame-roi/attachment-checked-raw-manager-local-snapshot.pair) ·
 [Allocator trace parity](../.analysis/enemy-frame-roi/checked-child-neighbor-color.log).
 
+#### A shared checked lookup joins both attachment loops but leaves the short mask branch
+
+JP v1.00a / VC10 RTM `/GL`: share `ResolveAnimation` with a live manager
+reference between heading and the attachment lookups. In
+`heading-manager-lookup-reuse-shared-room.repeated`, use its VM result in
+an `&&` predicate with the heading flag. This keeps both parented and raw
+register roles without testing a returned nullable slot. The **322 B /
+nine-field** parented span at `+0x8BA` → `+0x8C4` has only the flash-exit
+displacement byte different. The **409 B / six-field** raw/flash span at
+`+0xA10` → `+0xA20` differs only in six displacements across the mask branch;
+the **401 B / ten-field** continuation at `+0xBAF` → `+0xBBB` matches.
+The **433 B / 16-field** suffix still agrees after rebasing. The owner is
+**4,621 B / 69 positioned**. Unlike the checked-slot control, it still
+folds the first null clear to `[EBX+0xE0]` and adds a second Resolve-site
+LEA. An early-return rendering of the same checked-VM predicate reproduces
+the older **4,608 B** allocation instead of joining the two loops.
+[Rebased spans](../.analysis/enemy-frame-roi/heading-shared-room-repeated-windows.log) ·
+[Allocator trace parity](../.analysis/enemy-frame-roi/heading-manager-branch-trace.log).
+
+The shortened mask JE is **`74 7A`** instead of target **`0F 84 7A 00 00 00`**.
+`EncLengthenBranches` first estimates **122** here, versus **128** in the
+checked-slot control. The first-pass intervals to the label already have
+**the same 27 emitted opcodes and sizes, totaling 122 B** in both links.
+The unequal estimates follow from the preliminary label offsets relative
+to the current branch endpoints, not from a longer set of no-hit HP
+instructions. The raw-loop alignment is seven bytes in this control and
+one in the checked-slot control, an observed layout difference, not yet
+proof of the cause. Leave HP semantics and padding alone; fix the earlier
+heading/loop layout rather than changing the intended no-hit body.
+[Branch estimates](../.analysis/enemy-frame-roi/heading-shared-room-flash-width.log) ·
+[First-pass intervals](../.analysis/enemy-frame-roi/shared-room-flash-lengths.log).
+
 On the **4,609 B** aggregate, a separate rounded X word with **Y/X/Z**
 publication swaps the measurement roles from `(ECX, EAX, EDX)` to
 `(EDX, ECX, EAX)` for X/Y/Z. Target uses `(EDX, EAX, ECX)`.

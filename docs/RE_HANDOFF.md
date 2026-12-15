@@ -85,10 +85,14 @@ the first ESI LEA and `[ESI]` null clear (**32 B / two fields**, only the
 exit displacement differs). Its parent-rooted **303 B / seven-field** loop
 matches when rebased from `+0x8BA` to `+0x8CA`. The later slot test/branch
 and two repeated LEAs add 16 B; the raw cursor and manager then use swapped
-registers. A raw-branch manager snapshot fixes those raw roles but reverses
-ESI/EDI in the parented loop, so do not take it as a join. Eliminate the
-heading extras without losing the early slot or the parented loop's roles.
-[Checked-slot evidence](KNOWLEDGE_BASE.md#returning-the-checked-slot-recovers-the-heading-entry-and-parented-loop).
+registers. The [shared checked-VM control](../.analysis/enemy-frame-roi/heading-manager-lookup-reuse-shared-room.repeated.cpp)
+restores **both** loop roles: the rebased **322 B / nine-field** parented
+span has only the flash-exit displacement wrong, and both raw/flash spans
+agree apart from branches crossing the mask. The no-hit body has identical
+first-pass opcode sizes in both controls; the short/long JE tracks the
+preliminary label and endpoint offsets. Use the VM control for the loops
+and the slot control for the early LEA and null clear.
+[Joined loops and relaxation](KNOWLEDGE_BASE.md#a-shared-checked-lookup-joins-both-attachment-loops-but-leaves-the-short-mask-branch).
 
 For color, compare the [unbiased post-increment control](../.analysis/enemy-frame-roi/mesh-local-phase-join-post.guard-colors.cpp)
 against the [in-place red-gap aggregate](../.analysis/enemy-frame-roi/mesh-color-output-borrows-r.signed.ref-gap-r.cpp)
