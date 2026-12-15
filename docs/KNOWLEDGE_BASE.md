@@ -4866,6 +4866,32 @@ base but adds a `SHR`, so it does not fix the later green schedule.
 [Full private comparison and controls](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log) ·
 [Mesh-header DAG and full parity](../.analysis/enemy-frame-roi/mesh-entry-dimensions-dag.log).
 
+#### Snapshotting rectangle X separately recovers the rectangle call window
+
+For JP TH12.8 v1.00a, VC10 RTM `/GL`, copy the exact X word before
+publishing the rectangle vector's Y, X and Z. In the private
+`rectangle-copy-cache-x` control, C2 schedules Y's load first but retains
+X in EAX across Y publication; the X store then precedes the Z load and
+both Z operations precede the extent spill and receiver move. The rebased
+**193 B / five-field** rectangle window (`+0xC37` → `+0xC3D`) matches. A
+Y/X/Z series of direct copies instead leaves the Z load before the X
+store; a whole vector copy interposes the extent spill before the Z store.
+The PreEncode trace has a Z-load predecessor from the X store in the X-word
+control, and the receiver move now depends on the Z store. Both traced
+relinks retain full normalized parity with their separate private images.
+
+This shape keeps the `0x54` frame and **4,609 B / 107 positioned** but
+perturbs the later measured-component register allocation. Switching the
+measured publication to Y/X/Z or X/Z/Y reduces that **147 B** window to
+four remaining register bytes without losing the rectangle or timer
+windows. The separate `flash-inactive-flags.rectangle.phase-x-first`
+control matches the **401 B / ten-field** window from after the short mask
+branch through the first mesh guard except for two exit displacements.
+It is still **4,615 B / 69 positioned**; the mask branch is still short.
+Keep these as controls, not as replacements for the maintained source.
+[Window comparisons](../.analysis/enemy-frame-roi/rectangle-joined-proof.log) ·
+[Rectangle scheduler and trace parity](../.analysis/enemy-frame-roi/rectangle-snapshot-dag-cache-x.log).
+
 Binding separate mutable RGB byte references before writing makes the blue
 read follow green publication in the final scheduler. The packed green read
 still depends on the red store in **both** C2 graphs, whereas the target

@@ -72,6 +72,13 @@ starts at the earlier width lookup, and the split is triggered while coloring
 [`flash-inactive-flags.phase-x-first`](../.analysis/enemy-frame-roi/flash-inactive-flags.phase-x-first.cpp)
 control matches the **130 B / one-field** no-hit body after the mask branch.
 The branch itself stays short (`74 7A`); keep this 4,615 B control separate.
+Snapshotting the rectangle X word before publishing Y/X/Z matches its
+rebased **193 B / five-field** span. The flash/rectangle join stays at
+4,615 B; from after its mask branch through the first mesh guard,
+**401 B / ten fields** differ only in two exit displacements. The separate
+4,609 B rectangle join perturbs measured-lane registers; Y/X/Z or X/Z/Y
+publication leaves four bytes in that span. Preserve both private controls.
+[Rectangle and flash comparisons](../.analysis/enemy-frame-roi/rectangle-joined-proof.log).
 The [mesh-header view and measured copies](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log)
 restore the column-test order at `0x54` and match the **147 B / one-field**
 measured-radius span. The row-header reload is still missing, and the
