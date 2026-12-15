@@ -4892,6 +4892,30 @@ Keep these as controls, not as replacements for the maintained source.
 [Window comparisons](../.analysis/enemy-frame-roi/rectangle-joined-proof.log) ·
 [Rectangle scheduler and trace parity](../.analysis/enemy-frame-roi/rectangle-snapshot-dag-cache-x.log).
 
+#### Borrowing the frame's mesh slot restores the live row-header reload
+
+In the JP v1.00a VC10 RTM `/GL` rectangle control, read `rows` through a
+`__restrict` pointer to the frame's **mesh pointer member**, not just a
+qualified view of the mesh header. A read-only restricted owner view gives
+the same image. Without this distinction, by pre-address optimization C2
+reuses the post-rectangle mesh pointer in the first row test. The member
+view keeps a different pointer root and emits the target's six-byte reload
+at the column backedge destination. The rebased **24 B** row gate and
+**30 B** row latch each differ by two register-encoding bytes; the entire
+**27 B** column latch matches, including its backward displacement.
+
+Changing only the row gate restores the reload but leaves two column-latch
+bytes; changing only the row latch does not restore the reload. Moving the
+row counter into the entered arm incorrectly moves its zero store beyond
+the guard. Copying the snapshot pointer or borrowing the dimension fields
+themselves produced full parity with the no-reload control. The member
+view joins the rectangle at **4,615 B** and the no-hit flash plus rectangle
+at **4,621 B**, both with frame `0x54`. The short mask branch and heading
+layout remain unresolved; neither join is the canonical owner.
+[Rebased gate/latch comparisons](../.analysis/enemy-frame-roi/row-header-reload-proof.log) ·
+[Early tuples](../.analysis/enemy-frame-roi/row-header-tuples.log) ·
+[Trace parity](../.analysis/enemy-frame-roi/row-header-owner-stages.log).
+
 Binding separate mutable RGB byte references before writing makes the blue
 read follow green publication in the final scheduler. The packed green read
 still depends on the red store in **both** C2 graphs, whereas the target

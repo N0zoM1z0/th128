@@ -77,11 +77,16 @@ rebased **193 B / five-field** span. The flash/rectangle join stays at
 4,615 B; from after its mask branch through the first mesh guard,
 **401 B / ten fields** differ only in two exit displacements. The separate
 4,609 B rectangle join perturbs measured-lane registers; Y/X/Z or X/Z/Y
-publication leaves four bytes in that span. Preserve both private controls.
+publication leaves four bytes in that span.
 [Rectangle and flash comparisons](../.analysis/enemy-frame-roi/rectangle-joined-proof.log).
+Borrowing the frame's mesh pointer member for row reads restores the six-byte
+row-header reload and the entire **27 B** rebased column latch. The row gate
+and latch each have two register-byte differences. The private
+[`mesh-measured-xzy.row-view.flash.word`](../.analysis/enemy-frame-roi/mesh-measured-xzy.row-view.flash.word.cpp)
+joins those changes at **4,621 B / 69 positioned**; do not treat this as an
+in-place match. [Reload and latch proof](../.analysis/enemy-frame-roi/row-header-reload-proof.log).
 The [mesh-header view and measured copies](../.analysis/enemy-frame-roi/mesh-disjoint-entry-proof.log)
-restore the column-test order at `0x54` and match the **147 B / one-field**
-measured-radius span. The row-header reload is still missing, and the
+restore the column-test order at `0x54`. The
 [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
 follows the red store. No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
