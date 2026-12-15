@@ -4815,6 +4815,20 @@ The column latch still differs; reversing the comparison worsens it, and
 an equivalent explicit gate regenerates the same candidate.
 [Latch and timer comparison](../.analysis/enemy-frame-roi/mesh-latch-proof.log).
 
+The shared translated center adds three `FSTP` predecessors to the first
+column compare at PreEncode, keeping it at candidate `+0xD32`. A dedicated,
+non-address-taken translated vector removes those edges without changing the
+compare's weight (`0x809000`). The compare moves to `+0xD06`, matching target
+`+0xD00` after rebasing. The **64 B / three-field** entry window then has
+four stack-displacement differences and one branch-displacement difference,
+but the whole frame grows from
+`0x54` to `0x64`. Independent scalar lanes and separating the radius and
+rectangle inputs do not recover the frame; a typed union view keeps the
+shared center's late compare. Retain the 0x54-frame baseline.
+[Shared-center DAG](../.analysis/enemy-frame-roi/mesh-entry-dag.log) ·
+[Dedicated-center DAG](../.analysis/enemy-frame-roi/mesh-entry-dedicated-dag.log) ·
+[Rebased entry comparison](../.analysis/enemy-frame-roi/mesh-center-schedule-proof.log).
+
 Binding separate mutable RGB byte references before writing makes the blue
 read follow green publication in the final scheduler. The packed green read
 still depends on the red store in **both** C2 graphs, whereas the target

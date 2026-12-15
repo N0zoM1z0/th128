@@ -72,7 +72,9 @@ starts at the earlier width lookup, and the split is triggered while coloring
 [HP-view control](../.analysis/enemy-frame-roi/flash-eligibility-proof.log)
 restores the first no-hit retest but not the second or the long mask branch.
 The [packed green read](../.analysis/enemy-frame-roi/color-dag.log) still
-follows the red store. No private link grants exact credit.
+follows the red store. A [dedicated translated center](../.analysis/enemy-frame-roi/mesh-center-schedule-proof.log)
+restores the rebased column-test order but grows the frame to `0x64`.
+No private link grants exact credit.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
