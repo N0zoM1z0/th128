@@ -33776,6 +33776,16 @@ credit for `ExecuteScript`.
 [Scoped replay](../.analysis/gui-dialog-g276/route-replay-end.log) ·
 [Peer comparisons](../.analysis/gui-dialog-g276/route-peer-final.log).
 
+Combining this change with the private menu-tail factory control puts
+`0x15` at `+0x135E`. Its 206 B prefix has all 12 fields positioned and
+only nine differences, all displacements to the latch, normal advance
+and ranked-route entries. The whole diagnostic reaches **6,204 B /
+267 of 322 positioned fields / 34 of 44 destinations**, but fails
+exhaustive field replay. The replay-end peer is still **355/342 B**,
+so this is not a replacement for the maintained caller graph.
+[Combined layout](../.analysis/gui-dialog-g276/menu-factory-route.log) ·
+[Prefix and peer](../.analysis/gui-dialog-g276/menu-factory-route-proof.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the
