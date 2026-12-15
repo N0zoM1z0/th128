@@ -9,10 +9,10 @@ present status; later findings supersede earlier hypotheses.
 
 Find older experiments by owner name, target address or opcode. Use
 [historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase summaries.
-Older scratch PE/PDB/object files may be in `.analysis/archive/` even when
-nearby logs and MAPs are still live. See [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
-for the member inventories and extraction instructions. Private evidence is
-not tracked in Git.
+Historical artifact paths record where the observations came from; many of
+those scratch outputs have been pruned. The [handoff](RE_HANDOFF.md#storage-and-recovery)
+covers current controls and how to rebuild a selected canonical context.
+Private evidence is not tracked in Git.
 
 ## The player volume loop uses the shared motion owner
 
@@ -4905,8 +4905,8 @@ heading layout naturally; don't add padding or alter HP logic.
 
 A read-only signature scan of **751** existing private links found no case
 joining the heading body with the parented loop, or the two attachment
-loops with the long mask. This is a search over the retained images, not a
-whole-owner comparison or an impossibility result. Carrying the checked
+loops with the long mask. This was a search over the images available at
+that checkpoint, not a whole-owner comparison or an impossibility result. Carrying the checked
 slot through the shared lookup still produces the 4,625 B control;
 separate unmasked flag results and inlined visitor forms did not join the
 remaining heading pieces.

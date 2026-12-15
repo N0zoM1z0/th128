@@ -130,6 +130,12 @@ game executables/data, compiler payloads, Ghidra databases, decompiler
 output, credentials or private endpoints. Do not run `git clean -fdx`: it
 deletes the ignored target, prefix and project.
 
+Keep the active scratch inputs, useful findings and the evidence needed for
+the current decision. After recording the findings, delete superseded
+experiment builds and duplicate traces rather than archiving them for
+hypothetical replay. Rebuild a missing canonical context from its recipe
+when needed. Preserve unique source drafts and the private environment.
+
 Create concise local commits after substantive advances using the required
 format `gpt-6.2-sol: <English summary>`. Cold-replay only changed exact units and
 directly affected dependencies; never run a full cold replay for routine

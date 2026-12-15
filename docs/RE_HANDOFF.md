@@ -90,28 +90,25 @@ needed for documentation or for routine owner work.
 
 ## Storage and recovery
 
-**Never use `git clean -fdx`.** The 2026-12-15 relay archived **10,032**
-compiler/linker payloads from selected `build/wip/` cohorts `g250`–`g274`,
-reclaiming **1.04 GiB net**. Enemy Frame and Bullet EX work, newer cohorts,
-canonical `build/match*`, draft sources, receipts, MAPs, and text evidence
-were retained, as were the private target, tools, Wine prefix, and project.
-A MAP left beside archived binaries is not replayable on its own.
+**Never use `git clean -fdx`.** Keep the scratch inputs and comparisons
+needed for the current frontier, not an archive of obsolete verification
+runs. The old `build/wip/` links, bulk compiler traces and retired archives
+were removed. The **14 current Enemy Frame control families** are still in
+`build/wip/enemy-frame-roi/`, with sources and selected proof logs under
+`.analysis/enemy-frame-roi/`. `build/match-linked/` remains a local cache of
+canonical contexts, not the ledger. Drafts, the private target, toolchain,
+Wine prefix and Ghidra project were preserved.
 
-From the repository root, verify and restore only the missing artifact(s)
-needed by your comparison. Restore a complete artifact family for replay,
-not just its PE. Do not overwrite a newer artifact with an old one:
+Old paths in the knowledge base identify where observations came from; their
+absence is not a failed check. To obtain current canonical evidence when an
+artifact family or receipt is missing or stale, rebuild and compare just
+that unit:
 
 ```bash
-bundle=.analysis/handoff-2026-12-15-relay
-archive=.analysis/archive/retired-wip-g250-g274-2026-12-15.tar.zst
-sha256sum -c "$bundle/wip.sha256"
-rg 'anm-update-g266/' "$bundle/wip-members.txt"
-# tar -I zstd -xf "$archive" --keep-old-files -- build/wip/PATH/TO/ARTIFACT
+scripts/repo-python scripts/build-match-unit.py --unit UNIT
+scripts/repo-python scripts/compare-linked-function.py --unit UNIT
 ```
 
-Older archive indexes are in `.analysis/handoff-2026-12-15/` (`g220`–`g249`),
-`.analysis/handoff-2026-12-14/` (`g140`–`g219`), and
-`.analysis/handoff-2026-12-13-transfer/` (selected `g141`–`g154` outputs and
-tuples). Git does not transfer the private archives, target, tools, analyzer
-state, or uncommitted drafts. A handoff to a different checkout needs access
-to the appropriate private files separately; do not add them to Git.
+Git carries the recipes and findings, not private artifacts or drafts. Share
+only the active private inputs needed for a handoff to another checkout; do
+not add them to Git.
