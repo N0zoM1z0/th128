@@ -4717,11 +4717,35 @@ further investigation, not ledger credit.
 [No-hit jump widths](../.analysis/enemy-frame-roi/guarded-flash-tail.log) ·
 [Native lane parity](../.analysis/enemy-frame-roi/guarded-coordinate-parity.log).
 
+On that guarded join, loading the two phases as separate words restores the
+low spill homes, including the velocity temporary and row counter. Loading
+Y before X also recovers the full **80 B / two-field** mesh prelude at
+candidate `+0xC3D` / target `+0xC37`. The frame, extent and field count stay
+**`0x54` / 4,609 B / 107 of 135 positioned**. From `+0x76` up to `+0x86B`,
+**2,037 B / 67 fields** agree except for the branch that skips heading:
+its destination moves from `+0x8BA` to `+0x8C4`.
+[Phase and prefix comparison](../.analysis/enemy-frame-roi/guarded-phase-proof.log) ·
+[Skip destination](../.analysis/enemy-frame-roi/guarded-prefix-branch-proof.log).
+
+In the guarded join, both heading calls initially copy the same virtual
+slot to ESI. They still share it at `FoldTooCheapDefs` exit. The two
+rematerializations are inserted by **`TryToRecalc`**, in
+`UpdateAffectedGlobregs` inside `Color`, before physical-register rewrite.
+Raw slot indexing and reversing the helper's argument order do not keep the
+address live in ESI across the calls.
+[Split live ranges](../.analysis/enemy-frame-roi/heading-final-weights.log) ·
+[Insertion watches and full trace parity](../.analysis/enemy-frame-roi/heading-watch.log).
+
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
 `+0x33` rather than target `+0x6F`. Disjoint input moves it to `+0x42` but
 scatters the position and velocity stores; disjoint destination still uses
-`+0x33`. Copying the two vectors with `memcpy` is neutral.
+`+0x33`. Copying the two vectors with `memcpy` is neutral. The guarded-phase
+schedule has no edge from the copy to the compare. C2 picks the compare
+immediately after the flag `OR`, with weight 8,425,472 against the copy
+nodes' smaller weights. This explains the early issue in this build, not
+why the target places it later.
+[Scheduler edges and picks](../.analysis/enemy-frame-roi/prefix-dag-picks.log) ·
 [Compare timeline](../.analysis/enemy-frame-roi/prefix-phase-order.log) ·
 [Copy span trials](../.analysis/enemy-frame-roi/prefix-spans.log).
 

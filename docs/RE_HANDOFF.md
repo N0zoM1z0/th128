@@ -64,12 +64,13 @@ accounting for the rectangle call's 16 B argument area. Merging the source
 rectangle snapshot into the sample moves it to the candidate's **wrong** home,
 and moving declarations does not change the sample. The repeated slot LEAs
 around `__CIatan2` appear by C2 register-allocation exit; naming the slot
-or moving declarations is not a fix. The best private
-[`guarded-coordinate-copy`](../.analysis/enemy-frame-roi/guarded-coordinate-copy.cpp)
-keeps both vector homes, the `0x54` frame and exact timer suffix in place
-(**4,609 B / 107 of 135 positioned fields**). It permutes the low spills and
-still has ordinary code differences. Investigate its low stack colors and
-no-hit flash exit; do not substitute this private build for the canonical one.
+or moving declarations is not a fix. The private
+[`guarded.word-y-first`](../.analysis/enemy-frame-roi/guarded.word-y-first.cpp)
+restores the low spill and phase homes, keeps both vector homes, and retains
+**4,609 B / 107 of 135 positioned fields**. The prefix differs by the moved
+duration compare and the branch over heading; the heading slot's two LEAs
+are inserted by `TryToRecalc` before physical-register rewrite. Investigate
+that live range and the no-hit flash exit. Keep the maintained baseline.
 [Cold Frame/factory proof](KNOWLEDGE_BASE.md#enemy-frame-shares-its-mesh-scratch-and-matches-the-directional-factory) ·
 [Latest allocation and provider controls](KNOWLEDGE_BASE.md#enemy-frame-scratch-sharing-keeps-the-wrong-stack-home).
 
