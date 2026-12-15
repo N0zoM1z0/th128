@@ -4650,8 +4650,9 @@ identities. It still emits **4,597/4,609 B**. The low spills move four bytes
 up (for example the pair moves from `+0x10` to `+0x14`), and the row counter
 shares an earlier color instead of the late 4-byte color used by the baseline.
 Do not add storage to fill the new hole. Separate phase scalars grow the
-frame back to `0x5C`; the combined measured/ESI-cursor control loses one
-field. None is maintained.
+frame back to `0x5C`. An earlier cursor-join probe omitted the radius-square
+assignment and is invalid; the initialized column join emits **4,622 B**
+with all field identities. None is maintained.
 [Color membership, offsets and full trace parity](../.analysis/enemy-frame-roi/stack-class-proof.log) ·
 [Trace parity](../.analysis/enemy-frame-roi/stack-members.log) ·
 [Column-square comparison](../.analysis/enemy-frame-roi/scratch-array-radial-input.r2-column.pair).
@@ -4698,6 +4699,23 @@ first guard reaches **4,609 B / 85 of 135 positioned fields** and puts the
 adopt width alone.
 [Sound and suffix audit](../.analysis/enemy-frame-roi/flash-rebase.log) ·
 [Field-based predicates](../.analysis/enemy-frame-roi/words.pair).
+
+**Best private join: 4,609 B, 107/135 positioned fields.** Guard the row
+loop before computing the square, keep the unbiased vertex cursor and
+copy the measured difference to the mutable vector. Apply the field-based
+spell predicates only to hit sound, leaving the no-hit flash gate alone.
+The `0x54` frame, `+0x38/+0x50` vector homes and timer suffix are preserved;
+ESI now also feeds all three pan calls. The rebased 134 B sound window has
+only the three jumps to the flash exit left. The no-hit `JZ` at target
+`+0xBA9` is 6 B even with a `0x7A` span; the positive tick control emits a
+2 B jump for that span. Even excluding the union of candidate and target
+address-field bytes, the private join differs in 1,202 bytes. Local float
+lane arithmetic, `memcpy` of the measured aggregate and casts only at the
+existing API boundary reproduce that private image exactly. Use it for
+further investigation, not ledger credit.
+[Guard and cursor joins](../.analysis/enemy-frame-roi/guarded-sound-proof.log) ·
+[No-hit jump widths](../.analysis/enemy-frame-roi/guarded-flash-tail.log) ·
+[Native lane parity](../.analysis/enemy-frame-roi/guarded-coordinate-parity.log).
 
 The `relativePolar.duration` compare still follows the motion copy at C2
 allocation exit and PreEncode entry. PreEncode places it at candidate
