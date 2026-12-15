@@ -35,18 +35,22 @@ were **not** applied to source. No build or analyzer job was pending.
 ## Active focus: Bullet EX
 
 The current pool receipt reproduces **3,680 B / 85 positioned fields /
-nine ordinary differences**. Keep this unit first until it is exact:
+four ordinary differences**, all in the saved-position Y/Z loads. Keep
+this unit first until it is exact:
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit bullet-ex-process-commands
 ```
 
-The original repeats the same `SUB ESP,8` → aim in ECX → `AddAngles`
-argument sequence in `StepExMode2`, which has no local realignment
-prologue. Investigate the shared nested call lowering, not just EX's
-`0x3E4` frame. Further saved-motion scalar snapshots and aggregate copies
-did not resolve the Y/Z scheduling tie.
-[Current evidence](KNOWLEDGE_BASE.md#both-original-nested-bullet-aim-callers-reserve-eight-bytes).
+Keep the separate player-X snapshot in `Ow7AngleFromPointToPlayer`: it
+recovers ECX at all five EX calls without losing the positioned
+`SUB ESP,8` before the nested call. In `0x800000` the correct registers
+already exist by allocation exit; scheduling still issues X/Z/Y instead
+of X/Y/Z. A paired XY snapshot with Y published first fixes the loads,
+but permutes the following Y store, speed load and cursor increment.
+Keep the relative-X window while reconciling these two schedules.
+[Aim proof](KNOWLEDGE_BASE.md#a-player-x-snapshot-restores-all-five-ex-aim-handoffs) ·
+[Saved-motion trace](KNOWLEDGE_BASE.md#the-saved-position-registers-are-already-right-before-scheduling).
 
 ## Enemy Frame resume comparison
 

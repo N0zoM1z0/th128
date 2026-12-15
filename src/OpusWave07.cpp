@@ -35,12 +35,13 @@ float Ow7Player::AngleToPoint(const Ow7Vec2 *point) {
 }
 
 float __fastcall Ow7AngleFromPointToPlayer(const Ow7Vec2 *point) {
-    float dx = g_Ow7Player->pos.x - point->x;
-    float dy = g_Ow7Player->pos.y - point->y;
-    if (dy == 0.0f && dx == 0.0f) {
+    const Ow7Player &player = *g_Ow7Player;
+    const float playerX = player.pos.x;
+    const float dx = playerX - point->x;
+    const float dy = player.pos.y - point->y;
+    if (dy == 0.0f && dx == 0.0f)
         return 1.5707964f;
-    }
-    double angle = atan2((double)dy, (double)dx);
+    const double angle = atan2((double)dy, (double)dx);
     return (float)angle;
 }
 

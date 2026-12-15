@@ -19816,6 +19816,58 @@ source or ledger change.
 [Snapshot controls](../.analysis/bullet-ex-roi/saved-motion.log) ·
 [Wide controls](../.analysis/bullet-ex-roi/saved-motion-wide.log).
 
+#### A player X snapshot restores all five EX aim handoffs
+
+JP 1.00a / VC10 RTM `/GL`: read the player's binary32 X coordinate into a
+scalar before subtracting the point, with both completed deltas still
+computed before the zero test. The complete primary `BulletExProcessor`
+link retains **3,680 B and all 85 positioned fields**. All five aim
+preparations now use ECX and the nested `SUB ESP,8` is still at `+0xA42`.
+Only the four ordinary bytes at `+0xC4C/+0xC4D/+0xC54/+0xC55` remain
+(the saved-position Y/Z load permutation). The same source in the
+canonical aim context retains its original **108 B / three fields**;
+this does not require a new calling convention or address escape.
+
+Deferring the X delta across the Y zero test alone also preserves the
+reservation but uses EDX for the point instead of EAX. Snapshotting the
+player's X in that variant gets ECX but changes the aim body; the aim
+owner rejects its extent. The retained eager-delta variant is the one
+that preserves the canonical aim owner. Its private pool provider is
+101 B, not an additional exact aim owner.
+[Complete EX cold comparison](../.analysis/bullet-ex-roi/aim-maintained-ex.json) ·
+[Delayed delta](../.analysis/bullet-ex-roi/aim-delta.log) ·
+[Eager delta](../.analysis/bullet-ex-roi/aim-delta-eager.log) ·
+[Cold exact aim comparison](../.analysis/bullet-ex-roi/early-ow7-angle-point-to-player.json) ·
+[Scoped cold replay: 22 exact units](../.analysis/bullet-ex-roi/aim-exact-scope.log).
+
+The read-only C2 DAG trace on this four-byte baseline and the whole-vector
+bit snapshot finds the same **8/7/7** X/Y/Z static scores. Each load has
+its weight-one edge to its own store; the listed edges to the other
+stores carry weight zero. At issue selection, Y and Z also tie on the
+weighted score (46,080) and the resource class. The ready list breaks
+that tie by the smaller pre-schedule ordinal: Z/Y are 4/6 in the
+maintained build and 6/5 in the snapshot. The snapshot gets X/Y/Z issue
+order but changes allocation to EAX/ECX/EDX and reverses the earlier
+relative-X add. Both trace links reproduce their full 3,680 B owners,
+85 fields and both tables. Further source-local declaration layouts
+still trade load order against allocation; numeric-lane snapshots grow
+the owner, and opaque byte-object snapshots are neutral.
+[DAG parity](../.analysis/bullet-ex-roi/motion-dag-parity.log) ·
+[Issue selection and parity](../.analysis/bullet-ex-roi/motion-pick-parity.log) ·
+[Representation controls](../.analysis/bullet-ex-roi/save-representation.log) ·
+[Declaration layouts](../.analysis/bullet-ex-roi/save-layout.log).
+
+The paired XY snapshot with Y published before speed is a distinct useful
+control. It matches all three loads **with the right registers** and
+preserves the prefix through the heading store (`+0xC43..+0xC6D`). The
+next three operations are permuted: Y store → speed load → cursor increment,
+versus cursor increment → speed load → Y store. The owner keeps its size,
+85 fields and the relative-X window but has 11 differences. Sampling speed
+as a float gets the desired tail order and then spills; sampling as a
+double loses the correct load order. The maintained source still has four
+differences. [Complete diagnostics](../.analysis/bullet-ex-roi/save-plane.log) ·
+[Instruction windows](../.analysis/bullet-ex-roi/save-plane-windows.log).
+
 ### A real unresolved-reference edge restores ECX but still loses the EX stack reservation
 
 JP 1.00a, VC10 RTM: the fresh Ghidra xref query sees 16 direct calls to
