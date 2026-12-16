@@ -34278,6 +34278,52 @@ controls or treat a moved field alone as an ABI proof.
 [Real writer control](../.analysis/enemy-dispatch-roi/direction-real-writer.log) ·
 [Indicator control](../.analysis/enemy-dispatch-roi/after-screen-remaining.log).
 
+#### The private Dispatch link closes two animation lanes and the script sum
+
+JP TH128 v1.00a, pinned VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+use `ReadMotionFloat` for the final read in the angle (`0x115`) and scale
+(`0x116`) cases. These windows now match **73 B / three fields** and
+**103 B / four fields**, respectively. The paired source form restores
+Y/Z order in `0x13C/13D` by widening the sampled deltas at the add, not
+at the getter, and preserves the curve's fixed X order by widening its
+offset. The complete balanced owner differs from the preceding private
+link at **18 ordinary bytes, all toward target**, with the same 838
+bindings and both tables. Converting all angle/scale/offset getters at
+once also closes `0x117`, but loses 13 ordinary bytes in `0x110` and
+regresses laser arms; keep the two-lane form. In the maintained context,
+the translation trials still regress the previously matching `0x104`
+SIB, even when `0x13C/13D` matches. No maintained source was changed.
+[Balanced whole-owner proof](../.analysis/enemy-dispatch-roi/animation-lane-balanced-proof.log) ·
+[Lane isolation](../.analysis/enemy-dispatch-roi/animation-lane-deltas.log) ·
+[Maintained-context controls](../.analysis/enemy-dispatch-roi/canonical-translation-precision.log).
+
+Calling the underlying `ReadEnemyIntArg` directly in the adjusted
+script argument closes `0x112` (**97 B / five fields**), including the
+SIB for `EAX + ECX + 5`. Using the inline overload in the same expression
+keeps the reversed SIB. Swapping the source order of the two real
+enemy-effect factory parameters to script-first preserves the bodies
+(**201 B / 11 fields** and **225 B / 14 fields**) and the `0x111` caller
+(**191 B / 12 fields**). This recovers seven ordinary bytes in `0x107`
+with no new residuals; four remain. The combined owner has **41 ordinary
+residual bytes** outside the union of reviewed field ranges. Both tables
+and **837/838 field positions** remain in place. The only unpositioned
+field is the manager load in `0x10D`.
+[Adjustment and overload controls](../.analysis/enemy-dispatch-roi/direction-adjust-order.log) ·
+[Combined provider and owner proof](../.analysis/enemy-dispatch-roi/animation-effect-adjust-proof.log).
+
+Read-only C2 traces confirm that the three scalar request values in the
+manager-first and script-first `0x10D` controls all have allocator weight
+`4`. The two leading values exchange color records when their input
+read order exchanges; the index keeps its record. These traces reproduce
+the complete respective Dispatch images. Rearranging a staged record's
+member declarations while leaving the actual reads alone keeps the bad
+75 B manager-first output. Reindexing the publication slot or qualifying
+the slot getter does not recover the field either. The missing EDX
+load is not a final scheduling or member-layout problem in these
+controls; seek a source shape that changes the true live ranges.
+[Color records and parity](../.analysis/enemy-dispatch-roi/direction-color-summary.log) ·
+[Staged member controls](../.analysis/enemy-dispatch-roi/direction-creation-order.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination

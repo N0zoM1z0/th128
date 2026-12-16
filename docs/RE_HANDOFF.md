@@ -68,18 +68,21 @@ cold contexts.
 [Affected replay](../.analysis/enemy-dispatch-roi/gauge-cold-dependents.log) ·
 [Getter finding](KNOWLEDGE_BASE.md#direct-nested-getters-recover-the-dispatch-gauge-and-panned-sound).
 
-The best private link now positions **837/838 fields and 155/155 main
-destinations**. Direct nested getters plus the verified 79 B screen
-factory recover `0x1A1` in place (**55 B / four fields**); the 119 B motion
-arm `0x13C/13D` now matches too. The sole unpositioned field is the
-`0x10D` manager load. The request experiment places that load first but
-uses EAX instead of EDX, shortening the arm by one byte. Allocation
-traces distinguish that failure from final scheduling. Keep the matching
-windows and resolve the remaining ordinary bytes before adopting any
-private context or making shared API changes.
-[Whole private comparison](../.analysis/enemy-dispatch-roi/screen-after-gauge-translate-proof.log) ·
-[Remaining offsets](../.analysis/enemy-dispatch-roi/after-screen-remaining.log) ·
-[Screen and manager findings](KNOWLEDGE_BASE.md#the-real-screen-factory-and-direct-getters-close-0x1a1).
+The best private link positions **837/838 fields and 155/155 main
+destinations**, with **41 ordinary residual bytes**. It preserves
+`0x103`, `0x110`, `0x1A1` and `0x13C/13D` and now matches `0x115`
+(**73 B / three fields**), `0x116` (**103 B / four**) and `0x112`
+(**97 B / five**). Script-first formals preserve both enemy-effect
+factory bodies and leave only four ordinary bytes in `0x107`. The sole
+unpositioned field is still the `0x10D` manager load. The request
+experiment puts it first but allocates it to EAX rather than EDX. The
+allocator shows tied input weights; changing member declaration order
+without changing read order is neutral. Do not adopt the private source
+or link context as an exact unit. The next scoped proof is
+`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --effects`.
+[Complete private proof and offsets](../.analysis/enemy-dispatch-roi/animation-effect-adjust-proof.log) ·
+[Allocation tie](../.analysis/enemy-dispatch-roi/direction-color-summary.log) ·
+[Lane and effect findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-two-animation-lanes-and-the-script-sum).
 
 ## Other units and scoped replay
 
