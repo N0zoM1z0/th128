@@ -1770,6 +1770,27 @@ layout until a complete source shape addresses these constraints.
 [Projected loop](../.analysis/anm-update-roi/normalize-decl-loop-projection.log) ·
 [Parent branch sweep](../.analysis/anm-update-roi/arc-parent-branch.log).
 
+The three excess bytes come from the **earlier wait alignment**, not
+from pessimistic sizes for the x87 parent operations. On entry to
+`EncLengthenBranches`, the wait label is estimated at `+0x120` from
+`+0x118` (eight bytes). The first sweep aligns it from `+0x13B` to
+`+0x140` (five bytes) without subtracting three from its forward-label
+adjustment. The live parent tuples already total **126 B**; their stale
+destination still includes those three bytes. Restoring the missing arc
+entry alignment can affect the same sweep, so recheck the parent branch
+with any alignment fix before changing the parent stores or wait loop.
+[Initial offsets](../.analysis/anm-update-roi/arc-parent-initial-positions.log) ·
+[Live widths and relaxed padding](../.analysis/anm-update-roi/arc-parent-pad-bias.log).
+
+An initialization-only first traversal iteration does not preserve the
+needed mark after peeling. The inverted two-phase control reduces to
+the ordinary unaligned two-gate layout, while the surviving priming
+loop controls mark a header that still dispatches on traversal state.
+Grouping the real ring and arc bodies in one inlined const or mutable
+receiver also does not put a mark on the initializer.
+[Peeling trace and full comparison](../.analysis/anm-update-roi/arc-prepare-peeling.log) ·
+[Inlined stage controls](../.analysis/anm-update-roi/geometry-inlined-stage-owners.log).
+
 **The two remaining script scratch differences come from different
 allocation phases.** A diagnostic scan of 226 retained candidates reads
 the actual dispatch entries (`opcode + 1`). None selects EDX for the
