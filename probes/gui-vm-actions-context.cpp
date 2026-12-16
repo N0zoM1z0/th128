@@ -8,5 +8,5 @@ extern "C" unsigned int __stdcall GuiVmActionsProbe(
     row->CreateRowVm();
     player->ReplacePlayerVm(index);
     AnmHelpers::DeleteVmByIdPtr(id);
-    return resource->CreateVm(position, script, state, flags).id;
+    return resource->CreateVmByScript(script, position, state, flags).id;
 }

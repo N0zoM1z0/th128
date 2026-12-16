@@ -90,17 +90,17 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
     card->flags &= ~0x80U;
     card->activeFrameCount = 1;
     {
-        const AnmId created = CardAsciiResource()->CreateVm(0, 1, 23, 0);
+        const AnmId created = CardAsciiResource()->CreateVmByScript(1, 0, 23, 0);
         card->vmIds[0] = created;
     }
     AnmResource *supervisorResource = *reinterpret_cast<AnmResource **>(
         reinterpret_cast<unsigned char *>(&g_Supervisor) + 0x590);
     {
-        const AnmId created = supervisorResource->CreateVm(0, 0x4A, 23, 0);
+        const AnmId created = supervisorResource->CreateVmByScript(0x4A, 0, 23, 0);
         card->vmIds[1] = created;
     }
     {
-        const AnmId created = CardAsciiResource()->CreateVm(0, 2, 23, 0);
+        const AnmId created = CardAsciiResource()->CreateVmByScript(2, 0, 23, 0);
         card->vmIds[2] = created;
     }
 
@@ -124,7 +124,7 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
         0x00FFFFFF, 0, 0, 0, name);
     g_SoundManager.PlaySfx(0x22);
     {
-        const AnmId created = g_CardEffectResources->resource->CreateVm(0, 0x9E, 23, 0);
+        const AnmId created = g_CardEffectResources->resource->CreateVmByScript(0x9E, 0, 23, 0);
         card->positionVmId = created;
     }
     AnmManager *manager = g_AnmManager;
@@ -164,44 +164,44 @@ void __stdcall CardInfActions::Start(int cardIndex, const char *name, int durati
 clampBonus:
     if (card->initialBonus >= 100000000)
         card->initialBonus = 99999999;
-    g_CardEffectResources->resource->CreateVm(0, 0xA8, 23, 0);
+    g_CardEffectResources->resource->CreateVmByScript(0xA8, 0, 23, 0);
     if (g_CurrentReplayStage != 16)
     {
-        const AnmId created = card->resource->CreateVm(0, 0, 23, 0);
+        const AnmId created = card->resource->CreateVmByScript(0, 0, 23, 0);
         card->auxiliaryVmId = created;
     }
     else
     {
-        const AnmId created = CardActorResources()->resource->CreateVm(0, 0x12, 23, 0);
+        const AnmId created = CardActorResources()->resource->CreateVmByScript(0x12, 0, 23, 0);
         card->auxiliaryVmId = created;
     }
 
     switch (g_CurrentReplayStage)
     {
     case 4: case 6: case 12:
-        CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
+        CardActorResources()->resource->CreateVmByScript(0x0B, 0, 23, 0);
         return;
     case 1: case 9: case 14:
-        CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
+        CardActorResources()->resource->CreateVmByScript(0x0B, 0, 23, 0);
         break;
     case 2: case 7: case 11:
-        CardActorResources()->resource->CreateVm(0, 0x0B, 23, 0);
+        CardActorResources()->resource->CreateVmByScript(0x0B, 0, 23, 0);
         break;
     case 3: case 5: case 8: case 10: case 13: case 15:
         if ((cardIndex >= 20 && cardIndex <= 23) ||
             (unsigned int)cardIndex - 216U <= 3)
-            CardActorResources()->resource->CreateVm(0, 0x24, 23, 0);
+            CardActorResources()->resource->CreateVmByScript(0x24, 0, 23, 0);
         else if ((cardIndex >= 100 && cardIndex <= 103) ||
             (unsigned int)cardIndex - 180U <= 3)
-            CardActorResources()->resource->CreateVm(0, 0x25, 23, 0);
+            CardActorResources()->resource->CreateVmByScript(0x25, 0, 23, 0);
         else if ((cardIndex >= 56 && cardIndex <= 59) ||
             (unsigned int)cardIndex - 136U <= 3)
-            CardActorResources()->resource->CreateVm(0, 0x26, 23, 0);
+            CardActorResources()->resource->CreateVmByScript(0x26, 0, 23, 0);
         else
-            CardActorResources()->resource->CreateVm(0, 0x27, 23, 0);
+            CardActorResources()->resource->CreateVmByScript(0x27, 0, 23, 0);
         break;
     case 16:
-        CardActorResources()->resource->CreateVm(0, 0x11, 23, 0);
+        CardActorResources()->resource->CreateVmByScript(0x11, 0, 23, 0);
         break;
     }
 }

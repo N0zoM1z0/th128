@@ -179,7 +179,7 @@ AnmResource::BindVmAtPosition
 AnmResource::BindVmScript
 AnmResource::CacheExternalTexture
 AnmResource::CreateUiVm
-AnmResource::CreateVm
+AnmResource::CreateVmByScript
 AnmResource::FinalizeNextEntry
 AnmResource::Release
 AnmResource::SetSprite

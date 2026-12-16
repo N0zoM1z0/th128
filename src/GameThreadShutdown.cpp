@@ -53,7 +53,7 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
         MotherAsciiState *ascii = g_MotherAsciiState;
         AnmId &pauseVm = ascii->pauseVm;
         if (pauseVm.id == 0) {
-            AnmId created = ascii->resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&position), 22, 23, 0);
+            AnmId created = ascii->resource->CreateVmByScript(22, reinterpret_cast<const ZunVec3 *>(&position), 23, 0);
             pauseVm = created;
         }
         if (g_StartupGame.unknown058 == g_StartupGame.stage)

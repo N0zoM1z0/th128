@@ -1910,7 +1910,7 @@ AnmVm::RegisterWorldVmAtHead,0x00466DE0,function
 AnmVm::RegisterUiVmAtTail,0x00466E60,function
 AnmVm::RegisterUiVmAtHead,0x00466EE0,function
 AnmManager::CleanupVm,0x00466F60,function
-AnmResource::CreateVm,0x004670B0,function
+AnmResource::CreateVmByScript,0x004670B0,function
 AnmResource::SpawnChildVm,0x00467220,function
 AnmResource::SpawnChildVmAtPosition,0x00467330,function
 AnmManager::GetVmById,0x00467420,function

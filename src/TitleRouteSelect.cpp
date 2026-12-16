@@ -68,7 +68,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
     {
         if (title->header.id == 0)
         {
-            AnmId header = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
+            AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
             title->header = header;
         }
         const int selected = g_TitleLastRoute / 2;
@@ -82,12 +82,12 @@ int UpdateTitleMode8(TitleFrameView *owner)
 
         g_AnmManager->StopVmById(title->choice, 1);
         title->choice.id = 0;
-        AnmId choice = title->menuAnm->CreateVm(NULL, 130, 23, 0);
+        AnmId choice = title->menuAnm->CreateVmByScript(130, NULL, 23, 0);
         title->choice = choice;
         ShowChoice(title);
-        AnmId routeFrame = title->menuAnm->CreateVm(NULL, 113, 23, 0);
+        AnmId routeFrame = title->menuAnm->CreateVmByScript(113, NULL, 23, 0);
         title->routeFrame = routeFrame;
-        AnmId display = title->menuAnm->CreateVm(NULL, 210, 23, 0);
+        AnmId display = title->menuAnm->CreateVmByScript(210, NULL, 23, 0);
         title->routeDisplay = display;
         SetStep(title, 1);
         RefreshTitleRouteDisplay(childVms);

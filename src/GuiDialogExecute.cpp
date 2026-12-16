@@ -404,12 +404,12 @@ int GuiDialogScriptState::ExecuteScript() {
             g_AnmManager->StopVmById(dialog.vmIds[8], 3);
             break;
         case 0x03: {
-            const AnmId portrait = g_GuiStageState->resource->CreateVm(NULL, 54, 23, 0);
+            const AnmId portrait = g_GuiStageState->resource->CreateVmByScript(54, NULL, 23, 0);
             dialog.vmIds[4] = portrait;
             break;
         }
         case 0x01: {
-            const AnmId portrait = g_EnemyFramePlayer->resource->CreateVm(NULL, g_DialogPlayerPortrait, 23, 0);
+            const AnmId portrait = g_EnemyFramePlayer->resource->CreateVmByScript(g_DialogPlayerPortrait, NULL, 23, 0);
             dialog.vmIds[0] = portrait;
             break;
         }
@@ -417,26 +417,26 @@ int GuiDialogScriptState::ExecuteScript() {
             switch (cmd.Int()) {
             case 0: {
                 const int script = g_DialogEnemyPortraits[g_RibGameState.stageNum];
-                const AnmId portrait = PortraitResource()->CreateVm(NULL, script, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(script, NULL, 23, 0);
                 dialog.vmIds[1] = portrait;
                 dialog.unknown1AC = 0;
                 break;
             }
             case 1: {
                 AnmResource *resource = PortraitResource();
-                const AnmId portrait = resource->CreateVm(NULL, 24, 23, 0);
+                const AnmId portrait = resource->CreateVmByScript(24, NULL, 23, 0);
                 dialog.vmIds[1] = portrait;
                 dialog.unknown1AC = 0;
                 break;
             }
             case 2: {
-                const AnmId portrait = PortraitResource()->CreateVm(NULL, 28, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(28, NULL, 23, 0);
                 dialog.vmIds[2] = portrait;
                 dialog.unknown1AC = 1;
                 break;
             }
             case 3: {
-                const AnmId portrait = PortraitResource()->CreateVm(NULL, 32, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(32, NULL, 23, 0);
                 dialog.vmIds[3] = portrait;
                 dialog.unknown1AC = 2;
                 break;
@@ -625,15 +625,15 @@ int GuiDialogScriptState::ExecuteScript() {
             break;
         case 0x13:
             Ow8BgmPlayHeard(1, *reinterpret_cast<const int *>(g_GdCurStageInfo->data + 0x20));
-            g_GuiStageState->rows[0].resource->CreateVm(NULL, 4, 23, 0);
+            g_GuiStageState->rows[0].resource->CreateVmByScript(4, NULL, 23, 0);
             break;
         case 0x14: {
             int scripts[17] = {0, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 16};
             if (dialog.unknown1AC == 0) {
-                const AnmId portrait = PortraitResource()->CreateVm(NULL, scripts[g_RibGameState.stageNum], 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(scripts[g_RibGameState.stageNum], NULL, 23, 0);
                 dialog.vmIds[9] = portrait;
             } else {
-                const AnmId portrait = PortraitResource()->CreateVm(NULL, dialog.unknown1AC + 33, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(dialog.unknown1AC + 33, NULL, 23, 0);
                 dialog.vmIds[9] = portrait;
             }
             break;
@@ -684,7 +684,7 @@ int GuiDialogScriptState::ExecuteScript() {
             break;
         case 0x1E:
             if (g_GtGameThread->isReplay == 0) {
-                const AnmId name = g_GuiStageState->resource->CreateVm(NULL, 0xA9, 23, 0);
+                const AnmId name = g_GuiStageState->resource->CreateVmByScript(0xA9, NULL, 23, 0);
                 dialog.nameVm = name;
                 dialog.unknown070 = 0;
                 SelectChoice(dialog.cursor, 0);

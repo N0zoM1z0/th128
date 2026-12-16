@@ -162,55 +162,55 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         SelectCardCursor(title.page, 0);
         title.page.wraps = 1;
         if (title.header.id == 0) {
-            const AnmId created = g_AsciiStartup->resource->CreateVm(0, 0x18, 23, 0);
+            const AnmId created = g_AsciiStartup->resource->CreateVmByScript(0x18, 0, 23, 0);
             title.header.id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x6D, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x6D, 0, 23, 0);
             title.menuIds[0x6D].id = created.id;
         }
         manager->SetSubStateAndResetTimer(1);
         const int categoryScript = title.category.value + 0x84;
         {
-            const AnmId created = title.menuAnm->CreateVm(0, categoryScript, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(categoryScript, 0, 23, 0);
             title.menuIds[categoryScript].id = created.id;
         }
         if (title.category.value == 6) {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x91, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x91, 0, 23, 0);
             title.menuIds[0x91].id = created.id;
         } else {
             CreateTitleMenuVm(owner, title.filter.value + 0x8D);
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x95, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x95, 0, 23, 0);
             title.menuIds[0x95].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x96, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x96, 0, 23, 0);
             title.menuIds[0x96].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x97, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x97, 0, 23, 0);
             title.menuIds[0x97].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x98, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x98, 0, 23, 0);
             title.menuIds[0x98].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x92, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x92, 0, 23, 0);
             title.menuIds[0x92].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x93, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x93, 0, 23, 0);
             title.menuIds[0x93].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x94, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x94, 0, 23, 0);
             title.menuIds[0x94].id = created.id;
         }
         {
-            const AnmId created = title.menuAnm->CreateVm(0, 0x99, 23, 0);
+            const AnmId created = title.menuAnm->CreateVmByScript(0x99, 0, 23, 0);
             title.menuIds[0x99].id = created.id;
         }
         // Fall through to the entrance timer.
@@ -278,7 +278,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         if (g_Ib1InputStates[0].pressed & 0x80201u) {
             if (page.value == 0) {
                 for (int i = 0; i != 10; ++i) {
-                    const AnmId created = g_GuiDialogResource->CreateVm(0, 0x19 + i, 23, 0);
+                    const AnmId created = g_GuiDialogResource->CreateVmByScript(0x19 + i, 0, 23, 0);
                     title.rows[i].id = created.id;
                 }
             }

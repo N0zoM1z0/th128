@@ -2,6 +2,7 @@
 
 // Keep the established dynamic factory caller live as well as the five
 // original call sites below, so LTCG retains the target factory ABI.
+#pragma comment(linker, "/include:_GuiVmActionsProbe@36")
 #pragma comment(linker, "/include:_ScreenEffectFactoryProbe@16")
 
 namespace th128 {

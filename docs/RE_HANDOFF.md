@@ -24,48 +24,25 @@ and the untracked `src/` and `probes/` drafts. The maintained ECL caller is
 this worktree. Stage explicit paths. Local checkpoints and remote publication
 are separate.
 
-## Open frontier: `enemy-extension-dispatch`
+## Exact checkpoint: `enemy-extension-dispatch`
 
 `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
-is **not exact**. The cold maintained build reproduces the full **18,784 B**
-extent and **838** field bindings, with **797** at target offsets and
-**148/155** main switch destinations positioned. The coupled direction and
-motion edits restore the `0x10D` manager DIR32, match `0x114` and `0x13C/13D`,
-and gain **19 ordinary bytes without losses**. In `0x10D` only the jump to
-the one-byte-late `0x103` tail still differs. The `0x104`, `0x1A1` and `0x265`
-arms remain matched. All **14 affected exact units** passed in six contexts;
-strict Dispatch comparison still rejects the exhaustive field manifest.
-[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/dispatcher-maintained-cold-proof.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/dispatcher-maintained-cold-dependents.log).
+matches **18,784 B**, all **838** linked fields and its complete switch tables.
+The [direction replacement](KNOWLEDGE_BASE.md#the-direction-replacement-closes-the-private-dispatch-comparison)
+and `AnmResource::CreateVmByScript` are in the maintained VC10 RTM recipe.
+All **508 affected exact units in 154 contexts** passed serial cold replay;
+current receipts were audited before promoting Dispatch. The independent
+`MotherPauseWave` context was separately restored and verified after a failed
+compile; it is not part of the migration's affected scope.
 
-When working on this unit, compare the maintained receipt first:
+[Strict result](../.analysis/enemy-dispatch-roi/dispatcher-script-first-strict-after-resume.json) ·
+[Actual scope](../.analysis/enemy-dispatch-roi/dispatcher-factory-final-scope.log) ·
+[Replay audit](../.analysis/enemy-dispatch-roi/dispatcher-script-first-resumed-audit.log).
+Recheck the maintained result without compiling:
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
-
-The private rank change is not a drop-in port: the maintained controls fix
-`0x1B4` but regress previously matching bytes.
-[Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
-
-**Separate private link:** the [scoped direction replacement and reused slot pointer](KNOWLEDGE_BASE.md#the-direction-replacement-closes-the-private-dispatch-comparison)
-match all **18,784 B**, **838 fields**, and all switch tables. The private
-image passes the exhaustive replay function but has no maintained receipt.
-Recheck without relinking:
-
-```bash
-scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup dispatcher-match-direction-dispatch-scope-id \
-  --offset-matched --rank-command --x-native --dispatcher-exact
-```
-
-[Private proof](../.analysis/enemy-dispatch-roi/dispatcher-private-exact-proof.log) ·
-[Private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Next,
-verify the zero-difference source against the current support objects with
-[the script-first factory](KNOWLEDGE_BASE.md#direct-script-first-animation-calls-need-no-compatibility-wrapper)
-and no compatibility overload, then integrate and cold-replay the actual
-changed header and caller closure. Do not promote Dispatch from the warm
-private result.
 
 ## Recent exact checkpoints
 

@@ -118,9 +118,9 @@ struct AnmResource
     AnmId SpawnChildVmAtPosition(int scriptIndex, AnmVm *parent);
     void BindVmScript(AnmVm *vm, int scriptIndex);
     void BindVmAtPosition(AnmVm *vm, int scriptIndex, const ZunVec3 *position);
-    AnmId CreateVm(
-        const ZunVec3 *position,
+    AnmId CreateVmByScript(
         int scriptIndex,
+        const ZunVec3 *position,
         int initialState,
         unsigned int flags);
 };

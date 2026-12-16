@@ -41,7 +41,7 @@ int StartBombEffect(BombState *state)
 {
     state->radius = 32.0f;
     state->duration = 10.0f;
-    state->effectId = static_cast<AnmResource *>(g_EnemyMgrMini->field65DDC)->CreateVm(0, 36, 23, 0);
+    state->effectId = static_cast<AnmResource *>(g_EnemyMgrMini->field65DDC)->CreateVmByScript(36, 0, 23, 0);
     SetBombProtection(200);
     BombActorCounterView *counter = g_BombActorCounter;
     ++counter->count;

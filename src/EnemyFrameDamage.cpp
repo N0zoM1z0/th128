@@ -102,12 +102,12 @@ int DamageShot::CollectHit(const IbVec2 *minimum, const IbVec2 *maximum,
         const float oldDepth = AnmHelpers::ResolveVmIdPtr(&animation)->unknown02C;
         AnmHelpers::DeleteVmByIdPtr(&animation);
         if (definition->type == 3 && g_BombInfMini->active != 0) {
-            animation = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer)->resource->CreateVm(
-                NULL, definition->script + 6, 23, 0);
+            animation = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer)->resource->CreateVmByScript(
+                definition->script + 6, NULL, 23, 0);
             amount += damage / 3;
         } else {
-            animation = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer)->resource->CreateVm(
-                NULL, definition->script + 5, 23, 0);
+            animation = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer)->resource->CreateVmByScript(
+                definition->script + 5, NULL, 23, 0);
         }
         AnmVm *vm = AnmHelpers::ResolveVmIdPtr(&animation);
         vm->flags |= 4U;

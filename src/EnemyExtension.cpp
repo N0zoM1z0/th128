@@ -48,8 +48,8 @@ void ResetTransitionTimer(void *owner);                        // 0x00406F80
 // without joined native definitions.
 namespace th128 {
 struct EnemyEffectResource : AnmResource {
-    AnmId CreateSpatialEffect(const CoreFloat3 *point, int script);
-    AnmId CreateScreenEffect(const CoreFloat3 *point, int script);
+    AnmId CreateSpatialEffect(int script, const CoreFloat3 *point);
+    AnmId CreateScreenEffect(int script, const CoreFloat3 *point);
 };
 struct EnemyExtensionNode {
     EnemyExtensionActor *actor;
@@ -326,6 +326,21 @@ __forceinline void SetDirectionAnimationBinding(EnemyExtensionData &enemy, int i
     enemy.boundAnimationResource = index;
 }
 
+struct EnemyAnimationReplacement
+{
+    int script;
+    int slot;
+};
+
+static __forceinline EnemyAnimationReplacement DecodeAnimationReplacement(EnemyExtensionData &owner)
+{
+    const int slot = ReadEnemyIntArg(0, &owner);
+    const int script = ReadEnemyIntArg(1, &owner);
+    AnmHelpers::DeleteVmByIdPtr(&owner.animations[slot]);
+    const EnemyAnimationReplacement replacement = {script, slot};
+    return replacement;
+}
+
 __forceinline PlayerOptionResource *GetEnemyAnimationResource(int file)
 {
     return g_EnemyExtensionManager->animationResources[file];
@@ -369,7 +384,7 @@ __forceinline void WrappedMotionAngle(CoreMotionState *motion, float angle)
 }
 } // namespace
 
-__declspec(noinline) AnmId EnemyEffectResource::CreateScreenEffect(const CoreFloat3 *point, int script)
+__declspec(noinline) AnmId EnemyEffectResource::CreateScreenEffect(int script, const CoreFloat3 *point)
 {
     g_Supervisor.EnterCriticalSection(9);
     ++activeVmCount;
@@ -391,7 +406,7 @@ __declspec(noinline) AnmId EnemyEffectResource::CreateScreenEffect(const CoreFlo
     return id;
 }
 
-__declspec(noinline) AnmId EnemyEffectResource::CreateSpatialEffect(const CoreFloat3 *point, int script)
+__declspec(noinline) AnmId EnemyEffectResource::CreateSpatialEffect(int script, const CoreFloat3 *point)
 {
     g_Supervisor.EnterCriticalSection(9);
     ++activeVmCount;
@@ -964,6 +979,7 @@ __declspec(noinline) int EnemyExtensionData::Dispatch()
     int animationSlot;
     AnmId *selectedAnimation;
     int rankIntegerResult;
+    float decodedFloat;
     switch (instruction->opcode)
     {
 case 0x109:
@@ -1108,17 +1124,16 @@ case 0x217:
 }
 case 0x103:
 {
-    animationSlot = ReadEnemyIntArg(0, this);
-    const int script = ReadEnemyIntArg(1, this);
-    selectedAnimation = &animations[animationSlot];
-    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
-    if (script < 0)
+    const EnemyAnimationReplacement replacement = DecodeAnimationReplacement(*this);
+    const int animationSlot = replacement.slot;
+    if (replacement.script < 0)
         break;
 
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
     const int enemyLayer = layer;
+    const int initialState = enemyLayer + 7;
     const int animationScript = ReadEnemyIntArg(1, this);
-    animations[animationSlot] = resource->CreateIndicatorVm(animationScript, enemyLayer + 7);
+    animations[animationSlot] = resource->CreateIndicatorVm(animationScript, initialState);
     if (animationSlot == 0)
     {
         boundAnimationScript = ReadEnemyIntArg(1, this);
@@ -1131,11 +1146,11 @@ case 0x115:
 {
     const int slot = ReadEnemyIntArg(0, this);
     AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&animations[slot]);
-    const float angle = vm->activeContext->GetFloatArg(1);
+    decodedFloat = ReadMotionFloat(*vm, 1);
     if (animation != 0)
     {
         animation->flags |= 4U;
-        animation->unknown02C = angle;
+        animation->unknown02C = decodedFloat;
     }
     break;
 }
@@ -1143,8 +1158,8 @@ case 0x116:
 {
     const int slot = ReadEnemyIntArg(0, this);
     AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&animations[slot]);
-    const float x = vm->activeContext->GetFloatArg(1);
-    const float y = vm->activeContext->GetFloatArg(2);
+    const float x = ReadMotionFloat(*vm, 1);
+    const float y = ReadMotionFloat(*vm, 2);
     if (animation != 0)
     {
         animation->flags |= 8U;
@@ -1156,8 +1171,8 @@ case 0x116:
 case 0x117:
 {
     const int slot = ReadEnemyIntArg(0, this);
-    animationOffsets[slot].x = vm->activeContext->GetFloatArg(1);
-    animationOffsets[slot].y = vm->activeContext->GetFloatArg(2);
+    animationOffsets[slot].x = ReadMotionFloat(*vm, 1);
+    animationOffsets[slot].y = ReadMotionFloat(*vm, 2);
     animationOffsets[slot].z = 0.0f;
     break;
 }
@@ -1175,12 +1190,12 @@ case 0x107:
     if (!(flags & 0x08000000U))
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
-        resource->CreateSpatialEffect(&current.pos, ReadEnemyIntArg(1, this));
+        resource->CreateSpatialEffect(ReadEnemyIntArg(1, this), &current.pos);
     }
     else
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
-        resource->CreateScreenEffect(&current.pos, ReadEnemyIntArg(1, this));
+        resource->CreateScreenEffect(ReadEnemyIntArg(1, this), &current.pos);
     }
     break;
 case 0x110:
@@ -1192,7 +1207,8 @@ case 0x110:
     else
     {
         AnmResource *resource = g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)];
-        const AnmId result = resource->CreateVm(reinterpret_cast<const ZunVec3 *>(&current.pos), ReadEnemyIntArg(1, this), 9, 0);
+        const int script = ReadEnemyIntArg(1, this);
+        resource->CreateVmByScript(script, reinterpret_cast<const ZunVec3 *>(&current.pos), 9, 0);
     }
     break;
 case 0x108:
@@ -1209,13 +1225,13 @@ case 0x111:
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
         worldPosition = &current.pos;
-        id = resource->CreateSpatialEffect(worldPosition, ReadEnemyIntArg(1, this));
+        id = resource->CreateSpatialEffect(ReadEnemyIntArg(1, this), worldPosition);
     }
     else
     {
         EnemyEffectResource *resource = reinterpret_cast<EnemyEffectResource *>(g_EnemyExtensionManager->animationResources[ReadEnemyIntArg(0, this)]);
         worldPosition = &current.pos;
-        id = resource->CreateScreenEffect(worldPosition, ReadEnemyIntArg(1, this));
+        id = resource->CreateScreenEffect(ReadEnemyIntArg(1, this), worldPosition);
     }
     AnmVm *animation = AnmHelpers::ResolveVmIdPtr(&id);
     const ZunVec3 *position = reinterpret_cast<const ZunVec3 *>(worldPosition);
@@ -1270,9 +1286,10 @@ case 0x114:
 case 0x10d:
 {
     const int slot = ReadEnemyIntArg(0, this);
-    AnmHelpers::DeleteVmByIdPtr(&animations[slot]);
+    selectedAnimation = &animations[slot];
+    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
     PlayerOptionResource *resource = GetEnemyAnimationResource(animationResourceIndex);
-    animations[slot] = resource->CreateIndicatorVm(directionScript + 5, 8);
+    *selectedAnimation = resource->CreateIndicatorVm(directionScript + 5, 8);
     FinishEnemyAnimation(this, slot);
     break;
 }
@@ -1799,10 +1816,7 @@ case 0x1ab:
     const int hpSnapshot = hp.field04;
     const EnemyFrameData *const args = Args(this);
     const int gauge = ReadEnemyIntArg(2, this);
-    // Call the underlying getters directly so VC10 passes the ratio before
-    // reading the column. Either read can consume an ECL stack operand.
-    DropGuiMini::SetEntry(bossSlot, th128::ReadEnemyIntArg(args, 0),
-        th128::ReadEnemyFloatArg(args, 1) / hpSnapshot, gauge);
+    DropGuiMini::SetEntry(bossSlot, th128::ReadEnemyIntArg(args, 0), th128::ReadEnemyFloatArg(args, 1) / hpSnapshot, gauge);
     break;
 }
 case 0x211:
@@ -1926,14 +1940,14 @@ case 0x1b4:
     const float easy = ReadEnemyFloatArg(1, this);
     const float normal = ReadEnemyFloatArg(2, this);
     const float hard = ReadEnemyFloatArg(3, this);
-    const float higher = ReadEnemyFloatArg(4, this);
+    decodedFloat = ReadEnemyFloatArg(4, this);
     switch (g_RibGameState.rank)
     {
     case 0: *ReadEnemyFloatArgPtr(0, this) = easy; break;
     case 1: *ReadEnemyFloatArgPtr(0, this) = normal; break;
     case 2: *ReadEnemyFloatArgPtr(0, this) = hard; break;
     case 3:
-    case 4: *ReadEnemyFloatArgPtr(0, this) = higher; break;
+    case 4: *ReadEnemyFloatArgPtr(0, this) = decodedFloat; break;
     }
     break;
 }

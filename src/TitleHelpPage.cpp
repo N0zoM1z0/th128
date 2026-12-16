@@ -45,7 +45,7 @@ int UpdateTitleMode16(TitleFrameView *owner)
     case 0:
     {
         HelpInf::Create();
-        AnmId header = title->menuAnm->CreateVm(NULL, 107, 23, 0);
+        AnmId header = title->menuAnm->CreateVmByScript(107, NULL, 23, 0);
         title->helpHeader = header;
         title->step = 1;
         ResetHelpPageTimer(title->timer);

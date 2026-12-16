@@ -125,7 +125,7 @@ FoundVm:
         vm->flags |= 4u;
     }
     if (definition->kind == 2)
-        shot->secondaryVm = CurrentPlayer()->resource->CreateVm(0, 8, 23, 0);
+        shot->secondaryVm = CurrentPlayer()->resource->CreateVmByScript(8, 0, 23, 0);
     else
         shot->secondaryVm.id = 0;
     if (definition->onStart != 0) {

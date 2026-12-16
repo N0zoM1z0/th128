@@ -6,5 +6,5 @@ extern "C" void __stdcall SceneMeshPeerProbe(th128::SceneMeshPeerView *mesh,
     int scriptIndex, int initialState, unsigned int flags, AnmVm **resolved)
 {
     *meshVm = mesh->CreateOverlayVm(rows);
-    *resolved = g_AnmManager->GetVmById(resource->CreateVm(position, scriptIndex, initialState, flags));
+    *resolved = g_AnmManager->GetVmById(resource->CreateVmByScript(scriptIndex, position, initialState, flags));
 }

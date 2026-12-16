@@ -34810,6 +34810,21 @@ findings are from the JP TH128 link.
 [Whole-owner proof](../.analysis/enemy-dispatch-roi/dispatcher-private-exact-proof.log) ·
 [Private exhaustive replay](../.analysis/enemy-dispatch-roi/dispatcher-private-replay.log).
 
+The maintained `enemy-extension-dispatch` recipe now also passes its strict
+receipt-bound cold comparison: **18,784 B / 838 fields / zero differences**.
+It uses the script-first `AnmResource::CreateVmByScript`, real GUI factory
+callers and the normal-COFF ANM update wrapper. Four arguments alone do not
+identify this factory: `Amw2AnmResource` and `MpwAnmResource` have independent
+position-first views. Their probes and the `MpwSupervisor` loading calls
+retain those declarations. The restored `MotherPauseWave` context passes
+both exact comparisons and is outside the migration scope. Dispatch is exact
+in the ledger after serial cold replay and current-receipt verification of
+all **508 affected exact units in 154 contexts**. The factory's new source
+name is `AnmResource::CreateVmByScript`; the target address and 364 B extent
+are unchanged. [Maintained strict proof](../.analysis/enemy-dispatch-roi/dispatcher-script-first-strict-after-resume.json) ·
+[Scoped audit](../.analysis/enemy-dispatch-roi/dispatcher-script-first-resumed-audit.log) ·
+[MotherPauseWave restore](../.analysis/enemy-dispatch-roi/dispatcher-mpw-restore.log).
+
 Avoiding the shared header change with a free function is not equivalent:
 all three tested argument orders give **384 B / 22 fields**, instead of the
 member's **364 B / 18 fields**. Conversely, keeping the position-first

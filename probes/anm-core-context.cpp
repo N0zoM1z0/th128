@@ -75,6 +75,6 @@ extern "C" void __stdcall AnmCoreProbe(
     tmpRes.Release();
     r1->Release();
     r2->Release();
-    *id1 = r1->CreateVm(pos, slot, 0, 1).id;
-    *id2 = r2->CreateVm(0, slot + 1, -1, 4).id;
+    *id1 = r1->CreateVmByScript(slot, pos, 0, 1).id;
+    *id2 = r2->CreateVmByScript(slot + 1, 0, -1, 4).id;
 }

@@ -20,7 +20,7 @@ int __fastcall SceneMeshDrawCallback(SceneMeshVm *vm) {
 }
 
 AnmId SceneScriptMesh::CreateVm(int rows) {
-    AnmId id = g_SceneMeshResource->CreateVm(NULL, 82, 29, 0);
+    AnmId id = g_SceneMeshResource->CreateVmByScript(82, NULL, 29, 0);
     AnmVm *vm = ResolveSceneMeshVm(id);
     vm->extraData = malloc(rows * 2 * sizeof(EndMeshVert));
     if (rows > 2) {

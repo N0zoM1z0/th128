@@ -10,7 +10,7 @@ void __stdcall EnsurePauseVm(float x, float y) {
     position.z = 0.0f;
     MotherAsciiState *ascii = g_MotherAsciiState;
     if (ascii->pauseVm.id == 0) {
-        AnmId created = ascii->resource->CreateVm(&position, 22, 23, 0);
+        AnmId created = ascii->resource->CreateVmByScript(22, &position, 23, 0);
         ascii->pauseVm = created;
     }
 }

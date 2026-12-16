@@ -6,14 +6,14 @@ namespace th128 {
 inline void EnsureMotherPauseVm(MotherAsciiState *ascii, const ZunVec3 *position) {
     AnmId *slot = &ascii->pauseVm;
     if (slot->id == 0) {
-        AnmId created = ascii->resource->CreateVm(position, 22, 23, 0);
+        AnmId created = ascii->resource->CreateVmByScript(22, position, 23, 0);
         *slot = created;
     }
 }
 
 int MotherDrawState::Draw() {
     if (stateA == 1) {
-        AnmId created = resource->CreateVm(NULL, 0, 23, 0);
+        AnmId created = resource->CreateVmByScript(0, NULL, 23, 0);
         vm = created;
         ++stateA;
     }

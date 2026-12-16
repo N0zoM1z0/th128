@@ -4,11 +4,11 @@ namespace th128 {
 void LoadingScreenStartupView::Start(const ZunVec3 &position)
 {
     if (state == 0) {
-        AnmId createdA = resource->CreateVm(0, 0, 23, 0);
+        AnmId createdA = resource->CreateVmByScript(0, 0, 23, 0);
         g_LoadingScreenVms[0].id = createdA.id;
-        AnmId createdB = resource->CreateVm(0, 1, 23, 0);
+        AnmId createdB = resource->CreateVmByScript(1, 0, 23, 0);
         g_LoadingScreenVms[1].id = createdB.id;
-        AnmId createdC = resource->CreateVm(0, 2, 23, 0);
+        AnmId createdC = resource->CreateVmByScript(2, 0, 23, 0);
         g_LoadingScreenVms[2].id = createdC.id;
         state = 1;
 
@@ -29,11 +29,11 @@ void LoadingScreenStartupView::Start(const ZunVec3 &position)
 void LoadingScreenStartupView::StartPeer(const ZunVec3 &position)
 {
     if (state == 0) {
-        AnmId createdA = resource->CreateVm(0, 0, 23, 0);
+        AnmId createdA = resource->CreateVmByScript(0, 0, 23, 0);
         g_LoadingScreenVms[0].id = createdA.id;
-        AnmId createdB = resource->CreateVm(0, 1, 23, 0);
+        AnmId createdB = resource->CreateVmByScript(1, 0, 23, 0);
         g_LoadingScreenVms[1].id = createdB.id;
-        AnmId createdC = resource->CreateVm(0, 2, 23, 0);
+        AnmId createdC = resource->CreateVmByScript(2, 0, 23, 0);
         g_LoadingScreenVms[2].id = createdC.id;
         state = 1;
 

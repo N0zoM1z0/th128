@@ -139,16 +139,16 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
         }
         case 8: {
             AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
-            AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
-                NULL, Argument(state->instruction, 2), 23, 0);
+            AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVmByScript(
+                Argument(state->instruction, 2), NULL, 23, 0);
             state->imageVms[Argument(state->instruction, 0)] = created;
             break;
         }
         case 15: {
             if (g_Difficulty == 1) {
                 AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
-                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
-                    NULL, Argument(state->instruction, 2), 23, 0);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVmByScript(
+                    Argument(state->instruction, 2), NULL, 23, 0);
                 state->imageVms[Argument(state->instruction, 0)] = created;
             }
             break;
@@ -156,8 +156,8 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
         case 16: {
             if (g_Difficulty == 2) {
                 AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
-                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
-                    NULL, Argument(state->instruction, 2), 23, 0);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVmByScript(
+                    Argument(state->instruction, 2), NULL, 23, 0);
                 state->imageVms[Argument(state->instruction, 0)] = created;
             }
             break;
@@ -165,8 +165,8 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
         case 17: {
             if (g_Difficulty == 3) {
                 AnmHelpers::DeleteVmByIdPtr(&state->imageVms[Argument(state->instruction, 0)]);
-                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVm(
-                    NULL, Argument(state->instruction, 2), 23, 0);
+                AnmId created = state->resources[Argument(state->instruction, 1)]->CreateVmByScript(
+                    Argument(state->instruction, 2), NULL, 23, 0);
                 state->imageVms[Argument(state->instruction, 0)] = created;
             }
             break;

@@ -15,7 +15,7 @@ extern "C" void __stdcall EnemyPlayerHitProbe(th128::EnemyFramePlayer *player) {
 
 extern "C" AnmId __stdcall EnemyHitCreateVmProbe(AnmResource *resource,
     const ZunVec3 *position, int script, int state, unsigned int flags) {
-    return resource->CreateVm(position, script, state, flags);
+    return resource->CreateVmByScript(script, position, state, flags);
 }
 
 extern "C" int __stdcall EnemyCollisionRectangleProbe(const CoreFloat3 *position,

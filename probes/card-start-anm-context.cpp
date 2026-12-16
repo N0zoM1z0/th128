@@ -13,5 +13,5 @@ AnmPauseStateView *g_AnmPauseState;
 extern "C" void __stdcall CardStartAnmCreateProbe(AnmResource *resource,
     const ZunVec3 *position, int script, int state, unsigned int flags, AnmId *id)
 {
-    *id = resource->CreateVm(position, script, state, flags);
+    *id = resource->CreateVmByScript(script, position, state, flags);
 }

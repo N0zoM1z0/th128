@@ -27,17 +27,17 @@ GuiDialogObject::GuiDialogObject(const unsigned char *newScript) {
     ResetDialogTimer(&timer02C);
     script = newScript;
 
-    AnmId created5 = g_GuiDialogResource->CreateVm(NULL, 0, 23, 0);
+    AnmId created5 = g_GuiDialogResource->CreateVmByScript(0, NULL, 23, 0);
     vmIds[5] = created5;
-    AnmId created6 = g_GuiDialogResource->CreateVm(NULL, 1, 23, 0);
+    AnmId created6 = g_GuiDialogResource->CreateVmByScript(1, NULL, 23, 0);
     vmIds[6] = created6;
     ResolveDialogVm(&vmIds[5])->unknown4CC[4] = 21;
     ResolveDialogVm(&vmIds[5])->unknown4CC[5] = 21;
     ResolveDialogVm(&vmIds[6])->unknown4CC[4] = 21;
     ResolveDialogVm(&vmIds[6])->unknown4CC[5] = 21;
-    AnmId created7 = g_GuiDialogResource->CreateVm(NULL, 2, 23, 0);
+    AnmId created7 = g_GuiDialogResource->CreateVmByScript(2, NULL, 23, 0);
     vmIds[7] = created7;
-    AnmId created8 = g_GuiDialogResource->CreateVm(NULL, 3, 23, 0);
+    AnmId created8 = g_GuiDialogResource->CreateVmByScript(3, NULL, 23, 0);
     vmIds[8] = created8;
     ResolveDialogVm(&vmIds[7])->unknown4CC[4] = 21;
     ResolveDialogVm(&vmIds[7])->unknown4CC[5] = 21;

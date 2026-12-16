@@ -175,7 +175,7 @@ void EnemyFramePlayer::ApplyCollisionHit() {
     position.x = (float)((double)player->position.x + 128.0 + 192.0);
     position.y = (float)((double)player->position.y + 16.0);
     position.z = player->position.z;
-    const AnmId initial = effects->resource->CreateVm(NULL, 83, 0, 0);
+    const AnmId initial = effects->resource->CreateVmByScript(83, NULL, 0, 0);
     AnmVm *effect = g_AnmManager->GetVmById(initial);
     if (effect != NULL) effect->position = position;
 

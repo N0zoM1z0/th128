@@ -49,7 +49,7 @@ int __stdcall InitializeEndingOwner(EndingOwner *owner) {
     ZunVec3 position = { 480.0f, 392.0f, 0.0f };
     AnmId &guiVm = g_EndingGui->vm;
     if (guiVm.id == 0) {
-        AnmId created = g_EndingGui->resource->CreateVm(&position, 22, 23, 0);
+        AnmId created = g_EndingGui->resource->CreateVmByScript(22, &position, 23, 0);
         guiVm = created;
     }
     unsigned char &cleared = g_EndingProgress->cleared[g_EndingKind];

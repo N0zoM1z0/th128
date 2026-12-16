@@ -78,9 +78,9 @@ void AnmResource::Release()
     }
 }
 
-AnmId AnmResource::CreateVm(
-    const ZunVec3 *position,
+AnmId AnmResource::CreateVmByScript(
     int scriptIndex,
+    const ZunVec3 *position,
     int initialState,
     unsigned int flags)
 {

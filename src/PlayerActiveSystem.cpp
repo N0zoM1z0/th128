@@ -137,7 +137,7 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     if (player->cooldown.current > 0) {
         if (player->indicatorId.id == 0) {
             AnmResource *resource = static_cast<AnmResource *>(g_EnemyMgrMini->field65DDC);
-            player->indicatorId = resource->CreateVm(0, 30, 23, 0);
+            player->indicatorId = resource->CreateVmByScript(30, 0, 23, 0);
         }
     } else {
         if (g_AnmManager->GetVmById(player->indicatorId) != 0)

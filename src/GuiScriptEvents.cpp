@@ -23,7 +23,7 @@ static inline AnmVm *FindEffectChild(AnmId *id, int script) {
 
 void AwardGuiStageBonus() {
     GuiStageState *gui = g_GuiStageState;
-    AnmId created = gui->resource->CreateVm(NULL, 82, 23, 0);
+    AnmId created = gui->resource->CreateVmByScript(82, NULL, 23, 0);
     gui->id58CC = created;
     int bonus = g_GuiStageBonuses[g_RibGameState.stageNum];
     gui->unknown5A38 = bonus;
@@ -43,7 +43,7 @@ void GuiDialogVmState::CreateEffect(int index, float x, float y, float value) {
     position.x = x;
     position.y = y;
     position.z = 0.0f;
-    AnmId created = g_GuiStageState->resource->CreateVm(&position, index + 156, 23, 0);
+    AnmId created = g_GuiStageState->resource->CreateVmByScript(index + 156, &position, 23, 0);
     effectVm = created;
     FindEffectChild(&effectVm, index + 138)->floatVariables[0] = value;
     FindEffectChild(&effectVm, index + 150)->floatVariables[0] = value;

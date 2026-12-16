@@ -14,5 +14,5 @@ extern "C" void __stdcall LoadingScreenStartupProbe(th128::LoadingScreenStartupV
 {
     screen->Start(*position);
     peer->StartPeer(*position);
-    *vm = manager->GetVmById(resource->CreateVm(position, scriptIndex, initialState, flags));
+    *vm = manager->GetVmById(resource->CreateVmByScript(scriptIndex, position, initialState, flags));
 }

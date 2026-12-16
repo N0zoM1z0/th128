@@ -127,8 +127,8 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             cursor->count = 6;
             SelectFirstTrack(*cursor);
             if (title->header.id == 0)
-                title->header = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
-            title->background = title->menuAnm->CreateVm(NULL, 110, 23, 0);
+                title->header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
+            title->background = title->menuAnm->CreateVmByScript(110, NULL, 23, 0);
 
             int count = 0;
             int remaining;
@@ -159,7 +159,7 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             title->firstVisible = 0;
             title->trackCount = count;
             for (int i = 0; i < 8; ++i)
-                title->commentLabels[i] = g_MusicRoomCommentAnm->CreateVm(NULL, 41 + i, 23, 0);
+                title->commentLabels[i] = g_MusicRoomCommentAnm->CreateVmByScript(41 + i, NULL, 23, 0);
             title->nextComment = 0;
             title->currentTrack = 0;
             title->confirmUnheard = 0;
@@ -177,7 +177,7 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             {
                 if (i >= title->trackCount)
                     break;
-                *label = title->menuAnm->CreateVm(NULL, 154 + i, 23, 0);
+                *label = title->menuAnm->CreateVmByScript(154 + i, NULL, 23, 0);
                 AnmVm *vm = g_AnmManager->GetVmById(*label);
                 if (vm == NULL)
                     label->id = 0;

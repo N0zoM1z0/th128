@@ -78,7 +78,7 @@ int UpdateTitleMode4(TitleFrameView *owner)
     {
         title->cursor.count = 7;
         SetCursorValue(title->cursor, 0);
-        AnmId keys = title->menuAnm->CreateVm(NULL, 2, 23, 0);
+        AnmId keys = title->menuAnm->CreateVmByScript(2, NULL, 23, 0);
         title->keys = keys;
         Manager(title)->SetSubStateAndResetTimer(1);
         LoadEditKeys(title);

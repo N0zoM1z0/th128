@@ -7,5 +7,5 @@ extern "C" unsigned int __stdcall TitleDifficultyProbe(AnmResource *resource,
     const ZunVec3 *position, int script, int state, unsigned int flags)
 {
     CbeInit445330();
-    return resource->CreateVm(position, script, state, flags).id;
+    return resource->CreateVmByScript(script, position, state, flags).id;
 }

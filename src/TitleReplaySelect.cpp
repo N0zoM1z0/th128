@@ -101,10 +101,10 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
 
         if (title->anmIds[0xD6].id == 0)
         {
-            AnmId header = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
+            AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
             title->anmIds[0xD6] = header;
         }
-        AnmId panel = title->menuAnm->CreateVm(NULL, 0x6C, 23, 0);
+        AnmId panel = title->menuAnm->CreateVmByScript(0x6C, NULL, 23, 0);
         title->anmIds[0x6C] = panel;
         SetStep(title, 1);
         memset(title->slots, 0, sizeof(title->slots));

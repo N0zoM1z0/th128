@@ -247,19 +247,19 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 if (gui.rings[i].shown > gui.rings[i].target)
                     gui.rings[i].shown = gui.rings[i].target;
                 if (!gui.rings[i].initialized) {
-                    AnmId fillId = gui.resource->CreateVm(NULL, 0xA2, 23, 0);
+                    AnmId fillId = gui.resource->CreateVmByScript(0xA2, NULL, 23, 0);
                     gui.rings[i].ids[0] = fillId;
-                    AnmId innerId = gui.resource->CreateVm(NULL, 0xA3, 23, 0);
+                    AnmId innerId = gui.resource->CreateVmByScript(0xA3, NULL, 23, 0);
                     gui.rings[i].ids[1] = innerId;
-                    AnmId outerId = gui.resource->CreateVm(NULL, 0xA4, 23, 0);
+                    AnmId outerId = gui.resource->CreateVmByScript(0xA4, NULL, 23, 0);
                     gui.rings[i].ids[2] = outerId;
-                    AnmId marker0 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    AnmId marker0 = gui.resource->CreateVmByScript(0xA5, NULL, 23, 0);
                     gui.rings[i].ids[3] = marker0;
-                    AnmId marker1 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    AnmId marker1 = gui.resource->CreateVmByScript(0xA5, NULL, 23, 0);
                     gui.rings[i].ids[4] = marker1;
-                    AnmId marker2 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    AnmId marker2 = gui.resource->CreateVmByScript(0xA5, NULL, 23, 0);
                     gui.rings[i].ids[5] = marker2;
-                    AnmId marker3 = gui.resource->CreateVm(NULL, 0xA5, 23, 0);
+                    AnmId marker3 = gui.resource->CreateVmByScript(0xA5, NULL, 23, 0);
                     gui.rings[i].ids[6] = marker3;
                     gui.rings[i].initialized = 1;
                 }

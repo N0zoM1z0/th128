@@ -83,7 +83,7 @@ static __forceinline void RebuildMainOption(PlayerStageResetState &player, int i
     const int &dy = offset->y;
     const PlayerOptionFixedPosition current = {player.position.x + offset->x, dy + player.position.y};
     PublishMainOptionPositions(player.options[i].position, player.options[i].previousPosition, current);
-    AnmId id = player.resource->CreateVm(NULL, Script, 12, 0);
+    AnmId id = player.resource->CreateVmByScript(Script, NULL, 12, 0);
     player.options[i].primaryVm = id;
 }
 
@@ -157,7 +157,7 @@ void PlayerStageResetState::RebuildOptions() {
             current.x += position.x;
             current.y += position.y;
             PublishMainOptionPositions(options[i].position, options[i].previousPosition, current);
-            AnmId id = resource->CreateVm(NULL, 11, 12, 0);
+            AnmId id = resource->CreateVmByScript(11, NULL, 12, 0);
             options[i].primaryVm = id;
             break;
         }

@@ -60,7 +60,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
     case 0:
         if (title->header.id == 0)
         {
-            AnmId header = g_AsciiStartup->resource->CreateVm(NULL, 24, 23, 0);
+            AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
             title->header = header;
         }
         title->cursor.count = 4;
@@ -68,12 +68,12 @@ int UpdateTitleMode5(TitleFrameView *owner)
         g_AnmManager->StopVmById(title->choice, 1);
         title->choice.id = 0;
         {
-            AnmId choice = title->menuAnm->CreateVm(NULL, 129, 23, 0);
+            AnmId choice = title->menuAnm->CreateVmByScript(129, NULL, 23, 0);
             title->choice = choice;
         }
         ShowChoice(title);
         {
-            AnmId frame = title->menuAnm->CreateVm(NULL, 105, 23, 0);
+            AnmId frame = title->menuAnm->CreateVmByScript(105, NULL, 23, 0);
             title->frame = frame;
         }
         Manager(title)->SetSubStateAndResetTimer(1);

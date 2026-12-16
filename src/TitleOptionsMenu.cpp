@@ -68,7 +68,7 @@ int UpdateTitleMode3(TitleFrameView *owner)
     {
         title->cursor.count = 5;
         SetCursorValue(title->cursor, 0);
-        AnmId options = title->menuAnm->CreateVm(NULL, 1, 23, 0);
+        AnmId options = title->menuAnm->CreateVmByScript(1, NULL, 23, 0);
         title->options = options;
         UpdateVolume(title);
         Manager(title)->SetSubStateAndResetTimer(1);

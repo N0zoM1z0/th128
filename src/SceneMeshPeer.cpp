@@ -15,7 +15,7 @@ static inline AnmVm *ResolveOverlayVm(AnmId &id)
 
 AnmId SceneMeshPeerView::CreateOverlayVm(int rows)
 {
-    AnmId id = g_SceneMeshResource->CreateVm(0, 85, 30, 0);
+    AnmId id = g_SceneMeshResource->CreateVmByScript(85, 0, 30, 0);
     AnmVm *vm = ResolveOverlayVm(id);
     vm->extraData = malloc(rows * 2 * sizeof(EndMeshVert));
     vm->flags = (vm->flags & 0xECFFFFFFU) | 0x0C000000U;

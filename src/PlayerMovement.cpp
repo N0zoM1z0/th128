@@ -68,7 +68,7 @@ int PlayerUpdateState::MoveFromInput() {
     int vx, vy;
     if (focused) {
         if (effectId.id == 0)
-            effectId = g_CardEffectResources->resource->CreateVm(0, 0x50, 12, 0);
+            effectId = g_CardEffectResources->resource->CreateVmByScript(0x50, 0, 12, 0);
         vx = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.x;
         vy = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.y;
     } else {
