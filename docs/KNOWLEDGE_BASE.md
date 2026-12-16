@@ -1063,6 +1063,34 @@ path. The provenance of the *target* arc initializer mark remains open.
 [Pass snapshots](../.analysis/anm-update-roi/ring-mark-late-flow.log) ·
 [Retarget and deletion with full comparison](../.analysis/anm-update-roi/ring-mark-retarget.log).
 
+### Entering the ANM arc loop through its seed preserves the missing alignment
+
+JP 1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): have modes
+13/14 enter the do-loop directly at its one-time seed. Unlike a test
+at the top of every iteration, this lets C2 mark the real initializer.
+The read-only trace follows the same C2 label from `LgFindLoops` to
+encoding at `+0x3028`, where the short jump and six-byte alignment fill
+lead to `+0x3030`. The backedge in the final machine code re-enters the
+pair body, not the seed. The arc alignment also restores the target's
+short parent-null branch; no parent stores or wait bytes had to change.
+
+Place the cursor acquisition beside the segment conversion and assign
+`remaining` only after testing the fresh vertex count. The latter
+restores all 14 changed bytes of the positive-count setup. The cold and
+warm images agree over **13,604 B**, all **460** field identities, and
+both complete **116 + 4** tables. Strict comparison now reaches byte
+comparison and reports **38 ordinary differences**: four interpreter
+bytes, and 34 geometry bytes from the EBX/ESI role exchange. The mode-9
+ring body, hold/rewind, and callback epilogue stay in place. This advances
+the maintained frontier, not the exact ledger. The affected replay
+passes 192 exact comparisons in 75 contexts (three profiles), and three
+frontier peers retain same-support byte and field parity. The older
+unaligned variants below remain useful as allocation controls only.
+[Scoped replay audit](../.analysis/anm-update-roi/arc-prime-replay-audit.log) ·
+[Cold proof](../.analysis/anm-update-roi/arc-prime-cold-proof.log) ·
+[C2 mark and full relink parity](../.analysis/anm-update-roi/arc-prime-after-test-align.log) ·
+[Strict comparison](../.analysis/anm-update-roi/arc-prime-strict.log).
+
 ### The ANM opcode plateau depends on C2's local register cursor
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a

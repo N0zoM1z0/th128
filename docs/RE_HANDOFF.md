@@ -26,10 +26,10 @@ from remote state.
 ## ANM Update: next reconstruction frontier
 
 `anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
-`src/AnmVmScript.cpp`. The cold owner is **13,604 B / 460 fields**, with
-**457/460** fields and all **116 + 4** table destinations at their target
-offsets. The strict comparison below still fails on three displaced arc
-fields, not a stale receipt. `transition-step-int` in the same context passes.
+`src/AnmVmScript.cpp`. The cold owner is **13,604 B** with all **460/460**
+fields and **116 + 4** table destinations at their target offsets. The
+strict comparison still reports **38 ordinary byte differences**.
+`transition-step-int` in the same context passes.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
@@ -59,18 +59,17 @@ byte at `+0x32CB`.
 
 Two problems remain:
 
-- **Arc entry and registers.** Stock still exchanges the EBX/ESI cursor
-  and tint in the pair loop. A private split-setup control with a visible
-  `NormalizeAngle` memory summary positions **459/460** fields and all
-  **249 B** of the pair loop. It is not adoptable: a spill/reload covers
-  the missing aligned entry at `+0x3030`, and the null-parent branch stays
-  near because of a three-byte overestimate from wait padding. Revealing
-  the leaf to LTCG without a declaration attribute also changes ring Y's
-  x87 order. Find the source of the arc alignment mark first, then recheck
-  the parent branch and the early count/cursor lifetimes. Do not change
-  the verified wait or ring body to shorten the arc.
-  [Split-setup evidence](../.analysis/anm-update-roi/arc-merge-prefix-offset-read-proof.log) ·
-  [Branch sizing](../.analysis/anm-update-roi/arc-merge-prefix-pad-bias.log).
+- **Arc registers.** Entering the do-loop through its one-time seed
+  preserves the arc alignment mark, giving the target entry at `+0x3030`
+  and the target short null-parent branch. Read the vertex buffer beside
+  the segment conversion and publish the countdown after its positive
+  guard. Keep this layout: the remaining 34 geometry differences are the
+  EBX/ESI role exchange (mode, count, cursor and tint), not a field or
+  table problem. Making `NormalizeAngle` visible to the allocator can
+  swap the desired roles but loses the entry mark in this control. Seek
+  the original live ranges without changing the fixed arc and ring layout.
+  [Cold/warm proof](../.analysis/anm-update-roi/arc-prime-cold-proof.log) ·
+  [Alignment trace](../.analysis/anm-update-roi/arc-prime-after-test-align.log).
 - **Script scratch registers.** 107's byte mode is allocated locally, after
   60's; 93's 32-bit mode is chosen globally, with equal costs for ECX, EDX,
   and EBX. A pointer-to-member control gives 60 and 107 the desired ECX,
