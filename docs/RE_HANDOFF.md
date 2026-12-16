@@ -30,12 +30,13 @@ are separate.
 is **not exact**. The last cold maintained build reproduced the full
 **18,784 B** extent and **838** field bindings, with **793** at target offsets
 and **148/155** main switch destinations positioned. The strict comparison
-rejected the exhaustive field manifest. The maintained `0x1C8` change at
-`93433ee` gained 16 ordinary bytes, four in `0x1C8` and twelve in `0x13C/13D`,
-with no losses. All 14 affected exact units in six contexts passed.
-[Whole-owner delta](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
-[Affected replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log) ·
-[Source finding](KNOWLEDGE_BASE.md#paired-binary32-snapshots-close-the-nonnullable-coordinates).
+still rejects the exhaustive field manifest. `EclVm::JumpToSub` now reuses
+`BindSub`, restoring the complete boss-restart arm `0x265` with four ordinary
+byte gains and no losses. The earlier `0x1C8` and coordinate gains are preserved.
+All 41 affected exact units passed in seven contexts.
+[Cold Dispatch delta](../.analysis/enemy-dispatch-roi/jump-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/jump-cold-dependents.log) ·
+[Source finding](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-the-rank-spill-and-boss-restart).
 
 When working on this unit, compare the maintained receipt first:
 
@@ -43,30 +44,26 @@ When working on this unit, compare the maintained receipt first:
 scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
 ```
 
-**Next scoped candidate, not applied:** reuse `return BindSub(resource, subName);`
-in `EclVm::JumpToSub` (`src/EclVmHelpers.cpp`). A private relink of the
-maintained graph restores the entire `0x265` arm and gains four ordinary bytes
-with no losses. Adoption needs a cold Dispatch comparison plus the 41 affected
-exact units in seven contexts. The private rank change is not a drop-in port:
-the maintained controls fix `0x1B4` but regress previously matching bytes.
-[Restart delta](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log) ·
+The private rank change is not a drop-in port: the maintained controls fix
+`0x1B4` but regress previously matching bytes.
 [Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-**Separate private link:** `jump-partition-bind-rank` positions **837/838 fields
-and 155/155 main destinations**, leaving **31 ordinary residual bytes** across
-`0x104`, `0x107`, `0x114`, `0x117` and `0x10D`. Its sole displaced field is
-the `0x10D` manager load. This link depends on a diagnostic ANM cycle cut and
-alternate call forms; it is not a maintained recipe or an acceptance result.
+**Separate private link:** `restart-followup-offset-context` positions
+**837/838 fields and 155/155 main destinations**, leaving **27 ordinary
+residual bytes** across `0x104`, `0x114`, `0x117` and `0x10D`. Its sole
+unpositioned field is the `0x10D` manager load. It still needs the diagnostic
+ANM cycle cut and alternate call forms; it is not an acceptance result.
 See the [private resume notes](../.analysis/enemy-dispatch-roi/resume.md) for
 inputs and rebuild order. To recheck the retained private artifacts without a
 relink:
 
 ```bash
-scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump
+scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
+  --followup restart-followup-offset-context
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
-[Rank and restart findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-the-rank-spill-and-boss-restart).
+[Private proof](../.analysis/enemy-dispatch-roi/offset-context-whole-proof.log) ·
+[Context reload finding](KNOWLEDGE_BASE.md#reloading-the-active-context-balances-the-private-spatial-effect-arm).
 
 ## Recent exact checkpoints
 

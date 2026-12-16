@@ -34379,12 +34379,13 @@ in EAX. No extra caller is needed. Combining the restart and rank
 changes preserves both table levels and all 837 positioned fields,
 with **31 ordinary residual bytes**. The sole displaced field remains
 the `0x10D` manager load; even the true shared-slot symbol alias does not
-move it in the diagnostic link. Relinking the unchanged canonical
-Dispatch objects with only the `BindSub` reuse likewise closes `0x265`:
-four ordinary gains, no losses, and both tables unchanged. That is
-still a diagnostic. A maintained `EclVmHelpers.cpp` edit needs replay
-of its 41 exact consumers in seven contexts.
-[Canonical-context deltas](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log).
+move it in the diagnostic link. The maintained `EclVmHelpers.cpp` edit
+also closes `0x265`: the receipt-bound 18,784 B owner has four ordinary
+gains, no losses, and unchanged field bindings and tables. The outlined
+28 B callee and its `FindSub` field agree in this context. Dispatch still
+fails its complete linked comparison.
+[Cold owner and callee](../.analysis/enemy-dispatch-roi/jump-cold-proof.log) ·
+[Canonical-context deltas](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log) ·
 [Restart source controls](../.analysis/enemy-dispatch-roi/jump-bindsub-relationship.log) ·
 [Combined provider and owner proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
 [Real manager-slot binding control](../.analysis/enemy-dispatch-roi/direction-real-symbol-alias-proof.log).
@@ -34394,6 +34395,31 @@ both `0x1B4` bytes but breaks four in `0x1F5`. `rank-special` also regresses
 `0x13C/13D` and `0x263`. `rank-motion` gains nine bytes but loses six across
 `0x104`, `0x10E` and `0x266`. None was adopted.
 [Maintained rank cohort](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
+
+#### Reloading the active context balances the private spatial-effect arm
+
+JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: use a local active-context
+pointer in `0x117` and reload it after the X decode before decoding Y.
+The calls still read the context separately; the X address now uses EDX,
+and the Y receiver switches to EAX. This also changes allocation in
+`0x107`, restoring its entire **118 B / eight-field** world/screen arm.
+Across Dispatch, six ordinary bytes become exact and two regress within
+`0x117`, reducing the private residual from 31 to **27 ordinary bytes**.
+All 838 bindings are unchanged (837 positioned), as are both table levels
+and the ten checked provider bodies. Replacing the first read with the
+motion helper recovers its receiver setup but loses bytes in spawn and
+laser arms. Publishing the `0x114` ID first still closes its 104 B body but
+contracts `0x112`, displacing subsequent entries. Neither is a net fix.
+
+In the same private link, moving the existing GUI and screen-effect roots
+from the linker command to `/include` directives in the entry probe object
+preserves the whole owner and the provider bodies. The root declarations
+can therefore be recorded as normal probe source inputs without adding an
+Oracle option. The ANM cycle cut and alternate source forms are still only
+validated in this private link, not accepted in the maintained recipe.
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/offset-context-whole-proof.log) ·
+[Register and publication controls](../.analysis/enemy-dispatch-roi/restart-followup-combined.log) ·
+[Probe-root parity](../.analysis/enemy-dispatch-roi/dispatch-probe-roots-proof.log).
 
 #### Better local motion windows still trade away positioned matches
 

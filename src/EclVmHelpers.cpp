@@ -570,7 +570,5 @@ int EclVm::ResetToSub(SptResourceInf *res, const char *subName)
 
 int EclVm::JumpToSub(const char *subName)
 {
-    activeContext->curInstr = resource->FindSub(subName);
-    activeContext->time = 0.0f;
-    return 0;
+    return BindSub(resource, subName);
 }
