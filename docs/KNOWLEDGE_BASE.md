@@ -1103,6 +1103,37 @@ changes the maintained source or exact ledger.
 [Local cursor](../.analysis/anm-update-roi/remaining-local-cursor.log) ·
 [Completion controls](../.analysis/anm-update-roi/completion-latch-scope.log).
 
+### Recover the ANM restore and compare arms with the shared rewind latch
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`):
+compute and publish the marker's next address after setting the active
+flag. The value no longer takes EAX at the earlier global coloring
+choice; EDX is used and the local register sequence now matches all
+**74 bytes** of opcode 81 and **101 bytes** of opcode 39 in place.
+Opcode 63 itself still has incorrect OR/length/add ordering.
+
+Alone, the local publication lets opcode 86 jump into the state-bit
+write in 87, shifting subsequent cases by 18 B. Making 86's write
+separate via a reference avoids that merge but uses a 2-byte-longer
+update and still displaces the following cases. Sharing 75's ordinary
+advance instead restores the extent and the rewind's ESI/EDX reload.
+The `vm` view for the world X update restores its load/add order without
+changing either strip. Widening the X input restores the load/add as well
+but regresses ten arc-loop bytes.
+
+The cold candidate keeps **13,604 B / 460 fields**. The layout now differs
+by the **100-byte hold group** before completion, rather than the previous
+159-byte rewind-plus-hold group. Rotating only the hold group matches
+both complete destination tables and **457/460** field identities. Case
+75 is clean under that projection, as is the hold itself. There are **234**
+remaining ordinary/raw-view differences under that diagnostic, down from
+245; strict comparison still rejects the owner. The wait snapshot, ring,
+and previously matched positioned opcode windows are unchanged.
+[Cold comparison](../.analysis/anm-update-roi/wait-rewind-replay.log) ·
+[Allocation rotation and 86 merge](../.analysis/anm-update-roi/state-local-rotation.log) ·
+[State-write controls](../.analysis/anm-update-roi/wait-resume-write87-scope.log) ·
+[World X controls](../.analysis/anm-update-roi/wait-rewind-world-x-scope.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced

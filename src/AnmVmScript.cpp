@@ -1292,9 +1292,9 @@ extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
 
 // The 13,604-byte per-VM update owner at 0x00459D90. Not yet exact; the
 // current residuals are listed under "ANM Update" in docs/KNOWLEDGE_BASE.md.
-// Taken branches re-enter the same frame test; skipped instructions share
-// the sequential advance. The local advance in case 75 keeps its wait/hold
-// chain together, but the compiler still places that chain too early.
+// Taken branches re-enter the same frame test; rewind shares the sequential
+// advance. The compiler still puts the 100-byte hold group before completion
+// rather than after rewind.
 typedef th128::IbInterp<th128::IbInt3> AnmColorInterpolator;
 static_assert(sizeof(AnmColorInterpolator) == sizeof(AnmVmColorTransition), "color interpolation extent");
 static_assert(offsetof(AnmColorInterpolator, timer) == offsetof(AnmVmColorTransition, timer), "color timer");
@@ -1419,9 +1419,8 @@ AnmVmUpdateWaitScan:
         vm->timer3FC.SetCurrent(vm->timer070);
         waitScriptAddress = scriptDataOffsetCopy;
         SetUpdateTimerCurrent(&timer070, marker->frame);
-        const unsigned int resumeAddress = NextInstructionAddress(marker);
         flags |= 1U;
-        scriptDataOffsetCopy = resumeAddress;
+        scriptDataOffsetCopy = NextInstructionAddress(marker);
         goto AnmVmUpdateLoopTop;
     }
 
@@ -1814,8 +1813,7 @@ AnmVmUpdateConditionalBranch:
     {
         const int frameOffset = IntegerSource(*this, instruction, 8, 1U);
         timer070.Add((float)-frameOffset);
-        scriptDataOffsetCopy = NextInstructionAddress(instruction);
-        goto AnmVmUpdateLoopTop;
+        break;
     }
 
     case 72:
@@ -2584,7 +2582,7 @@ AnmVmUpdateAfterScript:
 
         if ((flags & 0x4000U) != 0)
         {
-            position.x += g_AnmPositionOffset.x;
+            vm->position.x += g_AnmPositionOffset.x;
             const double &worldY = (double)position.y;
             position.y = (float)(worldY + g_AnmPositionOffset.y);
             float &worldZ = position.z;

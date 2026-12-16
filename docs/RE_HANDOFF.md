@@ -27,7 +27,7 @@ from remote state.
 
 `anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
 `src/AnmVmScript.cpp`. The cold owner is **13,604 B / 460 fields**, with
-**354** fields, **87/116** opcode destinations and **4/4** view destinations
+**356** fields, **87/116** opcode destinations and **4/4** view destinations
 at their target offsets. The strict comparison below fails on exhaustive
 field layout; this is expected, not a stale receipt. `transition-step-int` in the same context passes.
 
@@ -38,8 +38,8 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 The wait snapshot (`+0x190..+0x1D9`) and mode-9 ring (`+0x2D93..+0x301A`)
 now match in place. Keep the `vm` view on both timer-copy operands and the
 following integer setter on `this`: that separation frees both copy scratch
-registers. Widening the X rotation rate now restores the displaced hold's
-FLD/FMUL order (`g_TimeScale` back at `+0x5A3`). Keep the world-Z lvalue and
+registers. Widening the X rotation rate restores the displaced hold's
+FLD/FMUL order. Keep the world-Z lvalue and
 widened strip V sums with that change; without them the ring or arc changes.
 [Hold delta](../.analysis/anm-update-roi/spin-lanes-cold-proof.log).
 
@@ -56,17 +56,22 @@ change to the linked owner is seven newly matching ordinary bytes.
 [Cold delta](../.analysis/anm-update-roi/origin-replay.log) ·
 [Remaining ranges](../.analysis/anm-update-roi/origin-projected.log).
 
-Two layout and register blockers dominate the current comparison:
+Opcodes **81** (restore) and **39** (taken comparison) now match in
+place. Publishing the wait flags before computing the resume address
+changes the local allocation; sharing the sequential advance in **75**
+keeps both tables full and restores the rewind's ESI/EDX reload. The `vm`
+view on the world X update preserves its load/add order. The remaining
+opcode-63 differences are the order of the resume-address instructions.
+[Cold owner and projected residuals](../.analysis/anm-update-roi/wait-rewind-replay.log).
 
-- **Rewind/hold layout.** Group `+0x538` in the candidate belongs at
-  target `+0xE66`; it shifts 28 opcode destinations by 159 B. This is
-  opcode **75**, table index **76**. Moving the source case alone does
-  nothing. Track the fetched instruction and executed/skip backedges into
-  C2's compactor. The [rebase diagnostic](../.analysis/anm-update-roi/spin-lanes-cold-proof.log)
-  maps 457/460 fields and leaves four rewind scratch bytes after replay;
-  it is not a substitute for the strict comparison. A scan placed before the
-  fetch loop moves rewind to `+0xE31` but ejects completion to `+0x278A`;
-  do not repeat source label placement alone.
+Two layout and register problems dominate the current comparison:
+
+- **Hold layout.** The 100-byte hold group is at candidate `+0x538`,
+  not target `+0xEA1`, shifting completion through rewind by 100 B.
+  Moving that group in a diagnostic projection accounts for both tables
+  and 457/460 field identities; rewind itself has no remaining projected
+  byte/field/edge differences. This is not an exact match. Track the hold
+  exit through C2's loop compactor rather than moving its source label.
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
   Its positioned pair-loop window (`+0x31C0..+0x32B9`) has 21 ordinary byte
   differences from the EBX/ESI buffer and color exchange. The stock cursor
@@ -92,7 +97,7 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with one cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/origin-replay.log).
+[Scoped replay](../.analysis/anm-update-roi/wait-rewind-replay.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This
