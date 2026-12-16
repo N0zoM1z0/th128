@@ -48,21 +48,25 @@ The private rank change is not a drop-in port: the maintained controls fix
 `0x1B4` but regress previously matching bytes.
 [Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-**Separate private link:** the [rank and command pair](KNOWLEDGE_BASE.md#direct-command-index-decoding-preserves-the-repaired-rank-homes)
-positions **837/838 fields and 155/155 main destinations**, leaving **17
-ordinary residual bytes** in `0x104`, `0x114` and `0x10D`. The report still
-identifies the `0x10D` manager load as the sole unpositioned field. The
-link uses the real normal-COFF `AnmManager::UpdateVm` (itself still 15/20 B)
-and alternate private call forms. See the
-[private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Recheck
-without relinking:
+**Separate private link:** the [direct X getter and nested animation lookup](KNOWLEDGE_BASE.md#the-direct-x-getter-preserves-both-spawn-and-translation)
+leave **12 ordinary residual bytes**, split evenly between `0x114` and
+`0x10D`. The 18,784 B link positions **837/838 fields and 155/155 main
+destinations**; the `0x10D` manager load is the sole unpositioned field.
+The link uses the real normal-COFF `AnmManager::UpdateVm` (itself still
+15/20 B) and alternate private call forms. Recheck without relinking:
 
 ```bash
 scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup normal-rank-match-command-direct-slot --offset-matched --rank-command
+  --followup x-native-match-direction-call-config-nested \
+  --offset-matched --rank-command --x-native --nested-direction
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/rank-command-complete-proof.log).
+[Private proof](../.analysis/enemy-dispatch-roi/x-native-direction-whole-proof.log) ·
+[Private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). The
+[script-first factory migration](KNOWLEDGE_BASE.md#direct-script-first-animation-calls-need-no-compatibility-wrapper)
+preserves the private geometry and 13 direct exact-owner/consumer
+comparisons in warm trials. Its shared-header replay is broader; no
+migration or exact status change has been applied to maintained sources.
 
 ## Recent exact checkpoints
 

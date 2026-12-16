@@ -34603,10 +34603,65 @@ allocation. Both eventually use ECX for the context and EAX for the stack
 offset; only which is encoded as the SIB base changes. The tag test keeps
 its order. The all-direct link gains the `+0x7DF` byte but reverses the Y/Z
 `FLD`/`FADD` order in `0x13C/0x13D`. Widening those sums puts the SIB back
-in the non-target form. The 17-residual link remains the better candidate.
+in the non-target form. The [direct X getter](#the-direct-x-getter-preserves-both-spawn-and-translation)
+is a separate way to recover the translation without widening Y/Z.
 [Reproduced traced links](../.analysis/enemy-dispatch-roi/operand-pair-address-phase.log) ·
 [Operand trace](../.analysis/enemy-dispatch-roi/operand-pair-evidence.log) ·
 [Exchange boundary](../.analysis/enemy-dispatch-roi/operand-pair-exchange-boundary.log).
+
+#### The direct X getter preserves both spawn and translation
+
+JP TH128 v1.00a / VC10 RTM, private Dispatch: keep all eight direct
+`0x1FD` decodes and use `vm->activeContext->GetFloatArg(0)` for X only
+in `0x13C/0x13D`. Leave Y/Z on `ReadMotionFloat(*vm, index)`. This
+preserves the `0x104` SIB and restores the Y/Z `FLD`/`FADD` order without
+changing any field positions, table destinations or other ordinary bytes.
+The `0x104` and translation arms replay at **356 B / seven fields** and
+**119 B / four fields**. Direct Y or Z instead also fixes the FPU order,
+but changes two context-load register bytes in its lane. Naming the X
+context local rather than calling directly is neutral in this cohort.
+In the older read-only C2 snapshots, the pass returning at `0x6C3F7`
+also changes the first operand of the Y/Z sums in the slot-only variant,
+but not in the all-direct variant. That observation predates the X fix;
+it does not identify why the X spelling selects the desired order.
+[Lane controls](../.analysis/enemy-dispatch-roi/translation-x-context.log) ·
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/translation-x-whole-proof.log) ·
+[C2 tuples](../.analysis/enemy-dispatch-roi/translation-coupled-fpu-evidence.log).
+
+On that 16-residual base, use the `0x10D` manager reference and nested
+resource call (`manager.animationResources[animationResourceIndex]->CreateIndicatorVm(script + 5, 8)`).
+Six ordinary bytes move toward target and two regress: the resource
+load moves into place, but the indexed base is ECX rather than EDX and
+the result address is taken in EAX rather than EDX. The manager field
+is still four bytes late (`+0xEF8` vs `+0xEF4`). **Twelve ordinary bytes
+remain**, six in `0x10D` and six in `0x114`; 837/838 fields, all 155 main
+destinations and both secondary tables are unchanged. Inline publication
+in `0x114` still trades away direction and translation bytes in this cohort.
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/x-native-direction-whole-proof.log) ·
+[Instruction delta](../.analysis/enemy-dispatch-roi/x-native-direction-insns.log) ·
+[Publication controls](../.analysis/enemy-dispatch-roi/x-native-direction-balanced.log).
+
+#### Direct script-first animation calls need no compatibility wrapper
+
+JP TH128 v1.00a / VC10 RTM, private linked contexts: changing both the
+real resource factory and its callers to script-first retains the
+**364 B / 18-field** provider. The **13** exact linked units that own or
+bind the old factory pass exhaustive byte and linkage replay in warm
+relinks with candidate symbol aliases. `EnsurePauseVm` only preserves
+its dynamic call when its probe's included `mother-callbacks-context.cpp`
+is migrated too; a stale nested caller allowed LTCG to omit two pushes.
+Move the GUI dynamic factory and screen-effect roots into object linker
+directives. With direct callers, the Dispatch image matches the private
+comparator at every ordinary byte, binding and table destination, with
+neither the old factory wrapper nor its anchor in the link. These are
+warm diagnostic results; editing the common header affects **503 linked
+exact units in 153 contexts** from the current recipes, before counting
+COFF consumers. Defer the shared change until it is needed for the
+maintained Dispatch recipe; it is not an exact checkpoint on its own.
+[Direct relinks](../.analysis/enemy-dispatch-roi/factory-migration-direct.log) ·
+[Other exact peers](../.analysis/enemy-dispatch-roi/factory-migration-exact-peers.log) ·
+[Pause nested probe](../.analysis/enemy-dispatch-roi/factory-migration-pause-nested.log) ·
+[Combined Dispatch proof](../.analysis/enemy-dispatch-roi/factory-migration-nested.log).
 
 #### Better local motion windows still trade away positioned matches
 
