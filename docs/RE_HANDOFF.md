@@ -51,19 +51,19 @@ The private rank change is not a drop-in port: the maintained controls fix
 **Separate private link:** the [offset and rank control](KNOWLEDGE_BASE.md#both-offset-getters-match-after-isolating-the-rank-float)
 positions **837/838 fields and 155/155 main destinations**, leaving **19
 ordinary residual bytes** in `0x104`, `0x114`, `0x10D` and `0x1B4`. The sole
-unpositioned field is the `0x10D` manager load. The link still needs the
-ANM cycle cut and alternate call forms; it is not an acceptance result.
-See the [private resume notes](../.analysis/enemy-dispatch-roi/resume.md) for
-inputs and rebuild order. To recheck the retained private artifacts without a
-relink:
+unpositioned field is the `0x10D` manager load. The same owner now relinks
+with the real `AnmManager::UpdateVm` as normal-COFF support. The wrapper
+itself is still 15/20 B and the alternate call forms remain private. See the
+[boundary finding](KNOWLEDGE_BASE.md#the-real-anm-update-wrapper-can-stay-linked-in-the-private-dispatch-cohort)
+and [private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Recheck
+the retained normal-wrapper image without relinking:
 
 ```bash
 scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup restart-followup-offset-both-helper+offset-old-rank+offset-old-motion+offset-old-xy \
-  --offset-matched --rank-home-residual
+  --followup animation-wrapper-normal --offset-matched --rank-home-residual
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/offset-19-byte-proof.log).
+[Private proof](../.analysis/enemy-dispatch-roi/animation-wrapper-normal-proof.log).
 
 ## Recent exact checkpoints
 

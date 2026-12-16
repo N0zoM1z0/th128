@@ -34488,6 +34488,44 @@ scheduling, the latter preserves the target slot-copy/load order too.
 [Trace parity](../.analysis/enemy-dispatch-roi/offset-c2-trace.log) ·
 [Receiver operations](../.analysis/enemy-dispatch-roi/offset-c2-receiver-order.log).
 
+#### The real ANM update wrapper can stay linked in the private Dispatch cohort
+
+JP TH128 v1.00a / VC10 RTM: use the existing normal-COFF support mode for
+`src/AnmVmUpdateWrapper.cpp`, as in the ANM child-VM recipes. Keep the
+Dispatch and ANM factory owners `/GL`. This leaves the real
+`BindVmScript → UpdateVm → AnmVm::Update` calls live but hides the
+recursive edge from LTCG. Unlike the cut link, the wrapper has a real body
+and calls the real `AnmVm::Update`.
+
+The normal-wrapper relink reproduces the cut link's complete **18,784 B**
+Dispatch extent, ordinary bytes, **838** bindings and both switch tables.
+It still has **837** positioned fields, all **155** main destinations and
+**19** ordinary residuals. The script-first factory, binder and indicator
+still match **364/262/175 B**, respectively. With the wrapper supplied as
+`/GL`, those bodies become **362/289/172 B**, and Dispatch gains two unwanted
+fields. In the maintained cohort, changing only the wrapper's support mode
+makes no Dispatch byte or binding gain. The normal wrapper itself is still
+**15/20 B**: the call binds correctly, but it lacks the target's stack
+realignment and restoration. This is a path to joining the animation
+providers, not a wrapper or Dispatch acceptance result.
+[Attested wrapper listing](../.analysis/enemy-dispatch-roi/dispatch-wrapper-adjust-target.txt) ·
+[Paired link control](../.analysis/enemy-dispatch-roi/animation-wrapper-boundary.log) ·
+[Complete comparison against the cut link](../.analysis/enemy-dispatch-roi/animation-wrapper-normal-vs-cut.log) ·
+[Private whole-owner proof](../.analysis/enemy-dispatch-roi/animation-wrapper-normal-proof.log) ·
+[Maintained control](../.analysis/enemy-dispatch-roi/animation-wrapper-maintained.log).
+
+The `0x114` trial that publishes the ID first and clears the flag last
+matches all **104 B / three fields**, but changes the first manager load
+in `0x112` from the six-byte EDX form to the five-byte EAX `A1` form. The
+contracted arm also pushes the creation arguments before reloading ECX.
+Using references for the resource index or array, or changing the addition
+to unsigned arithmetic, does not restore the 97 B arm. The unported
+maintained direct getter restores the SIB at `+0xF69` without losses, but
+`0x112` still jumps to the one-byte-late `0x103` tail.
+[Publication-order control](../.analysis/enemy-dispatch-roi/direction-publish-order.log) ·
+[Lookup and operand controls](../.analysis/enemy-dispatch-roi/publish-adjust-width.log) ·
+[Maintained getter control](../.analysis/enemy-dispatch-roi/canonical-motion-on-screen.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
