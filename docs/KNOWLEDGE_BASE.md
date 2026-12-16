@@ -34566,8 +34566,30 @@ main destinations, with **17** ordinary residuals in `0x104`, `0x114` and
 The direct nested `0x10D` call can also keep both `0x112` and `0x114`
 matched in one private image. This restores their geometry but trades
 away ordinary matches in `0x10D` and translation `0x13C/0x13D`, for 39
-residuals. Treat it as a separate comparator, not the best image.
-[Publication pair proof](../.analysis/enemy-dispatch-roi/direction-publication-balanced-proof.log).
+residuals. In the maintained cohort, the same control keeps all fields
+and tables fixed and matches all 104 B of `0x114`, but adds 14 ordinary
+residuals in `0x10D` while removing six from `0x114`. This is not a
+regression-free source port.
+[Publication pair proof](../.analysis/enemy-dispatch-roi/direction-publication-balanced-proof.log) ·
+[Maintained delta](../.analysis/enemy-dispatch-roi/direction-publication-coupled-scope.log).
+
+#### Unifying the enemy-manager slot does not move the `0x10D` load
+
+JP TH128 v1.00a / VC10 RTM, private 17-residual Dispatch cohort: use the
+real `g_EmEnemyMgr` storage and its attested `+0x80` resource array. Switching
+only the resource lookups to this typed view preserves **837/838** field
+positions, but the `0x10D` manager field is still late. Switching every
+manager access to the same view loses a real repeated singleton load in
+each of `0x107`, `0x110` and `0x111` (**835/838** fields). Keeping the storage
+probe in normal COFF does not recover those three loads. The shared target
+address alone does not explain the caller's load order. A separate inline
+creation-helper control assigns the desired registers to script, index and
+manager, but still emits the manager last and moves the result home; it
+regresses other ordinary bytes. Do not adopt either rewrite as-is.
+[Unified slot controls](../.analysis/enemy-dispatch-roi/whole-manager-view.log) ·
+[Lost load census](../.analysis/enemy-dispatch-roi/whole-manager-view-field-delta.log) ·
+[Normal storage control](../.analysis/enemy-dispatch-roi/external-manager-view.log) ·
+[Creation-helper controls](../.analysis/enemy-dispatch-roi/direction-helper-actuals.log).
 
 #### Better local motion windows still trade away positioned matches
 
