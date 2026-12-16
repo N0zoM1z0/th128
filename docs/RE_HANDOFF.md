@@ -27,16 +27,16 @@ are separate.
 ## Open frontier: `enemy-extension-dispatch`
 
 `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
-is **not exact**. The last cold maintained build reproduced the full
-**18,784 B** extent and **838** field bindings, with **796** at target offsets
-and **148/155** main switch destinations positioned. The dynamic screen
-factory root and direct nested getters close `0x1A1` (55 B / four fields)
-without changing any other ordinary byte. `0x265` (boss restart) remains
-matched. All 14 affected exact units passed in six contexts; the strict
-Dispatch comparison still rejects the exhaustive field manifest.
-[Cold Dispatch and provider proof](../.analysis/enemy-dispatch-roi/screen-cold-proof.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/screen-cold-dependents.log) ·
-[Source finding](KNOWLEDGE_BASE.md#the-maintained-dispatch-now-matches-the-screen-effect-arm).
+is **not exact**. The cold maintained build reproduces the full **18,784 B**
+extent and **838** field bindings, with **796** at target offsets and
+**148/155** main switch destinations positioned. Direct adjustment decoding
+in `0x112` fixes one SIB byte, but the shared `0x103` tail is still one byte
+late. The `0x1A1` screen-effect and `0x265` boss-restart arms remain matched.
+All 14 affected exact units passed in six contexts; the strict Dispatch
+comparison still rejects the exhaustive field manifest.
+[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/adjust-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/adjust-cold-dependents.log) ·
+[Source finding](KNOWLEDGE_BASE.md#direct-adjustment-decoding-restores-the-0x112-address-operand-order).
 
 When working on this unit, compare the maintained receipt first:
 

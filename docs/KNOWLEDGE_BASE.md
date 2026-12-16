@@ -34514,17 +34514,38 @@ providers, not a wrapper or Dispatch acceptance result.
 [Private whole-owner proof](../.analysis/enemy-dispatch-roi/animation-wrapper-normal-proof.log) ·
 [Maintained control](../.analysis/enemy-dispatch-roi/animation-wrapper-maintained.log).
 
-The `0x114` trial that publishes the ID first and clears the flag last
-matches all **104 B / three fields**, but changes the first manager load
-in `0x112` from the six-byte EDX form to the five-byte EAX `A1` form. The
-contracted arm also pushes the creation arguments before reloading ECX.
-Using references for the resource index or array, or changing the addition
-to unsigned arithmetic, does not restore the 97 B arm. The unported
-maintained direct getter restores the SIB at `+0xF69` without losses, but
-`0x112` still jumps to the one-byte-late `0x103` tail.
+Joining the normal wrapper and the real factory with its maintained
+position-first form still matches the three provider bodies, but leaves
+`0x110` at **128/130 B**. Capturing a position reference does not help.
+The script-first result depends on the caller's source argument order,
+not on giving the factory a different implementation.
+[Position-first cohort](../.analysis/enemy-dispatch-roi/animation-position-first.log).
+
+Writing the `0x114` ID before the flag clear in source makes C2 allocate
+ECX/EDX/EAX for the return value, script and file; it still emits the flag
+clear before the ID store, as in the target. This matches **104 B / three
+fields**, but changes the manager load in `0x112` from the six-byte EDX
+form to five-byte EAX `A1`. The contracted arm also pushes the creation
+arguments before reloading ECX. Inlining the publication directly and
+changing the resource-index and addition forms did not restore the 97 B
+arm. Keep these controls private.
+[Inline publication](../.analysis/enemy-dispatch-roi/publish-inline-bound-tail.log) ·
 [Publication-order control](../.analysis/enemy-dispatch-roi/direction-publish-order.log) ·
-[Lookup and operand controls](../.analysis/enemy-dispatch-roi/publish-adjust-width.log) ·
-[Maintained getter control](../.analysis/enemy-dispatch-roi/canonical-motion-on-screen.log).
+[Lookup and operand controls](../.analysis/enemy-dispatch-roi/publish-adjust-width.log).
+
+#### Direct adjustment decoding restores the `0x112` address operand order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, maintained Dispatch: call the underlying
+argument getter directly in `adjustment + (directionScript + 5)`. This puts
+the decoded adjustment in the base operand of the `LEA`, not its index.
+The receipt-bound cold build gains exactly the SIB byte at `+0xF69` and
+loses none. All five arm bindings are positioned; the final jump to the
+shared `0x103` tail still lands one byte late. The 18,784 B extent, 838
+bindings (796 positioned) and both switch tables are unchanged. All 14
+affected exact units pass in six cold contexts. Strict Dispatch comparison
+still fails; no exact ledger change.
+[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/adjust-cold-proof.log) ·
+[Affected-unit replay](../.analysis/enemy-dispatch-roi/adjust-cold-dependents.log).
 
 #### Better local motion windows still trade away positioned matches
 

@@ -1269,8 +1269,8 @@ case 0x112:
     selectedAnimation = &animations[animationSlot];
     AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
-    const int adjustment = ReadEnemyIntArg(1, this);
-    *selectedAnimation = resource->CreateIndicatorVm(directionScript + 5 + adjustment, 8);
+    const EnemyFrameData *const args = Args(this);
+    *selectedAnimation = resource->CreateIndicatorVm(th128::ReadEnemyIntArg(args, 1) + (directionScript + 5), 8);
     FinishEnemyAnimation(this, animationSlot);
     break;
 }
