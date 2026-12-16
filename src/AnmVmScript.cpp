@@ -2089,11 +2089,10 @@ AnmVmUpdateConditionalBranch:
 
     case 83:
     {
-        const ZunVec3 oldPosition = position;
+        secondaryPosition = position;
         position.x = 0.0f;
         position.y = 0.0f;
         position.z = 0.0f;
-        secondaryPosition = oldPosition;
         goto AnmVmUpdateLateAdvance;
     }
 
@@ -2801,10 +2800,7 @@ AnmVmUpdateAfterScript:
                 }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                 pairVertices[0].x = center.x + pairVertices[0].x;
-                {
-                    AnmVmEffect10Position &point = pairVertices[0];
-                    point.y += center.y;
-                }
+                pairVertices[0].y = center.y + pairVertices[0].y;
                 pairVertices[0].z = vertexZ;
                 ++pairVertices;
 
@@ -2820,10 +2816,7 @@ AnmVmUpdateAfterScript:
                 }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
                 pairVertices[0].x = center.x + pairVertices[0].x;
-                {
-                    AnmVmEffect10Position &point = pairVertices[0];
-                    point.y += center.y;
-                }
+                pairVertices[0].y = center.y + pairVertices[0].y;
                 pairVertices[0].z = vertexZ;
                 ++pairVertices;
                 v = vStep + v;

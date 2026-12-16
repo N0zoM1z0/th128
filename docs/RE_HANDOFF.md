@@ -50,6 +50,12 @@ bytes in 107. The ring bytes and all field offsets and bindings are
 unchanged. [Finding](KNOWLEDGE_BASE.md#the-anm-opcode-plateau-depends-on-c2s-local-register-cursor) ·
 [Cold delta](../.analysis/anm-update-roi/local-plateau-replay.log).
 
+Opcode **83** now also matches in place: publish `secondaryPosition`
+before clearing `position`, and use direct ring Y assignments. The only
+change to the linked owner is seven newly matching ordinary bytes.
+[Cold delta](../.analysis/anm-update-roi/origin-replay.log) ·
+[Remaining ranges](../.analysis/anm-update-roi/origin-projected.log).
+
 Two layout and register blockers dominate the current comparison:
 
 - **Rewind/hold layout.** Group `+0x538` in the candidate belongs at
@@ -86,7 +92,7 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with one cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/local-plateau-replay.log).
+[Scoped replay](../.analysis/anm-update-roi/origin-replay.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This

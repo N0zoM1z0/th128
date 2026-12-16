@@ -1051,6 +1051,35 @@ still rejects the field layout; no exact credit for the owner.
 [Recovered 94 → 67 cursor](../.analysis/anm-update-roi/local-plateau-rotation.log) ·
 [Cold full-owner delta](../.analysis/anm-update-roi/local-plateau-replay.log).
 
+### Publish the position snapshot before clearing it in ANM opcode 83
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): copy
+`position` directly to `secondaryPosition`, then clear the three source
+components. This recovers the target's X/Y/Z load order and scratch
+registers. Keeping the old ring Y subobject view with this change switches
+the x87 add order in both strips. Direct ring Y assignments preserve the
+previous strip bytes.
+
+The cold owner matches the warm trial over **13,604 B**, including all
+**460** field identities and both jump tables. Seven ordinary bytes change,
+all to the target, so the complete 73-byte opcode 83 arm `+0x1932..+0x197B`
+now matches in place. Strict comparison still rejects field layout. The
+two-window diagnostic leaves **245** ordinary/raw-view differences,
+217 of them in the arc region, and three unprojected linked fields.
+[Cold delta](../.analysis/anm-update-roi/origin-replay.log) ·
+[Position and strip controls](../.analysis/anm-update-roi/world-origin-point-views-scope.log) ·
+[Remaining ranges](../.analysis/anm-update-roi/origin-projected.log).
+
+Initializing an arc descriptor's segment count before its buffer pointer
+moves the buffer read between FILD and FSTP. It keeps the integer at
+`[esp+0x20]` but spills the converted float to `[esp+0x30]` and exchanges
+mode and count registers. Binding the parent or rereading the count in its
+positive guard sends the
+buffer read late again. Separate mode gates still enter at `+0x3028`.
+Operand and receiver qualifiers alone did not improve 63, 81, 39, 107 or
+93. [Arc lifetimes](../.analysis/anm-update-roi/arc-cursor-lifetimes-scope.log) ·
+[Opcode controls](../.analysis/anm-update-roi/remaining-local-lanes-scope.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced
