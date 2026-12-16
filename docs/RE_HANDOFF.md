@@ -24,7 +24,26 @@ and the untracked `src/` and `probes/` drafts. The maintained ECL caller is
 this worktree. Stage explicit paths. Local checkpoints and remote publication
 are separate.
 
-## Exact checkpoint: `enemy-extension-dispatch`
+## Open frontier: `anm-vm-update-frame`
+
+Focus on `AnmVm::Update` (`0x00459D90`, `src/AnmVmScript.cpp`), the largest
+remaining mapped frontier and the shared per-VM script and geometry update.
+The current receipt decodes **13,604 B / 460 fields**, with **354** positioned,
+**87/116** opcode destinations and **4/4** view destinations. The strict Oracle
+still rejects the exhaustive fields. Rewind opcode 75's displaced 159 B
+group shifts 28 earlier destinations by 159 B. Separately, the positioned
+249 B strip-arc loop differs only by its EBX/ESI roles (21 ordinary bytes).
+[Current receipt](../.analysis/anm-update-roi/current-receipt-measure.log) ·
+[Switch geometry](../.analysis/anm-update-roi/switch-geometry.log) ·
+[Arc loop comparison](../.analysis/anm-update-roi/current-arc-loop-roles.log).
+
+Recheck without compiling:
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+```
+
+## Exact checkpoint: `enemy-extension-dispatch` (`7c4bb7c`)
 
 `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
 matches **18,784 B**, all **838** linked fields and its complete switch tables.

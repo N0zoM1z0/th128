@@ -1346,6 +1346,17 @@ switch still puts arc before ring; none of these controls is retained.
 [Whole-owner lifetime deltas](../.analysis/anm-update-g281/arc-lifetimes-score.log) ·
 [Geometry switch controls](../.analysis/anm-update-g273/arc-switch.log).
 
+The post-Dispatch migration receipt keeps **13,604 B / 460 fields**,
+**354** positioned and **87/116 + 4/4** table destinations. Comparing the
+countdown's sampled and reused locals, a `for` loop, cursor scope and the
+packed color's load position or source expression did not close the
+EBX/ESI exchange. The same-width color pointer and reference controls each
+regress 14 ordinary bytes before the loop. Keep the current Update source.
+[Current receipt](../.analysis/anm-update-roi/current-receipt-measure.log) ·
+[Count and cursor controls](../.analysis/anm-update-roi/arc-cursor-scope.log) ·
+[Color staging](../.analysis/anm-update-roi/arc-color-lifetime-scope.log) ·
+[Color source controls](../.analysis/anm-update-roi/arc-color-source-scope.log).
+
 Both 61 B timer setters match in the same primary Update image after
 replaying their respective time-scale fields. The remaining wait
 residuals are caller-side: outgoing 20-byte value staging and the cursor
