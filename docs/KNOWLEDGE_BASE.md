@@ -1039,6 +1039,18 @@ aligned search header.
 [Search layout](../.analysis/anm-update-roi/arc-mode-search-layout-scope.log) ·
 [Trace parity](../.analysis/anm-update-roi/arc-mode-search-alignment.log).
 
+The attested arc-entry fill is one six-byte `LEA EBX,[EBX+0]` after the
+unconditional edge, rather than missing instructions in the listing.
+Distinct 13 and 14 labels that explicitly join still produce an
+unmarked fallthrough at `+0x3028`. Duplicating the real strip bodies gives
+an extra 624 bytes and eight fields; C2 does not factor them into the
+original join. Moving the mode-9 final-pair copy into its traversal also
+does not recover the join and disrupts the positioned prefix. These
+controls narrow the mark's origin; they do not identify it.
+[Attested fill](../.analysis/anm-update-roi/arc-alignment-fill.txt) ·
+[Join controls](../.analysis/anm-update-roi/arc-merge-and-scroll-scope.log) ·
+[Ring traversal](../.analysis/anm-update-roi/ring-closing-traversal.log).
+
 ### The ANM opcode plateau depends on C2's local register cursor
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a
@@ -1705,6 +1717,18 @@ in both arc vertices. Against the target this loses ten ordinary bytes
 and gains none. It does not change arc alignment or the cursor/tint
 exchange. This is a TH128 control, not a transfer of the TH11 result.
 [Split-leaf comparison](../.analysis/anm-update-roi/angle-leaf-boundary-scope.log).
+
+Cursor placement, not the spelling of the initialization, determines
+which mode-14 call boundary C2 crosses. Taking the same typed buffer
+before the phase, offset, or center calculations schedules it between
+`FILD` and `FSTP` in the existing `ESP+0x20` slot, but allocates ESI to
+the cursor. Taking it in both branches before the conditional normalize
+preserves the count in EBX, but splits the mode comparison away from
+its jump and still allocates ESI to the cursor. In both controls C2
+scores ESI and EBX at zero for the cursor, with ESI first; the captured
+links preserve the entire compared output. Neither is a source fix.
+[Instruction correspondence](../.analysis/anm-update-roi/arc-init-stage-compare.log) ·
+[Allocation and parity](../.analysis/anm-update-roi/arc-init-order-allocation.log).
 
 **The two remaining script scratch differences come from different
 allocation phases.** In the `c715b1c` Update owner, 107's mode load takes
