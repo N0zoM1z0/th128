@@ -44,7 +44,7 @@ path and moves the `g_TimeScale` field from `+0x5A3` to `+0x5A9`.
 [Finding](KNOWLEDGE_BASE.md#separate-timer-bases-recover-the-wait-snapshot-and-close-the-ring) ·
 [Local cold comparison](../.analysis/anm-update-roi/wait-save-verify.log).
 
-Two separate problems remain:
+Two layout and register blockers dominate the current comparison:
 
 - **Rewind/hold layout.** Group `+0x538` in the candidate belongs at
   target `+0xE66`; it shifts 28 opcode destinations by 159 B. This is
@@ -52,14 +52,17 @@ Two separate problems remain:
   nothing. Track the fetched instruction and executed/skip backedges into
   C2's compactor. The [rebase diagnostic](../.analysis/anm-update-roi/wait-save-rewind-projection.py)
   finds 456/460 positioned fields under the two-window projection; it is
-  not a substitute for the strict comparison.
+  not a substitute for the strict comparison. A scan placed before the
+  fetch loop moves rewind to `+0xE31` but ejects completion to `+0x278A`;
+  do not repeat source label placement alone.
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
   Its positioned pair-loop window (`+0x31C0..+0x32B9`) has 21 ordinary byte
   differences from the EBX/ESI buffer and color exchange. The stock cursor
   ties those registers and takes ESI. An earlier flags snapshot flips the
-  choice but changes the flags test and interpreter stack layout. Keep it
-  as a diagnostic, not a source fix. Look for the original live range and
-  loop-entry shape before trying more flag spellings.
+  choice but changes the flags test and interpreter stack layout. Staging
+  the buffer with the countdown moves its load to the right phase but
+  swaps mode/count too and leaves the cursor in ESI. Look for the original
+  live range and loop-entry shape, not more buffer-load moves.
 
 The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
 retained probes and failed controls. Missing ignored logs after a Git

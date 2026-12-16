@@ -1485,6 +1485,38 @@ relinks reproduce their uninstrumented bytes, fields and tables.
 [Compaction trace](../.analysis/anm-update-roi/rewind-predecessors-loop-trace.log) ·
 [Mixed bottom-test controls](../.analysis/anm-update-roi/rewind-tail-mixed.log).
 
+**The wait-scan entry can move rewind without moving the early opcode entries.**
+In JP 1.00a / VC10 RTM `/GL` `anm-vm-update-frame`, placing the shared
+marker scan before the fetch loop, with normal entry skipping it, retains
+the entry addresses for opcodes 4, 63 and 39. Rewind moves from `+0x538`
+to `+0xE31`, but completion moves to `+0x278A`; the owner contracts to
+13,588 B. Placing the scan after the loop does not move the switch table
+entries. With the shared advance restored for rewind, putting completion
+or hold behind a separate source label does not move either emitted block.
+A nested fetch loop that rechecks on taken jumps moves rewind to `+0xECB`
+but sends it to `+0x90` instead of `+0x8A`. These controls distinguish
+re-entry edges from lexical case order; none is a source improvement.
+[Opcode positions and reloads](../.analysis/anm-update-roi/wait-topology-positions.log) ·
+[Combined controls](../.analysis/anm-update-roi/wait-topology-combined.log).
+
+For the arc, grouping the cursor and countdown in a local strip object
+brings the buffer read forward to just after the integer-to-x87 load,
+without moving either table or changing the owner extent. The allocation
+then gives **EBX to mode and ESI to both count and cursor**, the inverse
+of the required roles. The integer conversion also acquires a different
+stack slot from the resulting float. This separates load placement from
+register assignment: moving the buffer read to the right stage is not
+sufficient. The indexed pair with named vertex references uses EBX for
+the buffer but creates a second induction pointer and spills the packed
+color. Typed pairs do not improve the baseline.
+[Arc register and stack roles](../.analysis/anm-update-roi/arc-domain-roles.log) ·
+[Arc controls](../.analysis/anm-update-roi/arc-domain-followup.log).
+
+Explicitly copying the saved timer by value or `memcpy` does not recover
+opcode 81's scratch order. Typed conditional-jump operands likewise leave
+the shared taken branch's five differing bytes intact.
+[Timer and cursor comparisons](../.analysis/anm-update-roi/cursor-homes-scope.log).
+
 Both 61 B timer setters match in the same primary Update image after
 replaying their respective time-scale fields. The wait residuals are
 caller-side. Borrowing, copying, and packing the saved timer did not
