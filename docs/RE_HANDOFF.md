@@ -35,34 +35,20 @@ field layout; this is expected, not a stale receipt. `transition-step-int` in th
 scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
 ```
 
-The wait snapshot (`+0x190..+0x1D9`) and mode-9 ring (`+0x2D93..+0x301A`)
-now match in place. Keep the `vm` view on both timer-copy operands and the
-following integer setter on `this`: that separation frees both copy scratch
-registers. Widening the X rotation rate restores the displaced hold's
-FLD/FMUL order. Keep the world-Z lvalue and
-widened strip V sums with that change; without them the ring or arc changes.
-[Hold delta](../.analysis/anm-update-roi/spin-lanes-cold-proof.log).
-
-Opcodes **113, 60, 94, 67, 84 and 101** now match in place in the cold
-frontier. The local register cursor, not global coloring, explains the
-coupled changes. The gain is 112 ordinary bytes with two lost scratch
-bytes in 107. The ring bytes and all field offsets and bindings are
-unchanged. [Finding](KNOWLEDGE_BASE.md#the-anm-opcode-plateau-depends-on-c2s-local-register-cursor) ·
-[Cold delta](../.analysis/anm-update-roi/local-plateau-replay.log).
-
-Opcode **83** now also matches in place: publish `secondaryPosition`
-before clearing `position`, and use direct ring Y assignments. The only
-change to the linked owner is seven newly matching ordinary bytes.
-[Cold delta](../.analysis/anm-update-roi/origin-replay.log) ·
-[Remaining ranges](../.analysis/anm-update-roi/origin-projected.log).
+Preserve the matching wait snapshot (`+0x190..+0x1D9`) and mode-9 ring
+(`+0x2D93..+0x301A`). The `vm` view on both copy operands and `this` on
+its following integer setter keep the snapshot's scratch registers.
+The earlier positioned opcode wins (**113, 60, 94, 67, 84, 101, 83**)
+are indexed in the [knowledge base](KNOWLEDGE_BASE.md#the-anm-opcode-plateau-depends-on-c2s-local-register-cursor).
 
 Opcodes **81** (restore) and **39** (taken comparison) now match in
-place. Publishing the wait flags before computing the resume address
-changes the local allocation; sharing the sequential advance in **75**
-keeps both tables full and restores the rewind's ESI/EDX reload. The `vm`
-view on the world X update preserves its load/add order. The remaining
-opcode-63 differences are the order of the resume-address instructions.
-[Cold owner and projected residuals](../.analysis/anm-update-roi/wait-rewind-replay.log).
+place. Sharing the sequential advance in **75** restores the rewind's
+ESI/EDX reload. The `vm` view on the world X update preserves its load/add
+order. Assign the resume cursor directly before setting the active flag:
+C2 schedules the address add, flag OR, and cursor store in target order.
+All 13 changed bytes now match in place, and **63** is clean under the
+hold projection.
+[Cold delta and projected residuals](../.analysis/anm-update-roi/wait-active-replay.log).
 
 Two layout and register problems dominate the current comparison:
 
@@ -97,7 +83,7 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with one cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/wait-rewind-replay.log).
+[Scoped replay](../.analysis/anm-update-roi/wait-active-replay.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This

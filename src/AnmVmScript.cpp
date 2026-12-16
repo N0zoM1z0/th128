@@ -1419,8 +1419,8 @@ AnmVmUpdateWaitScan:
         vm->timer3FC.SetCurrent(vm->timer070);
         waitScriptAddress = scriptDataOffsetCopy;
         SetUpdateTimerCurrent(&timer070, marker->frame);
-        flags |= 1U;
         scriptDataOffsetCopy = NextInstructionAddress(marker);
+        flags |= 1U;
         goto AnmVmUpdateLoopTop;
     }
 

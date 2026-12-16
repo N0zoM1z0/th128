@@ -1134,6 +1134,25 @@ and previously matched positioned opcode windows are unchanged.
 [State-write controls](../.analysis/anm-update-roi/wait-resume-write87-scope.log) ·
 [World X controls](../.analysis/anm-update-roi/wait-rewind-world-x-scope.log).
 
+### Publishing the wait cursor first restores its final instruction order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): on the
+shared rewind latch, assign the next script address directly to
+`scriptDataOffsetCopy`, then set the active flag. C2 schedules the size
+load and address add first, then the flag OR, then the cursor store. The
+resume address still uses EDX, preserving the local register choices of
+81 and 39. Binding the cursor through a separate VM reference instead
+puts the store before the OR and loses the match.
+
+The cold image has the same **13,604 B**, both complete tables, all **460**
+field identities, and precisely thirteen ordinary byte changes, all now
+matching `+0x1D9..+0x1E6`. The entire opcode 63 arm now agrees under the
+100-byte hold projection, including its displaced branch destinations.
+The comparison has **221** projected ordinary/raw-view differences and
+three unprojected arc fields; strict acceptance remains pending.
+[Cold delta](../.analysis/anm-update-roi/wait-active-replay.log) ·
+[Publication controls](../.analysis/anm-update-roi/wait-active-publication-scope.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced
