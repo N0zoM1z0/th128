@@ -34641,6 +34641,26 @@ in `0x114` still trades away direction and translation bytes in this cohort.
 [Instruction delta](../.analysis/enemy-dispatch-roi/x-native-direction-insns.log) ·
 [Publication controls](../.analysis/enemy-dispatch-roi/x-native-direction-balanced.log).
 
+The later VC10 trace separates the two remaining `0x10D` problems. The
+nested candidate already lists the manager load before the script load
+at allocation entry. The allocator gives the manager **ECX**, and the
+post-scheduler then issues the **EAX** script load first, reuses ECX for
+the resource, and takes the temporary result address in EAX. In the
+ID-first `0x114` comparator, the manager and script still occupy ECX
+and EAX at allocation exit, but after scheduling the index and resource
+loads fall behind the argument pushes; the result address uses EDX there.
+The three original non-Dispatch indicator calls all belong to
+`RebuildOptions`, which is already live in this graph. Moving the indicator method from the empty derived resource
+type to `AnmResource` preserves all 175 B / 11 fields in the provider and
+leaves both private Dispatch bodies unchanged. Representing bit 21 as a
+bitfield is also neutral for the current helper form; it does not replace
+the publication/control-flow fix.
+[Attested xrefs](../.analysis/enemy-dispatch-roi/indicator-target-callers.json) ·
+[Traced link parity](../.analysis/enemy-dispatch-roi/direction-sched-current.log) ·
+[Operand windows](../.analysis/enemy-dispatch-roi/direction-sched-tuples.log) ·
+[Owner control](../.analysis/enemy-dispatch-roi/indicator-anm-owner.log) ·
+[Bitfield control](../.analysis/enemy-dispatch-roi/direction-latch-bitfield.log).
+
 #### Direct script-first animation calls need no compatibility wrapper
 
 JP TH128 v1.00a / VC10 RTM, private linked contexts: changing both the
