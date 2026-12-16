@@ -31,12 +31,14 @@ is **not exact**. The cold maintained build reproduces the full **18,784 B**
 extent and **838** field bindings, with **796** at target offsets and
 **148/155** main switch destinations positioned. Direct adjustment decoding
 in `0x112` fixes one SIB byte, but the shared `0x103` tail is still one byte
-late. The `0x1A1` screen-effect and `0x265` boss-restart arms remain matched.
-All 14 affected exact units passed in six contexts; the strict Dispatch
-comparison still rejects the exhaustive field manifest.
-[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/adjust-cold-proof.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/adjust-cold-dependents.log) ·
-[Source finding](KNOWLEDGE_BASE.md#direct-adjustment-decoding-restores-the-0x112-address-operand-order).
+late. The nested resource lookup reduces `0x10D`'s ordinary residuals
+from **11 to seven**, with no byte or linkage changes in other arms.
+The `0x104` spawn, `0x1A1` screen-effect and `0x265` boss-restart arms
+remain matched. All 14 affected exact units passed in six contexts;
+the strict Dispatch comparison still rejects the exhaustive field manifest.
+[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/direction-cold-proof-full.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/direction-cold-dependents.log) ·
+[Source finding](KNOWLEDGE_BASE.md#nested-resource-lookup-improves-the-maintained-direction-arm).
 
 When working on this unit, compare the maintained receipt first:
 

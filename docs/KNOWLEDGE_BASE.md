@@ -34547,6 +34547,27 @@ still fails; no exact ledger change.
 [Cold whole-owner proof](../.analysis/enemy-dispatch-roi/adjust-cold-proof.log) ·
 [Affected-unit replay](../.analysis/enemy-dispatch-roi/adjust-cold-dependents.log).
 
+#### Nested resource lookup improves the maintained direction arm
+
+JP TH128 v1.00a / VC10 RTM, receipt-bound `enemy-extension-dispatch`:
+keep the enemy manager reference and base script, and look up the resource
+in the `CreateIndicatorVm(script + 5, 8)` expression in `0x10D`. Compared
+with the previous maintained build, only `0x10D` changes: six ordinary
+bytes match again, two stop matching, and two already-different ordinary
+bytes change. One other changed candidate byte lies inside the original
+singleton field. The net ordinary residual count for the arm is **11 → 7**.
+The manager binding still sits at `+0xEFA` rather than `+0xEF4` in the
+maintained link; the private `+0xEF8` position is a separate observation.
+The 18,784 B extent, 838 bindings (796 positioned), three jump tables and
+148/155 positioned main destinations are unchanged. The strict comparison
+still rejects the field manifest. Staging the resource or its index as a
+separate local is not interchangeable: the maintained staged call changes
+switch geometry. All 14 affected exact units pass in six cold contexts.
+No exact credit for the arm or the owner.
+[Cold whole-owner delta](../.analysis/enemy-dispatch-roi/direction-cold-proof-full.log) ·
+[Warm source controls](../.analysis/enemy-dispatch-roi/independent-maintained-ports.log) ·
+[Affected-unit replay](../.analysis/enemy-dispatch-roi/direction-cold-dependents.log).
+
 #### Direct command-index decoding preserves the repaired rank homes
 
 JP TH128 v1.00a / VC10 RTM, private Dispatch with the live normal-COFF

@@ -1257,9 +1257,9 @@ case 0x10d:
     animationSlot = ReadEnemyIntArg(0, this);
     selectedAnimation = &animations[animationSlot];
     AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
-    PlayerOptionResource *const resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
-    const int script = directionScript + 5;
-    *selectedAnimation = resource->CreateIndicatorVm(script, 8);
+    const EnemyExtensionManager &manager = *g_EnemyExtensionManager;
+    const int script = directionScript;
+    *selectedAnimation = manager.animationResources[animationResourceIndex]->CreateIndicatorVm(script + 5, 8);
     FinishEnemyAnimation(this, animationSlot);
     break;
 }
