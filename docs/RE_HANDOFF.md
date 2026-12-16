@@ -53,7 +53,7 @@ The private rank change is not a drop-in port: the maintained controls fix
 **Separate private link:** the [direct X getter and nested animation lookup](KNOWLEDGE_BASE.md#the-direct-x-getter-preserves-both-spawn-and-translation)
 leave **12 ordinary residual bytes**, split evenly between `0x114` and
 `0x10D`. The 18,784 B link positions **837/838 fields and 155/155 main
-destinations**; the `0x10D` manager load is the sole unpositioned field.
+destinations**; the `0x10D` manager DIR32 at `+0xEFA` belongs at `+0xEF4`.
 The link uses the real normal-COFF `AnmManager::UpdateVm` (itself still
 15/20 B) and alternate private call forms. Recheck without relinking:
 

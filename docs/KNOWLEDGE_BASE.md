@@ -34556,8 +34556,9 @@ with the previous maintained build, only `0x10D` changes: six ordinary
 bytes match again, two stop matching, and two already-different ordinary
 bytes change. One other changed candidate byte lies inside the original
 singleton field. The net ordinary residual count for the arm is **11 → 7**.
-The manager binding still sits at `+0xEFA` rather than `+0xEF4` in the
-maintained link; the private `+0xEF8` position is a separate observation.
+The manager binding still sits at `+0xEFA` rather than `+0xEF4`. In both
+this link and the best private link, `+0xEF8` is the instruction start,
+not the field offset.
 The 18,784 B extent, 838 bindings (796 positioned), three jump tables and
 148/155 positioned main destinations are unchanged. The strict comparison
 still rejects the field manifest. Staging the resource or its index as a
@@ -34654,8 +34655,9 @@ resource call (`manager.animationResources[animationResourceIndex]->CreateIndica
 Six ordinary bytes move toward target and two regress: the resource
 load moves into place, but the indexed base is ECX rather than EDX and
 the result address is taken in EAX rather than EDX. The manager field
-is still four bytes late (`+0xEF8` vs `+0xEF4`). **Twelve ordinary bytes
-remain**, six in `0x10D` and six in `0x114`; 837/838 fields, all 155 main
+is six bytes late (`+0xEFA` vs `+0xEF4`; the instructions start at
+`+0xEF8` and `+0xEF2`). **Twelve ordinary bytes remain**, six in `0x10D`
+and six in `0x114`; 837/838 fields, all 155 main
 destinations and both secondary tables are unchanged. Inline publication
 in `0x114` still trades away direction and translation bytes in this cohort.
 [Whole-owner proof](../.analysis/enemy-dispatch-roi/x-native-direction-whole-proof.log) ·
@@ -34699,6 +34701,22 @@ where the index and result-address registers are assigned.
 [Argument decoder placement](../.analysis/enemy-dispatch-roi/direction-arg-owner.log) ·
 [Script signedness control](../.analysis/enemy-dispatch-roi/indicator-script-type.log) ·
 [Colorer records](../.analysis/enemy-dispatch-roi/direction-current-color.log).
+
+The index and result-address operands are still virtual after the generic
+allocator. They become physical in the next pass (pinned C2 RVA `0x13F380`),
+before scheduling. A hardware watch finds the result-address register
+written at `0x128530` in both reproduced links. At that point the reload
+search starts at EAX in the nested link, but at ECX in the ID-first link.
+ECX is occupied in the latter, so the search selects EDX. The cursor trace
+finds the extra scratch-register selection for the `0x114` ID read, before
+its script and resource metadata reads. Thus the `0x114` publication
+changes the starting point of scratch selection in `0x10D`, without changing
+that arm's source. This explains the temporary-address register trade; it
+does not recover the manager's target EDX assignment or its field position.
+[Late operand windows](../.analysis/enemy-dispatch-roi/direction-lower-evidence.log) ·
+[Register write](../.analysis/enemy-dispatch-roi/direction-lowering-writes.log) ·
+[Search choices](../.analysis/enemy-dispatch-roi/direction-lowering-step.log) ·
+[Cursor writes](../.analysis/enemy-dispatch-roi/direction-lowering-cursor.log).
 
 #### Direct script-first animation calls need no compatibility wrapper
 
