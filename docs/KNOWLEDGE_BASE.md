@@ -986,6 +986,36 @@ vertex loop. Keep the established center expressions for now.
 [Center setup instruction pair](../.analysis/anm-update-g210/ring-center-pair.txt) ·
 [Whole-owner center controls](../.analysis/anm-update-g210/ring-center-score.log).
 
+### Widening the ring's local X restores the VM-center add
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: bind the ring's
+local X offset as a `const double &` before summing it with the VM's
+position, then round into the float center. VC10 loads the local before
+adding the VM member. The current cold owner retains **13,604 B**, all
+**460 fields** and both complete tables; exactly **nine ordinary bytes**
+change, all to the target. The **251 B** center window `+0x2D93..+0x2E8E`
+now matches. The later strip and the previous rewind rebase are unchanged.
+The final parent X join still has two residual bytes. Widening that join
+alone fixes it, but widening both X inputs reverses four already-correct
+Y adds in the ring and arc. Keep only the VM-center change. All **192**
+affected exact comparisons passed across **75** contexts using the cold
+Update owner and receipt-bound support objects. Ending Script, the view
+corner owner and Laser Line Commands retain their complete bytes and
+bindings after address normalization. Update itself is still frontier.
+[Cold delta](../.analysis/anm-update-roi/ring-own-x-cold-proof.log) ·
+[Combined-X controls](../.analysis/anm-update-roi/ring-center-combine-scope.log) ·
+[Replay scope audit](../.analysis/anm-update-roi/ring-own-x-replay-audit.log) ·
+[Frontier peer parity](../.analysis/anm-update-roi/ring-own-x-peer.log).
+
+The explicit 13/14 gates again reproduce the two equality tests but enter
+at `+0x3028`, not `+0x3030`. In a survey of 65 nearby owner ranges,
+the target arc initializer is the only jump over this kind of alignment
+padding to a 16-byte boundary with **no decoded direct backedge** to its
+entry. The marker scan and arc pair-loop alignments do have backedges.
+The initializer's alignment remains unexplained; do not insert padding.
+[Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
+[Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
+
 ### Separate parent position views recover three ring center adds
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: bind the parent's base

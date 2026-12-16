@@ -2750,8 +2750,9 @@ AnmVmUpdateAfterScript:
             alternatePosition.y + secondaryPosition.y,
             alternatePosition.z + secondaryPosition.z
         };
+        const double &localX = (double)localOffset.x;
         ZunVec3 center = {
-            localOffset.x + position.x,
+            (float)(localX + position.x),
             position.y + localOffset.y,
             position.z + localOffset.z
         };
