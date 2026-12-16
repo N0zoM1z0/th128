@@ -53,12 +53,11 @@ For a quick check, compare against the existing receipt before building.
 verdict. Reuse support objects for private relinks only when their input
 provenance and hashes verify.
 
-Source snapshots, logs and MAPs help recreate selected retired trials.
-See [storage and recovery](RE_HANDOFF.md#storage-and-recovery) to find archived
-build members and restore them without overwriting live artifacts. A MAP or
-log alone is not a replayable linked family. Keep the target, compiler
-prefix, analyzer project, canonical builds and active donors out of cleanup.
-Storage and prose cleanup do not require a cold replay.
+A MAP or log alone is not a replayable linked family. Superseded private
+builds may have been pruned; use the selected canonical recipe or the active
+private notes in [the handoff](RE_HANDOFF.md#storage-and-recovery). Keep the
+target, compiler prefix, analyzer project, drafts and active donors out of
+cleanup. Storage and prose cleanup do not require a cold replay.
 
 ## Local tool selection
 

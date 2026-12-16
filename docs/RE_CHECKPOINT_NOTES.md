@@ -12,10 +12,9 @@ survey, is preserved in Git at `dd78537:docs/RE_HANDOFF.md`; its manual counts
 and receipt statements are historical.
 
 Private filenames below are provenance references, not current build inputs.
-Some older files were pruned; other material is retained directly or in the
-ignored local archives indexed in [storage and recovery](RE_HANDOFF.md#storage-and-recovery).
-Use a selected recipe/query or restore the required subset rather than a
-whole historical artifact tree.
+Some older files were pruned. See [storage and recovery](RE_HANDOFF.md#storage-and-recovery)
+for current retention; use a selected recipe or query when new evidence is
+needed.
 
 Corrections to archived claims: `ZunTimer::Increment` was restored as an
 88-byte exact owner at `2f17060`; `ZunTimer::Add` remains a frontier. Its
@@ -29,7 +28,7 @@ full affected comparisons with the correct widened 0.0001f literal. All ten
 pi claims and the game-thread multiplier claim are also restored. These
 corrections do not rewrite the snapshots.
 Use [the current handoff](RE_HANDOFF.md) and `config/matches.csv` for accepted
-state, and its cleanup section to locate retained or archived private evidence.
+state.
 
 ## Archived advance from e3e2036 (2026-11-26)
 

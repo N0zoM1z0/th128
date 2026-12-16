@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-Reconstruct the original Japanese TH12.8 v1.00a with pinned **VC10 RTM**.
-[AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md), [Oracle policy](ORACLES.md)
-and [linked acceptance](LINKED_ORACLE.md) define the scope. Use the
-[generated progress](PROGRESS.md) and [`matches.csv`](../config/matches.csv)
-for acceptance status. The inventory remains provisional and the native
-Windows product has not been linked or runtime-validated.
+The only target is original Japanese TH12.8 v1.00a, compared with pinned
+**VC10 RTM**. Start with [AGENTS.md](../AGENTS.md), the
+[workflow](RE_WORKFLOW.md), [Oracle policy](ORACLES.md) and
+[linked acceptance rules](LINKED_ORACLE.md). Use [generated progress](PROGRESS.md)
+and [`matches.csv`](../config/matches.csv) for accepted status. The inventory
+is provisional; the native Windows product has not been linked or runtime-validated.
 
 ## Resume safely
 
@@ -18,109 +18,86 @@ scripts/repo-python scripts/verify-toolchain.py --check
 
 Use the ignored `resources/th128.exe`, not a patched or Steam build. Keep the
 [TH128-local Wine prefix and Ghidra project](SHARED_TOOLS.md) isolated and run
-heavy jobs serially. Preserve the existing modification to
-`probes/ecl-vm-run-context.cpp` and untracked `src/` and `probes/` drafts. The
-maintained ECL caller is `probes/ecl-run-caller-context.cpp`; do not apply old
-transfer patches over this worktree. Stage explicit paths. Check publication
-separately with `git ls-remote --heads origin main`; local checkpoints are not
-proof of remote state.
+heavy jobs serially. Preserve the existing edit to `probes/ecl-vm-run-context.cpp`
+and the untracked `src/` and `probes/` drafts. The maintained ECL caller is
+`probes/ecl-run-caller-context.cpp`; do not apply an old transfer patch over
+this worktree. Stage explicit paths. Local checkpoints and remote publication
+are separate.
 
-## Previous exact: `card-start`
+## Open frontier: `enemy-extension-dispatch`
 
-`CardInfActions::Start` (`0x0040DD70`) is exact: **1,496 B / 63 fields**,
-all four tables and zero differences. The source is unchanged. The scoped
-ANM context preserves the factory ABI without exposing the address of the
-mutable manager pointer slot, removing spurious scheduler dependencies.
-[Canonical replay](../.analysis/card-start-roi/canonical-exact-replay.log) ·
-[Compiler finding](KNOWLEDGE_BASE.md#a-non-escaping-anm-manager-slot-makes-card-start-exact).
+`th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
+is **not exact**. The last cold maintained build reproduced the full
+**18,784 B** extent and **838** field bindings, with **793** at target offsets
+and **148/155** main switch destinations positioned. The strict comparison
+rejected the exhaustive field manifest. The maintained `0x1C8` change at
+`93433ee` gained 16 ordinary bytes, four in `0x1C8` and twelve in `0x13C/13D`,
+with no losses. All 14 affected exact units in six contexts passed.
+[Whole-owner delta](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
+[Affected replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log) ·
+[Source finding](KNOWLEDGE_BASE.md#paired-binary32-snapshots-close-the-nonnullable-coordinates).
 
-The preceding [Enemy Frame checkpoint](KNOWLEDGE_BASE.md#a-checked-animation-slot-view-makes-enemy-frame-update-exact)
-passed **4,609 B / 135 fields** and its factory plus all nine dependent exact
-units. Preserve the checked slot and live mesh row predicate.
+When working on this unit, compare the maintained receipt first:
 
-## Current checkpoint: `anm-resource-create-vm`
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-dispatch
+```
 
-`AnmResource::CreateVm` at `0x004670B0` is canonically exact:
-**364 B / 18 fields** (7 REL32, 11 DIR32), zero differences. Keep the separate
-UI and world source exits in `src/AnmResource.cpp`; VC10 merges the release
-and retains the three register restores after the shared result-slot reload.
-[Canonical replay](../.analysis/anm-factory-roi/canonical-exact-replay.log) ·
-[Why the exits matter](KNOWLEDGE_BASE.md#separate-ui-and-world-release-exits-make-createvm-exact).
+**Next scoped candidate, not applied:** reuse `return BindSub(resource, subName);`
+in `EclVm::JumpToSub` (`src/EclVmHelpers.cpp`). A private relink of the
+maintained graph restores the entire `0x265` arm and gains four ordinary bytes
+with no losses. Adoption needs a cold Dispatch comparison plus the 41 affected
+exact units in seven contexts. The private rank change is not a drop-in port:
+the maintained controls fix `0x1B4` but regress previously matching bytes.
+[Restart delta](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log) ·
+[Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-All 18 scoped units passed: other owners in this TU, exact callers with
-reviewed fields to `0x004670B0`, and their exact context siblings. Unrelated
-ANM support graphs were not cold-built.
-[Consumer replay](../.analysis/anm-factory-roi/canonical-direct-dependents.log).
+**Separate private link:** `jump-partition-bind-rank` positions **837/838 fields
+and 155/155 main destinations**, leaving **31 ordinary residual bytes** across
+`0x104`, `0x107`, `0x114`, `0x117` and `0x10D`. Its sole displaced field is
+the `0x10D` manager load. This link depends on a diagnostic ANM cycle cut and
+alternate call forms; it is not a maintained recipe or an acceptance result.
+See the [private resume notes](../.analysis/enemy-dispatch-roi/resume.md) for
+inputs and rebuild order. To recheck the retained private artifacts without a
+relink:
 
-## Current ROI focus: `enemy-extension-dispatch`
+```bash
+scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump
+```
 
-The cold pinned build of `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`)
-has the full **18,784 B / 838 fields**, now with **793 positioned fields and
-148/155 main destinations**. The strict Oracle still rejects the field
-manifest. Calling the real getters directly makes the gauge (`0x1AB`,
-**78 B / four fields**) and panned sound (`0x1A0`, **26 B / two fields**)
-match in place. The visibility block at `0x193`, the line and curve
-windows, and the nullable `0x11B` fallback also match. The nonnullable
-`0x1C8` now matches (**77 B / four fields**): use separate binary32
-snapshots and the direct pointer getter for each output. The cold
-owner keeps both tables and every field binding; the only changes are
-four ordinary gains in `0x1C8` and twelve in `0x13C/13D`. All 14 related
-exact units passed in six scoped cold contexts.
-[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log) ·
-[Coordinates finding](KNOWLEDGE_BASE.md#paired-binary32-snapshots-close-the-nonnullable-coordinates).
-
-The best private link positions **837/838 fields and 155/155 main
-destinations**, with **31 ordinary residual bytes**. The higher-rank
-spill in `0x1B4` matches along with its five-entry table, and reusing the
-real `EclVm::BindSub` body recovers `0x265` and its 28-byte `JumpToSub`
-callee. The sole unpositioned field is still the `0x10D` manager load.
-The request puts it first but VC10 allocates EAX rather than EDX. Even
-binding both manager names to the real shared slot does not move that
-load. The remaining ordinary differences are in `0x104`, `0x107`,
-`0x114`, `0x117` and `0x10D`. The diagnostic source and link recipe are
-not an acceptance result. Recheck with
-`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump`.
-[Full private proof and remaining offsets](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
+[Private proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
 [Rank and restart findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-the-rank-spill-and-boss-restart).
 
-## Other units and scoped replay
+## Recent exact checkpoints
 
-Use `git show a2b5351:docs/RE_HANDOFF.md` for the earlier frontier table and
-[KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for evidence; the old measurements do
-not imply current receipts. The shared `InterpolateVector` still emits
-741/783 B as Frame support. The private 782 B variant positions only one
-of four fields; do not adopt it or change the ABI based on size. Use
-`anm-vm-transition-vector3-linked`, not the older normal-COFF experiment.
+| Unit | Complete scope | What to preserve |
+| --- | --- | --- |
+| `anm-resource-create-vm` (`6d47c34`) | 364 B / 18 fields | [Separate UI and world release exits](KNOWLEDGE_BASE.md#separate-ui-and-world-release-exits-make-createvm-exact). All 18 affected units passed. |
+| `card-start` (`e2c18dd`) | 1,496 B / 63 fields / four tables | [Real Dispatch caller and non-escaping ANM manager slot](KNOWLEDGE_BASE.md#a-non-escaping-anm-manager-slot-makes-card-start-exact); no Card Start source change. |
+| `enemy-frame-update` (`6889573`) | 4,609 B / 135 fields | [Checked animation-slot view](KNOWLEDGE_BASE.md#a-checked-animation-slot-view-makes-enemy-frame-update-exact), conditional rebind and live mesh predicate. Its factory and nine dependent exact units passed. |
+| `bullet-ex-process-commands` (`029ffb3`) | 3,680 B / 85 fields | [Disjoint lanes and shared position view](KNOWLEDGE_BASE.md#disjoint-lanes-and-the-shared-position-view-make-bullet-ex-exact); includes the 144 B dispatch tail. |
 
-[Bullet EX](KNOWLEDGE_BASE.md#disjoint-lanes-and-the-shared-position-view-make-bullet-ex-exact)
-remains accepted at **3,680 B / 85 fields** including the 144 B dispatch tail.
-Compare receipts before rebuilding. GUI Dialogue was stale at the previous
-[receipt check](../.analysis/handoff-2026-12-15-relay/receipt-status.log).
-Cold-build only the selected stale context. For shared-input edits, cover the complete
-owner and use `replay-exact-units.py --unit ...` for each affected
-support/header consumer; `--source` only selects primary owners. No whole-suite replay is
-needed for documentation or for routine owner work.
+The [architecture map](ARCHITECTURE.md) locates other owners. Older frontier
+measurements (`git show a2b5351:docs/RE_HANDOFF.md`) do not establish current
+receipts. The ANM-shared `InterpolateVector` is still a frontier; use
+`anm-vm-transition-vector3-linked`, not the old normal-COFF trial.
 
 ## Storage and recovery
 
-**Never use `git clean -fdx`.** Keep the scratch inputs and comparisons
-needed for the current frontier, not an archive of obsolete verification
-runs. The Enemy Frame proof logs are under `.analysis/enemy-frame-roi/`.
-`build/match-linked/` is a local cache of canonical contexts, not the ledger.
-Drafts, the private target, toolchain, Wine prefix and Ghidra project were
-preserved.
+**Never use `git clean -fdx`.** `build/match-linked/` is a cache of canonical
+contexts, not the ledger. Retain the private target, prefix, analyzer project,
+drafts, and the active Dispatch build and donor inputs. Superseded private
+build outputs and raw traces can be pruned after recording the results;
+older `.analysis/` paths in the docs are provenance, not required live files.
 
-Old paths in the knowledge base identify where observations came from; their
-absence is not a failed check. To obtain current canonical evidence when an
-artifact family or receipt is missing or stale, rebuild and compare just
-that unit:
+If a selected receipt is missing or stale, cold-build only that context:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit UNIT
 scripts/repo-python scripts/compare-linked-function.py --unit UNIT
 ```
 
-Git carries the recipes and findings, not private artifacts or drafts. Share
-only the active private inputs needed for a handoff to another checkout; do
-not add them to Git.
+For shared-source or header edits, name affected exact consumers explicitly
+with `replay-exact-units.py --unit …`; `--source` selects primary owners only.
+Do not cold-replay unaffected units for routine changes. Git carries the
+recipes and findings, not private inputs, experiment outputs or drafts.

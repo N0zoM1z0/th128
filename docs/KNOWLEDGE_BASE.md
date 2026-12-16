@@ -34389,6 +34389,12 @@ of its 41 exact consumers in seven contexts.
 [Combined provider and owner proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
 [Real manager-slot binding control](../.analysis/enemy-dispatch-roi/direction-real-symbol-alias-proof.log).
 
+Do not port the rank source by itself. In the maintained graph, `rank` fixes
+both `0x1B4` bytes but breaks four in `0x1F5`. `rank-special` also regresses
+`0x13C/13D` and `0x263`. `rank-motion` gains nine bytes but loses six across
+`0x104`, `0x10E` and `0x266`. None was adopted.
+[Maintained rank cohort](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
