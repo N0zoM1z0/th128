@@ -1165,6 +1165,37 @@ three unprojected arc fields; strict acceptance remains pending.
 [Cold delta](../.analysis/anm-update-roi/wait-active-replay.log) ·
 [Publication controls](../.analysis/anm-update-roi/wait-active-publication-scope.log).
 
+### Grouping the wait dispatch entries puts the hold at its target offset
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): keep
+opcode 63's wait body and the sequential rewind advance. Place the
+opcode **69, 81, 28–39** dispatch group after 75 in source order. Opcode
+69 clears the active bit and jumps to 63's wait entry; it falls through
+in the linked image. Moving 69 alone gets completion, rewind and hold in
+that order but displaces the scan and comparisons. Moving only 81 or
+only the comparisons along with 69 does not recover the plateau. The
+combined grouping comes from the read-only TH11 hypothesis; the TH128
+cold link, not VC9, establishes the result.
+
+The compiler's second loop compaction now detaches a run of **182**
+outside-loop blocks before the wait exit, rather than placing the wait
+exit first. Comparison remains the selected end, renumbered from 179
+to 361. Both read-only traced links reproduce their full images. In the
+cold owner, the **100 B hold at `+0xEA1`**, rewind at `+0xE66`, and
+completion at `+0x53F` now match in place. The callback epilogue gains
+`+0x32CB`. Size stays **13,604 B**; **457/460** fields, all **116 + 4**
+table destinations, and the full wait scan are now positioned. Only the
+two scratch operands each in 107 and 93 and the arc initializer/loop
+remain. The three displaced arc fields still fail strict acceptance.
+
+All **192** affected exact units passed across **75** contexts. Ending
+Script, the ANM mode-0 view corners, and Laser Line Commands preserve
+full byte/field parity with the same support objects.
+[Cold proof](../.analysis/anm-update-roi/wait-dispatch-group-cold-proof.log) ·
+[Compaction trace](../.analysis/anm-update-roi/wait-dispatch-group-compaction.log) ·
+[Dispatch controls](../.analysis/anm-update-roi/wait-dispatch-group-scope.log) ·
+[Scoped replay](../.analysis/anm-update-roi/wait-dispatch-group-replay.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced

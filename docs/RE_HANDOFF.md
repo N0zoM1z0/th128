@@ -27,9 +27,9 @@ from remote state.
 
 `anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
 `src/AnmVmScript.cpp`. The cold owner is **13,604 B / 460 fields**, with
-**356** fields, **87/116** opcode destinations and **4/4** view destinations
-at their target offsets. The strict comparison below fails on exhaustive
-field layout; this is expected, not a stale receipt. `transition-step-int` in the same context passes.
+**457/460** fields and all **116 + 4** table destinations at their target
+offsets. The strict comparison below still fails on three displaced arc
+fields, not a stale receipt. `transition-step-int` in the same context passes.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
@@ -50,18 +50,15 @@ All 13 changed bytes now match in place, and **63** is clean under the
 hold projection.
 [Cold delta and projected residuals](../.analysis/anm-update-roi/wait-active-replay.log).
 
-The current comparison has three remaining problems:
+The hold now matches at `+0xEA1..+0xF05` without any projection. Move the
+69 dispatch entry together with 81 and 28–39 after the rewind case in
+source; moving 69 alone displaces the marker scan. Completion at `+0x53F`
+and rewind at `+0xE66` match in place, and the callback epilogue gains the
+byte at `+0x32CB`.
+[Cold proof](../.analysis/anm-update-roi/wait-dispatch-group-cold-proof.log).
 
-- **Hold layout.** The 100-byte hold group is at candidate `+0x538`,
-  not target `+0xEA1`, shifting completion through rewind by 100 B.
-  Moving that group in a diagnostic projection accounts for both tables
-  and 457/460 field identities; rewind itself has no remaining projected
-  byte/field/edge differences. This is not an exact match. Moving the
-  real frame test to a bottom-tested latch and making hold a loop break
-  can reproduce the same image; a separate latch flag displaces the
-  interpreter. Moving the shared hold/X-rotation continuation within
-  the loop is also byte-neutral at the maintained latch. Track the
-  incoming edges through C2's loop compactor.
+Two problems remain:
+
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
   C2 can transfer a loop's alignment mark during edge splitting and label
   coalescing. The tested bounded mode scan still marks its comparison
@@ -95,8 +92,9 @@ it is not part of that migration's closure. Do not reopen these owners
 on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
-contexts** with one cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/wait-active-replay.log).
+contexts** with a cold primary build and receipt-bound private relinks.
+[Scoped replay](../.analysis/anm-update-roi/wait-dispatch-group-replay.log) ·
+[Frontier peers](../.analysis/anm-update-roi/wait-dispatch-group-peers.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This
