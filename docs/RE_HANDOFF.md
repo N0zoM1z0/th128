@@ -68,8 +68,14 @@ float-rounded literal with `kTwoPi` at the original target address.
 **Remaining: script scratch registers.** Opcode 107's byte mode at
 `+0x17D8/+0x17DA` is allocated locally, after 60's. Opcode 93's 32-bit mode
 at `+0x1845/+0x1850` is chosen globally, with equal costs for ECX, EDX,
-and EBX. A pointer-to-member control gives 60 and 107 the desired ECX
-but disables their register-call ABI. Keep the direct calls.
+and EBX. A paired local-allocation probe gets all four mode registers
+right without changing the call ABI: publish 93's mode before its captured
+origin, and bit-copy 107's Y endpoint. The latter replaces the required
+x87 transfer with an integer copy, leaving ten different bytes within 107.
+Keep it as a diagnostic, not a source fix. Find a natural allocation path
+with the target's x87 transfers intact.
+[Read-only allocation trace](../.analysis/anm-update-roi/opcode-copy-y-local-trace.log) ·
+[Complete diagnostic](../.analysis/anm-update-roi/scale-scroll-local-pair-proof.log).
 
 The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
 retained probes and failed controls. Missing ignored logs after a Git
@@ -88,7 +94,7 @@ on the basis of superseded private candidates.
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with a cold primary build and receipt-bound private relinks.
 [Scoped replay](../.analysis/anm-update-roi/arc-roles-replay-audit.log) ·
-[Frontier peers](../.analysis/anm-update-roi/wait-dispatch-group-peers.log).
+[Frontier peers](../.analysis/anm-update-roi/arc-roles-peers.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This

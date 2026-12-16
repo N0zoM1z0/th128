@@ -1130,6 +1130,28 @@ all three same-support frontier peers retain parity. No new exact credit.
 [Leaf identities](../.analysis/anm-update-roi/arc-roles-cold-angle-leaves.log) ·
 [Alignment trace](../.analysis/anm-update-roi/arc-prime-align-summary-compare.log).
 
+### ANM opcode 93 can follow opcode 107 through the local allocator
+
+JP 1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`). Capture 93's
+texture origin, then publish mode before the origin store. In the combined
+probe this makes the mode scratch local, rather than the zero-cost global
+ECX/EDX/EBX tie in the cold baseline. Use a normal float assignment for
+107's X endpoint and a four-byte copy for Y. The local Y copy after 60
+uses EDX, advancing the cursor past ESI to EAX; 107's live duration prevents
+use of EAX, so its byte mode takes ECX. The next two mode loads take EDX
+(93) and EAX (94). Both scale calls retain their direct register-call ABI.
+
+This is **not** a source adoption: the Y copy emits an integer `MOV` pair
+instead of `FLD`/`FSTP`, and moves the literal-duration load. The full
+13,604-byte diagnostic positions all 460 fields and both complete tables,
+with ten byte differences confined to `+0x17BF..+0x17CA`. The maintained cold
+owner still has four differences. Small endpoint copies and equivalent
+precision or literal/resolved forms either retain the integer transfer or
+move the layout. Simple duration/flag spellings and inline wrappers did
+not reproduce the local chain with the target floating-point transfers.
+[Complete diagnostic](../.analysis/anm-update-roi/scale-scroll-local-pair-proof.log) ·
+[C2 relink parity and local picks](../.analysis/anm-update-roi/opcode-copy-y-local-trace.log).
+
 ### The ANM opcode plateau depends on C2's local register cursor
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a
