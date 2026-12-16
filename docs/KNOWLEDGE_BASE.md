@@ -1080,6 +1080,29 @@ Operand and receiver qualifiers alone did not improve 63, 81, 39, 107 or
 93. [Arc lifetimes](../.analysis/anm-update-roi/arc-cursor-lifetimes-scope.log) ·
 [Opcode controls](../.analysis/anm-update-roi/remaining-local-lanes-scope.log).
 
+### The ANM wait resume address is colored before local allocation
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the
+three opcode-63 resume-address byte differences are not a direct local
+cursor problem. Global coloring sees the value published to the live
+script cursor. EAX, ECX and EDX are eligible and cost zero, EBX costs
+7400, and the first equal-cost choice is EAX. The marker-size load and
+address add coalesce into it before local allocation. The target uses
+EDX. Trace the published value, not just the size or sum intermediates.
+
+In contrast, the 81 snapshot restore, the 39 taken-branch arguments and
+107's mode byte consume the local cursor. The 81 restore currently starts
+in EDX after the matching 63 frame load takes ECX. All read-only relinks
+retain complete baseline byte, field and table parity. The tested early
+latch with `continue` on 4, 5 or 75 keeps the extent but moves hold ahead
+of completion; extracting the return into an inline helper on that latch
+without those `continue` edges leaves completion at `+0xED7`. Neither
+changes the maintained source or exact ledger.
+[Global choice](../.analysis/anm-update-roi/wait-cursor-color.log) ·
+[Allocation phases](../.analysis/anm-update-roi/wait-cursor-phase.log) ·
+[Local cursor](../.analysis/anm-update-roi/remaining-local-cursor.log) ·
+[Completion controls](../.analysis/anm-update-roi/completion-latch-scope.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced
