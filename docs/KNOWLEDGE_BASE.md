@@ -1642,10 +1642,11 @@ ANM Update, bullet EX, shoot-one, Dispatch, ECL Run and dialogue retain
 whole-owner parity in the checked contexts. `Increment` remains **88 B /
 four fields** exact.
 
-Add stays frontier. The natural fast-only copy reverses the arithmetic
-operands. Copying in both arms merges the conversion tail (**78 B / three
-fields**); reversing the branch, returning early, and capturing the
-elapsed value do not prevent that merge.
+At that checkpoint Add was still a frontier. The fast-only copy reversed
+the arithmetic operands, and copying in both arms merged the conversion
+tail (**78 B / three fields**). The later
+[binary32 input-reference form](#binary32-input-references-recover-zuntimeradd-without-volatile)
+closed the owner at `02cd1ff` (97 B / four fields).
 
 [Cold Add replay](../.analysis/anm-update-g115/add-strict.json) ·
 [Exact consumer replay](../.analysis/anm-update-g115/scope.log) ·

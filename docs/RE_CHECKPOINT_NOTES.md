@@ -17,9 +17,9 @@ for current retention; use a selected recipe or query when new evidence is
 needed.
 
 Corrections to archived claims: `ZunTimer::Increment` was restored as an
-88-byte exact owner at `2f17060`; `ZunTimer::Add` remains a frontier. Its
-scaled arm now uses a binary32 copy, but the fast arm still relies on an
-inherited volatile access. The old `SaSinF` name was
+88-byte exact owner at `2f17060`. `ZunTimer::Add` was later accepted at
+`02cd1ff` (97 B / four fields); the maintained fast and scaled arms no
+longer require the old volatile access. The old `SaSinF` name was
 corrected to the 21B exact `SaAtanF` compiler helper,
 excluded from authored totals; the old fade binding was superseded by the
 restored 193B `screen-gradient-on-calc` context. The four OpusWave18 epsilon
