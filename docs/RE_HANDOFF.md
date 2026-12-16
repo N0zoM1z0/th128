@@ -59,10 +59,15 @@ The current comparison has three remaining problems:
   byte/field/edge differences. This is not an exact match. Moving the
   real frame test to a bottom-tested latch and making hold a loop break
   can reproduce the same image; a separate latch flag displaces the
-  interpreter. Track the incoming edges through C2's loop compactor.
+  interpreter. Moving the shared hold/X-rotation continuation within
+  the loop is also byte-neutral at the maintained latch. Track the
+  incoming edges through C2's loop compactor.
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
-  Its positioned pair-loop window (`+0x31C0..+0x32B9`) has 21 ordinary byte
-  differences from the EBX/ESI buffer and color exchange. The stock cursor
+  C2 can transfer a loop's alignment mark during edge splitting and label
+  coalescing. The tested bounded mode scan still marks its comparison
+  rather than the arc initializer. The positioned pair-loop window
+  (`+0x31C0..+0x32B9`) has 21 ordinary byte differences from the EBX/ESI
+  buffer and color exchange. The stock cursor
   ties those registers and takes ESI. An earlier flags snapshot flips the
   choice but changes the flags test and interpreter stack layout. Staging
   the buffer with the countdown moves its load to the right phase but

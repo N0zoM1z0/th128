@@ -1013,8 +1013,20 @@ the target arc initializer is the only jump over this kind of alignment
 padding to a 16-byte boundary with **no decoded direct backedge** to its
 entry. The marker scan and arc pair-loop alignments do have backedges.
 The [older C2 trace](#anm-updates-frame-is-c2s-greedy-stack-coloring-simulate-it-offline-2026-12-09)
-records that the emitter consumes an earlier loop-header mark. Which
-natural source edge earned the mark is unresolved; do not insert padding.
+records that the emitter consumes an earlier loop-header mark. The mark
+can move before encoding: VC10's `FgInsertAirlockBlock` clears it on the
+old label and sets it on the new edge-split label. A read-only relink
+observes the transfer on the mode-9 ring header. In the same link, label
+group coalescing can also copy a mark back to the original label; this
+was observed on a different block. In the bounded mode-scan control, the
+encoder still sees the mark on the comparison at `+0x301F`, not the arc
+initializer. Both relinks
+preserve their complete bytes, linked fields, and tables. Enumerating
+only the final backedges does not establish where the initializer's mark
+came from. Attested Ghidra xrefs show just the two gate branches into the
+target `+0x3030`.
+[Flag transfer trace](../.analysis/anm-update-roi/arc-alignment-transfers.log) ·
+[Target entry references](../.analysis/anm-update-roi/hold-arc-entry-xrefs.txt) ·
 [Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
 [Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
 
@@ -1646,6 +1658,12 @@ opcode destinations.
 [Global candidates](../.analysis/anm-update-roi/scale-global-order.log) ·
 [Decoder controls](../.analysis/anm-update-roi/scale-shared-decode-scope.log) ·
 [Direct store controls](../.analysis/anm-update-roi/scroll-mode-store.log).
+Separate literal and resolved-duration setter calls change layout or leave
+the two mode registers unresolved. Passing the scalar value-array base
+to the timer reset instead of the enclosing transition address preserves
+the whole image, including the ECX selection in 93.
+[Duration join](../.analysis/anm-update-roi/transition-duration-join-scope.log) ·
+[Seed address](../.analysis/anm-update-roi/scroll-seed-address-scope.log).
 
 Moving opcode 75 itself next to the taken branches, after completion or
 to the last arm is also byte-neutral, including all fields and table
