@@ -28,8 +28,8 @@ from remote state.
 `anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
 `src/AnmVmScript.cpp`. The cold owner is **13,604 B** with all **460/460**
 fields and **116 + 4** table destinations at their target offsets. The
-strict comparison still reports **38 ordinary byte differences**.
-`transition-step-int` in the same context passes.
+strict comparison still reports **four ordinary byte differences**,
+all in opcodes 107 and 93. `transition-step-int` in the same context passes.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
@@ -57,23 +57,19 @@ and rewind at `+0xE66` match in place, and the callback epilogue gains the
 byte at `+0x32CB`.
 [Cold proof](../.analysis/anm-update-roi/wait-dispatch-group-cold-proof.log).
 
-Two problems remain:
+**Preserve the now-matching geometry.** The seed entry, positive count
+check and arc loop remain aligned. Reuse the seed's count snapshot for
+both segment conversion and the output bound. With `AngleMath.cpp`
+visible to LTCG in this link family, that keeps the early count load and
+EBX cursor. The ring uses an explicit position base, and VC10 pools its
+float-rounded literal with `kTwoPi` at the original target address.
+[Cold/warm proof](../.analysis/anm-update-roi/arc-roles-cold-proof.log).
 
-- **Arc registers.** Entering the do-loop through its one-time seed
-  preserves the arc alignment mark, giving the target entry at `+0x3030`
-  and the target short null-parent branch. Read the vertex buffer beside
-  the segment conversion and publish the countdown after its positive
-  guard. Keep this layout: the remaining 34 geometry differences are the
-  EBX/ESI role exchange (mode, count, cursor and tint), not a field or
-  table problem. Making `NormalizeAngle` visible to the allocator can
-  swap the desired roles but loses the entry mark in this control. Seek
-  the original live ranges without changing the fixed arc and ring layout.
-  [Cold/warm proof](../.analysis/anm-update-roi/arc-prime-cold-proof.log) ·
-  [Alignment trace](../.analysis/anm-update-roi/arc-prime-after-test-align.log).
-- **Script scratch registers.** 107's byte mode is allocated locally, after
-  60's; 93's 32-bit mode is chosen globally, with equal costs for ECX, EDX,
-  and EBX. A pointer-to-member control gives 60 and 107 the desired ECX,
-  but disables their register-call ABI. Keep the direct calls.
+**Remaining: script scratch registers.** Opcode 107's byte mode at
+`+0x17D8/+0x17DA` is allocated locally, after 60's. Opcode 93's 32-bit mode
+at `+0x1845/+0x1850` is chosen globally, with equal costs for ECX, EDX,
+and EBX. A pointer-to-member control gives 60 and 107 the desired ECX
+but disables their register-call ABI. Keep the direct calls.
 
 The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
 retained probes and failed controls. Missing ignored logs after a Git
@@ -91,7 +87,7 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with a cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/wait-dispatch-group-replay.log) ·
+[Scoped replay](../.analysis/anm-update-roi/arc-roles-replay-audit.log) ·
 [Frontier peers](../.analysis/anm-update-roi/wait-dispatch-group-peers.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks

@@ -1091,6 +1091,45 @@ unaligned variants below remain useful as allocation controls only.
 [C2 mark and full relink parity](../.analysis/anm-update-roi/arc-prime-after-test-align.log) ·
 [Strict comparison](../.analysis/anm-update-roi/arc-prime-strict.log).
 
+### The aligned arc uses one count snapshot and real angle-helper visibility
+
+JP 1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`). Reuse the seed's
+sample count for both `count - 1` and the vertex bound. When C2 sees the
+real `NormalizeAngle`, the reused count stays across the first call in
+EBX. The late ring and arc tint tests keep their original operands; ESI
+holds mode/tint and EBX holds the arc cursor. Merely moving the read or
+spelling the cursor as separate persistent left and right pointers does
+not work: the latter gets the early colors but spills tint and expands
+the linked body.
+
+Visibility alone does not delete the two alignment marks: both labels
+still reach `EncLengthenBranches`. At a partial 16-byte window, the
+encoder's lookahead can decline to pad if three instructions already
+fit. The sunk count permits `FLD`, `PUSH`, `FLD` in that window at
+`+0x3028`; keeping the count across the call restores the longer early
+load and the target padding. The explicit ring position base preserves
+both Y load/add orders with the real leaf. The whole `AngleMath.cpp`
+provider can use LTCG in this one link family; no alias or inline-control
+annotation is needed. Ring and the two angle helpers read the same
+original double at `0x004A6578`. VC10 now pools the ring literal with
+`_kTwoPi`, so the linked field binds to that global in this context. Keep
+the source literal: an explicit external reference breaks partial link
+contexts that omit the angle-math provider.
+
+The canonical cold owner has **13,604 B**, **460/460** fields and both
+**116 + 4** tables exact; the only four remaining bytes are 107's
+`+0x17D8/+0x17DA` and 93's `+0x1845/+0x1850`. `transition-step-int` remains
+exact. The visible angle helpers retain all compared bytes and fields;
+the existing angle-transition frontier in the same link is now 591 B
+instead of 597 B, while the vector-transition frontier is unchanged.
+The scoped replay passed **192 exact comparisons across 75 contexts**;
+all three same-support frontier peers retain parity. No new exact credit.
+[Scoped replay audit](../.analysis/anm-update-roi/arc-roles-replay-audit.log) ·
+[Cold/warm proof](../.analysis/anm-update-roi/arc-roles-cold-proof.log) ·
+[Target constant cross-references](../.analysis/anm-update-roi/two-pi-shared-target.log) ·
+[Leaf identities](../.analysis/anm-update-roi/arc-roles-cold-angle-leaves.log) ·
+[Alignment trace](../.analysis/anm-update-roi/arc-prime-align-summary-compare.log).
+
 ### The ANM opcode plateau depends on C2's local register cursor
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a

@@ -1141,8 +1141,6 @@ __declspec(noinline) int AnmVm::BindAnmFile(
 }
 
 
-
-
 namespace
 {
     // The geometry step widens a binary32 two-pi value, divides by a
@@ -1151,6 +1149,7 @@ namespace
 
 
 }
+
 
 
 
@@ -2749,10 +2748,11 @@ AnmVmUpdateAfterScript:
             alternatePosition.z + secondaryPosition.z
         };
         const double &localX = (double)localOffset.x;
+        const ZunVec3 &base = position;
         ZunVec3 center = {
-            (float)(localX + position.x),
-            position.y + localOffset.y,
-            position.z + localOffset.z
+            (float)(localX + base.x),
+            base.y + localOffset.y,
+            base.z + localOffset.z
         };
 
         if (parent != 0)
@@ -2856,7 +2856,7 @@ AnmVmUpdateAfterScript:
             AnmVmUpdateArcSeed:
                 int count = integerVariables[0];
                 angle = NormalizeAngle((float)(unknown02C - unknown024 * 0.5));
-                const float segments = (float)--count;
+                const float segments = (float)(count - 1);
                 pairVertices = static_cast<AnmVmEffect10Vertex *>(extraData);
                 angleStep = unknown024 / segments;
                 v = 0.0f;
@@ -2897,7 +2897,7 @@ AnmVmUpdateAfterScript:
 
                 vertexColor =
                     (flags & 0x00030000U) != 0 ? secondaryColor : color;
-                const int vertexCount = integerVariables[0];
+                const int vertexCount = count;
                 if (vertexCount <= 0)
                     break;
                 remaining = vertexCount;
