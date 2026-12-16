@@ -34718,6 +34718,22 @@ does not recover the manager's target EDX assignment or its field position.
 [Search choices](../.analysis/enemy-dispatch-roi/direction-lowering-step.log) ·
 [Cursor writes](../.analysis/enemy-dispatch-roi/direction-lowering-cursor.log).
 
+The scratch-register state also carries into `0x112`. A private staged
+resource lookup and ID-first publication match all **104 B / three
+bindings** of `0x114`. In `0x112`, however, the resource snapshot still has
+three virtual loads at allocator exit, just like the 12-residual link.
+The staged link reaches that snapshot with the scratch cursor at EDX,
+rather than ECX. The lowered index/manager/resource use EDX/EAX/ECX
+instead of ECX/EDX/EAX, and scheduling emits the manager load first as
+`A1`, one byte shorter. That gives a **96/97 B** `0x112` and displaces the
+following fields and destinations. Named manager, index and resource
+references in `0x112` do not change this result. This is a distinct
+geometry regression, not a shortened target instruction extent.
+[Exact-window check](../.analysis/enemy-dispatch-roi/publish-staged-114-window-proof.log) ·
+[Operand windows](../.analysis/enemy-dispatch-roi/publish-112-tuple-evidence.log) ·
+[Cursor trace](../.analysis/enemy-dispatch-roi/publish-112-cursor.log) ·
+[Manager-local controls](../.analysis/enemy-dispatch-roi/publish-staged-112-manager.log).
+
 #### Direct script-first animation calls need no compatibility wrapper
 
 JP TH128 v1.00a / VC10 RTM, private linked contexts: changing both the
@@ -34739,6 +34755,15 @@ maintained Dispatch recipe; it is not an exact checkpoint on its own.
 [Other exact peers](../.analysis/enemy-dispatch-roi/factory-migration-exact-peers.log) ·
 [Pause nested probe](../.analysis/enemy-dispatch-roi/factory-migration-pause-nested.log) ·
 [Combined Dispatch proof](../.analysis/enemy-dispatch-roi/factory-migration-nested.log).
+
+Avoiding the shared header change with a free function is not equivalent:
+all three tested argument orders give **384 B / 22 fields**, instead of the
+member's **364 B / 18 fields**. Conversely, keeping the position-first
+member preserves the provider, but the three inline call adapters still
+leave `0x110` at **128/130 B**, with only **572/838** field positions in the
+whole Dispatch owner. Neither path replaces the direct script-first member
+candidate. [Free provider controls](../.analysis/enemy-dispatch-roi/factory-free-owner.log) ·
+[Position-first call adapters](../.analysis/enemy-dispatch-roi/world-position-first-helper.log).
 
 #### Better local motion windows still trade away positioned matches
 
