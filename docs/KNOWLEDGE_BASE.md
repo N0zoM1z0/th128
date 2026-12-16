@@ -1357,6 +1357,18 @@ regress 14 ordinary bytes before the loop. Keep the current Update source.
 [Color staging](../.analysis/anm-update-roi/arc-color-lifetime-scope.log) ·
 [Color source controls](../.analysis/anm-update-roi/arc-color-source-scope.log).
 
+Read-only C2 snapshots show the arc receiver and color assigned to ESI
+and EBX at allocator exit, before final scheduling. Sampling color before
+parent composition changes its virtual variable at allocator entry but
+keeps the same cursor variable and both final roles. The traced links
+reproduce their complete untraced bytes and bindings. A named constant
+segment count is byte-neutral, and moving the buffer beside its float
+conversion does not repair the loop. Look for the cursor's allocation
+constraint rather than more color-load spellings.
+[Traced relink parity](../.analysis/anm-update-roi/arc-trace-driver.log) ·
+[Through-allocation roles](../.analysis/anm-update-roi/arc-alloc-store-roles.log) ·
+[Segment and buffer controls](../.analysis/anm-update-roi/arc-interval-role-scope.log).
+
 Both 61 B timer setters match in the same primary Update image after
 replaying their respective time-scale fields. The remaining wait
 residuals are caller-side: outgoing 20-byte value staging and the cursor
