@@ -34682,6 +34682,24 @@ the publication/control-flow fix.
 [Owner control](../.analysis/enemy-dispatch-roi/indicator-anm-owner.log) ·
 [Bitfield control](../.analysis/enemy-dispatch-roi/direction-latch-bitfield.log).
 
+Two live-context controls rule out specific missing-caller and TU-boundary
+hypotheses. Adding the `GuiLifecycleProbe` cohort keeps `Destroy` (**94 B / 11
+fields**), `ClearDialogue` (**381 B / 10 fields**) and the ID-delete provider
+(**70 B / two fields**) at target parity. It leaves the complete private
+Dispatch unchanged. Co-locating `EnemyScriptArgs.cpp`, `EclArgDecode.cpp`,
+or both with Dispatch also leaves it unchanged; the three checked argument
+getters remain exact in those private links. Changing only the indicator
+factory's script parameter to unsigned preserves its **175 B / 11 fields**
+and changes only `0x104`'s SIB at `+0x7DF`, not either direction arm.
+None is a source port. A bounded read-only trace reproduces the nested and
+ID-first Dispatch images and observes equal weights and no preferences for
+the manager and script at the sampled colorer hook. It does not establish
+where the index and result-address registers are assigned.
+[Live GUI cohort](../.analysis/enemy-dispatch-roi/direction-gui-release-context-real.log) ·
+[Argument decoder placement](../.analysis/enemy-dispatch-roi/direction-arg-owner.log) ·
+[Script signedness control](../.analysis/enemy-dispatch-roi/indicator-script-type.log) ·
+[Colorer records](../.analysis/enemy-dispatch-roi/direction-current-color.log).
+
 #### Direct script-first animation calls need no compatibility wrapper
 
 JP TH128 v1.00a / VC10 RTM, private linked contexts: changing both the
