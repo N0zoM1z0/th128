@@ -71,20 +71,18 @@ exact units passed in six scoped cold contexts.
 [Coordinates finding](KNOWLEDGE_BASE.md#paired-binary32-snapshots-close-the-nonnullable-coordinates).
 
 The best private link positions **837/838 fields and 155/155 main
-destinations**, with **37 ordinary residual bytes**. It preserves
-`0x103`, `0x110`, `0x1A1` and `0x13C/13D` and now matches `0x115`
-(**73 B / three fields**), `0x116` (**103 B / four**) and `0x112`
-(**97 B / five**). Script-first formals preserve both enemy-effect
-factory bodies and leave only four ordinary bytes in `0x107`. The sole
-unpositioned field is still the `0x10D` manager load. The request
-experiment puts it first but allocates it to EAX rather than EDX. The
-allocator shows tied input weights; changing member declaration order
-without changing read order is neutral. Do not adopt the private source
-or link context as an exact unit. The next scoped proof is
-`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --coordinates`.
-[Complete private proof and offsets](../.analysis/enemy-dispatch-roi/coordinate-paired-snapshots-proof.log) ·
-[Allocation tie](../.analysis/enemy-dispatch-roi/direction-color-summary.log) ·
-[Lane and effect findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-two-animation-lanes-and-the-script-sum).
+destinations**, with **31 ordinary residual bytes**. The higher-rank
+spill in `0x1B4` matches along with its five-entry table, and reusing the
+real `EclVm::BindSub` body recovers `0x265` and its 28-byte `JumpToSub`
+callee. The sole unpositioned field is still the `0x10D` manager load.
+The request puts it first but VC10 allocates EAX rather than EDX. Even
+binding both manager names to the real shared slot does not move that
+load. The remaining ordinary differences are in `0x104`, `0x107`,
+`0x114`, `0x117` and `0x10D`. The diagnostic source and link recipe are
+not an acceptance result. Recheck with
+`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump`.
+[Full private proof and remaining offsets](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
+[Rank and restart findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-the-rank-spill-and-boss-restart).
 
 ## Other units and scoped replay
 

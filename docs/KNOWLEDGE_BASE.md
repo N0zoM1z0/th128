@@ -34353,6 +34353,42 @@ All 14 related exact units passed in six scoped cold contexts.
 [Cold ordinary delta](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
 [Affected exact replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log).
 
+#### The private Dispatch link closes the rank spill and boss restart
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+reuse the decoded float in the `0x13C` X addition and the highest-rank
+operand of `0x1B4`. It keeps the other three homes and restores the
+ESP+0x10 spill/reload for the highest rank without merging an output
+getter. The entire **157 B / ten-field** arm and its **20 B / five-field**
+rank jump table match. The shared lifetime alone reverses 24 ordinary
+bytes in the special laser arm `0x266`; widening its fixed and moving
+X inputs restores that entire window. In the combined private owner
+only the two rank-home bytes change, both toward the target. Direct
+getter qualification alone does not move the home.
+[Balanced rank proof](../.analysis/enemy-dispatch-roi/rank-balanced-complete-proof.log) ·
+[Unbalanced control](../.analysis/enemy-dispatch-roi/rank-latest-full-delta.log).
+
+The real `EclVm::JumpToSub` can reuse `BindSub(resource, subName)`.
+VC10 inlines it and removes the redundant write of the existing resource
+pointer. Its complete **28 B / one-field** body now loads the resource
+into EAX before pushing ECX, uses the same context reloads as target, and
+calls the verified 133 B `SptResourceInf::FindSub`. This makes the sole
+`0x265` caller match **132 B / seven fields**. The out-of-line and
+same-TU jump-body controls without this reuse still receive the name
+in EAX. No extra caller is needed. Combining the restart and rank
+changes preserves both table levels and all 837 positioned fields,
+with **31 ordinary residual bytes**. The sole displaced field remains
+the `0x10D` manager load; even the true shared-slot symbol alias does not
+move it in the diagnostic link. Relinking the unchanged canonical
+Dispatch objects with only the `BindSub` reuse likewise closes `0x265`:
+four ordinary gains, no losses, and both tables unchanged. That is
+still a diagnostic. A maintained `EclVmHelpers.cpp` edit needs replay
+of its 41 exact consumers in seven contexts.
+[Canonical-context deltas](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log).
+[Restart source controls](../.analysis/enemy-dispatch-roi/jump-bindsub-relationship.log) ·
+[Combined provider and owner proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
+[Real manager-slot binding control](../.analysis/enemy-dispatch-roi/direction-real-symbol-alias-proof.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
