@@ -2010,7 +2010,7 @@ AnmVmUpdateConditionalBranch:
         viewTransition.values[3] = tangent[0];
         viewTransition.mode = op.mode;
         viewTransition.values[0] = origin[0];
-        memcpy(&viewTransition.values[1], goal, sizeof(goal));
+        viewTransition.values[1] = goal[0];
         ResetViewTransitionTimer(&viewTransition);
         flags |= 4U;
         goto AnmVmUpdateLateAdvance;
@@ -2070,8 +2070,10 @@ AnmVmUpdateConditionalBranch:
         transition.values[2] = 0.0f;
         transition.values[3] = 0.0f;
         const unsigned int mode = op.mode;
-        transition.values[0] = textureOffsetY;
-        transition.mode = mode;
+        unsigned int &targetMode = transition.mode;
+        const double &origin = (double)textureOffsetY;
+        targetMode = mode;
+        transition.values[0] = (float)origin;
         transition.values[1] = goal;
         ResetScalarTransitionTimer(&transition);
         goto AnmVmUpdateLateAdvance;
@@ -2097,20 +2099,18 @@ AnmVmUpdateConditionalBranch:
 
     case 84:
     {
-        const int count = ReadInstructionInteger(instruction, 8);
         flags = (flags & 0xE9FFFFFFU) | 0x09000000U;
-        const int vertexCount = (instruction->flags & 1U) != 0 ? ResolveIntegerOperand(count) : count;
+        const int vertexCount = IntegerSource(*this, instruction, 8, 1U);
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         goto AnmVmUpdateLateAdvance;
     }
 
     case 101:
     {
-        const AnmVmInstructionHeader &op = *instruction;
-        const bool indirect = (op.flags & 1U) != 0;
         flags = (flags & 0xEDFFFFFFU) | 0x0D000000U;
-        const int operand = ReadInstructionInteger(&op, 8);
-        const int vertexCount = indirect ? ResolveIntegerOperand(operand) : operand;
+        struct StripOperands { AnmVmInstructionHeader header; int count; };
+        const StripOperands &op = *reinterpret_cast<const StripOperands *>(instruction);
+        const int vertexCount = (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.count) : op.count;
         extraData = malloc(sizeof(AnmVmEffect10Vertex) * 2 * vertexCount);
         goto AnmVmUpdateLateAdvance;
     }
@@ -2801,7 +2801,10 @@ AnmVmUpdateAfterScript:
                 }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                 pairVertices[0].x = center.x + pairVertices[0].x;
-                pairVertices[0].y = center.y + pairVertices[0].y;
+                {
+                    AnmVmEffect10Position &point = pairVertices[0];
+                    point.y += center.y;
+                }
                 pairVertices[0].z = vertexZ;
                 ++pairVertices;
 
@@ -2817,7 +2820,10 @@ AnmVmUpdateAfterScript:
                 }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
                 pairVertices[0].x = center.x + pairVertices[0].x;
-                pairVertices[0].y = center.y + pairVertices[0].y;
+                {
+                    AnmVmEffect10Position &point = pairVertices[0];
+                    point.y += center.y;
+                }
                 pairVertices[0].z = vertexZ;
                 ++pairVertices;
                 v = vStep + v;

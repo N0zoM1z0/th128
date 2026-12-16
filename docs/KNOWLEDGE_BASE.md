@@ -1018,6 +1018,39 @@ natural source edge earned the mark is unresolved; do not insert padding.
 [Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
 [Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
 
+### The ANM opcode plateau depends on C2's local register cursor
+
+JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a
+change in opcode 113 can shorten opcode 67 is **local** allocation, not
+interference in the global coloring graph. The bit-insert value is still
+virtual at `dop2_GlobalRegAlloc` exit. `RegSimpleAssignBody` assigns it
+through `RegAssign`, whose speed path reads and advances the eligible
+local-register list with `CmdGetNextPos` and `CmdSetNextPos`. The order
+cycles EAX → ECX → EDX, skipping reserved or conflicting registers.
+Both read-only traces reproduce their respective untraced owners.
+
+Directly publishing opcode 113's goal restores 113 and 60, but removes
+one local allocation between the view and scale transitions. The next
+mode loads shift, and opcode 67 takes EAX instead of the target's ECX;
+the accumulator `AND` shortens 67 by one byte. Merely qualifying 67's
+flag word, operand or receiver does not recover its width. Binding 94's
+mode destination and widening its initial Y scroll value adds the useful
+local allocation: 94 takes EAX for its mode and advances the cursor to
+ECX for 67. Decode the geometry counts after publishing modes 84 and 101.
+This restores the six arms **113, 60, 94, 67, 84 and 101**
+at their target positions. Binding the ring Y update through its actual
+position subobject preserves the already matched ring.
+
+The cold owner changes **114 ordinary bytes**: 112 now agree with the
+target and two previously matching bytes in opcode 107 exchange ECX for
+EDX. All **460** fields, both tables, the hold improvement and the arc
+pair loop retain parity with the prior candidate. The strict owner Oracle
+still rejects the field layout; no exact credit for the owner.
+[Local allocator before/after](../.analysis/anm-update-roi/case67-phases.log) ·
+[Initial cursor trace](../.analysis/anm-update-roi/case67-local-rotation.log) ·
+[Recovered 94 → 67 cursor](../.analysis/anm-update-roi/local-plateau-rotation.log) ·
+[Cold full-owner delta](../.analysis/anm-update-roi/local-plateau-replay.log).
+
 ### Match the displaced hold without changing either strip
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced
@@ -1521,6 +1554,15 @@ but sends it to `+0x90` instead of `+0x8A`. These controls distinguish
 re-entry edges from lexical case order; none is a source improvement.
 [Opcode positions and reloads](../.analysis/anm-update-roi/wait-topology-positions.log) ·
 [Combined controls](../.analysis/anm-update-roi/wait-topology-combined.log).
+
+C2's main compaction ends at rewind in the maintained owner, but at the
+last comparison's branch in the shared-advance control. Hold and
+completion remain outside that loop in both, and hold retains the same
+two predecessors; moving labels does not separate their physical ranks.
+Putting the scan before the loop instead selects a later end and leaves
+hold beyond that end. It also ejects completion. All three observed
+relinks reproduce the untraced bytes, fields and tables.
+[Predecessors and physical block ranks](../.analysis/anm-update-roi/rewind-graph.log).
 
 For the arc, grouping the cursor and countdown in a local strip object
 brings the buffer read forward to just after the integer-to-x87 load,

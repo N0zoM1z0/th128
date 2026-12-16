@@ -41,7 +41,14 @@ following integer setter on `this`: that separation frees both copy scratch
 registers. Widening the X rotation rate now restores the displaced hold's
 FLD/FMUL order (`g_TimeScale` back at `+0x5A3`). Keep the world-Z lvalue and
 widened strip V sums with that change; without them the ring or arc changes.
-[Cold full-owner delta](../.analysis/anm-update-roi/spin-lanes-cold-proof.log).
+[Hold delta](../.analysis/anm-update-roi/spin-lanes-cold-proof.log).
+
+Opcodes **113, 60, 94, 67, 84 and 101** now match in place in the cold
+frontier. The local register cursor, not global coloring, explains the
+coupled changes. The gain is 112 ordinary bytes with two lost scratch
+bytes in 107. The ring bytes and all field offsets and bindings are
+unchanged. [Finding](KNOWLEDGE_BASE.md#the-anm-opcode-plateau-depends-on-c2s-local-register-cursor) ·
+[Cold delta](../.analysis/anm-update-roi/local-plateau-replay.log).
 
 Two layout and register blockers dominate the current comparison:
 
@@ -79,7 +86,7 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with one cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/spin-lanes-replay.log).
+[Scoped replay](../.analysis/anm-update-roi/local-plateau-replay.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This
