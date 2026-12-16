@@ -2528,8 +2528,8 @@ AnmVmUpdateAfterScript:
     {
         if (scriptVector.x != 0.0f)
         {
-            unknown024 = AddAngles(
-                unknown024, g_TimeScale * scriptVector.x);
+            const double &xRate = (double)g_TimeScale;
+            unknown024 = AddAngles(unknown024, (float)(xRate * scriptVector.x));
             flags |= 4U;
         }
 
@@ -2588,8 +2588,8 @@ AnmVmUpdateAfterScript:
             position.x += g_AnmPositionOffset.x;
             const double &worldY = (double)position.y;
             position.y = (float)(worldY + g_AnmPositionOffset.y);
-            ZunVec3 &translated = position;
-            translated.z += g_AnmPositionOffset.z;
+            float &worldZ = position.z;
+            worldZ += g_AnmPositionOffset.z;
         }
     }
 
@@ -2795,7 +2795,10 @@ AnmVmUpdateAfterScript:
                     const double &scrollU = (double)textureScrollX;
                     pairVertices[0].u = (float)(scrollU + textureRect[0][0]);
                 }
-                pairVertices[0].v = v + textureScrollY;
+                {
+                    const double &phaseV = (double)v;
+                    pairVertices[0].v = (float)(phaseV + textureScrollY);
+                }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                 pairVertices[0].x = center.x + pairVertices[0].x;
                 pairVertices[0].y = center.y + pairVertices[0].y;
@@ -2808,7 +2811,10 @@ AnmVmUpdateAfterScript:
                     const double &rightU = (double)textureRect[0][2];
                     pairVertices[0].u = (float)(rightU + textureScrollX);
                 }
-                pairVertices[0].v = v + textureScrollY;
+                {
+                    const double &phaseV = (double)v;
+                    pairVertices[0].v = (float)(phaseV + textureScrollY);
+                }
                 pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
                 pairVertices[0].x = center.x + pairVertices[0].x;
                 pairVertices[0].y = center.y + pairVertices[0].y;
@@ -2821,9 +2827,15 @@ AnmVmUpdateAfterScript:
 
         // Close the strip by copying the first pair with the final V values.
         pairVertices[0] = static_cast<AnmVmEffect10Vertex *>(extraData)[0];
-        pairVertices[0].v = v + textureScrollY;
+        {
+            const double &phaseV = (double)v;
+            pairVertices[0].v = (float)(phaseV + textureScrollY);
+        }
         pairVertices[1] = static_cast<AnmVmEffect10Vertex *>(extraData)[1];
-        pairVertices[1].v = v + textureScrollY;
+        {
+            const double &phaseV = (double)v;
+            pairVertices[1].v = (float)(phaseV + textureScrollY);
+        }
     }
     else
     {
@@ -2888,7 +2900,10 @@ AnmVmUpdateAfterScript:
                     pairVertices[0].reciprocalW = 1.0f;
                     const double &scrollU = (double)textureScrollX;
                     pairVertices[0].u = (float)(scrollU + textureRect[0][0]);
-                    pairVertices[0].v = textureScrollY + v;
+                    {
+                        const double &phaseV = (double)v;
+                        pairVertices[0].v = (float)(phaseV + textureScrollY);
+                    }
                     pairVertices[0].SetPolarForUpdate(angle, (float)(scaleX * 0.5 + scaleY));
                     {
                         const double &vertexX = (double)pairVertices[0].x;
@@ -2902,7 +2917,10 @@ AnmVmUpdateAfterScript:
                     pairVertices[0].reciprocalW = 1.0f;
                     const double &rightU = (double)textureRect[0][2];
                     pairVertices[0].u = (float)(rightU + textureScrollX);
-                    pairVertices[0].v = textureScrollY + v;
+                    {
+                        const double &phaseV = (double)v;
+                        pairVertices[0].v = (float)(phaseV + textureScrollY);
+                    }
                     pairVertices[0].SetPolarForUpdate(angle, (float)(scaleY - scaleX * 0.5));
                     {
                         const double &vertexX = (double)pairVertices[0].x;

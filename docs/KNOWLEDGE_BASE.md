@@ -1018,6 +1018,29 @@ natural source edge earned the mark is unresolved; do not insert padding.
 [Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
 [Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
 
+### Match the displaced hold without changing either strip
+
+JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the displaced
+hold now loads `g_TimeScale` before multiplying by the script's X angular velocity.
+Widening the global rate alone fixes the multiply but switches the ring V
+addends and adds four bytes at the closing pair. Widening the strip phase
+before each V sum restores the ring loop and closure offsets, but can trade
+the V differences for Y differences. Binding the world-Z update to the
+scalar lvalue restores those Y adds. Widening the arc V phase as well keeps
+its pair-loop bytes unchanged.
+
+The cold 13,604 B owner has the same 460 field identities and both tables.
+Against the prior cold owner, only three ordinary bytes differ, and the
+single hold `g_TimeScale` field moves from `+0x5A9` back to `+0x5A3`. The
+full ring and wait snapshot remain matched. Under the two-window rewind
+projection the hold now matches, leaving four rewind reload/add bytes and
+three unpositioned arc fields. This is a frontier improvement, not a strict
+match. Keeping the scroll-X rate as a value also restores the ring, but
+commutes the already matching scroll-X multiply; reject that alternative.
+[Cold owner and rebased control-flow proof](../.analysis/anm-update-roi/spin-lanes-cold-proof.log) ·
+[Ring V controls](../.analysis/anm-update-roi/post-spin-ring-v-scope.log) ·
+[Scroll and world-Z controls](../.analysis/anm-update-roi/post-spin-world-scroll-scope.log).
+
 ### Separate timer bases recover the wait snapshot and close the ring
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: use the existing `vm`

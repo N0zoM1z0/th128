@@ -26,11 +26,10 @@ from remote state.
 ## ANM Update: next reconstruction frontier
 
 `anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
-`src/AnmVmScript.cpp`. The maintained source checkpoint is `69f57dc`.
-The cold owner is **13,604 B / 460 fields**, with **354** fields positioned,
-**87/116** opcode destinations and **4/4** view destinations. The strict
-comparison below fails on exhaustive field layout; this is expected, not a
-stale receipt. `transition-step-int` in the same context passes.
+`src/AnmVmScript.cpp`. The cold owner is **13,604 B / 460 fields**, with
+**354** fields, **87/116** opcode destinations and **4/4** view destinations
+at their target offsets. The strict comparison below fails on exhaustive
+field layout; this is expected, not a stale receipt. `transition-step-int` in the same context passes.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
@@ -39,10 +38,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-fram
 The wait snapshot (`+0x190..+0x1D9`) and mode-9 ring (`+0x2D93..+0x301A`)
 now match in place. Keep the `vm` view on both timer-copy operands and the
 following integer setter on `this`: that separation frees both copy scratch
-registers. The same change swaps FLD/FMUL operands in the displaced hold
-path and moves the `g_TimeScale` field from `+0x5A3` to `+0x5A9`.
-[Finding](KNOWLEDGE_BASE.md#separate-timer-bases-recover-the-wait-snapshot-and-close-the-ring) ·
-[Local cold comparison](../.analysis/anm-update-roi/wait-save-verify.log).
+registers. Widening the X rotation rate now restores the displaced hold's
+FLD/FMUL order (`g_TimeScale` back at `+0x5A3`). Keep the world-Z lvalue and
+widened strip V sums with that change; without them the ring or arc changes.
+[Cold full-owner delta](../.analysis/anm-update-roi/spin-lanes-cold-proof.log).
 
 Two layout and register blockers dominate the current comparison:
 
@@ -50,9 +49,9 @@ Two layout and register blockers dominate the current comparison:
   target `+0xE66`; it shifts 28 opcode destinations by 159 B. This is
   opcode **75**, table index **76**. Moving the source case alone does
   nothing. Track the fetched instruction and executed/skip backedges into
-  C2's compactor. The [rebase diagnostic](../.analysis/anm-update-roi/wait-save-rewind-projection.py)
-  finds 456/460 positioned fields under the two-window projection; it is
-  not a substitute for the strict comparison. A scan placed before the
+  C2's compactor. The [rebase diagnostic](../.analysis/anm-update-roi/spin-lanes-cold-proof.log)
+  maps 457/460 fields and leaves four rewind scratch bytes after replay;
+  it is not a substitute for the strict comparison. A scan placed before the
   fetch loop moves rewind to `+0xE31` but ejects completion to `+0x278A`;
   do not repeat source label placement alone.
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
@@ -78,10 +77,11 @@ The independent `MotherPauseWave` interruption was separately restored;
 it is not part of that migration's closure. Do not reopen these owners
 on the basis of superseded private candidates.
 
-The later ANM checkpoint passed **192 affected exact comparisons across
-75 contexts** with a cold primary build and private receipt-bound relinks.
-It did **not** refresh all canonical receipts. On this worktree, 74 of those
-75 cached contexts record older `AnmVmScript.cpp` inputs. Read-only checks
+The latest ANM delta passed **192 affected exact comparisons across 75
+contexts** with one cold primary build and receipt-bound private relinks.
+[Scoped replay](../.analysis/anm-update-roi/spin-lanes-replay.log).
+Only the primary canonical receipt was refreshed; 74 cached contexts
+still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This
 is a cache condition, not a withdrawal from `config/matches.csv`. If a
 fresh strict result is needed, rebuild only the selected context:
