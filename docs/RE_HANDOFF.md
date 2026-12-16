@@ -48,10 +48,10 @@ The private rank change is not a drop-in port: the maintained controls fix
 `0x1B4` but regress previously matching bytes.
 [Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-**Separate private link:** `restart-followup-offset-context` positions
-**837/838 fields and 155/155 main destinations**, leaving **27 ordinary
-residual bytes** across `0x104`, `0x114`, `0x117` and `0x10D`. Its sole
-unpositioned field is the `0x10D` manager load. It still needs the diagnostic
+**Separate private link:** the [offset and rank control](KNOWLEDGE_BASE.md#both-offset-getters-match-after-isolating-the-rank-float)
+positions **837/838 fields and 155/155 main destinations**, leaving **19
+ordinary residual bytes** in `0x104`, `0x114`, `0x10D` and `0x1B4`. The sole
+unpositioned field is the `0x10D` manager load. The link still needs the
 ANM cycle cut and alternate call forms; it is not an acceptance result.
 See the [private resume notes](../.analysis/enemy-dispatch-roi/resume.md) for
 inputs and rebuild order. To recheck the retained private artifacts without a
@@ -59,11 +59,11 @@ relink:
 
 ```bash
 scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup restart-followup-offset-context
+  --followup restart-followup-offset-both-helper+offset-old-rank+offset-old-motion+offset-old-xy \
+  --offset-matched --rank-home-residual
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/offset-context-whole-proof.log) ·
-[Context reload finding](KNOWLEDGE_BASE.md#reloading-the-active-context-balances-the-private-spatial-effect-arm).
+[Private proof](../.analysis/enemy-dispatch-roi/offset-19-byte-proof.log).
 
 ## Recent exact checkpoints
 

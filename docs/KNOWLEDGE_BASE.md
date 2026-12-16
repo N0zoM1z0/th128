@@ -34461,6 +34461,33 @@ controls also regresses `0x263` without fixing those arms. This is a bridge
 from the current maintained source, not an acceptance result.
 [Pair and moving controls](../.analysis/enemy-dispatch-roi/maintained-animation-bridge.log).
 
+#### Both offset getters match after isolating the rank float
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private Dispatch link: use `ReadMotionFloat`
+for both `0x117` offsets and for the X and Y reads in `0x116`. Keep the
+higher-rank value and the translation's X in separate locals and leave Y/Z
+as binary32 operands. Together these forms match all **81 B / three fields**
+of `0x117`, whose standalone two-helper form grows the full owner by 36 B.
+The exact `0x107`, `0x110`, and `0x13C/13D` windows remain unchanged.
+
+Whole-owner comparison retains all **838 bindings**, **837** at target
+positions, both tables and ten checked providers. Relative to the previous
+27-residual link, ten ordinary bytes become exact, while the rank arm gains
+two residuals (its higher-rank spill/reload stays at `ESP+0x38` rather than
+`ESP+0x10`). Sharing the rank input with the float decoded by `0x115` or the
+X scale in `0x116` corrects both rank homes, but trades them for two address
+formation bytes in `0x1FD`. Neither control changes the sole displaced
+`0x10D` manager field. The best private result is **19 ordinary residuals**,
+not exact. The bounded trace reproduces both untraced images. At allocation
+entry, the repeated context local adds an extra move into outgoing EAX;
+the inline getter path feeds EAX straight from the context load. After
+scheduling, the latter preserves the target slot-copy/load order too.
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/offset-19-byte-proof.log) ·
+[Getter and coordinate controls](../.analysis/enemy-dispatch-roi/offset-scope-matrix.log) ·
+[Rank sharing](../.analysis/enemy-dispatch-roi/rank-on-offset-match.log) ·
+[Trace parity](../.analysis/enemy-dispatch-roi/offset-c2-trace.log) ·
+[Receiver operations](../.analysis/enemy-dispatch-roi/offset-c2-receiver-order.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
