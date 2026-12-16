@@ -1742,6 +1742,34 @@ links preserve the entire compared output. Neither is a source fix.
 [Instruction correspondence](../.analysis/anm-update-roi/arc-init-stage-compare.log) ·
 [Allocation and parity](../.analysis/anm-update-roi/arc-init-order-allocation.log).
 
+**NormalizeAngle's memory summary changes arc coloring independently of
+its ABI and code.** In an early-buffer, separate-gate control, exposing
+only this leaf to VC10 `/GL` keeps its 144-byte body (all ordinary bytes
+and three DIR32 field offsets), but gives the arc EBX cursor and ESI tint. A private
+`noalias` declaration against the unchanged normal-COFF object reproduces
+that allocation without changing ring Y's add order. `nothrow` alone is
+neutral. C2 charges ESI **800** for the flags value used by both tint
+checks, although final lowering emits the ring register `TEST EDX` and
+arc memory `TEST` as in the target. Changing the polar or scale setters'
+TU ownership with their implementations unchanged is byte-neutral in
+Update. This distinguishes memory effects from callee placement.
+[Leaf extent](../.analysis/anm-update-roi/normalize-leaf-extent.log) ·
+[Call controls](../.analysis/anm-update-roi/normalize-memory-summary-scope.log) ·
+[Allocator cost and parity](../.analysis/anm-update-roi/normalize-decl-cost.log).
+
+In both memory-summary controls the entire **249 B** arc loop matches
+after a `+9` rebase, with all five fields and the backward edge checked.
+They are not source fixes: the count load sinks past the first normalize
+and takes EAX, and the initializer remains unaligned at `+0x3028`. The
+parent-null branch is also near, not short. `EncLengthenBranches` initially
+estimates its reach at **129 B**, lengthens it, and does not shorten it
+when the next sweep measures **126 B**. The same pessimistic sweep occurs
+in stock, so rearranging the already matching parent stores is not the
+first lever. Keep the current normal-COFF declaration and maintained
+layout until a complete source shape addresses these constraints.
+[Projected loop](../.analysis/anm-update-roi/normalize-decl-loop-projection.log) ·
+[Parent branch sweep](../.analysis/anm-update-roi/arc-parent-branch.log).
+
 **The two remaining script scratch differences come from different
 allocation phases.** A diagnostic scan of 226 retained candidates reads
 the actual dispatch entries (`opcode + 1`). None selects EDX for the
