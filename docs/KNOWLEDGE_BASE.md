@@ -1790,6 +1790,14 @@ Grouping the real ring and arc bodies in one inlined const or mutable
 receiver also does not put a mark on the initializer.
 [Peeling trace and full comparison](../.analysis/anm-update-roi/arc-prepare-peeling.log) ·
 [Inlined stage controls](../.analysis/anm-update-roi/geometry-inlined-stage-owners.log).
+Separating the ring and arc into their own direct inline stages returns
+the unmarked equality join; calling the arc stage separately from both
+mode branches duplicates the body. Fixed-width XYZ traversals using
+triplets, member pointers or a switch also do not recover the join. The
+traced local XYZ switch marks its own lane dispatch near `+0x3087`, not
+the arc entry; the instrumented relink preserves the entire comparison.
+[Separate inline stages](../.analysis/anm-update-roi/geometry-split-inline-stage.log) ·
+[XYZ mark trace](../.analysis/anm-update-roi/arc-coordinate-alignment.log).
 
 **A shared setup prefix gets the arc loop in place, without reproducing
 its initializer.** Reading the count and the sweep (`unknown024`) in
@@ -1851,6 +1859,11 @@ and layout intact.
 [Argument publication](../.analysis/anm-update-roi/scale-argument-publication-scope.log) ·
 [Local rotation and relink parity](../.analysis/anm-update-roi/scale-argument-local-trace.log) ·
 [Call continuation census](../.analysis/anm-update-roi/scale-merge-census.log).
+Loading the adjacent 93 duration/mode operands as one 64-bit value also
+fails: C2 splits it into ordinary loads and keeps the mode in EBX across
+resolution, instead of loading EDX after resolution. A two-member value
+or an inline paired reader generates the same early load.
+[Timing-read controls](../.analysis/anm-update-roi/scroll-paired-timing-load-scope.log).
 
 In the `c715b1c` Update owner, 107's mode load takes
 EDX at local allocation after 60 takes ECX; the target uses ECX for both.
