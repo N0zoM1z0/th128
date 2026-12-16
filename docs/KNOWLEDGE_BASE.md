@@ -1029,6 +1029,15 @@ target `+0x3030`.
 [Target entry references](../.analysis/anm-update-roi/hold-arc-entry-xrefs.txt) ·
 [Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
 [Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
+A bounded 13/14 search whose successful body precedes the latch in source
+still does not align the initializer: C2 keeps the search elsewhere and
+starts the unaligned body at `+0x301A`. With a normal bottom test, the
+align mark still belongs to the comparison (`+0x301F` before padding);
+the initializer starts at `+0x302F`. The traced relinks pair every byte,
+field and table entry. Do not infer an initializer mark from a nearby
+aligned search header.
+[Search layout](../.analysis/anm-update-roi/arc-mode-search-layout-scope.log) ·
+[Trace parity](../.analysis/anm-update-roi/arc-mode-search-alignment.log).
 
 ### The ANM opcode plateau depends on C2's local register cursor
 
@@ -1688,6 +1697,14 @@ pair still changes the loop extent; it does not solve the cursor clash.
 [Allocation](../.analysis/anm-update-roi/arc-mode-origin-alloc.log) ·
 [Cost source](../.analysis/anm-update-roi/arc-mode-origin-cost.log) ·
 [Receiver controls](../.analysis/anm-update-roi/arc-mode-owner-split-scope.log).
+
+Keep the normal-COFF `AngleMath` support. Exposing only `AddAngles` to
+VC10 `/GL`, while keeping `NormalizeAngle` in normal COFF, preserves all
+460 field identities and both tables but reverses the x87 Y add operands
+in both arc vertices. Against the target this loses ten ordinary bytes
+and gains none. It does not change arc alignment or the cursor/tint
+exchange. This is a TH128 control, not a transfer of the TH11 result.
+[Split-leaf comparison](../.analysis/anm-update-roi/angle-leaf-boundary-scope.log).
 
 **The two remaining script scratch differences come from different
 allocation phases.** In the `c715b1c` Update owner, 107's mode load takes
