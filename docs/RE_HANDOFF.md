@@ -68,14 +68,16 @@ Two problems remain:
   ties those registers and takes ESI. An earlier flags snapshot flips the
   choice but changes the flags test and interpreter stack layout. Staging
   the buffer with the countdown moves its load to the right phase but
-  swaps mode/count too and leaves the cursor in ESI. Tracing the 800-point
-  ESI penalty identifies the sampled flags word itself. With the early
-  buffer load it selects the right registers, but still moves the stack
-  homes and changes the memory `TEST`. Look for the original live range
-  and loop-entry shape, not more buffer-load moves.
+  swaps mode/count too and leaves the cursor in ESI. Testing the packed
+  mode bits late instead puts the count and cursor in EBX and color in
+  ESI, while preserving the arc's memory `TEST`. The same flags lifetime
+  changes the ring tint test from EDX to ESI and moves earlier code, so
+  this is not yet the right source shape. Look for the original live
+  ranges and loop entry, not more buffer-load moves.
 - **Script scratch registers.** 107's byte mode is allocated locally, after
   60's; 93's 32-bit mode is chosen globally, with equal costs for ECX, EDX,
-  and EBX. A local-cursor change alone cannot fix both.
+  and EBX. A pointer-to-member control gives 60 and 107 the desired ECX,
+  but disables their register-call ABI. Keep the direct calls.
 
 The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
 retained probes and failed controls. Missing ignored logs after a Git

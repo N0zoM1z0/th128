@@ -1674,6 +1674,21 @@ does not recover those register roles and the late memory test together.
 [Flag lifetime controls](../.analysis/anm-update-roi/arc-flags-lifetime-scope.log) ·
 [Cursor placement controls](../.analysis/anm-update-roi/arc-buffer-entry-roles.log).
 
+After the hold-layout checkpoint, staging the arc buffer and testing the
+*packed* mode bits late gives a second way to put count/cursor in EBX and
+color in ESI. The arc retains the target memory `TEST`. The traced cursor
+takes a **1,200-point** ESI penalty from the earlier flags word, which also
+feeds the ring tint test. In the target that ring test reads EDX; in this
+control it reads ESI, while the arc gates use EAX. Separating the ring
+or mode receiver makes the ring test a memory operand and loses the arc
+register roles. Bitfield views and retesting the shifted mode do not
+retain the penalty. Inlining a position-subobject writer with an indexed
+pair still changes the loop extent; it does not solve the cursor clash.
+[Target tint reads](../.analysis/anm-update-roi/ring-arc-tint-target.txt) ·
+[Allocation](../.analysis/anm-update-roi/arc-mode-origin-alloc.log) ·
+[Cost source](../.analysis/anm-update-roi/arc-mode-origin-cost.log) ·
+[Receiver controls](../.analysis/anm-update-roi/arc-mode-owner-split-scope.log).
+
 **The two remaining script scratch differences come from different
 allocation phases.** In the `c715b1c` Update owner, 107's mode load takes
 EDX at local allocation after 60 takes ECX; the target uses ECX for both.
@@ -1695,6 +1710,17 @@ to the timer reset instead of the enclosing transition address preserves
 the whole image, including the ECX selection in 93.
 [Duration join](../.analysis/anm-update-roi/transition-duration-join-scope.log) ·
 [Seed address](../.analysis/anm-update-roi/scroll-seed-address-scope.log).
+A pointer-to-member caller applied to both scale setters produces ECX
+for both 60 and 107, but taking the methods' addresses loses VC10's
+register-call specialization: it pushes both pointer arguments and
+passes `this` in ECX instead of EAX. Both arms grow by two bytes and
+shift downstream fields. This is an ABI-changing control, not a candidate.
+With the direct calls, materializing 60's dirty-bit update does not fix the
+cursor handoff. Grouping 93's adjacent duration and mode also fails to
+recover its EDX.
+[Call-site delta](../.analysis/anm-update-roi/scale-mode-callable-delta.log) ·
+[Dirty-bit controls](../.analysis/anm-update-roi/scale-dirty-publication-scope.log) ·
+[Timing record](../.analysis/anm-update-roi/scroll-timing-record-scope.log).
 
 Moving opcode 75 itself next to the taken branches, after completion or
 to the last arm is also byte-neutral, including all fields and table
