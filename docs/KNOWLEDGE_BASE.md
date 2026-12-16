@@ -34734,6 +34734,20 @@ geometry regression, not a shortened target instruction extent.
 [Cursor trace](../.analysis/enemy-dispatch-roi/publish-112-cursor.log) ·
 [Manager-local controls](../.analysis/enemy-dispatch-roi/publish-staged-112-manager.log).
 
+Grouping the five direction fields in a layout-preserving C++ record does
+not fix the manager load. Field-only access preserves the direction windows
+but loses the `0x104` pop SIB; the inline lookup still places the manager
+after the script and file loads in `0x10D`. The `0x114` publication record
+holding the returned `AnmId` and both metadata words gives **107/104 B**
+by value, by reference and with direct field stores. Using the scalar ID
+word restores width but regresses `0x10D`. Local handle references and
+factored assignment/finish helpers also leave the staged `0x112` one byte
+short. These controls add no new best owner.
+[Layout controls](../.analysis/enemy-dispatch-roi/direction-record-inlined.log) ·
+[Publication record](../.analysis/enemy-dispatch-roi/direction-publication-record.log) ·
+[Local slots](../.analysis/enemy-dispatch-roi/direction-local-slot-current.log) ·
+[Finish helpers](../.analysis/enemy-dispatch-roi/publish-staged-shared-finish.log).
+
 #### Direct script-first animation calls need no compatibility wrapper
 
 JP TH128 v1.00a / VC10 RTM, private linked contexts: changing both the
@@ -34755,6 +34769,21 @@ maintained Dispatch recipe; it is not an exact checkpoint on its own.
 [Other exact peers](../.analysis/enemy-dispatch-roi/factory-migration-exact-peers.log) ·
 [Pause nested probe](../.analysis/enemy-dispatch-roi/factory-migration-pause-nested.log) ·
 [Combined Dispatch proof](../.analysis/enemy-dispatch-roi/factory-migration-nested.log).
+
+The closest private link now also reproduces from the current receipt-bound
+Dispatch support objects, including the maintained screen probe. Only the
+factory-calling sources and GUI root are recompiled for the private API;
+the real ANM update wrapper is normal COFF. The real GUI action bodies
+replace their two anchors: `CreateRowVm` matches **49 B / three fields**
+and `ReplacePlayerVm` **55 B / three fields**, using the script-first
+factory. Both stock and private support ordering retain the full **18,784 B**
+Dispatch, **837/838** positioned fields, all table destinations and the
+same **12** ordinary residual bytes. Old support object snapshots and the
+special object order are therefore not required. This is still a warm
+private link, not a maintained receipt or an exact ledger change.
+[Stock support relinks](../.analysis/enemy-dispatch-roi/factory-maintained-cohort-stock-screen.log) ·
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/factory-maintained-cohort-stock-screen-proof.log) ·
+[Real GUI bodies](../.analysis/enemy-dispatch-roi/factory-migration-real-gui-proof.log).
 
 Avoiding the shared header change with a free function is not equivalent:
 all three tested argument orders give **384 B / 22 fields**, instead of the

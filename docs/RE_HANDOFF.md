@@ -67,8 +67,11 @@ scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --j
 [Private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). The
 [script-first factory migration](KNOWLEDGE_BASE.md#direct-script-first-animation-calls-need-no-compatibility-wrapper)
 preserves the private geometry and 13 direct exact-owner/consumer
-comparisons in warm trials. Its shared-header replay is broader; no
-migration or exact status change has been applied to maintained sources.
+comparisons in warm trials. The same private Dispatch bytes now replay with
+current receipt-bound support objects in maintained order, including the
+stock screen probe, and with real GUI action bodies. Its shared-header
+replay is broader; no migration or exact status change has been applied to
+maintained sources. [Current-support proof](../.analysis/enemy-dispatch-roi/factory-maintained-cohort-stock-screen-proof.log).
 
 ## Recent exact checkpoints
 
