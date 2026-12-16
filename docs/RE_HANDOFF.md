@@ -48,22 +48,21 @@ The private rank change is not a drop-in port: the maintained controls fix
 `0x1B4` but regress previously matching bytes.
 [Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-**Separate private link:** the [offset and rank control](KNOWLEDGE_BASE.md#both-offset-getters-match-after-isolating-the-rank-float)
-positions **837/838 fields and 155/155 main destinations**, leaving **19
-ordinary residual bytes** in `0x104`, `0x114`, `0x10D` and `0x1B4`. The sole
-unpositioned field is the `0x10D` manager load. The same owner now relinks
-with the real `AnmManager::UpdateVm` as normal-COFF support. The wrapper
-itself is still 15/20 B and the alternate call forms remain private. See the
-[boundary finding](KNOWLEDGE_BASE.md#the-real-anm-update-wrapper-can-stay-linked-in-the-private-dispatch-cohort)
-and [private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Recheck
-the retained normal-wrapper image without relinking:
+**Separate private link:** the [rank and command pair](KNOWLEDGE_BASE.md#direct-command-index-decoding-preserves-the-repaired-rank-homes)
+positions **837/838 fields and 155/155 main destinations**, leaving **17
+ordinary residual bytes** in `0x104`, `0x114` and `0x10D`. The report still
+identifies the `0x10D` manager load as the sole unpositioned field. The
+link uses the real normal-COFF `AnmManager::UpdateVm` (itself still 15/20 B)
+and alternate private call forms. See the
+[private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Recheck
+without relinking:
 
 ```bash
 scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup animation-wrapper-normal --offset-matched --rank-home-residual
+  --followup normal-rank-match-command-direct-slot --offset-matched --rank-command
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/animation-wrapper-normal-proof.log).
+[Private proof](../.analysis/enemy-dispatch-roi/rank-command-complete-proof.log).
 
 ## Recent exact checkpoints
 

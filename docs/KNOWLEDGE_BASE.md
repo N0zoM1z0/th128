@@ -34547,6 +34547,28 @@ still fails; no exact ledger change.
 [Cold whole-owner proof](../.analysis/enemy-dispatch-roi/adjust-cold-proof.log) ·
 [Affected-unit replay](../.analysis/enemy-dispatch-roi/adjust-cold-dependents.log).
 
+#### Direct command-index decoding preserves the repaired rank homes
+
+JP TH128 v1.00a / VC10 RTM, private Dispatch with the live normal-COFF
+ANM wrapper: share `0x115`'s decoded angle with the higher-rank float, then
+use the direct `ReadEnemyIntArg` for **only** the command index in `0x1FD`.
+The direct getter restores the target base/index assignment in the command
+address without changing `0x1B4`'s recovered `ESP+0x10` home. The complete
+`0x1FD` (**156 B / eight fields**), rank arm (**157 B / ten fields**) and five
+rank destinations match. Compared with the 19-residual comparator, only
+the two higher-rank stack operands change; there are no ordinary losses.
+The private owner retains **837/838** positioned fields and **155/155**
+main destinations, with **17** ordinary residuals in `0x104`, `0x114` and
+`0x10D`. The manager load at `+0xEF4` remains unpositioned.
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/rank-command-complete-proof.log) ·
+[Getter scope controls](../.analysis/enemy-dispatch-roi/direct-input-lanes.log).
+
+The direct nested `0x10D` call can also keep both `0x112` and `0x114`
+matched in one private image. This restores their geometry but trades
+away ordinary matches in `0x10D` and translation `0x13C/0x13D`, for 39
+residuals. Treat it as a separate comparator, not the best image.
+[Publication pair proof](../.analysis/enemy-dispatch-roi/direction-publication-balanced-proof.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
