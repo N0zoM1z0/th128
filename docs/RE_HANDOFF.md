@@ -28,17 +28,15 @@ are separate.
 
 `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
 is **not exact**. The cold maintained build reproduces the full **18,784 B**
-extent and **838** field bindings, with **796** at target offsets and
-**148/155** main switch destinations positioned. Direct adjustment decoding
-in `0x112` fixes one SIB byte, but the shared `0x103` tail is still one byte
-late. The nested resource lookup reduces `0x10D`'s ordinary residuals
-from **11 to seven**, with no byte or linkage changes in other arms.
-The `0x104` spawn, `0x1A1` screen-effect and `0x265` boss-restart arms
-remain matched. All 14 affected exact units passed in six contexts;
-the strict Dispatch comparison still rejects the exhaustive field manifest.
-[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/direction-cold-proof-full.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/direction-cold-dependents.log) ·
-[Source finding](KNOWLEDGE_BASE.md#nested-resource-lookup-improves-the-maintained-direction-arm).
+extent and **838** field bindings, with **797** at target offsets and
+**148/155** main switch destinations positioned. The coupled direction and
+motion edits restore the `0x10D` manager DIR32, match `0x114` and `0x13C/13D`,
+and gain **19 ordinary bytes without losses**. In `0x10D` only the jump to
+the one-byte-late `0x103` tail still differs. The `0x104`, `0x1A1` and `0x265`
+arms remain matched. All **14 affected exact units** passed in six contexts;
+strict Dispatch comparison still rejects the exhaustive field manifest.
+[Cold Dispatch proof](../.analysis/enemy-dispatch-roi/dispatcher-maintained-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/dispatcher-maintained-cold-dependents.log).
 
 When working on this unit, compare the maintained receipt first:
 
@@ -50,28 +48,24 @@ The private rank change is not a drop-in port: the maintained controls fix
 `0x1B4` but regress previously matching bytes.
 [Rank controls](../.analysis/enemy-dispatch-roi/rank-maintained-cohort.log).
 
-**Separate private link:** the [direct X getter and nested animation lookup](KNOWLEDGE_BASE.md#the-direct-x-getter-preserves-both-spawn-and-translation)
-leave **12 ordinary residual bytes**, split evenly between `0x114` and
-`0x10D`. The 18,784 B link positions **837/838 fields and 155/155 main
-destinations**; the `0x10D` manager DIR32 at `+0xEFA` belongs at `+0xEF4`.
-The link uses the real normal-COFF `AnmManager::UpdateVm` (itself still
-15/20 B) and alternate private call forms. Recheck without relinking:
+**Separate private link:** the [scoped direction replacement and reused slot pointer](KNOWLEDGE_BASE.md#the-direction-replacement-closes-the-private-dispatch-comparison)
+match all **18,784 B**, **838 fields**, and all switch tables. The private
+image passes the exhaustive replay function but has no maintained receipt.
+Recheck without relinking:
 
 ```bash
 scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --jump \
-  --followup x-native-match-direction-call-config-nested \
-  --offset-matched --rank-command --x-native --nested-direction
+  --followup dispatcher-match-direction-dispatch-scope-id \
+  --offset-matched --rank-command --x-native --dispatcher-exact
 ```
 
-[Private proof](../.analysis/enemy-dispatch-roi/x-native-direction-whole-proof.log) ·
-[Private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). The
-[script-first factory migration](KNOWLEDGE_BASE.md#direct-script-first-animation-calls-need-no-compatibility-wrapper)
-preserves the private geometry and 13 direct exact-owner/consumer
-comparisons in warm trials. The same private Dispatch bytes now replay with
-current receipt-bound support objects in maintained order, including the
-stock screen probe, and with real GUI action bodies. Its shared-header
-replay is broader; no migration or exact status change has been applied to
-maintained sources. [Current-support proof](../.analysis/enemy-dispatch-roi/factory-maintained-cohort-stock-screen-proof.log).
+[Private proof](../.analysis/enemy-dispatch-roi/dispatcher-private-exact-proof.log) ·
+[Private rebuild notes](../.analysis/enemy-dispatch-roi/resume.md). Next,
+verify the zero-difference source against the current support objects with
+[the script-first factory](KNOWLEDGE_BASE.md#direct-script-first-animation-calls-need-no-compatibility-wrapper)
+and no compatibility overload, then integrate and cold-replay the actual
+changed header and caller closure. Do not promote Dispatch from the warm
+private result.
 
 ## Recent exact checkpoints
 

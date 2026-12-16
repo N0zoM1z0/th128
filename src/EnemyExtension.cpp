@@ -326,6 +326,11 @@ __forceinline void SetDirectionAnimationBinding(EnemyExtensionData &enemy, int i
     enemy.boundAnimationResource = index;
 }
 
+__forceinline PlayerOptionResource *GetEnemyAnimationResource(int file)
+{
+    return g_EnemyExtensionManager->animationResources[file];
+}
+
 __forceinline void FinishEnemyAnimation(EnemyExtensionData *owner, int slot)
 {
     AnmId *id = &owner->animations[slot];
@@ -347,7 +352,9 @@ inline CoreFloat3 AddMotionPositions(const CoreFloat3 &a, const CoreFloat3 &b)
 
 inline EnemyShooterPosition AddShooterOffset(const EnemyShooterPosition &offset, const CoreFloat3 &origin)
 {
-    const EnemyShooterPosition p = {offset.x + origin.x, offset.y + origin.y, offset.z + origin.z};
+    const double &offsetX = offset.x;
+    const double &originX = origin.x;
+    const EnemyShooterPosition p = {static_cast<float>(offsetX + originX), offset.y + origin.y, offset.z + origin.z};
     return p;
 }
 
@@ -563,7 +570,8 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     }
     else
     {
-        const double &offsetX = enemy.shooterOffsets[id].x;
+        const EnemyShooterPosition &axisOffset = enemy.shooterOffsets[id];
+        const double &offsetX = axisOffset.x;
         const float x = static_cast<float>(offsetX + enemy.current.pos.x);
         const CoreFloat3 &origin = enemy.current.pos;
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
@@ -587,7 +595,8 @@ static __forceinline void SetPacketLaserStartPoint(Packet &packet,
     if (enemy.shooterOrigins[id].z > static_cast<double>(0.9f))
     {
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const float x = offset.x + enemy.shooterOrigins[id].x;
+        const double &offsetX = offset.x;
+        const float x = static_cast<float>(offsetX + enemy.shooterOrigins[id].x);
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         EnemyShooterPosition point;
         point.x = x;
@@ -613,8 +622,9 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
     {
         const EnemyShooterPosition &origin = enemy.shooterOrigins[id];
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
+        const double &offsetX = offset.x;
         const EnemyShooterPosition point = {
-            offset.x + origin.x,
+            static_cast<float>(offsetX + origin.x),
             offset.y + origin.y,
             offset.z + origin.z
         };
@@ -623,9 +633,10 @@ static __forceinline void SetSpecialLaserStartPoint(EnemyLaserSpecialPacket &pac
     }
     else
     {
+        const double &offsetX = enemy.shooterOffsets[id].x;
+        const float x = static_cast<float>(offsetX + enemy.current.pos.x);
         const CoreFloat3 &origin = enemy.current.pos;
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
-        const float x = origin.x + offset.x;
         const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
         memcpy(&packet.start, &point, sizeof(point));
     }
@@ -1249,18 +1260,20 @@ case 0x114:
     AnmHelpers::DeleteVmByIdPtr(&id);
     PlayerOptionResource *resource = g_EnemyExtensionManager->animationResources[animationResourceIndex];
     const unsigned int newId = resource->CreateIndicatorVm(directionScript, 8).id;
-    SetDirectionAnimationBinding(*this, animationResourceIndex, newId, directionScript);
+    animations[0].id = newId;
+    direction = 0;
+    boundAnimationScript = directionScript;
+    boundAnimationResource = animationResourceIndex;
+    flags &= ~0x00200000U;
     break;
 }
 case 0x10d:
 {
-    animationSlot = ReadEnemyIntArg(0, this);
-    selectedAnimation = &animations[animationSlot];
-    AnmHelpers::DeleteVmByIdPtr(selectedAnimation);
-    const EnemyExtensionManager &manager = *g_EnemyExtensionManager;
-    const int script = directionScript;
-    *selectedAnimation = manager.animationResources[animationResourceIndex]->CreateIndicatorVm(script + 5, 8);
-    FinishEnemyAnimation(this, animationSlot);
+    const int slot = ReadEnemyIntArg(0, this);
+    AnmHelpers::DeleteVmByIdPtr(&animations[slot]);
+    PlayerOptionResource *resource = GetEnemyAnimationResource(animationResourceIndex);
+    animations[slot] = resource->CreateIndicatorVm(directionScript + 5, 8);
+    FinishEnemyAnimation(this, slot);
     break;
 }
 case 0x112:
@@ -1333,13 +1346,12 @@ case 0x13d:
 {
     CoreMotionState &motion = instruction->opcode == 0x13c ? relative : absolute;
     const float x = vm->activeContext->GetFloatArg(0);
-    const float y = vm->activeContext->GetFloatArg(1);
-    const float z = vm->activeContext->GetFloatArg(2);
-    motion.pos.x = motion.pos.x + x;
-    const double &offsetY = y;
-    motion.pos.y = static_cast<float>(offsetY + motion.pos.y);
-    const double &offsetZ = z;
-    motion.pos.z = static_cast<float>(offsetZ + motion.pos.z);
+    const float y = ReadMotionFloat(*vm, 1);
+    const float z = ReadMotionFloat(*vm, 2);
+    const double &positionX = motion.pos.x;
+    motion.pos.x = static_cast<float>(positionX + x);
+    motion.pos.y = y + motion.pos.y;
+    motion.pos.z = z + motion.pos.z;
     ComposePosition();
     break;
 }
@@ -1969,7 +1981,9 @@ case 0x1f5:
     }
     else
     {
-        const float x = shooterOffsets[id].x + current.pos.x;
+        const EnemyShooterPosition &axisOffset = shooterOffsets[id];
+        const double &offsetX = axisOffset.x;
+        const float x = static_cast<float>(offsetX + current.pos.x);
         const CoreFloat3 &origin = current.pos;
         const EnemyShooterPosition &offset = shooterOffsets[id];
         const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
@@ -2237,14 +2251,15 @@ case 0x1fc:
 }
 case 0x1fd:
 {
-    const int shooterIndex = ReadEnemyIntArg(0, this);
-    const int commandIndex = ReadEnemyIntArg(1, this);
-    shooters[shooterIndex].commands[commandIndex].asyncFlag = ReadEnemyIntArg(2, this);
-    shooters[shooterIndex].commands[commandIndex].type = ReadEnemyIntArg(3, this);
-    shooters[shooterIndex].commands[commandIndex].operand[0] = ReadEnemyIntArg(4, this);
-    shooters[shooterIndex].commands[commandIndex].operand[1] = ReadEnemyIntArg(5, this);
-    shooters[shooterIndex].commands[commandIndex].r = ReadEnemyFloatArg(6, this);
-    shooters[shooterIndex].commands[commandIndex].s = ReadEnemyFloatArg(7, this);
+    const EnemyFrameData *const args = Args(this);
+    const int shooterIndex = th128::ReadEnemyIntArg(args, 0);
+    const int commandIndex = th128::ReadEnemyIntArg(args, 1);
+    shooters[shooterIndex].commands[commandIndex].asyncFlag = th128::ReadEnemyIntArg(args, 2);
+    shooters[shooterIndex].commands[commandIndex].type = th128::ReadEnemyIntArg(args, 3);
+    shooters[shooterIndex].commands[commandIndex].operand[0] = th128::ReadEnemyIntArg(args, 4);
+    shooters[shooterIndex].commands[commandIndex].operand[1] = th128::ReadEnemyIntArg(args, 5);
+    shooters[shooterIndex].commands[commandIndex].r = th128::ReadEnemyFloatArg(args, 6);
+    shooters[shooterIndex].commands[commandIndex].s = th128::ReadEnemyFloatArg(args, 7);
     break;
 }
 case 0x219:

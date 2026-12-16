@@ -34785,6 +34785,31 @@ private link, not a maintained receipt or an exact ledger change.
 [Whole-owner proof](../.analysis/enemy-dispatch-roi/factory-maintained-cohort-stock-screen-proof.log) ·
 [Real GUI bodies](../.analysis/enemy-dispatch-roi/factory-migration-real-gui-proof.log).
 
+#### The direction replacement closes the private Dispatch comparison
+
+JP TH128 v1.00a / VC10 RTM `/GL`: `dispatcher-match-direction-dispatch-scope-id`
+now matches the full **18,784 B**, all **838** fields and all switch tables.
+The private image passes `compare-linked-function.py`'s `replay` function
+with **zero differences** using the private factory/animation symbol aliases;
+it has no maintained acceptance receipt. Switch-arm and leaf checks are
+recorded separately.
+
+Pair ID-first publication in `0x114` with a scoped slot index, a staged
+resource lookup and a single selected-slot pointer reused for deletion and
+assignment in `0x10D`. With the lookup staged, the manager DIR32 moves back
+to target **`+0xEF4`**, and the `0x112` resource load retains its 97-byte arm.
+Repeating the slot expression instead gives the same three direction arms
+but emits SIB `08` instead of `01` in the `0x104` pop load at
+**`+0x7DF`**. A new local pointer or reference restores that byte but
+regresses the translation sum ordering. Reusing the switch's existing `selectedAnimation`
+keeps the correct SIB and the exact translation. The adjacent game's slot
+and resource expressions only suggested the hypothesis; all byte and field
+findings are from the JP TH128 link.
+[Direction variants](../.analysis/enemy-dispatch-roi/direction-dispatcher-full.log) ·
+[Slot lifetime controls](../.analysis/enemy-dispatch-roi/dispatcher-scope-form.log) ·
+[Whole-owner proof](../.analysis/enemy-dispatch-roi/dispatcher-private-exact-proof.log) ·
+[Private exhaustive replay](../.analysis/enemy-dispatch-roi/dispatcher-private-replay.log).
+
 Avoiding the shared header change with a free function is not equivalent:
 all three tested argument orders give **384 B / 22 fields**, instead of the
 member's **364 B / 18 fields**. Conversely, keeping the position-first
