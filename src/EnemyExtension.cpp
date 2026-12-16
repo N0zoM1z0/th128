@@ -2795,13 +2795,11 @@ case 0x1c7:
 case 0x1c8:
 {
     EnemyExtensionActor *actor = FindExtensionEnemy(ReadEnemyIntArg(2, this));
-    float value = actor->data.current.pos.x;
-    float *out = ReadEnemyFloatArgPtr(0, this);
-    *out = value;
-    // Keep this output separate from the nullable position path under LTCG.
-    const double y = actor->data.current.pos.y;
-    out = ReadEnemyFloatArgPtr(1, this);
-    *out = static_cast<float>(y);
+    const EnemyFrameData *const args = Args(this);
+    const float &x = static_cast<float>(actor->data.current.pos.x);
+    *th128::ReadEnemyFloatArgPtr(args, 0) = x;
+    const float &y = static_cast<float>(actor->data.current.pos.y);
+    *th128::ReadEnemyFloatArgPtr(args, 1) = y;
     break;
 }
 case 0x1c9:

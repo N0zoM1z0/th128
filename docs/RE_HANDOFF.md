@@ -59,17 +59,19 @@ has the full **18,784 B / 838 fields**, now with **793 positioned fields and
 148/155 main destinations**. The strict Oracle still rejects the field
 manifest. Calling the real getters directly makes the gauge (`0x1AB`,
 **78 B / four fields**) and panned sound (`0x1A0`, **26 B / two fields**)
-match in place. The visibility block at `0x193` now matches, and the
-downstream line and curve windows and the `0x11B` fallback still match. The Y/Z
-arithmetic order in `0x13C/13D` gains 12 ordinary differences; no
-positioned field was lost. All 14 exact consumers passed in six scoped
-cold contexts.
-[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/gauge-cold-proof.log) ·
-[Affected replay](../.analysis/enemy-dispatch-roi/gauge-cold-dependents.log) ·
-[Getter finding](KNOWLEDGE_BASE.md#direct-nested-getters-recover-the-dispatch-gauge-and-panned-sound).
+match in place. The visibility block at `0x193`, the line and curve
+windows, and the nullable `0x11B` fallback also match. The nonnullable
+`0x1C8` now matches (**77 B / four fields**): use separate binary32
+snapshots and the direct pointer getter for each output. The cold
+owner keeps both tables and every field binding; the only changes are
+four ordinary gains in `0x1C8` and twelve in `0x13C/13D`. All 14 related
+exact units passed in six scoped cold contexts.
+[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log) ·
+[Coordinates finding](KNOWLEDGE_BASE.md#paired-binary32-snapshots-close-the-nonnullable-coordinates).
 
 The best private link positions **837/838 fields and 155/155 main
-destinations**, with **41 ordinary residual bytes**. It preserves
+destinations**, with **37 ordinary residual bytes**. It preserves
 `0x103`, `0x110`, `0x1A1` and `0x13C/13D` and now matches `0x115`
 (**73 B / three fields**), `0x116` (**103 B / four**) and `0x112`
 (**97 B / five**). Script-first formals preserve both enemy-effect
@@ -79,8 +81,8 @@ experiment puts it first but allocates it to EAX rather than EDX. The
 allocator shows tied input weights; changing member declaration order
 without changing read order is neutral. Do not adopt the private source
 or link context as an exact unit. The next scoped proof is
-`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --effects`.
-[Complete private proof and offsets](../.analysis/enemy-dispatch-roi/animation-effect-adjust-proof.log) ·
+`scripts/repo-python .analysis/enemy-dispatch-roi/screen-after-gauge-proof.py --coordinates`.
+[Complete private proof and offsets](../.analysis/enemy-dispatch-roi/coordinate-paired-snapshots-proof.log) ·
 [Allocation tie](../.analysis/enemy-dispatch-roi/direction-color-summary.log) ·
 [Lane and effect findings](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-two-animation-lanes-and-the-script-sum).
 

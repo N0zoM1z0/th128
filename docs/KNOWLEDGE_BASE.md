@@ -34324,6 +34324,35 @@ controls; seek a source shape that changes the true live ranges.
 [Color records and parity](../.analysis/enemy-dispatch-roi/direction-color-summary.log) ·
 [Staged member controls](../.analysis/enemy-dispatch-roi/direction-creation-order.log).
 
+#### Paired binary32 snapshots close the nonnullable coordinates
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+`0x1C8` now matches **77 B / four fields**. Bind X and Y to separate
+binary32 snapshots and call the underlying `ReadEnemyFloatArgPtr`
+directly for both destinations. Each axis is sampled before resolving
+its output, and X is published before sampling Y. In the target both
+spills use `ESP+0x1C`. The older wide Y snapshot preserved the two
+getters but used a qword at `ESP+0x6C`. Narrowing only Y in the staged
+form sinks the load past the destination getter (69–71 B cases); the
+paired direct expressions keep the target sequence. The real
+float-pointer getter itself matches **98 B / two fields** in the private
+link; no ABI change is needed or implied.
+[Narrowing controls](../.analysis/enemy-dispatch-roi/coordinate-late-narrow-controls.log) ·
+[Private full-owner and getter proof](../.analysis/enemy-dispatch-roi/coordinate-paired-snapshots-proof.log).
+
+The maintained cold `0x1C8` change preserves all **838** bindings and
+both tables (**793 positioned fields, 148/155 main destinations**).
+The only ordinary changes are four gains in `0x1C8` and twelve in
+`0x13C/13D`, with no losses. The protected gauge, fallback, spawn and
+laser windows still match. Do not combine the private `0x112` source
+change yet: its paired control trades away the twelve motion gains.
+The best private graph now has **837/838 fields** and **37 ordinary
+residual bytes**. Neither graph establishes whole Dispatch exactness.
+All 14 related exact units passed in six scoped cold contexts.
+[Maintained cohort controls](../.analysis/enemy-dispatch-roi/coordinate-canonical-control.log) ·
+[Cold ordinary delta](../.analysis/enemy-dispatch-roi/coordinates-cold-proof.log) ·
+[Affected exact replay](../.analysis/enemy-dispatch-roi/coordinates-cold-dependents.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
