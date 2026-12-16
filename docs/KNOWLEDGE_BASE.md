@@ -34182,6 +34182,57 @@ the staged gauge is still 80/78 B with late pushes, and the nested form is
 [Displaced fields](../.analysis/enemy-dispatch-roi/animation-remaining-fields.log) ·
 [Gauge order controls](../.analysis/enemy-dispatch-roi/gauge-formal-order.log).
 
+#### Direct nested getters recover the Dispatch gauge and panned sound
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`
+(`0x00417FF0`): call the underlying `ReadEnemyFloatArg` and
+`ReadEnemyIntArg` directly in the gauge setter's argument expressions.
+The force-inlined `EnemyExtensionData` overload is not a neutral source
+substitution here. With the normal direct callees, the marker goes from
+EAX to the stack immediately, and the rounded ratio goes to its outgoing
+slot before the column getter. `0x1AB` matches **78 B / four fields**.
+The two bytes saved restore the following case entries and the exact
+**62 B / two-field** visibility arm at `0x193`. The same direct integer
+call lets the panned sound arm `0x1A0` store X before the ID getter,
+matching **26 B / two fields** without a separate X temporary.
+[Direct calls and controls](../.analysis/enemy-dispatch-roi/gauge-direct-coupled.log).
+
+In the control with a separate TU for the gauge-column getter, the
+setter's first two `OPARG`s already precede that getter on entry to
+`GlobalOptimize`; with the inline overload and staged locals, they
+follow it. This is not a last-pass scheduling fix. The cross-TU wrapper
+gets **831/838** positioned fields and all 155 main destinations but
+retains a non-target call and still pushes the marker late. The direct
+source form removes that extra call without changing the real getter
+ABI. Saving only the marker in a local gives the same exact gauge arm
+as nesting all three reads. Saving the ratio in a local does not.
+[Trace parity and tuples](../.analysis/enemy-dispatch-roi/gauge-late-inline-phases.log) ·
+[Whole wrapper comparison](../.analysis/enemy-dispatch-roi/gauge-late-inline-proof.log).
+
+In the maintained graph, widening just the moving line origin's X
+addition restores the **445 B / five-field** `0x25A` that the sound
+change otherwise regresses. The cold build positions **793/838**
+fields and **148/155** main destinations (+30 fields, none lost) and
+preserves `0x11B`. `0x13C/13D` is still inexact: the Y and Z adds reverse
+load/add operand order, adding twelve ordinary differences to the
+seven already present. Operand swaps did not recover those bytes;
+widening the three deltas changed the layout. All 14 affected exact units
+passed in six cold contexts.
+[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/gauge-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/gauge-cold-dependents.log) ·
+[Line controls](../.analysis/enemy-dispatch-roi/gauge-line-full-deltas.log) ·
+[Motion controls](../.analysis/enemy-dispatch-roi/gauge-direct-axis.log).
+
+In the script-first private animation link, the new direct calls reach
+**834/838 fields and 155/155 main destinations**. The remaining field
+positions are the `0x10D` manager load and the three `0x1A1` getter
+calls. The direct getter spelling in `0x1A1` alone positions those three
+calls under the maintained link but leaves a **53/55 B** arm and the
+wrong `Ow10CreateScreenEffect` ABI. This is evidence to combine with the
+real 79 B factory, not grounds to count any partially matched unit.
+[Private layout comparison](../.analysis/enemy-dispatch-roi/gauge-direct-formal-full.log) ·
+[Direct screen calls](../.analysis/enemy-dispatch-roi/gauge-direct-owner.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination

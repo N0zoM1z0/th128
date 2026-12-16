@@ -54,31 +54,31 @@ ANM support graphs were not cold-built.
 
 ## Current ROI focus: `enemy-extension-dispatch`
 
-The fresh pinned build of `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`)
-has the full **18,784 B / 838 fields**, with **763 fields and 139/155 main
-switch destinations** in position. The strict Oracle still rejects the
-field manifest. Keep the separate binary32 snapshots in the nullable
-`0x11B` fallback: its **121 B / six fields** now match, with four ordinary
-improvements and no changes outside that window. All 14 affected exact
-units passed in six contexts. The `0x1C8` narrow Y spill and the `0x1B4`
-higher-rank home remain open.
-[Cold window proof](../.analysis/enemy-dispatch-roi/fallback-cold-proof.log) ·
-[Affected replay](../.analysis/enemy-dispatch-roi/fallback-dependents.log).
+The cold pinned build of `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`)
+has the full **18,784 B / 838 fields**, now with **793 positioned fields and
+148/155 main destinations**. The strict Oracle still rejects the field
+manifest. Calling the real getters directly makes the gauge (`0x1AB`,
+**78 B / four fields**) and panned sound (`0x1A0`, **26 B / two fields**)
+match in place. The visibility block at `0x193` now matches, and the
+downstream line and curve windows and the `0x11B` fallback still match. The Y/Z
+arithmetic order in `0x13C/13D` gains 12 ordinary differences; no
+positioned field was lost. All 14 exact consumers passed in six scoped
+cold contexts.
+[Cold whole-owner proof](../.analysis/enemy-dispatch-roi/gauge-cold-proof.log) ·
+[Affected replay](../.analysis/enemy-dispatch-roi/gauge-cold-dependents.log) ·
+[Getter finding](KNOWLEDGE_BASE.md#direct-nested-getters-recover-the-dispatch-gauge-and-panned-sound).
 
-The private animation link now matches `0x103` (**210 B / nine fields**)
-and `0x110` (**130 B / eight fields**) in place. Break the optimizer's
-update cycle and use the real factory with `scriptIndex` before `position`;
-both tested source orders keep the factory's complete target ABI and
-body. The best private recipe positions **804/838 fields and 146/155 main
-destinations**, with the recovered volley/line/curve X tails. It still
-has ordinary residuals and does not replace the canonical recipe or API.
-[Formal-order proof](KNOWLEDGE_BASE.md#a-script-first-source-declaration-closes-both-dispatch-animation-arms).
-
-Most of the remaining 34 missing field positions come from the `0x1AB`
-width drift before `0x193`. `GoptSingleUseCopyPropLegal` blocks the getters
-from sinking into the outgoing gauge argument block; reordering the
-setter's register inputs does not fix it.
-[Gauge phase comparison](KNOWLEDGE_BASE.md#globaloptimize-places-the-angle-argument-early-but-not-the-gauge-arguments).
+Combining the direct getters with the private script-first animation
+link gives **834/838 fields and 155/155 main destinations**, with
+`0x103` and `0x110` matching. The four remaining field offsets are the
+`0x10D` manager load and three `0x1A1` getter calls. Try direct nested
+getters with the real 79 B screen factory; the five-real-caller link
+positions the three getter calls but still specializes the factory
+incorrectly. The private ANM cycle cut and reordered API are not
+maintained changes. Ordinary residuals, including the `0x1C8` Y spill
+and higher-rank `0x1B4` home, also still need closure.
+[Private layout proof](../.analysis/enemy-dispatch-roi/gauge-direct-formal-full.log) ·
+[Animation evidence](KNOWLEDGE_BASE.md#a-script-first-source-declaration-closes-both-dispatch-animation-arms).
 
 ## Other units and scoped replay
 

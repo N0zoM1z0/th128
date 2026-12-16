@@ -563,7 +563,8 @@ static __forceinline void SetLaserStartPoint(EnemyLaserLinePacket &packet,
     }
     else
     {
-        const float x = enemy.shooterOffsets[id].x + enemy.current.pos.x;
+        const double &offsetX = enemy.shooterOffsets[id].x;
+        const float x = static_cast<float>(offsetX + enemy.current.pos.x);
         const CoreFloat3 &origin = enemy.current.pos;
         const EnemyShooterPosition &offset = enemy.shooterOffsets[id];
         const EnemyShooterPosition point = {x, offset.y + origin.y, offset.z + origin.z};
@@ -1782,10 +1783,12 @@ case 0x1ce:
 case 0x1ab:
 {
     const int hpSnapshot = hp.field04;
+    const EnemyFrameData *const args = Args(this);
     const int gauge = ReadEnemyIntArg(2, this);
-    const float ratio = ReadEnemyFloatArg(1, this) / hpSnapshot;
-    const int start = ReadEnemyIntArg(0, this);
-    DropGuiMini::SetEntry(bossSlot, start, ratio, gauge);
+    // Call the underlying getters directly so VC10 passes the ratio before
+    // reading the column. Either read can consume an ECL stack operand.
+    DropGuiMini::SetEntry(bossSlot, th128::ReadEnemyIntArg(args, 0),
+        th128::ReadEnemyFloatArg(args, 1) / hpSnapshot, gauge);
     break;
 }
 case 0x211:
@@ -2313,8 +2316,8 @@ case 0x1fe:
     break;
 case 0x1a0:
 {
-    const float &x = static_cast<float>(current.pos.x);
-    g_SoundManager.PlaySfxWithPan(ReadEnemyIntArg(0, this), x);
+    const EnemyFrameData *const args = Args(this);
+    g_SoundManager.PlaySfxWithPan(th128::ReadEnemyIntArg(args, 0), current.pos.x);
     break;
 }
 case 0x1a1:
