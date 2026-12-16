@@ -1012,9 +1012,44 @@ at `+0x3028`, not `+0x3030`. In a survey of 65 nearby owner ranges,
 the target arc initializer is the only jump over this kind of alignment
 padding to a 16-byte boundary with **no decoded direct backedge** to its
 entry. The marker scan and arc pair-loop alignments do have backedges.
-The initializer's alignment remains unexplained; do not insert padding.
+The [older C2 trace](#anm-updates-frame-is-c2s-greedy-stack-coloring-simulate-it-offline-2026-12-09)
+records that the emitter consumes an earlier loop-header mark. Which
+natural source edge earned the mark is unresolved; do not insert padding.
 [Gate controls](../.analysis/anm-update-roi/arc-dispatch-cohort.log) ·
 [Local alignment survey](../.analysis/anm-update-roi/anm-aligned-join-survey.log).
+
+### Separate timer bases recover the wait snapshot and close the ring
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AnmVm::Update`: use the existing `vm`
+view for both ends of the wait snapshot, leaving the following integer
+setter on `this`. Before allocation, the implicit-member form shares a
+single address for the active timer between the copy and the integer call.
+C2 allocates that base to EDX and gives the five outgoing words only ECX.
+The explicit view keeps the two addresses separate until allocation, so
+EDX and ECX alternate and the first two loads precede the stack reservation,
+as in the target. Qualifying the integer receiver as `vm` too restores
+the old shared-base code. Both traced links reproduce the complete
+ordinary bytes, bindings and tables of their untraced counterparts.
+
+In the same context, widening the unparented center X before adding
+`parentCenter.x` no longer breaks the ring's downstream Y adds. The cold
+owner keeps **13,604 B / 460 fields**, with **354** positioned and both
+complete tables unchanged. The **73 B** snapshot window `+0x190..+0x1D9`
+and **647 B** ring window `+0x2D93..+0x301A` now match. The **35** newly
+matching positioned bytes cost one localized regression: in the already
+misplaced hold path, FLD/FMUL commute and the `g_TimeScale` field moves
+`+0x5A3 → +0x5A9`. The two-window rebase still maps every destination;
+it now leaves 15 hold/rewind byte residuals instead of four and positions
+456/460 fields. This is a net frontier improvement, not exact credit.
+All **192** affected exact comparisons passed across **75** contexts;
+the three tracked frontier peers retain complete byte and field parity.
+Using the explicit VM view for the arc cursor, flags or color did not
+change the arc's register roles.
+[Compiler address and scratch trace](../.analysis/anm-update-roi/wait-save-copy-base-trace.log) ·
+[Cold proof and scoped replay](../.analysis/anm-update-roi/wait-save-verify.log) ·
+[Replay audit](../.analysis/anm-update-roi/wait-save-replay-audit.log) ·
+[Peer parity](../.analysis/anm-update-roi/wait-save-peers.log) ·
+[Rebased hold comparison](../.analysis/anm-update-roi/wait-save-rewind-projection.log).
 
 ### Separate parent position views recover three ring center adds
 
@@ -1436,11 +1471,26 @@ owner to 12,988 B and positions no table entries. This points back to the
 backedge topology, not lexical case order.
 [Fetch controls](../.analysis/anm-update-roi/rewind-fetch-parity.log).
 
+A shared executed advance for opcodes 86 through 48 and rewind puts the
+completion block after rewind: the log traces the indirect-file fallback
+joining the compactor's selected loop, while completion remains outside
+and moves from ahead of that loop to its far side. A bottom-tested loop
+with the early taken paths using `continue` instead selects the end just
+before completion; completion and rewind have their target relative order,
+but hold moves ahead of completion. Neither keeps the full layout.
+Explicitly moving the hold there or using a native hold break leaves the
+bottom-tested output unchanged in these comparisons. All three traced
+relinks reproduce their uninstrumented bytes, fields and tables.
+[Case order](../.analysis/anm-update-roi/rewind-predecessors-case-order.log) ·
+[Compaction trace](../.analysis/anm-update-roi/rewind-predecessors-loop-trace.log) ·
+[Mixed bottom-test controls](../.analysis/anm-update-roi/rewind-tail-mixed.log).
+
 Both 61 B timer setters match in the same primary Update image after
-replaying their respective time-scale fields. The remaining wait
-residuals are caller-side: outgoing 20-byte value staging and the cursor
-register. Borrowing, copying, or packing the saved timer does not close
-them. Keep the real providers.
+replaying their respective time-scale fields. The wait residuals are
+caller-side. Borrowing, copying, and packing the saved timer did not
+recover the staging; separating the two timer bases does recover the
+save copy (below). Restore staging and the cursor scratch registers
+remain unresolved. Keep the real providers.
 [Same-image timer proof](../.analysis/anm-update-g266/wait-provider-proof.log) ·
 [Wait-copy controls](../.analysis/anm-update-g266/mode-wait-parity-score.log).
 

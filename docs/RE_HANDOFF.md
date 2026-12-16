@@ -33,15 +33,16 @@ The current receipt decodes **13,604 B / 460 fields**, with **354** positioned,
 still rejects the exhaustive fields. Rewind opcode 75's displaced 159 B
 group shifts 28 earlier destinations by 159 B. Separately, the positioned
 249 B strip-arc loop differs only by its EBX/ESI roles (21 ordinary bytes).
-[Current receipt](../.analysis/anm-update-roi/ring-own-x-maintained-measure.log) ·
+[Current cold proof and scoped replay](../.analysis/anm-update-roi/wait-save-verify.log) ·
 [Switch geometry](../.analysis/anm-update-roi/switch-geometry.log) ·
 [Arc loop comparison](../.analysis/anm-update-roi/current-arc-loop-roles.log).
 
-The ring's VM-center X add is now matched (nine ordinary bytes, no
-losses). Widening the final parent X add as well recovers its two
-remaining bytes but reverses four correct Y adds downstream.
-[Cold ring proof](../.analysis/anm-update-roi/ring-own-x-cold-proof.log) ·
-[Scoped replay](../.analysis/anm-update-roi/ring-own-x-replay.log).
+The wait snapshot and complete mode-9 ring window now match in place.
+The wait call uses a separate VM view, leaving both scratch registers
+available for the outgoing copy. That choice also commutes the X-rate
+multiply in the displaced hold path, moving one field by six bytes.
+[Compiler trace](../.analysis/anm-update-roi/wait-save-copy-base-trace.log) ·
+[Hold tradeoff](../.analysis/anm-update-roi/wait-save-rewind-projection.log).
 
 The [allocator trace](../.analysis/anm-update-roi/arc-pick-driver.log) shows
 why the roles exchange: stock ties ESI and EBX for the cursor and tries ESI first.

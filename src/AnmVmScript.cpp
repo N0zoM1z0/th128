@@ -1416,7 +1416,7 @@ AnmVmUpdateWaitScan:
             marker = fallback;
         }
 
-        timer3FC.SetCurrent(timer070);
+        vm->timer3FC.SetCurrent(vm->timer070);
         waitScriptAddress = scriptDataOffsetCopy;
         SetUpdateTimerCurrent(&timer070, marker->frame);
         const unsigned int resumeAddress = NextInstructionAddress(marker);
@@ -2774,7 +2774,8 @@ AnmVmUpdateAfterScript:
                 base.y + parentOffset.y,
                 base.z + parentOffset.z
             };
-            center.x = center.x + parentCenter.x;
+            const double &parentBaseX = (double)center.x;
+            center.x = (float)(parentBaseX + parentCenter.x);
             center.y = parentCenter.y + center.y;
             center.z = parentCenter.z + center.z;
         }
