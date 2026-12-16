@@ -34591,6 +34591,23 @@ regresses other ordinary bytes. Do not adopt either rewrite as-is.
 [Normal storage control](../.analysis/enemy-dispatch-roi/external-manager-view.log) ·
 [Creation-helper controls](../.analysis/enemy-dispatch-roi/direction-helper-actuals.log).
 
+#### The flagged-spawn SIB flips before register allocation
+
+JP TH128 v1.00a / pinned VC10 RTM, private Dispatch: the `0x104` payload
+load and tag test start with the same C2 tuples when `0x1FD` uses one direct
+getter or all eight. The read-only traces reproduce both whole linked
+owners. After `GlobalOptimize`, the payload address `OPADD` has different
+operand records. The pass returning at C2 RVA `0x6C3F7` exchanges its first
+term only in the all-direct link, before address-mode folding or register
+allocation. Both eventually use ECX for the context and EAX for the stack
+offset; only which is encoded as the SIB base changes. The tag test keeps
+its order. The all-direct link gains the `+0x7DF` byte but reverses the Y/Z
+`FLD`/`FADD` order in `0x13C/0x13D`. Widening those sums puts the SIB back
+in the non-target form. The 17-residual link remains the better candidate.
+[Reproduced traced links](../.analysis/enemy-dispatch-roi/operand-pair-address-phase.log) ·
+[Operand trace](../.analysis/enemy-dispatch-roi/operand-pair-evidence.log) ·
+[Exchange boundary](../.analysis/enemy-dispatch-roi/operand-pair-exchange-boundary.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
