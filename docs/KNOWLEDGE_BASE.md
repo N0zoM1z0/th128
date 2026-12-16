@@ -1614,11 +1614,38 @@ it. Moving the flag read after the first `NormalizeAngle` loses the role
 correction. Sharing the ring/arc cursor and color locals is byte-neutral;
 moving the cursor itself before the count, center or mode-14 test leaves
 ESI as the cursor. Seek a target-shaped overlapping live range instead
-of keeping the flags snapshot or rewriting the color loads again.
+of keeping the flags snapshot or rewriting the color loads again. A
+read-only trace now ties the 800-point ESI cost to the sampled flags
+word itself, not to the count, mode, or packed color. Staging the buffer
+alone can force the geometry mode from ESI to EBX, but cannot break the
+cursor's zero-cost tie. Sampling flags early *and* staging the buffer
+puts count and cursor in EBX and mode and color in ESI as required, but
+still changes the memory flags test, stack homes and dispatch offsets.
+Staging the parent pointer, UV repeat or selected color address instead
+does not recover those register roles and the late memory test together.
+[Allocation decisions](../.analysis/anm-update-roi/arc-four-values-weights.log) ·
+[Cost source](../.analysis/anm-update-roi/arc-four-values-cost.log) ·
+[Other live inputs](../.analysis/anm-update-roi/arc-parent-range-scope.log) ·
 [Arc-loop residuals](../.analysis/anm-update-roi/mode-flags-local-delta.log) ·
 [First interpreter shift](../.analysis/anm-update-roi/mode-flags-first-shift.log) ·
 [Flag lifetime controls](../.analysis/anm-update-roi/arc-flags-lifetime-scope.log) ·
 [Cursor placement controls](../.analysis/anm-update-roi/arc-buffer-entry-roles.log).
+
+**The two remaining script scratch differences come from different
+allocation phases.** In the `c715b1c` Update owner, 107's mode load takes
+EDX at local allocation after 60 takes ECX; the target uses ECX for both.
+93's mode is chosen earlier: the global allocator excludes EAX and picks
+ECX ahead of EDX and EBX (all cost zero); the target uses EDX. In the
+pre-plateau owner 107 took ECX, but 60 took EDX and 93 was still globally
+assigned ECX. An earlier local cursor change alone is therefore not a
+93 fix. The traced relinks preserve complete byte, field, and table
+parity. Operand and call helpers preserved the mismatch or moved code;
+direct 93 mode writes without the named temporary moved downstream
+opcode destinations.
+[Local order](../.analysis/anm-update-roi/scale-local-order.log) ·
+[Global candidates](../.analysis/anm-update-roi/scale-global-order.log) ·
+[Decoder controls](../.analysis/anm-update-roi/scale-shared-decode-scope.log) ·
+[Direct store controls](../.analysis/anm-update-roi/scroll-mode-store.log).
 
 Moving opcode 75 itself next to the taken branches, after completion or
 to the last arm is also byte-neutral, including all fields and table

@@ -50,22 +50,30 @@ All 13 changed bytes now match in place, and **63** is clean under the
 hold projection.
 [Cold delta and projected residuals](../.analysis/anm-update-roi/wait-active-replay.log).
 
-Two layout and register problems dominate the current comparison:
+The current comparison has three remaining problems:
 
 - **Hold layout.** The 100-byte hold group is at candidate `+0x538`,
   not target `+0xEA1`, shifting completion through rewind by 100 B.
   Moving that group in a diagnostic projection accounts for both tables
   and 457/460 field identities; rewind itself has no remaining projected
-  byte/field/edge differences. This is not an exact match. Track the hold
-  exit through C2's loop compactor rather than moving its source label.
+  byte/field/edge differences. This is not an exact match. Moving the
+  real frame test to a bottom-tested latch and making hold a loop break
+  can reproduce the same image; a separate latch flag displaces the
+  interpreter. Track the incoming edges through C2's loop compactor.
 - **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
   Its positioned pair-loop window (`+0x31C0..+0x32B9`) has 21 ordinary byte
   differences from the EBX/ESI buffer and color exchange. The stock cursor
   ties those registers and takes ESI. An earlier flags snapshot flips the
   choice but changes the flags test and interpreter stack layout. Staging
   the buffer with the countdown moves its load to the right phase but
-  swaps mode/count too and leaves the cursor in ESI. Look for the original
-  live range and loop-entry shape, not more buffer-load moves.
+  swaps mode/count too and leaves the cursor in ESI. Tracing the 800-point
+  ESI penalty identifies the sampled flags word itself. With the early
+  buffer load it selects the right registers, but still moves the stack
+  homes and changes the memory `TEST`. Look for the original live range
+  and loop-entry shape, not more buffer-load moves.
+- **Script scratch registers.** 107's byte mode is allocated locally, after
+  60's; 93's 32-bit mode is chosen globally, with equal costs for ECX, EDX,
+  and EBX. A local-cursor change alone cannot fix both.
 
 The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
 retained probes and failed controls. Missing ignored logs after a Git
