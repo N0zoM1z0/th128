@@ -1369,6 +1369,43 @@ constraint rather than more color-load spellings.
 [Through-allocation roles](../.analysis/anm-update-roi/arc-alloc-store-roles.log) ·
 [Segment and buffer controls](../.analysis/anm-update-roi/arc-interval-role-scope.log).
 
+**VC10 RTM's stock arc cursor can use either ESI or EBX.** At the final
+register-choice point, ESI and EBX are both available at cost zero; the
+ordered candidate list chooses ESI first. The packed color is colored
+later and takes the remaining EBX. Reading the arc's color flags before
+sampling the interval count adds a single competing live range with an
+800-point cost for taking ESI. EBX wins the cursor and ESI takes the color.
+The read-only traced links reproduce the full untraced owner modulo
+addresses, including field identities and tables.
+[Stock choices](../.analysis/anm-update-roi/arc-pick-driver.log) ·
+[Early-flags choices](../.analysis/anm-update-roi/arc-pick-mode-entry.log) ·
+[Observed cost contribution](../.analysis/anm-update-roi/arc-cost-mode-entry.log).
+
+The early-flags form restores all 21 arc-loop register bytes, but misses
+its two stack operands at `+0x328E` and `+0x329A`. It also tests a saved
+flags word rather than testing `[edi+0x4B0]` as in the target. Stack-slot
+repacking shortens opcode 97 from 144 to 138 B (two disp32 LEAs become
+disp8), sliding 87 table entries relative to stock. This leaves only 65
+of 460 fields and 17 of 116 main destinations positioned, so do not port
+it. Moving the flag read after the first `NormalizeAngle` loses the role
+correction. Sharing the ring/arc cursor and color locals is byte-neutral;
+moving the cursor itself before the count, center or mode-14 test leaves
+ESI as the cursor. Seek a target-shaped overlapping live range instead
+of keeping the flags snapshot or rewriting the color loads again.
+[Arc-loop residuals](../.analysis/anm-update-roi/mode-flags-local-delta.log) ·
+[First interpreter shift](../.analysis/anm-update-roi/mode-flags-first-shift.log) ·
+[Flag lifetime controls](../.analysis/anm-update-roi/arc-flags-lifetime-scope.log) ·
+[Cursor placement controls](../.analysis/anm-update-roi/arc-buffer-entry-roles.log).
+
+Moving opcode 75 itself next to the taken branches, after completion or
+to the last arm is also byte-neutral, including all fields and table
+entries. An explicit fetch test or native loop break keeps the early
+rewind (at `+0x53C`) and adds three fields. A separate initial fetch that
+jumps into the loop test moves rewind to `+0xDB3` but contracts the whole
+owner to 12,988 B and positions no table entries. This points back to the
+backedge topology, not lexical case order.
+[Fetch controls](../.analysis/anm-update-roi/rewind-fetch-parity.log).
+
 Both 61 B timer setters match in the same primary Update image after
 replaying their respective time-scale fields. The remaining wait
 residuals are caller-side: outgoing 20-byte value staging and the cursor

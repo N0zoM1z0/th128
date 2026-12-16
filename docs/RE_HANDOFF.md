@@ -37,6 +37,13 @@ group shifts 28 earlier destinations by 159 B. Separately, the positioned
 [Switch geometry](../.analysis/anm-update-roi/switch-geometry.log) ·
 [Arc loop comparison](../.analysis/anm-update-roi/current-arc-loop-roles.log).
 
+The [allocator trace](../.analysis/anm-update-roi/arc-pick-driver.log) shows
+why the roles exchange: stock ties ESI and EBX for the cursor and tries ESI first.
+An early flags snapshot makes EBX win but changes the target's flags test
+and repacks interpreter stack slots. It is diagnostic only. Lexical
+movement of opcode 75 is byte-neutral; keep the current baseline and
+investigate the live ranges and fetch backedges separately.
+
 Recheck without compiling:
 
 ```bash
