@@ -59,21 +59,18 @@ byte at `+0x32CB`.
 
 Two problems remain:
 
-- **Arc entry and registers.** The target enters modes 13/14 at `+0x3030`.
-  C2 can transfer a loop's alignment mark during edge splitting and label
-  coalescing. The tested bounded mode scan still marks its comparison
-  rather than the arc initializer. The positioned pair-loop window
-  (`+0x31C0..+0x32B9`) has 21 ordinary byte differences from the EBX/ESI
-  buffer and color exchange. The stock cursor
-  ties those registers and takes ESI. An earlier flags snapshot flips the
-  choice but changes the flags test and interpreter stack layout. Staging
-  the buffer with the countdown moves its load to the right phase but
-  swaps mode/count too and leaves the cursor in ESI. Testing the packed
-  mode bits late instead puts the count and cursor in EBX and color in
-  ESI, while preserving the arc's memory `TEST`. The same flags lifetime
-  changes the ring tint test from EDX to ESI and moves earlier code, so
-  this is not yet the right source shape. Look for the original live
-  ranges and loop entry, not more buffer-load moves.
+- **Arc entry and registers.** Stock still exchanges the EBX/ESI cursor
+  and tint in the pair loop. A private split-setup control with a visible
+  `NormalizeAngle` memory summary positions **459/460** fields and all
+  **249 B** of the pair loop. It is not adoptable: a spill/reload covers
+  the missing aligned entry at `+0x3030`, and the null-parent branch stays
+  near because of a three-byte overestimate from wait padding. Revealing
+  the leaf to LTCG without a declaration attribute also changes ring Y's
+  x87 order. Find the source of the arc alignment mark first, then recheck
+  the parent branch and the early count/cursor lifetimes. Do not change
+  the verified wait or ring body to shorten the arc.
+  [Split-setup evidence](../.analysis/anm-update-roi/arc-merge-prefix-offset-read-proof.log) ·
+  [Branch sizing](../.analysis/anm-update-roi/arc-merge-prefix-pad-bias.log).
 - **Script scratch registers.** 107's byte mode is allocated locally, after
   60's; 93's 32-bit mode is chosen globally, with equal costs for ECX, EDX,
   and EBX. A pointer-to-member control gives 60 and 107 the desired ECX,

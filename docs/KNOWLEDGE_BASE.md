@@ -1811,6 +1811,18 @@ extra spill is a maintained fix.
 [Allocator and alignment trace parity](../.analysis/anm-update-roi/arc-merge-prefix-allocation.log),
 [branch sweep](../.analysis/anm-update-roi/arc-merge-prefix-pad-bias.log).
 
+The split-setup result does not require a declaration annotation as a
+compiler control: exposing just the same `NormalizeAngle` definition to
+LTCG also positions 459 fields and the full arc loop. Relative to the
+annotation experiment, its only ordinary changes are the 12 bytes of
+ring Y add order; every linked field and both tables agree. Operand
+spelling, compound assignment and a local Y reference retain the
+reversed adds; widening the ring center in source displaces earlier
+code. Capturing arc setup addresses instead of the sweep value drops
+positioned fields and does not produce the aligned join.
+[Leaf/annotation comparison](../.analysis/anm-update-roi/arc-prefix-visible-ring-y-scope.log) ·
+[Setup address controls](../.analysis/anm-update-roi/arc-prefix-address-shapes.log).
+
 A search of the hash-attested `.text` over the maintained function
 ranges found no other forward-only join with the same jump-over-NOP
 shape. CRT `memcmp` looks similar by direct references, but its skipped
@@ -1828,6 +1840,17 @@ candidates that match 107's instruction sequence instead choose EDX in
 and changes the calling convention. The scan abstracts call bindings
 and cannot establish an exact match.
 [Dispatch census](../.analysis/anm-update-roi/scale-scroll-archive-census-expanded.log).
+An early wide mode snapshot in 60, live across duration resolution,
+moves its load away from the target position and lets 107 take ECX,
+but 94 then uses EDX and 93 still uses ECX. Grouping arguments after
+resolution moves their stores, not the register choices. Trying to
+merge the two real duration paths at their direct call or using
+explicit free-owner setters also moves dispatch destinations. These
+controls do not repair the two mode operands with the original ABI
+and layout intact.
+[Argument publication](../.analysis/anm-update-roi/scale-argument-publication-scope.log) ·
+[Local rotation and relink parity](../.analysis/anm-update-roi/scale-argument-local-trace.log) ·
+[Call continuation census](../.analysis/anm-update-roi/scale-merge-census.log).
 
 In the `c715b1c` Update owner, 107's mode load takes
 EDX at local allocation after 60 takes ECX; the target uses ECX for both.
