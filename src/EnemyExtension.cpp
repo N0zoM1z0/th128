@@ -1336,8 +1336,10 @@ case 0x13d:
     const float y = vm->activeContext->GetFloatArg(1);
     const float z = vm->activeContext->GetFloatArg(2);
     motion.pos.x = motion.pos.x + x;
-    motion.pos.y = y + motion.pos.y;
-    motion.pos.z = z + motion.pos.z;
+    const double &offsetY = y;
+    motion.pos.y = static_cast<float>(offsetY + motion.pos.y);
+    const double &offsetZ = z;
+    motion.pos.z = static_cast<float>(offsetZ + motion.pos.z);
     ComposePosition();
     break;
 }
@@ -2322,9 +2324,9 @@ case 0x1a0:
 }
 case 0x1a1:
 {
-    const int param24 = ReadEnemyIntArg(2, this);
-    const int param20 = ReadEnemyIntArg(1, this);
-    Ow10CreateScreenEffect(1, ReadEnemyIntArg(0, this), param20, param24, 0, 75);
+    const EnemyFrameData *const args = Args(this);
+    Ow10CreateScreenEffect(1, th128::ReadEnemyIntArg(args, 0), th128::ReadEnemyIntArg(args, 1),
+        th128::ReadEnemyIntArg(args, 2), 0, 75);
     break;
 }
 case 0x1a2:

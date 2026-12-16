@@ -28,15 +28,15 @@ are separate.
 
 `th128::EnemyExtensionData::Dispatch` (`0x00417FF0`, `src/EnemyExtension.cpp`)
 is **not exact**. The last cold maintained build reproduced the full
-**18,784 B** extent and **838** field bindings, with **793** at target offsets
-and **148/155** main switch destinations positioned. The strict comparison
-still rejects the exhaustive field manifest. `EclVm::JumpToSub` now reuses
-`BindSub`, restoring the complete boss-restart arm `0x265` with four ordinary
-byte gains and no losses. The earlier `0x1C8` and coordinate gains are preserved.
-All 41 affected exact units passed in seven contexts.
-[Cold Dispatch delta](../.analysis/enemy-dispatch-roi/jump-cold-proof.log) ·
-[Scoped replay](../.analysis/enemy-dispatch-roi/jump-cold-dependents.log) ·
-[Source finding](KNOWLEDGE_BASE.md#the-private-dispatch-link-closes-the-rank-spill-and-boss-restart).
+**18,784 B** extent and **838** field bindings, with **796** at target offsets
+and **148/155** main switch destinations positioned. The dynamic screen
+factory root and direct nested getters close `0x1A1` (55 B / four fields)
+without changing any other ordinary byte. `0x265` (boss restart) remains
+matched. All 14 affected exact units passed in six contexts; the strict
+Dispatch comparison still rejects the exhaustive field manifest.
+[Cold Dispatch and provider proof](../.analysis/enemy-dispatch-roi/screen-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/screen-cold-dependents.log) ·
+[Source finding](KNOWLEDGE_BASE.md#the-maintained-dispatch-now-matches-the-screen-effect-arm).
 
 When working on this unit, compare the maintained receipt first:
 

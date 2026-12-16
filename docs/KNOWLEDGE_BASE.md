@@ -34388,7 +34388,8 @@ fails its complete linked comparison.
 [Canonical-context deltas](../.analysis/enemy-dispatch-roi/jump-canonical-full-delta.log) ·
 [Restart source controls](../.analysis/enemy-dispatch-roi/jump-bindsub-relationship.log) ·
 [Combined provider and owner proof](../.analysis/enemy-dispatch-roi/jump-rank-balanced-proof.log) ·
-[Real manager-slot binding control](../.analysis/enemy-dispatch-roi/direction-real-symbol-alias-proof.log).
+[Real manager-slot binding control](../.analysis/enemy-dispatch-roi/direction-real-symbol-alias-proof.log) ·
+[41-unit scoped replay](../.analysis/enemy-dispatch-roi/jump-cold-dependents.log).
 
 Do not port the rank source by itself. In the maintained graph, `rank` fixes
 both `0x1B4` bytes but breaks four in `0x1F5`. `rank-special` also regresses
@@ -34420,6 +34421,45 @@ validated in this private link, not accepted in the maintained recipe.
 [Whole-owner proof](../.analysis/enemy-dispatch-roi/offset-context-whole-proof.log) ·
 [Register and publication controls](../.analysis/enemy-dispatch-roi/restart-followup-combined.log) ·
 [Probe-root parity](../.analysis/enemy-dispatch-roi/dispatch-probe-roots-proof.log).
+
+#### The maintained Dispatch now matches the screen-effect arm
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the original five screen-effect callers
+alone specialize `Ow10CreateScreenEffect` to an incompatible ABI. Rooting
+the existing dynamic screen probe in `EnemyExtensionScreenProbe` leaves the
+actual factory at **79 B / three fields** and `Start` at **400 B / 37 fields**
+with target parity. The root alone is not sufficient: `0x1A1` grows from 55
+B to 57 B. Calling the underlying integer getters directly inside the
+factory call makes the compiler push each stack-capable result before the
+next getter, restoring the entire **55 B / four-field** arm at `+0x3367`.
+
+The new context reverses the Y and Z x87 load/add pairs in `0x13C/13D`.
+Widening the already-decoded Y and Z offsets just for the adds restores
+all twelve previously matching bytes, with no change to getter order or
+homes. Widening the getters' result directly shrinks the arm to 111 B;
+fixing X and switching to the motion getter helper recovers the last
+seven bytes of the arm but still breaks protected spawn or laser bytes.
+Keep those controls out of the maintained recipe.
+
+The cold full owner keeps **18,784 B, 838 bindings, and both tables**;
+**796** fields are positioned (+3), with **21 supported ordinary byte gains**
+in `0x1A1` and none lost elsewhere. All 14 affected exact units passed in
+six contexts. Strict Dispatch comparison still rejects the exhaustive field
+list.
+[Cold Dispatch and provider proof](../.analysis/enemy-dispatch-roi/screen-cold-proof.log) ·
+[Scoped replay](../.analysis/enemy-dispatch-roi/screen-cold-dependents.log) ·
+[Root-only negative control](../.analysis/enemy-dispatch-roi/maintained-screen-root.log) ·
+[Motion controls](../.analysis/enemy-dispatch-roi/maintained-screen-motion.log).
+
+Relink the rooted source privately with only the recovered `0x103/0x110`
+pair, the script-first ANM factory and the update-cycle cut. This restores
+**41** additional field positions and reaches all 155 main destinations,
+with `0x104`, `0x1A1` and `0x265` still matching. The ANM factory, binder and
+indicator also retain full target parity. The narrow pair regresses the
+`0x115/0x116` lanes, `0x1F5` and `0x1FD`; adding the tested moving-offset
+controls also regresses `0x263` without fixing those arms. This is a bridge
+from the current maintained source, not an acceptance result.
+[Pair and moving controls](../.analysis/enemy-dispatch-roi/maintained-animation-bridge.log).
 
 #### Better local motion windows still trade away positioned matches
 
