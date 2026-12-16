@@ -1051,6 +1051,18 @@ controls narrow the mark's origin; they do not identify it.
 [Join controls](../.analysis/anm-update-roi/arc-merge-and-scroll-scope.log) ·
 [Ring traversal](../.analysis/anm-update-roi/ring-closing-traversal.log).
 
+The mode-9 mark does not reach encoding in stock or in the early-buffer
+control with named 13/14 entries. It survives on a jump-only airlock
+through code generation and branch prediction. In `FgDoLateFlowOptsOnce`,
+`FgTransferLabelRefsNoRemove` retargets its references to the unmarked
+ring body without copying the bit, and `TupRemoveLabel` deletes the
+marked airlock (VC10 RTM return RVA `0xFD3F9`). This is different from
+label-group coalescing, which can preserve the bit. Changing just the
+ring induction variable or naming the arc labels does not avoid this
+path. The provenance of the *target* arc initializer mark remains open.
+[Pass snapshots](../.analysis/anm-update-roi/ring-mark-late-flow.log) ·
+[Retarget and deletion with full comparison](../.analysis/anm-update-roi/ring-mark-retarget.log).
+
 ### The ANM opcode plateau depends on C2's local register cursor
 
 JP 1.00a / VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`): the reason a
@@ -1731,7 +1743,16 @@ links preserve the entire compared output. Neither is a source fix.
 [Allocation and parity](../.analysis/anm-update-roi/arc-init-order-allocation.log).
 
 **The two remaining script scratch differences come from different
-allocation phases.** In the `c715b1c` Update owner, 107's mode load takes
+allocation phases.** A diagnostic scan of 226 retained candidates reads
+the actual dispatch entries (`opcode + 1`). None selects EDX for the
+32-bit mode in opcode 93 with the target operand shape. Direct-call
+candidates that match 107's instruction sequence instead choose EDX in
+60. The only ECX/ECX candidate in the scan takes the setters' addresses
+and changes the calling convention. The scan abstracts call bindings
+and cannot establish an exact match.
+[Dispatch census](../.analysis/anm-update-roi/scale-scroll-archive-census-expanded.log).
+
+In the `c715b1c` Update owner, 107's mode load takes
 EDX at local allocation after 60 takes ECX; the target uses ECX for both.
 93's mode is chosen earlier: the global allocator excludes EAX and picks
 ECX ahead of EDX and EBX (all cost zero); the target uses EDX. In the
