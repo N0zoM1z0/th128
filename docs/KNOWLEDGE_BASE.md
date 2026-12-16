@@ -1745,8 +1745,8 @@ links preserve the entire compared output. Neither is a source fix.
 **NormalizeAngle's memory summary changes arc coloring independently of
 its ABI and code.** In an early-buffer, separate-gate control, exposing
 only this leaf to VC10 `/GL` keeps its 144-byte body (all ordinary bytes
-and three DIR32 field offsets), but gives the arc EBX cursor and ESI tint. A private
-`noalias` declaration against the unchanged normal-COFF object reproduces
+and three DIR32 field offsets), but gives the arc EBX cursor and ESI tint.
+A private `noalias` declaration against the unchanged normal-COFF object reproduces
 that allocation without changing ring Y's add order. `nothrow` alone is
 neutral. C2 charges ESI **800** for the flags value used by both tint
 checks, although final lowering emits the ring register `TEST EDX` and
@@ -1790,6 +1790,34 @@ Grouping the real ring and arc bodies in one inlined const or mutable
 receiver also does not put a mark on the initializer.
 [Peeling trace and full comparison](../.analysis/anm-update-roi/arc-prepare-peeling.log) ·
 [Inlined stage controls](../.analysis/anm-update-roi/geometry-inlined-stage-owners.log).
+
+**A shared setup prefix gets the arc loop in place, without reproducing
+its initializer.** Reading the count and the sweep (`unknown024`) in
+both 13/14 arms makes C2 fold them into a common prefix. With the
+private `NormalizeAngle` summary control, this keeps the early EBX
+count, EBX cursor, ESI mode and tint, and both ring and arc `TEST`
+operands. The result has **459/460** positioned fields, both complete
+tables, and zero differences in `+0x303D..+0x3101` and
+`+0x31C0..+0x32B9`. The full **184 B** parent/tint block, its field and
+three branches correspond after a `−4` rebase. The nearby scope does
+not pass strictly: the unmarked entry is still `+0x3028`, and a real
+x87 spill/reload of the sampled angle component fills the eight-byte
+layout gap. The wait-padding bias still lengthens the parent branch,
+shifts the zero constant field four bytes, and leaves one byte instead
+of five for the second alignment. Neither the summary attribute nor the
+extra spill is a maintained fix.
+[Complete diagnostic](../.analysis/anm-update-roi/arc-merge-prefix-offset-read-proof.log) ·
+[Field and byte census](../.analysis/anm-update-roi/arc-merge-prefix-complete-scope.log) ·
+[Allocator and alignment trace parity](../.analysis/anm-update-roi/arc-merge-prefix-allocation.log),
+[branch sweep](../.analysis/anm-update-roi/arc-merge-prefix-pad-bias.log).
+
+A search of the hash-attested `.text` over the maintained function
+ranges found no other forward-only join with the same jump-over-NOP
+shape. CRT `memcmp` looks similar by direct references, but its skipped
+bytes are real XOR instructions. This is a bounded precedent search,
+not proof about unclassified code or the original source.
+[Padding census](../.analysis/anm-update-roi/target-forward-alignment-fallthrough.log) ·
+[CRT instruction control](../.analysis/anm-update-roi/forward-join-memcmp-neighbors.txt).
 
 **The two remaining script scratch differences come from different
 allocation phases.** A diagnostic scan of 226 retained candidates reads
