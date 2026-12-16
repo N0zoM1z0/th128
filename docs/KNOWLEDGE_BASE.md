@@ -34233,6 +34233,51 @@ real 79 B factory, not grounds to count any partially matched unit.
 [Private layout comparison](../.analysis/enemy-dispatch-roi/gauge-direct-formal-full.log) ·
 [Direct screen calls](../.analysis/enemy-dispatch-roi/gauge-direct-owner.log).
 
+#### The real screen factory and direct getters close `0x1A1`
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EnemyExtensionData::Dispatch`:
+combine direct nested integer getters with the real screen-effect
+factory and its existing dynamic factory probe in the script-first
+animation diagnostic link. `0x1A1` matches in place (**55 B / four
+fields**). It pushes the zero fifth stack operand, pushes the first
+two getter results immediately, and passes draw priority in EDI while
+keeping the type on the stack. The provider matches **79 B / three
+fields**, including `RET 0x14`; `Start` matches **400 B / 37 fields**.
+The five-real-caller control alone still chooses the 74 B factory,
+with the wrong ABI and a 53 B arm. The same diagnostic image preserves
+the verified factory, binder and indicator bodies and the animation
+and gauge windows. It positions **837/838 fields and all 155 main
+destinations**, three more fields than before with none lost.
+[Complete private comparison](../.analysis/enemy-dispatch-roi/screen-after-gauge-proof.log) ·
+[Factory cohort control](../.analysis/enemy-dispatch-roi/screen-after-gauge.log).
+
+Using `ReadMotionFloat` for the three `0x13C/13D` operands, and widening
+just the old X coordinate before its add, matches **119 B / four fields**
+in place. This also restores the four `0x1F5` bytes that the screen
+context displaced without losing any of the other reported matches.
+The best diagnostic owner still has **67 ordinary residual bytes**
+(outside the union of target and candidate field ranges) and a single
+unpositioned field at `+0xEF4`: the `0x10D` manager load. No Dispatch
+acceptance, API change, or new canonical recipe is implied.
+[Motion and owner proof](../.analysis/enemy-dispatch-roi/screen-after-gauge-translate-proof.log) ·
+[Residual census](../.analysis/enemy-dispatch-roi/after-screen-remaining.log).
+
+The `0x10D` manager/script/index request puts the three loads in target
+order before allocation. At allocation exit, however, VC10 gives EAX
+to the manager and EDX to the script; the target does the reverse.
+`MOV EAX,[abs]` is five bytes, not the six-byte EDX load, and the drift
+ends up moving the following arms. Putting the script first gives it
+EAX but puts the manager second and selects ECX for the manager, so it
+also fails. Final scheduling does not change either input order. The
+real `EmEnemyMgr` storage plus constructor does not solve the load;
+that unified-slot control loses three other fields. Reversing the
+indicator's source formal order preserves its target body but leaves
+`0x10D` unchanged and regresses 16 bytes in `0x106`. Don't retain these
+controls or treat a moved field alone as an ABI proof.
+[Allocation trace with whole-image parity](../.analysis/enemy-dispatch-roi/direction-register-phases.log) ·
+[Real writer control](../.analysis/enemy-dispatch-roi/direction-real-writer.log) ·
+[Indicator control](../.analysis/enemy-dispatch-roi/after-screen-remaining.log).
+
 #### Better local motion windows still trade away positioned matches
 
 JP TH128 v1.00a / VC10 RTM `/GL`, Dispatch: widening the destination
