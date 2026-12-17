@@ -131,6 +131,30 @@ to replace the maintained member. No source or ledger change.
 [Sized transfers](../.analysis/ecl-run-g276/stack-transfer-width.log) ·
 [ABI control](../.analysis/ecl-run-g276/interpreter-stdcall-roles.log).
 
+## Splitting ECL helpers across LTCG objects leaves Run unchanged
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. Moving the real Push/Pop,
+frame operations, argument decoders, rotation, or scheduler into separate
+LTCG objects leaves the positioned 7,453 B Run identical to the existing
+control: same normalized body, 180 bindings, and both tables. This holds
+for all eight tested partitions, including the combined stack and decoder
+object. Its 74 B `Push` also matches the target bytes with no relocations;
+that is a private support-owner comparison, not a new exact row. When
+moving `Push`, keep a regular external definition: VC10 did not emit the
+inline-only definition in the new provider TU with no local caller.
+[Partition and full parity](../.analysis/ecl-run-g276/ecl-owner-partition-parity.log).
+
+With the maintained caller and no math retention root, the new partitions
+still yield 7,097 B for the diagnostic source and 7,141 B for the stock
+stack/decoder split, both incoming-aligned. These are negative controls for
+these specific partitions, not evidence of the original TU layout. A typed
+predicate member or a two-input operand record can change the tail or frame,
+but none improved the fully positioned candidate. Do not repartition the
+maintained files for this mismatch alone.
+[Ordinary caller controls](../.analysis/ecl-run-g276/ecl-owner-partition-caller.log) ·
+[Predicate member controls](../.analysis/ecl-run-g276/predicate-member-cohorts.log) ·
+[Operand records](../.analysis/ecl-run-g276/stack-operand-pair.log).
+
 ## The original float math wrappers reproduce the ECL alignment mechanism
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the existing compiler-generated
@@ -169,6 +193,16 @@ External linkage alone is not equivalent to retention.
 [Flag watch](../.analysis/ecl-run-g276/sine-flag-watch.log) ·
 [Propagation and full trace parity](../.analysis/ecl-run-g276/rotate-align-math-graph.log) ·
 [Actual math-user controls](../.analysis/ecl-run-g276/rotate-align-real-math-users.log).
+
+Replacing the three `__CI*` aliases with the actual VC10 `libcmt.lib`
+trigonometry/square-root object members does not change that result. With no
+root, `/Gz` still produces 21 B wrappers and an incoming-aligned 7,097 B Run.
+With the same three wrapper roots, all three 31 B wrappers replay exactly
+against real CRT call identities and Run has full parity with the prior
+positioned diagnostic. This isolates the choice of immediate provider;
+the CRT members' own dependencies remain anchors in the private link.
+[Scoped relinks](../.analysis/ecl-run-g276/ecl-crt-math-context.log) ·
+[Real-provider wrapper proof](../.analysis/ecl-run-g276/ecl-crt-wrapped-proof.log).
 
 With the real Enemy Frame entry and the sine-wrapper retention control,
 Run gets its local `0x130` frame **and** the scheduler keeps its unaligned
