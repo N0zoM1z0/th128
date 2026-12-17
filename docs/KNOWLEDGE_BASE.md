@@ -36004,6 +36004,39 @@ scoped contexts passed**, without a full cold replay.
 [Same-link peers](../.analysis/ecl-run-g276/interp-peer-parity.log) ·
 [Scoped replay](../.analysis/ecl-run-g276/interp-affected.log).
 
+### Typed float publication preserves both ECL arithmetic push families
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+the 12-byte vector control can be combined directly with the maintained
+opcode 92 source, without routing the product through an explicit shared
+slot. This restores the `0x130` frame, matches all seven geometry/control
+arms 81, 86, 87, 89–92 after rebasing, and preserves 50 and both 56
+branches into `42+9`. The intermediate integer operand homes from
+`ESP+0x20` onward are no longer displaced by four. Opcode 61 still enters
+54's push; the independent compare push is under 63 in this control.
+[Frame and edges](../.analysis/ecl-run-g276/current-planar3-routes.log) ·
+[Geometry proof](../.analysis/ecl-run-g276/current-planar3-proof.log).
+
+Copying opcode 44's binary32 payload at the checked tagged-stack offset
+recovers the spill after the capacity comparison and all three routes
+from 79, 80 and 88 into `44+0x18`. That change alone makes 50 enter only
+`42+0x23`; putting the same checked publication in 50 restores both
+branches to `42+9` without losing the float routes or 54's separate ECX
+push. In this private aligned image, 42, 44, 50, 54, 56, 59, 79, 80 and
+88 have their target extents, verified calls and correct exits; their
+only ordinary residuals are the commutative SIB base/index encodings.
+
+The resulting **7,453 B** image keeps both tables at `+0x1BC0` and
+`+0x1CC0`, the unchanged selector, **86/180** positioned fields and
+**35/64** positioned DWORD destinations. This is not exact: 65 owns an
+extra ECX push, the 60/62 and 72/73 boolean tails are misrouted, and the
+matched geometry moves seven bytes late. The extra direct caller is
+still required; the same source under the real scheduler gives **7,109 B**
+with incoming alignment and a `0x13C` frame. No maintained source changed.
+[Push proof](../.analysis/ecl-run-g276/add-tail-push-proof.log) ·
+[Full layout](../.analysis/ecl-run-g276/add-tail-cursor-inventory.log) ·
+[Real caller control](../.analysis/ecl-run-g276/add-tail-real.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
