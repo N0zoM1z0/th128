@@ -192,6 +192,36 @@ No maintained source, recipe or exact row changed.
 [Key and emission proof](../.analysis/ecl-run-g276/ecl-stack-pop-step-proof-final.log) ·
 [Publisher controls](../.analysis/ecl-run-g276/ecl-stack-pop-step-publishers.log).
 
+### The word-side Pop control can keep the exact integer getter and float math spans
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. In the word-side
+Pop link, spelling `GetIntArg`'s `-1` specialization directly keeps the
+original underflow result (the argument index) and restores the exact
+**150 B getter / CRT field**. Reusing the generic raw reader at that site
+instead fails the getter extent. The direct spelling leaves the entire
+**7,445 B Run**, its bindings and both tables unchanged; the 74 B Push
+and 83 B Pop still replay. [Getter and Run comparison](../.analysis/ecl-run-g276/ecl-int-argument-stack-result.log) ·
+[Attested getter](../.analysis/ecl-run-g276/get-int-arg-target.txt).
+
+With the real 50 → 42 publication, 61's full publisher, and 67's plain
+stack call, the remaining large float-layout discrepancy is that 79
+owns the math-result push shared by 80/88. A common checked float bit-copy
+publisher for 44/79/88/80 moves all three math arms back to **44+0x18**.
+After rebasing, their **103 B / 23 instructions / one binding / four edges
+each**, and the **75 B** 44 span, pair with **zero ordinary differences**.
+Run has **7,469 B**, 50/180 fields and 36/64 destinations positioned;
+the three stack/argument leaves all remain exact. It retains all **20**
+comparable target write SIB orders. Only 60's extra 23 B head and the
+seven-byte-shorter interpolation latch entry differ in span length, but
+many ordinary bytes and branch destinations are still wrong. Shared
+numeric-result labels send the predicates to 42, not 61, and changing
+only 60's publisher moves or recreates the unwanted head. Keep the
+7,453 B positioned control for acceptance work.
+[Exact rebased spans](../.analysis/ecl-run-g276/ecl-float-result-tail-proof.log) ·
+[Extent deltas](../.analysis/ecl-run-g276/ecl-float-result-tail-layout.log) ·
+[Site census](../.analysis/ecl-run-g276/ecl-float-result-tail-sites.log) ·
+[Predicate junctions](../.analysis/ecl-run-g276/ecl-comparison-result-junction.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
