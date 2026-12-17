@@ -166,6 +166,32 @@ to replace the maintained member. No source or ledger change.
 [Sized transfers](../.analysis/ecl-run-g276/stack-transfer-width.log) ·
 [ABI control](../.analysis/ecl-run-g276/interpreter-stdcall-roles.log).
 
+## One TH128 stack type can supply all eight exact stack leaves
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The original Run calls
+`AllocFrame` at `0x00470830` once and `FreeFrame` at `0x00470870` twice;
+these are the same target owners tracked as `EclStack` in the helper TU.
+A private link uses the existing `::EclStack` declaration for Run's stack,
+keeps its real layout and the verified Push transfer, and binds all three
+call fields to the same physical target owners under the shared name. The
+complete Run body, 180 bindings and both tables match the 7,453 B private
+baseline. The eight stack leaves (Push, Pop, frame allocate/free and four
+accessors) also pass full private replays; Pop's `__ftol2_sse` field is
+included. This proves compatibility in that context, not the original TU
+partition or permission to mark Run exact.
+[Attested stack xrefs](../.analysis/ecl-run-g276/shared-stack-target-xrefs.txt) ·
+[Run and leaf parity](../.analysis/ecl-run-g276/ecl-shared-stack-parity.log).
+
+Using the real `GetSp` or `SetSp` in opcode 10 is neutral alone. Using both
+moves a full push from **61 to 67** while leaving those eight leaves exact.
+Using `GetPtr` inside Push or Pop also shifts Run; type unification is not
+itself an address-order fix. In the shared-stack link, four known
+677 B `CallSub` controls still fail their own field check and leave the
+complete Run identical. Keep the maintained types and boundaries intact
+until the Run comparison closes.
+[Accessor relinks](../.analysis/ecl-run-g276/ecl-shared-stack-accessors.log) ·
+[Direct dependency checks](../.analysis/ecl-run-g276/ecl-run-shared-call-dependency.log).
+
 ## Explicit inline boundaries reproduce the same ECL Run under `/Ob1`
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The oversized `/Ob1`

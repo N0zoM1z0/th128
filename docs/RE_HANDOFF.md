@@ -59,6 +59,8 @@ shows that the math edge can affect Run even when final wrapper bodies
 are discarded; do not infer early graph membership from entry xrefs alone.
 [Explicit `/Ob1` inlining](KNOWLEDGE_BASE.md#explicit-inline-boundaries-reproduce-the-same-ecl-run-under-ob1)
 also reproduces the same positioned body and remaining differences.
+[A shared stack declaration](KNOWLEDGE_BASE.md#one-th128-stack-type-can-supply-all-eight-exact-stack-leaves)
+replays all eight stack leaves, but is also neutral for Run.
 
 The rotation-root link positions all 180 fields and both tables at 7,453 B.
 The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves
