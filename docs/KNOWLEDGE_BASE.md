@@ -18,6 +18,41 @@ Private evidence is not tracked in Git.
 [late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
+## One receiver key cannot recover ECL stack address order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
+`cmp-67.dest-ref+cmp-72.published-ref` link. All **151** `[EBX + reg + 8]`
+stack accesses pair with C2's scheduled memory tuples in emission order;
+37 already have the target's base/index order. For **113** accesses the
+order is already present at `AddrModes` with receiver key `0x0E00`, either
+directly (50 sites) or through same-block scalar copies (63 sites).
+Holding those cursor keys and ordering classes fixed, no single receiver
+threshold matches more than **86 of 113** sites. For example, the target
+puts EBX in the base at `Run+0x09EE` with candidate cursor key `0xF8C0`,
+but in the index at `+0x0B9A` with cursor key `0x00E1`. A uniform fix to
+receiver priority cannot meet both. This is a bound on the observed
+candidate keys, not a claim about which keys the original compiler saw.
+[Trace parity](../.analysis/ecl-run-g276/best-stack-addresses.log) ·
+[Site count and threshold proof](../.analysis/ecl-run-g276/stack-key-evidence.log).
+
+Changing **how Pop forms both addresses** has a wider effect than binding
+its receiver. Paired switch-arm prefixes let us measure order without
+crediting bytes displaced by a changed tail. An address record for both
+reads gains 79 correct SIB orders and loses 27 at 147 paired sites.
+Reusing `EclRunPopRaw4` for the payload and forming the tag address through
+that record gains 87 and loses 21 at 149 paired sites, but grows Run to
+7,517 B with only 36 of 180 fields in place. These are codegen diagnostics,
+not improvements to the complete owner. The rewrites also move comparison
+publishers; repeated address records or publisher rewrites are not a
+substitute for recovering the original read/write boundaries. Merely
+changing the inline declaration, parameter order or tag signedness leaves
+the best positioned control at 140 residual bytes. Explicit shared
+integer/float and logical labels did not preserve the complete layout.
+[Paired prefixes](../.analysis/ecl-run-g276/stack-address-selected-rebased.log) ·
+[Raw-word reader controls](../.analysis/ecl-run-g276/pop-payload-helper.log) ·
+[Comparison joins](../.analysis/ecl-run-g276/compare-shared-results.log) ·
+[Logical joins](../.analysis/ecl-run-g276/logic-shared-results.log).
+
 ## Opcode 66 retains the extra comparison push head
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, rotation-root link:

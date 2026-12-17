@@ -62,8 +62,11 @@ explains why restoring 66 by itself can move 61's push to 67. Keep the
 42/54/61 push entries distinct.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
-register allocation. Keep natural source; do not try to tune hash keys with
-inert locals. To recreate the tighter variant:
+register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
+rules out a single receiver threshold with the observed cursor keys held
+fixed. Changing both Pop addresses moves many SIBs but disrupts publisher
+layout. Compare the read lifetimes and push boundaries, not hash-tuning
+locals. To recreate the tighter variant:
 
 ```bash
 scripts/repo-python .analysis/ecl-run-g276/rotate-root-variants.py cmp-67.dest-ref+cmp-72.published-ref
