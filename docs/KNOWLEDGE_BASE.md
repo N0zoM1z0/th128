@@ -36070,6 +36070,61 @@ No source change or exact credit.
 [Real-scheduler control](../.analysis/ecl-run-g276/product-publisher-real.log) ·
 [Standalone helper control](../.analysis/ecl-run-g276/product-publisher-stock.log).
 
+### Three float comparisons position the ECL Run suffix
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+name an `EclRunStack &` destination before the integer result push in
+float comparisons 60, 62 and 64, atop the separate product publisher
+probe. In the private aligned link, 60 owns the shared zero result at
+`+0xED8`; 62 and 64 branch there on failure. The 60/62/64 bodies have
+the target starts and sizes (166/163/139 B). 72 is back to 83 B and
+branches to the intended false block and 54 push. 73 is back to 149 B,
+but both of its nonzero edges still enter 66, not 72.
+[Pair and single-arm controls](../.analysis/ecl-run-g276/logical-float-family.log) ·
+[64 restores suffix placement](../.analysis/ecl-run-g276/logical-float-consumers.log).
+
+The resulting **7,453 B** probe positions **177/180 linked fields** and
+**63/64 DWORD destinations**, with identical selector bytes. From `+0x133A`
+to the first table at `+0x1BC0`, 60 linked fields agree and the only 26
+ordinary differences are scale-one SIB base/index swaps; branch bytes
+are compared as-is. The comparison push, however, is now attached to
+59 instead of 61. It occupies the intended start of 61, whose two calls
+move and whose table entry points to `+0xB1F`, not
+`+0xAEA`. 65/67/69/71 also still enter 54. Do not infer exactness from
+the positioned suffix or the total extent.
+[Full placement](../.analysis/ecl-run-g276/logical-near-proof.log) ·
+[Suffix byte check](../.analysis/ecl-run-g276/logical-suffix-sib.log).
+
+Preserve source order: swapping 59/61 makes 61 retain the push at 59's
+location; moving 59 after 71 routes it to 54 but moves both integer arms.
+Reusing 59's right operand as its result also routes to 54, but changes
+its pop/conversion lanes and leaves a four-byte extra store before the
+exit. Read-only VC10 traces reproduce both private images. At allocator
+exit 59's tag is EAX+EBX in both; its payload flips from EBX+EAX (like 61)
+to EAX+EBX (like 54). Simple result scopes and a stack reference at 59
+are neutral. The typed publisher at 59 instead delays its compare until
+after the capacity check, leaving a third tail. Recover 59's payload leaf
+order without changing its compare lifetime.
+[Address leaves](../.analysis/ecl-run-g276/logical-float-address-leaves.log) ·
+[Trace parity](../.analysis/ecl-run-g276/logical-float-address-flow.log) ·
+[Order controls](../.analysis/ecl-run-g276/predicate-case-order.log) ·
+[59 lifetimes](../.analysis/ecl-run-g276/predicate-equality-lifetimes.log) ·
+[Typed buffer views](../.analysis/ecl-run-g276/word-payload-views.log).
+
+The same three-float source with the real scheduler is **7,097 B** with
+an inherited `0x13C` frame. Explicit or checked backedges, a named inline
+scheduler step, and `noinline` on Run did not change alignment ownership.
+In a compiler-only trace, the low symbol visibility mask used by C2's
+alignment decision distinguishes the variadic function (`0x860`) and the
+entry/address-escaped functions (`0x2030`/`0x2820`) from the unescaped
+fixed-arity functions (`0x820`/`0x830`). It does not distinguish ordinary
+cdecl from stdcall. None of these controls establishes an original reason
+for local Run alignment. No maintained source or ledger change.
+[Real caller](../.analysis/ecl-run-g276/logical-real-layout.log) ·
+[Scheduler controls](../.analysis/ecl-run-g276/scheduler-edge-shapes.log) ·
+[Symbol classes](../.analysis/ecl-run-g276/align-symbol-classes.log) ·
+[Trace parity](../.analysis/ecl-run-g276/align-symbol-classes-parity.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
