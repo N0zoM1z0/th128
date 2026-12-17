@@ -163,6 +163,35 @@ from emitted SIB parity, not a new exact source form.
 [Tag-only matcher](../.analysis/ecl-run-g276/ecl-frame-storage-tag-matcher.log) ·
 [Opcode 72 controls](../.analysis/ecl-run-g276/ecl-buffer-publisher.log).
 
+### Consuming one Pop cell into its address is not additive with consuming both
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Forming **only
+one** Pop address directly from its decrement (`data + (sp -= 4)`) changes
+more SIBs than combining the tag and word forms. On 145 common paired
+sites, word-only and tag-only each match **107**, versus 101 for buffer
+Push, 100 for raw-tag Pop, 103 for the full native-address control, and
+36 in the positioned baseline. Neither is positioned: word-only is
+**7,445 B / 29 of 180** fields, tag-only **7,453 B / 47 of 180**. Word-only
+keeps exact 74 B Push and 83 B Pop (with its CRT field); tag-only emits an
+85 B Pop. Naming the resulting offset or pointer is byte/field-equivalent
+for either single-cell form. [Paired sites](../.analysis/ecl-run-g276/ecl-stack-pop-step-vs-old.log) ·
+[Extent and leaf checks](../.analysis/ecl-run-g276/ecl-stack-pop-step-address.log) ·
+[Spelling parity](../.analysis/ecl-run-g276/ecl-stack-pop-step-pair-parity.log).
+
+Tag-only does not change the source of the three raw opcode-10 frame
+reads. At `OptFuncExpr` its receiver key instead wraps **0E00 → FE00**,
+above all three cursor keys, so the reads acquire the target's EBX+EAX
+order. Moving both addresses returns the receiver to **0E00**, with new
+cursor keys **20C0/2640/2BC0**; all three reads revert. The emitted orders
+are correlated through address folding and scheduling. Reusing general
+Push in 50 can recover 50 → 42 in the word-only link, and reusing the
+product publisher in 61 restores its 191 B arm, but both together leave a
+**7,549 B** owner with a separate 67 head. Splitting raw and typed Pop
+paths ahead of the payload copy also fails the independent Pop extent.
+No maintained source, recipe or exact row changed.
+[Key and emission proof](../.analysis/ecl-run-g276/ecl-stack-pop-step-proof-final.log) ·
+[Publisher controls](../.analysis/ecl-run-g276/ecl-stack-pop-step-publishers.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
