@@ -35975,6 +35975,35 @@ justify changing any maintained provider.
 [ABI and graph trace](../.analysis/ecl-run-g276/scalar-graph.log) ·
 [Whole-Run parity](../.analysis/ecl-run-g276/scalar-run-parity.log).
 
+### Reusing opcode 92's decoded pair fixes six stack layouts
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+keep the two opcode 92 operand locals after publishing the start and goal,
+then read the two tangents into those same locals. The target reads the
+same operands in the same order and publishes each pair before the next
+phase. In the aligned control this changes color membership, not just the
+frame base: the 8-byte Y-double color now shares `ESP+8` with the goal
+and second tangent; the 4-byte color lands at `ESP+0x10`; the 8-byte
+X-double color at `ESP+0x18` also holds 92's slot index. Previously the
+4-byte color was at `ESP+8` and both double colors were above it. Integer
+reference, unsigned index, and endpoint-reference controls did not recover
+that split. [Read-only C2 color proof](../.analysis/ecl-run-g276/interp-reuse-roles.log).
+
+In the extra-caller aligned link, complete opcodes **81, 86, 87, 89, 91,
+92** now agree after rebasing, with all **35 linked calls** and six checked
+advance edges. The private three-vector control also keeps opcode 90's
+126 B, seven calls and exit intact. These windows remain displaced in the
+full owner. The maintained change is only 92's scalar reuse; in the real
+scheduler context `Run` is still **7,141/7,453 B** and inherits alignment.
+No frontier was promoted. The selected cold link agrees with the warm
+candidate over all 180 fields and both tables, while the scheduler and
+`CallSub` retain whole-body parity. **31 existing exact consumers in 15
+scoped contexts passed**, without a full cold replay.
+[Window comparisons](../.analysis/ecl-run-g276/interp-geometry-proof.log) ·
+[Cold proof](../.analysis/ecl-run-g276/interp-cold-parity.log) ·
+[Same-link peers](../.analysis/ecl-run-g276/interp-peer-parity.log) ·
+[Scoped replay](../.analysis/ecl-run-g276/interp-affected.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):

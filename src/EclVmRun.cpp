@@ -786,10 +786,11 @@ int EclRunContext::Run(float deltaTime) {
                 float g = GetFloatArg(5);
                 interps[slot].start = s;
                 interps[slot].goal = g;
-                float v1 = GetFloatArg(6);
-                float v2 = GetFloatArg(7);
-                interps[slot].vel1 = v1;
-                interps[slot].vel2 = v2;
+                // The endpoint values are published before decoding the tangent pair.
+                s = GetFloatArg(6);
+                g = GetFloatArg(7);
+                interps[slot].vel1 = s;
+                interps[slot].vel2 = g;
                 EclRunResetInterpTimer(&interps[slot]);
                 break;
             }

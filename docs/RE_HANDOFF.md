@@ -38,9 +38,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 The current **7,141 B** contribution still fails the extent check. Resolve
 local alignment in the real caller context and keep the 42, 54 and 61 push
 families distinct. The private 7,453 B probe uses an extra caller and does
-not match. A second private link matches [opcode 90's rotation arm](KNOWLEDGE_BASE.md#three-geometry-records-recover-ecls-rotation-arm-and-frame-size)
-with the target `0x130` frame, but not in the real scheduler context.
-See [comparison push ownership](KNOWLEDGE_BASE.md#ecl-comparison-pushes-require-distinct-result-lifetimes).
+not match. The maintained [opcode 92 operand reuse](KNOWLEDGE_BASE.md#reusing-opcode-92s-decoded-pair-fixes-six-stack-layouts)
+recovers six arm layouts in the private aligned probe and passes all 31
+scoped exact consumers. Preserve that decoded pair and the distinct
+[42/54/61 push ownership](KNOWLEDGE_BASE.md#ecl-comparison-pushes-require-distinct-result-lifetimes).
 
 ## ANM Update: exact
 
