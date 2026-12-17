@@ -35936,6 +35936,45 @@ alone is therefore insufficient. No maintained source or exact row changed.
 [Scheduler control](../.analysis/ecl-run-g276/scheduler-main-result.log) ·
 [Alignment phases](../.analysis/ecl-run-g276/align-hoist.log).
 
+### Three geometry records recover ECL's rotation arm and frame size
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+the target keeps opcode 90's input at `ESP+0x114`, opcode 81's result at
+`ESP+0x120`, and 90's output at `ESP+0x12C` (before outgoing pushes).
+All three use only X/Y. A private aligned control with three 12-byte
+vector records and the existing two-coordinate calls yields the target
+`0x130` frame and matches **all 126 B** of 90 after rebasing, with seven
+call identities and the common loop exit checked. Giving 90 the larger
+input and output alone leaves three input displacement differences;
+changing 81 as well places the input. This supports 12-byte storage but
+not a reconstructed use or value of Z. The full private owner is
+**7,441/7,453 B** and depends on the extra direct caller. In the real
+scheduler context the three-record variant stays at **7,141 B** and
+still inherits alignment (now a `0x13C` frame).
+
+In the prior aligned control, 86, 87 and 89 share one scratch-home
+permutation (`+8 → +0x10 → +0x18 → +8`). After checking the linked calls
+and exits, these stack displacements account for every residual in the
+three arms. Making the last heading input reference-backed can shift the
+homes, but changes the arm's extent. Nearby scopes and slot allocation
+are the next useful lever; the rotation match is not owner acceptance.
+[Attested target slots](../.analysis/ecl-run-g276/target-geometry-slots.txt) ·
+[Rebased rotation proof](../.analysis/ecl-run-g276/geometry-planar3-homes.log) ·
+[Scalar homes](../.analysis/ecl-run-g276/geometry-homes.log) ·
+[Real-scheduler trace](../.analysis/ecl-run-g276/geometry-planar3-graph.log).
+
+**Scalar-provider visibility does not explain the alignment direction.**
+With the real scheduler fixed, the ANM scalar expression adapted to the
+ECL fields changes Run's accumulated score from 1,967 to 2,057 but leaves
+its complete normalized bytes, all 180 bindings, and both tables unchanged.
+Making just the scalar implementation opaque in a non-runnable control
+lowers the score to 332 and widens Run to 7,161 B; the scheduler still
+realigns and Run still inherits. Each debugger relink matches its own
+untraced context. These tests do not unify the shared scalar owner or
+justify changing any maintained provider.
+[ABI and graph trace](../.analysis/ecl-run-g276/scalar-graph.log) ·
+[Whole-Run parity](../.analysis/ecl-run-g276/scalar-run-parity.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
