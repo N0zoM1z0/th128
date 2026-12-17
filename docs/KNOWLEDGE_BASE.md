@@ -18,6 +18,43 @@ Private evidence is not tracked in Git.
 [late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
+## Opcode 66 retains the extra comparison push head
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, rotation-root link:
+binding all three late integer destinations (67/69/71) fixes their jumps
+to 61, but makes **66 grow from 139 to 165 B**. Opcode **64 stays 139 B**.
+The surviving 66 head materializes zero or one, checks capacity and writes
+the tag, then joins 54 *after* its tag store (`Run+0x5FC`). The target takes
+false to `+0xED8` (60's zero) and true to `+0xB6F` (61's full push).
+The additional head shifts the suffix by 26 B before padding, and the
+complete candidate grows from 7,453 to 7,473 B.
+[Attested target branches](../.analysis/ecl-run-g276/float-head-target.txt) ·
+[Measured scope and C2 store pairs](../.analysis/ecl-run-g276/float-head-proof.log).
+
+On entry to final flow, both the single-reference and three-reference
+links still have 66's full push. The three-reference link changes **only
+66's tag address order within that push**, from EAX+EBX to EBX+EAX; its
+payload remains EAX+EBX. Late flow can therefore merge the payload with
+54, but not the tag. Adding a destination binding at 66 removes all of
+66's duplicated head, but reverses **61's** payload to EAX+EBX. That lets
+61 merge into 54 and relocates the full comparison push to opcode 67.
+The 7,453 B extent in that control masks nine misplaced fields and three
+misplaced table destinations. Local tag forms and reversed relational
+spelling did not uncouple those two effects. The read-only traces reproduce
+all bytes, 180 bindings and both tables of their untraced candidates.
+[Trace parity](../.analysis/ecl-run-g276/compare-66-flow.log) ·
+[Tag controls](../.analysis/ecl-run-g276/float-tag-publication.log) ·
+[61 restoration controls](../.analysis/ecl-run-g276/restore-61-ownership.log).
+
+The typed-result, sized-transfer and returned-operand controls do not
+improve the positioned owner. A separate free-function `__stdcall` ABI
+control recovers `RET 4` and all placements with either parameter order,
+but still has the same **140 ordinary residual bytes**. It gives no reason
+to replace the maintained member. No source or ledger change.
+[Typed results](../.analysis/ecl-run-g276/predicate-publication.log) ·
+[Sized transfers](../.analysis/ecl-run-g276/stack-transfer-width.log) ·
+[ABI control](../.analysis/ecl-run-g276/interpreter-stdcall-roles.log).
+
 ## The original float math wrappers reproduce the ECL alignment mechanism
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the existing compiler-generated
@@ -36317,8 +36354,8 @@ A stack destination reference at **any one** of 67, 69, or 71 switches its
 exit from 54 to 61 without moving a single field or table entry. Each
 variant has 141 residual bytes, with two SIB differences moved from 61
 and 64 into 65 and 66. Combining two such references or naming the
-destination in 68 or 70 instead grows 64 to 165 B and
-moves the suffix again. For the remaining exits, separate the shared
+destination in 68 or 70 instead moves the suffix again. In the combined
+integer-reference controls, the [139-to-165 B growth is in opcode 66](#opcode-66-retains-the-extra-comparison-push-head), not 64. For the remaining exits, separate the shared
 false value under 60 from the logical true value under 72 before changing
 more result publishers at once. The 115 SIB residuals include 109 with
 cursor emitted first where the target uses the owner first, and six in

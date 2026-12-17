@@ -55,8 +55,11 @@ the remaining Run differences or justify changing the canonical profile.
 
 The rotation-root link positions all 180 fields and both tables at 7,453 B.
 The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves
-**140 bytes**: 114 SIB
-bytes and ten local branches. Keep 42, 54 and 61's push tails separate.
+**140 bytes**: 114 SIB bytes and ten local branches. In the all-integer
+reference control the extra guard/tag block is in **66**, not 64. Its
+[tag-store trace](KNOWLEDGE_BASE.md#opcode-66-retains-the-extra-comparison-push-head)
+explains why restoring 66 by itself can move 61's push to 67. Keep the
+42/54/61 push entries distinct.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
 register allocation. Keep natural source; do not try to tune hash keys with
