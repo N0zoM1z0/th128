@@ -65,8 +65,9 @@ split typed readers, keep a [real generic float Pop](KNOWLEDGE_BASE.md#one-gener
 so LTCG does not specialize away the standalone conversion. Adding the
 [manager Calc path into Enemy Frame](KNOWLEDGE_BASE.md#both-real-enemy-frame-call-paths-leave-ecl-run-alignment-unchanged)
 or moving the 94 B rotation provider into a separate object still does not
-replace math retention. The direct `sinf`/`sqrtf`/`cosf` spelling with
-retention adds one SIB mismatch, not an improvement.
+replace math retention. [Joining the actual Scene/ANM sine paths](KNOWLEDGE_BASE.md#real-scene-and-anm-sine-edges-still-leave-the-wrapper-incoming-aligned)
+adds only already-aligned edges, even with the full exact ANM body. The
+direct `sinf`/`sqrtf`/`cosf` spelling with retention adds one SIB mismatch.
 
 The rotation-root link positions all 180 fields and both tables at 7,453 B.
 The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves

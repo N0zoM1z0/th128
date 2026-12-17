@@ -277,6 +277,36 @@ canonical caller, profile and float expressions unchanged.
 [Object order](../.analysis/ecl-run-g276/ecl-real-rotation-order.log) ·
 [Direct float calls](../.analysis/ecl-run-g276/ecl-real-float-residuals.log).
 
+### Real Scene and ANM sine edges still leave the wrapper incoming-aligned
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The independent 94 B
+rotation family reaches the same `_sinf` local-bit store at C2 RVA
+`0x17CD2A` **without retaining a math symbol**: at hoist input, the
+rotation's incoming edge into `_sinf` is `0x0` while its four other
+geometry edges are `0x4`. `_sinf` itself is `0x0` just before the fallback
+store sets `0x80000`. Rotation, point-in-rectangle and
+circle-inside-rectangle still replay exactly after tracing that family's
+existing probe. This isolates the compiler decision in a known-good
+recipe; it does not establish the original game's incoming-edge state.
+[Rotation family trace](../.analysis/ecl-run-g276/ecl-rotation-retail-wave-trace.log).
+
+In the real Enemy Frame link, the target's registered scene path
+`0x004035EA` → callback `0x00404AA0` → `Calc` `0x00403A70` adds live
+`Calc` and ANM Update sine edges. Joining the original registration
+source, the actual `ExecuteSceneScript` body, or ANM's verified object
+family still leaves **all** `_sinf` incoming edges at `0x4` at hoist
+input. These are separate controls, not a product link. The scene
+callback is still a five-byte tail jump to the emitted Calc, and the
+joined ANM owner agrees with the canonical **13,604 B / 460 fields**
+without a support-owner acceptance claim. Each keeps Enemy Frame exact
+and leaves all of private Run identical at **7,097 B / 180 fields**, with
+the incoming-aligned frame. Adding more already-aligned sine callers
+cannot substitute for the missing early alignment decision in this
+family. Do not retain an unrelated callback merely to change codegen.
+[Attested callback references](../.analysis/ecl-run-g276/scene-calc-sine-chain.txt) ·
+[Scene relinks](../.analysis/ecl-run-g276/ecl-scene-sine-context-relinks.log) ·
+[ANM binding parity](../.analysis/ecl-run-g276/ecl-scene-anm-binding-parity.log).
+
 ## One generic float Pop preserves the full standalone conversion body
 
 JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Separating the
