@@ -48,12 +48,21 @@ It keeps the scheduler entry family and roots the existing in-place rotation
 probe; no extra caller of Run is needed. [The late C2 trace](KNOWLEDGE_BASE.md#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame)
 shows `sin(float)` propagating the local-alignment flag into Run after the
 early edge decision. This is a diagnostic link, not the canonical recipe.
-It positions all 180 fields and both tables at 7,453 B. The remaining
-143 bytes are 115 SIB bytes and 11 local branches (67/69/71, 66/68/70,
-and 73). Keep 42, 54 and 61's push tails separate. Combining the integer
-reference fixes moves the float suffix. See the
-[local resume note](../.analysis/ecl-run-g276/resume.md).
-To relink and inventory the diagnostic:
+It positions all 180 fields and both tables at 7,453 B. The tighter private
+control `cmp-67.dest-ref+cmp-72.published-ref` leaves **140 bytes**: 114 SIB
+bytes and ten local branches. Keep 42, 54 and 61's push tails separate.
+[The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
+shows why a later expression can change an earlier SIB without changing
+register allocation. Keep natural source; do not try to tune hash keys with
+inert locals. To recreate the tighter variant:
+
+```bash
+scripts/repo-python .analysis/ecl-run-g276/rotate-root-variants.py cmp-67.dest-ref+cmp-72.published-ref
+scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py cmp-67.dest-ref+cmp-72.published-ref
+```
+
+The [local resume note](../.analysis/ecl-run-g276/resume.md) has the control
+matrix. To relink and inventory the original 143-byte diagnostic:
 
 ```bash
 test -f build/wip/ecl-run-g276/eq-transfer-copy-after-check-direct/source.ltcg.obj || \

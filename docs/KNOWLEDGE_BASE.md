@@ -18,6 +18,44 @@ Private evidence is not tracked in Git.
 [late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
+## ECL address order can change when an automatic-symbol hash wraps
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, rotation-root diagnostics.
+Opcode 50's second Pop load at `Run+0x474` can change even when its source is
+untouched. Binding the later 67/69/71 integer results as const references
+changes the compiler-generated cursor symbol for that load from `0x1BFD`
+to `0x1C09`; the context symbol stays `0x1038`. For these automatic symbols,
+C2's `OptHashNode` uses `(symbol_number << 6) & 0xFFFF`. The cursor key wraps
+from `0xFF40` to `0x0240`, crossing context's `0x0E00`. Both links enter
+`OptFuncExpr` with the cursor first; only the changed link leaves it with
+the context first and emits the target `[EBX+ECX+8]` addressing. All 193
+folded two-register address tuples containing this context key have the
+larger key first at `AddrModes` exit in each link. This observation is
+before allocation and does not classify every late-folded load or tag test.
+The read-only relinks preserve complete code, both tables and all 180 field
+bindings. Changing implementation order to the target owner order does not
+change the residuals; do not use artificial locals to drive the hash.
+[Hash and phase evidence](../.analysis/ecl-run-g276/rotate-order-proof.log) ·
+[Full link parity](../.analysis/ecl-run-g276/rotate-order-trace.log) ·
+[Implementation order](../.analysis/ecl-run-g276/implementation-order.log).
+
+In the best current private control, binding 67's stack destination moves
+its exit to 61, and reading 72's zero-test result by const reference removes
+one net SIB difference. The latter fixes `+0x474` and 65's tag read but
+reverses 64's second payload load. The full owner is still **7,453 B,
+180/180 fields and both tables positioned**, with **140 differing bytes**
+(114 SIB bytes and 26 displacement bytes across ten local branches). Do not
+adopt the two references from the count alone. Scoped aliases across the
+whole method, typed Pop wrappers, restoring raw words via the generic raw
+helper, and explicit result branches each lose placement. Making Run a
+free interpreter preserves all 64 table destinations but changes its return
+cleanup; the member wrapper instead loses local alignment. Neither is an
+acceptable replacement for the member owner.
+[140-byte residuals](../.analysis/ecl-run-g276/cmp-67.dest-ref+cmp-72.published-ref.residuals.log) ·
+[Scoped stack aliases](../.analysis/ecl-run-g276/whole-stack-bindings.log) ·
+[Typed operand controls](../.analysis/ecl-run-g276/typed-operands.log) ·
+[Member/free controls](../.analysis/ecl-run-g276/interpreter-owner.log).
+
 ## Rooting the in-place rotation reproduces ECL Run's local frame
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`): keep
