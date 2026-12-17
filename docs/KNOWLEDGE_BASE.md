@@ -5062,6 +5062,36 @@ are unchanged over their complete normalized bodies.
 [consumer parity](../.analysis/ecl-run-continuation/call-sub-frame-next/consumer-parity.txt),
 [local address controls](../.analysis/ecl-run-continuation/call-sub-frame-next/local-address-proof.txt).
 
+### The integer lvalue sum is regrouped in GOPT, before OptFuncExpr
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private Run context. The positioned
+48 B lvalue dependency enters GOPT with `(bp + id) + stackBase`, the
+target's association. It leaves with `(bp + stackBase) + id`, which
+survives `OptFuncExpr` and emits the two reversed ADDs. Binding the real
+stack before reading `id` keeps the target's ADD order, but moves the
+base `LEA` **ahead of** the sign test and changes the instruction-pointer
+register (10 ordinary differences). Binding within the nonnegative
+branch preserves the guard and returns to the reversed sum. Separating
+buffer/frame arguments instead changes the receiver back to ECX and
+shrinks the dependency to 47 B. Thus neither recovering the ADDs alone
+nor accepting the field positions proves the target ABI and scope.
+[Attested target](../.analysis/ecl-run-g276/run-local-arg-target.txt) ·
+[GOPT and emitted order](../.analysis/ecl-run-g276/ecl-local-operand-association-gopt.log) ·
+[Scoped receiver controls](../.analysis/ecl-run-g276/ecl-local-operand-bound-receiver.log).
+
+An actual generic `GetIntArgPtr(int)` called with `0` at both observed
+sites specializes to the same EAX receiver and 48 B body, with no passed
+index and the same two ordinary mismatches. Run has complete normalized
+byte, field and table parity after mapping those two references to the
+same physical target `0x00470140`. The emitted ABI therefore cannot
+identify the original source signature. Reusing `EclRunLocalPtr` for the
+two float reads also preserves Run and the exact 150 B integer value
+getter in the positioned control. The shifted word-side Pop control
+already loses one SIB byte at `GetIntArg+0x52`, despite its exact Push
+and Pop leaves; the same reuse is neutral there. No maintained source
+or ledger changes. [Generic-index bindings](../.analysis/ecl-run-g276/ecl-local-lvalue-index-parity.log) ·
+[Value-getter parity](../.analysis/ecl-run-g276/ecl-local-arg-dependency-parity.log).
+
 In `CallSub` (`0x0046DE50`), joining the final saved-record write after
 the two time-push paths preserves the 145 B async allocator but folds the
 two capacity tests into one. It emits **670/677 B**, with the final two

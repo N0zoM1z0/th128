@@ -91,7 +91,11 @@ fixed. Changing both Pop addresses moves many SIBs but disrupts publisher
 layout. [The byte-buffer accessor trace](KNOWLEDGE_BASE.md#a-byte-buffer-accessor-changes-push-joins-without-changing-the-emitted-sib-census)
 changes which Push tails match before emission even when all 151 emitted
 SIB orders stay the same. [Computing one Pop address from its cursor update](KNOWLEDGE_BASE.md#consuming-one-pop-cell-into-its-address-is-not-additive-with-consuming-both)
-gives the strongest paired SIB result but still moves the Push heads.
+gives the strongest paired SIB result but still moves the Push heads and
+changes one byte in the exact value getter. The
+[integer lvalue dependency](KNOWLEDGE_BASE.md#the-integer-lvalue-sum-is-regrouped-in-gopt-before-optfuncexpr)
+regroups its local address in GOPT; generic-index specialization is neutral
+for Run and is not evidence to rename the maintained source signature.
 [Separating Push's buffer and cursor](KNOWLEDGE_BASE.md#splitting-pushs-buffer-and-cursor-changes-unchanged-ecl-reads)
 fixes all 18 comparable writes in a shifted diagnostic and preserves the
 standalone Push. Combining the Push and Pop changes loses address parity;
