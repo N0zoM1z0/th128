@@ -192,6 +192,36 @@ until the Run comparison closes.
 [Accessor relinks](../.analysis/ecl-run-g276/ecl-shared-stack-accessors.log) ·
 [Direct dependency checks](../.analysis/ecl-run-g276/ecl-run-shared-call-dependency.log).
 
+## Both real Enemy Frame call paths leave ECL Run alignment unchanged
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The target has two
+calls to Enemy Frame Update (`0x00415180`, `0x00415927`), two calls to
+rotation (`0x00416866`, `0x0046FA4E`), and just the scheduler call to
+Run (`0x0046FE52`). Joining the second Frame path as the registered
+manager callback → manager Calc → Frame Update adds the missing direct
+edge without adding a Run caller or making virtual teardown direct.
+Calc and its callback are hypotheses at **310/282 B** and **43/57 B**;
+Frame Update still passes all **4,609 B / 135 fields**. Both the ordinary
+and sine-retained links preserve the paired Run and its fields/tables.
+[Target xrefs](../.analysis/ecl-run-g276/real-rotation-chain-xrefs.txt) ·
+[Calc relinks](../.analysis/ecl-run-g276/ecl-real-calc-context.log).
+
+The canonical rotation at `0x0046A790` cold-replays at **94 B / two CRT
+fields**. Its algorithm can supply both real Frame and Run calls from a
+separate LTCG object without altering either owner. In that private context,
+rotation is **85 B** and Run **7,097 B** without retention; retaining the
+sine overload restores rotation's complete 94 B and Run's positioned
+7,453 B. Putting the rotation or Run object first changes the `_sinf` MAP
+owner but does not recover alignment. Replacing the three float overload
+calls in Run with `sinf`, `sqrtf` and `cosf` removes the `sin(float)` symbol;
+retaining `_sinf` directly still aligns Run, but adds one opcode-50 SIB
+mismatch at `+0x474` (141 residual bytes, otherwise identical). Keep the
+canonical caller, profile and float expressions unchanged.
+[Canonical rotation](../.analysis/ecl-run-g276/ecl-real-rotation-canonical.log) ·
+[Separate provider](../.analysis/ecl-run-g276/ecl-real-rotation-owner.log) ·
+[Object order](../.analysis/ecl-run-g276/ecl-real-rotation-order.log) ·
+[Direct float calls](../.analysis/ecl-run-g276/ecl-real-float-residuals.log).
+
 ## Explicit inline boundaries reproduce the same ECL Run under `/Ob1`
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The oversized `/Ob1`
