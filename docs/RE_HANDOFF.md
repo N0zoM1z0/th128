@@ -37,9 +37,10 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 
 The current **7,141 B** contribution still fails the extent check. Resolve
 local alignment in the real caller context and keep the 42, 54 and 61 push
-families distinct. The latest [private 7,453 B probe](KNOWLEDGE_BASE.md#typed-float-publication-preserves-both-ecl-arithmetic-push-families)
-recovers the `0x130` frame and both arithmetic push families, but depends on
-an extra caller and has misrouted comparison tails. The maintained
+families distinct. The latest [private 7,453 B probe](KNOWLEDGE_BASE.md#a-separate-product-publisher-keeps-opcode-61s-own-push)
+recovers the `0x130` frame and the 61 push with 63/65 as consumers.
+67/69/71 and the floating comparisons still have the wrong exits, and the
+probe depends on an extra caller. The maintained
 [opcode 92 operand reuse](KNOWLEDGE_BASE.md#reusing-opcode-92s-decoded-pair-fixes-six-stack-layouts)
 passes all 31 scoped exact consumers.
 

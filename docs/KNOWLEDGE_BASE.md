@@ -36037,6 +36037,39 @@ with incoming alignment and a `0x13C` frame. No maintained source changed.
 [Full layout](../.analysis/ecl-run-g276/add-tail-cursor-inventory.log) ·
 [Real caller control](../.analysis/ecl-run-g276/add-tail-real.log).
 
+### A separate product publisher keeps opcode 61's own push
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+`FgDoLateFlowOpts`, not subsequent code motion or final scheduling, folds
+61 and 63 into 54 in the checked integer/float push probe. In that image
+`FgMdInstrsMatch` accepts all nine suffix instructions of 54 versus 61.
+The compare tail under 65 survives because the same ECX payload store
+has the opposite base/index leaf order. Both choices are already present
+at allocator exit. [Pass and matcher traces](../.analysis/ecl-run-g276/tail-leaf-matcher.log) ·
+[Allocator leaves](../.analysis/ecl-run-g276/publisher-address-leaves.log).
+
+Moving only opcode 54's checked integer publisher into an inlined
+reference-taking helper preserves 42, 50 and 56 and keeps a separate 61
+push, with 63 and 65 entering `61+0x85`. In the private aligned link all
+four case starts and extents (54, 61, 63, 65) are positioned. The complete
+**191 B** of 61 has **one ordinary SIB byte** left after checking two
+calls and six edges; 63 and 65 agree over **138 B** and **150 B**, with two
+calls and five edges each. 67, 69 and 71 still enter 54. An explicit common
+source label changes who owns the tail; wrapping just the other
+comparators' existing pushes in a helper is neutral.
+[Linked windows](../.analysis/ecl-run-g276/product-publisher-push-proof.log) ·
+[Scoped routes](../.analysis/ecl-run-g276/product-publisher-routes.log) ·
+[Matcher with the retained tail](../.analysis/ecl-run-g276/product-publisher-matcher.log).
+
+The probe remains **7,453 B**, with **92/180** fields and **37/64** DWORD
+destinations positioned; it has the original frame size but depends on
+an extra direct caller. The real-scheduler link of that source keeps the
+61/63/65 split but is **7,109 B** and still inherits alignment. Applying
+just the product helper to maintained source does not retain that split.
+No source change or exact credit.
+[Real-scheduler control](../.analysis/ecl-run-g276/product-publisher-real.log) ·
+[Standalone helper control](../.analysis/ecl-run-g276/product-publisher-stock.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
