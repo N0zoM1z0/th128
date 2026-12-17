@@ -18,6 +18,31 @@ Private evidence is not tracked in Git.
 [late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
+## ECL opcode 73 follows the surviving comparison tail
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private rotation-root
+controls. In the positioned 7,453 B candidate both `73` true edges enter
+late flow targeting **73's own** `mov ecx,1`. Late flow keeps the label and
+moves it onto **66's** `mov ecx,1` at `Run+0x108E`; instruction scheduling
+does not change the destination. In the target both edges go to **72's**
+`mov ecx,1` at `+0x11F7`. The emitted true blocks in 66 and 72 in the
+candidate both jump to 54's publisher (`+0x5E2`), but changing 73's result
+publisher alone does not select 72. The two branches are a consequence
+of which comparison tail survives, not an independent logical test shape.
+[Attested target](../.analysis/ecl-run-g276/comparison-tail-target.txt) ·
+[Label and tuple trace](../.analysis/ecl-run-g276/predicate-label-trace.log).
+
+C2's tail matcher explicitly accepts **both stores** when comparing 54
+against each of 66/68/70/72 in that link (all EAX+EBX). The 60/62/64 group
+matches 61 instead; its payload is EBX+EAX while the tag is EAX+EBX.
+Thus 66/68/70 also feed the zero that survives near 73, not 60's zero.
+In the raw-tag Pop control 73's true label moves to **68**; replacing
+**only** the publisher call in opcode 61 moves 73's true label to **70**
+and 66/68's false edges to 60's zero. Neither layout is acceptable, but
+this rules out rewriting the logical OR in isolation as the next step.
+Keep 54 and 61 distinct and resolve the 66/68/70 publication group first.
+[Matcher results and relink parity](../.analysis/ecl-run-g276/predicate-owner-match.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
