@@ -37,12 +37,12 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 
 The current **7,141 B** contribution still fails the extent check. Resolve
 local alignment in the real caller context and keep the 42, 54 and 61 push
-families distinct. The [best-positioned private probe](KNOWLEDGE_BASE.md#three-float-comparisons-position-the-ecl-run-suffix)
-uses an extra caller and positions **177/180 fields** and **63/64 DWORD
-entries**. Compare it to the [separate 61 push control](KNOWLEDGE_BASE.md#a-separate-product-publisher-keeps-opcode-61s-own-push):
-retain the 60/62/64 result flow while making opcode 59 enter 54 instead
-of owning 61's push. The real caller still gives inherited alignment.
-The maintained
+families distinct. The [best-positioned private probe](KNOWLEDGE_BASE.md#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables)
+uses an extra caller and positions all **180 fields** and **64 DWORD
+entries**. Its remaining differences are 115 SIB bytes and local branch
+routes (67/69/71, 66/68/70, and 73). A destination reference fixes one
+integer route at a time; pairing them moves the suffix. The real caller
+still gives inherited alignment. The maintained
 [opcode 92 operand reuse](KNOWLEDGE_BASE.md#reusing-opcode-92s-decoded-pair-fixes-six-stack-layouts)
 passes all 31 scoped exact consumers.
 

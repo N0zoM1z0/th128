@@ -36125,6 +36125,56 @@ for local Run alignment. No maintained source or ledger change.
 [Symbol classes](../.analysis/ecl-run-g276/align-symbol-classes.log) ·
 [Trace parity](../.analysis/ecl-run-g276/align-symbol-classes-parity.log).
 
+### Copying opcode 59's word after the capacity check positions both tables
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+in the private aligned probe, give only integer equality (59) a checked
+publisher that copies the four-byte payload directly from the result
+pointer after writing the tag and advancing the cursor. Unlike the
+constructor-based `WordTransfer` in the generic probe Push, this puts
+59's payload in the same address-leaf order as 54. It does not add a
+result spill or change the order of equality's operand conversions.
+59 enters `54+0x85`; 61 retains its full 191 B and receives 60/62/63/64/65.
+Keeping the `WordTransfer` record, even with `memcpy` or a by-value word,
+is neutral at 59. Using the plain payload copy throughout generic Push
+loses 61 and breaks the 42/50 join. Naming shared Pop tag or payload
+locals did not improve the full positioned layout.
+[59-only controls](../.analysis/ecl-run-g276/equality-word-transfer.log) ·
+[Generic Push controls](../.analysis/ecl-run-g276/generic-word-transfer.log) ·
+[Pop controls](../.analysis/ecl-run-g276/pop-tagged-reads.log).
+
+The private `eq-transfer-copy-after-check-direct` image has **7,453 B**,
+all **180 linked fields and 64 DWORD destinations** positioned, and the
+same **93 selector bytes**. There are **143 ordinary byte differences**:
+115 scale-one SIB base/index swaps and 28 displacement bytes in 11 local
+branches. The first detected change in 59's address order is at the
+output of `AddrModes`, before early flow optimization and register
+allocation; the read-only relinks preserve the whole owner, fields and
+both tables. 59's tag order is unchanged; its payload alone switches to
+cursor then owner, which allows the late 54 merge.
+[Residual inventory](../.analysis/ecl-run-g276/equality-residuals.log) ·
+[Address-mode trace](../.analysis/ecl-run-g276/equality-address-lowering.log) ·
+[Compared snapshots](../.analysis/ecl-run-g276/compare-address-lowering.log).
+
+A stack destination reference at **any one** of 67, 69, or 71 switches its
+exit from 54 to 61 without moving a single field or table entry. Each
+variant has 141 residual bytes, with two SIB differences moved from 61
+and 64 into 65 and 66. Combining two such references or naming the
+destination in 68 or 70 instead grows 64 to 165 B and
+moves the suffix again. For the remaining exits, separate the shared
+false value under 60 from the logical true value under 72 before changing
+more result publishers at once. The 115 SIB residuals include 109 with
+cursor emitted first where the target uses the owner first, and six in
+the opposite direction; a global swap is not a match.
+[Single and grouped controls](../.analysis/ecl-run-g276/equality-consumer-references.log) ·
+[Pair controls](../.analysis/ecl-run-g276/equality-paired-reference-routes.log).
+
+Without the added diagnostic caller, this source retains the 59/61 split
+but is **7,097 B** with the inherited `0x13C` frame. The maintained real
+caller has not changed and still fails the strict contribution check.
+The placement results are not exact credit.
+[Real caller and transfer controls](../.analysis/ecl-run-g276/equality-transfer-consumers.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
