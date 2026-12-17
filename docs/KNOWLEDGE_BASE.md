@@ -251,6 +251,34 @@ Push, Pop and GetIntArg; none improves the fully positioned control.
 [Common SIBs](../.analysis/ecl-run-g276/ecl-ne-bound-common-sites.log) ·
 [Float spans](../.analysis/ecl-run-g276/ecl-ne-bound-float-proof.log).
 
+### A checked cursor write separates the numeric and logical ECL publishers
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Using a checked
+word write for numeric float comparisons restores **60/62/64/66/68 → 61**
+in the word-side Pop control, but 70 still shares the logical branches.
+Computing the payload address from `sp += 4` in **66/68/70** restores
+70's two routes to 61 as well. Both 73 true branches then target
+**72 at `+0x11F7`** without changing 73's source test; both outcomes
+publish in 54. Opcode 73's **149 B, two bindings and all ordinary bytes**
+match at their target offsets. The six numeric float comparisons retain
+their target extents and the checked path through 61's **actual tag
+store**, not merely a matching label. [Route proof](../.analysis/ecl-run-g276/ecl-cursor-complete-routes.log).
+
+This is **7,473 B**, with 58/180 bindings and 46/64 destinations positioned.
+Through opcode 76's entry, all 56 external fields match at their target
+offsets; the two table pointers move with the tables. The same prefix
+has **112** ordinary differences versus **118** in the fully positioned
+control. Opcode 76 retains a **26 B** guard/tag head instead of jumping
+straight to 42; two final regions account for another **−8/+2 B**.
+Rebinding one of 65/67/69/71 removes 76's head but creates an earlier one.
+Applying the cursor update only in 70 preserves the two sets of routes
+at rebased addresses, but shifts the whole prefix and reaches **7,457 B**
+with just 29/180 fields positioned. Both variants preserve exact Push,
+Pop and GetIntArg and the four rebased float spans. Keep them private.
+[Extent and binding proof](../.analysis/ecl-run-g276/ecl-cursor-predicate-extent.log) ·
+[Bitwise and binding controls](../.analysis/ecl-run-g276/ecl-cursor-predicate-late-bound.log) ·
+[Paired SIB census](../.analysis/ecl-run-g276/ecl-cursor-predicate-sites.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private

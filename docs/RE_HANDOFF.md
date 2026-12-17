@@ -82,7 +82,12 @@ work on the 66/68/70 publisher group before changing 73's operands or test.
 recover the 73 → 72 true edges without `SETcc`. The
 [comparison path trace](KNOWLEDGE_BASE.md#comparison-decision-edges-and-physical-push-heads-can-recover-separately)
 also recovers 66/68/70 → 60's zero in that family, but both groups still
-publish in the wrong Push heads and the owner is shifted.
+publish in the wrong Push heads and the owner is shifted. The newer
+[checked cursor-write control](KNOWLEDGE_BASE.md#a-checked-cursor-write-separates-the-numeric-and-logical-ecl-publishers)
+recovers both actual publishers and opcode 73's complete 149 B span at
+its target offset. It is 7,473 B: opcode 76 retains a 26 B guard/tag head
+and the final regions still differ. Use it to isolate the 76 → 42 route;
+retain the 140-byte control as the fully positioned baseline.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
@@ -91,7 +96,7 @@ fixed. Changing both Pop addresses moves many SIBs but disrupts publisher
 layout. [The byte-buffer accessor trace](KNOWLEDGE_BASE.md#a-byte-buffer-accessor-changes-push-joins-without-changing-the-emitted-sib-census)
 changes which Push tails match before emission even when all 151 emitted
 SIB orders stay the same. [Computing one Pop address from its cursor update](KNOWLEDGE_BASE.md#consuming-one-pop-cell-into-its-address-is-not-additive-with-consuming-both)
-gives the strongest paired SIB result but still moves the Push heads.
+improves paired SIB order but still moves the Push heads.
 [The 7,469 B shifted control](KNOWLEDGE_BASE.md#the-word-side-pop-control-can-keep-the-exact-integer-getter-and-float-math-spans)
 restores the value getter and the three unary math paths into opcode 44.
 [The 61 GOPT trace](KNOWLEDGE_BASE.md#gopt-can-sink-opcode-61s-predicate-through-the-capacity-test)
