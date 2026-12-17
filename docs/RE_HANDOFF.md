@@ -88,7 +88,9 @@ shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
 rules out a single receiver threshold with the observed cursor keys held
 fixed. Changing both Pop addresses moves many SIBs but disrupts publisher
-layout. [Separating Push's buffer and cursor](KNOWLEDGE_BASE.md#splitting-pushs-buffer-and-cursor-changes-unchanged-ecl-reads)
+layout. [The byte-buffer accessor trace](KNOWLEDGE_BASE.md#a-byte-buffer-accessor-changes-push-joins-without-changing-the-emitted-sib-census)
+changes which Push tails match before emission even when all 151 emitted
+SIB orders stay the same. [Separating Push's buffer and cursor](KNOWLEDGE_BASE.md#splitting-pushs-buffer-and-cursor-changes-unchanged-ecl-reads)
 fixes all 18 comparable writes in a shifted diagnostic and preserves the
 standalone Push. Combining the Push and Pop changes loses address parity;
 use the shifted diagnostic separately. To recreate the tighter variant:

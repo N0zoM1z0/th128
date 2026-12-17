@@ -133,6 +133,36 @@ change the exact standalone Push recipe or tune symbol IDs.
 [Paired read/write sites](../.analysis/ecl-run-g276/buffer-view-site-proof.log) ·
 [Publisher controls](../.analysis/ecl-run-g276/buffer-push-tail-routing.log).
 
+### A byte-buffer accessor changes Push joins without changing the emitted SIB census
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. Nesting the real
+instruction/time/stack fields in a frame aggregate, or nesting the
+0x1000-byte array as storage, is neutral for the complete positioned
+owner. `At(offset)` alone is also neutral. With the **same checked field
+offsets** and the existing `operator[]` implemented over `At`, Run becomes
+**7,429 B** with **52/180** fields positioned. Standalone Push (74 B) and
+Pop (83 B and the CRT field) still replay privately. The pure indexing
+variant and the one also using `.At()` are identical after relocation
+normalization.
+[Extent and leaf checks](../.analysis/ecl-run-g276/ecl-frame-storage-accessors.log) ·
+[Parity](../.analysis/ecl-run-g276/ecl-frame-storage-parity.log).
+
+The accessor variants preserve the base/index order of **all 151 paired
+emitted accesses**, including the 114 mismatches to the target. That does
+not imply the same pre-merge publishers. With the operator only on tag
+reads and writes, C2 matches both **60** stores against 54; the **62/64**
+payload stores still match 61. With the operator on payload accesses as
+well, **all three** share 54. The eliminated payload instructions in
+these paths are not compared as separate stores in the emitted census.
+The tag-only variant leaves 66/68/70 at 139 B but shortens 72 by 16 B;
+changing its value/reference or publisher does not restore both placement
+and routing. These controls distinguish pre-merge address equivalence
+from emitted SIB parity, not a new exact source form.
+[Paired sites](../.analysis/ecl-run-g276/ecl-frame-storage-accessors-sites.log) ·
+[All-index matcher](../.analysis/ecl-run-g276/ecl-frame-storage-matcher.log) ·
+[Tag-only matcher](../.analysis/ecl-run-g276/ecl-frame-storage-tag-matcher.log) ·
+[Opcode 72 controls](../.analysis/ecl-run-g276/ecl-buffer-publisher.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
