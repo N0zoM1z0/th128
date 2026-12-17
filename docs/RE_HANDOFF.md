@@ -48,8 +48,14 @@ It keeps the scheduler entry family and roots the existing in-place rotation
 probe; no extra caller of Run is needed. [The late C2 trace](KNOWLEDGE_BASE.md#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame)
 shows `sin(float)` propagating the local-alignment flag into Run after the
 early edge decision. This is a diagnostic link, not the canonical recipe.
-It positions all 180 fields and both tables at 7,453 B. The tighter private
-control `cmp-67.dest-ref+cmp-72.published-ref` leaves **140 bytes**: 114 SIB
+The [paired real-Enemy-Frame proof](KNOWLEDGE_BASE.md#the-original-float-math-wrappers-reproduce-the-ecl-alignment-mechanism)
+also gets the scheduler's unaligned frame, and the three `/Gz` header
+wrappers reproduce their original 31 B bodies. These controls don't change
+the remaining Run differences or justify changing the canonical profile.
+
+The rotation-root link positions all 180 fields and both tables at 7,453 B.
+The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves
+**140 bytes**: 114 SIB
 bytes and ten local branches. Keep 42, 54 and 61's push tails separate.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing

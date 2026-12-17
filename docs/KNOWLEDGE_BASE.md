@@ -18,6 +18,53 @@ Private evidence is not tracked in Git.
 [late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
+## The original float math wrappers reproduce the ECL alignment mechanism
+
+JP TH128 v1.00a / VC10 RTM `/GL`: the existing compiler-generated
+`sinf` (`0x004072F0`), `cosf` (`0x00406DF0`) and `sqrtf` (`0x0040D000`)
+owners each have a locally aligned 31 B body, `RET 4` and one x87 CRT
+call. The [attested entry queries](../.analysis/ecl-run-g276/math-wrapper-target-xrefs.txt)
+find no references to those entries; don't infer an address escape. In a
+private ECL link, **the unmodified VC10 header definitions** under `/Gz`,
+with the three emitted definitions retained, match all three complete
+bodies and their call identities. Without retention they have the correct
+cleanup but are only 21 B. With the default calling convention, retaining
+sine aligns its body but produces `RET` and 29 B. Explicit `__cdecl` on the
+two ECL interpolation service declarations preserves their existing provider
+ABI in the `/Gz` control. This supports the header/default-convention
+hypothesis, not adoption of a new profile or three authored exact rows.
+[Whole-wrapper comparisons](../.analysis/ecl-run-g276/gz-candidate-wrapper-proof.log) ·
+[Target sine callers](../.analysis/ecl-run-g276/ci-sine-owner-alignment.log).
+
+The 7,453 B `Run` in that link has the same 180 positioned fields, both
+positioned tables and **140 residual bytes** as the prior best diagnostic.
+Rooting `_sinf` or `sin(float)` in a default-convention control also
+reproduces Run; merely rooting the existing normalizer, polar helper, or
+other authored sine consumers tested here does not. In the read-only C2
+trace, the `_sinf` decision record is `0x4` entering hoist in the usual
+link and `0x0` in the in-place-root and sine-root controls. Only the latter
+paths set `_sinf`'s local bit `0x80000` in `CgFinalDoubleAlignDecision`
+(store at RVA `0x17CD2A`). `PropagateFlags` then carries it through
+`_sinf → sin(float) → Run`, without removing the marked scheduler edge.
+Explicit float calls in Run or overload changes in the rotation provider
+are not sufficient on their own.
+[Flag watch](../.analysis/ecl-run-g276/sine-flag-watch.log) ·
+[Propagation and full trace parity](../.analysis/ecl-run-g276/rotate-align-math-graph.log) ·
+[Actual math-user controls](../.analysis/ecl-run-g276/rotate-align-real-math-users.log).
+
+With the real Enemy Frame entry and the sine-wrapper retention control,
+Run gets its local `0x130` frame **and** the scheduler keeps its unaligned
+`0xC` frame and EDI receiver. No added Run or rotation caller is needed in
+this link. The complete **4,609 B / 135-field Enemy Frame passes** in both
+paired relinks. The scheduler is still 155/163 B: it has no target loop-head
+alignment instruction, and reuses EBX zero across the result tests and
+unlink path instead of the target's EAX result and later ECX zero. Using
+the return value as the main flag or extracting the inline unlink is
+neutral. The canonical ECL context and exact ledger are unchanged.
+[Real caller replay](../.analysis/ecl-run-g276/rotate-align-real-frame-proof.log) ·
+[Scheduler role delta](../.analysis/ecl-run-g276/real-frame-scheduler-delta.log) ·
+[Scoped scheduler controls](../.analysis/ecl-run-g276/real-scheduler-frames.log).
+
 ## ECL address order can change when an automatic-symbol hash wraps
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, rotation-root diagnostics.
