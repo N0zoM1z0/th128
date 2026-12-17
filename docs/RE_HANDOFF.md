@@ -69,9 +69,13 @@ replace math retention. [Joining the actual Scene/ANM sine paths](KNOWLEDGE_BASE
 adds only already-aligned edges, even with the full exact ANM body. The
 direct `sinf`/`sqrtf`/`cosf` spelling with retention adds one SIB mismatch.
 
-The rotation-root link positions all 180 fields and both tables at 7,453 B.
-The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves
-**140 bytes**: 114 SIB bytes and ten local branches. In the all-integer
+The best private link `operand-api-upper+direct-pop+pop+float+forced.cursor`
+positions all 180 fields and both tables at 7,453 B. The strict comparison
+leaves **55 bytes**: 45 SIBs and five integer comparison branches. The
+[cursor and typed-reader proof](KNOWLEDGE_BASE.md#capturing-the-checked-cursor-restores-76-into-42-leaving-55-run-bytes)
+recovers 76 → 42, both sets of float comparison / logical write routes,
+and the physical latch. Focus on the tag/payload stores of 63/65/67/69/71:
+they still merge into 54 instead of 61. In the older all-integer
 reference control the extra guard/tag block is in **66**, not 64. Its
 [tag-store trace](KNOWLEDGE_BASE.md#opcode-66-retains-the-extra-comparison-push-head)
 explains why restoring 66 by itself can move 61's push to 67. Keep the
@@ -85,9 +89,8 @@ also recovers 66/68/70 → 60's zero in that family, but both groups still
 publish in the wrong Push heads and the owner is shifted. The newer
 [checked cursor-write control](KNOWLEDGE_BASE.md#a-checked-cursor-write-separates-the-numeric-and-logical-ecl-publishers)
 recovers both actual publishers and opcode 73's complete 149 B span at
-its target offset. It is 7,473 B: opcode 76 retains a 26 B guard/tag head
-and the final regions still differ. Use it to isolate the 76 → 42 route;
-retain the 140-byte control as the fully positioned baseline.
+its target offset. It is 7,473 B: opcode 76 retains a 26 B guard/tag head.
+It is useful as the non-merging comparison for the newer 55-byte control.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
@@ -108,11 +111,13 @@ for Run and is not evidence to rename the maintained source signature.
 [Separating Push's buffer and cursor](KNOWLEDGE_BASE.md#splitting-pushs-buffer-and-cursor-changes-unchanged-ecl-reads)
 fixes all 18 comparable writes in a shifted diagnostic and preserves the
 standalone Push. Combining the Push and Pop changes loses address parity;
-use the shifted diagnostic separately. To recreate the tighter variant:
+use the shifted diagnostic separately. With the scratch source chain in
+place, reproduce the best private comparison with:
 
 ```bash
-scripts/repo-python .analysis/ecl-run-g276/rotate-root-variants.py cmp-67.dest-ref+cmp-72.published-ref
-scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py cmp-67.dest-ref+cmp-72.published-ref
+scripts/repo-python .analysis/ecl-run-g276/ecl-generic-push-cursor.py upper.cursor
+scripts/repo-python .analysis/ecl-run-g276/ecl-typed-operand-api.py upper+direct-pop+pop+float+forced.cursor
+scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py operand-api-upper+direct-pop+pop+float+forced.cursor
 ```
 
 The [local resume note](../.analysis/ecl-run-g276/resume.md) has the control

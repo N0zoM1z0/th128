@@ -279,6 +279,39 @@ Pop and GetIntArg and the four rebased float spans. Keep them private.
 [Bitwise and binding controls](../.analysis/ecl-run-g276/ecl-cursor-predicate-late-bound.log) ·
 [Paired SIB census](../.analysis/ecl-run-g276/ecl-cursor-predicate-sites.log).
 
+### Capturing the checked cursor restores 76 into 42, leaving 55 Run bytes
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Capturing
+`sp` once for both the capacity check and tag write in generic `Push`
+recovers **76 → 42 at `+0x305`** without changing the 74 B standalone
+`Push`. In the 7,473 B control, 42 enters LateFlow with tag address
+`EBX+ECX` and 76 with `ECX+EBX`; only the payload joins. `OptFuncExpr`
+places 76's cursor key below the receiver in the captured version, so
+both tag addresses become `EBX+ECX` and the whole checked publication
+joins. Run returns to **7,453 B**, all **180** fields, **64** destinations
+and **93** selector bytes in place. The final latch and physical tail
+recover without editing the latch. **62** ordinary bytes still differ:
+44 SIBs and nine branches. [Key and merge proof](../.analysis/ecl-run-g276/ecl-op76-merge-proof.log) ·
+[Full replay](../.analysis/ecl-run-g276/ecl-cursor-strict-replay.log).
+
+Using the direct typed reader in **66/68/70** restores both the numeric
+path through 61 and the logical path through 54, including **73 → 72**,
+without shifting the owner or the four float spans. Applying the direct
+integer reader only in **65/67/69/71** yields the same complete normalized
+Run. The strict private replay now differs by **55 bytes: 45 SIBs and
+10 displacement bytes on five integer comparison exits**. `Push`, `Pop`
+and `GetIntArg` independently replay exact. [Residuals](../.analysis/ecl-run-g276/ecl-generic-cursor-55-residuals.log) ·
+[Float and logical routes](../.analysis/ecl-run-g276/ecl-cursor-55-routes.log).
+
+The remaining **63/65/67/69/71** paths enter LateFlow with both stores
+ordered `EBX+EAX`, like 54; 61 already has the target `EAX+EBX` in both.
+An explicit shared integer result relocates the full head into 71 (or
+65 in the early group) instead of keeping it in 61. Treat the integer
+store pair's equivalence as the open question, not the comparison test
+or the interpolation loop. The canonical link's frame provenance is
+still unresolved. [Integer store proof](../.analysis/ecl-run-g276/ecl-cursor-integer-tuple-orders.log) ·
+[Explicit join controls](../.analysis/ecl-run-g276/ecl-integer-comparison-join.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
