@@ -80,6 +80,31 @@ Keep these as shifted controls; no maintained source or exact row changed.
 [C2 label trace](../.analysis/ecl-run-g276/ecl-stack-native-73-label.log) ·
 [Generic and memcpy controls](../.analysis/ecl-run-g276/ecl-stack-native-address-copy.log).
 
+### Comparison decision edges and physical Push heads can recover separately
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. Follow each comparison
+result through the capacity check to its tag store, not just to the next
+`mov ecx,1` or `xor ecx,ecx`. In the target, 66/68/70 each have a local
+true decision and share 60's zero; both edges then publish in **61**.
+72/73 share 72's true decision and 73's zero; both publish in **54**.
+[Attested target instructions](../.analysis/ecl-run-g276/ecl-target-publisher-ends.txt) ·
+[Path comparison](../.analysis/ecl-run-g276/ecl-comparison-publications.log).
+
+Reusing the equality publisher for 66/68/70 in `native-stack-flat.both-only50`
+recovers **both** sets of decision edges simultaneously: C2 now orders
+both stores EAX+EBX in 60/62/64/66/68/70, but splits the 72 word as EBX+EAX.
+The resulting float comparisons still publish in **54**, and 72/73 in
+**67**, not in the respective target heads. This control is **7,569 B**
+and has **29/180** positioned bindings. Substituting general Push at 54
+instead makes the float group publish in **60** and 72 in **54**, but
+moves 73's true decision to 74 and its publication to 59. Changing 59
+instead restores 61's 191 B arm but does not route the floats into it.
+The standalone 74 B Push and 83 B Pop remain exact in the private links.
+These are topology diagnostics only; preserve the positioned baseline.
+[Source controls](../.analysis/ecl-run-g276/ecl-native-publisher-routes.log) ·
+[Traced labels](../.analysis/ecl-run-g276/ecl-native-publisher-labels.log) ·
+[Layout controls](../.analysis/ecl-run-g276/ecl-native-publisher-layout.log).
+
 ## Splitting Push's buffer and cursor changes unchanged ECL reads
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private rotation-root
