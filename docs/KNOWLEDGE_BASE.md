@@ -35897,6 +35897,45 @@ for that alignment is a probe, not an original call edge.
 [Split and 44 proof](../.analysis/ecl-run-g275/owner-and-float-proof.log) ·
 [44 instruction pairs](../.analysis/ecl-run-g275/arg44-aligned-pairs.log).
 
+### ECL comparison pushes require distinct result lifetimes
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+59, 72–74 and 84 enter opcode 54's ECX push at `Run+0x5E2`;
+60, 62–71 enter 61's ECX push at `Run+0xB6F`. The floating comparisons
+in the latter group use the false-result block at `Run+0xED8`. These
+are separate from 42's EAX payload. Spelling the slot address with a
+cursor snapshot, pointer sum, or stack reference does not by itself
+recover the split. An explicit inlined integer publisher can keep 61's
+191-byte extent in the private aligned link, but sinks `SETNE` past
+the capacity check and tag store, using EDX instead of the target's
+already-materialized ECX. An explicit common `goto` for the comparison
+family moved the owner of the push from 61 to 60 or 62, or folded it
+into 42.
+
+Giving 42 a stack reference while keeping the separate product-family
+source control produces **7,453 B** in the extra-caller probe but only
+**55/180** fields and **21** table destinations at their target offsets.
+The 54-family result instead enters 50's push and the frame is `0x128`.
+In the same probe opcode 86 is **78 B**, with all three linked calls at
+the target offsets and the correct loop exit, but uses different float
+and double homes. Capturing its two float coordinates in a vector
+restores a `0x130` frame while growing that arm to **90 B** and moving two
+calls. Neither shape explains the real caller's alignment direction.
+[61 publisher and exits](../.analysis/ecl-run-g276/publisher61-proof.log) ·
+[Comparison join controls](../.analysis/ecl-run-g276/predicate61-joins.log) ·
+[42/54 family controls](../.analysis/ecl-run-g276/product-push42.log) ·
+[86 field and operand review](../.analysis/ecl-run-g276/distance86-operand-proof.log).
+
+With the real scheduler, Run still receives incoming alignment when the
+scheduler saves `res` as the main result, names the current context before
+the call, or uses the equivalent `for`/`continue` forms. In the
+zero-double-score control, the edge is not marked at the initial
+alignment decision, but `CgHoistForceAlign` records weight five and the
+final pass marks the scheduler local / Run incoming. The initial score
+alone is therefore insufficient. No maintained source or exact row changed.
+[Scheduler control](../.analysis/ecl-run-g276/scheduler-main-result.log) ·
+[Alignment phases](../.analysis/ecl-run-g276/align-hoist.log).
+
 ### ECL opcode 86 recovers the float spill without fixing alignment
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):

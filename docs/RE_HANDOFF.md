@@ -35,6 +35,11 @@ probe patch. Start by checking its current receipt and full comparison:
 scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
+The current **7,141 B** contribution still fails the extent check. Resolve
+local alignment in the real caller context and keep the 42, 54 and 61 push
+families distinct. The private 7,453 B probe uses an extra caller and does
+not match. See [comparison and alignment findings](KNOWLEDGE_BASE.md#ecl-comparison-pushes-require-distinct-result-lifetimes).
+
 ## ANM Update: exact
 
 `AnmVm::Update` at `0x00459D90` is exact in its pinned VC10 RTM `/GL`
