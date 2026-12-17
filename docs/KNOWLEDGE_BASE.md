@@ -1130,6 +1130,32 @@ all three same-support frontier peers retain parity. No new exact credit.
 [Leaf identities](../.analysis/anm-update-roi/arc-roles-cold-angle-leaves.log) ·
 [Alignment trace](../.analysis/anm-update-roi/arc-prime-align-summary-compare.log).
 
+### The complete ANM Update matches with byte-mode decoding in the duration arms
+
+JP 1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`). In 107, decode
+mode as a one-byte copy in each branch of duration resolution and carry it
+through the common call continuation as an integer. This retains the two
+x87 endpoint transfers, the specialized scale-call ABI and 107's `MOVZX
+ECX, byte ptr [ESI+0xC]`. Using a wide mode read in the same continuation
+gets the allocation with the right x87 transfers but emits a one-byte
+shorter `MOV`; using a typed byte conversion rather than a byte copy also
+gets the four mode registers but changes later x87 selection. In 93,
+capture origin before publishing mode, and then store both endpoints. Use
+the `vm` position references for X and Z in the world-offset block to keep
+both global addend fields and the original x87 order after the opcode changes.
+
+The pinned, cold receipt-bound comparator reports **zero differences**
+over **13,604 B**, **460 linked fields** and both complete **116 + 4** jump
+tables. `transition-step-int` remains exact in the same link; both other
+same-link frontier contributions retain byte/field parity. Scoped replay
+retained **192 exact consumers in 75 contexts**, and three linked frontier
+peers kept byte/field parity. This proves linked exactness, not a native
+build or original TU partition.
+[Scoped replay audit](../.analysis/anm-update-roi/opcode-exact-replay-audit.log) ·
+[Strict replay](../.analysis/anm-update-roi/opcode-exact-strict.log) ·
+[Cold/warm window and field proof](../.analysis/anm-update-roi/opcode-exact-cold-proof.log) ·
+[Distinct width and x87 controls](../.analysis/anm-update-roi/scale-select-wide-stage-scope.log).
+
 ### ANM opcode 93 can follow opcode 107 through the local allocator
 
 JP 1.00a, VC10 RTM `/GL`, `AnmVm::Update` (`0x00459D90`). Capture 93's

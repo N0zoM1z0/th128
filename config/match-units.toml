@@ -2606,7 +2606,6 @@ relocations = []
 
 
 [units.anm-vm-update-frame]
-frontier = true # LTCG experiment for the full natural-C++ per-VM frame owner and its inlined script interpreter.
 artifact_kind = "linked-pe"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp", "src/InterpBatch1.hpp"]

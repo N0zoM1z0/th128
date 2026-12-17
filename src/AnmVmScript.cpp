@@ -2034,11 +2034,24 @@ AnmVmUpdateConditionalBranch:
         const float targetY = (op.header.flags & 8U) != 0 ? ResolveFloatOperand(op.y) : op.y;
         const float targetX = (op.header.flags & 4U) != 0 ? ResolveFloatOperand(op.x) : op.x;
         const float target[2] = {targetX, targetY};
-        SetSecondaryScaleTransition(
-            &unknown058,
-            target,
-            (op.header.flags & 1U) != 0 ? ResolveIntegerOperand(op.duration) : op.duration,
-            (unsigned char)op.mode);
+        int duration;
+        int mode;
+        // The scale easing argument is the low byte of the script's mode word.
+        if ((op.header.flags & 1U) != 0)
+        {
+            duration = ResolveIntegerOperand(op.duration);
+            unsigned char ease;
+            memcpy(&ease, &op.mode, sizeof(ease));
+            mode = ease;
+        }
+        else
+        {
+            unsigned char ease;
+            memcpy(&ease, &op.mode, sizeof(ease));
+            mode = ease;
+            duration = op.duration;
+        }
+        SetSecondaryScaleTransition(&unknown058, target, duration, (unsigned char)mode);
         flags |= 0x10U;
         goto AnmVmUpdateLateAdvance;
     }
@@ -2052,8 +2065,9 @@ AnmVmUpdateConditionalBranch:
         textureOffsetXTransition.values[2] = 0.0f;
         textureOffsetXTransition.values[3] = 0.0f;
         const unsigned int mode = op.mode;
-        textureOffsetXTransition.values[0] = textureOffsetX;
+        const float origin = textureOffsetX;
         textureOffsetXTransition.mode = mode;
+        textureOffsetXTransition.values[0] = origin;
         textureOffsetXTransition.values[1] = goal;
         ResetScalarTransitionTimer(&textureOffsetXTransition);
         goto AnmVmUpdateLateAdvance;
@@ -2582,10 +2596,11 @@ AnmVmUpdateAfterScript:
 
         if ((flags & 0x4000U) != 0)
         {
-            vm->position.x += g_AnmPositionOffset.x;
+            float &worldX = vm->position.x;
+            worldX += g_AnmPositionOffset.x;
             const double &worldY = (double)position.y;
             position.y = (float)(worldY + g_AnmPositionOffset.y);
-            float &worldZ = position.z;
+            float &worldZ = vm->position.z;
             worldZ += g_AnmPositionOffset.z;
         }
     }

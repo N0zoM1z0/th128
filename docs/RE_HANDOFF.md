@@ -23,63 +23,28 @@ Use the [game-local Wine prefix and Ghidra project](SHARED_TOOLS.md).
 Run heavy work serially; stage explicit paths and distinguish local commits
 from remote state.
 
-## ANM Update: next reconstruction frontier
+## Next ROI frontier: ECL Run
 
-`anm-vm-update-frame` is `AnmVm::Update` at `0x00459D90` in
-`src/AnmVmScript.cpp`. The cold owner is **13,604 B** with all **460/460**
-fields and **116 + 4** table destinations at their target offsets. The
-strict comparison still reports **four ordinary byte differences**,
-all in opcodes 107 and 93. `transition-step-int` in the same context passes.
+After `anm-vm-update-frame`, the largest reviewed, source-present authored
+owner still open is `ecl-run-main`: `th128::EclRunContext::Run` at
+`0x0046E100`, 7,453 B, in `src/EclVmRun.cpp`. Keep the maintained
+`probes/ecl-run-caller-context.cpp` link family; do not transfer the old
+probe patch. Start by checking its current receipt and full comparison:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-update-frame
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-Preserve the matching wait snapshot (`+0x190..+0x1D9`) and mode-9 ring
-(`+0x2D93..+0x301A`). The `vm` view on both copy operands and `this` on
-its following integer setter keep the snapshot's scratch registers.
-The earlier positioned opcode wins (**113, 60, 94, 67, 84, 101, 83**)
-are indexed in the [knowledge base](KNOWLEDGE_BASE.md#the-anm-opcode-plateau-depends-on-c2s-local-register-cursor).
+## ANM Update: exact
 
-Opcodes **81** (restore) and **39** (taken comparison) now match in
-place. Sharing the sequential advance in **75** restores the rewind's
-ESI/EDX reload. The `vm` view on the world X update preserves its load/add
-order. Assign the resume cursor directly before setting the active flag:
-C2 schedules the address add, flag OR, and cursor store in target order.
-All 13 changed bytes now match in place, and **63** is clean under the
-hold projection.
-[Cold delta and projected residuals](../.analysis/anm-update-roi/wait-active-replay.log).
-
-The hold now matches at `+0xEA1..+0xF05` without any projection. Move the
-69 dispatch entry together with 81 and 28–39 after the rewind case in
-source; moving 69 alone displaces the marker scan. Completion at `+0x53F`
-and rewind at `+0xE66` match in place, and the callback epilogue gains the
-byte at `+0x32CB`.
-[Cold proof](../.analysis/anm-update-roi/wait-dispatch-group-cold-proof.log).
-
-**Preserve the now-matching geometry.** The seed entry, positive count
-check and arc loop remain aligned. Reuse the seed's count snapshot for
-both segment conversion and the output bound. With `AngleMath.cpp`
-visible to LTCG in this link family, that keeps the early count load and
-EBX cursor. The ring uses an explicit position base, and VC10 pools its
-float-rounded literal with `kTwoPi` at the original target address.
-[Cold/warm proof](../.analysis/anm-update-roi/arc-roles-cold-proof.log).
-
-**Remaining: script scratch registers.** Opcode 107's byte mode at
-`+0x17D8/+0x17DA` is allocated locally, after 60's. Opcode 93's 32-bit mode
-at `+0x1845/+0x1850` is chosen globally, with equal costs for ECX, EDX,
-and EBX. A paired local-allocation probe gets all four mode registers
-right without changing the call ABI: publish 93's mode before its captured
-origin, and bit-copy 107's Y endpoint. The latter replaces the required
-x87 transfer with an integer copy, leaving ten different bytes within 107.
-Keep it as a diagnostic, not a source fix. Find a natural allocation path
-with the target's x87 transfers intact.
-[Read-only allocation trace](../.analysis/anm-update-roi/opcode-copy-y-local-trace.log) ·
-[Complete diagnostic](../.analysis/anm-update-roi/scale-scroll-local-pair-proof.log).
-
-The local [ANM resume note](../.analysis/anm-update-roi/resume.md) indexes
-retained probes and failed controls. Missing ignored logs after a Git
-checkout do not invalidate the documented finding or make a recipe exact.
+`AnmVm::Update` at `0x00459D90` is exact in its pinned VC10 RTM `/GL`
+context: **13,604 B**, **460 fields**, **116 + 4** table entries, zero
+differences. Opcode 107 copies the packed mode byte in each duration arm;
+93 captures the origin before publishing mode. The `vm` references keep
+the original X/Z world-offset loads and global addends. Preserve the
+specialized direct calls and the positioned wait and strip paths.
+[Strict comparison](../.analysis/anm-update-roi/opcode-exact-strict.log) ·
+[Matching shapes and retained alternatives](KNOWLEDGE_BASE.md#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
 ## Accepted status versus local receipts
 
@@ -93,8 +58,8 @@ on the basis of superseded private candidates.
 
 The latest ANM delta passed **192 affected exact comparisons across 75
 contexts** with a cold primary build and receipt-bound private relinks.
-[Scoped replay](../.analysis/anm-update-roi/arc-roles-replay-audit.log) ·
-[Frontier peers](../.analysis/anm-update-roi/arc-roles-peers.log).
+[Scoped replay](../.analysis/anm-update-roi/opcode-exact-replay-audit.log) ·
+[Frontier peers](../.analysis/anm-update-roi/opcode-exact-peers.log).
 Only the primary canonical receipt was refreshed; 74 cached contexts
 still record older `AnmVmScript.cpp` inputs. Read-only checks
 of Dispatch, Card Start and the ANM factory reject stale receipts. This
