@@ -54,6 +54,9 @@ wrappers reproduce their original 31 B bodies. These controls don't change
 the remaining Run differences or justify changing the canonical profile.
 [Separating the ECL helper TUs](KNOWLEDGE_BASE.md#splitting-ecl-helpers-across-ltcg-objects-leaves-run-unchanged)
 or binding the real x87 CRT providers does not substitute for retention.
+[The reachability trace](KNOWLEDGE_BASE.md#early-math-reachability-and-final-wrapper-emission-are-separate)
+shows that the math edge can affect Run even when final wrapper bodies
+are discarded; do not infer early graph membership from entry xrefs alone.
 
 The rotation-root link positions all 180 fields and both tables at 7,453 B.
 The tighter private control `cmp-67.dest-ref+cmp-72.published-ref` leaves

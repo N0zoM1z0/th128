@@ -43,6 +43,13 @@ this rules out rewriting the logical OR in isolation as the next step.
 Keep 54 and 61 distinct and resolve the 66/68/70 publication group first.
 [Matcher results and relink parity](../.analysis/ecl-run-g276/predicate-owner-match.log).
 
+Staging a `bool` before the integer in 66/68/70 can send both 73 true
+branches to 72's true block in a rebased diagnostic. That materializes the
+float predicates in AL and then uses `SETcc` instead of directly setting
+ECX. It also shortens 61's arm to 138 B and moves tables and bindings. It confirms the
+coupling but does not reproduce the target's float arms or improve the
+positioned owner. [Constant-publication controls](../.analysis/ecl-run-g276/ecl-predicate-constant-publish.log).
+
 ## Splitting Push's buffer and cursor changes unchanged ECL reads
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private rotation-root
@@ -231,6 +238,25 @@ positioned diagnostic. This isolates the choice of immediate provider;
 the CRT members' own dependencies remain anchors in the private link.
 [Scoped relinks](../.analysis/ecl-run-g276/ecl-crt-math-context.log) ·
 [Real-provider wrapper proof](../.analysis/ecl-run-g276/ecl-crt-wrapped-proof.log).
+
+### Early math reachability and final wrapper emission are separate
+
+With `/OPT:REF`, the ordinary same-object link removes the public float
+wrappers and still inherits alignment. It also inlines opcode 21's sole
+`StopAsyncContexts` call, leaving 179 rather than 180 fields. Explicitly
+retaining the callee restores that field but switches its receiver from the
+target's private EAX to public ECX. Preserving the out-of-line source call
+without publicly retaining the callee gives the exact 31 B private-EAX
+callee and the full 180-field positioned Run when the rotation probe is
+retained. That `Run` has the **same complete comparison inventory** as the
+7,453 B diagnostic, even though none of the known emitted math-wrapper
+shapes remains in its executable sections. C2 nevertheless sets `_sinf`'s
+local bit and propagates it through `sin(float)` into Run in the read-only
+trace. Final entry xrefs alone therefore cannot disprove the early math
+edge, and `/OPT:REF` alone is not an alignment fix. Keep these links private.
+[Attested opcode-21 call](../.analysis/ecl-run-g276/retention-target-receivers.txt) ·
+[Private/public call and wrapper-byte proof](../.analysis/ecl-run-g276/retention-call-parity.log) ·
+[C2 trace with complete Run parity](../.analysis/ecl-run-g276/ecl-link-reachability-flags.log).
 
 With the real Enemy Frame entry and the sine-wrapper retention control,
 Run gets its local `0x130` frame **and** the scheduler keeps its unaligned
