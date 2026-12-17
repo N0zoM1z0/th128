@@ -37949,6 +37949,35 @@ positioned there). Keep both real clause sequences for more focused work.
 [Tail controls](../.analysis/gui-dialog-g276/result-lane-tail-controls.log) ·
 [Rich-text controls](../.analysis/gui-dialog-g276/result-lane-rich-proof.log).
 
+### The real registered dialogue graph reaches 6,204 B in a warm control
+
+JP 1.00a / VC10 RTM `/GL`, `gui-dialog-execute-script` (`0x004231F0`).
+Use the registered support objects **without** the private menu-factory
+substitution. The warm stock owner reproduces the entire 6,208 B cold
+contribution. Giving both result paths a one-case replay `switch` and a
+separate guarded count update reaches **6,204 B / 322 fields / 160 positioned**:
+**17** additional field positions with none lost. The strict replay now
+passes the extent gate and rejects the exhaustive field set, not the size.
+The dialogue starts `0x15` at **`+0x1363` rather than `+0x135E`** and its
+latch remains late. This is the ordinary caller graph, not a canonical
+source change or an exact result. All four peers are unchanged in the warm
+pair: replay-end 342 B, Calc 5,442 B, menu 179 B and factory 208 B.
+[Warm peer and extent proof](../.analysis/gui-dialog-g276/registered-result-acceptance.log).
+
+The 281-field and 23-span menu-tail controls do not transfer unchanged into
+this graph. Separately factoring the award or completion helpers leaves
+their placement unchanged; passing the GUI owner explicitly is worse.
+In `0x11`, the private exact-length arms still have **144–147 ordinary
+differences**, mostly argument setup before the seven lookup calls and the
+two width-to-effect windows. Those nine windows account for **136/144**
+ordinary differences in the raw-latch control; every `DrawTextAt` transfer
+sequence itself is already exact there. Reusing the parsed spacing slot for pixel width does not
+move either width from `EBP−0x60` to target `EBP−0x5C`. Moving the sprite or
+parent declarations in `0x0D` also leaves its four swapped spill bytes.
+[Call windows](../.analysis/gui-dialog-g276/rich-call-windows-current.log) ·
+[Width controls](../.analysis/gui-dialog-g276/rich-metric-byte-proof.log) ·
+[Face spill controls](../.analysis/gui-dialog-g276/face-expression-storage-proof.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the

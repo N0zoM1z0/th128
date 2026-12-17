@@ -32,7 +32,12 @@ The operator paused ECL Run and selected another large owner. Work on
 remaining reviewed, source-present owner after excluding the parked Run.
 The refreshed `build/match-linked/GuiDialogRegistered` receipt is current;
 strict replay rejects the **6,208 B** contribution. It emits 322 fields,
-with 143 positioned, and 15/44 positioned table entries.
+with 143 positioned, and 15/44 positioned table entries. The
+[registered warm control](KNOWLEDGE_BASE.md#the-real-registered-dialogue-graph-reaches-6204-b-in-a-warm-control)
+now reaches **6,204 B / 160 positioned fields** without the private factory
+substitution; it preserves the four adjacent warm peer contributions. It
+still fails exhaustive linked-field replay, with `0x15` starting five
+bytes late. Use this as the real-graph comparison, not a maintained pass.
 
 Reuse those objects for private relinks. The menu-factory baseline has
 **6,204 B / 322 fields / 267 positioned / 34 table entries**. Deferring the
@@ -51,7 +56,7 @@ Preserve the early replay call and the target's ranked `IDIV`.
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
 scripts/repo-python .analysis/gui-dialog-g195/measure.py
-scripts/repo-python .analysis/gui-dialog-g276/result-lane-variants.py result-lane-rank.late
+scripts/repo-python .analysis/gui-dialog-g276/result-lane-variants.py --registered result-lane-both.check-switch
 ```
 
 ## Parked frontier: ECL Run
