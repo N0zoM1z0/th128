@@ -37873,6 +37873,22 @@ so this is not a replacement for the maintained caller graph.
 [Combined layout](../.analysis/gui-dialog-g276/menu-factory-route.log) ·
 [Prefix and peer](../.analysis/gui-dialog-g276/menu-factory-route-proof.log).
 
+### The dialogue executor baseline survives the factory API rename
+
+JP 1.00a / VC10 RTM `/GL`, `gui-dialog-execute-script` (`0x004231F0`).
+A scoped cold refresh of `GuiDialogRegistered` emits **6,208/6,204 B**,
+**322** fields, **143** positioned, and **15/44** positioned destinations.
+Strict replay rejects the extent. The older private menu-tail relink
+reproduces its **6,204 B / 267 positioned fields / 34 destinations** using
+`CreateVmByScript(scriptIndex, 0, -1, 4U)`, the current signature order.
+This does not establish a target caller using those flags. Capturing stage
+in opcode `0x15` keeps its **397/399 B** window and field positions;
+processing the ranked route first moves the split and loses placement.
+Keep the maintained source and reuse the cold objects for warm trials.
+[Cold layout](../.analysis/gui-dialog-g276/frontier-resume-layout.log) ·
+[Menu control](../.analysis/gui-dialog-g276/frontier-resume-menu.log) ·
+[Result controls](../.analysis/gui-dialog-g276/frontier-resume-result.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the

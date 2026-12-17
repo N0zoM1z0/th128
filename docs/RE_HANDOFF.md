@@ -24,7 +24,30 @@ Use the [game-local Wine prefix and Ghidra project](SHARED_TOOLS.md).
 Run heavy work serially; stage explicit paths and distinguish local commits
 from remote state.
 
-## Next ROI frontier: ECL Run
+## Active frontier: GUI dialogue executor
+
+The operator paused ECL Run and selected another large owner. Work on
+`gui-dialog-execute-script`, `th128::GuiDialogScriptState::ExecuteScript` at
+`0x004231F0` (6,204 B), in `src/GuiDialogExecute.cpp`. This is the largest
+remaining reviewed, source-present owner after excluding the parked Run.
+The refreshed `build/match-linked/GuiDialogRegistered` receipt is current;
+strict replay rejects the **6,208 B** contribution. It emits 322 fields,
+with 143 positioned, and 15/44 positioned table entries.
+
+Re-use those objects for private relinks. The prior menu-factory diagnostic
+reproduces **6,204 B / 322 fields / 267 positioned / 34 table entries** via
+the current `CreateVmByScript` declaration. It shifts other owners and is
+not a canonical replacement. Opcode `0x15` is 397/399 B there; capturing
+its stage is neutral to placement, and putting the ranked route first
+loses placement. Start from the first differing ranked-route branch and
+keep the early replay call. [Layout and trace evidence](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call).
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
+scripts/repo-python .analysis/gui-dialog-g195/measure.py
+```
+
+## Parked frontier: ECL Run
 
 After `anm-vm-update-frame`, the largest reviewed, source-present authored
 owner still open is `ecl-run-main`: `th128::EclRunContext::Run` at
