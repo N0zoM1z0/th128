@@ -340,6 +340,36 @@ key steering. None of this resolves canonical frame provenance.
 [Float store keys](../.analysis/ecl-run-g276/ecl-float-store-pair-proof.log) ·
 [Float route proof](../.analysis/ecl-run-g276/ecl-predicate-46-float-routes.log).
 
+### A shared tagged reader recovers the last ECL branch, leaving 36 SIB bytes
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Sharing the
+buffer view between the word and tag reads of the numeric float predicates
+recovers their **12 raw word SIBs**, but exchanges some tag-byte orders.
+Using the same typed buffer reader for the integer predicates then recovers
+**63 → 61 at `+0xB6F`**, the last wrong branch. In the 46-byte predecessor
+63's input store pair was `EBX+EAX`; now it is `EAX+EBX` before LateFlow,
+like 61. Both store lanes join, not just the payload. A bit-preserving
+`memcpy` word transfer reduces the remaining **39** differences to **36**.
+[Store-pair trace](../.analysis/ecl-run-g276/ecl-tagged-pop-integer-exits.log) ·
+[Residuals](../.analysis/ecl-run-g276/ecl-predicate-36-residuals.log).
+
+Strict private replay covers the full **7,453 B**, **180** fields, all
+**64** jump destinations and **93** selector bytes. The differences are
+now **only base/index order**, with no branch differences. Push, Pop and
+GetIntArg independently replay exact. The C2 address census pairs all
+151 sites with the scheduled tuples; 115 match. At the common receiver
+key `E600`, 60 of 75 stable sites match; no single threshold can exceed
+63/75 with those cursor keys held fixed. Pursue the actual word/tag
+address paths, not a global receiver-key adjustment.
+[Strict private replay](../.analysis/ecl-run-g276/ecl-tagged-pop-36-strict.log) ·
+[Receiver-key bound](../.analysis/ecl-run-g276/ecl-tagged-pop-36-key-bound.log).
+
+The same warm object keeps full normalized Run parity in the real Enemy
+Frame link **with** sine retention, and Frame still replays exact. Both
+unretained caller families instead emit an incoming-aligned **7,093 B**
+Run with a `0x13C` frame, so the 36-byte result is not a canonical
+alignment or acceptance result. [Warm caller controls](../.analysis/ecl-run-g276/ecl-tagged-pop-real-caller-relinks.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
