@@ -166,6 +166,36 @@ to replace the maintained member. No source or ledger change.
 [Sized transfers](../.analysis/ecl-run-g276/stack-transfer-width.log) ·
 [ABI control](../.analysis/ecl-run-g276/interpreter-stdcall-roles.log).
 
+## Explicit inline boundaries reproduce the same ECL Run under `/Ob1`
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The oversized `/Ob1`
+control can be attributed to real call boundaries: it leaves **32 calls
+to the function-local `WordTransfer` constructor** and one to
+`GetFloatArg1Ptr`. Once the argument helper is explicitly inline, only
+those 32 constructor calls remain (9,469 B, 212 fields). Simply spelling
+`inline` on the local constructor does not remove them. Defining the same
+record at namespace scope does, with ordinary `inline` on `Pop` and
+`GetFloatArg1Ptr`; forcing the local constructor inline is an equivalent
+control. A plain payload `memcpy` removes the constructor calls too, but
+does not preserve publication layout.
+[Call identity census](../.analysis/ecl-run-g276/ecl-inline-call-census-followup.log) ·
+[Ordinary inline controls](../.analysis/ecl-run-g276/ecl-inline-scope-plain.log).
+
+These aligned builds have **complete Run parity**, not just the same
+residual count, with the 7,453 B best diagnostic. The separate-buffer
+Push variant also retains its prior full comparison inventory. The 74 B
+standalone Push and 31 B private-EAX StopAsyncContexts replay exactly in
+the retained contexts. Under `/OPT:REF`, `/Ob1` preserves the real opcode-21
+call without publicly rooting StopAsyncContexts or marking it noinline.
+It does not recover alignment without math retention. The real Enemy Frame
+likewise stays exact in both links, with Run locally aligned only in the
+sine-retained link. This separates inlining policy from the remaining SIB
+and publisher differences; it is not evidence to change the canonical
+compiler profile.
+[Complete owner parity](../.analysis/ecl-run-g276/ecl-inline-owner-parity.log) ·
+[Release reachability](../.analysis/ecl-run-g276/ecl-inline-retention.log) ·
+[Real Enemy Frame](../.analysis/ecl-run-g276/ecl-inline-frame-context.log).
+
 ## Splitting ECL helpers across LTCG objects leaves Run unchanged
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. Moving the real Push/Pop,
