@@ -75,6 +75,9 @@ explains why restoring 66 by itself can move 61's push to 67. Keep the
 42/54/61 push entries distinct. [Both 73 true branches follow late tail
 selection](KNOWLEDGE_BASE.md#ecl-opcode-73-follows-the-surviving-comparison-tail):
 work on the 66/68/70 publisher group before changing 73's operands or test.
+[Native-width stack addresses](KNOWLEDGE_BASE.md#native-width-stack-addresses-can-retarget-opcode-73-without-setcc)
+recover the 73 → 72 true edges without `SETcc`, but in a shifted owner
+where 66's zero and 72's push still use the wrong paths.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)

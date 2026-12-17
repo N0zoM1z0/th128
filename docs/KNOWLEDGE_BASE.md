@@ -50,6 +50,36 @@ ECX. It also shortens 61's arm to 138 B and moves tables and bindings. It confir
 coupling but does not reproduce the target's float arms or improve the
 positioned owner. [Constant-publication controls](../.analysis/ecl-run-g276/ecl-predicate-constant-publish.log).
 
+## Native-width stack addresses can retarget opcode 73 without SETcc
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main` rotation-root
+links. Forming tag and payload addresses as i386-width unsigned byte
+addresses, rather than pointer addition, still replays standalone Push
+(**74 B / no fields**) and Pop (**83 B / `__ftol2_sse`**) exactly. The
+separate cases for Pop's tag and word, the Push control, and the variant
+based on `offsetof(EclRunStack, data)` all shift Run. Using the backing
+array's address for both methods and their three separate publishers
+(`native-stack-flat.all`) gets **105 of 147** paired SIB sites, versus
+103 for buffer Push and 36 for the positioned baseline on that same
+subset. It is **7,565 B**, with only **29 of 180** bindings positioned.
+[Leaf and extent replay](../.analysis/ecl-run-g276/ecl-stack-native-address-followup.log) ·
+[Common-site census](../.analysis/ecl-run-g276/ecl-stack-native-address-sites.log).
+
+The strongest routing result needs both members plus only one of the
+three publishers (50, 54 or 59). Each of these variants emits the same
+**7,501 B** normalized owner and bindings. In all three, both 73 true
+edges land on 72's `mov ecx,1`, without introducing `SETcc` in the float
+arms. The C2 trace of the full backing-array form confirms the same
+late relocation from 73 to 72; 66/68/70's split tag/word order now keeps
+its local zero in 66 instead of sharing 72/73. This still gives 66 a
+separate zero exit into 67 and 72 a publisher in 59, not the target's
+60 → 61 and 72 → 54 routes. Reusing generic Push in 50 restores 50 → 42
+in the full backing-array form but sends the 73 label back to 70.
+Keep these as shifted controls; no maintained source or exact row changed.
+[Routing and owner parity](../.analysis/ecl-run-g276/ecl-stack-native-publisher-parity.log) ·
+[C2 label trace](../.analysis/ecl-run-g276/ecl-stack-native-73-label.log) ·
+[Generic and memcpy controls](../.analysis/ecl-run-g276/ecl-stack-native-address-copy.log).
+
 ## Splitting Push's buffer and cursor changes unchanged ECL reads
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private rotation-root
