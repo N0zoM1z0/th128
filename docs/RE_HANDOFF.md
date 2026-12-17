@@ -93,8 +93,10 @@ changes which Push tails match before emission even when all 151 emitted
 SIB orders stay the same. [Computing one Pop address from its cursor update](KNOWLEDGE_BASE.md#consuming-one-pop-cell-into-its-address-is-not-additive-with-consuming-both)
 gives the strongest paired SIB result but still moves the Push heads.
 [The 7,469 B shifted control](KNOWLEDGE_BASE.md#the-word-side-pop-control-can-keep-the-exact-integer-getter-and-float-math-spans)
-restores the value getter and the three unary math paths into opcode 44;
-the extra 60 head still prevents full placement. The
+restores the value getter and the three unary math paths into opcode 44.
+[The 61 GOPT trace](KNOWLEDGE_BASE.md#gopt-can-sink-opcode-61s-predicate-through-the-capacity-test)
+separates its correct extent from the sunk predicate and shows why fixing
+its store order can move the extra publish head into 63 instead. The
 [integer lvalue dependency](KNOWLEDGE_BASE.md#the-integer-lvalue-sum-is-regrouped-in-gopt-before-optfuncexpr)
 regroups its local address in GOPT; generic-index specialization is neutral
 for Run and is not evidence to rename the maintained source signature.

@@ -222,6 +222,35 @@ only 60's publisher moves or recreates the unwanted head. Keep the
 [Site census](../.analysis/ecl-run-g276/ecl-float-result-tail-sites.log) ·
 [Predicate junctions](../.analysis/ecl-run-g276/ecl-comparison-result-junction.log).
 
+### GOPT can sink opcode 61's predicate through the capacity test
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. In the 7,469 B
+word-side control, 61 has its target **191 B** extent but not its target
+schedule: GOPT moves the inequality and its result past the bounds
+check, into the tag/payload publication. The emitted `SETNE` moves from
+target `+0xB6C` to `+0xB97`. Capturing the payload before the check, using a
+record, and returning a checked status leave the same Run. A generic
+value publisher for 61/60/62/64 instead keeps the predicate before the
+check but merges 61 into 54. It restores **7,453 B** and both table
+locations, not placement: only **89/180** fields and **36/64** destinations
+are positioned. [C2 order proof](../.analysis/ecl-run-g276/ecl-result-order-proof.log) ·
+[Controlled parity](../.analysis/ecl-run-g276/ecl-ne-contour-parity.log).
+
+Binding the real stack destination at 61 in the generic-publisher
+control restores its full head and **both target store encodings**. The
+predicate compare is before the bounds test, though `SETNE` is still
+scheduled after the cursor load and LEA. The partial head now survives
+in 63. Binding the same publisher at 63 recovers its **138 B** arm and
+its branch to **61 at `+0xB6F`**, with **22/22** comparable write SIBs,
+but it shortens 72 and shifts Run to **7,429 B**. Adding the 60 and 72
+publisher changes can recover 72's extent again but restores 60's extra
+head. These shapes preserve the four rebased float spans and exact
+Push, Pop and GetIntArg; none improves the fully positioned control.
+[Bound-head layout](../.analysis/ecl-run-g276/ecl-ne-mixed-sink-layout.log) ·
+[63 and 72 controls](../.analysis/ecl-run-g276/ecl-comp-publication-plateau.log) ·
+[Common SIBs](../.analysis/ecl-run-g276/ecl-ne-bound-common-sites.log) ·
+[Float spans](../.analysis/ecl-run-g276/ecl-ne-bound-float-proof.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
