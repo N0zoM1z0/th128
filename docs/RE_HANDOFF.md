@@ -16,9 +16,10 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-Preserve the existing edit to `probes/ecl-vm-run-context.cpp` and untracked
-`src/` and `probes/` drafts. The maintained ECL caller is
-`probes/ecl-run-caller-context.cpp`; do not apply an old transfer patch.
+Preserve the existing edit to `probes/ecl-vm-run-context.cpp` and the
+untracked `src/` and `probes/` drafts. These are local work, not committed
+handoff inputs. The maintained ECL caller is `probes/ecl-run-caller-context.cpp`;
+do not apply the old transfer patch.
 Use the [game-local Wine prefix and Ghidra project](SHARED_TOOLS.md).
 Run heavy work serially; stage explicit paths and distinguish local commits
 from remote state.
@@ -35,16 +36,26 @@ probe patch. Start by checking its current receipt and full comparison:
 scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-The current **7,141 B** contribution still fails the extent check. Resolve
-local alignment in the real caller context and keep the 42, 54 and 61 push
-families distinct. The [best-positioned private probe](KNOWLEDGE_BASE.md#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables)
-uses an extra caller and positions all **180 fields** and **64 DWORD
-entries**. Its remaining differences are 115 SIB bytes and local branch
-routes (67/69/71, 66/68/70, and 73). A destination reference fixes one
-integer route at a time; pairing them moves the suffix. The real caller
-still gives inherited alignment. The maintained
-[opcode 92 operand reuse](KNOWLEDGE_BASE.md#reusing-opcode-92s-decoded-pair-fixes-six-stack-layouts)
-passes all 31 scoped exact consumers.
+The maintained **7,141 B** contribution fails the extent check; Run
+inherits alignment (`0x12C` frame) instead of aligning itself. The only
+maintained source delta from the recent pass is [opcode 92 operand reuse](KNOWLEDGE_BASE.md#reusing-opcode-92s-decoded-pair-fixes-six-stack-layouts)
+(`54e0d72`); all 31 scoped exact consumers passed. The broader
+[real-caller experiments](KNOWLEDGE_BASE.md#the-six-scheduler-call-sites-do-not-move-alignment-into-run)
+do not explain the target frame. Do not add a caller to fix it.
+
+For local byte work, start from `build/wip/ecl-run-g276/eq-transfer-copy-after-check-direct`
+([source and findings](KNOWLEDGE_BASE.md#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables)).
+This **diagnostic** link adds a caller and positions all 180 fields and both
+switch tables. The remaining differences are 115 SIB bytes and 11 local
+branches (67/69/71, 66/68/70, and 73). Keep 42, 54 and 61's push tails
+separate. A destination reference fixes one integer branch at a time;
+combining them moves the suffix. Use the [local resume note](../.analysis/ecl-run-g276/resume.md)
+for the retained controls. To recreate and inventory the diagnostic build:
+
+```bash
+scripts/repo-python .analysis/ecl-run-g276/equality-word-transfer.py eq-transfer-copy-after-check-direct
+scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py
+```
 
 ## ANM Update: exact
 
@@ -93,8 +104,10 @@ not the older normal-COFF trial.
 **Never use `git clean -fdx`.** Preserve `resources/th128.exe`, `.tools/`,
 `ghidra-project/`, source drafts, and useful `.analysis/` notes and scripts.
 Canonical `build/match-linked/` and `build/match/` products are caches, not
-the ledger. Rebuild a missing product from its recipe, not from another
-game's prefix or a private variant. Closed ROI binaries, bulk private
-replay outputs, and superseded raw tuple dumps have been pruned under
-`build/wip/`. The current ANM proof baselines and small reproducible controls
-are retained locally; no build or private evidence is carried by Git.
+the ledger. Rebuild a missing canonical product from its recipe, not from
+another game's prefix or a private variant. `build/wip/` retains the active
+ECL controls and the ANM final proof inputs; superseded experiment binaries,
+old replay images and duplicate debugger relinks were removed. `.analysis/`
+retains the source variants, scripts and compact logs. Old links to raw dumps
+are provenance, not prerequisites. Git does not carry the ignored private
+evidence or drafts; use the same workspace if handing them to another agent.

@@ -14,6 +14,10 @@ those scratch outputs have been pruned. The [handoff](RE_HANDOFF.md#storage-and-
 covers current controls and how to rebuild a selected canonical context.
 Private evidence is not tracked in Git.
 
+**Current entry points:** [ECL Run frontier and handoff](RE_HANDOFF.md#next-roi-frontier-ecl-run),
+[ECL's positioned diagnostic](#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables),
+[ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
+
 ## The player volume loop uses the shared motion owner
 
 TH128 JP v1.00a / VC10 RTM `/GL`: the 2,000-volume loop in
@@ -4611,7 +4615,19 @@ the canonical link on the theory that it merely lacks visible callers.
 [Single-root trace](../.analysis/ecl-g30/caller-c2.log) ·
 [Owner parity](../.analysis/ecl-g30/six-caller-c2-parity.log).
 
-**Most of the current runner alignment score comes from scalar easing.**
+A later Enemy Extension warm relink verifies why the emitted-call count is
+insufficient. `CgAddCallEdge` sees three real callers, but it receives
+index `-1` for `FinishEnemyFrameDeath` and `RetireActorsInBox` and drops
+those edges. The admitted dialog caller has weight five, like the
+scheduler→Run edge. Both Run and the 155 B scheduler inherit alignment in
+this link. The maintained Run is 7,141 B here; the fully positioned private
+source is 7,097 B without the extra caller. `UpdateBossesAfterDialog` stays
+exact (374 B / 12 fields) in both receipt-bound relinks. This does not
+supersede the broader six-site control above.
+[Edge census](../.analysis/ecl-run-g276/extension-scheduler-edge-census.log) ·
+[Scoped comparison](../.analysis/ecl-run-g276/extension-scheduler-context.log).
+
+**Most of the runner alignment score in that historical link comes from scalar easing.**
 In the real-caller VC10 RTM `/GL` link, `CgComputeAccumWeight` adds each
 callee's accumulated score times the edge weight, then adds the caller's
 local score (or subtracts one if the local score is zero). The three
@@ -18455,15 +18471,19 @@ script push. Ordinary `inline` changed no code. A typed by-value template
 remained out of line (6,773B); forcing that typed form produced 7,797B and
 changed the target's raw-word float-copy structure. Those variants were
 rejected. Keeping the existing word-copy API as a forced-inline primitive
-produces the current 7,141B owner and the correct direct-call inventory except
-for the one folded spawn. It preserves the single capacity check before the
-tag/value pair; adding another guard would change the target stack behavior.
+produced a 7,141B owner with one folded spawn in that checkpoint. The
+maintained link later restored the third spawn call: the inventory now
+has 180 fields, but their offsets still disagree and the extent gate
+rejects the owner. The force-inline primitive
+preserves the single capacity check before the tag/value pair; adding
+another guard would change the target stack behavior.
 Private snapshots/logs use the `ecl-main-large-{inline-push,typed-values,
 typed-inline,forceinline-push}` prefixes.
 
 The target aligns the context runner itself (`and esp,-8`, frame `0x130`)
-and leaves the 163B RunAllContexts caller unaligned. The current compiler
-hoists alignment into the caller; its runner uses frame `0x134`. A separate
+and leaves the 163B RunAllContexts caller unaligned. In that experiment
+VC10 hoisted alignment into the caller and Run used frame `0x134`; the
+maintained link now uses an inherited `0x12C` frame. A separate
 real scheduling TU and a noinline runner annotation did not change this.
 The partition trial was not retained; its source is
 `.analysis/EclVmScheduling-rejected-partition.cpp`. The minimal real caller
@@ -18481,7 +18501,8 @@ rotation 81/94B, scalar step 355/332B, reset 52/52B and easing 736/728B.
 Equal lengths of support owners add no exact credit. Source/mirror receipts
 and PDB ownership stay distinct from the primary-runner exact lane. In total,
 105 ANM exact owners plus the existing 150B ECL getter passed this work's
-current-input comparisons; both large interpreter owners remain frontiers.
+then-current comparisons; both interpreters were frontiers at that
+checkpoint. ANM Update is now exact; ECL Run remains a frontier.
 
 ## ECL caller and in-place rotation evidence (2026-12-01)
 
