@@ -60,7 +60,9 @@ are discarded; do not infer early graph membership from entry xrefs alone.
 [Explicit `/Ob1` inlining](KNOWLEDGE_BASE.md#explicit-inline-boundaries-reproduce-the-same-ecl-run-under-ob1)
 also reproduces the same positioned body and remaining differences.
 [A shared stack declaration](KNOWLEDGE_BASE.md#one-th128-stack-type-can-supply-all-eight-exact-stack-leaves)
-replays all eight stack leaves, but is also neutral for Run. Adding the
+replays all eight stack leaves, but is also neutral for Run. When testing
+split typed readers, keep a [real generic float Pop](KNOWLEDGE_BASE.md#one-generic-float-pop-preserves-the-full-standalone-conversion-body)
+so LTCG does not specialize away the standalone conversion. Adding the
 [manager Calc path into Enemy Frame](KNOWLEDGE_BASE.md#both-real-enemy-frame-call-paths-leave-ecl-run-alignment-unchanged)
 or moving the 94 B rotation provider into a separate object still does not
 replace math retention. The direct `sinf`/`sqrtf`/`cosf` spelling with

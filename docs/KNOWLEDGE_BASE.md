@@ -277,6 +277,37 @@ canonical caller, profile and float expressions unchanged.
 [Object order](../.analysis/ecl-run-g276/ecl-real-rotation-order.log) ·
 [Direct float calls](../.analysis/ecl-run-g276/ecl-real-float-residuals.log).
 
+## One generic float Pop preserves the full standalone conversion body
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Separating the
+inlined typed readers from generic `Pop` lets LTCG remove the standalone
+int-to-float conversion: the privately emitted Pop shrinks from **83 B to
+66 B**, retaining only raw and float-to-int paths. Leaving just the real
+opcode **45** ('f' destination) on the generic path restores all **83 B
+and the `__ftol2_sse` field**. Leaving opcode **43** ('i' destination)
+generic instead does not. These two controls have **identical full Run
+bytes after relocation normalization**, all 180 fields and both tables.
+Both differ from the fully split reader by the same one SIB byte in
+opcode 58. Thus identical emitted Run does not establish identical Pop
+specialization; the compiler still sees the inlined generic float call.
+Run is **7,573 B**, so this does not change the positioned baseline.
+[Leaf disassembly](../.analysis/ecl-run-g276/ecl-typed-pop-leaf.log) ·
+[Run and leaf checks](../.analysis/ecl-run-g276/ecl-typed-pop-leaf-run-parity.log).
+
+Ordinary typed adapters in this profile can stay out of line: the single
+Pop adapter pair adds **61** calls, and reference Push adapters add **26**.
+Force-inlining removes those calls, but the reference-Push variant still
+moves two case destinations and positions only **174/180** fields. A
+force-inlined two-operand Pop adapter can keep 7,453 B while moving a
+comparison push head from 61 to 63 and exposing `LEA` cursors where the
+target uses `ADD`. Output records and returning the pair also regress
+placement. Separately, using explicit unsigned word arithmetic followed
+by conversion back to the VM's signed word in 50/52/54/78/84 preserves
+the entire normalized 7,453 B baseline, including its 140 residual bytes.
+[Typed-call census](../.analysis/ecl-run-g276/ecl-typed-operand-api-calls.log) ·
+[Placement](../.analysis/ecl-run-g276/ecl-typed-operand-api-placement.log) ·
+[Arithmetic parity](../.analysis/ecl-run-g276/ecl-arithmetic-word-width.log).
+
 ## Explicit inline boundaries reproduce the same ECL Run under `/Ob1`
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`. The oversized `/Ob1`
