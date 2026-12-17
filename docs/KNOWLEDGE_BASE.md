@@ -15,8 +15,59 @@ covers current controls and how to rebuild a selected canonical context.
 Private evidence is not tracked in Git.
 
 **Current entry points:** [ECL Run frontier and handoff](RE_HANDOFF.md#next-roi-frontier-ecl-run),
-[ECL's positioned diagnostic](#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables),
+[late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
+
+## Rooting the in-place rotation reproduces ECL Run's local frame
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`): keep
+`EclRunCallerProbe` as the entry and explicitly retain the existing in-place
+`EclRotateInPlaceProbe` in a private link. No second caller of `Run` is
+needed to reproduce its `AND ESP,-8` and `0x130` frame. The rotation at
+`0x0046A790` has two attested call sites, Enemy Calc (`0x00416866`) and Run
+(`0x0046FA4E`); Run itself still has only the scheduler call (`0x0046FE52`).
+[Target xrefs](../.analysis/ecl-run-g276/rotate-target-xrefs.txt) ·
+[Paired roots](../.analysis/ecl-run-g276/scheduler-root.log).
+
+The early alignment graph is not the last word: with the positioned source,
+both the scheduler-root and rotation-root controls mark the same weight-five
+incoming edge `0x4` before emission. Only the rotation-root path subsequently
+copies node bit `0x80000` from the inline `sin(float)` wrapper to Run in C2
+`PropagateFlags` (store at RVA `0x5F2A1`). Both still arrive at
+`StkSetStackAlignment` with value 8. The rotation-root Run emits the local
+frame; the scheduler-root Run inherits alignment and is 7,097 B. The
+read-only trace reproduces the full Run bytes, fields and tables and the
+scheduler bytes of the respective untraced links.
+[C2 flag writes](../.analysis/ecl-run-g276/scheduler-root-flags.log).
+
+The rotation-root link retains the scheduler's EDI receiver and 163 B,
+but the scheduler itself still aligns unlike the target. Run has **7,453 B,
+180/180 fields, and both tables positioned**. Its **115 SIB bytes and 11
+branch instructions** are identical residuals to the prior added-caller
+control, which is no longer needed for these experiments. The real Enemy
+Frame entry alone, with the same private Run source, still gives a 155 B
+scheduler and incoming-aligned 7,097 B Run. Calling the double unary overloads
+explicitly does not restore local alignment in the maintained entry family.
+This isolates a compiler mechanism, not the original link recipe; no
+maintained source, manifest or exact row changed.
+[Full residuals](../.analysis/ecl-run-g276/positioned-rotate-root.residuals.log) ·
+[Enemy Frame control](../.analysis/ecl-run-g276/positioned-enemy-frame.log) ·
+[Unary overloads](../.analysis/ecl-run-g276/unary-math-overloads.log).
+
+Changing Pop to a cell union, unsigned word access, or a direct tag test
+leaves the 143 residual bytes unchanged. A view object or checked-cursor
+snapshot changes the earlier arithmetic extents. Adjacent-game-inspired
+comparison templates likewise lose field and table placement. The late
+integer bool publisher keeps every field and table position but changes no
+wrong exit; its two corrected opcode-50 addressing bytes trade against three
+new SIB differences in 61/62/64. Removing the 60/62/64 owner references with
+the corrected 67/69/71 exits can recover 7,453 B, but 64 then grows from
+139 to 165 B and only 92 fields stay in position.
+[Stack storage](../.analysis/ecl-run-g276/stack-cells.log) ·
+[Cursor checks](../.analysis/ecl-run-g276/stack-cursor-checks.log) ·
+[Operation templates](../.analysis/ecl-run-g276/operation-owners.log) ·
+[Publisher residuals](../.analysis/ecl-run-g276/values-transfer.lateint-direct.residuals.log) ·
+[Reference balance](../.analysis/ecl-run-g276/predicate-reference-balance.log).
 
 ## The player volume loop uses the shared motion owner
 

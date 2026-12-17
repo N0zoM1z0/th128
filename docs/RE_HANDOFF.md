@@ -43,18 +43,23 @@ maintained source delta from the recent pass is [opcode 92 operand reuse](KNOWLE
 [real-caller experiments](KNOWLEDGE_BASE.md#the-six-scheduler-call-sites-do-not-move-alignment-into-run)
 do not explain the target frame. Do not add a caller to fix it.
 
-For local byte work, start from `build/wip/ecl-run-g276/eq-transfer-copy-after-check-direct`
-([source and findings](KNOWLEDGE_BASE.md#copying-opcode-59s-word-after-the-capacity-check-positions-both-tables)).
-This **diagnostic** link adds a caller and positions all 180 fields and both
-switch tables. The remaining differences are 115 SIB bytes and 11 local
-branches (67/69/71, 66/68/70, and 73). Keep 42, 54 and 61's push tails
-separate. A destination reference fixes one integer branch at a time;
-combining them moves the suffix. Use the [local resume note](../.analysis/ecl-run-g276/resume.md)
-for the retained controls. To recreate and inventory the diagnostic build:
+For local byte work, use `build/wip/ecl-run-g276/positioned-rotate-root`.
+It keeps the scheduler entry family and roots the existing in-place rotation
+probe; no extra caller of Run is needed. [The late C2 trace](KNOWLEDGE_BASE.md#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame)
+shows `sin(float)` propagating the local-alignment flag into Run after the
+early edge decision. This is a diagnostic link, not the canonical recipe.
+It positions all 180 fields and both tables at 7,453 B. The remaining
+143 bytes are 115 SIB bytes and 11 local branches (67/69/71, 66/68/70,
+and 73). Keep 42, 54 and 61's push tails separate. Combining the integer
+reference fixes moves the float suffix. See the
+[local resume note](../.analysis/ecl-run-g276/resume.md).
+To relink and inventory the diagnostic:
 
 ```bash
-scripts/repo-python .analysis/ecl-run-g276/equality-word-transfer.py eq-transfer-copy-after-check-direct
-scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py
+test -f build/wip/ecl-run-g276/eq-transfer-copy-after-check-direct/source.ltcg.obj || \
+  scripts/repo-python .analysis/ecl-run-g276/equality-word-transfer.py eq-transfer-copy-after-check-direct
+scripts/repo-python .analysis/ecl-run-g276/scheduler-root.py --rotate-root-only
+scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py positioned-rotate-root
 ```
 
 ## ANM Update: exact
