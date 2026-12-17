@@ -39,8 +39,12 @@ reproduces **6,204 B / 322 fields / 267 positioned / 34 table entries** via
 the current `CreateVmByScript` declaration. It shifts other owners and is
 not a canonical replacement. Opcode `0x15` is 397/399 B there; capturing
 its stage is neutral to placement, and putting the ranked route first
-loses placement. Start from the first differing ranked-route branch and
-keep the early replay call. [Layout and trace evidence](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call).
+loses placement. The first non-branch divergence after the
+[206-byte prefix](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call)
+is the [clear-count check and update](KNOWLEDGE_BASE.md#gopt-folds-the-dialogue-clear-count-check-into-an-increment-temporary).
+Deferring its mutable address restores the memory comparison but reuses
+replay-mode's one in an `ADD` instead of the target `LEA` / memory `INC`.
+Preserve the early replay call and the target's ranked `IDIV`.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script

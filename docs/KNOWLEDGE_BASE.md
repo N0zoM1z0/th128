@@ -37889,6 +37889,31 @@ Keep the maintained source and reuse the cold objects for warm trials.
 [Menu control](../.analysis/gui-dialog-g276/frontier-resume-menu.log) ·
 [Result controls](../.analysis/gui-dialog-g276/frontier-resume-result.log).
 
+### GOPT folds the dialogue clear-count check into an increment temporary
+
+JP 1.00a / VC10 RTM `/GL`, `gui-dialog-execute-script`, opcode `0x15`.
+Both stock menu-tail counters enter GOPT comparing memory but leave it
+using a shared scalar for the check and increment. The encoder emits
+`CMP reg`, then `INC reg` and a store. The target at `0x00424633` and
+`0x004247B9` instead compares the indexed memory directly, materializes its
+address in EAX before the guard, and increments `[EAX]` only below 99,999.
+[Attested target](../.analysis/gui-dialog-g276/frontier-clear-counter-target.txt) ·
+[C2 and emitted roles](../.analysis/gui-dialog-g276/frontier-clear-counter-proof.log).
+
+Deferring the mutable reference until after the comparison keeps the
+memory checks through GOPT. It still does not reproduce the target:
+C2 keeps **one in EDX** for both the earlier replay-mode test and the
+indexed memory `ADD`, without the intervening `LEA`. That private link
+regresses to **6,208 B / 227 positioned fields**, versus the menu-tail
+control's **6,204 B / 267**. Row/unsigned views, increment/check helpers,
+and inverted replay guards do not recover the target address/update
+pair. Capturing the rank-bonus quotient also replaces the target's `IDIV`
+with a multiply sequence. The warm traces reproduced each candidate's
+complete bytes, all fields and all four tables; neither is exact.
+[Counter shapes](../.analysis/gui-dialog-g276/frontier-clear-counter-windows.log) ·
+[Replay guard controls](../.analysis/gui-dialog-g276/frontier-counter-replay-guards.log) ·
+[Rank arithmetic controls](../.analysis/gui-dialog-g276/frontier-rank-bonus.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the
