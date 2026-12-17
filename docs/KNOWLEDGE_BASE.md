@@ -106,6 +106,22 @@ all bytes, 180 bindings and both tables of their untraced candidates.
 [Tag controls](../.analysis/ecl-run-g276/float-tag-publication.log) ·
 [61 restoration controls](../.analysis/ecl-run-g276/restore-61-ownership.log).
 
+The change is already visible at **`OptFuncExpr`**, before address-mode
+formation. Adding the other two integer bindings lowers 66's tag cursor
+key from `0x0F80` to `0x0700` across receiver `0x0E00`; 66's payload key
+stays `0x5461`. With the additional destination binding in 66, its two
+addresses use a **case-local copy of the same receiver**, keyed `0x4D80`.
+The cursor keys `0xFA40` and `0x5081` then sort first. Meanwhile 61's
+payload cursor wraps from `0x0101` to `0xFD20` against its unchanged receiver
+key; the tags at 54 and 61 do not change. The trace follows each address
+ADD into the folded memory operand and the allocated registers. Hoisting
+one real destination across a comparison family or splitting the existing
+tag/word append helpers did not recover the target placement. The keys
+explain why the aliases can interact; they are not source-tuning targets.
+[Key and receiver-copy trace](../.analysis/ecl-run-g276/compare-publish-key-proof.log) ·
+[Trace parity](../.analysis/ecl-run-g276/compare-publish-key-parity.log) ·
+[Append controls](../.analysis/ecl-run-g276/stack-publish-primitives.log).
+
 The typed-result, sized-transfer and returned-operand controls do not
 improve the positioned owner. A separate free-function `__stdcall` ABI
 control recovers `RET 4` and all placements with either parameter order,
@@ -144,7 +160,12 @@ paths set `_sinf`'s local bit `0x80000` in `CgFinalDoubleAlignDecision`
 (store at RVA `0x17CD2A`). `PropagateFlags` then carries it through
 `_sinf → sin(float) → Run`, without removing the marked scheduler edge.
 Explicit float calls in Run or overload changes in the rotation provider
-are not sufficient on their own.
+are not sufficient on their own. Regular named `__stdcall` wrappers,
+including separate `/GL` and normal COFF definitions used by Run and
+rotation, leave the public wrappers at 21 B and Run incoming-aligned.
+External linkage alone is not equivalent to retention.
+[No-root `/GL` wrappers](../.analysis/ecl-run-g276/math-owner-retention.log) ·
+[Normal COFF wrappers](../.analysis/ecl-run-g276/math-coff-owner.log) ·
 [Flag watch](../.analysis/ecl-run-g276/sine-flag-watch.log) ·
 [Propagation and full trace parity](../.analysis/ecl-run-g276/rotate-align-math-graph.log) ·
 [Actual math-user controls](../.analysis/ecl-run-g276/rotate-align-real-math-users.log).
