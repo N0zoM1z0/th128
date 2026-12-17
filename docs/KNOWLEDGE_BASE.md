@@ -37914,6 +37914,41 @@ complete bytes, all fields and all four tables; neither is exact.
 [Replay guard controls](../.analysis/gui-dialog-g276/frontier-counter-replay-guards.log) ·
 [Rank arithmetic controls](../.analysis/gui-dialog-g276/frontier-rank-bonus.log).
 
+### A rank-only counter change positions 14 more dialogue fields
+
+JP 1.00a / VC10 RTM `/GL`, `gui-dialog-execute-script`, private menu-tail
+link. Deferring the ranked-path counter address while leaving stage 16
+alone keeps **6,204 B / 322 fields**, moves **14 more fields** into place
+without losing any (**267 → 281**), and positions **37/44** destinations.
+The ranked continuation after its update and both BGM arms regain target
+offsets, but the ranked counter still uses indexed `ADD` and the latch
+lands two bytes late. The strict linked-field comparison rejects it.
+[Lane isolation](../.analysis/gui-dialog-g276/result-lane-isolation.log) ·
+[Absolute field positions](../.analysis/gui-dialog-g276/result-lane-positioned-windows.log).
+
+Using a one-case replay `switch` and a separate byte address on stage 16
+emits the target's memory comparison at `+0x1443` and prevents the
+replay-test constant from becoming the update operand. It still uses an
+indexed `INC` without the target `LEA`; paired with the ranked-only change,
+this **6,204 B / 278 positioned** control instead puts the latch exactly
+at `+0x16CE`. It has **23 nonoverlapping complete diagnostic spans** at
+their target offsets (**1,962 B** with all local and external bindings
+checked), versus zero such spans in the prior menu-tail link. The
+factory remains **360/364 B** and the menu wrapper **16/181 B** in both
+private links, so neither replaces the canonical graph. No source or exact-ledger
+change. [Complete-span and peer audit](../.analysis/gui-dialog-g276/result-lane-acceptance.log) ·
+[Tail stream](../.analysis/gui-dialog-g276/result-lane-tail-stream.log).
+
+The two controls isolate a layout tradeoff: `0x16/0x1B` are positioned in
+the 281-field version, and one byte early in the raw-latch version. In the
+281-field version, spelling `0x1D`'s double-doubling directly restores its
+24 B extent and `0x1E`'s entry, but the flag update uses EDX instead of EAX,
+and the factory call remains one byte early. Staging font/color in
+`0x11` did not improve its 147 ordinary differences (all 53 fields already
+positioned there). Keep both real clause sequences for more focused work.
+[Tail controls](../.analysis/gui-dialog-g276/result-lane-tail-controls.log) ·
+[Rich-text controls](../.analysis/gui-dialog-g276/result-lane-rich-proof.log).
+
 ### The factory has 129 direct calls and no literal pointer
 
 JP 1.00a `AnmResource::CreateVm` (`0x004670B0`): a raw rel32 search in the

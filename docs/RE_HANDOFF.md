@@ -34,12 +34,14 @@ The refreshed `build/match-linked/GuiDialogRegistered` receipt is current;
 strict replay rejects the **6,208 B** contribution. It emits 322 fields,
 with 143 positioned, and 15/44 positioned table entries.
 
-Re-use those objects for private relinks. The prior menu-factory diagnostic
-reproduces **6,204 B / 322 fields / 267 positioned / 34 table entries** via
-the current `CreateVmByScript` declaration. It shifts other owners and is
-not a canonical replacement. Opcode `0x15` is 397/399 B there; capturing
-its stage is neutral to placement, and putting the ranked route first
-loses placement. The first non-branch divergence after the
+Reuse those objects for private relinks. The menu-factory baseline has
+**6,204 B / 322 fields / 267 positioned / 34 table entries**. Deferring the
+ranked-path counter address alone raises that to **281 fields / 37 table
+entries**; a related stage-16 switch guard instead gets **278 fields** and
+the exact raw latch at `+0x16CE`, with **23** complete positioned spans.
+[Paired lane evidence](KNOWLEDGE_BASE.md#a-rank-only-counter-change-positions-14-more-dialogue-fields).
+Neither private build preserves the factory and menu peer contributions.
+Opcode `0x15` is still 397/399 B. The first non-branch divergence after the
 [206-byte prefix](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call)
 is the [clear-count check and update](KNOWLEDGE_BASE.md#gopt-folds-the-dialogue-clear-count-check-into-an-increment-temporary).
 Deferring its mutable address restores the memory comparison but reuses
@@ -49,6 +51,7 @@ Preserve the early replay call and the target's ranked `IDIV`.
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
 scripts/repo-python .analysis/gui-dialog-g195/measure.py
+scripts/repo-python .analysis/gui-dialog-g276/result-lane-variants.py result-lane-rank.late
 ```
 
 ## Parked frontier: ECL Run
