@@ -69,8 +69,10 @@ shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
 rules out a single receiver threshold with the observed cursor keys held
 fixed. Changing both Pop addresses moves many SIBs but disrupts publisher
-layout. Compare the read lifetimes and push boundaries, not hash-tuning
-locals. To recreate the tighter variant:
+layout. [Separating Push's buffer and cursor](KNOWLEDGE_BASE.md#splitting-pushs-buffer-and-cursor-changes-unchanged-ecl-reads)
+fixes all 18 comparable writes in a shifted diagnostic and preserves the
+standalone Push. Combining the Push and Pop changes loses address parity;
+use the shifted diagnostic separately. To recreate the tighter variant:
 
 ```bash
 scripts/repo-python .analysis/ecl-run-g276/rotate-root-variants.py cmp-67.dest-ref+cmp-72.published-ref

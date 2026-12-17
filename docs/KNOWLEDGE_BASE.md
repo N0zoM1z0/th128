@@ -43,6 +43,34 @@ this rules out rewriting the logical OR in isolation as the next step.
 Keep 54 and 61 distinct and resolve the 66/68/70 publication group first.
 [Matcher results and relink parity](../.analysis/ecl-run-g276/predicate-owner-match.log).
 
+## Splitting Push's buffer and cursor changes unchanged ECL reads
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private rotation-root
+control `stack-buffer-push.array`. Forwarding the real byte array and cursor
+by reference into one inline Push implementation leaves the **complete
+74 B standalone Push exact**. It still changes Run's three raw frame-restore
+loads at `+0x7D`, `+0x95` and `+0xAC` from EAX+EBX to the target's EBX+EAX,
+without changing the source of Run or Pop. At `OptFuncExpr` the same three
+address ADD tuples now use receiver symbol `0x0FB8` instead of `0x1038`
+(key wraps from `0x0E00` to `0xEE00`); their cursor keys also change. That
+order persists through folding and allocation. In this control the gain
+comes from changing the inlined write boundary, not from changing reads.
+[Read/key and Push replay proof](../.analysis/ecl-run-g276/buffer-push-key-proof.log) ·
+[Trace parity](../.analysis/ecl-run-g276/buffer-push-address-parity.log).
+
+Of the 147 paired prefix SIB sites, the control gains **80 reads and 18
+writes** and loses 31 reads; all 18 comparable writes have target order.
+Combining the buffer form with the best raw-tag Pop is not additive: on a
+common 145-site subset, the controls separately get 101 and 100 correct,
+but together get 81. The Push-only control is **7,485 B with 29/180
+fields positioned**; opcode 50 no longer joins 42 at its full push and
+other comparison tails move. Changing 42/50 to use a shared publisher,
+or moving the capacity guard outside the buffer helper, does not keep
+both gains and layout. Keep this as a separate diagnostic, not a reason to
+change the exact standalone Push recipe or tune symbol IDs.
+[Paired read/write sites](../.analysis/ecl-run-g276/buffer-view-site-proof.log) ·
+[Publisher controls](../.analysis/ecl-run-g276/buffer-push-tail-routing.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
