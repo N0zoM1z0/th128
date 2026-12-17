@@ -69,13 +69,15 @@ replace math retention. [Joining the actual Scene/ANM sine paths](KNOWLEDGE_BASE
 adds only already-aligned edges, even with the full exact ANM body. The
 direct `sinf`/`sqrtf`/`cosf` spelling with retention adds one SIB mismatch.
 
-The best private link `operand-api-upper+direct-pop+pop+float+forced.cursor`
-positions all 180 fields and both tables at 7,453 B. The strict comparison
-leaves **55 bytes**: 45 SIBs and five integer comparison branches. The
-[cursor and typed-reader proof](KNOWLEDGE_BASE.md#capturing-the-checked-cursor-restores-76-into-42-leaving-55-run-bytes)
-recovers 76 → 42, both sets of float comparison / logical write routes,
-and the physical latch. Focus on the tag/payload stores of 63/65/67/69/71:
-they still merge into 54 instead of 61. In the older all-integer
+The best private link `predicate-suffix-left+zero.unary-value` positions
+all 180 fields and both tables at 7,453 B. The strict comparison leaves
+**46 bytes**: 44 SIBs and **63 → 54** instead of **63 → 61**. The
+[split transfer proof](KNOWLEDGE_BASE.md#splitting-the-integer-operand-transfer-leaves-one-wrong-run-exit)
+recovers 65/67/69/71 → 61 without sacrificing the earlier
+[cursor and typed-reader recoveries](KNOWLEDGE_BASE.md#capturing-the-checked-cursor-restores-76-into-42-leaving-55-run-bytes).
+Focus on the two ordered stores of 63; pulling both reads into the typed
+helper restores its destination but moves a conversion call and splits
+sqrt's float publication. In the older all-integer
 reference control the extra guard/tag block is in **66**, not 64. Its
 [tag-store trace](KNOWLEDGE_BASE.md#opcode-66-retains-the-extra-comparison-push-head)
 explains why restoring 66 by itself can move 61's push to 67. Keep the
@@ -90,7 +92,7 @@ publish in the wrong Push heads and the owner is shifted. The newer
 [checked cursor-write control](KNOWLEDGE_BASE.md#a-checked-cursor-write-separates-the-numeric-and-logical-ecl-publishers)
 recovers both actual publishers and opcode 73's complete 149 B span at
 its target offset. It is 7,473 B: opcode 76 retains a 26 B guard/tag head.
-It is useful as the non-merging comparison for the newer 55-byte control.
+It is useful as the non-merging comparison for the earlier 55-byte control.
 [The opcode-50 trace](KNOWLEDGE_BASE.md#ecl-address-order-can-change-when-an-automatic-symbol-hash-wraps)
 shows why a later expression can change an earlier SIB without changing
 register allocation. The [whole-owner key census](KNOWLEDGE_BASE.md#one-receiver-key-cannot-recover-ecl-stack-address-order)
@@ -115,9 +117,9 @@ use the shifted diagnostic separately. With the scratch source chain in
 place, reproduce the best private comparison with:
 
 ```bash
-scripts/repo-python .analysis/ecl-run-g276/ecl-generic-push-cursor.py upper.cursor
-scripts/repo-python .analysis/ecl-run-g276/ecl-typed-operand-api.py upper+direct-pop+pop+float+forced.cursor
-scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py operand-api-upper+direct-pop+pop+float+forced.cursor
+scripts/repo-python .analysis/ecl-run-g276/ecl-predicate-transfer-owner.py left-reader.suffix
+scripts/repo-python .analysis/ecl-run-g276/ecl-predicate-suffix-closure.py left+zero.unary-value
+scripts/repo-python .analysis/ecl-run-g276/equality-residuals.py predicate-suffix-left+zero.unary-value
 ```
 
 The [local resume note](../.analysis/ecl-run-g276/resume.md) has the control

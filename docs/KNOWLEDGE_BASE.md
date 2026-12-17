@@ -312,6 +312,34 @@ or the interpolation loop. The canonical link's frame provenance is
 still unresolved. [Integer store proof](../.analysis/ecl-run-g276/ecl-cursor-integer-tuple-orders.log) ·
 [Explicit join controls](../.analysis/ecl-run-g276/ecl-integer-comparison-join.log).
 
+### Splitting the integer operand transfer leaves one wrong Run exit
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private `ecl-run-main`. Reading the right
+operand in the opcode arm and the left operand in the typed predicate
+helper restores **65/67/69 → 61** without moving any relocation. Passing
+71's already decoded integer to a unary publisher restores **71 → 61**.
+`predicate-suffix-left+zero.unary-value` strictly replays at **7,453 B**
+with **180** fields, **64** destinations and **93** selector bytes positioned.
+It has **46** ordinary differences: **44** SIBs and **2** bytes on **63 → 54**
+instead of **63 → 61**. Push, Pop and GetIntArg still replay exact. The
+numeric float and logical routes are preserved, and all three math paths
+still enter 44. [Full replay and arm fields](../.analysis/ecl-run-g276/ecl-predicate-suffix-acceptance.log) ·
+[Remaining bytes](../.analysis/ecl-run-g276/ecl-predicate-46-residuals.log).
+
+Putting both reads in the typed helper can recover **all five** integer
+exits in a **7,485 B** diagnostic, but it keeps the first pop cursor live
+across conversion. The first CRT call in each of 63/65/67/69 moves four
+bytes; sqrt also retains a publisher. LateFlow sees matching `EAX+EBX`
+store pairs for all five integers in that version, but sqrt and cos have
+`EBX+EAX` versus 44's `EAX+EBX`. Explicit float result joins merely move
+the head. The 46-byte control instead leaves **only 63** with `EBX+EAX`
+tag and payload among the five: its ordered tag keys are `FB60:1021`,
+with the receiver first. Test a real transfer boundary, not artificial
+key steering. None of this resolves canonical frame provenance.
+[Integer store keys](../.analysis/ecl-run-g276/ecl-int-store-pair-proof.log) ·
+[Float store keys](../.analysis/ecl-run-g276/ecl-float-store-pair-proof.log) ·
+[Float route proof](../.analysis/ecl-run-g276/ecl-predicate-46-float-routes.log).
+
 ## One receiver key cannot recover ECL stack address order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main`, private
