@@ -38055,3 +38055,24 @@ keep the 6,204 B control private. No new ledger credit.
 [Complete lane proof](../.analysis/gui-dialog-fresh/current-cold-windows.log) ·
 [Controls](../.analysis/gui-dialog-fresh/counter-pair.log) ·
 [Scoped replay](../.analysis/gui-dialog-fresh/current-replay-end.log).
+
+### The generic factory and cached counters position the entire dialogue owner
+
+JP 1.00a / VC10 RTM `/GL`. In a private relink of `GuiDialogRegistered`
+from the cached-counter source, append the existing `gui-vm-actions-context.cpp`
+and `GuiVmActions.cpp` objects in that order, using the primary `/GL` profile.
+Keep `StageRouteProbe@44` as the entry and the real menu provider. This diagnostic
+keeps the general animation factory argument lanes: `0x15` and `0x16` now start
+at target `+0x135E` and `+0x1606`, and the latch and all four tables are positioned.
+The full **6,204 B / 322 linked fields / 44 table entries** pass extent and
+exhaustive binding replay. Ordinary byte comparison still fails: **207**
+differences, all in `0x11` (144), `0x0D` (4), `0x0E` (23), and `0x15` (36).
+
+This is a focused comparison, not a replacement build recipe. The factory is
+360/364 B, Calc changes from 5,442 B to 5,426 B in the registered link, and
+the menu and replay-end raw contributions change. The dynamic probe does not
+establish a matching real caller in the target. Preserve the cold registered
+context and use this diagnostic to work on the now-positioned rich-text and
+rank bodies without conflating source changes with field placement.
+[Private replay](../.analysis/gui-dialog-fresh/generic-factory.log) ·
+[Residual byte census](../.analysis/gui-dialog-fresh/generic-residuals.log).

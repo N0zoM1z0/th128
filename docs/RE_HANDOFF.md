@@ -49,12 +49,13 @@ The five-byte shift into `0x15` originates in `0x13` (+1 B) and `0x14`
 (+4 B): resolve the animation factory call context, not the verified
 stage-16 body, to address this shift.
 
-Reuse the cold objects for private relinks. The older menu-factory
-control reaches **281/322 positioned fields and 37/44 table entries**, or
-**278 fields** with the exact latch at `+0x16CE` in a different counter
-variant. Neither preserves the factory and menu peers; the layouts do not
-transfer unchanged. See [paired lane evidence](KNOWLEDGE_BASE.md#a-rank-only-counter-change-positions-14-more-dialogue-fields).
-Preserve the early replay call and the ranked `IDIV`.
+Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
+for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
+entries**, with **207 ordinary differences** (`0x11`: 144, `0x0D`: 4,
+`0x0E`: 23, `0x15`: 36). It is not canonical: the existing varied-argument
+probe changes the factory and its peers. Preserve the early replay call
+and ranked `IDIV`. In this workspace, re-run with
+`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
