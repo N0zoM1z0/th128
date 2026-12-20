@@ -37824,7 +37824,12 @@ In the later 5,426 B family, using a fresh manager expression for each UI
 fallback in the fill and release lookups still leaves 83 fields. Holding
 an explicit marker manager across the loop and refreshing after `cosf`
 restores an extra load but contracts the owner to 5,378 B; it is not a
-positioned repair. [Current lane controls](../.analysis/gui-dialog-fresh/calc-manager-lanes.log).
+positioned repair. Giving ring release one shared mutation tail for both
+VM lists still keeps 83 fields. Borrowing `HealthRing &` for the whole
+iteration contracts the owner further, to 5,378 B or 5,250 B with the
+ring-typed release helper. [Current lane controls](../.analysis/gui-dialog-fresh/calc-manager-lanes.log) ·
+[Shared-hit controls](../.analysis/gui-dialog-fresh/calc-ring-common-hit.log) ·
+[Typed-ring controls](../.analysis/gui-dialog-fresh/calc-health-ring-owner.log).
 
 The registration helper `0x00468770` takes priority in EBX at all ten
 attested direct sites: nine immediate 15s and the bomb path's `lea ebx,
@@ -38647,7 +38652,11 @@ a local pick, but the second uses EAX without one. The formatted color and
 common stop-ID loads are local; mode A mixes a local record pointer with
 already-assigned lookup and portrait values. The route-choice snapshot
 stays EAX without a local pick. One local-cursor shift cannot by itself
-explain the full residual.
+explain the full residual. In the subpass trace, the six flag loads get
+separate virtual records early in `dop2_GlobalRegAlloc`. They remain
+virtual through C2's call returning at RVA `0xF78AC`; the call to
+`0x67000` rewrites their operands to EAX. Neither a single shared flag
+live range nor the later local cursor accounts for that choice.
 
 Explicit length locals and effect-word snapshots preserve the 74-byte
 residual. Explicit character scans displace linked fields. Passing an
@@ -38656,6 +38665,7 @@ but adds two differences; doing both adds eight. The mode-A post-test loop,
 early-continue guard and row reference are neutral. None is kept.
 [Global trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-global.log) ·
 [Local trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-local.log) ·
+[Global subpass trace](../.analysis/gui-dialog-fresh/c2/dialogue-global-coloring.log) ·
 [Width and effect controls](../.analysis/gui-dialog-fresh/effect-style-samples.log) ·
 [Per-draw controls](../.analysis/gui-dialog-fresh/dialogue-split-plain-palette.log).
 
@@ -38752,3 +38762,25 @@ leaves the executor's 322 bindings and entire normalized owner unchanged.
 [Original field positions](../.analysis/gui-dialog-fresh/construct-current-fields.log) ·
 [Warm controls](../.analysis/gui-dialog-fresh/dialogue-constructor-native-pair.log) ·
 [Cold comparison](../.analysis/gui-dialog-fresh/construct-native-cold-exact.json).
+
+The start wrapper's only instruction-shape gap is `PUSH ECX` versus
+`SUB ESP,8`. Its unwind funclet uses the allocation slot at `[EBP-0x10]`;
+it does not read a second local. An offset-only snapshot keeps 169 B.
+Snapshotting the entire table entry gives 177 B, with a 12-byte frame and
+an extra load/store of the unknown first word. Neither explains the target's
+8-byte frame. [Unwind span](../.analysis/gui-dialog-fresh/start-factory-unwind-span.txt) ·
+[Entry-copy comparison](../.analysis/gui-dialog-fresh/start-entry-copy-instructions.log).
+
+### The effect creator's three stack floats are not explained by a by-value vector
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogVmState::CreateEffect` (`0x00425140`).
+The maintained scalar form emits **253/254 B**. It saves EBX at the first
+child loop rather than in the prologue and allocates a 12-byte instead
+of a 16-byte frame. Publishing the created ID inside the first lookup,
+including the native ID-copy control, changes neither the creator's
+extent nor the executor's 74 ordinary differences. Declaring the three
+stack floats as a coherent by-value placement or `ZunVec3` instead
+emits **263 B** and breaks the executor extent. Keep the scalar interface.
+[Complete current disassembly](../.analysis/gui-dialog-fresh/effect-create-current-instructions.log) ·
+[Publication controls](../.analysis/gui-dialog-fresh/effect-first-child-publication.log) ·
+[Placement controls](../.analysis/gui-dialog-fresh/effect-pose-value.log).
