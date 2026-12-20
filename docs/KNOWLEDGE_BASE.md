@@ -38566,10 +38566,11 @@ order and profiles. Neither alone was enough; `GuiResources.cpp` and
 `ReplayInitBatch.cpp` were not needed. The new output directory keeps the
 exact replay-end recipe independent. The `ExecuteScript` peer still has
 106 ordinary differences: this is a supporting owner's exact credit, not
-the dispatcher's. `ReserveMenuVmCapture` is still 101/103 B; the second
-`g_AnmManager` load folds into the first in the tested capture. The real
+the dispatcher's. At this checkpoint `ReserveMenuVmCapture` was still
+101/103 B: its second `g_AnmManager` load folded into the first. The real
 second caller at `0x00438030` and separate capture/lookup snapshots did not
-restore that load in warm controls. Do not add an artificial caller.
+restore that load. The [texture-index snapshot](#the-texture-index-snapshot-recovers-the-complete-menu-capture)
+below resolves it without an artificial caller.
 [Target span and sole incoming call](../.analysis/gui-dialog-fresh/result-screen-owner.txt) ·
 [Cold exact replay](../.analysis/gui-dialog-fresh/result-screen-cold-exact.json) ·
 [Context controls](../.analysis/gui-dialog-fresh/result-screen-context-pairs.log) ·
@@ -38674,3 +38675,23 @@ exact credit.
 [Frame controls](../.analysis/gui-dialog-fresh/texture-writer-frame-proof.log) ·
 [Aligned body diff](../.analysis/gui-dialog-fresh/real-writer-sprite-aligned.txt) ·
 [Real CRT control](../.analysis/gui-dialog-fresh/text-provider-real-crt.log).
+
+### The texture index snapshot recovers the complete menu capture
+
+JP 1.00a / VC10 RTM `/GL`, `th128::ReserveMenuVmCapture` at `0x00439FD0`.
+Copy the native texture index out of the sprite before converting the four
+rectangle coordinates. The old candidate holds the first manager pointer
+in EBX across the whole function and loads the texture index in ECX after
+the conversions. With the snapshot, EBX instead holds the texture index
+from `+0x27`, and the two manager loads use EDX at `+0x06` and `+0x55`.
+No manager type or calling convention changes. The aggregate of all five
+capture inputs grows the owner to 126 B and is not used.
+
+The existing `gui-dialog-menu-vm-capture` recipe emits **103 B / eight
+fields / zero differences**. The registered executor peer still has
+**74** differences, with every normalized byte unchanged. Both affected
+exact result functions retain their full comparisons in their own recipes.
+[Target span](../.analysis/gui-dialog-fresh/result-capture-owner.txt) ·
+[Register and reload evidence](../.analysis/gui-dialog-fresh/capture-texture-reload-proof.log) ·
+[Warm peer parity](../.analysis/gui-dialog-fresh/capture-native-executor-peer.log) ·
+[Cold scoped replays](../.analysis/gui-dialog-fresh/capture-texture-cold-scope.log).

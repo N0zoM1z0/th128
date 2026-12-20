@@ -59,7 +59,9 @@ void __stdcall ReserveMenuVmCapture(AnmId id)
     if (vm == NULL)
         id.id = 0;
     const AnmFileEntry *sprite = vm->anmFileEntry;
-    const int texture = sprite->textureIndex;
+    // Snapshot the texture index before converting the rectangle.
+    int texture;
+    memcpy(&texture, &sprite->textureIndex, sizeof(texture));
     reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
         texture, (int)sprite->left, (int)sprite->top,
         (int)sprite->spriteWidth, (int)sprite->spriteHeight);

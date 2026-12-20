@@ -47,8 +47,9 @@ supersedes the 6,208 B registered baseline and the separate positioned
 private factory link. The family also contains the 364 B general factory
 and 181 B menu factory with real `ResetForReuse` support. `ExecuteScript`
 itself is still nonexact. Its [result-screen provider](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot)
-is now cold exact (338 B / 25 fields) in `gui-dialog-result-screen`; the
-capture helper remains 101/103 B.
+is cold exact (338 B / 25 fields) in `gui-dialog-result-screen`. The
+[capture helper](KNOWLEDGE_BASE.md#the-texture-index-snapshot-recovers-the-complete-menu-capture)
+is also cold exact (103 B / 8 fields) in `gui-dialog-menu-vm-capture`.
 [Cold strict result](../.analysis/gui-dialog-fresh/fourth-blank-cold-executor.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
