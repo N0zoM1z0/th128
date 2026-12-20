@@ -38083,6 +38083,18 @@ publication flow separately from those two register choices.
 [Target tail](../.analysis/gui-dialog-fresh/continuation-16-calc-indicator-tail.txt) ·
 [Field drift](../.analysis/gui-dialog-fresh/continuation-16-calc-tail-field-drift.log).
 
+The two-bit state view (write only or read/write) and the early player
+snapshot are byte-neutral. A typed callback snapshot commutes two x87
+operands in the rebased timer tail; its four apparent gains at absolute
+offsets are not a recovery. Sharing a null continuation explicitly for just
+one of frames 7, 8 or 9 gives **5,432 B / 85 identities / 48 positions** in
+all three controls. Ten bytes of that growth precede the indicator, moving
+the previously positioned dialogue delete and losing the exact near-distance
+window. None is retained.
+[Whole-owner controls](../.analysis/gui-dialog-fresh/continuation-17-calc-indicator-bits-whole.log) ·
+[Timer rebase](../.analysis/gui-dialog-fresh/continuation-17-calc-indicator-callback-rebase.log) ·
+[One-transition controls](../.analysis/gui-dialog-fresh/continuation-17-calc-indicator-single-null-whole.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
