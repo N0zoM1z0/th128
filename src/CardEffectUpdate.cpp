@@ -182,6 +182,7 @@ int CardEffectCalcView::Update()
     FreezeUpdateView *manager = reinterpret_cast<FreezeUpdateView *>(this);
     FreezePulse *const pulses = reinterpret_cast<FreezePulseStartManager *>(this)->pulses;
     FreezeMaskGrid *mask = reinterpret_cast<FreezeMaskGrid *>(this);
+    int x, y;
     FreezePulse *pulse = pulses;
     for (int i = 0; i < 2; ++i, ++pulse) {
         if (pulse->active != 0 && pulse->Update() != 0)
@@ -204,8 +205,8 @@ int CardEffectCalcView::Update()
             }
 
             const ZunVec3 *point = &bullet->position;
-            const int x = (int)((point->x + 192.0) / 48.0);
-            const int y = (int)(bullet->position.y / (double)44.8f);
+            x = (int)((point->x + 192.0) / 48.0);
+            y = (int)(bullet->position.y / (double)44.8f);
             if ((unsigned int)x > 7 || (unsigned int)y > 9)
                 continue;
             if (!force && !BulletOverlapsFreezeArea(manager, *bullet, x, y))
@@ -261,8 +262,8 @@ scanLasers:
             delta.z = 0.0f;
 
             if (0.0 < laser->length) do {
-                const int x = (int)((sample.x + 192.0) / 48.0);
-                const int y = (int)(sample.y / (double)44.8f);
+                x = (int)((sample.x + 192.0) / 48.0);
+                y = (int)(sample.y / (double)44.8f);
                 if ((unsigned int)x > 7 || y < 0 || y >= 10)
                     break;
 
@@ -405,8 +406,8 @@ scanLasers:
             AnmVm *badge = AllocateAnmVm();
             const ZunVec3 origin = {0.0f, 0.0f, 0.0f};
             badge->stateFlags |= 2U;
-            badge->position = origin;
             badge->scriptState = 23;
+            badge->position = origin;
             badgeResource->BindVmScript(badge, badgeScript);
 
             AnmManager *anm = g_AnmManager;

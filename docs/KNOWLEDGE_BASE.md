@@ -13105,6 +13105,40 @@ do/while. None of these alternatives is retained.
 [Mask/rank control](../.analysis/freeze-manager-current/rank-mask-combined-windows.log) ·
 [Latch controls](../.analysis/freeze-manager-current/latch-followup-parity.log).
 
+### Sharing the sweep coordinates repairs both query cohorts
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Reuse one
+X/Y local pair across the bullet and laser sweeps. The bullet grid's
+**339 B / nine fields** are still positioned; its remaining difference
+is the miss-branch displacement (previously three additional stack
+operands differed). The first **875 B / 31 fields** now differ by only
+nine branch-displacement bytes and the saved manager's stack slot. The
+rebased **478 B / 25-field** laser coordinate,
+query and sweep-backedge span has **15 instead of 36** ordinary residuals.
+Assign the rank badge's script state before copying its origin. The
+rebased **72 B / two-field** allocation-to-bind sequence then agrees
+completely; that change repairs nine bytes and moves no linked field.
+
+The complete owner remains **4,576/4,540 B, 35/177 positioned fields**.
+Shared X/Y also restores the RNG scratch slot but changes the order of the
+HUD slow-path x87 addition, taking the rebased timer tail from four to
+eleven ordinary differences. Shuffling the operands or naming the prior
+fraction or integer tick does not restore it. Keep the broader slot
+improvement and track that regression. With the explicit mask-ID join
+still present, sharing X/Y does not recover the collapsed bullet grid.
+[Whole-owner repair audit](../.analysis/freeze-manager-current/shared-grid-layout-repairs.log) ·
+[Cold lanes](../.analysis/freeze-manager-current/shared-coordinates-cold.lanes.log) ·
+[Cold parity](../.analysis/freeze-manager-current/shared-coordinates-cold.parity.log).
+
+The current expiry caller pushes the item position and the linked
+`CreateItem` returns with `RET 16`, whereas the target uses ECX and
+`RET 12`. Binding the position as a shared reference or pointer is
+byte-neutral; even rooting the real `EnemyExtensionProbe` alongside
+CardEffect leaves the stack receiver unchanged. The gap is in the item
+provider's ABI and context, not a source-level expiry-position cast.
+[Dispatch control](../.analysis/freeze-manager-current/expiry-dispatch-caller.log) ·
+[Item entry comparison](../.analysis/freeze-manager-current/expiry-item-entry-abi.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
