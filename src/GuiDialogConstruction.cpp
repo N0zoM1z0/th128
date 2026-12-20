@@ -29,7 +29,9 @@ GuiDialogObject::GuiDialogObject(const unsigned char *newScript) {
 
     AnmId created5 = g_GuiDialogResource->CreateVmByScript(0, NULL, 23, 0);
     vmIds[5] = created5;
-    AnmId created6 = g_GuiDialogResource->CreateVmByScript(1, NULL, 23, 0);
+    AnmResource *resource6;
+    memcpy(&resource6, &g_GuiDialogResource, sizeof(resource6));
+    AnmId created6 = resource6->CreateVmByScript(1, NULL, 23, 0);
     vmIds[6] = created6;
     ResolveDialogVm(&vmIds[5])->unknown4CC[4] = 21;
     ResolveDialogVm(&vmIds[5])->unknown4CC[5] = 21;
@@ -51,12 +53,14 @@ GuiDialogObject::GuiDialogObject(const unsigned char *newScript) {
     position158 = GuiDialogPosition(8.0f, 0.0f, 0.0f);
     field184 = 0;
     position164 = GuiDialogPosition(8.0f, 0.0f, 0.0f);
-    position170 = GuiDialogPosition(8.0f, 0.0f, 0.0f);
+    const GuiDialogPosition lastPosition(8.0f, 0.0f, 0.0f);
+    memcpy(&position170, &lastPosition, 2 * sizeof(float));
     field188 = 0;
     field190 = 0;
     field194 = 0;
     field198 = 0;
     field18C = 0;
+    memcpy(&position170.z, &lastPosition.z, sizeof(float));
 
     ClearDialogueBullets();
     for (LmLaserNode *laser = g_LmLaserMgr->head18; laser != NULL; ) {

@@ -50,7 +50,9 @@ itself is still nonexact. Its [result-screen provider](KNOWLEDGE_BASE.md#the-dia
 is cold exact (338 B / 25 fields) in `gui-dialog-result-screen`. The
 [capture helper](KNOWLEDGE_BASE.md#the-texture-index-snapshot-recovers-the-complete-menu-capture)
 is also cold exact (103 B / 8 fields) in `gui-dialog-menu-vm-capture`.
-[Cold strict result](../.analysis/gui-dialog-fresh/fourth-blank-cold-executor.json).
+The [dialogue constructor](KNOWLEDGE_BASE.md#native-snapshots-match-the-dialogue-constructor)
+is cold exact (888 B / 30 fields); its `StartGuiDialog` caller remains
+169/171 B. [Cold executor comparison](../.analysis/gui-dialog-fresh/capture-texture-cold-gui-dialog-execute-script.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
 the common text position and stop, the early replay call and ranked

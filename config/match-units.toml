@@ -33350,7 +33350,6 @@ linkages = [
 ]
 
 [units.gui-dialog-construct]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/GuiDialogConstruction.cpp"
 inputs = ["src/GuiDialogConstruction.hpp"]

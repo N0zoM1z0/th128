@@ -15567,7 +15567,8 @@ For original Japanese TH128 v1.00a and pinned VC10 RTM, the dialogue constructor
 at `0x00422D90` owns 888B through `0x00423107`; its factory at `0x00423110`
 owns 171B through `0x004231BA`. Both are complete frontiers in
 `src/GuiDialogConstruction.cpp`, with all 30 and nine target address fields.
-Neither grants exact credit. Complete target evidence:
+Neither granted exact credit at this checkpoint. The [later native snapshots](#native-snapshots-match-the-dialogue-constructor)
+close the constructor; the factory remains open. Complete target evidence:
 `.analysis/gui-dialog-constructor-full-span.txt`,
 `.analysis/gui-dialog-construction-review.txt`,
 `.analysis/gui-dialog-start-caller.txt` and
@@ -38728,3 +38729,26 @@ fix the replay exit; an early result flag sample is also neutral.
 [Full target span](../.analysis/gui-dialog-fresh/game-failure-provider-span.txt) ·
 [Both real callers](../.analysis/gui-dialog-fresh/failure-complete-field-identities.log) ·
 [Instruction pairing](../.analysis/gui-dialog-fresh/failure-reanchored-instructions.log).
+
+### Native snapshots match the dialogue constructor
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogObject::GuiDialogObject` at `0x00422D90`.
+After publishing VM 5, copy the resource pointer out of the slot for the
+next `CreateVmByScript`. This positions the two displaced resource fields
+at `+0xF3` and `+0x172`, and restores the timer/first-create instruction
+order. Taking the resource snapshot at VM 7 instead also
+works; the maintained source needs only one of the two snapshots.
+
+Publish `position170`'s X/Y words together and its Z word after initializing
+the line state and colors. The resource change alone leaves eight ordinary
+differences caused by this last store being at `+0x2EF` instead of `+0x30D`.
+A scalar X/Y/Z split changes the owner extent; the typed native copies keep
+the original loads and stores. The paired source cold replays **888 B / 30
+fields / zero differences** in `gui-dialog-construct`. `StartGuiDialog`
+remains **169/171 B** in the shared recipe. Adding the cold constructor
+object to `GuiDialogRegistered`, alone or with its real cleanup provider,
+leaves the executor's 322 bindings and entire normalized owner unchanged.
+[Executor parity](../.analysis/gui-dialog-fresh/construct-native-executor-parity.log) ·
+[Original field positions](../.analysis/gui-dialog-fresh/construct-current-fields.log) ·
+[Warm controls](../.analysis/gui-dialog-fresh/dialogue-constructor-native-pair.log) ·
+[Cold comparison](../.analysis/gui-dialog-fresh/construct-native-cold-exact.json).
