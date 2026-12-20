@@ -102,7 +102,9 @@ followed by laser loop alignment (+7 B). The
 [live Y comparison](KNOWLEDGE_BASE.md#the-center-band-test-reads-the-live-y-field)
 restores both stack homes and the full **102 B / four-field** rebased
 polar setup. The **478 B / 25-field** laser query now has six ordinary
-differences; the **343 B / 18-field** shot window still has ten. The
+differences. The registered EnemyExtension sound profile restores the
+ESI argument and leaves nine ordinary differences in the **343 B /
+18-field** shot window. The
 **140 B / three-field** score ladder and the
 [59 B / four-field rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
 agree after rebasing by +11 B; the HUD tail has two ordinary differences

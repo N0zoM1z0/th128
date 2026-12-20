@@ -12879,9 +12879,19 @@ not kept. In a later warm link, keeping the actual panned-sound call out of
 line recovers the ESI packet argument and reduces the volley body from 308
 to **151 B / four fields**. The complete manager changes only at the
 packet `LEA` register byte. The 168 B sound provider still agrees, but a
-tracked SoundManager change would affect **72 linked families**; no sound
-source or profile change is kept for this isolated gain.
-[Sound call-boundary control](../.analysis/freeze-manager-current/volley-sound-boundary.log).
+tracked SoundManager change would affect **72 linked families**; that
+source control was not kept. The existing `/Ob1` SoundManager object
+from the registered EnemyExtension family later reproduced the same call
+boundary without changing any source. Adopt that support profile only in
+the manager/polar and reciprocal FreezePulse recipes. The scoped cold
+manager changes one ordinary byte (the volley packet `LEA` now targets
+ESI); its field map and all other bytes are unchanged. The rebased **343 B /
+18-field** shot window has nine residual ordinary bytes. The volley remains
+**151/147 B** and its real **168 B / 13-field** sound provider agrees in the
+support diagnostic, not a new exact claim.
+[Sound call-boundary control](../.analysis/freeze-manager-current/volley-sound-boundary.log) ·
+[Registered donor](../.analysis/freeze-manager-current/volley-registered-sound-context.log) ·
+[Scoped cold parity](../.analysis/freeze-manager-current/volley-donor-cold.parity.log).
 
 Keep the nine bullet-neighbor tests in one inline predicate. Its source
 boundary leaves the bullet grid byte-identical but restores the order of
@@ -13167,7 +13177,15 @@ of six ordinary bytes in the positioned prefix. Using a by-value
 `AnmId` temporary in all four arms instead changes the frame and loses
 positioned fields. An outlined stamp helper also loses the target's ten
 inline call sites. Keep the arm-local scalar stores.
+The direct cursor increment does produce the target's in-place stack
+slot add, but also produces a second induction variable for the `+0x9D8`
+position view in ESI. That recurrence is absent in the target and loses
+the positioned prefix. Forming the point late, passing point/radius into
+the grid predicate, changing to a byte stride, or expanding a one-visit
+helper all retain the extra recurrence. Keep the split cursor until both
+the latch and the full stamp prefix agree.
 [Warm prefix comparison](../.analysis/freeze-manager-current/mask-stamp-prefix.log) ·
+[Cursor controls](../.analysis/freeze-manager-current/bullet-native-cursor-controls.log) ·
 [Receiver controls](../.analysis/freeze-manager-current/mask-local-factory-windows.log) ·
 [Cold lanes](../.analysis/freeze-manager-current/mask-local-cold.lanes.log) ·
 [Cold parity](../.analysis/freeze-manager-current/mask-local-cold.parity.log).
