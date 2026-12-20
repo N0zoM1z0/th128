@@ -104,9 +104,12 @@ now copies XYZ together and initializes the correct sentinel. Its rebased
 restore the two rebased call positions and fade-store order. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
 keeps the rounded stack step, but is still missing the two multiplies by
 one. [FreezePulse::Update](KNOWLEDGE_BASE.md#freeze-pulse-exact-in-the-real-cardeffect-update-caller)
-is exact at 146 B / nine fields with the real caller. After changing
+is exact at 146 B / nine fields with the real caller. The [mask kernels](KNOWLEDGE_BASE.md#binding-the-destination-word-restores-both-complete-mask-owners)
+are exact at 308 B and 312 B with eight fields each. After changing
 `src/CardEffectUpdate.cpp`, replay the shared manager/polar family and
-the reciprocal `freeze-pulse-update` family.
+the reciprocal `freeze-pulse-update` family; changes to
+`src/FreezeMaskGrid.cpp` also need `freeze-mask-grid-add` and
+`freeze-mask-grid-clear` from their shared family.
 
 ## ANM Update: exact
 

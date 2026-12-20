@@ -12357,6 +12357,31 @@ and walk a source pointer instead of retaining the target's source
 index. No source adopted. [Joined mask comparison](../.analysis/freeze-manager-next/sweep-kept-mask-peers.txt) ·
 [Loop controls](../.analysis/freeze-manager-next/mask-row-trials.log).
 
+### Binding the destination word restores both complete mask owners
+
+JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: bind each clipped destination
+as a local `unsigned int &fragment` before its OR or AND. Keep the
+separate source-word read in each branch. The destination row is again
+the EDI recurrence and the source row index lives in the target stack
+slot, correcting the branch and alignment differences that began at
+`+0x7E`. The canonical two-TU replay matches **AddMask 308 B** and
+**ClearMask 312 B**, each with **eight linked fields and zero differences**.
+Only the three affected families were cold-built. The complete manager
+body and field map did not change, and the exact polar and pulse peers
+still pass. No header or profile changes were needed.
+[Add strict replay](../.analysis/freeze-manager-current/freeze-mask-grid-add-destination-cold.json) ·
+[Clear strict replay](../.analysis/freeze-manager-current/freeze-mask-grid-clear-destination-cold.json) ·
+[Consumer replays](../.analysis/freeze-manager-current/mask-destination-cold.run.log) ·
+[Manager parity](../.analysis/freeze-manager-current/mask-destination-cold.manager-parity.log).
+
+Naming the source-word index or advancing it explicitly turns it into a
+pointer and emits 305/309 B; naming the left and right columns or a
+correlated row gives the target sizes with wrong linked offsets. A low-five-bit
+shift mask preserves the separate signed remainder guard in source but
+changes the emitted kernels to 314/322 B. None is retained.
+[Row and column controls](../.analysis/freeze-manager-current/mask-grid-indices.log) ·
+[Follow-up controls](../.analysis/freeze-manager-current/mask-grid-indices-followup.log).
+
 ## Effect motion adapter and point distance: 48B canonical exact (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`:
@@ -13070,7 +13095,10 @@ timer tail keeps four. The candidate remains **4,576/4,540 B** with
 The 24.1-radius arm alone can reorder the EAX result store and bring
 the rebased shooter down to four mismatches, but it loses four positioned
 fields in the mask ladder. Combining that arm with direct rank ID reaches
-4,564 B but regresses the timer tail. Reversing the bullet latch merely
+4,564 B but regresses the timer tail. Nesting the last four arms under
+one ID publication instead puts all ten mask calls at a uniform -11 B
+shift and yields 4,548 B, but again shrinks the positioned bullet grid to
+321 B and loses 17 positioned fields. Reversing the bullet latch merely
 puts the counter first and leaves an explicit pointer load/store. An
 explicit laser backedge has whole-body and field parity with the existing
 do/while. None of these alternatives is retained.

@@ -39950,7 +39950,6 @@ linkages = [
   { offset = 95, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a65a8 },
   { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
 ]
-frontier = true
 
 [units.freeze-mask-grid-clear]
 artifact_kind = "linked-pe"
@@ -39973,7 +39972,6 @@ linkages = [
   { offset = 95, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x4a65a8 },
   { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
 ]
-frontier = true
 
 [units.effect-motion-distance]
 artifact_kind = "linked-pe"

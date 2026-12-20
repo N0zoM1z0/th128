@@ -12,11 +12,13 @@ void FreezeMaskGrid::AddMask(const ZunVec3 *pos, const unsigned int *mask, int h
         {
             if (wordX + x >= 0 && wordX + x < 12 && (unsigned int)(startY + y) <= 447)
             {
-                bits[(startY + y) * 12 + wordX + x] |= mask[y * w + x] >> shift;
+                unsigned int &fragment = bits[(startY + y) * 12 + wordX + x];
+                fragment |= mask[y * w + x] >> shift;
             }
             if (wordX + x + 1 >= 0 && wordX + x + 1 < 12 && (unsigned int)(startY + y) <= 447 && shift > 0)
             {
-                bits[(startY + y) * 12 + wordX + x + 1] |= mask[y * w + x] << (32 - shift);
+                unsigned int &fragment = bits[(startY + y) * 12 + wordX + x + 1];
+                fragment |= mask[y * w + x] << (32 - shift);
             }
         }
     }
@@ -34,11 +36,13 @@ void FreezeMaskGrid::ClearMask(const ZunVec3 *pos, const unsigned int *mask, int
         {
             if (wordX + x >= 0 && wordX + x < 12 && (unsigned int)(startY + y) <= 447)
             {
-                bits[(startY + y) * 12 + wordX + x] &= ~(mask[y * w + x] >> shift);
+                unsigned int &fragment = bits[(startY + y) * 12 + wordX + x];
+                fragment &= ~(mask[y * w + x] >> shift);
             }
             if (wordX + x + 1 >= 0 && wordX + x + 1 < 12 && (unsigned int)(startY + y) <= 447 && shift > 0)
             {
-                bits[(startY + y) * 12 + wordX + x + 1] &= ~(mask[y * w + x] << (32 - shift));
+                unsigned int &fragment = bits[(startY + y) * 12 + wordX + x + 1];
+                fragment &= ~(mask[y * w + x] << (32 - shift));
             }
         }
     }
