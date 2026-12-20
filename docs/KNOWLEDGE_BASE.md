@@ -13051,10 +13051,48 @@ query window to 21 ordinary differences and loses ten rebased shooter
 fields. Do not keep it.
 [Grid control](../.analysis/freeze-manager-current/laser-grid-inline-result-windows.log).
 
-## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
+### Rank notice publication uses the returned ID and a shared HUD flag join
 
-TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
-0x004103D0..0x00410461 / 146B**, now has a maintained source mapping.
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Read the
+rank notice's scalar `.id` through the pointer returned by `Create`, as
+for the bullet clone. In the rebased **59 B** notice lane, the sound and
+rank calls return to their target-relative positions: **2/4 to 4/4**
+fields and **17 to 10** ordinary differences. Explicitly share the
+fade-reset and flag publication between the two Y transitions. This
+restores their store order and prevents the direct notice ID from
+regressing the timer's x87 operand order. The rebased **34 B** flag join
+improves from seven to two ordinary differences and the **192 B** HUD
+timer tail keeps four. The candidate remains **4,576/4,540 B** with
+**35/177** positioned fields and all 67 direct calls in order.
+[Local fields and bytes](../.analysis/freeze-manager-current/hud-rank-local-full.log) ·
+[Cold parity](../.analysis/freeze-manager-current/hud-rank-cold-parity.log).
+
+The 24.1-radius arm alone can reorder the EAX result store and bring
+the rebased shooter down to four mismatches, but it loses four positioned
+fields in the mask ladder. Combining that arm with direct rank ID reaches
+4,564 B but regresses the timer tail. Reversing the bullet latch merely
+puts the counter first and leaves an explicit pointer load/store. An
+explicit laser backedge has whole-body and field parity with the existing
+do/while. None of these alternatives is retained.
+[Mask/rank control](../.analysis/freeze-manager-current/rank-mask-combined-windows.log) ·
+[Latch controls](../.analysis/freeze-manager-current/latch-followup-parity.log).
+
+## Freeze pulse: exact in the real CardEffect Update caller
+
+JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
+(`0x004103D0`). Its sole target caller is `CardEffectCalcView::Update`.
+With that caller, VC10 retains EBX from the entry, reserves the four-byte
+stack slot, and carries the interrupt and return value through both
+completion paths. Promote `FreezePulse.cpp` to primary in a reciprocal
+real-caller link using the same providers as `CardEffectUpdate`.
+Cold strict replay proves **146 B / nine fields / zero differences**
+without editing the pulse body. Both canonical families now consume
+`src/CardEffectUpdate.cpp`; replay them when that caller changes.
+[Cold strict comparison](../.analysis/freeze-manager-current/pulse-real-caller-cold.json).
+
+### Previous generic pulse probe (2026-12-02)
+
+The generic probe established the **146 B** extent but not its codegen.
 It updates velocity, steps position, then compares timer.current against
 signed **(manager +0x6B200 - 2000) / 80**. Below that threshold it increments
 the timer and returns zero. Otherwise it sends VM interrupt 1 and invokes
@@ -13083,8 +13121,8 @@ source/header or accepted consumer changed. The reused ZunTimer provider's
 known 0.99-versus-widened-0.99f debt remains open; this owner does not compare
 or grant exact credit to that callee or establish native closure.
 
-The canonical complete candidate is **146B / nine decoded fields**, but
-strict exhaustive-field acceptance rejects it. Target offsets are
+The former canonical generic candidate emitted **146 B / nine fields**,
+but strict exhaustive-field acceptance rejected it. Target offsets are
 **7/14/19/67/72/85/91/116/136**; candidate offsets are
 **5/12/17/66/71/85/91/117/138**. The target saves EBX at entry, retains one
 across the completion paths, and has an extra four-byte stack slot. The

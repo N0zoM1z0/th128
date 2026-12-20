@@ -341,6 +341,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040FEB0,th128::AsDrawFreezeHud,757,exact,100.00,as-draw-freeze-hud,757B linked-pe VC10 /GL exact
 0x004101B0,th128::CardEffectCalcCallback,5,exact,100.00,card-effect-calc-callback,"Canonical VC10 RTM /GL cold two-TU family; complete 5B primary PDB contribution, sole REL32 and all bytes replay with zero differences. .analysis/card-effect-callbacks/canonical-calc-result.json"
 0x004101C0,th128::CardEffectDrawCallback,7,exact,100.00,card-effect-draw-callback,"Canonical VC10 RTM /GL cold two-TU family; complete 7B primary PDB contribution, sole REL32 and all bytes replay with zero differences. .analysis/card-effect-callbacks/canonical-draw-result.json"
+0x004103D0,th128::FreezePulse::Update,146,exact,100.00,freeze-pulse-update,Cold pinned VC10 /GL real CardEffect caller; complete 146-byte primary-TU PDB contribution; all nine linked fields replay with zero byte differences.
 0x00410470,EffClear0A::Clear,7,exact,100.00,eff-clear-0a,Cold replay passed via scripts/replay-exact-units.py --source src/EffectBitmapHelpers.cpp
 0x00410480,th128::FreezeTrackedArea::Initialize,114,exact,100.00,freeze-tracked-area-init,"exact VC10 /GL linked-PE match; complete primary PDB owner and exhaustive fields, zero differences (.analysis/tracked-area/canonical-results.json)"
 0x00410500,th128::FreezeTrackedArea::Clear,138,exact,100.00,freeze-tracked-area-clear,"exact VC10 /GL linked-PE match; complete primary PDB owner and exhaustive fields, zero differences (.analysis/tracked-area/canonical-results.json)"

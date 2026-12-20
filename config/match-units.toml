@@ -39749,16 +39749,17 @@ size = 149
 linkages = []
 
 [units.freeze-pulse-update]
-frontier = true # Complete 146B owner; field positions and register lifetimes remain unresolved
 artifact_kind = "linked-pe"
 source = "src/FreezePulse.cpp"
-support_sources = ["probes/freeze-pulse-context.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/BombGridReset.cpp", "src/Rng.cpp"]
+# Same real caller graph as CardEffectUpdate, with the pulse TU as primary.
+support_sources = ["src/FreezeBulletVm.cpp", "src/AnmVmScript.cpp", "probes/anm-vm-update-context.cpp", "probes/rng-context.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmEffects.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "src/ZunTimer.cpp", "src/AnmVmView.cpp", "src/AnmVmUpdateWrapper.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/FreezeManagerGrid.cpp", "src/CardEffectCallbacks.cpp", "probes/card-effect-callbacks-context.cpp", "src/FreezeTrackedArea.cpp", "src/AnmHelpers.cpp", "src/CardEffectUpdate.cpp", "src/CoreMathHelpers.cpp", "src/SoundManager.cpp", "src/BombGridReset.cpp", "src/BulletHelpers.cpp", "src/EnemyDeath.cpp", "src/EnemyItem.cpp", "src/CleanBatchJ.cpp", "src/OpusWave02.cpp", "src/PlayerBombGauge.cpp", "src/FreezeMaskGrid.cpp", "src/FreezePulseStart.cpp", "src/EnemyExtension.cpp"]
+normal_support_sources = ["src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/FreezePulse"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "FreezePulseGenericProbe@24"
+entry = "CardEffectCallbacksProbe@4"
 functions = ["th128::FreezePulse::Update"]
 symbol = "?Update@FreezePulse@th128@@QAEHXZ"
-support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 target_address = 0x4103d0
 size = 146
 linkages = [

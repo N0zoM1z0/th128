@@ -384,9 +384,8 @@ scanLasers:
         if (newRank > oldRank) {
             PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini);
             EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(player->resource);
-            const AnmId notice = resource->Create(23, newRank * 3 + 24,
-                reinterpret_cast<const CoreFloat3 *>(&player->position));
-            manager->rankUpVm = notice;
+            manager->rankUpVm.id = resource->Create(23, newRank * 3 + 24,
+                reinterpret_cast<const CoreFloat3 *>(&player->position)).id;
             g_SoundManager.PlaySfx(13);
             const int level = rank->GetRank();
             AnmId *slot = &g_FreezeGui->playerVm;
@@ -498,16 +497,20 @@ scanLasers:
     if ((manager->flags & 1U) != 0) {
         if (manager->hudTimer.current >= 120)
             manager->flags &= ~1U;
-        if ((manager->flags & 8U) == 0) {
-            if (player->position.y < 224.0) {
-                manager->fadeTimer = 0;
-                manager->flags |= 8U;
-            }
-        } else if (player->position.y > 256.0f) {
-            manager->fadeTimer = 0;
-            manager->flags &= ~8U;
+        unsigned int flags = manager->flags;
+        if ((flags & 8U) == 0) {
+            if (!(player->position.y < 224.0))
+                goto tickHudTimer;
+            flags |= 8U;
+        } else {
+            if (!(player->position.y > 256.0f))
+                goto tickHudTimer;
+            flags &= ~8U;
         }
+        manager->fadeTimer = 0;
+        manager->flags = flags;
 
+    tickHudTimer:
         ZunTimer &timer = manager->hudTimer;
         timer.previous = timer.current;
         float *speed = timer.gameSpeed;

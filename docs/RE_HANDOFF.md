@@ -100,10 +100,13 @@ grid span has four ordinary differences. [Direct clone ID publication](KNOWLEDGE
 positions all 14 fields in the following 291-byte lane, with seven ordinary
 differences. The [shot packet](KNOWLEDGE_BASE.md#the-sweep-shot-copies-xyz-as-a-packet-and-initializes-the-0x374-sentinel)
 now copies XYZ together and initializes the correct sentinel. Its rebased
-343-byte window has all 18 fields and 12 ordinary differences. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
+343-byte window has all 18 fields and 12 ordinary differences. The [rank notice and HUD join](KNOWLEDGE_BASE.md#rank-notice-publication-uses-the-returned-id-and-a-shared-hud-flag-join)
+restore the two rebased call positions and fade-store order. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
 keeps the rounded stack step, but is still missing the two multiplies by
-one. Compare this owner and exact `freeze-sweep-set-polar` from their
-shared output family after source or link context changes.
+one. [FreezePulse::Update](KNOWLEDGE_BASE.md#freeze-pulse-exact-in-the-real-cardeffect-update-caller)
+is exact at 146 B / nine fields with the real caller. After changing
+`src/CardEffectUpdate.cpp`, replay the shared manager/polar family and
+the reciprocal `freeze-pulse-update` family.
 
 ## ANM Update: exact
 
