@@ -112,6 +112,21 @@ __forceinline AnmVm *FindVm(AnmManager *manager, AnmId id) {
     return NULL;
 }
 
+__forceinline AnmVmListNode *FindVmNode(AnmVmListNode *node, AnmId id) {
+    while (node != NULL && node->vm->id != id.id)
+        node = node->next;
+    return node;
+}
+
+__forceinline AnmVm *FindCurrentVm(AnmId id) {
+    if (id.id == 0)
+        return NULL;
+    AnmVmListNode *node = FindVmNode(g_AnmManager->worldVms, id);
+    if (node == NULL)
+        node = FindVmNode(g_AnmManager->uiVms, id);
+    return node != NULL ? node->vm : NULL;
+}
+
 __forceinline AnmVm *ResolveVm(AnmManager *manager, AnmId &id) {
     AnmVm *vm = FindVm(manager, id);
     if (vm == NULL)
@@ -280,7 +295,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 if (fillHandle.id == 0)
                     fill = NULL;
                 else
-                    fill = FindVm(g_AnmManager, fillHandle);
+                    fill = FindCurrentVm(fillHandle);
                 if (fill == NULL)
                     fillHandle.id = 0;
                 fill->unknown024 = (float)(-gui.rings[i].shown * kTwoPi);

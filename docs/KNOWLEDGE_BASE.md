@@ -37864,6 +37864,29 @@ original TU partition or an exact match for `GdGuiCalc`.
 [Target sites](../.analysis/gui-calc-g93/chain-call-sites.txt) ·
 [Independent ABI controls](../.analysis/gui-calc-g93/abi-measure.log).
 
+#### The fill lookup rejoins on a list node and positions the far-ring loop
+
+JP 1.00a / VC10 RTM `/GL`, cold `gui-calc`: look up the fill VM by
+finding one matching world or UI list node and reading its VM at the
+join. The raw **177 B** far-ring loop at `+0x940..+0x9F1` is now exact
+after replay of its manager field, including the backward branch. The
+marker constant `+0x849` also lands in place (**32 → 34 of 87** field
+positions). Outside `+0x591..+0x9F2`, all 5,426 candidate bytes and
+relocation identities are unchanged. Inside, relative to the same union
+of field bytes in both links, 216 ordinary bytes are fixed and 58 become
+wrong. The separate world and UI manager samples are still coalesced.
+
+Do not generalize the node lookup to ring release: it expands the owner
+to 5,442 B without regaining another field. Splitting the capture gate
+or grouping its zero/NULL values leaves both `+0x167/+0x168` unchanged.
+`GdGuiCalc` still fails the whole-owner extent gate (5,426/5,438 B).
+The 6,204 B executor is unchanged and the 338 B result-screen owner
+still passes its complete 25-field replay.
+[Complete cold delta](../.analysis/gui-dialog-fresh/calc-node-whole-cold.log) ·
+[Capture-gate controls](../.analysis/gui-dialog-fresh/calc-node-positioned-proof.log) ·
+[Executor parity](../.analysis/gui-dialog-fresh/calc-node-cold-executor-parity.log) ·
+[Scoped cold replay](../.analysis/gui-dialog-fresh/calc-node-cold-scope.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
