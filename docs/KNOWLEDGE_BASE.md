@@ -39009,6 +39009,28 @@ swaps. These controls leave the executor at 74 differences.
 [Destination and TU controls](../.analysis/gui-dialog-fresh/text-render-destination-joined-proof.log) ·
 [Color loop controls](../.analysis/gui-dialog-fresh/text-writer-rgb4444.log).
 
+### Rectangle-first writer declarations recover the exact sprite renderer
+
+JP 1.00a / VC10 RTM `/GL`, `RenderAnmSpriteText` (`0x00466130`):
+**210 B, nine linked fields, zero differences** in the cold `AnmText`
+recipe. Declare the two real writers in rectangle, text, texture order.
+LTCG moves the texture back to ECX and the text to EDX, keeps the rectangle
+on the stack, and places the common font/spacing pushes before the branch.
+The rectangle/texture/text control already restores all nine positions,
+but leaves the two register setup instructions reversed in each arm
+(four differing bytes). Texture/rectangle/text still produces 214 B.
+The declaration order and observed linked ABI are distinct.
+
+With the restored ABI, the 696 B outline writer has four stack-slot bytes
+left (`+0x15/+0x21/+0x215/+0x244`), and the 584 B alternate writer has
+four `strlen` register bytes left (`+0xEB/+0xF1/+0xF4/+0xF8`). Both have
+all linked fields positioned. The three formatter callers keep their
+complete previous normalized byte and field shapes in `AnmText`.
+[Cold renderer](../.analysis/gui-dialog-fresh/continuation-15-renderer-post-frontier-exact.json) ·
+[Cold writer residuals](../.analysis/gui-dialog-fresh/continuation-15-writer-cold-results.log) ·
+[Writer ABI disassembly](../.analysis/gui-dialog-fresh/text-writer-native-call-controlled-delta.log) ·
+[Formatter cold comparisons](../.analysis/gui-dialog-fresh/continuation-15-anmtext-cold-peer-shapes.log).
+
 ### The scratch pitch snapshot restores the scalar alternate fill
 
 JP 1.00a / VC10 RTM `/GL`, `src/TextTexture.cpp`. Copy the native pitch

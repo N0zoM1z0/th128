@@ -59,12 +59,11 @@ An ordinary mismatch is expected at this frontier.
   [menu capture](KNOWLEDGE_BASE.md#the-texture-index-snapshot-recovers-the-complete-menu-capture),
   dialogue constructor, and replay-end helper have separate exact recipes;
   they do not establish executor exactness. `StartGuiDialog` remains 169/171 B.
-- The [rectangle-first writer comparison](KNOWLEDGE_BASE.md#rectangle-first-writer-declarations-recover-the-exact-sprite-renderer)
-  records the 210 B / 9 field renderer match and the four differing bytes
-  in each writer. Check whether the renderer promotion has been committed in
-  this checkout; if it is still local, finish the affected consumer replay
-  before publishing it. Writer and formatter changes can affect title,
-  ending, card, and GUI links, not just their primary recipes.
+- `anm-text-render-sprite` is [exact with rectangle-first writers](KNOWLEDGE_BASE.md#rectangle-first-writer-declarations-recover-the-exact-sprite-renderer):
+  **210 B / 9 fields**. The complete affected cold scope passed all 25 exact
+  checks, including the renderer. Each writer still differs by four bytes.
+  Writer and formatter edits can affect title, ending, card, and GUI links,
+  not just their primary recipes.
 
 ## Parked frontier: ECL Run
 

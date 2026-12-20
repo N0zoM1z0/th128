@@ -17,9 +17,9 @@ void __stdcall RenderAnmSpriteText(int fontWidth, void *texture, const char *tex
     RECT rect = { (int)sprite->left, (int)sprite->top,
         (int)sprite->right, (int)sprite->bottom };
     if (alternate == 0)
-        DrawTextToTexture(texture, text, &rect, x, fontWidth, foreground, background, font, spacing);
+        DrawTextToTexture(&rect, text, texture, x, fontWidth, foreground, background, font, spacing);
     else
-        DrawAlternateTextToTexture(texture, text, &rect, x, fontWidth, foreground, font, spacing);
+        DrawAlternateTextToTexture(&rect, text, texture, x, fontWidth, foreground, font, spacing);
 }
 
 void __cdecl AnmTextVmView::DrawCenteredText(COLORREF foreground, COLORREF background,

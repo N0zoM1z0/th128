@@ -35,7 +35,7 @@ extern HFONT g_TextFont7;
 bool __stdcall InvertTextImageAlpha(int rows);
 bool __stdcall FillTransparentTextColors(unsigned int rows);
 
-void __fastcall DrawTextToTexture(void *texture, const char *text, const RECT *rect,
+void __fastcall DrawTextToTexture(const RECT *rect, const char *text, void *texture,
     int x, int fontWidth, COLORREF foreground, COLORREF background, int font, int spacing);
-void __fastcall DrawAlternateTextToTexture(void *texture, const char *text, const RECT *rect,
+void __fastcall DrawAlternateTextToTexture(const RECT *rect, const char *text, void *texture,
     int x, int fontWidth, COLORREF foreground, int font, int spacing);

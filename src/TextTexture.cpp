@@ -158,7 +158,7 @@ bool __stdcall InvertTextImageAlpha(int rows)
     return true;
 }
 
-void __fastcall DrawTextToTexture(void *texture, const char *text, const RECT *rect,
+void __fastcall DrawTextToTexture(const RECT *rect, const char *text, void *texture,
     int x, int fontWidth, COLORREF foreground, COLORREF background, int font, int spacing)
 {
     HFONT selectedFont;
@@ -223,7 +223,7 @@ void __fastcall DrawTextToTexture(void *texture, const char *text, const RECT *r
         static_cast<IDirect3DSurface9 *>(object)->Release();
 }
 
-void __fastcall DrawAlternateTextToTexture(void *texture, const char *text, const RECT *rect,
+void __fastcall DrawAlternateTextToTexture(const RECT *rect, const char *text, void *texture,
     int x, int fontWidth, COLORREF foreground, int font, int spacing)
 {
     HFONT selectedFont;

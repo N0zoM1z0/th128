@@ -10259,7 +10259,6 @@ linkages = [
 ]
 
 [units.anm-text-render-sprite]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmText.cpp"
 support_sources = ["src/CardInfActions.cpp", "src/CardInf.cpp", "src/SupervisorPresent.cpp", "src/SupervisorFrame.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/supervisor-frame-context.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/PopupNotifications.cpp", "probes/card-activity-context.cpp", "src/TextTexture.cpp", "src/ZeroCallMedium8.cpp"]
@@ -10278,9 +10277,9 @@ linkages = [
   { offset = 70, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
   { offset = 86, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
   { offset = 102, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
-  { offset = 147, type = "REL32", symbol = "?DrawTextToTexture@@YIXPAXPBDPBUtagRECT@@HHKKHH@Z", target = 0x00452840 },
+  { offset = 147, type = "REL32", symbol = "?DrawTextToTexture@@YIXPBUtagRECT@@PBDPAXHHKKHH@Z", target = 0x00452840 },
   { offset = 159, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
-  { offset = 188, type = "REL32", symbol = "?DrawAlternateTextToTexture@@YIXPAXPBDPBUtagRECT@@HHKHH@Z", target = 0x00452B00 },
+  { offset = 188, type = "REL32", symbol = "?DrawAlternateTextToTexture@@YIXPBUtagRECT@@PBDPAXHHKHH@Z", target = 0x00452B00 },
   { offset = 200, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
 
@@ -10412,7 +10411,7 @@ output_dir = "build/match-linked/TextTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "CardActivityProbe@20"
 functions = ["DrawTextToTexture"]
-symbol = "?DrawTextToTexture@@YIXPAXPBDPBUtagRECT@@HHKKHH@Z"
+symbol = "?DrawTextToTexture@@YIXPBUtagRECT@@PBDPAXHHKKHH@Z"
 target_address = 0x00452840
 size = 696
 linkages = [
@@ -10471,7 +10470,7 @@ output_dir = "build/match-linked/TextTexture"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "CardActivityProbe@20"
 functions = ["DrawAlternateTextToTexture"]
-symbol = "?DrawAlternateTextToTexture@@YIXPAXPBDPBUtagRECT@@HHKHH@Z"
+symbol = "?DrawAlternateTextToTexture@@YIXPBUtagRECT@@PBDPAXHHKHH@Z"
 target_address = 0x00452B00
 size = 584
 linkages = [
