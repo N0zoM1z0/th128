@@ -90,6 +90,16 @@ positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
 recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
 not an old transfer patch or a fabricated caller.
 
+## CardEffect Update: real polar provider, bullet walk open
+
+`card-effect-manager-update` (`0x0040EAA0`) remains **4,384/4,540 B**, with
+176 emitted fields and one missing cookie check. The [exact polar provider](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
+restores the swept-laser receiver register and delta slot. Start from
+`compare-linked-function.py --unit card-effect-manager-update`; changes to
+`src/CardEffectUpdate.cpp` share one output family with
+`freeze-sweep-set-polar`. The initial bullet-neighbor searches still account
+for most of the lead into the laser scan.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:

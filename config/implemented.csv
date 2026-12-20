@@ -1811,6 +1811,7 @@ th128::FreezeMaskGrid::AddMask
 th128::FreezeMaskGrid::ClearMask
 th128::FreezePulse::Start
 th128::FreezePulse::Update
+th128::FreezeSweepPoint::SetPolar
 th128::FreezeTrackedArea::Clear
 th128::FreezeTrackedArea::Initialize
 th128::FreezeTrackedArea::InsertIntoLists

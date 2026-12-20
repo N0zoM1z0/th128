@@ -26,11 +26,23 @@ extern unsigned int g_FreezeCircle24[49 * 2];
 extern unsigned int g_FreezeCircle32[65 * 2];
 extern GuiVmActionState *g_FreezeGui;
 
-// 0x00410D80: writes XY only, using the angle and distance as two floats.
-// Keep the actual FSINCOS provider boundary until its source is recovered.
 struct FreezeSweepPoint : ZunVec3 {
     void SetPolar(float angle, float distance);
 };
+
+// 0x00410D80: the original FSINCOS writes XY and leaves Z unchanged.
+__declspec(noinline) void FreezeSweepPoint::SetPolar(float angle, float distance)
+{
+    __asm {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul distance
+        fstp dword ptr [eax]
+        fmul distance
+        fstp dword ptr [eax + 4]
+    }
+}
 
 namespace {
 

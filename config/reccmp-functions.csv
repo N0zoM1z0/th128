@@ -401,6 +401,7 @@ EffGet04::Get,0x00410CF0,function
 Rng::SignedAngle,0x00410D00,function
 th128::EffectPoint2::DistanceSquared,0x00410D50,function
 EffNoOp410D70,0x00410D70,function
+th128::FreezeSweepPoint::SetPolar,0x00410D80,function
 AnmHelpers::IsVmAlive,0x00410DA0,function
 EffPtrArray::FreeAll,0x00410DC0,function
 EffItemMgrMini::ResetPool,0x00410E20,function

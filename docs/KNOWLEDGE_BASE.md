@@ -12391,11 +12391,10 @@ reference, so boundary confidence remains **medium**, with original retention
 still open.
 [Attested distance review](../.analysis/freeze-mask/next-resolver-review.txt).
 
-The same review confirms **0x00410D80 / 32B** is a three-call polar member
-using `FSINCOS`, not a VM-ID resolver. It has the already known spill/reload
-of `this`, and writes radius-scaled X/Y. No new source or exact claim was
-made: it belongs to the previously documented 32B FSINCOS family, which the
-natural-C++ policy excludes from another unchanged compiler-flag attempt.
+The same review confirms **0x00410D80 / 32B** is a polar member using
+`FSINCOS`, not a VM-ID resolver. It has the already known spill/reload of
+`this` and writes radius-scaled X/Y. It was deferred under the historical
+natural-C++ rule; the [real swept-laser provider now matches](#the-real-freeze-polar-provider-restores-the-sweep-receiver).
 
 A source scan also found the older, unmapped `EffBitmapMgr::OrMask` and
 `ClearMask` bodies already in `src/EffectBitmapHelpers.cpp`. They use direct
@@ -12780,6 +12779,38 @@ these declarations unchanged.
 [Cell-pair control](../.analysis/freeze-manager-next/update-cell-pair-candidate.asm) ·
 [HUD control](../.analysis/freeze-manager-next/update-hud-flag-staging-candidate.asm).
 This is a source checkpoint, not exact credit or a native product.
+
+### The real freeze polar provider restores the sweep receiver
+
+JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `FreezeSweepPoint::SetPolar`
+(`0x00410D80`) matches the complete **32 B** primary contribution, no
+linked fields, in the real `CardEffectCalcView::Update` link. The original
+minimal x87 `FSINCOS` computes X and Y without touching Z. Both emitter
+calls in Update resolve to the real member, not the old external anchor.
+
+The **4,384/4,540 B** manager still has **176/177 fields**, five positioned
+and one missing cookie-check call. The actual polar body lets `EDX` hold
+the laser receiver across both calls instead of `ESI`. The rebased **102 B**
+setup at target `+0x472..+0x4D8` recovers eight instructions without a
+regression there; the delta vector now lives at the target `ESP+0x48`.
+The sample moves from `+0x50` to `+0x2C` (target `+0x28`). Other stack
+slots also move; neither the rebased window nor the complete manager is
+exact. The cold body and all 176 candidate fields reproduce the warm
+probe, and both callback adapters agree in diagnostic replay. This
+source is consumed by only these two units in one canonical family.
+[Attested bodies](../.analysis/freeze-manager-current/update-and-polar.txt) ·
+[Cold leaf](../.analysis/freeze-manager-current/polar-cold.json) ·
+[Manager parity](../.analysis/freeze-manager-current/polar-cold-owner-parity.log) ·
+[Rebased setup](../.analysis/freeze-manager-current/paired-sweep-window.txt).
+
+Using native bullet coordinates before taking the position pointer,
+walking the actual-size bullet pool with a byte cursor, and returning
+from the fast HUD timer path separately all preserve the full normalized
+manager and field map. None removes the biased bullet cursor or restores
+the third cookie call. The first nine grid calls still account for most
+of the 99-byte lead at the swept-laser entry; investigate the bullet
+cursor's lifetime across calls rather than those equivalent spellings.
+[Control parity](../.analysis/freeze-manager-current/update-phase-parity.log).
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
