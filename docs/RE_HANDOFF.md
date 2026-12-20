@@ -22,8 +22,9 @@ links below describe prior work, not inputs present in a fresh clone. The
 maintained ECL caller is `probes/ecl-run-caller-context.cpp`; do not apply
 old transfer patches.
 Use the [game-local Wine prefix and Ghidra project](SHARED_TOOLS.md).
-Run heavy work serially; stage explicit paths and distinguish local commits
-from remote state.
+Run heavy work serially and stage explicit paths. Push verified checkpoints
+by fast-forward to `origin/main` and check the remote tip; keep experiments
+and target artifacts local.
 
 ## Active frontier: GUI dialogue executor
 
@@ -35,18 +36,20 @@ Use the registered VC10 RTM `/GL` family in `build/match-linked/GuiDialogRegiste
 The cold [shared portrait spawn configuration](KNOWLEDGE_BASE.md#one-portrait-request-positions-the-registered-dialogue-owner)
 in `0x14` preserves the original factory argument lanes without a
 variable-argument probe. The strict comparator now replays the complete
-**6,204 B / 322 fields / 44 table entries** and reports **81 ordinary
-differences** (`0x11`: 73, `0x0D`: 0, `0x0E`: 6, `0x15`: 2). The
+**6,204 B / 322 fields / 44 table entries** and reports **74 ordinary
+differences** (`0x11`: 66, `0x0D`: 0, `0x0E`: 6, `0x15`: 2). The
 [effect arguments](KNOWLEDGE_BASE.md#passing-pose-before-selector-fixes-the-first-dialogue-effect-schedule)
 restore the first effect call's load order; [explicit palette inputs](KNOWLEDGE_BASE.md#explicit-palette-inputs-restore-the-formatted-draw-schedule)
-recover the second formatted draw's color/spacing schedule. This
+recover the second formatted draw's color/spacing schedule. The
+[fourth blank and effect extent](KNOWLEDGE_BASE.md#the-fourth-blank-can-share-the-raw-style-schedule)
+fix another seven bytes without changing the slow tick. This
 supersedes the 6,208 B registered baseline and the separate positioned
 private factory link. The family also contains the 364 B general factory
 and 181 B menu factory with real `ResetForReuse` support. `ExecuteScript`
 itself is still nonexact. Its [result-screen provider](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot)
 is now cold exact (338 B / 25 fields) in `gui-dialog-result-screen`; the
 capture helper remains 101/103 B.
-[Cold strict result](../.analysis/gui-dialog-fresh/route-choice-cold-executor.json).
+[Cold strict result](../.analysis/gui-dialog-fresh/fourth-blank-cold-executor.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
 the common text position and stop, the early replay call and ranked

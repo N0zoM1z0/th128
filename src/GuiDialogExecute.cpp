@@ -348,14 +348,17 @@ int GuiDialogScriptState::ExecuteScript() {
             if (dialog.field184 == 0) {
                 if (dialog.field188 == 0) {
                     const ZunVec3 &anchor = TextAnchor(dialog);
-                    effect.CreateEffect(anchor.x, anchor.y, dialog.position1A0.z, EffectIndex(dialog));
+                    const float &extent = dialog.position1A0.z;
+                    effect.CreateEffect(anchor.x, anchor.y, extent, EffectIndex(dialog));
                     dialog.position1A0.z = 0.0f;
                     // The target stages the draw arguments before resolving each handle.
                     DrawPlainDialogueText(dialog, dialog.vmIds[5], 0, " ");
                     DrawPlainDialogueText(dialog, dialog.vmIds[6], 0, " ");
                     DrawPlainDialogueText(dialog, dialog.vmIds[7], 1, " ");
                     const COLORREF *const colors = reinterpret_cast<const COLORREF *>(&dialog.field190);
-                    const int font = TextFont(dialog);
+                    unsigned int styleFlags;
+                    memcpy(&styleFlags, &dialog.flags, sizeof(styleFlags));
+                    const int font = 4 + ((styleFlags >> 1) & 1u);
                     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))
                         ->DrawTextAt(colors[dialog.field18C], 0, font, 0, 1, " ");
                     dialog.field188 = 1;

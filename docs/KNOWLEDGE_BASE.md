@@ -38603,3 +38603,27 @@ the original allocator traversal.
 [C2 local selections](../.analysis/gui-dialog-fresh/c2/result-live-slot-cursor-delta.log) ·
 [Traced relink parity](../.analysis/gui-dialog-fresh/c2/result-live-slot-choice-copy-local-parity.log) ·
 [Cold scoped checks](../.analysis/gui-dialog-fresh/route-choice-cold.log).
+
+### The fourth blank can share the raw style schedule
+
+JP 1.00a / VC10 RTM `/GL`. Copy the fourth blank's style word before
+extracting its font. Bind the initial effect extent by reference to
+`dialog.position1A0.z` (`+0x1A8`), distinct from `TextAnchor().z` (`+0x1A4`).
+The pair restores the placement of the fourth blank's `LEA`, immediate
+push and font add. All eight changed ordinary bytes are at
+`+0x06B9..+0x06C0`; seven become exact and the add's register byte is still
+wrong. The whole executor moves **81 → 74** at 6,204 B with 322 fields and
+44 destinations in position. No matching byte regresses.
+
+Without the extent reference, the raw style copy reverses the slow tick's
+x87 memory operands and leaves 78 differences. The traced relinks show
+the commuted pair and the corrected pair already present on entry to the
+final `Schedule` pass; it leaves each order alone. Copying either tick
+operand moves fields, and merely commuting the source sum is neutral in
+that control. No timer source changes are needed. The remaining 74 bytes
+are register encodings in the draw/width, mode A and route-choice lanes.
+[Paired whole-owner comparison](../.analysis/gui-dialog-fresh/fourth-blank-effect-byte-proof.log) ·
+[Cold whole-owner parity](../.analysis/gui-dialog-fresh/fourth-blank-cold-window-proof.log) ·
+[Remaining lanes](../.analysis/gui-dialog-fresh/continuation-7-residual-by-lane.log) ·
+[Read-only scheduler inputs](../.analysis/gui-dialog-fresh/c2/fourth-effect-effect-extent-ref-schedule.log) ·
+[Scoped cold replays](../.analysis/gui-dialog-fresh/fourth-blank-cold.log).
