@@ -38455,3 +38455,46 @@ original bindings and the six-byte mode A residual unchanged in the recipe.
 [Mapped data](../.analysis/gui-dialog-fresh/alt-expression-data.txt) ·
 [Base references](../.analysis/gui-dialog-fresh/alt-expression-xrefs.txt) ·
 [Aggregate control](../.analysis/gui-dialog-fresh/alt-expression-block.log).
+
+### Real dialogue caller cohorts and TU joins leave the positioned body unchanged
+
+JP 1.00a / VC10 RTM `/GL`. The target has **16 reviewed direct
+`DrawTextAt` calls**: 9 from the executor, 4 from `UpdateTitleMusicRoom`,
+and 3 from `AdvanceEndingScript`. The registered image has 11: 9 from the
+executor and one each from retained outline copies of its two inline draw
+helpers. Adding both real caller TUs raises that count to 18, with the
+writer still 142/132 B. Explicitly expanding both inline helpers removes
+the two extra outline callers without changing normalized executor bytes.
+Joining `ExecuteScript` and the real effect methods in a private TU, then
+joining `GuiCalc` and `Tick` as well, is also byte-neutral after all 322
+fields replay. This neither proves the original TU partition nor repairs
+the 128 remaining ordinary differences.
+[Target calls](../.analysis/gui-dialog-fresh/registered-draw-at-callers.txt) ·
+[Unique linked callsites](../.analysis/gui-dialog-fresh/registered-provider-unique-census.log) ·
+[Whole-owner parity](../.analysis/gui-dialog-fresh/registered-owner-cohort-parity.log).
+
+Adding the five source-present `SetMode558` callers from frame, debug and
+pause TUs keeps that provider exact (30 B), with exact 120 B
+`ZcaAdvanceStage` and 21 B `ResolveVmIdPtr` in the control link. Replacing
+`StageRouteProbe` with the real frame entry is **not** neutral: C2 fixes the
+setter receiver to the global, shrinks the setter to 28 B and removes the
+executor's explicit receiver load. That executor is 6,196 B / 321 fields.
+The seventh observed target caller, at `0x004447B9` in the unmapped 937 B
+score-list update, also passes the fixed receiver `0x004D2E68` (with dynamic
+`EDI + 3` as its mode); it is not evidence for a generic receiver. Also,
+Ghidra's xref list alone omits the real wrapper call at `0x004231C5`;
+explicit 33 B span decoding proves it. Keep the existing recipe.
+[Setter bodies and callsites](../.analysis/gui-dialog-fresh/registered-setter-body-delta.log) ·
+[Score-list span](../.analysis/gui-dialog-fresh/score-record-list-mode-owner.txt) ·
+[Tick edge](../.analysis/gui-dialog-fresh/registered-dialogue-tick-edge.txt).
+
+A read-only trace at C2 `Schedule` entry and exit reproduces the entire
+6,204 B candidate. The extent `FLD` precedes the style-flags load at both
+snapshots (`+0x05AA`/`+0x05B0`), though the pass moves both across other
+instructions. In the second formatted draw, the spacing reload likewise
+precedes the speaker and color loads both before and after scheduling
+(`+0x08D9`, `+0x08DC`, `+0x08E2` after). The non-ending advance sequence
+at `+0x1488..+0x14A4` retains its tuple order. These are candidate lowering
+constraints, not observations of the original compiler's inputs.
+[Schedule tuple trace](../.analysis/gui-dialog-fresh/c2/registered-schedule.log) ·
+[Traced relink parity](../.analysis/gui-dialog-fresh/c2/registered-schedule-parity.log).
