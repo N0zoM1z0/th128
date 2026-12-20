@@ -38931,6 +38931,27 @@ all reproduce the complete **6,204 B / 322 fields / 74 differences**
 normalized owner. These boundaries alone do not change the emitted
 register choices. [Full normalized comparisons](../.analysis/gui-dialog-fresh/dialogue-text-record-owner-full-parity.log).
 
+#### Direct draws provide an exact local-allocation control
+
+JP 1.00a / VC10 RTM `/GL`, `ExecuteScript`. The matching `0x0F` and `0x10`
+arms resolve the VM and decode the text before drawing. Each then takes
+three consecutive **local** picks: flags in ECX, speaker in EDX and
+palette color in EAX (29–31 and 35–37 in the trace). This differs from
+the first three `0x11` blanks: the flag and palette reads consume no local
+picks, and only the speaker reads advance the cursor (42–44). The target
+has the same palette register, ECX, in those blanks, but its flags and
+speaker are EDX and EAX instead of the candidate's EAX and rotating
+speaker. In particular the cursor arrives at the first blank ready to
+select EDX, but spends that selection on the speaker. This motivates
+checking whether a source shape can keep the staged pushes while lowering
+the flag read locally; a cursor change alone would still leave its global
+EAX assignment. It does not establish the target's allocator phase.
+
+The traced and current cold bodies have the same normalized hash across
+all **6,204 B / 322 fields**, not merely in these two control arms.
+[Attested direct draws](../.analysis/gui-dialog-fresh/continuation-16-executor-direct-draw.txt) ·
+[Offsets, picks, and full-owner parity](../.analysis/gui-dialog-fresh/continuation-16-draw-allocation-control.log).
+
 ### Both real texture writers recover the sprite renderer's aligned frame
 
 Historical texture-first baseline for JP 1.00a / VC10 RTM `/GL`,
