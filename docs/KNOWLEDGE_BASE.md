@@ -38884,8 +38884,8 @@ identities and **6/14** positions (was 823 B and two positioned).
 Both complete comparisons still reject displaced linked fields. In the
 alternate writer, the zero-spacing GDI calls are positioned; the
 spaced-loop calls and most of the upload fields are one byte early.
-The candidate doubles the step destructively instead of the target's
-separate `LEA` at `+0x136`. Address that loop before moving the upload.
+That build doubles the step destructively instead of the target's
+separate `LEA` at `+0x136`; the native pixel change below supersedes it.
 
 The outline writer keeps its two rectangle/texture slot differences,
 and the inversion routine still has two of three fields positioned.
@@ -38905,6 +38905,31 @@ contributions are unchanged; no exact rows are added.
 [Field drift](../.analysis/gui-dialog-fresh/texture-alternate-field-drift.log) ·
 [Normal-COFF control](../.analysis/gui-dialog-fresh/texture-normal-optparity.log) ·
 [Scoped cold replays](../.analysis/gui-dialog-fresh/native-text-pitch-cold-scope.log).
+
+### A native RGB4444 pixel positions every alternate writer field
+
+JP 1.00a / VC10 RTM `/GL`, `DrawAlternateTextToTexture` (`0x00452B00`).
+Accumulate the RGB nibbles in a 16-bit word, then store the native
+2-byte pixel as a value. The cold body is **584 B / 37 positioned fields**
+(was 19/37), including the seven font-table entries. Compared to the
+pitch-only build, it fixes 268 ordinary bytes outside the combined field
+spans and regresses none. The strict replay has **six** remaining
+ordinary differences: `+0x15/+0x21` are the same texture/rectangle
+stack-slot exchange seen in the outline writer; `+0xEB/+0xF1/+0xF4/+0xF8`
+are two register choices in the inline `strlen` scan. The spaced drawing
+and upload phases no longer differ. This is not exact.
+
+A scalar 16-bit cursor or a pixel-word `memcpy` reaches 36/37 fields
+but emits an extra color `MOVZX` before the first byte-bound check.
+Widening the last nibble and restructuring the spaced loop both lose
+positions. Native length snapshots and splitting the real writers into
+separate `/GL` TUs leave the six bytes; hand-written scans move fields.
+The real-writer executor keeps its normalized 6,204 B body and 74
+ordinary differences. All five affected recipes were cold-built; `card-start`
+and `score-add` remain exact and the other affected owners are unchanged.
+[Whole-owner delta](../.analysis/gui-dialog-fresh/texture-rgb4444-native-store-best-proof.log) ·
+[Length and TU controls](../.analysis/gui-dialog-fresh/texture-six-byte-boundary-census.log) ·
+[Complete cold scope](../.analysis/gui-dialog-fresh/native-glyph-pixel-complete-cold-proof.log).
 
 ### The texture index snapshot recovers the complete menu capture
 

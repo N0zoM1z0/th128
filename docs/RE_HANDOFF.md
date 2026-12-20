@@ -73,9 +73,10 @@ one cursor change to fix the whole text case. The [real texture writer pair](KNO
 restores the renderer's aligned frame but not its writer ABI or any
 executor bytes. The 696 B outline writer's only residual is the rectangle
 and texture stack-slot exchange. The [scratch pitch snapshot](KNOWLEDGE_BASE.md#the-scratch-pitch-snapshot-restores-the-scalar-alternate-fill)
-restores the 584 B alternate writer's scalar fill and the 817 B transparent
-color pass. They position 19/37 and 6/14 linked fields, respectively;
-neither is exact.
+restores the alternate writer's scalar fill and the 817 B transparent
+color pass (6/14 fields positioned). The [native RGB4444 pixel](KNOWLEDGE_BASE.md#a-native-rgb4444-pixel-positions-every-alternate-writer-field)
+positions all 37 fields of the 584 B alternate writer. Its six residual
+bytes are the same two stack slots and four inline `strlen` register bytes.
 
 The real caller `GdGuiCalc` now gets 14 more field positions from a
 [shared flash registration request](KNOWLEDGE_BASE.md#one-flash-registration-request-restores-the-gui-calc-prefix).

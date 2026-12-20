@@ -240,11 +240,14 @@ void __fastcall DrawAlternateTextToTexture(void *texture, const char *text, cons
     }
     if (fontWidth < 17)
         fontWidth = 17;
-    const unsigned int color = (((((foreground >> 20) & 15) << 4) | ((foreground >> 12) & 15)) << 4) |
-        ((foreground >> 4) & 15);
-    unsigned char *pixels = static_cast<unsigned char *>(g_TextImage.pixels);
-    for (int i = 0; i < g_TextImage.bytes; i += 2)
-        *reinterpret_cast<unsigned short *>(pixels + i) = static_cast<unsigned short>(color);
+    unsigned short color = static_cast<unsigned short>((foreground >> 20) & 15);
+    color = static_cast<unsigned short>((color << 4) | ((foreground >> 12) & 15));
+    color = static_cast<unsigned short>((color << 4) | ((foreground >> 4) & 15));
+    struct PackedGlyphPixel { unsigned short color; };
+    const PackedGlyphPixel value = {color};
+    PackedGlyphPixel *pixel = static_cast<PackedGlyphPixel *>(g_TextImage.pixels);
+    for (int i = 0; i < g_TextImage.bytes; i += sizeof(value), ++pixel)
+        *pixel = value;
     HDC dc = g_TextImage.dc;
     void *object = SelectObject(dc, selectedFont);
     InvertTextImageAlpha(fontWidth * 2 + 6);
