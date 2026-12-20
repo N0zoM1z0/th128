@@ -42,8 +42,10 @@ restore the first effect call's load order; [explicit palette inputs](KNOWLEDGE_
 recover the second formatted draw's color/spacing schedule. This
 supersedes the 6,208 B registered baseline and the separate positioned
 private factory link. The family also contains the 364 B general factory
-and 181 B menu factory with real `ResetForReuse` support. No new exact
-credit.
+and 181 B menu factory with real `ResetForReuse` support. `ExecuteScript`
+itself is still nonexact. Its [result-screen provider](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot)
+is now cold exact (338 B / 25 fields) in `gui-dialog-result-screen`; the
+capture helper remains 101/103 B.
 [Cold strict result](../.analysis/gui-dialog-fresh/formatted-palette-cold-gui-dialog-execute-script.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),

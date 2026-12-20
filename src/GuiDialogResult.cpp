@@ -80,9 +80,10 @@ void BeginDialogueResultScreen()
     ResetResultTimer(menu->timer10);
     ResetResultTimer(menu->timer24);
     game->flags60 |= 0x10;
-    const AnmId id = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(0x4B);
-    menu->resultVm = id;
-    ReserveMenuVmCapture(id);
+    AnmResource *resource;
+    memcpy(&resource, &g_GuiDialogResource, sizeof(resource));
+    menu->resultVm = static_cast<MenuAnmResource *>(resource)->CreateMenuVm(0x4B);
+    ReserveMenuVmCapture(menu->resultVm);
     menu->resource = g_GuiStageState->resource;
 
     Ow8PlayBgmFile(0, "bgm/th128_08.wav");

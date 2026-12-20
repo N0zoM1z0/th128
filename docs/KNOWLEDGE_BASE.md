@@ -38548,3 +38548,30 @@ its stop ID is read after the position call.
 [Cold whole-owner delta](../.analysis/gui-dialog-fresh/formatted-palette-cold-window-proof.log) ·
 [Local selections](../.analysis/gui-dialog-fresh/c2/formatted-palette-cursor-delta.log) ·
 [Scoped cold results](../.analysis/gui-dialog-fresh/formatted-palette-cold.log).
+
+### The dialogue result screen is exact with a resource-slot snapshot
+
+JP 1.00a / VC10 RTM `/GL`. `BeginDialogueResultScreen` at `0x00438170`
+is cold exact over **338 B and all 25 linked fields**. Publish the by-value
+menu factory result to `resultVm` and capture that ID. Copy the resource
+pointer out of `g_GuiDialogResource` after the timer resets and the game
+flag write. In the successful context direct publication alone got 24 of
+25 fields: the resource load was still 13 bytes early. The pointer snapshot
+places it at `+0xA6`; the read-only C2 relink shows it already follows the
+flag write in the final scheduler's input and reproduces the complete body.
+
+The smallest tested passing family adds the real `GuiCalc.cpp` and
+`GuiConstruction.cpp` to the original result recipe, in their registered
+order and profiles. Neither alone was enough; `GuiResources.cpp` and
+`ReplayInitBatch.cpp` were not needed. The new output directory keeps the
+exact replay-end recipe independent. The `ExecuteScript` peer still has
+106 ordinary differences: this is a supporting owner's exact credit, not
+the dispatcher's. `ReserveMenuVmCapture` is still 101/103 B; the second
+`g_AnmManager` load folds into the first in the tested capture. The real
+second caller at `0x00438030` and separate capture/lookup snapshots did not
+restore that load in warm controls. Do not add an artificial caller.
+[Target span and sole incoming call](../.analysis/gui-dialog-fresh/result-screen-owner.txt) ·
+[Cold exact replay](../.analysis/gui-dialog-fresh/result-screen-cold-exact.json) ·
+[Context controls](../.analysis/gui-dialog-fresh/result-screen-context-pairs.log) ·
+[Schedule parity](../.analysis/gui-dialog-fresh/c2/result-screen-resource-schedule-parity.log) ·
+[Outer peer parity](../.analysis/gui-dialog-fresh/result-screen-executor-peer-proof.log).
