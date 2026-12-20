@@ -38263,3 +38263,57 @@ impact from the remaining specialization problem; neither link is an
 acceptance recipe.
 [Whole contribution comparison](../.analysis/gui-dialog-fresh/factory-reset-cohort-proof.log) ·
 [Provider controls](../.analysis/gui-dialog-fresh/factory-reset-context-initial.log).
+
+### The real AddScore provider fixes ranked-result global colors
+
+JP 1.00a / VC10 RTM `/GL`, positioned dialogue executor. Add the real
+`src/CardInfActions.cpp` body to the private factory/allocator link, not
+another argument or flag variant of `FinishDialogueRankedStage`. Bind
+both score calls to the real MAP symbol (remove its unused diagnostic
+anchor). The score body agrees over **54 B and all three fields**. The
+whole executor keeps **6,204 B, 322 fields and 44 table entries** and drops
+from **137 to 128 ordinary differences**, with nine resolved and none
+lost. The ranked GUI pointer and bonus switch from EDI/EBX to target
+EBX/EDI, including the `IDIV EDI`, the published sum and the flags.
+This is a private link; the original factory specialization still needs
+an explanation.
+
+Read-only C2 snapshots at return from `dop2_GlobalRegAlloc` show the
+change before local allocation: the GUI load at `+0x14A5` changes from
+physical color 8 to 4, and the bonus copy at `+0x14DB` from 4 to 8.
+The traced link reproduces all 6,204 candidate bytes. With the normal-COFF
+constructor of the separate allocator recipe, or the existing combined
+GUI event root instead of its row/player root, the normalized executor
+is unchanged at 137 without real `AddScore`. Adding only `AddScore`
+reproduces all 128 residuals. Its registered-graph warm counterpart
+changes 12 ordinary executor bytes, retains all 322 candidate bindings
+and leaves six co-linked peer bodies unchanged; the extent is still 6,208 B.
+[Provider delta](../.analysis/gui-dialog-fresh/rank-score-cohort-delta.log) ·
+[Isolated provider and peer parity](../.analysis/gui-dialog-fresh/rank-score-only-parity.log) ·
+[Baseline global allocation](../.analysis/gui-dialog-fresh/c2/dialog-global-current.log) ·
+[Real-score global allocation](../.analysis/gui-dialog-fresh/c2/dialog-global-score.log).
+
+### The dialogue residuals mix global colors and a local register cursor
+
+The two positioned VC10 links before and after the plain-style checkpoint
+make **201 identical local cursor selections** in `RegAssign`. The
+encoder's complete size tally is 6,204 B; 200 selected parent tuples
+survive at verified final instruction boundaries. The five draw argument
+schedules improved without changing that cursor. Do not try a uniform
+EAX/ECX/EDX rotation: the first blank's flags at `+0x05E6` are already in
+EAX after global allocation, while its palette-index load at `+0x05EE`
+is local and chooses EDX. The ordinary line's width and effect operands
+locally rotate at `+0x0779..0x07D0`, but the X/Y/Z copy immediately after
+uses the target registers. In `0x0E` mode A, `+0x1121`'s script sum is
+already globally assigned ECX, while `+0x111B`'s record pointer is still
+virtual. The latter skips EAX and ECX to EDX in local allocation. Its
+mode-B counterpart also chooses EDX, which *is* the target there.
+
+In `0x15`, the first mismatched local pick is the cursor value at
+`+0x1497`, with EAX instead of target EDX. The five ranked quotient
+corrections then alternate ECX/EAX opposite the target, and the replay
+load still uses EDX instead of ECX at `+0x158B`. These picks are separate
+from the ranked EBX/EDI global-color fix. The trace describes candidate
+assignments, not the original compiler's unobserved liveness graph.
+[Local selections and emitted instructions](../.analysis/gui-dialog-fresh/dialogue-local-cursor-proof.log) ·
+[Read-only relink parity](../.analysis/gui-dialog-fresh/c2/dialog-local-current-parity.log).

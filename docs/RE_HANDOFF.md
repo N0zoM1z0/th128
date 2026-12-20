@@ -66,8 +66,11 @@ canonical: it requires a variable-argument probe. In that private
 context [the real `ResetForReuse` provider](KNOWLEDGE_BASE.md#resetforreuse-restores-two-factory-extents-without-moving-the-executor)
 recovers both factory bodies without changing a single normalized
 executor byte, but it does not prevent specialization without the probe.
-Re-run the positioned baseline with
-`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+The [real `AddScore` provider](KNOWLEDGE_BASE.md#the-real-addscore-provider-fixes-ranked-result-global-colors)
+takes that private control to **128** differences by fixing the ranked
+EBX/EDI global colors. Keep it for [local cursor tracing](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor),
+not as evidence of canonical exactness. Reproduce the score control with
+`scripts/repo-python .analysis/gui-dialog-fresh/factory-reset-context.py --rank-score-cohort`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
