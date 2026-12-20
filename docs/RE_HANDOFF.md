@@ -67,8 +67,9 @@ moving fields. Only the choice load/push still uses EAX instead of EDX.
 The earlier pre-setter snapshot is diagnostic only. In the current
 [allocation traces](KNOWLEDGE_BASE.md#the-remaining-dialogue-text-registers-come-from-two-allocation-passes),
 the draw flags are assigned globally, but the speaker indexes and both
-plain-line effect selectors are local. Do not expect one cursor change
-to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#both-real-texture-writers-recover-the-sprite-renderers-aligned-frame)
+plain-line effect selectors are local. All six flag loads already admit
+EDX; the registered compiler chooses EAX on a score tie. Do not expect
+one cursor change to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#both-real-texture-writers-recover-the-sprite-renderers-aligned-frame)
 restores the renderer's aligned frame but not its writer ABI or any
 executor bytes. The 696 B outline writer's only residual is the rectangle
 and texture stack-slot exchange; the alternate writer still emits a

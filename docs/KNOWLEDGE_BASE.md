@@ -37943,6 +37943,22 @@ literal script table, and native ID publication are byte-neutral.
 [Lifetime subsets](../.analysis/gui-dialog-fresh/calc-ring-spawn-result-site-delta.log) ·
 [Recovered fill/UI read](../.analysis/gui-dialog-fresh/calc-split-factory-manager-site.log).
 
+The registered executor's 5,426 B Calc peer also survives a byte-identical
+C2 relink. The first fill-center X reload at `+0x60D` has **EBX as its only
+admissible global color**. It stays in EBX through the later inner-ring
+lookup; the target uses ECX for the first transfer and reloads X from its
+stack slot after the lookup. This is a lifetime difference, not the local
+register cursor. Sampling the live GUI pointer after the absent-enemy arm
+still assigns the row to EDI and loses six field positions. Passing the
+resource slot and ring row into a shared inline spawn routine also loses
+positions (5,410 B); passing the GUI and slot is neutral. A standalone
+native X copy does not recover the three fill-center bytes either.
+[Native X controls](../.analysis/gui-dialog-fresh/calc-center-x-whole-proof.log) ·
+[Calc trace parity](../.analysis/gui-dialog-fresh/c2/continuation-11-calc-color-parity.log) ·
+[X reload eligibility](../.analysis/gui-dialog-fresh/c2/continuation-11-calc-color-eligibility.log) ·
+[GUI receiver controls](../.analysis/gui-dialog-fresh/calc-live-gui-owner.log) ·
+[Spawn boundary controls](../.analysis/gui-dialog-fresh/calc-ring-creation-boundary.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
@@ -38775,6 +38791,31 @@ early-continue guard and row reference are neutral. None is kept.
 [Global subpass trace](../.analysis/gui-dialog-fresh/c2/dialogue-global-coloring.log) ·
 [Width and effect controls](../.analysis/gui-dialog-fresh/effect-style-samples.log) ·
 [Per-draw controls](../.analysis/gui-dialog-fresh/dialogue-split-plain-palette.log).
+
+In the byte-identical registered C2 relink, all six plain/blank flag
+values admit **EAX, ECX and EDX**, with a score of zero for each. The
+selector keeps EAX because it visits that register first and replaces a
+choice only for a strictly lower score. The choice load at `+0x1497`
+has the same tie. Mode A's pushed script sum admits ECX and EDX at equal
+cost but not EAX; the portrait index then admits EDX but not ECX. These
+are candidate constraints, not a trace of the original build. The flag
+loads do not need a different callee clobber mask just to admit EDX.
+[Eligibility and scores](../.analysis/gui-dialog-fresh/c2/continuation-11-color-eligibility.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/c2/continuation-11-color-eligibility-parity.log).
+
+The second formatted color and the common stop ID are consecutive
+local picks (66/67). In allocator order they follow the spacing reload,
+although the color load precedes that reload in the final instruction
+stream. The observed picks are EAX/ECX/EDX; the last two target encodings
+use EDX/EAX. A native speaker-slot copy leaves both picks unchanged;
+passing the slot by pointer or reference grows the owner to 6,228 B.
+Using the second line's aligned-width reference in the first line also
+reaches 6,228 B. Resolving the full foreground/font pair up front
+produces larger, displaced owners. None is retained.
+[Local cursor window](../.analysis/gui-dialog-fresh/c2/continuation-11-formatted-cycle.log) ·
+[Speaker controls](../.analysis/gui-dialog-fresh/dialogue-formatted-speaker-slot.log) ·
+[Width controls](../.analysis/gui-dialog-fresh/dialogue-first-width-binding.log) ·
+[Resolved-style controls](../.analysis/gui-dialog-fresh/dialogue-resolved-text-style.log).
 
 ### Both real texture writers recover the sprite renderer's aligned frame
 
