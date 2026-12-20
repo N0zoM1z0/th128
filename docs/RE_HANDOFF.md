@@ -16,10 +16,11 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-Preserve the existing edit to `probes/ecl-vm-run-context.cpp` and the
-untracked `src/` and `probes/` drafts. These are local work, not committed
-handoff inputs. The maintained ECL caller is `probes/ecl-run-caller-context.cpp`;
-do not apply the old transfer patch.
+The previous workspace and its untracked drafts are unavailable. The GUI
+registered baseline can be cold-built from this checkout; historical `.analysis/`
+links below describe prior work, not inputs present in a fresh clone. The
+maintained ECL caller is `probes/ecl-run-caller-context.cpp`; do not apply
+old transfer patches.
 Use the [game-local Wine prefix and Ghidra project](SHARED_TOOLS.md).
 Run heavy work serially; stage explicit paths and distinguish local commits
 from remote state.
@@ -30,9 +31,14 @@ The operator paused ECL Run and selected another large owner. Work on
 `gui-dialog-execute-script`, `th128::GuiDialogScriptState::ExecuteScript` at
 `0x004231F0` (6,204 B), in `src/GuiDialogExecute.cpp`. This is the largest
 remaining reviewed, source-present owner after excluding the parked Run.
-The refreshed `build/match-linked/GuiDialogRegistered` receipt is current;
-strict replay rejects the **6,208 B** contribution. It emits 322 fields,
-with 143 positioned, and 15/44 positioned table entries. The
+A fresh VC10 RTM `/GL` cold build of `build/match-linked/GuiDialogRegistered`
+reproduces **6,208 B / 322 fields / 143 positioned / 15 of 44 table entries**.
+Strict replay rejects the extent. The reconstructed `OpusWave03.hpp` binds
+score routes at `+0x08` (stride `0x66C`) and default name at `+0x3374`.
+Together with the input-repeat declaration in `D3d9WindowWave.hpp`, it
+restores the build graph. All three dependent exact owners passed:
+`game-thread-factory`, `pause-menu-frame-callback`, `gui-dialog-replay-end`.
+[Cold layout](../.analysis/gui-dialog-fresh/baseline-layout.log). The
 [registered warm control](KNOWLEDGE_BASE.md#the-real-registered-dialogue-graph-reaches-6204-b-in-a-warm-control)
 now reaches **6,204 B / 160 positioned fields** without the private factory
 substitution; it preserves the four adjacent warm peer contributions. It
@@ -54,9 +60,8 @@ replay-mode's one in an `ADD` instead of the target `LEA` / memory `INC`.
 Preserve the early replay call and the target's ranked `IDIV`.
 
 ```bash
+scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
 scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
-scripts/repo-python .analysis/gui-dialog-g195/measure.py
-scripts/repo-python .analysis/gui-dialog-g276/result-lane-variants.py --registered result-lane-both.check-switch
 ```
 
 ## Parked frontier: ECL Run
