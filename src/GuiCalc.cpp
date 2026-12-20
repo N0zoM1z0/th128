@@ -68,11 +68,17 @@ typedef char GuiCalcTailOffsets[(offsetof(GuiCalcState, rings) == 0x5908 &&
     offsetof(GuiCalcState, flags) == 0x5A04 && offsetof(GuiCalcState, dialog) == 0x5A1C &&
     offsetof(GuiCalcState, resource) == 0x5A34 && sizeof(GuiCalcState) == 0x5A40) ? 1 : -1];
 
+struct EnemyHealth {
+    int current;
+    int maximum;
+};
+
 struct GuiCalcEnemy {
     unsigned char unknown00[0x11FC];
     ZunVec3 position;
     unsigned char unknown1208[0x5004 - 0x1208];
-    int health, maxHealth, displayHealth;
+    EnemyHealth health;
+    int displayHealth;
     unsigned char unknown5010[0x506C - 0x5010];
     int timerCurrent;
     unsigned char unknown5070[0x50AC - 0x5070];
@@ -280,13 +286,15 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     ReleaseRing(gui, i);
                     continue;
                 }
-                if (enemy->health >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
+                if (enemy->health.current >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
                     ReleaseRing(gui, i);
                     continue;
                 }
 
-                gui.rings[i].health = enemy->health;
-                gui.rings[i].target = (float)gui.rings[i].health / (float)enemy->maxHealth;
+                // Keep the live health pair separate from the eligibility check above.
+                const EnemyHealth &health = enemy->health;
+                gui.rings[i].health = health.current;
+                gui.rings[i].target = (float)gui.rings[i].health / (float)health.maximum;
                 if (gui.rings[i].shown < gui.rings[i].target)
                     gui.rings[i].shown = (float)(gui.rings[i].shown + (double)0.025f);
                 if (gui.rings[i].shown > gui.rings[i].target)

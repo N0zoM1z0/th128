@@ -38052,6 +38052,37 @@ three positions. Neither control is retained.
 [Field shifts](../.analysis/gui-dialog-fresh/calc-current-manager-release-shifts.log) ·
 [Real Tick and Destroy controls](../.analysis/gui-dialog-fresh/continuation-15-lookup-phase-writers.log).
 
+#### A live enemy health pair positions the fill center
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` at `0x004210B0`. Keep the adjacent
+current and maximum health words as a live view after the eligibility
+check. Publish current health to the ring and use that published field as
+the ratio numerator. The second fill manager field moves to `+0x5AE` and
+all six register bytes in the **102 B / 4-field** center window
+`+0x5DF..+0x645` now match. The first X transfer takes ECX, not EDX.
+Copying the pair by value, using the view for the eligibility check, or
+bypassing the published numerator fails to retain that field position.
+
+Cold Calc reproduces the complete warm candidate: **5,412/5,438 B, 85
+field identities, 51/87 positioned**, up from 50. It fixes 67 ordinary
+bytes and regresses 46 outside the combined field spans, retaining all
+three exact marker/distance windows. The result screen remains exact and
+the executor's complete normalized hash is unchanged (74 differences).
+No function-level exact credit. [Scoped cold proof](../.analysis/gui-dialog-fresh/continuation-16-health-cold-proof.log) ·
+[Gate/numerator controls](../.analysis/gui-dialog-fresh/continuation-16-calc-health-reference-followup.log).
+
+The indicator transitions account for the 26-byte tail lead: the first
+three target null callbacks join the other threshold table's frame
+publication, whereas the candidate joins locally and merges some frame
+stores across different states. After that region, the last 352 bytes
+have equal length but do **not** match on rebasing. Six fields are one
+byte later even after rebasing: the player pointer load uses `MOV EDX`
+instead of the accumulator form, and the shorter `ADD AL,0x40` cancels
+that displacement near alpha publication. Pursue the callback and frame
+publication flow separately from those two register choices.
+[Target tail](../.analysis/gui-dialog-fresh/continuation-16-calc-indicator-tail.txt) ·
+[Field drift](../.analysis/gui-dialog-fresh/continuation-16-calc-tail-field-drift.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`

@@ -25,7 +25,7 @@ and [canonical recipes](../config/match-units.toml) for current accepted status.
 An exact owner, a valid local receipt, and a linked/runnable native product are
 separate claims. The native Windows product has not been linked or runtime-tested.
 
-## Active frontier: GUI dialogue executor
+## Active frontiers: GUI calc and dialogue executor
 
 `gui-dialog-execute-script`: `th128::GuiDialogScriptState::ExecuteScript`
 (`0x004231F0`, 6,204 B), [src/GuiDialogExecute.cpp](../src/GuiDialogExecute.cpp).
@@ -50,11 +50,12 @@ An ordinary mismatch is expected at this frontier.
   and byte-neutral helper splits rule out treating all 66 bytes as one local
   scheduling issue. Compare the whole owner before retaining a source change.
 - `GdGuiCalc` (`gui-calc`, [src/GuiCalc.cpp](../src/GuiCalc.cpp)) is
-  **5,412/5,438 B, 85 emitted field identities, 50/87 positioned**. The
-  [ring-release fallback](KNOWLEDGE_BASE.md#the-ring-release-ui-fallback-brings-the-factory-calls-closer)
-  brings factory sites closer and preserves the exact marker/distance windows.
-  The separate manager reloads and dialogue teardown still differ. A change to
-  Calc also affects `gui-dialog-execute-script` and `gui-dialog-result-screen`.
+  **5,412/5,438 B, 85 emitted field identities, 51/87 positioned**. The
+  [live health view](KNOWLEDGE_BASE.md#a-live-enemy-health-pair-positions-the-fill-center)
+  matches the 102-byte center lane and preserves the three marker/distance
+  windows. The release lookups, dialogue teardown, and indicator transitions
+  remain open. Start from `compare-linked-function.py --unit gui-calc`; replay
+  changes with `gui-dialog-execute-script` and `gui-dialog-result-screen`.
 - The [result screen](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot),
   [menu capture](KNOWLEDGE_BASE.md#the-texture-index-snapshot-recovers-the-complete-menu-capture),
   dialogue constructor, and replay-end helper have separate exact recipes;
