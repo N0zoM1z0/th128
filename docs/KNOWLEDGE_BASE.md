@@ -38126,13 +38126,17 @@ ledger change in this comparison.
 
 In the later positioned **registered** link, keeping the already-read
 font-width byte in an `unsigned short` local gives `DrawTextAt` **132 B,
-all four fields, five ordinary differences**. The width is correctly
-widened into EDI. The remaining bytes are confined to the ECX/EDX/EAX
-rotation in the three `vsprintf` inputs, not the renderer call or return.
-Moving the snapshot after `va_start` is neutral. The whole executor still
-has 128 differences, so this provider prototype is not a dialogue fix.
+all four fields, six ordinary differences** (decimal offsets 20, 32, 34,
+35, 37 and 42). The width is correctly widened into EDI. A read-only
+C2 relink maps the formatter's output buffer, format and argument list
+registers to local picks 0–2, not global colors. Splitting the arguments
+into named locals or a request object and reading the native width through
+an eight-bit field all leave the six bytes unchanged. The complete executor
+still has 128 differences; no provider source was adopted.
 [Full provider comparisons](../.analysis/gui-dialog-fresh/registered-draw-provider-lanes.log) ·
-[Remaining formatter operands](../.analysis/gui-dialog-fresh/registered-draw-width-short-pair.log).
+[Remaining formatter operands](../.analysis/gui-dialog-fresh/registered-draw-width-short-pair.log) ·
+[Formatter cursor trace](../.analysis/gui-dialog-fresh/c2/short-text-formatter-local.log) ·
+[Argument staging controls](../.analysis/gui-dialog-fresh/formatter-width-argument-order.log).
 
 ### One byte cursor restores the dialogue base-expression loop setup
 
@@ -38415,3 +38419,39 @@ assignments, not the original compiler's unobserved liveness graph.
 [Local selections and emitted instructions](../.analysis/gui-dialog-fresh/dialogue-local-cursor-proof.log) ·
 [Before/after real-score cursor parity](../.analysis/gui-dialog-fresh/c2/dialog-local-score-phase-summary.log) ·
 [Read-only relink parity](../.analysis/gui-dialog-fresh/c2/dialog-local-with-score-parity.log).
+
+### Sampling the advance choice removes the ranked register rotation
+
+JP 1.00a / VC10 RTM `/GL`, registered `ExecuteScript`. The current cold
+owner retains exactly the 201 local selections of the old positioned
+probe. In the non-ending route, sampling `dialog.cursor.value` **before**
+`SetMode558(12)` produces a value live across the call. A read-only
+relink reproduces the snapshot variant byte-for-byte and shows **200**
+local selections: the choice load keeps EDX without consuming the old
+slot 182. The five quotient conversions and subsequent replay-manager
+load then select the original registers. The ranked suffix
+**`+0x14A5..+0x1605` (353 B)** has zero differences at its original
+positions, with all address fields resolved.
+
+Do not adopt the snapshot unchanged. The original choice load is after
+`SetMode558`. The snapshot hoists it to `+0x1488` and moves the actual
+mode object and setter-call fields three bytes later (`+0x148E → +0x1491`,
+`+0x1493 → +0x1496`). It retains 6,204 B, 322 fields and all 44 table
+destinations, but only 320 fields are positioned. This isolates the
+register-cycle loss from arithmetic or rank-table shape. Merely naming the
+choice after the call or binding its cursor by reference is neutral; moving
+the replay test or making an explicit shared exit changes field layout.
+[Bounded whole-owner field proof](../.analysis/gui-dialog-fresh/registered-rank-snapshot-proof.log) ·
+[Registered cursor](../.analysis/gui-dialog-fresh/c2/registered-6204-local.log) ·
+[Snapshot cursor](../.analysis/gui-dialog-fresh/c2/registered-advance-snapshot-local.log).
+
+Ghidra also confirms four consecutive three-entry `int` arrays at
+`0x004B71EC..0x004B721B`: mode A expressions/children, then mode B
+expressions/children. Each base has a single known indexed read in the
+executor. Treating them as two rows of one external aggregate changes the
+mode-loop addressing (6,200 B overall) and does not reproduce the target.
+Reordering the two alternate cases alone is neutral. This leaves the four
+original bindings and the six-byte mode A residual unchanged in the recipe.
+[Mapped data](../.analysis/gui-dialog-fresh/alt-expression-data.txt) ·
+[Base references](../.analysis/gui-dialog-fresh/alt-expression-xrefs.txt) ·
+[Aggregate control](../.analysis/gui-dialog-fresh/alt-expression-block.log).

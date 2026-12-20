@@ -50,7 +50,11 @@ separates the remaining register picks from the [real `AddScore` provider's](KNO
 global-color repair. Do new byte work in the registered context. The
 historical [96-caller WPA control](KNOWLEDGE_BASE.md#ninety-six-real-factory-calls-still-propagate-a-zero-flags-argument)
 shows that adding more known zero-flag callers is not a substitute for
-the portrait request's source shape.
+the portrait request's source shape. The [advance-choice snapshot](KNOWLEDGE_BASE.md#sampling-the-advance-choice-removes-the-ranked-register-rotation)
+removes one local pick and reproduces the 353 B ranked suffix. It moves
+`SetMode558` two link fields out of position and changes when the choice is
+read, so it is diagnostic only. Look for a fix that keeps the original
+post-setter load order.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
