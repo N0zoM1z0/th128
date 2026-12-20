@@ -135,8 +135,7 @@ __forceinline AnmVm *ResolveVm(AnmManager *manager, AnmId &id) {
     return vm;
 }
 
-__forceinline void ReleaseVm(AnmManager *manager, AnmId &id) {
-    AnmVm *vm = FindVm(manager, id);
+__forceinline void MarkVmForRelease(AnmVm *vm) {
     if (vm != NULL) {
         vm->flags |= 0x20000000u;
         if (vm->childNode.previous == NULL) {
@@ -144,6 +143,10 @@ __forceinline void ReleaseVm(AnmManager *manager, AnmId &id) {
                 node->vm->flags |= 0x20000000u;
         }
     }
+}
+
+__forceinline void ReleaseVm(AnmManager *manager, AnmId &id) {
+    MarkVmForRelease(FindVm(manager, id));
     id.id = 0;
 }
 
@@ -164,10 +167,25 @@ __forceinline void InterruptTree(AnmManager *manager, AnmId id, short value) {
     }
 }
 
+__forceinline void ReleaseCurrentVm(AnmId &id) {
+    AnmVm *vm = NULL;
+    if (id.id != 0) {
+        vm = FindListVm(g_AnmManager->worldVms, id);
+        if (vm == NULL) {
+            // The UI fallback has its own list-head sample after the world walk.
+            AnmVmListNode *head;
+            memcpy(&head, &g_AnmManager->uiVms, sizeof(head));
+            vm = FindListVm(head, id);
+        }
+    }
+    MarkVmForRelease(vm);
+    id.id = 0;
+}
+
 __forceinline void ReleaseRing(GuiCalcState &gui, int slot) {
     if (gui.rings[slot].initialized) {
         for (int i = 0; i < 7; ++i)
-            ReleaseVm(g_AnmManager, gui.rings[slot].ids[i]);
+            ReleaseCurrentVm(gui.rings[slot].ids[i]);
         gui.rings[slot].initialized = 0;
     }
 }

@@ -38032,6 +38032,26 @@ native X copy does not recover the three fill-center bytes either.
 [GUI receiver controls](../.analysis/gui-dialog-fresh/calc-live-gui-owner.log) ·
 [Spawn boundary controls](../.analysis/gui-dialog-fresh/calc-ring-creation-boundary.log).
 
+#### The ring-release UI fallback brings the factory calls closer
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc`. The two ring-release paths use
+separate world and UI list walks, sampling the UI head only after a world
+miss. They share the tree-marking operation with dialogue teardown. The
+cold body stays at **5,412/5,438 B, 85 emitted fields, 50 positioned**.
+Outside linked fields, 132 ordinary mismatches are fixed and 35 introduced;
+the absent-enemy release window accounts for 66 fixes and one regression.
+All three exact ring windows survive. The seven factory fields move seven
+bytes earlier: the first three are now two bytes early and the other four
+one byte early. The two missing manager identities are not restored.
+
+The real `Tick` wrapper and `Destroy` provider don't recover the inlined
+teardown. Their versions reduce the body to 5,348 B and 4,169 B respectively.
+Explicit shared null-callback continuations in the indicator also lose
+three positions. Neither control is retained.
+[Cold Calc parity](../.analysis/gui-dialog-fresh/continuation-15-calc-cold-parity.log) ·
+[Field shifts](../.analysis/gui-dialog-fresh/calc-current-manager-release-shifts.log) ·
+[Real Tick and Destroy controls](../.analysis/gui-dialog-fresh/continuation-15-lookup-phase-writers.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
