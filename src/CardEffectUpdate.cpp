@@ -480,33 +480,35 @@ scanLasers:
         manager->rankUpVm.id = 0;
     }
 
-    if ((manager->flags & 1U) == 0)
-        return 1;
-    if (manager->hudTimer.current >= 120)
-        manager->flags &= ~1U;
-    const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
-    if ((manager->flags & 8U) == 0) {
-        if (playerY < 224.0) {
+    if ((manager->flags & 1U) != 0) {
+        if (manager->hudTimer.current >= 120)
+            manager->flags &= ~1U;
+        const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
+        if ((manager->flags & 8U) == 0) {
+            if (playerY < 224.0) {
+                manager->fadeTimer = 0;
+                manager->flags |= 8U;
+            }
+        } else if (playerY > 256.0f) {
             manager->fadeTimer = 0;
-            manager->flags |= 8U;
+            manager->flags &= ~8U;
         }
-    } else if (playerY > 256.0f) {
-        manager->fadeTimer = 0;
-        manager->flags &= ~8U;
-    }
 
-    ZunTimer &timer = manager->hudTimer;
-    timer.previous = timer.current;
-    float *speed = timer.gameSpeed;
-    if (*speed > (double)0.99f && *speed < 1.01f) {
-        ++timer.current;
-        timer.currentF += 1.0f;
-    } else {
+        ZunTimer &timer = manager->hudTimer;
+        timer.previous = timer.current;
+        float *speed = timer.gameSpeed;
+        if (*speed > (double)0.99f && *speed < 1.01f) {
+            ++timer.current;
+            timer.currentF += 1.0f;
+            ++manager->fadeTimer;
+            return 1;
+        }
         const float next = *speed + timer.currentF;
         timer.currentF = next;
         timer.current = (int)next;
+        ++manager->fadeTimer;
+        return 1;
     }
-    ++manager->fadeTimer;
     return 1;
 }
 

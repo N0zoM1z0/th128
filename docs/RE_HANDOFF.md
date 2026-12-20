@@ -92,13 +92,13 @@ not an old transfer patch or a fabricated caller.
 
 ## CardEffect Update: real polar provider, bullet walk open
 
-`card-effect-manager-update` (`0x0040EAA0`) remains **4,384/4,540 B**, with
-176 emitted fields and one missing cookie check. The [exact polar provider](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
-restores the swept-laser receiver register and delta slot. Start from
-`compare-linked-function.py --unit card-effect-manager-update`; changes to
-`src/CardEffectUpdate.cpp` share one output family with
-`freeze-sweep-set-polar`. The initial bullet-neighbor searches still account
-for most of the lead into the laser scan.
+`card-effect-manager-update` (`0x0040EAA0`) remains **4,440/4,540 B**,
+with 177 emitted fields. The [exact polar provider](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
+restores the swept-laser receiver and delta slot; the [HUD-active branch](KNOWLEDGE_BASE.md#keeping-the-hud-work-in-the-active-branch-recovers-the-third-exit)
+restores the missing cookie check. All 67 direct calls agree in order.
+Compare `card-effect-manager-update` and exact `freeze-sweep-set-polar`
+from their shared output family after changes to `src/CardEffectUpdate.cpp`.
+The initial bullet-neighbor searches still account for most of the lead.
 
 ## ANM Update: exact
 

@@ -12788,8 +12788,9 @@ linked fields, in the real `CardEffectCalcView::Update` link. The original
 minimal x87 `FSINCOS` computes X and Y without touching Z. Both emitter
 calls in Update resolve to the real member, not the old external anchor.
 
-The **4,384/4,540 B** manager still has **176/177 fields**, five positioned
-and one missing cookie-check call. The actual polar body lets `EDX` hold
+At the polar checkpoint the **4,384/4,540 B** manager had **176/177
+fields**, five positioned and one missing cookie-check call. The actual
+polar body lets `EDX` hold
 the laser receiver across both calls instead of `ESI`. The rebased **102 B**
 setup at target `+0x472..+0x4D8` recovers eight instructions without a
 regression there; the delta vector now lives at the target `ESP+0x48`.
@@ -12811,6 +12812,32 @@ the third cookie call. The first nine grid calls still account for most
 of the 99-byte lead at the swept-laser entry; investigate the bullet
 cursor's lifetime across calls rather than those equivalent spellings.
 [Control parity](../.analysis/freeze-manager-current/update-phase-parity.log).
+
+### Keeping the HUD work in the active branch recovers the third exit
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Keep the timer work
+inside the HUD-active branch, with separate fast-speed, scaled-speed and
+inactive returns. Changing only the fast return in the old early-inactive
+shape is byte-neutral. The active branch brings the owner to
+**4,440/4,540 B** with **177/177 fields by count** and **67/67 direct-call
+identities in order**. Both timer paths now have the target's separate cookie
+check, and the inactive path has its own x87 cleanup and cookie check.
+
+The last **192 B / 4 fields** have a uniform 100-byte lead. Once rebased,
+they retain **11 ordinary differences**: the scaled addition's x87 sequence,
+its spill/reload slot, and two cleanup encodings. The swept-laser window is
+unchanged. A combined player snapshot eliminates the Y spill and leaves
+only four ordinary bytes in that rebased tail, but changes 34 earlier
+ordinary bytes, 13 within the sweep, and shifts the final calls to a
+106-byte lead. The active branch without that snapshot is retained. The
+whole manager still fails the extent gate; only the polar leaf is exact.
+Cold replay preserves the full warm body and field map. Keeping bullet work
+inside the active branch or keeping allocation inside a positive coverage
+branch is byte-neutral in this context; neither changes the initial grid
+lead.
+[Warm comparison](../.analysis/freeze-manager-current/hud-tail-proof.log) ·
+[Canonical pair](../.analysis/freeze-manager-current/hud-active-cold-owner-parity.log) ·
+[Bullet control parity](../.analysis/freeze-manager-current/bullet-cohorts.log).
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
