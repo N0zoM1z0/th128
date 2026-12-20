@@ -38,26 +38,23 @@ score routes at `+0x08` (stride `0x66C`) and default name at `+0x3374`.
 Together with the input-repeat declaration in `D3d9WindowWave.hpp`, it
 restores the build graph. All three dependent exact owners passed:
 `game-thread-factory`, `pause-menu-frame-callback`, `gui-dialog-replay-end`.
-[Cold layout](../.analysis/gui-dialog-fresh/baseline-layout.log). The
-[registered warm control](KNOWLEDGE_BASE.md#the-real-registered-dialogue-graph-reaches-6204-b-in-a-warm-control)
-now reaches **6,204 B / 160 positioned fields** without the private factory
-substitution; it preserves the four adjacent warm peer contributions. It
-still fails exhaustive linked-field replay, with `0x15` starting five
-bytes late. Use this as the real-graph comparison, not a maintained pass.
+[Pre-change cold layout](../.analysis/gui-dialog-fresh/baseline-layout.log).
+The [current clear-count shape](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses)
+recovers the full **164 B** stage-16 lane of `0x15` and the **22 B** ranked
+cap-and-increment window after a +5-byte rebase. The owner remains
+**6,208 B / 143 positioned fields** and fails strict extent comparison.
+The separate [6,204 B / 160-field control](KNOWLEDGE_BASE.md#the-real-registered-dialogue-graph-reaches-6204-b-in-a-warm-control)
+still fails exhaustive fields and loses the target `LEA` in both counters.
+The five-byte shift into `0x15` originates in `0x13` (+1 B) and `0x14`
+(+4 B): resolve the animation factory call context, not the verified
+stage-16 body, to address this shift.
 
-Reuse those objects for private relinks. The menu-factory baseline has
-**6,204 B / 322 fields / 267 positioned / 34 table entries**. Deferring the
-ranked-path counter address alone raises that to **281 fields / 37 table
-entries**; a related stage-16 switch guard instead gets **278 fields** and
-the exact raw latch at `+0x16CE`, with **23** complete positioned spans.
-[Paired lane evidence](KNOWLEDGE_BASE.md#a-rank-only-counter-change-positions-14-more-dialogue-fields).
-Neither private build preserves the factory and menu peer contributions.
-Opcode `0x15` is still 397/399 B. The first non-branch divergence after the
-[206-byte prefix](KNOWLEDGE_BASE.md#separate-result-helpers-let-final-flow-retain-the-early-replay-call)
-is the [clear-count check and update](KNOWLEDGE_BASE.md#gopt-folds-the-dialogue-clear-count-check-into-an-increment-temporary).
-Deferring its mutable address restores the memory comparison but reuses
-replay-mode's one in an `ADD` instead of the target `LEA` / memory `INC`.
-Preserve the early replay call and the target's ranked `IDIV`.
+Reuse the cold objects for private relinks. The older menu-factory
+control reaches **281/322 positioned fields and 37/44 table entries**, or
+**278 fields** with the exact latch at `+0x16CE` in a different counter
+variant. Neither preserves the factory and menu peers; the layouts do not
+transfer unchanged. See [paired lane evidence](KNOWLEDGE_BASE.md#a-rank-only-counter-change-positions-14-more-dialogue-fields).
+Preserve the early replay call and the ranked `IDIV`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

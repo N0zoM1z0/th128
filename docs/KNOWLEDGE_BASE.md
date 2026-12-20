@@ -38026,3 +38026,32 @@ natural controls produce **365–367 B** and only **13** positioned fields;
 they do not recover the target's pre-unlock store with late register pops.
 Retain the **364 B / 15 positioned** baseline.
 [Publication controls](../.analysis/anm-update-g88/create-publication-results.log).
+
+### One score-file snapshot restores both dialogue counter addresses
+
+JP 1.00a / VC10 RTM `/GL`, `gui-dialog-execute-script`, real registered
+caller graph. In `AddRouteClear`, keep the score-file base, route and rank
+for both a const cap test and the guarded mutable update. VC10 now emits
+`CMP [base+index*4+0x660],99999; LEA EAX,[...]; JGE; INC [EAX]` in both
+paths while keeping `CMP [replay+0x10],1` and the early replay call.
+The entire **164 B extra-stage lane** (`0x004245D4..0x00424677`) agrees
+at candidate offset `+0x13E9` after binding all 11 external fields and
+checking its three local edges. The **22 B ranked cap** agrees with its
+local skip edge at the same +5 shift. This is not whole-owner exactness:
+the ranked GUI/bonus carriers still differ and the strict Oracle rejects
+**6,208/6,204 B**. The ten dialogue factory calls still use the specialized
+provider. The `0x13` and `0x14` factory arms account for the +5 shift.
+
+The separate 6,204 B control uses the flat uncached counter and one-case
+replay switches. Its 160 fields positioned (17 more, none lost) are useful
+for layout, but it emits indexed `INC` without `LEA` and changes the replay
+test to a load/decrement. Caching only one path keeps 6,204 B and 159
+positioned fields but reproduces only one address window. A two-dimensional
+route cast loses the target scaled ordinal `0x19B`; named handles in the
+rich `0x11` block do not resolve the second/fourth spill swap without
+moving earlier field positions. Use the cached source for the route lane;
+keep the 6,204 B control private. No new ledger credit.
+[Cold layout](../.analysis/gui-dialog-fresh/current-cold-layout.log) ·
+[Complete lane proof](../.analysis/gui-dialog-fresh/current-cold-windows.log) ·
+[Controls](../.analysis/gui-dialog-fresh/counter-pair.log) ·
+[Scoped replay](../.analysis/gui-dialog-fresh/current-replay-end.log).

@@ -146,10 +146,13 @@ __forceinline bool RouteEnding(int stage) {
 }
 
 __forceinline void AddRouteClear() {
-    int &clears = reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_Ow3ScoreFile) + 0x660)
-        [g_RibGameState.route * 0x19B + g_RibGameState.rank];
-    if (clears < 99999)
-        ++clears;
+    // The counters are at +0x660 in the file, with a 0x66C-byte route stride.
+    unsigned char *const file = reinterpret_cast<unsigned char *>(g_Ow3ScoreFile);
+    const int route = g_RibGameState.route;
+    const int rank = g_RibGameState.rank;
+    const int *const readCounts = reinterpret_cast<const int *>(file + 0x660);
+    if (readCounts[route * 0x19B + rank] < 99999)
+        ++reinterpret_cast<int *>(file + 0x660)[route * 0x19B + rank];
 }
 
 inline void SetShownStage(int stage) {
