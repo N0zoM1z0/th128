@@ -316,6 +316,8 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     innerHandle.id = 0;
                 inner->position = center;
                 AnmVm *outer = ResolveVm(g_AnmManager, gui.rings[i].ids[2]);
+                // The marker walk keeps its manager sample until the visible arm refreshes it.
+                AnmManager *markerManager = g_AnmManager;
                 outer->position = center;
 
                 HealthRing &ring = gui.rings[i];
@@ -328,7 +330,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     if (id.id == 0)
                         marker = NULL;
                     else
-                        marker = FindVm(g_AnmManager, id);
+                        marker = FindVm(markerManager, id);
                     if (marker == NULL)
                         id.id = 0;
                     const HealthMarker &point = ring.markers[j];
@@ -336,11 +338,13 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                         marker->flags &= ~2u;
                     } else {
                         marker->flags |= 2u;
+                        const unsigned int flags = marker->flags;
                         float angle = NormalizeAngle((float)(-kPi - point.fraction * kTwoPi));
-                        marker->flags |= 4u;
+                        marker->flags = flags | 4u;
                         marker->unknown02C = angle;
                         float sine = sinf(angle);
                         float cosine = cosf(angle);
+                        markerManager = g_AnmManager;
                         offset.y = (float)(cosine * 56.0 + sine * 0.0);
                         const float x = (float)(cosine * 0.0 - 56.0 * sine);
                         offset.x = x + center.x;

@@ -37954,6 +37954,31 @@ reproduce the target's inlined searches. Those controls are 4,370 B,
 [Lifetime subsets](../.analysis/gui-dialog-fresh/calc-ring-spawn-result-site-delta.log) ·
 [Recovered fill/UI read](../.analysis/gui-dialog-fresh/calc-split-factory-manager-site.log).
 
+#### The marker loop carries the manager between visible draws
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` in `src/GuiCalc.cpp`. The target
+samples the ANM manager before completing the outer VM center, then
+reloads it after `cosf` on the visible marker arm. The inactive arm takes
+neither sample again. Hold that manager across iterations and keep the
+marker flag word across `NormalizeAngle`. Taking the first sample after
+initializing the marker offset instead changes the frame and loses
+positions. A changed flag lifetime alone emits the previous body.
+
+The complete 5,426 B candidate emits **85/87 field identities** (was 83)
+and positions **47/87** (was 39). It gains nine positions and loses one:
+the `56.0` field at `+0x849` is four bytes late. The exact windows
+`+0x7D5..+0x837` (normalize and trig) and `+0x8D0..+0x928` (near-distance
+test) match including their bindings. The full 177 B far-ring window is
+unchanged. Outside the union of field bytes, 247 ordinary bytes improve
+and 111 regress. No function-level exact credit. The pre-loop manager
+field is still early (`+0x71F` instead of `+0x74E`); the in-loop manager
+reload is positioned at `+0x839`. Splitting the ID and marker cursors
+explicitly does not repair the pre-loop sample.
+[Target marker span](../.analysis/gui-dialog-fresh/continuation-14-calc-marker-loop.txt) ·
+[Whole-owner delta](../.analysis/gui-dialog-fresh/calc-marker-call-whole-delta.log) ·
+[Cursor controls](../.analysis/gui-dialog-fresh/calc-marker-cursors.log) ·
+[Cold proof](../.analysis/gui-dialog-fresh/calc-marker-call-complete-cold-proof.log).
+
 The registered executor's 5,426 B Calc peer also survives a byte-identical
 C2 relink. The first fill-center X reload at `+0x60D` has **EBX as its only
 admissible global color**. It stays in EBX through the later inner-ring

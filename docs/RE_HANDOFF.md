@@ -83,9 +83,12 @@ The real caller `GdGuiCalc` now gets 14 more field positions from a
 Its first 384 B have all 18 fields and two ordinary differences. The
 [fill lookup](KNOWLEDGE_BASE.md#returning-the-fill-vm-restores-the-center-field-positions)
 now returns the VM from each walk, positions the center fields, and
-preserves the exact 177 B far-ring loop. Calc has 39/87 positioned
-fields and still lacks four ANM manager reads (5,426/5,438 B). The
-executor remains the primary frontier.
+preserves the exact 177 B far-ring loop. Sampling the [marker manager before
+outer-center publication](KNOWLEDGE_BASE.md#the-marker-loop-carries-the-manager-between-visible-draws)
+and refreshing it after the trig calls recovers two manager reads and
+brings Calc to 47/87 positioned fields (still 5,426/5,438 B). The first
+ring release and the dialogue teardown remain displaced. The executor
+remains the primary frontier.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
