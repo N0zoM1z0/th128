@@ -37819,6 +37819,11 @@ use the saved isolated calc as a diagnostic, not an alternate exact graph.
 [TU controls](../.analysis/gui-calc-g93/joint-calc.log) ·
 [Snapshot controls](../.analysis/gui-calc-g93/dialogue-calc.log) and
 [dialogue deltas](../.analysis/gui-calc-g93/dialogue-executor.log).
+In the later 5,426 B family, using a fresh manager expression for each UI
+fallback in the fill and release lookups still leaves 83 fields. Holding
+an explicit marker manager across the loop and refreshing after `cosf`
+restores an extra load but contracts the owner to 5,378 B; it is not a
+positioned repair. [Current lane controls](../.analysis/gui-dialog-fresh/calc-manager-lanes.log).
 
 The registration helper `0x00468770` takes priority in EBX at all ten
 attested direct sites: nine immediate 15s and the bomb path's `lea ebx,
@@ -38684,8 +38689,10 @@ rectangle coordinates. The old candidate holds the first manager pointer
 in EBX across the whole function and loads the texture index in ECX after
 the conversions. With the snapshot, EBX instead holds the texture index
 from `+0x27`, and the two manager loads use EDX at `+0x06` and `+0x55`.
-No manager type or calling convention changes. The aggregate of all five
-capture inputs grows the owner to 126 B and is not used.
+No manager type or calling convention changes. The EBX/EDX assignments
+and both manager loads are already present on entry to the final `Schedule`
+pass. The aggregate of all five capture inputs grows the owner to 126 B
+and is not used.
 
 The existing `gui-dialog-menu-vm-capture` recipe emits **103 B / eight
 fields / zero differences**. The registered executor peer still has
@@ -38693,5 +38700,31 @@ fields / zero differences**. The registered executor peer still has
 exact result functions retain their full comparisons in their own recipes.
 [Target span](../.analysis/gui-dialog-fresh/result-capture-owner.txt) ·
 [Register and reload evidence](../.analysis/gui-dialog-fresh/capture-texture-reload-proof.log) ·
+[Schedule inputs](../.analysis/gui-dialog-fresh/c2/registered-capture-input-texture-native-copy-capture-schedule.log) ·
 [Warm peer parity](../.analysis/gui-dialog-fresh/capture-native-executor-peer.log) ·
 [Cold scoped replays](../.analysis/gui-dialog-fresh/capture-texture-cold-scope.log).
+
+The same native-word treatment does not fix the executor's plain draws.
+Copying the palette entry in the shared plain-draw helper (three blanks,
+two lines) after sampling the style word is neutral. Copying the fourth
+blank's color pulls its two
+palette loads ahead of the pushes and moves the string field from
+`+0x06AE` to `+0x06BB`. Leave it as an indexed argument.
+[Per-site comparisons](../.analysis/gui-dialog-fresh/dialogue-color-word.log) ·
+[Displaced field](../.analysis/gui-dialog-fresh/color-word-field-diagnostic.log).
+
+### Both real callers leave the failure menu one byte short
+
+JP 1.00a / VC10 RTM `/GL`, failure transition `0x00438030`. The reviewed
+call at `0x0041C40B` is in Enemy Dispatch; `0x0043B88D` is in Player Update.
+The private result-screen family with both real callers emits **309/310 B**
+and all 20 field identities, but only one at its target offset. The saved
+EBX is pushed only after the replay return and popped earlier in the live
+return. Target saves EBX in the prologue and restores it on both paths.
+Before adopting the capture snapshot, the live body otherwise reproduced
+the mode selection, timer stores, result VM publication and capture call.
+For the tested candidate, equivalent `else` and common-exit forms do not
+fix the replay exit; an early result flag sample is also neutral.
+[Full target span](../.analysis/gui-dialog-fresh/game-failure-provider-span.txt) ·
+[Both real callers](../.analysis/gui-dialog-fresh/failure-complete-field-identities.log) ·
+[Instruction pairing](../.analysis/gui-dialog-fresh/failure-reanchored-instructions.log).
