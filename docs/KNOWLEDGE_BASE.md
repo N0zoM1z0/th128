@@ -13306,6 +13306,37 @@ amount before the call regresses the score ladder. Neither is retained.
 [Cold lanes](../.analysis/freeze-manager-current/live-gauge-cold.lanes.log) ·
 [Cold owner parity](../.analysis/freeze-manager-current/live-gauge-cold.parity.log).
 
+### Publishing the gauge addition restores the manager's stack call
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update` and
+`th128::AdjustPlayerBombGauge`. In [PlayerBombGauge.cpp](../src/PlayerBombGauge.cpp),
+save the old total and take the new total from `g_PlayerUpdateGame.fB0 += amount`,
+rather than calculating the sum independently and then publishing it.
+This changes the real manager's call from EAX to one stack argument and
+restores `ret 4` in the provider. Supplying the real popup, meter, and
+player/notice callers without changing the addition did not restore the
+stack argument.
+
+The manager's **107 B / eight-field** gauge lane at target `+0xD50`
+replays at **+9 B** with zero ordinary differences, down from 28 and
+four mispositioned fields. The cold manager agrees with the warm probe:
+36 ordinary byte changes and four moved fields, all inside that lane.
+Its **4,540 B / 177-field** contribution still has only 42 fields at
+absolute target offsets; strict replay rejects it.
+[Real caller controls](../.analysis/freeze-manager-current/gauge-provider-and-ref-cursor.parity.log) ·
+[Cold lane proof](../.analysis/freeze-manager-current/gauge-stack.checked-manager-lanes.log) ·
+[Whole owner delta](../.analysis/freeze-manager-current/gauge-stack.cold.delta-proof.log).
+
+The standalone provider remains **145/150 B**. Its surviving bytes, all
+nine field destinations and its internal branch destinations match after
+accounting for four absent instructions: the duplicate `push 2` for the
+popup dispatch, and the frame's `push ecx` and two `pop ecx` instructions.
+Do not add a fake popup parameter or a stack slot. The real manager
+provider is 140 B and has a different popup/sound context; the caller
+window does not prove either provider exact.
+[Provider comparison](../.analysis/freeze-manager-current/gauge-stack.cold-provider-proof.log) ·
+[Target inputs](../.analysis/freeze-manager-current/gauge-popup-control-target.txt).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`

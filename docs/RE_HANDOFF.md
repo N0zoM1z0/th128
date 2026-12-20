@@ -109,9 +109,11 @@ ESI argument and leaves nine ordinary differences in the **343 B /
 **140 B / three-field** score ladder and the
 [59 B / four-field rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
 agree after rebasing by +9 B and +11 B respectively. The
-[live gauge percentage](KNOWLEDGE_BASE.md#the-bomb-gauge-compares-the-live-last-percentage)
-restores the lower comparison and middle conversion; the gauge call still
-needs its stack input. The HUD tail has two ordinary differences at -1 B.
+[published gauge addition](KNOWLEDGE_BASE.md#publishing-the-gauge-addition-restores-the-managers-stack-call)
+restores the stack call and completes the **107 B / eight-field** gauge lane
+at +9 B. The gauge provider is still a frontier, missing the duplicate popup
+argument and frame slot in its standalone recipe. The HUD tail has two
+ordinary differences at -1 B.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
 family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)

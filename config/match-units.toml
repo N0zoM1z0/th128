@@ -39386,7 +39386,7 @@ linkages = [
 ]
 
 [units.player-bomb-gauge]
-frontier = true # Complete target 150B; candidate 146B / nine fields
+frontier = true # Complete target 150B; candidate 145B / nine fields
 artifact_kind = "linked-pe"
 source = "src/PlayerBombGauge.cpp"
 support_sources = ["probes/player-bomb-gauge-context.cpp", "src/SoundManager.cpp", "src/PopupNotifications.cpp"]

@@ -7,8 +7,7 @@ namespace th128 {
 void __stdcall AdjustPlayerBombGauge(int amount)
 {
     int previous = g_PlayerUpdateGame.fB0;
-    int current = previous + amount;
-    g_PlayerUpdateGame.fB0 = current;
+    int current = (g_PlayerUpdateGame.fB0 += amount);
     if (current > 30000) {
         current = 30000;
         g_PlayerUpdateGame.fB0 = 30000;
