@@ -130,6 +130,12 @@ __forceinline void MoveTextLine(GuiDialogObject &dialog, int line) {
     }
 }
 
+__forceinline void DrawPlainDialogueText(GuiDialogObject &dialog, AnmId &id, int spacing, const char *text) {
+    const unsigned int styleFlags = dialog.flags;
+    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&id))
+        ->DrawTextAt(TextColor(dialog), 0, 4 + ((styleFlags >> 1) & 1u), 0, spacing, text);
+}
+
 __forceinline void DrawFormattedDialogue(GuiDialogObject &dialog, AnmId *customId,
     int customX, int customSpacing, const char *custom) {
     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
@@ -337,15 +343,13 @@ int GuiDialogScriptState::ExecuteScript() {
             GuiDialogVmState &effect = reinterpret_cast<GuiDialogVmState &>(dialog);
             if (dialog.field184 == 0) {
                 if (dialog.field188 == 0) {
-                    effect.CreateEffect(EffectIndex(dialog), dialog.field19C, dialog.position1A0.x, dialog.position1A0.z);
+                    const ZunVec3 &anchor = TextAnchor(dialog);
+                    effect.CreateEffect(EffectIndex(dialog), anchor.x, anchor.y, dialog.position1A0.z);
                     dialog.position1A0.z = 0.0f;
                     // The target stages the draw arguments before resolving each handle.
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, " ");
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[7]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 1, " ");
+                    DrawPlainDialogueText(dialog, dialog.vmIds[5], 0, " ");
+                    DrawPlainDialogueText(dialog, dialog.vmIds[6], 0, " ");
+                    DrawPlainDialogueText(dialog, dialog.vmIds[7], 1, " ");
                     const COLORREF *const colors = reinterpret_cast<const COLORREF *>(&dialog.field190);
                     const int font = TextFont(dialog);
                     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))
@@ -369,8 +373,7 @@ int GuiDialogScriptState::ExecuteScript() {
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[5]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    DrawPlainDialogueText(dialog, dialog.vmIds[5], 0, text);
                     MoveTextLine(dialog, 5);
                     g_AnmManager->StopVmById(dialog.vmIds[5], 2);
                     ++dialog.field184;
@@ -391,8 +394,7 @@ int GuiDialogScriptState::ExecuteScript() {
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[6]))
-                        ->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
+                    DrawPlainDialogueText(dialog, dialog.vmIds[6], 0, text);
                     MoveTextLine(dialog, 6);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 2);
                     ResetTextSequence(dialog);

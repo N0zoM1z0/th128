@@ -38219,8 +38219,47 @@ its operands even though the timer source is unchanged. The full residual
 count is **172 → 141** (35 gained, four lost). Commuting the C++ sum,
 explicit operand references, or reusing the known `Increment` local
 shape does not restore the target load order with this draw context.
-Retain this as a private comparison, not a replacement for the 172-byte
-residual baseline or an exactness claim.
+The raw-style-only variant is not adopted. The paired change below
+supersedes it without a clock regression.
 [Argument controls](../.analysis/gui-dialog-fresh/plain-style-subsets.log) ·
 [Slow-tick controls](../.analysis/gui-dialog-fresh/plain-slow-clock.log) ·
 [Whole diff delta](../.analysis/gui-dialog-fresh/plain-style-clock-delta.log).
+
+### Read effect XY through the text anchor to preserve the slow tick
+
+JP 1.00a / VC10 RTM `/GL`, `ExecuteScript`. Pair the five plain draws'
+raw style snapshot with the effect's XY read through `TextAnchor`. Keep
+its width argument at dialogue `+0x1A8`: `TextAnchor().z` is `+0x1A4` and
+would pass the wrong value even if the residual count happens to agree.
+The maintained form keeps the actual `+0x19C`, `+0x1A0`, `+0x1A8` loads
+and restores `FLD [ECX]; FADD [ESI+0x20]` at `+0x1760` without changing
+the timer source. Naming just the extent does not restore the add.
+
+The cold-primary generic link has **6,204 B, 322 identical bindings, 44
+positioned table entries, 172 → 137 byte differences**. All changes are in
+the five plain-draw argument windows, with 35 resolved positions and none
+lost. The seven draws still need register/schedule work; remaining counts
+are 95 in `0x11`, six in `0x0E`, and 36 in `0x15`. Stock registration
+is still 6,208 B / 143 positioned fields / 15 table entries and rejects
+the extent. Both rebased route windows still match.
+[Draw and clock operands](../.analysis/gui-dialog-fresh/effect-plain-xy-delta.log) ·
+[Generic peer parity](../.analysis/gui-dialog-fresh/plain-xy-generic-peer-parity.log) ·
+[Scoped cold replay](../.analysis/gui-dialog-fresh/plain-xy-check.log).
+
+### ResetForReuse restores two factory extents without moving the executor
+
+In the positioned private GUI link, add the real `src/AnmVm.cpp` provider
+using its existing factory-unit profile. With the variable-argument root
+still present, `CreateVmByScript` grows from 360 to **364 B / 18 fields**,
+and `CreateMenuVm` from 179 to **181 B / 11 fields**. Both closely scoped
+comparisons have zero differences, as does replay-end (342 B / 24 fields).
+The complete normalized executor and its 322 bindings remain unchanged at
+137 differences. `AllocateAnmVm` reaches 200 B but only three of six
+bindings position against target. The constructor provider alone did not
+restore the factory. Without the variable-argument root, adding both
+providers still specializes the factory to 210 B and leaves the executor's
+canonical 6,208 B layout unchanged. This isolates the provider-summary
+impact from the remaining specialization problem; neither link is an
+acceptance recipe.
+[Whole contribution comparison](../.analysis/gui-dialog-fresh/factory-reset-cohort-proof.log) ·
+[Provider controls](../.analysis/gui-dialog-fresh/factory-reset-context-initial.log).

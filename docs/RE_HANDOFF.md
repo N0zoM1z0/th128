@@ -51,19 +51,23 @@ stage-16 body, to address this shift.
 
 Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
 for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
-entries**, with **172 ordinary differences** (`0x11`: 130, `0x0D`: 0,
+entries**, with **137 ordinary differences** (`0x11`: 95, `0x0D`: 0,
 `0x0E`: 6, `0x15`: 36). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
 removed eight differences; consuming the formatted draw arguments
 [inside their source branches](KNOWLEDGE_BASE.md#branch-local-formatted-draws-recover-dialogues-width-and-face-colors)
 removed 27 more without moving fields. The read-only C2 trace confirms
-parsed spacing now shares the width's color. Preserve the common position
-and stop, the early replay call, and ranked `IDIV`. Focus on the remaining
-rich argument schedule and mode-A ECX/EDX choices rather than reworking
-these stack slots. The link is not canonical: its variable-argument
-probe changes factory context. A [private raw-style control](KNOWLEDGE_BASE.md#raw-style-snapshots-improve-the-plain-draws-but-commute-the-slow-tick)
-reaches 141 differences, but regresses four bytes in the slow-tick
-load/add sequence; keep the 172-difference baseline for regression checks.
-Re-run it with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+parsed spacing now shares the width's color. [Reading effect XY through
+its text anchor](KNOWLEDGE_BASE.md#read-effect-xy-through-the-text-anchor-to-preserve-the-slow-tick)
+lets five raw-style draws gain 35 bytes without regressing the slow tick.
+Preserve the common position and stop, the early replay call, and ranked
+`IDIV`. Trace global and local allocation for the remaining register
+choices rather than reworking the recovered slots. The link is not
+canonical: it requires a variable-argument probe. In that private
+context [the real `ResetForReuse` provider](KNOWLEDGE_BASE.md#resetforreuse-restores-two-factory-extents-without-moving-the-executor)
+recovers both factory bodies without changing a single normalized
+executor byte, but it does not prevent specialization without the probe.
+Re-run the positioned baseline with
+`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
