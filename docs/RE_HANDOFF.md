@@ -61,7 +61,13 @@ shows that adding more known zero-flag callers is not a substitute for
 the portrait request's source shape. The [post-setter choice copy](KNOWLEDGE_BASE.md#copying-the-choice-after-the-setter-restores-the-ranked-suffix)
 removes one local pick and reproduces the 353 B ranked suffix without
 moving fields. Only the choice load/push still uses EAX instead of EDX.
-The earlier pre-setter snapshot is diagnostic only.
+The earlier pre-setter snapshot is diagnostic only. In the current
+[allocation traces](KNOWLEDGE_BASE.md#the-remaining-dialogue-text-registers-come-from-two-allocation-passes),
+the draw flags are assigned globally, but the speaker indexes and both
+plain-line effect selectors are local. Do not expect one cursor change
+to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#both-real-texture-writers-recover-the-sprite-renderers-aligned-frame)
+restores the renderer's aligned frame but not its writer ABI or any
+executor bytes.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

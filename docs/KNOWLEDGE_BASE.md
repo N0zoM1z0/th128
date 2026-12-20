@@ -38627,3 +38627,50 @@ are register encodings in the draw/width, mode A and route-choice lanes.
 [Remaining lanes](../.analysis/gui-dialog-fresh/continuation-7-residual-by-lane.log) ·
 [Read-only scheduler inputs](../.analysis/gui-dialog-fresh/c2/fourth-effect-effect-extent-ref-schedule.log) ·
 [Scoped cold replays](../.analysis/gui-dialog-fresh/fourth-blank-cold.log).
+
+### The remaining dialogue text registers come from two allocation passes
+
+JP 1.00a / VC10 RTM `/GL`, registered `ExecuteScript` (6,204 B / 322
+fields, 74 differences). Read-only C2 relinks reproduce the entire owner.
+All six plain/blank style loads are already EAX on exit from global
+allocation; their speaker-index loads are local picks. In contrast, both
+plain-line effect lanes choose all three of their flags, speaker and
+composed selector registers locally. The first width `LEA` also consumes
+a local pick, but the second uses EAX without one. The formatted color and
+common stop-ID loads are local; mode A mixes a local record pointer with
+already-assigned lookup and portrait values. The route-choice snapshot
+stays EAX without a local pick. One local-cursor shift cannot by itself
+explain the full residual.
+
+Explicit length locals and effect-word snapshots preserve the 74-byte
+residual. Explicit character scans displace linked fields. Passing an
+early speaker snapshot only at the first or third blank keeps all fields
+but adds two differences; doing both adds eight. The mode-A post-test loop,
+early-continue guard and row reference are neutral. None is kept.
+[Global trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-global.log) ·
+[Local trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-local.log) ·
+[Width and effect controls](../.analysis/gui-dialog-fresh/effect-style-samples.log) ·
+[Per-draw controls](../.analysis/gui-dialog-fresh/dialogue-split-plain-palette.log).
+
+### Both real texture writers recover the sprite renderer's aligned frame
+
+JP 1.00a / VC10 RTM `/GL`, `RenderAnmSpriteText` (`0x00466130`, 210 B).
+The target has a local `AND ESP,-8` frame and calls each texture writer
+once, with texture in ECX and text in EDX. In the registered dialogue
+context, neither writer alone nor both as normal COFF restore alignment.
+With both real `/GL` writers the renderer gets the target prologue and
+matches the rectangle conversion through the fourth `__ftol2_sse` call.
+The body is still **214/210 B**: LTCG passes the rectangle in ECX and the
+texture on the stack, and materializes font and spacing separately in each
+arm. The target puts the two common pushes before the branch. Concrete D3D
+texture and rectangle-reference types and consistent source `__stdcall`
+writers leave the 214 B renderer unchanged. The real CRT `vsprintf.obj`
+and `ftol2.obj` are not needed for the frame change. With the
+16-bit local width in `DrawTextAt`, neither the real CRT members nor the real
+writers affect its six formatter register differences or the executor's
+74-byte residual. These private controls do not change the recipe or earn
+exact credit.
+[Target xrefs](../.analysis/gui-dialog-fresh/real-text-writer-xrefs.txt) ·
+[Frame controls](../.analysis/gui-dialog-fresh/texture-writer-frame-proof.log) ·
+[Aligned body diff](../.analysis/gui-dialog-fresh/real-writer-sprite-aligned.txt) ·
+[Real CRT control](../.analysis/gui-dialog-fresh/text-provider-real-crt.log).
