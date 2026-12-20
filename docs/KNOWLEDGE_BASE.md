@@ -14,9 +14,38 @@ those scratch outputs have been pruned. The [handoff](RE_HANDOFF.md#storage-and-
 covers current controls and how to rebuild a selected canonical context.
 Private evidence is not tracked in Git.
 
-**Entry points:** [GUI executor handoff](RE_HANDOFF.md#active-frontier-gui-dialogue-executor),
-[parked ECL Run](RE_HANDOFF.md#parked-frontier-ecl-run),
+**Entry points:** [GUI calc and executor handoff](RE_HANDOFF.md#active-frontiers-gui-calc-and-dialogue-executor),
+[ECL Run](RE_HANDOFF.md#ecl-run-incoming-frame-alignment-unresolved),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
+
+## A binary32 publisher restores the real ECL math exits, but displaces addition
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
+maintained link reproduces **7,141/7,453 B**, 180 emitted fields, and the
+original 93 selector bytes. It still inherits alignment from the scheduler;
+no parked aligned experiment was used. [Target disassembly](../.analysis/ecl-current/run-disassembly.txt) ·
+[Maintained layout](../.analysis/ecl-current/run-layout.log).
+
+In this real scheduler link, passing a checked binary32 copy by value
+restores the sine, square-root and cosine arms' exit to **44+0x18**,
+instead of sharing a publisher in sine. All three have 23 instructions,
+one correctly bound CRT call and four checked edges each. They are
+**97/103 B** because of six frame encodings per arm, and still have five
+base/index swaps between them. The four linked exact leaves keep their
+matches in this warm control. Limiting it to cosine/square-root still
+routes all three math exits through 44. [Math arms and warm peers](../.analysis/ecl-current/float-tail-proof.log) ·
+[Reduced source scope](../.analysis/ecl-current/float-destination.log).
+
+The whole by-value candidate is still **7,141 B** with 180 fields and an
+identical selector, but opcode **50** switches from the full **42+9**
+entry to its own bounds/tag head and **42+0x23**. Its closer 165/164 B
+extent is not a match. Giving 42/50 a common typed publisher or source
+continuation does not recover that head; making division share the
+continuation moves the head into 56. A separate tagged reader in the three
+math cases preserves neither their extents nor their recovered routes.
+None is retained. [Scope and sum controls](../.analysis/ecl-current/float-scope-and-sum.log) ·
+[Integer continuation](../.analysis/ecl-current/integer-push-join.log) ·
+[Tagged read controls](../.analysis/ecl-current/typed-math-pop.log).
 
 ## ECL opcode 73 follows the surviving comparison tail
 

@@ -66,15 +66,16 @@ An ordinary mismatch is expected at this frontier.
   Writer and formatter edits can affect title, ending, card, and GUI links,
   not just their primary recipes.
 
-## Parked frontier: ECL Run
+## ECL Run: incoming frame alignment unresolved
 
 `ecl-run-main`, `th128::EclRunContext::Run` (`0x0046E100`, target 7,453 B),
 with [the maintained real caller](../probes/ecl-run-caller-context.cpp).
-The maintained comparison is short (7,141 B). The historical [tagged-reader
-control](KNOWLEDGE_BASE.md#a-shared-tagged-reader-recovers-the-last-ecl-branch-leaving-36-sib-bytes)
+The maintained comparison is short (**7,141 B / 180 emitted fields**).
+The [real-caller math control](KNOWLEDGE_BASE.md#a-binary32-publisher-restores-the-real-ecl-math-exits-but-displaces-addition)
+recovers three branch joins but regresses opcode 50 and leaves the frame
+incoming-aligned. The historical aligned [tagged-reader control](KNOWLEDGE_BASE.md#a-shared-tagged-reader-recovers-the-last-ecl-branch-leaving-36-sib-bytes)
 positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
-recipe or an exact claim. Its scratch inputs and binaries are not required
-or guaranteed to be present. Start from `compare-linked-function.py --unit ecl-run-main`,
+recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
 not an old transfer patch or a fabricated caller.
 
 ## ANM Update: exact
