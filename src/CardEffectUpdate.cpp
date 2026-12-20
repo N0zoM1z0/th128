@@ -109,14 +109,16 @@ inline void ResetFreezeTimer(ZunTimer &timer)
     timer.previous = -1;
 }
 
-inline void AgeFreezeTimer(ZunTimer &timer)
+inline void AgeFreezeTimer(ZunTimer &timer, float frames)
 {
     timer.previous = timer.current;
     float *speed = timer.gameSpeed;
     if (*speed > (double)0.99f && *speed < 1.01f) {
-        timer.currentF -= 1.0f;
+        timer.currentF -= frames;
     } else {
-        const float step = *speed * 1.0f;
+        const float scaled = (float)((double)*speed * (double)frames);
+        float step;
+        memcpy(&step, &scaled, sizeof(step));
         timer.currentF -= step;
     }
     timer.current = (int)timer.currentF;
@@ -348,18 +350,15 @@ scanLasers:
     }
 
     int survivingAreas = 0;
-    BombTrackedNode *cell = manager->cells;
-    for (int columns = 8; columns != 0; --columns) {
-        for (int rows = 10; rows != 0; --rows, ++cell) {
-            for (BombTrackedNode *node = cell->next; node != 0;) {
+    for (int column = 0; column < 8; ++column) {
+        for (int row = 0; row < 10; ++row) {
+            for (BombTrackedNode *node = manager->cells[column * 10 + row].next; node != 0;) {
                 FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
-                node = node->next;
-                AgeFreezeTimer(area->timer);
+                BombTrackedNode *const next = node->next;
+                AgeFreezeTimer(area->timer, 1.0f);
                 if (area->phaseTimer.current > 0)
-                    AgeFreezeTimer(area->phaseTimer);
-                if (area->timer.current > 0) {
-                    ++survivingAreas;
-                } else {
+                    AgeFreezeTimer(area->phaseTimer, 1.0f);
+                if (area->timer.current <= 0) {
                     if (area->kind == 0) {
                         EnemyWorldAnimationResource *bulletResource =
                             reinterpret_cast<EnemyWorldAnimationResource *>(g_BulletManagerMini->anm);
@@ -367,7 +366,10 @@ scanLasers:
                         reinterpret_cast<EnemyDropPosition *>(&area->position)->CreateItem(9, 0.0f, 0.0f);
                     }
                     area->Clear();
+                } else {
+                    ++survivingAreas;
                 }
+                node = next;
             }
         }
     }

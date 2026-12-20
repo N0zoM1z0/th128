@@ -12850,7 +12850,13 @@ are **76 ordinary repairs and zero regressions in that window**. The next
 236 B has four repairs and one regression after rebasing. The real volley
 emits **308/147 B** in this particular link and does not acquire exact
 credit. Adding the shoot-one TU was byte-neutral for the manager and is
-not kept.
+not kept. In a later warm link, keeping the actual panned-sound call out of
+line recovers the ESI packet argument and reduces the volley body from 308
+to **151 B / four fields**. The complete manager changes only at the
+packet `LEA` register byte. The 168 B sound provider still agrees, but a
+tracked SoundManager change would affect **72 linked families**; no sound
+source or profile change is kept for this isolated gain.
+[Sound call-boundary control](../.analysis/freeze-manager-current/volley-sound-boundary.log).
 
 Keep the nine bullet-neighbor tests in one inline predicate. Its source
 boundary leaves the bullet grid byte-identical but restores the order of
@@ -12924,6 +12930,37 @@ replaces the maintained clone recipe.
 [Warm/cold parity](../.analysis/freeze-manager-current/hud-resolution-cold-owner-parity.log) ·
 [Resolver controls](../.analysis/freeze-manager-current/hud-rank-up-combined-windows.log) ·
 [Clone lane audit](../.analysis/freeze-manager-current/clone-result-segment-audit.log).
+
+### Area expiry restores the projected grid head and timer spill
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Index the grid by
+column and row, save the successor before unlink, and keep expiry as the
+fall-through path. These jointly recover the `cells[0].next` projection,
+EDI current node, ESI successor, and the forward survivor branch. Copy
+the scaled elapsed step at its binary32 boundary before subtraction.
+This restores the two stack-rounded subtractions; C2 still removes the
+target's multiply by one and loads the operands in a different order.
+
+The rebased **57 B** cell-head and first fast-timer lane has **five**
+ordinary differences (two slot bytes and three branch-displacement bytes).
+The next guard and fast-timer lane has **two** differences in **45 B**,
+both branch displacements. The final **13 B** expiry branch has one.
+The owner grows to **4,576/4,540 B**, still with **177 emitted fields and
+67 direct-call identities in sequence**. All four existing grid, polar,
+shooter and HUD windows retain their previous ordinary residuals after
+rebasing, and the exact polar leaf remains exact. This is a code-shape
+advance, not an improvement by total extent. Only the shared family was
+cold-replayed.
+[Rebased instructions](../.analysis/freeze-manager-current/area-aging-local-proof.log) ·
+[Cold owner comparison](../.analysis/freeze-manager-current/area-lifecycle-cold-parity.log).
+
+Passing the old timer step by value is neutral; a reference merely
+reverses the previously matching scaled HUD addition. The live exact
+item velocity provider leaves the entire manager body and field map
+unchanged; its `CreateItem` in this context remains **934/834 B**. Neither
+is a route to the missing multiply.
+[Timer controls](../.analysis/freeze-manager-current/tracked-area-aging-delta.log) ·
+[Linked item comparison](../.analysis/freeze-manager-current/real-item-velocity.log).
 
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
