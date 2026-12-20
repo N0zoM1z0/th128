@@ -638,12 +638,20 @@ int GuiDialogScriptState::ExecuteScript() {
             g_GuiStageState->rows[0].resource->CreateVmByScript(4, NULL, 23, 0);
             break;
         case 0x14: {
+            struct DialogueVmCreation {
+                const ZunVec3 *position;
+                int state;
+                unsigned int flags;
+            };
+            const DialogueVmCreation spawn = {NULL, 23, 0};
             int scripts[17] = {0, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 10, 10, 33, 10, 33, 16};
             if (dialog.unknown1AC == 0) {
-                const AnmId portrait = PortraitResource()->CreateVmByScript(scripts[g_RibGameState.stageNum], NULL, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(
+                    scripts[g_RibGameState.stageNum], spawn.position, spawn.state, spawn.flags);
                 dialog.vmIds[9] = portrait;
             } else {
-                const AnmId portrait = PortraitResource()->CreateVmByScript(dialog.unknown1AC + 33, NULL, 23, 0);
+                const AnmId portrait = PortraitResource()->CreateVmByScript(
+                    dialog.unknown1AC + 33, spawn.position, spawn.state, spawn.flags);
                 dialog.vmIds[9] = portrait;
             }
             break;

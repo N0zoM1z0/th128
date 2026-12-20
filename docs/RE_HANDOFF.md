@@ -31,50 +31,24 @@ The operator paused ECL Run and selected another large owner. Work on
 `gui-dialog-execute-script`, `th128::GuiDialogScriptState::ExecuteScript` at
 `0x004231F0` (6,204 B), in `src/GuiDialogExecute.cpp`. This is the largest
 remaining reviewed, source-present owner after excluding the parked Run.
-A fresh VC10 RTM `/GL` cold build of `build/match-linked/GuiDialogRegistered`
-reproduces **6,208 B / 322 fields / 143 positioned / 15 of 44 table entries**.
-Strict replay rejects the extent. The reconstructed `OpusWave03.hpp` binds
-score routes at `+0x08` (stride `0x66C`) and default name at `+0x3374`.
-Together with the input-repeat declaration in `D3d9WindowWave.hpp`, it
-restores the build graph. All three dependent exact owners passed:
-`game-thread-factory`, `pause-menu-frame-callback`, `gui-dialog-replay-end`.
-[Pre-change cold layout](../.analysis/gui-dialog-fresh/baseline-layout.log).
-The [current clear-count shape](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses)
-recovers the full **164 B** stage-16 lane of `0x15` and the **22 B** ranked
-cap-and-increment window after a +5-byte rebase. The owner remains
-**6,208 B / 143 positioned fields** and fails strict extent comparison.
-The separate [6,204 B / 160-field control](KNOWLEDGE_BASE.md#the-real-registered-dialogue-graph-reaches-6204-b-in-a-warm-control)
-still fails exhaustive fields and loses the target `LEA` in both counters.
-The five-byte shift into `0x15` originates in `0x13` (+1 B) and `0x14`
-(+4 B): resolve the animation factory call context, not the verified
-stage-16 body, to address this shift.
+Use the registered VC10 RTM `/GL` family in `build/match-linked/GuiDialogRegistered`.
+The cold [shared portrait spawn configuration](KNOWLEDGE_BASE.md#one-portrait-request-positions-the-registered-dialogue-owner)
+in `0x14` preserves the original factory argument lanes without a
+variable-argument probe. The strict comparator now replays the complete
+**6,204 B / 322 fields / 44 table entries** and reports **128 ordinary
+differences** (`0x11`: 95, `0x0D`: 0, `0x0E`: 6, `0x15`: 27). This
+supersedes the 6,208 B registered baseline and the separate positioned
+private factory link. No exact credit yet.
+[Cold strict result](../.analysis/gui-dialog-fresh/portrait-options-registered-strict.json).
 
-Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
-for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
-entries**, with **128 ordinary differences** (`0x11`: 95, `0x0D`: 0,
-`0x0E`: 6, `0x15`: 27). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
-removed eight differences; consuming the formatted draw arguments
-[inside their source branches](KNOWLEDGE_BASE.md#branch-local-formatted-draws-recover-dialogues-width-and-face-colors)
-removed 27 more without moving fields. The read-only C2 trace confirms
-parsed spacing now shares the width's color. [Reading effect XY through
-its text anchor](KNOWLEDGE_BASE.md#read-effect-xy-through-the-text-anchor-to-preserve-the-slow-tick)
-lets five raw-style draws gain 35 bytes without regressing the slow tick.
-Preserve the common position and stop, the early replay call, and ranked
-`IDIV`. Trace global and local allocation for the remaining register
-choices rather than reworking the recovered slots. The link is not
-canonical: it requires a variable-argument probe. In that private
-context [the real `ResetForReuse` provider](KNOWLEDGE_BASE.md#resetforreuse-restores-two-factory-extents-without-moving-the-executor)
-recovers both factory bodies without changing a single normalized
-executor byte, but it does not prevent specialization without the probe.
-The registered executor recipe now includes the
-[real `AddScore` provider](KNOWLEDGE_BASE.md#the-real-addscore-provider-fixes-ranked-result-global-colors),
-which fixes the ranked EBX/EDI global colors without changing field or
-table placement. The private control inherits this provider; re-run it
-with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
-Use the [local cursor trace](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor)
-to work on the remaining register choices. For the separate factory problem,
-[96 real callers still leave ordinal 6 constant](KNOWLEDGE_BASE.md#ninety-six-real-factory-calls-still-propagate-a-zero-flags-argument)
-at VC10's WPA use pass; adding more known zero-flag callers alone has no proof value.
+Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
+the common text position and stop, the early replay call and ranked
+`IDIV`. The [local cursor trace](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor)
+separates the remaining register picks from the [real `AddScore` provider's](KNOWLEDGE_BASE.md#the-real-addscore-provider-fixes-ranked-result-global-colors)
+global-color repair. Do new byte work in the registered context. The
+historical [96-caller WPA control](KNOWLEDGE_BASE.md#ninety-six-real-factory-calls-still-propagate-a-zero-flags-argument)
+shows that adding more known zero-flag callers is not a substitute for
+the portrait request's source shape.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

@@ -38336,6 +38336,36 @@ remain different hypotheses; neither requires an emitted nonzero argument.
 [Whole peer parity](../.analysis/gui-dialog-fresh/factory-natural-fanout-parity.log) ·
 [Read-only WPA summaries](../.analysis/gui-dialog-fresh/c2/factory-params-summary.log).
 
+### One portrait request positions the registered dialogue owner
+
+JP 1.00a / VC10 RTM `/GL`. In `0x14` give the two portrait branches a
+shared, typed spawn configuration `{NULL, 23, 0}`. Each still selects its
+own script and calls `AnmResource::CreateVmByScript` directly. The flag
+value is unchanged. Read-only `WpaGenConstParamInfoUse` tracing shows that
+the factory's compacted parameter list is now empty, instead of recording
+ordinal 6 as zero. The 6,204 B trace reproduces the untraced link byte for
+byte. This is a source-shape effect, not evidence of an original nonzero
+flag or of an extra caller.
+
+The cold registered contribution is **6,204 B with all 322 linked fields
+and all 44 table entries at their target positions**, without the private
+variable-argument probe. Strict replay gets past the extent and field gates
+and reports the same **128 ordinary differences** as the old positioned
+private comparison. `0x15` and `0x16` start at `+0x135E` and `+0x1606`; the
+previous five-byte drift is gone. Use the registered family for further
+work. The supporting factory is still 360/364 B here, and the executor
+remains nonexact.
+
+A request passed through a `CreateDialogueVm` forwarding helper also kept
+the factory general, but retained that extra outlined call and moved the
+executor. An enclosing request spanning all ten calls reached 6,148 B;
+using it only in the player portrait lane reached 6,204 B with just
+237 fields positioned. Neither is equivalent to the direct `0x14` shape.
+[Cold replay](../.analysis/gui-dialog-fresh/portrait-options-registered-strict.json) ·
+[Read-only WPA relink](../.analysis/gui-dialog-fresh/c2/factory-params-option.log) ·
+[Forwarder scope controls](../.analysis/gui-dialog-fresh/factory-option-scope.log) ·
+[Scoped cold checks](../.analysis/gui-dialog-fresh/portrait-options-cold-check.log).
+
 ### The dialogue residuals mix global colors and a local register cursor
 
 The two positioned VC10 links before and after the plain-style checkpoint
