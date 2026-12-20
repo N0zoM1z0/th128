@@ -38297,6 +38297,18 @@ at 6,208 B. No other recipe or ledger changed.
 [Baseline global allocation](../.analysis/gui-dialog-fresh/c2/dialog-global-current.log) ·
 [Real-score global allocation](../.analysis/gui-dialog-fresh/c2/dialog-global-score.log).
 
+As a graph-pruning diagnostic only, replace the private link's
+`/OPT:NOREF` with `/OPT:REF`. The unreferenced variable-argument root is
+absent from the final MAP and no longer preserves the general factory:
+its body is 199 B with or without that object. Retaining the real `GdGuiCalc`
+entry does not change this outcome. In that retained-Calc pair the entire
+6,160 B executor, all 322 candidate bindings and six peers agree after
+normalizing addresses, but only 113 field positions agree with the target.
+This rules out simply discarding this probe while retaining its ABI effect
+in this partial graph, not every possible original graph.
+[Root and extent controls](../.analysis/gui-dialog-fresh/factory-root-retention.log) ·
+[Pruned peer parity](../.analysis/gui-dialog-fresh/factory-root-retention-peer-parity.log).
+
 ### The dialogue residuals mix global colors and a local register cursor
 
 The two positioned VC10 links before and after the plain-style checkpoint
@@ -38317,7 +38329,10 @@ In `0x15`, the first mismatched local pick is the cursor value at
 `+0x1497`, with EAX instead of target EDX. The five ranked quotient
 corrections then alternate ECX/EAX opposite the target, and the replay
 load still uses EDX instead of ECX at `+0x158B`. These picks are separate
-from the ranked EBX/EDI global-color fix. The trace describes candidate
+from the ranked EBX/EDI global-color fix: adding `AddScore` leaves all
+201 cursor selections unchanged, and the traced link still reproduces the
+complete 128-difference candidate. The trace describes candidate
 assignments, not the original compiler's unobserved liveness graph.
 [Local selections and emitted instructions](../.analysis/gui-dialog-fresh/dialogue-local-cursor-proof.log) ·
-[Read-only relink parity](../.analysis/gui-dialog-fresh/c2/dialog-local-current-parity.log).
+[Before/after real-score cursor parity](../.analysis/gui-dialog-fresh/c2/dialog-local-score-phase-summary.log) ·
+[Read-only relink parity](../.analysis/gui-dialog-fresh/c2/dialog-local-with-score-parity.log).
