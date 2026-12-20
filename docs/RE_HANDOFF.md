@@ -66,6 +66,18 @@ An ordinary mismatch is expected at this frontier.
   Writer and formatter edits can affect title, ending, card, and GUI links,
   not just their primary recipes.
 
+## Enemy actor: constructor exact in the real spawn link
+
+`enemy-actor-ctor` (`0x00415A70`) matches **1,091 B / 15 fields**;
+`enemy-spawn` still matches **636 B / 14 fields** with the real constructor.
+The [actor layout and scheduling proof](KNOWLEDGE_BASE.md#the-registered-extents-recover-the-complete-actor-constructor)
+does not establish exactness of the vtable slots in this link. A separate
+warm link with the real Dispatch hook bound in slot zero still emits
+**7,141 B Run / 155 B scheduler**. The real float slot with the ANM RNG
+callers reaches **2,348/2,392 B / 158 of 161 fields** without moving Run's
+frame. Keep its separate exact recipe; the missing rank and coordinate
+loads do not support adopting the warm slot body.
+
 ## ECL Run: incoming frame alignment unresolved
 
 `ecl-run-main`, `th128::EclRunContext::Run` (`0x0046E100`, target 7,453 B),

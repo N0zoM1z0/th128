@@ -5501,10 +5501,10 @@ through retirement and scheduler into Run. That gives an unaligned
 **1,983** relocation sites of the identical-input untraced link. Do not
 make the virtual call direct to create a compiler edge. The actual
 1,091 B actor constructor (`0x00415A70`) writes the vtable at `0x00415AC3`.
-Its sole reviewed call is `SpawnEnemy` at `0x00415016`. That caller still
-strictly passes all 636 B but binds a placeholder `EspEnemy` constructor
-from its probe. Recovering the actual constructor in that call path
-is the grounded way to test a larger graph.
+Its sole reviewed call is `SpawnEnemy` at `0x00415016`. In that trace
+`SpawnEnemy` passed all 636 B but still bound its probe placeholder. The
+[real constructor now matches in the spawn link](#the-registered-extents-recover-the-complete-actor-constructor);
+the real hook edge in its vtable remains to be integrated.
 [Target calls](../.analysis/ecl-run-g136/recursive-calls.txt) ·
 [Vtable references](../.analysis/ecl-run-g136/hook-vtable-refs.txt) ·
 [Actor construction](../.analysis/ecl-run-g136/actor-construction.txt) ·
@@ -5554,6 +5554,82 @@ Frame join also preserves both Frame owners. No substitution is adopted.
 [Rotation controls](../.analysis/ecl-run-g62/rotate-cohort.log) ·
 [ECL parity](../.analysis/enemy-frame-g62/ecl-shared-rotation-full-parity.log) ·
 [Real Frame join](../.analysis/enemy-frame-g62/ecl-shared-rotation-frame.diff).
+
+### The registered extents recover the complete actor constructor
+
+JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: `EnemyActor::EnemyActor`
+at `0x00415A70` matches **1,091 B and all 15 linked fields**, with the
+real `SpawnEnemy` as the link entry. `SptInf` now models its embedded
+script context and full `0x11BC` base storage; the derived data begins
+at `+0x11C8` and the allocation is `0x5178` bytes. The constructor
+materializes both six-slot vtables, calls the real context constructor,
+VM reset and resource lookup, and initializes the hit sound at `+0x5064`.
+The separately built spawn owner still matches **636 B / 14 fields**, now
+binding its constructor call to this body.
+
+Bind the four default hitbox extents and boss-registration sentinel into
+one inline initializer, with the sentinel assignment after the first
+extent. The four x87 stores then interleave with the drop-clear arguments
+exactly. The flat variant has 34 residual bytes after fixing the hit-sound
+field. An extents-only helper, two pair writes and an early registration
+assignment leave 30, 14 and 8 respectively; changing the drop helper's
+post-clear order is neutral.
+[Attested constructor](../.analysis/enemy-actor-current/constructor-span.txt) ·
+[Attested tables](../.analysis/enemy-actor-current/constructor-vtables.txt) ·
+[Schedule controls](../.analysis/enemy-actor-current/constructor-bounds-phase.log) ·
+[Canonical actor](../.analysis/enemy-actor-current/enemy-actor-ctor.cold.json) ·
+[Canonical spawn](../.analysis/enemy-actor-current/enemy-spawn.cold.json).
+
+The ctor comparison proves both vtable **address fields**, not the derived
+override bodies or a runnable product. In the actor link, ECL Run still
+lacks its local alignment and emits 7,125 B with a `0x124` frame; the
+scheduler emits 162 B. A warm actor + Dispatch link with the derived slot
+zero bound to the real 11-byte tail adapter emits **7,141 B / 180 fields**
+with a `0x12C` frame, and a **155 B** unaligned scheduler. Those are the
+same sizes and prologues as the standalone Dispatch context, not the
+original frames. The full emitted constructor, hook, Dispatch and spawn
+bytes and fields agree in a diagnostic replay, but the combined link
+is not a canonical owner recipe. The closure of this one genuine virtual
+edge is insufficient to restore Run's local alignment. No hook source
+was retained from the experiment.
+[Actor context](../.analysis/enemy-actor-current/real-actor-run-control.log) ·
+[Warm hook comparison](../.analysis/enemy-actor-current/hook-slot-artifact-proof.log).
+
+In the warm actor context, assigning the first `Run` result back to the
+main-context flag restores the scheduler's EAX store but puts it before
+its test and moves the error return into the loop body. The scheduler is
+**160/163 B** instead of **162/163 B**, still with a `0x8` allocation
+rather than `0xC`. The complete 7,125 B Run and its 180 fields agree with
+the warm baseline, and diagnostic replay of the full actor and spawn
+owners still gives zero differences. This is a scheduler lifetime control,
+not a fix for Run's frame; no source was retained.
+[Paired output](../.analysis/enemy-actor-current/scheduler-main-result-warm.log) ·
+[Owner comparison](../.analysis/enemy-actor-current/scheduler-main-result-proof.log).
+
+The real float getter in actor slot three emits **2,336/2,392 B and
+155/161 fields**, retaining the local alignment, all eleven outgoing call
+sites and all 93 local address fields. With only these live receivers, C2
+omits the receiver setup at three RNG calls and the rank call. It also
+merges the two duplicate player-coordinate pairs (`-9965/-9964` into
+`-9991/-9990`). The angle multiplier is still the original binary64 value.
+The 7,125 B Run and 162 B scheduler retain their frame shapes, and full
+constructor and spawn diagnostic replays give zero differences. Keep the
+separate exact getter recipe; the vtable probe does not replace it.
+
+Adding the real ANM operand callers (which select either RNG object)
+restores all four RNG receiver fields at their target offsets
+(`+0x21/+0x4B/+0x5C/+0x6D`) and brings the getter to **2,348 B / 158
+fields**. The rank receiver and two duplicate coordinate fields are still
+absent. The complete Run body and all 180 field identities are unchanged,
+with zero diagnostic differences in the constructor and spawn owners.
+All 13 reviewed direct rank calls use the same `0x004B4CC0` receiver,
+including the cached ESI in the card-effect and GUI callers. Unlike the
+RNG, the rank helper has no evidenced second receiver; don't manufacture
+one to recover the load. No warm slot source was retained.
+[Rank references](../.analysis/enemy-actor-current/rank-receiver-xrefs.txt) ·
+[Extent and fields](../.analysis/enemy-actor-current/real-float-slot-proof.log) ·
+[Receiver lanes](../.analysis/enemy-actor-current/real-float-slot-receiver-lanes.txt) ·
+[ANM caller A/B](../.analysis/enemy-actor-current/float-slot-anm-rng.log).
 
 ### The real spawn caller preserves the actor constructor ABI
 

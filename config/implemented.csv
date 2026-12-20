@@ -1772,6 +1772,7 @@ th128::EndingLifetimeOwner::~EndingLifetimeOwner
 th128::EndingLifetimeState::~EndingLifetimeState
 th128::EndingOwner::Calc
 th128::EndingScriptState::EndingScriptState
+th128::EnemyActor::EnemyActor
 th128::EnemyAfterScriptOwner::AccelerateNearbyBullets
 th128::EnemyAfterScriptOwner::FireVolleyFromMatureBullets
 th128::EnemyAfterScriptOwner::TurnNearbyBullets

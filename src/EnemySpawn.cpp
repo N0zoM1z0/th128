@@ -1,3 +1,4 @@
+#include "EnemyActor.hpp"
 #include "EnemySpawn.hpp"
 #include <string.h>
 
@@ -5,7 +6,8 @@ namespace th128 {
 
 EspEnemy *__stdcall SpawnEnemy(const char *subName, EspSpawnData *data) {
     EspEnemyManager *mgr = g_EspEnemyManager;
-    EspEnemy *e = new EspEnemy(subName);
+    // The spawn fields retain their existing physical view of the constructed actor.
+    EspEnemy *e = reinterpret_cast<EspEnemy *>(new EnemyActor(subName));
     e->pos = data->pos;
     e->field5000 = data->field0C;
     e->hp = data->hp;

@@ -1,5 +1,9 @@
 #pragma once
 
+#include "EclVmRun.hpp"
+
+class SptResourceInf;
+
 // One node of the SptInf data list.
 struct SptNode
 {
@@ -12,6 +16,11 @@ struct SptNode
 class SptInf
 {
 public:
+    SptInf() {
+        for (int i = 0; i < 8; ++i)
+            mainContext.interps[i].duration = 0;
+    }
+
     virtual int Slot00();
     virtual int Slot01(int argument);
     virtual int Slot02(int argument);
@@ -19,6 +28,12 @@ public:
     virtual int Slot04(int argument);
     virtual ~SptInf();
 
-    unsigned char unknown004[0x11B4 - 0x004];
-    SptNode *dataList;      // +0x11B4
+    th128::EclRunContext *activeContext;  // +0x0004
+    th128::EclRunContext mainContext;     // +0x0008
+    SptResourceInf *resource;           // +0x11AC
+    th128::EclRunContext *mainNodeContext;
+    SptNode *dataList;                   // +0x11B4
+    SptNode *mainNodePrev;
 };
+static_assert(sizeof(SptInf) == 0x11BC, "actor script base");
+static_assert(offsetof(SptInf, dataList) == 0x11B4, "script list next");
