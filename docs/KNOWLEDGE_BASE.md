@@ -13182,8 +13182,19 @@ slot add, but also produces a second induction variable for the `+0x9D8`
 position view in ESI. That recurrence is absent in the target and loses
 the positioned prefix. Forming the point late, passing point/radius into
 the grid predicate, changing to a byte stride, or expanding a one-visit
-helper all retain the extra recurrence. Keep the split cursor until both
-the latch and the full stamp prefix agree.
+helper all retain the extra recurrence. Direct indexing at the use sites
+shrinks further to 4,412 B and drops all but four positioned fields.
+
+Read-only C2 relinks reproduce all **177 fields** and the complete bodies
+of the maintained **4,540 B** owner and the **4,428 B** native-stride
+control. The control already has two self-updates at the earliest sampled
+global allocation stage, mapping to the stack-cursor add and the extra ESI
+add. The split-cursor body instead has distinct assignment tuples that
+become the register add and the stack store. This is an earlier difference
+than final register selection: recoloring ESI cannot remove the redundant
+recurrence, and a tiny inlined `NextSlot` method does not change it. Keep
+the split cursor until both the latch and the full stamp prefix agree.
+[Read-only trace and whole-owner parity](../.analysis/freeze-manager-current/cursor-trace.normalized-proof.log) ·
 [Warm prefix comparison](../.analysis/freeze-manager-current/mask-stamp-prefix.log) ·
 [Cursor controls](../.analysis/freeze-manager-current/bullet-native-cursor-controls.log) ·
 [Receiver controls](../.analysis/freeze-manager-current/mask-local-factory-windows.log) ·
