@@ -12898,6 +12898,33 @@ the captured bullet and X/Y stack slots still differ from the target.
 [Warm/cold parity](../.analysis/freeze-manager-current/postincrement-cold-owner-parity.log) ·
 [Cursor controls](../.analysis/freeze-manager-current/postincrement-lifetime-followup.log).
 
+### Rank-notice resolution restores both clears without spilling player Y
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Let the first VM
+lookup invalidate its ID on failure and keep the owner's no-notice clear.
+This restores both stores seen at `+0xFD1/+0xFD7`. A player-object snapshot
+lets each active hysteresis arm read its coordinate only when needed,
+removing the shared Y spill. The cold owner falls from **4,552 to 4,544 B**
+(target 4,540), keeping 177 emitted fields and all 67 direct calls. The
+**192 B / four-field** HUD tail rebases uniformly **three bytes late**,
+still with four ordinary differences. A byte of natural table alignment
+follows the late return. The recovered grid spacing, polar setup and
+shooter windows keep their prior rebased residuals. The polar leaf passes
+again; the manager still rejects on complete extent.
+
+A shared world-list head is plausible for the two searches but the tested
+forms grow to 4,560–4,564 B and regress the rebased tail to 11 differences,
+even though their absolute field count looks better. Direct clone result
+assignment repairs seven grid displacements but regresses other lanes;
+the explicit result-pointer clone recovers the caller's EAX dereference
+but emits a 125 B provider instead of the exact 118 B body. Direct
+construction in the output slot still emits 122 B. None of these controls
+replaces the maintained clone recipe.
+[Canonical windows](../.analysis/freeze-manager-current/hud-resolution-cold-windows.log) ·
+[Warm/cold parity](../.analysis/freeze-manager-current/hud-resolution-cold-owner-parity.log) ·
+[Resolver controls](../.analysis/freeze-manager-current/hud-rank-up-combined-windows.log) ·
+[Clone lane audit](../.analysis/freeze-manager-current/clone-result-segment-audit.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

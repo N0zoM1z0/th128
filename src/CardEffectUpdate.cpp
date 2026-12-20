@@ -151,6 +151,14 @@ inline AnmVm *FindFreezeVm(AnmId id)
     return 0;
 }
 
+inline AnmVm *ResolveFreezeVm(AnmId *id)
+{
+    AnmVm *vm = FindFreezeVm(*id);
+    if (vm == 0)
+        id->id = 0;
+    return vm;
+}
+
 __forceinline bool BulletOverlapsFreezeArea(FreezeTrackedAreaManager *manager,
     const FreezeBullet &bullet, int x, int y)
 {
@@ -472,7 +480,7 @@ scanLasers:
         manager->flags &= ~8U;
     }
 
-    AnmVm *rankUpVm = FindFreezeVm(manager->rankUpVm);
+    AnmVm *rankUpVm = ResolveFreezeVm(&manager->rankUpVm);
     if (rankUpVm != 0) {
         // The target resolves the ID again before publishing the new position.
         rankUpVm = FindFreezeVm(manager->rankUpVm);
@@ -486,16 +494,16 @@ scanLasers:
         manager->rankUpVm.id = 0;
     }
 
+    const PlayerUpdateState *const player = reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
     if ((manager->flags & 1U) != 0) {
         if (manager->hudTimer.current >= 120)
             manager->flags &= ~1U;
-        const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
         if ((manager->flags & 8U) == 0) {
-            if (playerY < 224.0) {
+            if (player->position.y < 224.0) {
                 manager->fadeTimer = 0;
                 manager->flags |= 8U;
             }
-        } else if (playerY > 256.0f) {
+        } else if (player->position.y > 256.0f) {
             manager->fadeTimer = 0;
             manager->flags &= ~8U;
         }
