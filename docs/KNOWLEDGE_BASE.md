@@ -37902,7 +37902,15 @@ and 22 regress. None of the four missing manager reads is restored.
 The executor's complete normalized hash is unchanged, and the 338 B
 result-screen owner retains its cold exact replay. The extra lookup
 shapes using one raw node cursor, an implicit null guard, or a reference
-to the list head did not recover any additional field positions.
+to the list head did not recover any additional field positions. A
+center aggregate is byte-neutral, and copying X/Y before Z, separately
+or at both positions, does not fix the three remaining arc/center bytes.
+After these repairs, omitting the executor body again restores all 87
+field identities, but gives **5,461 B / 34 positioned**. Omitting Tick
+as well leaves both counts unchanged. This is a context control, not a
+replacement for the registered recipe.
+[Coordinate controls](../.analysis/gui-dialog-fresh/calc-center-copy-proof.log) ·
+[Isolated context](../.analysis/gui-dialog-fresh/calc-context-current.log) ·
 [Cold full-scope proof](../.analysis/gui-dialog-fresh/calc-vm-fill-cold-proof.log) ·
 [Center residual](../.analysis/gui-dialog-fresh/calc-vm-fill-center-residual.log) ·
 [Lookup controls](../.analysis/gui-dialog-fresh/calc-fill-fallback-whole.log).
@@ -38758,6 +38766,33 @@ exact credit.
 [Frame controls](../.analysis/gui-dialog-fresh/texture-writer-frame-proof.log) ·
 [Aligned body diff](../.analysis/gui-dialog-fresh/real-writer-sprite-aligned.txt) ·
 [Real CRT control](../.analysis/gui-dialog-fresh/text-provider-real-crt.log).
+
+The outline writer (`0x00452840`) is **696 B with all 42 fields**, but
+its only two ordinary differences, `+0x215` and `+0x244`, are the
+exchanged stack slots for the rectangle and texture. The unchanged
+prologue does not establish the ABI: it stores the same registers and
+stack inputs, now carrying different arguments. The alternate writer
+(`0x00452B00`) is **592/584 B** with LTCG writers, including a `REP STOS`
+fill in place of the target's scalar loop and repeated byte-count read.
+Using a word cursor, a native word `memcpy`, or packed color fields did
+not recover that loop. The normal-COFF writer control gets **584 B** and
+all 37 identities but only 19 positioned fields, and loses renderer
+alignment. The current writer family is diagnostic only.
+
+Grouping the common font and spacing preserves the 214 B renderer.
+Giving both writers the same source parameter list (background unused
+in the alternate writer) also preserves 214 B: LTCG removes that parameter
+without restoring the target's pushes. Selecting the function pointer
+instead emits an indirect call and loses the two native direct bindings.
+Giving both arms a named rectangle pointer/reference or destination
+record drops local alignment (198 B); putting the two actual writer
+bodies in the renderer TU preserves 214 B and the two outline slot
+swaps. These controls leave the executor at 74 differences.
+[Outline byte and slot proof](../.analysis/gui-dialog-fresh/text-outline-two-byte-proof.log) ·
+[Alternate scalar loop](../.analysis/gui-dialog-fresh/writer-alternate-assembly-diff.log) ·
+[Branch shape comparisons](../.analysis/gui-dialog-fresh/text-render-branch-shape-proof.log) ·
+[Destination and TU controls](../.analysis/gui-dialog-fresh/text-render-destination-joined-proof.log) ·
+[Color loop controls](../.analysis/gui-dialog-fresh/text-writer-rgb4444.log).
 
 ### The texture index snapshot recovers the complete menu capture
 

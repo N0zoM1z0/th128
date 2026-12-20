@@ -70,7 +70,9 @@ the draw flags are assigned globally, but the speaker indexes and both
 plain-line effect selectors are local. Do not expect one cursor change
 to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#both-real-texture-writers-recover-the-sprite-renderers-aligned-frame)
 restores the renderer's aligned frame but not its writer ABI or any
-executor bytes.
+executor bytes. The 696 B outline writer's only residual is the rectangle
+and texture stack-slot exchange; the alternate writer still emits a
+bulk fill instead of the target's scalar loop.
 
 The real caller `GdGuiCalc` now gets 14 more field positions from a
 [shared flash registration request](KNOWLEDGE_BASE.md#one-flash-registration-request-restores-the-gui-calc-prefix).
