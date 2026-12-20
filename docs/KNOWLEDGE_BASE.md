@@ -38925,6 +38925,12 @@ produces larger, displaced owners. None is retained.
 [Width controls](../.analysis/gui-dialog-fresh/dialogue-first-width-binding.log) ·
 [Resolved-style controls](../.analysis/gui-dialog-fresh/dialogue-resolved-text-style.log).
 
+Inlining the entire `0x11` record handler, outlining only its two plain
+source arms for inlining, and factoring the formatted parse/draw calls
+all reproduce the complete **6,204 B / 322 fields / 74 differences**
+normalized owner. These boundaries alone do not change the emitted
+register choices. [Full normalized comparisons](../.analysis/gui-dialog-fresh/dialogue-text-record-owner-full-parity.log).
+
 ### Both real texture writers recover the sprite renderer's aligned frame
 
 JP 1.00a / VC10 RTM `/GL`, `RenderAnmSpriteText` (`0x00466130`, 210 B).
