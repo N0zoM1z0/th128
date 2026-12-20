@@ -37915,6 +37915,34 @@ replacement for the registered recipe.
 [Center residual](../.analysis/gui-dialog-fresh/calc-vm-fill-center-residual.log) ·
 [Lookup controls](../.analysis/gui-dialog-fresh/calc-fill-fallback-whole.log).
 
+In this link the seven ring factory calls already use the original ABI:
+position in EAX and state/flags on the stack. The first three calls are
+**five bytes late** and the last four **six bytes late**. The lead starts
+in the preceding absent-enemy release walk. The target uses one VM
+result register and holds the release mask throughout the two lists;
+the candidate rematerializes the mask on both lookup paths. It also
+coalesces the health gate load with the later publication, unlike the
+target's separate reads. Native health snapshots do not reposition any
+fields; the best local reschedule fixes five bytes and regresses six.
+The explicit release-count request and separate release-site helpers
+also do not advance field placement. Do not retune the factory ABI to
+compensate for the prefix. Splitting all seven result declarations from
+their assignments brings back the fill lookup's UI manager read at a
+shifted site (`+0x59D`), but grows the function to **5,445 B** and loses
+11 field positions. Splitting just the first three instead positions
+all four marker factory calls and the leading fill manager read, but
+shrinks the body to 5,410 B and displaces the fill-center and far lanes.
+Pairing it with the containment release cursor recovers the prior
+5,426 B extent, but loses the new field positions. A typed spawn request,
+literal script table, and native ID publication are byte-neutral.
+[Seven call setups](../.analysis/gui-dialog-fresh/calc-ring-factory-current-calls.log) ·
+[Release and health gate](../.analysis/gui-dialog-fresh/calc-first-release-current-lane.log) ·
+[Health copies](../.analysis/gui-dialog-fresh/calc-health-publish-whole.log) ·
+[Independent release sites](../.analysis/gui-dialog-fresh/calc-release-split-sites.log) ·
+[Lifetime delta](../.analysis/gui-dialog-fresh/calc-ring-spawn-complete-delta.log) ·
+[Lifetime subsets](../.analysis/gui-dialog-fresh/calc-ring-spawn-result-site-delta.log) ·
+[Recovered fill/UI read](../.analysis/gui-dialog-fresh/calc-split-factory-manager-site.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
@@ -38538,6 +38566,10 @@ executor. Treating them as two rows of one external aggregate changes the
 mode-loop addressing (6,200 B overall) and does not reproduce the target.
 Reordering the two alternate cases alone is neutral. This leaves the four
 original bindings and the six-byte mode A residual unchanged in the recipe.
+Factoring the matching source loops into a shared inlined array-row
+helper, including the two table-specific template instantiations, also
+preserves the complete 74-byte executor residual.
+[Shared-loop comparison](../.analysis/gui-dialog-fresh/dialogue-alt-mode-boundary.log) ·
 [Mapped data](../.analysis/gui-dialog-fresh/alt-expression-data.txt) ·
 [Base references](../.analysis/gui-dialog-fresh/alt-expression-xrefs.txt) ·
 [Aggregate control](../.analysis/gui-dialog-fresh/alt-expression-block.log).
@@ -38787,7 +38819,11 @@ instead emits an indirect call and loses the two native direct bindings.
 Giving both arms a named rectangle pointer/reference or destination
 record drops local alignment (198 B); putting the two actual writer
 bodies in the renderer TU preserves 214 B and the two outline slot
+swaps. A genuine texture receiver reference is neutral. Factoring the
+complete upload through an inline helper also drops alignment to 198 B;
+factoring just the surface transfer leaves 214 B and the same two slot
 swaps. These controls leave the executor at 74 differences.
+[Upload-boundary comparison](../.analysis/gui-dialog-fresh/text-writer-upload-proof.log) ·
 [Outline byte and slot proof](../.analysis/gui-dialog-fresh/text-outline-two-byte-proof.log) ·
 [Alternate scalar loop](../.analysis/gui-dialog-fresh/writer-alternate-assembly-diff.log) ·
 [Branch shape comparisons](../.analysis/gui-dialog-fresh/text-render-branch-shape-proof.log) ·
@@ -38886,3 +38922,20 @@ emits **263 B** and breaks the executor extent. Keep the scalar interface.
 [Complete current disassembly](../.analysis/gui-dialog-fresh/effect-create-current-instructions.log) ·
 [Publication controls](../.analysis/gui-dialog-fresh/effect-first-child-publication.log) ·
 [Placement controls](../.analysis/gui-dialog-fresh/effect-pose-value.log).
+
+A local request that actually uses both its pose and selector moves the
+EBX save back to the prologue but reserves **24 B** instead of 16. It
+emits **255/254 B** with two positioned fields; the value-and-pose request
+emits 258 B. Both move the executor to 6,360 B. Filling the selector and
+pose separately or grouping the factory state/flags with that control
+leaves the same displaced layout.
+
+`SetEffectValue` is exact in its standalone unit, but in the registered
+executor it still loads the second manager at field `+0x60` rather than
+`+0x57`: after the first child store instead of before it. A native
+manager snapshot before publishing the first child's value does not fix
+that schedule in the joined link. The manager-phase controls preserve
+the full executor hash and 74 residual bytes; none is kept.
+[Effect request control](../.analysis/gui-dialog-fresh/effect-request-publication.log) ·
+[Setter field schedule](../.analysis/gui-dialog-fresh/effect-value-registered-bindings.log) ·
+[Complete peer comparison](../.analysis/gui-dialog-fresh/effect-manager-phase-final-proof.log).
