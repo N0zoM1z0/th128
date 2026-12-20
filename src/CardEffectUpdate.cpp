@@ -226,20 +226,29 @@ int CardEffectCalcView::Update()
                 area->counter = 1;
             } else if (bullet->freezeRadius <= 12.1f) {
                 mask->AddMask(point, g_FreezeCircle12, 25, 1);
-                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                unsigned int &destination = area->secondaryVm.id;
+                const unsigned int secondary = manager->worldResource->Create(23, 1, areaPos).id;
                 area->counter = 2;
+                destination = secondary;
             } else if (bullet->freezeRadius <= 16.1f) {
                 mask->AddMask(point, g_FreezeCircle16, 33, 1);
-                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                unsigned int &destination = area->secondaryVm.id;
+                const unsigned int secondary = manager->worldResource->Create(23, 1, areaPos).id;
                 area->counter = 3;
+                destination = secondary;
             } else if (bullet->freezeRadius <= 24.1f) {
                 mask->AddMask(point, g_FreezeCircle24, 49, 2);
-                area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
+                EnemyWorldAnimationResource &resource = *manager->worldResource;
+                unsigned int &destination = area->secondaryVm.id;
+                const unsigned int secondary = resource.Create(23, 0, areaPos).id;
                 area->counter = 4;
+                destination = secondary;
             } else {
                 mask->AddMask(point, g_FreezeCircle32, 65, 2);
-                area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
+                unsigned int &destination = area->secondaryVm.id;
+                const unsigned int secondary = manager->worldResource->Create(23, 0, areaPos).id;
                 area->counter = 5;
+                destination = secondary;
             }
         }
     }

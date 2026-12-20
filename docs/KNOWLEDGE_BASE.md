@@ -13142,6 +13142,36 @@ provider's ABI and context, not a source-level expiry-position cast.
 [Dispatch control](../.analysis/freeze-manager-current/expiry-dispatch-caller.log) ·
 [Item entry comparison](../.analysis/freeze-manager-current/expiry-item-entry-abi.log).
 
+### Arm-local ID publication positions the complete stamp sequence
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Leave the
+smallest stamp alone. In each of the other four arms, bind the destination
+ID locally, read the scalar ID through the `Create` result pointer, write
+the count, then publish the ID. C2 merges the four identical final
+stores without disturbing the earlier bullet register schedule. Binding
+the factory receiver before the 24.1-radius arm's call also restores the
+receiver-load order there.
+
+The first **1,075 B / 42 fields** now compare at target offsets with **six
+ordinary differences**, down from 108 and 35 positioned fields in that
+prefix. The **339 B / nine-field** bullet grid has zero differences,
+including the miss branch. All ten mask calls are positioned. The whole
+manager moves from **4,576 to 4,560 B** against **4,540 B**, with 177
+fields and all 67 direct calls still in order. The residual prefix bytes
+are the saved manager slot, pulse-exit branch, and two result-buffer
+register operands each in the 16.1 and largest arms.
+
+The scalar/slot control without the fourth-arm receiver repairs eight
+extra ordinary bytes in the rebased shot lane, but leaves 19 instead
+of six ordinary bytes in the positioned prefix. Using a by-value
+`AnmId` temporary in all four arms instead changes the frame and loses
+positioned fields. An outlined stamp helper also loses the target's ten
+inline call sites. Keep the arm-local scalar stores.
+[Warm prefix comparison](../.analysis/freeze-manager-current/mask-stamp-prefix.log) ·
+[Receiver controls](../.analysis/freeze-manager-current/mask-local-factory-windows.log) ·
+[Cold lanes](../.analysis/freeze-manager-current/mask-local-cold.lanes.log) ·
+[Cold parity](../.analysis/freeze-manager-current/mask-local-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`

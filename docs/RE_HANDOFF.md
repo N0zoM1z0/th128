@@ -90,29 +90,23 @@ positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
 recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
 not an old transfer patch or a fabricated caller.
 
-## CardEffect Update: grid call spacing recovered, frame slots open
+## CardEffect Update: positioned stamp prefix, cursor latch open
 
-`card-effect-manager-update` (`0x0040EAA0`) remains **4,576/4,540 B**,
-with 177 emitted fields and all 67 direct calls in order. The [positioned
-bullet prefix](KNOWLEDGE_BASE.md#saving-the-next-bullet-before-the-test-positions-the-entire-grid-prefix)
-puts all 17 fields in the first 584 bytes at target offsets. The [shared
-sweep coordinates](KNOWLEDGE_BASE.md#sharing-the-sweep-coordinates-repairs-both-query-cohorts)
-leave only the miss displacement in the 339-byte grid span. The 478-byte
-laser query lane has 15 ordinary differences and the rebased 72-byte
-badge initialization agrees. [Direct clone ID publication](KNOWLEDGE_BASE.md#publishing-the-clones-scalar-id-restores-the-target-return-pointer-load)
-positions all 14 fields in the following 291-byte lane, with seven ordinary
-differences. The [shot packet](KNOWLEDGE_BASE.md#the-sweep-shot-copies-xyz-as-a-packet-and-initializes-the-0x374-sentinel)
-now copies XYZ together and initializes the correct sentinel. Its rebased
-343-byte window has all 18 fields and ten ordinary differences. The [rank notice and HUD join](KNOWLEDGE_BASE.md#rank-notice-publication-uses-the-returned-id-and-a-shared-hud-flag-join)
-restore the two rebased call positions and fade-store order. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
-keeps the rounded stack step, but is still missing the two multiplies by
-one. [FreezePulse::Update](KNOWLEDGE_BASE.md#freeze-pulse-exact-in-the-real-cardeffect-update-caller)
-is exact at 146 B / nine fields with the real caller. The [mask kernels](KNOWLEDGE_BASE.md#binding-the-destination-word-restores-both-complete-mask-owners)
-are exact at 308 B and 312 B with eight fields each. After changing
-`src/CardEffectUpdate.cpp`, replay the shared manager/polar family and
-the reciprocal `freeze-pulse-update` family; changes to
-`src/FreezeMaskGrid.cpp` also need `freeze-mask-grid-add` and
-`freeze-mask-grid-clear` from their shared family.
+`card-effect-manager-update` (`0x0040EAA0`) is **4,560/4,540 B** with
+**42/177** positioned fields and all 67 direct calls in order. Binding the
+[local stamp outputs](KNOWLEDGE_BASE.md#arm-local-id-publication-positions-the-complete-stamp-sequence)
+positions all ten mask-arm calls. The first **1,075 B** have just six
+ordinary differences; the entire **339 B / nine-field** bullet query span
+agrees at target offsets. The next gap is the bullet cursor latch (+6 B),
+followed by late laser loop alignment (+7 B). The rebased **343 B** shot
+window has all 18 fields and ten ordinary differences. The badge
+initialization still agrees over **72 B / two fields**.
+
+After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
+family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)
+and `FreezePulse::Update` (146 B) remain exact. Changes to
+`src/FreezeMaskGrid.cpp` also need its shared add/clear family (308/312 B,
+each with eight fields).
 
 ## ANM Update: exact
 
