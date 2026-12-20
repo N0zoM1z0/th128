@@ -54,8 +54,12 @@ for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
 entries**, with **207 ordinary differences** (`0x11`: 144, `0x0D`: 4,
 `0x0E`: 23, `0x15`: 36). It is not canonical: the existing varied-argument
 probe changes the factory and its peers. Preserve the early replay call
-and ranked `IDIV`. In this workspace, re-run with
-`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+and ranked `IDIV`. The [spill-census and PDB proof](KNOWLEDGE_BASE.md#three-spacing-references-explain-the-dialogue-spill-color-ordering-hypothesis)
+links 22 width/face displacement differences to a shared pair of stack
+colors. Three custom-spacing references belong with the width color in
+the target, not the extent color. Work on this lifetime before retrying
+font expressions or pulling in more text providers. In this workspace,
+re-run with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

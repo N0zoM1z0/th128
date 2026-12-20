@@ -38076,3 +38076,50 @@ context and use this diagnostic to work on the now-positioned rich-text and
 rank bodies without conflating source changes with field placement.
 [Private replay](../.analysis/gui-dialog-fresh/generic-factory.log) ·
 [Residual byte census](../.analysis/gui-dialog-fresh/generic-residuals.log).
+
+### Three spacing references explain the dialogue spill-color ordering hypothesis
+
+JP 1.00a / VC10 RTM `/GL`, positioned private `ExecuteScript` link. Pair
+same-address instructions after verifying all 322 bindings and 44 table
+entries. The two rich-width/face spill slots exchange roles across `0x11`,
+`0x0D` and `0x0E`: **22 pure displacement bytes** swap `EBP-0x5C` and
+`EBP-0x60`. The face parent/sprite pair and the three expression-loop
+indices therefore are not independent stack bugs. Neither slot has an
+already matching same-address instruction with that slot reference.
+
+| Observed slot contents (final instruction references) | Candidate | Target |
+| --- | --- | --- |
+| Face parent, second custom blank handle, plain text widths | `-0x60` (12) | `-0x5C` (15) |
+| Face sprite, expression indices, second plain blank handle | `-0x5C` (13) | `-0x60` (13) |
+| Effect extent, first custom blank handle, other face loop state | `-0x58` (21) | `-0x58` (18) |
+
+The three extra target references in the first group are the two
+custom-spacing stores and one shared reload. The candidate puts all three
+in the third group. Moving that **value's lifetime**, rather than
+augmenting reference counts or manually swapping offsets, would make the
+observed orders consistent with C2's known `StkColorCmp` size/weight sort.
+These are final operand counts, not a live C2 color trace. A `/Zi` diagnostic
+has identical 6,204 normalized bytes and all 322 bindings; its PDB names
+`customSpacing` and both `extent` locals at `-0x58`, and both `width`
+locals at `-0x60`. The target loads color before the shared spacing
+reload, leaving the spacing `MOV EAX` behind the text push; the candidate
+reloads spacing into EDX before color.
+[Paired displacement census](../.analysis/gui-dialog-fresh/slot-pairing.log) ·
+[Reference counts](../.analysis/gui-dialog-fresh/spill-reference-counts.log) ·
+[PDB locals](../.analysis/gui-dialog-fresh/rich-debug-symbols.log) ·
+[Debug link parity](../.analysis/gui-dialog-fresh/rich-debug-parity.log).
+
+Do not repeat the declaration-order, bitfield font/effect, or local
+color/pixel snapshot controls: they are neutral or displace fields. Real
+`TextTexture.cpp` moves the linked renderer from 194 to 214 B, but leaves
+all **207** executor residuals. In the isolated draw variants, keeping the
+font width as a byte removes the `DrawTextAt` stack spill (**142 → 132 B**)
+but uses BL, not EDI, across formatting, and places the formatter call
+one byte early. That also leaves the executor residuals unchanged. The
+first-child effect-provider order controls change the helper without
+moving its 253/254 B contribution or any executor residual. Do not treat
+these as exact providers or promote their source. No maintained source or
+ledger change in this comparison.
+[Rich-text controls](../.analysis/gui-dialog-fresh/rich-effects.log) ·
+[Text writer and width controls](../.analysis/gui-dialog-fresh/text-provider-probe.log) ·
+[Effect constructor controls](../.analysis/gui-dialog-fresh/effect-provider-probe.log).
