@@ -393,10 +393,16 @@ scanLasers:
         g_RibGameState.floatA0 += percent;
         const int newRank = rank->GetRank();
         if (newRank > oldRank) {
-            PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini);
-            EnemyWorldAnimationResource *resource = reinterpret_cast<EnemyWorldAnimationResource *>(player->resource);
-            manager->rankUpVm.id = resource->Create(23, newRank * 3 + 24,
-                reinterpret_cast<const CoreFloat3 *>(&player->position)).id;
+            const PlayerUpdateState &player = *reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
+            struct NoticeRequest {
+                const CoreFloat3 *position;
+                EnemyWorldAnimationResource *resource;
+            };
+            const NoticeRequest notice = {
+                reinterpret_cast<const CoreFloat3 *>(&player.position),
+                reinterpret_cast<EnemyWorldAnimationResource *>(player.resource)
+            };
+            manager->rankUpVm.id = notice.resource->Create(23, newRank * 3 + 24, notice.position).id;
             g_SoundManager.PlaySfx(13);
             const int level = rank->GetRank();
             AnmId *slot = &g_FreezeGui->playerVm;
@@ -534,7 +540,8 @@ scanLasers:
             ++manager->fadeTimer;
             return 1;
         }
-        const float next = *speed + timer.currentF;
+        const float &elapsed = timer.currentF;
+        const float next = *timer.gameSpeed + elapsed;
         timer.currentF = next;
         timer.current = (int)next;
         ++manager->fadeTimer;

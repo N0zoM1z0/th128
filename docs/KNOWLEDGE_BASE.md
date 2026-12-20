@@ -13230,6 +13230,30 @@ before updating the local cursor swaps the two stores away from the target.
 [Cold windows](../.analysis/freeze-manager-current/player-band-cold.windows.log) ·
 [Cold parity](../.analysis/freeze-manager-current/player-band-cold.parity.log).
 
+### One notice request recovers the rank-up factory window
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Capture the
+player's position and animation resource together in the notice request,
+then pass the script expression separately and publish the scalar ID. This
+keeps the player in ECX while forming the position in EDX, then reuses ECX
+for the factory receiver. The complete rebased **59 B / four-field** notice
+window at target `+0xB6C` now agrees at +11 B instead of differing in ten
+ordinary bytes. The full owner is still **4,544/4,540 B**, with 42 of 177
+fields positioned and all 67 direct calls in order.
+
+The request alone reverses the x87 operands in the unrelated slow HUD
+addition. Naming the live elapsed fraction and reading `timer.gameSpeed`
+in that addition restores its previous instructions. The final whole
+body differs from its predecessor only at the ten repaired bytes; every
+linked field is unchanged. Independent position/resource references do
+not fix the factory, and putting the script in the request changes later
+register picks. Publishing the rounded HUD result through `memcpy` reaches
+the target's total size but displaces the slow-exit fields and is not kept.
+[Packet controls](../.analysis/freeze-manager-current/rank-notice-full-packet.parity.log) ·
+[Equal-size rejection](../.analysis/freeze-manager-current/rank-notice-rounded-publish.windows.log) ·
+[Cold lanes](../.analysis/freeze-manager-current/rank-packet-cold.lanes.log) ·
+[Cold owner parity](../.analysis/freeze-manager-current/rank-packet-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
