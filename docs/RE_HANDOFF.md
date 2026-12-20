@@ -51,16 +51,17 @@ stage-16 body, to address this shift.
 
 Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
 for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
-entries**, with **199 ordinary differences** (`0x11`: 144, `0x0D`: 4,
-`0x0E`: 15, `0x15`: 36). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
-removed eight differences without moving any fields. This link is not canonical:
-the varied-argument probe changes the factory and its peers. Preserve the early replay call
-and ranked `IDIV`. The [spill-census and PDB proof](KNOWLEDGE_BASE.md#three-spacing-references-explain-the-dialogue-spill-color-ordering-hypothesis)
-links 22 width/face displacement differences to a shared pair of stack
-colors. Three custom-spacing references belong with the width color in
-the target, not the extent color. Work on this lifetime before retrying
-font expressions or pulling in more text providers. In this workspace,
-re-run with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+entries**, with **172 ordinary differences** (`0x11`: 130, `0x0D`: 0,
+`0x0E`: 6, `0x15`: 36). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
+removed eight differences; consuming the formatted draw arguments
+[inside their source branches](KNOWLEDGE_BASE.md#branch-local-formatted-draws-recover-dialogues-width-and-face-colors)
+removed 27 more without moving fields. The read-only C2 trace confirms
+parsed spacing now shares the width's color. Preserve the common position
+and stop, the early replay call, and ranked `IDIV`. Focus on the remaining
+rich argument schedule and mode-A ECX/EDX choices rather than reworking
+these stack slots. The link is not canonical: its variable-argument
+probe changes factory context. Re-run in this workspace with
+`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

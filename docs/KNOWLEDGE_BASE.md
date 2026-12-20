@@ -38098,7 +38098,7 @@ custom-spacing stores and one shared reload. The candidate puts all three
 in the third group. Moving that **value's lifetime**, rather than
 augmenting reference counts or manually swapping offsets, would make the
 observed orders consistent with C2's known `StkColorCmp` size/weight sort.
-These are final operand counts, not a live C2 color trace. A `/Zi` diagnostic
+These are final operand counts, not C2's coloring weights. A `/Zi` diagnostic
 has identical 6,204 normalized bytes and all 322 bindings; its PDB names
 `customSpacing` and both `extent` locals at `-0x58`, and both `width`
 locals at `-0x60`. The target loads color before the shared spacing
@@ -38144,3 +38144,60 @@ still passes. No new exact owner or ledger credit.
 [Attested mode-0 span](../.analysis/gui-dialog-fresh/face-march-target.txt) ·
 [Whole diagnostic delta](../.analysis/gui-dialog-fresh/face-march-delta.log) ·
 [Scoped comparison](../.analysis/gui-dialog-fresh/face-march-check.log).
+
+### VC10 assigns dialogue spacing before the width color exists
+
+A read-only hardware breakpoint after `ColorStackElements` in the pinned
+VC10 RTM backend returns one 38-element / 21-color snapshot for the
+positioned dialogue control. It identifies the owner by its 68-byte
+`_scripts` array and `_customSpacing`. The traced link reproduces all
+6,204 normalized bytes and 322 field bindings of the untraced candidate,
+including its 199 ordinary differences. The backend DLL was observed to
+load at `0x78810000`; an absolute breakpoint at the preferred image base
+would silently miss the function.
+
+The actual 4-byte colors at `EBP-0x58`, `-0x5C`, and `-0x60` weigh **26,
+13, and 10** references, not the final instruction counts. The trace puts
+`_customSpacing` at element **5**, with **3** references. It does not
+interfere with either `_width`, but both widths are two-reference elements
+(**14/15**), and the earliest member of their color is element **13**.
+Stack elements of this size are visited in descending reference order,
+so the width color is not available when spacing is assigned. Merely
+permuting similarly weighted declarations or selecting a different font
+expression does not address that ordering. Seek a naturally different
+spacing def/use lifetime; do not add reads, force slots, or treat these
+candidate weights as the original compiler's.
+[Color cohorts and interference](../.analysis/gui-dialog-fresh/c2/registered-color-cohorts.log) ·
+[Whole link parity](../.analysis/gui-dialog-fresh/native-stack-interference.log).
+
+### Branch-local formatted draws recover dialogue's width and face colors
+
+JP 1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`. Consume
+each formatted line's parsed arguments in its own source arm, keeping
+only the selected handle live for the common position and stop calls.
+`DrawFormattedDialogue` is an ordinary inline draw helper. Duplicating
+only the draw (not the position and stop) lets C2 merge to the single
+physical formatted draw in the target. The complete positioned control
+retains **6,204 B, all 322 bindings, and 44 table entries**. Ordinary
+residuals fall **199 → 172**, with all 27 changes gained and none lost.
+`0x0D` now has **zero** residuals; `0x0E` has six register bytes; `0x11`
+has 130 and `0x15` has 36. These spans are not separate exact owners.
+
+The read-only paired trace reproduces the entire variant contribution.
+The two source-local `_customSpacing` elements have **two references
+each** and join both widths at `EBP-0x5C`, with weight **14**. The face
+sprite / expression cursor color stays at weight **13** and moves to
+`EBP-0x60`. The `extent` color at `-0x58` drops from 26 to 23. This
+resolves the ordering hypothesis without forcing a slot or adding reads.
+Duplicating the entire custom tail instead (including positioning and
+stop), or resolving the VM before staging draw arguments, loses binding
+positions. In the registered context all six measured adjacent peer
+contributions retain their complete ordinary bytes and named links.
+Strict comparison of the registered executor still rejects **6,208/6,204 B**;
+only the affected exact replay-end owner was cold replayed. No ledger change.
+[Whole residual delta](../.analysis/gui-dialog-fresh/spacing-split-delta.log) ·
+[Color trace](../.analysis/gui-dialog-fresh/c2/split-spacing-color-cohorts.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/spacing-split-trace-parity.log) ·
+[Peer parity](../.analysis/gui-dialog-fresh/spacing-split-peer-delta.log) ·
+[Cold-primary diagnostic parity](../.analysis/gui-dialog-fresh/spacing-split-cold-parity.log) ·
+[Scoped cold results](../.analysis/gui-dialog-fresh/spacing-split-check.log).

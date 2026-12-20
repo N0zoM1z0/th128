@@ -130,6 +130,12 @@ __forceinline void MoveTextLine(GuiDialogObject &dialog, int line) {
     }
 }
 
+__forceinline void DrawFormattedDialogue(GuiDialogObject &dialog, AnmId *customId,
+    int customX, int customSpacing, const char *custom) {
+    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
+        ->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
+}
+
 inline void ResetTextSequence(GuiDialogObject &dialog) {
     dialog.field184 = 0;
     dialog.field188 = 0;
@@ -327,9 +333,7 @@ int GuiDialogScriptState::ExecuteScript() {
             dialog.position1A0.x = cmd.Operand<float>(1);
             break;
         case 0x11: {
-            const char *custom;
             AnmId *customId;
-            int customX, customSpacing;
             GuiDialogVmState &effect = reinterpret_cast<GuiDialogVmState &>(dialog);
             if (dialog.field184 == 0) {
                 if (dialog.field188 == 0) {
@@ -354,11 +358,12 @@ int GuiDialogScriptState::ExecuteScript() {
                 }
                 const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
                 if (*text == '|') {
-                    customX = atoi(text + 1);
+                    const int customX = atoi(text + 1);
                     const char *spacing = strchr(text + 1, ',') + 1;
-                    customSpacing = atoi(spacing);
-                    custom = strchr(spacing, ',') + 1;
+                    const int customSpacing = atoi(spacing);
+                    const char *custom = strchr(spacing, ',') + 1;
                     customId = &dialog.vmIds[7];
+                    DrawFormattedDialogue(dialog, customId, customX, customSpacing, custom);
                 } else {
                     const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
@@ -374,11 +379,12 @@ int GuiDialogScriptState::ExecuteScript() {
             } else {
                 const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
                 if (*text == '|') {
-                    customX = atoi(text + 1);
+                    const int customX = atoi(text + 1);
                     const char *spacing = strchr(text + 1, ',') + 1;
-                    customSpacing = atoi(spacing);
-                    custom = strchr(spacing, ',') + 1;
+                    const int customSpacing = atoi(spacing);
+                    const char *custom = strchr(spacing, ',') + 1;
                     customId = &dialog.vmIds[8];
+                    DrawFormattedDialogue(dialog, customId, customX, customSpacing, custom);
                 } else {
                     const unsigned int &alignedWidth = (strlen(text) * 10) & ~15u;
                     const float width = (float)alignedWidth - 16.0f;
@@ -393,8 +399,6 @@ int GuiDialogScriptState::ExecuteScript() {
                     break;
                 }
             }
-            reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
-                ->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
             SetVmPositionByHandle(customId, TextAnchor(dialog));
             g_AnmManager->StopVmById(*customId, 2);
             break;
