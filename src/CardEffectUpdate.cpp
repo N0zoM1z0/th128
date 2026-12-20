@@ -465,28 +465,31 @@ scanLasers:
         memset(manager->maskBits, 0, sizeof(manager->maskBits));
         manager->flags |= 1U;
         manager->pulseActive = 0;
-        ResetFreezeTimer(manager->hudTimer);
+        ZunTimer &hud = manager->hudTimer;
+        ResetFreezeTimer(hud);
 
         const float hudPercent = (float)(manager->frozenPixelCount / 172032.0 * 100.0);
         manager->hudPercent = hudPercent;
         const int hundredths = (int)(hudPercent * 100.0);
+        int bonus;
         if (hundredths < 1000)
-            manager->bonus = hundredths * 10;
+            bonus = hundredths * 10;
         else if (hundredths < 2000)
-            manager->bonus = 10000 + (hundredths - 1000) * 30;
+            bonus = 10000 + (hundredths - 1000) * 30;
         else if (hundredths < 4000)
-            manager->bonus = 40000 + (hundredths - 2000) * 60;
+            bonus = 40000 + (hundredths - 2000) * 60;
         else if (hundredths < 6000)
-            manager->bonus = (hundredths - 2400) * 100;
+            bonus = (hundredths - 2400) * 100;
         else
-            manager->bonus = (hundredths * 5 - 18750) * 32;
-        g_RibGameState.score += manager->bonus / 10;
-        if (g_RibGameState.score > 999999999)
+            bonus = (hundredths * 5 - 18750) * 32;
+        manager->bonus = bonus;
+        g_RibGameState.score += bonus / 10;
+        if (g_RibGameState.score >= 1000000000)
             g_RibGameState.score = 999999999;
-        manager->hudTimer.Initialize();
-        manager->hudTimer.current = 16;
-        manager->hudTimer.currentF = 16.0f;
-        manager->hudTimer.previous = 15;
+        hud.Initialize();
+        hud.current = 16;
+        hud.currentF = 16.0f;
+        hud.previous = 15;
         manager->flags &= ~8U;
     }
 

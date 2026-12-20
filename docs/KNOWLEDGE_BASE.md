@@ -13172,6 +13172,35 @@ inline call sites. Keep the arm-local scalar stores.
 [Cold lanes](../.analysis/freeze-manager-current/mask-local-cold.lanes.log) ·
 [Cold parity](../.analysis/freeze-manager-current/mask-local-cold.parity.log).
 
+### The freeze score tier ladder publishes one bonus
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. The five
+arms compute a local amount; they do not each store the manager's
+bonus. After the join, divide the local by ten for the score award and
+express the clamp as `score >= 1000000000`. This removes two duplicate
+member stores and a reload in the emitted ladder. Bind the HUD timer
+once across the reset and award sequence to preserve the later x87
+operand order.
+
+The manager goes from **4,560 to 4,544 B** (target **4,540 B**), keeps
+all 177 fields, 42 at target offsets, and all 67 call identities in
+order. The rebased **140 B / three-field** ladder goes from 95 ordinary
+differences and no field at its expected relative offset to eight
+ordinary differences and all three fields. The eight bytes are register
+operands in the two middle multiply lanes. The positioned stamp prefix
+and its nine-field bullet grid are unaffected. The selector table still
+starts its arms 13 bytes late; the HUD tail shifts from +19 to +4 and
+still has four differences. The extent being close does not make the
+manager exact.
+
+A separate gauge-argument join makes the score ladder match byte for
+byte after rebasing, but regresses the gauge code itself. Snapshotting
+the updated score loses all three relative field positions in the
+ladder. Neither is retained.
+[Warm controls](../.analysis/freeze-manager-current/bonus-gauge-warm-lanes.log) ·
+[Cold lanes](../.analysis/freeze-manager-current/bonus-cold.lanes.log) ·
+[Cold parity](../.analysis/freeze-manager-current/bonus-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
