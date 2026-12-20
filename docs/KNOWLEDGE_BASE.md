@@ -38201,3 +38201,26 @@ only the affected exact replay-end owner was cold replayed. No ledger change.
 [Peer parity](../.analysis/gui-dialog-fresh/spacing-split-peer-delta.log) ·
 [Cold-primary diagnostic parity](../.analysis/gui-dialog-fresh/spacing-split-cold-parity.log) ·
 [Scoped cold results](../.analysis/gui-dialog-fresh/spacing-split-check.log).
+
+### Raw style snapshots improve the plain draws but commute the slow tick
+
+In the positioned JP 1.00a / VC10 RTM `/GL` control, read the raw dialogue
+flags in the inline plain-draw helper, then extract the font when staging
+arguments. The three initial blanks and both plain-line draws each gain
+seven ordinary target bytes: the immediate pushes now interleave the
+font operations as in the original. Keeping only the three blank
+snapshots gains 21; keeping only the two ordinary draws gains 14. The
+helper and explicit per-draw snapshots agree. Preserving the fourth
+blank's existing color shape remains important.
+
+All 322 fields and 44 table entries stay positioned, but four bytes at
+`+0x1761..+0x1764` regress: the late x87 slow-tick `FLD`/`FADD` pair swaps
+its operands even though the timer source is unchanged. The full residual
+count is **172 → 141** (35 gained, four lost). Commuting the C++ sum,
+explicit operand references, or reusing the known `Increment` local
+shape does not restore the target load order with this draw context.
+Retain this as a private comparison, not a replacement for the 172-byte
+residual baseline or an exactness claim.
+[Argument controls](../.analysis/gui-dialog-fresh/plain-style-subsets.log) ·
+[Slow-tick controls](../.analysis/gui-dialog-fresh/plain-slow-clock.log) ·
+[Whole diff delta](../.analysis/gui-dialog-fresh/plain-style-clock-delta.log).

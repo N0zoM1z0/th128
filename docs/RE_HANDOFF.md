@@ -60,8 +60,10 @@ parsed spacing now shares the width's color. Preserve the common position
 and stop, the early replay call, and ranked `IDIV`. Focus on the remaining
 rich argument schedule and mode-A ECX/EDX choices rather than reworking
 these stack slots. The link is not canonical: its variable-argument
-probe changes factory context. Re-run in this workspace with
-`scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+probe changes factory context. A [private raw-style control](KNOWLEDGE_BASE.md#raw-style-snapshots-improve-the-plain-draws-but-commute-the-slow-tick)
+reaches 141 differences, but regresses four bytes in the slow-tick
+load/add sequence; keep the 172-difference baseline for regression checks.
+Re-run it with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
