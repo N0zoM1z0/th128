@@ -38871,6 +38871,41 @@ swaps. These controls leave the executor at 74 differences.
 [Destination and TU controls](../.analysis/gui-dialog-fresh/text-render-destination-joined-proof.log) ·
 [Color loop controls](../.analysis/gui-dialog-fresh/text-writer-rgb4444.log).
 
+### The scratch pitch snapshot restores the scalar alternate fill
+
+JP 1.00a / VC10 RTM `/GL`, `src/TextTexture.cpp`. Copy the native pitch
+word in `InvertTextImageAlpha` before computing the signed byte bound.
+In the same linked family, `DrawAlternateTextToTexture` now emits the
+scalar 16-bit fill and both byte-count reads instead of `REP STOS`.
+The cold owner reaches **584/584 B**, all **37** field identities, and
+**19/37** positions (was 592 B, 36 emitted fields, two positioned).
+`FillTransparentTextColors` also reaches **817/817 B**, with all **14**
+identities and **6/14** positions (was 823 B and two positioned).
+Both complete comparisons still reject displaced linked fields. In the
+alternate writer, the zero-spacing GDI calls are positioned; the
+spaced-loop calls and most of the upload fields are one byte early.
+The candidate doubles the step destructively instead of the target's
+separate `LEA` at `+0x136`. Address that loop before moving the upload.
+
+The outline writer keeps its two rectangle/texture slot differences,
+and the inversion routine still has two of three fields positioned.
+The executor with the real writer pair keeps its complete normalized
+6,204 B body and 74 differences. A native format sample in the inverter
+also reproduces the pitch variant; a native pixel pointer sample in the
+fill helper yields the same field positions but different ordinary fill
+bytes. Keep one snapshot. The normal-COFF control agrees on the fill
+bytes after relocation normalization, but changes the outline writer
+and drops renderer alignment; do not change the `/GL` profile.
+
+The 1,496 B `card-start` (63 fields) and 54 B `score-add` (three fields)
+remain exact in the five affected cold contexts. The four AnmText
+contributions are unchanged; no exact rows are added.
+[Complete scoped comparison](../.analysis/gui-dialog-fresh/native-text-pitch-complete-cold-proof.log) ·
+[Scalar loop evidence](../.analysis/gui-dialog-fresh/texture-alternate-scalar-proof.log) ·
+[Field drift](../.analysis/gui-dialog-fresh/texture-alternate-field-drift.log) ·
+[Normal-COFF control](../.analysis/gui-dialog-fresh/texture-normal-optparity.log) ·
+[Scoped cold replays](../.analysis/gui-dialog-fresh/native-text-pitch-cold-scope.log).
+
 ### The texture index snapshot recovers the complete menu capture
 
 JP 1.00a / VC10 RTM `/GL`, `th128::ReserveMenuVmCapture` at `0x00439FD0`.

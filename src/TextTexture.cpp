@@ -127,7 +127,9 @@ bool __stdcall FillTransparentTextColors(unsigned int rows)
 
 bool __stdcall InvertTextImageAlpha(int rows)
 {
-    const int bytes = g_TextImage.pitch * rows;
+    int pitch;
+    memcpy(&pitch, &g_TextImage.pitch, sizeof(pitch));
+    const int bytes = pitch * rows;
     unsigned char *pixels = static_cast<unsigned char *>(g_TextImage.pixels);
     switch (g_TextImage.format)
     {

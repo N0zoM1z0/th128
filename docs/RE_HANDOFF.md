@@ -72,8 +72,10 @@ EDX; the registered compiler chooses EAX on a score tie. Do not expect
 one cursor change to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#both-real-texture-writers-recover-the-sprite-renderers-aligned-frame)
 restores the renderer's aligned frame but not its writer ABI or any
 executor bytes. The 696 B outline writer's only residual is the rectangle
-and texture stack-slot exchange; the alternate writer still emits a
-bulk fill instead of the target's scalar loop.
+and texture stack-slot exchange. The [scratch pitch snapshot](KNOWLEDGE_BASE.md#the-scratch-pitch-snapshot-restores-the-scalar-alternate-fill)
+restores the 584 B alternate writer's scalar fill and the 817 B transparent
+color pass. They position 19/37 and 6/14 linked fields, respectively;
+neither is exact.
 
 The real caller `GdGuiCalc` now gets 14 more field positions from a
 [shared flash registration request](KNOWLEDGE_BASE.md#one-flash-registration-request-restores-the-gui-calc-prefix).
