@@ -90,19 +90,19 @@ positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
 recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
 not an old transfer patch or a fabricated caller.
 
-## CardEffect Update: real polar provider, bullet walk open
+## CardEffect Update: grid call spacing recovered, frame slots open
 
-`card-effect-manager-update` (`0x0040EAA0`) remains **4,440/4,540 B**,
-with 177 emitted fields. The [exact polar provider](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
-restores the swept-laser receiver and delta slot; the [HUD-active branch](KNOWLEDGE_BASE.md#keeping-the-hud-work-in-the-active-branch-recovers-the-third-exit)
-restores the missing cookie check. All 67 direct calls agree in order.
-The [real volley link](KNOWLEDGE_BASE.md#the-live-volley-provider-restores-the-sweeps-shooter-packet-layout)
-restores 76 ordinary bytes in the rebased shooter packet. The inline
-coverage predicate leaves four ordinary differences in the rebased HUD
-tail. Compare `card-effect-manager-update` and exact
-`freeze-sweep-set-polar` from their shared output family after edits to
-`src/CardEffectUpdate.cpp` or its link context. The initial bullet search
-still accounts for most of the lead; a grid member receiver was neutral.
+`card-effect-manager-update` (`0x0040EAA0`) remains **4,552/4,540 B**,
+with 177 emitted fields and all 67 direct calls in order. The [split bullet
+cursor](KNOWLEDGE_BASE.md#separating-the-current-bullet-from-the-advancing-cursor-restores-grid-call-spacing)
+recovers the 339-byte grid span and uniform nine-call spacing; its rebased
+body still differs by 29 stack displacements and the final miss branch.
+The [polar](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
+and [volley](KNOWLEDGE_BASE.md#the-live-volley-provider-restores-the-sweeps-shooter-packet-layout)
+bindings survive, and the rebased [HUD tail](KNOWLEDGE_BASE.md#keeping-the-hud-work-in-the-active-branch-recovers-the-third-exit)
+still has four ordinary differences. Compare this owner and the exact
+`freeze-sweep-set-polar` in the same output family after source or link
+context changes.
 
 ## ANM Update: exact
 

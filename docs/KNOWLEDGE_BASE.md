@@ -12869,6 +12869,35 @@ no change was made to the established volley or grid-owner recipes.
 [Warm/cold parity](../.analysis/freeze-manager-current/real-volley-cold-owner-parity.log) ·
 [Grid receiver control](../.analysis/freeze-manager-current/grid-member.log).
 
+### Separating the current bullet from the advancing cursor restores grid call spacing
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Use the current
+bullet returned by `cursor++` throughout one iteration. C2 no longer
+carries the biased position pointer across iterations: it loads radius
+from the current bullet base for each neighbor, holds the point in EDI,
+and moves the point into ESI for the actual grid calls. The nine-query
+span at target `+0xF5..+0x248` grows from **254 to 339 B**, the target
+size. All nine calls rebase at a uniform **+10**, with **29 stack-slot
+bytes and one miss-branch displacement byte** still different. The old
+per-call lead accumulated from −20 to −92.
+
+Cold `Update` is **4,552/4,540 B** with **177 fields, eight positioned,
+67 direct-call identities in order**. The rebased polar setup preserves
+its seven ordinary differences; the shooter window drops from 49 to 45,
+and the HUD tail keeps four. This is substantial grid recovery, not an
+exact owner. The polar leaf stays exact in the same cold family.
+
+The counted `for` with the same post-increment is byte-neutral. Changing
+only the old loop syntax leaves its biased base; moving advancement back
+to a common tail restores that base and the 4,440 B owner. Using native
+Y before the projected point grows to 4,568 B; unsigned coordinate locals
+lose the two signed CRT conversions. Do not substitute those by size alone.
+The remaining early discrepancy includes the premature cursor update;
+the captured bullet and X/Y stack slots still differ from the target.
+[Cold rebased windows](../.analysis/freeze-manager-current/postincrement-cold-windows.log) ·
+[Warm/cold parity](../.analysis/freeze-manager-current/postincrement-cold-owner-parity.log) ·
+[Cursor controls](../.analysis/freeze-manager-current/postincrement-lifetime-followup.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

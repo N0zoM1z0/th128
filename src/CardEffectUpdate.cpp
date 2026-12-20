@@ -179,9 +179,10 @@ int CardEffectCalcView::Update()
     }
 
     {
-        FreezeBullet *bullet = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
+        FreezeBullet *cursor = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
         int remaining = 2000;
         do {
+            FreezeBullet *const bullet = cursor++;
             if ((bullet->flags & 1U) == 0)
                 continue;
             const unsigned int force = (manager->flags >> 2) & 1;
@@ -229,7 +230,7 @@ int CardEffectCalcView::Update()
                 area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
                 area->counter = 5;
             }
-        } while (++bullet, --remaining);
+        } while (--remaining != 0);
     }
 
 scanLasers:
