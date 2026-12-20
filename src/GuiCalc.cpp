@@ -174,8 +174,17 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
             if (effect != NULL) {
                 memset(effect, 0, sizeof(*effect));
                 effect->flags |= 2u;
-                effect->calcElem = g_Chain->CreateAndRegisterCalcImmediate(Ow10FlashCalc, effect, 15);
-                effect->drawElem = g_Chain->CreateAndRegisterDrawImmediate(Ow10FadeDrawB, effect, 75);
+                struct FlashRegistration {
+                    ChainCallback calc;
+                    ChainCallback draw;
+                    int calcPriority;
+                    int drawPriority;
+                };
+                const FlashRegistration registration = {Ow10FlashCalc, Ow10FadeDrawB, 15, 75};
+                effect->calcElem = g_Chain->CreateAndRegisterCalcImmediate(
+                    registration.calc, effect, registration.calcPriority);
+                effect->drawElem = g_Chain->CreateAndRegisterDrawImmediate(
+                    registration.draw, effect, registration.drawPriority);
                 effect->calcElem->onDeletion = Ow10EffectDeleted;
                 effect->timer.Initialize();
                 effect->timer.current = 0;

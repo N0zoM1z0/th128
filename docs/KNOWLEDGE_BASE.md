@@ -37831,12 +37831,36 @@ ring-typed release helper. [Current lane controls](../.analysis/gui-dialog-fresh
 [Shared-hit controls](../.analysis/gui-dialog-fresh/calc-ring-common-hit.log) ·
 [Typed-ring controls](../.analysis/gui-dialog-fresh/calc-health-ring-owner.log).
 
-The registration helper `0x00468770` takes priority in EBX at all ten
-attested direct sites: nine immediate 15s and the bomb path's `lea ebx,
-[edi+15]` (EDI already zero there). This is an independent calc ABI problem:
-the existing varied-priority probe moves 14 more fields into place without
-restoring a single manager read. Use the real screen-effect callers to
-investigate that ABI, not the probe's arbitrary priority.
+#### One flash registration request restores the GUI calc prefix
+
+JP 1.00a / VC10 RTM `/GL`: group the two real flash callbacks and their
+priorities (15 and 75) in one local request in `src/GuiCalc.cpp`. This
+keeps priority in EBX at the direct calc-registration call, without
+introducing a variable-priority caller. Cold `gui-calc` recovers **14
+field positions** (18 → 32 out of 87) and matches the first **384 B**
+except `+0x167/+0x168`: the capture lookup result uses `TEST EAX,EAX`
+instead of `CMP EAX,ESI`. The complete registration provider in this link
+is now **84 B / two fields / zero differences**, up from a specialized
+91 B body. It was already exact in its separate canonical unit.
+
+Calc stays **5,426/5,438 B**: the entire 5,042 B suffix and all 65 of its
+linked field identities are unchanged. The absent manager reads are the
+UI fallbacks after the world walks at target fields `+0x343`, `+0x5AE`,
+`+0xB76`, and one net sample in the marker loop. The cold executor is
+byte-identical after full relocation replay (74 differences); the 338 B
+result-screen consumer remains exact.
+
+All ten attested direct calc-registration calls pass 15 in EBX; the bomb
+path forms it as `LEA EBX,[EDI+15]` with EDI already zero. The real draw,
+scene-flash and bomb cohort retained nine calls (`/OPT:REF` discarded
+bomb), still leaving the 91 B specialized provider. Using the real flash
+request, not adding callers, fixes this link. This is not evidence of the
+original TU partition or an exact match for `GdGuiCalc`.
+[Cold owner and suffix comparison](../.analysis/gui-dialog-fresh/calc-flash-cold-owner-proof.log) ·
+[Caller census](../.analysis/gui-dialog-fresh/chain-immediate-priority-proof.log) ·
+[Manager sites](../.analysis/gui-dialog-fresh/calc-manager-site-map.log) ·
+[Executor parity](../.analysis/gui-dialog-fresh/calc-flash-cold-executor-parity.log) ·
+[Scoped cold replay](../.analysis/gui-dialog-fresh/calc-flash-cold-scope.log).
 [Target sites](../.analysis/gui-calc-g93/chain-call-sites.txt) ·
 [Independent ABI controls](../.analysis/gui-calc-g93/abi-measure.log).
 

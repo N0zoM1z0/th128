@@ -72,6 +72,12 @@ to fix the whole text case. The [real texture writer pair](KNOWLEDGE_BASE.md#bot
 restores the renderer's aligned frame but not its writer ABI or any
 executor bytes.
 
+The real caller `GdGuiCalc` now gets 14 more field positions from a
+[shared flash registration request](KNOWLEDGE_BASE.md#one-flash-registration-request-restores-the-gui-calc-prefix).
+Its first 384 B have all 18 fields and two ordinary differences. The
+5,426/5,438 B owner still lacks four ANM manager reads; the suffix is
+unchanged. The executor remains the primary frontier.
+
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
 scripts/repo-python scripts/compare-linked-function.py --unit gui-dialog-execute-script
