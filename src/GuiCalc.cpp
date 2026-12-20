@@ -112,19 +112,20 @@ __forceinline AnmVm *FindVm(AnmManager *manager, AnmId id) {
     return NULL;
 }
 
-__forceinline AnmVmListNode *FindVmNode(AnmVmListNode *node, AnmId id) {
-    while (node != NULL && node->vm->id != id.id)
-        node = node->next;
-    return node;
+__forceinline AnmVm *FindListVm(AnmVmListNode *node, AnmId id) {
+    for (; node != NULL; node = node->next) {
+        AnmVm *vm = node->vm;
+        if (vm->id == id.id)
+            return vm;
+    }
+    return NULL;
 }
 
 __forceinline AnmVm *FindCurrentVm(AnmId id) {
     if (id.id == 0)
         return NULL;
-    AnmVmListNode *node = FindVmNode(g_AnmManager->worldVms, id);
-    if (node == NULL)
-        node = FindVmNode(g_AnmManager->uiVms, id);
-    return node != NULL ? node->vm : NULL;
+    AnmVm *vm = FindListVm(g_AnmManager->worldVms, id);
+    return vm != NULL ? vm : FindListVm(g_AnmManager->uiVms, id);
 }
 
 __forceinline AnmVm *ResolveVm(AnmManager *manager, AnmId &id) {

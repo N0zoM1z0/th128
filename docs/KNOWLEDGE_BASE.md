@@ -37887,6 +37887,26 @@ still passes its complete 25-field replay.
 [Executor parity](../.analysis/gui-dialog-fresh/calc-node-cold-executor-parity.log) ·
 [Scoped cold replay](../.analysis/gui-dialog-fresh/calc-node-cold-scope.log).
 
+#### Returning the fill VM restores the center field positions
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc`: return the matching VM from each
+list walk rather than joining on the node and reading its VM. The cold
+5,426 B candidate keeps all 83 emitted field identities and moves five
+more fields into place (**39/87**). `+0x5DF..+0x645` (102 B) has all
+four fields and three ordinary differences. The row is still in EDI
+instead of EBX; the first X transfer uses EBX instead of ECX. The
+177 B far-ring loop remains exact. Across the full owner, excluding the
+same relocation bytes in both candidates, 174 ordinary bytes are fixed
+and 22 regress. None of the four missing manager reads is restored.
+
+The executor's complete normalized hash is unchanged, and the 338 B
+result-screen owner retains its cold exact replay. The extra lookup
+shapes using one raw node cursor, an implicit null guard, or a reference
+to the list head did not recover any additional field positions.
+[Cold full-scope proof](../.analysis/gui-dialog-fresh/calc-vm-fill-cold-proof.log) ·
+[Center residual](../.analysis/gui-dialog-fresh/calc-vm-fill-center-residual.log) ·
+[Lookup controls](../.analysis/gui-dialog-fresh/calc-fill-fallback-whole.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`

@@ -75,10 +75,11 @@ executor bytes.
 The real caller `GdGuiCalc` now gets 14 more field positions from a
 [shared flash registration request](KNOWLEDGE_BASE.md#one-flash-registration-request-restores-the-gui-calc-prefix).
 Its first 384 B have all 18 fields and two ordinary differences. The
-[fill-node lookup](KNOWLEDGE_BASE.md#the-fill-lookup-rejoins-on-a-list-node-and-positions-the-far-ring-loop)
-also recovers the 177 B far-ring loop and moves the total to 34/87
-positioned fields. The 5,426/5,438 B owner still lacks four ANM manager
-reads. The executor remains the primary frontier.
+[fill lookup](KNOWLEDGE_BASE.md#returning-the-fill-vm-restores-the-center-field-positions)
+now returns the VM from each walk, positions the center fields, and
+preserves the exact 177 B far-ring loop. Calc has 39/87 positioned
+fields and still lacks four ANM manager reads (5,426/5,438 B). The
+executor remains the primary frontier.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
