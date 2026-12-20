@@ -38353,8 +38353,8 @@ variable-argument probe. Strict replay gets past the extent and field gates
 and reports the same **128 ordinary differences** as the old positioned
 private comparison. `0x15` and `0x16` start at `+0x135E` and `+0x1606`; the
 previous five-byte drift is gone. Use the registered family for further
-work. The supporting factory is still 360/364 B here, and the executor
-remains nonexact.
+work. The first positioned context's supporting factory was 360/364 B;
+the executor remains nonexact.
 
 A request passed through a `CreateDialogueVm` forwarding helper also kept
 the factory general, but retained that extra outlined call and moved the
@@ -38365,6 +38365,18 @@ using it only in the player portrait lane reached 6,204 B with just
 [Read-only WPA relink](../.analysis/gui-dialog-fresh/c2/factory-params-option.log) ·
 [Forwarder scope controls](../.analysis/gui-dialog-fresh/factory-option-scope.log) ·
 [Scoped cold checks](../.analysis/gui-dialog-fresh/portrait-options-cold-check.log).
+
+The registered family can now supply the real `ResetForReuse` body in
+`src/AnmVm.cpp` without a variable-argument root. At its existing factory
+support profile, the general and menu factories reproduce **364 B / 18
+fields** and **181 B / 11 fields** respectively, with zero differences in
+those supporting contributions. The complete executor is unchanged at
+128 differences. `AllocateAnmVm` reaches 200 B but does not replay all six
+fields; adding its normal-COFF constructor does not fix that comparison.
+Only the executor recipe needed the reset support. The standalone exact
+recipes and all ledgers are unchanged.
+[Isolated provider comparison](../.analysis/gui-dialog-fresh/registered-reset-cohort-parity.log) ·
+[Cold/warm registered parity](../.analysis/gui-dialog-fresh/registered-reset-cold-parity.log).
 
 ### The dialogue residuals mix global colors and a local register cursor
 

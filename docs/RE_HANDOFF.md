@@ -38,8 +38,10 @@ variable-argument probe. The strict comparator now replays the complete
 **6,204 B / 322 fields / 44 table entries** and reports **128 ordinary
 differences** (`0x11`: 95, `0x0D`: 0, `0x0E`: 6, `0x15`: 27). This
 supersedes the 6,208 B registered baseline and the separate positioned
-private factory link. No exact credit yet.
-[Cold strict result](../.analysis/gui-dialog-fresh/portrait-options-registered-strict.json).
+private factory link. With real `ResetForReuse` support, the registered
+family also contains the 364 B general factory and 181 B menu factory;
+the executor's remaining differences are unchanged. No new exact credit.
+[Cold strict result](../.analysis/gui-dialog-fresh/registered-reset-cold-compare.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
 the common text position and stop, the early replay call and ranked
