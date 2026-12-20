@@ -92,8 +92,9 @@ not an old transfer patch or a fabricated caller.
 
 ## CardEffect Update: positioned stamp prefix, cursor latch open
 
-`card-effect-manager-update` (`0x0040EAA0`) is **4,544/4,540 B** with
-**42/177** positioned fields and all 67 direct calls in order. Binding the
+`card-effect-manager-update` (`0x0040EAA0`) reaches the target's **4,540 B**,
+but still has **42/177** positioned fields, all 67 direct calls in order,
+and five selector arms at +13 B. Binding the
 [local stamp outputs](KNOWLEDGE_BASE.md#arm-local-id-publication-positions-the-complete-stamp-sequence)
 positions all ten mask-arm calls. The first **1,075 B** have just five
 ordinary differences; the entire **339 B / nine-field** bullet query span
@@ -107,8 +108,10 @@ ESI argument and leaves nine ordinary differences in the **343 B /
 18-field** shot window. The
 **140 B / three-field** score ladder and the
 [59 B / four-field rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
-agree after rebasing by +11 B; the HUD tail has two ordinary differences
-at +1 B.
+agree after rebasing by +9 B and +11 B respectively. The
+[live gauge percentage](KNOWLEDGE_BASE.md#the-bomb-gauge-compares-the-live-last-percentage)
+restores the lower comparison and middle conversion; the gauge call still
+needs its stack input. The HUD tail has two ordinary differences at -1 B.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
 family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)

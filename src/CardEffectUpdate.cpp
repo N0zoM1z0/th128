@@ -453,7 +453,7 @@ scanLasers:
         }
 
         if (manager->storedGauge <= 10000) {
-            const float lastPercent = manager->lastPercent;
+            const float &lastPercent = manager->lastPercent;
             if (lastPercent <= 10.0f) {
                 AdjustPlayerBombGauge((int)(lastPercent * 50.0));
             } else if (lastPercent <= 30.0) {
@@ -515,7 +515,8 @@ scanLasers:
 
     const PlayerUpdateState *const player = reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
     if ((manager->flags & 1U) != 0) {
-        if (manager->hudTimer.current >= 120)
+        ZunTimer &timer = manager->hudTimer;
+        if (timer.current >= 120)
             manager->flags &= ~1U;
         unsigned int flags = manager->flags;
         if ((flags & 8U) == 0) {
@@ -531,7 +532,6 @@ scanLasers:
         manager->flags = flags;
 
     tickHudTimer:
-        ZunTimer &timer = manager->hudTimer;
         timer.previous = timer.current;
         float *speed = timer.gameSpeed;
         if (*speed > (double)0.99f && *speed < 1.01f) {

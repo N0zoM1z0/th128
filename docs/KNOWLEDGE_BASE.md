@@ -13272,6 +13272,29 @@ the target's total size but displaces the slow-exit fields and is not kept.
 [Cold lanes](../.analysis/freeze-manager-current/rank-packet-cold.lanes.log) ·
 [Cold owner parity](../.analysis/freeze-manager-current/rank-packet-cold.parity.log).
 
+### The bomb gauge compares the live last percentage
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Bind the last
+percentage as a reference, not a binary32 snapshot. The 10.0f comparison
+now loads its threshold, compares the member in memory, and reloads the
+member for the selected conversion. The 30.0 comparison pops its input;
+the middle conversion reads the live member again. The **35 B lower
+compare**, **11 B first conversion**, and **28 B middle math** agree after
+rebasing their six fields. The final gauge call still receives its value
+in EAX, rather than the target's stack input; unequal branch spans remain.
+
+Binding the HUD timer at the top of its active branch also preserves the
+existing slow-path operand order. The center-band, score, and the HUD tail
+keep their preceding agreement after rebasing. The complete owner now
+has the target **4,540 B** extent, but still has only **42/177** fields at
+target offsets; the five selector arms remain +13 B. The equal extent
+advances strict replay to exhaustive field rejection, not exact acceptance.
+Reversing both conditions loses a constant binding, and joining the gauge
+amount before the call regresses the score ladder. Neither is retained.
+[Warm subwindows](../.analysis/freeze-manager-current/gauge-candidate-subwindows.log) ·
+[Cold lanes](../.analysis/freeze-manager-current/live-gauge-cold.lanes.log) ·
+[Cold owner parity](../.analysis/freeze-manager-current/live-gauge-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
