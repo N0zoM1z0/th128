@@ -72,7 +72,9 @@ which fixes the ranked EBX/EDI global colors without changing field or
 table placement. The private control inherits this provider; re-run it
 with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
 Use the [local cursor trace](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor)
-to work on the remaining register choices, separately from factory specialization.
+to work on the remaining register choices. For the separate factory problem,
+[96 real callers still leave ordinal 6 constant](KNOWLEDGE_BASE.md#ninety-six-real-factory-calls-still-propagate-a-zero-flags-argument)
+at VC10's WPA use pass; adding more known zero-flag callers alone has no proof value.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

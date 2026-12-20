@@ -38309,6 +38309,33 @@ in this partial graph, not every possible original graph.
 [Root and extent controls](../.analysis/gui-dialog-fresh/factory-root-retention.log) ·
 [Pruned peer parity](../.analysis/gui-dialog-fresh/factory-root-retention-peer-parity.log).
 
+### Ninety-six real factory calls still propagate a zero flags argument
+
+JP 1.00a / VC10 RTM `/GL`, private expansions of the registered dialogue
+recipe. Add the maintained popup, title, and player-options providers in
+readable cohorts, then add the real ending, loading, and menu owners. The
+number of decoded direct `CreateVmByScript` calls in complete linked
+contributions grows **29 → 60 → 79 → 96**, without a variable-argument
+probe. The factory stays **208 B**. The whole 6,208 B executor and six
+co-linked peers retain their ordinary bytes and every normalized candidate
+binding; the executor still rejects its extent. This is a larger finite
+caller control, not a census of all original callers.
+
+In three read-only C2 relinks, `WpaGenConstParamInfoUse` observes the
+factory's `tagSYMBOL +0x88 → call graph node +0x24` parameter summary.
+Initial records include unknown (`0xFF`) entries; the final compacted
+registered and 96-call summaries retain exactly **ordinal 6, value zero**
+(the trailing `flags` argument), while the positioned variable-argument
+probe leaves the compacted list empty. Both 6,208 B registered controls
+reproduce all untraced contribution bytes. The positioned trace reproduces
+6,204 B and all 322 bindings, with 128 ordinary differences. More of these
+constant callers do not explain the original generic ABI. An unknown
+flags edge at WPA or an original owner excluded from const propagation
+remain different hypotheses; neither requires an emitted nonzero argument.
+[Caller census](../.analysis/gui-dialog-fresh/factory-natural-fanout.log) ·
+[Whole peer parity](../.analysis/gui-dialog-fresh/factory-natural-fanout-parity.log) ·
+[Read-only WPA summaries](../.analysis/gui-dialog-fresh/c2/factory-params-summary.log).
+
 ### The dialogue residuals mix global colors and a local register cursor
 
 The two positioned VC10 links before and after the plain-style checkpoint
