@@ -344,7 +344,7 @@ int GuiDialogScriptState::ExecuteScript() {
             if (dialog.field184 == 0) {
                 if (dialog.field188 == 0) {
                     const ZunVec3 &anchor = TextAnchor(dialog);
-                    effect.CreateEffect(EffectIndex(dialog), anchor.x, anchor.y, dialog.position1A0.z);
+                    effect.CreateEffect(anchor.x, anchor.y, dialog.position1A0.z, EffectIndex(dialog));
                     dialog.position1A0.z = 0.0f;
                     // The target stages the draw arguments before resolving each handle.
                     DrawPlainDialogueText(dialog, dialog.vmIds[5], 0, " ");

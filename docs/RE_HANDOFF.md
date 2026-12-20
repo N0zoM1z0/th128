@@ -35,13 +35,15 @@ Use the registered VC10 RTM `/GL` family in `build/match-linked/GuiDialogRegiste
 The cold [shared portrait spawn configuration](KNOWLEDGE_BASE.md#one-portrait-request-positions-the-registered-dialogue-owner)
 in `0x14` preserves the original factory argument lanes without a
 variable-argument probe. The strict comparator now replays the complete
-**6,204 B / 322 fields / 44 table entries** and reports **128 ordinary
-differences** (`0x11`: 95, `0x0D`: 0, `0x0E`: 6, `0x15`: 27). This
+**6,204 B / 322 fields / 44 table entries** and reports **124 ordinary
+differences** (`0x11`: 91, `0x0D`: 0, `0x0E`: 6, `0x15`: 27). The
+[effect parameter order](KNOWLEDGE_BASE.md#passing-pose-before-selector-fixes-the-first-dialogue-effect-schedule)
+restores the first effect call's two-load order. This
 supersedes the 6,208 B registered baseline and the separate positioned
-private factory link. With real `ResetForReuse` support, the registered
-family also contains the 364 B general factory and 181 B menu factory;
-the executor's remaining differences are unchanged. No new exact credit.
-[Cold strict result](../.analysis/gui-dialog-fresh/registered-reset-cold-compare.json).
+private factory link. The family also contains the 364 B general factory
+and 181 B menu factory with real `ResetForReuse` support. No new exact
+credit.
+[Cold strict result](../.analysis/gui-dialog-fresh/effect-pose-cold-gui-dialog-execute-script.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
 the common text position and stop, the early replay call and ranked

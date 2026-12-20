@@ -38498,3 +38498,26 @@ at `+0x1488..+0x14A4` retains its tuple order. These are candidate lowering
 constraints, not observations of the original compiler's inputs.
 [Schedule tuple trace](../.analysis/gui-dialog-fresh/c2/registered-schedule.log) ·
 [Traced relink parity](../.analysis/gui-dialog-fresh/c2/registered-schedule-parity.log).
+
+### Passing pose before selector fixes the first dialogue effect schedule
+
+JP 1.00a / VC10 RTM `/GL`. Declare and call `CreateEffect(x, y, value,
+index)` in that order. The checked private ABI is unchanged: the receiver
+is ECX, the selector EAX, and the three floats stay in the original stack
+order with `RET 12`. The source now lowers the style load before the
+extent load at `+0x05AA..+0x05B5`. Four bytes match for the first time;
+none regress. The complete executor remains **6,204 B / 322 fields /
+44 table entries**, with **124** ordinary differences. The changed
+source symbol still resolves the same call identity at `0x00425140`.
+
+Putting the selector between Y and extent, or using unsigned selectors,
+is neutral in the tested forms. Putting the selector first in the different
+`SetEffectValue` API worsens the executor. Do not generalize the parameter
+order to the setter. The creation provider remains 253/254 B; real event
+support and result-lifetime controls did not repair its frame or late EBX
+save. No new exact credit.
+[Paired load proof](../.analysis/gui-dialog-fresh/effect-pose-then-index-byte-proof.log) ·
+[Cold whole-owner delta](../.analysis/gui-dialog-fresh/effect-pose-cold-window-proof.log) ·
+[Source-order controls](../.analysis/gui-dialog-fresh/registered-effect-signature.log) ·
+[Provider controls](../.analysis/gui-dialog-fresh/create-effect-framing.log) ·
+[Cold scoped checks](../.analysis/gui-dialog-fresh/effect-pose-cold.log).

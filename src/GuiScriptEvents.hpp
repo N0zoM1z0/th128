@@ -8,7 +8,7 @@ struct GuiDialogVmState {
     unsigned char unknown000[0x68];
     AnmId effectVm;
 
-    void CreateEffect(int index, float x, float y, float value);
+    void CreateEffect(float x, float y, float value, int index);
     void SetEffectValue(float value, int index);
 };
 

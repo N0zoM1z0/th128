@@ -33336,7 +33336,7 @@ output_dir = "build/match-linked/GuiScriptEvents"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "GuiScriptEventsProbe@52"
 functions = ["th128::GuiDialogVmState::CreateEffect"]
-symbol = "?CreateEffect@GuiDialogVmState@th128@@QAEXHMMM@Z"
+symbol = "?CreateEffect@GuiDialogVmState@th128@@QAEXMMMH@Z"
 target_address = 0x00425140
 size = 254
 linkages = [
@@ -42958,7 +42958,7 @@ linkages = [
   { offset = 1326, type = "REL32", symbol = "?Tw1DecryptString@th128@@YAPADPBD@Z", target = 0x00424A30 },
   { offset = 1369, type = "REL32", symbol = "?DrawTextAt@AnmTextVmView@@QAAXKKHHHPBDZZ", target = 0x00466210 },
   { offset = 1389, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
-  { offset = 1506, type = "REL32", symbol = "?CreateEffect@GuiDialogVmState@th128@@QAEXHMMM@Z", target = 0x00425140 },
+  { offset = 1506, type = "REL32", symbol = "?CreateEffect@GuiDialogVmState@th128@@QAEXMMMH@Z", target = 0x00425140 },
   { offset = 1538, type = "DIR32", symbol = "??_C@_01CLKCMJKC@?5?$AA@", target = 0x004A25FC },
   { offset = 1564, type = "REL32", symbol = "?ResolveVmIdPtr@AnmHelpers@@YGPAUAnmVm@@PAUAnmId@@@Z", target = 0x00467780 },
   { offset = 1571, type = "REL32", symbol = "?DrawTextAt@AnmTextVmView@@QAAXKKHHHPBDZZ", target = 0x00466210 },

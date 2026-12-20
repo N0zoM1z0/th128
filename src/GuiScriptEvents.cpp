@@ -37,7 +37,7 @@ void AwardGuiStageBonus() {
     gui->timer5A08.previous = -1;
 }
 
-void GuiDialogVmState::CreateEffect(int index, float x, float y, float value) {
+void GuiDialogVmState::CreateEffect(float x, float y, float value, int index) {
     AnmHelpers::DeleteVmByIdPtr(&effectVm);
     ZunVec3 position;
     position.x = x;

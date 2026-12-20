@@ -8,7 +8,7 @@ extern "C" unsigned int __stdcall GuiScriptEventsProbe(
     int script, int state, unsigned int flags, AnmId *id,
     float x, float y, float value) {
     th128::AwardGuiStageBonus();
-    dialog->CreateEffect(index, x, y, value);
+    dialog->CreateEffect(x, y, value, index);
     dialog->SetEffectValue(value, index);
     return GuiVmActionsProbe(row, player, index, resource, position, script, state, flags, id);
 }
