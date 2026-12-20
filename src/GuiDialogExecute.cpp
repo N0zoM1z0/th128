@@ -103,8 +103,12 @@ inline AnmTextVmView *TextVm(AnmVm *vm) {
     return reinterpret_cast<AnmTextVmView *>(vm);
 }
 
+inline const COLORREF *TextPalette(const GuiDialogObject &dialog) {
+    return reinterpret_cast<const COLORREF *>(&dialog.field190);
+}
+
 inline COLORREF TextColor(GuiDialogObject &dialog) {
-    return reinterpret_cast<const COLORREF *>(&dialog.field190)[dialog.field18C];
+    return TextPalette(dialog)[dialog.field18C];
 }
 
 inline int TextFont(GuiDialogObject &dialog) { return 4 + ((dialog.flags >> 1) & 1); }
@@ -136,10 +140,10 @@ __forceinline void DrawPlainDialogueText(GuiDialogObject &dialog, AnmId &id, int
         ->DrawTextAt(TextColor(dialog), 0, 4 + ((styleFlags >> 1) & 1u), 0, spacing, text);
 }
 
-__forceinline void DrawFormattedDialogue(GuiDialogObject &dialog, AnmId *customId,
-    int customX, int customSpacing, const char *custom) {
+__forceinline void DrawFormattedDialogue(AnmId *customId, int customX, int customSpacing,
+    const char *custom, const COLORREF *colors, int speaker) {
     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
-        ->DrawTextAt(TextColor(dialog), 0, 6, customX, customSpacing, custom);
+        ->DrawTextAt(colors[speaker], 0, 6, customX, customSpacing, custom);
 }
 
 inline void ResetTextSequence(GuiDialogObject &dialog) {
@@ -367,7 +371,8 @@ int GuiDialogScriptState::ExecuteScript() {
                     const int customSpacing = atoi(spacing);
                     const char *custom = strchr(spacing, ',') + 1;
                     customId = &dialog.vmIds[7];
-                    DrawFormattedDialogue(dialog, customId, customX, customSpacing, custom);
+                    DrawFormattedDialogue(customId, customX, customSpacing, custom,
+                        TextPalette(dialog), dialog.field18C);
                 } else {
                     const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
@@ -387,7 +392,8 @@ int GuiDialogScriptState::ExecuteScript() {
                     const int customSpacing = atoi(spacing);
                     const char *custom = strchr(spacing, ',') + 1;
                     customId = &dialog.vmIds[8];
-                    DrawFormattedDialogue(dialog, customId, customX, customSpacing, custom);
+                    DrawFormattedDialogue(customId, customX, customSpacing, custom,
+                        TextPalette(dialog), dialog.field18C);
                 } else {
                     const unsigned int &alignedWidth = (strlen(text) * 10) & ~15u;
                     const float width = (float)alignedWidth - 16.0f;

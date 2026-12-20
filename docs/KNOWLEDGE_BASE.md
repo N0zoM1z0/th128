@@ -38521,3 +38521,30 @@ save. No new exact credit.
 [Source-order controls](../.analysis/gui-dialog-fresh/registered-effect-signature.log) ·
 [Provider controls](../.analysis/gui-dialog-fresh/create-effect-framing.log) ·
 [Cold scoped checks](../.analysis/gui-dialog-fresh/effect-pose-cold.log).
+The [cold schedule relink](../.analysis/gui-dialog-fresh/c2/effect-pose-cold-schedule.log)
+shows the flag load ahead of the extent at the scheduler input, not just
+in final emission.
+
+### Explicit palette inputs restore the formatted draw schedule
+
+JP 1.00a / VC10 RTM `/GL`. Pass the palette pointer and speaker to both
+formatted calls instead of forming the foreground color inside the helper
+from a dialogue reference. The 6,204 B contribution positions all 322
+fields and 44 destinations. This restores 20 ordinary bytes in the second
+formatted argument sequence at `+0x08D6..+0x08F4`. The subsequent stop at
+`+0x0916` uses EDX instead of EAX (two new byte differences); the load
+and call remain in place. Net **124 → 106**. The first formatted branch,
+the stage-16/ranked lanes and the slow tick remain unchanged.
+
+A read-only C2 trace keeps 201 local selections. Picks 65/66 now apply to
+the spacing reload (EAX) and the color result (ECX), not the speaker and
+spacing. To finish this lane, the color at `+0x08DF` needs EDX while
+spacing stays EAX at `+0x08EB`; that would let the next cursor choice
+start at EAX for the stop. Foreground-by-value is neutral and changing
+only the second formatted call moves fields. Preserve the target's order:
+its stop ID is read after the position call.
+[Whole-owner palette delta](../.analysis/gui-dialog-fresh/formatted-palette-input-proof.log) ·
+[Palette shape parity](../.analysis/gui-dialog-fresh/formatted-palette-variants-parity.log) ·
+[Cold whole-owner delta](../.analysis/gui-dialog-fresh/formatted-palette-cold-window-proof.log) ·
+[Local selections](../.analysis/gui-dialog-fresh/c2/formatted-palette-cursor-delta.log) ·
+[Scoped cold results](../.analysis/gui-dialog-fresh/formatted-palette-cold.log).
