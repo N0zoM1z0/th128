@@ -13337,6 +13337,25 @@ window does not prove either provider exact.
 [Provider comparison](../.analysis/freeze-manager-current/gauge-stack.cold-provider-proof.log) ·
 [Target inputs](../.analysis/freeze-manager-current/gauge-popup-control-target.txt).
 
+### The badge's wrap edge increments the live manager ID
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`: keep the first
+increment and test on the saved list manager, but resolve `g_AnmManager`
+for the wrap increment under the same critical section. The linked owner
+changes only at `+0xD10`: the rebased wrap uses `add` like the target at
+`+0xD07` rather than assigning one. The complete **4,540 B / 177-field**
+owner otherwise agrees with its predecessor, not with the target.
+
+The explicit zero compare is still missing. Reading the global for the
+first increment instead recovers the compare and reaches **155 B / six
+fields** at +15 B with one ordinary difference (the wrap is a store).
+It also shifts the manager to **4,548 B** and displaces the gauge and HUD
+windows; using the standalone registration issuer as an inline helper
+reproduces that trade-off. Keep only the change that does not move fields.
+[Warm control deltas](../.analysis/freeze-manager-current/badge-id-wrap-parity.log) ·
+[Registration lane](../.analysis/freeze-manager-current/badge-id-wrap-flow.lanes.log) ·
+[Cold owner parity](../.analysis/freeze-manager-current/badge-wrap-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`

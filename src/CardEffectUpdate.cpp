@@ -445,7 +445,7 @@ scanLasers:
             anm->worldVmsTail = node;
             ++anm->nextVmId;
             if (anm->nextVmId == 0)
-                ++anm->nextVmId;
+                ++g_AnmManager->nextVmId;
             badge->id = anm->nextVmId;
             const AnmId badgeId = {anm->nextVmId};
             g_Supervisor.LeaveCriticalSection(9);

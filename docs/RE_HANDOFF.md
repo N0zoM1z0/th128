@@ -112,8 +112,10 @@ agree after rebasing by +9 B and +11 B respectively. The
 [published gauge addition](KNOWLEDGE_BASE.md#publishing-the-gauge-addition-restores-the-managers-stack-call)
 restores the stack call and completes the **107 B / eight-field** gauge lane
 at +9 B. The gauge provider is still a frontier, missing the duplicate popup
-argument and frame slot in its standalone recipe. The HUD tail has two
-ordinary differences at -1 B.
+argument and frame slot in its standalone recipe. The
+[badge wrap increment](KNOWLEDGE_BASE.md#the-badges-wrap-edge-increments-the-live-manager-id)
+now agrees after rebasing; its preceding explicit zero compare is still
+missing. The HUD tail has two ordinary differences at -1 B.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
 family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)
