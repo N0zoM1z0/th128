@@ -38952,6 +38952,20 @@ all **6,204 B / 322 fields**, not merely in these two control arms.
 [Attested direct draws](../.analysis/gui-dialog-fresh/continuation-16-executor-direct-draw.txt) ·
 [Offsets, picks, and full-owner parity](../.analysis/gui-dialog-fresh/continuation-16-draw-allocation-control.log).
 
+Refreshing one flags local at each draw preserves all 322 positions but
+loses seven bytes of the fourth blank's schedule (74 → 81). Passing the
+unbiased alternate-font selector into the draw wrapper preserves the
+same 322 positions but loses 39 bytes without fixing any of the 74.
+Passing the resolved VM as well, or narrowing the calculated font, grows
+`ExecuteScript` to 6,212 B or 6,244 B respectively. An explicit byte
+cursor for mode A grows it to 6,212 B and introduces two fields. The
+adjacent foreground/background stack words also do not justify a
+by-value color pair: it grows the executor to 6,360 B and leaves the
+same six register differences in the 132 B short-width formatter control.
+None is retained.
+[Warm controls](../.analysis/gui-dialog-fresh/continuation-16-executor-probes.log) ·
+[Color-pair comparison](../.analysis/gui-dialog-fresh/continuation-16-two-color-format-verified.log).
+
 ### Both real texture writers recover the sprite renderer's aligned frame
 
 Historical texture-first baseline for JP 1.00a / VC10 RTM `/GL`,
