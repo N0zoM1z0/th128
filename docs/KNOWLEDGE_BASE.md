@@ -37939,6 +37939,11 @@ A native sample of the fill's world head preserves 39/87 positions;
 sampling the UI head drops to 32/87 without restoring a manager read.
 Moving the ring release mutation into each list's successful search
 makes a 5,506 B body (28/87 positions) and still emits only 83 fields.
+Calling the existing public `GetVmById`, `DeleteVmByIdPtr`, or
+`ResolveVmIdPtr` providers in their corresponding phases does not
+reproduce the target's inlined searches. Those controls are 4,370 B,
+5,138 B, and 5,250 B respectively, with at most 28 positions.
+[Public-provider controls](../.analysis/gui-dialog-fresh/native-lifetime-scope-13.log) ·
 [List-head controls](../.analysis/gui-dialog-fresh/calc-list-head-snapshots.log) ·
 [Per-list release controls](../.analysis/gui-dialog-fresh/calc-ring-release-world-ui.log) ·
 [Seven call setups](../.analysis/gui-dialog-fresh/calc-ring-factory-current-calls.log) ·
@@ -38794,8 +38799,19 @@ but adds two differences; doing both adds eight. The mode-A post-test loop,
 early-continue guard and row reference are neutral. Native copies of the
 stage-row gate and child table word also preserve the complete body; using
 the record's `Int()` copy with the copied gate grows it to 6,212 B and
-loses 133 field positions. None is kept.
-[Mode-A complete parity](../.analysis/gui-dialog-fresh/dialogue-mode-a-native-whole-proof.log).
+loses 133 field positions. Grouping mode A's parent, child index, and
+script leaves all fields but moves the parent address calculation before
+the script push (74→77). The plain lines' five-pixel metric followed by
+2× scaling also positions every field but changes three correct bytes
+in the align-and-scale sequence for either line. Keep the ten-pixel
+metric. Treating the three adjacent color words and speaker as a record
+is neutral for formatted draws, but displaces plain draws: the live view
+positions 313/322 fields and copying the record grows the owner to 6,596 B.
+None is kept.
+[Palette-record control](../.analysis/gui-dialog-fresh/dialogue-adjacent-palette-record.log) ·
+[Mode-A complete parity](../.analysis/gui-dialog-fresh/dialogue-mode-a-native-whole-proof.log) ·
+[Lookup request delta](../.analysis/gui-dialog-fresh/mode-a-request-whole-delta.log) ·
+[Width delta](../.analysis/gui-dialog-fresh/dialogue-native-metric-delta.log).
 [Global trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-global.log) ·
 [Local trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-local.log) ·
 [Global subpass trace](../.analysis/gui-dialog-fresh/c2/dialogue-global-coloring.log) ·
@@ -38952,6 +38968,31 @@ traces do not show the target's allocation costs.
 [Scan operand proof](../.analysis/gui-dialog-fresh/c2/native-glyph-pixel-strlen-phase-proof.log) ·
 [Trace parity](../.analysis/gui-dialog-fresh/c2/native-glyph-pixel-strlen-global-parity.log).
 
+An attested read of the scratch image at `0x004B4ED0` shows format `-1`
+and zero for all remaining words. Providing that typed storage in either
+the writers or the lifetime TU preserves every ordinary byte and linked
+field identity of all four text-image owners and the sprite renderer in
+the private link. Providing the actual zero manager slot at `0x004D2E50`
+in either the Calc or manager TU likewise preserves the full `GdGuiCalc`
+body, including its missing reads. These controls rule out the data
+anchors as the cause of those residuals in these links. They do not
+establish the original TU ownership. Making every scratch field an
+independent global instead regresses the alternate writer to **600/584 B**
+and the fill pass to **823/817 B**.
+[Data-owner parity](../.analysis/gui-dialog-fresh/native-data-owners-full-parity.log) ·
+[Independent-field control](../.analysis/gui-dialog-fresh/texture-global-scalar-fields-proof.log).
+
+The inverter's candidate has no local register picks. Its format enters
+EAX before late scheduling; the signed byte bound is already in ECX.
+In the candidate cost trace ECX is not an eligible color for the format.
+Reusing the count parameter, sharing the pixel cursor, or copying the
+native byte bound does not restore the target's EAX bound and ECX format.
+Writing back a packed copy of the fill pixel grows the fill to 819 B;
+writing the channels with explicit masks shrinks it to 801 B. None is kept.
+[Inversion colors](../.analysis/gui-dialog-fresh/c2/invert-alpha-colors.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/c2/invert-alpha-colors-parity.log) ·
+[Writeback controls](../.analysis/gui-dialog-fresh/texture-pixel-publication-proof.log).
+
 ### The texture index snapshot recovers the complete menu capture
 
 JP 1.00a / VC10 RTM `/GL`, `th128::ReserveMenuVmCapture` at `0x00439FD0`.
@@ -39028,8 +39069,16 @@ The start wrapper's only instruction-shape gap is `PUSH ECX` versus
 it does not read a second local. An offset-only snapshot keeps 169 B.
 Snapshotting the entire table entry gives 177 B, with a 12-byte frame and
 an extra load/store of the unknown first word. Neither explains the target's
-8-byte frame. [Unwind span](../.analysis/gui-dialog-fresh/start-factory-unwind-span.txt) ·
-[Entry-copy comparison](../.analysis/gui-dialog-fresh/start-entry-copy-instructions.log).
+8-byte frame. A typed four-byte offset leaves the 169 B body unchanged.
+Taking an explicit old-progress value before publishing the new one gives
+171 B, but keeps `PUSH ECX` and changes the tail; the matching extent is
+not progress. A byte-identical C2 trace of both variants shows the same
+stack colors: the stack parameter `index` and one four-byte EH allocation
+slot. The constructor stays exact in these private controls.
+[Unwind span](../.analysis/gui-dialog-fresh/start-factory-unwind-span.txt) ·
+[Entry-copy comparison](../.analysis/gui-dialog-fresh/start-entry-copy-instructions.log) ·
+[Progress field delta](../.analysis/gui-dialog-fresh/start-dialogue-progress-field-delta.log) ·
+[Stack trace parity](../.analysis/gui-dialog-fresh/c2/start-dialogue-stack-parity.log).
 
 ### The effect creator's three stack floats are not explained by a by-value vector
 
@@ -39040,7 +39089,11 @@ of a 16-byte frame. Publishing the created ID inside the first lookup,
 including the native ID-copy control, changes neither the creator's
 extent nor the executor's 74 ordinary differences. Declaring the three
 stack floats as a coherent by-value placement or `ZunVec3` instead
-emits **263 B** and breaks the executor extent. Keep the scalar interface.
+emits **263 B** and breaks the executor extent. Copying the incoming
+selector by address moves it from EAX to the stack and leaves the body
+253 B, even when the standalone link positions all seven fields. Keep the native scalar
+interface and reject that ABI change.
+[Native selector controls](../.analysis/gui-dialog-fresh/native-lifetime-scope-13.log) ·
 [Complete current disassembly](../.analysis/gui-dialog-fresh/effect-create-current-instructions.log) ·
 [Publication controls](../.analysis/gui-dialog-fresh/effect-first-child-publication.log) ·
 [Placement controls](../.analysis/gui-dialog-fresh/effect-pose-value.log).
