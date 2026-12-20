@@ -35,8 +35,8 @@ Use the registered VC10 RTM `/GL` family in `build/match-linked/GuiDialogRegiste
 The cold [shared portrait spawn configuration](KNOWLEDGE_BASE.md#one-portrait-request-positions-the-registered-dialogue-owner)
 in `0x14` preserves the original factory argument lanes without a
 variable-argument probe. The strict comparator now replays the complete
-**6,204 B / 322 fields / 44 table entries** and reports **106 ordinary
-differences** (`0x11`: 73, `0x0D`: 0, `0x0E`: 6, `0x15`: 27). The
+**6,204 B / 322 fields / 44 table entries** and reports **81 ordinary
+differences** (`0x11`: 73, `0x0D`: 0, `0x0E`: 6, `0x15`: 2). The
 [effect arguments](KNOWLEDGE_BASE.md#passing-pose-before-selector-fixes-the-first-dialogue-effect-schedule)
 restore the first effect call's load order; [explicit palette inputs](KNOWLEDGE_BASE.md#explicit-palette-inputs-restore-the-formatted-draw-schedule)
 recover the second formatted draw's color/spacing schedule. This
@@ -46,7 +46,7 @@ and 181 B menu factory with real `ResetForReuse` support. `ExecuteScript`
 itself is still nonexact. Its [result-screen provider](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot)
 is now cold exact (338 B / 25 fields) in `gui-dialog-result-screen`; the
 capture helper remains 101/103 B.
-[Cold strict result](../.analysis/gui-dialog-fresh/formatted-palette-cold-gui-dialog-execute-script.json).
+[Cold strict result](../.analysis/gui-dialog-fresh/route-choice-cold-executor.json).
 
 Preserve the [stage-16 and ranked clear-counter lanes](KNOWLEDGE_BASE.md#one-score-file-snapshot-restores-both-dialogue-counter-addresses),
 the common text position and stop, the early replay call and ranked
@@ -55,11 +55,10 @@ separates the remaining register picks from the [real `AddScore` provider's](KNO
 global-color repair. Do new byte work in the registered context. The
 historical [96-caller WPA control](KNOWLEDGE_BASE.md#ninety-six-real-factory-calls-still-propagate-a-zero-flags-argument)
 shows that adding more known zero-flag callers is not a substitute for
-the portrait request's source shape. The [advance-choice snapshot](KNOWLEDGE_BASE.md#sampling-the-advance-choice-removes-the-ranked-register-rotation)
-removes one local pick and reproduces the 353 B ranked suffix. It moves
-`SetMode558` two link fields out of position and changes when the choice is
-read, so it is diagnostic only. Look for a fix that keeps the original
-post-setter load order.
+the portrait request's source shape. The [post-setter choice copy](KNOWLEDGE_BASE.md#copying-the-choice-after-the-setter-restores-the-ranked-suffix)
+removes one local pick and reproduces the 353 B ranked suffix without
+moving fields. Only the choice load/push still uses EAX instead of EDX.
+The earlier pre-setter snapshot is diagnostic only.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

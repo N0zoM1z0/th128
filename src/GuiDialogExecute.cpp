@@ -682,7 +682,9 @@ int GuiDialogScriptState::ExecuteScript() {
                     }
                 } else {
                     g_FrameEffectMode.SetMode558(12);
-                    ZcaAdvanceStage(dialog.cursor.value);
+                    int branch;
+                    memcpy(&branch, &dialog.cursor.value, sizeof(branch));
+                    ZcaAdvanceStage(branch);
                 }
                 break;
             }

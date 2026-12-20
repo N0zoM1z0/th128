@@ -38575,3 +38575,31 @@ restore that load in warm controls. Do not add an artificial caller.
 [Context controls](../.analysis/gui-dialog-fresh/result-screen-context-pairs.log) ·
 [Schedule parity](../.analysis/gui-dialog-fresh/c2/result-screen-resource-schedule-parity.log) ·
 [Outer peer parity](../.analysis/gui-dialog-fresh/result-screen-executor-peer-proof.log).
+
+### Copying the choice after the setter restores the ranked suffix
+
+JP 1.00a / VC10 RTM `/GL`. Copy the cursor's native `int` into the stage
+advance argument **after** `SetMode558(12)`. Unlike the earlier pre-setter
+snapshot, this does not move either setter binding or the cursor load.
+The byte-identical C2 relink records **200** local selections rather than
+201: the post-call load still uses EAX, but no longer advances the local
+cursor. The five ranked conversions and replay load then choose the
+original registers. The complete rank suffix `+0x14A5..+0x1605` matches;
+only the load/push at `+0x1497` remains EAX instead of EDX.
+
+The whole-owner binding replay is **6,204 B / 322 fields / 44 table
+entries**, with **106 → 81** ordinary differences. Exactly 25 normalized
+bytes change, all to the original value, between `+0x14FC` and `+0x1598`.
+No ordinary byte changes outside that window. Copying the replay slot
+instead displaced linked fields or worsened the result.
+
+The local cursor does not follow final address order. The two picks before
+the first width calculation at `+0x0779` map to the menu-tick increment at
+`+0x0442` and the cookie load at `+0x02BD` in this candidate, not to the
+text scan. This matters when tracing upstream liveness; it does not prove
+the original allocator traversal.
+[Whole-owner scope](../.analysis/gui-dialog-fresh/result-live-slot-normalized-scope.log) ·
+[Cold normalized scope and call fields](../.analysis/gui-dialog-fresh/route-choice-cold-scope.log) ·
+[C2 local selections](../.analysis/gui-dialog-fresh/c2/result-live-slot-cursor-delta.log) ·
+[Traced relink parity](../.analysis/gui-dialog-fresh/c2/result-live-slot-choice-copy-local-parity.log) ·
+[Cold scoped checks](../.analysis/gui-dialog-fresh/route-choice-cold.log).
