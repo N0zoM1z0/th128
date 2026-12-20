@@ -95,9 +95,10 @@ not an old transfer patch or a fabricated caller.
 `card-effect-manager-update` (`0x0040EAA0`) remains **4,576/4,540 B**,
 with 177 emitted fields and all 67 direct calls in order. The [positioned
 bullet prefix](KNOWLEDGE_BASE.md#saving-the-next-bullet-before-the-test-positions-the-entire-grid-prefix)
-puts all 17 fields in the first 584 bytes at target offsets and leaves
-12 ordinary differences there. The 339-byte grid span has four of them.
-The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
+puts all 17 fields in the first 584 bytes at target offsets. The 339-byte
+grid span has four ordinary differences. [Direct clone ID publication](KNOWLEDGE_BASE.md#publishing-the-clones-scalar-id-restores-the-target-return-pointer-load)
+positions all 14 fields in the following 291-byte lane, with seven ordinary
+differences. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
 keeps the rounded stack step, but is still missing the two multiplies by
 one. Compare this owner and exact `freeze-sweep-set-polar` from their
 shared output family after source or link context changes.

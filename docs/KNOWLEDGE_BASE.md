@@ -12992,6 +12992,29 @@ target's short jumps to the publication site.
 [Warm variants](../.analysis/freeze-manager-current/bullet-positioned-grid-windows.log) ·
 [Cold parity](../.analysis/freeze-manager-current/positioned-grid-cold-parity.log).
 
+### Publishing the clone's scalar ID restores the target return-pointer load
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Assign the
+`.id` of the `CloneFreezeBulletVm()` result directly to the area's
+primary `.id`. This keeps the existing by-value `AnmId` ABI but reads
+through the returned pointer rather than reloading the stack temporary.
+The reset and panned sound calls move two bytes back to their target
+positions. The **291 B** clone-to-mask lane (`+0x248..+0x36B`) now has
+**14/14 positioned fields, seven ordinary differences**; it previously
+had 2/14 and 154 differences at those offsets. The complete body is still
+**4,576/4,540 B**, with **35/177** positioned fields instead of 19 and no
+lost field positions. The query, shooter and HUD windows keep their
+rebased residuals. The exact polar leaf remains exact.
+
+A separate common store for the last four mask arms also shortens the
+grid to 321 B. Writing all five secondary IDs as scalars is neutral
+relative to the primary-ID change within the 291 B lane. The real clone
+provider in both manager links still compares at **118 B / ten fields**;
+its independent exact recipe does not consume the changed caller.
+[Local field comparison](../.analysis/freeze-manager-current/clone-word-local-proof.log) ·
+[In-context provider](../.analysis/freeze-manager-current/clone-provider-in-manager.log) ·
+[Cold parity](../.analysis/freeze-manager-current/clone-word-cold-parity.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

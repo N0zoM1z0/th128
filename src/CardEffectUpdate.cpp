@@ -213,8 +213,7 @@ int CardEffectCalcView::Update()
 
             const float freezeRadius = bullet->freezeRadius;
             FreezeTrackedArea *area = manager->Create(point, freezeRadius, 200, 0);
-            const AnmId copyId = bullet->animation.CloneFreezeBulletVm();
-            area->primaryVm = copyId;
+            area->primaryVm.id = bullet->animation.CloneFreezeBulletVm().id;
             reinterpret_cast<BulletItemMini *>(bullet)->ResetTimersAndClearFlag0();
             g_SoundManager.PlaySfxWithPan(69, area->position.x);
             CheckFreezeEnd();
