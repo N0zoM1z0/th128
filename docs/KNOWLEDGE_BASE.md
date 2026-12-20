@@ -13015,6 +13015,16 @@ its independent exact recipe does not consume the changed caller.
 [In-context provider](../.analysis/freeze-manager-current/clone-provider-in-manager.log) ·
 [Cold parity](../.analysis/freeze-manager-current/clone-word-cold-parity.log).
 
+Publish the laser list head to `cur` before capturing the local cursor.
+The **15 B** entry window at target `+0x453` then has zero ordinary
+residuals, rebased 15 bytes late. This repairs nine bytes; the rest of the
+normalized manager body and all fields are unchanged. At the later sweep
+entrance, promoting the guarded do/while to a pretested while leaves the
+alignment island and regresses 17 grid bytes. An explicit inner-loop
+latch duplicates both coordinate conversion calls. Neither is retained.
+[Entry comparison](../.analysis/freeze-manager-current/laser-head-local-proof.log) ·
+[Sweep controls](../.analysis/freeze-manager-current/laser-cycle-windows.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

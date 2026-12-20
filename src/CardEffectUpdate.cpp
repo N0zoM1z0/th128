@@ -246,8 +246,8 @@ int CardEffectCalcView::Update()
 scanLasers:
     manager->flags &= ~4U;
     CardLaserMgrMini *lasers = g_CardLaserMgr;
-    CardLaserNode *cursor = lasers->head;
-    lasers->cur = cursor;
+    lasers->cur = lasers->head;
+    CardLaserNode *cursor = lasers->cur;
     while (cursor != 0) {
         FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(cursor);
         if (laser->freezeExclusion == 0) {
