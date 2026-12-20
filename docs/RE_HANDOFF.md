@@ -93,13 +93,13 @@ not an old transfer patch or a fabricated caller.
 ## CardEffect Update: grid call spacing recovered, frame slots open
 
 `card-effect-manager-update` (`0x0040EAA0`) remains **4,576/4,540 B**,
-with 177 emitted fields and all 67 direct calls in order. The [split bullet
-cursor](KNOWLEDGE_BASE.md#separating-the-current-bullet-from-the-advancing-cursor-restores-grid-call-spacing)
-recovers the 339-byte grid span; it is ten bytes late and still differs by
-29 stack displacements and the final miss branch. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
-now projects the head link and rounds the scaled step on the stack. The
-multiply by one is still absent; the rebased HUD tail retains four ordinary
-differences. Compare this owner and exact `freeze-sweep-set-polar` in their
+with 177 emitted fields and all 67 direct calls in order. The [positioned
+bullet prefix](KNOWLEDGE_BASE.md#saving-the-next-bullet-before-the-test-positions-the-entire-grid-prefix)
+puts all 17 fields in the first 584 bytes at target offsets and leaves
+12 ordinary differences there. The 339-byte grid span has four of them.
+The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
+keeps the rounded stack step, but is still missing the two multiplies by
+one. Compare this owner and exact `freeze-sweep-set-polar` from their
 shared output family after source or link context changes.
 
 ## ANM Update: exact

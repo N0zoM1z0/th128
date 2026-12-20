@@ -190,9 +190,10 @@ int CardEffectCalcView::Update()
 
     {
         FreezeBullet *cursor = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
-        int remaining = 2000;
-        do {
-            FreezeBullet *const bullet = cursor++;
+        FreezeBullet *nextSlot;
+        for (int remaining = 2000; remaining != 0; cursor = nextSlot, --remaining) {
+            FreezeBullet *const bullet = cursor;
+            nextSlot = bullet + 1;
             if ((bullet->flags & 1U) == 0)
                 continue;
             const unsigned int force = (manager->flags >> 2) & 1;
@@ -204,7 +205,7 @@ int CardEffectCalcView::Update()
 
             const ZunVec3 *point = &bullet->position;
             const int x = (int)((point->x + 192.0) / 48.0);
-            const int y = (int)(point->y / (double)44.8f);
+            const int y = (int)(bullet->position.y / (double)44.8f);
             if ((unsigned int)x > 7 || (unsigned int)y > 9)
                 continue;
             if (!force && !BulletOverlapsFreezeArea(manager, *bullet, x, y))
@@ -240,7 +241,7 @@ int CardEffectCalcView::Update()
                 area->secondaryVm = manager->worldResource->Create(23, 0, areaPos);
                 area->counter = 5;
             }
-        } while (--remaining != 0);
+        }
     }
 
 scanLasers:

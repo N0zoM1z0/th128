@@ -12962,6 +12962,36 @@ is a route to the missing multiply.
 [Timer controls](../.analysis/freeze-manager-current/tracked-area-aging-delta.log) ·
 [Linked item comparison](../.analysis/freeze-manager-current/real-item-velocity.log).
 
+### Saving the next bullet before the test positions the entire grid prefix
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Compute the next
+slot from the current bullet but publish it at the loop latch. Take Y
+from the bullet object rather than the already projected point. The
+**first 584 B / 17 fields**, through the ninth grid query's miss test,
+now compare at their actual target offsets with **12 ordinary differences**.
+The 339 B query span has only three east-neighbor spill displacements and
+the miss branch left. The earlier 10-byte lag and rotated coordinate
+homes are gone. Predicating the advance on a shared tail without a saved
+next slot had instead returned to the short, biased-cursor layout.
+
+The cold owner stays **4,576/4,540 B**, with **19/177 fields positioned**
+and all 67 direct calls in sequence. Its polar setup improves by one
+ordinary byte after rebasing. The shooter and HUD windows regress by two
+and seven respectively; retain those residuals rather than presenting
+the positioned prefix as whole-owner parity. The exact polar leaf remains
+exact. Changing the query arguments to references, naming the east
+coordinate only, or spelling the HUD sum as a compound addition does not
+fix the remaining misses.
+Routing all five mask arms through a single animation-ID store, with
+an `AnmId` or its scalar `id`, cuts the body to **4,560 B** but also cuts
+the grid span to 321 B, spreads its nine call offsets, and leaves only
+7/177 positioned fields. Keep the positioned cursor while resolving the
+target's short jumps to the publication site.
+[Mask controls](../.analysis/freeze-manager-current/mask-publication-windows.log) ·
+[Prefix and fields](../.analysis/freeze-manager-current/positioned-grid-prefix-proof.log) ·
+[Warm variants](../.analysis/freeze-manager-current/bullet-positioned-grid-windows.log) ·
+[Cold parity](../.analysis/freeze-manager-current/positioned-grid-cold-parity.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
