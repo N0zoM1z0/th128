@@ -37998,8 +37998,20 @@ unchanged. Against the preceding 5,426 B candidate, 966 ordinary differences
 are fixed and 52 introduced over the overlapping extent outside the
 combined field spans. Much of the gain comes from positioning the
 unrolled dialogue cleanup: the `+0xC75..+0x1168` window goes from 1,074
-to 223 byte differences. Its manager and zero registers are still swapped;
-the shorter extent is not an exact result.
+to 223 byte differences. The first two slots start 10 and 8 bytes late;
+slots 2–9 start at the target offsets. In the third slot, all instruction
+shapes and branch destinations agree if the ESI/EDI roles are exchanged in
+the disassembly. This is a diagnostic comparison only.
+
+The byte-identical C2 relink sets EDI to zero before the script dispatch.
+The close arm then assigns the manager to ESI: EBX costs more, and EDI
+isn't eligible. The target instead zeros ESI in the close arm, after the
+executor call, and uses EDI for the manager. A slot-reference helper and
+a pointer truth test don't shift that lifetime in the current link.
+[Slot offsets](../.analysis/gui-dialog-fresh/calc-indicator-reset-cleanup-slot-map.log) ·
+[Color trace](../.analysis/gui-dialog-fresh/c2/calc-indicator-reset-cleanup-colors.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/c2/calc-indicator-reset-cleanup-colors-parity.log) ·
+[Close-scope controls](../.analysis/gui-dialog-fresh/calc-suffix-final-controls.log) ·
 [Whole-owner delta](../.analysis/gui-dialog-fresh/calc-indicator-owner-marker-origin-delta.log) ·
 [Reset shape controls](../.analysis/gui-dialog-fresh/calc-indicator-reset-join-whole-delta.log) ·
 [Cold proof](../.analysis/gui-dialog-fresh/calc-indicator-reset-complete-cold-proof.log).
