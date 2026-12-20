@@ -14,8 +14,8 @@ those scratch outputs have been pruned. The [handoff](RE_HANDOFF.md#storage-and-
 covers current controls and how to rebuild a selected canonical context.
 Private evidence is not tracked in Git.
 
-**Current entry points:** [ECL Run frontier and handoff](RE_HANDOFF.md#next-roi-frontier-ecl-run),
-[late ECL alignment](#rooting-the-in-place-rotation-reproduces-ecl-runs-local-frame),
+**Entry points:** [GUI executor handoff](RE_HANDOFF.md#active-frontier-gui-dialogue-executor),
+[parked ECL Run](RE_HANDOFF.md#parked-frontier-ecl-run),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
 ## ECL opcode 73 follows the surviving comparison tail
@@ -38933,8 +38933,11 @@ register choices. [Full normalized comparisons](../.analysis/gui-dialog-fresh/di
 
 ### Both real texture writers recover the sprite renderer's aligned frame
 
-JP 1.00a / VC10 RTM `/GL`, `RenderAnmSpriteText` (`0x00466130`, 210 B).
-The target has a local `AND ESP,-8` frame and calls each texture writer
+Historical texture-first baseline for JP 1.00a / VC10 RTM `/GL`,
+`RenderAnmSpriteText` (`0x00466130`, 210 B target). The 214 B candidate
+is historical; consult the handoff and exact ledger for current status.
+The target has a local
+`AND ESP,-8` frame and calls each texture writer
 once, with texture in ECX and text in EDX. In the registered dialogue
 context, neither writer alone nor both as normal COFF restore alignment.
 With both real `/GL` writers the renderer gets the target prologue and
@@ -38964,7 +38967,7 @@ fill in place of the target's scalar loop and repeated byte-count read.
 Using a word cursor, a native word `memcpy`, or packed color fields did
 not recover that loop. The normal-COFF writer control gets **584 B** and
 all 37 identities but only 19 positioned fields, and loses renderer
-alignment. The current writer family is diagnostic only.
+alignment. These early writer controls are diagnostic only.
 
 Grouping the common font and spacing preserves the 214 B renderer.
 Giving both writers the same source parameter list (background unused
