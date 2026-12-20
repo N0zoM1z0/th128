@@ -13201,6 +13201,35 @@ ladder. Neither is retained.
 [Cold lanes](../.analysis/freeze-manager-current/bonus-cold.lanes.log) ·
 [Cold parity](../.analysis/freeze-manager-current/bonus-cold.parity.log).
 
+### The center-band test reads the live Y field
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Bind Y by
+reference and test `playerY > 128.0f && playerY < 192.0f`. Unlike the
+by-value snapshot, this emits both thresholds as binary32 constants
+compared against the player field in memory. Leaving the lower comparison
+as `128.0f < playerY` promotes that threshold and changes the x87 test;
+reversing both comparisons does the same to the upper threshold.
+
+Removing the snapshot also restores the earlier coloring: the saved
+manager is at `+0x34` and the laser sample starts at `+0x28`. The
+rebased **80 B / four-field** center-band and mask-reset span agrees
+(previously 35 ordinary differences and one field). The **102 B /
+four-field** polar setup and **140 B / three-field** score ladder also
+agree after rebasing. The **478 B / 25-field** laser query lane has six
+ordinary differences, down from fifteen; the **192 B / four-field** HUD
+tail has two, down from four. The full owner is still **4,544/4,540 B**
+with **42/177** positioned fields and all 67 direct calls in order.
+
+A linked diagnostic adding the real `UpdatePlayerState` and `HandleDeath`
+callers did not restore the gauge stack input: `AdjustPlayerBombGauge`
+still returns with bare `ret`, and the entire manager and its fields are
+unchanged in that link. Separately, writing the laser successor to `cur`
+before updating the local cursor swaps the two stores away from the target.
+[Ordered band](../.analysis/freeze-manager-current/live-player-ordered-band.lanes.log) ·
+[Gauge caller parity](../.analysis/freeze-manager-current/gauge-real-player-manager-parity.log) ·
+[Cold windows](../.analysis/freeze-manager-current/player-band-cold.windows.log) ·
+[Cold parity](../.analysis/freeze-manager-current/player-band-cold.parity.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`

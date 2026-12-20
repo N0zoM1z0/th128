@@ -95,15 +95,16 @@ not an old transfer patch or a fabricated caller.
 `card-effect-manager-update` (`0x0040EAA0`) is **4,544/4,540 B** with
 **42/177** positioned fields and all 67 direct calls in order. Binding the
 [local stamp outputs](KNOWLEDGE_BASE.md#arm-local-id-publication-positions-the-complete-stamp-sequence)
-positions all ten mask-arm calls. The first **1,075 B** have just six
+positions all ten mask-arm calls. The first **1,075 B** have just five
 ordinary differences; the entire **339 B / nine-field** bullet query span
 agrees at target offsets. The next gap is the bullet cursor latch (+6 B),
-followed by late laser loop alignment (+7 B). The rebased **343 B** shot
-window has all 18 fields and ten ordinary differences. The badge
-initialization still agrees over **72 B / two fields**. The
-[one-store score ladder](KNOWLEDGE_BASE.md#the-freeze-score-tier-ladder-publishes-one-bonus)
-has **three of three** rebased fields and eight register-operand differences;
-the HUD tail is still four ordinary bytes off after rebasing by +4 B.
+followed by laser loop alignment (+7 B). The
+[live Y comparison](KNOWLEDGE_BASE.md#the-center-band-test-reads-the-live-y-field)
+restores both stack homes and the full **102 B / four-field** rebased
+polar setup. The **478 B / 25-field** laser query now has six ordinary
+differences; the **343 B / 18-field** shot window still has ten. The
+**140 B / three-field** score ladder agrees after rebasing by +11 B;
+the HUD tail has two ordinary differences at +1 B.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
 family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)

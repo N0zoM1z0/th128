@@ -457,8 +457,8 @@ scanLasers:
             }
         }
 
-        const float playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
-        if (128.0f < playerY && playerY < 192.0f)
+        const float &playerY = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position.y;
+        if (playerY > 128.0f && playerY < 192.0f)
             manager->flags |= 2U;
         else
             manager->flags &= ~2U;
