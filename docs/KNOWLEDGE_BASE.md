@@ -38124,6 +38124,16 @@ ledger change in this comparison.
 [Text writer and width controls](../.analysis/gui-dialog-fresh/text-provider-probe.log) ·
 [Effect constructor controls](../.analysis/gui-dialog-fresh/effect-provider-probe.log).
 
+In the later positioned **registered** link, keeping the already-read
+font-width byte in an `unsigned short` local gives `DrawTextAt` **132 B,
+all four fields, five ordinary differences**. The width is correctly
+widened into EDI. The remaining bytes are confined to the ECX/EDX/EAX
+rotation in the three `vsprintf` inputs, not the renderer call or return.
+Moving the snapshot after `va_start` is neutral. The whole executor still
+has 128 differences, so this provider prototype is not a dialogue fix.
+[Full provider comparisons](../.analysis/gui-dialog-fresh/registered-draw-provider-lanes.log) ·
+[Remaining formatter operands](../.analysis/gui-dialog-fresh/registered-draw-width-short-pair.log).
+
 ### One byte cursor restores the dialogue base-expression loop setup
 
 JP 1.00a / VC10 RTM `/GL`, `ExecuteScript` opcode `0x0E`, mode 0.
