@@ -13025,6 +13025,32 @@ latch duplicates both coordinate conversion calls. Neither is retained.
 [Entry comparison](../.analysis/freeze-manager-current/laser-head-local-proof.log) ·
 [Sweep controls](../.analysis/freeze-manager-current/laser-cycle-windows.log).
 
+### The sweep shot copies XYZ as a packet and initializes the +0x374 sentinel
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. The target
+packet starts at `[esp+0x68]`; the `-1` store at `[esp+0x3DC]` is
+`field374`, not `sound`. The real volley reads `sound` at `+0x370`
+only when flag `0x20` is set. Correcting the sentinel alone changes one
+byte. Copying the full three-float position into the packet restores the
+target's integer loads and stores instead of x87 scalar assignments.
+
+The rebased **343 B** shooter lane improves from **47 to 12 ordinary
+residuals**, and from **17/18 to 18/18** positioned fields. The RNG call
+is back in position within the lane. The HUD tail also drops from eleven
+to four ordinary residuals. The complete owner stays **4,576/4,540 B**
+with **35/177** positioned fields and all 67 direct calls in order;
+`freeze-sweep-set-polar` remains exact. The remaining shooter differences
+are the guard branch, the `memset` argument register, the XYZ register
+cycle, the RNG temporary slot, and the volley argument register.
+[Target field use](../.analysis/freeze-manager-current/packet-sound-fields.log) ·
+[Cold windows](../.analysis/freeze-manager-current/laser-shooter-cold-windows.log).
+
+The inline laser-grid result control appears closer by size at 4,528 B,
+but it shortens the nine queries lane by 48 bytes, regresses the bullet
+query window to 21 ordinary differences and loses ten rebased shooter
+fields. Do not keep it.
+[Grid control](../.analysis/freeze-manager-current/laser-grid-inline-result-windows.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,

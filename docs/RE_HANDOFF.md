@@ -98,7 +98,9 @@ bullet prefix](KNOWLEDGE_BASE.md#saving-the-next-bullet-before-the-test-position
 puts all 17 fields in the first 584 bytes at target offsets. The 339-byte
 grid span has four ordinary differences. [Direct clone ID publication](KNOWLEDGE_BASE.md#publishing-the-clones-scalar-id-restores-the-target-return-pointer-load)
 positions all 14 fields in the following 291-byte lane, with seven ordinary
-differences. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
+differences. The [shot packet](KNOWLEDGE_BASE.md#the-sweep-shot-copies-xyz-as-a-packet-and-initializes-the-0x374-sentinel)
+now copies XYZ together and initializes the correct sentinel. Its rebased
+343-byte window has all 18 fields and 12 ordinary differences. The [area lifecycle](KNOWLEDGE_BASE.md#area-expiry-restores-the-projected-grid-head-and-timer-spill)
 keeps the rounded stack step, but is still missing the two multiplies by
 one. Compare this owner and exact `freeze-sweep-set-polar` from their
 shared output family after source or link context changes.

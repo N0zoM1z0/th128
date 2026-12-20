@@ -293,12 +293,10 @@ scanLasers:
                         if (distanceSquared >= 1024.0f) {
                             EnemyShooter shooter;
                             memset(&shooter, 0, sizeof(shooter));
-                            shooter.sound = -1;
+                            shooter.field374 = -1;
                             shooter.type = 0;
                             shooter.color = 12;
-                            shooter.position.x = area->position.x;
-                            shooter.position.y = area->position.y;
-                            shooter.position.z = area->position.z;
+                            memcpy(&shooter.position, &area->position, sizeof(shooter.position));
                             const float signedRandom = Ow16RandSigned();
                             shooter.ways = 1;
                             shooter.layers = 1;
