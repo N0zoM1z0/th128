@@ -558,21 +558,22 @@ int GuiDialogScriptState::ExecuteScript() {
             const int stage = g_RibGameState.stageNum;
             switch (dialog.unknown1AC) {
             case 0: {
-                int slot = stage * 3;
+                // The two mode-0 tables share a byte cursor within the stage row.
+                int byteOffset = stage * sizeof(*g_DialogBaseExpressions);
                 int left = 3;
-                const int *expressions = reinterpret_cast<const int *>(g_DialogBaseExpressions);
-                const int *children = reinterpret_cast<const int *>(g_DialogBaseExpressionChildren);
+                const unsigned char *expressions = reinterpret_cast<const unsigned char *>(g_DialogBaseExpressions);
+                const unsigned char *children = reinterpret_cast<const unsigned char *>(g_DialogBaseExpressionChildren);
                 do {
-                    const int expression = expressions[slot];
+                    const int expression = *reinterpret_cast<const int *>(expressions + byteOffset);
                     // A set sign bit disables this slot, but it still counts toward the three slots.
                     if ((static_cast<unsigned int>(expression) & 0x80000000u) == 0) {
                         const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + expression;
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
                             AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC],
-                                children[slot])), script);
+                                *reinterpret_cast<const int *>(children + byteOffset))), script);
                     }
-                    ++slot;
+                    byteOffset += sizeof(int);
                 } while (--left);
                 break;
             }

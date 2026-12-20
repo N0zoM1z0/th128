@@ -38123,3 +38123,24 @@ ledger change in this comparison.
 [Rich-text controls](../.analysis/gui-dialog-fresh/rich-effects.log) ·
 [Text writer and width controls](../.analysis/gui-dialog-fresh/text-provider-probe.log) ·
 [Effect constructor controls](../.analysis/gui-dialog-fresh/effect-provider-probe.log).
+
+### One byte cursor restores the dialogue base-expression loop setup
+
+JP 1.00a / VC10 RTM `/GL`, `ExecuteScript` opcode `0x0E`, mode 0.
+Keep the expression and child tables as byte views with a shared offset
+from `stage * sizeof(row)` and advance it by one `int` per entry. At
+`0x00424355` the target forms the byte offset before publishing it, then
+initializes the three-entry countdown. The natural byte-cursor source
+restores that store order; named element counts and reordering the local
+declarations are neutral. The loop still advances over disabled entries.
+
+The positioned generic-factory control remains **6,204 B / 322 bindings /
+44 table entries**, with **207 → 199 ordinary differences**, eight gained
+and none lost. All eight are in the two stores at `+0x116C..+0x1175`; the
+slot of the cursor is still `-0x5C` instead of target `-0x60`. The registered
+context retains its **6,208 B** extent, both clear-counter lanes and the
+four adjacent peer contributions. The affected exact replay-end owner
+still passes. No new exact owner or ledger credit.
+[Attested mode-0 span](../.analysis/gui-dialog-fresh/face-march-target.txt) ·
+[Whole diagnostic delta](../.analysis/gui-dialog-fresh/face-march-delta.log) ·
+[Scoped comparison](../.analysis/gui-dialog-fresh/face-march-check.log).

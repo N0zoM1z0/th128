@@ -51,9 +51,10 @@ stage-16 body, to address this shift.
 
 Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
 for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
-entries**, with **207 ordinary differences** (`0x11`: 144, `0x0D`: 4,
-`0x0E`: 23, `0x15`: 36). It is not canonical: the existing varied-argument
-probe changes the factory and its peers. Preserve the early replay call
+entries**, with **199 ordinary differences** (`0x11`: 144, `0x0D`: 4,
+`0x0E`: 15, `0x15`: 36). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
+removed eight differences without moving any fields. This link is not canonical:
+the varied-argument probe changes the factory and its peers. Preserve the early replay call
 and ranked `IDIV`. The [spill-census and PDB proof](KNOWLEDGE_BASE.md#three-spacing-references-explain-the-dialogue-spill-color-ordering-hypothesis)
 links 22 width/face displacement differences to a shared pair of stack
 colors. Three custom-spacing references belong with the width color in
