@@ -37935,6 +37935,12 @@ shrinks the body to 5,410 B and displaces the fill-center and far lanes.
 Pairing it with the containment release cursor recovers the prior
 5,426 B extent, but loses the new field positions. A typed spawn request,
 literal script table, and native ID publication are byte-neutral.
+A native sample of the fill's world head preserves 39/87 positions;
+sampling the UI head drops to 32/87 without restoring a manager read.
+Moving the ring release mutation into each list's successful search
+makes a 5,506 B body (28/87 positions) and still emits only 83 fields.
+[List-head controls](../.analysis/gui-dialog-fresh/calc-list-head-snapshots.log) ·
+[Per-list release controls](../.analysis/gui-dialog-fresh/calc-ring-release-world-ui.log) ·
 [Seven call setups](../.analysis/gui-dialog-fresh/calc-ring-factory-current-calls.log) ·
 [Release and health gate](../.analysis/gui-dialog-fresh/calc-first-release-current-lane.log) ·
 [Health copies](../.analysis/gui-dialog-fresh/calc-health-publish-whole.log) ·
@@ -38785,7 +38791,11 @@ Explicit length locals and effect-word snapshots preserve the 74-byte
 residual. Explicit character scans displace linked fields. Passing an
 early speaker snapshot only at the first or third blank keeps all fields
 but adds two differences; doing both adds eight. The mode-A post-test loop,
-early-continue guard and row reference are neutral. None is kept.
+early-continue guard and row reference are neutral. Native copies of the
+stage-row gate and child table word also preserve the complete body; using
+the record's `Int()` copy with the copied gate grows it to 6,212 B and
+loses 133 field positions. None is kept.
+[Mode-A complete parity](../.analysis/gui-dialog-fresh/dialogue-mode-a-native-whole-proof.log).
 [Global trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-global.log) ·
 [Local trace](../.analysis/gui-dialog-fresh/c2/fourth-blank-local.log) ·
 [Global subpass trace](../.analysis/gui-dialog-fresh/c2/dialogue-global-coloring.log) ·
@@ -38930,6 +38940,17 @@ and `score-add` remain exact and the other affected owners are unchanged.
 [Whole-owner delta](../.analysis/gui-dialog-fresh/texture-rgb4444-native-store-best-proof.log) ·
 [Length and TU controls](../.analysis/gui-dialog-fresh/texture-six-byte-boundary-census.log) ·
 [Complete cold scope](../.analysis/gui-dialog-fresh/native-glyph-pixel-complete-cold-proof.log).
+
+The inline length scan's four differing bytes come from global allocation,
+not the local cursor. A read-only C2 relink reproduces both complete owners.
+The byte tested at `+0xF3` admits ECX, EDX, and EBX at equal cost, and the
+candidate visits ECX first. The preceding `LEA` at `+0xEA` has its destination
+in EDX when global allocation finishes, and the byte load at `+0xF0` is
+already in CL. Neither instruction consumes a local pick. The target uses
+ECX for the start-plus-one pointer and DL for the byte; these candidate
+traces do not show the target's allocation costs.
+[Scan operand proof](../.analysis/gui-dialog-fresh/c2/native-glyph-pixel-strlen-phase-proof.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/c2/native-glyph-pixel-strlen-global-parity.log).
 
 ### The texture index snapshot recovers the complete menu capture
 
