@@ -37979,6 +37979,31 @@ explicitly does not repair the pre-loop sample.
 [Cursor controls](../.analysis/gui-dialog-fresh/calc-marker-cursors.log) ·
 [Cold proof](../.analysis/gui-dialog-fresh/calc-marker-call-complete-cold-proof.log).
 
+#### A shared indicator reset also positions the preceding delete call
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` after the marker-loop change.
+The two health-threshold tables join at the frame-10 transition rather than
+performing two separate resets. Access the indicator's stop callback and
+frame directly through the GUI owner. Together these changes restore the
+GUI-relative stores and position the preceding dialogue deallocation at
+`+0x1168`, followed by the enemy and card fields at `+0x1176` and `+0x11B5`.
+The preceding marker-only build emitted eight indicator callback sites
+against the target's seven. Each change alone also gets seven in this link,
+but neither positions the three fields without the other.
+[Callback census](../.analysis/gui-dialog-fresh/calc-indicator-reset-native-callback-census.log).
+
+The complete body is **5,412/5,438 B / 85 emitted fields / 50 positioned**.
+No position is lost, and the three proven marker/distance windows are
+unchanged. Against the preceding 5,426 B candidate, 966 ordinary differences
+are fixed and 52 introduced over the overlapping extent outside the
+combined field spans. Much of the gain comes from positioning the
+unrolled dialogue cleanup: the `+0xC75..+0x1168` window goes from 1,074
+to 223 byte differences. Its manager and zero registers are still swapped;
+the shorter extent is not an exact result.
+[Whole-owner delta](../.analysis/gui-dialog-fresh/calc-indicator-owner-marker-origin-delta.log) ·
+[Reset shape controls](../.analysis/gui-dialog-fresh/calc-indicator-reset-join-whole-delta.log) ·
+[Cold proof](../.analysis/gui-dialog-fresh/calc-indicator-reset-complete-cold-proof.log).
+
 The registered executor's 5,426 B Calc peer also survives a byte-identical
 C2 relink. The first fill-center X reload at `+0x60D` has **EBX as its only
 admissible global color**. It stays in EBX through the later inner-ring

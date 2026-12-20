@@ -173,7 +173,9 @@ __forceinline void ReleaseRing(GuiCalcState &gui, int slot) {
 }
 
 __forceinline void MoveIndicator(GuiCalcState &gui, short frame, unsigned int state) {
-    InterruptVm(gui.bossIndicatorVm, frame);
+    if (gui.bossIndicatorVm.stopCallback != NULL)
+        gui.bossIndicatorVm.stopCallback(&gui.bossIndicatorVm, frame);
+    gui.bossIndicatorVm.currentFrame = frame;
     gui.flags = (gui.flags & ~6u) | state;
 }
 
@@ -409,6 +411,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
     if (manager != NULL) {
         GuiCalcEnemy *enemy = Boss(manager, 0);
         if (enemy != NULL && (~(enemy->flags >> 5) & 1u) && (~enemy->flags & 1u)) {
+            bool reset = false;
             if (g_CardInf->flags & 1u) {
                 unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 2000)
@@ -418,7 +421,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 else if (state == 2 && enemy->displayHealth < 400)
                     MoveIndicator(gui, 9, 6);
                 else if (state == 3 && enemy->displayHealth > 400)
-                    MoveIndicator(gui, 10, 0);
+                    reset = true;
             } else {
                 unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 700)
@@ -428,8 +431,11 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 else if (state == 2 && enemy->displayHealth < 200)
                     MoveIndicator(gui, 9, 6);
                 else if (state == 3 && enemy->displayHealth > 200)
-                    MoveIndicator(gui, 10, 0);
+                    reset = true;
             }
+            // The two threshold tables share the return to state zero.
+            if (reset)
+                MoveIndicator(gui, 10, 0);
             gui.bossIndicatorVm.Update();
             gui.bossIndicatorVm.position.x = (float)(enemy->position.x + 32.0 + 192.0);
             gui.bossIndicatorVm.position.y = 480.0f;

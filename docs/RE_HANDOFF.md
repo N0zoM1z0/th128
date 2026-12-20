@@ -86,9 +86,11 @@ now returns the VM from each walk, positions the center fields, and
 preserves the exact 177 B far-ring loop. Sampling the [marker manager before
 outer-center publication](KNOWLEDGE_BASE.md#the-marker-loop-carries-the-manager-between-visible-draws)
 and refreshing it after the trig calls recovers two manager reads and
-brings Calc to 47/87 positioned fields (still 5,426/5,438 B). The first
-ring release and the dialogue teardown remain displaced. The executor
-remains the primary frontier.
+brings Calc to 47/87 positioned fields. The [shared indicator reset](KNOWLEDGE_BASE.md#a-shared-indicator-reset-also-positions-the-preceding-delete-call)
+now positions the dialogue deallocation and two subsequent globals:
+50/87 fields in a 5,412/5,438 B body. The first ring release and much of
+the dialogue teardown still differ. The executor remains the primary
+frontier.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script
