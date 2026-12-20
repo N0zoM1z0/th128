@@ -51,8 +51,8 @@ stage-16 body, to address this shift.
 
 Use the [generic-factory private relink](KNOWLEDGE_BASE.md#the-generic-factory-and-cached-counters-position-the-entire-dialogue-owner)
 for localized byte work: **6,204 B / 322 of 322 fields / 44 of 44 table
-entries**, with **137 ordinary differences** (`0x11`: 95, `0x0D`: 0,
-`0x0E`: 6, `0x15`: 36). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
+entries**, with **128 ordinary differences** (`0x11`: 95, `0x0D`: 0,
+`0x0E`: 6, `0x15`: 27). The [base-expression byte cursor](KNOWLEDGE_BASE.md#one-byte-cursor-restores-the-dialogue-base-expression-loop-setup)
 removed eight differences; consuming the formatted draw arguments
 [inside their source branches](KNOWLEDGE_BASE.md#branch-local-formatted-draws-recover-dialogues-width-and-face-colors)
 removed 27 more without moving fields. The read-only C2 trace confirms
@@ -66,11 +66,13 @@ canonical: it requires a variable-argument probe. In that private
 context [the real `ResetForReuse` provider](KNOWLEDGE_BASE.md#resetforreuse-restores-two-factory-extents-without-moving-the-executor)
 recovers both factory bodies without changing a single normalized
 executor byte, but it does not prevent specialization without the probe.
-The [real `AddScore` provider](KNOWLEDGE_BASE.md#the-real-addscore-provider-fixes-ranked-result-global-colors)
-takes that private control to **128** differences by fixing the ranked
-EBX/EDI global colors. Keep it for [local cursor tracing](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor),
-not as evidence of canonical exactness. Reproduce the score control with
-`scripts/repo-python .analysis/gui-dialog-fresh/factory-reset-context.py --rank-score-cohort`.
+The registered executor recipe now includes the
+[real `AddScore` provider](KNOWLEDGE_BASE.md#the-real-addscore-provider-fixes-ranked-result-global-colors),
+which fixes the ranked EBX/EDI global colors without changing field or
+table placement. The private control inherits this provider; re-run it
+with `scripts/repo-python .analysis/gui-dialog-fresh/generic-factory.py`.
+Use the [local cursor trace](KNOWLEDGE_BASE.md#the-dialogue-residuals-mix-global-colors-and-a-local-register-cursor)
+to work on the remaining register choices, separately from factory specialization.
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit gui-dialog-execute-script

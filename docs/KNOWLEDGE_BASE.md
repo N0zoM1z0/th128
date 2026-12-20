@@ -38287,7 +38287,11 @@ GUI event root instead of its row/player root, the normalized executor
 is unchanged at 137 without real `AddScore`. Adding only `AddScore`
 reproduces all 128 residuals. Its registered-graph warm counterpart
 changes 12 ordinary executor bytes, retains all 322 candidate bindings
-and leaves six co-linked peer bodies unchanged; the extent is still 6,208 B.
+and leaves six co-linked peer bodies unchanged. The registered executor
+recipe now includes this one real support source. Its cold build
+reproduces the warm owner and six peers, though the extent still rejects
+at 6,208 B. No other recipe or ledger changed.
+[Cold registered parity](../.analysis/gui-dialog-fresh/real-score-registered-parity.log) ·
 [Provider delta](../.analysis/gui-dialog-fresh/rank-score-cohort-delta.log) ·
 [Isolated provider and peer parity](../.analysis/gui-dialog-fresh/rank-score-only-parity.log) ·
 [Baseline global allocation](../.analysis/gui-dialog-fresh/c2/dialog-global-current.log) ·
