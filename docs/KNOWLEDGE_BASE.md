@@ -13120,15 +13120,18 @@ rebased **72 B / two-field** allocation-to-bind sequence then agrees
 completely; that change repairs nine bytes and moves no linked field.
 
 The complete owner remains **4,576/4,540 B, 35/177 positioned fields**.
-Shared X/Y also restores the RNG scratch slot but changes the order of the
-HUD slow-path x87 addition, taking the rebased timer tail from four to
-eleven ordinary differences. Shuffling the operands or naming the prior
-fraction or integer tick does not restore it. Keep the broader slot
-improvement and track that regression. With the explicit mask-ID join
-still present, sharing X/Y does not recover the collapsed bullet grid.
+Shared X/Y also restores the RNG scratch slot but initially reversed the
+HUD slow-path x87 addition. Sharing the one-frame value between both area
+countdowns and the HUD increment restores the target operand order and
+returns the **192 B** timer tail from eleven to **four** ordinary
+residuals. This changes only the seven differing addition bytes and
+preserves the complete field map; the area-path multiplies by one are
+still absent. Sharing X/Y does not recover the collapsed bullet grid
+with the explicit mask-ID join.
 [Whole-owner repair audit](../.analysis/freeze-manager-current/shared-grid-layout-repairs.log) ·
 [Cold lanes](../.analysis/freeze-manager-current/shared-coordinates-cold.lanes.log) ·
-[Cold parity](../.analysis/freeze-manager-current/shared-coordinates-cold.parity.log).
+[Cold parity](../.analysis/freeze-manager-current/shared-coordinates-cold.parity.log) ·
+[Frame-step cold parity](../.analysis/freeze-manager-current/frame-step-cold.parity.log).
 
 The current expiry caller pushes the item position and the linked
 `CreateItem` returns with `RET 16`, whereas the target uses ECX and

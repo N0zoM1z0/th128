@@ -348,15 +348,16 @@ scanLasers:
         currentLasers->cur = cursor;
     }
 
+    const float frameStep = 1.0f;
     int survivingAreas = 0;
     for (int column = 0; column < 8; ++column) {
         for (int row = 0; row < 10; ++row) {
             for (BombTrackedNode *node = manager->cells[column * 10 + row].next; node != 0;) {
                 FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
                 BombTrackedNode *const next = node->next;
-                AgeFreezeTimer(area->timer, 1.0f);
+                AgeFreezeTimer(area->timer, frameStep);
                 if (area->phaseTimer.current > 0)
-                    AgeFreezeTimer(area->phaseTimer, 1.0f);
+                    AgeFreezeTimer(area->phaseTimer, frameStep);
                 if (area->timer.current <= 0) {
                     if (area->kind == 0) {
                         EnemyWorldAnimationResource *bulletResource =
@@ -517,7 +518,7 @@ scanLasers:
         float *speed = timer.gameSpeed;
         if (*speed > (double)0.99f && *speed < 1.01f) {
             ++timer.current;
-            timer.currentF += 1.0f;
+            timer.currentF += frameStep;
             ++manager->fadeTimer;
             return 1;
         }
