@@ -96,9 +96,13 @@ not an old transfer patch or a fabricated caller.
 with 177 emitted fields. The [exact polar provider](KNOWLEDGE_BASE.md#the-real-freeze-polar-provider-restores-the-sweep-receiver)
 restores the swept-laser receiver and delta slot; the [HUD-active branch](KNOWLEDGE_BASE.md#keeping-the-hud-work-in-the-active-branch-recovers-the-third-exit)
 restores the missing cookie check. All 67 direct calls agree in order.
-Compare `card-effect-manager-update` and exact `freeze-sweep-set-polar`
-from their shared output family after changes to `src/CardEffectUpdate.cpp`.
-The initial bullet-neighbor searches still account for most of the lead.
+The [real volley link](KNOWLEDGE_BASE.md#the-live-volley-provider-restores-the-sweeps-shooter-packet-layout)
+restores 76 ordinary bytes in the rebased shooter packet. The inline
+coverage predicate leaves four ordinary differences in the rebased HUD
+tail. Compare `card-effect-manager-update` and exact
+`freeze-sweep-set-polar` from their shared output family after edits to
+`src/CardEffectUpdate.cpp` or its link context. The initial bullet search
+still accounts for most of the lead; a grid member receiver was neutral.
 
 ## ANM Update: exact
 

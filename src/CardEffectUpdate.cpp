@@ -151,6 +151,20 @@ inline AnmVm *FindFreezeVm(AnmId id)
     return 0;
 }
 
+__forceinline bool BulletOverlapsFreezeArea(FreezeTrackedAreaManager *manager,
+    const FreezeBullet &bullet, int x, int y)
+{
+    return FindFreezeCellOverlap(manager, x, y, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x - 1, y - 1, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x, y - 1, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x + 1, y - 1, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x - 1, y, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x + 1, y, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x - 1, y + 1, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x, y + 1, &bullet.position, bullet.hitRadius) ||
+        FindFreezeCellOverlap(manager, x + 1, y + 1, &bullet.position, bullet.hitRadius);
+}
+
 } // namespace
 
 int CardEffectCalcView::Update()
@@ -182,16 +196,7 @@ int CardEffectCalcView::Update()
             const int y = (int)(point->y / (double)44.8f);
             if ((unsigned int)x > 7 || (unsigned int)y > 9)
                 continue;
-            if (!force &&
-                !FindFreezeCellOverlap(manager, x, y, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x - 1, y - 1, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x, y - 1, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x + 1, y - 1, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x - 1, y, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x + 1, y, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x - 1, y + 1, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x, y + 1, point, bullet->hitRadius) &&
-                !FindFreezeCellOverlap(manager, x + 1, y + 1, point, bullet->hitRadius))
+            if (!force && !BulletOverlapsFreezeArea(manager, *bullet, x, y))
                 continue;
 
             const float freezeRadius = bullet->freezeRadius;

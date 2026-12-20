@@ -12839,6 +12839,36 @@ lead.
 [Canonical pair](../.analysis/freeze-manager-current/hud-active-cold-owner-parity.log) ·
 [Bullet control parity](../.analysis/freeze-manager-current/bullet-cohorts.log).
 
+### The live volley provider restores the sweep's shooter packet layout
+
+JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`: link the real
+`ShootEnemyVolley` TU with its existing `/EHsc` profile. In the **343 B**
+rebased shooter window (`+0x72F..+0x886`, candidate 99 B early), the
+call now has the target-relative offset, the packet uses the target base
+stack slot, and **17/18 fields** are positioned instead of 11/18. There
+are **76 ordinary repairs and zero regressions in that window**. The next
+236 B has four repairs and one regression after rebasing. The real volley
+emits **308/147 B** in this particular link and does not acquire exact
+credit. Adding the shoot-one TU was byte-neutral for the manager and is
+not kept.
+
+Keep the nine bullet-neighbor tests in one inline predicate. Its source
+boundary leaves the bullet grid byte-identical but restores the order of
+the two x87 operands in the scaled HUD addition. The last **192 B / four
+rebased fields** go from 11 to **four ordinary differences** without
+changing the uniform 100-byte lead. Leaving coverage out-of-line instead
+removes eight target direct calls. A genuine grid member receiver retains
+the **149 B** search body but is byte-neutral for the complete manager
+apart from the renamed binding; it does not explain the lead.
+
+The cold owner remains **4,440/4,540 B / 177 fields** with 67 matching
+call identities in order, and its full body and field map reproduce the
+combined warm probe. The separately compared polar leaf remains exact;
+no change was made to the established volley or grid-owner recipes.
+[Cold windows and binding](../.analysis/freeze-manager-current/real-volley-cold-window-proof.log) ·
+[Warm/cold parity](../.analysis/freeze-manager-current/real-volley-cold-owner-parity.log) ·
+[Grid receiver control](../.analysis/freeze-manager-current/grid-member.log).
+
 ## Freeze pulse: real motion caller and complete 146B frontier (2026-12-02)
 
 TH128 JP v1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`: **FreezePulse::Update,
