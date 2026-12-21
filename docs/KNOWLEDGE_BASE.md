@@ -31734,6 +31734,31 @@ caller is the unmapped `0x0044DF00` owner; its calls to `ClampSet`,
 [Warm context controls](../.analysis/pause-result-current/stage-real-save-context.log) ·
 [Attested callers](../.analysis/pause-result-current/replay-save-callers.txt).
 
+### The fourth replay-save caller is title mode 15
+
+JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with
+ECX = title. The page lists 25 slots, edits the replay name, saves and
+reloads the selected slot, then returns to title mode 1 on exit. The owner
+has 1,460 B of code and five DWORD table entries. The entry point returns
+1; the existing void declaration in `TitleFrame.cpp` discards that
+result and needs reconciliation before publishing the candidate. The
+[attested code](../.analysis/replay-save-caller-current/span.txt),
+[table](../.analysis/replay-save-caller-current/table.txt), and
+[caller](../.analysis/replay-save-caller-current/callsite.txt) cover this
+boundary.
+
+The [private draft](../.analysis/replay-save-caller-current/TitleReplaySave.cpp)
+is **1,416/1,480 B** with 74 emitted fields and all **43 direct-call
+identities** present, not in target order. Reusing the verified title
+family `TitleArchiveHelpers` object keeps the five timer transitions
+out of line; its standalone profile inlined all five. The real frame
+call restores the ECX argument, but the draft still uses ESI for the
+title and `0x50` instead of target `0x48` for the frame. Naming a single
+ANM result is neutral. Adding this draft to the Pause result link leaves
+both full owners unchanged, so it is neither exact nor a useful ABI
+donor yet. [Warm frame proof](../.analysis/replay-save-caller-current/warm-frame-context.log) ·
+[ANM and timer-join controls](../.analysis/replay-save-caller-current/title-save-shapes.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
