@@ -101,6 +101,7 @@ struct RibReplayMgr {
     void *AllocStageBlock(int stage);
     int LoadReplay(const char *filename);
     int Initialize(const char *filename, int mode);
+    int RecordFrame(); // 0x004411D0, private LTCG receiver
 };
 
 struct RibPlayerData {

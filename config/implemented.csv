@@ -25,8 +25,8 @@ AnmDrawLeaf::GradientRectangle
 AnmDrawLeaf::OutlinedGradientRectangle
 AnmDrawLeaf::OutlinedRectangle
 AnmDrawLeaf::PixelAlignedSprite
-AnmDrawLeaf::ProjectedSprite
 AnmDrawLeaf::ProjectedFogSprite
+AnmDrawLeaf::ProjectedSprite
 AnmDrawLeaf::Rectangle
 AnmDrawLeaf::ResetBuffers
 AnmDrawLeaf::RotatedSprite
@@ -689,6 +689,7 @@ EclVm::BindSub
 EclVm::FindAsyncContext
 EclVm::GetCurInstr
 EclVm::GetResource
+EclVm::JumpToSub
 EclVm::OnSubHook
 EclVm::ResetToSub
 EclVm::SetCurInstr
@@ -1325,6 +1326,7 @@ ResolveAnmVmId
 RestoreSupervisorSurfaces
 RibReplayMgr::Initialize
 RibReplayMgr::LoadReplay
+RibReplayMgr::RecordFrame
 Rng::Below
 Rng::GetAngle
 Rng::GetFloat
@@ -1747,7 +1749,6 @@ th128::EclRunContext::GetIntArg0Ptr
 th128::EclRunContext::Run
 th128::EclRunStack::Push
 th128::EclRunVec2::FromAngle
-EclVm::JumpToSub
 th128::EclRunVm::RunAllContexts
 th128::EclRunVm::SpawnAsyncContext
 th128::EclRunVmArgs::GetIntArg
@@ -1804,6 +1805,7 @@ th128::ExitMotherScenes
 th128::FindFreezeCellOverlap
 th128::FindTitleChildId
 th128::FinishEnemyFrameDeath
+th128::FirePlayerChargeShots
 th128::FlushAndSetRenderState
 th128::FrameThreadState::FrameThreadState
 th128::FreezeCloneSource::CloneFreezeBulletVm
@@ -2017,6 +2019,7 @@ th128::SetVmPositionByHandlePeer
 th128::SetVmZAngleByHandle
 th128::ShootEnemyVolley
 th128::ShootSingleEnemyBullet
+th128::ShotBurstOffset::FromPolar
 th128::ShotCallbackNoOp
 th128::ShowNumericPopup
 th128::ShutdownGameThread
@@ -2032,6 +2035,8 @@ th128::SoundTestPanel::Update
 th128::SoundTestPanelDraw
 th128::SoundTestPanelOnTick
 th128::SoundTestPanelState::SoundTestPanelState
+th128::SpawnPlayerShot
+th128::SpawnPlayerShotBurst
 th128::StageFogStep::Step
 th128::StartAvailableFreezePulse
 th128::StartGuiDialog
@@ -2064,6 +2069,7 @@ th128::TinyRecord429C30::operator=
 th128::TinyReturnOne40DD40
 th128::TinyReturnZero40B7C0
 th128::TinyWord459090::Get
+th128::TitleCardHistory::RefreshRows
 th128::TitleDrawState::Draw
 th128::TitleFrameView::Update
 th128::TitleInf::Create
@@ -2097,17 +2103,12 @@ th128::UpdateGuiScoreDisplay
 th128::UpdateHelpVmWithInterrupt2
 th128::UpdateHelpVmWithInterrupt3
 th128::UpdateOrbitingPlayerOption
-th128::SpawnPlayerShot
-th128::FirePlayerChargeShots
-th128::SpawnPlayerShotBurst
-th128::ShotBurstOffset::FromPolar
 th128::UpdatePlayerActiveSystem
 th128::UpdatePlayerSharedSystem
 th128::UpdatePlayerState
 th128::UpdateTitleKeyLabels
 th128::UpdateTitleMode1
 th128::UpdateTitleMode10
-th128::TitleCardHistory::RefreshRows
 th128::UpdateTitleMode11
 th128::UpdateTitleMode16
 th128::UpdateTitleMode3
