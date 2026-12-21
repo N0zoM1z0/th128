@@ -31504,6 +31504,20 @@ bodies agree and the 7 B callback is still exact.
 [Consumer parity](../.analysis/pause-current/c16-state2-peers.log) ·
 [Typed ID controls](../.analysis/pause-current/c16-state2-id-typed.log).
 
+With that snapshot in place, borrow the same cursor for the initial
+value store, direction moves and change check in **both** the ordinary
+choice and the confirmation phases. This restores the `[ESI+4]` previous
+value accesses at both sites. The entire **1,293 B / 65-field** window at
+`+0x167` now matches in place, including its branch displacements. Only
+eight ordinary bytes change and all eight are fixed. Borrowing either
+phase alone moves four differences into the cancel arm instead. All 180
+bindings and the table destinations are unchanged, and reciprocal links
+retain whole normalized parity. A preview-slot snapshot brings its
+call from -4 B to -1 B but loses 36 positioned fields; do not keep it.
+[Cursor cold proof](../.analysis/pause-current/c16-choice-cursor-cold-proof.log) ·
+[Consumer parity](../.analysis/pause-current/c16-choice-cursor-peers.log) ·
+[Preview controls](../.analysis/pause-current/c16-preview-slot-sample.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

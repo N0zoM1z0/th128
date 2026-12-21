@@ -90,16 +90,19 @@ void PauseMenuUpdate::Tick() {
         break;
 
     case 3:
-        cursor.previous = cursor.value;
-        if (PauseDirectionPressed(0x10)) {
-            cursor.Move(-1);
-        }
-        if (PauseDirectionPressed(0x20)) {
-            cursor.Move(1);
-        }
-        if (cursor.previous != cursor.value) {
-            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
-            g_SoundManager.PlaySfx(10);
+        {
+            MenuCursor &choice = cursor;
+            choice.previous = choice.value;
+            if (PauseDirectionPressed(0x10)) {
+                choice.Move(-1);
+            }
+            if (PauseDirectionPressed(0x20)) {
+                choice.Move(1);
+            }
+            if (choice.previous != choice.value) {
+                g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
+                g_SoundManager.PlaySfx(10);
+            }
         }
         if (g_PauseInputPressed & kPauseConfirm) {
             g_SoundManager.PlaySfx(7);
@@ -163,16 +166,19 @@ void PauseMenuUpdate::Tick() {
                 if (stateTimer.current == 30) {
                     g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 15));
                 }
-                cursor.previous = cursor.value;
-                if (PauseDirectionPressed(0x10)) {
-                    cursor.Move(-1);
-                }
-                if (PauseDirectionPressed(0x20)) {
-                    cursor.Move(1);
-                }
-                if (cursor.previous != cursor.value) {
-                    g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 15));
-                    g_SoundManager.PlaySfx(10);
+                {
+                    MenuCursor &choice = cursor;
+                    choice.previous = choice.value;
+                    if (PauseDirectionPressed(0x10)) {
+                        choice.Move(-1);
+                    }
+                    if (PauseDirectionPressed(0x20)) {
+                        choice.Move(1);
+                    }
+                    if (choice.previous != choice.value) {
+                        g_AnmManager->StopVmById(menuVm, (short)(choice.value + 15));
+                        g_SoundManager.PlaySfx(10);
+                    }
                 }
                 if (g_PauseInputPressed & kPauseConfirm) {
                     switch (cursor.value) {

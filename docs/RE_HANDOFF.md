@@ -164,9 +164,10 @@ output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
 `pause-menu-tick` (`0x00437230`) is **3,572/3,572 B**, all **180** fields,
 **161 positioned**, **15/17** table destinations. The [state-2 ID snapshot](KNOWLEDGE_BASE.md#the-state-2-id-snapshot-positions-the-pause-choice-dispatch)
-positions the complete 399 B choice and hotkey window. The `0x74` frame,
-nine child-result homes, and positioned confirmation, release and help
-windows survive. States 6/8 still start a byte early after the name-save
+and both cursor borrows position the complete 1,293 B choice and
+confirmation window. The `0x74` frame, nine child-result homes, and
+positioned name-entry, release and help windows survive. States 6/8
+still start a byte early after the name-save
 arm; isolate this shift next. Replay Tick and the exact reciprocal frame
 callback; scope-check the result-menu and replay-file consumers.
 
