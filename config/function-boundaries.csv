@@ -2286,7 +2286,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004707D0,0x00470822,reviewed,high,ecl-stack-pop-boundary,Attested 83-byte span 0x004707D0..0x00470822 before 0xCC padding.
 0x00470830,0x0047086F,reviewed,high,ecl-stack-alloc-frame-boundary,Attested 64-byte span 0x00470830..0x0047086F before 0xCC padding.
 0x00470870,0x00470898,reviewed,high,ecl-stack-free-frame-boundary,Attested 41-byte span 0x00470870..0x00470898 before 0xCC padding.
-0x004708A0,0x004708BB,reviewed,medium,bdesc-exact-weak,start padding; refs callx1; descent body 0x004708A0..0x004708BB (28 bytes) ends with ret; then adjacent-start 0x004708BC; WEAK: next start 0x004708BC follows without padding at an unaligned address
+0x004708A0,0x004708BB,reviewed,high,ecl-vm-jump-to-sub-boundary,Sole incoming direct call at 0x41C4A0. Full body ends with RET at 0x4708BB; no external interior references.
 0x004708BC,0x004708C1,reviewed,medium,bnew-import-thunk,import thunk jmp [0x0049A000] = DINPUT8.dll!DirectInput8Create; 6 bytes; start after-terminator; then padding-then-dinput-data 0x004708D0; refs none; WEAK: no reference (game and CRT call through the IAT directly)
 0x00472310,0x00472315,reviewed,medium,bnew-import-thunk,import thunk jmp [0x0049A008] = DSOUND.dll!#11; 6 bytes; start undelimited; then adjacent-start 0x00472316; refs none; WEAK: no reference (game and CRT call through the IAT directly)
 0x00472316,0x0047231B,reviewed,medium,bnew-import-thunk,import thunk jmp [0x0049A298] = d3d9.dll!Direct3DCreate9; 6 bytes; start after-import-stub; then adjacent-start 0x0047231C; refs none; WEAK: no reference (game and CRT call through the IAT directly)

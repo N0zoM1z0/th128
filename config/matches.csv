@@ -1921,3 +1921,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004707D0,EclStack::Pop,83,exact,100.00,ecl-stack-pop,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470830,EclStack::AllocFrame,64,exact,100.00,ecl-stack-alloc-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00470870,EclStack::FreeFrame,41,exact,100.00,ecl-stack-free-frame,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x004708A0,EclVm::JumpToSub,28,exact,100.00,ecl-vm-jump-to-sub,Two cold VC10 RTM /GL strict linked-PE comparisons: complete 28-byte primary contribution and its single REL32 binding to the actual 133-byte FindSub provider.

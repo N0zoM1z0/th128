@@ -47493,3 +47493,19 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_PrGameThread@@3PAUPrGameThread@@A", target = 0x004B8954 },
   { offset = 22, type = "REL32", symbol = "?DrawSlowRate@Ow5ReplayManager@th128@@QAEHXZ", target = 0x004414E0 },
 ]
+
+[units.ecl-vm-jump-to-sub]
+artifact_kind = "linked-pe"
+source = "src/EclVmHelpers.cpp"
+support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-screen-context.cpp", "src/EclArgDecode.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
+support_profiles = { "src/EnemyExtension.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/EclJumpToSub"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "EnemyExtensionScreenProbe@8"
+functions = ["EclVm::JumpToSub"]
+symbol = "?JumpToSub@EclVm@@QAEHPBD@Z"
+target_address = 0x004708A0
+size = 28
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?FindSub@SptResourceInf@@QAEPAUEclInstr@@PBD@Z", target = 0x00470610 },
+]
