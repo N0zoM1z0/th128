@@ -31690,6 +31690,23 @@ positioned continue-count read. That context is not yet canonical here.
 [Release-loop controls](../.analysis/pause-result-current/stage-delete-loop.log) ·
 [Title-caller control](../.analysis/pause-result-current/real-title-clamp.log).
 
+Sampling the current `choice.value` before the child query restores the
+**`0x58` frame** and positions the lookup, sound, timer, sync and six
+release bindings. StageClear is now **2,964/2,976 B**, **46/144** positioned
+with none lost. The **179 B / 14-field** window at `+0x150` differs only at
+`+0x1CF`: the child output uses EBP-`0x50` instead of EBP-`0x58`. The
+36 B / two-field accepted-score reopen now matches at -18 B. GameOver
+and the exact reciprocal callback retain normalized parity.
+
+Naming the first menu-create result causes slot reuse and loses positions;
+keep the unnamed return. Retaining the real replay `DestroySelf` public
+did not change the menu's destructor receiver; the `/EHsc` provider
+still chose a stack argument. Explicit null-guarded destruction and
+freeing is not an improvement over `delete`.
+[Child-frame cold proof](../.analysis/pause-result-current/stage-child-frame-cold-proof.log) ·
+[Temporary controls](../.analysis/pause-result-current/stage-open-result-home.log) ·
+[Destructor callers](../.analysis/pause-result-current/real-replay-dtor-callers.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

@@ -445,8 +445,9 @@ void PauseResultMenu::TickStageClear()
             g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
+            const int selected = choice.value;
             AnmId child;
-            const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &menuVm, cursor.value + 0x68);
+            const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &menuVm, selected + 0x68);
             g_AnmManager->StopVmById(*reinterpret_cast<const AnmId *>(id), 6);
             g_SoundManager.PlaySfx(7);
             state = 0x1C;
