@@ -2,8 +2,10 @@
 #include "AnmManager.hpp"
 #include "CleanBatchB.hpp"
 #include "GuiDialogHelpers.hpp"
-#include "OpusWave04.hpp"
+#include "EffectBitmapHelpers.hpp"
 #include "PlayerReplayHelpers.hpp"
+
+extern EffInputStateMini g_RecordingInput; // 0x004DAFF8
 
 namespace {
 struct RecordingDialog {
@@ -27,11 +29,11 @@ int RibReplayMgr::RecordFrame()
     if (g_RibPlayerData == NULL)
         return 1;
 
-    th128::Ow4InputState &input = th128::g_Ow4Input;
+    EffInputStateMini &input = g_RecordingInput;
     const unsigned short sample = *reinterpret_cast<const unsigned short *>(&input);
-    const int previous = input.buttons;
-    input.buttons = sample;
-    input.prevButtons = previous;
+    const unsigned int previous = input.curMask;
+    input.curMask = sample;
+    input.prevMask = previous;
     input.UpdateRepeatMasks();
 
     RecordingGui *gui = reinterpret_cast<RecordingGui *>(g_GdGuiObj);
@@ -53,9 +55,9 @@ int RibReplayMgr::RecordFrame()
     }
 
     if (CurrentChunk(curBlockNode)->PushInput(
-            static_cast<unsigned short>(input.buttons),
-            static_cast<unsigned short>(input.analogX),
-            static_cast<unsigned short>(input.analogY))) {
+            static_cast<unsigned short>(input.curMask),
+            static_cast<unsigned short>(input.outTrigger),
+            static_cast<unsigned short>(input.outRelease))) {
         CbbReplayMgr *manager = reinterpret_cast<CbbReplayMgr *>(this);
         curBlockNode = manager->AllocStageBlock(curStage);
     }
