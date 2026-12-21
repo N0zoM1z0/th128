@@ -24702,6 +24702,19 @@ speed) are still displaced, and the ordinary epilogue is four bytes short.
 [Primary owner parity](../.analysis/freeze-manager-current/item-native-flags-owner-parity.log) ·
 [VM tail windows](../.analysis/freeze-manager-current/item-native-flags-primary-windows.log).
 
+Publish the special drop's two adjacent kind values as one `KindPair`.
+Unlike two independent stores, the packet rematerializes 9 after the
+count ladder: EDX can hold the special count and EBX the vacant-slot
+zero. The primary control keeps the **830 B** extent, restores both
+special velocity/timer field positions, and leaves only the manager
+field at −2 B (**15/16 positioned**). The **175 B / two-field** special
+position/velocity/reset window at `+0xC5` now joins the positioned **375 B /
+13-field** ordinary window. The prefix before the kind stores is 164 B at
+−2 B with only two branch displacement differences. The packet emits an
+extra EAX-to-EDX copy for the second kind; the prologue and final return
+remain short. Keep this as a candidate, not an exact ledger entry.
+[Special packet byte and field comparison](../.analysis/freeze-manager-current/item-special-kind-pair-byte-proof.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
