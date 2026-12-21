@@ -41540,3 +41540,26 @@ the complete active candidate; its five exact consumers pass scoped cold.
 [Call shifts](../.analysis/title-music-current/c34-call-shifts.log) ·
 [Destination controls](../.analysis/title-music-current/c33-destination-balance.log) ·
 [Peer replay](../.analysis/title-music-current/c34-full-exact-peers.log).
+
+### Store order and a guarded scroll loop position every state-2 field
+
+JP TH128 v1.00a / VC10 RTM `/GL`: sample `firstVisible` before the
+selection, and form the label pointer only inside the nonempty loop. This
+restores both scroll float literals at `+0x60C/+0x612`, fixes 39 ordinary
+bytes and loses none. State 2 now has **44/44 fields positioned**, with 27
+ordinary differences left: 19 stack-displacement bytes and eight bytes
+from the ordering of `PUSH 4` and the source-position `LEA` before Move.
+The two shared homes are still `+0x0C` vs `+0x14` (cursor) and `+0x1C`
+vs `+0x20` (scratch). Changing just the first-row sample fixes seven
+bytes; guarding the pointer by itself fixes 31 and positions both fields.
+
+Seed the uninitialized timer in observed field order and set integer
+current before the fractional zero on reset. The **116 B / one-field**
+state-0 transition tail `+0x380..+0x3F4` then agrees in place, 38 fixes
+without other differences. Swapping just the two final zero stores fixes
+14 bytes. The combined cold owner stays **2,480 B / 87 identities / 62
+positioned**, with unchanged state 1, state 3 and table. Strict replay
+still rejects the 25 displaced initialization fields.
+[Warm controls](../.analysis/title-music-current/c34-source-delta.log) ·
+[Cold owner](../.analysis/title-music-current/c34-reset-cold-proof.log) ·
+[Remaining scroll instructions](../.analysis/title-music-current/c34-residual-scroll-lines.log).

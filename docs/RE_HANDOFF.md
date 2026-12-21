@@ -73,12 +73,13 @@ An ordinary mismatch is expected at this frontier.
 ## Title Music Room: all four switch destinations positioned
 
 `title-music-room-update` (`0x0044E9A0`) has the full **2,480 B** extent,
-**60/87 fields positioned**, and 40 ordered calls. The [full-size comparison](KNOWLEDGE_BASE.md#the-full-size-music-room-control-positions-all-four-cases-not-the-whole-owner)
-positions state 1, state 3 and the full table, but strict replay rejects
-27 displaced fields (25 in initialization) and ordinary differences
-remain. Start with `compare-linked-function.py --unit title-music-room-update`.
-Preserve the `0x24` frame, reveal/exit windows and call lanes while isolating
-state-0 clamp/parser and state-2 scroll spills. Changes to
+**62/87 fields positioned**, and 40 ordered calls. The [reset and scroll checkpoint](KNOWLEDGE_BASE.md#store-order-and-a-guarded-scroll-loop-position-every-state-2-field)
+positions both state-2 literals and matches the state-0 transition tail,
+state 1, state 3 and the full table. Strict replay still rejects 25 displaced
+initialization fields; state 2 has 27 ordinary differences. Start with
+`compare-linked-function.py --unit title-music-room-update`. Preserve the
+`0x24` frame and matched windows while isolating state-0 clamp/parser and
+state-2 scroll spills. Changes to
 `src/TitleMusicRoom.cpp` also affect the exact title callback, help page,
 option labels, key labels and route refresh; replay those five along with
 the affected frontier.

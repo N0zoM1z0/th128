@@ -93,9 +93,16 @@ __forceinline void SelectTrack(MenuCursor &cursor, int index)
 
 __forceinline void ResetMusicRoomTimer(ZunTimer &timer)
 {
-    timer.Initialize();
-    timer.currentF = 0.0f;
+    if (!timer.initialized)
+    {
+        timer.current = 0;
+        timer.previous = -999999;
+        timer.currentF = 0.0f;
+        timer.gameSpeed = &g_TimeScale;
+        timer.initialized = 1;
+    }
     timer.current = 0;
+    timer.currentF = 0.0f;
     timer.previous = -1;
 }
 }
@@ -235,36 +242,43 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
         if (cursor->previous != cursor->value)
         {
             g_SoundManager.PlaySfx(10);
+            const int firstVisible = title->firstVisible;
             const int selection = cursor->value;
-            if (selection < title->firstVisible)
+            if (selection < firstVisible)
                 title->firstVisible = selection;
-            else if (selection >= title->firstVisible + 10)
+            else if (selection >= firstVisible + 10)
                 title->firstVisible = selection - 9;
             position.x = 64.0f;
             position.y = (float)(96.0 - title->firstVisible * 20.0);
             position.z = 0.0f;
-            AnmId *label = title->trackLabels;
-            for (int i = 0; i < title->trackCount; ++i, ++label)
+            int i = 0;
+            if (i < title->trackCount)
             {
-                AnmVm *vm = g_AnmManager->GetVmById(*label);
-                if (vm == NULL)
-                    label->id = 0;
-                if (i >= title->firstVisible && i < title->firstVisible + 10)
-                    vm->flags |= 2U;
-                else
-                    vm->flags &= ~2U;
-                if (i == cursor->value)
-                    position.x = (float)(position.x - 4.0);
-                float distance = vm->secondaryPosition.y - position.y;
-                distance = (float)fabs(static_cast<double>(distance));
-                if (distance < 40.0f)
-                    SlideTrackLabel(vm, position);
-                else
-                    vm->secondaryPosition = position;
-                if (i == cursor->value)
-                    position.x = (float)(position.x + 4.0);
-                position.y = (float)(position.y + 20.0);
-                SetTrackLabelInterrupt(vm, i == cursor->value ? 2 : 3);
+                AnmId *label = title->trackLabels;
+                do
+                {
+                    AnmVm *vm = g_AnmManager->GetVmById(*label);
+                    if (vm == NULL)
+                        label->id = 0;
+                    if (i >= title->firstVisible && i < title->firstVisible + 10)
+                        vm->flags |= 2U;
+                    else
+                        vm->flags &= ~2U;
+                    if (i == cursor->value)
+                        position.x = (float)(position.x - 4.0);
+                    float distance = vm->secondaryPosition.y - position.y;
+                    distance = (float)fabs(static_cast<double>(distance));
+                    if (distance < 40.0f)
+                        SlideTrackLabel(vm, position);
+                    else
+                        vm->secondaryPosition = position;
+                    if (i == cursor->value)
+                        position.x = (float)(position.x + 4.0);
+                    position.y = (float)(position.y + 20.0);
+                    SetTrackLabelInterrupt(vm, i == cursor->value ? 2 : 3);
+                    ++i;
+                    ++label;
+                } while (i < title->trackCount);
             }
             if (title->nextComment >= 8)
                 title->confirmUnheard = 0;
