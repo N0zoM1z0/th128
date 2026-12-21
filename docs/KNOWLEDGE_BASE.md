@@ -31423,6 +31423,31 @@ open/dispatch bodies and exact 7 B callback.
 [Child-result controls](../.analysis/pause-current/child-action-results.log) ·
 [Provider controls](../.analysis/pause-current/native-provider-combined.log).
 
+### The pause release latch and real title caller restore the name grid
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `PauseMenuUpdate::Tick`. Bind the
+state-2 disabled array and count separately: the count now loads after
+publishing the state and the confirmation phase moves into place. In
+state 9, advance the released slot before decrementing the remaining
+count. This emits the native in-place stack decrement and removes six
+bytes from the latch. The real title difficulty path supplies a variable
+`ClampSet` argument. That keeps the name editor's `mov ecx,0x5A` and EDX
+cursor receiver rather than specializing the argument away. The entry
+probe and a separate retained-title control agree over the whole owner.
+
+The cold owner stays **3,572 B / 180 fields** with all **115 external
+calls** in order. It moves from **54 to 140 positioned fields** (87 gained,
+one moved) and **12/17** matching table destinations. The **113 B /
+four-field** release/exit span at `+0x83A` matches in place, and the next
+**404 B / 21-field** name-editor window differs only at `+0x9CB` and
+`+0xA1D`. The opening 188 B and the 332 B help/cleanup tail still match.
+Strict comparison rejects the complete field list. The cold reciprocal
+frame dispatcher/open bodies are unchanged, and the 7 B frame callback
+still passes exactly.
+[Cold proof](../.analysis/pause-current/slot-latch-cold-proof.log) ·
+[Disabled-count controls](../.analysis/pause-current/choice-cursor-live.log) ·
+[Title caller control](../.analysis/pause-current/clamp-title-entry.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

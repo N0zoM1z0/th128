@@ -29672,11 +29672,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseMenuUpdate.cpp"
 inputs = ["src/PauseMenuUpdate.hpp"]
-support_sources = ["src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp", "src/AnmVmScript.cpp"]
+support_sources = ["src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "probes/pause-menu-update-context.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp", "src/AnmVmScript.cpp", "src/TitleMainMenu.cpp", "probes/pause-menu-title-clamp-context.cpp"]
 support_profiles = { "src/ReplayManagerLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ReplayFile.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/ReplayLoad.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BlockCipher.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Lzss.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ScoreCompression.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ScoreCipher.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 output_dir = "build/match-linked/PauseMenuUpdate"
-entry = "PauseMenuUpdateContextProbe@24"
+entry = "PauseMenuTitleClampContextProbe@28"
 functions = ["th128::PauseMenuUpdate::Tick"]
 symbol = "?Tick@PauseMenuUpdate@th128@@QAEXXZ"
 target_address = 0x00437230

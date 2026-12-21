@@ -160,15 +160,15 @@ and the `0x5C` frame. For item source edits, build only
 `item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
 output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
-## Pause Tick: early cursor states positioned
+## Pause Tick: 140 fields positioned
 
 `pause-menu-tick` (`0x00437230`) is **3,572/3,572 B**, all **180** fields,
-**54 positioned**. The [native callee context and separate child outputs](KNOWLEDGE_BASE.md#native-child-results-and-callees-restore-the-pause-tick-frame-and-tail)
-restore the `0x74` frame, all nine child slots, and both table coordinates.
-State 1 and the 332 B help/cleanup tail agree in place. The next gap is
-menu-choice/confirmation routing; nine table destinations still differ.
-On local Tick changes, replay Tick and check the exact reciprocal
-`pause-menu-frame-callback`.
+**140 positioned**. The [release latch and title clamp caller](KNOWLEDGE_BASE.md#the-pause-release-latch-and-real-title-caller-restore-the-name-grid)
+position the full release/exit span and all name-editor fields before
+`+0xA3F`. The `0x74` frame and all nine child-result homes survive.
+Five table destinations remain displaced. Next isolate the menu-choice
+join or the one-byte shift in states 6/8. On local Tick changes, replay
+Tick and check the exact reciprocal `pause-menu-frame-callback`.
 
 ## ANM Update: exact
 

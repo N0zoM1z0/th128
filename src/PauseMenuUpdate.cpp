@@ -73,12 +73,14 @@ void PauseMenuUpdate::Tick() {
         if (stateTimer.current >= 10) {
             cursor.count = 5;
             state = 3;
-            cursor.disabled[cursor.disabledCount] = 3;
-            cursor.disabledCount++;
-            cursor.disabled[cursor.disabledCount] = 2;
-            cursor.disabledCount++;
-            cursor.disabled[cursor.disabledCount] = 0;
-            cursor.disabledCount++;
+            int &disabledCount = cursor.disabledCount;
+            int *disabled = cursor.disabled;
+            disabled[disabledCount] = 3;
+            ++disabledCount;
+            disabled[disabledCount] = 2;
+            ++disabledCount;
+            disabled[disabledCount] = 0;
+            ++disabledCount;
             cursor.wraps = 1;
             ClampCursor(cursor, 1);
             g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
@@ -250,10 +252,12 @@ void PauseMenuUpdate::Tick() {
                 cursor.wraps = 1;
                 g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
                 ReplayManagerView **slot = replaySlots;
-                for (int remaining = 25; remaining != 0; --remaining, ++slot) {
+                int remaining = 25;
+                do {
                     ReleaseReplayManager(*slot);
                     *slot = 0;
-                }
+                    ++slot;
+                } while (--remaining != 0);
                 state = 4;
                 ClampCursor(cursor, 1);
                 SetUpdateTimerCurrent(&stateTimer, 0);
