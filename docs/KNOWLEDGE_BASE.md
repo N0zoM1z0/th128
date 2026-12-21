@@ -31909,6 +31909,15 @@ controls leave the frame unchanged. The result owners did not gain a
 new ABI from this draft. [Factory-context warm comparison](../.analysis/replay-save-caller-current/warm-factory-context.log) ·
 [Storage controls](../.analysis/replay-save-caller-current/title-save-factory-shapes.log).
 
+Adding all four real save call sites plus the title difficulty clamp
+still leaves the complete **3,572 B / 180-field** Tick contribution
+unchanged, including both tables. In this link the three pause handlers
+still pass the name in EDX, the path in ECX and the flag on the stack;
+caller count alone does not restore the native ECX/stack/stack call.
+The mode-15 draft is **1,824 B** in this control with the standalone
+archive helper profile, not a replacement for the 1,432 B variant.
+[Four-call warm control](../.analysis/replay-save-caller-current/c17-title-four-and-clamp.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
