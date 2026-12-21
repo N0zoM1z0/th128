@@ -31770,6 +31770,17 @@ resume and mode-4 proof windows are preserved.
 [Factory cold proof](../.analysis/pause-result-current/game-open-resource-cold-proof.log) ·
 [Result lifetime controls](../.analysis/pause-result-current/game-open-resource-result.log).
 
+Use the three-leaf clamp at GameOver's replay name entry only. The
+**107 B / three-field** timer, clamp and eligibility window at `+0x3BF`
+now matches at -28 B. The 58 B prefix of that window previously had 16
+ordinary differences at the same rebase. GameOver grows by 16 B to
+**3,240/3,324 B** with all **177** field identities. The input read at
+`+0x5BB` is newly positioned; the continue-count store at `+0xBAC` moves,
+but its full 110 B resume window remains exact after rebasing by +5 B.
+Earlier factory and later mode-4 evidence survive, and StageClear and
+its reciprocal callback are unchanged. Post-test trimming and copying
+name pointers were neutral. [Replay-entry cold proof](../.analysis/pause-result-current/game-replay-entry-cold-proof.log).
+
 ### The fourth replay-save caller is title mode 15
 
 JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with

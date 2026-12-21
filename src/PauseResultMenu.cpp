@@ -196,7 +196,7 @@ void PauseResultMenu::TickGameOver()
         if (g_PauseInputPressed & kConfirm) {
             state = 0x12;
             SetUpdateTimerCurrent(&stateTimer, 0);
-            Select(nameCursor, 0);
+            SelectResultCursor(nameCursor, 0);
             nameCursor.count = 0x5B;
             nameCursor.wraps = 1;
             if (replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0)
