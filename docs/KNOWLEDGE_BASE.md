@@ -13110,6 +13110,21 @@ lanes independently.
 [Three affected exact replays](../.analysis/freeze-manager-current/c19-affected-cold.log) ·
 [HUD handoff controls](../.analysis/freeze-manager-current/c19-rank-hud-proof.log).
 
+The JP 1.00a / VC10 warm controls preserve the current **4,540 B / 177
+fields / 51 positioned** baseline only with the split slot. A Win32
+integer address with separate next-slot publication is whole-owner
+neutral; incrementing it in place still yields **4,428 B / five
+positioned**, and offsets from the arena base yield **4,412–4,572 B /
+three or four positioned**. In the HUD, sharing a typed empty ID with the
+fade reset does not restore its zero register: the player handoff still
+adds four bytes and moves four positions. Naming both lookup results is
+neutral; copying the first ID or splitting its list walk changes seven
+previously correct bytes in the slow clock. Saving the area successor
+after both timers preserves the positioned fields, but shrinks the frame
+and regresses the grid; passing the sampled clock instead loses all nine
+positioned HUD fields. No CardEffect source change is retained.
+[Whole-owner deltas](../.analysis/freeze-manager-current/c29-card-current-delta.log).
+
 ### Saving the next bullet before the test positions the entire grid prefix
 
 JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Compute the next
