@@ -162,7 +162,14 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 goto StartHoming;
             if (item.position.y > 472.0) {
                 item.state = 0;
-                AdjustPickupRank(-4);
+                int rank;
+                memcpy(&rank, &g_Il4B4D30, sizeof(rank));
+                rank -= 4;
+                g_Il4B4D30 = rank;
+                if (g_Il4B4D30 > 1024)
+                    g_Il4B4D30 = 1024;
+                else if (g_Il4B4D30 < -1024)
+                    g_Il4B4D30 = -1024;
                 continue;
             }
         } else if (state == 3) {

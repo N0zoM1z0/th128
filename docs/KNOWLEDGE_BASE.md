@@ -18217,6 +18217,28 @@ mismatches. [State-5 cold proof](../.analysis/item-calc-current/state5-load-cold
 [Individual controls](../.analysis/item-calc-current/pickup-focus.log) ·
 [Combined controls](../.analysis/item-calc-current/pickup-focus-combined.log).
 
+### The offscreen penalty publishes after deactivating the item
+
+JP v1.00a / VC10 RTM `/GL`, `IlItemMgrCalc` state 2: clear the item state,
+then sample rank, subtract four, publish it, and clamp the published
+value. The **36 B / three-field** window at `+0x2B8` matches at -11 B.
+The full **67 B / four-field** arm differs only in the relative
+displacements of three branches to the same positioned iterator latch.
+Comparing the uncommitted local rank emits `ADD -4`; comparing the
+published rank restores `SUB 4`. Outside the 14 B clear/read/subtract
+sequence, code, fields and table destinations are unchanged. The owner
+remains **2,824 B / 111 emitted fields / 41 positioned**; the velocity
+leaf remains exact. [Cold proof](../.analysis/item-calc-current/item-offscreen-rank-cold-proof.log) ·
+[Rank forms](../.analysis/item-calc-current/item-offscreen-subtract.log).
+
+Inline remainder/rounding helpers and a live height reference are
+byte-neutral. Explicitly breaking the normal-score rounding into two
+steps folds more arithmetic instead of yielding the native `IDIV`, and
+indexed slot iteration loses the established frame positions. None of
+these controls separates the two score call pairs.
+[Rounding forms](../.analysis/item-calc-current/score-rounding-phase.log) ·
+[Cursor forms](../.analysis/item-calc-current/item-cursor-homes.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
