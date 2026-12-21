@@ -31707,6 +31707,17 @@ freeing is not an improvement over `delete`.
 [Temporary controls](../.analysis/pause-result-current/stage-open-result-home.log) ·
 [Destructor callers](../.analysis/pause-result-current/real-replay-dtor-callers.log).
 
+Separate source cases 0 and 1 in the StageClear exit to get VC10's native
+subtract/decrement dispatch. The calls merge after dispatch lowering: the
+entire **126 B / 11-field** case-`0x1C` window at `+0xB03` now agrees at
+-12 B, with no extra field, extent change, or changed table destination.
+The early branches to the shared exit are the only changes before the
+window. The if/range forms keep the old encoding. Earlier short-selection
+cancel variants instead produce duplicate ANM interrupts and epilogues;
+keep the shared refresh until the separate 16-bit paths can be recovered
+without duplicates. [Exit cold proof](../.analysis/pause-result-current/stage-leave-cold-proof.log) ·
+[Cancel controls](../.analysis/pause-result-current/stage-cancel-tail.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

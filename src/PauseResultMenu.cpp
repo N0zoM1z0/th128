@@ -654,6 +654,8 @@ void PauseResultMenu::TickStageClear()
         state = 0x1D;
         switch (cursor.value) {
         case 0:
+            g_FrameEffectMode.SetMode558(4);
+            break;
         case 1:
             g_FrameEffectMode.SetMode558(4);
             break;
