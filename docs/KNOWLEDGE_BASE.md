@@ -3533,7 +3533,7 @@ root's previous link is null, before switching on the selection. The owned exten
 epilogue and all tables.
 
 The main candidate is **2,820/2,816 B**, all **118 identities** (76 REL32,
-42 DIR32, including 22 local fields), **79 positioned**. It still fails the
+42 DIR32, including 22 local fields), **80 positioned**. It still fails the
 strict extent gate. Letting both nested switches break to the same function
 return moves the
 EBX/ESI saves after the entry bound and restores the exit instruction order;
@@ -3558,6 +3558,20 @@ enclosing guard was neutral. Both exact label refreshes and `SetChildFrame`
 still match in the joined image.
 [Cold result slots](../.analysis/title-main-menu-g62/named-create-result-uses.log) ·
 [Cursor controls](../.analysis/title-main-menu-g62/cursor-lanes.log).
+
+Bind the background ID slot across lookup, reset, and creation in the
+entrance-at-60 arm. This puts the row-ID store before the background-ID
+read, positions the manager field at `+0x166`, and restores the reset
+schedule. In the **64 B / three-field** window at `+0x154..+0x193`, only
+`TEST EAX,EAX` versus `CMP EAX,ESI` remains. Outside the window, all bytes
+and field identities are unchanged. Saving only the manager and input ID
+loses positions; the useful lifetime is the writable slot. A late cursor
+reference, a native selection copy, and a handoff packet leave case 4's
+receiver rematerialization unchanged. An inlined handoff helper or a
+common push after the switch loses instruction or table placement.
+[Changed window and unchanged consumers](../.analysis/title-current/rows-proof.log) ·
+[Cold owner parity](../.analysis/title-current/rows-cold-parity.log) ·
+[Handoff controls](../.analysis/title-current/handoff-controls.log).
 
 `CreateTitleMenuVm` (`0x00444DE0`) is now shared with the real replay selector.
 Two main-menu call sites keep the script variable. EDI owner, ESI script,

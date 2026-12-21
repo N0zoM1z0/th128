@@ -172,11 +172,12 @@ int UpdateTitleMode1(TitleFrameView *owner)
         {
             const AnmId rows = title->menuAnm->CreateVmByScript(0, NULL, 23, 0);
             title->anmIds[0] = rows;
-            if (g_AnmManager->GetVmById(title->background) == 0)
+            AnmId &backgroundSlot = title->background;
+            if (g_AnmManager->GetVmById(backgroundSlot) == NULL)
             {
-                title->background.id = 0;
+                backgroundSlot.id = 0;
                 const AnmId background = title->backgroundAnm->CreateVmByScript(0, NULL, 23, 0);
-                title->background = background;
+                backgroundSlot = background;
             }
             RefreshMainMenuRows<false>(title, menu);
         }
