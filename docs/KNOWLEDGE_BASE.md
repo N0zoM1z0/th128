@@ -41278,3 +41278,29 @@ for stack kind rather than recovering both. No source or ledger adopted.
 [Named results and markers](../.analysis/item-calc-current/c30-popup-marker-followup.log) ·
 [Digit lifetimes](../.analysis/item-calc-current/c30-popup-digits.log) ·
 [Selector lanes](../.analysis/item-calc-current/c30-popup-context.log).
+
+Separating the `/10` quotient and remainder consumers still does not
+produce `IDIV` anywhere in Item Calc. The CRT `div` call remains an
+unresolved external in the canonical link rather than lowering inline.
+In the same family, spelling the two `CbmAddPower` tier calculations
+before publication, reloading power only after the notification, and
+sampling the lock first all leave the **129 B / eight-field** power entry
+and the complete normalized Calc body/fields unchanged. This does not
+resolve the stack argument or duplicated popup kind.
+[Division controls](../.analysis/item-calc-current/c30-score-divider.log) ·
+[Power lifetime controls](../.analysis/item-calc-current/c30-power-lifetimes.log).
+
+### CreateItem's special kind pair does not account for the missing frame and return lanes
+
+JP 1.00a / VC10 RTM `/GL`. `enemy-item-create` is **830/834 B**, with
+15 of 16 fields positioned. The entire ordinary path from `+0x174` to
+`+0x328` (436 B, including the one-past return) agrees before the final
+color store and return. The target reserves eight frame bytes but the only
+explicit negative EBP home in the reviewed body is `EBP-4`, for the
+ordinary slot. The two-byte-shorter frame encoding cancels an extra
+register copy in the special kind stores; the resulting in-place spans
+are not evidence for adding a source slot. Using `kind` in the typed pair
+or assigning both fields before the pair copy is fully neutral; separate
+scalar stores use one register but lose two positioned fields. No source
+change. [Extent ends](../.analysis/item-calc-current/c30-create-item-two-ends.asm) ·
+[Whole-owner controls](../.analysis/item-calc-current/c30-create-item-kind.log).
