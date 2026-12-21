@@ -168,9 +168,12 @@ sum/string pair.
 and both cursor borrows position the complete 1,293 B choice and
 confirmation window. The `0x74` frame, nine child-result homes, and
 positioned name-entry, release and help windows survive. States 6/8
-still start a byte early after the name-save
-arm; isolate this shift next. Replay Tick and the exact reciprocal frame
-callback; scope-check the result-menu and replay-file consumers.
+still start a byte early, but state 8's counter and slot pointer setup
+now agree at −1 B. The [external-ABI diagnostic](KNOWLEDGE_BASE.md#pause-ticks-replay-save-abi-accounts-for-the-displaced-name-save-tail)
+positions all 180 fields with ten ordinary differences; the real save
+provider still changes the argument lanes. Keep that control private.
+Replay Tick and the exact reciprocal frame callback; scope-check the
+result-menu and replay-file consumers.
 
 The [result-menu confirmation and native opener context](KNOWLEDGE_BASE.md#native-result-menu-callers-and-the-done-key-branch-close-the-field-census)
 recover all **177 GameOver and 144 StageClear** field identities with no

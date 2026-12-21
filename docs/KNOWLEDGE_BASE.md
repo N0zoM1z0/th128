@@ -31637,6 +31637,37 @@ call from -4 B to -1 B but loses 36 positioned fields; do not keep it.
 [Consumer parity](../.analysis/pause-current/c16-choice-cursor-peers.log) ·
 [Preview controls](../.analysis/pause-current/c16-preview-slot-sample.log).
 
+### Pause Tick's replay-save ABI accounts for the displaced name-save tail
+
+JP v1.00a / VC10 RTM `/GL`, `pause-menu-tick` (`0x00437230`). Initialize
+state 8's file number before taking the first slot pointer. The two setup
+instructions now match the target's 11 B span at `+0xC54` when rebased by
+−1 B. Nothing outside that setup changes in the real link: **3,572 B**,
+**161/180** fields and **15/17** table destinations positioned.
+
+In a private compile-only link, omitting the `SaveReplay` body makes VC10
+use the declared member ABI: ECX carries the name, and the pathname and
+finish flag go on the stack. This alone leaves a **3,576 B / 141 positioned**
+candidate. After saving, sampling the selected slot and pathname together
+before the preview call, plus the counter-first list setup, gives
+**3,572 B / all 180 fields positioned**, including both tables. The save
+and preview window at `+0xAEB..+0xB10` matches. Ten ordinary bytes are
+still different: four register operands in state 2, four cursor-addressing
+bytes in state 9, and two SIB bytes in the name copies. A third cursor
+borrow repairs the state-9 addressing locally but changes the preceding
+hotkey join at `+0x386` to two spill reloads and drops to 111 positioned in
+the real link. Keep the two existing borrows.
+
+The private link neither tests nor supplies the real saver. Restoring its
+body with the same slot/path samples gives **3,576 B / 125 positioned**;
+do not adopt those samples in the real recipe until the caller ABI agrees.
+Cold Tick reproduces the full warm link. The 7 B frame callback still
+replays exact, and the frame, result and replay peers retain full parity.
+The recipe still rejects the whole Tick; no exact credit.
+[Target span](../.analysis/pause-current/c22-save-and-list-attested.txt) ·
+[Full-owner and cold proof](../.analysis/pause-current/c22-tick-cold.log) ·
+[Reciprocal links](../.analysis/pause-current/c22-tick-peers.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

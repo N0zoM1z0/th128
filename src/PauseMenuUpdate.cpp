@@ -387,8 +387,9 @@ void PauseMenuUpdate::Tick() {
             cursor.count = 25;
             cursor.wraps = 1;
             ClampCursor(cursor, 0);
+            int i = 1;
             ReplayManagerView **slot = replaySlots;
-            for (int i = 1; i <= 25; ++i, ++slot) {
+            for (; i <= 25; ++i, ++slot) {
                 sprintf(filename, "th128_%.2d.rpy", i);
                 *slot = LoadReplaySlot(filename);
             }
