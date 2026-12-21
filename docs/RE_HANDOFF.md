@@ -99,8 +99,11 @@ maintained in the exact **937 B / 41-field Spt Test update** (`0x004446D0`,
 [`src/SptTest.cpp`](../src/SptTest.cpp)). The locally aligned caller leaves
 `Run` at 7,141 B and emits a 155 B scheduler in its own link. The
 `ScoreRecordView` symbol is retained for the exact `CbdCb444c90` adapter.
-The worker body at `0x00444520` is still open. See
-[caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-is-a-real-ecl-scheduler-caller).
+The worker body at `0x00444520` is still open. The separate gameplay
+[`DebugMenu::Update`](../src/DebugMenu.cpp) now matches **1,228 B / 77
+fields** with the [same three-leaf clamp](KNOWLEDGE_BASE.md#the-three-leaf-clamp-also-completes-the-gameplay-debugmenu-update).
+`src/DebugMenu.cpp` also supports `spt-test-update`; replay that unit on
+DebugMenu changes. See [caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-is-a-real-ecl-scheduler-caller).
 
 ## CardEffect Update: positioned stamp prefix, cursor latch open
 

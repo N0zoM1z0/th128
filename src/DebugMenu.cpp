@@ -22,9 +22,12 @@ inline void DisableChains(DebugChainOwner *owner)
     if (owner->calcElement != 0) owner->calcElement->flags &= ~2u;
     if (owner->drawElement != 0) owner->drawElement->flags &= ~2u;
 }
-inline int SetCursor(MenuCursor *cursor, int value)
+__forceinline void SetCursor(MenuCursor *cursor, int value)
 {
-    return reinterpret_cast<EffCursorMini *>(cursor)->ClampSet(value);
+    if (cursor->count != 0)
+        cursor->value = (value >= cursor->count) ? cursor->count - 1 : (value < 0 ? 0 : value);
+    else
+        cursor->value = value;
 }
 }
 int DebugMenu::Update()

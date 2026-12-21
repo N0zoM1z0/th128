@@ -40109,7 +40109,6 @@ linkages = [
   { offset = 1186, type = "DIR32", symbol = "__real@42000000", target = 0x4a6618 },
   { offset = 1220, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
 ]
-frontier = true
 
 [units.debug-menu-load-thread]
 artifact_kind = "linked-pe"

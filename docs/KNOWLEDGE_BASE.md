@@ -37917,6 +37917,23 @@ this locally aligned caller does **not** realign `Run`: its body is still
 [Cold exact adapter consumers](../.analysis/ecl-current/spt-test-affected-exact.log) ·
 [Unchanged title frontier bodies and field identities](../.analysis/ecl-current/spt-test-title-parity.log).
 
+### The three-leaf clamp also completes the gameplay DebugMenu update
+
+JP 1.00a / VC10 RTM `/GL`: `debug-menu-update` at `0x004113D0` is
+**exact, 1,228 B / 77 fields**. The inlined `EffCursorMini::ClampSet`
+merged the positive-count and zero-count stores. Assign the conditional
+value to the cursor in the nonzero-count arm and keep the zero-count
+assignment separate. Across the three cursors this restores all 27 missing
+bytes, including loop/branch placement elsewhere in the owner. The
+already-correct direction tests need no changes: explicit byte views are
+neutral once the clamp is in place.
+
+The cold scope passes both DebugMenu adapters, its loader, and the
+reciprocal exact Spt Test update. This does not establish native
+thread-entry behavior or the Spt Test worker's body.
+[Two clamp controls](../.analysis/ecl-current/debug-menu-clamp.log) ·
+[Five cold comparisons](../.analysis/ecl-current/debug-menu-affected-cold.log).
+
 ### Two spawn arms differed only in the tagged-pop SIB byte
 
 Historical JP 1.00a / VC10 RTM `/GL` comparison, before the
