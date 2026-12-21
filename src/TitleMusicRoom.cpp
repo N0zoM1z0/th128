@@ -135,23 +135,26 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             char *line = title->musicText;
             if (line == NULL)
                 goto close;
-            char (*filename)[64] = title->filenames;
-            char (*name)[66] = title->names;
-            char (*comment)[66] = title->comments;
-            while (remaining > 0)
+            if (remaining > 0)
             {
-                if (*line == '#' || *line != '@')
-                    line = const_cast<char *>(TaSkipLine(line, &remaining));
-                else
+                char (*filename)[64] = title->filenames;
+                char (*name)[66] = title->names;
+                char (*comment)[66] = title->comments;
+                do
                 {
-                    line = CsbReadTextLine(line + 1, *filename, &remaining);
-                    line = CsbReadTextLine(line, *name, &remaining);
-                    for (int i = 0; i < 8; ++i, ++comment)
-                        line = CsbReadTextLine(line, *comment, &remaining);
-                    ++count;
-                    ++filename;
-                    ++name;
-                }
+                    if (*line == '#' || *line != '@')
+                        line = const_cast<char *>(TaSkipLine(line, &remaining));
+                    else
+                    {
+                        line = CsbReadTextLine(line + 1, *filename, &remaining);
+                        line = CsbReadTextLine(line, *name, &remaining);
+                        for (int i = 0; i < 8; ++i, ++comment)
+                            line = CsbReadTextLine(line, *comment, &remaining);
+                        ++count;
+                        ++filename;
+                        ++name;
+                    }
+                } while (remaining > 0);
             }
             cursor->count = count;
             SelectFirstTrack(*cursor);
@@ -202,7 +205,6 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
         if (title->timer.current < 10)
             return 0;
         title->step = 1;
-reset:
         ResetMusicRoomTimer(title->timer);
         return 0;
     case 1:
@@ -264,7 +266,10 @@ reset:
             ResetMusicRoomTimer(title->timer);
             if (!g_Ow8ScoreFile->bgmHeard[title->currentTrack] && !title->confirmUnheard)
             {
-                g_SoundManager.EnqueueBgmCommand((g_Ow8SoundFlags & 0x10) ? 4 : 3, 0, "dummy");
+                if (g_Ow8SoundFlags & 0x10)
+                    g_SoundManager.EnqueueBgmCommand(4, 0, "dummy");
+                else
+                    g_SoundManager.EnqueueBgmCommand(3, 0, "dummy");
                 title->confirmUnheard = 1;
                 return 0;
             }
@@ -293,7 +298,8 @@ close:
             g_AnmManager->StopVmById(title->commentLabels[i], 1);
         g_SoundManager.PlaySfx(9);
         title->step = 3;
-        goto reset;
+        ResetMusicRoomTimer(title->timer);
+        return 0;
     case 3:
         if (title->timer.current >= 10)
         {

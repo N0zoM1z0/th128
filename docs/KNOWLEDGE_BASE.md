@@ -41460,3 +41460,36 @@ source control is not adopted or canonical. Compare the individual
 rebased branches and live spills before moving further: the size and
 improved destinations do not settle exactness.
 [Combined warm controls](../.analysis/title-music-current/c32-combined-room.log).
+
+### Music Room's guarded parser and warning branch recover the late code layout
+
+JP 1.00a / VC10 RTM `/GL`: the registered Music Room is now
+**2,472/2,480 B, 87 linked fields and 40 ordered calls**. Guard the parser
+before forming the three row cursors, then test remaining bytes at the
+loop latch. Invoke the same timer reset separately on the two source
+exits; the linked close path shares the early reset before state 1 as in
+the target. The **216 B / six-field** state-1 body differs after rebasing
+only at the branch displacement to the common epilogue.
+
+Distinguish the two unheard-track command arms at the source call sites.
+VC10 shares the setup and call, leaving the two native immediate pushes.
+The complete **53 B / four-field** warning and return matches at `+0x80D`
+vs `+0x814`, including both local branches. This is a stronger window
+than the 2,476 B conditional-expression candidate. The four destination
+shifts are **0/−8/−8/−7 B**. Two bindings happen to match position, but
+`+0x118` is the third parser call in the candidate and the second in the
+target; that coincidence is not a recovered call site.
+[Cold owner and both windows](../.analysis/title-music-current/c33-source-cold-proof.log) ·
+[Unchanged support bodies and bindings](../.analysis/title-music-current/c33-source-provider-parity.log) ·
+[Scoped peer replay](../.analysis/title-music-current/c33-source-peers-cold.log).
+
+The same stack issue remains (`0x2C` vs `0x24`). Adjusting for the three
+completed argument pushes, the target reuses `ESP+0x20` as the hidden
+output home for header, background and comment creation. The current
+homes are `+0x20/+0x24/+0x28`. The `OpenPath` out-count already occupies
+the native `ESP+0x10` home, measured before the argument pushes. Writing
+count through the title rather than the cursor recovers the initial
+live count read, but produces the wrong clamp branch order and grows
+the tested candidate to 2,492 B. Do not replace the current source with
+that spelling on size or one read alone.
+[Clamp and warning controls](../.analysis/title-music-current/c33-cursor-playback.log).
