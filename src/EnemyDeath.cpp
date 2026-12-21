@@ -64,20 +64,23 @@ AnmId EnemyWorldAnimationResource::Create(int state, int script,
     AnmVm *vm = AllocateAnmVm();
     if (state >= 0) vm->scriptState = state;
     vm->stateFlags |= 2U;
+    struct WorldCreateResult {
+        AnmId id;
+        ZunVec3 origin;
+    } result;
     if (position == NULL) {
-        ZunVec3 zero;
-        zero.x = 0.0f;
-        zero.y = 0.0f;
-        zero.z = 0.0f;
-        vm->position = zero;
+        result.origin.x = 0.0f;
+        result.origin.y = 0.0f;
+        result.origin.z = 0.0f;
+        vm->position = result.origin;
     } else {
         vm->position.x = (float)((double)position->x + 128.0 + 192.0);
         vm->position.y = (float)((double)position->y + 16.0);
         vm->position.z = position->z;
     }
     reinterpret_cast<AnmResource *>(this)->BindVmScript(vm, script);
-    AnmId id;
-    id = vm->RegisterWorldVmAtTail();
+    result.id = vm->RegisterWorldVmAtTail();
+    AnmId id = result.id;
     g_Supervisor.LeaveCriticalSection(9);
     return id;
 }

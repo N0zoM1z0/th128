@@ -120,10 +120,11 @@ now agrees after rebasing; its preceding explicit zero compare is still
 missing. The HUD tail has two ordinary differences at -1 B.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
-family and the reciprocal `freeze-pulse-update` family. `SetPolar` (32 B)
-and `FreezePulse::Update` (146 B) remain exact. Changes to
-`src/FreezeMaskGrid.cpp` also need its shared add/clear family (308/312 B,
-each with eight fields).
+family, reciprocal `freeze-pulse-update`, and `enemy-world-animation-create`.
+`SetPolar` (32 B), `FreezePulse::Update` (146 B) and the
+[world animation factory](KNOWLEDGE_BASE.md#one-result-packet-restores-the-world-factorys-frame-and-id-publication)
+(228 B, 14 fields) are exact. Changes to `src/FreezeMaskGrid.cpp` also need
+its add/clear family (308/312 B, eight fields each).
 
 ## ANM Update: exact
 

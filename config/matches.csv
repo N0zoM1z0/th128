@@ -200,6 +200,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407E60,BulletRet0E,3,exact,100.00,bullet-ret0-407e60,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407E70,ZunTimer::operator==,18,exact,100.00,zun-timer-equal,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00407EB0,AnmHelpers::StopVmInterrupt1,16,exact,100.00,ow13-stop-vm-interrupt1,linked-pe cold replay exact match (16B)
+0x00407EC0,th128::EnemyWorldAnimationResource::Create,228,exact,100.00,enemy-world-animation-create,"VC10 RTM /GL cold reciprocal CardEffect caller link; complete 228-byte primary PDB contribution with all 14 fields replayed and zero byte differences."
 0x00407FB0,BulletItemMini::ResetTimersAndClearFlag0,165,exact,100.00,bullet-item-reset-timers,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408060,BulletSub380::Reset,33,exact,100.00,bullet-sub380-reset,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408090,BulletManagerMini::GetAnm,12,exact,100.00,bullet-mgr-get-anm,exact VC10 /GL linked-PE match via replay-exact-units.py

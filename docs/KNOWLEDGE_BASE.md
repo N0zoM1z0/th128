@@ -13356,6 +13356,28 @@ reproduces that trade-off. Keep only the change that does not move fields.
 [Registration lane](../.analysis/freeze-manager-current/badge-id-wrap-flow.lanes.log) ·
 [Cold owner parity](../.analysis/freeze-manager-current/badge-wrap-cold.parity.log).
 
+### One result packet restores the world factory's frame and ID publication
+
+JP 1.00a / VC10 RTM `/GL`, `th128::EnemyWorldAnimationResource::Create`
+at `0x00407EC0`, in the real CardEffect update link. Put the registered
+ID and the three-word null origin in the same local result packet. This
+restores the `0x10` frame (was `0x0C`). Returning the packet's ID directly
+shrinks the owner to 226 B and moves the output store after leaving
+critical section 9. Copying the ID into its own named return value first
+restores the result publication before that leave and the complete body.
+
+The reciprocal `EnemyWorldAnimation` recipe puts `src/EnemyDeath.cpp`
+in the primary TU and retains the CardEffect caller in support. Its cold
+strict comparison matches **228 B / 14 linked fields / zero differences**.
+The manager keeps all **4,540 normalized bytes / 177 fields** from the
+preceding candidate. All affected exact consumers pass: 12 warm relinks
+against verified pre-edit inputs, 14 cold comparisons, and the cold Polar
+and Pulse core. The manager still rejects on field placement.
+[Cold primary comparison](../.analysis/freeze-manager-current/factory-final-enemy-world-animation-create.json) ·
+[Result lifetime controls](../.analysis/freeze-manager-current/world-create-publish-packet.log) ·
+[Manager parity](../.analysis/freeze-manager-current/world-create-cold-owner-parity.log) ·
+[Affected consumers](../.analysis/freeze-manager-current/world-create-consumer-scope.log).
+
 ## Freeze pulse: exact in the real CardEffect Update caller
 
 JP 1.00a / VC10 RTM `/O2 /Ob1 /Oy- /GL`, `FreezePulse::Update`
