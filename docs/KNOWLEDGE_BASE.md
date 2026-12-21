@@ -41178,3 +41178,26 @@ the full executor hash and 74 residual bytes; none is kept.
 [Effect request control](../.analysis/gui-dialog-fresh/effect-request-publication.log) ·
 [Setter field schedule](../.analysis/gui-dialog-fresh/effect-value-registered-bindings.log) ·
 [Complete peer comparison](../.analysis/gui-dialog-fresh/effect-manager-phase-final-proof.log).
+
+### Palette and ring cursor controls leave both GUI owners open
+
+JP 1.00a / VC10 RTM `/GL`. In `ExecuteScript`, copying the formatted
+palette word restores the shared stop-ID operands at `+0x917/+0x918`,
+but introduces 24 ordinary differences in the second formatted draw and
+slow clock (**74 → 96**, all 322 fields retained). Changing the common
+stop to a copied ID instead moves a binding. A named plain font shifts
+the five argument schedules (**109 differences**); naming color after
+flags is byte-neutral. Mode A's two byte cursors are eight bytes too long;
+the record reference and a separate signed gate sample leave all 74
+residual bytes unchanged. The executor and its source remain unchanged.
+[Draw/stop controls](../.analysis/gui-dialog-fresh/c28-plain-formatted-lanes.log) ·
+[Mode A controls](../.analysis/gui-dialog-fresh/c28-mode-a-cursor.log).
+
+In `GdGuiCalc`, sharing one explicit list cursor across world and UI
+release does not restore either missing global manager read and loses
+`+0x5AE`. A post-test countdown in only the absent-enemy branch preserves
+all 52 positioned fields and the 291 B factory window, but its apparent
+two absolute fixes are a reversal of the rebased dialogue-clock x87 pair.
+The rejected-enemy post-test forms also lose the teardown field at
+`+0xC75`. Retain the current two walks and clock publication.
+[Complete delta](../.analysis/gui-dialog-fresh/c28-calc-current-delta.log).
