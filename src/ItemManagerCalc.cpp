@@ -287,7 +287,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 continue;
             }
             if (item.state != 4 && item.state != 3) {
-                const bool focused = (g_GdInput210 & 8) != 0;
+                const unsigned focused = g_GdInput210 & 8;
                 if ((focused && !(player->focused.minimum.x > point.maximum.x ||
                         player->focused.minimum.y > point.maximum.y ||
                         player->focused.maximum.x < point.minimum.x ||
@@ -309,8 +309,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             item.shadow.Update();
             player = PickupPlayer();
         }
-        if (item.markerVm.id != 0) {
-            AnmVm *vm = g_AnmManager->GetVmById(item.markerVm);
+        const AnmId marker = item.markerVm;
+        if (marker.id != 0) {
+            AnmVm *vm = g_AnmManager->GetVmById(marker);
             if (vm != NULL) {
                 vm->position.x = (float)(item.position.x + 128.0 + 192.0);
                 vm->position.y = (float)(item.position.y + 16.0);

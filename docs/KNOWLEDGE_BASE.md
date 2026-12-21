@@ -18187,6 +18187,25 @@ Strict comparison still rejects the extent; the 32 B velocity leaf
 stays exact. [Cold proof](../.analysis/item-calc-current/reward-upper-cold-proof.log) ·
 [Clamp controls](../.analysis/item-calc-current/reward-upper-clamp.log).
 
+### A live focus mask and marker ID position the item animation tail
+
+JP v1.00a / VC10 RTM `/GL`, `IlItemMgrCalc`: keep the focus bit as the
+masked input word, and use the same marker ID sample for the nonzero check
+and `GetVmById`. The mask avoids the shift and Boolean normalization; the
+ID sample prevents a second load just before the native stack argument.
+The combined cold owner is **2,824/2,824 B** with **111/113** fields and
+**41 positioned** (18 gained, none lost). The 0x5C frame and life/bomb
+reward span survive. The **256 B / 13-field** update, marker and age span
+at `+0x9AB` now differs only at the slow-path float spill/reload operands
+(`ESP+0x18` instead of `+0x1C`). The strict comparator still rejects the
+field list, and the two score arms still share one popup/add tail.
+The 32 B velocity leaf remains exact. The explicit focus diamond has the
+same extent by itself but does not retain these gains when combined with
+the ID sample.
+[Cold proof](../.analysis/item-calc-current/focus-marker-cold-proof.log) ·
+[Individual controls](../.analysis/item-calc-current/pickup-focus.log) ·
+[Combined controls](../.analysis/item-calc-current/pickup-focus-combined.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source

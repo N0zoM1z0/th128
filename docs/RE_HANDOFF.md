@@ -149,13 +149,14 @@ Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
 item control has additional source changes and a real velocity donor;
 it is not the maintained recipe.
 
-`item-manager-calc` (`0x00428610`) now links to **2,832/2,824 B** with
-**111/113** fields, 23 positioned. The
-[shared rank helper](KNOWLEDGE_BASE.md#one-rank-clamp-helper-restores-the-three-item-reward-arms)
-restores the last rank store and positions all 14 life/bomb reward fields.
-The remaining missing bindings are the second score popup and score
-addition. Split those while retaining the positioned reward span and the
-`0x5C` frame. For item source edits, build only
+`item-manager-calc` (`0x00428610`) now links to **2,824/2,824 B** with
+**111/113** fields, 41 positioned. The
+[focus mask and marker sample](KNOWLEDGE_BASE.md#a-live-focus-mask-and-marker-id-position-the-item-animation-tail)
+position the 256 B VM/age span; only its two float-spill operands differ.
+The two score arms still share a popup and addition. Split those while
+retaining the positioned tail, the
+[life/bomb reward span](KNOWLEDGE_BASE.md#one-rank-clamp-helper-restores-the-three-item-reward-arms)
+and the `0x5C` frame. For item source edits, build only
 `item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
 output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
