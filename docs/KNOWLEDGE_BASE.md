@@ -31605,6 +31605,29 @@ based on field counts alone. Moving the old common-exit label was neutral.
 [Exit controls](../.analysis/pause-result-current/shared-name-exit.log) ·
 [Provider controls](../.analysis/pause-result-current/native-menu-combined.log).
 
+### Native result-menu callers and the done-key branch close the field census
+
+JP v1.00a / VC10 RTM `/GL`, pause result menus: put the done-key publish
+path in the positive `key == 0x5A` arm, with other keys joining confirmation
+in its `else`. This removes the final extra sound/cookie pair from each
+owner. The real `PauseMenuFrame::Open` preserves the menu VM script
+argument and the final `field68` sample in GameOver; the ANM timer setter
+keeps the timer argument in EAX. The maintained entry probe and the
+independently retained opener produce identical normalized result owners.
+
+The cold candidates retain **all 177 GameOver and 144 StageClear field
+identities with no extras**, and both have **11 positioned**. They remain
+**3,224/3,324 B** and **2,880/2,976 B** respectively; these counts do not
+establish either owned extent. GameOver gains eight positioned fields
+and moves six; StageClear gains seven and moves none. All eight rebased
+name-grid windows remain byte-and-binding identical, and the reciprocal
+frame open/dispatch bodies and exact callback are unchanged. Next work
+is physical layout, not missing calls; the target GameOver uses ESI for
+the entry dispatch bound, whereas the current link compares the immediate.
+[Cold proof](../.analysis/pause-result-current/native-result-cold-proof.log) ·
+[Confirmation controls](../.analysis/pause-result-current/remaining-confirm-pair.log) ·
+[Native caller controls](../.analysis/pause-result-current/result-done-native-context.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

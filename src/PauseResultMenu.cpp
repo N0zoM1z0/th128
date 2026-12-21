@@ -291,12 +291,14 @@ void PauseResultMenu::TickGameOver()
                         break;
                     replayName.text[--nameLength] = ' ';
                 }
-                if (key != 0x5A)
+                if (key == 0x5A) {
+                    char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
+                    entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
+                    strcpy(entry, replayName.text);
+                    strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+                } else {
                     goto ConfirmName;
-                char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
-                entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
-                strcpy(entry, replayName.text);
-                strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+                }
             }
             goto OpenResultMenu;
         }
@@ -585,12 +587,14 @@ void PauseResultMenu::TickStageClear()
                         break;
                     replayName.text[--nameLength] = ' ';
                 }
-                if (key != 0x5A)
+                if (key == 0x5A) {
+                    char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
+                    entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
+                    strcpy(entry, replayName.text);
+                    strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+                } else {
                     goto ConfirmStageClearName;
-                char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
-                entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
-                strcpy(entry, replayName.text);
-                strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
+                }
             }
         } else {
             if ((g_PauseInputPressed & kCancel) == 0)
