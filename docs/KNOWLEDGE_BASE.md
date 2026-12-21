@@ -41483,8 +41483,9 @@ target; that coincidence is not a recovered call site.
 [Unchanged support bodies and bindings](../.analysis/title-music-current/c33-source-provider-parity.log) ·
 [Scoped peer replay](../.analysis/title-music-current/c33-source-peers-cold.log).
 
-The same stack issue remains (`0x2C` vs `0x24`). Adjusting for the three
-completed argument pushes, the target reuses `ESP+0x20` as the hidden
+At the parser/warning checkpoint the frame was still `0x2C` vs `0x24`.
+Adjusting for the three completed argument pushes, the target reuses
+`ESP+0x20` as the hidden
 output home for header, background and comment creation. The current
 homes are `+0x20/+0x24/+0x28`. The `OpenPath` out-count already occupies
 the native `ESP+0x10` home, measured before the argument pushes. Writing
@@ -41493,3 +41494,25 @@ live count read, but produces the wrong clamp branch order and grows
 the tested candidate to 2,492 B. Do not replace the current source with
 that spelling on size or one read alone.
 [Clamp and warning controls](../.analysis/title-music-current/c33-cursor-playback.log).
+
+### Scoped header and background IDs restore the Music Room's exact local frame
+
+Naming the two factory results in separate C++ scopes recovers the target's
+aligned **`0x24`** frame and the full **21 B** entry through the step guard.
+Both results now use `ESP+0x1C` before argument pushes; the comment
+factory uses `+0x20`. The target uses `+0x20` for all three, so the exact
+frame does not imply exact scratch allocation. The shorter frame moves all
+three position lanes to the native `+0x24/+0x28/+0x2C` homes. The 41 B FABS
+window has only the four remaining `+0x1C` vs `+0x20` displacement bytes.
+
+The candidate stays **2,472 B / 87 fields / 40 ordered calls**. The
+**191 B / five-field** reveal at the start of state 2 and **85 B / six-field**
+state-3 body agree after rebasing, and the warning's 53 B window survives.
+The remaining gaps include the initial clamp and parser stack lanes;
+the two absolute field coincidences are not whole-function exactness.
+Naming every initial factory result also keeps `0x24`, but moves field
+positions rather than settling those gaps. Separate triplet scopes do
+not recover the frame.
+[Lifetime controls](../.analysis/title-music-current/c33-frame-roles.log) ·
+[Cold frame/window proof](../.analysis/title-music-current/c33-ids-cold-proof.log) ·
+[Scoped consumer replay](../.analysis/title-music-current/c33-ids-peers-cold.log).

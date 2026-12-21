@@ -126,8 +126,14 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             cursor->count = 6;
             SelectFirstTrack(*cursor);
             if (title->header.id == 0)
-                title->header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
-            title->background = title->menuAnm->CreateVmByScript(110, NULL, 23, 0);
+            {
+                const AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
+                title->header = header;
+            }
+            {
+                const AnmId background = title->menuAnm->CreateVmByScript(110, NULL, 23, 0);
+                title->background = background;
+            }
 
             int count = 0;
             int remaining;

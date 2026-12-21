@@ -73,14 +73,15 @@ An ordinary mismatch is expected at this frontier.
 ## Title Music Room: early reset and warning path recovered
 
 `title-music-room-update` (`0x0044E9A0`) is **2,472/2,480 B** with all 87
-field identities and 40 ordered calls. The [aligned owner and scratch
-lifetimes](KNOWLEDGE_BASE.md#the-double-fabs-overload-restores-music-rooms-local-realignment)
-still have a `0x2C` frame versus `0x24`. The [parser/reset and warning
+field identities and 40 ordered calls. The [aligned local
+frame](KNOWLEDGE_BASE.md#scoped-header-and-background-ids-restore-the-music-rooms-exact-local-frame)
+now matches `0x24`, but the header/background output homes and initial
+cursor clamp still differ. The [parser/reset and warning
 checkpoint](KNOWLEDGE_BASE.md#music-rooms-guarded-parser-and-warning-branch-recover-the-late-code-layout)
-recovers two rebased windows, not an exact owner. Start with
-`compare-linked-function.py --unit title-music-room-update`. Next isolate
-header/background/comment result reuse without disturbing the aligned
-frame or the state-1 and warning branches. Changes to `src/TitleMusicRoom.cpp`
+recovers rebased windows, not an exact owner. Start with
+`compare-linked-function.py --unit title-music-room-update`. Preserve the
+frame and state-1/reveal/warning/exit windows while isolating the early
+cursor code and remaining spills. Changes to `src/TitleMusicRoom.cpp`
 also affect the exact title callback, help page, option labels, key labels
 and route refresh; replay those five along with the affected frontier.
 
