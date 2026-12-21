@@ -41598,3 +41598,32 @@ in the three-leaf build grows to **2,556 B / 88 fields**, and reversing the
 rise addition is neutral. Reusing the clamp's zero for a named comment
 iterator still gives **2,488 B / 87 fields** but moves the later case
 starts two bytes farther away. Neither is maintained.
+
+### Replay recording has a distinct registered adapter (2026-12-22)
+
+The original recording registration at `0x440BC9` takes the address of
+`RibCalc0`, whose complete seven-byte body passes its receiver in EAX and
+tail-jumps to the 305-byte owner at `0x4411D0`. This is not the GUI
+calculation callback. The recorder takes the pending input word, publishes
+current/previous masks and updates repeat. It does not advance during a
+live blocking-dialog VM or a negative record frame. It samples rounded FPS
+every 30 frames (0.5 and 256.0 independently read from the target), appends
+the three input words, rotates a full block, and increments the frame only
+when recording. No replay playback result is implied.
+
+The real initializer graph with the harness's redundant callback definition
+removed emits a 293-byte recorder and a 10-byte adapter (EDI live across the
+call), rather than the native 305 and seven bytes. Before inlining the
+trivial chunk accessor the recorder is 303 bytes but still emits helper calls
+absent from the target. Keep the natural inline access. Neither is exact.
+The existing registrations and chunk stores remain exact independently:
+`rib-replay-initialize`, `PrReplayChunk_PushInput`, and
+`PrReplayChunk_PushFps` pass strict scoped replay. Next, attach the actual
+chunk and allocator providers in a replay context to test the private
+receiver and argument lanes; do not force a receiver register in source.
+
+Two SceneScript command-17 controls (mesh radius/sentinel store order and
+a local distortion-mode sample) both remain 2,912/3,056 bytes with 88 fields,
+29 ordered external calls, and five of nine fields positioned within the
+rebased command. Neither advances the local 260/276-byte arm; neither was
+retained. Keep the current owner and pursue the earlier frame/reset gaps.

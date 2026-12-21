@@ -1324,6 +1324,7 @@ ResetTransitionTimer
 ResetViewTransitionTimer
 ResolveAnmVmId
 RestoreSupervisorSurfaces
+RibCalc0
 RibReplayMgr::Initialize
 RibReplayMgr::LoadReplay
 RibReplayMgr::RecordFrame
