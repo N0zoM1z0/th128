@@ -41372,3 +41372,29 @@ inputs without resolving their register lanes. The `0x30` unaligned frame
 and displaced fields still prevent exact acceptance. Rebuild only the
 changed Music Room family; no shared source or exact recipe changed.
 [Whole-owner and cold proof](../.analysis/title-music-current/c32-bgm-cold-proof.log).
+
+Retaining just `AnmVmScript.cpp` in that BGM link restores **ECX resource
+and EAX position** at all four factory calls, keeps both transition and
+all three BGM call interfaces, and puts the Music Room owner in EDI. The
+whole candidate becomes **2,364 B / 87 fields**, with no positioned
+fields yet. State 3's **85 B / six-field** code differs in just the
+`MOV`/`PUSH` using ECX rather than EAX for the background ID; the playback
+and final cursor pop agree. Adding the full VM constructor cohort or the
+runtime factory probe makes no further gain. The narrower registered
+binder link is retained despite being shorter than the BGM-only link.
+[Cold binder proof](../.analysis/title-music-current/c32-bgm-script-cold-proof.log) ·
+[Context isolation](../.analysis/title-music-current/c32-bgm-vm.log).
+
+The registered parent and Music Room call push have the same stack
+residue in target and candidate (`0x108` frame, `PUSH EBX; CALL`). Real
+texture writers locally align the sprite renderer but leave all Music
+Room bytes and fields unchanged. The observed 0x24 aligned Music Room
+frame still cannot be attributed to caller adjustment or writer
+visibility. Guarding the initial label cursors and separating the
+vertical offset do not recover `FIADD`; a named track VM ID shrinks
+`0x30 → 0x2C` without aligning. Preserve the native factory/motion/BGM
+lanes while investigating the actual scratch lifetimes.
+[Attested parent/adapter](../.analysis/title-music-current/c32-registered-entry.txt) ·
+[Parent stack](../.analysis/title-music-current/c32-parent-stack.log) ·
+[Writer isolation](../.analysis/title-music-current/c32-render-context.log) ·
+[Track label trials](../.analysis/title-music-current/c32-label-lifetimes.log).
