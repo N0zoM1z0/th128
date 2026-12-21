@@ -31376,6 +31376,26 @@ switch. The older untracked pause drafts are untouched.
 [Input and ID controls](../.analysis/pause-g31/id-controls.log) ·
 [Bound probe controls](../.analysis/pause-g31/bound-audit.log).
 
+### The three-leaf cursor clamp positions the early pause states
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `PauseMenuUpdate::Tick` (`0x00437230`):
+use the same three-leaf clamp expression as `DebugMenu::Update`. The
+state-1/2 animation stops and cookie exits return to target offsets; the
+first three state entries also agree. The cold owner grows from
+**3,476 to 3,564/3,572 B** with all **180 fields** and **115 calls**
+retained in order. Positioned fields improve from **2 to 52** with none
+lost. Both owned tables remain, each eight bytes early. The frame is
+still `0x50` rather than `0x74`, so this is not an exact match.
+
+The complete pause frame dispatcher (including its table) and open body
+are unchanged in the reciprocal cold link; the **7 B / one-field** frame
+callback remains exact. The two name-grid edges use reciprocal division
+when the selection is sampled into a local, but the combined candidate
+outgrows the target extent and loses one positioned field; keep the clamp
+alone for now. [Cold proof](../.analysis/pause-current/clamp-cold-proof.log) ·
+[Clamp controls](../.analysis/pause-current/cursor-phase.log) ·
+[Name cursor controls](../.analysis/pause-current/name-cursor.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

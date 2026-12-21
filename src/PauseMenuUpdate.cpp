@@ -30,10 +30,8 @@ __forceinline bool PauseDirectionPressed(unsigned char mask) {
 }
 
 __forceinline void ClampCursor(MenuCursor &cursor, int selection) {
-    if (cursor.count == 0)
-        cursor.value = selection;
-    else if (selection >= cursor.count)
-        cursor.value = cursor.count - 1;
+    if (cursor.count != 0)
+        cursor.value = (selection >= cursor.count) ? cursor.count - 1 : (selection < 0 ? 0 : selection);
     else
         cursor.value = selection;
 }

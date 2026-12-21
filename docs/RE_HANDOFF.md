@@ -160,6 +160,14 @@ and the `0x5C` frame. For item source edits, build only
 `item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
 output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
+## Pause Tick: early cursor states positioned
+
+`pause-menu-tick` (`0x00437230`) is **3,564/3,572 B**, all **180** fields
+and **52 positioned** after the [three-leaf clamp](KNOWLEDGE_BASE.md#the-three-leaf-cursor-clamp-positions-the-early-pause-states).
+The early VM stops and cookie exits align; the nine child-result slots
+and `0x74` target frame are still unresolved. Cold-replay only Tick and
+the reciprocal `pause-menu-frame-callback` on local Tick changes.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:
