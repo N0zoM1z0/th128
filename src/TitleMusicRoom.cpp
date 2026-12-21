@@ -176,8 +176,9 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             {
                 if (i >= title->trackCount)
                     break;
-                *label = title->menuAnm->CreateVmByScript(154 + i, NULL, 23, 0);
-                AnmVm *vm = g_AnmManager->GetVmById(*label);
+                const AnmId created = title->menuAnm->CreateVmByScript(154 + i, NULL, 23, 0);
+                *label = created;
+                AnmVm *vm = g_AnmManager->GetVmById(created);
                 if (vm == NULL)
                     label->id = 0;
                 if (g_Ow8ScoreFile->bgmHeard[i])
@@ -241,7 +242,7 @@ reset:
                 if (i == cursor->value)
                     position.x = (float)(position.x - 4.0);
                 float distance = vm->secondaryPosition.y - position.y;
-                distance = (float)fabs(distance);
+                distance = (float)fabs(static_cast<double>(distance));
                 if (distance < 40.0f)
                     SlideTrackLabel(vm, position);
                 else

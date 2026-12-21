@@ -41398,3 +41398,39 @@ lanes while investigating the actual scratch lifetimes.
 [Parent stack](../.analysis/title-music-current/c32-parent-stack.log) ·
 [Writer isolation](../.analysis/title-music-current/c32-render-context.log) ·
 [Track label trials](../.analysis/title-music-current/c32-label-lifetimes.log).
+
+### The double `fabs` overload restores Music Room's local realignment
+
+JP 1.00a / VC10 RTM `/GL`: the scroll path rounds the displacement to
+binary32, applies `fabs` with a double argument, and rounds back before
+testing `40.0f`. The explicit double overload restores `AND ESP,-8`
+without introducing a call or binary64 stack store. The resulting
+2,428 B candidate reserves `0x34` bytes. Naming and consuming the track
+factory's actual ID (and publishing the same ID to the slot) reduces
+that to **0x2C**; sharing the earlier factory results makes no further
+gain. The maintained owner becomes **2,432/2,480 B**, with all 87 field
+identities and 40 ordered calls. The first 21 bytes agree except for
+frame size (`0x2C` versus `0x24`); case 0 starts at the target's `+0x22`.
+
+The **41 B / one-field** displacement-to-threshold span at `+0x5FD`
+agrees after rebasing except for five stack displacements; both float
+roundings and the unordered branch survive. State 3 keeps its **85 B /
+six-field** span with only the two background-ID register bytes wrong.
+A named close/background ID, split scopes for the triplet, and naming
+all early results did not repair those lanes. There is no whole-owner
+exact credit. The remaining scratch reuse is a concrete eight-byte
+frame difference, not grounds to insert an alignment hint or padding.
+[Overload isolation](../.analysis/title-music-current/c32-abs-frame.log) ·
+[Single-result control](../.analysis/title-music-current/c32-abs-track.log) ·
+[Whole-owner cold proof](../.analysis/title-music-current/c32-aligned-cold-proof.log).
+The ordered calls isolate the remaining layout: the first factory is
+20 B early (initial cursor clamp folded), the second transition ends up
+142 B early, and moving the shared reset to the close arm accounts for
+90 B lost before state 1 and 91 B regained before state 3. Neither the
+BGM support comparisons nor the parent stack changed after realignment.
+[Call shifts](../.analysis/title-music-current/c32-call-delta.log) ·
+[Support bindings](../.analysis/title-music-current/c32-aligned-support.log) ·
+[Aligned parent](../.analysis/title-music-current/c32-aligned-parent.log).
+All five exact title consumers still pass scoped cold replay with zero
+ordinary differences and exhaustive field parity.
+[Consumer replay](../.analysis/title-music-current/c32-aligned-exact-peers.log).
