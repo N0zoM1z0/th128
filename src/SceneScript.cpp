@@ -77,6 +77,12 @@ inline void StartSceneTimer(ZunTimer &timer) {
     timer.previous = -1;
 }
 
+inline void PublishCameraVector(const SceneCommand &command, Zc2Vec3 &destination) {
+    destination.x = command.Operand<float>();
+    destination.y = command.Operand<float>(4);
+    destination.z = command.Operand<float>(8);
+}
+
 inline void ReadVector(const SceneCommand &command, int offset, float *out) {
     const Zc2Vec3 value = command.Operand<Zc2Vec3>(offset);
     out[0] = value.x;
@@ -112,7 +118,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
             }
             case 2:
                 camera.extraOffset = camera.pos;
-                camera.pos = command.Operand<Zc2Vec3>();
+                PublishCameraVector(command, camera.pos);
                 camera.extraOffset = Zc2Vec3(camera.pos.x - camera.extraOffset.x,
                                              camera.pos.y - camera.extraOffset.y,
                                              camera.pos.z - camera.extraOffset.z);
@@ -126,7 +132,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 StartSceneTimer(script.transition.position.timer);
                 break;
             case 4:
-                camera.at = command.Operand<Zc2Vec3>();
+                PublishCameraVector(command, camera.at);
                 break;
             case 5:
                 script.transition.at.duration = command.Operand<int>();
@@ -137,7 +143,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 StartSceneTimer(script.transition.at.timer);
                 break;
             case 6:
-                camera.up = command.Operand<Zc2Vec3>();
+                PublishCameraVector(command, camera.up);
                 break;
             case 18:
                 script.transition.up.duration = command.Operand<int>();

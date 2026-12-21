@@ -18656,6 +18656,34 @@ preserves its field placement but worsens the whole body.
 [Seven peers](../.analysis/scene-g37/cold-peers.log) ·
 [C2 trace](../.analysis/scene-g37/trace.log).
 
+### Scalar STD camera commands restore the x87 vector writes
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript` (`0x004055F0`).
+Publish position, aim and up coordinates directly from the three scalar
+command operands. This restores the x87 load/store sequence for commands
+4 and 6 (27 B each, at −103 B and −190 B), plus the first 21 B of the
+position publication in command 2 (−4 B). The aim and up jumps still
+reach the common command advance. Position Z retains a temporary instead
+of storing and reloading like the original; the subtraction tail is not exact.
+
+Only the three command arms change (69 ordinary bytes), and their restored
+windows remove 31 ordinary differences. Cold reproduces the whole warm
+**2,936/3,056 B** owner, all **88 fields** (60 external, 29 relative calls)
+and both tables; none of the fields is positioned in the complete owner.
+Calc and eleven other linked contributors retain full normalized parity.
+The strict comparison still rejects the extent. No new exact credit.
+
+Repeating the paired transition resets in commands 3/10 and 5/11 moves
+copies into the early arms but duplicates two time-scale fields and emits
+3,108 B. Keep the existing shared resets. Separately sampling the camera
+operands before publishing the three floats grows the owner to 2,964 B;
+use direct scalar writes. The remaining leading issue is the interpreter's
+incoming-aligned `0xD0` frame versus the target's locally aligned `0xA0`.
+[Code review](../.analysis/scene-current/interpreter-code-attested.txt) ·
+[Owned tables](../.analysis/scene-current/interpreter-tables-attested.txt) ·
+[Complete cold proof and peers](../.analysis/scene-current/c25-camera-cold-proof.log) ·
+[Reset controls](../.analysis/scene-current/c25-command-vectors.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain

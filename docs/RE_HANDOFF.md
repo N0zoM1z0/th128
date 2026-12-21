@@ -70,6 +70,17 @@ An ordinary mismatch is expected at this frontier.
   Writer and formatter edits can affect title, ending, card, and GUI links,
   not just their primary recipes.
 
+## STD scene interpreter: three camera command writes recovered
+
+`scene-script-execute` (`0x004055F0`, [source](../src/SceneScript.cpp))
+is **2,936/3,056 B / 88 fields**, with both owned tables. The
+[scalar camera writes](KNOWLEDGE_BASE.md#scalar-std-camera-commands-restore-the-x87-vector-writes)
+match the rebased aim/up windows and first 21 B of position publication.
+Calc and eleven linked peers retain whole parity. The interpreter still
+needs the local `0xA0` aligned frame and earlier joins for the paired
+transition resets. Start with `compare-linked-function.py --unit scene-script-execute`;
+no other registered context includes `src/SceneScript.cpp`.
+
 ## Enemy actor: constructor exact in the real spawn link
 
 `enemy-actor-ctor` (`0x00415A70`) matches **1,091 B / 15 fields**;
