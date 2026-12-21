@@ -174,10 +174,12 @@ Tick and check the exact reciprocal `pause-menu-frame-callback`.
 The [result-menu confirmation and native opener context](KNOWLEDGE_BASE.md#native-result-menu-callers-and-the-done-key-branch-close-the-field-census)
 recover all **177 GameOver and 144 StageClear** field identities with no
 extras. GameOver is **3,224/3,324 B**, 11 positioned. StageClear is
-**2,928/2,976 B**, 21 positioned after the
-[targeted clamps](KNOWLEDGE_BASE.md#targeted-stage-clear-clamps-position-its-early-cursor-fields).
-Neither is exact. For `src/PauseResultMenu.cpp` edits, compare both owners
-in the shared result link and replay the exact reciprocal frame callback.
+**2,948/2,976 B**, 21 positioned after the
+[targeted clamps and accepted-score menu reopen](KNOWLEDGE_BASE.md#targeted-stage-clear-clamps-position-its-early-cursor-fields).
+Neither is exact. The StageClear frame is `0x5C` rather than `0x58`; the
+case-0x18 replay-list and cancel paths still choose different registers.
+For `src/PauseResultMenu.cpp` edits, compare both owners in the shared
+result link and replay the exact reciprocal frame callback.
 
 ## ANM Update: exact
 

@@ -593,19 +593,25 @@ void PauseResultMenu::TickStageClear()
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
-                if (key < 0x59) {
+                if (key < 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
-                        ++nameLength;
-                        if (nameLength >= 8)
-                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-                    } else {
-                        replayName.text[nameLength - 1] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
+                        replayName.text[nameLength] = g_PauseNameChars[key];
+                        goto GrowStageClearScoreName;
                     }
+                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    goto ConfirmStageClearName;
+                } else if (key == 0x58) {
+                    if (nameLength < 8) {
+                        replayName.text[nameLength] = ' ';
+                        goto GrowStageClearScoreName;
+                    }
+                    replayName.text[nameLength - 1] = ' ';
+                    goto ConfirmStageClearName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
                     replayName.text[--nameLength] = ' ';
+                    goto ConfirmStageClearName;
                 }
                 if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
@@ -627,12 +633,12 @@ void PauseResultMenu::TickStageClear()
                 break;
             }
         }
-        menuVm = menuResource->CreateMenuVm(0x6D);
+        menuVm = menuResource->CreateMenuVm(0x72);
         AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
         state = 0x18;
         cursor.count = 3;
         cursor.wraps = 1;
-        Select(cursor, 0);
+        SelectResultCursor(cursor, 0);
         ResultMenuInterrupt(menuVm, 3);
         goto RefreshStageClearSelection;
 
@@ -659,6 +665,10 @@ void PauseResultMenu::TickStageClear()
     }
     return;
 
+GrowStageClearScoreName:
+    ++nameLength;
+    if (nameLength >= 8)
+        reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
 ConfirmStageClearName:
     g_SoundManager.PlaySfx(7);
     return;

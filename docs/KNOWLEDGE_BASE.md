@@ -31660,6 +31660,19 @@ and branch distance. Neither change moves a positioned field or changes
 an owner extent. Both cold frontiers remain unresolved, and the frame
 callback stays exact. [Cold proof](../.analysis/pause-result-current/eligibility-cold-proof.log).
 
+In StageClear's accepted-score editor, ordinary character and space keys
+write separately, then share the growth and sound tail. Reopen with ANM
+script `0x72`, not the rejected-score menu's `0x6D`, and use the three-leaf
+selection clamp. StageClear rises to **2,948/2,976 B** with all **144**
+fields and **21** positions preserved. At -34 B, the 36 B/two-field reopen
+window differs only at the frame slot; the 59 B/three-field score-copy
+setup differs only at one branch byte. A separate refresh reached the
+right extent but added a duplicate interrupt and cookie check; do not
+adopt it. GameOver and the exact callback retain complete normalized
+parity. [Attested target](../.analysis/pause-result-current/attested-stage-name-confirm.txt) ·
+[Cold proof](../.analysis/pause-result-current/stage-confirm-cold-proof.log) ·
+[Refresh controls](../.analysis/pause-result-current/stage-confirm-flow.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
