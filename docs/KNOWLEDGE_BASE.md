@@ -31673,6 +31673,23 @@ parity. [Attested target](../.analysis/pause-result-current/attested-stage-name-
 [Cold proof](../.analysis/pause-result-current/stage-confirm-cold-proof.log) ·
 [Refresh controls](../.analysis/pause-result-current/stage-confirm-flow.log).
 
+A local cursor reference and a signed 16-bit animation interrupt position
+StageClear's **112 B / nine-field** state-`0x18` choice prefix at `+0x150`.
+This also removes the hidden menu-slot spill at the child lookup without
+shrinking the overall frame. StageClear now has **24/144 positioned**;
+no original position was lost, neither extent changed, and the complete
+GameOver and reciprocal frame comparisons retain parity.
+
+Keep the release-loop provider investigation local: equivalent countdown
+forms leave the same frame, while pointer-end and postincrement-reference
+forms move a later field but diverge from the native decrementing latch.
+Retaining the real title difficulty caller restores the `ClampSet` ECX
+argument and EDX cursor in a warm result link, but moves GameOver's
+positioned continue-count read. That context is not yet canonical here.
+[Choice cold proof](../.analysis/pause-result-current/stage-choice-cold-proof.log) ·
+[Release-loop controls](../.analysis/pause-result-current/stage-delete-loop.log) ·
+[Title-caller control](../.analysis/pause-result-current/real-title-clamp.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

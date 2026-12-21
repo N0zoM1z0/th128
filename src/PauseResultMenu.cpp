@@ -433,12 +433,15 @@ void PauseResultMenu::TickStageClear()
         ResultMenuInterrupt(menuVm, cursor.value + 7);
         break;
 
-    case 0x18:
-        cursor.previous = cursor.value;
-        if (Direction(0x10)) cursor.Move(-1);
-        if (Direction(0x20)) cursor.Move(1);
-        if (cursor.previous != cursor.value) {
-            ResultMenuInterrupt(menuVm, cursor.value + 7);
+    case 0x18: {
+        MenuCursor &choice = cursor;
+        choice.previous = choice.value;
+        if (Direction(0x10)) choice.Move(-1);
+        if (Direction(0x20)) choice.Move(1);
+        if (choice.previous != choice.value) {
+            short interrupt = static_cast<short>(choice.value);
+            interrupt += 7;
+            g_AnmManager->StopVmById(menuVm, interrupt);
             g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
@@ -484,6 +487,7 @@ void PauseResultMenu::TickStageClear()
             }
         }
         break;
+    }
 
     case 0x19:
         if (stateTimer.current < 10)
