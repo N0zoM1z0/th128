@@ -41563,3 +41563,29 @@ still rejects the 25 displaced initialization fields.
 [Warm controls](../.analysis/title-music-current/c34-source-delta.log) ·
 [Cold owner](../.analysis/title-music-current/c34-reset-cold-proof.log) ·
 [Remaining scroll instructions](../.analysis/title-music-current/c34-residual-scroll-lines.log).
+
+### The three-leaf clamp recovers the Music Room's first seven calls, but shifts the rest
+
+JP TH128 v1.00a / VC10 RTM `/GL`, private Music Room control: use the
+three-leaf conditional assignment already seen in DebugMenu and Pause.
+The **40 B** first clamp at `+0x2F..+0x57` differs only in the cursor
+stack displacement (`+0x0C` vs `+0x14`). The first seven calls, including
+all three text reads and the skip path, land at their exact offsets. The
+next six calls are five to seven bytes late. Applying the conditional
+only to the first clamp has the same call coordinates. The private owner
+is **2,488 B / 87 fields / nine positioned** and was not adopted; keep
+its prefix as evidence while repairing the post-parser clamp and row loop.
+Naming the comment factory result with a pointer iterator displaces the
+later states another two bytes. Sharing the label index with the vertical
+rise loses the late positions and still does not recover `FIADD`.
+
+`OpenPath` still takes filename in EAX and returns with `RET 8` in the
+selected link, while the target caller pushes the filename. Real callers
+from `AnmTextureLoading`, `SupervisorDataArchive`, `SceneStdLoading`,
+`ReplayLoad` and `AppImageChecksum`, individually and together, are
+whole-owner neutral, retaining the same 486 B provider. Do not add them to
+the maintained recipe. Per-state cursor declarations (pointer or reference)
+remove 20 bytes and lose placement; per-state position lifetime is neutral.
+[First-clamp and call coordinates](../.analysis/title-music-current/c35-clamp-sites.log) ·
+[Provider controls](../.analysis/title-music-current/c34-openpath.log) ·
+[Stack lifetime controls](../.analysis/title-music-current/c34-stack-roles.log).
