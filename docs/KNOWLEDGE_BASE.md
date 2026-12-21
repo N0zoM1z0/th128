@@ -24672,6 +24672,22 @@ No item source or exact ledger change was retained.
 [Special path comparison](../.analysis/freeze-manager-current/item-found-special-age-proof.log) ·
 [Expiry lane](../.analysis/freeze-manager-current/item-ordinary-found-expiry-lane.log).
 
+With the real `EnemyItemVelocity::FromAngle` from `src/ItemManagerCalc.cpp`
+instead of an unresolved anchor, the found-edge candidate is **837 B**.
+The compiler now keeps the position in EDX through the velocity call and
+uses EDI for the ordinary scan's zero, both as in the target. Bind the
+ordinary timer and keep the animation/shadow VM setup in separate scopes.
+This gives **303 B / nine fields at their target offsets**, from the
+ordinary-item clamp through the first VM reset. All 16 fields resolve to
+reviewed destinations, but only nine are positioned; the special path
+and the two-VM bind tail still differ. Neither copying the 16-bit VM
+control word with `memcpy` nor adding the donor repairs the full owner.
+The **4,540 B / 177-field** manager is unchanged relative to the
+item-only found-edge probe, not relative to the canonical manager.
+[Item windows](../.analysis/freeze-manager-current/item-found-velocity-positioned-windows.log) ·
+[Field identities](../.analysis/freeze-manager-current/item-found-velocity-provider-fields.log) ·
+[Manager parity](../.analysis/freeze-manager-current/item-found-velocity-manager-parity.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
