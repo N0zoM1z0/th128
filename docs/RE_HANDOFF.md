@@ -85,7 +85,9 @@ with [the maintained real caller](../probes/ecl-run-caller-context.cpp).
 The maintained comparison is short (**7,141 B / 180 emitted fields**).
 The [real-caller math control](KNOWLEDGE_BASE.md#a-binary32-publisher-restores-the-real-ecl-math-exits-but-displaces-addition)
 recovers three branch joins but regresses opcode 50 and leaves the frame
-incoming-aligned. The historical aligned [tagged-reader control](KNOWLEDGE_BASE.md#a-shared-tagged-reader-recovers-the-last-ecl-branch-leaving-36-sib-bytes)
+incoming-aligned. A [typed right-operand control](KNOWLEDGE_BASE.md#one-typed-right-operand-read-recovers-the-ecl-6163-push-join)
+recovers those joins and the 61/63 join without losing opcode 50's route,
+but still has the wrong frame and 72/73 branches. The historical aligned [tagged-reader control](KNOWLEDGE_BASE.md#a-shared-tagged-reader-recovers-the-last-ecl-branch-leaving-36-sib-bytes)
 positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
 recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
 not an old transfer patch or a fabricated caller.

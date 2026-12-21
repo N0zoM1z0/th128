@@ -37422,6 +37422,37 @@ for that alignment is a probe, not an original call edge.
 [Split and 44 proof](../.analysis/ecl-run-g275/owner-and-float-proof.log) ·
 [44 instruction pairs](../.analysis/ecl-run-g275/arg44-aligned-pairs.log).
 
+### One typed right-operand read recovers the ECL 61/63 push join
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` in the maintained
+`ecl-run-main` caller graph. In 61 and 63, read only the right operand
+through a shared byte view of its payload and tag. Keep the generic pop
+for the left operand. This retains a complete integer push in 61 and
+makes 63 enter its capacity-check head, as in the target. The two arms
+are **192/191 B** and **147/138 B** respectively; the checked store sequence
+still uses a different increment lifetime and one reversed payload SIB.
+Typing both operands grows the arms to 213 and 166 B. Typing only 61's
+operand leaves 63's duplicate push.
+
+The right-operand control also restores all three `79/80/88 → 44+0x18`
+math exits without moving the `50 → 42+9` addition edge. It moves 72's
+status-word test into another arm. Explicitly initializing 72's result to
+zero and assigning one only on equality restores its local `FNSTSW` and
+push route, but its false result no longer enters 73 and 73 does not
+rejoin 72's true result. Explicit shared exits for 72–74 shrink the owner
+to **7,109 B** and still do not reproduce those branches.
+
+The split-zero control is **7,205/7,453 B** with the original 93 selector
+bytes, 180 linked fields and unchanged external field identities. The
+frame is still incoming-aligned;
+it also loses the baseline's one absolute field position. Constructor,
+async allocation, integer argument reader and push still replay with zero
+ordinary differences in these warm links. Keep the source unchanged until
+the predicate branches and caller alignment can be reconciled.
+[Real-caller branches](../.analysis/ecl-current/integer-predicate-peer-proof.log) ·
+[Target/candidate join entries](../.analysis/ecl-current/integer-predicate-join-entry.log) ·
+[Absolute fields](../.analysis/ecl-current/integer-predicate-positioned-fields.log).
+
 ### ECL comparison pushes require distinct result lifetimes
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
