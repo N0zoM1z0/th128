@@ -48,6 +48,14 @@ __forceinline void Select(MenuCursor &cursor, int selection)
         cursor.value = selection;
 }
 
+__forceinline void SelectResultCursor(MenuCursor &cursor, int selection)
+{
+    if (cursor.count != 0)
+        cursor.value = (selection >= cursor.count) ? cursor.count - 1 : (selection < 0 ? 0 : selection);
+    else
+        cursor.value = selection;
+}
+
 __forceinline void ReadNameDirections(MenuCursor &cursor)
 {
     cursor.previous = cursor.value;
@@ -414,7 +422,7 @@ void PauseResultMenu::TickStageClear()
         state = 0xF;
         cursor.count = 3;
         cursor.wraps = 1;
-        Select(cursor, 0);
+        SelectResultCursor(cursor, 0);
         ResultMenuInterrupt(menuVm, 3);
         ResultMenuInterrupt(menuVm, cursor.value + 7);
         break;
@@ -449,7 +457,7 @@ void PauseResultMenu::TickStageClear()
                 cursor.Push();
                 cursor.count = 25;
                 cursor.wraps = 1;
-                Select(cursor, 0);
+                SelectResultCursor(cursor, 0);
                 ReplayManagerView **slot = replaySlots;
                 for (int i = 1; i < 26; ++i, ++slot) {
                     sprintf(filename, "th128_%.2d.rpy", i);
@@ -462,7 +470,7 @@ void PauseResultMenu::TickStageClear()
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
             if (cursor.value != 0) {
-                Select(cursor, 0);
+                SelectResultCursor(cursor, 0);
                 goto RefreshStageClearSelection;
             }
         }
@@ -479,7 +487,7 @@ void PauseResultMenu::TickStageClear()
         if (g_PauseInputPressed & kConfirm) {
             state = 0x1A;
             SetUpdateTimerCurrent(&stateTimer, 0);
-            Select(nameCursor, 0);
+            SelectResultCursor(nameCursor, 0);
             nameCursor.count = 0x5B;
             nameCursor.wraps = 1;
             Ow2StampReplayStage(replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0);

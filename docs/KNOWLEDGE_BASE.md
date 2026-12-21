@@ -31628,6 +31628,29 @@ the entry dispatch bound, whereas the current link compares the immediate.
 [Confirmation controls](../.analysis/pause-result-current/remaining-confirm-pair.log) ·
 [Native caller controls](../.analysis/pause-result-current/result-done-native-context.log).
 
+### Targeted stage-clear clamps position its early cursor fields
+
+JP v1.00a / VC10 RTM `/GL`, `TickStageClear`: use the three-leaf clamp
+for the rejected-score menu open, replay-list open, cancel selection, and
+name-grid entry. Do not apply it to every `Select` call: preserving the
+independent GameOver code is part of the evidence. StageClear moves from
+**2,880 to 2,928/2,976 B** and **11 to 21/144 positioned** with none
+lost and all 144 identities unchanged. The **76 B / five-field** score
+gate at `+0x85` has only the displaced exit branch byte at `+0x8B` left.
+All complete normalized GameOver code and fields stay unchanged. Both
+results still fail the strict extent gate; the reciprocal frame callback
+remains exact, with whole open/dispatch parity.
+
+Reordering the GameOver replay-choice arms moves calls closer locally
+but loses positioned fields. The verified `/EHsc` replay lifetime profile
+in this result context keeps the menu receiver across destruction but
+passes the destructor argument on the stack, not in native EAX, and
+does not repair StageClear's `0x5C` versus `0x58` frame. Keep it private.
+[Cold proof](../.analysis/pause-result-current/stage-early-cold-proof.log) ·
+[Per-phase clamp controls](../.analysis/pause-result-current/stage-clamp-phases.log) ·
+[Replay-layout controls](../.analysis/pause-result-current/result-list-layout.log) ·
+[Destructor context](../.analysis/pause-result-current/destructor-context.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
