@@ -361,9 +361,11 @@ void PauseResultMenu::TickGameOver()
                 g_Ow9Gameplay->flags &= ~0x10U;
                 SpResumeAllSoundBuffers();
                 Ow8BgmUnpause();
-                g_Ow9TimeScale = savedTimeScale;
-                if (g_Ow9Gui->panel != 0)
-                    Oc1ShowGuiAnms(g_Ow9Gui->panel);
+                const float scale = savedTimeScale;
+                Ow9Gui *gui = g_Ow9Gui;
+                g_Ow9TimeScale = scale;
+                if (gui->panel != 0)
+                    Oc1ShowGuiAnms(gui->panel);
                 g_Ow9InputMode = savedInputMode;
                 state = 0;
                 break;

@@ -31750,6 +31750,16 @@ but still duplicate the ANM call and cookie check. Keep the shared path.
 [Score-name controls](../.analysis/pause-result-current/game-score-name-live-bound.log) ·
 [EH refresh controls](../.analysis/pause-result-current/stage-refresh-eh.log).
 
+Capture the saved scale and GUI owner together, then restore the scale
+and use that owner for both panel reads. This extends GameOver's rebased
+continue window to **110 B / 12 fields**, ending after the input-mode
+value load. VC10 retains the GUI owner in EAX and the input-mode value in
+ECX as in the target. The remaining exit stores and pops differ. The
+mode-4 and eligibility windows survive; all absolute positions and
+StageClear's complete normalized owner are unchanged. Sampling only the
+panel or saved input was neutral. [Resume cold proof](../.analysis/pause-result-current/game-over-resume-cold-proof.log) ·
+[Resume scope controls](../.analysis/pause-result-current/game-over-resume-tail.log).
+
 ### The fourth replay-save caller is title mode 15
 
 JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with
