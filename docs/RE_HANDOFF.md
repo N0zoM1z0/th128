@@ -76,10 +76,13 @@ An ordinary mismatch is expected at this frontier.
 is **2,936/3,056 B / 88 fields**, with both owned tables. The
 [scalar camera writes](KNOWLEDGE_BASE.md#scalar-std-camera-commands-restore-the-x87-vector-writes)
 match the rebased aim/up windows and first 21 B of position publication.
-Calc and eleven linked peers retain whole parity. The interpreter still
-needs the local `0xA0` aligned frame and earlier joins for the paired
-transition resets. Start with `compare-linked-function.py --unit scene-script-execute`;
-no other registered context includes `src/SceneScript.cpp`.
+The [real fog packer](KNOWLEDGE_BASE.md#the-real-fog-packer-lets-the-std-interpreter-reuse-the-fog-slot)
+reduces the incoming-aligned frame to `0xB8` (target local alignment and
+`0xA0`). Calc and ten other linked contributors retain parity; the
+scene-linked fog step still needs its native operator-result lanes. Start
+with `compare-linked-function.py --unit scene-script-execute`. No other
+recipe includes `src/SceneScript.cpp`; changes to `src/StageInterp.cpp`
+also affect the shared `StageInterp` family.
 
 ## Enemy actor: constructor exact in the real spawn link
 

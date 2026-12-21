@@ -18677,12 +18677,37 @@ Repeating the paired transition resets in commands 3/10 and 5/11 moves
 copies into the early arms but duplicates two time-scale fields and emits
 3,108 B. Keep the existing shared resets. Separately sampling the camera
 operands before publishing the three floats grows the owner to 2,964 B;
-use direct scalar writes. The remaining leading issue is the interpreter's
-incoming-aligned `0xD0` frame versus the target's locally aligned `0xA0`.
+use direct scalar writes. In this checkpoint the interpreter still had
+an incoming-aligned `0xD0` frame.
 [Code review](../.analysis/scene-current/interpreter-code-attested.txt) ·
 [Owned tables](../.analysis/scene-current/interpreter-tables-attested.txt) ·
 [Complete cold proof and peers](../.analysis/scene-current/c25-camera-cold-proof.log) ·
 [Reset controls](../.analysis/scene-current/c25-command-vectors.log).
+
+### The real fog packer lets the STD interpreter reuse the fog slot
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript` and the real
+`StageFog::PackRgba`. Link `StageInterp.cpp` with its existing exact
+provider profile; it now shares the inline fog operators with `StageFogStep`
+instead of defining a duplicate set. With the packer body visible, VC10
+uses `EBP-0xB4` for both command 9's fog construction and the interpolated
+fog output. The frame shrinks **`0xD0 → 0xB8`**. In an address-exposed
+control retaining the real Calc call, the frame likewise shrinks from an
+aligned `0xD8` to `0xB8` and both fog uses go to `ESP+0x9C` (target
+`ESP+0x90`). The real callback alone is neutral. Do not keep the synthetic
+address root; the registered interpreter still receives incoming alignment.
+
+The scoped cold scene link reproduces the complete **2,936 B / 88-field**
+warm owner and preserves the three rebased camera write windows, now at
+−4, −85 and −172 B. Eleven other linked contributors retain whole parity.
+The scene-linked `StageFogStep::Step` shrinks **735 → 733 B** and moves
+nine fields while retaining all 16 identities; its standalone recipe is
+unchanged. Its operator-result lanes need review in the real linked graph.
+The actual `PackRgba` contribution is **146 B / zero differences**, and the
+shared `StageInterp` exact family still passes. No interpreter exact credit.
+[Real provider proof](../.analysis/scene-current/c25-provider-cold-proof.log) ·
+[Scoped cold replays](../.analysis/scene-current/c25-provider-cold.log) ·
+[Alignment control](../.analysis/scene-current/c25-frame-context.log).
 
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 

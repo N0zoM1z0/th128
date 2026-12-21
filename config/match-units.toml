@@ -34372,7 +34372,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneScript.cpp"
 inputs = ["src/SceneFlash.hpp", "src/StageFogStep.hpp", "src/SceneMeshConstruction.hpp"]
-support_sources = ["probes/scene-calc-context.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/SceneMeshConstruction.cpp", "src/AsciiInfCore.cpp", "src/StageFogStep.cpp", "src/TransitionProgress.cpp", "src/AngleMath.cpp", "src/ZunTimer.cpp", "probes/scene-script-context.cpp", "probes/scene-effect-factory-context.cpp", "src/SceneEffectFactory.cpp"]
+support_sources = ["probes/scene-calc-context.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/SceneMeshConstruction.cpp", "src/AsciiInfCore.cpp", "src/StageFogStep.cpp", "src/TransitionProgress.cpp", "src/AngleMath.cpp", "src/ZunTimer.cpp", "probes/scene-script-context.cpp", "probes/scene-effect-factory-context.cpp", "src/SceneEffectFactory.cpp", "src/StageInterp.cpp"]
+support_profiles = { "src/StageInterp.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
 output_dir = "build/match-linked/SceneScript"
 entry = "SceneScriptContextProbe@12"
