@@ -41408,7 +41408,7 @@ without introducing a call or binary64 stack store. The resulting
 2,428 B candidate reserves `0x34` bytes. Naming and consuming the track
 factory's actual ID (and publishing the same ID to the slot) reduces
 that to **0x2C**; sharing the earlier factory results makes no further
-gain. The maintained owner becomes **2,432/2,480 B**, with all 87 field
+gain. The realignment checkpoint is **2,432/2,480 B**, with all 87 field
 identities and 40 ordered calls. The first 21 bytes agree except for
 frame size (`0x2C` versus `0x24`); case 0 starts at the target's `+0x22`.
 
@@ -41434,3 +41434,29 @@ BGM support comparisons nor the parent stack changed after realignment.
 All five exact title consumers still pass scoped cold replay with zero
 ordinary differences and exhaustive field parity.
 [Consumer replay](../.analysis/title-music-current/c32-aligned-exact-peers.log).
+
+### Two real state callers restore Music Room's remaining interrupt inputs
+
+`BulletFrame.cpp` supplies actual interrupt-1 calls; `TitleDifficultySelect.cpp`
+uses multiple new-substate values. The former restores `MOV EDI,2` at both
+reveal sites, and the latter restores `MOV ECX,2` before the state-1 setter.
+Together the registered Music Room is **2,460/2,480 B**, still locally aligned
+at `0x2C`, with all 87 identities and all 40 ordered calls. In this link the
+25 B interrupt and 82 B setter agree with the target, and the motion helper's
+nine ordinary differences disappear. Both BGM helpers retain their byte and
+binding parity. These are support observations, not new exact entries. Only
+the Music Room recipe changes.
+[Separate controls](../.analysis/title-music-current/c32-arm-callers.log) ·
+[Full cold comparison](../.analysis/title-music-current/c32-arm-cold-proof.log).
+
+A separate reset invocation on the closing path allows VC10 to place the
+shared reset back before state 1. In the same real caller graph, combining
+that layout with the guarded post-test parser gives a private **2,476 B**
+owner (four bytes short), still with all fields and the `0x2C` frame. The
+case destinations are at **`+0x22/+0x3EC/+0x4C4/+0x944`**, i.e. **0/−8/−8/−5 B**
+against the target; parser call `+0x118` and literal field `+0x202` are
+positioned. All five support bodies retain their verified shapes. This
+source control is not adopted or canonical. Compare the individual
+rebased branches and live spills before moving further: the size and
+improved destinations do not settle exactness.
+[Combined warm controls](../.analysis/title-music-current/c32-combined-room.log).
