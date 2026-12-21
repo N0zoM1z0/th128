@@ -38994,6 +38994,29 @@ window. None is retained.
 [Timer rebase](../.analysis/gui-dialog-fresh/continuation-17-calc-indicator-callback-rebase.log) ·
 [One-transition controls](../.analysis/gui-dialog-fresh/continuation-17-calc-indicator-single-null-whole.log).
 
+#### A live target slot moves all seven ring factory calls closer
+
+JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` (`0x004210B0`). Keep the ring's
+ratio destination by reference while publishing the current health as
+before. This moves the constant and first three factory fields from three
+bytes late to two, and the four marker factory fields to one byte late.
+The cold body stays **5,412/5,438 B / 85 fields / 51 of 87 positioned**.
+Outside the union of field bytes, 45 ordinary mismatches are fixed and
+four introduced. All four exact center/marker/distance windows survive.
+The result screen remains exact; the executor's 74 differences and its
+complete normalized owner are unchanged. Calc remains a frontier.
+
+A named numerator slot alone emits the previous ratio/factory layout.
+Using a fresh ratio directly for the first comparison drops to 28
+positioned fields. Counting down the release array or binding only its
+initialized field does not restore a manager identity. Rewriting the
+embedded timer to cast the published member appears to fix four bytes
+at absolute offsets, but rebasing the final slow path shows it changes
+both x87 operands away from the target. Keep the previous timer.
+[Cold owner and peer proof](../.analysis/gui-dialog-fresh/calc-target-slot-proof.log) ·
+[Release and indicator controls](../.analysis/gui-dialog-fresh/calc-bound-threshold-proof.log) ·
+[Ratio controls](../.analysis/gui-dialog-fresh/calc-health-ratio-proof.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`

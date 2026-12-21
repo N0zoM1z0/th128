@@ -294,7 +294,8 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 // Keep the live health pair separate from the eligibility check above.
                 const EnemyHealth &health = enemy->health;
                 gui.rings[i].health = health.current;
-                gui.rings[i].target = (float)gui.rings[i].health / (float)health.maximum;
+                float &target = gui.rings[i].target;
+                target = (float)gui.rings[i].health / (float)health.maximum;
                 if (gui.rings[i].shown < gui.rings[i].target)
                     gui.rings[i].shown = (float)(gui.rings[i].shown + (double)0.025f);
                 if (gui.rings[i].shown > gui.rings[i].target)
