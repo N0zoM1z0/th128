@@ -7354,6 +7354,29 @@ support objects for the warm control.
 [Consumer scope](../.analysis/ending-current/c17-line-samples-consumers.log) ·
 [Sample controls](../.analysis/ending-current/c17-line-sample-mix.log).
 
+### A value snapshot restores Ending's wait register but loses the signed divide
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`),
+with both line ID samples. A wait-5 count captured by value restores EDI
+but lowers `% 6` to a multiply sequence: **1,712 B / 18 of 88 positioned**.
+A field reference, the real `EndMgr::IsFlag0` leaf, and positive guard
+forms all preserve the complete maintained **1,696 B / 66 positioned**
+comparison, including the wrong count register. Calling the existing
+`ZunTimerModulo` leaf preserves the extent but adds a field and leaves
+only 46 positioned. The 26 B key-hold provider preserves EDX in the target
+and in both candidate TUs; moving it into the interpreter TU is neutral
+across the entire interpreter, including its 18 destinations.
+
+The target reads the later line index again after drawing. Separating that
+read from the renderer yields **12/88 positioned**; splitting only the
+first-line stop is byte-neutral. Dispatch snapshots used only before calls
+and outlining the source of the inlined tick are also neutral. No source or
+ledger change. Keep the positioned image window; don't trade the inline
+signed divide for the right register.
+[Wait comparisons](../.analysis/ending-current/c20-wait-step.log) ·
+[Hold-provider attestation](../.analysis/ending-current/c20-hold-provider-attested.txt) ·
+[Complete normalized comparisons](../.analysis/ending-current/c20-whole-proof.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
