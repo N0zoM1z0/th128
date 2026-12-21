@@ -38617,22 +38617,36 @@ setter match as ordinary members with the usual EAX receiver. The
 `mov [ecx+N], eax` setters (ECX object, EAX value) still get the swapped
 EAX/ECX assignment; see the `0x0041ED60` note.
 
-### Replay manager destructor: `<new>` removes the unwind frame
+### Replay manager destructor: sample the chain inside the null guard
 
-`ReplayManagerView::~ReplayManagerView` (`0x00440E80`, 373 B, EAX receiver,
-the `DestroyTitleDemo` body) frees the file and data headers and the 17
-stage buffers, calls `PrReplayList::FreeStageChunks(i)` for all 17 stages,
-unlinks the `+0x08`, `+0x3A8` and `+0x0C` chain entries under the
-supervisor lock, clears `g_RibReplayMgr` when it is the current manager, and
-destroys the 17 `PrStageEntry24` slots with `??_M`. Under `/EHsc` the body
-first emitted a full `fs:[0]` frame: every call before the member array
-destruction must be known not to throw. The C-linkage `UnlinkChainEntry`
-declaration used by the exact pool destructors and `#include <new>` (whose
-`operator delete` is `throw()`) remove it; the implicitly declared
-`operator delete` alone does not. The candidate is then **373/373 B** with
-all fields; only the receiver register differs (EDI instead of EBX, with
-the target saving EDI after the first loop). A local `PrReplayList` view
-pointer or a shared loop index does not change the choice.
+`ReplayManagerView::~ReplayManagerView` (`0x00440E80`) is **exact, 373 B /
+38 fields**, under VC10 RTM `/GL /EHsc`. Fetching `g_Chain` only after
+checking each entry positions all three chain reads and restores the EBX
+receiver copy and late EDI save. Reading it as a helper argument evaluated
+it before the guard and also changed the prologue. Keeping the guard at
+the call site rather than inside the helper is byte-equivalent.
+
+The destructor frees the file and data headers and 17 stage buffers,
+clears the 17 chunk lists, unlinks the three chain entries under the
+supervisor lock, clears `g_ReplayManager` when it owns the slot, and
+runs the 17-element destructor. The C-linkage `UnlinkChainEntry`
+declaration and `<new>` still matter: they remove the unwanted `/EHsc`
+unwind frame. Rewriting the stage-buffer loop alone does not fix the
+chain fields. [Cold proof](../.analysis/pause-result-current/replay-dtor-cold-proof.log) ·
+[Attested target](../.analysis/pause-result-current/dtor-target-review.txt) ·
+[All direct consumers](../.analysis/pause-result-current/replay-dtor-consumers.log).
+
+Both result-menu recipes use the exact lifetime cohort's `/EHsc` profile
+so their `ReleaseReplayManager` calls pass the selected entry in native
+ESI; the inlined `delete` paths still pass the destructor receiver on the
+stack in this link. GameOver keeps **3,224 B / 11 positioned**. StageClear
+moves to **2,952/2,976 B / 45 positioned**: its entire **179 B / 14-field**
+choice and child-lookup window now matches at `+0x150`, including the
+output slot. The eligibility, reopen, and exit windows still match
+rebased; the earlier positioned reload is displaced. Neither result owner
+is exact. Tick, frame open/dispatch and title frontiers stayed unchanged
+in the targeted links; the replay-load frontier changes extent and the
+replay-save frontier is unchanged.
 
 ### Laser vtable slots: virtual view structs and the timer-add operand order
 

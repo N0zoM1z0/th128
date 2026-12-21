@@ -174,12 +174,13 @@ Tick and check the exact reciprocal `pause-menu-frame-callback`.
 The [result-menu confirmation and native opener context](KNOWLEDGE_BASE.md#native-result-menu-callers-and-the-done-key-branch-close-the-field-census)
 recover all **177 GameOver and 144 StageClear** field identities with no
 extras. GameOver is **3,224/3,324 B**, 11 positioned. StageClear is
-**2,964/2,976 B**, 47 positioned, with the target `0x58` frame and
-[the save-slot reload](KNOWLEDGE_BASE.md#targeted-stage-clear-clamps-position-its-early-cursor-fields)
-restored. Neither is exact. StageClear's child output slot and release
-registers still differ. The unmapped `0x0044DF00` owner is the fourth real
-save caller and also calls `ClampSet` and `ReleaseReplayManager`; review
-it before widening the shared result context.
+**2,952/2,976 B**, 45 positioned, with the target `0x58` frame and the
+entire 179 B case-`0x18` choice/child window in place. Neither is exact.
+The [replay manager destructor is exact](KNOWLEDGE_BASE.md#replay-manager-destructor-sample-the-chain-inside-the-null-guard)
+(**373 B / 38 fields**) and its native profile restores the result
+`ReleaseReplayManager` argument in ESI. The destructor call and replay
+reload in StageClear are still displaced. The title mode-15 caller at
+`0x0044DF00` is a private draft, not yet an ABI donor.
 For `src/PauseResultMenu.cpp` edits, compare both owners in the shared
 result link and replay the exact reciprocal frame callback.
 

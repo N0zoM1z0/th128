@@ -16,10 +16,11 @@ extern ReplayManagerView *g_ReplayManager;  // 0x004B8A84
 extern "C" void __fastcall UnlinkChainEntry(Chain *, ChainElem *);
 
 namespace {
-inline void CutReplayEntry(Chain *chain, ChainElem *entry)
+inline void CutReplayEntry(ChainElem *entry)
 {
     if (entry != NULL)
     {
+        Chain *chain = g_Chain;
         g_Supervisor.EnterCriticalSection(0);
         UnlinkChainEntry(chain, entry);
         g_Supervisor.LeaveCriticalSection(0);
@@ -48,9 +49,9 @@ ReplayManagerView::~ReplayManagerView()
         delete stageData[i];
         stageData[i] = NULL;
     }
-    CutReplayEntry(g_Chain, calcElement);
-    CutReplayEntry(g_Chain, stageElement);
-    CutReplayEntry(g_Chain, drawElement);
+    CutReplayEntry(calcElement);
+    CutReplayEntry(stageElement);
+    CutReplayEntry(drawElement);
     if (this == g_ReplayManager)
         g_ReplayManager = NULL;
 }
