@@ -18202,6 +18202,17 @@ field list, and the two score arms still share one popup/add tail.
 The 32 B velocity leaf remains exact. The explicit focus diamond has the
 same extent by itself but does not retain these gains when combined with
 the ID sample.
+
+Loading the state-5 animation resource after updating the item state
+also preserves the complete 2,824 B owner and all bindings. The **64 B /
+three-field** initialization window at `+0x75` drops from 27 ordinary
+differences to two; both are the resource spill displacement (`ESP+0x18`
+instead of `+0x14`). All bytes outside that window are unchanged after
+field normalization. Rewriting the four motion-vector adds inline did
+not improve the owner without losing positions or trading x87 operand
+mismatches. [State-5 cold proof](../.analysis/item-calc-current/state5-load-cold-proof.log) ·
+[Motion controls](../.analysis/item-calc-current/motion-isolated.log).
+
 [Cold proof](../.analysis/item-calc-current/focus-marker-cold-proof.log) ·
 [Individual controls](../.analysis/item-calc-current/pickup-focus.log) ·
 [Combined controls](../.analysis/item-calc-current/pickup-focus-combined.log).

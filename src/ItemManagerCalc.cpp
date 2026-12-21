@@ -120,9 +120,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             continue;
         if (state == 5) {
             if (--item.releaseDelay < 0) {
-                AnmResource *resource = g_CardEffectResources->resource;
                 const int script = item.kind + 232;
                 item.state = 2;
+                AnmResource *resource = g_CardEffectResources->resource;
                 item.animation.ResetForReuse();
                 item.animation.unknown4CC[4] = 16;
                 item.animation.unknown4CC[5] = 16;
