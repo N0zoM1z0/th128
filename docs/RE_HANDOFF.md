@@ -149,12 +149,15 @@ Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
 item control has additional source changes and a real velocity donor;
 it is not the maintained recipe.
 
-`item-manager-calc` (`0x00428610`) now links to **2,812/2,824 B** with
-**110/113** fields, nine positioned. The
+`item-manager-calc` (`0x00428610`) now links to **2,816/2,824 B** with
+**110/113** fields, 14 positioned. The
 [separate player and graze samples](KNOWLEDGE_BASE.md#separate-player-and-graze-samples-restore-two-item-calc-bindings)
-restore two missing reads without widening the frame. Next isolate the
-score/reward split and remaining rank read. Build only `item-manager-calc`
-and check `enemy-item-velocity-from-angle` in the same linked output.
+restore two reads; the
+[real notification provider](KNOWLEDGE_BASE.md#the-real-notification-provider-positions-the-item-life-reward-arm)
+positions the five life-arm fields. Next isolate the two score exits
+and the merged rank upper-clamp store. For item source edits, build only
+`item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
+output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
 ## ANM Update: exact
 

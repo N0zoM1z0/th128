@@ -18145,6 +18145,30 @@ edges did not split the calls. A velocity snapshot happens to reach
 [Finish controls](../.analysis/item-calc-current/pickup-continuation.log) ·
 [Velocity controls](../.analysis/item-calc-current/state4-velocity.log).
 
+### The real notification provider positions the item life-reward arm
+
+JP v1.00a / VC10 RTM `/GL`, item-calc family: `CbmAddPower` (`0x00427260`)
+now calls `SoundManager::PlaySfx(0x12)` and `PopupNotifications::Show(4, 0)`
+instead of the old sound and popup placeholders. The item recipe retains
+the real notification body (also used by `GuiRewardState::AddLife`) and
+its ANM helpers. A control with the notification body but the old power
+source produces the same complete normalized item owner: the five gains
+come from the notification context, not the changed power source.
+
+Cold `IlItemMgrCalc` is **2,816/2,824 B**, **110/113** fields,
+**14 positioned** (the five life-arm fields at `+0x824`, `+0x829`,
+`+0x82E`, `+0x838` and `+0x845`, with none lost). The power support body is
+**129/152 B** with the two real call identities. It still specializes away
+the item argument; retaining the real player-death and enemy-damage
+callers changes that to `mov eax,1`, not the original `push 1`. Neither
+owner is exact. The velocity leaf, `CbmSumU32`, and the shared string erase
+all pass strict cold comparison. Next isolate the duplicate score calls
+and rank upper-clamp tail rather than adding more constant power callers.
+[Cold proof](../.analysis/item-calc-current/power-provider-cold-proof.log) ·
+[Notification-only control](../.analysis/item-calc-current/power-provider.log) ·
+[Power xrefs](../.analysis/item-calc-current/reward-power-xrefs.txt) ·
+[Additional real callers](../.analysis/item-calc-current/power-caller.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source

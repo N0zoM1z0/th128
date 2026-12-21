@@ -1,4 +1,6 @@
 #include "CleanBatchM.hpp"
+#include "PopupNotifications.hpp"
+#include "SoundManager.hpp"
 #include <string.h>
 
 namespace th128 {
@@ -33,8 +35,8 @@ void __stdcall CbmAddPower(int delta) {
     int cur = old + delta;
     g_CbmPower = cur;
     if (cur / 10000 > old / 10000) {
-        g_CbmSeMgr.PlaySe(0x12);
-        CbmShowPopup(g_CbmGui, 4, 4, 0);
+        g_SoundManager.PlaySfx(0x12);
+        g_PopupNotifications->Show(4, 0);
     }
     if (g_CbmPower > 100000) {
         g_CbmPower = 100000;

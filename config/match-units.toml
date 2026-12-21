@@ -18866,7 +18866,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/ItemManagerCalc.cpp"
 inputs = ["src/ItemLaserHelpers.hpp", "src/ItemWave1.hpp", "src/AnmVm.hpp"]
-support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp"]
+support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp", "src/PopupNotifications.cpp", "src/AnmHelpers.cpp"]
 support_profiles = { "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/ItemManagerCalc"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
@@ -18995,7 +18995,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/ItemManagerCalc.cpp"
 inputs = ["src/ItemLaserHelpers.hpp", "src/ItemWave1.hpp", "src/AnmVm.hpp"]
-support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp"]
+support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemWave1.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/CleanBatchM.cpp", "src/PopupNotifications.cpp", "src/AnmHelpers.cpp"]
 support_profiles = { "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/ItemManagerCalc"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
