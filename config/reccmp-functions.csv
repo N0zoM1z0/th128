@@ -1315,7 +1315,7 @@ RibReplayMgr::LoadReplay,0x00441E20,function
 RibCalc0,0x00442010,function
 th128::Ow4ReplayManager::OnTick,0x00442020,function
 PrReplayMgr::GetFastForwardStepB,0x00442030,function
-ItemManager::OnTickGate,0x00442070,function
+RibDraw,0x00442070,function
 th128::PrepareFrameReplay,0x00442090,function
 th128::Zc3ReplayStageInit,0x00442210,function
 PrReplayMgr::GetTagStr,0x00442360,function

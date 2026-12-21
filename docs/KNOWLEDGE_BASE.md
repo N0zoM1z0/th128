@@ -41668,3 +41668,10 @@ widening the FPS result before narrowing it at the call gives 250 B and
 introduces a conversion call. The real AnmManager lookup yields a 277 B
 recorder, still not exact, while leaving the 7 B recording adapter's
 normalized code unchanged. None of those recorder changes were retained.
+
+`replay-draw-slow-rate-callback` replaces the old item-gate ledger row at
+`0x442070` without increasing the exact total. The real initializer
+binds `RibDraw` twice (+751 and +1,186); the full 26 B contribution
+and both fields replayed exactly on two cold builds. The independent
+initializer and recording-callback regressions also passed. The old
+TinyWave body remains an isolation control in its shared probe.

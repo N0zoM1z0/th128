@@ -1184,7 +1184,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442010,RibCalc0,7,exact,100.00,replay-record-frame-callback,Two cold VC10 RTM /GL linked-PE comparisons in the actual replay initializer/recorder/provider graph cover all seven PDB-owned bytes and the one REL32 field with zero differences.
 0x00442020,th128::Ow4ReplayManager::OnTick,10,exact,100.00,ow4-replay-on-tick,Cold VC10 RTM /GL linked-PE comparison in the PlaybackFrame context; complete 10B member adapter and its REL32 replayed with zero differences; PlaybackFrame stays exact
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
-0x00442070,ItemManager::OnTickGate,26,exact,100.00,tw1-item-mgr-tick-gate,linked-pe-exact
+0x00442070,RibDraw,26,exact,100.00,replay-draw-slow-rate-callback,"Two cold VC10 RTM /GL linked-PE comparisons in the real replay initializer and DrawSlowRate graph; 26 PDB-owned bytes, two resolved fields, zero differences."
 0x00442210,th128::Zc3ReplayStageInit,326,exact,100.00,zc3-replay-stage-init,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00442360,PrReplayMgr::GetTagStr,25,exact,100.00,PrReplayMgr_GetTagStr,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442380,PrStageEntry24::ResetZero,19,exact,100.00,PrStageEntry24_ResetZero,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

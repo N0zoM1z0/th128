@@ -1046,7 +1046,6 @@ InterpolateScale
 InterpolateVector
 InvertTextImageAlpha
 IsWindowMinimized
-ItemManager::OnTickGate
 Laser::TickFade
 LaserA::MoveStep
 LaserB::MoveStep
@@ -1325,6 +1324,7 @@ ResetViewTransitionTimer
 ResolveAnmVmId
 RestoreSupervisorSurfaces
 RibCalc0
+RibDraw
 RibReplayMgr::Initialize
 RibReplayMgr::LoadReplay
 RibReplayMgr::RecordFrame

@@ -1402,7 +1402,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00442010,0x00442016,reviewed,high,replay-record-frame-callback-boundary,"0x440BC9 takes the callback address; MOV EAX, ECX then JMP 0x4411D0 consumes all seven bytes before INT3, with no interior references."
 0x00442020,0x00442029,reviewed,high,ow4-replay-on-tick-boundary,"Complete 10B owner (push esi; mov esi, ecx; call PlaybackFrame); address taken by the replay registration"
 0x00442030,0x0044206A,reviewed,high,PrReplayMgr_GetFastForwardStepB-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe
-0x00442070,0x00442089,reviewed,high,tw1-item-mgr-tick-gate-boundary,target-exact
+0x00442070,0x00442089,reviewed,high,replay-draw-slow-rate-callback-boundary,"Replay initializer references at 0x440C7C and 0x440E31 take the address of this complete 26-byte owner, which tail-jumps to DrawSlowRate at 0x4414E0."
 0x00442090,0x0044220F,reviewed,high,replay-stage-prepare-full-span,"Attested complete 384B, two direct entry calls at 0x00426ACA/0x00426C4B, no registered external interior reference, adjacent executable at 0x00442210. Callers do not consume a result. All 18 DIR32/four REL32 fields reviewed."
 0x00442210,0x00442355,reviewed,high,zc3-replay-stage-init-boundary,target-exact
 0x00442360,0x00442378,reviewed,high,PrReplayMgr_GetTagStr-boundary,Exact VC10 LTCG match via PlayerReplayHelpersProbe

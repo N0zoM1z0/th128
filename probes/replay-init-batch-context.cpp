@@ -57,7 +57,9 @@ __declspec(noinline) int __fastcall RibCalc0(void *arg) { return (int)arg + 1; }
 #endif
 __declspec(noinline) int __fastcall RibCalc1(void *arg) { return (int)arg + 2; }
 __declspec(noinline) int __fastcall RibCalc2(void *arg) { return (int)arg + 3; }
+#ifndef TH128_REAL_REPLAY_DRAW
 __declspec(noinline) int __fastcall RibDraw(void *arg) { return (int)arg + 4; }
+#endif
 
 __declspec(noinline) int Chain::RegisterCalc(ChainElem *elem, int priority) {
     int result = 0;

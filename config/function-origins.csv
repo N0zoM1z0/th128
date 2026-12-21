@@ -1400,9 +1400,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00441620,authored_game,,authored,high,game-band-origin-sweep
 0x00441E20,authored_game,,authored,high,game-band-origin-sweep
 0x00442010,authored_game,Replay,authored,high,replay-record-frame-registration
-0x00442020,authored_game,,authored,medium,ltcg-entry-adapter-resolved
-0x00442030,authored_game,,authored,medium,game-band-origin-sweep-new-rows
-0x00442070,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00442020,authored_game,Replay,authored,high,replay-chain-registration-xrefs
+0x00442030,authored_game,Replay,authored,high,replay-chain-registration-xrefs
+0x00442070,authored_game,Replay,authored,high,replay-chain-registration-xrefs
 0x00442090,authored_game,,authored,high,game-band-origin-sweep
 0x00442210,authored_game,,authored,high,game-band-origin-sweep
 0x00442360,authored_game,,authored,medium,game-band-origin-sweep-new-rows
