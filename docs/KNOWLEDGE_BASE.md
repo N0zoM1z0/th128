@@ -41627,3 +41627,25 @@ a local distortion-mode sample) both remain 2,912/3,056 bytes with 88 fields,
 29 ordered external calls, and five of nine fields positioned within the
 rebased command. Neither advances the local 260/276-byte arm; neither was
 retained. Keep the current owner and pursue the earlier frame/reset gaps.
+
+### The real replay providers recover the seven-byte recording callback
+
+The three input words are the current, pressed, and released masks. The
+real `EffInputStateMini::UpdateRepeatMasks` writes the latter two at
++0x224 and +0x228; the old playback view's analog names are not evidence
+for this recorder. Linking that implementation alongside the real chunk
+stores and allocator restores the frame recorder's EAX receiver and the
+callback's two-instruction tail transfer.
+
+`replay-record-frame-callback` is exact at `0x442010`: seven PDB-owned bytes,
+one REL32 to `RibReplayMgr::RecordFrame`, and two independently cold VC10
+RTM /GL comparisons. The same linked `RibReplayMgr::Initialize` takes the
+real callback address at offset 572. The harness stub is present only in
+the original initialization regression, not in the callback proof.
+`rib-replay-initialize` and `eff-input-update-repeat-masks` both remain exact
+in their respective cold regression scopes.
+
+The linked recorder is 283/305 bytes, not exact. Next compare the frame
+guard's shared return and the 255 FPS branch after including the real
+animation lookup; do not qualify the recorder just because the adapter
+matches.

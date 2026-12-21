@@ -200,7 +200,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00407E60,BulletRet0E,3,exact,100.00,bullet-ret0-407e60,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00407E70,ZunTimer::operator==,18,exact,100.00,zun-timer-equal,Cold pinned VC10 /GL /Ob1 /Oy- complete 18-byte public primary-TU PDB contribution behind the shared ZunTimer probe context; current receipts; no fields; zero byte differences.
 0x00407EB0,AnmHelpers::StopVmInterrupt1,16,exact,100.00,ow13-stop-vm-interrupt1,linked-pe cold replay exact match (16B)
-0x00407EC0,th128::EnemyWorldAnimationResource::Create,228,exact,100.00,enemy-world-animation-create,"VC10 RTM /GL cold reciprocal CardEffect caller link; complete 228-byte primary PDB contribution with all 14 fields replayed and zero byte differences."
+0x00407EC0,th128::EnemyWorldAnimationResource::Create,228,exact,100.00,enemy-world-animation-create,VC10 RTM /GL cold reciprocal CardEffect caller link; complete 228-byte primary PDB contribution with all 14 fields replayed and zero byte differences.
 0x00407FB0,BulletItemMini::ResetTimersAndClearFlag0,165,exact,100.00,bullet-item-reset-timers,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408060,BulletSub380::Reset,33,exact,100.00,bullet-sub380-reset,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x00408090,BulletManagerMini::GetAnm,12,exact,100.00,bullet-mgr-get-anm,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -1061,7 +1061,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00436EA0,th128::Ow19PairCalc,7,exact,100.00,pause-menu-frame-callback,Cold VC10 RTM /GL replay of the complete 7-byte calc adapter and its REL32 to the real pause frame dispatcher.
 0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
-0x00437050,th128::Ow4EndReplayPlayback,342,exact,100.00,gui-dialog-replay-end,"Cold pinned VC10 RTM /GL replay; complete 342-byte primary-TU PDB contribution and all 24 reviewed fields match with zero differences."
+0x00437050,th128::Ow4EndReplayPlayback,342,exact,100.00,gui-dialog-replay-end,Cold pinned VC10 RTM /GL replay; complete 342-byte primary-TU PDB contribution and all 24 reviewed fields match with zero differences.
 0x004371B0,PauseMenu::Resume,116,exact,100.00,ow9-pause-menu-resume,linked-pe cold replay exact match (116B)
 0x00438170,th128::BeginDialogueResultScreen,338,exact,100.00,gui-dialog-result-screen,Cold pinned VC10 RTM /GL replay matches the complete 338-byte primary contribution and all 25 fields with zero differences.
 0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)
@@ -1181,6 +1181,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004414E0,ReplayManager::DrawSlowRate,190,exact,100.00,ow5-replay-draw-slow-rate,linked-pe cold replay exact match (190B)
 0x004415A0,th128::Ow2StampReplayStage,126,exact,100.00,ow2-stamp-replay-stage,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00441E20,RibReplayMgr::LoadReplay,494,exact,100.00,rib-replay-load,Cold pinned VC10 RTM /GL canonical replay; complete 494B primary PDB contribution and all 7 DIR32/18 REL32 fields; zero differences. Whole 10B path format checked. Real same-entry file API binding preserves RET 12 and stack frame naturally. Six existing provider bodies retain complete zero-difference diagnostics.
+0x00442010,RibCalc0,7,exact,100.00,replay-record-frame-callback,Two cold VC10 RTM /GL linked-PE comparisons in the actual replay initializer/recorder/provider graph cover all seven PDB-owned bytes and the one REL32 field with zero differences.
 0x00442020,th128::Ow4ReplayManager::OnTick,10,exact,100.00,ow4-replay-on-tick,Cold VC10 RTM /GL linked-PE comparison in the PlaybackFrame context; complete 10B member adapter and its REL32 replayed with zero differences; PlaybackFrame stays exact
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,ItemManager::OnTickGate,26,exact,100.00,tw1-item-mgr-tick-gate,linked-pe-exact
@@ -1700,8 +1701,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00466E60,AnmVm::RegisterUiVmAtTail,124,exact,100.00,anm-vm-register-ui-tail,Cold VC10 RTM /GL linked-PE replay; complete 124-byte primary-TU contribution and g_AnmManager DIR32 at +5; zero differences.
 0x00466EE0,AnmVm::RegisterUiVmAtHead,119,exact,100.00,anm-vm-register-ui-head,Cold VC10 RTM /GL linked-PE replay; complete 119-byte primary-TU contribution and g_AnmManager DIR32 at +5; zero differences.
 0x00466F60,AnmManager::CleanupVm,323,exact,100.00,anm-manager-cleanup-vm,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 323-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
-0x004670B0,AnmResource::CreateVmByScript,364,exact,100.00,anm-resource-create-vm,"Cold pinned VC10 RTM /GL complete 364-byte primary-TU contribution and all 18 reviewed address fields; zero differences. UI and world release exits are distinct in source."
-0x00467220,AnmResource::SpawnChildVm,266,exact,100.00,anm-vm-spawn-child,"Cold pinned VC10 RTM /GL replay; complete 266-byte primary-TU PDB contribution and all 14 reviewed linked fields agree with zero differences."
+0x004670B0,AnmResource::CreateVmByScript,364,exact,100.00,anm-resource-create-vm,Cold pinned VC10 RTM /GL complete 364-byte primary-TU contribution and all 18 reviewed address fields; zero differences. UI and world release exits are distinct in source.
+0x00467220,AnmResource::SpawnChildVm,266,exact,100.00,anm-vm-spawn-child,Cold pinned VC10 RTM /GL replay; complete 266-byte primary-TU PDB contribution and all 14 reviewed linked fields agree with zero differences.
 0x00467330,AnmResource::SpawnChildVmAtPosition,230,exact,100.00,anm-vm-spawn-child-at-position,"Cold pinned VC10 /GL /Ob1 /Oy- linked-PE replay; complete 230-byte primary-TU PDB contribution, all 11 reviewed address fields with symbol identities and member addends replay exactly; zero byte differences."
 0x00467420,AnmManager::GetVmById,89,exact,100.00,anm-manager-get-vm-by-id,"Cold pinned VC10 /GL /Ob1 /Oy- linked-PE replay of the native AnmId member; complete 89-byte primary-TU PDB contribution, no address fields, zero byte differences. Replaces the obsolete target-ABI shim unit without extra exact credit."
 0x00467480,AnmManager::StopVmById,103,exact,100.00,anm-manager-stop-vm-by-id,"Cold pinned VC10 /GL /Ob1 /Oy- linked-PE replay; complete 103-byte primary-TU PDB contribution, both reviewed address fields including the native GetVmById call replay exactly; zero byte differences."

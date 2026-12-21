@@ -52,7 +52,9 @@ __declspec(noinline) int RibReplayMgr::LoadReplay(const char *filename) {
     return mode - 1;
 }
 
+#ifndef TH128_REAL_REPLAY_RECORDING
 __declspec(noinline) int __fastcall RibCalc0(void *arg) { return (int)arg + 1; }
+#endif
 __declspec(noinline) int __fastcall RibCalc1(void *arg) { return (int)arg + 2; }
 __declspec(noinline) int __fastcall RibCalc2(void *arg) { return (int)arg + 3; }
 __declspec(noinline) int __fastcall RibDraw(void *arg) { return (int)arg + 4; }
@@ -146,7 +148,9 @@ extern "C" int __stdcall ReplayInitBatchProbe(RibReplayMgr *mgr, RibPlayerData *
         mgr->ResetStageBlocks(mode);
         mgr->AllocStageBlock(mode);
         mgr->LoadReplay(filename);
+#ifndef TH128_REAL_REPLAY_RECORDING
         chain->CreateAndRegisterCalc(&RibCalc0, pd, mode);
+#endif
         chain->CreateAndRegisterDraw(&RibCalc2, pd, mode + 1);
     }
     return mgr->Initialize(filename, mode) + g_RibSink;

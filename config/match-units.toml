@@ -47477,3 +47477,19 @@ linkages = [
   { offset = 0x2cf, type = "REL32", symbol = "?SoundDebugLog@@YAXPBDZZ", target = 0x4591a0 },
   { offset = 0x2e0, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
 ]
+
+[units.replay-record-frame-callback]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordingCallback.cpp"
+support_sources = ["src/ReplayRecording.cpp", "src/ReplayInitBatch.cpp", "probes/replay-init-batch-context.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerReplayHelpers.cpp", "src/CleanBatchB.cpp"]
+support_profiles = { "probes/replay-init-batch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/DTH128_REAL_REPLAY_RECORDING"] }
+output_dir = "build/match-linked/ReplayRecordFrameCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ReplayInitBatchProbe@20"
+functions = ["RibCalc0"]
+symbol = "?RibCalc0@@YIHPAX@Z"
+target_address = 0x00442010
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?RecordFrame@RibReplayMgr@@QAEHXZ", target = 0x004411D0 },
+]
