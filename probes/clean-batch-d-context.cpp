@@ -60,8 +60,10 @@ __declspec(noinline) int __fastcall CbdCb4438f0(void *arg) { return (int)arg + 5
 __declspec(noinline) int __fastcall CbdCb443900(void *arg) { return (int)arg + 6; }
 __declspec(noinline) int __fastcall CbdCb444c90(void *arg) { return (int)arg + 7; }
 __declspec(noinline) int __fastcall CbdCb444ca0(void *arg) { return (int)arg + 8; }
+#ifndef TH128_REAL_ITEM_MANAGER_CALLBACKS
 __declspec(noinline) int __fastcall CbdCb429360(void *arg) { return (int)arg + 9; }
 __declspec(noinline) int __fastcall CbdCb4293a0(void *arg) { return (int)arg + 10; }
+#endif
 
 __declspec(noinline) void __stdcall CbdBgmFillBuffer(CbdBgmPlayer *bgm) {
     CbdBgmPlayer *volatile *p = &bgm;

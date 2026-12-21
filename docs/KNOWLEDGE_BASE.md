@@ -41711,3 +41711,18 @@ control allowed the draw calls to disappear. The link with the real
 RTM. The candidate uses one running base where the native uses two;
 this and the comparison/copy scheduling remain open. Neither the item
 owner nor the separately reconstructed ANM renderer is exact in that link.
+
+The two native item callbacks are separate registered owners: calc
+`0x00429360..0x00429391` (address taken at `0x004283A5`, priority
+0x19), and draw `0x004293A0..0x004293BC` (address taken at
+`0x00428400`, priority 0x1C). Both receive the pool in ECX. The calc
+callback can return 1 on gameplay flags 1, 4 or 0x400; the draw callback
+checks only flag 4 and otherwise jumps into the renderer with EAX.
+The natural registration wrappers call the existing item hook methods.
+In a warm VC10 link using the actual registration, item calc, item draw
+and ANM draw implementations, the draw callback has **29/29 B** and no
+normalized instruction differences. Calc is **44/50 B**; the joined link
+changes the calc provider's incoming ABI and does not provide canonical
+proof for it. The registrar is **196/196 B**, with no normalized
+instruction differences. Keep the default probe isolation and do not
+count either callback as exact until a scoped canonical proof is recorded.
