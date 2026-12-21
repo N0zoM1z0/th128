@@ -18736,6 +18736,24 @@ writes; all thirteen linked peers retain full normalized parity. The
 [Curve controls](../.analysis/scene-current/c26-curve-commands.log) ·
 [Radius controls](../.analysis/scene-current/c26-mesh-radius.log).
 
+The alignment gap survives the real scene-owner registration, Calc's own
+registered compile profile, and placing the two real bodies in one TU.
+Removing the redundant `noinline` declaration is also byte-neutral. Each
+control preserves the complete interpreter and Calc, so none explains the
+missing local alignment. [Initialization control](../.analysis/scene-current/c26-real-scene-registration.log) ·
+[TU controls](../.analysis/scene-current/c26-scene-ownership.log) ·
+[Calc donor](../.analysis/scene-current/c26-scene-calc-donor.log).
+
+Outlining the real fog multiply body separately while retaining the real
+packer leaves both the interpreter and scene-linked Step unchanged. The
+multiply is **65/67 B** there: ECX is both result pointer and packer receiver,
+whereas the target keeps the result in ESI and copies it to ECX. This is a
+linked-context difference, not a missing multiply body. The independent
+Step recipe still gives **735 B / 16 positioned fields / 16 ordinary
+differences**. First-channel and velocity-copy controls do not reduce that
+residual. [Multiply control](../.analysis/scene-current/c26-real-fog-multiply.log) ·
+[Standalone addition controls](../.analysis/scene-current/c26-fog-additions.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain
