@@ -41239,3 +41239,42 @@ two absolute fixes are a reversal of the rebased dialogue-clock x87 pair.
 The rejected-enemy post-test forms also lose the teardown field at
 `+0xC75`. Retain the current two walks and clock publication.
 [Complete delta](../.analysis/gui-dialog-fresh/c28-calc-current-delta.log).
+
+### Item Calc score paths stay merged; the popup's missing field is a VM factory
+
+JP 1.00a / VC10 RTM `/GL`. `IlItemMgrCalc` at `0x00428610` stays at
+**2,824 B / 111 fields / 41 positioned** when the white score arm exits
+separately, either arm publishes the score locally, or either arm borrows
+position earlier. The target has separate white and yellow calls to both
+`ShowNumericPopup` and `CardInfActions::AddScore`; none of the seven warm
+controls restores either call. A copied yellow remainder adds four bytes
+and drops to nine positions. Preserve the source and the yellow target's
+signed divide by 10 as an independent constraint.
+[Score path controls](../.analysis/item-calc-current/c30-score-merge.log).
+
+The related reward provider `CbmAddPower` (`0x00427260`, 152 B) reads its
+amount from the stack. All seven direct callers of `PopupNotifications::Show`
+(`0x00424B80`, 1,072 B) put kind in **EAX and on the stack**, use **EDI** for
+`this`, and supply the ordinary stack value. The target uses the stack kind
+again after deleting the old label in cases 7/8. Attested caller kinds are
+2, 3, 4, 7, 8 and 9; that does not by itself explain the target's ten-way
+unchecked entry or prove any source-level ABI change.
+[Power](../.analysis/item-calc-current/c30-power-full-attested.txt) ·
+[Show callers](../.analysis/item-calc-current/c30-popup-callers-attested.txt) ·
+[Show code](../.analysis/item-calc-current/c30-popup-code-attested.txt).
+
+The canonical Show owner is **1,020 B / 55 fields**. The missing identity
+is one `CreateVmByScript` call: the target's separator path has its own
+marker factory while cases 1 and 9 share the final label/marker tail.
+A separate case-9 marker or named factory results restores the full
+external identity multiset (**1,056 B / 56 fields**), but the 37 calls
+are out of order and only one field is positioned. Putting the two label
+scripts through one source-level `labelScript` loses the factory again.
+Named digit results do recover EBX as divisor and defer the ID read until
+after `IDIV` in both loops, but yield **1,012 B / 55 fields / zero positioned**
+in isolation. Range and mutable-kind controls still trade register kind
+for stack kind rather than recovering both. No source or ledger adopted.
+[Bindings](../.analysis/item-calc-current/c30-popup-bindings.log) ·
+[Named results and markers](../.analysis/item-calc-current/c30-popup-marker-followup.log) ·
+[Digit lifetimes](../.analysis/item-calc-current/c30-popup-digits.log) ·
+[Selector lanes](../.analysis/item-calc-current/c30-popup-context.log).
