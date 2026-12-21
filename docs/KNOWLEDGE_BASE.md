@@ -24650,6 +24650,28 @@ requires those shared consumers; it is not a full-game replay. No new exact
 credit is claimed while that replay is pending.
 
 
+### The item pool's found edge restores its receiver and three exits
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyDropPosition::CreateItem`
+(`0x004293D0`). Enter ordinary-item initialization directly from the
+vacant-slot test and return the one-past pointer on exhaustion. In the
+real CardEffect link, an explicit found label and an in-loop success arm
+both remove the unrolled scan, restoring the ECX receiver and all three
+`RET 12` exits (**945 → 832 B**, target **834 B**). Capturing only the
+origin or its component copies did not remove the original `RET 16`.
+
+Binding the special item's live `ZunTimer &age` also restores the order
+of the previous-tick and motion stores. After rebasing by -2 B, the
+special path from the register saves through its return agrees across
+**366 B / three fields**. The prologue remains two bytes short and the
+ordinary path is not exact. In CardEffect the expiry lane from the world
+factory call through the saved-successor test agrees at +11 B
+(**55 B / five fields**); other manager bytes and fields still change.
+No item source or exact ledger change was retained.
+[Real caller/ABI](../.analysis/freeze-manager-current/item-spawn-ordinary-found.log) ·
+[Special path comparison](../.analysis/freeze-manager-current/item-found-special-age-proof.log) ·
+[Expiry lane](../.analysis/freeze-manager-current/item-ordinary-found-expiry-lane.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
