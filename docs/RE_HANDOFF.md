@@ -50,13 +50,14 @@ An ordinary mismatch is expected at this frontier.
   and byte-neutral helper splits rule out treating all 66 bytes as one local
   scheduling issue. Compare the whole owner before retaining a source change.
 - `GdGuiCalc` (`gui-calc`, [src/GuiCalc.cpp](../src/GuiCalc.cpp)) is
-  **5,412/5,438 B, 85 emitted field identities, 51/87 positioned**. The
-  [live health view](KNOWLEDGE_BASE.md#a-live-enemy-health-pair-positions-the-fill-center)
-  matches the 102-byte center lane and preserves the three marker/distance
-  windows. A [live target slot](KNOWLEDGE_BASE.md#a-live-target-slot-moves-all-seven-ring-factory-calls-closer)
-  leaves the entire 291-byte factory window just one byte late, with
-  all seven call bindings correct on rebasing. The pre-clamp index
-  reload and both UI fallback manager reads remain unresolved. Start from
+  **5,412/5,438 B, 85 emitted field identities, 52/87 positioned**. The
+  [rejected-ring countdown](KNOWLEDGE_BASE.md#the-rejected-ring-counts-down-in-ebx-without-losing-either-clock-load)
+  restores EBX for the count and positions the dialogue teardown manager
+  load at `+0xC75`. Both slow-clock x87 load/add pairs still match after
+  rebasing. The 102-byte center and three marker/distance windows are
+  intact; the [291-byte factory sequence](KNOWLEDGE_BASE.md#a-live-target-slot-moves-all-seven-ring-factory-calls-closer)
+  still matches one byte late. The pre-clamp index reload and both UI
+  fallback manager reads remain unresolved. Start from
   `compare-linked-function.py --unit gui-calc`; replay changes with
   `gui-dialog-execute-script` and `gui-dialog-result-screen`.
 - The [result screen](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot),

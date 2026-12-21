@@ -94,7 +94,7 @@ __forceinline void AdvanceEmbeddedTimer(ZunTimer &timer) {
     float *speed = timer.gameSpeed;
     timer.previous = current;
     if (*speed > (double)0.99f && *speed < 1.01f) {
-        timer.current = current + 1;
+        timer.current = timer.previous + 1;
         timer.currentF = (float)(timer.currentF + 1.0);
     } else {
         const double currentSpeed = *speed;
@@ -287,7 +287,14 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     continue;
                 }
                 if (enemy->health.current >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
-                    ReleaseRing(gui, i);
+                    if (gui.rings[i].initialized) {
+                        AnmId *part = gui.rings[i].ids;
+                        int remaining = sizeof(gui.rings[i].ids) / sizeof(gui.rings[i].ids[0]);
+                        for (; remaining != 0; --remaining, ++part) {
+                            ReleaseCurrentVm(*part);
+                        }
+                        gui.rings[i].initialized = 0;
+                    }
                     continue;
                 }
 

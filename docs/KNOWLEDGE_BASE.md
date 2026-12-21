@@ -39696,6 +39696,34 @@ not a repair: it gives 5,454 B / 86 emitted fields / 34 positioned.
 [Paired relinks](../.analysis/gui-dialog-fresh/calc-related-whole-parity.log) ·
 [Isolated link](../.analysis/gui-dialog-fresh/calc-context-after-target-slot.log).
 
+#### The rejected ring counts down in EBX without losing either clock load
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `GdGuiCalc` (`0x004210B0`). Count the
+seven handles down only in the existing-but-rejected boss arm. Keep the
+indexed owner through the final clear: borrowing the projected `HealthRing`
+there exchanges the two outer spill homes and breaks the 88 B marker
+window. The indexed countdown keeps the target's EBX decrement and zero
+publication, although its handle cursor and both manager reloads remain
+unresolved. The dialogue teardown manager binding is now positioned at
+`+0xC75`. The dialogue clock conversion moves from nine bytes late to two.
+
+The cold body is **5,412/5,438 B / 85 fields / 52 of 87 positioned**.
+The whole comparison fixes 163 ordinary bytes and loses six outside the
+field-byte union, without losing any positioned fields. The four positioned
+center/marker/distance windows and the **291 B / seven-field** factory
+window at +1 B survive. Advancing from the just-published `previous` count
+restores both rebased x87 load/add pairs. Changing only the slow expression
+or adding a slot snapshot makes apparent absolute matches in the outer
+slow clock while reversing its two operands; neither is a repair.
+
+The result screen still cold-compares exact at **338 B / 25 fields**.
+Both reciprocal consumers retain complete normalized parity in verified
+warm relinks; the executor still has 74 ordinary differences.
+[Attested second release](../.analysis/gui-dialog-fresh/c21-second-release-attested.txt) ·
+[Cold comparison](../.analysis/gui-dialog-fresh/c21-gui-cold-proof.log) ·
+[Warm peers](../.analysis/gui-dialog-fresh/c21-gui-consumers.log) ·
+[Release controls](../.analysis/gui-dialog-fresh/c21-release-count-proof.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
