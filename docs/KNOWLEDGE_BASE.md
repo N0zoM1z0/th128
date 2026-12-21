@@ -18802,6 +18802,21 @@ extra local grows the owner to 2,972 B.
 [Cold proof](../.analysis/scene-current/c27-fog-command-cold.log) ·
 [Sampling controls](../.analysis/scene-current/c27-fog-command.log).
 
+### Three scalar zero stores recover the STD shake reset arm
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript`, command 12. Clearing
+camera offset components directly keeps one x87 zero live and eliminates
+the three stack homes and integer reloads of the temporary vector. The
+full **81 B** arm now agrees at **−108 B**: 76 B including the replayed
+`g_TimeScale` identity, followed by the verified jump to the common command
+advance. The incoming-aligned frame shrinks **0xB0 → 0xA8**, still not the
+target's local `0xA0`. The complete owner becomes **2,896/3,056 B** with
+all 88 identities and all 29 ordered calls; the earlier positioned
+interpolation call moves. The fog mode sample, scalar camera windows,
+linear/cubic loads and mesh rejection survive. Thirteen peers retain whole
+normalized parity in the affected cold link. No exact ledger change.
+[Cold proof](../.analysis/scene-current/c27-shake-command-cold.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain

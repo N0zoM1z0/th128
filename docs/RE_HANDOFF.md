@@ -73,13 +73,14 @@ An ordinary mismatch is expected at this frontier.
 ## STD scene interpreter: camera writes and mesh guard recovered
 
 `scene-script-execute` (`0x004055F0`, [source](../src/SceneScript.cpp))
-is **2,932/3,056 B / 88 fields**, with both owned tables and one positioned
-interpolation call. The
+is **2,896/3,056 B / 88 fields**, with both owned tables. The
 [scalar camera writes](KNOWLEDGE_BASE.md#scalar-std-camera-commands-restore-the-x87-vector-writes)
 match the rebased aim/up windows and first 21 B of position publication.
 The [real fog packer](KNOWLEDGE_BASE.md#the-real-fog-packer-lets-the-std-interpreter-reuse-the-fog-slot)
-shares the fog scratch. [Sampling fog mode before the first copy](KNOWLEDGE_BASE.md#a-live-command-sample-removes-the-fog-mode-reload-after-the-start-copy)
-further reduces the incoming-aligned frame to `0xB0` (target local `0xA0`).
+shares the fog scratch. The [fog mode sample](KNOWLEDGE_BASE.md#a-live-command-sample-removes-the-fog-mode-reload-after-the-start-copy)
+and [scalar shake reset](KNOWLEDGE_BASE.md#three-scalar-zero-stores-recover-the-std-shake-reset-arm)
+reduce the incoming-aligned frame to `0xA8` (target local `0xA0`). The
+81 B shake reset agrees after rebasing, including its jump destination.
 The [cubic samples and mesh guard](KNOWLEDGE_BASE.md#cubic-commands-sample-their-points-before-publishing-the-transition)
 recover the two command read phases and the live radius test before mesh
 allocation. [Ordinary transitions](KNOWLEDGE_BASE.md#ordinary-std-camera-transitions-sample-the-endpoint-before-publishing)

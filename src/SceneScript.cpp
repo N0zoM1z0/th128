@@ -200,8 +200,11 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
             }
             case 12:
                 script.motion.shakeMode = command.Operand<unsigned char>();
-                if (script.motion.shakeMode == 0)
-                    camera.offset = Zc2Vec3(0.0f, 0.0f, 0.0f);
+                if (script.motion.shakeMode == 0) {
+                    camera.offset.x = 0.0f;
+                    camera.offset.y = 0.0f;
+                    camera.offset.z = 0.0f;
+                }
                 StartSceneTimer(script.motion.shakeTimer);
                 break;
             case 13:
