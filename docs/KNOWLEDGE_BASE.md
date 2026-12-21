@@ -41311,7 +41311,7 @@ JP 1.00a / VC10 RTM `/GL`: `UpdateTitleMusicRoom` (`0x0044E9A0`, 2,480 B)
 reads player-zero `Ib1InputState` at `0x004DAFF8`, using `+0xC` for pressed
 and `+0x8` for repeated. Declaring two independent globals let LTCG keep
 pressed in BL across the first `MenuCursor::Move`. Using the existing input
-object restores the missing absolute read, so the maintained cold owner
+object restores the missing absolute read, so the input-only cold checkpoint
 has **2,356 B / all 87 field identities**, including all 40 ordered calls
 and the four owned destinations. Both direction test pairs reproduce the
 native loads and short-circuit branches after rebasing, except that each
@@ -41332,7 +41332,22 @@ frame instead of `AND ESP,-8` and `0x24`. It is not the maintained recipe.
 Named animation results and a post-test parser keep the 2,356 B extent;
 separate source reset paths move the full initialization reset before
 state 1 but grow the owner to 2,360 B. Do not treat these local changes
-as ownership or placement evidence. Next isolate the real open and motion
-call contexts or the aligned lifetimes.
+as ownership or placement evidence.
 [Context controls](../.analysis/title-music-current/input-vm.log) ·
 [Parser, factory and reset controls](../.analysis/title-music-current/phases.log).
+
+The real `BulletSweep.cpp` caller restores the **two pushed arguments**
+at both `Zc11InitBulletTimer` calls in the registration-rooted Music Room
+link, while retaining EDX for the live VM triplet, ECX for the requested
+triplet, and EAX for the VM. The Music Room candidate is **2,360/2,480 B**
+with all 87 identities and all 40 ordered calls. The helper goes from a
+specialized **207 B / four fields** to **230 B / seven positioned fields**,
+still with nine ordinary differences in this context. Its independent
+exact recipe does not change. The Music Room's `0x30` unaligned frame
+remains; adding the real Help page and `HelpInf` callers is whole-owner
+neutral and leaves the file-path input in EAX. The new recipe changes only
+the Music Room family. Next investigate the actual aligned scratch and the
+initial cursor/parser scheduling without losing these call lanes.
+[Motion context and complete delta](../.analysis/title-music-current/sweep-whole-parity.log) ·
+[Cold motion proof](../.analysis/title-music-current/cold-motion-proof.log) ·
+[Help context parity](../.analysis/title-music-current/help-parity.log).
