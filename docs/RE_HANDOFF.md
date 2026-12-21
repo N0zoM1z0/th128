@@ -70,20 +70,18 @@ An ordinary mismatch is expected at this frontier.
   Writer and formatter edits can affect title, ending, card, and GUI links,
   not just their primary recipes.
 
-## Title Music Room: early reset and warning path recovered
+## Title Music Room: all four switch destinations positioned
 
-`title-music-room-update` (`0x0044E9A0`) is **2,472/2,480 B** with all 87
-field identities and 40 ordered calls. The [aligned local
-frame](KNOWLEDGE_BASE.md#scoped-header-and-background-ids-restore-the-music-rooms-exact-local-frame)
-now matches `0x24`, but the header/background output homes and initial
-cursor clamp still differ. The [parser/reset and warning
-checkpoint](KNOWLEDGE_BASE.md#music-rooms-guarded-parser-and-warning-branch-recover-the-late-code-layout)
-recovers rebased windows, not an exact owner. Start with
-`compare-linked-function.py --unit title-music-room-update`. Preserve the
-frame and state-1/reveal/warning/exit windows while isolating the early
-cursor code and remaining spills. Changes to `src/TitleMusicRoom.cpp`
-also affect the exact title callback, help page, option labels, key labels
-and route refresh; replay those five along with the affected frontier.
+`title-music-room-update` (`0x0044E9A0`) has the full **2,480 B** extent,
+**60/87 fields positioned**, and 40 ordered calls. The [full-size comparison](KNOWLEDGE_BASE.md#the-full-size-music-room-control-positions-all-four-cases-not-the-whole-owner)
+positions state 1, state 3 and the full table, but strict replay rejects
+27 displaced fields (25 in initialization) and ordinary differences
+remain. Start with `compare-linked-function.py --unit title-music-room-update`.
+Preserve the `0x24` frame, reveal/exit windows and call lanes while isolating
+state-0 clamp/parser and state-2 scroll spills. Changes to
+`src/TitleMusicRoom.cpp` also affect the exact title callback, help page,
+option labels, key labels and route refresh; replay those five along with
+the affected frontier.
 
 ## STD scene interpreter: camera writes and mesh guard recovered
 

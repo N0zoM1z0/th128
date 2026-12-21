@@ -75,14 +75,20 @@ __forceinline void SlideTrackLabel(AnmVm *vm, const ZunVec3 &position)
         reinterpret_cast<const Zc11Float3 *>(&position), 4, 0);
 }
 
-__forceinline void SelectFirstTrack(MenuCursor &cursor)
+__forceinline void SelectTrack(MenuCursor &cursor, int index)
 {
-    if (cursor.count == 0)
-        cursor.value = 0;
-    else if (cursor.count < 1)
-        cursor.value = cursor.count - 1;
+    const int limit = cursor.count;
+    if (limit != 0)
+    {
+        if (index >= limit)
+            cursor.value = limit - 1;
+        else if (index < 0)
+            cursor.value = 0;
+        else
+            cursor.value = index;
+    }
     else
-        cursor.value = 0;
+        cursor.value = index;
 }
 
 __forceinline void ResetMusicRoomTimer(ZunTimer &timer)
@@ -123,8 +129,8 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
         if (title->timer.current == 1)
         {
             cursor = &title->cursor;
-            cursor->count = 6;
-            SelectFirstTrack(*cursor);
+            title->cursor.count = 6;
+            SelectTrack(*cursor, 0);
             if (title->header.id == 0)
             {
                 const AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
@@ -162,8 +168,8 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
                     }
                 } while (remaining > 0);
             }
-            cursor->count = count;
-            SelectFirstTrack(*cursor);
+            title->cursor.count = count;
+            SelectTrack(*cursor, 0);
             title->firstVisible = 0;
             title->trackCount = count;
             for (int i = 0; i < 8; ++i)
@@ -258,7 +264,7 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
                 if (i == cursor->value)
                     position.x = (float)(position.x + 4.0);
                 position.y = (float)(position.y + 20.0);
-                SetTrackLabelInterrupt(vm, (short)(2 + (i != cursor->value)));
+                SetTrackLabelInterrupt(vm, i == cursor->value ? 2 : 3);
             }
             if (title->nextComment >= 8)
                 title->confirmUnheard = 0;

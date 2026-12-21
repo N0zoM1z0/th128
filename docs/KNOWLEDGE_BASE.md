@@ -41519,23 +41519,24 @@ not recover the frame.
 
 ### The full-size Music Room control positions all four cases, not the whole owner
 
-A warm control keeps the `0x24` frame, writes both counts through the title
-view, and clamps selection zero against the live count through the cursor
-view. Expressing the scroll-loop interrupt as the choice of 2 or 3 then
-positions every case destination. The private owner at **2,480 B** has
-**60/87 fields positioned** and all 40 calls in order. The complete
-**216 B / six-field** state 1, **87 B / six-field** state 3 including its
-physical tail, and **16 B four-DWORD table** agree in place. Strict replay
-still rejects the field map. Of the 27 displaced fields, 25 are in
-initialization and two are in state 2. State 2 also has 66 ordinary
-byte differences outside both field maps. Preserve the exact windows
-when isolating the original clamp, file-open inputs and scroll spills.
+Write both counts through the title view and clamp selection zero against
+the live count through the cursor view. Expressing the scroll-loop interrupt
+as a choice of 2 or 3 then positions every case destination without changing
+the `0x24` frame. The canonical cold owner is now **2,480 B**, with
+**60/87 fields positioned** and all 40 calls in order. Only the 13 state-0
+calls are displaced. The complete **216 B / six-field** state 1,
+**87 B / six-field** state 3 including its physical tail, and **16 B
+four-DWORD table** agree in place. Strict replay still rejects the field map.
+Of the 27 displaced fields, 25 are in initialization and two are state-2
+float literals. State 2 has 66 ordinary differences outside both field maps.
+Preserve the exact windows when isolating the clamp, file-open inputs and
+scroll spills.
 
 Keeping the old scroll interrupt expression places states 0–2 but leaves
 state 3 one byte late. Moving the interrupt change into the first-label
-loop instead moves states 1 and 2 one byte early. The full-size control
-passes five exact consumers in warm links but is not maintained and has
-not been cold-replayed. The canonical owner remains 2,472 B.
-[Whole diagnostic](../.analysis/title-music-current/c33-balance-proof.log) ·
+loop instead moves states 1 and 2 one byte early. Cold and warm reproduce
+the complete active candidate; its five exact consumers pass scoped cold.
+[Cold comparison](../.analysis/title-music-current/c34-full-cold-proof.log) ·
+[Call shifts](../.analysis/title-music-current/c34-call-shifts.log) ·
 [Destination controls](../.analysis/title-music-current/c33-destination-balance.log) ·
-[Warm consumers](../.analysis/title-music-current/c33-balance-peers-warm.log).
+[Peer replay](../.analysis/title-music-current/c34-full-exact-peers.log).
