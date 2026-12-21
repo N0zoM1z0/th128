@@ -1,10 +1,7 @@
 #include "ChainCallbackAdapters.hpp"
+#include "SptTest.hpp"
 
 namespace th128 {
-struct ScoreRecordView
-{
-    int Update();                                      // 0x004446D0
-};
 int __stdcall DrawSoundTestPanel(void *panel);         // 0x00443CB0
 void DrawScoreRecordList();                            // 0x00444520
 void DrawTitleMode11();                                // 0x0044B3E0

@@ -37893,23 +37893,29 @@ change canonical inputs or resolve the alignment at the main runner's call edge.
 
 ### The Spt Test update is a real ECL scheduler caller
 
-JP 1.00a target: `Run` has one direct call at `0x0046FE52` in
-`RunAllContexts`; the scheduler has six direct call sites. The site at
-`0x00444714` belongs to the **937 B** update at `0x004446D0`. It reads the
-same state, file cursor and ECL resource entries as `AlignedScriptTest::Draw`.
-The update enumerates local `.ecl` files, handles selection and loading,
-and in state 4 passes `1.0f` to the scheduler with the VM from `+0x2DC`.
-The target prologue has `AND ESP,-8`; a new caller in a real link is a
-hypothesis to test, not proof that `Run` will align locally. No update
-body or exact recipe is maintained yet.
+JP 1.00a / VC10 RTM `/GL`: `spt-test-update` at `0x004446D0` is **exact,
+937 B / 41 fields**. Fully inlining the pressed/repeated byte tests and
+using the [three-leaf clamp](#the-inlined-menu-cursor-clamp-keeps-three-leaves-in-ternary-form)
+recover the 907 B candidate. Keep the chosen subroutine name as a local
+before calling the resource factory: nesting the name lookup directly in
+the factory expression rotates the later scratch registers and shifts the
+second wildcard field, even though the size stays 937 B.
 
-`CbdCb444c90` already matches the tail call to this address. Its source
-uses the legacy `ScoreRecordView` name; do not mistake that name for the
-logic or rename the symbol without replaying the corresponding recipe.
-This is distinct from `DebugMenu::Update` at `0x004113D0`, which has a
-larger state object and starts an enemy rather than running this VM.
-[Call-site inventory](../.analysis/ecl-current/run-and-scheduler-xrefs-17.txt) ·
-[Update instructions](../.analysis/ecl-current/late-scheduler-caller-4446d0-disasm.txt).
+`CbdCb444c90` tail-calls this update under the legacy `ScoreRecordView`
+symbol. It shares the draw view's fields, enumerates local `.ecl` files,
+starts the loader worker, and in state 4 reads the VM at `+0x2DC` and
+calls `RunAllContexts(1.0f)` at `0x00444714`. This is not
+`DebugMenu::Update` at `0x004113D0`. The loader body at `0x00444520` is
+still unaccepted. The sixth scheduler call is now maintained, but adding
+this locally aligned caller does **not** realign `Run`: its body is still
+7,141 B, and the scheduler in this link is 155/163 B.
+
+[Call sites](../.analysis/ecl-current/run-and-scheduler-xrefs-17.txt) ·
+[Update instructions](../.analysis/ecl-current/late-scheduler-caller-4446d0-disasm.txt) ·
+[Cold 41-field replay](../.analysis/ecl-current/spt-test-cold-strict.json) ·
+[Runner comparison, including all 180 field identities](../.analysis/ecl-current/spt-test-scheduler-cold.log) ·
+[Cold exact adapter consumers](../.analysis/ecl-current/spt-test-affected-exact.log) ·
+[Unchanged title frontier bodies and field identities](../.analysis/ecl-current/spt-test-title-parity.log).
 
 ### Two spawn arms differed only in the tagged-pop SIB byte
 

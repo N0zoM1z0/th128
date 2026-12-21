@@ -94,12 +94,13 @@ recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-
 The [visit-packet and detached-link control](KNOWLEDGE_BASE.md#a-scheduler-visit-packet-and-detached-links-recover-all-three-call-positions)
 puts `RunAllContexts` at **163 B / three positioned fields / 15 ordinary
 differences** in the real EnemyActor link. It does not fix alignment in the
-registered runner context. The target has a sixth scheduler call at
-`0x00444714` in the unimplemented **937 B Spt Test update** (`0x004446D0`).
-That identifies a real caller to recover, not proof that adding it will fix
-alignment; its own target prologue aligns ESP. The old `ScoreRecordView`
-name on the exact `CbdCb444c90` adapter is a legacy symbol, not the callee's
-role. See [caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-is-a-real-ecl-scheduler-caller).
+registered runner context. The sixth scheduler call at `0x00444714` is now
+maintained in the exact **937 B / 41-field Spt Test update** (`0x004446D0`,
+[`src/SptTest.cpp`](../src/SptTest.cpp)). The locally aligned caller leaves
+`Run` at 7,141 B and emits a 155 B scheduler in its own link. The
+`ScoreRecordView` symbol is retained for the exact `CbdCb444c90` adapter.
+The worker body at `0x00444520` is still open. See
+[caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-is-a-real-ecl-scheduler-caller).
 
 ## CardEffect Update: positioned stamp prefix, cursor latch open
 

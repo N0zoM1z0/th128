@@ -1391,6 +1391,7 @@ th128::ScoreRecordListDraw,0x00444510,function
 TaStaffMgr::Create,0x00444640,function
 TaStaffMgr::DestroySelf,0x00444690,function
 TaStaffMgr::DestroyPtr,0x004446B0,function
+th128::ScoreRecordView::Update,0x004446D0,function
 th128::AlignedScriptTest::Draw,0x00444A80,function
 CbdCb444c90,0x00444C90,function
 th128::AlignedScriptTest::DrawHook,0x00444CA0,function

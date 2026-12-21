@@ -1486,7 +1486,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444640,0x00444683,reviewed,high,TaStaffMgr_Create-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,0x004446A1,reviewed,high,TaStaffMgr_DestroySelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,0x004446C1,reviewed,high,TaStaffMgr_DestroyPtr-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
-0x004446D0,0x00444A78,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x004446D0..0x00444A78 (937 bytes) ends with ret; then padding-then-start 0x00444A80
+0x004446D0,0x00444A78,reviewed,high,spt-test-update-boundary,Complete 937-byte owner through its aligned-frame epilogue and RET; incoming tail jump from CbdCb444c90; no interior public entry.
 0x00444A80,0x00444C83,reviewed,high,aligned-script-test-draw-boundary,target-exact
 0x00444C90,0x00444C94,reviewed,high,chain-adapter-cbd-444c90-boundary,Complete 5B owner; address taken by CbdReg444240
 0x00444CA0,0x00444CA9,reviewed,high,aligned-script-test-draw-hook-boundary,target-exact
