@@ -31651,6 +31651,15 @@ does not repair StageClear's `0x5C` versus `0x58` frame. Keep it private.
 [Replay-layout controls](../.analysis/pause-result-current/result-list-layout.log) ·
 [Destructor context](../.analysis/pause-result-current/destructor-context.log).
 
+Use literal `0`/`1` branches for the result-menu stage selection, as in
+pause Tick. The compiler retains one shared call and both **49 B /
+two-field** eligibility windows now agree after rebasing (GameOver at
+-38 B, StageClear at -18 B). Closing the 25-slot listing loop with
+`i <= 25` after advancing the slot restores its native final comparison
+and branch distance. Neither change moves a positioned field or changes
+an owner extent. Both cold frontiers remain unresolved, and the frame
+callback stays exact. [Cold proof](../.analysis/pause-result-current/eligibility-cold-proof.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

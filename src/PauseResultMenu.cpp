@@ -157,10 +157,13 @@ void PauseResultMenu::TickGameOver()
                 cursor.wraps = 1;
                 Select(cursor, 0);
                 ReplayManagerView **slot = replaySlots;
-                for (int i = 1; i < 26; ++i, ++slot) {
+                int i = 1;
+                do {
                     sprintf(filename, "th128_%.2d.rpy", i);
                     *slot = LoadReplaySlot(filename);
-                }
+                    ++i;
+                    ++slot;
+                } while (i <= 25);
                 break;
             }
             case 3:
@@ -194,7 +197,10 @@ void PauseResultMenu::TickGameOver()
             Select(nameCursor, 0);
             nameCursor.count = 0x5B;
             nameCursor.wraps = 1;
-            Ow2StampReplayStage(replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0);
+            if (replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0)
+                Ow2StampReplayStage(1);
+            else
+                Ow2StampReplayStage(0);
             strcpy(replayName.text, g_Ow3ScoreFile->defaultName);
             nameLength = 0;
             if (strcmp(replayName.text, "        ") != 0)
@@ -459,10 +465,13 @@ void PauseResultMenu::TickStageClear()
                 cursor.wraps = 1;
                 SelectResultCursor(cursor, 0);
                 ReplayManagerView **slot = replaySlots;
-                for (int i = 1; i < 26; ++i, ++slot) {
+                int i = 1;
+                do {
                     sprintf(filename, "th128_%.2d.rpy", i);
                     *slot = LoadReplaySlot(filename);
-                }
+                    ++i;
+                    ++slot;
+                } while (i <= 25);
                 break;
             }
             }
@@ -490,7 +499,10 @@ void PauseResultMenu::TickStageClear()
             SelectResultCursor(nameCursor, 0);
             nameCursor.count = 0x5B;
             nameCursor.wraps = 1;
-            Ow2StampReplayStage(replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0);
+            if (replayClearEligible != 0 && (g_RibGameState.flags & 0x10U) == 0)
+                Ow2StampReplayStage(1);
+            else
+                Ow2StampReplayStage(0);
             strcpy(replayName.text, g_Ow3ScoreFile->defaultName);
             nameLength = 0;
             if (strcmp(replayName.text, "        ") != 0)
