@@ -162,11 +162,13 @@ output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
 ## Pause Tick: early cursor states positioned
 
-`pause-menu-tick` (`0x00437230`) is **3,564/3,572 B**, all **180** fields
-and **52 positioned** after the [three-leaf clamp](KNOWLEDGE_BASE.md#the-three-leaf-cursor-clamp-positions-the-early-pause-states).
-The early VM stops and cookie exits align; the nine child-result slots
-and `0x74` target frame are still unresolved. Cold-replay only Tick and
-the reciprocal `pause-menu-frame-callback` on local Tick changes.
+`pause-menu-tick` (`0x00437230`) is **3,572/3,572 B**, all **180** fields,
+**54 positioned**. The [native callee context and separate child outputs](KNOWLEDGE_BASE.md#native-child-results-and-callees-restore-the-pause-tick-frame-and-tail)
+restore the `0x74` frame, all nine child slots, and both table coordinates.
+State 1 and the 332 B help/cleanup tail agree in place. The next gap is
+menu-choice/confirmation routing; nine table destinations still differ.
+On local Tick changes, replay Tick and check the exact reciprocal
+`pause-menu-frame-callback`.
 
 ## ANM Update: exact
 

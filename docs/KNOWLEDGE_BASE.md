@@ -31396,6 +31396,33 @@ alone for now. [Cold proof](../.analysis/pause-current/clamp-cold-proof.log) ·
 [Clamp controls](../.analysis/pause-current/cursor-phase.log) ·
 [Name cursor controls](../.analysis/pause-current/name-cursor.log).
 
+### Native child results and callees restore the Pause Tick frame and tail
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `PauseMenuUpdate::Tick` (`0x00437230`):
+keep the nine child outputs distinct in the caller, the real ANM timer
+setter, and the `/EHsc` profile from the accepted replay-manager release
+recipe. Distinct locals alone give a `0x70` frame and put every child ID
+four bytes above its target slot. The release profile restores its ESI
+argument, frees the menu's long-lived EDI receiver, and restores the
+extra state-9 spill as well as all nine result slots in the `0x74` frame.
+The timer setter keeps the native EAX timer and stack value. Use a sampled
+cursor selection and explicit branches for the name-grid wrap; VC10 then
+uses both signed reciprocal-divide sequences instead of `idiv` and
+branchless delta selection.
+
+The cold owner now occupies **3,572/3,572 B** with all **180** identities
+and **54 positioned** (34 newly positioned, 32 shifted). Both table
+operands and all 17 slots are positioned; eight destinations agree.
+The **144 B / three-field** state-1 arm at `+0x2C` and the **332 B /
+23-field** help/cleanup tail at `+0xC64` have zero ordinary differences
+at their target coordinates. The two horizontal name-grid calls are one
+byte early. Strict comparison still rejects the whole field list, not
+extent. The reciprocal cold frame link is unchanged across the complete
+open/dispatch bodies and exact 7 B callback.
+[Cold proof](../.analysis/pause-current/native-shape-cold-proof.log) ·
+[Child-result controls](../.analysis/pause-current/child-action-results.log) ·
+[Provider controls](../.analysis/pause-current/native-provider-combined.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

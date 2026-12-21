@@ -36,8 +36,7 @@ __forceinline void ClampCursor(MenuCursor &cursor, int selection) {
         cursor.value = selection;
 }
 
-__forceinline void StopMenuChild(AnmId &root, int script) {
-    AnmId child;
+__forceinline void StopMenuChild(AnmId &root, int script, AnmId &child) {
     const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &root, script);
     g_AnmManager->StopVmById(*reinterpret_cast<const AnmId *>(id), 6);
 }
@@ -45,6 +44,15 @@ __forceinline void StopMenuChild(AnmId &root, int script) {
 
 void PauseMenuUpdate::Tick() {
     char filename[64];
+    AnmId retryChild;
+    AnmId saveChild;
+    AnmId helpChild;
+    AnmId quitChild;
+    AnmId quitHotkeyChild;
+    AnmId retryHotkeyChild;
+    AnmId confirmChild;
+    AnmId rejectChild;
+    AnmId cancelChild;
     switch (state) {
     case 1:
         if (stateTimer.current >= 10) {
@@ -99,19 +107,19 @@ void PauseMenuUpdate::Tick() {
                 state = 4;
                 break;
             case 1:
-                StopMenuChild(menuVm, 0x58);
+                StopMenuChild(menuVm, 0x58, retryChild);
                 state = (g_Ow9Gameplay->isReplay != 0) ? 4 : 5;
                 break;
             case 2:
-                StopMenuChild(menuVm, 0x59);
+                StopMenuChild(menuVm, 0x59, saveChild);
                 state = 7;
                 break;
             case 3:
-                StopMenuChild(menuVm, 0x79);
+                StopMenuChild(menuVm, 0x79, helpChild);
                 state = 12;
                 break;
             case 4:
-                StopMenuChild(menuVm, 0x5a);
+                StopMenuChild(menuVm, 0x5a, quitChild);
                 state = 5;
                 state = (g_Ow9Gameplay->isReplay != 0) ? 4 : 5;
                 break;
@@ -120,7 +128,7 @@ void PauseMenuUpdate::Tick() {
         }
         if (isGameOver == 0 && (g_PauseInputPressed & 0x200000)) {
             g_SoundManager.PlaySfx(7);
-            StopMenuChild(menuVm, 0x5a);
+            StopMenuChild(menuVm, 0x5a, quitHotkeyChild);
             state = 4;
             SetUpdateTimerCurrent(&stateTimer, 0);
             ClampCursor(cursor, 4);
@@ -128,7 +136,7 @@ void PauseMenuUpdate::Tick() {
         }
         if (g_PauseInputPressed & 0x10000) {
             g_SoundManager.PlaySfx(7);
-            StopMenuChild(menuVm, 0x58);
+            StopMenuChild(menuVm, 0x58, retryHotkeyChild);
             state = 4;
             SetUpdateTimerCurrent(&stateTimer, 0);
             ClampCursor(cursor, 1);
@@ -166,12 +174,12 @@ void PauseMenuUpdate::Tick() {
                 if (g_PauseInputPressed & kPauseConfirm) {
                     switch (cursor.value) {
                     case 0:
-                        StopMenuChild(menuVm, 0x61);
+                        StopMenuChild(menuVm, 0x61, confirmChild);
                         state = (state == 7) ? 8 : 6;
                         g_SoundManager.PlaySfx(7);
                         break;
                     case 1:
-                        StopMenuChild(menuVm, 0x62);
+                        StopMenuChild(menuVm, 0x62, rejectChild);
                         state = 6;
                         g_SoundManager.PlaySfx(9);
                         break;
@@ -186,7 +194,7 @@ void PauseMenuUpdate::Tick() {
                         g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 15));
                         break;
                     case 1:
-                        StopMenuChild(menuVm, 0x62);
+                        StopMenuChild(menuVm, 0x62, cancelChild);
                         state = 6;
                         SetUpdateTimerCurrent(&stateTimer, 0);
                         break;
@@ -264,10 +272,18 @@ void PauseMenuUpdate::Tick() {
                 nameCursor.Move(13);
             }
             if (PauseDirectionPressed(0x40)) {
-                nameCursor.Move((nameCursor.value % 13 == 0) ? 12 : -1);
+                const int selected = nameCursor.value;
+                if (selected % 13 != 0)
+                    nameCursor.Move(-1);
+                else
+                    nameCursor.Move(12);
             }
             if (PauseDirectionPressed(0x80)) {
-                nameCursor.Move((nameCursor.value % 13 == 12) ? -12 : 1);
+                const int selected = nameCursor.value;
+                if (selected % 13 != 12)
+                    nameCursor.Move(1);
+                else
+                    nameCursor.Move(-12);
             }
             if (nameCursor.previous != nameCursor.value) {
                 g_SoundManager.PlaySfx(10);
