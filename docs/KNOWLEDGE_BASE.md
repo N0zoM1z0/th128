@@ -38998,9 +38998,10 @@ window. None is retained.
 
 JP 1.00a / VC10 RTM `/GL`, `GdGuiCalc` (`0x004210B0`). Keep the ring's
 ratio destination by reference while publishing the current health as
-before. This moves the constant and first three factory fields from three
-bytes late to two, and the four marker factory fields to one byte late.
-The cold body stays **5,412/5,438 B / 85 fields / 51 of 87 positioned**.
+before. The constant and all seven factory fields move from three bytes
+late to one. The complete factory sequence `+0x45B..+0x57E` matches at
+that one-byte rebase, including the seven calls. The cold body stays
+**5,412/5,438 B / 85 fields / 51 of 87 positioned**.
 Outside the union of field bytes, 45 ordinary mismatches are fixed and
 four introduced. All four exact center/marker/distance windows survive.
 The result screen remains exact; the executor's 74 differences and its
@@ -39014,8 +39015,31 @@ embedded timer to cast the published member appears to fix four bytes
 at absolute offsets, but rebasing the final slow path shows it changes
 both x87 operands away from the target. Keep the previous timer.
 [Cold owner and peer proof](../.analysis/gui-dialog-fresh/calc-target-slot-proof.log) ·
+[291-byte rebased proof](../.analysis/gui-dialog-fresh/calc-factory-rebase-proof.log) ·
 [Release and indicator controls](../.analysis/gui-dialog-fresh/calc-bound-threshold-proof.log) ·
 [Ratio controls](../.analysis/gui-dialog-fresh/calc-health-ratio-proof.log).
+
+A binary32 ratio bound through the first clamp emits the target's
+`FSTP`/`FLD` temporary, `FST` publication and both clamps: **86 B / one
+field**, three bytes late. It keeps the pre-clamp index reload and
+regresses other bytes; keep the maintained version, whose factory
+window is only one byte late. A byte-identical C2 relink shows the
+incoming index load (`+0x2BB`) and the successful-arm reload (`+0x3E7`)
+as distinct allocator values. The first admits ECX but ties with EAX;
+this is not evidence that an EAX choice alone caused the reload. Scoping
+the row before the null gate removes that particular reload but moves
+the calculation and reduces placement to 28/87. An inline row owner or
+a split dialogue release does not address this lifetime.
+[Whole-owner gate and ratio controls](../.analysis/gui-dialog-fresh/calc-index-round-gate-proof.log) ·
+[C2 values](../.analysis/gui-dialog-fresh/calc-live-index-c2-values.log) ·
+[Trace parity](../.analysis/gui-dialog-fresh/calc-live-index-c2-parity.log).
+
+Direct value reads replacing one, both text sites, or all three
+`ReadDialogManager` calls leave both the complete Calc and executor
+owners unchanged in the current link. Omitting the executor is still
+not a repair: it gives 5,454 B / 86 emitted fields / 34 positioned.
+[Paired relinks](../.analysis/gui-dialog-fresh/calc-related-whole-parity.log) ·
+[Isolated link](../.analysis/gui-dialog-fresh/calc-context-after-target-slot.log).
 
 ### Separate result helpers let final flow retain the early replay call
 

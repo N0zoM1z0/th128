@@ -54,8 +54,9 @@ An ordinary mismatch is expected at this frontier.
   [live health view](KNOWLEDGE_BASE.md#a-live-enemy-health-pair-positions-the-fill-center)
   matches the 102-byte center lane and preserves the three marker/distance
   windows. A [live target slot](KNOWLEDGE_BASE.md#a-live-target-slot-moves-all-seven-ring-factory-calls-closer)
-  brings all seven factory calls within 1–2 bytes of their target offsets.
-  Both release loops still miss the UI manager reload. Start from
+  leaves the entire 291-byte factory window just one byte late, with
+  all seven call bindings correct on rebasing. The pre-clamp index
+  reload and both UI fallback manager reads remain unresolved. Start from
   `compare-linked-function.py --unit gui-calc`; replay changes with
   `gui-dialog-execute-script` and `gui-dialog-result-screen`.
 - The [result screen](KNOWLEDGE_BASE.md#the-dialogue-result-screen-is-exact-with-a-resource-slot-snapshot),
