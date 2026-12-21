@@ -24752,6 +24752,33 @@ extra EAX-to-EDX copy for the second kind; the prologue and final return
 remain short. Keep this as a candidate, not an exact ledger entry.
 [Special packet byte and field comparison](../.analysis/freeze-manager-current/item-special-kind-pair-byte-proof.log).
 
+#### The ordinary found edge restores CardEffect's item-call ABI
+
+JP 1.00a / VC10 RTM `/GL`. Keep just the direct found edge in
+`src/EnemyItem.cpp`: the unused-slot check enters initialization, and a
+full ordinary pool still returns one past the pool. In the canonical
+item link the owner shrinks from **945 to 832 B** (target **834 B**),
+retains all 16 field identities, and now uses the original ECX receiver
+and three `RET 12` exits. The special timer and the private 830 B
+candidate's separate refinements were not adopted.
+
+This also restores `CardEffectCalcView::Update`'s ECX item receiver.
+The **55 B / five-field** expiry span `+0xA9A..+0xAD1` agrees after an
+11-byte rebase, including the call, `Clear`, and the successor test.
+The manager keeps its 4,540 B extent, 177 field identities, 42 positioned
+fields, and exact 339 B bullet grid. Eighteen fields beyond the item call
+shift one byte later; the rank-notice window remains exact on rebasing
+at +12 B instead of +11 B. This is an ABI recovery, not an exact owner.
+`FinishEnemyFrameDeath` likewise gains the ECX call; it still rematerializes
+the position, and the 375 B owner remains a frontier.
+
+All 14 previously exact affected comparisons pass in verified-input warm
+relinks. The item and the manager/polar, reciprocal pulse/world, and
+finish-death families were the only cold scope for this checkpoint.
+[Manager/primary cold proof](../.analysis/freeze-manager-current/item-expiry-cold-proof.log) ·
+[Warm consumers](../.analysis/freeze-manager-current/item-expiry-consumers-warm.log) ·
+[Finish-death call](../.analysis/freeze-manager-current/item-expiry-finish-death-lanes.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and

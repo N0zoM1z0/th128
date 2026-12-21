@@ -65,11 +65,13 @@ EnemyDroppedItem *EnemyDropPosition::CreateItem(int kind, float angle, float spe
     }
     EnemyDroppedItem *item = manager->ordinary;
     if (kind == 1) kind = 2;
-    int index;
-    for (index = 0; index < 600; ++index, ++item) {
-        if (item->state == 0) break;
+    for (int index = 0; index < 600; ++index, ++item) {
+        if (item->state == 0)
+            goto initializeOrdinary;
     }
-    if (index == 600) return item;
+    // Exhaustion returns the one-past slot without initializing it.
+    return item;
+initializeOrdinary:
     item->state = 1;
     item->position = *reinterpret_cast<const ZunVec3 *>(this);
     if (item->position.x <= -192.0f) item->position.x = -192.0f;

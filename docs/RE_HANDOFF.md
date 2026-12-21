@@ -126,7 +126,7 @@ ESI argument and leaves nine ordinary differences in the **343 B /
 18-field** shot window. The
 **140 B / three-field** score ladder and the
 [59 B / four-field rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
-agree after rebasing by +9 B and +11 B respectively. The
+agree after rebasing by +9 B and +12 B respectively. The
 [published gauge addition](KNOWLEDGE_BASE.md#publishing-the-gauge-addition-restores-the-managers-stack-call)
 restores the stack call and completes the **107 B / eight-field** gauge lane
 at +9 B. The gauge provider is still a frontier, missing the duplicate popup
@@ -142,13 +142,12 @@ family, reciprocal `freeze-pulse-update`, and `enemy-world-animation-create`.
 (228 B, 14 fields) are exact. Changes to `src/FreezeMaskGrid.cpp` also need
 its add/clear family (308/312 B, eight fields each).
 
-The related `enemy-item-create` is still a frontier. The latest private
-[provider control](KNOWLEDGE_BASE.md#the-item-pools-found-edge-restores-its-receiver-and-three-exits)
-is **830/834 B with 15/16 fields positioned**, including **550 B** in two
-zero-difference windows. This is not the canonical `src/EnemyItem.cpp`
-body. Start from the saved private candidate, not the earlier 832 B or
-837 B variants. The manager is unchanged relative to the previous warm
-item candidate; it is not exact.
+The [ordinary item found edge](KNOWLEDGE_BASE.md#the-ordinary-found-edge-restores-cardeffects-item-call-abi)
+is now maintained. The item owner is **832/834 B**, and the manager's
+**55 B / five-field** expiry lane agrees at +11 B, with ECX for `CreateItem`.
+Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
+item control has additional source changes and a real velocity donor;
+it is not the maintained recipe.
 
 ## ANM Update: exact
 
