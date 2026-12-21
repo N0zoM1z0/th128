@@ -232,7 +232,10 @@ void PauseMenuUpdate::Tick() {
                 ClampCursor(nameCursor, 0);
                 nameCursor.count = 0x5b;
                 nameCursor.wraps = 1;
-                Ow2StampReplayStage((replayClearEligible != 0 && !(g_RibGameState.flags & 0x10)) ? 1 : 0);
+                if (replayClearEligible != 0 && !(g_RibGameState.flags & 0x10))
+                    Ow2StampReplayStage(1);
+                else
+                    Ow2StampReplayStage(0);
                 strcpy(replayName.text, g_Ow3ScoreFile->defaultName);
                 nameLength = 0;
                 if (strcmp(replayName.text, "        ") != 0) {

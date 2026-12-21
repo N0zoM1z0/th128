@@ -31448,6 +31448,19 @@ still passes exactly.
 [Disabled-count controls](../.analysis/pause-current/choice-cursor-live.log) ·
 [Title caller control](../.analysis/pause-current/clamp-title-entry.log).
 
+Emit the state-9 eligibility branches as calls with literal `0` and `1`.
+VC10 merges the call site, but now places both stack pushes and the two
+preceding cursor stores as in the target. The option flag read, stage
+stamp call and default-name source recover their positions: **143/180**
+positioned, up from 140 with none lost. The **220 B / seven-field** window
+at `+0x718` differs only in the default-name copy's SIB at `+0x764`.
+The rest of the normalized owner is unchanged outside `+0x718..+0x75F`.
+A named integer argument alone instead drops to 54 positioned. Cold Tick
+still rejects the full field list; the reciprocal frame bodies and
+exact callback are unchanged.
+[Cold proof](../.analysis/pause-current/list-stage-cold-proof.log) ·
+[Eligibility controls](../.analysis/pause-current/stage-menu-flag.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

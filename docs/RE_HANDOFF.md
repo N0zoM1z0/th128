@@ -160,12 +160,13 @@ and the `0x5C` frame. For item source edits, build only
 `item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
 output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
-## Pause Tick: 140 fields positioned
+## Pause Tick: 143 fields positioned
 
 `pause-menu-tick` (`0x00437230`) is **3,572/3,572 B**, all **180** fields,
-**140 positioned**. The [release latch and title clamp caller](KNOWLEDGE_BASE.md#the-pause-release-latch-and-real-title-caller-restore-the-name-grid)
-position the full release/exit span and all name-editor fields before
-`+0xA3F`. The `0x74` frame and all nine child-result homes survive.
+**143 positioned**. The [release latch and title clamp caller](KNOWLEDGE_BASE.md#the-pause-release-latch-and-real-title-caller-restore-the-name-grid)
+position the release/exit and name-editor spans. The state-9 eligibility
+branches recover all seven fields in the 220 B confirmation window.
+The `0x74` frame and all nine child-result homes survive.
 Five table destinations remain displaced. Next isolate the menu-choice
 join or the one-byte shift in states 6/8. On local Tick changes, replay
 Tick and check the exact reciprocal `pause-menu-frame-callback`.
