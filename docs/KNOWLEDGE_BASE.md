@@ -24688,6 +24688,20 @@ item-only found-edge probe, not relative to the canonical manager.
 [Field identities](../.analysis/freeze-manager-current/item-found-velocity-provider-fields.log) ·
 [Manager parity](../.analysis/freeze-manager-current/item-found-velocity-manager-parity.log).
 
+Use the two native byte assignments (`unknown4CC[4]` and `[5]`, each 16)
+from the item update's VM rebind path for both the main and shadow VM.
+VC10 combines each pair into the target's immediate word store. A single
+source-level word store instead materializes the immediate in a register
+and moves the script binds. The byte-pair control reaches **830/834 B**,
+with **375 B / 13 fields** at the target's offsets `+0x1B1..+0x327`, now
+through both binds. All 830 normalized bytes and all 16 field records
+agree with the velocity method either in the primary TU or in its real
+support TU. These are primary-PDB warm diagnostics, not exact acceptance.
+The other three fields (manager, special velocity call, and special timer
+speed) are still displaced, and the ordinary epilogue is four bytes short.
+[Primary owner parity](../.analysis/freeze-manager-current/item-native-flags-owner-parity.log) ·
+[VM tail windows](../.analysis/freeze-manager-current/item-native-flags-primary-windows.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
