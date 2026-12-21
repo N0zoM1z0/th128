@@ -167,8 +167,9 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 end.a = (float)command.Operand<unsigned char>(11);
                 end.PackRgba();
                 script.transition.fog.duration = command.Operand<int>();
+                const int mode = command.Operand<int>(4);
                 script.transition.fog.start = CameraFog(camera);
-                script.transition.fog.mode = command.Operand<int>(4);
+                script.transition.fog.mode = mode;
                 script.transition.fog.end = end;
                 StartSceneTimer(script.transition.fog.timer);
                 break;

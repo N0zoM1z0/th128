@@ -18784,6 +18784,24 @@ positioned fields when mode 7 changes receiver, uses explicit `memcpy` for
 start, or returns via assignment. None moves the first-channel load ahead
 of the vector copy. [Fog controls](../.analysis/scene-current/c27-fog-samples.log).
 
+### A live command sample removes the fog mode reload after the start copy
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript`, command 9. Sample
+mode after publishing duration but before copying the start fog. As in the
+target, the mode comes from the live ESI command before the first
+`REP MOVSD` and is written between the two copies. The prior build
+reloaded the command pointer and read mode after the start copy. The
+incoming-aligned frame shrinks **0xB8 → 0xB0**, and the owner changes
+**2,952 → 2,932/3,056 B**. The `InterpolateVector` call at `+0x8DD` is
+positioned; all 88 field identities and 29 ordered calls remain. The three
+rebased scalar camera windows, linear and cubic samples, mesh rejection,
+and thirteen peers retain their verified results. Sampling duration and
+mode together or publishing mode first does not position the call; both
+also change the command-9 publication order. Copying the start through an
+extra local grows the owner to 2,972 B.
+[Cold proof](../.analysis/scene-current/c27-fog-command-cold.log) ·
+[Sampling controls](../.analysis/scene-current/c27-fog-command.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain
