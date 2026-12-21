@@ -13015,6 +13015,13 @@ the captured bullet and X/Y stack slots still differ from the target.
 [Warm/cold parity](../.analysis/freeze-manager-current/postincrement-cold-owner-parity.log) ·
 [Cursor controls](../.analysis/freeze-manager-current/postincrement-lifetime-followup.log).
 
+In the current **4,540 B / 51 positioned** recipe, an inlined per-bullet
+visit is byte- and field-neutral with the split cursor. The same helper
+with in-place advancement, including a borrowed bullet, still emits the
+second position recurrence (**4,428 B / five positioned**). Isolating the
+eligibility gate alone adds seven ordinary differences with the split
+cursor. Keep the split. [Full normalized controls](../.analysis/freeze-manager-current/c24-bullet-visit-proof.log).
+
 ### Rank-notice resolution restores both clears without spilling player Y
 
 JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Let the first VM
@@ -39755,6 +39762,12 @@ warm relinks; the executor still has 74 ordinary differences.
 [Warm peers](../.analysis/gui-dialog-fresh/c21-gui-consumers.log) ·
 [Release controls](../.analysis/gui-dialog-fresh/c21-release-count-proof.log).
 
+With that countdown in place, copying the row index for the entire loop
+or using the copy just to bind `target` leaves **52 positioned** and
+commutes the dialogue clock pair at +2 B. The apparent two absolute
+byte fixes are not a repair. Copying only for the fit or initialization
+check is neutral. [Index controls](../.analysis/gui-dialog-fresh/c24-calc-index-proof.log).
+
 ### Separate result helpers let final flow retain the early replay call
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `GuiDialogScriptState::ExecuteScript`
@@ -40317,6 +40330,29 @@ Only the executor recipe needed the reset support. The standalone exact
 recipes and all ledgers are unchanged.
 [Isolated provider comparison](../.analysis/gui-dialog-fresh/registered-reset-cohort-parity.log) ·
 [Cold/warm registered parity](../.analysis/gui-dialog-fresh/registered-reset-cold-parity.log).
+
+### A live width slot changes the draw schedule, not the selector registers
+
+JP 1.00a / VC10 RTM `/GL`, `ExecuteScript` (`0x004231F0`). In the plain
+text branches, writing through a live `float &` moves the entire x87
+width publication before both style loads. It keeps all **6,204 B / 322
+fields / 44 table destinations**, but raises the ordinary differences from
+74 to 96 for one branch, or 122 for both. Sampling flags and speaker
+before the publish, or computing the final selector there, leaves the
+original 74 differences. Neither repairs the three local register picks
+in either selector lane. A copy of the menu footer counter also fails to
+change those picks without changing layout; retain the original increment.
+[Width and counter controls](../.analysis/gui-dialog-fresh/c24-text-lifetimes.log) ·
+[Publication controls](../.analysis/gui-dialog-fresh/c24-effect-publication.log).
+
+In mode A, copying just the expression table word keeps 6,204 B but
+moves its binding from `+0x1123` to `+0x112C` and gains no ordinary bytes.
+The original nested child call with a raw unsigned output word is neutral;
+separating parent lookup and script binding in the source grows the tested
+shapes to 6,212–6,220 B. The cold registered owner still has 74 differences.
+[Operand controls](../.analysis/gui-dialog-fresh/c24-expression-samples.log) ·
+[Output controls](../.analysis/gui-dialog-fresh/c24-mode-output.log) ·
+[Cold registered comparison](../.analysis/gui-dialog-fresh/c23-executor-cold.log).
 
 ### The dialogue residuals mix global colors and a local register cursor
 
