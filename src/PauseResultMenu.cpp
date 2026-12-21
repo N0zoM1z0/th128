@@ -351,10 +351,11 @@ void PauseResultMenu::TickGameOver()
                     g_Sp4D33C0 = 14;
                     break;
                 }
-                ++g_RibGameState.field68;
+                const int continues = g_RibGameState.field68 + 1;
                 g_RibGameState.fieldA4 = 20000;
                 g_RibGameState.fieldA8 = 0;
-                if (g_RibGameState.field68 > 9)
+                g_RibGameState.field68 = continues;
+                if (continues >= 10)
                     g_RibGameState.field68 = 9;
                 g_RibGameState.score = 0;
                 g_Ow9Gameplay->flags &= ~0x10U;
@@ -368,12 +369,14 @@ void PauseResultMenu::TickGameOver()
                 break;
             }
             // A cleared run cannot be continued.
-        case 4:
-            g_Sp4D33C0 = 10;
-            break;
+            goto LeaveGameOver;
         case 1:
         case 2:
             g_FrameEffectMode.SetMode558(4);
+            break;
+        case 4:
+        LeaveGameOver:
+            g_Sp4D33C0 = 10;
             break;
         }
         break;

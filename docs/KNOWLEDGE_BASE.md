@@ -31734,6 +31734,22 @@ caller is the unmapped `0x0044DF00` owner; its calls to `ClampSet`,
 [Warm context controls](../.analysis/pause-result-current/stage-real-save-context.log) ·
 [Attested callers](../.analysis/pause-result-current/replay-save-callers.txt).
 
+GameOver's continue path computes the increment, writes the supply
+fields, publishes the continue count, then caps it at nine. This restores
+all **67 B / nine fields** at `+0xB95` after rebasing by -11 B. Put the
+mode-4 exit ahead of the title-return exit, sharing the latter with a
+cleared run's continue selection. The target arm order is restored and
+the **32 B / three-field** mode-4 arm matches at -10 B aside from three
+register pops. Both owner extents and all positioned fields are unchanged;
+StageClear retains complete normalized parity. The trial separate score
+keys shortened the mismatch in some lanes but did not restore the live
+ESI bound of eight or maintain the earlier absolute positions. Under the
+EH profile, independent reshow calls can reach the StageClear extent
+but still duplicate the ANM call and cookie check. Keep the shared path.
+[GameOver cold proof](../.analysis/pause-result-current/game-over-continue-cold-proof.log) ·
+[Score-name controls](../.analysis/pause-result-current/game-score-name-live-bound.log) ·
+[EH refresh controls](../.analysis/pause-result-current/stage-refresh-eh.log).
+
 ### The fourth replay-save caller is title mode 15
 
 JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with
