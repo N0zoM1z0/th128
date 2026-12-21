@@ -565,7 +565,8 @@ void PauseResultMenu::TickStageClear()
                 sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
                 ReleaseReplayManager(replaySlots[cursor.value]);
                 replayName.SaveReplay(filename, 0);
-                replaySlots[cursor.value] = LoadReplaySlot(filename);
+                ReplayManagerView *&slot = replaySlots[cursor.value];
+                slot = LoadReplaySlot(filename);
                 state = 0x19;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 strcpy(g_Ow3ScoreFile->defaultName, replayName.text);

@@ -31718,6 +31718,22 @@ keep the shared refresh until the separate 16-bit paths can be recovered
 without duplicates. [Exit cold proof](../.analysis/pause-result-current/stage-leave-cold-proof.log) ·
 [Cancel controls](../.analysis/pause-result-current/stage-cancel-tail.log).
 
+Bind the replay destination after saving, before loading the new slot.
+This positions the reload call at `+0x79E` and moves the later timer,
+name-grid, reopen and exit spans two bytes toward their target positions.
+StageClear is still **2,964/2,976 B**, now **47/144 positioned** with no
+loss. The pointer is currently cached rather than the native index. Mere
+index or name aliases were neutral. In the warm link, retaining the real
+title difficulty caller with this slot change reaches **70 positioned**
+and matches the reopen in place, but overshoots StageClear by 4 B and
+moves GameOver's continue-count read. Keep that combined context private
+until its peer differences are accounted for. The fourth native save
+caller is the unmapped `0x0044DF00` owner; its calls to `ClampSet`,
+`ReleaseReplayManager` and `SaveReplay` may provide the missing context.
+[Save-slot cold proof](../.analysis/pause-result-current/stage-save-slot-cold-proof.log) ·
+[Warm context controls](../.analysis/pause-result-current/stage-real-save-context.log) ·
+[Attested callers](../.analysis/pause-result-current/replay-save-callers.txt).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
