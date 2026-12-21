@@ -934,6 +934,7 @@ th128::DeleteDebugItemPool,0x004285D0,function
 th128::DestroyDebugItems,0x004285F0,function
 IlItemMgrCalc,0x00428610,function
 th128::Iw1Item::CollectPoint,0x00429120,function
+IlItemMgrDraw,0x00429210,function
 IlRet0_4293C0,0x004293C0,function
 th128::EnemyDropPosition::CreateItem,0x004293D0,function
 th128::ItemVmEntry::RebindVm,0x00429720,function

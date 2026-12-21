@@ -971,7 +971,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004285F0,authored_game,,authored,high,game-band-origin-sweep
 0x00428610,authored_game,,authored,high,game-band-origin-sweep
 0x00429120,authored_game,,authored,high,game-band-origin-sweep
-0x00429210,authored_game,,authored,high,game-band-origin-sweep
+0x00429210,authored_game,Item,authored,high,item-draw-chain-origin
 0x00429360,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004293A0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x004293C0,authored_game,,authored,medium,game-band-origin-sweep-new-rows

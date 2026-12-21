@@ -41691,3 +41691,23 @@ store it to the existing FPS state at +0x24 or +0x2C without popping ST0,
 and return it. Both natural C++ candidates emit the 18-byte shape with
 one global field. No incoming original reference has been established,
 so neither earns exact credit. The timing field meanings remain provisional.
+
+### Item draw pool traverses 700 entries, not the update loop's 716
+
+JP 1.00a, `IlItemMgrDraw` at `0x00429210..0x00429359`.
+The sole incoming transfer is the registered draw callback's tail jump at
+`0x004293B8`. Draw starts at manager +0x14 and walks 700 slots of stride
+0xA40. A slot must be active (+0xA18) and have VM visibility bit 1 (+0x4B0).
+The original adds 128 and then 192 to X, and 16 to Y. It copies the three
+secondary-position lanes to the second inline VM. For ordered screen Y
+below 8 it calculates the marker alpha, pins the second VM to Y=24, draws
+it, and writes +0xA20 = 1; otherwise it draws the first VM and writes 0.
+The float-to-int truncation and low-byte store are distinct, with no added
+lower clamp. The existing item update path is not changed.
+
+The isolated diagnostic compiled, but its side-effect-free boundary
+control allowed the draw calls to disappear. The link with the real
+`AnmVm::Draw` source retains both calls and emits **323/330 B** under VC10
+RTM. The candidate uses one running base where the native uses two;
+this and the comparison/copy scheduling remain open. Neither the item
+owner nor the separately reconstructed ANM renderer is exact in that link.

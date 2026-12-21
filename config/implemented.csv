@@ -1014,6 +1014,7 @@ IlIsNZ0::IsNonZero
 IlItemEntry::IlItemEntry
 IlItemEntry::~IlItemEntry
 IlItemMgrCalc
+IlItemMgrDraw
 IlLaserMgr::DrawHook
 IlLaserMgr::IlLaserMgr
 IlLaserMgr::PushTail

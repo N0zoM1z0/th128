@@ -971,7 +971,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004285F0,0x0042860C,reviewed,high,debug-pool-release-items-boundary,"Complete attested 29B owner 0x004285F0..0x0042860C, no external interior reference, one direct call from DebugMenu Update and three following INT3 bytes. .analysis/bullet-item-lifetime/pool-consumers-review.txt and item-release-review.txt."
 0x00428610,0x00429117,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 39 bytes past 0x004290F0; state applies to the proposed extent. start padding; refs callx1; descent body 0x00428610..0x00429117 (2824 bytes) ends with table; then padding-then-start 0x00429120; tables 0x004290F4+36; 1 filler hole(s)
 0x00429120,0x00429206,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00429120..0x00429206 (231 bytes) ends with ret; then padding-then-start 0x00429210
-0x00429210,0x00429359,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00429210..0x00429359 (330 bytes) ends with ret; then padding-then-start 0x00429360; 1 filler hole(s)
+0x00429210,0x00429359,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner IlItemMgr::DrawHook; source IlItemMgrDraw."
 0x00429360,0x00429391,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00429360..0x00429391 (50 bytes) ends with ret; then padding-then-start 0x004293A0
 0x004293A0,0x004293BC,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x004293A0..0x004293BC (29 bytes) ends with jmp; then padding-then-start 0x004293C0
 0x004293C0,0x004293C2,reviewed,high,IlRet0_4293C0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
