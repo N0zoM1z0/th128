@@ -31759,6 +31759,15 @@ both full owners unchanged, so it is neither exact nor a useful ABI
 donor yet. [Warm frame proof](../.analysis/replay-save-caller-current/warm-frame-context.log) ·
 [ANM and timer-join controls](../.analysis/replay-save-caller-current/title-save-shapes.log).
 
+Retaining the existing title factory probe restores the full argument
+list of both `CreateVmByScript` calls. This gives **1,432/1,480 B** and
+puts the first create call at its native offset `+0xBA`; the second is
+one byte early. The draft still allocates `EBP-0x4C` and `-0x50` for the
+two returns instead of sharing `-0x48`. A named output and loop-cursor
+controls leave the frame unchanged. The result owners did not gain a
+new ABI from this draft. [Factory-context warm comparison](../.analysis/replay-save-caller-current/warm-factory-context.log) ·
+[Storage controls](../.analysis/replay-save-caller-current/title-save-factory-shapes.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the
