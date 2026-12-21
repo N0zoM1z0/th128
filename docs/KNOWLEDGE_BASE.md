@@ -18099,7 +18099,7 @@ on the two score exits, rank loads and scalar spill placement next.
 [Controls](../.analysis/item-g40/continuation-proof.log).
 
 The item kind-8 case reads `0x004B4D34` at both `0x00428B7F` (rank
-comparison) and `0x00428BBC` (reward argument); the current link retains
+comparison) and `0x00428BBC` (reward argument); the link above retained
 only one read for those uses. The target writer is the **1,485 B** player
 initializer at `0x0043A550`, called directly only by the exact
 `EbaCreatePlayer`. It publishes the product of the loaded shot data's
@@ -18120,6 +18120,30 @@ arguments to preload and the shot loader.
 [Rank xrefs](../.analysis/item-g40/rank-xrefs.txt) ·
 [Initializer operands](../.analysis/item-g40/player-init-census.txt) ·
 [Tables](../.analysis/item-g40/player-init-values.txt).
+
+### Separate player and graze samples restore two item-calc bindings
+
+JP v1.00a / VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the native
+state-3/4 homing exits share the release, clear X before Y, then sample
+`g_PlayerStageReset` again before testing pickup state. Copying the pointer
+at that join preserves the new sample; a typed assignment lets C2 reuse
+the earlier read. The kind-8 reward argument independently samples the
+graze threshold after the reward calls. A named typed value alone still
+reuses the rank-comparison value in this link.
+
+The scoped cold link reproduces the complete warm normalized owner and
+bindings: **2,812/2,824 B**, **110/113** fields, **nine positioned** (one
+gained and one shifted). The aligned `0x5C` frame survives, and the 77 B
+falloff window still matches after rebasing, now at -49 B. The 32 B
+`enemy-item-velocity-from-angle` leaf is still exact. The owner fails
+strict extent; the missing `g_Il4B4D30` read and the second popup/score
+pair remain open. Moving cleanup into case 8 or using explicit finish
+edges did not split the calls. A velocity snapshot happens to reach
+2,824 B but loses a positioned field and fails binding review.
+[Cold proof](../.analysis/item-calc-current/pickup-samples-cold-proof.log) ·
+[Homing controls](../.analysis/item-calc-current/homing-reload.log) ·
+[Finish controls](../.analysis/item-calc-current/pickup-continuation.log) ·
+[Velocity controls](../.analysis/item-calc-current/state4-velocity.log).
 
 ### Player initialization roots the real shot and chain providers
 

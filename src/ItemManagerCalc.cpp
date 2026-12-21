@@ -1,3 +1,4 @@
+#include <string.h>
 #include "ItemLaserHelpers.hpp"
 #include "ItemWave1.hpp"
 #include "AnmResource.hpp"
@@ -189,10 +190,11 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             if (PickupPlayer()->state == 4) {
             ReleaseHoming:
                 item.state = 1;
-                item.velocity.x = item.velocity.y = 0.0f;
+                item.velocity.x = 0.0f;
+                item.velocity.y = 0.0f;
             }
         ReloadPlayer:
-            player = PickupPlayer();
+            memcpy(&player, &g_PlayerStageReset, sizeof(player));
         }
 
         if (player->state != 2) {
@@ -214,7 +216,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         ShowNumericPopup(&item.position, 100, 0xFF40FF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                     }
-                    if (GtAddGrazeOrPoints(g_Il4B4D34)) {
+                    int neededGraze;
+                    memcpy(&neededGraze, &g_Il4B4D34, sizeof(neededGraze));
+                    if (GtAddGrazeOrPoints(neededGraze)) {
                         reinterpret_cast<PlayerStageResetState *>(player)->RebuildOptions();
                         ShowNumericPopup(&item.position, -1, 0xFFFFFF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);

@@ -149,6 +149,13 @@ Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
 item control has additional source changes and a real velocity donor;
 it is not the maintained recipe.
 
+`item-manager-calc` (`0x00428610`) now links to **2,812/2,824 B** with
+**110/113** fields, nine positioned. The
+[separate player and graze samples](KNOWLEDGE_BASE.md#separate-player-and-graze-samples-restore-two-item-calc-bindings)
+restore two missing reads without widening the frame. Next isolate the
+score/reward split and remaining rank read. Build only `item-manager-calc`
+and check `enemy-item-velocity-from-angle` in the same linked output.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:
