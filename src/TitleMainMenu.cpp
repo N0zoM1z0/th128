@@ -145,8 +145,9 @@ int UpdateTitleMode1(TitleFrameView *owner)
         {
             const AnmId logo = title->menuAnm->CreateVmByScript(0x61, NULL, 23, 0);
             title->anmIds[0x61] = logo;
+            AnmId &entranceSlot = title->anmIds[0x65];
             const AnmId entrance = title->menuAnm->CreateVmByScript(0x65, NULL, 23, 0);
-            title->anmIds[0x65] = entrance;
+            entranceSlot = entrance;
             title->startupFlags &= ~2U;
         }
         else
@@ -184,7 +185,8 @@ int UpdateTitleMode1(TitleFrameView *owner)
         if (title->timer.current > 70)
         {
             ResetMainMenuStep(title, 2);
-            g_AnmManager->SetInterruptAndUpdate(title->anmIds[0], 3);
+            const AnmId &root = title->anmIds[0];
+            g_AnmManager->SetInterruptAndUpdate(root, 3);
             g_AnmManager->StopVmById(title->anmIds[0], (short)(title->cursor.value + 17));
             RefreshMainMenuRows<true>(title, menu);
         }
@@ -240,7 +242,10 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 title->anmIds[0x65].id = 0;
                 g_AnmManager->StopVmById(title->anmIds[0x66], 1);
                 title->anmIds[0x66].id = 0;
-                g_AnmManager->StopVmById(title->background, 1);
+                {
+                    const AnmId &background = title->background;
+                    g_AnmManager->StopVmById(background, 1);
+                }
                 Manager(title)->SetSubStateAndResetTimer(4);
                 break;
             case 3:
@@ -249,7 +254,10 @@ int UpdateTitleMode1(TitleFrameView *owner)
                 title->anmIds[0x65].id = 0;
                 g_AnmManager->StopVmById(title->anmIds[0x66], 1);
                 title->anmIds[0x66].id = 0;
-                g_AnmManager->StopVmById(title->background, 1);
+                {
+                    const AnmId &background = title->background;
+                    g_AnmManager->StopVmById(background, 1);
+                }
                 Manager(title)->SetSubStateAndResetTimer(4);
                 g_SoundManager.PlaySfx(7);
                 break;

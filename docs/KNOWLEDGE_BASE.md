@@ -3573,6 +3573,19 @@ common push after the switch loses instruction or table placement.
 [Cold owner parity](../.analysis/title-current/rows-cold-parity.log) ·
 [Handoff controls](../.analysis/title-current/handoff-controls.log).
 
+Borrow the entrance ID across creation, the root ID after the activation
+reset, and the background ID after clearing the two entrance/exit IDs in
+each confirm arm. These three borrows restore the store/read order in
+separate ranges: **149 B / five fields** at `+0x1C`, **123 B / three
+fields** at `+0x1F1`, and **403 B / 19 fields** at `+0x7DB` now agree in
+place including internal branches. The full owner gains 61 ordinary
+bytes with none lost; extent, all 118 field bindings and the 80 positioned
+fields are unchanged. Copying the background ID by value loses part of
+the recovered schedule. The `CreateTitleMenuVm`/label support owners and
+the card-history, replay-select and pause-Tick consumers retain whole
+normalized parity. [Cold proof](../.analysis/title-current/c18-title-latched-cold-proof.log) ·
+[Consumer scope](../.analysis/title-current/c18-title-consumers.log).
+
 `CreateTitleMenuVm` (`0x00444DE0`) is now shared with the real replay selector.
 Two main-menu call sites keep the script variable. EDI owner, ESI script,
 stack result at `EBP-4` and all ordinary instructions other than the frame
