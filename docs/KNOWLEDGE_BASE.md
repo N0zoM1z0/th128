@@ -24989,6 +24989,33 @@ finish-death families were the only cold scope for this checkpoint.
 [Warm consumers](../.analysis/freeze-manager-current/item-expiry-consumers-warm.log) ·
 [Finish-death call](../.analysis/freeze-manager-current/item-expiry-finish-death-lanes.log).
 
+#### The kind pair and real velocity position both item initializers
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `enemy-item-create` at `0x004293D0`.
+Publish the two kind values as a member pair, keep the live position and
+age references, and assign the two VM marker bytes in each bind scope.
+With the real `EnemyItemVelocity::FromAngle` provider, the maintained link
+now emits **830/834 B, 15 of 16 fields positioned** (was 832 B, none
+positioned). The **175 B / two-field** special window at `+0xC5` and the
+**375 B / 13-field** ordinary window at `+0x1B1` match in place. The first
+manager binding is still two bytes early; the prologue and ordinary
+color/return sequence are not exact. The genuine velocity body works
+both adjacent to the caller and as a separate LTCG support object;
+no TU merger is needed.
+
+Supply the same real provider in the manager/polar and finish-death
+links. Without it each caller changes just one ordinary byte: the item
+receiver becomes EDX instead of ECX. With it, the complete manager and
+finish-death bodies retain their preceding normalized bytes, all fields,
+and the manager's owned table. All 14 affected exact units pass
+verified-input warm comparisons, including the reciprocal pulse and
+world factory. Only item, manager/polar and finish death were cold-built;
+the polar and existing velocity units stay exact. No new exact ledger entry.
+[Cold item and manager](../.analysis/freeze-manager-current/c20-item-cold.log) ·
+[Cold finish-death parity](../.analysis/freeze-manager-current/c20-finish-cold.log) ·
+[Affected warm scope](../.analysis/freeze-manager-current/c20-item-affected.log) ·
+[Return controls](../.analysis/freeze-manager-current/c20-item-finalization.log).
+
 ## Direct enemy collision results and precision boundaries
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and

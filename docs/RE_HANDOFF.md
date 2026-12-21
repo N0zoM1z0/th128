@@ -140,12 +140,13 @@ family, reciprocal `freeze-pulse-update`, and `enemy-world-animation-create`.
 (228 B, 14 fields) are exact. Changes to `src/FreezeMaskGrid.cpp` also need
 its add/clear family (308/312 B, eight fields each).
 
-The [ordinary item found edge](KNOWLEDGE_BASE.md#the-ordinary-found-edge-restores-cardeffects-item-call-abi)
-is now maintained. The item owner is **832/834 B**, and the manager's
-**55 B / five-field** expiry lane agrees at +12 B, with ECX for `CreateItem`.
-Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
-item control has additional source changes and a real velocity donor;
-it is not the maintained recipe.
+The [paired item initialization](KNOWLEDGE_BASE.md#the-kind-pair-and-real-velocity-position-both-item-initializers)
+puts `enemy-item-create` at **830/834 B / 15 of 16 positioned**. The 175 B
+special initializer and 375 B ordinary initializer agree in place; the
+frame and final return remain open. Keep the actual velocity provider in
+the item, manager/polar and finish-death links: without it both callers pass
+the item receiver in EDX instead of ECX. The manager's **55 B / five-field**
+expiry lane still agrees at +12 B. Neither whole owner is exact.
 
 `item-manager-calc` (`0x00428610`) now links to **2,824/2,824 B** with
 **111/113** fields, 41 positioned. The
@@ -154,9 +155,10 @@ position the 256 B VM/age span; only its two float-spill operands differ.
 The two score arms still share a popup and addition. Split those while
 retaining the positioned tail, the
 [life/bomb reward span](KNOWLEDGE_BASE.md#one-rank-clamp-helper-restores-the-three-item-reward-arms)
-and the `0x5C` frame. For item source edits, build only
-`item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
-output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
+and the `0x5C` frame. `src/ItemManagerCalc.cpp` edits affect its own
+calc/velocity link, `enemy-item-create`, `enemy-finish-death`, and the
+shared CardEffect/polar link. `src/CleanBatchM.cpp` edits also affect the
+sum/string pair.
 
 ## Pause Tick: 161 fields positioned
 

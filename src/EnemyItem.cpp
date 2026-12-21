@@ -16,7 +16,8 @@ struct EnemyDroppedItem {
     float velocityZ, motionExtra;                 // +9E8
     ZunTimer age;                                 // +9F0
     unsigned char unknownA04[0x14];
-    int state, kind, collectionKind;              // +A18
+    int state;                                    // +A18
+    struct KindPair { int item, collection; } kinds; // +A1C
     float effectProgress;                         // +A24
     int specialValue;                             // +A28
     unsigned char unknownA2C[0x14];
@@ -48,15 +49,16 @@ EnemyDroppedItem *EnemyDropPosition::CreateItem(int kind, float angle, float spe
             else value = cursor % 4;
             item->specialValue = value;
             item->state = 5;
-            item->kind = 9;
-            item->collectionKind = 9;
+            const EnemyDroppedItem::KindPair jewel = {9, 9};
+            item->kinds = jewel;
             item->position = *reinterpret_cast<const ZunVec3 *>(this);
             item->velocity.FromAngle(angle, speed);
             item->velocityZ = 0.0f;
-            item->age.Initialize();
-            item->age.currentF = 0.0f;
-            item->age.current = 0;
-            item->age.previous = -1;
+            ZunTimer &age = item->age;
+            age.Initialize();
+            age.currentF = 0.0f;
+            age.current = 0;
+            age.previous = -1;
             item->motionExtra = 0.0f;
             item->flags = 0;
         }
@@ -73,34 +75,44 @@ EnemyDroppedItem *EnemyDropPosition::CreateItem(int kind, float angle, float spe
     return item;
 initializeOrdinary:
     item->state = 1;
-    item->position = *reinterpret_cast<const ZunVec3 *>(this);
-    if (item->position.x <= -192.0f) item->position.x = -192.0f;
-    else if (item->position.x >= 192.0f) item->position.x = 192.0f;
+    ZunVec3 &position = item->position;
+    position = *reinterpret_cast<const ZunVec3 *>(this);
+    if (position.x <= -192.0f) position.x = -192.0f;
+    else if (position.x >= 192.0f) position.x = 192.0f;
     item->velocity.FromAngle(angle, speed);
     item->velocityZ = 0.0f;
-    item->age.Initialize();
-    item->age.currentF = 0.0f;
-    item->age.current = 0;
-    item->age.previous = -1;
+    ZunTimer &age = item->age;
+    age.Initialize();
+    age.currentF = 0.0f;
+    age.current = 0;
+    age.previous = -1;
     item->motionExtra = 0.0f;
     item->effectProgress = 0.0f;
     item->flags = 0;
     if (kind == 4) item->state = 3;
     if (kind == 4 || kind == 5 || kind == 6 || kind == 7) {
         reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource)->Create(
-            23, 104, reinterpret_cast<const CoreFloat3 *>(&item->position));
+            23, 104, reinterpret_cast<const CoreFloat3 *>(&position));
         g_SoundManager.PlaySfx(0x32);
     }
-    item->kind = kind;
-    item->collectionKind = 0;
-    AnmResource *resource = g_CardEffectResources->resource;
-    item->animation.ResetForReuse();
-    *reinterpret_cast<unsigned short *>(item->animation.unknown4CC + 4) = 0x1010;
-    resource->BindVmScript(&item->animation, kind + 232);
-    resource = g_CardEffectResources->resource;
-    item->shadow.ResetForReuse();
-    *reinterpret_cast<unsigned short *>(item->shadow.unknown4CC + 4) = 0x1010;
-    resource->BindVmScript(&item->shadow, kind + 252);
+    item->kinds.item = kind;
+    item->kinds.collection = 0;
+    {
+        AnmVm &vm = item->animation;
+        AnmResource *resource = g_CardEffectResources->resource;
+        vm.ResetForReuse();
+        vm.unknown4CC[4] = 16;
+        vm.unknown4CC[5] = 16;
+        resource->BindVmScript(&vm, kind + 232);
+    }
+    {
+        AnmVm &vm = item->shadow;
+        AnmResource *resource = g_CardEffectResources->resource;
+        vm.ResetForReuse();
+        vm.unknown4CC[4] = 16;
+        vm.unknown4CC[5] = 16;
+        resource->BindVmScript(&vm, kind + 252);
+    }
     item->animation.color = 0xFFFFFFFFu;
     return item;
 }
