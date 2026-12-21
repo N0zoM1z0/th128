@@ -53,8 +53,20 @@ __forceinline void ReadNameDirections(MenuCursor &cursor)
     cursor.previous = cursor.value;
     if (Direction(0x10)) cursor.Move(-13);
     if (Direction(0x20)) cursor.Move(13);
-    if (Direction(0x40)) cursor.Move(cursor.value % 13 == 0 ? 12 : -1);
-    if (Direction(0x80)) cursor.Move(cursor.value % 13 == 12 ? -12 : 1);
+    if (Direction(0x40)) {
+        const int selected = cursor.value;
+        if (selected % 13 != 0)
+            cursor.Move(-1);
+        else
+            cursor.Move(12);
+    }
+    if (Direction(0x80)) {
+        const int selected = cursor.value;
+        if (selected % 13 != 12)
+            cursor.Move(1);
+        else
+            cursor.Move(-12);
+    }
     if (cursor.previous != cursor.value)
         g_SoundManager.PlaySfx(10);
 }
@@ -265,28 +277,19 @@ void PauseResultMenu::TickGameOver()
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
-                if (key < 0x58) {
+                if (key < 0x59) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = g_PauseNameChars[key];
-                        goto GrowScoreName;
+                        replayName.text[nameLength] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        replayName.text[nameLength - 1] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
                     }
-                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
-                    goto ConfirmName;
-                }
-                if (key == 0x58) {
-                    if (nameLength < 8) {
-                        replayName.text[nameLength] = ' ';
-                        goto GrowScoreName;
-                    }
-                    replayName.text[nameLength - 1] = ' ';
-                    goto ConfirmName;
-                }
-                if (key == 0x59) {
-                    if (nameLength != 0) {
-                        replayName.text[--nameLength] = ' ';
-                        goto ConfirmName;
-                    }
-                    break;
+                } else if (key == 0x59) {
+                    if (nameLength == 0)
+                        break;
+                    replayName.text[--nameLength] = ' ';
                 }
                 if (key != 0x5A)
                     goto ConfirmName;
@@ -306,12 +309,6 @@ void PauseResultMenu::TickGameOver()
             }
         }
         break;
-
-    GrowScoreName:
-        ++nameLength;
-        if (nameLength >= 8)
-            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-        goto ConfirmName;
 
     case 0x14:
         if (stateTimer.current == 20) {
@@ -574,27 +571,19 @@ void PauseResultMenu::TickStageClear()
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
-                if (key < 0x58) {
+                if (key < 0x59) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = g_PauseNameChars[key];
-                        goto GrowClearScoreName;
+                        replayName.text[nameLength] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        replayName.text[nameLength - 1] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
                     }
-                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
-                    goto ConfirmStageClearName;
-                }
-                if (key == 0x58) {
-                    if (nameLength < 8) {
-                        replayName.text[nameLength] = ' ';
-                        goto GrowClearScoreName;
-                    }
-                    replayName.text[nameLength - 1] = ' ';
-                    goto ConfirmStageClearName;
-                }
-                if (key == 0x59) {
+                } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
                     replayName.text[--nameLength] = ' ';
-                    goto ConfirmStageClearName;
                 }
                 if (key != 0x5A)
                     goto ConfirmStageClearName;
@@ -622,12 +611,6 @@ void PauseResultMenu::TickStageClear()
         Select(cursor, 0);
         ResultMenuInterrupt(menuVm, 3);
         goto RefreshStageClearSelection;
-
-    GrowClearScoreName:
-        ++nameLength;
-        if (nameLength >= 8)
-            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-        goto ConfirmStageClearName;
 
     case 0x1C:
         if (stateTimer.current < 12)

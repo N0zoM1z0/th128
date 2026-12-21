@@ -31578,6 +31578,33 @@ No exact credit for the stage-clear owner.
 [Cold census](../.analysis/stageclear-g35/cold-census.log) ·
 [Peer and prefix proof](../.analysis/stageclear-g35/cold-peers.log).
 
+### Shared score-name confirmation drops duplicate result-menu exits
+
+JP v1.00a / VC10 RTM `/GL`, `PauseResultMenu::TickGameOver` (`0x004384E0`)
+and `TickStageClear` (`0x00439270`). Let insertion and backspace feed the
+same confirmation branch while keeping separate character lookups for
+append and overwrite. Each owner loses four extra sound calls and four
+extra cookie checks; one extra pair remains in each. Sample the selected
+key and branch explicitly for both horizontal cursor moves, as in pause
+Tick. The four 41/44 B reciprocal-arithmetic/move windows in each owner
+agree after rebasing, with the actual `MenuCursor::Move` bindings.
+
+The cold GameOver result is **3,252/3,324 B, 178 emitted fields, nine
+positioned**; StageClear is **2,884/2,976 B, 146 emitted, four positioned**.
+These are farther from the target extents, but retain all previously
+positioned fields and remove the duplicated exits without losing either
+character-table read. Both still fail strict extent comparison. Pause
+Tick is unchanged as a complete support owner; the reciprocal frame
+open/dispatch and exact callback also keep cold parity.
+
+The real pause opener and ANM timer setter form a useful private context:
+GameOver then has all target bindings plus only the one extra pair. The
+frame and displaced phases still need work; do not adopt that wider link
+based on field counts alone. Moving the old common-exit label was neutral.
+[Cold proof](../.analysis/pause-result-current/grid-join-cold-proof.log) ·
+[Exit controls](../.analysis/pause-result-current/shared-name-exit.log) ·
+[Provider controls](../.analysis/pause-result-current/native-menu-combined.log).
+
 ### The pause chain now reaches all three state handlers
 
 JP v1.00a / VC10 RTM `/GL`: `src/PauseMenuFrame.cpp` connects the

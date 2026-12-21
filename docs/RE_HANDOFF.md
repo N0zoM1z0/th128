@@ -171,6 +171,13 @@ Five table destinations remain displaced. Next isolate the menu-choice
 join or the one-byte shift in states 6/8. On local Tick changes, replay
 Tick and check the exact reciprocal `pause-menu-frame-callback`.
 
+The [result-menu name grid and confirmation join](KNOWLEDGE_BASE.md#shared-score-name-confirmation-drops-duplicate-result-menu-exits)
+remove eight duplicate call fields from each result handler and recover
+four rebased cursor windows in each. GameOver is **3,252/3,324 B**;
+StageClear is **2,884/2,976 B**. Neither is exact. For edits to
+`src/PauseResultMenu.cpp`, compare both owners in the shared result link
+and replay the exact reciprocal frame callback.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:
