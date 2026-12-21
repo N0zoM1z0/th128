@@ -13050,6 +13050,36 @@ is a route to the missing multiply.
 [Timer controls](../.analysis/freeze-manager-current/tracked-area-aging-delta.log) ·
 [Linked item comparison](../.analysis/freeze-manager-current/real-item-velocity.log).
 
+### The area countdowns position the CardEffect HUD tail
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `card-effect-manager-update` at
+`0x0040EAA0`. Walk the 80 cell sentinels in order with two count-down
+loops. Preserve the saved successor and the expiry-first order. The
+owner stays **4,540 B / 177 fields**, with **51 rather than 42 positioned**
+and no positioned fields lost. The five table destinations are unchanged
+and all 67 direct calls remain in order. The **291 B / nine-field** tail
+at `+0x1085` has nine ordinary differences; its **192 B / four-field**
+timer portion is now in place with only two x87 stack-pop operands wrong.
+The **339 B / nine-field** bullet grid is unchanged. The **55 B /
+five-field** item expiry remains byte-exact as a window at +12 B instead
+of +11 B; the gauge and score ladder still agree at +10 B. The rank notice
+now has six operand differences at +16 B, exchanging the script-offset
+and output-address registers. This is not whole-owner exactness.
+
+The target walks from the first sentinel's `next` member, while the
+countdown build keeps the sentinel base. Switching to the existing
+head-only `BombTrackedCell` view restores that starting address but not
+the register or row-latch schedule; the tail slips one byte early again.
+In the explicit player-pointer handoff control, the 60 B position write
+at `+0x1085` takes the target's EDX path, but the fade clear loses its zero
+register and widens the owner by four bytes. The two slow age paths still
+need the original x87 scale step. Keep the countdowns and treat those
+lanes independently.
+[Attested age loop](../.analysis/freeze-manager-current/c19-laser-to-aging-attested.txt) ·
+[Cold manager comparison](../.analysis/freeze-manager-current/c19-aging-cold-proof.log) ·
+[Three affected exact replays](../.analysis/freeze-manager-current/c19-affected-cold.log) ·
+[HUD handoff controls](../.analysis/freeze-manager-current/c19-rank-hud-proof.log).
+
 ### Saving the next bullet before the test positions the entire grid prefix
 
 JP 1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`. Compute the next

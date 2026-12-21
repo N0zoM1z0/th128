@@ -111,8 +111,9 @@ DebugMenu changes. See [caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-i
 ## CardEffect Update: positioned stamp prefix, cursor latch open
 
 `card-effect-manager-update` (`0x0040EAA0`) reaches the target's **4,540 B**,
-but still has **42/177** positioned fields, all 67 direct calls in order,
-and five selector arms at +13 B. Binding the
+but still has **51/177** positioned fields, all 67 direct calls in order,
+and five selector arms at +13 B. The [area countdowns](KNOWLEDGE_BASE.md#the-area-countdowns-position-the-cardeffect-hud-tail)
+put the final 291 B in place with nine ordinary differences. Binding the
 [local stamp outputs](KNOWLEDGE_BASE.md#arm-local-id-publication-positions-the-complete-stamp-sequence)
 positions all ten mask-arm calls. The first **1,075 B** have just five
 ordinary differences; the entire **339 B / nine-field** bullet query span
@@ -124,16 +125,13 @@ polar setup. The **478 B / 25-field** laser query now has six ordinary
 differences. The registered EnemyExtension sound profile restores the
 ESI argument and leaves nine ordinary differences in the **343 B /
 18-field** shot window. The
-**140 B / three-field** score ladder and the
-[59 B / four-field rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
-agree after rebasing by +9 B and +12 B respectively. The
-[published gauge addition](KNOWLEDGE_BASE.md#publishing-the-gauge-addition-restores-the-managers-stack-call)
-restores the stack call and completes the **107 B / eight-field** gauge lane
-at +9 B. The gauge provider is still a frontier, missing the duplicate popup
-argument and frame slot in its standalone recipe. The
+**140 B / three-field** score ladder and **107 B / eight-field** gauge
+lane agree at +10 B. The [rank notice](KNOWLEDGE_BASE.md#one-notice-request-recovers-the-rank-up-factory-window)
+is now +16 B with six register-operand differences. The standalone gauge
+provider still lacks the duplicate popup argument and frame slot. The
 [badge wrap increment](KNOWLEDGE_BASE.md#the-badges-wrap-edge-increments-the-live-manager-id)
-now agrees after rebasing; its preceding explicit zero compare is still
-missing. The HUD tail has two ordinary differences at -1 B.
+agrees after rebasing; its preceding explicit zero compare is missing.
+The 192 B HUD timer tail has two ordinary x87 stack-order differences in place.
 
 After changing `src/CardEffectUpdate.cpp`, replay the shared manager/polar
 family, reciprocal `freeze-pulse-update`, and `enemy-world-animation-create`.
@@ -144,7 +142,7 @@ its add/clear family (308/312 B, eight fields each).
 
 The [ordinary item found edge](KNOWLEDGE_BASE.md#the-ordinary-found-edge-restores-cardeffects-item-call-abi)
 is now maintained. The item owner is **832/834 B**, and the manager's
-**55 B / five-field** expiry lane agrees at +11 B, with ECX for `CreateItem`.
+**55 B / five-field** expiry lane agrees at +12 B, with ECX for `CreateItem`.
 Neither owner is exact. The private **830/834 B / 15 of 16 positioned**
 item control has additional source changes and a real velocity donor;
 it is not the maintained recipe.

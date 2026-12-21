@@ -359,9 +359,10 @@ scanLasers:
 
     const float frameStep = 1.0f;
     int survivingAreas = 0;
-    for (int column = 0; column < 8; ++column) {
-        for (int row = 0; row < 10; ++row) {
-            for (BombTrackedNode *node = manager->cells[column * 10 + row].next; node != 0;) {
+    BombTrackedNode *cell = manager->cells;
+    for (int columns = 8; columns != 0; --columns) {
+        for (int rows = 10; rows != 0; --rows, ++cell) {
+            for (BombTrackedNode *node = cell->next; node != 0;) {
                 FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
                 BombTrackedNode *const next = node->next;
                 AgeFreezeTimer(area->timer, frameStep);
