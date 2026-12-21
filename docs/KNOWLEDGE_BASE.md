@@ -24932,6 +24932,29 @@ boundaries; do not replace the provider with a constant-return stub.
 
 ## Death-provider dependencies, constants and float rounding
 
+### The real item allocator supplies the counted-drop emitter's last frame byte
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EnemyDropPosition::Emit` at
+`0x004148E0` is exact over **431 B / 25 fields**. The previous Dispatch/Rng
+recipe differed only in the frame operand at `+0x5` (`0x20` versus `0x24`).
+Adding the real `src/EnemyItem.cpp` and `src/ItemManagerCalc.cpp` to the
+same caller family emits `0x24` without moving any binding or changing any
+other ordinary byte. The item call binds to the actual `CreateItem`; this
+accepts the emitter, not the allocator or the death handler. The caller
+`EmitAllEnemyDrops` remains exact at **53 B / four fields** in its existing
+recipe and also compares exact in the new Emit link.
+
+Adding the angle implementation instead preserves `0x20` and removes
+the public pi identity at two operand sites in this link. Adding both
+callee families, or using the full death family, fixes the frame but
+still fails those two bindings. Keep the separate Emit recipe; do not
+accept matching ordinary bytes with unidentified pi operands.
+[Cold exact proof](../.analysis/freeze-manager-current/c29-emit-post-ledger.json) ·
+[Real callee controls](../.analysis/freeze-manager-current/c29-emit-context.log) ·
+[Full death-link bindings](../.analysis/freeze-manager-current/c29-emit-family-bindings.log).
+
+### Earlier death and drop notes
+
 JP TH128 v1.00a / VC10 RTM `/GL`: the 369B death owner depends on the
 **228B** world-position animation creator at 0x00407EC0, **431B** counted-drop
 emitter at 0x004148E0 and **834B** item creator at 0x004293D0. The separate

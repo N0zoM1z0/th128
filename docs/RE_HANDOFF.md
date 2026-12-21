@@ -172,6 +172,9 @@ frame and final return remain open. Keep the actual velocity provider in
 the item, manager/polar and finish-death links: without it both callers pass
 the item receiver in EDX instead of ECX. The manager's **55 B / five-field**
 expiry lane still agrees at +12 B. Neither whole owner is exact.
+The counted drop caller [`enemy-drop-emit`](KNOWLEDGE_BASE.md#the-real-item-allocator-supplies-the-counted-drop-emitters-last-frame-byte)
+now matches **431 B / 25 fields**, using the real allocator and velocity
+in its own link. Replay it when changing either provider.
 
 `item-manager-calc` (`0x00428610`) now links to **2,824/2,824 B** with
 **111/113** fields, 41 positioned. The
