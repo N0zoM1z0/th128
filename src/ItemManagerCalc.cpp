@@ -265,32 +265,20 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     break;
                 case 6:
                     g_GuiRewardState.AddLife();
-                    g_Il4B4D30 += 256;
-                    if (g_Il4B4D30 <= 1024)
-                        goto ClampRewardRank;
-                    g_Il4B4D30 = 1024;
+                    AdjustPickupRank(256);
                     break;
                 case 5:
                     AddTwoBombPieces();
-                    g_Il4B4D30 += 256;
-                    if (g_Il4B4D30 <= 1024)
-                        goto ClampRewardRank;
-                    g_Il4B4D30 = 1024;
+                    AdjustPickupRank(256);
                     break;
                 case 7:
                     Ow8AddBomb();
-                    g_Il4B4D30 += 256;
-                    if (g_Il4B4D30 <= 1024)
-                        goto ClampRewardRank;
-                    g_Il4B4D30 = 1024;
+                    AdjustPickupRank(256);
                     break;
                 case 9:
                     CbmAddPower(1);
                     CardInfActions::AddScore(10);
                     break;
-                ClampRewardRank:
-                    if (g_Il4B4D30 < -1024)
-                        g_Il4B4D30 = -1024;
                 }
                 item.state = 0;
                 g_SoundManager.PlaySfxWithPan(0x26, item.position.x);

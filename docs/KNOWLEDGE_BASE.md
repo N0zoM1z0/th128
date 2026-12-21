@@ -18169,6 +18169,24 @@ and rank upper-clamp tail rather than adding more constant power callers.
 [Power xrefs](../.analysis/item-calc-current/reward-power-xrefs.txt) ·
 [Additional real callers](../.analysis/item-calc-current/power-caller.log).
 
+### One rank-clamp helper restores the three item reward arms
+
+JP v1.00a / VC10 RTM `/GL`, `IlItemMgrCalc`: use the existing
+`AdjustPickupRank(256)` for all three life/bomb rewards. C2 lays out a
+shared lower clamp after the life arm and emits a separate upper store
+in each arm, as the target does. Switching just one site, moving the
+explicit lower label, or copying the upper value did not recover it.
+
+The complete cold owner is **2,832/2,824 B**, **111/113** fields,
+**23 positioned** (nine gained, none lost). At `+0x823` the **157 B /
+14-field** reward span is positioned. Its three lower-clamp edges
+match in place; the only remaining raw differences in that span are
+five jumps to the relocated, equivalent pickup cleanup. The duplicate
+score popup and addition are now the only missing external bindings.
+Strict comparison still rejects the extent; the 32 B velocity leaf
+stays exact. [Cold proof](../.analysis/item-calc-current/reward-upper-cold-proof.log) ·
+[Clamp controls](../.analysis/item-calc-current/reward-upper-clamp.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
