@@ -41339,7 +41339,7 @@ as ownership or placement evidence.
 The real `BulletSweep.cpp` caller restores the **two pushed arguments**
 at both `Zc11InitBulletTimer` calls in the registration-rooted Music Room
 link, while retaining EDX for the live VM triplet, ECX for the requested
-triplet, and EAX for the VM. The Music Room candidate is **2,360/2,480 B**
+triplet, and EAX for the VM. The motion-only checkpoint is **2,360/2,480 B**
 with all 87 identities and all 40 ordered calls. The helper goes from a
 specialized **207 B / four fields** to **230 B / seven positioned fields**,
 still with nine ordinary differences in this context. Its independent
@@ -41351,3 +41351,24 @@ initial cursor/parser scheduling without losing these call lanes.
 [Motion context and complete delta](../.analysis/title-music-current/sweep-whole-parity.log) ·
 [Cold motion proof](../.analysis/title-music-current/cold-motion-proof.log) ·
 [Help context parity](../.analysis/title-music-current/help-parity.log).
+
+### Real BGM callers restore the Music Room's playback arguments
+
+JP 1.00a / VC10 RTM `/GL`: Startup calls `Ow8PlayBgmFile` with both zero
+and one; dialogue calls `Ow8BgmPlayHeard` with one and a live track index.
+Retaining both real callers in the registration link restores the two
+pushed arguments at each of the Music Room's three BGM calls. The two
+support contributions reproduce **114 B / five fields** and **77 B /
+eight fields**, respectively, including all call/global identities and
+ordinary bytes. Their established primary exact recipes are unchanged.
+[Attested caller instructions](../.analysis/title-music-current/c32-bgm-calls-attested.txt) ·
+[Separate and combined relinks](../.analysis/title-music-current/c32-bgm-context.log).
+
+Music Room grows **2,360 → 2,396/2,480 B**; all 87 identities and the 40
+ordered calls survive. State 3's **29 B / four-field** tail from the BGM
+filename through cursor pop has one rebased difference (`LEA` uses ESI
+rather than EDI). The same link also restores the four factory stack
+inputs without resolving their register lanes. The `0x30` unaligned frame
+and displaced fields still prevent exact acceptance. Rebuild only the
+changed Music Room family; no shared source or exact recipe changed.
+[Whole-owner and cold proof](../.analysis/title-music-current/c32-bgm-cold-proof.log).
