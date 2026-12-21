@@ -1353,6 +1353,8 @@ ScreenEffect::ResetTimer
 ScreenEffect::Start
 ScreenshotDebugLog
 SetChainElemCallback46C3A0
+SetFpsCounterTime24
+SetFpsCounterTime2C
 SetGlobalMatrix4x4
 SetRotatedAnmViewPoint(ZunVec2*)
 SetRotatedAnmViewPoint(ZunVec3*)

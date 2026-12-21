@@ -838,6 +838,8 @@ Gd4B8924::GetFlag3,0x00425C70,function
 Gui::StopPrimaryLabel,0x00425C90,function
 GtGuiMini::IsBannerActive,0x00425CB0,function
 GtPairChainA::EnableBoth,0x00425CE0,function
+SetFpsCounterTime24,0x00425D00,function
+SetFpsCounterTime2C,0x00425D20,function
 GtLaserNode::Unlink,0x00425D40,function
 GtLaserMgr::DeleteAll,0x00425D60,function
 GtPairChainB::EnableBoth,0x00425DB0,function

@@ -873,8 +873,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x00425C90,0x00425CA8,reviewed,high,ow13-gui-stop-primary-label-boundary,target-exact
 0x00425CB0,0x00425CD2,reviewed,high,gt-gui-is-banner-active-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425CE0,0x00425CF6,reviewed,high,gt-4b8940-enable-both-boundary,Verified exact VC10 /GL linked-pe extent
-0x00425D00,0x00425D11,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425D00..0x00425D11 (18 bytes) ends with ret; then padding-then-start 0x00425D20; WEAK: no call, jump, pointer or vtable reference found"
-0x00425D20,0x00425D31,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00425D20..0x00425D31 (18 bytes) ends with ret; then padding-then-start 0x00425D40; WEAK: no call, jump, pointer or vtable reference found"
+0x00425D00,0x00425D11,reviewed,medium,fps-time-stores-native,Full 18-byte body through RET 8 at span end 0x00425D11; stores FPS counter +0x24 and leaves the submitted double on ST0. No incoming reference found; retain medium confidence.
+0x00425D20,0x00425D31,reviewed,medium,fps-time-stores-native,Full 18-byte body through RET 8 at span end 0x00425D31; stores FPS counter +0x2C and leaves the submitted double on ST0. No incoming reference found; retain medium confidence.
 0x00425D40,0x00425D56,reviewed,high,gt-laser-node-unlink-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425D60,0x00425DA3,reviewed,high,gt-laser-mgr-delete-all-boundary,Verified exact VC10 /GL linked-pe extent
 0x00425DB0,0x00425DC6,reviewed,high,gt-4b8a90-enable-both-boundary,Verified exact VC10 /GL linked-pe extent

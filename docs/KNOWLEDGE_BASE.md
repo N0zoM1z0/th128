@@ -41675,3 +41675,19 @@ binds `RibDraw` twice (+751 and +1,186); the full 26 B contribution
 and both fields replayed exactly on two cold builds. The independent
 initializer and recording-callback regressions also passed. The old
 TinyWave body remains an isolation control in its shared probe.
+
+### ECL restart leaf and independent FPS timing setters (2026-12-22)
+
+`ecl-vm-jump-to-sub` at `0x4708A0` is exact: two cold VC10 RTM
+comparisons of the 28-byte owner and the single REL32 binding to the
+real 133-byte `FindSub` implementation. The independently reviewed
+original caller is the restart operation at `0x41C4A0` (opcode `0x265`).
+The reduced link retains one real Dispatch call to the leaf. Its Dispatch
+body is 19,476 B, not the separately accepted 18,784 B production recipe;
+the leaf proof does not change the large owner's ledger or source.
+
+At `0x425D00` and `0x425D20`, the native timing setters load a double,
+store it to the existing FPS state at +0x24 or +0x2C without popping ST0,
+and return it. Both natural C++ candidates emit the 18-byte shape with
+one global field. No incoming original reference has been established,
+so neither earns exact credit. The timing field meanings remain provisional.
