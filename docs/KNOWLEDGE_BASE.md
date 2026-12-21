@@ -31483,6 +31483,27 @@ exact callback are unchanged.
 [Cold proof](../.analysis/pause-current/list-stage-cold-proof.log) ·
 [Eligibility controls](../.analysis/pause-current/stage-menu-flag.log).
 
+### The state-2 ID snapshot positions the pause choice dispatch
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `PauseMenuUpdate::Tick`: copy the
+menu `AnmId` after the state-2 clamp and pass that sample to the
+interrupt. This changes later register allocation without changing the
+frame. All five inner choice destinations now match. The **399 B /
+19-field** choice and hotkey window at `+0x1F9` matches in place, and the
+wider **1,293 B / 65-field** window at `+0x167` has eight ordinary byte
+differences. Across the owner, 247 ordinary bytes improve without a
+regression when masking the union of target and both candidate fields.
+
+Tick remains **3,572 B / 180 fields** and advances **143 → 161**
+positioned, with **15/17** table destinations. States 6 and 8 still start
+one byte early. Copies of the disabled index or selection on their own
+are neutral. The result-menu and replay-file owners retain complete
+normalized parity in warm consumer links. The cold frame dispatch/open
+bodies agree and the 7 B callback is still exact.
+[Cold proof](../.analysis/pause-current/c16-state2-id-cold-proof.log) ·
+[Consumer parity](../.analysis/pause-current/c16-state2-peers.log) ·
+[Typed ID controls](../.analysis/pause-current/c16-state2-id-typed.log).
+
 ### Replay save has a complete provider and all 95 linkage identities
 
 JP v1.00a / VC10 RTM `/GL`: `src/ReplayFile.cpp` implements the save

@@ -83,7 +83,8 @@ void PauseMenuUpdate::Tick() {
             ++disabledCount;
             cursor.wraps = 1;
             ClampCursor(cursor, 1);
-            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
+            const AnmId id = menuVm;
+            g_AnmManager->StopVmById(id, (short)(cursor.value + 7));
             isGameOver = 1;
         }
         break;

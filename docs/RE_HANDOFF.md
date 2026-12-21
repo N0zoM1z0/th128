@@ -160,16 +160,15 @@ and the `0x5C` frame. For item source edits, build only
 `item-manager-calc` and check `enemy-item-velocity-from-angle` in the same
 output. `src/CleanBatchM.cpp` edits also affect the sum/string pair.
 
-## Pause Tick: 143 fields positioned
+## Pause Tick: 161 fields positioned
 
 `pause-menu-tick` (`0x00437230`) is **3,572/3,572 B**, all **180** fields,
-**143 positioned**. The [release latch and title clamp caller](KNOWLEDGE_BASE.md#the-pause-release-latch-and-real-title-caller-restore-the-name-grid)
-position the release/exit and name-editor spans. The state-9 eligibility
-branches recover all seven fields in the 220 B confirmation window.
-The `0x74` frame and all nine child-result homes survive.
-Five table destinations remain displaced. Next isolate the menu-choice
-join or the one-byte shift in states 6/8. On local Tick changes, replay
-Tick and check the exact reciprocal `pause-menu-frame-callback`.
+**161 positioned**, **15/17** table destinations. The [state-2 ID snapshot](KNOWLEDGE_BASE.md#the-state-2-id-snapshot-positions-the-pause-choice-dispatch)
+positions the complete 399 B choice and hotkey window. The `0x74` frame,
+nine child-result homes, and positioned confirmation, release and help
+windows survive. States 6/8 still start a byte early after the name-save
+arm; isolate this shift next. Replay Tick and the exact reciprocal frame
+callback; scope-check the result-menu and replay-file consumers.
 
 The [result-menu confirmation and native opener context](KNOWLEDGE_BASE.md#native-result-menu-callers-and-the-done-key-branch-close-the-field-census)
 recover all **177 GameOver and 144 StageClear** field identities with no
