@@ -70,19 +70,21 @@ An ordinary mismatch is expected at this frontier.
   Writer and formatter edits can affect title, ending, card, and GUI links,
   not just their primary recipes.
 
-## STD scene interpreter: three camera command writes recovered
+## STD scene interpreter: camera writes and mesh guard recovered
 
 `scene-script-execute` (`0x004055F0`, [source](../src/SceneScript.cpp))
-is **2,936/3,056 B / 88 fields**, with both owned tables. The
+is **2,952/3,056 B / 88 fields**, with both owned tables. The
 [scalar camera writes](KNOWLEDGE_BASE.md#scalar-std-camera-commands-restore-the-x87-vector-writes)
 match the rebased aim/up windows and first 21 B of position publication.
 The [real fog packer](KNOWLEDGE_BASE.md#the-real-fog-packer-lets-the-std-interpreter-reuse-the-fog-slot)
 reduces the incoming-aligned frame to `0xB8` (target local alignment and
-`0xA0`). Calc and ten other linked contributors retain parity; the
-scene-linked fog step still needs its native operator-result lanes. Start
-with `compare-linked-function.py --unit scene-script-execute`. No other
-recipe includes `src/SceneScript.cpp`; changes to `src/StageInterp.cpp`
-also affect the shared `StageInterp` family.
+`0xA0`). The [cubic samples and mesh guard](KNOWLEDGE_BASE.md#cubic-commands-sample-their-points-before-publishing-the-transition)
+recover the two command read phases and the live radius test before mesh
+allocation. Thirteen linked peers retain parity; earlier shared resets
+and the scene-linked fog step's result lanes remain open. Start with
+`compare-linked-function.py --unit scene-script-execute`. No other recipe
+includes `src/SceneScript.cpp`; changes to `src/StageInterp.cpp` also affect
+the shared `StageInterp` family.
 
 ## Enemy actor: constructor exact in the real spawn link
 

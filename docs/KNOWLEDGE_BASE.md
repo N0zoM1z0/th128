@@ -18709,6 +18709,33 @@ shared `StageInterp` exact family still passes. No interpreter exact credit.
 [Scoped cold replays](../.analysis/scene-current/c25-provider-cold.log) ·
 [Alignment control](../.analysis/scene-current/c25-frame-context.log).
 
+### Cubic commands sample their points before publishing the transition
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript` (`0x004055F0`).
+Commands 10 and 11 each read nine scalar control fields into three
+separate vectors before publishing duration and the transition values.
+This reproduces the target's direct x87 operand loads instead of the
+integer reads and float reloads of the old source. The existing shared
+position/aim timer resets remain; they are still physically too late.
+Sampling a single packet contracts the owner to 2,860 B, and outlining the
+curve producer adds two calls absent in the target.
+
+For command 17, keep live references to the minimum radius and mode
+through normalization and publication of the two phases. This restores
+`FCOM [owner+0x381C]`, the x87 status test and rejection to the same
+command-advance block before either mesh allocation. Sampling radius by
+value adds a float spill. Keeping mode live also preserves the preceding
+jump-command schedule, unlike a by-value mode sample.
+
+Cold **2,952/3,056 B** (previously 2,936), all **88 fields and 29 direct
+calls** retained. Instructions and branch identities outside commands
+10, 11 and 17 agree after rebasing, including the three earlier camera
+writes; all thirteen linked peers retain full normalized parity. The
+`0xB8` frame remains incoming-aligned; the complete owner is not exact.
+[Cold proof](../.analysis/scene-current/c26-curve-mesh-cold.log) ·
+[Curve controls](../.analysis/scene-current/c26-curve-commands.log) ·
+[Radius controls](../.analysis/scene-current/c26-mesh-radius.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain

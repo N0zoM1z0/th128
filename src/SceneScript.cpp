@@ -83,6 +83,11 @@ inline void PublishCameraVector(const SceneCommand &command, Zc2Vec3 &destinatio
     destination.z = command.Operand<float>(8);
 }
 
+inline Zc2Vec3 SampleCommandVector(const SceneCommand &command, int offset) {
+    return Zc2Vec3(command.Operand<float>(offset), command.Operand<float>(offset + 4),
+                   command.Operand<float>(offset + 8));
+}
+
 inline void ReadVector(const SceneCommand &command, int offset, float *out) {
     const Zc2Vec3 value = command.Operand<Zc2Vec3>(offset);
     out[0] = value.x;
@@ -181,22 +186,30 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 StartSceneTimer(script.transition.fog.timer);
                 break;
             }
-            case 10:
+            case 10: {
+                const Zc2Vec3 first = SampleCommandVector(command, 8);
+                const Zc2Vec3 end = SampleCommandVector(command, 20);
+                const Zc2Vec3 last = SampleCommandVector(command, 32);
                 script.transition.position.duration = command.Operand<int>();
-                CopyVector(script.transition.position.values, camera.pos);
-                ReadVector(command, 8, script.transition.position.values + 6);
-                ReadVector(command, 20, script.transition.position.values + 3);
-                ReadVector(command, 32, script.transition.position.values + 9);
+                memcpy(script.transition.position.values, &camera.pos, sizeof(camera.pos));
+                memcpy(script.transition.position.values + 6, &first, sizeof(first));
+                memcpy(script.transition.position.values + 3, &end, sizeof(end));
+                memcpy(script.transition.position.values + 9, &last, sizeof(last));
                 script.transition.position.mode = 8;
                 goto ResetPositionTimer;
-            case 11:
+            }
+            case 11: {
+                const Zc2Vec3 first = SampleCommandVector(command, 8);
+                const Zc2Vec3 end = SampleCommandVector(command, 20);
+                const Zc2Vec3 last = SampleCommandVector(command, 32);
                 script.transition.at.duration = command.Operand<int>();
-                CopyVector(script.transition.at.values, camera.at);
-                ReadVector(command, 8, script.transition.at.values + 6);
-                ReadVector(command, 20, script.transition.at.values + 3);
-                ReadVector(command, 32, script.transition.at.values + 9);
+                memcpy(script.transition.at.values, &camera.at, sizeof(camera.at));
+                memcpy(script.transition.at.values + 6, &first, sizeof(first));
+                memcpy(script.transition.at.values + 3, &end, sizeof(end));
+                memcpy(script.transition.at.values + 9, &last, sizeof(last));
                 script.transition.at.mode = 8;
                 goto ResetAtTimer;
+            }
             case 12:
                 script.motion.shakeMode = command.Operand<unsigned char>();
                 if (script.motion.shakeMode == 0)
@@ -227,14 +240,18 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                     oldMesh->Cleanup();
                     delete oldMesh;
                 }
-                scene->minimumRadius = 112.0f;
+                float &minimumRadius = scene->minimumRadius;
+                minimumRadius = 112.0f;
                 scene->background = NULL;
                 scene->currentRadius = 192.0f;
                 scene->unknown3824 = -1;
-                scene->phase.x = scene->phase.y = NormalizeAngle(0.0f);
-                scene->distortionMode = script.current->Operand<int>();
-                if (scene->minimumRadius > 0.0f) {
-                    if (scene->distortionMode == 1)
+                const float angle = NormalizeAngle(0.0f);
+                scene->phase.x = angle;
+                scene->phase.y = angle;
+                int &mode = scene->distortionMode;
+                mode = script.current->Operand<int>();
+                if (minimumRadius > 0.0f) {
+                    if (mode == 1)
                         scene->background = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 7));
                     else
                         scene->background = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 17));
