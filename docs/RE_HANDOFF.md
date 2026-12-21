@@ -186,6 +186,15 @@ reload in StageClear are still displaced. The title mode-15 caller at
 For `src/PauseResultMenu.cpp` edits, compare both owners in the shared
 result link and replay the exact reciprocal frame callback.
 
+## Ending script: image and BGM arms positioned
+
+`ending-script-run` is **1,696/1,696 B / 88 fields / 66 positioned**, with
+17/18 table destinations. The [two line ID samples](KNOWLEDGE_BASE.md#distinct-ending-line-id-samples-position-the-image-and-bgm-arms)
+position the 379 B image and BGM window. Wait 5 has six displaced fields,
+wait 6 starts one byte late, and the slow tick has four x87 operand byte
+differences. Recheck the three Ending loaders and enemy extension dispatch
+on edits to `src/EndingScript.cpp`; the two title families are warm peers.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:

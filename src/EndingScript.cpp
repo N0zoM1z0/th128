@@ -65,10 +65,15 @@ unsigned int EndingImageLoadThread() {
 
 static __forceinline void DrawEndingLine(EndingScriptView &state, AnmId &slot)
 {
-    AnmTextVmView *vm = TextVm(slot);
+    const AnmId id = slot;
+    AnmVm *resolved = g_AnmManager->GetVmById(id);
+    if (resolved == NULL)
+        slot.id = 0;
+    AnmTextVmView *vm = reinterpret_cast<AnmTextVmView *>(resolved);
     const char *message = Tw1DecryptString(Payload(state.instruction));
     vm->DrawTextAt(state.color, 0, 4, 0, 0, message);
-    g_AnmManager->StopVmById(slot, 2);
+    const AnmId drawn = slot;
+    g_AnmManager->StopVmById(drawn, 2);
 }
 
 int __stdcall AdvanceEndingScript(EndingScriptState *context) {

@@ -7315,6 +7315,32 @@ bindings after relocation normalization; some noncode RTTI moves.
 [Direct replays](../.analysis/zun-timer-g232/direct-exact.log) ·
 [Other executable scopes](../.analysis/zun-timer-g232/parity-except-ending-with-fields.log).
 
+### Distinct Ending line ID samples position the image and BGM arms
+
+JP v1.00a / VC10 RTM `/GL`, `AdvanceEndingScript` at `0x00413A20`:
+sample the ANM ID for lookup, clear its slot on miss, and sample the
+live slot again after drawing before interrupting that VM. Both samples
+are needed in the shared renderer. The **379 B / 15-field** image and BGM
+window at `+0x2F5` now sits in place with seven ordinary differences.
+
+The complete **1,696 B / 88-field** contribution moves **50 → 66**
+positioned, gaining 23 and displacing seven (six wait-5 fields and the
+opcode-6 destination). That destination is now the only one of 18 off,
+at +1 B. The field-mask union gives 259 ordinary fixes and 87 losses;
+four of the losses are the reversed x87 load/add operands in the slow
+tick. The 452 B follow-on window at `+0x470` still has two differences.
+The interpreter is not exact. An opcode-6 timer borrow alone gets 55
+positions, moves the image cases earlier and also reverses the slow tick;
+combined with the ID samples it falls to 43. Neither is kept.
+
+Three Ending loaders and the **18,784 B / 838-field** enemy extension
+dispatcher pass scoped cold exact replay. Both title families retain
+whole normalized parity after updating their stale replay lifetime
+support objects for the warm control.
+[Cold proof](../.analysis/ending-current/c17-line-samples-cold-proof.log) ·
+[Consumer scope](../.analysis/ending-current/c17-line-samples-consumers.log) ·
+[Sample controls](../.analysis/ending-current/c17-line-sample-mix.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
