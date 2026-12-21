@@ -173,10 +173,11 @@ Tick and check the exact reciprocal `pause-menu-frame-callback`.
 
 The [result-menu confirmation and native opener context](KNOWLEDGE_BASE.md#native-result-menu-callers-and-the-done-key-branch-close-the-field-census)
 recover all **177 GameOver and 144 StageClear** field identities with no
-extras. GameOver is **3,240/3,324 B**, 11 positioned; the name-entry
-107 B window matches at -28 B and its 110 B resume window at +5 B.
-StageClear is **2,952/2,976 B**, 45 positioned, with the target `0x58` frame and the entire 179 B
-case-`0x18` choice/child window in place. Neither is exact.
+extras. GameOver is **3,232/3,324 B**, 12 positioned; the name-entry
+107 B window matches at -28 B, and the 110 B resume and 73 B help
+windows at -93 B. StageClear is **2,952/2,976 B**, 45 positioned, with
+its `0x58` frame and entire 179 B case-`0x18` choice/child window in
+place. Neither is exact.
 The [replay manager destructor is exact](KNOWLEDGE_BASE.md#replay-manager-destructor-sample-the-chain-inside-the-null-guard)
 (**373 B / 38 fields**) and its native profile restores the result
 `ReleaseReplayManager` argument in ESI. The destructor call and replay

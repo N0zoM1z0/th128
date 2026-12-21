@@ -328,19 +328,6 @@ void PauseResultMenu::TickGameOver()
         }
         break;
 
-    case 0x14:
-        if (stateTimer.current == 20) {
-            AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
-            HelpInf::Create();
-        }
-        if (g_HelpInf != 0 && g_HelpInf->exitRequested != 0) {
-            HelpInf::Destroy();
-            state = 0xF;
-            SetUpdateTimerCurrent(&stateTimer, 0);
-            AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
-        }
-        break;
-
     case 0x15:
         if (stateTimer.current < 12)
             break;
@@ -382,6 +369,19 @@ void PauseResultMenu::TickGameOver()
         LeaveGameOver:
             g_Sp4D33C0 = 10;
             break;
+        }
+        break;
+
+    case 0x14:
+        if (stateTimer.current == 20) {
+            AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
+            HelpInf::Create();
+        }
+        if (g_HelpInf != 0 && g_HelpInf->exitRequested != 0) {
+            HelpInf::Destroy();
+            state = 0xF;
+            SetUpdateTimerCurrent(&stateTimer, 0);
+            AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
         }
         break;
     }

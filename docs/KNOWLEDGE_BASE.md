@@ -31781,6 +31781,17 @@ Earlier factory and later mode-4 evidence survive, and StageClear and
 its reciprocal callback are unchanged. Post-test trimming and copying
 name pointers were neutral. [Replay-entry cold proof](../.analysis/pause-result-current/game-replay-entry-cold-proof.log).
 
+Place the GameOver help case after the exit case. VC10 then emits both
+outer table destinations in their target order, and all direct calls
+from `LeaveTo15` onward are in target order. The **73 B / six-field** help
+body, bounded by `+0xC58..+0xCA0`, matches at -93 B, as does the earlier
+110 B resume window. The help epilogue still has six ordinary differences.
+The owner is now **3,232/3,324 B**, with 177 field identities and 12
+positioned, none lost. Moving the help body out of the switch via a label
+failed to move the emitted case. StageClear and the frame family retain
+whole normalized parity. [Help cold proof](../.analysis/pause-result-current/c15-game-help-cold-proof.log) ·
+[Layout controls](../.analysis/pause-result-current/game-layout-current.log).
+
 ### The fourth replay-save caller is title mode 15
 
 JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with
