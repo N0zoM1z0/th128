@@ -41649,3 +41649,22 @@ The linked recorder is 283/305 bytes, not exact. Next compare the frame
 guard's shared return and the 255 FPS branch after including the real
 animation lookup; do not qualify the recorder just because the adapter
 matches.
+
+### Replay draw gate is registered by the replay manager, not the item manager
+
+Target-attested incoming references bind `0x442020` to playback update
+(`0x440DCA`), `0x442030` to the fast-forward step (`0x440C21` and
+`0x440E18`), and `0x442070` to both replay draw registrations
+(`0x440C7C` and `0x440E31`). The last gate forwards to the actual
+`DrawSlowRate` owner at `0x4414E0` when gameplay flag 4 permits it, and
+returns 1 otherwise. The historical ItemManager label is not supported
+by those references. The new `RibDraw` body preserves the gameplay guard
+and uses the actual replay manager member, rather than a probe-only
+no-argument destination declaration.
+
+The recorder controls are separate. Its signed frame gate reaches the
+native shared exit direction in a nested guard but shrinks to 278/305 B;
+widening the FPS result before narrowing it at the call gives 250 B and
+introduces a conversion call. The real AnmManager lookup yields a 277 B
+recorder, still not exact, while leaving the 7 B recording adapter's
+normalized code unchanged. None of those recorder changes were retained.
