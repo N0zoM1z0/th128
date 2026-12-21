@@ -88,17 +88,13 @@ inline Zc2Vec3 SampleCommandVector(const SceneCommand &command, int offset) {
                    command.Operand<float>(offset + 8));
 }
 
-inline void ReadVector(const SceneCommand &command, int offset, float *out) {
-    const Zc2Vec3 value = command.Operand<Zc2Vec3>(offset);
-    out[0] = value.x;
-    out[1] = value.y;
-    out[2] = value.z;
-}
-
-inline void CopyVector(float *out, const Zc2Vec3 &value) {
-    out[0] = value.x;
-    out[1] = value.y;
-    out[2] = value.z;
+inline void SeedLinearTransition(AnmVmVectorTransition &transition, const SceneCommand &command,
+                                 const Zc2Vec3 &start) {
+    const Zc2Vec3 end = SampleCommandVector(command, 8);
+    transition.duration = command.Operand<int>();
+    transition.mode = command.Operand<int>(4);
+    memcpy(transition.values, &start, sizeof(start));
+    memcpy(transition.values + 3, &end, sizeof(end));
 }
 }
 
@@ -129,10 +125,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                                              camera.pos.z - camera.extraOffset.z);
                 break;
             case 3:
-                script.transition.position.duration = command.Operand<int>();
-                script.transition.position.mode = command.Operand<int>(4);
-                CopyVector(script.transition.position.values, camera.pos);
-                ReadVector(command, 8, script.transition.position.values + 3);
+                SeedLinearTransition(script.transition.position, command, camera.pos);
             ResetPositionTimer:
                 StartSceneTimer(script.transition.position.timer);
                 break;
@@ -140,10 +133,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 PublishCameraVector(command, camera.at);
                 break;
             case 5:
-                script.transition.at.duration = command.Operand<int>();
-                script.transition.at.mode = command.Operand<int>(4);
-                CopyVector(script.transition.at.values, camera.at);
-                ReadVector(command, 8, script.transition.at.values + 3);
+                SeedLinearTransition(script.transition.at, command, camera.at);
             ResetAtTimer:
                 StartSceneTimer(script.transition.at.timer);
                 break;
@@ -151,10 +141,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 PublishCameraVector(command, camera.up);
                 break;
             case 18:
-                script.transition.up.duration = command.Operand<int>();
-                script.transition.up.mode = command.Operand<int>(4);
-                CopyVector(script.transition.up.values, camera.up);
-                ReadVector(command, 8, script.transition.up.values + 3);
+                SeedLinearTransition(script.transition.up, command, camera.up);
                 StartSceneTimer(script.transition.up.timer);
                 break;
             case 7:

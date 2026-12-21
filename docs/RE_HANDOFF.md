@@ -80,8 +80,11 @@ The [real fog packer](KNOWLEDGE_BASE.md#the-real-fog-packer-lets-the-std-interpr
 reduces the incoming-aligned frame to `0xB8` (target local alignment and
 `0xA0`). The [cubic samples and mesh guard](KNOWLEDGE_BASE.md#cubic-commands-sample-their-points-before-publishing-the-transition)
 recover the two command read phases and the live radius test before mesh
-allocation. Thirteen linked peers retain parity; earlier shared resets
-and the scene-linked fog step's result lanes remain open. Start with
+allocation. [Ordinary transitions](KNOWLEDGE_BASE.md#ordinary-std-camera-transitions-sample-the-endpoint-before-publishing)
+now sample endpoints and bit-copy vectors in commands 3, 5 and 18. All
+fields and thirteen linked peers retain parity. Earlier shared reset
+placement and local alignment are still open; Calc already aligns itself
+and enters STD via the same argument push. Start with
 `compare-linked-function.py --unit scene-script-execute`. No other recipe
 includes `src/SceneScript.cpp`; changes to `src/StageInterp.cpp` also affect
 the shared `StageInterp` family.

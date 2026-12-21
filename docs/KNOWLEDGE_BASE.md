@@ -18754,6 +18754,36 @@ differences**. First-channel and velocity-copy controls do not reduce that
 residual. [Multiply control](../.analysis/scene-current/c26-real-fog-multiply.log) ·
 [Standalone addition controls](../.analysis/scene-current/c26-fog-additions.log).
 
+### Ordinary STD camera transitions sample the endpoint before publishing
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript` (`0x004055F0`).
+Commands 3, 5 and 18 now sample the incoming endpoint through three direct
+x87 loads. The start vector and sampled endpoint then reach the transition
+as six integer word copies, matching the target's copy lanes rather than
+passing the camera coordinates through x87. The private helper preserves the
+three timer receivers and the earlier command-window matches. The 237
+normalized changes are confined to the three setup spans; they are not a
+whole-span match. The owner stays **2,952/3,056 B / 88 fields / 29 calls**;
+all field offsets, both tables and 13 linked peers retain parity.
+[Cold proof](../.analysis/scene-current/c27-transition-cold.log).
+
+Moving the timer labels outside the switch or reversing the two zero stores
+does not move the reset blocks. Rotating the cubic case before its linear
+case moves the reset with the later predecessor, but also moves the cubic
+body, unlike the target. The target's Calc already aligns itself to eight
+bytes and still uses `PUSH EBX; CALL` to enter STD. Its 0x44 frame and the
+candidate's 0x4C frame give the same stack residue at this call; shortening
+Calc's frame by eight alone cannot explain local alignment in STD. The
+address-exposed control, not an attested source change, changes just this
+alignment decision without changing Calc's call sequence.
+[Switch controls](../.analysis/scene-current/c27-interpreter-lanes.log) ·
+[Calc entry](../.analysis/scene-current/c27-calc-entry-attested.txt).
+
+Standalone Fog Step still has the same 16 mismatched bytes at fully
+positioned fields when mode 7 changes receiver, uses explicit `memcpy` for
+start, or returns via assignment. None moves the first-channel load ahead
+of the vector copy. [Fog controls](../.analysis/scene-current/c27-fog-samples.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain
