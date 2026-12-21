@@ -50,9 +50,9 @@ PE linker 10.0 and Rich build-30319 records identify **Visual C++ 2010 RTM**
 game code is compared through a cold `/GL` linked-PE Oracle as well as the
 normal-COFF Oracle. The compiler runs headlessly in a TH128-only Wine prefix.
 
-Analysis uses direct local Ghidra through `scripts/ghidra.py`. The runner
-verifies disk/Program identity, base/entry, distributed mapped bytes and the
-complete mapped `.text` before every query, then reuses the saved project. See
+Analysis uses direct local Ghidra via `scripts/repo-python scripts/ghidra.py`.
+The runner verifies disk/Program identity, base/entry, distributed mapped bytes
+and the complete mapped `.text` before every query, then reuses the saved project. See
 [`AGENTS.md`](AGENTS.md) and [`docs/TOOLS.md`](docs/TOOLS.md).
 
 The title screen above was captured from the original under Xvfb with
@@ -65,8 +65,10 @@ private and never committed.
 The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 `scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
 
-[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: last measured
-frontiers, known local artifact gaps, and focused comparison commands.
+[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the current
+Music Room baseline, other large frontiers, and focused comparison commands.
+The ignored `.analysis/HANDOFF.md`, when present, describes local drafts,
+retained evidence and artifact gaps that a fresh clone cannot recover from Git.
 [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) preserves findings and
 failed approaches from earlier checkpoints, not current acceptance claims.
 The candidate inventory is not proven complete, and the native Windows

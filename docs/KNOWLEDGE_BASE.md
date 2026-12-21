@@ -41580,7 +41580,10 @@ later states another two bytes. Sharing the label index with the vertical
 rise loses the late positions and still does not recover `FIADD`.
 
 `OpenPath` still takes filename in EAX and returns with `RET 8` in the
-selected link, while the target caller pushes the filename. Real callers
+selected link. The target caller pushes the filename; the [attested provider](../.analysis/title-music-current/c36-openpath-attested.txt)
+is 445 B with two `RET 12` exits and 22 direct call sites in 20 functions.
+The [accepted shared-reader context](#replay-loader-recovered-494b-exact-with-shared-reader-binding-2026-12-02)
+proves the stack ABI in that separate link, not in Music Room. Real callers
 from `AnmTextureLoading`, `SupervisorDataArchive`, `SceneStdLoading`,
 `ReplayLoad` and `AppImageChecksum`, individually and together, are
 whole-owner neutral, retaining the same 486 B provider. Do not add them to
@@ -41589,3 +41592,9 @@ remove 20 bytes and lose placement; per-state position lifetime is neutral.
 [First-clamp and call coordinates](../.analysis/title-music-current/c35-clamp-sites.log) ·
 [Provider controls](../.analysis/title-music-current/c34-openpath.log) ·
 [Stack lifetime controls](../.analysis/title-music-current/c34-stack-roles.log).
+
+The follow-up [first-row guard](../.analysis/title-music-current/c36-init-loop.log)
+in the three-leaf build grows to **2,556 B / 88 fields**, and reversing the
+rise addition is neutral. Reusing the clamp's zero for a named comment
+iterator still gives **2,488 B / 87 fields** but moves the later case
+starts two bytes farther away. Neither is maintained.

@@ -8,26 +8,24 @@ normalized byte differences. This is a complete PDB contribution diagnostic,
 not an exact claim. See the [knowledge entry](KNOWLEDGE_BASE.md#openpath-shared-exits-reduce-the-complete-candidate-to-442b-2026-12-02)
 for its target review and the remaining ESI/EDI roles.
 
-A new path-dataflow trial assigns both `strrchr` results back to the path
+A later path-dataflow trial assigned both `strrchr` results back to the path
 parameter, retaining a separate original path for both fallback cases. It
-produces 446/445B with 375 differences and no unresolved fields. Its first
+produced 446/445B with 375 differences and no unresolved fields. Its first
 path load uses EAX rather than the target's ESI; the normalized path is stored
 back to the parameter. The extra byte does not represent a nearly exact body.
 The existing unchanged-input/two-local basename form remains preferable.
 
-Both results use the original per-TU profiles and frozen genuine support
-objects. Source, input hashes, complete field observations and the full diff
-are retained under `.analysis/open-path-natural/` as `path-dataflow.cpp`,
-`path-dataflow-consistent-{inputs,observations}.json`,
-`path-dataflow-consistent-diff.txt` and `restored-442-{inputs,observations}.json`.
-At the end of this trial the private working files were restored to the
-442B model. Check the [handoff](RE_HANDOFF.md#storage-and-recovery) before
-assuming that its generated outputs are still present.
+Both results used the original per-TU profiles and frozen genuine support
+objects. The experiment wrote its source, input hashes, field observations
+and full diff under `.analysis/open-path-natural/`. Those files are not
+tracked or required to resume. The 442 B model was a private control, not
+the maintained `src/FileSystem.cpp`. For the current Music Room call ABI and
+fresh target review, see the [knowledge entry](KNOWLEDGE_BASE.md#the-three-leaf-clamp-recovers-the-music-rooms-first-seven-calls-but-shifts-the-rest).
 
 Earlier screening trials in this continuation used a temporary archive header
 with an extra inline member in only some TUs. Those trials are not qualified
 source-family comparisons and should not support a member-visibility or
-pointer-type conclusion. The temporary header is retained as
-`unused-member-PbgArchive.hpp` and no longer shadows maintained declarations.
+pointer-type conclusion. The scratch header was named `unused-member-PbgArchive.hpp`; it is not a
+maintained declaration.
 Only the two consistent-declaration replays above are used here. A further
 member hypothesis must supply the same class definition to every affected TU.

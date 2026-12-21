@@ -61,10 +61,11 @@ override.
    ```
 
 Use `scripts/repo-python` for repository Python: it selects an interpreter
-with the hash-pinned Capstone decoder. Analyze through direct local Ghidra
-with `scripts/ghidra.py`; it attests the target, the loaded program and the
-complete mapped `.text` before every query. Ghidra names, types, boundaries
-and decompilation are provisional hypotheses, never exactness evidence.
+with the hash-pinned Capstone decoder. Run Ghidra with
+`scripts/repo-python scripts/ghidra.py`; it attests the target, the loaded
+program and the complete mapped `.text` before every query. Ghidra names,
+types, boundaries and decompilation are provisional hypotheses, never
+exactness evidence.
 
 ## Toolchain
 
