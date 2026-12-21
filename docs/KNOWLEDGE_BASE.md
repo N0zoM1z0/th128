@@ -13143,12 +13143,13 @@ with the explicit mask-ID join.
 [Cold parity](../.analysis/freeze-manager-current/shared-coordinates-cold.parity.log) ·
 [Frame-step cold parity](../.analysis/freeze-manager-current/frame-step-cold.parity.log).
 
-The current expiry caller pushes the item position and the linked
+The maintained expiry caller pushes the item position and the linked
 `CreateItem` returns with `RET 16`, whereas the target uses ECX and
 `RET 12`. Binding the position as a shared reference or pointer is
-byte-neutral; even rooting the real `EnemyExtensionProbe` alongside
-CardEffect leaves the stack receiver unchanged. The gap is in the item
-provider's ABI and context, not a source-level expiry-position cast.
+byte-neutral; rooting the real `EnemyExtensionProbe` alone does not help.
+The [found-edge item probe](#the-item-pools-found-edge-restores-its-receiver-and-three-exits)
+recovers the target ABI in a private build by changing the provider's scan,
+not the expiry-position cast.
 [Dispatch control](../.analysis/freeze-manager-current/expiry-dispatch-caller.log) ·
 [Item entry comparison](../.analysis/freeze-manager-current/expiry-item-entry-abi.log).
 
@@ -37858,6 +37859,57 @@ unchanged but does not improve the five field positions. Keep the
 checked, inline integer resolution and the existing float publication.
 [Cold comparison](../.analysis/ecl-run-g130/strict.log) ·
 [CallSub and peers](../.analysis/ecl-run-g130/operand-peers.log).
+
+### A scheduler visit packet and detached links recover all three call positions
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunVm::RunAllContexts`
+(`0x0046FE20`). In the real EnemyActor link, capture the current context
+and its successor in that order, then publish the context and call `Run`.
+The two-member visit gives the target's unaligned **0x0C** frame, with
+`isMain` at `EBP-4` and the successor at `EBP-8`. Putting the successor
+first instead puts it at `EBP-0x0C`.
+
+For a finished async node, compare the live links against the null fields
+of a zeroed detached-link pair, then copy that pair back before deletion.
+This confines the zero register to unlinking and restores the main-return
+check, after-Run status publication, and both delete field positions.
+The complete scheduler is **163 B / three positioned fields / 15 ordinary
+differences**, down from a 162 B candidate with one positioned field. The
+remaining bytes are an EAX/ECX exchange in the unlink lane and the position
+of `pop esi` in the successful return. Zero-filling the live links directly
+also reaches 163 B / three fields but leaves 40 ordinary differences.
+
+The 7,125 B `Run` body and 180 field bindings, EnemyActor constructor and
+spawn stay byte-neutral in the actor link. In the registered Run caller
+link the same source makes the scheduler **164 B**, still stack-aligned;
+`Run` remains **7,141 B / 180 fields**, and its four exact peers pass the
+warm comparisons. In the real EnemyFrame context the scheduler is 156 B
+without its target loop padding; `Run` still receives incoming alignment
+at 7,141 B, and both EnemyFrame exact peers pass. The experiment does not
+change canonical inputs or resolve the alignment at the main runner's call edge.
+[Actor comparison](../.analysis/ecl-current/scheduler-real-delete-and-links-proof.log) ·
+[Registered caller control](../.analysis/ecl-current/scheduler-detached-real-main-context.log) ·
+[EnemyFrame context](../.analysis/ecl-current/scheduler-detached-real-enemy-frame.log).
+
+### The Spt Test update is a real ECL scheduler caller
+
+JP 1.00a target: `Run` has one direct call at `0x0046FE52` in
+`RunAllContexts`; the scheduler has six direct call sites. The site at
+`0x00444714` belongs to the **937 B** update at `0x004446D0`. It reads the
+same state, file cursor and ECL resource entries as `AlignedScriptTest::Draw`.
+The update enumerates local `.ecl` files, handles selection and loading,
+and in state 4 passes `1.0f` to the scheduler with the VM from `+0x2DC`.
+The target prologue has `AND ESP,-8`; a new caller in a real link is a
+hypothesis to test, not proof that `Run` will align locally. No update
+body or exact recipe is maintained yet.
+
+`CbdCb444c90` already matches the tail call to this address. Its source
+uses the legacy `ScoreRecordView` name; do not mistake that name for the
+logic or rename the symbol without replaying the corresponding recipe.
+This is distinct from `DebugMenu::Update` at `0x004113D0`, which has a
+larger state object and starts an enemy rather than running this VM.
+[Call-site inventory](../.analysis/ecl-current/run-and-scheduler-xrefs-17.txt) ·
+[Update instructions](../.analysis/ecl-current/late-scheduler-caller-4446d0-disasm.txt).
 
 ### Two spawn arms differed only in the tagged-pop SIB byte
 

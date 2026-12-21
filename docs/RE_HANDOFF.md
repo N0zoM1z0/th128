@@ -81,7 +81,7 @@ loads do not support adopting the warm slot body.
 ## ECL Run: incoming frame alignment unresolved
 
 `ecl-run-main`, `th128::EclRunContext::Run` (`0x0046E100`, target 7,453 B),
-with [the maintained real caller](../probes/ecl-run-caller-context.cpp).
+with [the maintained scheduler context](../probes/ecl-run-caller-context.cpp).
 The maintained comparison is short (**7,141 B / 180 emitted fields**).
 The [real-caller math control](KNOWLEDGE_BASE.md#a-binary32-publisher-restores-the-real-ecl-math-exits-but-displaces-addition)
 recovers three branch joins but regresses opcode 50 and leaves the frame
@@ -89,8 +89,17 @@ incoming-aligned. A [typed right-operand control](KNOWLEDGE_BASE.md#one-typed-ri
 recovers those joins and the 61/63 join without losing opcode 50's route,
 but still has the wrong frame and 72/73 branches. The historical aligned [tagged-reader control](KNOWLEDGE_BASE.md#a-shared-tagged-reader-recovers-the-last-ecl-branch-leaving-36-sib-bytes)
 positions all 180 fields but leaves 36 SIB bytes; it is not a canonical
-recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`,
-not an old transfer patch or a fabricated caller.
+recipe or an exact claim. Start from `compare-linked-function.py --unit ecl-run-main`.
+
+The [visit-packet and detached-link control](KNOWLEDGE_BASE.md#a-scheduler-visit-packet-and-detached-links-recover-all-three-call-positions)
+puts `RunAllContexts` at **163 B / three positioned fields / 15 ordinary
+differences** in the real EnemyActor link. It does not fix alignment in the
+registered runner context. The target has a sixth scheduler call at
+`0x00444714` in the unimplemented **937 B Spt Test update** (`0x004446D0`).
+That identifies a real caller to recover, not proof that adding it will fix
+alignment; its own target prologue aligns ESP. The old `ScoreRecordView`
+name on the exact `CbdCb444c90` adapter is a legacy symbol, not the callee's
+role. See [caller evidence](KNOWLEDGE_BASE.md#the-spt-test-update-is-a-real-ecl-scheduler-caller).
 
 ## CardEffect Update: positioned stamp prefix, cursor latch open
 
@@ -126,6 +135,14 @@ family, reciprocal `freeze-pulse-update`, and `enemy-world-animation-create`.
 (228 B, 14 fields) are exact. Changes to `src/FreezeMaskGrid.cpp` also need
 its add/clear family (308/312 B, eight fields each).
 
+The related `enemy-item-create` is still a frontier. The latest private
+[provider control](KNOWLEDGE_BASE.md#the-item-pools-found-edge-restores-its-receiver-and-three-exits)
+is **830/834 B with 15/16 fields positioned**, including **550 B** in two
+zero-difference windows. This is not the canonical `src/EnemyItem.cpp`
+body. Start from the saved private candidate, not the earlier 832 B or
+837 B variants. The manager is unchanged relative to the previous warm
+item candidate; it is not exact.
+
 ## ANM Update: exact
 
 `anm-vm-update-frame` (`AnmVm::Update` at `0x00459D90`) is accepted:
@@ -141,9 +158,10 @@ check the individual recipe before rebuilding or reopening a match.
 and `ghidra-project/`, unique source drafts, and useful private proof notes.
 Canonical build outputs are caches, not the ledger. Keep live builds, active
 comparison baselines, and reusable donor objects; remove superseded scratch
-binaries only after recording their findings. Older paths in the [knowledge
-base](KNOWLEDGE_BASE.md) and [checkpoint notes](RE_CHECKPOINT_NOTES.md) are
-provenance, not build inputs. Recover a missing canonical output with its
+binaries only after recording their findings. Scratch logs, disassembly and
+source drafts may remain after their EXE/MAP/PDB/OBJ files are pruned. Older
+paths in the [knowledge base](KNOWLEDGE_BASE.md) and [checkpoint
+notes](RE_CHECKPOINT_NOTES.md) are provenance, not build inputs. Recover a missing canonical output with its
 recipe, not by copying another game's artifacts or a diagnostic link.
 
 Scope replay by actual inputs. `replay-exact-units.py --source` selects primary
