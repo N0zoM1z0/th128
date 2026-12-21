@@ -42757,6 +42757,7 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleMusicRoom.cpp"
+inputs = ["src/InputBatch1.hpp"]
 support_sources = ["src/TitleFrame.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp"]
 support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleMusicRoom"
@@ -42805,11 +42806,11 @@ linkages = [
   { offset = 1322, type = "DIR32", symbol = "?g_MusicRoomUnheardLines@th128@@3PAPBDA", target = 0x004B7558 },
   { offset = 1380, type = "REL32", symbol = "?DrawTextAt@AnmTextVmView@@QAAXKKHHHPBDZZ", target = 0x00466210 },
   { offset = 1393, type = "REL32", symbol = "?SetInterrupt@CardAnmVmMini@@QAEXF@Z", target = 0x0040D2A0 },
-  { offset = 1425, type = "DIR32", symbol = "?g_MusicRoomInputPressed@th128@@3IA", target = 0x004DB004 },
-  { offset = 1433, type = "DIR32", symbol = "?g_MusicRoomInputRepeat@th128@@3IA", target = 0x004DB000 },
+  { offset = 1425, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 1433, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
   { offset = 1444, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
-  { offset = 1452, type = "DIR32", symbol = "?g_MusicRoomInputPressed@th128@@3IA", target = 0x004DB004 },
-  { offset = 1460, type = "DIR32", symbol = "?g_MusicRoomInputRepeat@th128@@3IA", target = 0x004DB000 },
+  { offset = 1452, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
+  { offset = 1460, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 8 },
   { offset = 1471, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
   { offset = 1492, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 1530, type = "DIR32", symbol = "__real@42800000", target = 0x004A66EC },
@@ -42822,7 +42823,7 @@ linkages = [
   { offset = 1733, type = "REL32", symbol = "?Zc11InitBulletTimer@@YGXPAUZc11BulletObj@@PBUZc11Float3@@1HE@Z", target = 0x0040D1A0 },
   { offset = 1785, type = "DIR32", symbol = "__real@4010000000000000", target = 0x004A6680 },
   { offset = 1801, type = "DIR32", symbol = "__real@4034000000000000", target = 0x004A6A10 },
-  { offset = 1891, type = "DIR32", symbol = "?g_MusicRoomInputPressed@th128@@3IA", target = 0x004DB004 },
+  { offset = 1891, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
   { offset = 1929, type = "REL32", symbol = "?StopVmById@AnmManager@@QAEXUAnmId@@F@Z", target = 0x00467480 },
   { offset = 2005, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 2019, type = "DIR32", symbol = "?g_Ow8ScoreFile@th128@@3PAUOw8ScoreFile@1@A", target = 0x004B8A88 },

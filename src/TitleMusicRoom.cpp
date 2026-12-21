@@ -5,6 +5,7 @@
 #include "CardIceHelpers.hpp"
 #include "CleanSmallWaveB.hpp"
 #include "FileSystem.hpp"
+#include "InputBatch1.hpp"
 #include "MenuCursor.hpp"
 #include "OpusWave01.hpp"
 #include "OpusWave08.hpp"
@@ -95,8 +96,6 @@ __forceinline void ResetMusicRoomTimer(ZunTimer &timer)
 
 extern AnmResource *g_MusicRoomCommentAnm;
 extern const char *g_MusicRoomUnheardLines[8];
-extern unsigned int g_MusicRoomInputPressed;
-extern unsigned int g_MusicRoomInputRepeat;
 
 static __forceinline void RevealMusicComment(MusicRoomTitle *title)
 {
@@ -214,9 +213,9 @@ reset:
         RevealMusicComment(title);
         cursor = &title->cursor;
         cursor->previous = cursor->value;
-        if ((g_MusicRoomInputPressed & 0x10) || (g_MusicRoomInputRepeat & 0x10))
+        if ((g_Ib1InputStates[0].pressed & 0x10) || (g_Ib1InputStates[0].repeated & 0x10))
             cursor->Move(-1);
-        if ((g_MusicRoomInputPressed & 0x20) || (g_MusicRoomInputRepeat & 0x20))
+        if ((g_Ib1InputStates[0].pressed & 0x20) || (g_Ib1InputStates[0].repeated & 0x20))
             cursor->Move(1);
         if (cursor->previous != cursor->value)
         {
@@ -255,7 +254,7 @@ reset:
             if (title->nextComment >= 8)
                 title->confirmUnheard = 0;
         }
-        if (g_MusicRoomInputPressed & 0x80201)
+        if (g_Ib1InputStates[0].pressed & 0x80201)
         {
             for (int i = 0; i < 8; ++i)
                 g_AnmManager->StopVmById(title->commentLabels[i], 3);
@@ -277,7 +276,7 @@ reset:
             title->confirmUnheard = 0;
             return 0;
         }
-        if ((g_MusicRoomInputPressed & 0x102) == 0)
+        if ((g_Ib1InputStates[0].pressed & 0x102) == 0)
             return 0;
 close:
         if (title->musicText != NULL)

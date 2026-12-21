@@ -41304,3 +41304,35 @@ or assigning both fields before the pair copy is fully neutral; separate
 scalar stores use one register but lose two positioned fields. No source
 change. [Extent ends](../.analysis/item-calc-current/c30-create-item-two-ends.asm) ·
 [Whole-owner controls](../.analysis/item-calc-current/c30-create-item-kind.log).
+
+### The shared input-state view restores the Music Room's second pressed read
+
+JP 1.00a / VC10 RTM `/GL`: `UpdateTitleMusicRoom` (`0x0044E9A0`, 2,480 B)
+reads player-zero `Ib1InputState` at `0x004DAFF8`, using `+0xC` for pressed
+and `+0x8` for repeated. Declaring two independent globals let LTCG keep
+pressed in BL across the first `MenuCursor::Move`. Using the existing input
+object restores the missing absolute read, so the maintained cold owner
+has **2,356 B / all 87 field identities**, including all 40 ordered calls
+and the four owned destinations. Both direction test pairs reproduce the
+native loads and short-circuit branches after rebasing, except that each
+skip crosses a three-byte `LEA` instead of a two-byte cursor `MOV`.
+The extent and field positions are still wrong; no exact credit.
+[Attested instructions](../.analysis/title-music-current/owner-code.txt) ·
+[Owned table](../.analysis/title-music-current/owner-table.txt) ·
+[Complete cold comparison](../.analysis/title-music-current/cold-parity.log).
+The five exact consumers (title callback, help page, option labels, key
+labels and route display) pass scoped cold replay with zero differences.
+[Consumer results](../.analysis/title-music-current/cold-exact-consumers.log).
+
+Adding `InputBatch1.cpp` alone is whole-owner neutral. The real ANM script/VM
+cohort and runtime factory caller recover the cursor `MOV` and make the
+**52 B / six-field** direction/Move span agree at `+0x4DD` versus target
+`+0x58F`. That wider link still gives 2,356 B with an unaligned `0x30`
+frame instead of `AND ESP,-8` and `0x24`. It is not the maintained recipe.
+Named animation results and a post-test parser keep the 2,356 B extent;
+separate source reset paths move the full initialization reset before
+state 1 but grow the owner to 2,360 B. Do not treat these local changes
+as ownership or placement evidence. Next isolate the real open and motion
+call contexts or the aligned lifetimes.
+[Context controls](../.analysis/title-music-current/input-vm.log) ·
+[Parser, factory and reset controls](../.analysis/title-music-current/phases.log).
