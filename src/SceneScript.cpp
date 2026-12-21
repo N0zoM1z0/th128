@@ -212,16 +212,16 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
                 break;
             case 14: {
                 const int scriptIndex = command.Operand<int>(4);
-                AnmVm &vm = scene->worldVms[command.Operand<int>()].vm;
-                if (scriptIndex < 0) {
-                    vm.flags &= ~1u;
-                } else {
+                if (scriptIndex >= 0) {
+                    AnmVm &vm = scene->worldVms[command.Operand<int>()].vm;
                     AnmResource *resource = scene->stageResource;
                     vm.ResetForReuse();
                     // Two consecutive font dimensions at +0x4D0.
                     vm.unknown4CC[4] = 16;
                     vm.unknown4CC[5] = 16;
                     resource->BindVmScript(&vm, scriptIndex);
+                } else {
+                    scene->worldVms[command.Operand<int>()].vm.flags &= ~1u;
                 }
                 break;
             }

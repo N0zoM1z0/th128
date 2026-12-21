@@ -18817,6 +18817,22 @@ linear/cubic loads and mesh rejection survive. Thirteen peers retain whole
 normalized parity in the affected cold link. No exact ledger change.
 [Cold proof](../.analysis/scene-current/c27-shake-command-cold.log).
 
+### STD world-VM binding tests the script before indexing the VM
+
+JP 1.00a / VC10 RTM `/GL /EHsc`, `ExecuteSceneScript`, command 14. Read
+and save the script number, then branch on its sign. Each path reads its
+own VM index. This restores the target's indexed flag clear, preserves
+EDI for the resource across `ResetForReuse`, and reloads the saved script
+into EBX before `BindVmScript`. The arm grows **80 → 95/97 B**; the two
+stack references are still EBP-based, and the index registers and one
+negative-arm LEA operand differ. All normalized instructions and branch
+identities outside this arm retain parity after rebasing. The owner is
+**2,912/3,056 B / 88 fields / 29 calls**. Fourteen linked peers, including
+the reset and bind providers, retain whole parity. The frame remains
+incoming-aligned at `0xA8`; there is no exact ledger change.
+[Cold proof](../.analysis/scene-current/c28-asset-bind-cold.log) ·
+[Source controls](../.analysis/scene-current/c28-asset-bind.log).
+
 ### Handoff cleanup and interrupted STD/mesh source, 2026-12-01
 
 No new exact owners were accepted after main Draw. Canonical totals remain

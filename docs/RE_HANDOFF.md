@@ -73,7 +73,7 @@ An ordinary mismatch is expected at this frontier.
 ## STD scene interpreter: camera writes and mesh guard recovered
 
 `scene-script-execute` (`0x004055F0`, [source](../src/SceneScript.cpp))
-is **2,896/3,056 B / 88 fields**, with both owned tables. The
+is **2,912/3,056 B / 88 fields**, with both owned tables. The
 [scalar camera writes](KNOWLEDGE_BASE.md#scalar-std-camera-commands-restore-the-x87-vector-writes)
 match the rebased aim/up windows and first 21 B of position publication.
 The [real fog packer](KNOWLEDGE_BASE.md#the-real-fog-packer-lets-the-std-interpreter-reuse-the-fog-slot)
@@ -84,8 +84,10 @@ reduce the incoming-aligned frame to `0xA8` (target local `0xA0`). The
 The [cubic samples and mesh guard](KNOWLEDGE_BASE.md#cubic-commands-sample-their-points-before-publishing-the-transition)
 recover the two command read phases and the live radius test before mesh
 allocation. [Ordinary transitions](KNOWLEDGE_BASE.md#ordinary-std-camera-transitions-sample-the-endpoint-before-publishing)
-now sample endpoints and bit-copy vectors in commands 3, 5 and 18. All
-fields and thirteen linked peers retain parity. Earlier shared reset
+now sample endpoints and bit-copy vectors in commands 3, 5 and 18.
+[World-VM binding](KNOWLEDGE_BASE.md#std-world-vm-binding-tests-the-script-before-indexing-the-vm)
+now tests the script number before either indexed VM access. All field
+identities and fourteen linked peers retain parity. Earlier shared reset
 placement and local alignment are still open; Calc already aligns itself
 and enters STD via the same argument push. Start with
 `compare-linked-function.py --unit scene-script-execute`. No other recipe
