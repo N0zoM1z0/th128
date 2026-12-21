@@ -31760,6 +31760,16 @@ StageClear's complete normalized owner are unchanged. Sampling only the
 panel or saved input was neutral. [Resume cold proof](../.analysis/pause-result-current/game-over-resume-cold-proof.log) ·
 [Resume scope controls](../.analysis/pause-result-current/game-over-resume-tail.log).
 
+In GameOver's rejected-score open, sample `menuResource` before creating
+script `0x6D`. The **19 B / one-field** factory slice at `+0xD5` matches
+at -4 B except its hidden result stack slot. The surrounding 35 B go
+from 28 to 14 ordinary differences. A named `AnmId` result widens the
+owner and loses positions; keep the direct assignment. Both owner
+extents, all positioned fields and table destinations, and the previous
+resume and mode-4 proof windows are preserved.
+[Factory cold proof](../.analysis/pause-result-current/game-open-resource-cold-proof.log) ·
+[Result lifetime controls](../.analysis/pause-result-current/game-open-resource-result.log).
+
 ### The fourth replay-save caller is title mode 15
 
 JP v1.00a, `0x0044DF00`: title frame calls it at `0x00445B2F` with

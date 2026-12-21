@@ -100,7 +100,7 @@ void PauseResultMenu::TickGameOver()
         }
         break;
 
-    case 0xE:
+    case 0xE: {
         if (stateTimer.current < 10)
             break;
         SpGuiMgr::SyncScore();
@@ -111,7 +111,8 @@ void PauseResultMenu::TickGameOver()
             AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
             break;
         }
-        menuVm = menuResource->CreateMenuVm(0x6D);
+        MenuAnmResource *resource = menuResource;
+        menuVm = resource->CreateMenuVm(0x6D);
         state = 0xF;
         cursor.count = 5;
         cursor.wraps = 1;
@@ -124,6 +125,7 @@ void PauseResultMenu::TickGameOver()
             Select(cursor, 0);
         }
         goto ShowResultOptions;
+    }
 
     case 0xF:
         cursor.previous = cursor.value;
