@@ -1812,6 +1812,7 @@ th128::DestroySceneFlashOwner
 th128::DestroyScoreManager
 th128::DestroyScreenEffect
 th128::DestroySoundTest
+th128::DestroyTextImageForwarder
 th128::DrawAsciiLayer0
 th128::DrawAsciiLayer1
 th128::DrawAsciiLayer2

@@ -1628,6 +1628,7 @@ GdiFont::SetFace,0x004515D0,function
 GdiFont::Recreate,0x00451600,function
 LsGdiFont::ReleaseFont,0x00451650,function
 LsInitSurface,0x00451670,function
+th128::DestroyTextImageForwarder,0x004516A0,function
 DestroyTextImage,0x004516B0,function
 InitializeDefaultTextImage,0x00451720,function
 InitializeTextImage,0x00451740,function

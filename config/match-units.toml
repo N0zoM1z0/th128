@@ -48107,3 +48107,18 @@ symbol = "?StoreAnmId@th128@@YGXPAUAnmId@@I@Z"
 target_address = 0x00412E20
 size = 3
 linkages = []
+
+[units.text-image-destroy-forwarder]
+artifact_kind = "linked-pe"
+source = "src/TextImageThunk.cpp"
+support_sources = ["probes/text-image-thunk-context.cpp", "src/TextImageLifetime.cpp", "src/Rng.cpp", "probes/text-image-lifetime-context.cpp"]
+output_dir = "build/match-linked/Tit"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "TextImageThunkProbe@0"
+functions = ["th128::DestroyTextImageForwarder"]
+symbol = "?DestroyTextImageForwarder@th128@@YG_NXZ"
+target_address = 0x004516A0
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?DestroyTextImage@@YG_NXZ", target = 0x004516B0 },
+]

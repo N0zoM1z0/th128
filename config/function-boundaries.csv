@@ -1645,7 +1645,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00451600,0x00451647,reviewed,high,gdi-font-recreate-boundary,Complete attested 72B span ending in RET; no registered entry/interior references; eight following INT3 bytes before 0x00451650.
 0x00451650,0x00451663,reviewed,high,LsGdiFont_ReleaseFont-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00451670,0x0045169F,reviewed,high,LsInitSurface-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x004516A0,0x004516A4,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x004516A0..0x004516A4 (5 bytes) ends with jmp; then padding-then-start 0x004516B0; WEAK: no call, jump, pointer or vtable reference found"
+0x004516A0,0x004516A4,reviewed,high,text-image-destroy-forwarder-boundary,target-exact
 0x004516B0,0x00451718,reviewed,high,text-image-destroy-boundary,"Complete 105-byte owner, all incoming/interior references and adjacent delimiters reviewed by attested local Ghidra; 14 exhaustive address fields; no tables, holes or external interior entries."
 0x00451720,0x00451735,reviewed,medium,text-image-initialize-default-boundary,"Complete 22-byte owner, all incoming/interior references and adjacent delimiters reviewed by attested local Ghidra; 2 exhaustive address fields; no tables, holes or external interior entries."
 0x00451740,0x004518DC,reviewed,high,text-image-initialize-boundary,"Complete 413-byte owner, all incoming/interior references and adjacent delimiters reviewed by attested local Ghidra; 22 exhaustive address fields; no tables, holes or external interior entries."
