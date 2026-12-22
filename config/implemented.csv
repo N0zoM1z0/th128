@@ -1642,6 +1642,7 @@ UpdatePostPresentReplay
 UpdatePostPresentTiming
 UpdateTitleMode14
 UpdateTitleMode15
+UpdateTitleNoticePage
 Util::DecryptString
 Vec2LengthSq
 VectorLength2

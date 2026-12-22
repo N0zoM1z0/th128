@@ -1507,6 +1507,7 @@ th128::TitleFrameView::Update,0x00445770,function
 th128::TitleDrawState::Draw,0x00445C10,function
 CbeCb445c80,0x00445C80,function
 CbeCb445c90,0x00445C90,function
+UpdateTitleNoticePage,0x00445D00,function
 th128::UpdateTitleMode1,0x00445E50,function
 th128::UpdateTitleMode3,0x00446950,function
 th128::UpdateTitleOptionLabels,0x00446CB0,function
