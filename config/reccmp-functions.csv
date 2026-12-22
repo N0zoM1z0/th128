@@ -1876,6 +1876,8 @@ AnmDrawLeaf::TriangleFan,0x00461A00,function
 AnmVm::Draw,0x00461B00,function
 BuildAnmVmViewCorners,0x00462070,function
 AnmDrawLeaf::Rectangle,0x004620E0,function
+th128::AnmDrawStrip::CentredRectangle,0x00462300,function
+th128::AnmDrawStrip::CornerRectangle,0x00462500,function
 AnmDrawLeaf::GradientRectangle,0x004626B0,function
 AnmDrawLeaf::OutlinedRectangle,0x004628D0,function
 AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function

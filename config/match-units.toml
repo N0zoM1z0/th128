@@ -47969,3 +47969,51 @@ linkages = [
   { offset = 593, type = "REL32", symbol = "__chdir", target = 0x00473906 },
   { offset = 646, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.anm-draw-strip-centred]
+artifact_kind = "linked-pe"
+source = "src/AnmDrawStrip.cpp"
+inputs = ["src/AnmDrawStrip.hpp"]
+support_sources = ["probes/anm-draw-strip-context.cpp"]
+output_dir = "build/match-linked/Strip"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDrawStripProbe@12"
+functions = ["th128::AnmDrawStrip::CentredRectangle"]
+symbol = "?CentredRectangle@AnmDrawStrip@th128@@YGHPAUAnmManager@@MMMMMMI@Z"
+target_address = 0x00462300
+size = 500
+linkages = [
+  { offset = 69, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 268, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 317, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 339, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 361, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 382, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 404, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 433, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 457, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]
+
+[units.anm-draw-strip-corner]
+artifact_kind = "linked-pe"
+source = "src/AnmDrawStrip.cpp"
+inputs = ["src/AnmDrawStrip.hpp"]
+support_sources = ["probes/anm-draw-strip-context.cpp"]
+output_dir = "build/match-linked/Strip"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDrawStripProbe@12"
+functions = ["th128::AnmDrawStrip::CornerRectangle"]
+symbol = "?CornerRectangle@AnmDrawStrip@th128@@YGHMMMMMMI@Z"
+target_address = 0x00462500
+size = 422
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 75, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 238, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 260, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 282, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 303, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 325, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 354, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 378, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]

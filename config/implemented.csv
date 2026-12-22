@@ -1653,6 +1653,8 @@ th128::AlignedSoundTest::Draw
 th128::AlignedSoundTest::DrawHook
 th128::AnmDepthWriteState::DisableDepthWrite
 th128::AnmDepthWriteState::EnableDepthWrite
+th128::AnmDrawStrip::CentredRectangle
+th128::AnmDrawStrip::CornerRectangle
 th128::AnmRgbValue::operator+
 th128::AnmSpriteVm::ResetAndBind
 th128::AnmVec2Value::operator+
