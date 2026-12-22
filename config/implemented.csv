@@ -1094,6 +1094,7 @@ LaserDataInf::Slot22
 LaserDataInf::Slot23
 LaserDataInf::Unlink
 LaserInfinite::LaserInfinite
+LaserInfiniteCancel::CancelInBox
 LaserInfiniteCancel::CancelInCircle
 LaserInfiniteFreeze::CountInBox
 LaserInfiniteInf::Erase
