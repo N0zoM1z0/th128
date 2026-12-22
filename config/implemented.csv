@@ -1620,6 +1620,7 @@ UpdateAnmVmEffect10
 UpdateInputSlot
 UpdatePostPresentReplay
 UpdatePostPresentTiming
+UpdateTitleMode14
 Util::DecryptString
 Vec2LengthSq
 VertexStrip::CopyPairsToVms
