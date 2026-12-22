@@ -23,6 +23,7 @@ AsciiInfCore::DrawLayer1,0x00402590,function
 AsciiInfCore::DrawLayer2,0x00402600,function
 AsciiInfCore::DrawFormattedNow,0x00402610,function
 AsciiInfCore::DrawIntNow,0x00402780,function
+AsciiInfCore::UpdatePopups,0x00402890,function
 AsciiInf::FindEntryByIdPtr,0x00402A00,function
 AsciiInf::GetStructSize,0x00402A50,function
 AsciiIdEquals,0x00402A60,function
@@ -654,6 +655,7 @@ th128::ZcEnemy::GetFloatVarPtr,0x0041DC20,function
 Enemy::SetTimeInterrupt,0x0041DE30,function
 ZcaDropOwner::SetDrop,0x0041DE50,function
 EmSlotsObj::SetSlotF0C,0x0041DE90,function
+th128::EciEnemy::CheckInterrupts,0x0041DEA0,function
 th128::ReadEnemyIntArg,0x0041E0C0,function
 th128::ReadEnemyIntArg0Ptr,0x0041E0D0,function
 th128::ReadEnemyFloatArg,0x0041E110,function
@@ -871,6 +873,7 @@ th128::AddTwoBombPieces,0x00427100,function
 GtDecrementBomb,0x00427150,function
 GtGlobalsObj::Set44AndUpdateGui,0x00427190,function
 Gauge::GetRank,0x004271C0,function
+th128::CbmAddPower,0x00427260,function
 th128::AdjustPlayerBombGauge,0x00427300,function
 ZcaAdvanceStage,0x004273A0,function
 th128::LfbPlayTimeObj::AccumulatePlayTime,0x00427420,function
@@ -1101,6 +1104,7 @@ th128::DrawSceneCompositeSecond,0x00433A80,function
 th128::DrawSceneCompositeFinal,0x00433AE0,function
 th128::LoadSupervisorDataArchive,0x00433B20,function
 th128::InitializeRegisteredSupervisor,0x00433BD0,function
+MpwSupervisor::Shutdown,0x00433CC0,function
 SpAnmVmDel::DeleteSelf,0x00433EA0,function
 th128::ExitMotherScenes,0x00433ED0,function
 MpwRegisterSupervisorChains,0x00433F80,function
@@ -1373,6 +1377,7 @@ PrStageEntry24::~PrStageEntry24,0x004427F0,function
 CscScoreBuf::CalcChecksum,0x00442820,function
 PrScoreFile::InitScoreFile,0x00442880,function
 th128::Zc4InitRouteScores,0x00442930,function
+RswStatusBlock::Init,0x00442BE0,function
 RswScoreFile::RswScoreFile,0x00442CB0,function
 th128::ReleaseScoreFileBuffers,0x00442D60,function
 EbaCreateScoreMgr,0x00442D90,function
@@ -2027,6 +2032,7 @@ PollKeyboardState,0x00469940,function
 ClearKeyboardState,0x004699B0,function
 DecryptBlocks,0x00469A00,function
 th128::EncryptScoreBlocks,0x00469B20,function
+FileSystem::OpenPath,0x00469C40,function
 FileSystem::FileExists,0x00469E00,function
 FileSystem::WriteDataToFile,0x00469EA0,function
 FileSystem::OpenWriteStream,0x00469FE0,function
@@ -2099,6 +2105,7 @@ CSoundManager::Initialize,0x0046C480,function
 CSoundManager::SetPrimaryBufferFormat,0x0046C4D0,function
 CWaveFileStream::scalar_deleting_destructor,0x0046C820,function
 DswSoundManager::CreateStreamingFromMemory,0x0046C850,function
+th128::DswSound::DswSound,0x0046CAA0,function
 CSoundStream::scalar_deleting_destructor,0x0046CC70,function
 CSoundStream::RecreateBuffers,0x0046CCA0,function
 CSoundStream::~CSoundStream,0x0046CE00,function

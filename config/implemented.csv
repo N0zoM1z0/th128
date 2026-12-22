@@ -281,6 +281,7 @@ AsciiInfCore::DrawLayer1
 AsciiInfCore::DrawLayer2
 AsciiInfCore::ResetUnk1C88C
 AsciiInfCore::SetUnk1C878_7C
+AsciiInfCore::UpdatePopups
 AsciiListNode::Init
 AsciiMatrix4x4::SetIdentity
 AsciiMeasureStringWidth
@@ -833,6 +834,7 @@ Ew1bPointInRotatedRect
 Ew1bRotateVec2
 FileSystem::CloseStream
 FileSystem::FileExists
+FileSystem::OpenPath
 FileSystem::OpenReadStream
 FileSystem::OpenWriteStream
 FileSystem::ReadStream
@@ -1215,6 +1217,7 @@ MenuCursor::Push
 ModeOwner::SetMode
 MpwRegisterSupervisorChains
 MpwSupervisor::LoadConfig
+MpwSupervisor::Shutdown
 MultiplyFloatPtr
 NormalizeAngle
 NormalizeAngleDiff
@@ -1351,6 +1354,7 @@ Rng::GetU32
 Rng::SignedAngle
 RswScoreFile::LoadAndParse
 RswScoreFile::RswScoreFile
+RswStatusBlock::Init
 RunAdaptiveFrame
 RunTimedFrame
 RunVsyncFrame
@@ -1685,6 +1689,7 @@ th128::CardEffectCalcCallback
 th128::CardEffectCalcView::Update
 th128::CardEffectDrawCallback
 th128::Cb1InputState::Update
+th128::CbmAddPower
 th128::CheckStartupShortcut
 th128::CiPollJoystickRaw
 th128::ClearEnemyControl
@@ -1761,6 +1766,8 @@ th128::DrawSceneFrameStart
 th128::DrawSceneLayer
 th128::DrawSceneRingLine
 th128::DrawSceneSecondary
+th128::DswSound::DswSound
+th128::EciEnemy::CheckInterrupts
 th128::EclRunContext::CallSub
 th128::EclRunContext::EclRunContext
 th128::EclRunContext::GetIntArg
