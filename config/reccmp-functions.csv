@@ -455,6 +455,7 @@ EffRet1_4120E0,0x004120E0,function
 EffRet1_4120F0,0x004120F0,function
 th128::SceneEffectDefinition::Create,0x00412100,function
 EffRet0_412260,0x00412260,function
+EffMotionAttach,0x00412270,function
 EffMotion34::CopyTo,0x00412300,function
 EffMotionStep,0x00412350,function
 EffRet0_412390,0x00412390,function

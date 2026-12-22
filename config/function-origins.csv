@@ -474,7 +474,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004120F0,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00412100,authored_game,,authored,high,game-band-origin-sweep
 0x00412260,authored_game,,authored,medium,game-band-origin-sweep-new-rows
-0x00412270,authored_game,,authored,medium,game-band-origin-sweep-new-rows
+0x00412270,authored_game,Effect,authored,high,effect-motion-descriptor-callback
 0x00412300,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00412350,authored_game,,authored,medium,game-band-origin-sweep-new-rows
 0x00412390,authored_game,,authored,medium,game-band-origin-sweep-new-rows

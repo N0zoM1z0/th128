@@ -41778,3 +41778,23 @@ and frontier recipe now name the same five owners rather than opaque
 startup aliases. Native call order and null checks are unchanged.
 The 5-byte startup entry passes a strict scoped cold regression; this
 does not establish an exact match for the startup body.
+
+### Effect descriptor motion initialization uses the ANM callback ABI
+
+JP 1.00a: initialized descriptors at `0x004B1E80` (script 0x50) and
+`0x004B1EE0` (script -1) contain `0x00412270` in their +4 init slots.
+Ghidra does not show those two data references, but both are visible in
+the original data and the native callback consumes ECX/EDX. The common
+descriptor contract is `(AnmVm *, void *)`, not a separately typed VM.
+The negative-script descriptor's stored callback pointer is not
+evidence that its mesh branch invokes it.
+
+The callback attaches the allocation before copying its individual
+integer/float fields, then publishes the three position words to the
+real VM. Without sharing the field copy inline, the isolated build
+emitted a 60-byte wrapper. The restored inline field copy emits
+**129/129 B** with four normalized instruction differences caused by the
+stack-cleanup placement. The sibling at `0x004123A0` has a different
+entry convention and remains separately unclassified. The 77-byte
+`CopyTo` and the two adjacent exact return helpers pass strict cold
+regression; the candidate callback has not been accepted exact.

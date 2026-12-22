@@ -256,4 +256,5 @@ int EffRet1_4120E0();
 int EffRet1_4120F0();
 int EffRet0_412260();
 int EffRet0_412390();
-int __fastcall EffMotionAttach(EffAnmVmMini *vm, const EffMotion34 *src);
+struct AnmVm;
+int __fastcall EffMotionAttach(AnmVm *vm, void *context);

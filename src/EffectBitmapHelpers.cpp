@@ -1,4 +1,5 @@
 #include "EffectBitmapHelpers.hpp"
+#include "AnmVm.hpp"
 
 #include <stdlib.h>
 #include <string.h>
@@ -318,31 +319,37 @@ EffZero24Global::EffZero24Global()
     g_Eff4B8940 = this;
 }
 
-void EffMotion34::CopyTo(EffMotion34 &dst) const
+namespace {
+__forceinline void CopyMotionFields(EffMotion34 &dst, const EffMotion34 &src)
 {
-    dst.pos[0] = pos[0];
-    dst.pos[1] = pos[1];
-    dst.pos[2] = pos[2];
-    dst.vel[0] = vel[0];
-    dst.vel[1] = vel[1];
-    dst.vel[2] = vel[2];
-    dst.f18 = f18;
-    dst.f1C = f1C;
-    dst.f20 = f20;
-    dst.f24 = f24;
-    dst.f28 = f28;
-    dst.f2C = f2C;
-    dst.field30 = field30;
+    dst.pos[0] = src.pos[0];
+    dst.pos[1] = src.pos[1];
+    dst.pos[2] = src.pos[2];
+    dst.vel[0] = src.vel[0];
+    dst.vel[1] = src.vel[1];
+    dst.vel[2] = src.vel[2];
+    dst.f18 = src.f18;
+    dst.f1C = src.f1C;
+    dst.f20 = src.f20;
+    dst.f24 = src.f24;
+    dst.f28 = src.f28;
+    dst.f2C = src.f2C;
+    dst.field30 = src.field30;
+}
 }
 
-int __fastcall EffMotionAttach(EffAnmVmMini *vm, const EffMotion34 *src)
+void EffMotion34::CopyTo(EffMotion34 &dst) const
 {
+    CopyMotionFields(dst, *this);
+}
+
+int __fastcall EffMotionAttach(AnmVm *vm, void *context)
+{
+    const EffMotion34 *src = static_cast<const EffMotion34 *>(context);
     EffMotion34 *dst = (EffMotion34 *)operator new(sizeof(EffMotion34));
     vm->extraData = dst;
-    src->CopyTo(*dst);
-    vm->pos464[0] = dst->pos[0];
-    vm->pos464[1] = dst->pos[1];
-    vm->pos464[2] = dst->pos[2];
+    CopyMotionFields(*dst, *src);
+    memcpy(&vm->position, dst->pos, sizeof(vm->position));
     return 0;
 }
 

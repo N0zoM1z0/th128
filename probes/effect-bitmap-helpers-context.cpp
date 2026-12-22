@@ -11,7 +11,6 @@ float g_Eff4B4D60;
 typedef void (EffBitmapMgr::*MaskFn)(const EffVec2 *, const unsigned int *, int, int);
 typedef int (__stdcall *CirclesFn)(float, float, float, float, float, float);
 typedef void (__stdcall *AddFloatFn)(float);
-typedef int (__fastcall *AttachFn)(EffAnmVmMini *, const EffMotion34 *);
 
 extern "C" int __stdcall EffectBitmapHelpersProbe(
     EffBitmapMgr *bm, const EffVec2 *v2, const unsigned int *mask,
@@ -60,8 +59,7 @@ extern "C" int __stdcall EffectBitmapHelpersProbe(
     EffZero20Init(z20);
     new (z24) EffZero24Global();
     m34b->CopyTo(*m34a);
-    AttachFn pAtt = &EffMotionAttach;
-    acc += pAtt(vm, m34b);
+    acc += EffMotionAttach(reinterpret_cast<AnmVm *>(vm), const_cast<EffMotion34 *>(m34b));
 
     acc += EffRet1_4120C0() + EffRet1_4120D0() + EffRet1_4120E0() + EffRet1_4120F0();
     acc += EffRet0_412260() + EffRet0_412390();
