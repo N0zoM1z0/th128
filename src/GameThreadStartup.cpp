@@ -9,21 +9,20 @@
 #include "CleanSmallWaveD.hpp"
 #include "UpdateTimer.hpp"
 #include "NumericPopupLifecycle.hpp"
+#include "BombFactory.hpp"
+#include "DebugPoolConstruction.hpp"
+#include "EnemyMgrMathHelpers.hpp"
 #include <windows.h>
 
 namespace th128 {
 
-// The complete startup call sites and reviewed plain-RET factories establish
-// these opaque boundaries; their bodies are separate reconstruction work.
-struct StartupOwner412020;
-struct StartupOwner407700;
-struct StartupEnemyManager;
-struct StartupOwner42A0A0;
+// These return types are the reconstructed factory views. Startup only
+// observes a null/non-null result, not any of their fields.
+struct SgwItemMgr;
+struct LaserMgrObject;
 struct StartupPauseManager;
-StartupOwner412020 *CreateStartupOwner412020();
-StartupOwner407700 *CreateStartupOwner407700();
-StartupEnemyManager *__stdcall CreateStartupEnemyManager(const char *script);
-StartupOwner42A0A0 *CreateStartupOwner42A0A0();
+SgwItemMgr *CreateItemManager();
+LaserMgrObject *CreateLaserManager();
 StartupPauseManager *CreateStartupPauseManager();
 
 void FrameThreadState::EnableChains() {
@@ -128,8 +127,8 @@ int RunGameThreadStartup() {
     if ((g_StartupGame.flags & 2u) == 0) {
         if (EbaCreateReplayA(frame->replayMode) == NULL ||
             EbaCreateStage(g_StartupStageInfo->stageArgument) == NULL ||
-            GuiStageState::Create() == NULL || EbaCreateBulletMgr() == NULL ||
-            EbaCreateLaserMgr() == NULL || CreateStartupOwner42A0A0() == NULL ||
+            GuiStageState::Create() == NULL || CreateDebugBulletPool() == NULL ||
+            EbaCreateLaserMgr() == NULL || CreateLaserManager() == NULL ||
             CreateStartupPauseManager() == NULL || CreateNumericPopupPanel() == NULL)
             goto failed;
     } else {
@@ -139,12 +138,12 @@ int RunGameThreadStartup() {
             goto failed;
     }
     if ((g_StartupGame.flags & 9u) == 0) {
-        if (CreateStartupEnemyManager(g_StartupStageInfo->enemyScript) == NULL)
+        if (EmEnemyMgr::Create(g_StartupStageInfo->enemyScript) == NULL)
             goto failed;
     } else {
         GtEnemyTimerMgr::ResetTimerAndLists();
     }
-    if (CreateStartupOwner412020() == NULL || CreateStartupOwner407700() == NULL ||
+    if (CreateItemManager() == NULL || CreateBombState() == NULL ||
         CardInf::Create() == NULL || CsdCreateCardEffectMgr() == NULL)
         goto failed;
     if ((g_StartupGame.flags & 0x20u) == 0) {

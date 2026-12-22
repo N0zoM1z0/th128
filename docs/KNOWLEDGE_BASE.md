@@ -41768,3 +41768,13 @@ rather than treating the flags as independent storage in this helper.
 An isolated VC10 build uses one memory OR instead of the original
 load/OR/store (36/41 B); no exact claim or fabricated caller. The two
 adjacent exact getters pass strict scoped cold replay.
+
+The native startup chain resolves five previously provisional bindings
+to maintained providers: bullet pool `0x00408450`, laser manager
+`0x0042A0A0`, enemy manager `0x00415840`, item manager `0x00412020`,
+and bomb state `0x00407700`. The intervening `0x00428500` allocation is
+a separate call, not an alias for the laser manager factory. The source
+and frontier recipe now name the same five owners rather than opaque
+startup aliases. Native call order and null checks are unchanged.
+The 5-byte startup entry passes a strict scoped cold regression; this
+does not establish an exact match for the startup body.
