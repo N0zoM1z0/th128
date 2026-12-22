@@ -48017,3 +48017,80 @@ linkages = [
   { offset = 354, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 378, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
 ]
+
+[units.small-reflect-top-wall]
+artifact_kind = "linked-pe"
+source = "src/SmallLeftovers.cpp"
+support_sources = ["probes/small-leftovers-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/GuiLaserWave.cpp", "src/LaserDraw.cpp", "src/PostPresentUpdates.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sl"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallLeftoversProbe@28"
+functions = ["th128::ReflectBulletTopWall"]
+symbol = "?ReflectBulletTopWall@th128@@YIHPAX@Z"
+target_address = 0x0040B4B0
+size = 61
+linkages = []
+
+[units.small-post-present-replay]
+artifact_kind = "linked-pe"
+source = "src/SmallLeftovers.cpp"
+support_sources = ["probes/small-leftovers-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/GuiLaserWave.cpp", "src/LaserDraw.cpp", "src/PostPresentUpdates.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sl"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallLeftoversProbe@28"
+functions = ["th128::RunPostPresentReplayIfActive"]
+symbol = "?RunPostPresentReplayIfActive@th128@@YAXXZ"
+target_address = 0x0040DBD0
+size = 17
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_PostPresentReplay@@3PAXA", target = 0x004B8934 },
+  { offset = 11, type = "REL32", symbol = "?UpdatePostPresentReplay@@YAXXZ", target = 0x0040DA50 },
+]
+
+[units.small-post-present-updates]
+artifact_kind = "linked-pe"
+source = "src/SmallLeftovers.cpp"
+support_sources = ["probes/small-leftovers-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/GuiLaserWave.cpp", "src/LaserDraw.cpp", "src/PostPresentUpdates.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sl"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallLeftoversProbe@28"
+functions = ["th128::RunPostPresentUpdates"]
+symbol = "?RunPostPresentUpdates@th128@@YAXXZ"
+target_address = 0x004547B0
+size = 31
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_PostPresentTiming@@3PAXA", target = 0x004B894C },
+  { offset = 11, type = "REL32", symbol = "?UpdatePostPresentTiming@@YAHXZ", target = 0x0041F990 },
+  { offset = 17, type = "DIR32", symbol = "?g_PostPresentReplay@@3PAXA", target = 0x004B8934 },
+  { offset = 25, type = "REL32", symbol = "?UpdatePostPresentReplay@@YAXXZ", target = 0x0040DA50 },
+]
+
+[units.small-make-default-config]
+artifact_kind = "linked-pe"
+source = "src/SmallLeftovers.cpp"
+support_sources = ["probes/small-leftovers-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/GuiLaserWave.cpp", "src/LaserDraw.cpp", "src/PostPresentUpdates.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sl"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallLeftoversProbe@28"
+functions = ["th128::MakeDefaultConfig"]
+symbol = "?MakeDefaultConfig@th128@@YGPAUGlwConfig@1@PAU21@@Z"
+target_address = 0x00427840
+size = 12
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?ResetDefaults@GlwConfig@th128@@QAEXXZ", target = 0x004277C0 },
+]
+
+[units.small-reset-player-aux-vm]
+artifact_kind = "linked-pe"
+source = "src/SmallLeftovers.cpp"
+support_sources = ["probes/small-leftovers-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/GuiLaserWave.cpp", "src/LaserDraw.cpp", "src/PostPresentUpdates.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sl"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallLeftoversProbe@28"
+functions = ["th128::ResetPlayerAuxiliaryVm"]
+symbol = "?ResetPlayerAuxiliaryVm@th128@@YGXPAX@Z"
+target_address = 0x0043B640
+size = 39
+linkages = [
+  { offset = 11, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
+]

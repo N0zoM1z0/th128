@@ -1167,6 +1167,7 @@ LmTimer::SetFloat
 LmVec3::DistSq2D
 LmVec3::IsOutsidePlayfield
 LmVec3::ScaleTo
+LoadAnmAndFinish
 LsAbs0::Abs
 LsBuf20AC::GetCurSlot
 LsClearAndPresentTwice
@@ -1296,6 +1297,7 @@ PbwArchive::FindEntry
 PbwArchive::GetEntrySize
 PbwGetTime64
 PbwLzssReplaceNode
+PlacePolarStep
 Player::AngleFromPoint
 Player::AngleToPoint
 Player::SetFlagBit1
@@ -1356,6 +1358,7 @@ PrVec3::DistSq2DA
 PrVec3::DistSq2DB
 PrWord418::Get418
 PrZero4D2AE4
+ReadSecondsSinceMark
 RecreateAnmRenderTargets
 ReleaseAnmRenderTargets
 RenderAnmSpriteText
@@ -1363,6 +1366,7 @@ ReplayHeader::Init
 ReplayManager::DrawSlowRate
 ReplayManager::PlaybackFrame
 ResetBombTrackedObjects
+ResetDebugLog
 ResetScalarTransitionTimer
 ResetStageGui
 ResetTransitionTimer
@@ -1401,6 +1405,7 @@ ScreenEffect::ResetTimer
 ScreenEffect::Start
 ScreenshotDebugLog
 SetChainElemCallback46C3A0
+SetEnemyManagerSlot
 SetFpsCounterTime24
 SetFpsCounterTime2C
 SetGlobalMatrix4x4
@@ -1540,6 +1545,7 @@ StageVec3::operator/
 StartAnmVmEffect06
 StartBombEffect
 Stats::DecodeEncodedPair
+StoreVectorAngle2
 Stub46C240
 Stub46C270
 SubSoundManager::Update
@@ -1631,6 +1637,7 @@ UpdateTitleMode14
 UpdateTitleMode15
 Util::DecryptString
 Vec2LengthSq
+VectorLength2
 VertexStrip::CopyPairsToVms
 WaveDebugLog
 WeighBulletsNear
@@ -1960,6 +1967,7 @@ th128::LoadingScreenStartupView::Start
 th128::LoadingScreenStartupView::StartPeer
 th128::LoadingScreenState::Finish
 th128::LoadingScreenThreadView::StopLoader
+th128::MakeDefaultConfig
 th128::MenuAnmResource::CreateMenuVm
 th128::MenuCursorOperators::operator!=
 th128::MenuCursorOperators::operator+=
@@ -2032,6 +2040,7 @@ th128::ReadEnemyIntArg
 th128::ReadEnemyIntArg0Ptr
 th128::ReadShiftJisLine
 th128::RebindFontVm
+th128::ReflectBulletTopWall
 th128::RefreshTitleRouteDisplay
 th128::RegisterPlayerGraze
 th128::ReleaseAsciiInf
@@ -2045,11 +2054,14 @@ th128::ReplayManagerView::~ReplayManagerView
 th128::ReplayPlayerName::SaveReplay
 th128::ReserveMenuVmCapture
 th128::ResetFramePlayerState
+th128::ResetPlayerAuxiliaryVm
 th128::ResetSceneBackgroundObjects
 th128::ResetSceneViewOffset
 th128::RetireEnemyScriptGroup
 th128::RunGameThreadFrame
 th128::RunGameThreadStartup
+th128::RunPostPresentReplayIfActive
+th128::RunPostPresentUpdates
 th128::SaAtanF
 th128::SaClearD3DTexture
 th128::SaHitTestQuad

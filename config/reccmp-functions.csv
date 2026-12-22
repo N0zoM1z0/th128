@@ -254,6 +254,7 @@ th128::BulletFrameOwner::StepExMode1,0x0040B050,function
 th128::BulletFrameOwner::StepExMode2,0x0040B200,function
 Bullet::ReflectLeftWall,0x0040B3D0,function
 Bullet::ReflectRightWall,0x0040B440,function
+th128::ReflectBulletTopWall,0x0040B4B0,function
 th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
 th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
@@ -286,6 +287,7 @@ CardVec2::Dot,0x0040CF40,function
 CardVec2::Cross,0x0040CF60,function
 th128::BulletEdgeHeading::SetPolar,0x0040CF80,function
 CardVec2::IsOutOfBoundsPad,0x0040CFA0,function
+VectorLength2,0x0040D020,function
 CardAnmVmMini::ClearBlendBits,0x0040D070,function
 CardAnmVmMini::SetBlendMode1,0x0040D080,function
 CardAnmVmMini::SetInterrupt2,0x0040D0A0,function
@@ -325,6 +327,7 @@ th128::DeleteCardInf,0x0040D810,function
 CardInf::Destroy,0x0040D830,function
 CardInf::Update,0x0040D850,function
 UpdatePostPresentReplay,0x0040DA50,function
+th128::RunPostPresentReplayIfActive,0x0040DBD0,function
 CardInf::Draw,0x0040DBF0,function
 th128::TinyReturnOne40DD40,0x0040DD40,function
 CardInf::OnTick,0x0040DD50,function
@@ -358,6 +361,7 @@ CardFreezeMini::CheckEndNoClear80,0x0040E6B0,function
 CardEnemyMini::GetF68,0x0040E6E0,function
 CardEnemyMini::GetF6C,0x0040E6F0,function
 CardField10::Get,0x0040E700,function
+PlacePolarStep,0x0040E710,function
 CardLaserMgrMini::BeginIter,0x0040E740,function
 CardLaserMgrMini::NextIter,0x0040E750,function
 CardZeroCheck::IsZero,0x0040E770,function
@@ -592,6 +596,7 @@ AnmHelpers::ResolveVm12A8,0x00414B30,function
 th128::Zc13BossStruct::Zc13BossStruct,0x00414B80,function
 DropFlag30::ClearBit0,0x00414C20,function
 DropEclFile::Load,0x00414C30,function
+SetEnemyManagerSlot,0x00414CA0,function
 DropEnemyMgr::SetArr5C,0x00414CB0,function
 DropEnemyMgr::SetFlag7CBit0,0x00414CC0,function
 DropEnemyMgr::HasEnemyId,0x00414CE0,function
@@ -920,6 +925,7 @@ GtGet4D33CC,0x00427790,function
 GtIs4D33CCZero,0x004277A0,function
 GtNoOp4277B0,0x004277B0,function
 GlwConfig::ResetDefaults,0x004277C0,function
+th128::MakeDefaultConfig,0x00427840,function
 IlResetGlobals,0x00427850,function
 HelpInf::CreateVm,0x00427880,function
 HelpMenu::StopVm,0x004278B0,function
@@ -1269,6 +1275,7 @@ SpPlayer::DestroySelf,0x0043AF40,function
 SpPlayer::DestroyGlobal,0x0043AF60,function
 th128::PlayerUpdateState::MoveFromInput,0x0043AF80,function
 SpPlayer::SetFlag1AndZeroF64,0x0043B620,function
+th128::ResetPlayerAuxiliaryVm,0x0043B640,function
 th128::EmptyHook43B670,0x0043B670,function
 th128::UpdatePlayerState,0x0043B680,function
 th128::DrawPlayerState,0x0043C1D0,function
@@ -1296,6 +1303,7 @@ th128::RegisterPlayerGraze,0x0043E090,function
 PrIncGrazeClamped,0x0043E140,function
 Angle::operator+,0x0043E160,function
 PrAngleDiffA,0x0043E180,function
+StoreVectorAngle2,0x0043E210,function
 th128::ToFixedOptionPosition,0x0043E240,function
 PrGet4B4CC8Div4B4D38,0x0043E260,function
 PrVec3::DistSq2DA,0x0043E270,function
@@ -1693,6 +1701,7 @@ LsDeleteRaw,0x00454410,function
 WindowProc,0x00454420,function
 WswSupervisor::InitSystemPathsAndDwm,0x004545D0,function
 CsdRestoreSystemSettings,0x00454770,function
+th128::RunPostPresentUpdates,0x004547B0,function
 RunAdaptiveFrame,0x004547D0,function
 SupervisorFrame::PresentAdaptive,0x00454940,function
 RunTimedFrame,0x00454BD0,function
@@ -1701,6 +1710,7 @@ RunVsyncFrame,0x00454E50,function
 SupervisorFrame::PresentWithSleep,0x00454F70,function
 SupervisorFrame::HandleScreenshot,0x004550B0,function
 GetElapsedSeconds,0x00455160,function
+ReadSecondsSinceMark,0x00455270,function
 InitializeDirect3D,0x004552F0,function
 CreateGameWindow,0x00455320,function
 th128::InitializeAppDevice,0x00455560,function
@@ -1940,6 +1950,7 @@ AnmTextureEntry::LoadExternalTexture,0x00464FD0,function
 AnmTextureEntry::LoadEmbeddedTexture,0x004651D0,function
 AnmTextureEntry::CreateEmptyTexture,0x00465300,function
 AnmTextureEntry::CreateRenderTarget,0x00465350,function
+LoadAnmAndFinish,0x004653A0,function
 AnmManager::LoadAnm,0x004653F0,function
 AnmManager::PreloadAnm,0x00465600,function
 AnmResource::CacheExternalTexture,0x00465680,function
@@ -2150,6 +2161,7 @@ DecTimeScaleRef,0x0046C230,function
 Stub46C240,0x0046C240,function
 InitDefaultTimeScale,0x0046C250,function
 Stub46C270,0x0046C270,function
+ResetDebugLog,0x0046C280,function
 th128::Cb1InputState::Update,0x0046C2A0,function
 DebugLog46C320,0x0046C320,function
 th128::SaInputPad::SaInputPad,0x0046C330,function
