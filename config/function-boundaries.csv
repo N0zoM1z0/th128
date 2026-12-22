@@ -973,7 +973,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00429120,0x00429206,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00429120..0x00429206 (231 bytes) ends with ret; then padding-then-start 0x00429210
 0x00429210,0x00429359,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner IlItemMgr::DrawHook; source IlItemMgrDraw."
 0x00429360,0x00429391,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner CbdReg428360; source CbdCb429360."
-0x004293A0,0x004293BC,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner CbdReg428360; source CbdCb4293a0."
+0x004293A0,0x004293BC,reviewed,high,item-manager-draw-callback-boundary,"Reference at 0x00428400 takes entry address; flag exit RET at +0x17 or tail JMP at +0x18, followed by padding. No external interior references."
 0x004293C0,0x004293C2,reviewed,high,IlRet0_4293C0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x004293D0,0x00429711,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004293D0..0x00429711 (834 bytes) ends with ret; then padding-then-start 0x00429720
 0x00429720,0x00429760,reviewed,high,item-vm-rebind-boundary,Complete 65B owner; no remaining caller

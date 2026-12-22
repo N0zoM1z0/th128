@@ -41726,3 +41726,10 @@ changes the calc provider's incoming ABI and does not provide canonical
 proof for it. The registrar is **196/196 B**, with no normalized
 instruction differences. Keep the default probe isolation and do not
 count either callback as exact until a scoped canonical proof is recorded.
+
+The draw callback was subsequently **verified exact** as
+`item-manager-draw-callback`. The strict unit retains the actual
+`CbdReg428360` registration and `IlItemMgrDraw` provider. Both cold
+replays verify the complete 29-byte PDB contribution, the gameplay-slot
+DIR32 at +2 and the renderer tail REL32 at +25; both have zero
+differences. This does not promote the draw renderer or calc callback.

@@ -47509,3 +47509,20 @@ size = 28
 linkages = [
   { offset = 8, type = "REL32", symbol = "?FindSub@SptResourceInf@@QAEPAUEclInstr@@PBD@Z", target = 0x00470610 },
 ]
+
+[units.item-manager-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/ItemManagerCallbacks.cpp"
+support_sources = ["src/CleanBatchD.cpp", "probes/clean-batch-d-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemManagerDraw.cpp", "src/ItemManagerCalc.cpp", "src/AnmDraw.cpp"]
+support_profiles = { "src/CleanBatchD.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "probes/clean-batch-d-context.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/DTH128_REAL_ITEM_MANAGER_CALLBACKS"], "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ItemManagerDrawCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CleanBatchDProbe@8"
+functions = ["CbdCb4293a0"]
+symbol = "?CbdCb4293a0@@YIHPAX@Z"
+target_address = 0x004293A0
+size = 29
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_IlGameThread@@3PAUIlGameThread@@A", target = 0x004B8954 },
+  { offset = 25, type = "REL32", symbol = "?IlItemMgrDraw@@YAHPAUIlItemMgr@@@Z", target = 0x00429210 },
+]

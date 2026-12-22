@@ -855,6 +855,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00428500,EbaCreateLaserMgr,196,exact,100.00,eba-create-laser-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x004285D0,th128::DeleteDebugItemPool,19,exact,100.00,debug-pool-delete-item-pool,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004285F0,th128::DestroyDebugItems,29,exact,100.00,debug-pool-release-items,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
+0x004293A0,CbdCb4293a0,29,exact,100.00,item-manager-draw-callback,"Two pinned VC10 RTM strict cold replays, 29 bytes, two address bindings and zero differences. Real registration, draw hook and full item draw source in scope."
 0x004293C0,IlRet0_4293C0,3,exact,100.00,IlRet0_4293C0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429720,th128::ItemVmEntry::RebindVm,65,exact,100.00,item-vm-rebind,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00429770,th128::Zc5ClearActiveItems,385,exact,100.00,zc5-clear-active-items,exact
