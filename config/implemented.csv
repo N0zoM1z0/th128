@@ -36,6 +36,7 @@ AnmDrawLeaf::TriangleFan
 AnmDrawLeaf::TriangleStrip
 AnmDrawLeaf::UnrotatedSprite
 AnmDrawLeaf::WorldMatrixBatchSprite
+AnmDrawLeaf::WorldMatrixSprite
 AnmFogState::Disable
 AnmFogState::Enable
 AnmHelpers::AccumulateTextureColor1555
