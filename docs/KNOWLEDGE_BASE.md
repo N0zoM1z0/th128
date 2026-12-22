@@ -41760,3 +41760,11 @@ providers preserve the factory's branches and calls, but emit **68/70 B**.
 The constructor's private receiver allocation differs (the original
 saves ESI around construction and retains the result in EDI). The
 1,480/1,467-byte enclosing startup is also a candidate.
+
+The unreferenced supervisor reset at `0x00436210` clears exactly 0x9C4
+bytes at `0x004D2E68`. Its flags address `0x004D33F8` is inside that
+region at +0x590. The source now addresses the field through the object
+rather than treating the flags as independent storage in this helper.
+An isolated VC10 build uses one memory OR instead of the original
+load/OR/store (36/41 B); no exact claim or fabricated caller. The two
+adjacent exact getters pass strict scoped cold replay.

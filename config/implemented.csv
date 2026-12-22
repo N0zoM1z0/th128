@@ -1427,6 +1427,7 @@ SpPlayer::ResetAllOptFlags
 SpPlayer::SetFlag1AndZeroF64
 SpReleaseAllSurfaces
 SpReset4D33BC
+SpResetSupervisor
 SpResumeAllSoundBuffers
 SpRet0_436580
 SpRet0_436590

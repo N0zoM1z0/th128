@@ -1152,6 +1152,7 @@ SpAnmMgr::ResetField94,0x004360E0,function
 ScreenshotDebugLog,0x004360F0,function
 th128::UpdateBgmFade,0x00436100,function
 SpObj10::GetField10,0x00436200,function
+SpResetSupervisor,0x00436210,function
 SpGuiMgr::Get5A1C,0x00436240,function
 SpGuiMgr::SyncScore,0x00436250,function
 SpFpsCounter::GetSlowdownPct,0x00436280,function

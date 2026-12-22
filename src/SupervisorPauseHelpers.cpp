@@ -146,7 +146,8 @@ int SpObj10::GetField10() { return field10; }
 SpSupervisor *SpResetSupervisor()
 {
     memset(&g_SpSupervisor, 0, sizeof(SpSupervisor));
-    g_Sp4D33F8 |= 0x4240U;
+    // The runtime flags live inside the same block that was just cleared.
+    g_SpSupervisor.flags590 |= 0x4240U;
     return &g_SpSupervisor;
 }
 
