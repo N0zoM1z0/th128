@@ -35,6 +35,7 @@ AnmDrawLeaf::SubmitSprite
 AnmDrawLeaf::TriangleFan
 AnmDrawLeaf::TriangleStrip
 AnmDrawLeaf::UnrotatedSprite
+AnmDrawLeaf::WorldFogSprite
 AnmDrawLeaf::WorldMatrixBatchSprite
 AnmDrawLeaf::WorldMatrixSprite
 AnmFogState::Disable
