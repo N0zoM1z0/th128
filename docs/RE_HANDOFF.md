@@ -31,13 +31,22 @@ The reconstructed Windows product has not been linked or runtime-tested.
 
 ## Current work order
 
-The operator set this order. The enemy manager draft, its first item, is done.
+The operator set this order: finish the enemy manager draft, then write source
+for the functions that have none, the laser area first. Both are done.
 
-1. **Write source for the functions that have none.** The laser ones are all
-   written; the rest come from `sourceless.py`. Polishing
-   Music Room-like frontiers pays little. Adding the real callers and callees
-   often settles the register allocation of large functions, and several
-   recent exact matches came that way.
+Every function `sourceless.py` still lists (8 on 2026-12-22) looks like
+library code, not game code:
+
+| Addresses | What they look like |
+| --- | --- |
+| `0x00432C10`, `0x00440760`, `0x00463160` | D3DX vector length inlines; origin review open in `config/function-origins.csv` |
+| `0x004423A0`, `0x00442440`, `0x0044F410` | `time.h` inline wrappers around `_localtime64` and `_time64` |
+| `0x00452DC0`, `0x00452EF0` | `std::string` range and length error helpers |
+
+What remains is turning mapped source into exact matches. Polishing Music
+Room-like frontiers pays little. Adding the real callers and callees often
+settles the register allocation of large functions, and several recent exact
+matches came that way.
 
 ```bash
 scripts/repo-python scripts/wip/sourceless.py      # what has no source
@@ -45,9 +54,25 @@ scripts/repo-python scripts/wip/scan-unmapped.py   # source that already covers 
 scripts/repo-python scripts/wip/refs.py 0x0042B2E0 # callers and vtable slots
 ```
 
-Run the scan before writing anything: several "sourceless" rows already had
-source that nothing mapped. It only sees built images, so build the units of
-the neighbouring subsystem first.
+### Recently written, close to exact
+
+Sizes are candidate/target from a diagnostic build; each row's note is in
+`config/functions.csv`. The script names are under `.analysis/recipes/`.
+
+| Address | Source | Size | Script |
+| --- | --- | --- | --- |
+| `0x00438030` | [GuiDialogResult.cpp](../src/GuiDialogResult.cpp) | 309/310; `EBX` is saved late | `rse.py` |
+| `0x0043E590` | [PlayerShotInit.cpp](../src/PlayerShotInit.cpp) | 737/736; registers | `psi.py` |
+| `0x00466440` | [AnmDrawChainWave.cpp](../src/AnmDrawChainWave.cpp) | 327/328; frame 4 bytes short | `cbb.py` |
+| `0x004123A0` | [SmallForwarders.cpp](../src/SmallForwarders.cpp) | 121/121; one store pair order | `sf.py` |
+| `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159; same instruction count | `pdraw.py` |
+| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 | `gsr.py` |
+| `0x0044D560` | [TitleNameEntry.cpp](../src/TitleNameEntry.cpp) | 1580/1604 | `name.py` |
+| `0x0044DF00` | [TitleReplaySave.cpp](../src/TitleReplaySave.cpp) | 1416/1480 | `rsave.py` |
+
+The two title pages compile `% 13` to `idiv`; the original uses the multiply
+sequence, which suggests another optimization context for that translation
+unit.
 
 ### Laser sources awaiting exact match
 
@@ -71,13 +96,6 @@ differ). The first three rows have a private build script under
 | `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B; its caller `0x0042B2E0` now has source ([LaserReflect.cpp](../src/LaserReflect.cpp)). |
 | `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks. The beam one inlines `StopSfx` (give it more callers); the falling one keeps `velocity.x` on the x87 stack. |
 | `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte interpolation result that the target does not emit. |
-
-### Scan leads
-
-`0x004564F0` scores 0.97 against `InitializeAppInput` (the `AppMain` link) and
-`0x004518E0` 0.80 against `LsFillSurfaceRgb444`. `0x004123A0`, `0x00438030`
-and `0x00466440` also score high, but were read earlier and are different
-variants of the functions they resemble.
 
 ## Working loop
 
