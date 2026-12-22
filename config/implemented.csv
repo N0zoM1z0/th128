@@ -1061,6 +1061,7 @@ InitJoypad
 InitializeAnimationRenderer
 InitializeDefaultTextImage
 InitializeDirect3D
+InitializePlayerShot
 InitializeSupervisorRenderState
 InitializeTextFonts
 InitializeTextImage
