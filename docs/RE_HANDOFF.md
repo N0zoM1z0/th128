@@ -33,7 +33,8 @@ The reconstructed Windows product has not been linked or runtime-tested.
 
 The operator set this order. The enemy manager draft, its first item, is done.
 
-1. **Write source for the functions that have none, laser first.** Polishing
+1. **Write source for the functions that have none.** The laser ones are all
+   written; the rest come from `sourceless.py`. Polishing
    Music Room-like frontiers pays little. Adding the real callers and callees
    often settles the register allocation of large functions, and several
    recent exact matches came that way.
@@ -48,18 +49,14 @@ Run the scan before writing anything: several "sourceless" rows already had
 source that nothing mapped. It only sees built images, so build the units of
 the neighbouring subsystem first.
 
-### Laser functions without source
+### Laser sources awaiting exact match
 
-`CancelInBox` of `Ow20LaserThreeVm` in
-[LaserLineFrame.cpp](../src/LaserLineFrame.cpp) is the closest template for
-the cancel slots.
-
-| Laser class | Address (size) |
-| --- | --- |
-| line | `0x0042C870` (1303, slot 9, box cancel with a budget pointer), `0x0042CD90` (1401) |
-| curve | `0x004313D0` (1065, slot 8), `0x00431AF0` (688, slot 9), `0x00431800` (741, slot 10) |
-| infinite | `0x0042DBA0` (1632), `0x0042E200` (1135), `0x0042E670` (1414), `0x0042D770` (852) |
-| other | `0x0042B2E0` (1469, calls `IntersectSegments`), `0x004327F0` (636, beam slot), `0x00432260` (1410), `0x0042EF60` (409) |
+Every laser function now has source; only the two strip quads
+(`0x00462300`, `0x00462500`) are exact. Vtable slot 8 is the box cancel, 9 the
+circle cancel and 10 the box count. The candidate sizes and main gap of each are
+in `config/functions.csv`; the closest are the strip draw slot `0x004327F0`,
+the infinite update `0x0042D770`, the sweep `0x0042EF60` and the beam update
+`0x00432260`.
 
 ### Near matches written but not accepted
 
@@ -71,7 +68,7 @@ differ). The first three rows have a private build script under
 | Address | Owner | Remaining gap |
 | --- | --- | --- |
 | `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. After the animation loop the original reloads the `includes` pointer from the stack; the candidate keeps it in `ECX`. Every other instruction agrees. |
-| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B, needs its real caller `0x0042B2E0`. |
+| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B; its caller `0x0042B2E0` now has source ([LaserReflect.cpp](../src/LaserReflect.cpp)). |
 | `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks. The beam one inlines `StopSfx` (give it more callers); the falling one keeps `velocity.x` on the x87 stack. |
 | `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte interpolation result that the target does not emit. |
 
