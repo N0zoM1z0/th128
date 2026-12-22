@@ -41839,3 +41839,23 @@ instructions; only the `PUSH ESI` order in the state-1 removal copy differs.
 - The contact countdown at player `+0x43A90` is sampled once before the list
   walk. When it turns from zero to nonzero during the walk, the update creates
   effect script `0x11` (state `0x17`) at player `+0xECC`.
+
+### Laser slot 12 and the two conditions for its aligned frame (2026-12-22)
+
+`laser-line-touch`, `laser-curve-touch` and `laser-infinite-touch`
+(`0x42D430`, `0x431EF0`, `0x42ED90`, 278 B each) are exact. All three inline
+the same box test (`src/LaserTouch.cpp`).
+
+- **Frame alignment depends on reachability.** A probe that only calls the
+  virtual slots gives 252 B with no `AND ESP,-8`; the same source reaches the
+  target once the engine rotation context (`EngineWave1BProbe`) is also
+  reachable. Free functions behave the same way. When a candidate lacks an
+  aligned prologue that no local explains, try a reachable context that has
+  one before changing the source.
+- Rotation: keep the relative vector and the rotated point as two objects and
+  write `out->y` before `out->x`. In-place rotation through one object needs a
+  temporary and lands it in the wrong slot.
+- The working vector is three floats (`0x24` frame), `z` unused. The upper
+  corner is formed in place (`point.x += radius`), the lower one is a second
+  vector. One `||` chain gives the shared `return 0` block.
+- Related bodies still open: slots 7-10 (cancel by circle/box) and 5 (draw).

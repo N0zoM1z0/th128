@@ -1061,7 +1061,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042C870,0x0042CD86,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C870..0x0042CD86 (1303 bytes) ends with ret; then padding-then-start 0x0042CD90
 0x0042CD90,0x0042D308,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042CD90..0x0042D308 (1401 bytes) ends with jmp; then padding-then-start 0x0042D310
 0x0042D310,0x0042D427,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D310..0x0042D427 (280 bytes) ends with ret; then padding-then-start 0x0042D430
-0x0042D430,0x0042D545,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D430..0x0042D545 (278 bytes) ends with ret; then padding-then-start 0x0042D550
+0x0042D430,0x0042D545,reviewed,high,laser-line-touch-boundary,target-exact
 0x0042D550,0x0042D76B,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042D550..0x0042D76B (540 bytes) ends with ret; then padding-then-start 0x0042D770
 0x0042D770,0x0042DAC3,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 18 bytes past 0x0042DAB1; state applies to the proposed extent. start padding; refs datax1; descent body 0x0042D770..0x0042DAC3 (852 bytes) ends with table; then padding-then-start 0x0042DAD0; tables 0x0042DAB4+16; 1 filler hole(s)
 0x0042DAD0,0x0042DB88,reviewed,high,laser-infinite-draw-boundary,Complete 185B owner; address taken only by the LaserInfiniteInf vtable
@@ -1070,7 +1070,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042E200,0x0042E66E,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x0042E200..0x0042E66E (1135 bytes) ends with ret; then padding-then-start 0x0042E670; 1 filler hole(s)
 0x0042E670,0x0042EBF5,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042E670..0x0042EBF5 (1414 bytes) ends with jmp; then padding-then-start 0x0042EC00
 0x0042EC00,0x0042ED81,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042EC00..0x0042ED81 (386 bytes) ends with ret; then padding-then-start 0x0042ED90
-0x0042ED90,0x0042EEA5,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042ED90..0x0042EEA5 (278 bytes) ends with ret; then padding-then-start 0x0042EEB0
+0x0042ED90,0x0042EEA5,reviewed,high,laser-infinite-touch-boundary,target-exact
 0x0042EEB0,0x0042EF59,reviewed,high,laser-infinite-commands-boundary,Complete 170-byte body between padding; slot 1 of the LaserInfiniteInf vtable.
 0x0042EF60,0x0042F0F8,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0042EF60..0x0042F0F8 (409 bytes) ends with ret; then padding-then-start 0x0042F100; WEAK: no call, jump, pointer or vtable reference found"
 0x0042F100,0x0042F721,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042F100..0x0042F721 (1570 bytes) ends with ret; then padding-then-start 0x0042F730
@@ -1090,7 +1090,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00431800,0x00431AE4,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00431800..0x00431AE4 (741 bytes) ends with ret; then padding-then-start 0x00431AF0
 0x00431AF0,0x00431D9F,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00431AF0..0x00431D9F (688 bytes) ends with ret; then adjacent-start 0x00431DA0; 1 filler hole(s)
 0x00431DA0,0x00431EE4,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x00431DA0..0x00431EE4 (325 bytes) ends with ret; then padding-then-start 0x00431EF0
-0x00431EF0,0x00432005,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00431EF0..0x00432005 (278 bytes) ends with ret; then padding-then-start 0x00432010
+0x00431EF0,0x00432005,reviewed,high,laser-curve-touch-boundary,target-exact
 0x00432010,0x00432021,reviewed,high,LmLaserLine_GetSubPlus234-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432030,0x00432259,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00432030..0x00432259 (554 bytes) ends with ret; then padding-then-start 0x00432260
 0x00432260,0x004327E1,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00432260..0x004327E1 (1410 bytes) ends with ret; then padding-then-start 0x004327F0

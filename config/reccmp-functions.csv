@@ -1021,9 +1021,11 @@ LaserA::MoveStep,0x0042BA20,function
 th128::Ow20LaserThreeVm::Slot04,0x0042BB10,function
 LmRet0_42C170,0x0042C170,function
 th128::Ow20LaserThreeVm::CancelInBox,0x0042C180,function
+th128::LaserLineTouch::Touches,0x0042D430,function
 th128::Ow20LaserInfinite::Slot03,0x0042D550,function
 th128::LaserInfiniteDraw::Draw,0x0042DAD0,function
 LmRet0_42DB90,0x0042DB90,function
+th128::LaserInfiniteTouch::Touches,0x0042ED90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
 th128::Ow20LaserTwoVm::Slot03,0x0042F100,function
 LmCopyCurveNode,0x0042F730,function
@@ -1038,6 +1040,7 @@ th128::LaserCurveBurst::BurstStep,0x00431090,function
 th128::LaserCurveMotion::AngularStep,0x00431210,function
 LaserB::MoveStep,0x004312A0,function
 Laser::TickFade,0x00431390,function
+th128::LaserCurveTouch::Touches,0x00431EF0,function
 LmLaserLine::GetSubPlus234,0x00432010,function
 LmRet0_432A70,0x00432A70,function
 LmRet0_S5,0x00432A80,function

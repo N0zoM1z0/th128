@@ -47623,3 +47623,54 @@ linkages = [
   { offset = 80, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 90, type = "REL32", symbol = "?IlLaserMgrCalc@@YAHPAULaserManagerView@?A0xf4070284@@@Z", target = 0x0042A150 },
 ]
+
+[units.laser-line-touch]
+artifact_kind = "linked-pe"
+source = "src/LaserTouch.cpp"
+support_sources = ["probes/laser-slots-context.cpp", "src/EngineWave1B.cpp", "probes/engine-wave1-b-context.cpp"]
+output_dir = "build/match-linked/LaserTouch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserSlotsProbe@8"
+functions = ["th128::LaserLineTouch::Touches"]
+symbol = "?Touches@LaserLineTouch@th128@@UAEHPBUZunVec3@@M@Z"
+target_address = 0x0042D430
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004902C0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+]
+
+[units.laser-curve-touch]
+artifact_kind = "linked-pe"
+source = "src/LaserTouch.cpp"
+support_sources = ["probes/laser-slots-context.cpp", "src/EngineWave1B.cpp", "probes/engine-wave1-b-context.cpp"]
+output_dir = "build/match-linked/LaserTouch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserSlotsProbe@8"
+functions = ["th128::LaserCurveTouch::Touches"]
+symbol = "?Touches@LaserCurveTouch@th128@@UAEHPBUZunVec3@@M@Z"
+target_address = 0x00431EF0
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004902C0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+]
+
+[units.laser-infinite-touch]
+artifact_kind = "linked-pe"
+source = "src/LaserTouch.cpp"
+support_sources = ["probes/laser-slots-context.cpp", "src/EngineWave1B.cpp", "probes/engine-wave1-b-context.cpp"]
+output_dir = "build/match-linked/LaserTouch"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserSlotsProbe@8"
+functions = ["th128::LaserInfiniteTouch::Touches"]
+symbol = "?Touches@LaserInfiniteTouch@th128@@UAEHPBUZunVec3@@M@Z"
+target_address = 0x0042ED90
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 69, type = "REL32", symbol = "__CIcos", target = 0x004902C0 },
+  { offset = 205, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+]
