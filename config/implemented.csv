@@ -1107,6 +1107,7 @@ LaserLineInf::Draw
 LaserLineInf::Slot00
 LaserLineInf::Slot01
 LaserOneVm::LaserOneVm
+LaserReflect::Reflect
 LaserStripDraw::Draw
 LaserSweepOverlap
 LaserSweepUpdate
