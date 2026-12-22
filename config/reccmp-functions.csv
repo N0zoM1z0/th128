@@ -626,7 +626,9 @@ EmSub1098B::~EmSub1098B,0x00415810,function
 EmEnemyMgr::Create,0x00415840,function
 EmEnemyMgr::DestroySelf,0x004158B0,function
 EmEnemyMgr::DestroyGlobal,0x004158D0,function
+EmEnemyMgrUpdate,0x004158F0,function
 EmRet1_415A10,0x00415A10,function
+EmEnemyMgrOnCalc,0x00415A20,function
 EmRet1_415A60,0x00415A60,function
 th128::EnemyActor::EnemyActor,0x00415A70,function
 CbnEnemy::~CbnEnemy,0x00415EC0,function

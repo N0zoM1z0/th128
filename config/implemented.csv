@@ -757,6 +757,8 @@ EmEnemyMgr::EnableBoth
 EmEnemyMgr::FindNearest
 EmEnemyMgrDtor
 EmEnemyMgrInit
+EmEnemyMgrOnCalc
+EmEnemyMgrUpdate
 EmField5C::Set5C
 EmFloat28::Get28
 EmFloat28::Get2C

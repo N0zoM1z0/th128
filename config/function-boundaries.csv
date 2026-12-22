@@ -653,9 +653,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00415840,0x004158AD,reviewed,high,em-enemy-mgr-create-boundary,Complete 110B owner
 0x004158B0,0x004158C2,reviewed,high,em-enemy-mgr-destroy-self-boundary,Complete 19B owner; no remaining caller
 0x004158D0,0x004158EC,reviewed,high,em-enemy-mgr-destroy-global-boundary,Complete 29B owner; called once
-0x004158F0,0x00415A09,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004158F0..0x00415A09 (282 bytes) ends with ret; then padding-then-start 0x00415A10
+0x004158F0,0x00415A09,reviewed,high,enemy-manager-update-boundary,target-exact
 0x00415A10,0x00415A15,reviewed,high,em-ret1-415a10-boundary,Verified exact VC10 /GL linked-pe extent
-0x00415A20,0x00415A58,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00415A20..0x00415A58 (57 bytes) ends with ret; then padding-then-start 0x00415A60
+0x00415A20,0x00415A58,reviewed,high,enemy-manager-calc-callback-boundary,target-exact
 0x00415A60,0x00415A65,reviewed,high,em-ret1-415a60-boundary,Verified exact VC10 /GL linked-pe extent
 0x00415A70,0x00415EB2,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00415A70..0x00415EB2 (1091 bytes) ends with ret; then padding-then-start 0x00415EC0
 0x00415EC0,0x00416017,reviewed,high,cbn-enemy-dtor-boundary,0x00415EC0..0x00416018
@@ -972,7 +972,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00428610,0x00429117,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 39 bytes past 0x004290F0; state applies to the proposed extent. start padding; refs callx1; descent body 0x00428610..0x00429117 (2824 bytes) ends with table; then padding-then-start 0x00429120; tables 0x004290F4+36; 1 filler hole(s)
 0x00429120,0x00429206,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00429120..0x00429206 (231 bytes) ends with ret; then padding-then-start 0x00429210
 0x00429210,0x00429359,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner IlItemMgr::DrawHook; source IlItemMgrDraw."
-0x00429360,0x00429391,reviewed,high,item-draw-chain-span,"Independent entry, transfer and padding review; owner CbdReg428360; source CbdCb429360."
+0x00429360,0x00429391,reviewed,high,item-manager-calc-callback-boundary,target-exact
 0x004293A0,0x004293BC,reviewed,high,item-manager-draw-callback-boundary,"Reference at 0x00428400 takes entry address; flag exit RET at +0x17 or tail JMP at +0x18, followed by padding. No external interior references."
 0x004293C0,0x004293C2,reviewed,high,IlRet0_4293C0-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x004293D0,0x00429711,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004293D0..0x00429711 (834 bytes) ends with ret; then padding-then-start 0x00429720

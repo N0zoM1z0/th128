@@ -41798,3 +41798,22 @@ stack-cleanup placement. The sibling at `0x004123A0` has a different
 entry convention and remains separately unclassified. The 77-byte
 `CopyTo` and the two adjacent exact return helpers pass strict cold
 regression; the candidate callback has not been accepted exact.
+
+### Calc gates that read the live flag word keep the receiver in a saved register (2026-12-22)
+
+JP 1.00a, VC10 RTM. `enemy-manager-update` (`0x4158F0`, 282 B),
+`enemy-manager-calc-callback` (`0x415A20`, 57 B) and
+`item-manager-calc-callback` (`0x429360`, 50 B) are exact.
+
+- The registered callbacks test `game->flags60` directly in every condition:
+  `((g->flags60 >> 2) | g->flags60) & 1`, then `& 0x400`, then `& 2`.
+  Naming the word (`unsigned flags = g->flags60`) shrink-wraps the receiver
+  save to the call and gives 51/57 and 44/50 B. The live reads are still
+  merged into one load, but the receiver is copied to EDI/ESI at entry and
+  the second pair of tests gets its own `MOV EDX,EAX` copy. The bullet
+  callback at `0x4091A0` really does use a named copy. The laser manager
+  callback at `0x42A370` has the live-read shape.
+- Leave `EnemyFrameData::Update` and `CbmAddPower` external when comparing the
+  enemy manager. With the real providers linked, the candidate hands them private
+  registers and realigns the caller's frame (300-315 B); the target uses
+  ECX for the first, a pushed argument for the second and an ordinary frame.

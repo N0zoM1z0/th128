@@ -583,7 +583,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00415840,EmEnemyMgr::Create,110,exact,100.00,em-enemy-mgr-create,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004158B0,EmEnemyMgr::DestroySelf,19,exact,100.00,em-enemy-mgr-destroy-self,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004158D0,EmEnemyMgr::DestroyGlobal,29,exact,100.00,em-enemy-mgr-destroy-global,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004158F0,EmEnemyMgrUpdate,282,exact,100.00,enemy-manager-update,linked-pe cold replay exact match (282B)
 0x00415A10,EmRet1_415A10,6,exact,100.00,em-ret1-415a10,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
+0x00415A20,EmEnemyMgrOnCalc,57,exact,100.00,enemy-manager-calc-callback,linked-pe cold replay exact match (57B)
 0x00415A60,EmRet1_415A60,6,exact,100.00,em-ret1-415a60,Cold replay passed via scripts/replay-exact-units.py --source src/EnemyMgrMathHelpers.cpp
 0x00415A70,th128::EnemyActor::EnemyActor,1091,exact,100.00,enemy-actor-ctor,Cold VC10 RTM /GL comparison in the real spawn context; complete 1091B primary PDB owner and all 15 linked fields match.
 0x00415EC0,CbnEnemy::~CbnEnemy,344,exact,100.00,cbn-enemy-dtor,compare-linked-function.py --unit cbn-enemy-dtor
@@ -855,6 +857,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00428500,EbaCreateLaserMgr,196,exact,100.00,eba-create-laser-mgr,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x004285D0,th128::DeleteDebugItemPool,19,exact,100.00,debug-pool-delete-item-pool,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004285F0,th128::DestroyDebugItems,29,exact,100.00,debug-pool-release-items,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
+0x00429360,CbdCb429360,50,exact,100.00,item-manager-calc-callback,linked-pe cold replay exact match (50B)
 0x004293A0,CbdCb4293a0,29,exact,100.00,item-manager-draw-callback,"Two pinned VC10 RTM strict cold replays, 29 bytes, two address bindings and zero differences. Real registration, draw hook and full item draw source in scope."
 0x004293C0,IlRet0_4293C0,3,exact,100.00,IlRet0_4293C0,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x00429720,th128::ItemVmEntry::RebindVm,65,exact,100.00,item-vm-rebind,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
