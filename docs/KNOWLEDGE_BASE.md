@@ -41944,3 +41944,13 @@ assignment (`quad[0].x = quad[2].x = -128.0f`), which stores right to left.
 When stores of one constant appear in reverse index order, write the chain
 before reordering anything else. The device pointer also has to be read into
 a local before the texture coordinate copies.
+
+### The unit's primary source can decide an unwind frame (2026-12-22)
+
+`replay-title-list-scan` (`0x0044B3E0`) is exact only when it lives in
+`ReplayManagerLifetime.cpp`, the primary object of its link, compiled without
+`/Ob1`. With the same function in a separate primary source, and the lifetime
+source as support, `~ReplayManagerView` gained an `/EHsc` frame and took
+`this` on the stack, which showed up in the caller as `push esi` instead of
+`mov eax, esi`. If a callee's convention or frame differs while its own unit
+is exact, try the callee's source as the primary object before changing code.

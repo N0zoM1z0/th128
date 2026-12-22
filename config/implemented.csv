@@ -1772,6 +1772,7 @@ th128::DrawSceneFrameStart
 th128::DrawSceneLayer
 th128::DrawSceneRingLine
 th128::DrawSceneSecondary
+th128::DrawTitleMode11
 th128::DswSound::DswSound
 th128::DswSoundManager::CreateStreamingFromFile
 th128::DswStreamingSound::HandleWaveStreamNotification

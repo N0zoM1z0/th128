@@ -1480,6 +1480,7 @@ th128::RefreshTitleRouteDisplay,0x0044A440,function
 TaRet1_44B3B0,0x0044B3B0,function
 TaRet1_44B3C0,0x0044B3C0,function
 TaRet1_44B3D0,0x0044B3D0,function
+th128::DrawTitleMode11,0x0044B3E0,function
 th128::TitleMode11Draw,0x0044B670,function
 th128::UpdateTitleMode11,0x0044B680,function
 th128::TitleReplayDetail::Draw,0x0044BDB0,function
