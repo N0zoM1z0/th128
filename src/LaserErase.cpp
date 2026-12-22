@@ -1,4 +1,7 @@
 #include "LaserErase.hpp"
+#include "LowFpuWaveA.hpp"
+#include "OpusWave09.hpp"
+#include "Supervisor.hpp"
 
 namespace th128 {
 int LaserEraseView::Erase(int, int) { return 0; }
@@ -27,6 +30,24 @@ inline bool IsOnPlayfield(const ZunVec3 &point, float halfWidth, float halfHeigh
 __forceinline void SpawnEraseEffect(int color, const ZunVec3 &point) {
     g_LaserEffectOwner->animations->Create(23, color * 2 + 4,
         reinterpret_cast<const CoreFloat3 *>(&point));
+}
+
+// The curve slot carries the whole effect creation in line: the body of
+// EnemyWorldAnimationResource::Create with its state and position known.
+__forceinline AnmId SpawnEraseEffectInline(int script, const ZunVec3 &point) {
+    EnemyWorldAnimationResource *const animations = g_LaserEffectOwner->animations;
+    g_Supervisor.EnterCriticalSection(9);
+    ++animations->activeVmCount;
+    AnmVm *vm = AllocateAnmVm();
+    vm->scriptState = 23;
+    vm->stateFlags |= 2U;
+    vm->position.x = (float)((double)point.x + 128.0 + 192.0);
+    vm->position.y = (float)((double)point.y + 16.0);
+    vm->position.z = point.z;
+    reinterpret_cast<AnmResource *>(animations)->BindVmScript(vm, script);
+    const AnmId id = vm->RegisterWorldVmAtTail();
+    g_Supervisor.LeaveCriticalSection(9);
+    return id;
 }
 }
 
@@ -63,5 +84,18 @@ int LaserInfiniteErase::Erase(int, int skipProtected) {
     }
     state = 1;
     return count;
+}
+
+int LaserCurveErase::Erase(int, int skipProtected) {
+    if (skipProtected != 0 && protection != 0)
+        return 0;
+    LaserCurveSample *sample = samples;
+    for (int index = 0; index < sampleCount; ++sample, ++index) {
+        const ZunVec3 point = sample->position;
+        if (index % 3 == 0)
+            SpawnEraseEffectInline(color * 2 + 4, point);
+    }
+    state = 1;
+    return 0;
 }
 }

@@ -1089,7 +1089,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004313D0,0x004317F8,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x004313D0..0x004317F8 (1065 bytes) ends with ret; then padding-then-start 0x00431800
 0x00431800,0x00431AE4,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00431800..0x00431AE4 (741 bytes) ends with ret; then padding-then-start 0x00431AF0
 0x00431AF0,0x00431D9F,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00431AF0..0x00431D9F (688 bytes) ends with ret; then adjacent-start 0x00431DA0; 1 filler hole(s)
-0x00431DA0,0x00431EE4,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x00431DA0..0x00431EE4 (325 bytes) ends with ret; then padding-then-start 0x00431EF0
+0x00431DA0,0x00431EE4,reviewed,high,laser-curve-erase-boundary,target-exact
 0x00431EF0,0x00432005,reviewed,high,laser-curve-touch-boundary,target-exact
 0x00432010,0x00432021,reviewed,high,LmLaserLine_GetSubPlus234-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432030,0x00432259,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00432030..0x00432259 (554 bytes) ends with ret; then padding-then-start 0x00432260

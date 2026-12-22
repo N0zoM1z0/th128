@@ -34,6 +34,23 @@ struct LaserInfiniteErase : LaserEraseView
     int color;                          // +0x614
 };
 
+// One stored sample of a curve laser.
+struct LaserCurveSample
+{
+    ZunVec3 position;
+    unsigned char unknown0C[0x20 - 0x0C];
+};
+
+struct LaserCurveErase : LaserEraseView
+{
+    virtual int Erase(int unused, int skipProtected);   // 0x00431DA0
+    unsigned char unknown5B8[0x5DC - 0x5B8];
+    int color;                          // +0x5DC
+    int sampleCount;                    // +0x5E0
+    unsigned char unknown5E4[0x12E4 - 0x5E4];
+    LaserCurveSample *samples;          // +0x12E4
+};
+
 // The laser manager owns the bullet animation resource used by the effects.
 struct LaserEffectOwner
 {
