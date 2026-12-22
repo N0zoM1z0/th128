@@ -41886,3 +41886,17 @@ store scheduling inside the inlined reset. This is the existing `/Ob2` gameplay
 owner rule (caller and callee module both without `/Ob1`); it applies to laser
 slots too. `/Ob2` does not inline `EnemyWorldAnimationResource::Create` into the
 curve erase slot, so that unit carries the body in line.
+
+### Registered callbacks whose helpers need the real viewport owner (2026-12-22)
+
+`anm-layer-draw-4` (`0x00466710`) is exact from `src/AnmLayerDraw4.cpp`. It is
+the fog-off sibling of `AmcDraw*`: viewport at `g_Supervisor+0x43C`, then the
+`AnmFogState::Disable` shape in line, then `DrawVmGroup(4)`. It only
+reproduces inside the `anm-viewport-set-2d` context, where
+`AnmSpriteViewport::Set2DView` has enough callers to take `EDI`. When a
+candidate differs only in the register that carries a helper's receiver,
+borrow the helper's own unit context before changing source.
+
+Laser and bullet leftovers from the same pass: `0x40B7D0`
+(`src/BulletReturnStep.cpp`, not yet exact) still emits a `/GS` cookie for the
+12-byte interpolation result; the target does not.

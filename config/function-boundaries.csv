@@ -2011,7 +2011,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004666E0,0x004666EE,reviewed,high,anm-manager-draw-layer-1-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x004666E0..0x004666EE (15 bytes) ends with ret; then padding-then-start 0x004666F0
 0x004666F0,0x004666FE,reviewed,high,anm-manager-draw-layer-2-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x004666F0..0x004666FE (15 bytes) ends with ret; then padding-then-start 0x00466700
 0x00466700,0x0046670E,reviewed,high,anm-manager-draw-layer-3-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x00466700..0x0046670E (15 bytes) ends with ret; then padding-then-start 0x00466710
-0x00466710,0x0046678D,reviewed,high,bnew-referenced,found by padded-aligned; start padding; refs immx1; descent body 0x00466710..0x0046678D (126 bytes) ends with ret; then padding-then-start 0x00466790
+0x00466710,0x0046678D,reviewed,high,anm-layer-draw-4-boundary,target-exact
 0x00466790,0x0046679E,reviewed,high,anm-manager-draw-layer-5-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x00466790..0x0046679E (15 bytes) ends with ret; then padding-then-start 0x004667A0
 0x004667A0,0x004667AE,reviewed,high,anm-manager-draw-layer-6-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x004667A0..0x004667AE (15 bytes) ends with ret; then padding-then-start 0x004667B0
 0x004667B0,0x004667BE,reviewed,high,anm-manager-draw-layer-7-boundary,found by padded-aligned; start padding; refs immx1; descent body 0x004667B0..0x004667BE (15 bytes) ends with ret; then padding-then-start 0x004667C0

@@ -257,6 +257,7 @@ th128::BulletFrameOwner::ReflectBottomWall,0x0040B4F0,function
 th128::BulletFrameOwner::StepExFlag40,0x0040B550,function
 Bullet::WrapAround,0x0040B6B0,function
 th128::TinyReturnZero40B7C0,0x0040B7C0,function
+th128::BulletFrameOwner::StepExFlag20000,0x0040B7D0,function
 th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
@@ -1912,6 +1913,7 @@ AnmManager::DrawLayer0,0x004666D0,function
 AnmManager::DrawLayer1,0x004666E0,function
 AnmManager::DrawLayer2,0x004666F0,function
 AnmManager::DrawLayer3,0x00466700,function
+AmcDraw4,0x00466710,function
 AnmManager::DrawLayer5,0x00466790,function
 AnmManager::DrawLayer6,0x004667A0,function
 AnmManager::DrawLayer7,0x004667B0,function

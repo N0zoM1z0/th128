@@ -9,6 +9,7 @@ AddTextColor4444
 AdvanceBombEffect
 AllocateAnmVm
 AmcAnmManager::AmcAnmManager
+AmcDraw4
 Angle::Angle
 Angle::operator+
 Angle::operator+=
@@ -1668,6 +1669,7 @@ th128::BulletFrameOwner::ProcessExInstructions
 th128::BulletFrameOwner::ReflectBottomWall
 th128::BulletFrameOwner::StepExFlag1
 th128::BulletFrameOwner::StepExFlag100
+th128::BulletFrameOwner::StepExFlag20000
 th128::BulletFrameOwner::StepExFlag40
 th128::BulletFrameOwner::StepExFlag8
 th128::BulletFrameOwner::StepExMode0
