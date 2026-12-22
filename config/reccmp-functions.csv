@@ -278,6 +278,7 @@ TransitionProgress<float>::EvalProgress,0x0040CEF0,function
 CardVec2::LengthSq,0x0040CF20,function
 CardVec2::Dot,0x0040CF40,function
 CardVec2::Cross,0x0040CF60,function
+th128::BulletEdgeHeading::SetPolar,0x0040CF80,function
 CardVec2::IsOutOfBoundsPad,0x0040CFA0,function
 CardAnmVmMini::ClearBlendBits,0x0040D070,function
 CardAnmVmMini::SetBlendMode1,0x0040D080,function
@@ -734,6 +735,7 @@ th128::TwinInterpVec3::SetEnd,0x0041F700,function
 Gm4B8954::GetFlag1,0x0041F720,function
 GmNoOp41F730,0x0041F730,function
 GmGet08::Get,0x0041F740,function
+th128::EnemyShooterPosition::SetPolar,0x0041F750,function
 th128::TinyObject41F770::TinyObject41F770,0x0041F770,function
 th128::TwinInterpVec3::StartAngle,0x0041F780,function
 th128::TwinInterpVec3::EndAngle,0x0041F7A0,function
@@ -1854,6 +1856,7 @@ AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function
 AnmManager::DrawFilledCircle,0x00462A00,function
 th128::DrawSceneRingLine,0x00462B90,function
 th128::Aw3AnmManager::DrawCircleOutline,0x00462D60,function
+th128::Aw3Vertex::SetPolar,0x004630A0,function
 th128::TinyField4630C0::Get,0x004630C0,function
 th128::TinyFloat4630D0::Get,0x004630D0,function
 th128::TinyFloat4630E0::Get,0x004630E0,function

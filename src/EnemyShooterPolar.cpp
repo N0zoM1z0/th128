@@ -1,15 +1,22 @@
 #include "EnemyExtension.hpp"
-#include <math.h>
 
 namespace th128
 {
 
-// Keep the caller's standard thiscall boundary. The original callee uses
-// FSINCOS; this natural C++ implementation is not a byte match for that leaf.
+// 0x0041F750: x87 FSINCOS with both results scaled before the binary32 XY
+// stores; VC10 cannot emit this from C++.
 void EnemyShooterPosition::SetPolar(float angle, float distance)
 {
-    x = (float)(cos((double)angle) * distance);
-    y = (float)(sin((double)angle) * distance);
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul distance
+        fstp dword ptr [eax]
+        fmul distance
+        fstp dword ptr [eax + 4]
+    }
 }
 
 } // namespace th128

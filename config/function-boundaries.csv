@@ -289,7 +289,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040CF20,0x0040CF3A,reviewed,high,card-vec2-length-sq-boundary,target-exact
 0x0040CF40,0x0040CF59,reviewed,high,card-vec2-dot-boundary,target-exact
 0x0040CF60,0x0040CF79,reviewed,high,card-vec2-cross-boundary,target-exact
-0x0040CF80,0x0040CF9F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040CF80..0x0040CF9F (32 bytes) ends with ret; then adjacent-start 0x0040CFA0
+0x0040CF80,0x0040CF9F,reviewed,high,bullet-edge-heading-set-polar-boundary,target-exact
 0x0040CFA0,0x0040CFFF,reviewed,high,card-vec2-out-of-bounds-pad-boundary,target-exact
 0x0040D000,0x0040D01E,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0040D000..0x0040D01E (31 bytes) ends with ret; then padding-then-start 0x0040D020; WEAK: no call, jump, pointer or vtable reference found"
 0x0040D020,0x0040D04E,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0040D020..0x0040D04E (47 bytes) ends with ret; then padding-then-start 0x0040D050; WEAK: no call, jump, pointer or vtable reference found"
@@ -764,7 +764,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0041F720,0x0041F72D,reviewed,high,gm-4b8954-get-flag1-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F730,0x0041F730,reviewed,high,gm-noop-41f730-boundary,Verified exact VC10 /GL linked-pe extent
 0x0041F740,0x0041F743,reviewed,high,gm-get-08-boundary,Verified exact VC10 /GL linked-pe extent
-0x0041F750,0x0041F76F,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x0041F750..0x0041F76F (32 bytes) ends with ret; then adjacent-start 0x0041F770
+0x0041F750,0x0041F76F,reviewed,high,enemy-shooter-set-polar-boundary,target-exact
 0x0041F770,0x0041F772,reviewed,high,tiny-object-ctor-41f770-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x0041F780,0x0041F79E,reviewed,high,twin-interp-vec3-start-angle-boundary,Complete 31B owner; no remaining caller
 0x0041F7A0,0x0041F7BF,reviewed,high,twin-interp-vec3-end-angle-boundary,Complete 32B owner; no remaining caller
@@ -1956,7 +1956,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00462B90,0x00462D5F,reviewed,high,scene-ring-line-draw-boundary,Hash-attested complete 464B owner 0x00462B90..0x00462D5F; no external interior references; only direct caller 0x00412B22.
 0x00462D60,0x00462ECF,reviewed,high,anm-draw-circle-outline-boundary,Complete 368B owner
 0x00462ED0,0x0046309B,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00462ED0..0x0046309B (460 bytes) ends with ret; then padding-then-start 0x004630A0; 1 filler hole(s); WEAK: no call, jump, pointer or vtable reference found"
-0x004630A0,0x004630BF,reviewed,high,bdesc-exact,start padding; refs callx4; descent body 0x004630A0..0x004630BF (32 bytes) ends with ret; then adjacent-start 0x004630C0
+0x004630A0,0x004630BF,reviewed,high,aw3-vertex-set-polar-boundary,target-exact
 0x004630C0,0x004630C6,reviewed,high,tiny-field-get-4630c0-boundary,Complete 7B owner; no remaining caller (kept by /OPT:NOREF)
 0x004630D0,0x004630D3,reviewed,high,tiny-float-get-4630d0-boundary,Complete 4B owner; no remaining caller (kept by /OPT:NOREF)
 0x004630E0,0x004630E3,reviewed,high,tiny-float-get-4630e0-boundary,Complete 4B owner; no remaining caller (kept by /OPT:NOREF)

@@ -251,6 +251,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040CEF0,TransitionProgress<float>::EvalProgress,44,exact,100.00,transition-progress-float,linked-pe cold replay exact match (44B)
 0x0040CF20,CardVec2::LengthSq,27,exact,100.00,card-vec2-length-sq,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040CF60,CardVec2::Cross,26,exact,100.00,card-vec2-cross,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x0040CF80,th128::BulletEdgeHeading::SetPolar,32,exact,100.00,bullet-edge-heading-set-polar,linked-pe cold replay exact match (32B)
 0x0040CFA0,CardVec2::IsOutOfBoundsPad,96,exact,100.00,card-vec2-out-of-bounds-pad,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D070,CardAnmVmMini::ClearBlendBits,11,exact,100.00,card-anm-clear-blend,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x0040D080,CardAnmVmMini::SetBlendMode1,22,exact,100.00,card-anm-set-blend1,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -682,6 +683,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F720,Gm4B8954::GetFlag1,14,exact,100.00,gm-4b8954-get-flag1,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F730,GmNoOp41F730,1,exact,100.00,gm-noop-41f730,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
 0x0041F740,GmGet08::Get,4,exact,100.00,gm-get-08,Cold replay passed via scripts/replay-exact-units.py --source src/GuiMathHelpers.cpp
+0x0041F750,th128::EnemyShooterPosition::SetPolar,32,exact,100.00,enemy-shooter-set-polar,linked-pe cold replay exact match (32B)
 0x0041F770,th128::TinyObject41F770::TinyObject41F770,3,exact,100.00,tiny-object-ctor-41f770,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x0041F780,th128::TwinInterpVec3::StartAngle,31,exact,100.00,twin-interp-vec3-start-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0041F7A0,th128::TwinInterpVec3::EndAngle,32,exact,100.00,twin-interp-vec3-end-angle,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
@@ -1642,6 +1644,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00462070,BuildAnmVmViewCorners,104,exact,100.00,anm-vm-view-corners-dispatch,Cold VC10 RTM /GL complete primary PDB contribution and all eight linked fields including the four dispatch table entries; zero differences.
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
 0x00462D60,th128::Aw3AnmManager::DrawCircleOutline,368,exact,100.00,anm-draw-circle-outline,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004630A0,th128::Aw3Vertex::SetPolar,32,exact,100.00,aw3-vertex-set-polar,linked-pe cold replay exact match (32B)
 0x004630C0,th128::TinyField4630C0::Get,7,exact,100.00,tiny-field-get-4630c0,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution replayed with zero differences
 0x004630D0,th128::TinyFloat4630D0::Get,4,exact,100.00,tiny-float-get-4630d0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
 0x004630E0,th128::TinyFloat4630E0::Get,4,exact,100.00,tiny-float-get-4630e0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
