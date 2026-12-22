@@ -41859,3 +41859,18 @@ the same box test (`src/LaserTouch.cpp`).
   corner is formed in place (`point.x += radius`), the lower one is a second
   vector. One `||` chain gives the shared `return 0` block.
 - Related bodies still open: slots 7-10 (cancel by circle/box) and 5 (draw).
+
+### Laser slot 7 (erase) loop shapes (2026-12-22)
+
+`laser-line-erase` (`0x42D310`, 280 B) is exact (`src/LaserErase.cpp`).
+
+- Write the sample loop as a pre-tested `while (distance + 8.0 < length)` with
+  `distance = 8.0f` above it. The entry test `16.0 < length` in the target is
+  the folded first iteration; spelling that constant by hand gives a narrowed
+  float compare with swapped operands.
+- Keep the stride and sample point as two `ZunVec3` locals. Wrapping them in
+  one aggregate adds `AND ESP,-8`.
+- `0x42EC00` (infinite) is the same loop with a playfield test and stays 6 B
+  long on the FPU reload after the effect call. `0x42C050` (line draw) shares
+  the one-`LEA` scheduling gap of `laser-infinite-draw`; open question is
+  whether the sprite draw provider is really an `AnmManager` member.

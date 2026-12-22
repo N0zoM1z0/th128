@@ -930,6 +930,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0042B8A0,th128::LaserLineBurst::BurstStep,378,exact,100.00,laser-line-burst-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042BA20,LaserA::MoveStep,231,exact,100.00,ow18-laser-move-step-a,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload
 0x0042C170,LmRet0_42C170,3,exact,100.00,LmRet0_42C170,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x0042D310,th128::LaserLineErase::Erase,280,exact,100.00,laser-line-erase,linked-pe cold replay exact match (280B)
 0x0042D430,th128::LaserLineTouch::Touches,278,exact,100.00,laser-line-touch,linked-pe cold replay exact match (278B)
 0x0042DB90,LmRet0_42DB90,3,exact,100.00,LmRet0_42DB90,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042ED90,th128::LaserInfiniteTouch::Touches,278,exact,100.00,laser-infinite-touch,linked-pe cold replay exact match (278B)
