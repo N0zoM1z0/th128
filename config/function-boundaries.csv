@@ -1034,8 +1034,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042A110,0x0042A124,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x0042A110..0x0042A124 (21 bytes) ends with ret; then padding-then-start 0x0042A130; WEAK: no call, jump, pointer or vtable reference found"
 0x0042A130,0x0042A14A,reviewed,high,debug-pool-destroy-laser-manager-boundary,Complete 27B owner; no remaining caller
 0x0042A150,0x0042A2DE,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0042A150..0x0042A2DE (399 bytes) ends with ret; then padding-then-start 0x0042A2E0
-0x0042A2E0,0x0042A369,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x0042A2E0..0x0042A369 (138 bytes) ends with ret; then padding-then-start 0x0042A370; 1 filler hole(s)
-0x0042A370,0x0042A3D2,reviewed,high,bdesc-exact,start padding; refs immx1; descent body 0x0042A370..0x0042A3D2 (99 bytes) ends with ret; then padding-then-start 0x0042A3E0
+0x0042A2E0,0x0042A369,reviewed,high,laser-manager-draw-boundary,target-exact
+0x0042A370,0x0042A3D2,reviewed,high,laser-manager-calc-callback-boundary,target-exact
 0x0042A3E0,0x0042A3F5,reviewed,high,IlLaserMgr_DrawHook-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
 0x0042A400,0x0042A4F3,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 18 bytes past 0x0042A4E1; state applies to the proposed extent. start padding; refs callx4; descent body 0x0042A400..0x0042A4F3 (244 bytes) ends with table; then padding-then-start 0x0042A500; tables 0x0042A4E4+16; 1 filler hole(s)
 0x0042A500,0x0042A548,reviewed,high,ow20-laser-three-vm-ctor-boundary,target-exact

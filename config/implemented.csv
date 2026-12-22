@@ -508,6 +508,7 @@ CbdReg443430
 CbdReg444240
 CbdUpdateMeterA
 CbdUpdateMeterB
+CbeCb42a370
 CbeCb445c80
 CbeCb445c90
 CbeCreate41f8c0
@@ -1020,6 +1021,7 @@ IlItemEntry::IlItemEntry
 IlItemEntry::~IlItemEntry
 IlItemMgrCalc
 IlItemMgrDraw
+IlLaserMgr::Draw
 IlLaserMgr::DrawHook
 IlLaserMgr::IlLaserMgr
 IlLaserMgr::PushTail

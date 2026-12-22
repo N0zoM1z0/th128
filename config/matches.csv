@@ -912,6 +912,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00429FB0,LwaLaserMgr::~LwaLaserMgr,238,exact,100.00,lwa-laser-mgr-dtor,compare-linked-function.py --unit lwa-laser-mgr-dtor
 0x0042A0A0,th128::CreateLaserManager,106,exact,100.00,laser-create-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x0042A130,th128::DestroyLaserManager,27,exact,100.00,debug-pool-destroy-laser-manager,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x0042A2E0,IlLaserMgr::Draw,138,exact,100.00,laser-manager-draw,linked-pe cold replay exact match (138B)
+0x0042A370,CbeCb42a370,99,exact,100.00,laser-manager-calc-callback,linked-pe cold replay exact match (99B)
 0x0042A3E0,IlLaserMgr::DrawHook,22,exact,100.00,IlLaserMgr_DrawHook,Cold-replayed VC10 LTCG match via ItemLaserHelpersProbe
 0x0042A400,th128::GlwLaserMgr::Spawn,244,exact,100.00,enemy-laser-spawn-packet,Cold VC10 RTM /GL exact over the complete 244-byte primary PDB contribution and all 14 linked fields.
 0x0042A500,LaserThreeVm::LaserThreeVm,73,exact,100.00,ow20-laser-three-vm-ctor,linked-pe cold replay exact match (73B)

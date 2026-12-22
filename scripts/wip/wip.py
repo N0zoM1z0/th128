@@ -18,6 +18,7 @@ ap.add_argument('--full', action='store_true')
 ap.add_argument('--limit', type=int, default=80)
 ap.add_argument('--regnorm', action='store_true')
 ap.add_argument('--sprof', action='append', default=[])
+ap.add_argument('--nsup', default='')
 ap.add_argument('specs', nargs='*')
 a = ap.parse_args()
 d = ROOT / 'build/wip' / a.name
@@ -30,7 +31,8 @@ if not a.nobuild:
     sp = {}
     for x in a.sprof:
         k, v = x.split('=', 1); sp[k] = v.split()
-    cold_link(ROOT / a.src, d, a.entry, linker, env, profile=a.prof.split(), support_sources=sup, support_profiles=sp)
+    cold_link(ROOT / a.src, d, a.entry, linker, env, profile=a.prof.split(), support_sources=sup, support_profiles=sp,
+              normal_support_sources=[ROOT / p for p in a.nsup.split(',') if p])
 img = open(d / 'source.exe', 'rb').read(); t = open(ROOT / 'resources/th128.exe', 'rb').read()
 md = Cs(CS_ARCH_X86, CS_MODE_32)
 funcs = {f['symbol']: f for f in linked_functions(str(d / 'source.exe'), str(d / 'source.map'), str(d / 'source.pdb'))['functions']}

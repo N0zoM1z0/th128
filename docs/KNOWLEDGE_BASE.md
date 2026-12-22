@@ -41817,3 +41817,25 @@ JP 1.00a, VC10 RTM. `enemy-manager-update` (`0x4158F0`, 282 B),
   enemy manager. With the real providers linked, the candidate hands them private
   registers and realigns the caller's frame (300-315 B); the target uses
   ECX for the first, a pushed argument for the second and an ordinary frame.
+
+### Laser manager per-frame chain (2026-12-22)
+
+JP 1.00a, VC10 RTM `/GL`. `laser-manager-draw` (`0x42A2E0`, 138 B) and
+`laser-manager-calc-callback` (`0x42A370`, 99 B) are exact.
+The update they drive (`0x42A150`, 399 B) is size-exact with all 128
+instructions; only the `PUSH ESI` order in the state-1 removal copy differs.
+
+- `EnemyWorldAnimationResource::Create` takes its state in EAX only when the
+  whole accepted factory context is linked, including the two normal-COFF
+  members (`AnmVmCtor.cpp`, `AnmVmUpdateWrapper.cpp`). With smaller contexts
+  the caller loads another register and grows by 9 B. `wip.py` and `mkunit.py`
+  accept `--nsup` for this.
+- `D3DRECT r = {128, 16, 512, 464};` with `g_Supervisor.d3dDevice->Clear`
+  stores the rectangle before the vtable load, as the target does. A separate
+  global pointer for `0x4D2E70` delays the stores past the arguments.
+- In the age tick, `const float &rate = *age.gameSpeed;` keeps the rate as the
+  x87 load operand (`FLD [rate]; FADD currentF`). Value and pointer spellings
+  load `currentF` first here.
+- The contact countdown at player `+0x43A90` is sampled once before the list
+  walk. When it turns from zero to nonzero during the walk, the update creates
+  effect script `0x11` (state `0x17`) at player `+0xECC`.

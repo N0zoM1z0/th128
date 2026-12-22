@@ -11,6 +11,9 @@ name, src, probe, entry, prof = sys.argv[1:6]
 specs = sys.argv[6:]
 sprofs = [x[8:] for x in specs if x.startswith('--sprof=')]
 specs = [x for x in specs if not x.startswith('--sprof=')]
+nsups = [p for x in specs if x.startswith('--nsup=') for p in x[7:].split(',') if p]
+specs = [x for x in specs if not x.startswith('--nsup=')]
+nsl = ('normal_support_sources = [' + ', '.join(f'"{p}"' for p in nsups) + ']\n') if nsups else ''
 spl = ''
 if sprofs:
     spl = 'support_profiles = { ' + ', '.join('"%s" = [%s]' % (k, ', '.join('"%s"' % f for f in v.split())) for k, v in (x.split('=', 1) for x in sprofs)) + ' }\n'
@@ -78,7 +81,7 @@ while i < len(specs):
 artifact_kind = "linked-pe"
 source = "{src}"
 {inputs}support_sources = [{sup}]
-{spl}output_dir = "build/match-linked/{name}"
+{nsl}{spl}output_dir = "build/match-linked/{name}"
 profile = [{profl}]
 entry = "{entry}"
 functions = ["{fname}"]

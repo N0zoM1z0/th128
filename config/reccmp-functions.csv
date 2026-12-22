@@ -998,6 +998,8 @@ CbeInit429ea0,0x00429EA0,function
 LwaLaserMgr::~LwaLaserMgr,0x00429FB0,function
 th128::CreateLaserManager,0x0042A0A0,function
 th128::DestroyLaserManager,0x0042A130,function
+IlLaserMgr::Draw,0x0042A2E0,function
+CbeCb42a370,0x0042A370,function
 IlLaserMgr::DrawHook,0x0042A3E0,function
 th128::GlwLaserMgr::Spawn,0x0042A400,function
 LaserThreeVm::LaserThreeVm,0x0042A500,function
