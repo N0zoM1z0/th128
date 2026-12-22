@@ -1027,6 +1027,7 @@ IlLaserMgr::IlLaserMgr
 IlLaserMgr::PushTail
 IlLaserMgr::SetFlag5F8Bit0
 IlLaserMgr::UnlinkAndDec
+IlLaserMgrCalc
 IlLaserNode::LinkAfter
 IlNoOp4281C0
 IlNoOp4299B0
