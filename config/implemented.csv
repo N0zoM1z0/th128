@@ -1,4 +1,5 @@
 ActivateBombState
+AdcwAnmManager::CopyBackBufferToTexture
 AdcwAnmManager::CopyTextureToTexture
 AdcwAnmManager::DrawTriangleFan2D
 AdcwAnmManager::DrawTriangleStrip2D

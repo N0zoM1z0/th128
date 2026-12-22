@@ -1972,6 +1972,7 @@ RenderAnmSpriteText,0x00466130,function
 AnmTextVmView::DrawTextAt,0x00466210,function
 AnmTextVmView::DrawCenteredText,0x004662A0,function
 AnmTextVmView::DrawTextAtHalfCenter,0x00466370,function
+AdcwAnmManager::CopyBackBufferToTexture,0x00466440,function
 AdcwAnmManager::CopyTextureToTexture,0x00466590,function
 AnmManager::OnTickWorldCallback,0x00466690,function
 AnmManager::OnTickUiCallback,0x004666C0,function
