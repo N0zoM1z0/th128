@@ -1429,6 +1429,7 @@ McwSoundTest::~McwSoundTest,0x00443A60,function
 th128::CreateNumericPopupPanel,0x00443B40,function
 th128::DestroySoundTest,0x00443BE0,function
 th128::SoundTestPanel::Update,0x00443C00,function
+DrawSoundTestPanel,0x00443CB0,function
 th128::SoundTestPanelOnTick,0x00443FF0,function
 th128::SoundTestPanelDraw,0x00444000,function
 th128::ShowNumericPopup,0x00444010,function

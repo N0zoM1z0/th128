@@ -591,6 +591,7 @@ DestroyTextFonts
 DestroyTextImage
 DrawAlternateTextToTexture
 DrawAnmVmEffect10
+DrawSoundTestPanel
 DrawTextToTexture
 Drop4B8934::GetFlag4
 Drop4B8934::IsFlag0And6
