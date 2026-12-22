@@ -1216,6 +1216,7 @@ th128::PauseMenuFrame::Open,0x00436EC0,function
 th128::Ow4EndReplayPlayback,0x00437050,function
 PauseMenu::Resume,0x004371B0,function
 th128::PauseMenuUpdate::Tick,0x00437230,function
+FinishRecordedStage,0x00438030,function
 th128::BeginDialogueResultScreen,0x00438170,function
 PauseMenu::LeaveTo15,0x004382D0,function
 th128::ScoreNameEntry::BeginEntry,0x00438360,function

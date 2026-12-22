@@ -131,4 +131,35 @@ void Ow4EndReplayPlayback()
     menu->savedInputMode = inputMode;
     g_Gt4D59E8 = 0;
 }
+
+// 0x00438030: a recorded stage has finished; open the menu that offers to save
+// the replay, or leave playback when the run was itself a replay.
+void FinishRecordedStage()
+{
+    DialogueResultMenu *menu = reinterpret_cast<DialogueResultMenu *>(g_SpPauseMgr);
+    reinterpret_cast<LfbPlayTimeObj &>(g_RibGameState).AccumulatePlayTime();
+    GtGameThread *game = g_GtGameThread;
+    if (game->isReplay == 1) {
+        g_Sp4D33C0 = (g_Sp4D33F8 & 0x2000U) ? 2 : 4;
+        return;
+    }
+
+    menu->mode = (g_RibGameState.flags & 0x10) != 0 ? 23 : 14;
+    ResetResultTimer(menu->timer10);
+    ResetResultTimer(menu->timer24);
+    game->flags60 |= 0x10;
+
+    menu->resultVm = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(75);
+    ReserveMenuVmCapture(menu->resultVm);
+
+    menu->resource = g_GuiStageState->resource;
+    GtStopAllSoundBuffers();
+    g_SoundManager.EnqueueBgmCommand(6, 0, "Pause");
+
+    menu->active = 0;
+    menu->savedTimeScale = g_TimeScale;
+    g_TimeScale = 1.0f;
+    menu->savedInputMode = g_Gt4D59E8;
+    g_Gt4D59E8 = 1;
+}
 } // namespace th128

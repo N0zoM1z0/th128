@@ -851,6 +851,7 @@ FillTransparentTextColors
 FinalizeExplicitAnmEntry
 FindChainNodeByOwner
 FindTextImageFormat
+FinishRecordedStage
 FlushAnmSpriteBatch
 FlushAnmSurfaceCopies
 FlushGameErrorLog
