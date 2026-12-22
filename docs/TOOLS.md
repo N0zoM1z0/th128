@@ -55,7 +55,7 @@ provenance and hashes verify.
 
 A MAP or log alone is not a replayable linked family. Superseded private
 builds may have been pruned; use the selected canonical recipe or the active
-private notes in [the handoff](RE_HANDOFF.md#storage-and-recovery). Keep the
+private material listed in [the handoff](RE_HANDOFF.md#storage-and-recovery). Keep the
 target, compiler prefix, analyzer project, drafts and active donors out of
 cleanup. Storage and prose cleanup do not require a cold replay.
 

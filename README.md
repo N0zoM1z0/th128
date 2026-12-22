@@ -65,10 +65,10 @@ private and never committed.
 The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 `scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
 
-[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the current
-Music Room baseline, other large frontiers, and focused comparison commands.
-The ignored `.analysis/HANDOFF.md`, when present, describes local drafts,
-retained evidence and artifact gaps that a fresh clone cannot recover from Git.
+[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the current work
+order, near matches, large frontiers and focused comparison commands.
+The ignored `.analysis/HANDOFF.md`, when present, describes local private
+material that a fresh clone cannot recover from Git.
 [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) preserves findings and
 failed approaches from earlier checkpoints, not current acceptance claims.
 The candidate inventory is not proven complete, and the native Windows

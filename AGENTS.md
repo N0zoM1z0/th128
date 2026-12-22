@@ -137,8 +137,9 @@ experiment builds and duplicate traces rather than archiving them for
 hypothetical replay. Rebuild a missing canonical context from its recipe
 when needed. Preserve unique source drafts and the private environment.
 
-Create concise local commits after substantive advances using the required
-format `gpt-6.2-sol: <English summary>`. Cold-replay only changed exact units and
+Create concise local commits after substantive advances. Use a plain English
+summary: no model or tool prefix and no co-author or other trailers (operator
+instruction, 2026-12-22; older history uses prefixes). Cold-replay only changed exact units and
 directly affected dependencies; never run a full cold replay for routine
 source work. Refresh tracking/progress only when the relevant ledgers change,
 and finish with `git diff --check`. Report local checkpoints separately from

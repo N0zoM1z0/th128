@@ -1,8 +1,8 @@
-# Legacy iteration helpers (diagnostic only)
+# Iteration helpers (diagnostic only)
 
-These helpers support older OpusWave batch experiments. Current reconstruction
-follows [AGENTS.md](../../AGENTS.md) and the [handoff](../../docs/RE_HANDOFF.md).
-Run commands from the repository root. Normalized diffs and printed `EXACT`
+Day-to-day build, diff and banking helpers. Acceptance rules are in
+[AGENTS.md](../../AGENTS.md); current work is in the
+[handoff](../../docs/RE_HANDOFF.md). Run commands from the repository root. Normalized diffs and printed `EXACT`
 labels are candidate observations, not canonical exact credit.
 
 `wip.py` and `bank.sh` also take their older `.analysis/wine-build.lock`.
@@ -12,9 +12,14 @@ Keep Wine and Ghidra serial, on one CPU at nice 10.
 
 | Script | Scope and limitations |
 | --- | --- |
-| `wip.py NAME SRC PROBE[,SUPPORT...] ENTRY@N [--prof "..."] [--sprof "src/X.cpp=flags"] SYMSUB:0xADDR:SIZE ...` | Builds `build/wip/NAME` and prints diagnostic diffs (`--nobuild`, `--full`, `--regnorm`, `--limit`). A zero normalized diff does not prove full ownership, field identity or literal payloads. |
+| `wip.py NAME SRC PROBE[,SUPPORT...] ENTRY@N [--prof "..."] [--sprof "src/X.cpp=flags"] [--nsup SRC,...] SYMSUB:0xADDR:SIZE ...` | Builds `build/wip/NAME` and prints diagnostic diffs (`--nobuild`, `--full`, `--regnorm`, `--limit`). A zero normalized diff does not prove full ownership, field identity or literal payloads. |
 | `mkunit.py NAME SRC SUPPORTS ENTRY@N "PROFILE" [--sprof=...] UNIT:SYMSUB:0xADDR:SIZE:Name [--data OFF:SIZE] ...` | Pre-checks a private build and prints candidate TOML stanzas. It does not create canonical receipt-backed acceptance or record a ledger claim. |
 | `bank.sh TU` | Legacy pending-group importer. Mutates ledgers, builds the first unit's context, strictly compares the group, and records passing exact rows only if all comparisons pass. The group must share one context. It does not discover affected consumers, review boundaries/origins, regenerate progress, validate tracking, or commit. Use explicit canonical selectors for mixed contexts. |
+| `sourceless.py` | Lists functions with no source, mapping or match unit. |
+| `scan-unmapped.py [MIN_RATIO]` | Compares built images with the sourceless targets to find source that already covers one. Only sees what has been built. |
+| `refs.py ADDR...` | Quick callers and data references (vtable slots). Not attested analysis. |
+| `mapsrc.py TSV` | Records source mappings without exact credit. Columns: address, name, module, source file, convention, signature, notes (tab-separated). |
+| `official.sh UNIT...` | Builds the first unit's context, then strictly compares each unit. |
 | `casm.sh ADDR...` | Cached compact target disassembly under `.analysis/decomp/`; diagnostic only. Current ownership/reference analysis uses attested `ghidra.py` queries. |
 | `cl.sh SRC OUT.obj FLAGS...` + `objdis.py OBJ [SUBSTR]` | Normal-COFF source-shape experiments. Do not remove `/GL` from an LTCG owner to fit this diagnostic. |
 | `backlog.py` | Produces provisional non-exact authored-candidate metrics in `.analysis/backlog.tsv`. Inventory is not exact evidence. |
@@ -34,4 +39,9 @@ scripts/repo-python scripts/ghidra.py query \
 recipe, primary PDB/COFF ownership and exhaustive field comparison. Preserve
 all directly affected header/support consumers. Regenerate progress only when
 relevant ledgers change, review the diff, and make the checkpoint explicitly.
-The required commit format is `gpt-6.2-sol: <English summary>`.
+Commit messages are plain English summaries (see AGENTS.md).
+
+Banking a new exact unit: `mkunit.py ... > .analysis/pending/TU.toml`, write
+`.analysis/pending/TU.tsv` (`unit, module, convention, signature, notes`,
+tab-separated), then `bank.sh TU`. The unit's source must be the primary
+object that owns the function. `mkdir -p .analysis/pending` first.

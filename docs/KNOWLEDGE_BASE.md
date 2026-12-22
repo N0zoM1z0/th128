@@ -7,15 +7,17 @@ and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
-Find older experiments by owner name, target address or opcode. Use
-[historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase summaries.
-Historical artifact paths record where the observations came from; many of
-those scratch outputs have been pruned. The [handoff](RE_HANDOFF.md#storage-and-recovery)
-covers current controls and how to rebuild a selected canonical context.
-Private evidence is not tracked in Git.
+This file is long; search it by owner name, target address or opcode rather
+than reading it through. The practical lessons from the latest work are at the
+end. Use [historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase
+summaries. Links into `.analysis/` record provenance only: those files are not
+in Git and most were deleted (see
+[storage and recovery](RE_HANDOFF.md#storage-and-recovery)).
 
-**Entry points:** [GUI calc and executor handoff](RE_HANDOFF.md#active-frontiers-gui-calc-and-dialogue-executor),
-[ECL Run](RE_HANDOFF.md#ecl-run-incoming-frame-alignment-unresolved),
+**Entry points:** [codegen profile and subsystem map](#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25),
+[unmapped source](#unmapped-source-is-common-scan-for-it-before-writing-new-code-2026-12-22),
+[primary source and unwind frames](#the-units-primary-source-can-decide-an-unwind-frame-2026-12-22),
+[larger frontiers](RE_HANDOFF.md#larger-frontiers),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
@@ -41925,6 +41927,7 @@ private convention than in the game:
 Several ledger rows that looked sourceless already had source that no unit or
 mapping named. Comparing every function of every built image in
 `build/match-linked` and `build/wip` against the sourceless target extents
+(`scripts/wip/scan-unmapped.py`)
 (mnemonics with registers and addresses normalized) found the segment test,
 the Shift-JIS line reader, three BGM functions, three DirectSound streaming
 methods, the ray/circle test and the score record script loader. Run that scan

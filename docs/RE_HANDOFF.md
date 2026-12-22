@@ -1,15 +1,14 @@
 # TH128 reconstruction handoff
 
+Written 2026-12-22. Counts live in [progress](PROGRESS.md), which is generated
+from the ledgers; do not copy them here.
+
 ## Resume safely
 
-Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md),
+Read [AGENTS.md](../AGENTS.md), [workflow](RE_WORKFLOW.md), [Oracles](ORACLES.md)
 and [linked acceptance](LINKED_ORACLE.md). Use the original Japanese TH12.8
-v1.00a at `resources/th128.exe`, VC10 RTM, and the [TH128-local environment](SHARED_TOOLS.md).
-Check the [private workspace note](../.analysis/HANDOFF.md), if present, for
-pending edits, workers and retained controls. A fresh clone does not carry
-any of that private material. Preserve dirty work and check for live builders.
-
-Before target-dependent work:
+v1.00a at `resources/th128.exe`, VC10 RTM, and the
+[TH128-local environment](SHARED_TOOLS.md). Before target-dependent work:
 
 ```bash
 git status --short --branch
@@ -18,49 +17,94 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-Use [generated progress](PROGRESS.md) and [the exact ledger](../config/matches.csv)
-for accepted status, [recipes](../config/match-units.toml) for build inputs and
-[the knowledge base](KNOWLEDGE_BASE.md) for prior experiments. Accepted exact
-codegen, a current local receipt, and native product/runtime closure are
-separate. The reconstructed Windows product has not been linked or runtime-tested.
+The reconstructed Windows product has not been linked or runtime-tested.
 
-## Start here: Title Music Room
+## Operator preferences
 
-`title-music-room-update` (`0x0044E9A0`, [source](../src/TitleMusicRoom.cpp))
-is **2,480 B / 62 of 87 fields positioned / 40 ordered calls**. The `0x24`
-frame, 116 B state-0 transition tail, complete states 1 and 3, and the four
-switch destinations match in place. Strict replay rejects 25 displaced
-initialization fields. State 2 has all 44 fields positioned and 27 ordinary
-differences (stack homes and the order of two Move setup instructions).
+- Commit often. Plain English commit messages: no model or tool prefix, no
+  co-author or other trailers.
+- Pushing checkpoints to `origin main` is authorized.
+- Watch CPU and memory. The machine is shared with other reconstructions that
+  run heavy builds; keep one build at a time, niced, and do not touch
+  processes that are not yours. A single linked build takes 1–10 minutes, so
+  run variant sweeps in the background.
+
+## Current work order
+
+The operator set this order. The enemy manager draft, its first item, is done.
+
+1. **Write source for the functions that have none, laser first.** Polishing
+   Music Room-like frontiers pays little. Adding the real callers and callees
+   often settles the register allocation of large functions, and several
+   recent exact matches came that way.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit title-music-room-update
+scripts/repo-python scripts/wip/sourceless.py      # what has no source
+scripts/repo-python scripts/wip/scan-unmapped.py   # source that already covers one
+scripts/repo-python scripts/wip/refs.py 0x0042B2E0 # callers and vtable slots
 ```
 
-If the receipt is missing or stale, cold-build just that unit with
-`scripts/repo-python scripts/build-match-unit.py --unit title-music-room-update`.
-Do not treat the expected field-map rejection as a receipt/build failure.
+Run the scan before writing anything: several "sourceless" rows already had
+source that nothing mapped. It only sees built images, so build the units of
+the neighbouring subsystem first.
 
-- Preserve the [reset, scroll and positioned windows](KNOWLEDGE_BASE.md#store-order-and-a-guarded-scroll-loop-position-every-state-2-field).
-  The private [three-leaf clamp](KNOWLEDGE_BASE.md#the-three-leaf-clamp-recovers-the-music-rooms-first-seven-calls-but-shifts-the-rest)
-  places the first seven calls, but delays later states by eight bytes. Use
-  that prefix to isolate the second clamp and label loop; do not replace
-  the maintained owner wholesale. Vertical `FIADD` and shared cursor/ID
-  homes are still unresolved.
-- The target `OpenPath` reads three stack arguments; Music Room's current
-  link passes the filename in EAX. Five real extra readers were neutral.
-  The [accepted replay-reader context](KNOWLEDGE_BASE.md#replay-loader-recovered-494b-exact-with-shared-reader-binding-2026-12-02)
-  is distinct from the Music Room graph. Do not assume a correct call-site
-  position implies the correct argument lane or qualify the provider itself.
-- On a `src/TitleMusicRoom.cpp` change, compare the full frontier and
-  replay the exact `title-frame-callback`, `title-help-page`,
-  `title-option-labels`, `title-key-labels`, and `title-refresh-route-display`.
-  Both latest source checkpoints passed that five-unit cold scope.
+### Laser functions without source
 
-## Other substantial frontiers
+`CancelInBox` of `Ow20LaserThreeVm` in
+[LaserLineFrame.cpp](../src/LaserLineFrame.cpp) is the closest template for
+the cancel slots.
 
-These are last measured recipe diagnostics, not new exact claims. The unit
-ID in each row can be passed to `compare-linked-function.py --unit`.
+| Laser class | Address (size) |
+| --- | --- |
+| line | `0x0042C870` (1303, slot 9, box cancel with a budget pointer), `0x0042CD90` (1401) |
+| curve | `0x004313D0` (1065, slot 8), `0x00431AF0` (688, slot 9), `0x00431800` (741, slot 10) |
+| infinite | `0x0042DBA0` (1632), `0x0042E200` (1135), `0x0042E670` (1414), `0x0042D770` (852) |
+| other | `0x0042B2E0` (1469, calls `IntersectSegments`), `0x004327F0` (636, beam slot), `0x00432260` (1410), `0x0042EF60` (409) |
+
+### Near matches written but not accepted
+
+Each is mapped in `config/functions.csv` with its gap in the notes. Only
+`0x00440580` has a match unit (`player-shot-update-decelerating`, 3 bytes
+differ). The first three rows have a private build script under
+`.analysis/recipes/` (run it with `python3`).
+
+| Address | Owner | Remaining gap |
+| --- | --- | --- |
+| `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. After the animation loop the original reloads the `includes` pointer from the stack; the candidate keeps it in `ECX`. Every other instruction agrees. |
+| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B, needs its real caller `0x0042B2E0`. |
+| `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks. The beam one inlines `StopSfx` (give it more callers); the falling one keeps `velocity.x` on the x87 stack. |
+| `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte interpolation result that the target does not emit. |
+
+### Scan leads
+
+`0x004564F0` scores 0.97 against `InitializeAppInput` (the `AppMain` link) and
+`0x004518E0` 0.80 against `LsFillSurfaceRgb444`. `0x004123A0`, `0x00438030`
+and `0x00466440` also score high, but were read earlier and are different
+variants of the functions they resemble.
+
+## Working loop
+
+1. `scripts/repo-python scripts/wip/wip.py` for quick build and diff
+   ([helpers](../scripts/wip/README.md)).
+2. A match unit needs the function's object to be the **primary** source of the
+   link. If the function lives in a support source, move it or make that source
+   primary.
+3. Accept only through `compare-linked-function.py --unit NAME`, then
+   `record-source.py`, `progress.py`, `validate-tracking.py --require-target`.
+4. After changing a shared header or support source, replay the exact units
+   that use it (`replay-exact-units.py --unit ...`; `--source` covers primary
+   owners only).
+
+When a candidate differs only in registers, argument passing or frame setup,
+suspect the link context before the source. The newest entries at the end of
+[the knowledge base](KNOWLEDGE_BASE.md) record the recurring causes; see also
+[the codegen profile](KNOWLEDGE_BASE.md#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25).
+
+## Larger frontiers
+
+These have source and match units but do not match. The measurements are the
+last recorded ones and were not rebuilt for this handoff; pass the unit ID to
+`compare-linked-function.py --unit` after building it.
 
 | Unit | Last measurement | Next useful gap |
 | --- | --- | --- |
@@ -68,48 +112,41 @@ ID in each row can be passed to `compare-linked-function.py --unit`.
 | `gui-calc` | 5,412/5,438 B; 85 fields emitted, 52/87 positioned | Restore both fallback manager reads without breaking the clock pairs or `+0xC75` teardown. |
 | `ecl-run-main` | 7,141/7,453 B; 180 emitted fields | Recover local alignment through real scheduler inputs. The private aligned reader kept 36 wrong SIB bytes. |
 | `scene-script-execute` | 2,912/3,056 B; 88 fields, both tables accounted for | Shared transition resets and local `0xA0` frame. Preserve the camera world-VM guard and rebased shake arm. |
-| `stage-fog-step` | Standalone 735 B; 16 positioned fields, 16 ordinary differences | Isolate first-channel mode 7 and mode 17 scheduling. Scene-linked view is distinct (733 B). |
+| `stage-fog-step` | Standalone 735 B; 16 positioned fields, 16 ordinary differences | Isolate first-channel mode 7 and mode 17 scheduling. The scene-linked view is distinct (733 B). |
 | `card-effect-manager-update` | 4,540 B; 51/177 positioned; all 67 calls ordered | Bullet cursor latch +6 B and laser alignment +7 B; preserve the 339 B query grid and HUD/expiry tails. |
 | `item-manager-calc` | 2,824 B; 111/113 fields, 41 positioned | Separate score calls and recover signed division without moving the VM/age tail or `0x5C` frame. |
 | `enemy-item-create` | 830/834 B; 15/16 positioned | Remaining frame and final color/return register lanes. The actual velocity provider matters to callers. |
-| `pause-menu-tick` | 3,572 B; 161/180 positioned, 15/17 destinations | Real `SaveReplay` ABI; preview and state-6/8 placement. The 180-position external declaration is private only. |
+| `pause-menu-tick` | 3,572 B; 161/180 positioned, 15/17 destinations | Real `SaveReplay` ABI; preview and state-6/8 placement. |
 | `pause-result-game-over` / `pause-result-stage-clear` | 3,232/3,324 B, 12/177 positioned; 2,952/2,976 B, 45/144 positioned | GameOver's entry/name editor bound and StageClear's child/reopen/cancel; preserve EH and the StageClear choice prefix. |
 | `ending-script-run` | 1,696 B; 66/88 positioned, 17/18 destinations | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
 | `title-main-menu` | 2,820/2,816 B; 80/118 positioned | Case-4 cursor lifetime, timer/null handoff and common exit. |
+| `title-music-room-update` | 2,480 B; 62/87 positioned, all 40 calls ordered | 25 displaced state-0 initialization fields and 27 ordinary differences in state 2. Low priority. See [state-2 finding](KNOWLEDGE_BASE.md#store-order-and-a-guarded-scroll-loop-position-every-state-2-field). |
 
-Useful scope reminders:
-
-- GUI Calc and the executor are reciprocal comparison neighbors. Protect the
-  exact `gui-dialog-result-screen`. The exact 210 B sprite renderer does not
-  qualify the two text writers; changes to the writers/formatter can affect
-  title, ending, card and GUI consumers.
-- SceneScript has one recipe; `src/StageInterp.cpp` is shared. ECL's scheduler
-  evidence includes the exact `spt-test-update` and `debug-menu-update`, not
-  the separate Spt file worker. Derive ECL support consumers before editing.
-- `enemy-drop-emit` is exact (**431 B / 25 fields**) with the real item and
-  velocity providers; include it on either provider change. The CardEffect
-  manager/polar family also has reciprocal `freeze-pulse-update` and
-  `enemy-world-animation-create` exact peers. See the private note for
-  Item Calc and enemy-death comparison neighbors.
-- For Pause Tick and result-menu changes, protect the exact frame callback
-  and compare both result owners in the shared result link. The title
-  mode-15 replay caller is private only. `replay-manager-dtor` is independently
-  exact; the real destructor's ESI input does not fix the result owner.
-- `anm-vm-update-frame` is accepted (**13,604 B / 460 fields**, both tables).
-  Recover only its own recipe if the cached receipt is missing; do not
-  reopen it based on stale notes about unrelated ANM texture helpers.
+Before editing one, protect its exact neighbours: the unit's
+`support_sources` in [match-units.toml](../config/match-units.toml) name them.
+`enemy-drop-emit`, `anm-vm-update-frame` and `replay-manager-dtor` are accepted
+and should not be reopened because of older notes.
 
 ## Storage and recovery
 
-**Never run `git clean -fdx`.** Preserve the target, `.tools/` (including the
-isolated Wine prefix), `ghidra-project/`, unique drafts and private evidence.
-`build/match-linked/` and `build/match/` are rebuildable caches, not the
-ledger. Old scratch logs or documentation may outlive their EXE/MAP/PDB/OBJ
-families. Rebuild only the selected recipe or its original probe, not the
-whole cache, and never substitute an image or compiler from another game.
+**Never run `git clean -fdx`.** Preserve the target, `.tools/` (compiler and
+the isolated Wine prefix), `ghidra-project/` and `.analysis/`.
 
-`replay-exact-units.py --source` selects primary owners only. Inspect actual
-support inputs in `config/match-units.toml` and name affected consumers with
-`--unit`. Documentation/knowledge changes need diff review only. See
-[architecture](ARCHITECTURE.md) and [historical checkpoints](RE_CHECKPOINT_NOTES.md)
-for other owners and prior results.
+On 2026-12-22 the build caches (`build/`) and the old experiment trees under
+`.analysis/` were removed. Source drafts, scripts and notes from those trees
+are in `.analysis/archive/drafts-2026-12-22.tar.xz`, under their original
+paths; logs, disassembly dumps and compiler outputs are gone. Knowledge base
+entries that link to such files cite them as provenance only.
+
+Receipts went with `build/`, so cold-build a unit before comparing it:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit NAME
+scripts/repo-python scripts/compare-linked-function.py --unit NAME
+```
+
+`build-match-unit.py` without `--unit` builds every recipe; do not use that
+casually. Documentation and knowledge changes need diff review only. See
+[architecture](ARCHITECTURE.md) and
+[historical checkpoints](RE_CHECKPOINT_NOTES.md) for other owners and prior
+results.
