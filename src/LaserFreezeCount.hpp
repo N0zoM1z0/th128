@@ -17,7 +17,7 @@ struct LaserFreezeView {
     float length;                               // +0x6C
     float width;                                // +0x70
     float speed;                                // +0x74
-    unsigned char unknown078[0x7C - 0x78];
+    float trimmed;                              // +0x78
     unsigned char finished;                     // +0x7C
     unsigned char unknown07D[0x5B4 - 0x7D];
     int protectedFrames;                        // +0x5B4
@@ -79,5 +79,13 @@ struct LaserInfiniteCancel : LaserFreezeView {
 
     virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
         int skipProtected);                                     // 0x0042E670
+};
+
+struct LaserLineCancel : LaserFreezeView {
+    unsigned char unknown5B8[0x5C0 - 0x5B8];
+    EnemyLaserLinePacket shot;                  // +0x5C0
+
+    virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
+        int skipProtected);                                     // 0x0042CD90
 };
 }

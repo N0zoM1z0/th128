@@ -1099,6 +1099,7 @@ LaserInfiniteFreeze::CountInBox
 LaserInfiniteInf::Erase
 LaserInfiniteInf::Slot00
 LaserInfiniteInf::Slot01
+LaserLineCancel::CancelInCircle
 LaserLineFreeze::CountInBox
 LaserLineInf::Draw
 LaserLineInf::Slot00

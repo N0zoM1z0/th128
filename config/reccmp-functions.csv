@@ -1030,6 +1030,7 @@ LaserLineInf::Draw,0x0042C050,function
 LmRet0_42C170,0x0042C170,function
 th128::Ow20LaserThreeVm::CancelInBox,0x0042C180,function
 LaserLineFreeze::CountInBox,0x0042C870,function
+LaserLineCancel::CancelInCircle,0x0042CD90,function
 th128::LaserLineErase::Erase,0x0042D310,function
 th128::LaserLineTouch::Touches,0x0042D430,function
 th128::Ow20LaserInfinite::Slot03,0x0042D550,function
