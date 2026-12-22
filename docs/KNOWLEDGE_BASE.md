@@ -41874,3 +41874,13 @@ the same box test (`src/LaserTouch.cpp`).
   long on the FPU reload after the effect call. `0x42C050` (line draw) shares
   the one-`LEA` scheduling gap of `laser-infinite-draw`; open question is
   whether the sprite draw provider is really an `AnmManager` member.
+
+### Beam spawn needs `/Ob2` (2026-12-22)
+
+`0x432030` (`src/LaserBeam.cpp`) inlines `AnmVm::ResetForReuse`, which is an
+ordinary member with out-of-line callers elsewhere. With `/Ob1` the call stays;
+dropping `/Ob1` from the link profile (so `/O2` implies `/Ob2`) inlines it and
+the sizes agree (554 B). The same object keeps its `this` in `EAX` only if the
+following mode-bit write goes through a named `AnmVm &` local. What is left is
+store scheduling inside the inlined reset. Open question: other bodies blocked
+on a missing inline may be `/Ob2` owners.

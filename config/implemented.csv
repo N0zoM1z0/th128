@@ -1059,6 +1059,7 @@ Laser::TickFade
 LaserA::MoveStep
 LaserB::MoveStep
 LaserBeamInf::Slot00
+LaserBeamInf::Spawn
 LaserCurveInf::Slot00
 LaserDataInf::Slot00
 LaserDataInf::Slot01
