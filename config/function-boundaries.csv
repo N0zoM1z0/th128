@@ -499,7 +499,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00412DF0,0x00412DF2,reviewed,high,anm-vm-effect-noop-412df0-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412E00,0x00412E02,reviewed,high,anm-vm-effect-noop-412e00-boundary,Complete 3-byte body between padding; referenced from the effect table near 0x004B1E9C.
 0x00412E10,0x00412E12,reviewed,high,end-get-0-boundary,Verified exact VC10 /GL linked-pe extent
-0x00412E20,0x00412E22,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00412E20..0x00412E22 (3 bytes) ends with ret; then padding-then-start 0x00412E30; WEAK: no call, jump, pointer or vtable reference found"
+0x00412E20,0x00412E22,reviewed,high,small-store-anm-id-boundary,target-exact
 0x00412E30,0x00412E3F,reviewed,high,end-vec2-add-boundary,Verified exact VC10 /GL linked-pe extent
 0x00412E40,0x00412E5F,reviewed,high,scene-ring-point-polar-boundary,Hash-attested complete 32B owner 0x00412E40..0x00412E5F; no external interior references; neighboring entry begins at 0x00412E60.
 0x00412E60,0x00412E63,reviewed,high,end-get-04-boundary,Verified exact VC10 /GL linked-pe extent

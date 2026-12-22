@@ -48094,3 +48094,16 @@ size = 39
 linkages = [
   { offset = 11, type = "REL32", symbol = "?BindVmScript@AnmResource@@QAEXPAUAnmVm@@H@Z", target = 0x004593B0 },
 ]
+
+[units.small-store-anm-id]
+artifact_kind = "linked-pe"
+source = "src/SmallForwarders.cpp"
+support_sources = ["probes/small-forwarders-context.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/SceneFlash.cpp", "src/ZunTimer.cpp"]
+output_dir = "build/match-linked/Sf"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+entry = "SmallForwardersProbe@32"
+functions = ["th128::StoreAnmId"]
+symbol = "?StoreAnmId@th128@@YGXPAUAnmId@@I@Z"
+target_address = 0x00412E20
+size = 3
+linkages = []

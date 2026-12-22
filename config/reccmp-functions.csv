@@ -102,6 +102,7 @@ th128::DrawSceneSecondary,0x00404730,function
 th128::SceneCalcCallback,0x00404AA0,function
 th128::SceneDrawCallback,0x00404AB0,function
 th128::SceneSecondaryDrawCallback,0x00404AC0,function
+LoadStdStatus,0x00404AD0,function
 th128::CullSceneObject,0x00404AF0,function
 th128::SceneFlashOwner::LoadStd,0x00405130,function
 Stage::UpdateBgObjects,0x00405260,function
@@ -212,6 +213,7 @@ BulletRet0C,0x00407E40,function
 BulletRet0D,0x00407E50,function
 BulletRet0E,0x00407E60,function
 ZunTimer::operator==,0x00407E70,function
+SpawnScriptAtOrigin,0x00407E90,function
 AnmHelpers::StopVmInterrupt1,0x00407EB0,function
 th128::EnemyWorldAnimationResource::Create,0x00407EC0,function
 BulletItemMini::ResetTimersAndClearFlag0,0x00407FB0,function
@@ -471,6 +473,7 @@ EffMotionAttach,0x00412270,function
 EffMotion34::CopyTo,0x00412300,function
 EffMotionStep,0x00412350,function
 EffRet0_412390,0x00412390,function
+AttachMotionExtra,0x004123A0,function
 EndVmMini::OnMeshUpdate,0x00412420,function
 th128::SceneScriptMesh::SceneScriptMesh,0x00412430,function
 th128::SceneMesh::SetRectangle,0x00412550,function
@@ -491,6 +494,7 @@ th128::SceneEffectEmissionDrawCallback,0x00412DA0,function
 AnmVmEffectNoop412DF0,0x00412DF0,function
 AnmVmEffectNoop412E00,0x00412E00,function
 EndGet0::Get,0x00412E10,function
+th128::StoreAnmId,0x00412E20,function
 EndVec2::Add,0x00412E30,function
 th128::SceneRingPoint::SetPolar,0x00412E40,function
 EndGet04::Get,0x00412E60,function
@@ -539,6 +543,7 @@ EclIsZ0::IsZero,0x00414200,function
 th128::EnsurePauseVm,0x00414210,function
 EclNoOp414260,0x00414260,function
 EclGet68::Get,0x00414270,function
+SpawnScriptAt,0x00414280,function
 EclSet4B8930Field60,0x004142A0,function
 EclClear1000A::Clear,0x004142C0,function
 EclClear1000B::Clear,0x004142D0,function
@@ -575,6 +580,7 @@ EclHp::SetField04,0x00414780,function
 EclHp::GetField08,0x00414790,function
 EclHp::SetField08,0x004147A0,function
 EclHp::SetMinHp,0x004147B0,function
+StoreAnmId,0x004147C0,function
 EclHp::ApplyDamage,0x004147D0,function
 DropIsPos::IsPositive,0x00414810,function
 DropFlag14::Reset,0x00414820,function

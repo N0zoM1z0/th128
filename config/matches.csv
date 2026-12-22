@@ -444,6 +444,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00412DF0,AnmVmEffectNoop412DF0,3,exact,100.00,anm-vm-effect-noop-412df0,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00412E00,AnmVmEffectNoop412E00,3,exact,100.00,anm-vm-effect-noop-412e00,Cold pinned VC10 normal COFF (/O2 /Oy-); complete COFF extent; no relocations; zero byte differences.
 0x00412E10,EndGet0::Get,3,exact,100.00,end-get-0,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
+0x00412E20,th128::StoreAnmId,3,exact,100.00,small-store-anm-id,linked-pe cold replay exact match (3B)
 0x00412E30,EndVec2::Add,16,exact,100.00,end-vec2-add,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412E60,EndGet04::Get,4,exact,100.00,end-get-04,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp
 0x00412E70,EndPair::HasChanged,13,exact,100.00,end-pair-has-changed,Cold replay passed via scripts/replay-exact-units.py --source src/EndingMeshHelpers.cpp

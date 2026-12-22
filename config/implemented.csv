@@ -303,6 +303,7 @@ AsciiZero24B::Zero
 AsciiZero34::Zero
 AsciiZero44A::Zero
 AsciiZero44B::Zero
+AttachMotionExtra
 Aw3AnmManager::DrawRing
 BgScript::JumpToLabel
 Bgm::FadeOut
@@ -1168,6 +1169,7 @@ LmVec3::DistSq2D
 LmVec3::IsOutsidePlayfield
 LmVec3::ScaleTo
 LoadAnmAndFinish
+LoadStdStatus
 LsAbs0::Abs
 LsBuf20AC::GetCurSlot
 LsClearAndPresentTwice
@@ -1497,6 +1499,8 @@ SpSupervisor::UnlockCritSec
 SpSyncStageInfoPtr
 SpVm428::GetSub428Field04
 SpWriteWord
+SpawnScriptAt
+SpawnScriptAtOrigin
 Spinner::Randomize
 SptInf::Slot00
 SptInf::Slot01
@@ -1545,6 +1549,7 @@ StageVec3::operator/
 StartAnmVmEffect06
 StartBombEffect
 Stats::DecodeEncodedPair
+StoreAnmId
 StoreVectorAngle2
 Stub46C240
 Stub46C270
@@ -2142,6 +2147,7 @@ th128::StartAvailableFreezePulse
 th128::StartGuiDialog
 th128::StartSceneFlash30
 th128::StepEnemyFramePair
+th128::StoreAnmId
 th128::SubtractAnmRgb
 th128::SupervisorLocks::DeleteLocks
 th128::SupervisorLocks::InitializeLocks
