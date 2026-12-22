@@ -1043,6 +1043,7 @@ LaserInfiniteCancel::CancelInCircle,0x0042E670,function
 LaserInfiniteInf::Erase,0x0042EC00,function
 th128::LaserInfiniteTouch::Touches,0x0042ED90,function
 LaserInfiniteInf::Slot01,0x0042EEB0,function
+LaserSweepUpdate,0x0042EF60,function
 th128::Ow20LaserTwoVm::Slot03,0x0042F100,function
 LmCopyCurveNode,0x0042F730,function
 LmLaserCurve::Cleanup,0x0042F790,function
@@ -1267,6 +1268,7 @@ Player::AngleFromPoint,0x0043C3A0,function
 th128::EnemyFramePlayer::CollideRectangle,0x0043C410,function
 th128::EnemyFramePlayer::CollideCircle,0x0043C570,function
 th128::EnemyFramePlayer::CollideBox,0x0043C660,function
+LaserSweepOverlap,0x0043C8F0,function
 th128::EnemyFramePlayer::CollideCenteredBox,0x0043CB30,function
 th128::PlayerUpdateState::HandleDeath,0x0043CDD0,function
 th128::EnemyFramePlayer::ApplyCollisionHit,0x0043D0C0,function

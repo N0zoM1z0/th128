@@ -1108,6 +1108,8 @@ LaserLineInf::Slot00
 LaserLineInf::Slot01
 LaserOneVm::LaserOneVm
 LaserStripDraw::Draw
+LaserSweepOverlap
+LaserSweepUpdate
 LaserThreeVm::LaserThreeVm
 LaserTwoVm::LaserTwoVm
 LfaEclVm::Reset
