@@ -1,11 +1,11 @@
 #include "../src/SmallWave01.hpp"
+#include "../src/LzssStreamHelpers.hpp"
 #include <windows.h>
 
 namespace th128 {
 
 Sw1EnemyMgr *g_Sw1EnemyMgr;
-int g_Sw1ImgSize;
-unsigned short *g_Sw1ImgPixels;
+LsSurfaceGlobal g_LsSurface;
 Sw1AnmMgr *g_Sw1AnmMgr;
 Sw1Gui *g_Sw1Gui;
 Sw1SupCfg g_Sw1SupCfg;

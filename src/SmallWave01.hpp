@@ -23,8 +23,6 @@ extern Sw1EnemyMgr *g_Sw1EnemyMgr;
 void Sw1UnlinkEnemy(Sw1Enemy *e);
 
 // 2. 0x004518E0 (66B)
-extern int g_Sw1ImgSize;
-extern unsigned short *g_Sw1ImgPixels;
 void Sw1Fill4444(unsigned int rgb);
 
 // 3. 0x00468190 (57B)
@@ -184,8 +182,9 @@ struct Sw1EclStack {
     int base;
 
     inline void *GetPtr(int offset) {
-        int idx = base + offset;
-        return data + idx;
+        int position = base;
+        position += offset;
+        return data + position;
     }
 };
 struct Sw1EclCtx {

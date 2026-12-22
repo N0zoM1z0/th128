@@ -1,4 +1,5 @@
 #include "SmallWave01.hpp"
+#include "LzssStreamHelpers.hpp"
 
 namespace th128 {
 
@@ -23,23 +24,16 @@ void Sw1UnlinkEnemy(Sw1Enemy *e) {
 }
 
 void Sw1Fill4444(unsigned int rgb) {
-    unsigned int c = (((rgb >> 12) & 0xF) | (((rgb >> 20) & 0xF) << 4)) << 4 | ((rgb >> 4) & 0xF);
-    unsigned short *dst = g_Sw1ImgPixels;
-    for (int i = 0; i < g_Sw1ImgSize; i += 2, dst++) {
-        *dst = (unsigned short)c;
-    }
+    const unsigned int color =
+        ((((rgb >> 12) & 0xF) | (((rgb >> 20) & 0xF) << 4)) << 4) | ((rgb >> 4) & 0xF);
+    unsigned short *pixel = reinterpret_cast<unsigned short *>(g_LsSurface.pixels120);
+    for (int i = 0; i < g_LsSurface.byteSize10C; i += 2)
+        *pixel++ = (unsigned short)color;
 }
 
 void Sw1InitChainPair(Sw1ChainPair *p) {
     p->a.Init();
-    p->b.flags &= ~1U;
-    p->b.f08 = 0;
-    p->b.f0C = 0;
-    p->b.f10 = 0;
-    p->b.f00 = 0;
-    p->b.self = &p->b;
-    p->b.f18 = 0;
-    p->b.f1C = 0;
+    p->b.Init();
     p->f4C = 0;
 }
 

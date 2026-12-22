@@ -537,6 +537,7 @@ EclClear1000B::Clear,0x004142D0,function
 th128::EclRunContext::EclRunContext,0x004142E0,function
 SptInf::Slot00,0x00414360,function
 th128::EclRunVmArgs::GetIntArg,0x00414370,function
+Sw1GetEclIntPtr,0x00414380,function
 EclVmArgs::GetFloatArg,0x004143C0,function
 EclVmArgs::GetFloatArgPtr,0x004143D0,function
 EclArgVmView::DecodeInt,0x00414430,function
@@ -1603,6 +1604,7 @@ LsInitSurface,0x00451670,function
 DestroyTextImage,0x004516B0,function
 InitializeDefaultTextImage,0x00451720,function
 InitializeTextImage,0x00451740,function
+Sw1Fill4444,0x004518E0,function
 FindTextImageFormat,0x00451930,function
 th128::TwinAccumulateColor8888,0x00451970,function
 AddTextColor4444,0x00451990,function
@@ -1700,6 +1702,7 @@ th128::ReadAppImageChecksum,0x00455F50,function
 WswResolveShortcut,0x00456050,function
 th128::Zc2ConfigDialogProc,0x00456190,function
 th128::WswInputSupervisor::InitDirectInput,0x00456330,function
+Sw1SyncSupFlagsA,0x004564F0,function
 CsdEnumJoysticksCb,0x00456540,function
 CbjEnumJoyAxisCb,0x00456590,function
 th128::InitializeAppInput,0x00456620,function
@@ -1787,6 +1790,7 @@ AnmVm::ResolveFloatOperandAddress,0x00459C30,function
 AnmVm::ResolveIntegerOperandAddress,0x00459CE0,function
 NormalizeAnmCoordinates,0x00459D50,function
 AnmVm::Update,0x00459D90,function
+CwaBroadcastInterrupt,0x0045D2C0,function
 AnmInterpHelpers::UpdateAnmVmArray,0x0045D330,function
 th128::BindFontVmRange,0x0045D360,function
 th128::IbInterp<IbInt3>::Step,0x0045D3D0,function
@@ -1817,6 +1821,7 @@ AnmInterpHelpers::AngleAddNorm,0x0045DF30,function
 th128::SubtractAnmRgb,0x0045DF50,function
 th128::ScaleAnmRgb,0x0045DF70,function
 th128::AnmRgbValue::operator+,0x0045DFB0,function
+Sw1IsAnmVmValid,0x0045DFD0,function
 AnmVmEffect10Position::SetPolarForUpdate,0x0045E010,function
 AnmInterp<int>::GetDuration,0x0045E030,function
 th128::SaAtanF,0x0045E040,function
@@ -1879,6 +1884,7 @@ th128::Zc10BuildRibbonU,0x00461370,function
 th128::Zc10BuildRibbonV,0x00461470,function
 AnmVm::FillVertexColors,0x00461570,function
 AnmDrawLeaf::TriangleStrip,0x004615A0,function
+WfAnmManager::DrawSprite2D,0x004616D0,function
 AdcwAnmManager::DrawTriangleStrip2D,0x00461760,function
 AdcwAnmManager::DrawTriangleFan2D,0x004618B0,function
 AnmDrawLeaf::TriangleFan,0x00461A00,function
@@ -1893,6 +1899,7 @@ AnmDrawLeaf::OutlinedGradientRectangle,0x00462960,function
 AnmManager::DrawFilledCircle,0x00462A00,function
 th128::DrawSceneRingLine,0x00462B90,function
 th128::Aw3AnmManager::DrawCircleOutline,0x00462D60,function
+Aw3AnmManager::DrawRing,0x00462ED0,function
 th128::Aw3Vertex::SetPolar,0x004630A0,function
 th128::TinyField4630C0::Get,0x004630C0,function
 th128::TinyFloat4630D0::Get,0x004630D0,function
@@ -2039,6 +2046,7 @@ ChainDebugLog,0x00468130,function
 ChainElem::ChainElem,0x00468140,function
 ChainElem::ChainElem(ChainCallback),0x00468160,function
 ChainElem::~ChainElem,0x00468180,function
+Sw1InitChainPair,0x00468190,function
 Chain::RegisterCalc,0x004681D0,function
 Chain::RegisterDraw,0x00468270,function
 CwChain::RunCalcChain,0x00468310,function

@@ -303,6 +303,7 @@ AsciiZero24B::Zero
 AsciiZero34::Zero
 AsciiZero44A::Zero
 AsciiZero44B::Zero
+Aw3AnmManager::DrawRing
 BgScript::JumpToLabel
 Bgm::FadeOut
 Bgm::Pause
@@ -575,6 +576,7 @@ CwChain::Cut
 CwChain::CutList
 CwChain::RunCalcChain
 CwChain::RunDrawChain
+CwaBroadcastInterrupt
 D3DClockEntry
 D3DThreadInf::D3DThreadInf
 D3DThreadInf::RunClock
@@ -1538,6 +1540,11 @@ SupervisorFrame::HandleScreenshot
 SupervisorFrame::PresentAdaptive
 SupervisorFrame::PresentImmediate
 SupervisorFrame::PresentWithSleep
+Sw1Fill4444
+Sw1GetEclIntPtr
+Sw1InitChainPair
+Sw1IsAnmVmValid
+Sw1SyncSupFlagsA
 TaAnmMgr::GetSlot4E90C0
 TaAnmVm::SetFloat464
 TaAnmVm::SetFloat468
@@ -1617,6 +1624,7 @@ Util::DecryptString
 Vec2LengthSq
 VertexStrip::CopyPairsToVms
 WaveDebugLog
+WfAnmManager::DrawSprite2D
 WfSoundManager::StopStreamingBgm
 WinMain
 WindowProc
