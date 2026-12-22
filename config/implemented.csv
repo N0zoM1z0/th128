@@ -1063,8 +1063,11 @@ IsWindowMinimized
 Laser::TickFade
 LaserA::MoveStep
 LaserB::MoveStep
+LaserBeamEnemyLimit
+LaserBeamFrame::Update
 LaserBeamInf::Slot00
 LaserBeamInf::Spawn
+LaserBeamObjectLimit
 LaserCurveCancel::CancelInBox
 LaserCurveCancel::CancelInCircle
 LaserCurveFreeze::CountInBox

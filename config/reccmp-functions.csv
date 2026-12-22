@@ -371,6 +371,7 @@ th128::DeleteIceObj,0x0040EA60,function
 th128::DestroyIceObj,0x0040EA80,function
 th128::CardEffectCalcView::Update,0x0040EAA0,function
 th128::FindFreezeCellOverlap,0x0040FC60,function
+LaserBeamObjectLimit,0x0040FD00,function
 th128::AsDrawFreezeHud,0x0040FEB0,function
 th128::CardEffectCalcCallback,0x004101B0,function
 th128::CardEffectDrawCallback,0x004101C0,function
@@ -665,6 +666,7 @@ th128::ReadEnemyFloatArgPtr,0x0041E120,function
 EclArgEnemyView::DecodeInt,0x0041E190,function
 EclArgEnemyView::DecodeFloat,0x0041E1D0,function
 EmEnemyMgr::FindNearest,0x0041E210,function
+LaserBeamEnemyLimit,0x0041E290,function
 EmNoOp41E450,0x0041E450,function
 th128::EnemyVmBank::RestartBossDead,0x0041E460,function
 th128::EnemyVmBank::RestartBossEscape,0x0041E530,function
@@ -1065,6 +1067,7 @@ th128::LaserCurveErase::Erase,0x00431DA0,function
 th128::LaserCurveTouch::Touches,0x00431EF0,function
 LmLaserLine::GetSubPlus234,0x00432010,function
 LaserBeamInf::Spawn,0x00432030,function
+LaserBeamFrame::Update,0x00432260,function
 LaserStripDraw::Draw,0x004327F0,function
 LmRet0_432A70,0x00432A70,function
 LmRet0_S5,0x00432A80,function
