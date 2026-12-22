@@ -41882,5 +41882,7 @@ ordinary member with out-of-line callers elsewhere. With `/Ob1` the call stays;
 dropping `/Ob1` from the link profile (so `/O2` implies `/Ob2`) inlines it and
 the sizes agree (554 B). The same object keeps its `this` in `EAX` only if the
 following mode-bit write goes through a named `AnmVm &` local. What is left is
-store scheduling inside the inlined reset. Open question: other bodies blocked
-on a missing inline may be `/Ob2` owners.
+store scheduling inside the inlined reset. This is the existing `/Ob2` gameplay
+owner rule (caller and callee module both without `/Ob1`); it applies to laser
+slots too. `/Ob2` does not inline `EnemyWorldAnimationResource::Create` into the
+curve erase slot, so that unit carries the body in line.
