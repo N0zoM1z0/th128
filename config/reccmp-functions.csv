@@ -1063,6 +1063,7 @@ th128::LaserCurveErase::Erase,0x00431DA0,function
 th128::LaserCurveTouch::Touches,0x00431EF0,function
 LmLaserLine::GetSubPlus234,0x00432010,function
 LaserBeamInf::Spawn,0x00432030,function
+LaserStripDraw::Draw,0x004327F0,function
 LmRet0_432A70,0x00432A70,function
 LmRet0_S5,0x00432A80,function
 LmRet0_S6,0x00432A90,function

@@ -1107,6 +1107,7 @@ LaserLineInf::Draw
 LaserLineInf::Slot00
 LaserLineInf::Slot01
 LaserOneVm::LaserOneVm
+LaserStripDraw::Draw
 LaserThreeVm::LaserThreeVm
 LaserTwoVm::LaserTwoVm
 LfaEclVm::Reset
