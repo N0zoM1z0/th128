@@ -14,7 +14,9 @@ struct LaserFreezeView {
     float length;                               // +0x6C
     float width;                                // +0x70
     float speed;                                // +0x74
-    unsigned char unknown078[0x5B4 - 0x78];
+    unsigned char unknown078[0x7C - 0x78];
+    unsigned char finished;                     // +0x7C
+    unsigned char unknown07D[0x5B4 - 0x7D];
     int protectedFrames;                        // +0x5B4
 };
 
@@ -28,20 +30,33 @@ struct LaserInfiniteFreeze : LaserFreezeView {
         int unused, int skipProtected, int *bossTouched);      // 0x0042E200
 };
 
-struct LaserCurveFreeze : LaserFreezeView {
-    struct Sample {
-        ZunVec3 position;
-        ZunVec3 velocity;
-        float angle;
-        float speed;
-    };
+struct LaserCurveSample {
+    ZunVec3 position;
+    ZunVec3 velocity;
+    float angle;
+    float speed;
+};
 
+struct LaserCurveFreeze : LaserFreezeView {
     unsigned char unknown5B8[0x5E0 - 0x5B8];
     int sampleCount;                            // +0x5E0
     unsigned char unknown5E4[0x12E4 - 0x5E4];
-    Sample *samples;                            // +0x12E4
+    LaserCurveSample *samples;                            // +0x12E4
 
     virtual int CountInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle,
         int unused, int skipProtected, int *bossTouched);      // 0x00431800
+};
+
+// Slots 8 and 9 of the curve laser cancel the samples inside a box or circle and
+// keep one surviving run of samples.
+struct LaserCurveCancel : LaserFreezeView {
+    unsigned char unknown5B8[0x5DC - 0x5B8];
+    int color;                                  // +0x5DC
+    int sampleCount;                            // +0x5E0
+    unsigned char unknown5E4[0x12E4 - 0x5E4];
+    LaserCurveSample *samples;                  // +0x12E4
+
+    virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
+        int skipProtected);                                     // 0x00431AF0
 };
 }

@@ -99,7 +99,7 @@ int LaserCurveFreeze::CountInBox(const ZunVec3 *center, const ZunVec3 *extent, f
     if (skipProtected != 0 && protectedFrames != 0)
         return 0;
 
-    const Sample *sample = samples;
+    const LaserCurveSample *sample = samples;
     int hits = 0;
     for (int i = 0; i < sampleCount; ++i, ++sample) {
         const ZunVec3 point = sample->position;

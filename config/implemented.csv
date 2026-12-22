@@ -1065,6 +1065,7 @@ LaserA::MoveStep
 LaserB::MoveStep
 LaserBeamInf::Slot00
 LaserBeamInf::Spawn
+LaserCurveCancel::CancelInCircle
 LaserCurveFreeze::CountInBox
 LaserCurveInf::Slot00
 LaserDataInf::Slot00
