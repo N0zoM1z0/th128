@@ -238,6 +238,7 @@ BulletBoundsCheck::IsOutOfBounds,0x004085D0,function
 th128::BulletFrameOwner::Update,0x00408640,function
 th128::BulletPoolFrame::Update,0x00408D50,function
 th128::BulletPoolFrame::Draw,0x00408E70,function
+DrawBulletLayer,0x00409010,function
 th128::Ow22BulletCalc,0x004091A0,function
 th128::Ow22BulletDraw,0x004091D0,function
 th128::ShootSingleEnemyBullet,0x004091F0,function
@@ -262,6 +263,7 @@ th128::TimedBulletMove::MoveAndResetTimer,0x0040B970,function
 th128::BulletFrameOwner::StepExFlag100,0x0040BA40,function
 th128::CancelBulletImmediately,0x0040BE50,function
 Bullet::StartCancel,0x0040BFC0,function
+CollectBulletsInRect,0x0040C040,function
 th128::CancelEnemyBulletsInCircle,0x0040C190,function
 th128::CancelEnemyBulletsInCirclePeer,0x0040C3A0,function
 th128::CancelEnemyBulletsInRotatedBox,0x0040C5B0,function

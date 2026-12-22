@@ -547,6 +547,7 @@ ChainElem::ChainElem(ChainCallback)
 ChainElem::`scalar deleting destructor'
 ChainElem::~ChainElem
 ClearKeyboardState
+CollectBulletsInRect
 CoreChecksumWords
 CoreFloat2::FromPolar
 CoreMotionState::ApplyPosition
@@ -591,6 +592,7 @@ DestroyTextFonts
 DestroyTextImage
 DrawAlternateTextToTexture
 DrawAnmVmEffect10
+DrawBulletLayer
 DrawSoundTestPanel
 DrawTextToTexture
 Drop4B8934::GetFlag4
