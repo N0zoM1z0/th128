@@ -41935,3 +41935,12 @@ polymorphic class with a two-`int` member that has its own constructor (so the
 vtable store precedes the zeroing and the whole-object `memset`), the path
 buffer is `MAX_PATH`, and the cursor reads the stored count back through a
 `const int &` helper.
+
+### x87 constant store order reveals chained assignments (2026-12-22)
+
+`supervisor-initialize-renderer-quad` (`0x00464320`) is exact. The vertex
+stores come out as `v2.x, v0.x, v3.x, v1.x, ...`: each pair is one chained
+assignment (`quad[0].x = quad[2].x = -128.0f`), which stores right to left.
+When stores of one constant appear in reverse index order, write the chain
+before reordering anything else. The device pointer also has to be read into
+a local before the texture coordinate copies.

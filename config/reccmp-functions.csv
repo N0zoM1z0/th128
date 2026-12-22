@@ -1887,6 +1887,7 @@ AmcAnmManager::AmcAnmManager,0x00463750,function
 th128::TinyObject464220::TinyObject464220,0x00464220,function
 th128::TinyObject464230::TinyObject464230,0x00464230,function
 EbfAnmMgr::~EbfAnmMgr,0x00464240,function
+InitializeAnimationRenderer,0x00464320,function
 AnmHelpers::NormalizeTextureFormat,0x00464510,function
 AnmHelpers::AccumulateTextureColor8888,0x00464540,function
 AnmHelpers::AccumulateTextureColor1555,0x00464560,function

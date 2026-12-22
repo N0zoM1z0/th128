@@ -1973,7 +1973,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00464220,0x00464222,reviewed,high,tiny-object-ctor-464220-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00464230,0x00464232,reviewed,high,tiny-object-ctor-464230-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
 0x00464240,0x0046431E,reviewed,high,ebf-anm-mgr-dtor-boundary,0x00464240..0x0046431f (223B)
-0x00464320,0x00464509,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00464320..0x00464509 (490 bytes) ends with ret; then padding-then-start 0x00464510
+0x00464320,0x00464509,reviewed,high,supervisor-initialize-renderer-quad-boundary,target-exact
 0x00464510,0x00464537,reviewed,medium,anm-normalize-texture-format-boundary,"Complete 40-byte owner 0x00464510..0x00464537, with both return tails and two absolute fields reviewed in the TH128 target. No entry or interior references; CC alignment delimits both neighbors. Natural VC10 emits one complete public primary-TU contribution for this inline helper."
 0x00464540,0x0046455D,reviewed,medium,anm-accumulate-texture-color-8888-boundary,"Complete 30-byte owner 0x00464540..0x0046455D, reviewed from local TH128 bytes. RET immediately before CC alignment; no references or external interior entries in the complete neighboring-helper review. Natural VC10 emits a separate complete public contribution for this inline helper."
 0x00464560,0x00464589,reviewed,medium,anm-accumulate-texture-color-1555-boundary,"Complete 42-byte owner 0x00464560..0x00464589, reviewed from local TH128 bytes. RET immediately before CC alignment; no references or external interior entries in the complete neighboring-helper review. Natural VC10 emits a separate complete public contribution for this inline helper."

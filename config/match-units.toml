@@ -47875,3 +47875,42 @@ linkages = [
   { offset = 184, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
   { offset = 266, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
+
+[units.supervisor-initialize-renderer-quad]
+artifact_kind = "linked-pe"
+source = "src/SupervisorScreenQuad.cpp"
+support_sources = ["probes/supervisor-screen-quad-context.cpp"]
+output_dir = "build/match-linked/Quad"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SupervisorScreenQuadProbe@0"
+functions = ["InitializeAnimationRenderer"]
+symbol = "?InitializeAnimationRenderer@@YAXXZ"
+target_address = 0x00464320
+size = 490
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 11, type = "DIR32", symbol = "__real@c3000000", target = 0x004A66A4 },
+  { offset = 31, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
+  { offset = 178, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98 },
+  { offset = 187, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 4 },
+  { offset = 196, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 8 },
+  { offset = 208, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 24 },
+  { offset = 220, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 28 },
+  { offset = 232, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 32 },
+  { offset = 244, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 48 },
+  { offset = 256, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 52 },
+  { offset = 268, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 56 },
+  { offset = 280, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 72 },
+  { offset = 292, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 76 },
+  { offset = 304, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 310, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 80 },
+  { offset = 322, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 16 },
+  { offset = 335, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 20 },
+  { offset = 347, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 40 },
+  { offset = 359, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 44 },
+  { offset = 371, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 64 },
+  { offset = 383, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 68 },
+  { offset = 395, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 88 },
+  { offset = 407, type = "DIR32", symbol = "?g_ScreenQuadVertices@@3PAUScreenQuadVertex@@A", target = 0x004DAF98, addend = 92 },
+  { offset = 461, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]

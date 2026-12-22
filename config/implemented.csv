@@ -1046,6 +1046,7 @@ IlTable20::GetFirst
 IlTable20::GetRow1
 InitDefaultTimeScale
 InitJoypad
+InitializeAnimationRenderer
 InitializeDefaultTextImage
 InitializeDirect3D
 InitializeSupervisorRenderState

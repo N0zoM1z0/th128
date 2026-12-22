@@ -1662,6 +1662,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00464220,th128::TinyObject464220::TinyObject464220,3,exact,100.00,tiny-object-ctor-464220,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00464230,th128::TinyObject464230::TinyObject464230,3,exact,100.00,tiny-object-ctor-464230,Cold VC10 RTM /GL linked-PE comparison; complete 3B primary contribution replayed with zero differences
 0x00464240,EbfAnmMgr::~EbfAnmMgr,223,exact,100.00,ebf-anm-mgr-dtor,compare-linked-function.py --unit ebf-anm-mgr-dtor
+0x00464320,InitializeAnimationRenderer,490,exact,100.00,supervisor-initialize-renderer-quad,linked-pe cold replay exact match (490B)
 0x00464510,AnmHelpers::NormalizeTextureFormat,40,exact,100.00,anm-normalize-texture-format,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 40-byte public primary-TU PDB contribution and all 2 reviewed address fields; zero byte differences.
 0x00464540,AnmHelpers::AccumulateTextureColor8888,30,exact,100.00,anm-accumulate-texture-color-8888,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 30-byte public primary-TU PDB contribution and all 0 reviewed address fields; zero byte differences.
 0x00464560,AnmHelpers::AccumulateTextureColor1555,42,exact,100.00,anm-accumulate-texture-color-1555,Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE comparison; complete 42-byte public primary-TU PDB contribution and all 0 reviewed address fields; zero byte differences.
