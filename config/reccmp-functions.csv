@@ -1052,6 +1052,7 @@ th128::LaserCurveBurst::BurstStep,0x00431090,function
 th128::LaserCurveMotion::AngularStep,0x00431210,function
 LaserB::MoveStep,0x004312A0,function
 Laser::TickFade,0x00431390,function
+LaserCurveCancel::CancelInBox,0x004313D0,function
 LaserCurveFreeze::CountInBox,0x00431800,function
 LaserCurveCancel::CancelInCircle,0x00431AF0,function
 th128::LaserCurveErase::Erase,0x00431DA0,function

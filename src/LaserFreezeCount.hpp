@@ -1,13 +1,16 @@
 #pragma once
 
+#include "OpusWave20.hpp"
 #include "ZunMath.hpp"
+#include "ZunTimer.hpp"
 
 namespace th128 {
 // Virtual slot 10 of the line, curve and infinite lasers: count the sample
 // points inside a rotated box, add them to the laser manager's count and report
 // whether one of them also touches the boss.
 struct LaserFreezeView {
-    unsigned char unknown004[0x50 - 4];
+    unsigned char unknown004[0x3C - 4];
+    ZunTimer timer;                             // +0x3C
     ZunVec3 position;                           // +0x50
     unsigned char unknown05C[0x68 - 0x5C];
     float angle;                                // +0x68
@@ -49,13 +52,18 @@ struct LaserCurveFreeze : LaserFreezeView {
 
 // Slots 8 and 9 of the curve laser cancel the samples inside a box or circle and
 // keep one surviving run of samples.
+// The spawn packet kept at +0x5C0 starts the surviving pieces; its curveParameter
+// (+0x5E0) is the sample count.
 struct LaserCurveCancel : LaserFreezeView {
-    unsigned char unknown5B8[0x5DC - 0x5B8];
-    int color;                                  // +0x5DC
-    int sampleCount;                            // +0x5E0
-    unsigned char unknown5E4[0x12E4 - 0x5E4];
+    unsigned char unknown5B8[0x5C0 - 0x5B8];
+    Ow20CurveState state;                       // +0x5C0
+    unsigned char unknown914[0x12E4 - 0x914];
     LaserCurveSample *samples;                  // +0x12E4
+    void *vertices;                             // +0x12E8
+    Ow20CurveInterval intervals;                // +0x12EC
 
+    virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle,
+        int unused, int skipProtected);                         // 0x004313D0
     virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
         int skipProtected);                                     // 0x00431AF0
 };
