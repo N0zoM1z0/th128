@@ -781,6 +781,7 @@ th128::GuiStageState::Initialize,0x004201A0,function
 th128::InitializeGuiResources,0x00420220,function
 AnmSlots::PreloadFront,0x00420350,function
 AnmSlots::ReleaseFront,0x00420380,function
+ResetStageGui,0x004203C0,function
 th128::GuiStageState::ClearDialogue,0x00420A70,function
 th128::GuiDialogState::Destroy,0x00420BF0,function
 th128::GuiStageState::CleanupForStageChange,0x00420C50,function

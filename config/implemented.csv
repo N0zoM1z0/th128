@@ -1360,6 +1360,7 @@ ReplayManager::DrawSlowRate
 ReplayManager::PlaybackFrame
 ResetBombTrackedObjects
 ResetScalarTransitionTimer
+ResetStageGui
 ResetTransitionTimer
 ResetViewTransitionTimer
 ResolveAnmVmId
