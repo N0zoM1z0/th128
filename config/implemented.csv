@@ -1065,6 +1065,7 @@ LaserA::MoveStep
 LaserB::MoveStep
 LaserBeamInf::Slot00
 LaserBeamInf::Spawn
+LaserCurveFreeze::CountInBox
 LaserCurveInf::Slot00
 LaserDataInf::Slot00
 LaserDataInf::Slot01
@@ -1091,9 +1092,11 @@ LaserDataInf::Slot22
 LaserDataInf::Slot23
 LaserDataInf::Unlink
 LaserInfinite::LaserInfinite
+LaserInfiniteFreeze::CountInBox
 LaserInfiniteInf::Erase
 LaserInfiniteInf::Slot00
 LaserInfiniteInf::Slot01
+LaserLineFreeze::CountInBox
 LaserLineInf::Draw
 LaserLineInf::Slot00
 LaserLineInf::Slot01
