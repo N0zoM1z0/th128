@@ -67,4 +67,17 @@ struct LaserCurveCancel : LaserFreezeView {
     virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
         int skipProtected);                                     // 0x00431AF0
 };
+
+// Slots 8 and 9 of the line and infinite lasers cut the canceled stretches out
+// and respawn what is left as line lasers.
+struct LaserInfiniteCancel : LaserFreezeView {
+    unsigned char unknown5B8[0x5E0 - 0x5B8];
+    float fullLength;                           // +0x5E0
+    unsigned char unknown5E4[0x610 - 0x5E4];
+    int type;                                   // +0x610
+    int color;                                  // +0x614
+
+    virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
+        int skipProtected);                                     // 0x0042E670
+};
 }
