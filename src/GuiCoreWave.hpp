@@ -199,16 +199,6 @@ struct GcwSpellCard {
     static void Finish();
 };
 
-struct GcwEclFile {
-    virtual void V00() = 0;
-    virtual void V01() = 0;
-    virtual int __stdcall LoadInclude(const char *name) = 0; // +0x08
-    void *bufsC[0x20];   // +0x0c..+0x8b
-    void *mainBuf8c;     // +0x8c
-
-    int __stdcall LoadDeps(const unsigned int *header);
-};
-
 struct GcwEclConcrete {
     void *vtable0;
     unsigned char pad4[8];

@@ -38,3 +38,12 @@ public:
     ScptHeader *files[32];          // +0x0C
     EclSub *subs;                   // +0x8C
 };
+
+// The enemy script registry: preloads the animation files and the further
+// script files a script file includes.
+class EclResourceInf : public SptResourceInf
+{
+public:
+    virtual int LoadIncludes(void *includes);   // 0x004154B0
+    virtual int LoadFile(const char *name);     // 0x00414C30
+};

@@ -134,51 +134,6 @@ void GcwSpellCard::Finish() {
     }
 }
 
-int __stdcall GcwEclFile::LoadDeps(const unsigned int *header) {
-    if (header[0] != 0x4d494e41u) {
-        return 0;
-    }
-    const char *p = (const char *)(header + 2);
-    for (unsigned int i = 0; i < header[1]; ++i) {
-        GcwAnmResource *res;
-        if (g_GcwAnmMgr->slots4e90e0[i] != NULL) {
-            GcwDebugLog("::preloadAnim already : %s\n", p);
-            res = g_GcwAnmMgr->slots4e90e0[i];
-        } else {
-            res = g_GcwAnmMgr->LoadAnm((int)(i + 8), p);
-            if (res != NULL) {
-                res->loading124 = 1;
-                while ((g_GcwSupFlags & 0x180u) == 0) {
-                    Sleep(1);
-                    if (res->loading124 == 0) {
-                        break;
-                    }
-                }
-                GcwDebugLog("::preloadAnimEnd : %s\n", p);
-            }
-        }
-        g_GcwEnemyMgr->anms84[i] = res;
-        if (res == NULL) {
-            g_GcwErrorCtx.Log("anim fail\n");
-            return -1;
-        }
-        p += strlen(p) + 1;
-    }
-    int diff = (int)(p - (const char *)header) % 4;
-    if (diff != 0) {
-        p += 4 - diff;
-    }
-    const unsigned int *ecli = (const unsigned int *)p;
-    if (ecli[0] == 0x494c4345u) {
-        p += 8;
-        for (unsigned int i = 0; i < ecli[1]; ++i) {
-            LoadInclude(p);
-            p += strlen(p) + 1;
-        }
-    }
-    return 0;
-}
-
 void GcwEnemyMgr::Cleanup() {
     GcwEnemyMgrResetList(this);
     g_GcwChain->Cut(calc8);

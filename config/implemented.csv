@@ -678,6 +678,7 @@ EclHp::SetMinHp
 EclHp::SetRawHpMul7
 EclIsZ0::IsZero
 EclNoOp414260
+EclResourceInf::LoadIncludes
 EclRet1_4136D0
 EclRet1_413720
 EclSet4B8930Field60

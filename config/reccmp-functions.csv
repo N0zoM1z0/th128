@@ -620,6 +620,7 @@ EnemyManager::UnlinkEnemy,0x00415270,function
 EmEnemyMgr::EmEnemyMgr,0x004152E0,function
 EmEnemyMgrInit,0x00415310,function
 EmSub1098B::EmSub1098B,0x00415480,function
+EclResourceInf::LoadIncludes,0x004154B0,function
 EmRet0_415610,0x00415610,function
 EmRet0_415620,0x00415620,function
 EmEnemyMgr::EnableBoth,0x00415630,function

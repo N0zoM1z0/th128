@@ -253,7 +253,6 @@ extern "C" int __stdcall GuiCoreWaveProbe(int selector, int arg) {
     if (selector == 1) return ((GcwAsciiInf *)arg)->Init();
     if (selector == 2) { ((GcwEnemyFlagMgr *)arg)->Cleanup(); return g_Sink; }
     if (selector == 3) { GcwSpellCard::Finish(); return g_Sink; }
-    if (selector == 4) return ((GcwEclFile *)arg)->LoadDeps((const unsigned int *)(arg + 4));
     if (selector == 5) { ((GcwEnemyMgr *)arg)->Cleanup(); return g_Sink; }
     if (selector == 6) { ((GcwGui *)arg)->Reset(); return g_Sink; }
     if (selector == 7) {
