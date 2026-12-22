@@ -408,6 +408,7 @@ CWaveFileView::GetSize
 CWaveFileView::OpenFromMemory
 CWaveFileView::SaveFilePos
 CWaveFileView::~CWaveFileView
+CancelBulletsInQueryRect
 CaptureSupervisorScreenshot
 CardAnmVmMini::ClearBlendBits
 CardAnmVmMini::GetField3F0Ptr
@@ -1632,6 +1633,7 @@ Util::DecryptString
 Vec2LengthSq
 VertexStrip::CopyPairsToVms
 WaveDebugLog
+WeighBulletsNear
 WfAnmManager::DrawSprite2D
 WfSoundManager::StopStreamingBgm
 WinMain
