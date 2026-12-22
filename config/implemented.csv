@@ -1241,6 +1241,7 @@ LwbSimpleChainOwner::~LwbSimpleChainOwner
 LwbTitleBootWait
 MapJoyButtonBit
 MapJoyButtonByte
+MarkEnemiesInBox
 McwSoundTest::~McwSoundTest
 Menu::ZeroState
 MenuCursor::Move
