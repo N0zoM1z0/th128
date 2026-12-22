@@ -32442,8 +32442,8 @@ linkages = [
   { offset = 163, type = "DIR32", symbol = "?Ow23MotherDraw@th128@@YIHPAX@Z", target = 0x004335C0 },
   { offset = 177, type = "REL32", symbol = "?RegisterDraw@Chain@@QAEHPAUChainElem@@H@Z", target = 0x00468270 },
   { offset = 191, type = "REL32", symbol = "?Stop@ThreadInf@@QAEXXZ", target = 0x0046ACF0 },
-  { offset = 202, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YGIPAX@Z", target = 0x00432F50 },
-  { offset = 211, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YGIPAX@Z", target = 0x00432F50 },
+  { offset = 202, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YAIPAX@Z", target = 0x00432F50 },
+  { offset = 211, type = "DIR32", symbol = "?Ow23MotherThread@th128@@YAIPAX@Z", target = 0x00432F50 },
   { offset = 226, type = "REL32", symbol = "__beginthreadex", target = 0x0047435E },
 ]
 
@@ -47794,4 +47794,59 @@ linkages = [
   { offset = 81, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 89, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
   { offset = 119, type = "REL32", symbol = "?DrawVmGroup@AnmManager@@QAEHI@Z", target = 0x00466CE0 },
+]
+
+[units.startup-loader-thread]
+artifact_kind = "linked-pe"
+source = "src/StartupLoadThread.cpp"
+inputs = ["src/StartupLoadThread.hpp"]
+support_sources = ["probes/startup-load-thread-context.cpp", "src/AsciiStartup.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp", "src/AnmManager.cpp", "src/AsciiChainCallbacks.cpp", "src/AsciiInfCore.cpp", "src/AsciiInfHelpers.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/ascii-startup-context.cpp", "src/AnmSpriteResourceView.cpp", "src/FileSystem.cpp", "src/ZeroCallMedium9.cpp", "src/OpusWave22.cpp", "src/OpusWave10.cpp", "src/ReplayScoreWave.cpp", "src/SoundManager.cpp", "src/EngineUtil.cpp", "src/DebugLog.cpp", "src/AsciiStartupConstructor.cpp", "src/AsciiStartupLifetime.cpp"]
+support_profiles = { "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmSpriteResourceView.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/startup-load-thread-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiStartup.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmResource.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmScript.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmEffects.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmTransitions.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmView.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AngleMath.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/anm-core-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmLoading.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/anm-load-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmInterp.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiChainCallbacks.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiInfCore.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiInfHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SceneSecondaryDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/ascii-startup-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ZeroCallMedium9.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave22.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/OpusWave10.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/ReplayScoreWave.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EngineUtil.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DebugLog.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiStartupConstructor.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AsciiStartupLifetime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/StartupLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "StartupLoadThreadProbe@0"
+functions = ["Ow23MotherThread"]
+symbol = "?Ow23MotherThread@th128@@YAIPAX@Z"
+target_address = 0x00432F50
+size = 438
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "??1AsciiStartup@th128@@QAE@XZ", target = 0x00499380, addend = 683 },
+  { offset = 22, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 40, type = "DIR32", symbol = "?g_StartupOwner@@3PAUStartupOwner@th128@@A", target = 0x004B8A64 },
+  { offset = 45, type = "DIR32", symbol = "??_C@_07NMKMHCPC@sig?4anm?$AA@", target = 0x004A2DCC },
+  { offset = 55, type = "REL32", symbol = "?PreloadAnm@AnmManager@@SAPAUAnmResource@@HPBD@Z", target = 0x00465600 },
+  { offset = 96, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 110, type = "REL32", symbol = "??0AsciiStartup@th128@@QAE@XZ", target = 0x00401010 },
+  { offset = 123, type = "REL32", symbol = "?Initialize@AsciiStartup@th128@@QAEHXZ", target = 0x004010B0 },
+  { offset = 137, type = "REL32", symbol = "??1AsciiStartup@th128@@QAE@XZ", target = 0x004012A0 },
+  { offset = 143, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x004729EC },
+  { offset = 157, type = "DIR32", symbol = "??_C@_0CF@KDDIBPPF@error?5?3?5?$JF?$LG?$IO?$JK?$IC?L?$IP?$IJ?$IK?z?$IJ?$LL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF@", target = 0x004A2DD4 },
+  { offset = 162, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 167, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
+  { offset = 177, type = "DIR32", symbol = "??_C@_08MPHPEAP@text?4anm?$AA@", target = 0x004A2DFC },
+  { offset = 194, type = "REL32", symbol = "?PreloadAnm@AnmManager@@SAPAUAnmResource@@HPBD@Z", target = 0x00465600 },
+  { offset = 199, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1424 },
+  { offset = 209, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1376 },
+  { offset = 249, type = "DIR32", symbol = "??_C@_0BE@MIHPCKEE@?4?4?1?4?4?1bgm?1thbgm?4fmt?$AA@", target = 0x004A2E08 },
+  { offset = 254, type = "REL32", symbol = "?OpenPath@FileSystem@@YGPAEPBDPAHH@Z", target = 0x00469C40 },
+  { offset = 259, type = "DIR32", symbol = "?g_StartupBgmFormat@@3PAEA", target = 0x004D73EC },
+  { offset = 268, type = "DIR32", symbol = "??_C@_0CF@GPLBANDJ@error?5?3?5BGM?5?$IC?L?$IP?$IJ?$IK?z?$IJ?$LL?$IC?I?$IO?$LI?$JEs?$IC?$LF?$IC?$NM?$IC?$LF@", target = 0x004A2E1C },
+  { offset = 273, type = "DIR32", symbol = "?g_GameErrorContext@@3UGameErrorContext@@A", target = 0x004B4F50 },
+  { offset = 278, type = "REL32", symbol = "?Log@GameErrorContext@@QAAPBDPBDZZ", target = 0x0046A250 },
+  { offset = 286, type = "DIR32", symbol = "?g_SoundManager@@3USoundManager@@A", target = 0x004D5A68 },
+  { offset = 291, type = "REL32", symbol = "?Zc9SoundResetAndVolume@@YAHPAUZc9SoundMgr@@@Z", target = 0x004582B0 },
+  { offset = 296, type = "DIR32", symbol = "??_C@_09KECKLECK@thbgm?4dat?$AA@", target = 0x004A2E44 },
+  { offset = 301, type = "REL32", symbol = "?FileExists@FileSystem@@YGHPBD@Z", target = 0x00469E00 },
+  { offset = 311, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 520 },
+  { offset = 321, type = "REL32", symbol = "?OpenArchive@BgmArchiveOwner@th128@@QAEXXZ", target = 0x00457D80 },
+  { offset = 328, type = "DIR32", symbol = "??_C@_09KECKLECK@thbgm?4dat?$AA@", target = 0x004A2E44 },
+  { offset = 334, type = "DIR32", symbol = "??_C@_09KECKLECK@thbgm?4dat?$AA@", target = 0x004A2E44, addend = 4 },
+  { offset = 341, type = "DIR32", symbol = "??_C@_09KECKLECK@thbgm?4dat?$AA@", target = 0x004A2E44, addend = 8 },
+  { offset = 346, type = "DIR32", symbol = "?g_StartupBgmArchiveName@@3PADA", target = 0x004DAD94 },
+  { offset = 352, type = "DIR32", symbol = "?g_StartupBgmArchiveName@@3PADA", target = 0x004DAD94, addend = 4 },
+  { offset = 359, type = "DIR32", symbol = "?g_StartupBgmArchiveName@@3PADA", target = 0x004DAD94, addend = 8 },
+  { offset = 364, type = "REL32", symbol = "?Ow22PreloadFrontAndBulletAnm@th128@@YAHXZ", target = 0x00432E80 },
+  { offset = 381, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 405, type = "REL32", symbol = "??0RswScoreFile@th128@@QAE@XZ", target = 0x00442CB0 },
+  { offset = 414, type = "DIR32", symbol = "?g_StartupScoreFile@@3PAURswScoreFile@th128@@A", target = 0x004B8A88 },
 ]

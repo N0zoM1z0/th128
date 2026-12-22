@@ -41900,3 +41900,22 @@ borrow the helper's own unit context before changing source.
 Laser and bullet leftovers from the same pass: `0x40B7D0`
 (`src/BulletReturnStep.cpp`, not yet exact) still emits a `/GS` cookie for the
 12-byte interpolation result; the target does not.
+
+### The loader thread and the conventions its callees need (2026-12-22)
+
+`startup-loader-thread` (`0x00432F50`) is exact from
+`src/StartupLoadThread.cpp`. The thread procedure returns with a plain `RET`,
+so it is `__cdecl` and `ThreadInf::Start` receives a cast. Its own source is
+direct; every remaining difference came from callees getting a different
+private convention than in the game:
+
+- shared callees (`FileSystem::OpenPath`, `FileSystem::FileExists`, the sound
+  reset, the BGM archive open) need an opaque caller in the probe, or their
+  arguments are propagated into them;
+- the sprite constructor needs further `new AnmVm` callers to keep `this` in
+  `ECX` while staying a link-time (therefore known non-throwing) function;
+- `~AsciiStartup` takes `this` on the stack only when its body is the full
+  583-byte one, which needs `AsciiStartupLifetime.cpp`, `Chain.cpp` and
+  `AnmManager.cpp` without `/Ob1`;
+- the fields it writes are members of `g_Supervisor`. Separate globals let
+  the compiler swap the failure-path store with the later pointer load.

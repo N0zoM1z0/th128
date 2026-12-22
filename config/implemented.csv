@@ -1224,6 +1224,7 @@ NormalizeAngle
 NormalizeAngleDiff
 NormalizeAnmCoordinates
 NormalizeScaledVector
+Ow23MotherThread
 Owner::RegisterDraw
 PauseMenu::LeaveTo15
 PauseMenu::LeaveTo1C

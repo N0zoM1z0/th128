@@ -1125,7 +1125,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00432E40,0x00432E79,reviewed,high,LmMother_ctor-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432E80,0x00432ED8,reviewed,high,ow22-preload-front-and-bullet-anm-boundary,Complete 89B target owner; single caller 0x004330BB
 0x00432EE0,0x00432F42,reviewed,high,ow19-release-stage-anms-boundary,target-exact
-0x00432F50,0x00433105,reviewed,high,bdesc-exact,start padding; refs immx2; descent body 0x00432F50..0x00433105 (438 bytes) ends with ret; then padding-then-start 0x00433110
+0x00432F50,0x00433105,reviewed,high,startup-loader-thread-boundary,target-exact
 0x00433110,0x00433204,reviewed,high,mother-startup-boundary,target-exact
 0x00433210,0x004333ED,reviewed,high,mother-shutdown-boundary,target-exact
 0x004333F0,0x00433464,reviewed,high,LmMother_Create-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
