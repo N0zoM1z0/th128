@@ -1689,6 +1689,7 @@ th128::CreateGameThread
 th128::CreateItemManager
 th128::CreateLaserManager
 th128::CreateNumericPopupPanel
+th128::CreateStartupPauseManager
 th128::CreateTitleMenuVm
 th128::CrossProduct
 th128::CullSceneObject

@@ -1163,6 +1163,7 @@ SpRet0_436580,0x00436580,function
 SpRet0_436590,0x00436590,function
 SpPauseMgr::PauseBothChains,0x004365A0,function
 LwbPauseOrReplay::~LwbPauseOrReplay,0x004365D0,function
+th128::CreateStartupPauseManager,0x004366B0,function
 th128::DeletePauseOrReplay,0x00436700,function
 th128::DestroyPauseOrReplay,0x00436720,function
 th128::PauseMenuFrame::DispatchFrame,0x00436740,function

@@ -41744,3 +41744,19 @@ shape. Taking an early boolean snapshot of the Y comparison did not
 improve alignment, alone or combined with the countdown. The original
 loop-entry branch, the copy/compare interleave, and one draw-receiver
 load still differ; equal extent is not an exact result.
+
+### The main game startup creates and registers the pause owner
+
+JP 1.00a: the call at `0x00426249` enters the complete 70-byte factory
+at `0x004366B0`. It allocates 0x2E0, constructs the same owner reviewed
+at `0x00436400`, attempts the chain/timer registration at `0x00436470`,
+and on failure destroys and deallocates a non-null object. Return null
+propagates through the existing startup failure branch; this is not a
+new global initialization path. The existing source types remain views
+of the same allocation.
+
+VC10 diagnostics through `RunGameThreadStartup` and the actual reviewed
+providers preserve the factory's branches and calls, but emit **68/70 B**.
+The constructor's private receiver allocation differs (the original
+saves ESI around construction and retains the result in EDI). The
+1,480/1,467-byte enclosing startup is also a candidate.
