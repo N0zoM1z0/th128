@@ -27,8 +27,9 @@ static_assert(sizeof(ItemDrawSlot) == 0xA40 &&
 
 __declspec(noinline) int IlItemMgrDraw(IlItemMgr *manager) {
     ItemDrawPool *pool = reinterpret_cast<ItemDrawPool *>(manager);
-    for (int i = 0; i < 700; ++i) {
-        ItemDrawSlot &item = pool->slots[i];
+    ItemDrawSlot *slot = pool->slots;
+    for (int remaining = _countof(pool->slots); remaining != 0; --remaining, ++slot) {
+        ItemDrawSlot &item = *slot;
         if (item.state == 0 || (item.animation.flags & 1u) == 0)
             continue;
 

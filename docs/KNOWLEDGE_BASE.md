@@ -41733,3 +41733,14 @@ The draw callback was subsequently **verified exact** as
 replays verify the complete 29-byte PDB contribution, the gameplay-slot
 DIR32 at +2 and the renderer tail REL32 at +25; both have zero
 differences. This does not promote the draw renderer or calc callback.
+
+The explicit remaining-slot countdown is retained: in the fixture with
+the real ANM renderer, it recovers the two running bases, the dedicated
+EBX countdown, and the 330-byte body. The normalized instruction alignment
+improved from 69 to 78 of the original 83 instructions. The same source
+also improved the separate registration link from 318 to 325 bytes and
+from 56 to 63 normalized instructions aligned, retaining the callback
+shape. Taking an early boolean snapshot of the Y comparison did not
+improve alignment, alone or combined with the countdown. The original
+loop-entry branch, the copy/compare interleave, and one draw-receiver
+load still differ; equal extent is not an exact result.
