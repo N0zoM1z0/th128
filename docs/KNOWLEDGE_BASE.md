@@ -41919,3 +41919,19 @@ private convention than in the game:
   `AnmManager.cpp` without `/Ob1`;
 - the fields it writes are members of `g_Supervisor`. Separate globals let
   the compiler swap the failure-path store with the later pointer load.
+
+### Unmapped source is common; scan for it before writing new code (2026-12-22)
+
+Several ledger rows that looked sourceless already had source that no unit or
+mapping named. Comparing every function of every built image in
+`build/match-linked` and `build/wip` against the sourceless target extents
+(mnemonics with registers and addresses normalized) found the segment test,
+the Shift-JIS line reader, three BGM functions, three DirectSound streaming
+methods, the ray/circle test and the score record script loader. Run that scan
+first.
+
+The loader (`0x00444520`, exact) needed three things: the script object is one
+polymorphic class with a two-`int` member that has its own constructor (so the
+vtable store precedes the zeroing and the whole-object `memset`), the path
+buffer is `MAX_PATH`, and the cursor reads the stored count back through a
+`const int &` helper.

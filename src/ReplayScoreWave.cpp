@@ -193,7 +193,7 @@ int RswSoundTest::Update() {
 
 int RswLoadSelectedEcl() {
     RswEclViewer *v = g_RswEclViewer;
-    char path[256];
+    char path[260];
     sprintf(path, "%s", v->names34[v->selectedIdx114]);
     if (v->oldSpt2dc != NULL) {
         v->oldSpt2dc->DeleteSelf(1);

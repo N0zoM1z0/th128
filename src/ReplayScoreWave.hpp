@@ -120,9 +120,13 @@ struct RswMenuCursor {
         fieldD0 = 1;
     }
 
+    static int FirstIndex(const int &limit) {
+        return (limit == 0 || limit > 0) ? 0 : (limit - 1);
+    }
+
     void SetCount(int n) {
         count = n;
-        cur = (n == 0 || n > 0) ? 0 : (n - 1);
+        cur = FirstIndex(count);
     }
 
     void Move(int delta);
@@ -138,27 +142,21 @@ struct RswSoundTest {
     int Update();
 };
 
-struct RswSptBase {
+struct RswSptLink {
+    int f1090;
+    int f1094;
+    RswSptLink() : f1090(0), f1094(0) {}
+};
+
+// Script object of the score record viewer. The constructor clears the whole
+// object after the vtable store, as the original does.
+struct RswSptConcrete {
     unsigned char pad4[0x04];
     int count8;                         // +0x08
     unsigned char padC[0x1090 - 0x0c];
-    int f1090;
-    int f1094;
+    RswSptLink link;
 
-    virtual void Load(void *buf) = 0;   // +0x00
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void DeleteSelf(int flags) = 0; // +0x14
-};
-
-struct RswSptConcrete : public RswSptBase {
-    RswSptConcrete() {
-        f1090 = 0;
-        f1094 = 0;
-        memset(this, 0, sizeof(RswSptConcrete));
-    }
+    RswSptConcrete() { memset(this, 0, sizeof(RswSptConcrete)); }
     virtual void Load(void *buf) {}
     virtual void V1() {}
     virtual void V2() {}
@@ -176,8 +174,8 @@ struct RswEclViewer {
     unsigned char pad118[0x1ec - 0x118];
     RswMenuCursor cursor1ec;            // +0x1EC (cur=+0x1EC, prev=+0x1F0, count=+0x1F4)
     unsigned char pad2c0[0x2d8 - (0x1ec + sizeof(RswMenuCursor))];
-    RswSptBase *spt2d8;                 // +0x2D8
-    RswSptBase *oldSpt2dc;              // +0x2DC
+    RswSptConcrete *spt2d8;                 // +0x2D8
+    RswSptConcrete *oldSpt2dc;              // +0x2DC
     void *fileBuf2e0;                   // +0x2E0
 };
 

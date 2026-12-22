@@ -84,7 +84,7 @@ extern "C" int __stdcall SoundMgrWaveProbe(int selector, int arg) {
     if (selector == 1) return ((SmwSoundMgr *)arg)->Initialize((HWND)arg);
     if (selector == 2) return g_SmwSoundMgr.Shutdown();
     if (selector == 3) return ((SmwSoundMgr *)arg)->FindTrackIndex((const char *)arg);
-    if (selector == 4) return ((SmwSoundMgr *)arg)->StartStreamingBgm();
+    if (selector == 4) return ((SmwSoundMgr *)arg)->StartStreamingBgm("thbgm.dat");
     if (selector == 5) return g_SmwSoundMgr.PreloadBgm((const char *)arg, arg & 15);
     if (selector == 6) return g_SmwSoundMgr.LoadPreloadedBgm(arg & 15);
     if (selector == 7) { ((SmwSupervisor *)arg)->UnlockCritSec(arg); return g_Sink; }

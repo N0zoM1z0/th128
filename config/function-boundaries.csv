@@ -1482,7 +1482,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00444300,0x004444D5,reviewed,high,ebb-title-sub-dtor-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004444E0,0x0044450E,reviewed,high,TaBuf8C_DeleteSelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444510,0x00444517,reviewed,high,chain-adapter-score-record-list-draw-boundary,Complete 8B owner; address taken by 0x004446D0
-0x00444520,0x00444631,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00444520..0x00444631 (274 bytes) ends with ret; then padding-then-start 0x00444640
+0x00444520,0x00444631,reviewed,high,score-record-load-selected-script-boundary,target-exact
 0x00444640,0x00444683,reviewed,high,TaStaffMgr_Create-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,0x004446A1,reviewed,high,TaStaffMgr_DestroySelf-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,0x004446C1,reviewed,high,TaStaffMgr_DestroyPtr-boundary,Exact VC10 LTCG match via TitleArchiveHelpersProbe

@@ -1354,6 +1354,7 @@ Rng::GetFloatSignedScaled
 Rng::GetU16
 Rng::GetU32
 Rng::SignedAngle
+RswLoadSelectedEcl
 RswScoreFile::LoadAndParse
 RswScoreFile::RswScoreFile
 RswStatusBlock::Init
@@ -1694,6 +1695,7 @@ th128::CardEffectDrawCallback
 th128::Cb1InputState::Update
 th128::CbmAddPower
 th128::CheckStartupShortcut
+th128::CiHitTestSegments
 th128::CiPollJoystickRaw
 th128::ClearEnemyControl
 th128::ClearSceneCompositeTarget
@@ -1770,6 +1772,9 @@ th128::DrawSceneLayer
 th128::DrawSceneRingLine
 th128::DrawSceneSecondary
 th128::DswSound::DswSound
+th128::DswSoundManager::CreateStreamingFromFile
+th128::DswStreamingSound::HandleWaveStreamNotification
+th128::DswStreamingSound::ResetStream
 th128::EciEnemy::CheckInterrupts
 th128::EclRunContext::CallSub
 th128::EclRunContext::EclRunContext
@@ -1830,6 +1835,7 @@ th128::EnemyVmBank::RestartBossDead
 th128::EnemyVmBank::RestartBossEscape
 th128::EnemyWorldAnimationResource::Create
 th128::EnsurePauseVm
+th128::Ew1bRayCircleIntersect
 th128::ExecuteSceneScript
 th128::ExitMotherScenes
 th128::FindFreezeCellOverlap
@@ -1981,6 +1987,7 @@ th128::ReadEnemyFloatArg
 th128::ReadEnemyFloatArgPtr
 th128::ReadEnemyIntArg
 th128::ReadEnemyIntArg0Ptr
+th128::ReadShiftJisLine
 th128::RebindFontVm
 th128::RefreshTitleRouteDisplay
 th128::RegisterPlayerGraze
@@ -2058,7 +2065,10 @@ th128::ShotBurstOffset::FromPolar
 th128::ShotCallbackNoOp
 th128::ShowNumericPopup
 th128::ShutdownGameThread
+th128::SmwSoundMgr::LoadPreloadedBgm
 th128::SmwSoundMgr::OpenBgmByName
+th128::SmwSoundMgr::PreloadBgm
+th128::SmwSoundMgr::StartStreamingBgm
 th128::SoundEffectSlotView::LoadSoundEffectSlot
 th128::SoundPlayView::Play
 th128::SoundResumeView::ResumePaused

@@ -47850,3 +47850,28 @@ linkages = [
   { offset = 405, type = "REL32", symbol = "??0RswScoreFile@th128@@QAE@XZ", target = 0x00442CB0 },
   { offset = 414, type = "DIR32", symbol = "?g_StartupScoreFile@@3PAURswScoreFile@th128@@A", target = 0x004B8A88 },
 ]
+
+[units.score-record-load-selected-script]
+artifact_kind = "linked-pe"
+source = "src/ReplayScoreWave.cpp"
+inputs = ["src/ReplayScoreWave.hpp"]
+support_sources = ["probes/replay-score-wave-context.cpp"]
+output_dir = "build/match-linked/Rsw"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "ReplayScoreWaveProbe@8"
+functions = ["RswLoadSelectedEcl"]
+symbol = "?RswLoadSelectedEcl@th128@@YAHXZ"
+target_address = 0x00444520
+size = 274
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 23, type = "DIR32", symbol = "?g_RswEclViewer@th128@@3PAURswEclViewer@1@A", target = 0x004B8A94 },
+  { offset = 47, type = "DIR32", symbol = "??_C@_02DKCKIIND@?$CFs?$AA@", target = 0x004A3644 },
+  { offset = 53, type = "REL32", symbol = "_sprintf", target = 0x00472B63 },
+  { offset = 105, type = "REL32", symbol = "_free", target = 0x0047290C },
+  { offset = 129, type = "REL32", symbol = "?RswLoadFile@th128@@YGPAXPBDPAKH@Z", target = 0x00469C40 },
+  { offset = 145, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0047296C },
+  { offset = 165, type = "DIR32", symbol = "??_7RswSptConcrete@th128@@6B@", target = 0x004A26DC },
+  { offset = 184, type = "REL32", symbol = "_memset", target = 0x0047BB30 },
+  { offset = 266, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]

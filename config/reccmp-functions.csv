@@ -1420,6 +1420,7 @@ CbdReg444240,0x00444240,function
 EbbTitleSub::~EbbTitleSub,0x00444300,function
 TaBuf8C::DeleteSelf,0x004444E0,function
 th128::ScoreRecordListDraw,0x00444510,function
+RswLoadSelectedEcl,0x00444520,function
 TaStaffMgr::Create,0x00444640,function
 TaStaffMgr::DestroySelf,0x00444690,function
 TaStaffMgr::DestroyPtr,0x004446B0,function
@@ -1722,7 +1723,10 @@ CcwFindRiffChunk,0x00457BF0,function
 SmwSoundMgr::FindTrackIndex,0x00457C40,function
 th128::SoundEffectSlotView::LoadSoundEffectSlot,0x00457D20,function
 th128::SaLoadBgmTable,0x00457D50,function
+th128::SmwSoundMgr::StartStreamingBgm,0x00457D80,function
 th128::SmwSoundMgr::OpenBgmByName,0x00457E70,function
+th128::SmwSoundMgr::PreloadBgm,0x00457EC0,function
+th128::SmwSoundMgr::LoadPreloadedBgm,0x004580C0,function
 th128::BgmPlaySelectedView::PlaySelected,0x004581E0,function
 WfSoundManager::StopStreamingBgm,0x00458210,function
 th128::Zc9SoundResetAndVolume,0x004582B0,function
@@ -2065,6 +2069,7 @@ CoreTimer::ResetScale,0x0046AA00,function
 ZunTimer::Add,0x0046AA20,function
 CoreTimer::Advance,0x0046AA90,function
 CoreTimer::GetScale,0x0046AAF0,function
+th128::ReadShiftJisLine,0x0046AB00,function
 Ew1aSumBytes,0x0046AB70,function
 CoreChecksumWords,0x0046AB80,function
 CbmSumU32,0x0046AC00,function
@@ -2085,7 +2090,9 @@ Ew1bPointInRotatedRect,0x0046B470,function
 th128::SaHitTestQuad,0x0046B550,function
 Ew1bCircleIntersectsRotatedRect,0x0046B640,function
 Ew1bCircleInsideRotatedRect,0x0046B860,function
+th128::CiHitTestSegments,0x0046B950,function
 LineEquationFromPoints,0x0046BF00,function
+th128::Ew1bRayCircleIntersect,0x0046BF70,function
 Vec2LengthSq,0x0046C0C0,function
 ShortestAngleDifference2,0x0046C0E0,function
 Ew1bAdvanceAngle,0x0046C150,function
@@ -2106,6 +2113,7 @@ CSoundManager::CSoundManager,0x0046C450,function
 CSoundManager::~CSoundManager,0x0046C460,function
 CSoundManager::Initialize,0x0046C480,function
 CSoundManager::SetPrimaryBufferFormat,0x0046C4D0,function
+th128::DswSoundManager::CreateStreamingFromFile,0x0046C5B0,function
 CWaveFileStream::scalar_deleting_destructor,0x0046C820,function
 DswSoundManager::CreateStreamingFromMemory,0x0046C850,function
 th128::DswSound::DswSound,0x0046CAA0,function
@@ -2131,6 +2139,8 @@ CSoundView::UpdateFadeOut,0x0046D590,function
 CSoundView::UpdateFadeIn,0x0046D5E0,function
 CSoundView::UpdateFadeLow,0x0046D620,function
 CSoundView::UpdateFadeHigh,0x0046D660,function
+th128::DswStreamingSound::HandleWaveStreamNotification,0x0046D6A0,function
+th128::DswStreamingSound::ResetStream,0x0046D8B0,function
 CWaveFileView::CWaveFileView,0x0046D9A0,function
 CWaveFileView::~CWaveFileView,0x0046D9C0,function
 CWaveFileStream::OpenFile,0x0046D9E0,function

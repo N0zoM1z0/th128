@@ -1267,6 +1267,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444300,EbbTitleSub::~EbbTitleSub,470,exact,100.00,ebb-title-sub-dtor,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchB
 0x004444E0,TaBuf8C::DeleteSelf,47,exact,100.00,TaBuf8C_DeleteSelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444510,th128::ScoreRecordListDraw,8,exact,100.00,chain-adapter-score-record-list-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
+0x00444520,RswLoadSelectedEcl,274,exact,100.00,score-record-load-selected-script,linked-pe cold replay exact match (274B)
 0x00444640,TaStaffMgr::Create,68,exact,100.00,TaStaffMgr_Create,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444690,TaStaffMgr::DestroySelf,18,exact,100.00,TaStaffMgr_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x004446B0,TaStaffMgr::DestroyPtr,18,exact,100.00,TaStaffMgr_DestroyPtr,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

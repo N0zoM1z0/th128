@@ -183,8 +183,8 @@ int SmwSoundMgr::FindTrackIndex(const char *path) {
     return idx;
 }
 
-int SmwSoundMgr::StartStreamingBgm() {
-    strcpy(bgmFileName532c, "thbgm.dat");
+int SmwSoundMgr::StartStreamingBgm(const char *archive) {
+    strcpy(bgmFileName532c, archive);
     if (csoundMgr10 == NULL) {
         return -1;
     }

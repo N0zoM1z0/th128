@@ -128,7 +128,7 @@ struct SmwSoundMgr {
     int Initialize(HWND hwnd);
     int Shutdown();
     int FindTrackIndex(const char *path);
-    int StartStreamingBgm();
+    int StartStreamingBgm(const char *archive);
     int PreloadBgm(const char *name, int slot);
     int LoadPreloadedBgm(int slot);
     void StopAndDestroyBgm();
