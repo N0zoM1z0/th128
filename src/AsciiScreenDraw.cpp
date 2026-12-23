@@ -42,8 +42,8 @@ int __stdcall AsDrawReplayMenu(AsReplayMenu *menu) {
             }
             pos.y = (float)(pos.y + 15.0);
         }
-        g_AsciiInf->alternateMode = 0;
         g_AsciiInf->color.value = 0xffffffffu;
+        g_AsciiInf->alternateMode = 0;
         break;
     }
     case 3: {
