@@ -118,7 +118,7 @@ void PauseResultMenu::TickGameOver()
         cursor.wraps = 1;
         if (g_RibGameState.field68 > 0)
             cursor.disabled[cursor.disabledCount++] = 2;
-        if (g_RibGameState.field68 > 4) {
+        if (g_RibGameState.field68 >= 5) {
             cursor.disabled[cursor.disabledCount++] = 0;
             Select(cursor, 1);
         } else {
@@ -144,12 +144,6 @@ void PauseResultMenu::TickGameOver()
             SetUpdateTimerCurrent(&stateTimer, 0);
             SpGuiMgr::SyncScore();
             switch (cursor.value) {
-            case 1:
-            case 4:
-                state = 0x15;
-                SetUpdateTimerCurrent(&stateTimer, 0);
-                g_SoundManager.PlaySfx(7);
-                break;
             case 2: {
                 state = 0x11;
                 SetUpdateTimerCurrent(&stateTimer, 0);
@@ -168,6 +162,12 @@ void PauseResultMenu::TickGameOver()
                 } while (i <= 25);
                 break;
             }
+            case 1:
+            case 4:
+                state = 0x15;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+                g_SoundManager.PlaySfx(7);
+                break;
             case 3:
                 state = 0x14;
                 break;
@@ -293,19 +293,25 @@ void PauseResultMenu::TickGameOver()
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
-                if (key < 0x59) {
+                if (key < 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
-                        ++nameLength;
-                        if (nameLength >= 8)
-                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-                    } else {
-                        replayName.text[nameLength - 1] = (key == 0x58) ? ' ' : g_PauseNameChars[key];
+                        replayName.text[nameLength] = g_PauseNameChars[key];
+                        goto GrowScoreName;
                     }
+                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    goto ConfirmName;
+                } else if (key == 0x58) {
+                    if (nameLength < 8) {
+                        replayName.text[nameLength] = ' ';
+                        goto GrowScoreName;
+                    }
+                    replayName.text[nameLength - 1] = ' ';
+                    goto ConfirmName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
                     replayName.text[--nameLength] = ' ';
+                    goto ConfirmName;
                 }
                 if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
@@ -319,12 +325,14 @@ void PauseResultMenu::TickGameOver()
             goto OpenResultMenu;
         }
         if (g_PauseInputPressed & kCancel) {
-            if (cursor.value < 0)
-                goto OpenResultMenu;
-            if (nameLength != 0) {
-                g_SoundManager.PlaySfx(9);
-                replayName.text[--nameLength] = ' ';
+            if (cursor.value >= 0) {
+                if (nameLength != 0) {
+                    g_SoundManager.PlaySfx(9);
+                    replayName.text[--nameLength] = ' ';
+                }
+                break;
             }
+            goto OpenResultMenu;
         }
         break;
 
@@ -387,6 +395,10 @@ void PauseResultMenu::TickGameOver()
     }
     return;
 
+GrowScoreName:
+    ++nameLength;
+    if (nameLength >= 8)
+        reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
 ConfirmName:
     g_SoundManager.PlaySfx(7);
     return;
@@ -397,7 +409,7 @@ OpenResultMenu:
     state = 0xF;
     cursor.count = 5;
     cursor.wraps = 1;
-    Select(cursor, 0);
+    SelectResultCursor(cursor, 0);
 
 ShowResultOptions:
     ResultMenuInterrupt(menuVm, 3);
