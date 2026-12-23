@@ -341,7 +341,8 @@ void PauseMenuUpdate::Tick() {
                     sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
                     ReleaseReplayManager(replaySlots[cursor.value]);
                     replayName.SaveReplay(filename, 1);
-                    replaySlots[cursor.value] = LoadReplaySlot(filename);
+                    const int slot = cursor.value;
+                    replaySlots[slot] = LoadReplaySlot(filename);
                     state = 9;
                     SetUpdateTimerCurrent(&stateTimer, 0);
                     strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
