@@ -653,7 +653,8 @@ void PauseResultMenu::TickStageClear()
         cursor.wraps = 1;
         SelectResultCursor(cursor, 0);
         ResultMenuInterrupt(menuVm, 3);
-        goto RefreshStageClearSelection;
+        ResultMenuInterrupt(menuVm, cursor.value + 7);
+        break;
 
     case 0x1C:
         if (stateTimer.current < 12)
