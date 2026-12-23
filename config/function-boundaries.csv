@@ -824,7 +824,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00424A30,0x00424A58,reviewed,high,tw1-decrypt-string-boundary,target-exact
 0x00424A60,0x00424B75,reviewed,high,gui-score-display-update-boundary,"Attested complete 278B span 0x00424A60..0x00424B75, followed by padding; direct game-thread frame call 0x00426E23; no external interior refs."
 0x00424B80,0x00424FAF,reviewed,high,popup-show-boundary,"Complete 1072-byte target extent, neighbors, incoming and interior references reviewed; all 56 address fields declared; no unrelated external interior entries. Includes owned switch tables and physical alignment bytes."
-0x00424FB0,0x0042507D,reviewed,high,gui-stage-bonus-boundary,"Complete 206B owner after preceding tables and before two padding bytes; one executor caller, no interior refs; eight target fields including timer game-speed immediate."
+0x00424FB0,0x0042507D,reviewed,high,gui-stage-bonus-boundary,Reviewed 206B owner with one dialog-script caller.
 0x00425080,0x004250FD,reviewed,high,ow6-gui-end-bonus-boundary,target-exact
 0x00425100,0x00425130,reviewed,medium,gui-row-vm-create-boundary,"Complete contiguous 49B owner, following padding, one real CreateVm call, no incoming or interior refs."
 0x00425140,0x0042523D,reviewed,high,gui-dialog-effect-create-boundary,"Complete 254B owner including both post-return child-found paths; one executor caller, no external interior refs; seven target fields."
@@ -904,7 +904,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00427260,0x004272F7,reviewed,high,bdesc-exact,start padding; refs callx7; descent body 0x00427260..0x004272F7 (152 bytes) ends with ret; then padding-then-start 0x00427300
 0x00427300,0x00427395,reviewed,high,player-bomb-gauge-boundary,"Full 0x00427300..0x00427395; ten following INT3 bytes, no external interior entry; real calls from card activity, player update and player death. .analysis/bomb-state/player-update-related-review.txt"
 0x004273A0,0x00427417,reviewed,high,zca-advance-stage-boundary,"Direct hash-attested target extent, neighbor and reference review."
-0x00427420,0x00427496,reviewed,high,game-play-time-accumulate-boundary,"Complete attested 119B span, five calls, no interior references, following INT3; owner in EDI reads timestamp +0x88."
+0x00427420,0x00427496,reviewed,high,game-play-time-accumulate-boundary,Reviewed 119B owner.
 0x004274A0,0x004274BF,reviewed,high,gt-timestamp-save-boundary,Verified exact VC10 /GL linked-pe extent
 0x004274C0,0x004274DF,reviewed,high,gt-anm-clear-boundary,Verified exact VC10 /GL linked-pe extent
 0x004274E0,0x004274EB,reviewed,high,gt-globals-inc60-64-boundary,Verified exact VC10 /GL linked-pe extent

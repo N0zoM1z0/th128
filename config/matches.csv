@@ -736,6 +736,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00422D90,th128::GuiDialogObject::GuiDialogObject,888,exact,100.00,gui-dialog-construct,Cold VC10 RTM /GL replays the entire 888-byte primary PDB contribution and all 30 linked fields with zero differences.
 0x004231C0,th128::GuiDialogScriptState::Tick,33,exact,100.00,gui-dialog-tick,Cold pinned VC10 RTM linked-PE comparison; complete 33B primary PDB contribution and both REL32 fields replayed with zero differences. Evidence: .analysis/gui-dialog-tick-canonical.result.json.
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
+0x00424FB0,th128::AwardGuiStageBonus,206,exact,100.00,gui-stage-bonus,compare-linked-function.py --unit gui-stage-bonus
 0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
 0x00425100,th128::GuiVmActionState::CreateRowVm,49,exact,100.00,gui-row-vm-create,Cold pinned VC10 RTM linked-PE comparison with real ANM implementations; complete 49B primary PDB contribution and all three address fields replayed with zero differences. Evidence: .analysis/gui-vm-actions-canonical-gui-row-vm-create.json.
 0x00425240,th128::GuiDialogVmState::SetEffectValue,188,exact,100.00,gui-dialog-effect-value,"Cold pinned VC10 RTM linked-PE comparison with the real ANM manager and event callers; complete 188B primary PDB contribution, both post-return paths and all four fields replayed with zero differences. Evidence: .analysis/gui-dialog-effect-value-canonical.result.json."
@@ -805,6 +806,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00427190,GtGlobalsObj::Set44AndUpdateGui,37,exact,100.00,gt-globals-set44-update-gui,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004271C0,Gauge::GetRank,151,exact,100.00,ow2-gauge-get-rank,linked-pe cold replay exact match (151B)
 0x004273A0,ZcaAdvanceStage,120,exact,100.00,zca-advance-stage,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via ZeroCallBatchAProbe (0 diffs)
+0x00427420,th128::LfbPlayTimeObj::AccumulatePlayTime,119,exact,100.00,game-play-time-accumulate,compare-linked-function.py --unit game-play-time-accumulate
 0x004274A0,GtTimestampObj::Save,32,exact,100.00,gt-timestamp-save,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004274C0,GtAnmClear::Clear,32,exact,100.00,gt-anm-clear,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004274E0,GtGlobalsObj::Inc60And64,12,exact,100.00,gt-globals-inc60-64,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
