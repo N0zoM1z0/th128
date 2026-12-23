@@ -104,7 +104,7 @@ void LaserLineInf::Slot01()
                 g_SoundManager.PlaySfx(sound);
             break;
         case 0x10:
-            busy |= 0x10;
+            busy |= command.type;
             motion.turnAngle = command.r;
             motion.turnSpeed = (double)command.s > -999.0 ? command.s : motion.speed;
             SetLineTimer(motion.turnTimer, 0);
@@ -120,7 +120,7 @@ void LaserLineInf::Slot01()
         case 0x40:
             if (command.operand[0] > 0)
             {
-                busy |= type;
+                busy |= command.type;
                 if (command.r >= 0.0f)
                     motion.bounceSpeed = command.r;
                 else
@@ -139,9 +139,9 @@ void LaserLineInf::Slot01()
             break;
         case 0x200:
         {
-            AnmVm &vm = *reinterpret_cast<AnmVm *>(bytes + 0x914);
-            AnmResource *const resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
             const int script = g_BulletLaunchTypes[command.operand[0]].mainScript + command.operand[1];
+            AnmResource *const resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
+            AnmVm &vm = *reinterpret_cast<AnmVm *>(bytes + 0x914);
             vm.ResetForReuse();
             *reinterpret_cast<unsigned short *>(vm.unknown4CC + 4) = 0x1010;
             resource->BindVmScript(&vm, script);
@@ -156,7 +156,7 @@ void LaserLineInf::Slot01()
             g_SoundManager.PlaySfxWithPan(command.operand[0], position.x);
             break;
         case 0x1000:
-            busy |= type;
+            busy |= command.type;
             SetLineTimer(motion.interval, command.operand[0]);
             break;
         case 0x2000:
@@ -213,7 +213,7 @@ void LaserLineInf::Slot01()
             break;
         }
         case 0x80000000U:
-            busy |= type;
+            busy |= command.type;
             SetLineTimer(motion.timeout, command.operand[0]);
             break;
         }
