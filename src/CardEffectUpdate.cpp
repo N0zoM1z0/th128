@@ -359,10 +359,10 @@ scanLasers:
 
     const float frameStep = 1.0f;
     int survivingAreas = 0;
-    BombTrackedNode *cell = manager->cells;
+    BombTrackedCell *cell = reinterpret_cast<BombTrackedGrid *>(manager)->cells;
     for (int columns = 8; columns != 0; --columns) {
         for (int rows = 10; rows != 0; --rows, ++cell) {
-            for (BombTrackedNode *node = cell->next; node != 0;) {
+            for (BombTrackedNode *node = cell->head; node != 0;) {
                 FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
                 BombTrackedNode *const next = node->next;
                 AgeFreezeTimer(area->timer, frameStep);
