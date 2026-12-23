@@ -43,6 +43,13 @@ __forceinline TaTitleMgrExact *Manager(DifficultySelectTitle *title)
     return reinterpret_cast<TaTitleMgrExact *>(title);
 }
 
+// Ends one menu VM and forgets its ID.
+__forceinline void CloseVm(AnmId &id)
+{
+    g_AnmManager->StopVmById(id, 1);
+    id.id = 0;
+}
+
 __forceinline void ShowChoice(DifficultySelectTitle *title)
 {
     g_AnmManager->SetInterruptAndUpdate(title->choice, 3);
@@ -65,8 +72,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
         }
         title->cursor.count = 4;
         g_RibGameState.rank = g_TitleDifficulty;
-        g_AnmManager->StopVmById(title->choice, 1);
-        title->choice.id = 0;
+        CloseVm(title->choice);
         {
             AnmId choice = title->menuAnm->CreateVmByScript(129, NULL, 23, 0);
             title->choice = choice;
@@ -104,8 +110,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
         {
             Manager(title)->SetSubStateAndResetTimer(4);
             g_SoundManager.PlaySfx(9);
-            g_AnmManager->StopVmById(title->choice, 1);
-            title->choice.id = 0;
+            CloseVm(title->choice);
             return 1;
         }
         if (g_Ib1InputStates[0].pressed & 0x80201)
@@ -119,10 +124,8 @@ int UpdateTitleMode5(TitleFrameView *owner)
     case 3:
         if (title->timer.current == 14)
         {
-            g_AnmManager->StopVmById(title->frame, 1);
-            title->frame.id = 0;
-            g_AnmManager->StopVmById(title->choice, 1);
-            title->choice.id = 0;
+            CloseVm(title->frame);
+            CloseVm(title->choice);
             g_TitleDifficulty = g_RibGameState.rank = title->cursor.value;
             title->cursor.Push();
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 8);
@@ -131,8 +134,7 @@ int UpdateTitleMode5(TitleFrameView *owner)
     case 4:
         if (title->timer.current >= 6)
         {
-            g_AnmManager->StopVmById(title->frame, 1);
-            title->frame.id = 0;
+            CloseVm(title->frame);
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 1);
             g_TitleDifficulty = g_RibGameState.rank = title->cursor.value;
             title->cursor.Pop();
