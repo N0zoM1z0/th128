@@ -120,9 +120,9 @@ void PauseResultMenu::TickGameOver()
             cursor.disabled[cursor.disabledCount++] = 2;
         if (g_RibGameState.field68 >= 5) {
             cursor.disabled[cursor.disabledCount++] = 0;
-            Select(cursor, 1);
+            SelectResultCursor(cursor, 1);
         } else {
-            Select(cursor, 0);
+            SelectResultCursor(cursor, 0);
         }
         goto ShowResultOptions;
     }
@@ -151,7 +151,7 @@ void PauseResultMenu::TickGameOver()
                 cursor.Push();
                 cursor.count = 25;
                 cursor.wraps = 1;
-                Select(cursor, 0);
+                SelectResultCursor(cursor, 0);
                 ReplayManagerView **slot = replaySlots;
                 int i = 1;
                 do {
@@ -176,7 +176,7 @@ void PauseResultMenu::TickGameOver()
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
             if (cursor.value != 1) {
-                Select(cursor, 1);
+                SelectResultCursor(cursor, 1);
                 ResultMenuInterrupt(menuVm, cursor.value + 7);
             }
         }
