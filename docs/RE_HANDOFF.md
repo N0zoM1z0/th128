@@ -28,7 +28,7 @@ The reconstructed Windows product has not been linked or runtime-tested.
   run heavy builds; keep one build at a time, niced, and do not touch
   processes that are not yours. A single linked build takes 1–16 minutes (`enemy-extension-dispatch` is the
   slowest seen) and can exceed a foreground command limit, so
-  run variant sweeps in the background.
+  run replays and variant sweeps in the background.
 
 ## Current work order
 
