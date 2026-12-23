@@ -48,11 +48,10 @@ static_assert(offsetof(TitleCardHistory, category) == 0x28 &&
     offsetof(TitleCardHistory, rows) == 0x624, "title card history view");
 
 namespace {
-inline void SelectCardCursor(MenuCursor &cursor, int index) {
-    if (cursor.count == 0)
-        cursor.value = index;
-    else if (cursor.count <= index)
-        cursor.value = cursor.count - 1;
+__forceinline void SelectCardCursor(MenuCursor &cursor, int index) {
+    const int count = cursor.count;
+    if (count != 0)
+        cursor.value = (index >= count) ? count - 1 : index;
     else
         cursor.value = index;
 }
@@ -223,8 +222,8 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         break;
     case 2: {
         MenuCursor &category = title.category;
-        MenuCursor &page = title.page;
         category.previous = category.value;
+        MenuCursor &page = title.page;
         page.previous = page.value;
         if (category.value != 6) {
             MenuCursor &filter = title.filter;
@@ -262,12 +261,12 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         }
         if (category.previous != category.value) {
             g_SoundManager.PlaySfx(10);
-            StopCardMenuVm(title.menuIds[category.previous + 0x84]);
+            StopCardMenuVm(title.menuIds[title.category.previous + 0x84]);
             CreateTitleMenuVm(owner, category.value + 0x84);
             if (category.value == 6) {
                 Ow14StopAndClearTitleVm(menu, title.filter.value + 0x8D);
                 CreateTitleMenuVm(owner, 0x91);
-            } else if (category.previous == 6) {
+            } else if (title.category.previous == 6) {
                 Ow14StopAndClearTitleVm(menu, 0x91);
                 CreateTitleMenuVm(owner, title.filter.value + 0x8D);
             }
@@ -277,7 +276,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         }
         if (g_Ib1InputStates[0].pressed & 0x80201u) {
             if (page.value == 0) {
-                for (int i = 0; i != 10; ++i) {
+                for (int i = 0; i < 10; ++i) {
                     const AnmId created = g_GuiDialogResource->CreateVmByScript(0x19 + i, 0, 23, 0);
                     title.rows[i].id = created.id;
                 }
@@ -363,20 +362,34 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
             title.timer.current = 0;
             title.timer.previous = -1;
             g_SoundManager.PlaySfx(9);
-            StopCardMenuVm(title.menuIds[0x8D]);
-            StopCardMenuVm(title.menuIds[0x8E]);
-            StopCardMenuVm(title.menuIds[0x8F]);
-            StopCardMenuVm(title.menuIds[0x90]);
-            StopCardMenuVm(title.menuIds[0x91]);
-            StopCardMenuVm(title.menuIds[category.value + 0x84]);
-            StopCardMenuVm(title.menuIds[0x95]);
-            StopCardMenuVm(title.menuIds[0x96]);
-            StopCardMenuVm(title.menuIds[0x97]);
-            StopCardMenuVm(title.menuIds[0x98]);
-            StopCardMenuVm(title.menuIds[0x92]);
-            StopCardMenuVm(title.menuIds[0x93]);
-            StopCardMenuVm(title.menuIds[0x94]);
-            StopCardMenuVm(title.menuIds[0x99]);
+            g_AnmManager->StopVmById(title.menuIds[0x8D], 1);
+            title.menuIds[0x8D].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x8E], 1);
+            title.menuIds[0x8E].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x8F], 1);
+            title.menuIds[0x8F].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x90], 1);
+            title.menuIds[0x90].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x91], 1);
+            title.menuIds[0x91].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[category.value + 0x84], 1);
+            title.menuIds[category.value + 0x84].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x95], 1);
+            title.menuIds[0x95].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x96], 1);
+            title.menuIds[0x96].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x97], 1);
+            title.menuIds[0x97].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x98], 1);
+            title.menuIds[0x98].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x92], 1);
+            title.menuIds[0x92].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x93], 1);
+            title.menuIds[0x93].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x94], 1);
+            title.menuIds[0x94].id = 0;
+            g_AnmManager->StopVmById(title.menuIds[0x99], 1);
+            title.menuIds[0x99].id = 0;
             for (int i = 0; i != 10; ++i)
                 g_AnmManager->StopVmById(title.rows[i], 1);
             return 1;
