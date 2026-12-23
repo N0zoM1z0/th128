@@ -31,6 +31,12 @@ static inline void EnableOptionalPair(FrameChainOwner *owner) {
         owner->drawElement->flags |= 2u;
 }
 
+static __forceinline void DestroySceneFlash() {
+    SceneFlashOwner *owner = g_SceneFlashOwner;
+    if (owner != NULL)
+        delete owner;
+}
+
 int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
     if ((g_FrameGui->flags & 0x100u) != 0 && g_FrameGui->bonusTimer.current < 120)
         return 1;
@@ -121,7 +127,7 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
         g_FrameStageReady = 2;
     SceneFlashOwner *transition = g_SceneFlashOwner;
     if (transition != NULL && (transition->flags & 8u) != 0) {
-        delete transition;
+        DestroySceneFlash();
     }
     if ((frame->flags & 4u) != 0) {
         frame->flags |= 0x80u;
@@ -143,9 +149,8 @@ int __stdcall RunGameThreadFrame(FrameThreadState *frame) {
     if ((frame->flags & 0x40u) != 0)
         return 3;
     if (g_FrameReplay->mode != 1) {
-        FrameScoreRecord *record = &g_FrameScoreRecords[g_FrameGame.route];
-        if (record->activeFrames < 215999999)
-            ++record->activeFrames;
+        if (g_FrameScoreRecords[g_FrameGame.route].activeFrames < 215999999)
+            g_FrameScoreRecords[g_FrameGame.route].activeFrames += 1;
     }
     ++g_FrameGame.elapsedFrames;
     ++g_FrameGame.stageFrames;

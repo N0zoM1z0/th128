@@ -42001,3 +42001,29 @@ Its objects and image match the canonical build in instructions
 (`bullet-ex-process-commands`: 0 of 888 differ). An earlier listing bug
 disassembled the byte index map behind a switch table and reported false
 differences in such functions.
+
+### A constant argument can erase a callee's register parameter (2026-12-23)
+
+`game-thread-frame` (`0x004269D0`, 1,227 B, 94 fields) is exact. The body was
+two spellings short and one caller short.
+
+In its old link every call of `Chain::CreateAndRegisterCalcImmediate` passed
+priority 15, so VC10 propagated the constant and dropped the parameter. That
+freed `EBX`, which changed how `ScreenEffect::Start` took its arguments, which
+put `type` instead of `drawPriority` in `EDI` at the `ScreenEffect::Create`
+call 0x40 bytes from the end of the caller. The original keeps `priority` in
+`EBX` although all ten of its call sites pass 15. Linking `GuiCalc.cpp`,
+where the priority is read from a local struct, is enough to keep the
+parameter. The whole-program link shows the same class of difference for
+`screen-effect-create`, `ow10-screen-effect-start` and `scene-flash-30`. When
+a call differs only in which argument travels in a register, look at what the
+callee's own callees had propagated away.
+
+The two spellings:
+
+- `delete` of a global through a small inline helper that reads it again into
+  a local keeps the `test esi, esi` null check after the caller's own test.
+  A `delete` on the already-tested local drops it.
+- `array[index].count += 1` under `if (array[index].count < limit)` gives
+  `cmp [mem], imm; lea; add [eax], edi`. A pointer, a reference or `++` on a
+  cached element loads the value into a register first.

@@ -886,7 +886,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00426910,0x0042697C,reviewed,high,game-thread-factory-boundary,"Fresh attested complete neighborhood: 0x00426910..0x0042697C (109B), RET 4, six direct entry calls, no external interior reference, following three INT3 before 0x00426980."
 0x00426980,0x004269A5,reviewed,high,gt-game-thread-destroy-global-boundary,Verified exact VC10 /GL linked-pe extent
 0x004269B0,0x004269C3,reviewed,medium,game-thread-destroy-self-boundary,"Complete 20B padded span 0x004269B0..0x004269C3, no incoming or interior references; retain medium confidence."
-0x004269D0,0x00426E9A,reviewed,high,game-thread-frame-boundary,Complete attested 1227B span 0x004269D0..0x00426E9A; padding both sides; one call from registered callback 0x00426ED0; no interior refs.
+0x004269D0,0x00426E9A,reviewed,high,game-thread-frame-boundary,"Direct hash-attested target extent, neighbor and reference review."
 0x00426EA0,0x00426EC2,reviewed,high,gt-anm-clear-ret1-boundary,Verified exact VC10 /GL linked-pe extent
 0x00426ED0,0x00426ED6,reviewed,high,gt-game-thread-draw-hook-boundary,Complete 7B callback 0x00426ED0..0x00426ED6; one REL32 call to the 1227B frame owner; registered on Calc priority11 at 0x0042619C; no interior references.
 0x00426EE0,0x00426F0A,reviewed,high,gt-game-thread-clear-anm-boundary,Verified exact VC10 /GL linked-pe extent
