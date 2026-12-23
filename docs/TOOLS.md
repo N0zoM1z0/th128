@@ -67,10 +67,13 @@ cleanup. Storage and prose cleanup do not require a cold replay.
 | `.tools/jdk` | Factory Temurin JDK 21.0.12.1+1 |
 | `.tools/capstone` | Factory Capstone 5.0.6 Python package root |
 | `.tools/winbind` | Factory hash-pinned Ubuntu `ntlm_auth` runtime |
-| `.tools/msvc1000` | archaic-msvc/msvc1000 at the locked commit (VC10 RTM + Windows SDK 7.0A), trimmed: no Git objects, ATL/MFC, CRT sources, debug libraries or x64/IA64 SDK libraries |
+| `.tools/msvc1000` | archaic-msvc/msvc1000 at the locked commit (VC10 RTM + Windows SDK 7.0A), trimmed: no Git objects, ATL/MFC, debug libraries or x64/IA64 SDK libraries; CRT sources stay in `VC/crt/src` for library identification |
 | `.tools/wineprefix-msvc1000` | TH128-only 32-bit compiler Wine prefix |
 | `.tools/wineprefix-runtime` | TH128-only prefix for running the original game; recreated on demand |
 | `.tools/shared-runtimes.json`, `.tools/factory-runtime.py`, `.tools/factory-bin` | Factory shared-runtime selectors |
+
+The trim is optional (809 MB down to 255 MB). To restore the full payload,
+remove `.tools/msvc1000` and run the bootstrap, which clones it again.
 
 `scripts/bootstrap-local-tools.py --shared-tools DIR` links Ghidra/JDK/Capstone
 and clones the compiler at its locked commit when missing; it then checks the

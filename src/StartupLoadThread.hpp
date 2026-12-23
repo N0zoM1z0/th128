@@ -15,7 +15,7 @@ struct StartupOwner {
     int signatureReady;                 // +0x520
     int textStarted;                    // +0x524
 };
-// Receiver of the BGM archive open at 0x00457D80; body not yet recovered.
+// Receiver of the BGM archive open at 0x00457D80 (see SoundMgrWave.cpp).
 struct BgmArchiveOwner {
     void OpenArchive();
 };

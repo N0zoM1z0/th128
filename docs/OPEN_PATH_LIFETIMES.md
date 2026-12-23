@@ -17,8 +17,8 @@ The existing unchanged-input/two-local basename form remains preferable.
 
 Both results used the original per-TU profiles and frozen genuine support
 objects. The experiment wrote its source, input hashes, field observations
-and full diff under `.analysis/open-path-natural/`. Those files are not
-tracked or required to resume. The 442 B model was a private control, not
+and full diff under `.analysis/open-path-natural/`. Those files were never
+tracked and have since been removed; they are not required to resume. The 442 B model was a private control, not
 the maintained `src/FileSystem.cpp`. For the current Music Room call ABI and
 fresh target review, see the [knowledge entry](KNOWLEDGE_BASE.md#the-three-leaf-clamp-recovers-the-music-rooms-first-seven-calls-but-shifts-the-rest).
 

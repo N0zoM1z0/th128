@@ -4,7 +4,7 @@
 #include "AngleMath.hpp"
 #include <math.h>
 namespace th128 {
-// The target uses FSINCOS. Keep a natural implementation as a codegen frontier.
+// The target uses FSINCOS. The approved __asm form is not applied here yet.
 __declspec(noinline) void SceneRingPoint::SetPolar(float angle, float radius) {
     x = (float)(cos((double)angle) * (double)radius);
     y = (float)(sin((double)angle) * (double)radius);

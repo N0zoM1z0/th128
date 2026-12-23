@@ -14,8 +14,8 @@ struct ZunVec3
         return *this;
     }
 
-    // Natural C++ polar transform. The target helper uses x87 FSINCOS, so
-    // this implementation intentionally remains a codegen frontier rather
-    // than using inline assembly to force an exact match.
+    // Polar transform over x87 FSINCOS, which VC10 cannot emit from C++.
+    // Defined in LaserPoint.cpp with the __asm block that AGENTS.md
+    // approves for this instruction; 0x00432E20 is exact.
     void SetPolarXY(float angle, float radius);
 };

@@ -44,8 +44,8 @@
 void ResetTransitionTimer(void *owner);                        // 0x00406F80
 
 // Original JP 1.00a: the full 0x00417FF0 enemy ECL extension switch.
-// Linked frontier only. Some providers still have logical declarations
-// without joined native definitions.
+// Exact as enemy-extension-dispatch. Some providers still have logical
+// declarations without joined native definitions.
 namespace th128 {
 struct EnemyEffectResource : AnmResource {
     AnmId CreateSpatialEffect(int script, const CoreFloat3 *point);

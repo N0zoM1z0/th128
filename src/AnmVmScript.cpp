@@ -1289,8 +1289,8 @@ extern Rng g_AnmEffectRng; // 0x004D2AE0
 extern ZunVec3 g_AnmDefaultViewAnchor; // 0x004D2E54
 extern ZunVec3 g_AnmPositionOffset; // 0x004D338C
 
-// The 13,604-byte per-VM update owner at 0x00459D90. Not yet exact; the
-// current residuals are listed under "ANM Update" in docs/KNOWLEDGE_BASE.md.
+// The 13,604-byte per-VM update owner at 0x00459D90. Exact as
+// anm-vm-update-frame; docs/KNOWLEDGE_BASE.md records the shapes it needs.
 // Taken branches re-enter the same frame test; rewind shares the sequential
 // advance. Keep the wait, restore, and comparison dispatch entries together
 // after rewind; VC10 then places the shared hold path at its target offset.

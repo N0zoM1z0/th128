@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Written 2026-12-22. Counts live in [progress](PROGRESS.md), which is generated
+Written 2026-12-23. Counts live in [progress](PROGRESS.md), which is generated
 from the ledgers; do not copy them here.
 
 ## Resume safely
@@ -26,7 +26,8 @@ The reconstructed Windows product has not been linked or runtime-tested.
 - Pushing checkpoints to `origin main` is authorized.
 - Watch CPU and memory. The machine is shared with other reconstructions that
   run heavy builds; keep one build at a time, niced, and do not touch
-  processes that are not yours. A single linked build takes 1–10 minutes, so
+  processes that are not yours. A single linked build takes 1–16 minutes (`enemy-extension-dispatch` is the
+  slowest seen) and can exceed a foreground command limit, so
   run variant sweeps in the background.
 
 ## Current work order
@@ -74,14 +75,22 @@ The two title pages compile `% 13` to `idiv`; the original uses the multiply
 sequence, which suggests another optimization context for that translation
 unit.
 
-### Laser sources awaiting exact match
+### Laser functions
 
-Every laser function now has source; only the two strip quads
-(`0x00462300`, `0x00462500`) are exact. Vtable slot 8 is the box cancel, 9 the
-circle cancel and 10 the box count. The candidate sizes and main gap of each are
-in `config/functions.csv`; the closest are the strip draw slot `0x004327F0`,
-the infinite update `0x0042D770`, the sweep `0x0042EF60` and the beam update
-`0x00432260`.
+Every laser function has source. Most small owners, the erase, touch and burst
+helpers, the manager spawn and draw, and the two strip quads (`0x00462300`,
+`0x00462500`) are exact; most per-type virtual slots are not. Vtable slot 8 is
+the box cancel, 9 the circle cancel and 10 the box count. The candidate sizes
+and main gap of each open one are in `config/functions.csv`; the closest are
+the strip draw slot `0x004327F0`, the infinite update `0x0042D770`, the sweep
+`0x0042EF60` and the beam update `0x00432260`.
+
+### Untried exact candidates
+
+`0x00412E40` (`SceneRingPoint::SetPolar`) and `0x0043E460`
+(`PlayerOptionOrbitPoint::SetPolar`) are 32-byte `FSINCOS` helpers with the
+same body as the exact `0x00432E20`. Their sources still call `cos` and `sin`;
+they predate the `__asm` exception in [AGENTS.md](../AGENTS.md).
 
 ### Near matches written but not accepted
 
@@ -93,7 +102,7 @@ differ). The first three rows have a private build script under
 | Address | Owner | Remaining gap |
 | --- | --- | --- |
 | `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. After the animation loop the original reloads the `includes` pointer from the stack; the candidate keeps it in `ECX`. Every other instruction agrees. |
-| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B; its caller `0x0042B2E0` now has source ([LaserReflect.cpp](../src/LaserReflect.cpp)). |
+| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B; its caller `0x0042B2E0` now has source ([LaserReflect.cpp](../src/LaserReflect.cpp)). The same script covers `0x0046B950` ([CoreInputCollision.cpp](../src/CoreInputCollision.cpp)): 460/460 B, 4 instructions differ because two parameter slots are reused. |
 | `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks. The beam one inlines `StopSfx` (give it more callers); the falling one keeps `velocity.x` on the x87 stack. |
 | `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte interpolation result that the target does not emit. |
 
@@ -147,11 +156,14 @@ and should not be reopened because of older notes.
 **Never run `git clean -fdx`.** Preserve the target, `.tools/` (compiler and
 the isolated Wine prefix), `ghidra-project/` and `.analysis/`.
 
-On 2026-12-22 the build caches (`build/`) and the old experiment trees under
-`.analysis/` were removed. Source drafts, scripts and notes from those trees
-are in `.analysis/archive/drafts-2026-12-22.tar.xz`, under their original
-paths; logs, disassembly dumps and compiler outputs are gone. Knowledge base
-entries that link to such files cite them as provenance only.
+Cleanup on 2026-12-22 and 2026-12-23 removed the build caches (`build/`), the
+old experiment trees and diagnostic outputs under `.analysis/`, and the parts
+of the compiler payload that no build uses (see [tools](TOOLS.md#local-tool-selection)).
+Source drafts, scripts and notes from the old trees are in
+`.analysis/archive/drafts-2026-12-22.tar.xz`, under their original paths.
+Knowledge base entries that link to removed files cite them as provenance
+only. `.analysis/recipes/` holds the build-and-diff scripts for open
+functions; `.analysis/HANDOFF.md` indexes them by address.
 
 Receipts went with `build/`, so cold-build a unit before comparing it:
 
