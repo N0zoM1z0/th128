@@ -459,10 +459,24 @@ void BulletFrameOwner::ProcessExInstructions()
 
 extern Rng g_BulletLaunchRng;
 
+// The flag word is read before the type halfword is published.
+static __forceinline void PublishLaunchType(BulletFrameOwner *bullet, short type)
+{
+    const unsigned int flags = bullet->flags;
+    reinterpret_cast<BulletLaunchIdentity *>(bullet->unknown11AC)->type = type;
+    bullet->unknownA34 = 0;
+    bullet->flags = (flags & ~0xCU) | 2U;
+}
+
 static __forceinline float LaunchRandomOffset(float span)
 {
     const float unit = (float)((float)g_BulletLaunchRng.GetU32() * (1.0 / 4294967296.0));
     return unit * span;
+}
+
+static __forceinline float LaunchRandomUnit()
+{
+    return (float)((float)g_BulletLaunchRng.GetU32() * (1.0 / 4294967296.0));
 }
 
 int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShooter *shooter,
@@ -521,15 +535,21 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
         angle += shooter->angle2 * layer + shooter->angle1;
         break;
     case 6:
-        angle = shooter->angle2 + LaunchRandomOffset(shooter->angle1 - shooter->angle2);
+    {
+        const float spread = (shooter->angle1 - shooter->angle2);
+        angle = shooter->angle2 + (float)(LaunchRandomUnit() * spread);
         break;
+    }
     case 7:
         speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
         angle = (float)((way * fullTurn) / shooter->ways + 0.0);
         angle += shooter->angle2 * layer + shooter->angle1;
         break;
     case 8:
-        angle = shooter->angle2 + LaunchRandomOffset(shooter->angle1 - shooter->angle2);
+    {
+        const float spread = (shooter->angle1 - shooter->angle2);
+        angle = shooter->angle2 + (float)(LaunchRandomUnit() * spread);
+    }
         speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
         break;
     }
@@ -578,10 +598,7 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     bullet->exFlags = shooter->flags36C;
     BulletLaunchIdentity &identity = *reinterpret_cast<BulletLaunchIdentity *>(bullet->unknown11AC);
     identity.color = (short)shooter->color;
-    const unsigned int launchFlags = (bullet->flags & ~0xCU) | 2U;
-    identity.type = (short)shooter->type;
-    bullet->unknownA34 = 0;
-    bullet->flags = launchFlags;
+    PublishLaunchType(bullet, (short)shooter->type);
 
     bullet->animation.ResetForReuse();
     bullet->animation.anmFileResolver = reinterpret_cast<int (__fastcall *)(AnmVm *, int)>(&ZcaGetBulletParam16);
@@ -643,10 +660,10 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     bullet->unknownA3C = shooter->field378;
     const int index = bullet->unknownA3C;
     memcpy(bullet->unknownA44, shooter->commands, sizeof(shooter->commands));
-    const EnemyShooterCommand &firstCommand = shooter->commands[index];
-    if (firstCommand.type == 2)
+    if (shooter->commands[index].type == 2)
     {
-        InterruptBulletVm(bullet->animation, (short)(firstCommand.operand[0] + 7));
+        InterruptBulletVm(bullet->animation,
+            (short)(shooter->commands[bullet->unknownA3C].operand[0] + 7));
         bullet->state = 2;
         const ZunVec3 &velocity = bullet->velocity;
         shift.x = (float)(velocity.x * 4.0);

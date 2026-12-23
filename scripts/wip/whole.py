@@ -148,7 +148,7 @@ def compile_all(wanted, env):
     return objects
 
 
-def unit_link(name, unit, added, removed, linker, env):
+def unit_link(name, unit, added, removed, linker, env, primary=None):
     """Relink one unit the way build-match-unit.py does, from cached objects."""
     base = tuple(unit['profile'])
     overrides = unit.get('support_profiles', {})
@@ -160,6 +160,8 @@ def unit_link(name, unit, added, removed, linker, env):
     for source in sources:
         chosen = tuple(f for f in base if f != '/GL') if source in normals else base
         flags.append(tuple(overrides.get(source, chosen)))
+    if primary:
+        flags[0] = tuple(primary)
     cached = compile_all(list(zip(sources, flags)), env)
     out = ROOT / 'build/iter' / name
     shutil.rmtree(out, ignore_errors=True)
@@ -351,6 +353,7 @@ def main():
     parser.add_argument('--unit', help='rebuild one unit recipe into build/iter/UNIT')
     parser.add_argument('--with', dest='added', action='append', default=[], help='extra support source')
     parser.add_argument('--without', dest='removed', action='append', default=[], help='dropped support source')
+    parser.add_argument('--prof', help='replace the profile of the unit primary source (with --unit)')
     args = parser.parse_args()
     units, exact = load_units()
     addresses = symbol_addresses(units)
@@ -360,7 +363,8 @@ def main():
         OUT = ROOT / 'build/iter' / args.unit
         if not args.nobuild:
             linker, env = tool_environment()
-            unit_link(args.unit, units[args.unit], args.added, args.removed, linker, env)
+            unit_link(args.unit, units[args.unit], args.added, args.removed, linker, env,
+                      args.prof.split() if args.prof else None)
         args.diff = args.diff or [args.unit]
     elif not args.nobuild:
         sources = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'src').glob('*.cpp'))

@@ -41957,3 +41957,47 @@ source as support, `~ReplayManagerView` gained an `/EHsc` frame and took
 `this` on the stack, which showed up in the caller as `push esi` instead of
 `mov eax, esi`. If a callee's convention or frame differs while its own unit
 is exact, try the callee's source as the primary object before changing code.
+
+### Parentheses around a subexpression can move x87 addition order (2026-12-23)
+
+JP 1.00a / VC10 RTM `/GL /fp:precise`, `ShootSingleEnemyBullet`
+(`0x004091F0`). Redundant parentheses around an operator subtree, such as
+`const float spread = (a - b);`, changed which operand of a **later**
+`fld; fadd` pair was loaded first. Parentheses around a single variable did
+nothing. Moving them to another operator node flipped different pairs, and
+declaration order, locals named in other cases and about a dozen support
+sources did not. When a candidate differs from the target only in the order
+of two `fld`/`fadd` operands, this is a cheap thing to vary. It is not
+understood well enough to predict: each change has to be measured.
+
+The same function went from 33 differing instructions to 4 (2,196 B, the
+target size) with: the first command indexed as
+`shooter->commands[bullet->unknownA3C]` instead of through a reference; the
+launch type, `unknownA34` and flag word published by one inline helper that
+reads the flags first; and the real `BulletPolarVelocity::SetPolar` provider
+in the link, which keeps the zero in `EDX`. The four left are the two
+`angle2 + random` additions of aim modes 6 and 8, where the target loads
+`angle2` first. No spelling tried moved them. The recipe now includes
+`BulletPolarVelocity.cpp`.
+
+### `gui-dialog-execute-script` residue is register rotation (2026-12-23)
+
+With the current source the owner is 6,204 B, the target size, and 72 of
+1,729 instructions differ, all but one pair by which of `EAX`, `ECX` and
+`EDX` holds a temporary. Writing the blank-line `y` expression literally in
+each argument (`4 + ((dialog.flags >> 1) & 1)`) turns the flags into a local
+pick but lands one step of the rotation short, and moves other lanes one
+step past. Named variables, inline helpers, volatile reads, colour-first
+forms and profile changes had no effect. The `0x11` effect provider is still
+253/254 B: the target reserves `0x10` bytes and saves `EBX` at entry.
+
+### A whole-program diagnostic link (2026-12-23)
+
+`scripts/wip/whole.py` links every source into one image. In it 1,321 of
+1,880 exact units present are instruction-identical, so a unit's context is
+still the authority; the image is useful for spotting differences that depend
+on link context. Its `--unit` mode rebuilds one recipe in about a minute.
+It matches the canonical build for `gui-dialog-execute-script`, but
+`bullet-ex-process-commands` and `enemy-extension-dispatch` differ in this
+mode although they are accepted: do not treat a fast-mode mismatch on an
+exact unit as a regression before comparing it with the unchanged source.
