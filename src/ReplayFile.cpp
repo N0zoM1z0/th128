@@ -110,13 +110,7 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
     int firstStage = 0;
     int lastStage = 0;
 
-    char *dest = replay->header->name;
-    const char *name = text;
-    char ch;
-    do {
-        ch = *name++;
-        *dest++ = ch;
-    } while (ch != '\0');
+    strcpy(replay->header->name, text);
     for (int i = static_cast<int>(strlen(text)); i < 8; ++i)
         replay->header->name[i] = ' ';
 
@@ -140,6 +134,7 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
             continue;
         if (firstStage == 0)
             firstStage = i;
+        lastStage = i;
         if ((replay->flags & 1) == 0)
             replay->stages[i]->dataSize = 0;
         totalSize += sizeof(RibStageHeader);
@@ -155,7 +150,6 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
             }
         }
         ++stageCount;
-        lastStage = i;
     }
     replay->header->stageCount = stageCount;
     replay->header->score = g_RibGameState.score;
@@ -217,7 +211,7 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
                    date->tm_year % 100, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
     out += sprintf(out, "Route %s\r\n", g_ReplayRouteNames[replay->header->route]);
     out += sprintf(out, "Rank %s\r\n", g_AsRouteNames[replay->header->rank]);
-    if (replay->header->clearStage >= 17) {
+    if (replay->header->clearStage > 16) {
         if (firstStage == 7)
             out += sprintf(out, "Extra Stage Clear\r\n");
         else

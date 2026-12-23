@@ -42049,3 +42049,19 @@ target always loads the step first; which component flips changes with
 unrelated source edits), an `ESI` copy of `&velocity` that the original does
 not keep, the preload order of the pickup rectangle test, and the position of
 the block that follows the pickup `switch`.
+
+### `pause-menu-tick` waits on `SaveReplay`'s convention (2026-12-23)
+
+`pause-menu-tick` (`0x00437230`, 3,572 B) has the right size and 26 real
+differing instructions. Case 9 takes `MenuCursor &choice = cursor` like the
+other input cases. What is left: the `SaveReplay` call, one index loaded
+before `LoadReplaySlot`, two register choices and several swapped SIB
+base/index pairs.
+
+The target calls `ReplayPlayerName::SaveReplay` (`0x00441620`) as a plain
+`thiscall`. The candidate link passes `this` in `EDX` and the path in `ECX`,
+with all four callers linked as well, so the choice follows from the callee's
+body: `replay-save-file` (2,038/2,033 B) has to be right first. Taking the
+function's address restores `thiscall` for diagnosis but leaves the body's
+register allocation different (the target spills the recording pointer and
+walks `stages` in `EBX`), so it is not the missing piece by itself.

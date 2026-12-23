@@ -223,15 +223,18 @@ void PauseMenuUpdate::Tick() {
 
     case 9:
         if (stateTimer.current >= 10) {
-            cursor.previous = cursor.value;
+            {
+            MenuCursor &choice = cursor;
+            choice.previous = choice.value;
             if (PauseDirectionPressed(0x10)) {
-                cursor.Move(-1);
+                choice.Move(-1);
             }
             if (PauseDirectionPressed(0x20)) {
-                cursor.Move(1);
+                choice.Move(1);
             }
-            if (cursor.previous != cursor.value) {
+            if (choice.previous != choice.value) {
                 g_SoundManager.PlaySfx(10);
+            }
             }
             if (g_PauseInputPressed & kPauseConfirm) {
                 state = 10;
