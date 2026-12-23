@@ -79,14 +79,7 @@ __forceinline void SelectTrack(MenuCursor &cursor, int index)
 {
     const int limit = cursor.count;
     if (limit != 0)
-    {
-        if (index >= limit)
-            cursor.value = limit - 1;
-        else if (index < 0)
-            cursor.value = 0;
-        else
-            cursor.value = index;
-    }
+        cursor.value = (index >= limit) ? limit - 1 : index;
     else
         cursor.value = index;
 }
@@ -156,9 +149,9 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
                 goto close;
             if (remaining > 0)
             {
-                char (*filename)[64] = title->filenames;
-                char (*name)[66] = title->names;
                 char (*comment)[66] = title->comments;
+                char (*name)[66] = title->names;
+                char (*filename)[64] = title->filenames;
                 do
                 {
                     if (*line == '#' || *line != '@')
