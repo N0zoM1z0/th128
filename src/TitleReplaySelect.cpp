@@ -64,17 +64,11 @@ __forceinline void SetStep(TitleReplaySelectState *title, int step)
 
 __forceinline void ClampSelection(MenuCursor &cursor, int value)
 {
-    int limit = cursor.count;
+    const int limit = cursor.count;
     if (limit != 0)
-    {
-        if (value >= limit)
-        {
-            cursor.value = limit - 1;
-            return;
-        }
-        value = value < 0 ? 0 : value;
-    }
-    cursor.value = value;
+        cursor.value = value >= limit ? limit - 1 : (value < 0 ? 0 : value);
+    else
+        cursor.value = value;
 }
 
 __forceinline const RibReplayMgr *Playback(const ReplayManagerView *slot)
@@ -213,7 +207,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
         break;
     }
     case 4:
-        if (title->timer.current > 14)
+        if (title->timer.current >= 15)
         {
             MenuCursor &row = title->row;
             row.previous = row.value;
@@ -277,12 +271,11 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
     case 5:
         if (title->timer.current >= 6 && (title->replayFlags & 8U))
         {
-            ReplayManagerView **slot = title->slots;
-            int remaining = 100;
-            do
+            for (int i = 0; i < 100; ++i)
             {
-                delete *slot++;
-            } while (--remaining != 0);
+                ReplayManagerView *const slot = title->slots[i];
+                delete slot;
+            }
             memset(title->slots, 0, sizeof(title->slots));
             g_AnmManager->StopVmById(title->anmIds[0x6C], 1);
             title->anmIds[0x6C].id = 0;
