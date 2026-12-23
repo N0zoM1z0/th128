@@ -305,12 +305,23 @@ class Image:
         return f['address'], self.pe.read_section(1, offset, f['size'])
 
     def listing(self, data, base, size, candidate):
-        # Trailing switch tables are data: list each entry as an offset.
-        tail = []
-        end = len(data)
-        while end >= 4 and base <= int.from_bytes(data[end - 4:end], 'little') < base + size:
-            tail.append(f'table +{int.from_bytes(data[end - 4:end], "little") - base:#x}')
+        # Switch tables and their byte index maps follow the code and are data:
+        # list pointers as offsets and everything else as bytes.
+        def local(at):
+            if at + 4 > len(data):
+                return None
+            value = int.from_bytes(data[at:at + 4], 'little') - base
+            return value if 0 <= value < size else None
+
+        end = next((at for at in range(len(data) - 7)
+                    if local(at) is not None and local(at + 4) is not None), len(data))
+        while end >= 4 and local(end - 4) is not None:
             end -= 4
+        tail, at = [], end
+        while at < len(data):
+            entry = local(at)
+            tail.append(f'byte {data[at]:#04x}' if entry is None else f'table +{entry:#x}')
+            at += 1 if entry is None else 4
         lines = []
         for i in self.md.disasm(data[:end], base):
             text = f'{i.mnemonic} {i.op_str}'
@@ -327,7 +338,7 @@ class Image:
                 text = re.sub(r'0x[0-9a-f]{6,8}\b',
                               lambda m: 'A' if 0x400000 <= int(m.group(0), 16) < 0x800000 else m.group(0), text)
             lines.append(text)
-        return lines + tail[::-1]
+        return lines + tail
 
     def compare(self, name):
         unit = self.units[name]

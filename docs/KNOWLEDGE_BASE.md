@@ -41997,7 +41997,7 @@ forms and profile changes had no effect. The `0x11` effect provider is still
 1,880 exact units present are instruction-identical, so a unit's context is
 still the authority; the image is useful for spotting differences that depend
 on link context. Its `--unit` mode rebuilds one recipe in about a minute.
-It matches the canonical build for `gui-dialog-execute-script`, but
-`bullet-ex-process-commands` and `enemy-extension-dispatch` differ in this
-mode although they are accepted: do not treat a fast-mode mismatch on an
-exact unit as a regression before comparing it with the unchanged source.
+Its objects and image match the canonical build in instructions
+(`bullet-ex-process-commands`: 0 of 888 differ). An earlier listing bug
+disassembled the byte index map behind a switch table and reported false
+differences in such functions.
