@@ -41,6 +41,8 @@ from ltcg_link import LINK_PROFILE, tool_environment, unresolved_symbols, write_
 from target_identity import pe_bytes_at
 
 OUT = ROOT / 'build/whole'
+# Parallel trials of one unit recipe need their own output directories.
+ITER = ROOT / os.environ.get('WHOLE_ITER', 'build/iter')
 CACHE = ROOT / 'build/objcache'
 DEFAULT = ['/TP', '/O2', '/Ob1', '/Oy-', '/Gy', '/MT', '/Isrc', '/GL']
 ENTRY = 'WinMain@16'
@@ -163,7 +165,7 @@ def unit_link(name, unit, added, removed, linker, env, primary=None):
     if primary:
         flags[0] = tuple(primary)
     cached = compile_all(list(zip(sources, flags)), env)
-    out = ROOT / 'build/iter' / name
+    out = ITER / name
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     objects = [out / 'source.ltcg.obj']
@@ -372,7 +374,7 @@ def main():
     if args.dir:
         OUT, args.nobuild = ROOT / args.dir, True
     if args.unit:
-        OUT = ROOT / 'build/iter' / args.unit
+        OUT = ITER / args.unit
         if not args.nobuild:
             linker, env = tool_environment()
             unit_link(args.unit, units[args.unit], args.added, args.removed, linker, env,
