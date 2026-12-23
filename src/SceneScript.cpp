@@ -102,8 +102,8 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
     SceneScriptStateView &script = *reinterpret_cast<SceneScriptStateView *>(scene);
     SceneCamera &camera = scene->camera;
 
-    if (script.current->time <= script.timer.current) {
-        do {
+    {
+        while (script.current->time <= script.timer.current) {
             const SceneCommand &command = *script.current;
             switch (command.opcode) {
             case 0:
@@ -251,7 +251,7 @@ __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
             }
             }
             script.current = script.current->Next();
-        } while (script.current->time <= script.timer.current);
+        }
     }
     script.timer.Increment();
 
