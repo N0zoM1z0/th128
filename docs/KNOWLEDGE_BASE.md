@@ -42027,3 +42027,25 @@ The two spellings:
 - `array[index].count += 1` under `if (array[index].count < limit)` gives
   `cmp [mem], imm; lea; add [eax], edi`. A pointer, a reference or `++` on a
   cached element loads the value into a register first.
+
+### Spellings found on `item-manager-calc` (2026-12-23)
+
+The unit (`0x00428610`, 2,824 B) is still open at 2,816 B and 168 differing
+instructions, down from 246. What moved it, all reusable:
+
+- `value % 10` keeps `idiv` when the divisor reaches a forced inline helper by
+  `const int &`. A literal, a by-value parameter or a template gives the
+  multiply-and-shift form.
+- `const float y = player->y;` used by both a compare and an `(int)` cast gives
+  the `fld; fstp [esp+x]; fld` copy and fixes the stack slot order. Reading
+  the member twice takes its address with `lea` instead.
+- `(global & 8) != 0 && a || (global & 8) == 0 && b` keeps the second
+  `test ecx, ecx`. Caching the flag in a local lets VC10 thread the jump.
+- A block that two states share sits inside the later state's `if`, with the
+  earlier state jumping into it.
+
+Open: the x87 operand order of three of the four `position += step` sites (the
+target always loads the step first; which component flips changes with
+unrelated source edits), an `ESI` copy of `&velocity` that the original does
+not keep, the preload order of the pickup rectangle test, and the position of
+the block that follows the pickup `switch`.

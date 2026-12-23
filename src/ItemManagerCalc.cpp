@@ -98,6 +98,10 @@ inline ItemPickupPlayer *PickupPlayer() {
     return reinterpret_cast<ItemPickupPlayer *>(g_PlayerStageReset);
 }
 
+__forceinline int Remainder(int value, const int &unit) {
+    return value % unit;
+}
+
 inline void AdjustPickupRank(int delta) {
     g_Il4B4D30 += delta;
     if (g_Il4B4D30 > 1024)
@@ -139,8 +143,12 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     goto StartHoming;
             }
         CheckCollectionGate:
-            if (reinterpret_cast<ItemPickupGui *>(g_DropGui)->autoCollect != 0)
-                goto StartHoming;
+            if (reinterpret_cast<ItemPickupGui *>(g_DropGui)->autoCollect != 0) {
+            StartHoming:
+                item.homingSpeed = player->homing->speed;
+                item.state = 3;
+                goto ContinueHoming;
+            }
             const ZunVec3 step = {item.velocity.x * g_TimeScale,
                 item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
             item.position += step;
@@ -158,8 +166,11 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
             item.position += step;
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
-            if (item.velocity.y >= 0.0f)
-                goto StartHoming;
+            if (item.velocity.y >= 0.0f) {
+                item.homingSpeed = player->homing->speed;
+                item.state = 3;
+                goto ContinueHoming;
+            }
             if (item.position.y > 472.0) {
                 item.state = 0;
                 int rank;
@@ -249,12 +260,13 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     }
                     break;
                 case 2:
-                case 4:
-                    if (!(player->y <= 128.0f) && item.state != 3) {
+                case 4: {
+                    const float playerY = player->y;
+                    if (!(playerY <= 128.0f) && item.state != 3) {
                         const int value = g_Il4B4CDC / 100;
-                        const int remainder = value % 10;
+                        const int remainder = Remainder(value, 10);
                         const int falloff = (remainder - value) * 3 / 4;
-                        const int correction = falloff * ((int)player->y - 128) / 450;
+                        const int correction = falloff * ((int)playerY - 128) / 450;
                         const int scaled = (value - remainder) * 3 / 4;
                         int score = (correction + scaled) / 10 * 10;
                         if (score <= 0) score = 10;
@@ -263,13 +275,14 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         CardInfActions::AddScore(score);
                     } else {
                         const int value = g_Il4B4CDC / 100;
-                        int score = (value - value % 10) / 10 * 10;
+                        int score = (value - Remainder(value, 10)) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, 0xFFFFFF00u);
                         CardInfActions::AddScore(score);
                     }
                     break;
+                }
                 case 6:
                     g_GuiRewardState.AddLife();
                     AdjustPickupRank(256);
@@ -294,15 +307,14 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 continue;
             }
             if (item.state != 4 && item.state != 3) {
-                const unsigned focused = g_GdInput210 & 8;
-                if ((focused && !(player->focused.minimum.x > point.maximum.x ||
+                if ((g_GdInput210 & 8) != 0 && !(player->focused.minimum.x > point.maximum.x ||
                         player->focused.minimum.y > point.maximum.y ||
                         player->focused.maximum.x < point.minimum.x ||
-                        player->focused.maximum.y < point.minimum.y)) ||
-                    (!focused && !(player->unfocused.minimum.x > point.maximum.x ||
+                        player->focused.maximum.y < point.minimum.y) ||
+                    (g_GdInput210 & 8) == 0 && !(player->unfocused.minimum.x > point.maximum.x ||
                         player->unfocused.minimum.y > point.maximum.y ||
                         player->unfocused.maximum.x < point.minimum.x ||
-                        player->unfocused.maximum.y < point.minimum.y))) {
+                        player->unfocused.maximum.y < point.minimum.y)) {
                     item.state = 4;
                     item.homingSpeed = (float)(player->homing->speed / 3.0);
                 }
@@ -335,11 +347,6 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
         }
         ++pool->activeCount;
         continue;
-
-    StartHoming:
-        item.homingSpeed = player->homing->speed;
-        item.state = 3;
-        goto ContinueHoming;
     }
     return 1;
 }
