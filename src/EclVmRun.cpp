@@ -239,8 +239,8 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     unsigned int operandMask = _rotl(1U, i);
     if (i < curInstr->paramCount) {
         int *dstPtr = (int *)(target->stack.data + dstOff);
-        for (; i < curInstr->paramCount; ++dstPtr, ++i,
-                operandMask = _rotl(operandMask, 1), byteOff += 8) {
+        for (; i < curInstr->paramCount; ++i,
+                operandMask = _rotl(operandMask, 1), byteOff += 8, ++dstPtr) {
             unsigned char srcType = curInstr->bargs[byteOff];
             if (srcType == 'f' || srcType == 'g') {
                 const unsigned short usedMask = curInstr->paramMask;
@@ -259,7 +259,7 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                 int val = curInstr->iargs[(byteOff + 4) >> 2];
                 if ((curInstr->paramMask & operandMask) != 0) {
                     if (val >= 0) {
-                        val = *(int *)((unsigned char *)&stack + stack.bp + val);
+                        val = *(int *)EclRunLocalPtr(&stack, val);
                     } else if (val == -1) {
                         if (stack.sp - 4 >= 0) {
                             const int wordOffset = stack.sp - 4;
@@ -292,25 +292,16 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     }
 
     EclRunPushRaw4(&target->stack, newSp);
-    // Both frame kinds share the final return-record write after its capacity check.
-    int frameTop;
-    int returnRecord;
+    // A frame records the caller's time and instruction; an outermost call
+    // records two zero words instead.
     if (savedSp != 0) {
         EclRunPushRaw4(&target->stack, *(int *)&time);
-        frameTop = target->stack.sp;
-        if (frameTop + 4 >= 0x1000)
-            goto frame_complete;
-        returnRecord = (int)curInstr;
+        target->stack.Push(&curInstr, 0);
     } else {
-        returnRecord = 0;
-        target->stack.Push(&returnRecord, 0);
-        frameTop = target->stack.sp;
-        if (frameTop + 4 >= 0x1000)
-            goto frame_complete;
+        const int noTime = 0;
+        target->stack.Push(&noTime, 0);
+        EclRunPushRaw4(&target->stack, 0);
     }
-    *(int *)(target->stack.data + frameTop) = returnRecord;
-    target->stack.sp += 4;
-frame_complete:
 
     EclRunContext *prevActive = owner->activeContext;
     owner->activeContext = target;
