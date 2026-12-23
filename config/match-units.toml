@@ -32061,15 +32061,14 @@ linkages = [
 ]
 
 [units.startup-shortcut-check]
-frontier = true # 353B aligned-frame candidate versus 355B target; call-context alignment remains unresolved
 artifact_kind = "linked-pe"
 source = "src/StartupShortcut.cpp"
 inputs = ["src/StartupShortcut.hpp"]
-support_sources = ["probes/startup-shortcut-context.cpp", "src/Win32SysWave.cpp", "src/FileSystem.cpp"]
-support_profiles = { "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["src/AppMain.cpp", "src/AppDevice.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/Chain.cpp", "src/SupervisorTime.cpp", "src/GameWindow.cpp", "src/GameErrorContext.cpp", "src/SupervisorDevice.cpp", "src/SupervisorRenderState.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/FileSystem.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/ThreadInf.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmViewport.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FlushGameErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/StartupShortcut"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "StartupShortcutProbe@0"
+entry = "WinMain@16"
 functions = ["th128::CheckStartupShortcut"]
 symbol = "?CheckStartupShortcut@th128@@YAHXZ"
 target_address = 0x00455DD0
