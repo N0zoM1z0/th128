@@ -80,6 +80,7 @@ int UpdateTitleMode3(TitleFrameView *owner)
             g_AnmManager->SetInterruptAndUpdate(title->options, 3);
             g_AnmManager->StopVmById(title->options, (short)(title->cursor.value + 17));
             UpdateTitleOptionLabels(owner);
+            return 1;
         }
         break;
     case 2:
@@ -106,7 +107,7 @@ int UpdateTitleMode3(TitleFrameView *owner)
             g_AnmManager->SetInterruptAndUpdate(title->options, 3);
             g_AnmManager->StopVmById(title->options, (short)(cursor->value + 7));
             UpdateTitleOptionLabels(owner);
-            return 1;
+            break;
         }
         if (cursor->value == 1 && reinterpret_cast<PrTimer *>(&title->timer)->IsTickMultiple(60))
             g_SoundManager.PlaySfx(2);
@@ -156,7 +157,7 @@ int UpdateTitleMode3(TitleFrameView *owner)
                 g_AnmManager->StopVmById(title->options, 6);
                 g_SoundManager.PlaySfx(7);
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             case 3:
                 g_Tb1Cfg.bgmVol = 100;
                 g_Tb1Cfg.seVol = 80;
