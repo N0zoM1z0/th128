@@ -42065,3 +42065,23 @@ body: `replay-save-file` (2,038/2,033 B) has to be right first. Taking the
 function's address restores `thiscall` for diagnosis but leaves the body's
 register allocation different (the target spills the recording pointer and
 walks `stages` in `EBX`), so it is not the missing piece by itself.
+
+## ECL runner frame: unaligned caller and three-float scratch vectors (2026-12-23)
+
+Target `EclRunContext::Run` (`0x0046E100`, 7453B), VC10 `/O2 /Oy- /GL`.
+Two source facts account for most of the old positional mismatch
+(1630 of 1840 instructions, now 347; candidate 7485B, still a frontier):
+
+- The `and esp,-8` returns as soon as the link context gives `Run` a second
+  caller reached only through a pointer
+  (`probes/ecl-run-main-context.cpp`). A second caller of `RunAllContexts`
+  does not. The original unaligned path is not identified.
+- Cases 81 and 90 reserve 12 bytes for each of `v`, `in` and `out`. With
+  two-float types the frame is `0x128`; with three-float types it is the
+  target's `0x130` and the local offsets agree.
+
+What remains is tail-merge placement of the inlined int/float pushes (the
+candidate keeps two more copies) and one `fstp` scheduled ahead of the
+case 44 capacity check. Comparing by positional instruction index overstates
+this badly; an instruction-sequence alignment with branch and stack offsets
+normalized matched 1791 of 1840.

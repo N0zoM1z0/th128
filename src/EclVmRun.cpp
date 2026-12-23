@@ -703,7 +703,7 @@ int EclRunContext::Run(float deltaTime) {
             case 81: {
                 float ang = EclRunNormalizeAngle(GetFloatArg(2));
                 float rad = GetFloatArg(3);
-                EclRunVec2 v;
+                EclRunVec3 v;
                 v.FromAngle(ang, rad);
                 *GetFloatArgPtr(0) = v.x;
                 *GetFloatArgPtr(1) = v.y;
@@ -742,11 +742,11 @@ int EclRunContext::Run(float deltaTime) {
                 break;
             }
             case 90: {
-                EclRunVec2 in;
+                EclRunVec3 in;
                 in.x = GetFloatArg(2);
                 in.y = GetFloatArg(3);
                 float ang = EclRunNormalizeAngle(GetFloatArg(4));
-                EclRunVec2 out;
+                EclRunVec3 out;
                 EclRunRotateVec2(&out, &in, ang);
                 *GetFloatArgPtr(0) = out.x;
                 *GetFloatArgPtr(1) = out.y;

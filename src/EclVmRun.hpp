@@ -121,6 +121,10 @@ struct EclRunVec2 {
 
     void FromAngle(float angle, float radius);
 };
+// The runner reserves a third component for its vector scratch values.
+struct EclRunVec3 : EclRunVec2 {
+    float z;
+};
 typedef char EclRunVec2SizeCheck[(sizeof(EclRunVec2) == 8) ? 1 : -1];
 
 float __stdcall EclRunNormalizeAngle(float angle);
