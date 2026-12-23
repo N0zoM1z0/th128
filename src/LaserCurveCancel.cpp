@@ -83,7 +83,7 @@ __forceinline void SplitRuns(LaserCurveCancel *laser, const unsigned char *cance
             packet.curveParameter = count;
             packet.unknown34C = reinterpret_cast<int>(&laser->intervals);
             packet.sound = -1;
-            *reinterpret_cast<float *>(&packet.unknown350) = laser->timer.currentF - first;
+            packet.initialTime = laser->timer.currentF - first;
 
             int &laserCount = manager->count5d4;
             if (laserCount < 256) {

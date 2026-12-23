@@ -70,7 +70,8 @@ struct EnemyLaserCurvePacket {
     float distance;
     unsigned int flags;
     EnemyShooterCommand commands[18];
-    int sound, field374, unknown34C, unknown350;
+    int sound, field374, unknown34C;
+    float initialTime;                    // +0x350, for a borrowed path
 };
 struct EnemyLaserSpecialPacket {
     EnemyShooterPosition start;

@@ -185,15 +185,17 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         intervals.direction.SetPolarXY(motion.angle, 1.0f);
         intervals.direction.z = 0.0f;
         intervals.start = 0.0f;
+        intervals.origin = motion.position;
         intervals.end = 999999.0f;
         intervals.motion = 0;
-        intervals.origin = motion.position;
     }
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)
     {
         Ow20CurveSample &out = samples[i];
         float *const speed = &out.speed;
+        const float previousSpeed = (&out)[-1].speed;
+        const float previousAngle = (&out)[-1].angle;
         const float t = timer3c.curF - i;
         for (const Ow20CurveInterval *interval = &intervals; interval != 0; interval = interval->next)
         {
@@ -203,9 +205,8 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
                 interval->Sample(&out.position, speed, &out.angle, t);
             else
             {
-                const Ow20CurveSample &previous = samples[i - 1];
-                interval->SampleFromPrevious(&previous.position, &out.position, speed,
-                    &out.angle, previous.speed, previous.angle, t);
+                interval->SampleFromPrevious(&samples[i - 1].position, &out.position, speed,
+                    &out.angle, previousSpeed, previousAngle, t);
             }
             break;
         }

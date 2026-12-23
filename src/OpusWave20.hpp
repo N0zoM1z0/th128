@@ -74,9 +74,7 @@ struct Ow20CurveState : EnemyLaserCurvePacket {
     }
     void ClearBorrowedIntervals() { unknown34C = 0; }
     float InitialTime() const {
-        float time;
-        memcpy(&time, &unknown350, sizeof(time));
-        return time;
+        return initialTime;
     }
 };
 
