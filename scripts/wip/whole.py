@@ -335,8 +335,9 @@ class Image:
                         where = self.addresses.get(self.start.get(where), where)
                     text = f'{branch.group(1)} {where:#x}'
             else:
+                # The all-source image ends above 0x00AA0000, past the target's.
                 text = re.sub(r'0x[0-9a-f]{6,8}\b',
-                              lambda m: 'A' if 0x400000 <= int(m.group(0), 16) < 0x800000 else m.group(0), text)
+                              lambda m: 'A' if 0x400000 <= int(m.group(0), 16) < 0xb00000 else m.group(0), text)
             lines.append(text)
         return lines + tail
 
