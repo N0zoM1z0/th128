@@ -75,6 +75,18 @@ static __forceinline void DrawEndingLine(EndingScriptView &state, AnmId &slot)
     const AnmId drawn = slot;
     g_AnmManager->StopVmById(drawn, 2);
 }
+static __forceinline void DrawCurrentEndingLine(EndingScriptView &state)
+{
+    const AnmId id = state.textVms[state.line];
+    AnmVm *resolved = g_AnmManager->GetVmById(id);
+    if (resolved == NULL)
+        state.textVms[state.line].id = 0;
+    AnmTextVmView *vm = reinterpret_cast<AnmTextVmView *>(resolved);
+    const char *message = Tw1DecryptString(Payload(state.instruction));
+    vm->DrawTextAt(state.color, 0, 4, 0, 0, message);
+    const AnmId drawn = state.textVms[state.line];
+    g_AnmManager->StopVmById(drawn, 2);
+}
 
 int __stdcall AdvanceEndingScript(EndingScriptState *context) {
     EndingScriptView *state = reinterpret_cast<EndingScriptView *>(context);
@@ -93,7 +105,7 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
                 DrawEndingLine(*state, state->textVms[0]);
                 ++state->line;
             } else {
-                DrawEndingLine(*state, state->textVms[state->line]);
+                DrawCurrentEndingLine(*state);
                 if (++state->line >= 5) state->line = 0;
             }
             break;
