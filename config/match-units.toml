@@ -43874,7 +43874,6 @@ linkages = [
 ]
 
 [units.title-key-config]
-frontier = true # 880/880B; all calls, receivers and copies agree; the third callee-saved push is not shrink-wrapped past the switch bound
 artifact_kind = "linked-pe"
 source = "src/TitleKeyConfig.cpp"
 inputs = ["src/InputBatch1.hpp", "src/TitleBatch1.hpp"]

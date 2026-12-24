@@ -1318,6 +1318,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00446950,th128::UpdateTitleMode3,864,exact,100.00,title-options-menu,"Cold VC10 RTM /GL linked-PE comparison; complete 864B primary contribution, owned jump tables and all linked fields replayed with zero differences."
 0x00446CB0,th128::UpdateTitleOptionLabels,3816,exact,100.00,title-option-labels,"Cold pinned VC10 RTM /GL with the real option and key menu callers; complete 3816-byte primary PDB contribution, all 50 linked fields, zero differences."
 0x00447BA0,Tb1UpdateOptionsVolume,3712,exact,100.00,tb1-update-options-volume,linked-pe VC10 /GL exact 3712B
+0x00448A20,th128::UpdateTitleMode4,880,exact,100.00,title-key-config,"Canonical linked VC10 comparison: 880 bytes and all relocations, zero differences (2026-12-24)."
 0x00448D90,th128::Tc1UpdateDigitSprites,2394,exact,100.00,tc1-update-digit-sprites,exact linked VC10 /GL match in TwoCallBatch1 (2394B)
 0x004496F0,CblSwapKey,199,exact,100.00,cbl-swap-key,compare-linked-function.py --unit cbl-swap-key
 0x004497C0,th128::UpdateTitleKeyLabels,1308,exact,100.00,title-key-labels,"Cold pinned VC10 RTM /GL with the real option and key menu callers; complete 1308-byte primary PDB contribution, all 18 linked fields, zero differences."

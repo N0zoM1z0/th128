@@ -137,11 +137,11 @@ int UpdateTitleMode4(TitleFrameView *owner)
                 g_SoundManager.PlaySfx(9);
                 g_AnmManager->StopVmById(title->keys, 6);
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             case 5:
                 LoadEditKeys(title);
                 g_SoundManager.PlaySfx(7);
-                return 1;
+                break;
             }
         }
         break;
