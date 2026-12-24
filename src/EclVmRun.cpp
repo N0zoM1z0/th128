@@ -48,17 +48,19 @@ __forceinline int EclRunStack::Push(const void *val, char typeTag) {
 }
 
 int EclRunStack::Pop(void *outVal, char expectedType) {
+    int *out = (int *)outVal;
     if (sp - 4 < 0) {
         return -1;
     }
     sp -= 4;
-    *(int *)outVal = *(int *)&data[sp];
+    *out = *(int *)&data[sp];
     if (expectedType != 0) {
         sp -= 4;
-        switch (data[sp]) {
+        char tag = data[sp];
+        switch (tag) {
         case 'f':
             if (expectedType == 'i') {
-                *(int *)outVal = (int)(*(float *)outVal);
+                *out = (int)(*(float *)outVal);
             }
             break;
         case 'i':

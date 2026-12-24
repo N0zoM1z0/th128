@@ -42141,3 +42141,70 @@ Same compiler. When only the order of two `fld`/`fadd` or `fmul` operands
 differs, two source changes have flipped it: redundant parentheses around the
 sum or product (ANM view corners), and naming one operand through a reference
 local such as `const StageFog &target = end;` (stage fog step).
+
+## How VC10 orders commutative operands (2026-12-24)
+
+Applies to the pinned C2 (`cl 16.00.30319.01`), read by disassembling
+`c2.dll` with Microsoft's public symbols and by breakpoints during an LTCG
+link. This explains units that differ only in `[base+index]` or x87 operand
+order.
+
+- `OptLeftWeightTree` and `FactCanonSort` sort the operands of a sum or
+  product by a key at `node+0x10`, highest first. For a symbol the key is a
+  hash of its id (`sym+0x1C`), truncated to 16 bits. Observed keys are
+  `id << 6` for ordinary integer temporaries and
+  `0x8000 | ((id << 6) & 0xFFFF) >> 1` for the inlined receiver pointers, so
+  the order flips as ids wrap at 1,024 or 2,048.
+- Ids are numbered per function, in pages of 32 per symbol kind. Named
+  locals, parameters and expression temporaries of every inlined call all
+  consume them, so ids jump at page boundaries.
+- Consequences that were tested: adding globals, functions or headers to the
+  TU changes nothing; unused uninitialized locals change nothing; the
+  spelling of a small helper that is inlined many times moves every later
+  operand pair in the caller. Look at that helper first.
+- Tail merging compares the encoded operand order, so a wrong order also
+  moves merged `push` tails and changes the function size.
+
+Ids are not a source-tuning target. Do not add locals to rotate them; use the
+mechanism to decide which natural spelling of a shared helper is plausible.
+
+To repeat the measurement, `c2.pdb` for the pinned DLL is available from the
+public Microsoft symbol server under the DLL's own debug GUID. Copies in the
+TH105 and TH123 checkouts belong to another compiler build. Under Wine the
+DLL is relocated, and breakpoints must be set after it is mapped.
+
+### `ecl-run-main` stack helpers
+
+`EclRunContext::Run` (`0x0046E100`) and the standalone `Push` (`0x00470780`)
+pull the source of `Push` in different directions. Diagnostic results, none
+exact for `Run`:
+
+| `Push` payload store | `Pop` | `Run` | Standalone `Push` |
+| --- | --- | --- | --- |
+| `WordTransfer` record | old | 7,485/7,453 B, 347 differ | exact |
+| `WordTransfer` record (committed) | `int *out`, `char tag` locals | 7,453/7,453 B, 273 differ, 1,793 of 1,840 aligned | exact |
+| typed `src`, `word`, `dst` locals | same | 7,453/7,453 B, 39 differ, all aligned | 1 operand order wrong |
+
+In the last row every remaining `Run` difference is `[reg+ebx+8]` versus
+`[ebx+reg+8]`. It is not committed because it breaks the exact `Push`.
+
+A key trace of the standalone `Push` shows why: in the matching build the
+payload index is a named local symbol (id 5) that outranks `this`; in the
+others the compiler substitutes the plain `sp` load, which ranks below it.
+Only a record with both the offset and the word kept that symbol. About forty
+other spellings did not: plain and commuted stores, typed pointers, captured
+cursors, `memcpy`, unions, one-pass loops and inline word helpers. The open
+question is one natural `Push` that keeps the named index out of line and
+the third row's order inside `Run`.
+
+## `SaveReplay` needs its inline helpers (2026-12-24)
+
+`replay-save-file` (`0x00441620`) went from 2,038 B with 287 differing
+instructions to 2,033/2,033 B with 60 of 580. Writing blocks through the
+inlined `FileSystem::WriteStream` body and summing chunks through the
+`PrReplayChunk` accessors at `0x004423C0..0x00442439` also restored plain
+`thiscall` without an address-taken probe. The accessors are emitted right
+after the function in the original, which is a hint that the TU calls them
+inline. The remaining gap is the second stage loop: the original enters it
+through two `jmp`s and reloads the raw pointer at the loop head, the
+candidate reloads it at the latch.

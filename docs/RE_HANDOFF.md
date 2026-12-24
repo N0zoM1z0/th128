@@ -106,11 +106,11 @@ candidate/target bytes.
 
 | Unit | Bytes (cand/target) | Differ / unaligned (of) | Next useful gap |
 | --- | --- | --- | --- |
-| `ecl-run-main` | 7485/7453 | 347 / 49 (1840) | Tail-merge placement of the inlined int/float pushes and one early `fstp`. |
+| `ecl-run-main` | 7453/7453 | 273 / 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
 | `gui-dialog-execute-script` | 6204/6204 | 72 / 72 (1729) | Separate the `0x11` global font-flag lanes from local speaker/effect picks; keep the portrait factory ABI and ranked `IDIV`. |
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
-| `pause-menu-tick` | 3576/3572 | 131 / 52 (1009) | Needs the real `SaveReplay` ABI (`replay-save-file`). |
+| `pause-menu-tick` | 3576/3572 | 131 / 52 (1009) | Re-measure: `SaveReplay` now gets its real ABI in its own link. |
 | `pause-result-game-over` | 3284/3324 | 324 / - (901) | See below. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
 | `pause-result-stage-clear` | 2976/2976 | 169 / - (815) | See below. |
@@ -119,7 +119,7 @@ candidate/target bytes.
 | `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |
 | `app-win-main` | 2380/2444 | 223 / - (655) | |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
-| `replay-save-file` | 2038/2033 | 287 / 159 (580) | LTCG passes `this` in `EDX` and the path in `ECX`; the original is plain `thiscall`. Taking the address restores that for diagnosis only, and the body still differs. |
+| `replay-save-file` | 2033/2033 | 60 / 42 (580) | Plain `thiscall` is restored. The second stage loop must reload the raw pointer at its head, not its latch. |
 | `title-card-history-rows` | 835/851 | 122 / 60 (253) | The original keeps the record array base in `EBX` and spills the record pointer (see the knowledge base). |
 
 `-`: positional count from a diagnostic run earlier on 2026-12-24, not
