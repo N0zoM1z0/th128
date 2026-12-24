@@ -4,7 +4,7 @@
 namespace th128 {
 inline void PlayerOptionOrbitState::PlaceAroundPlayer(float angle, float radius)
 {
-    PlayerOptionOrbitPoint point;
+    PlayerOptionOrbitPoint3 point;
     point.SetPolar(angle, radius);
     position.x = g_PlayerOptionOrbit->position.x - (int)(point.x * -128.0);
     position.y = g_PlayerOptionOrbit->position.y - (int)(point.y * -128.0);
@@ -52,9 +52,9 @@ void PlayerOptionOrbitState::UpdateWrappedOrbit()
     }
     else if (position.x > 204 * 128)
     {
+        needsReset = 1;
         position.x -= 408 * 128;
         wrapFlags |= 1u;
-        needsReset = 1;
     }
     else
     {

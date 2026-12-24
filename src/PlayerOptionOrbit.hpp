@@ -19,6 +19,8 @@ struct PlayerOptionOrbitPoint {
     float x, y;
     void SetPolar(float angle, float radius);
 };
+// Both placement paths reserve a third component for the polar result.
+struct PlayerOptionOrbitPoint3 : PlayerOptionOrbitPoint { float z; };
 struct PlayerOptionOrbitSettings { float angle, radius; };
 struct PlayerOptionOrbitState {
     unsigned char unknown000[0x1C];

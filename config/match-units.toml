@@ -38544,7 +38544,6 @@ linkages = [
 ]
 
 [units.player-option-update-orbit]
-frontier = true # Complete source; stack frame and x87 scheduling remain unresolved
 artifact_kind = "linked-pe"
 source = "src/PlayerOptionOrbit.cpp"
 support_sources = ["probes/player-option-orbit-context.cpp", "src/AngleMath.cpp"]
@@ -38594,7 +38593,6 @@ size = 32
 linkages = []
 
 [units.player-option-update-wrapped-orbit]
-frontier = true # Full 252B owner and ten fields; ordinary bytes still differ
 artifact_kind = "linked-pe"
 source = "src/PlayerOptionOrbit.cpp"
 support_sources = ["probes/player-option-orbit-context.cpp", "src/AngleMath.cpp"]

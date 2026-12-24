@@ -1138,7 +1138,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0043CDD0,th128::PlayerUpdateState::HandleDeath,737,exact,100.00,player-handle-death,"Cold VC10 RTM /GL 737B primary contribution, all 18 address fields and binary32 literal validated, zero differences. .analysis/player-update-g262/death-exact.json"
 0x0043D380,th128::PlayerStageResetState::RebuildOptions,2168,exact,100.00,player-options-rebuild,Cold VC10 RTM /GL primary PDB contribution and all 68 fields including both switch tables; both binary64 128.0 uses verified; zero differences.
 0x0043DC00,th128::UpdateWrappedPlayerOption,8,exact,100.00,player-option-dispatch-wrapped,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
+0x0043DC10,th128::PlayerOptionOrbitState::UpdateWrappedOrbit,252,exact,100.00,player-option-update-wrapped-orbit,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0043DD10,th128::UpdateOrbitingPlayerOption,8,exact,100.00,player-option-dispatch-orbit,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
+0x0043DD20,th128::PlayerOptionOrbitState::UpdateOrbit,495,exact,100.00,player-option-update-orbit,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0043DF10,th128::UpdateFocusedPlayerOption,8,exact,100.00,player-option-dispatch-focus,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0043DF20,th128::PlayerOptionFocusState::UpdateFocus,108,exact,100.00,player-option-update-focus,Canonical VC10 /GL cold full 108B PDB owner and exhaustive three-field replay; zero differences. .analysis/player-option-focus-assignment/canonical-replay.log
 0x0043DF90,BombItemEmitter::Emit,249,exact,100.00,bomb-player-emission,Canonical VC10 /GL cold full 249B PDB owner and exhaustive three-field replay; zero differences. .analysis/bomb-emission-bounded/canonical-emission-result.json
