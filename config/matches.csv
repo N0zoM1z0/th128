@@ -1328,6 +1328,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044B3D0,TaRet1_44B3D0,6,exact,100.00,TaRet1_44B3D0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3E0,th128::DrawTitleMode11,654,exact,100.00,replay-title-list-scan,linked-pe cold replay exact match (654B)
 0x0044B670,th128::TitleMode11Draw,8,exact,100.00,chain-adapter-title-mode11-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
+0x0044C3F0,th128::UpdateTitleMode10,2812,exact,100.00,title-card-history,"Canonical linked VC10 comparison: 2812 bytes and all relocations, zero differences (2026-12-24)."
 0x0044E4D0,th128::AsDrawReplayMenu,950,exact,100.00,as-draw-replay-menu,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0044E890,th128::UpdateTitleMode16,264,exact,100.00,title-help-page,Cold VC10 RTM /GL linked-PE comparison in the real title registration context; complete 264B primary contribution and all 11 fields replayed with zero differences
 0x0044F350,TaSkipLine,59,exact,100.00,TaSkipLine,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

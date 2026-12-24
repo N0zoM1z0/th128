@@ -74,54 +74,67 @@ inline void StopCardMenuVm(AnmId &id) {
     id.id = 0;
 }
 
+__forceinline void StopCardMenuSlot(TitleCardHistory &title, int slot) {
+    g_AnmManager->StopVmById(title.menuIds[slot], 1);
+    title.menuIds[slot].id = 0;
+}
+
 inline AnmVm *FindCardRow(AnmId id) {
-    if (id.id != 0) {
-        AnmManager *manager = g_AnmManager;
-        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
-            if (node->vm->id == id.id)
-                return node->vm;
-        }
-        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
-            if (node->vm->id == id.id)
-                return node->vm;
-        }
+    if (id.id == 0)
+        return 0;
+    AnmManager *manager = g_AnmManager;
+    for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+        if (node->vm->id == id.id)
+            return node->vm;
+    }
+    for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+        if (node->vm->id == id.id)
+            return node->vm;
     }
     return 0;
 }
 }
 
+struct CardHistoryStorageView {
+    unsigned char unknown0000[0x37A0];
+    CardHistoryRecord records[250];
+};
+
 int TitleCardHistory::RefreshRows() {
-    const int difficulty = HistoryFilter(*this);
     int index = 0;
+    const int difficulty = HistoryFilter(*this);
     for (int matches = 0; matches < page.value * 10 - 10; ++index) {
         if (g_CardByteTable[index] == difficulty)
             ++matches;
     }
     shownCount = 0;
     int row = 0;
-    for (; row != 10; ++row, ++index) {
+    for (; row < 10; ++row) {
         while (index < 250 && g_CardByteTable[index] != difficulty)
             ++index;
         if (index >= 250)
             break;
-        const CardHistoryRecord &record = *CardHistory(index);
+        CardHistoryStorageView *const history = static_cast<CardHistoryStorageView *>(g_CardHistoryStorage);
+        const CardHistoryRecord &record = history->records[index];
         AnmId &id = rows[row];
-        if (record.counter08C != 0) {
+        if (history->records[index].counter08C != 0) {
             char name[168];
-            strcpy(name, reinterpret_cast<const char *>(record.nameArea));
+            const char *const source = reinterpret_cast<const char *>(record.nameArea);
+            strcpy(name, source);
             int length = strlen(name);
             if (length < 42) {
-                memset(name + length, ' ', 42 - length);
-                length = 42;
+                const int pad = 42 - length;
+                memset(name + length, ' ', pad);
+                length += pad;
             }
             name[length] = '\0';
-            const COLORREF color = record.counter084 ? 0xFFFF80 :
-                (record.counter080 ? 0xFFFFA0 : 0xDFDFDF);
+            const COLORREF color = history->records[index].counter084 ? 0xFFFF80 :
+                (history->records[index].counter080 ? 0xFFFFA0 : 0xDFDFDF);
             AnmVm *vm = FindCardRow(id);
             if (!vm)
                 id.id = 0;
             reinterpret_cast<AnmTextVmView *>(vm)->DrawTextAtHalfCenter(color, 0, 0, 0,
-                "No.%3d %s %3d/%4d/%4d", index + 1, name, record.counter084,
+                "No.%3d %s %3d/%4d/%4d", ++index, name, record.counter084,
                 record.counter080, record.counter08C);
         } else {
             AnmVm *vm = g_AnmManager->GetVmById(id);
@@ -132,11 +145,11 @@ int TitleCardHistory::RefreshRows() {
                 "No.%3d " "\201H\201H\201H\201H\201H\201H\201H"
                 "\201H\201H\201H\201H\201H\201H\201H"
                 "\201H\201H\201H\201H\201H\201H\201H" " %3d/%4d/%4d",
-                index + 1, record.counter084, record.counter080, record.counter08C);
+                ++index, history->records[index].counter084, history->records[index].counter080, history->records[index].counter08C);
         }
         ++shownCount;
     }
-    for (; row != 10; ++row) {
+    for (; row < 10; ++row) {
         AnmId &id = rows[row];
         AnmVm *vm = FindCardRow(id);
         if (!vm)
@@ -189,8 +202,9 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
             title.menuIds[0x96].id = created.id;
         }
         {
+            AnmId &slot = title.menuIds[0x97];
             const AnmId created = title.menuAnm->CreateVmByScript(0x97, 0, 23, 0);
-            title.menuIds[0x97].id = created.id;
+            slot = created;
         }
         {
             const AnmId created = title.menuAnm->CreateVmByScript(0x98, 0, 23, 0);
@@ -201,8 +215,9 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
             title.menuIds[0x92].id = created.id;
         }
         {
+            AnmId &slot = title.menuIds[0x93];
             const AnmId created = title.menuAnm->CreateVmByScript(0x93, 0, 23, 0);
-            title.menuIds[0x93].id = created.id;
+            slot = created;
         }
         {
             const AnmId created = title.menuAnm->CreateVmByScript(0x94, 0, 23, 0);
@@ -217,7 +232,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
     case 1:
         if (title.timer.current > 6) {
             manager->SetSubStateAndResetTimer(2);
-            return 1;
+            break;
         }
         break;
     case 2: {
@@ -261,7 +276,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
         }
         if (category.previous != category.value) {
             g_SoundManager.PlaySfx(10);
-            StopCardMenuVm(title.menuIds[title.category.previous + 0x84]);
+            StopCardMenuSlot(title, title.category.previous + 0x84);
             CreateTitleMenuVm(owner, category.value + 0x84);
             if (category.value == 6) {
                 Ow14StopAndClearTitleVm(menu, title.filter.value + 0x8D);
@@ -271,7 +286,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
                 CreateTitleMenuVm(owner, title.filter.value + 0x8D);
             }
             CountHistoryPages(title);
-            if (page.value > 0)
+            if (title.page.value > 0)
                 title.RefreshRows();
         }
         if (g_Ib1InputStates[0].pressed & 0x80201u) {
@@ -329,7 +344,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
                 memcpy(g_TitleCardKeys, g_TitleCardKeyEdges, sizeof(g_TitleCardKeys));
             }
             if (keyboardMode == 1 || keyboardMode == 2) {
-                for (int i = 0; i != 256; i += 4) {
+                for (int i = 0; i < 256; i += 4) {
                     g_TitleCardKeyEdges[i] = (g_TitleCardPreviousKeys[i] ^ g_TitleCardKeys[i]) & g_TitleCardKeys[i];
                     g_TitleCardKeyEdges[i + 1] = (g_TitleCardPreviousKeys[i + 1] ^ g_TitleCardKeys[i + 1]) & g_TitleCardKeys[i + 1];
                     g_TitleCardKeyEdges[i + 2] = (g_TitleCardPreviousKeys[i + 2] ^ g_TitleCardKeys[i + 2]) & g_TitleCardKeys[i + 2];
@@ -372,8 +387,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
             title.menuIds[0x90].id = 0;
             g_AnmManager->StopVmById(title.menuIds[0x91], 1);
             title.menuIds[0x91].id = 0;
-            g_AnmManager->StopVmById(title.menuIds[category.value + 0x84], 1);
-            title.menuIds[category.value + 0x84].id = 0;
+            StopCardMenuSlot(title, category.value + 0x84);
             g_AnmManager->StopVmById(title.menuIds[0x95], 1);
             title.menuIds[0x95].id = 0;
             g_AnmManager->StopVmById(title.menuIds[0x96], 1);
@@ -392,7 +406,7 @@ int __stdcall UpdateTitleMode10(TitleFrameView *owner) {
             title.menuIds[0x99].id = 0;
             for (int i = 0; i != 10; ++i)
                 g_AnmManager->StopVmById(title.rows[i], 1);
-            return 1;
+            break;
         }
         break;
     }

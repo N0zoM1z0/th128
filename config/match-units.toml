@@ -46234,7 +46234,6 @@ linkages = [
 ]
 
 [units.title-card-history]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleCardHistory.cpp"
 support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/CleanBatchE.cpp", "src/TitleMainMenu.cpp", "src/TitleArchiveHelpers.cpp", "src/OpusWave01.cpp", "src/OpusWave14.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmText.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/MenuCursor.cpp", "src/CardIceHelpers.cpp", "src/Input.cpp"]
