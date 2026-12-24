@@ -23,7 +23,8 @@ StageFog StageFogStep::Step() {
     }
     if (mode == 7) {
         StageFog current = start;
-        result = current + end;
+        const StageFog &target = end;
+        result = current + target;
         start = result;
         return result;
     }
