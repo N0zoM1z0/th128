@@ -76,16 +76,19 @@ void PauseMenuFrame::Open()
     ResetMenuTimer(secondaryTimer);
     g_Ow9Gameplay->flags |= 0x10U;
 
-    const AnmId &frame = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(0x4B);
-    backgroundVm = frame;
-    AnmVm *vm = g_AnmManager->GetVmById(frame);
+    backgroundVm = static_cast<MenuAnmResource *>(g_GuiDialogResource)->CreateMenuVm(0x4B);
+    AnmVm *vm = g_AnmManager->GetVmById(backgroundVm);
     const AnmFileEntry &sprite = *vm->anmFileEntry;
     reinterpret_cast<SpCaptureMgr *>(g_AnmManager)->AllocSlot(vm->resource->fileId,
         sprite.textureIndex, static_cast<int>(sprite.left), static_cast<int>(sprite.top),
         static_cast<int>(sprite.spriteWidth), static_cast<int>(sprite.spriteHeight));
 
     menuResource = static_cast<MenuAnmResource *>(g_GuiStageState->resource);
-    const AnmId &options = menuResource->CreateMenuVm(g_Ow9Gameplay->isReplay ? 0x64 : 0x63);
+    AnmId options;
+    if (g_Ow9Gameplay->isReplay)
+        options = menuResource->CreateMenuVm(0x64);
+    else
+        options = menuResource->CreateMenuVm(0x63);
     menuVm = options;
     g_AnmManager->StopVmById(options, 3);
     GtStopAllSoundBuffers();

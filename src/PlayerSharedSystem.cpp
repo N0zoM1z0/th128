@@ -26,9 +26,22 @@ inline AnmVm *FindShotVm(AnmId id) {
     return 0;
 }
 
+// Polar shots derive their velocity each frame; orbiting shots advance the
+// orbit instead.
+__forceinline void AdvanceShotVelocity(CoreMotionState &motion) {
+    if ((motion.flags & 1u) == 0) {
+        reinterpret_cast<CoreFloat2 *>(&motion.vel)->FromPolar(motion.angle, motion.speed * g_TimeScale);
+        motion.vel.z = 0.0f;
+    } else {
+        motion.radius += motion.radiusVel * g_TimeScale;
+        motion.angle = NormalizeAngle(NormalizeAngle(motion.speed * g_TimeScale + motion.angle));
+    }
+}
+
 inline void RetireShotWithMissingVm(PlayerShotSlot &shot) {
     shot.state = 0;
-    AnmVm *other = g_AnmManager->GetVmById(shot.secondaryVm);
+    const AnmId secondary = shot.secondaryVm;
+    AnmVm *other = g_AnmManager->GetVmById(secondary);
     if (other != 0) {
         other->flags |= 0x20000000u;
         if (other->childNode.previous == 0) {
@@ -53,14 +66,8 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
                 reinterpret_cast<ShotUpdateShot *>(shot));
         }
 
+        AdvanceShotVelocity(shot->motion);
         CoreMotionState &motion = shot->motion;
-        if ((motion.flags & 1u) == 0) {
-            reinterpret_cast<CoreFloat2 *>(&motion.vel)->FromPolar(motion.angle, motion.speed * g_TimeScale);
-            motion.vel.z = 0.0f;
-        } else {
-            motion.radius += motion.radiusVel * g_TimeScale;
-            motion.angle = NormalizeAngle(NormalizeAngle(motion.speed * g_TimeScale + motion.angle));
-        }
         motion.StepPosition();
 
         AnmVm *vm = FindShotVm(shot->primaryVm);
@@ -70,26 +77,26 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
         }
         if (shot->definition->kind != 2) {
             // Normal shot scripts supply one of the four supported view modes.
-            ZunVec3 topLeft, topRight, bottomLeft, bottomRight;
+            ZunVec3 corners[4];
             switch ((vm->flags >> 24) & 0x1Fu) {
             case 0:
-                BuildAnmVmViewCornersMode0(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
+                BuildAnmVmViewCornersMode0(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
                 break;
             case 1:
-                BuildAnmVmViewCornersMode1(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
+                BuildAnmVmViewCornersMode1(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
                 break;
             case 2:
             case 3:
-                BuildAnmVmViewCornersMode23(vm, &topLeft.x, &topRight.x, &bottomLeft.x, &bottomRight.x);
+                BuildAnmVmViewCornersMode23(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
                 break;
             }
             if (shot->age.current >= 10 &&
-                (topLeft.x <= 128.0f || topLeft.x >= 512.0f || topLeft.y <= 16.0f || topLeft.y >= 464.0) &&
-                (topRight.x <= 128.0f || topRight.x >= 512.0f || topRight.y <= 16.0f || topRight.y >= 464.0) &&
-                (bottomLeft.x <= 128.0f || bottomLeft.x >= 512.0f || bottomLeft.y <= 16.0f || bottomLeft.y >= 464.0) &&
-                (bottomRight.x <= 128.0f || bottomRight.x >= 512.0f || bottomRight.y <= 16.0f || bottomRight.y >= 464.0)) {
+                (corners[0].x <= 128.0f || corners[0].x >= 512.0f || corners[0].y <= 16.0f || corners[0].y >= 464.0) &&
+                (corners[1].x <= 128.0f || corners[1].x >= 512.0f || corners[1].y <= 16.0f || corners[1].y >= 464.0) &&
+                (corners[2].x <= 128.0f || corners[2].x >= 512.0f || corners[2].y <= 16.0f || corners[2].y >= 464.0) &&
+                (corners[3].x <= 128.0f || corners[3].x >= 512.0f || corners[3].y <= 16.0f || corners[3].y >= 464.0)) {
                 if (shot->definition->kind != 3 || motion.pos.x <= -224.0 ||
-                    motion.pos.x >= 224.0 || motion.pos.y < -64.0f) {
+                    motion.pos.x >= 224.0 || shot->motion.pos.y < -64.0f) {
                     AnmHelpers::DeleteVmByIdPtr(&shot->primaryVm);
                     shot->state = 0;
                     continue;
@@ -102,27 +109,25 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
         vm->position.z = shot->motion.pos.z;
         if (shot->secondaryVm.id != 0) {
             AnmVm *other = g_AnmManager->GetVmById(shot->secondaryVm);
-            if (other != 0) {
+            if (other == 0) {
+                shot->secondaryVm.id = 0;
+            } else {
                 other->position.x = (float)(motion.pos.x + 128.0 + 192.0);
                 other->position.y = (float)(shot->motion.pos.y + 16.0);
                 other->position.z = shot->motion.pos.z;
-            } else {
-                shot->secondaryVm.id = 0;
             }
         }
         if ((vm->flags & 0x40000000u) != 0) {
-            vm->unknown02C = motion.angle;
+            vm->unknown02C = shot->motion.angle;
             vm->flags |= 4u;
         }
-        ZunTimer &age = shot->age;
-        age.previous = age.current;
-        if (*age.gameSpeed > (double)0.99f && *age.gameSpeed < 1.01f) {
-            ++age.current;
-            age.currentF = (float)(age.currentF + 1.0);
+        shot->age.previous = shot->age.current;
+        if (*shot->age.gameSpeed > (double)0.99f && *shot->age.gameSpeed < 1.01f) {
+            ++shot->age.current;
+            shot->age.currentF = (float)(shot->age.currentF + 1.0);
         } else {
-            const float value = *age.gameSpeed + age.currentF;
-            age.currentF = value;
-            age.current = (int)value;
+            shot->age.currentF += *shot->age.gameSpeed;
+            shot->age.current = (int)shot->age.currentF;
         }
     }
     return 0;
