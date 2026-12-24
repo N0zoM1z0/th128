@@ -42216,7 +42216,7 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 | Unit | Before | After |
 | --- | --- | --- |
 | `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
-| `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 20 of 815 differ |
+| `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 6 of 815 differ |
 | `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,312/3,324 B, 295 of 901 differ |
 
 - Writing a name character through an inline helper that takes the name
@@ -42237,6 +42237,12 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
   the first support object. Either one alone leaves an `/EHsc` frame and a
   stack argument. This refines the 2026-12-22 note about the primary source.
   Relinking existing objects in another order tests this without compiling.
+- Score-name entry repeats the growth code in the letter and space branches
+  and plays one confirm sound after the whole key chain. With `goto` labels
+  for the shared parts, tail merging keeps the wrong copy.
+- Releasing a slot through a reference (`ReplayManagerView *&slot =
+  replaySlots[i]; delete slot; slot = 0;`) restored every name-character
+  operand order in `TickStageClear`.
 
 What is left in `Tick` is two inlined `strcpy` stores (`[eax+edx]` in the
 original). The two pointers are adjacent named symbols, so the order depends

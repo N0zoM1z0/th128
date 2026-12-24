@@ -113,7 +113,7 @@ candidate/target bytes.
 | `pause-menu-tick` | 3572/3572 | 2 / 2 (1009) | Only the two inlined `strcpy` stores: the original has `[eax+edx]`, the candidate `[edx+eax]`. |
 | `pause-result-game-over` | 3312/3324 | 295 / 123 (901) | The original keeps the constant 8 and the zero in `ESI`; score-name growth belongs in the letter branch. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
-| `pause-result-stage-clear` | 2976/2976 | 20 / 11 (815) | Replay list counter in `EBX`, two `strcpy` stores, and score-name growth belongs in the letter branch. |
+| `pause-result-stage-clear` | 2976/2976 | 6 / 6 (815) | The replay list counter belongs in `EBX` (the other two menus use `ESI`), and the first and third inlined `strcpy` stores want `[edx+eax]`. |
 | `player-update-state` | 2808/2896 | 551 / - (725) | |
 | `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
 | `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |

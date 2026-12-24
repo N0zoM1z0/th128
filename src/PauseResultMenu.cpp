@@ -221,7 +221,8 @@ void PauseResultMenu::TickGameOver()
             while (length > 0 && replayName.text[length - 1] == ' ')
                 --length;
             nameLength = length;
-            goto ConfirmName;
+            g_SoundManager.PlaySfx(7);
+            break;
         }
         if (g_PauseInputPressed & kCancel) {
             state = 0xF;
@@ -312,32 +313,35 @@ void PauseResultMenu::TickGameOver()
                 if (key < 0x58) {
                     if (nameLength < 8) {
                         SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
-                        goto GrowScoreName;
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                     }
-                    SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
-                    goto ConfirmName;
                 } else if (key == 0x58) {
                     if (nameLength < 8) {
                         SetNameChar(replayName, nameLength, ' ');
-                        goto GrowScoreName;
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        SetNameChar(replayName, nameLength - 1, ' ');
                     }
-                    SetNameChar(replayName, nameLength - 1, ' ');
-                    goto ConfirmName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
                     --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
-                    goto ConfirmName;
-                }
-                if (key == 0x5A) {
+                    SetNameChar(replayName, nameLength, ' ');
+                } else if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
                     entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
                     strcpy(entry, replayName.text);
                     strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
-                } else {
-                    goto ConfirmName;
+                    goto OpenResultMenu;
                 }
+                g_SoundManager.PlaySfx(7);
+                break;
             }
             goto OpenResultMenu;
         }
@@ -413,13 +417,6 @@ void PauseResultMenu::TickGameOver()
     }
     return;
 
-GrowScoreName:
-    ++nameLength;
-    if (nameLength >= 8)
-        reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-ConfirmName:
-    g_SoundManager.PlaySfx(7);
-    return;
 
 OpenResultMenu:
     menuVm = menuResource->CreateMenuVm(0x6D);
@@ -476,9 +473,7 @@ void PauseResultMenu::TickStageClear()
         if (Direction(0x10)) choice.Move(-1);
         if (Direction(0x20)) choice.Move(1);
         if (choice.previous != choice.value) {
-            short interrupt = static_cast<short>(choice.value);
-            interrupt += 7;
-            g_AnmManager->StopVmById(menuVm, interrupt);
+            g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
             g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
@@ -528,11 +523,14 @@ void PauseResultMenu::TickStageClear()
     case 0x19:
         if (stateTimer.current < 10)
             break;
-        cursor.previous = cursor.value;
-        if (Direction(0x10)) cursor.Move(-1);
-        if (Direction(0x20)) cursor.Move(1);
-        if (cursor.previous != cursor.value)
-            g_SoundManager.PlaySfx(10);
+        {
+            MenuCursor &choice = cursor;
+            choice.previous = choice.value;
+            if (Direction(0x10)) choice.Move(-1);
+            if (Direction(0x20)) choice.Move(1);
+            if (choice.previous != choice.value)
+                g_SoundManager.PlaySfx(10);
+        }
         if (g_PauseInputPressed & kConfirm) {
             state = 0x1A;
             SetUpdateTimerCurrent(&stateTimer, 0);
@@ -551,7 +549,8 @@ void PauseResultMenu::TickStageClear()
             while (length > 0 && replayName.text[length - 1] == ' ')
                 --length;
             nameLength = length;
-            goto ConfirmStageClearName;
+            g_SoundManager.PlaySfx(7);
+            break;
         }
         if (g_PauseInputPressed & kCancel) {
             state = 0x18;
@@ -562,8 +561,9 @@ void PauseResultMenu::TickStageClear()
             cursor.wraps = 1;
             g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             for (int i = 0; i < 25; ++i) {
-                delete replaySlots[i];
-                replaySlots[i] = 0;
+                ReplayManagerView *&slot = replaySlots[i];
+                delete slot;
+                slot = 0;
             }
             state = 0x18;
             SetUpdateTimerCurrent(&stateTimer, 0);
@@ -642,32 +642,35 @@ void PauseResultMenu::TickStageClear()
                 if (key < 0x58) {
                     if (nameLength < 8) {
                         SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
-                        goto GrowStageClearScoreName;
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                     }
-                    SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
-                    goto ConfirmStageClearName;
                 } else if (key == 0x58) {
                     if (nameLength < 8) {
                         SetNameChar(replayName, nameLength, ' ');
-                        goto GrowStageClearScoreName;
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                    } else {
+                        SetNameChar(replayName, nameLength - 1, ' ');
                     }
-                    SetNameChar(replayName, nameLength - 1, ' ');
-                    goto ConfirmStageClearName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
                     --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
-                    goto ConfirmStageClearName;
-                }
-                if (key == 0x5A) {
+                    SetNameChar(replayName, nameLength, ' ');
+                } else if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
                     entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
                     strcpy(entry, replayName.text);
                     strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
-                } else {
-                    goto ConfirmStageClearName;
+                    goto OpenStageClearMenu;
                 }
+                g_SoundManager.PlaySfx(7);
+                break;
             }
         } else {
             if ((g_PauseInputPressed & kCancel) == 0)
@@ -681,6 +684,7 @@ void PauseResultMenu::TickStageClear()
                 break;
             }
         }
+    OpenStageClearMenu:
         menuVm = menuResource->CreateMenuVm(0x72);
         AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
         state = 0x18;
@@ -716,13 +720,6 @@ void PauseResultMenu::TickStageClear()
     }
     return;
 
-GrowStageClearScoreName:
-    ++nameLength;
-    if (nameLength >= 8)
-        reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-ConfirmStageClearName:
-    g_SoundManager.PlaySfx(7);
-    return;
 
 RefreshStageClearSelection:
     g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
