@@ -16,8 +16,8 @@ void BindPreparedBulletAnimation(AnmResource *resource, int scriptIndex, AnmVm *
     }
 
     vm->anmScriptIndex = (short)scriptIndex;
-    vm->flags &= ~0xC00U;
     memcpy(&vm->anmFileId, &resource->fileId, sizeof(vm->anmFileId));
+    vm->flags &= ~0xC00U;
     vm->resource = resource;
     vm->stateFlags = (vm->stateFlags & ~0x40U) | 0x80U;
     const unsigned int script = resource->scriptOffsets[scriptIndex];
