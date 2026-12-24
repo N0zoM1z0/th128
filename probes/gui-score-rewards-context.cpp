@@ -13,7 +13,7 @@ extern "C" unsigned int __stdcall GuiScoreRewardsProbe(
     int initialState, unsigned int flags) {
     state->AddLife();
     state->AddLifePieces(value);
-    popup->Show(kind, value);
+    popup->Show(kind, kind, value);
     g_SoundManager.PlaySfx(sound);
     AnmId created = resource->CreateVmByScript(script, position, initialState, flags);
     return created.id;

@@ -233,19 +233,19 @@ void CardInfActions::Finish()
         g_SoundManager.PlaySfx(0x30);
         if ((card->flags & 4U) != 0)
         {
-            g_PopupNotifications->Show(7, card->bonus);
+            g_PopupNotifications->Show(7, 7, card->bonus);
             history = CardHistory(card->unknown078);
             if (history->counter084 < 99999)
                 ++history->counter084;
         }
         else
-            g_PopupNotifications->Show(8, card->bonus);
+            g_PopupNotifications->Show(8, 8, card->bonus);
         g_Score += card->bonus / 10;
         if (g_Score >= 1000000000)
             g_Score = 999999999;
     }
     else
-        g_PopupNotifications->Show(9, 0);
+        g_PopupNotifications->Show(9, 9, 0);
 }
 
 void __stdcall CardInfActions::AddScore(int amount)

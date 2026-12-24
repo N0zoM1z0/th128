@@ -32,6 +32,21 @@ void FrameThreadState::EnableChains() {
         drawElement->flags |= 2u;
 }
 
+// Sets the opening power and keeps it inside the configured range.
+static __forceinline void SetStartupPower(int power) {
+    g_StartupGame.power = power;
+    if (g_StartupGame.powerMinimum < g_StartupGame.power)
+        g_StartupGame.power = g_StartupGame.powerMinimum;
+    else if (g_StartupGame.powerMaximum > g_StartupGame.power)
+        g_StartupGame.power = g_StartupGame.powerMaximum;
+}
+
+static __forceinline void SetVmFrame2(AnmVm *vm, short frame) {
+    if (vm->stopCallback != NULL)
+        vm->stopCallback(vm, frame);
+    vm->currentFrame = frame;
+}
+
 int RunGameThreadStartup() {
     FrameThreadState *frame = g_FrameThread;
     frame->flags |= 4u;
@@ -43,29 +58,18 @@ int RunGameThreadStartup() {
     if (g_StartupMode == 0)
         Sleep(60);
     {
-        AnmVm *vm = g_StartupVm;
-        if (vm->stopCallback != NULL)
-            vm->stopCallback(vm, 2);
-        vm->currentFrame = 2;
+        SetVmFrame2(g_StartupVm, 2);
         g_StartupVm->Update();
     }
     g_TimeScale = 1.0f;
     g_StartupGame.elapsedFrames = 0;
     g_StartupGame.stageFrames = 0;
     g_StartupGame.field0AC = 10000;
-    if (g_StartupMode == 0) {
-        int best = g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank].highScore;
-        g_StartupGame.highScore = g_StartupGame.score;
-        if (g_StartupGame.score <= best)
-            g_StartupGame.highScore = best;
-        if (g_FrameThread->replayMode == 0)
-            g_StartupReplay->header->route = g_StartupGame.route;
-    } else {
+    if (g_StartupMode != 0) {
         if (g_StartupGame.stage == 16)
             g_StartupGame.rank = 4;
-        StartupScoreRank *record = &g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank];
-        g_StartupGame.highScore = record->highScore;
-        g_StartupGame.metadata06C = record->metadata;
+        g_StartupGame.highScore = g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank].highScore;
+        g_StartupGame.metadata06C = g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank].metadata;
         if ((g_StartupGame.flags & 8u) == 0)
             g_StartupGame.metadata068 = 0;
         g_StartupGame.field080 = 0;
@@ -94,24 +98,26 @@ int RunGameThreadStartup() {
             goto failed;
         if (g_StartupGame.stage == 1 || g_StartupGame.stage == 6 ||
             g_StartupGame.stage == 11 || g_StartupGame.stage == 16)
-            g_StartupGame.power = 0;
-        else if ((g_StartupGame.flags & 8u) != 0)
-            g_StartupGame.power = 400;
+            SetStartupPower(0);
+        else if ((g_StartupGame.flags & 8u) == 0)
+            SetStartupPower(200);
         else
-            g_StartupGame.power = 200;
-        if (g_StartupGame.powerMinimum < g_StartupGame.power)
-            g_StartupGame.power = g_StartupGame.powerMinimum;
-        else if (g_StartupGame.powerMaximum > g_StartupGame.power)
-            g_StartupGame.power = g_StartupGame.powerMaximum;
+            SetStartupPower(400);
         g_PlayerStageReset->RebuildOptions();
         g_StartupGame.flags &= ~4u;
         if (frame->replayMode == 0) {
-            int *plays = &g_StartupScores[g_StartupGame.route].plays;
-            if (*plays < 99999)
-                ++*plays;
+            if (g_StartupScores[g_StartupGame.route].plays < 99999)
+                ++g_StartupScores[g_StartupGame.route].plays;
         }
         g_StartupGame.powerDelta = (g_StartupGame.flags & 8u) != 0 ? -512 : 0;
         g_StartupGame.extendIndex = 0;
+    } else {
+        int best = g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank].highScore;
+        g_StartupGame.highScore = g_StartupGame.score;
+        if (g_StartupGame.score <= best)
+            g_StartupGame.highScore = best;
+        if (g_FrameThread->replayMode == 0)
+            g_StartupReplay->header->route = g_StartupGame.route;
     }
     if (!g_StartupGame.timer.initialized) {
         g_StartupGame.timer.initialized = 1;

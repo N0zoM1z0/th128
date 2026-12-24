@@ -15,7 +15,7 @@ extern "C" unsigned int __stdcall GuiScoreDisplayProbe(
     th128::UpdateGuiScoreDisplay();
     state->AddLife();
     state->AddLifePieces(value);
-    popup->Show(kind, value);
+    popup->Show(kind, kind, value);
     g_SoundManager.PlaySfx(sound);
     AnmId created = resource->CreateVmByScript(script, position, initialState, flags);
     return created.id;

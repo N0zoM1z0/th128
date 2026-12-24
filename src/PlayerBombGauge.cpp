@@ -14,7 +14,7 @@ void __stdcall AdjustPlayerBombGauge(int amount)
     }
     if (current / 10000 > previous / 10000) {
         g_SoundManager.PlaySfx(72);
-        g_PopupNotifications->Show(2, 0);
+        g_PopupNotifications->Show(2, 2, 0);
         ZcGuiUpdateMeterAnms(reinterpret_cast<ZcGui *>(g_PopupNotifications));
         return;
     }

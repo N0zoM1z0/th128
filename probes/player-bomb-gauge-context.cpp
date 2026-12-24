@@ -6,5 +6,5 @@ extern "C" void __stdcall PlayerBombGaugeProbe(PopupNotifications *popup, int ki
 {
     *function = &th128::AdjustPlayerBombGauge;
     g_SoundManager.PlaySfx(kind);
-    popup->Show(kind, value);
+    popup->Show(kind, kind, value);
 }

@@ -2,98 +2,26 @@
 #include "CardActivityViews.hpp"
 #include "AnmHelpers.hpp"
 
-void PopupNotifications::Show(int kind, int value)
+// Creating through a named local makes the caller read the returned id from its
+// stack slot, as the target does at every site.
+static __forceinline void CreateInto(AnmId &slot, AnmResource *source, int script)
 {
-    switch (kind)
-    {
-    case 0:
-    {
-        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
-        primaryLabel = resource->CreateVmByScript(0x2D, 0, 23, 0);
-        int remaining = value;
-        int started = 0;
-        int divisor = 10000000;
-        for (int i = 0; i < 8; ++i)
-        {
-            AnmHelpers::DeleteVmByIdPtr(&digits[i]);
-            digits[i] = CardAsciiResource()->CreateVmByScript(i + 9, 0, 23, 0);
-            const int digit = remaining / divisor;
-            const int rest = remaining % divisor;
-            if (digit != 0)
-                started = 1;
-            AnmVm *vm = g_AnmManager->GetVmById(digits[i]);
-            if (vm != 0)
-                vm->BindAnmFile(vm->resource, digit + 0xF3);
-            if (started == 0)
-                AnmHelpers::ClearVisibleBitByIdPtr(&digits[i]);
-            else
-                AnmHelpers::SetVisibleBitByIdPtr(&digits[i]);
-            remaining = rest;
-            divisor /= 10;
-        }
-        goto separators;
-    }
-    case 1:
-        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
-        primaryLabel = resource->CreateVmByScript(0x2E, 0, 23, 0);
-        goto marker;
-    case 2:
-        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
-        secondaryLabel = resource->CreateVmByScript(0x2F, 0, 23, 0);
-        return;
-    case 3:
-        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
-        secondaryLabel = resource->CreateVmByScript(0x30, 0, 23, 0);
-        return;
-    case 4:
-        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
-        secondaryLabel = resource->CreateVmByScript(0x31, 0, 23, 0);
-        return;
-    case 5:
-        return;
-    case 6:
-        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
-        primaryLabel = resource->CreateVmByScript(0x32, 0, 23, 0);
-        return;
-    case 7:
-    case 8:
-    {
-        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
-        primaryLabel = resource->CreateVmByScript((kind != 7) + 0xAA, 0, 23, 0);
-        int remaining = value;
-        int started = 0;
-        int divisor = 10000000;
-        for (int i = 0; i < 8; ++i)
-        {
-            AnmHelpers::DeleteVmByIdPtr(&digits[i]);
-            digits[i] = CardAsciiResource()->CreateVmByScript(i + 9, 0, 23, 0);
-            const int digit = remaining / divisor;
-            remaining %= divisor;
-            if (digit != 0)
-                started = 1;
-            AnmVm *vm = g_AnmManager->GetVmById(digits[i]);
-            if (vm != 0)
-                vm->BindAnmFile(vm->resource, digit + 0xF3);
-            if (started == 0)
-                AnmHelpers::ClearVisibleBitByIdPtr(&digits[i]);
-            else
-                AnmHelpers::SetVisibleBitByIdPtr(&digits[i]);
-            divisor /= 10;
-        }
-        goto separators;
-    }
-    case 9:
-        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
-        primaryLabel = resource->CreateVmByScript(0xAC, 0, 23, 0);
-        goto marker;
-    }
-    return;
+    const AnmId id = source->CreateVmByScript(script, 0, 23, 0);
+    slot = id;
+}
 
-separators:
+__forceinline void PopupNotifications::ShowMarker()
+{
+    markerActive = 1;
+    CreateInto(this->marker, resource, 0x50);
+}
+
+__forceinline void PopupNotifications::ShowSeparators(int value)
+{
     AnmHelpers::DeleteVmByIdPtr(&millionSeparator);
     if (value >= 1000000)
     {
-        millionSeparator = CardAsciiResource()->CreateVmByScript(17, 0, 23, 0);
+        CreateInto(millionSeparator, CardAsciiResource(), 17);
         AnmVm *vm = g_AnmManager->GetVmById(millionSeparator);
         if (vm != 0)
             vm->BindAnmFile(vm->resource, 0xFD);
@@ -101,12 +29,86 @@ separators:
     AnmHelpers::DeleteVmByIdPtr(&thousandSeparator);
     if (value >= 1000)
     {
-        thousandSeparator = CardAsciiResource()->CreateVmByScript(18, 0, 23, 0);
+        CreateInto(thousandSeparator, CardAsciiResource(), 18);
         AnmVm *vm = g_AnmManager->GetVmById(thousandSeparator);
         if (vm != 0)
             vm->BindAnmFile(vm->resource, 0xFD);
     }
-marker:
-    markerActive = 1;
-    this->marker = resource->CreateVmByScript(0x50, 0, 23, 0);
+}
+
+__forceinline void PopupNotifications::ShowDigits(int value)
+{
+    int remaining = value;
+    int started = 0;
+    int divisor = 10000000;
+    for (int i = 0; i < 8; ++i)
+    {
+        AnmHelpers::DeleteVmByIdPtr(&digits[i]);
+        CreateInto(digits[i], CardAsciiResource(), i + 9);
+        const int digit = remaining / divisor;
+        const int rest = remaining % divisor;
+        if (digit != 0)
+            started = 1;
+        AnmVm *vm = g_AnmManager->GetVmById(digits[i]);
+        if (vm != 0)
+            vm->BindAnmFile(vm->resource, digit + 0xF3);
+        if (started == 0)
+            AnmHelpers::ClearVisibleBitByIdPtr(&digits[i]);
+        else
+            AnmHelpers::SetVisibleBitByIdPtr(&digits[i]);
+        remaining = rest;
+        divisor /= 10;
+    }
+}
+
+void PopupNotifications::Show(int type, int kind, int value)
+{
+    switch (type)
+    {
+    case 0:
+        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
+        CreateInto(primaryLabel, resource, 0x2D);
+        ShowDigits(value);
+        ShowSeparators(value);
+        ShowMarker();
+        return;
+    case 1:
+        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
+        CreateInto(primaryLabel, resource, 0x2E);
+        ShowMarker();
+        return;
+    case 2:
+        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
+        CreateInto(secondaryLabel, resource, 0x2F);
+        return;
+    case 3:
+        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
+        CreateInto(secondaryLabel, resource, 0x30);
+        return;
+    case 4:
+        AnmHelpers::DeleteVmByIdPtr(&secondaryLabel);
+        CreateInto(secondaryLabel, resource, 0x31);
+        return;
+    case 5:
+        return;
+    case 6:
+        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
+        CreateInto(primaryLabel, resource, 0x32);
+        return;
+    case 7:
+    case 8:
+        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
+        CreateInto(primaryLabel, resource, (kind != 7) + 0xAA);
+        ShowDigits(value);
+        ShowSeparators(value);
+        ShowMarker();
+        return;
+    case 9:
+        AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
+        CreateInto(primaryLabel, resource, 0xAC);
+        ShowMarker();
+        return;
+    default:
+        __assume(0);
+    }
 }

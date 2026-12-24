@@ -26,7 +26,7 @@ void UpdateGuiScoreDisplay() {
         g_GuiRewardState.field06C = g_GuiRewardState.field068;
         g_GuiRewardState.flags |= 4u;
         if ((g_GuiRewardState.flags & 4u) == 0)
-            reinterpret_cast<PopupNotifications *>(gui)->Show(3, 0);
+            reinterpret_cast<PopupNotifications *>(gui)->Show(3, 3, 0);
     }
     if ((gui->flags & 0x10u) != 0)
         return;

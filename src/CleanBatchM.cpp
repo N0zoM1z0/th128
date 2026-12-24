@@ -36,7 +36,7 @@ void __stdcall CbmAddPower(int delta) {
     g_CbmPower = cur;
     if (cur / 10000 > old / 10000) {
         g_SoundManager.PlaySfx(0x12);
-        g_PopupNotifications->Show(4, 0);
+        g_PopupNotifications->Show(4, 4, 0);
     }
     if (g_CbmPower > 100000) {
         g_CbmPower = 100000;

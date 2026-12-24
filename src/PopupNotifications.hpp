@@ -20,7 +20,12 @@ struct PopupNotifications
     unsigned char unknown58DC[0x158];
     AnmResource *resource;             // +0x5A34
 
-    void Show(int kind, int value);
+    // The target takes `type` (the switch selector) in EAX and `kind` on the
+    // stack; every caller passes the same number for both.
+    void Show(int type, int kind, int value);
+    void ShowSeparators(int value);
+    void ShowMarker();
+    void ShowDigits(int value);
 };
 
 typedef char PopupDigitsOffset[(offsetof(PopupNotifications, digits) == 0x5860) ? 1 : -1];
