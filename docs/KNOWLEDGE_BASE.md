@@ -42217,7 +42217,7 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 | --- | --- | --- |
 | `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
 | `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 6 of 815 differ |
-| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 215 of 901 differ |
+| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 16 of 901 differ |
 
 - Writing a name character through an inline helper that takes the name
   object, instead of `replayName.text[i] = c`, gives the original
@@ -42243,6 +42243,11 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 - Repeat the menu-opening tail in each case instead of sharing it with
   `goto`. A shared label keeps `&menuVm` in a register across blocks; with
   copies, tail merging gives the original layout.
+- Every menu input block works on `MenuCursor &choice = cursor;`. Using it in
+  the replay-slot case of `TickGameOver` as well moved the shared constant 8
+  into `ESI` for the whole function, 170 differing instructions at once.
+- The continue path repeats `Ow9PauseMenu::Resume` with direct member and
+  global accesses; locals for the time scale and the GUI pointer change it.
 - Releasing a slot through a reference (`ReplayManagerView *&slot =
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.

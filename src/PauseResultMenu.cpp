@@ -202,11 +202,14 @@ void PauseResultMenu::TickGameOver()
     case 0x11:
         if (stateTimer.current < 10)
             break;
-        cursor.previous = cursor.value;
-        if (Direction(0x10)) cursor.Move(-1);
-        if (Direction(0x20)) cursor.Move(1);
-        if (cursor.previous != cursor.value)
-            g_SoundManager.PlaySfx(10);
+        {
+            MenuCursor &choice = cursor;
+            choice.previous = choice.value;
+            if (Direction(0x10)) choice.Move(-1);
+            if (Direction(0x20)) choice.Move(1);
+            if (choice.previous != choice.value)
+                g_SoundManager.PlaySfx(10);
+        }
         if (g_PauseInputPressed & kConfirm) {
             state = 0x12;
             SetUpdateTimerCurrent(&stateTimer, 0);
@@ -237,8 +240,9 @@ void PauseResultMenu::TickGameOver()
             cursor.wraps = 1;
             g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             for (int i = 0; i < 25; ++i) {
-                delete replaySlots[i];
-                replaySlots[i] = 0;
+                ReplayManagerView *&slot = replaySlots[i];
+                delete slot;
+                slot = 0;
             }
             state = 0xF;
             SetUpdateTimerCurrent(&stateTimer, 0);
@@ -392,11 +396,9 @@ void PauseResultMenu::TickGameOver()
                 g_Ow9Gameplay->flags &= ~0x10U;
                 SpResumeAllSoundBuffers();
                 Ow8BgmUnpause();
-                const float scale = savedTimeScale;
-                Ow9Gui *gui = g_Ow9Gui;
-                g_Ow9TimeScale = scale;
-                if (gui->panel != 0)
-                    Oc1ShowGuiAnms(gui->panel);
+                g_Ow9TimeScale = savedTimeScale;
+                if (g_Ow9Gui->panel != 0)
+                    Oc1ShowGuiAnms(g_Ow9Gui->panel);
                 g_Ow9InputMode = savedInputMode;
                 state = 0;
                 break;

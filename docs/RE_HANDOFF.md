@@ -111,7 +111,7 @@ candidate/target bytes.
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-menu-tick` | 3572/3572 | 2 / 2 (1009) | Only the two inlined `strcpy` stores: the original has `[eax+edx]`, the candidate `[edx+eax]`. |
-| `pause-result-game-over` | 3324/3324 | 215 / 70 (901) | One cause explains most of it: the original hoists the constant 8 (switch range and name length) into `ESI` before the switch. |
+| `pause-result-game-over` | 3324/3324 | 16 / 15 (901) | Fourteen `[base+index]` operand orders and one store scheduled late in the continue path. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
 | `pause-result-stage-clear` | 2976/2976 | 6 / 6 (815) | The replay list counter belongs in `EBX` (the other two menus use `ESI`), and the first and third inlined `strcpy` stores want `[edx+eax]`. |
 | `player-update-state` | 2808/2896 | 551 / - (725) | |
