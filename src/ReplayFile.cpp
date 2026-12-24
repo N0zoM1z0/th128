@@ -85,21 +85,32 @@ __forceinline void CloseReplayStream()
     g_Supervisor.LeaveCriticalSection(2);
 }
 
-__forceinline void WriteReplayBlock(const void *data, DWORD size, DWORD &written)
+// Inlined FileSystem::WriteStream (0x0046A160) body.
+__forceinline int WriteReplayBlock(const void *data, unsigned int size)
 {
-    if (g_StreamFileHandle != INVALID_HANDLE_VALUE) {
-        WriteFile(g_StreamFileHandle, data, size, &written, NULL);
-        if (written != size)
-            CloseReplayStream();
+    if (g_StreamFileHandle == INVALID_HANDLE_VALUE)
+        return -1;
+    DWORD written;
+    WriteFile(g_StreamFileHandle, data, size, &written, NULL);
+    if (size != written) {
+        CloseReplayStream();
+        return -2;
     }
+    return 0;
 }
 
-__forceinline int UserChunkSize(const ReplayUserChunk *chunk, const char *end)
+// Same bodies as the PrReplayChunk accessors at 0x004423C0..0x00442439.
+inline int ChunkInputCount(PrReplayChunk *chunk) { return (int)(chunk->inputPtr1518 - chunk->inputs); }
+inline int ChunkInputBytes(PrReplayChunk *chunk) { return (int)((chunk->inputPtr1518 - chunk->inputs) * 6); }
+inline int ChunkFpsBytes(PrReplayChunk *chunk) { return (int)(chunk->fpsPtr18A0 - chunk->fpsBytes151C); }
+inline int ChunkTotalBytes(PrReplayChunk *chunk) { return (int)((chunk->inputPtr1518 - chunk->inputs) * 6 + (chunk->fpsPtr18A0 - chunk->fpsBytes151C)); }
+inline int ChunkPush(PrReplayChunk *chunk, unsigned short a, unsigned short b, unsigned short c)
 {
-    int size = end + 1 - reinterpret_cast<const char *>(chunk);
-    if (size % 4 != 0)
-        size += 4 - size % 4;
-    return size;
+    chunk->inputPtr1518->a = a;
+    chunk->inputPtr1518->b = b;
+    chunk->inputPtr1518->c = c;
+    ++chunk->inputPtr1518;
+    return (chunk->inputPtr1518 - chunk->inputs) >= 900;
 }
 } // namespace
 
@@ -116,11 +127,7 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
 
     if ((replay->flags & 1) == 0 && finishStage != 0) {
         PrReplayChunk *chunk = static_cast<PrReplayChunk *>(replay->activeChunk->owner);
-        chunk->inputPtr1518->a = 0xFFFF;
-        chunk->inputPtr1518->b = 0xFFFF;
-        chunk->inputPtr1518->c = 0xFFFF;
-        ++chunk->inputPtr1518;
-        if (chunk->inputPtr1518 - chunk->inputs >= 900)
+        if (ChunkPush(chunk, 0xFFFF, 0xFFFF, 0xFFFF))
             replay->activeChunk = reinterpret_cast<PrReplayChunkNode *>(
                 reinterpret_cast<CbbReplayMgr *>(replay)->AllocStageBlock(replay->stage));
     }
@@ -139,14 +146,10 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
             replay->stages[i]->dataSize = 0;
         totalSize += sizeof(RibStageHeader);
         for (PrReplayChunkNode *node = replay->stageChunks[i].next; node; node = node->next) {
-            PrReplayChunk *chunk = static_cast<PrReplayChunk *>(node->owner);
-            totalSize += (chunk->inputPtr1518 - chunk->inputs) * sizeof(PrReplayInput)
-                + (chunk->fpsPtr18A0 - chunk->fpsBytes151C);
+            totalSize += ChunkTotalBytes(static_cast<PrReplayChunk *>(node->owner));
             if ((replay->flags & 1) == 0) {
-                replay->stages[i]->dataSize += (chunk->inputPtr1518 - chunk->inputs) * sizeof(PrReplayInput)
-                    + (chunk->fpsPtr18A0 - chunk->fpsBytes151C);
-                chunk = static_cast<PrReplayChunk *>(node->owner);
-                replay->stages[i]->frameCount += chunk->inputPtr1518 - chunk->inputs;
+                replay->stages[i]->dataSize += ChunkTotalBytes(static_cast<PrReplayChunk *>(node->owner));
+                replay->stages[i]->frameCount += ChunkInputCount(static_cast<PrReplayChunk *>(node->owner));
             }
         }
         ++stageCount;
@@ -166,13 +169,13 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
         offset += sizeof(RibStageHeader);
         for (PrReplayChunkNode *node = replay->stageChunks[i].next; node; node = node->next) {
             PrReplayChunk *chunk = static_cast<PrReplayChunk *>(node->owner);
-            memcpy(raw + offset, chunk->inputs, (chunk->inputPtr1518 - chunk->inputs) * sizeof(PrReplayInput));
-            offset += (chunk->inputPtr1518 - chunk->inputs) * sizeof(PrReplayInput);
+            memcpy(raw + offset, chunk->inputs, ChunkInputBytes(chunk));
+            offset += ChunkInputBytes(chunk);
         }
         for (PrReplayChunkNode *node = replay->stageChunks[i].next; node; node = node->next) {
             PrReplayChunk *chunk = static_cast<PrReplayChunk *>(node->owner);
-            memcpy(raw + offset, chunk->fpsBytes151C, chunk->fpsPtr18A0 - chunk->fpsBytes151C);
-            offset += chunk->fpsPtr18A0 - chunk->fpsBytes151C;
+            memcpy(raw + offset, chunk->fpsBytes151C, ChunkFpsBytes(chunk));
+            offset += ChunkFpsBytes(chunk);
         }
     }
 
@@ -187,14 +190,8 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
 
     _chdir(g_RswAppDataDir);
     FileSystem::OpenWriteStream(path);
-    if (g_StreamFileHandle != INVALID_HANDLE_VALUE) {
-        DWORD headerWritten;
-        WriteFile(g_StreamFileHandle, replay->fileHeader, sizeof(RibFileHeader), &headerWritten, NULL);
-        if (headerWritten != sizeof(RibFileHeader))
-            CloseReplayStream();
-        DWORD packedWritten;
-        WriteReplayBlock(packed, packedSize, packedWritten);
-    }
+    WriteReplayBlock(replay->fileHeader, sizeof(RibFileHeader));
+    WriteReplayBlock(packed, packedSize);
     if (packed != NULL)
         free(packed);
 
@@ -206,7 +203,7 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
     out += sprintf(out, "\x93\x8c\x95\xfb\x90\xaf\x98@\x91" "D \x83\x8a\x83\x76\x83\x8c\x83" "C\x83t\x83@\x83" "C\x83\x8b\x8f\xee\x95\xf1\r\n");
     out += sprintf(out, "Version %s\r\n", "1.00a");
     out += sprintf(out, "Name %s\r\n", replay->header->name);
-    tm *date = _localtime64(&replay->header->timestamp);
+    tm *date = localtime(&replay->header->timestamp);
     out += sprintf(out, "Date %.2d/%.2d/%.2d %.2d:%.2d\r\n",
                    date->tm_year % 100, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
     out += sprintf(out, "Route %s\r\n", g_ReplayRouteNames[replay->header->route]);
@@ -226,17 +223,22 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
     }
     out += sprintf(out, "Score %d\r\n", replay->header->score);
     out += sprintf(out, "Slow Rate %2.2f\r\n", static_cast<double>(replay->header->slowRate));
-    user->size = UserChunkSize(user, out);
-    DWORD userWritten;
-    WriteReplayBlock(user, user->size, userWritten);
+    ++out;
+    if ((out - reinterpret_cast<char *>(user)) % 4 != 0)
+        out += 4 - (out - reinterpret_cast<char *>(user)) % 4;
+    user->size = out - reinterpret_cast<char *>(user);
+    WriteReplayBlock(user, user->size);
 
     memset(user, 0, 0xFFFF);
     user->magic = 0x52455355;
     user->type = 1;
     out = reinterpret_cast<char *>(user + 1);
     out += sprintf(out, "\x83R\x83\x81\x83\x93\x83g\x82\xf0\x8f\x91\x82\xaf\x82\xdc\x82\xb7");
-    user->size = UserChunkSize(user, out);
-    WriteReplayBlock(user, user->size, userWritten);
+    ++out;
+    if ((out - reinterpret_cast<char *>(user)) % 4 != 0)
+        out += 4 - (out - reinterpret_cast<char *>(user)) % 4;
+    user->size = out - reinterpret_cast<char *>(user);
+    WriteReplayBlock(user, user->size);
 
     free(user);
     if (g_StreamFileHandle != INVALID_HANDLE_VALUE)
