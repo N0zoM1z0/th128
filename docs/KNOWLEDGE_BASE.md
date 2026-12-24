@@ -42106,3 +42106,38 @@ Two more facts from the same pass:
 - Route select sets the cursor with a clamp helper that takes the count.
   The target still compares that count with zero, which no tried source
   shape keeps from folding.
+
+## Source shapes that closed the card history and key configuration pages (2026-12-24)
+
+JP TH128 v1.00a / VC10 RTM `/GL`. `title-card-history` (2,812 B) and
+`title-key-config` (880 B) are exact. In the order they paid off:
+
+- The one-return rule above also applies inside a nested `switch`: replace the
+  inner `return 1` with `break` when the following statement is the outer
+  `break`.
+- Stopping a menu VM in a computed slot goes through a `__forceinline` helper
+  that takes `(title, slot)`; open-coding `title.menuIds[a + b]` twice, or
+  taking an `AnmId &` helper, gives other registers.
+- `AnmId &slot = title.menuIds[0x97];` taken before the create call, then
+  `slot = created;`, orders the store against the next `menuAnm` load.
+- After an inline helper writes `title.page.count`, testing
+  `title.page.value` loads it before that store, as the original does;
+  testing the local `page.value` reference does not.
+- Fix a callee before chasing register differences at its call sites. Bringing
+  `TitleCardHistory::RefreshRows` closer (not exact) switched its private
+  `this` to `EDX` and removed the three remaining caller differences.
+
+`title-card-history-rows` (`0x0044CEF0`, 851 B) is still open at 835 B with
+193 of 253 instructions aligned. Indexing a
+`{ char pad[0x37A0]; CardHistoryRecord records[250]; }` view gives the
+original `index * 0x98` base plus displacement. What remains: the original
+keeps that base in `EBX` across both arms and spills the record pointer;
+the candidate spills the base. About seventy declaration, loop and placement
+variants did not change that.
+
+## Two x87 operand-order levers (2026-12-24)
+
+Same compiler. When only the order of two `fld`/`fadd` or `fmul` operands
+differs, two source changes have flipped it: redundant parentheses around the
+sum or product (ANM view corners), and naming one operand through a reference
+local such as `const StageFog &target = end;` (stage fog step).

@@ -69,7 +69,8 @@ Source families for navigation:
 | Scene draw/mesh/effect/ring owners | Exact main Draw and selected factories/callbacks alongside STD interpreter, mesh-constructor and motion/rendering frontiers. Detailed findings remain in the knowledge base. |
 | `TextImageLifetime.cpp`, `TextImageHelpers.cpp`, `GdiFont.cpp`, `AnmText.cpp`, `TextTexture.cpp` | Font lifetime, surface copies, sprite-text dispatch, and the two texture writers are separate owners. The [writer ABI comparison](KNOWLEDGE_BASE.md#rectangle-first-writer-declarations-recover-the-exact-sprite-renderer) records the renderer checkpoint; consult the ledger in this checkout for acceptance. |
 | `CardInf.cpp`, `CardInfActions.cpp`, `AsciiInf.cpp`, `PopupNotifications.cpp` | Lifecycle, drawing, score and notification owners with mixed exact/frontier status. The 1,496 B `CardInfActions::Start` is exact in its own linked context. `Finish` and Dispatch remain frontiers. |
-| Supervisor frame/Present/screenshot/surface/device owners | Accepted helpers alongside complete frame, camera and adaptive-Present frontiers. |
+| Supervisor frame/Present/screenshot/surface/device owners | The three Present variants, screenshot capture and write, and camera initialization are exact; `HandleScreenshot` and other whole-frame owners are open. |
+| `Title*.cpp` | One source per title mode. The options, difficulty, card history and key configuration pages are exact; replay, route, main menu and Music Room are near or open frontiers. |
 
 This is a navigation map. Source presence and an exact subset do not prove
 native product closure or runtime behavior. Historical phase totals and
