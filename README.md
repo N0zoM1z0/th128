@@ -65,8 +65,8 @@ private and never committed.
 The detailed ledger-derived counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 `scripts/repo-python scripts/progress.py` regenerates both the table and the SVG.
 
-[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the current work
-order, near matches, large frontiers and focused comparison commands.
+[docs/RE_HANDOFF.md](docs/RE_HANDOFF.md) is the restart guide: the operator's
+direction, the working loop and the closest and largest open functions.
 The ignored `.analysis/HANDOFF.md`, when present, describes local private
 material that a fresh clone cannot recover from Git.
 [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md) preserves findings and

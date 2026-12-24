@@ -1,7 +1,7 @@
 # TH128 reconstruction handoff
 
-Written 2026-12-23. Counts live in [progress](PROGRESS.md), which is generated
-from the ledgers; do not copy them here.
+Written 2026-12-24 for a new agent. Counts live in [progress](PROGRESS.md),
+which is generated from the ledgers; do not copy them here.
 
 ## Resume safely
 
@@ -19,161 +19,182 @@ scripts/repo-python scripts/verify-toolchain.py --check
 
 The reconstructed Windows product has not been linked or runtime-tested.
 
-## Operator preferences
+## Operator direction
 
-- Commit often. Plain English commit messages: no model or tool prefix, no
-  co-author or other trailers.
-- Pushing checkpoints to `origin main` is authorized.
+- The goal is 100% exact reconstruction. Work one function at a time and take
+  the large and hard ones first, with the small functions they depend on.
+  Do not pick easy leftovers instead.
+- Commit and push often (`origin main` is authorized). Plain English commit
+  messages: no model or tool prefix, no co-author or other trailers.
+- Replay only what a change affects, never every unit.
 - Watch CPU and memory. The machine is shared with other reconstructions that
-  run heavy builds; keep one build at a time, niced, and do not touch
-  processes that are not yours. A single linked build takes 1–16 minutes (`enemy-extension-dispatch` is the
-  slowest seen) and can exceed a foreground command limit, so
-  run replays and variant sweeps in the background.
-
-## Current work order
-
-The operator set this order: finish the enemy manager draft, then write source
-for the functions that have none, the laser area first. Both are done.
-
-Every function `sourceless.py` still lists (8 on 2026-12-22) looks like
-library code, not game code:
-
-| Addresses | What they look like |
-| --- | --- |
-| `0x00432C10`, `0x00440760`, `0x00463160` | D3DX vector length inlines; origin review open in `config/function-origins.csv` |
-| `0x004423A0`, `0x00442440`, `0x0044F410` | `time.h` inline wrappers around `_localtime64` and `_time64` |
-| `0x00452DC0`, `0x00452EF0` | `std::string` range and length error helpers |
-
-What remains is turning mapped source into exact matches. Polishing Music
-Room-like frontiers pays little. Adding the real callers and callees often
-settles the register allocation of large functions, and several recent exact
-matches came that way.
-
-```bash
-scripts/repo-python scripts/wip/sourceless.py      # what has no source
-scripts/repo-python scripts/wip/scan-unmapped.py   # source that already covers one
-scripts/repo-python scripts/wip/refs.py 0x0042B2E0 # callers and vtable slots
-```
-
-### Recently written, close to exact
-
-Sizes are candidate/target from a diagnostic build; each row's note is in
-`config/functions.csv`. The script names are under `.analysis/recipes/`.
-
-| Address | Source | Size | Script |
-| --- | --- | --- | --- |
-| `0x00438030` | [GuiDialogResult.cpp](../src/GuiDialogResult.cpp) | 309/310; `EBX` is saved late | `rse.py` |
-| `0x0043E590` | [PlayerShotInit.cpp](../src/PlayerShotInit.cpp) | 737/736; registers | `psi.py` |
-| `0x00466440` | [AnmDrawChainWave.cpp](../src/AnmDrawChainWave.cpp) | 327/328; frame 4 bytes short | `cbb.py` |
-| `0x004123A0` | [SmallForwarders.cpp](../src/SmallForwarders.cpp) | 121/121; one store pair order | `sf.py` |
-| `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159; same instruction count | `pdraw.py` |
-| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 | `gsr.py` |
-| `0x0044D560` | [TitleNameEntry.cpp](../src/TitleNameEntry.cpp) | 1580/1604 | `name.py` |
-| `0x0044DF00` | [TitleReplaySave.cpp](../src/TitleReplaySave.cpp) | 1416/1480 | `rsave.py` |
-
-The two title pages compile `% 13` to `idiv`; the original uses the multiply
-sequence, which suggests another optimization context for that translation
-unit.
-
-### Laser functions
-
-Every laser function has source. Most small owners, the erase, touch and burst
-helpers, the manager spawn and draw, and the two strip quads (`0x00462300`,
-`0x00462500`) are exact; most per-type virtual slots are not. Vtable slot 8 is
-the box cancel, 9 the circle cancel and 10 the box count. The candidate sizes
-and main gap of each open one are in `config/functions.csv`; the closest are
-the strip draw slot `0x004327F0`, the infinite update `0x0042D770`, the sweep
-`0x0042EF60` and the beam update `0x00432260`.
-
-### Untried exact candidates
-
-`0x00412E40` (`SceneRingPoint::SetPolar`) and `0x0043E460`
-(`PlayerOptionOrbitPoint::SetPolar`) are 32-byte `FSINCOS` helpers with the
-same body as the exact `0x00432E20`. Their sources still call `cos` and `sin`;
-they predate the `__asm` exception in [AGENTS.md](../AGENTS.md).
-
-### Near matches written but not accepted
-
-Each is mapped in `config/functions.csv` with its gap in the notes. Only
-`0x00440580` has a match unit (`player-shot-update-decelerating`, 3 bytes
-differ). The first three rows have a private build script under
-`.analysis/recipes/` (run it with `python3`).
-
-| Address | Owner | Remaining gap |
-| --- | --- | --- |
-| `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. After the animation loop the original reloads the `includes` pointer from the stack; the candidate keeps it in `ECX`. Every other instruction agrees. |
-| `0x0046BB20`, `0x0046BD20` | [GeometryHits.cpp](../src/GeometryHits.cpp) | 505/504 B, rotation expression order; 487/480 B; its caller `0x0042B2E0` now has source ([LaserReflect.cpp](../src/LaserReflect.cpp)). The same script covers `0x0046B950` ([CoreInputCollision.cpp](../src/CoreInputCollision.cpp)): 460/460 B, 4 instructions differ because two parameter slots are reused. |
-| `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks. The beam one inlines `StopSfx` (give it more callers); the falling one keeps `velocity.x` on the x87 stack. |
-| `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte interpolation result that the target does not emit. |
+  run heavy builds: one build at a time, niced, and do not touch processes
+  that are not yours. Load above 100 has been seen; a single linked build
+  then takes many minutes, so run replays and sweeps in the background.
 
 ## Working loop
 
-1. `scripts/repo-python scripts/wip/wip.py` for quick build and diff
-   ([helpers](../scripts/wip/README.md)).
-2. A match unit needs the function's object to be the **primary** source of the
-   link. If the function lives in a support source, move it or make that source
-   primary.
-3. Accept only through `compare-linked-function.py --unit NAME`, then
-   `record-source.py`, `progress.py`, `validate-tracking.py --require-target`.
-4. After changing a shared header or support source, replay the exact units
-   that use it (`replay-exact-units.py --unit ...`; `--source` covers primary
-   owners only).
+1. `scripts/repo-python scripts/wip/align.py UNIT` rebuilds one unit and
+   prints only the instruction hunks that differ (left candidate, right
+   target). `whole.py --unit` / `--diff` underneath is the same build.
+2. To try source shapes, write `VARIANTS` in a scratch file and run
+   `scripts/repo-python scripts/wip/variants.py SPEC.py UNIT`.
+3. Accept only through the canonical pair, then record:
 
-When a candidate differs only in registers, argument passing or frame setup,
-suspect the link context before the source. The newest entries at the end of
-[the knowledge base](KNOWLEDGE_BASE.md) record the recurring causes; see also
+   ```bash
+   scripts/repo-python scripts/build-match-unit.py --unit UNIT
+   scripts/repo-python scripts/compare-linked-function.py --unit UNIT
+   # remove the unit's `frontier = true` line, then
+   scripts/repo-python scripts/record-source.py UNIT --module M \
+     --convention C --signature S --notes N --boundary B --exact EVIDENCE
+   scripts/repo-python scripts/progress.py
+   scripts/repo-python scripts/validate-tracking.py --require-target
+   ```
+
+4. Before committing a source change, replay its exact consumers:
+   `scripts/repo-python scripts/wip/replay-consumers.py src/Changed.cpp`.
+   For a changed header, pass the `.cpp` files that include it.
+   `replay-exact-units.py --source` covers primary owners only.
+
+Things that cost time before:
+
+- A failed compile leaves the previous objects in place. `align.py` and
+  `variants.py` check for it; raw `whole.py` output does not warn you.
+- A match unit needs the function's object to be the **primary** source of the
+  link. If it lives in a support source, move it or make that source primary.
+- When a candidate differs only in registers, argument passing or frame setup,
+  suspect the link context before the source: LTCG picks private conventions
+  from the callers and callees that are present.
+- A `frontier = true` line commented "Superseded" is an old alternate unit for
+  an address that is already exact. It is not open work.
+
+The newest entries at the end of [the knowledge base](KNOWLEDGE_BASE.md)
+record recurring causes and recent levers; see also
 [the codegen profile](KNOWLEDGE_BASE.md#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25).
+
+## Closest open functions
+
+Diagnostic measurements on 2026-12-24, not exact evidence. "Differ" counts
+positionally different instructions (`whole.py`); "unaligned" counts target
+instructions `align.py` cannot pair, which is the better measure when the
+candidate has one instruction more or less.
+
+| Unit | Bytes (cand/target) | Differ / unaligned (of) | Where it stands |
+| --- | --- | --- | --- |
+| `ending-script-state-constructor` | 714/714 | 2 / 1 (226) | Set aside. |
+| `stage-fog-step` | 735/735 | 2 / 2 (254) | One x87 pair in `vel1 = vel1 + end` loads in the other order. |
+| `text-texture-draw` | 696/696 | 4 / 0 (263) | Instructions align; stack slot order around the `/GS` buffer. |
+| `bullet-shoot-single` | 2196/2196 | 4 / 4 (578) | Set aside. |
+| `popup-show` | 1072/1072 | 6 / 3 (328) | |
+| `anm-vm-view-corners-mode0-linked` | 1209/1209 | 8 / 8 (302) | x87 operand order. |
+| `anm-vm-view-corners-mode23-linked` | 1020/1020 | 10 / 10 (275) | Same. |
+| `app-sound-load-wave` | 746/746 | 14 / 14 (256) | |
+| `enemy-item-create` | 830/834 | 17 / 6 (217) | Frame and final colour/return registers. |
+| `title-replay-select` | 1836/1840 | 19 / 7 (492) | Store of `0xd` to `0x004D33C0` belongs before the `+0x5A2C` load; `~ReplayManagerView` takes its argument in `EAX`; case 5 reloads `title` into `ESI`. |
+| `anm-vm-transition-vector2` | 607/607 | 21 / 14 (233) | |
+| `enemy-collision-apply-hit` | 691/691 | 24 / 12 (178) | A prologue push is placed early. |
+| `title-main-menu` | 2820/2816 | 28 / 19 (864) | The original hoists `lea esi,[edi+0x28]` above the case 4 switch and orders one `push`/`lea` pair differently. Many variants had no effect. |
+| `scene-layer-draw` | 741/744 | 28 / 5 (200) | |
+| `ecl-run-call-sub` | 678/677 | 29 / 14 (203) | |
+| `score-save` | 841/839 | 32 / 7 (265) | |
+| `title-route-select` | 1116/1116 | 39 / 24 (328) | The count-is-zero test of the cursor clamp must not fold; `choice.id = 0` store order; the hidden child script comes from the slot register; `Ow10CreateScreenEffect` still has the wrong private convention. |
 
 ## Larger frontiers
 
-These have source and match units but do not match. The measurements are the
-last recorded ones and were not rebuilt for this handoff; pass the unit ID to
-`compare-linked-function.py --unit` after building it.
+The biggest open authored functions with a match unit. Sizes are
+candidate/target bytes.
 
-| Unit | Last measurement | Next useful gap |
+| Unit | Bytes (cand/target) | Differ / unaligned (of) | Next useful gap |
+| --- | --- | --- | --- |
+| `ecl-run-main` | 7485/7453 | 347 / 49 (1840) | Tail-merge placement of the inlined int/float pushes and one early `fstp`. |
+| `gui-dialog-execute-script` | 6204/6204 | 72 / 72 (1729) | Separate the `0x11` global font-flag lanes from local speaker/effect picks; keep the portrait factory ABI and ranked `IDIV`. |
+| `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
+| `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
+| `pause-menu-tick` | 3576/3572 | 131 / 52 (1009) | Needs the real `SaveReplay` ABI (`replay-save-file`). |
+| `pause-result-game-over` | 3284/3324 | 324 / - (901) | See below. |
+| `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
+| `pause-result-stage-clear` | 2976/2976 | 169 / - (815) | See below. |
+| `player-update-state` | 2808/2896 | 551 / - (725) | |
+| `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
+| `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |
+| `app-win-main` | 2380/2444 | 223 / - (655) | |
+| `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
+| `replay-save-file` | 2038/2033 | 287 / 159 (580) | LTCG passes `this` in `EDX` and the path in `ECX`; the original is plain `thiscall`. Taking the address restores that for diagnosis only, and the body still differs. |
+| `title-card-history-rows` | 835/851 | 122 / 60 (253) | The original keeps the record array base in `EBX` and spills the record pointer (see the knowledge base). |
+
+`-`: positional count from a diagnostic run earlier on 2026-12-24, not
+re-aligned.
+
+Gaps recorded before 2026-12-24 and not re-examined:
+
+| Unit | Next useful gap |
+| --- | --- |
+| `gui-calc` | Restore both fallback manager reads without breaking the clock pairs or the `+0xC75` teardown. |
+| `scene-script-execute` | Shared transition resets and the local `0xA0` frame. Preserve the camera world-VM guard and the rebased shake arm. |
+| `pause-result-game-over` / `pause-result-stage-clear` | GameOver's entry/name editor bound and StageClear's child/reopen/cancel; preserve EH and the StageClear choice prefix. |
+| `item-manager-calc` | Separate score calls and recover signed division without moving the VM/age tail or the `0x5C` frame. |
+| `ending-script-run` | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
+
+Before editing a unit, protect its exact neighbours: its `support_sources` in
+[match-units.toml](../config/match-units.toml) name them. `enemy-drop-emit`,
+`anm-vm-update-frame` and `replay-manager-dtor` are accepted and should not be
+reopened because of older notes.
+
+## Functions without source or a unit
+
+`scripts/repo-python scripts/wip/sourceless.py` lists 8 functions, all of
+which look like library code: D3DX vector length inlines (`0x00432C10`,
+`0x00440760`, `0x00463160`; origin review open), `time.h` wrappers
+(`0x004423A0`, `0x00442440`, `0x0044F410`) and `std::string` error helpers
+(`0x00452DC0`, `0x00452EF0`).
+
+Some mapped functions have source but no match unit, so they are not in the
+tables above. `config/functions.csv` notes give their gaps.
+
+| Address | Owner | Remaining gap (measured 2026-12-23) |
 | --- | --- | --- |
-| `gui-dialog-execute-script` | 6,204 B; all 322 fields and 44 destinations; 74 ordinary differences | Separate `0x11` global font-flag lanes from local speaker/effect picks; preserve portrait factory ABI and ranked `IDIV`. |
-| `gui-calc` | 5,412/5,438 B; 85 fields emitted, 52/87 positioned | Restore both fallback manager reads without breaking the clock pairs or `+0xC75` teardown. |
-| `ecl-run-main` | 7,141/7,453 B; 180 emitted fields | Recover local alignment through real scheduler inputs. The private aligned reader kept 36 wrong SIB bytes. |
-| `scene-script-execute` | 2,912/3,056 B; 88 fields, both tables accounted for | Shared transition resets and local `0xA0` frame. Preserve the camera world-VM guard and rebased shake arm. |
-| `stage-fog-step` | Standalone 735 B; 16 positioned fields, 16 ordinary differences | Isolate first-channel mode 7 and mode 17 scheduling. The scene-linked view is distinct (733 B). |
-| `card-effect-manager-update` | 4,540 B; 51/177 positioned; all 67 calls ordered | Bullet cursor latch +6 B and laser alignment +7 B; preserve the 339 B query grid and HUD/expiry tails. |
-| `item-manager-calc` | 2,824 B; 111/113 fields, 41 positioned | Separate score calls and recover signed division without moving the VM/age tail or `0x5C` frame. |
-| `enemy-item-create` | 830/834 B; 15/16 positioned | Remaining frame and final color/return register lanes. The actual velocity provider matters to callers. |
-| `pause-menu-tick` | 3,572 B; 161/180 positioned, 15/17 destinations | Real `SaveReplay` ABI; preview and state-6/8 placement. |
-| `pause-result-game-over` / `pause-result-stage-clear` | 3,232/3,324 B, 12/177 positioned; 2,952/2,976 B, 45/144 positioned | GameOver's entry/name editor bound and StageClear's child/reopen/cancel; preserve EH and the StageClear choice prefix. |
-| `ending-script-run` | 1,696 B; 66/88 positioned, 17/18 destinations | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
-| `title-main-menu` | 2,820/2,816 B; 80/118 positioned | Case-4 cursor lifetime, timer/null handoff and common exit. |
-| `title-music-room-update` | 2,480 B; 62/87 positioned, all 40 calls ordered | 25 displaced state-0 initialization fields and 27 ordinary differences in state 2. Low priority. See [state-2 finding](KNOWLEDGE_BASE.md#store-order-and-a-guarded-scroll-loop-position-every-state-2-field). |
+| `0x00412E40`, `0x0043E460` | `SceneRingPoint::SetPolar`, `PlayerOptionOrbitPoint::SetPolar` | Untried: 32 B `FSINCOS` helpers with the same body as the exact `0x00432E20`; their sources still call `cos` and `sin` and predate the `__asm` exception in AGENTS.md. |
+| `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. The original reloads `includes` from the stack after the animation loop; the candidate keeps it in `ECX`. |
+| `0x0046BB20`, `0x0046BD20`, `0x0046B950` | [GeometryHits.cpp](../src/GeometryHits.cpp), [CoreInputCollision.cpp](../src/CoreInputCollision.cpp) | 505/504 B, 487/480 B, 460/460 B with 4 instructions differing from reused parameter slots. |
+| `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks; only `0x00440580` has a unit. The beam one inlines `StopSfx` (give it more callers). |
+| `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte result that the target does not emit. |
+| `0x00438030` | [GuiDialogResult.cpp](../src/GuiDialogResult.cpp) | 309/310 B; `EBX` is saved late. |
+| `0x0043E590` | [PlayerShotInit.cpp](../src/PlayerShotInit.cpp) | 737/736 B; registers. |
+| `0x00466440` | [AnmDrawChainWave.cpp](../src/AnmDrawChainWave.cpp) | 327/328 B; frame 4 bytes short. |
+| `0x004123A0` | [SmallForwarders.cpp](../src/SmallForwarders.cpp) | 121/121 B; one store pair order. |
+| `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159 B. |
+| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 B. |
+| `0x0044D560`, `0x0044DF00` | [TitleNameEntry.cpp](../src/TitleNameEntry.cpp), [TitleReplaySave.cpp](../src/TitleReplaySave.cpp) | 1580/1604 B and 1416/1480 B. Both compile `% 13` to `idiv`; the original uses the multiply sequence, which suggests another optimization context for that TU. |
 
-Before editing one, protect its exact neighbours: the unit's
-`support_sources` in [match-units.toml](../config/match-units.toml) name them.
-`enemy-drop-emit`, `anm-vm-update-frame` and `replay-manager-dtor` are accepted
-and should not be reopened because of older notes.
+## Laser functions
+
+Every laser function has source. The erase, touch and burst helpers, the
+manager spawn and draw, and the two strip quads are exact; most per-type
+virtual slots are not. Vtable slot 8 is the box cancel, 9 the circle cancel
+and 10 the box count.
+
+`scripts/repo-python scripts/wip/refs.py ADDR` gives callers and vtable slots.
 
 ## Storage and recovery
 
 **Never run `git clean -fdx`.** Preserve the target, `.tools/` (compiler and
 the isolated Wine prefix), `ghidra-project/` and `.analysis/`.
 
-Cleanup on 2026-12-22 and 2026-12-23 removed the build caches (`build/`), the
-old experiment trees and diagnostic outputs under `.analysis/`, and the parts
-of the compiler payload that no build uses (see [tools](TOOLS.md#local-tool-selection)).
-Source drafts, scripts and notes from the old trees are in
-`.analysis/archive/drafts-2026-12-22.tar.xz`, under their original paths.
-Knowledge base entries that link to removed files cite them as provenance
-only. `.analysis/recipes/` holds the build-and-diff scripts for open
-functions; `.analysis/HANDOFF.md` indexes them by address.
-
-Receipts went with `build/`, so cold-build a unit before comparing it:
-
-```bash
-scripts/repo-python scripts/build-match-unit.py --unit NAME
-scripts/repo-python scripts/compare-linked-function.py --unit NAME
-```
+`build/` was removed on 2026-12-24 (and earlier on 12-22/23). Everything in
+it is rebuilt from tracked recipes, so **cold-build a unit before comparing
+it**; the first `whole.py` run also recompiles its object cache and is slow.
+The compiler payload is already trimmed (see
+[tools](TOOLS.md#local-tool-selection)).
 
 `build-match-unit.py` without `--unit` builds every recipe; do not use that
-casually. Documentation and knowledge changes need diff review only. See
+casually.
+
+Source drafts from removed experiment trees are in
+`.analysis/archive/drafts-2026-12-22.tar.xz`, under their original paths.
+Knowledge base entries that link to removed files cite them as provenance
+only. `.analysis/recipes/` holds older per-owner build scripts and
+`.analysis/HANDOFF.md` indexes them by address (private, not in Git).
+Documentation and knowledge changes need diff review only. See
 [architecture](ARCHITECTURE.md) and
 [historical checkpoints](RE_CHECKPOINT_NOTES.md) for other owners and prior
 results.
