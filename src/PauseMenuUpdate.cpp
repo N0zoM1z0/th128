@@ -36,6 +36,15 @@ __forceinline void ClampCursor(MenuCursor &cursor, int selection) {
         cursor.value = selection;
 }
 
+__forceinline void SetNameChar(ReplayPlayerName &name, int index, char c) {
+    name.text[index] = c;
+}
+
+__forceinline void DisableItem(MenuCursor &cursor, int item) {
+    cursor.disabled[cursor.disabledCount] = item;
+    cursor.disabledCount++;
+}
+
 __forceinline void StopMenuChild(AnmId &root, int script, AnmId &child) {
     const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &root, script);
     g_AnmManager->StopVmById(*reinterpret_cast<const AnmId *>(id), 6);
@@ -59,8 +68,7 @@ void PauseMenuUpdate::Tick() {
             state = 3;
             cursor.count = 5;
             if (g_Ow9Gameplay->isReplay != 0) {
-                cursor.disabled[cursor.disabledCount] = 2;
-                cursor.disabledCount++;
+                DisableItem(cursor, 2);
             }
             cursor.wraps = 1;
             ClampCursor(cursor, 0);
@@ -73,18 +81,12 @@ void PauseMenuUpdate::Tick() {
         if (stateTimer.current >= 10) {
             cursor.count = 5;
             state = 3;
-            int &disabledCount = cursor.disabledCount;
-            int *disabled = cursor.disabled;
-            disabled[disabledCount] = 3;
-            ++disabledCount;
-            disabled[disabledCount] = 2;
-            ++disabledCount;
-            disabled[disabledCount] = 0;
-            ++disabledCount;
+            DisableItem(cursor, 3);
+            DisableItem(cursor, 2);
+            DisableItem(cursor, 0);
             cursor.wraps = 1;
             ClampCursor(cursor, 1);
-            const AnmId id = menuVm;
-            g_AnmManager->StopVmById(id, (short)(cursor.value + 7));
+            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             isGameOver = 1;
         }
         break;
@@ -309,30 +311,30 @@ void PauseMenuUpdate::Tick() {
                 int sel = nameCursor.value;
                 if (sel < 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = g_PauseNameChars[sel];
+                        SetNameChar(replayName, nameLength, g_PauseNameChars[sel]);
                         ++nameLength;
                         if (nameLength >= 8) {
                             reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5a);
                         }
                     } else {
-                        replayName.text[nameLength - 1] = g_PauseNameChars[sel];
+                        SetNameChar(replayName, nameLength - 1, g_PauseNameChars[sel]);
                     }
                     g_SoundManager.PlaySfx(7);
                 } else if (sel == 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = ' ';
+                        SetNameChar(replayName, nameLength, ' ');
                         ++nameLength;
                         if (nameLength >= 8) {
                             reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5a);
                         }
                     } else {
-                        replayName.text[nameLength - 1] = ' ';
+                        SetNameChar(replayName, nameLength - 1, ' ');
                     }
                     g_SoundManager.PlaySfx(7);
                 } else if (sel == 0x59) {
                     if (nameLength != 0) {
                         --nameLength;
-                        replayName.text[nameLength] = ' ';
+                        SetNameChar(replayName, nameLength, ' ');
                         g_SoundManager.PlaySfx(9);
                     }
                     break;
@@ -358,7 +360,7 @@ void PauseMenuUpdate::Tick() {
                     SetUpdateTimerCurrent(&stateTimer, 0);
                 } else {
                     --nameLength;
-                    replayName.text[nameLength] = ' ';
+                    SetNameChar(replayName, nameLength, ' ');
                 }
             }
         }
