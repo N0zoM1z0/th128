@@ -111,9 +111,9 @@ candidate/target bytes.
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-menu-tick` | 3572/3572 | 2 / 2 (1009) | Only the two inlined `strcpy` stores: the original has `[eax+edx]`, the candidate `[edx+eax]`. |
-| `pause-result-game-over` | 3284/3324 | 324 / - (901) | See below. |
+| `pause-result-game-over` | 3312/3324 | 295 / 123 (901) | The original keeps the constant 8 and the zero in `ESI`; score-name growth belongs in the letter branch. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
-| `pause-result-stage-clear` | 2976/2976 | 169 / - (815) | See below. |
+| `pause-result-stage-clear` | 2976/2976 | 20 / 11 (815) | Replay list counter in `EBX`, two `strcpy` stores, and score-name growth belongs in the letter branch. |
 | `player-update-state` | 2808/2896 | 551 / - (725) | |
 | `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
 | `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |
@@ -131,7 +131,6 @@ Gaps recorded before 2026-12-24 and not re-examined:
 | --- | --- |
 | `gui-calc` | Restore both fallback manager reads without breaking the clock pairs or the `+0xC75` teardown. |
 | `scene-script-execute` | Shared transition resets and the local `0xA0` frame. Preserve the camera world-VM guard and the rebased shake arm. |
-| `pause-result-game-over` / `pause-result-stage-clear` | GameOver's entry/name editor bound and StageClear's child/reopen/cancel; preserve EH and the StageClear choice prefix. |
 | `item-manager-calc` | Separate score calls and recover signed division without moving the VM/age tail or the `0x5C` frame. |
 | `ending-script-run` | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
 

@@ -13,6 +13,7 @@
 #include "ScoreNameEntry.hpp"
 #include "SupervisorPauseHelpers.hpp"
 #include "UpdateTimer.hpp"
+#include <new>
 #include <stdio.h>
 #include <string.h>
 
@@ -79,6 +80,17 @@ __forceinline void ReadNameDirections(MenuCursor &cursor)
         g_SoundManager.PlaySfx(10);
 }
 
+__forceinline void SetNameChar(ReplayPlayerName &name, int index, char c)
+{
+    name.text[index] = c;
+}
+
+__forceinline void DisableItem(MenuCursor &cursor, int item)
+{
+    cursor.disabled[cursor.disabledCount] = item;
+    cursor.disabledCount++;
+}
+
 __forceinline void ResultMenuInterrupt(AnmId id, int value)
 {
     g_AnmManager->StopVmById(id, static_cast<short>(value));
@@ -95,7 +107,7 @@ void PauseResultMenu::TickGameOver()
         if (stateTimer.current >= 10 && (g_PauseInputPressed & kConfirm)) {
             g_SoundManager.PlaySfx(7);
             state = 0xE;
-            ResultMenuInterrupt(menuVm, 2);
+            g_AnmManager->StopVmById(menuVm, 2);
             SetUpdateTimerCurrent(&stateTimer, 0);
         }
         break;
@@ -117,9 +129,9 @@ void PauseResultMenu::TickGameOver()
         cursor.count = 5;
         cursor.wraps = 1;
         if (g_RibGameState.field68 > 0)
-            cursor.disabled[cursor.disabledCount++] = 2;
+            DisableItem(cursor, 2);
         if (g_RibGameState.field68 >= 5) {
-            cursor.disabled[cursor.disabledCount++] = 0;
+            DisableItem(cursor, 0);
             SelectResultCursor(cursor, 1);
         } else {
             SelectResultCursor(cursor, 0);
@@ -132,7 +144,7 @@ void PauseResultMenu::TickGameOver()
         if (Direction(0x10)) cursor.Move(-1);
         if (Direction(0x20)) cursor.Move(1);
         if (cursor.previous != cursor.value) {
-            ResultMenuInterrupt(menuVm, cursor.value + 7);
+            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
@@ -152,14 +164,12 @@ void PauseResultMenu::TickGameOver()
                 cursor.count = 25;
                 cursor.wraps = 1;
                 SelectResultCursor(cursor, 0);
-                ReplayManagerView **slot = replaySlots;
                 int i = 1;
-                do {
+                ReplayManagerView **slot = replaySlots;
+                for (; i <= 25; ++i, ++slot) {
                     sprintf(filename, "th128_%.2d.rpy", i);
                     *slot = LoadReplaySlot(filename);
-                    ++i;
-                    ++slot;
-                } while (i <= 25);
+                }
                 break;
             }
             case 1:
@@ -177,7 +187,7 @@ void PauseResultMenu::TickGameOver()
             g_SoundManager.PlaySfx(9);
             if (cursor.value != 1) {
                 SelectResultCursor(cursor, 1);
-                ResultMenuInterrupt(menuVm, cursor.value + 7);
+                g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             }
         }
         break;
@@ -220,7 +230,7 @@ void PauseResultMenu::TickGameOver()
             cursor.Pop();
             cursor.count = 5;
             cursor.wraps = 1;
-            ResultMenuInterrupt(menuVm, cursor.value + 7);
+            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             for (int i = 0; i < 25; ++i) {
                 delete replaySlots[i];
                 replaySlots[i] = 0;
@@ -239,19 +249,28 @@ void PauseResultMenu::TickGameOver()
             const int key = nameCursor.value;
             if (key < 0x58) {
                 if (nameLength < 8) {
-                    replayName.text[nameLength] = g_PauseNameChars[key];
-                    goto GrowReplayName;
+                    SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                } else {
+                        SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                 }
-                replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    g_SoundManager.PlaySfx(7);
             } else if (key == 0x58) {
                 if (nameLength < 8) {
-                    replayName.text[nameLength] = ' ';
-                    goto GrowReplayName;
+                    SetNameChar(replayName, nameLength, ' ');
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                } else {
+                        SetNameChar(replayName, nameLength - 1, ' ');
                 }
-                replayName.text[nameLength - 1] = ' ';
+                    g_SoundManager.PlaySfx(7);
             } else if (key == 0x59) {
                 if (nameLength != 0) {
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                     g_SoundManager.PlaySfx(9);
                 }
                 break;
@@ -260,19 +279,15 @@ void PauseResultMenu::TickGameOver()
                 sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
                 ReleaseReplayManager(replaySlots[cursor.value]);
                 replayName.SaveReplay(filename, 0);
-                replaySlots[cursor.value] = LoadReplaySlot(filename);
+                const int slot = cursor.value;
+                replaySlots[slot] = LoadReplaySlot(filename);
                 state = 0x11;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
                 break;
+            } else {
+                g_SoundManager.PlaySfx(7);
             }
-            goto ReplayNameConfirm;
-        GrowReplayName:
-            ++nameLength;
-            if (nameLength >= 8)
-                reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-        ReplayNameConfirm:
-            g_SoundManager.PlaySfx(7);
         }
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
@@ -280,7 +295,8 @@ void PauseResultMenu::TickGameOver()
                 state = 0x11;
                 SetUpdateTimerCurrent(&stateTimer, 0);
             } else {
-                replayName.text[--nameLength] = ' ';
+                --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
             }
         }
         break;
@@ -295,22 +311,23 @@ void PauseResultMenu::TickGameOver()
                 const int key = nameCursor.value;
                 if (key < 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = g_PauseNameChars[key];
+                        SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
                         goto GrowScoreName;
                     }
-                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                     goto ConfirmName;
                 } else if (key == 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = ' ';
+                        SetNameChar(replayName, nameLength, ' ');
                         goto GrowScoreName;
                     }
-                    replayName.text[nameLength - 1] = ' ';
+                    SetNameChar(replayName, nameLength - 1, ' ');
                     goto ConfirmName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                     goto ConfirmName;
                 }
                 if (key == 0x5A) {
@@ -328,7 +345,8 @@ void PauseResultMenu::TickGameOver()
             if (cursor.value >= 0) {
                 if (nameLength != 0) {
                     g_SoundManager.PlaySfx(9);
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                 }
                 break;
             }
@@ -412,8 +430,8 @@ OpenResultMenu:
     SelectResultCursor(cursor, 0);
 
 ShowResultOptions:
-    ResultMenuInterrupt(menuVm, 3);
-    ResultMenuInterrupt(menuVm, cursor.value + 7);
+    g_AnmManager->StopVmById(menuVm, 3);
+    g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
 }
 
 // The cleared-run result states share the score and replay views with game over.
@@ -426,7 +444,7 @@ void PauseResultMenu::TickStageClear()
         if (stateTimer.current >= 10 && (g_PauseInputPressed & kConfirm)) {
             g_SoundManager.PlaySfx(7);
             state = 0x17;
-            ResultMenuInterrupt(menuVm, 2);
+            g_AnmManager->StopVmById(menuVm, 2);
             SetUpdateTimerCurrent(&stateTimer, 0);
         }
         break;
@@ -448,8 +466,8 @@ void PauseResultMenu::TickStageClear()
         cursor.count = 3;
         cursor.wraps = 1;
         SelectResultCursor(cursor, 0);
-        ResultMenuInterrupt(menuVm, 3);
-        ResultMenuInterrupt(menuVm, cursor.value + 7);
+        g_AnmManager->StopVmById(menuVm, 3);
+        g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
         break;
 
     case 0x18: {
@@ -487,14 +505,12 @@ void PauseResultMenu::TickStageClear()
                 cursor.count = 25;
                 cursor.wraps = 1;
                 SelectResultCursor(cursor, 0);
-                ReplayManagerView **slot = replaySlots;
                 int i = 1;
-                do {
+                ReplayManagerView **slot = replaySlots;
+                for (; i <= 25; ++i, ++slot) {
                     sprintf(filename, "th128_%.2d.rpy", i);
                     *slot = LoadReplaySlot(filename);
-                    ++i;
-                    ++slot;
-                } while (i <= 25);
+                }
                 break;
             }
             }
@@ -544,7 +560,7 @@ void PauseResultMenu::TickStageClear()
             cursor.Pop();
             cursor.count = 3;
             cursor.wraps = 1;
-            ResultMenuInterrupt(menuVm, cursor.value + 7);
+            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
             for (int i = 0; i < 25; ++i) {
                 delete replaySlots[i];
                 replaySlots[i] = 0;
@@ -563,19 +579,28 @@ void PauseResultMenu::TickStageClear()
             const int key = nameCursor.value;
             if (key < 0x58) {
                 if (nameLength < 8) {
-                    replayName.text[nameLength] = g_PauseNameChars[key];
-                    goto GrowClearReplayName;
+                    SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                } else {
+                        SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                 }
-                replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    g_SoundManager.PlaySfx(7);
             } else if (key == 0x58) {
                 if (nameLength < 8) {
-                    replayName.text[nameLength] = ' ';
-                    goto GrowClearReplayName;
+                    SetNameChar(replayName, nameLength, ' ');
+                        ++nameLength;
+                        if (nameLength >= 8)
+                            reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
+                } else {
+                        SetNameChar(replayName, nameLength - 1, ' ');
                 }
-                replayName.text[nameLength - 1] = ' ';
+                    g_SoundManager.PlaySfx(7);
             } else if (key == 0x59) {
                 if (nameLength != 0) {
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                     g_SoundManager.PlaySfx(9);
                 }
                 break;
@@ -584,20 +609,15 @@ void PauseResultMenu::TickStageClear()
                 sprintf(filename, "th128_%.2d.rpy", cursor.value + 1);
                 ReleaseReplayManager(replaySlots[cursor.value]);
                 replayName.SaveReplay(filename, 0);
-                ReplayManagerView *&slot = replaySlots[cursor.value];
-                slot = LoadReplaySlot(filename);
+                const int slot = cursor.value;
+                replaySlots[slot] = LoadReplaySlot(filename);
                 state = 0x19;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 strcpy(g_Ow3ScoreFile->defaultName, replayName.text);
                 break;
+            } else {
+                g_SoundManager.PlaySfx(7);
             }
-            goto ClearReplayNameConfirm;
-        GrowClearReplayName:
-            ++nameLength;
-            if (nameLength >= 8)
-                reinterpret_cast<EffCursorMini &>(nameCursor).ClampSet(0x5A);
-        ClearReplayNameConfirm:
-            g_SoundManager.PlaySfx(7);
         }
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
@@ -605,7 +625,8 @@ void PauseResultMenu::TickStageClear()
                 state = 0x19;
                 SetUpdateTimerCurrent(&stateTimer, 0);
             } else {
-                replayName.text[--nameLength] = ' ';
+                --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
             }
         }
         break;
@@ -620,22 +641,23 @@ void PauseResultMenu::TickStageClear()
                 const int key = nameCursor.value;
                 if (key < 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = g_PauseNameChars[key];
+                        SetNameChar(replayName, nameLength, g_PauseNameChars[key]);
                         goto GrowStageClearScoreName;
                     }
-                    replayName.text[nameLength - 1] = g_PauseNameChars[key];
+                    SetNameChar(replayName, nameLength - 1, g_PauseNameChars[key]);
                     goto ConfirmStageClearName;
                 } else if (key == 0x58) {
                     if (nameLength < 8) {
-                        replayName.text[nameLength] = ' ';
+                        SetNameChar(replayName, nameLength, ' ');
                         goto GrowStageClearScoreName;
                     }
-                    replayName.text[nameLength - 1] = ' ';
+                    SetNameChar(replayName, nameLength - 1, ' ');
                     goto ConfirmStageClearName;
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                     goto ConfirmStageClearName;
                 }
                 if (key == 0x5A) {
@@ -653,7 +675,8 @@ void PauseResultMenu::TickStageClear()
             if (cursor.value >= 0) {
                 if (nameLength != 0) {
                     g_SoundManager.PlaySfx(9);
-                    replayName.text[--nameLength] = ' ';
+                    --nameLength;
+                SetNameChar(replayName, nameLength, ' ');
                 }
                 break;
             }
@@ -664,8 +687,8 @@ void PauseResultMenu::TickStageClear()
         cursor.count = 3;
         cursor.wraps = 1;
         SelectResultCursor(cursor, 0);
-        ResultMenuInterrupt(menuVm, 3);
-        ResultMenuInterrupt(menuVm, cursor.value + 7);
+        g_AnmManager->StopVmById(menuVm, 3);
+        g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
         break;
 
     case 0x1C:
@@ -702,6 +725,6 @@ ConfirmStageClearName:
     return;
 
 RefreshStageClearSelection:
-    ResultMenuInterrupt(menuVm, cursor.value + 7);
+    g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
 }
 } // namespace th128

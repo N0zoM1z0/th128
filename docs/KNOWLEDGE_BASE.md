@@ -42208,3 +42208,43 @@ after the function in the original, which is a hint that the TU calls them
 inline. The remaining gap is the second stage loop: the original enters it
 through two `jmp`s and reloads the raw pointer at the loop head, the
 candidate reloads it at the latch.
+
+## Pause menus: inline helpers, direct calls and link context (2026-12-24)
+
+JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
+
+| Unit | Before | After |
+| --- | --- | --- |
+| `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
+| `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 20 of 815 differ |
+| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,312/3,324 B, 295 of 901 differ |
+
+- Writing a name character through an inline helper that takes the name
+  object, instead of `replayName.text[i] = c`, gives the original
+  `[edi+ecx+0x2CC]` order at every site. An inlined receiver has its own
+  symbol, which outranks the index (see how VC10 orders operands above).
+  In `Tick` the same change also restored a loop entry and one register copy.
+- Adding a disabled menu entry is an inline helper too
+  (`disabled[count] = item; count++`). A local reference to the counter, or a
+  copy of `menuVm` before the call, changes the register rotation.
+- Call `g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7))`
+  directly. A wrapper that takes `AnmId` by value adds a copy.
+- `EffCursorMini::ClampSet` keeps its value argument in `ECX` only when some
+  caller passes a variable. The result menus now link the title difficulty
+  selection for that, like `pause-menu-tick`.
+- `~ReplayManagerView` takes `this` in `EAX` without an unwind frame only if
+  the primary source includes `<new>` **and** `ReplayManagerLifetime.cpp` is
+  the first support object. Either one alone leaves an `/EHsc` frame and a
+  stack argument. This refines the 2026-12-22 note about the primary source.
+  Relinking existing objects in another order tests this without compiling.
+
+What is left in `Tick` is two inlined `strcpy` stores (`[eax+edx]` in the
+original). The two pointers are adjacent named symbols, so the order depends
+on numbering in the whole function: with the same plain `strcpy`, the
+game-over candidate already produces both orders. Copy loops written by hand,
+wrappers and argument order did not change it.
+
+`replay-save-file`'s second loop was not changed by eighteen spellings of the
+two `memcpy` loops. Only a local for the input byte count restores the
+original loop entry, but then the count is not recomputed after the copy, as
+the original does.
