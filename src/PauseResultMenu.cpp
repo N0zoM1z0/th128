@@ -123,8 +123,7 @@ void PauseResultMenu::TickGameOver()
             AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
             break;
         }
-        MenuAnmResource *resource = menuResource;
-        menuVm = resource->CreateMenuVm(0x6D);
+        menuVm = menuResource->CreateMenuVm(0x6D);
         state = 0xF;
         cursor.count = 5;
         cursor.wraps = 1;
@@ -136,20 +135,24 @@ void PauseResultMenu::TickGameOver()
         } else {
             SelectResultCursor(cursor, 0);
         }
-        goto ShowResultOptions;
+        g_AnmManager->StopVmById(menuVm, 3);
+        g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
+        break;
     }
 
-    case 0xF:
-        cursor.previous = cursor.value;
-        if (Direction(0x10)) cursor.Move(-1);
-        if (Direction(0x20)) cursor.Move(1);
-        if (cursor.previous != cursor.value) {
-            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
+    case 0xF: {
+        MenuCursor &choice = cursor;
+        choice.previous = choice.value;
+        if (Direction(0x10)) choice.Move(-1);
+        if (Direction(0x20)) choice.Move(1);
+        if (choice.previous != choice.value) {
+            g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
             g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
+            const int selected = choice.value;
             AnmId child;
-            const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &menuVm, cursor.value + 0x68);
+            const unsigned int *id = AnmHelpers::FindChildIdByIdPtr(&child.id, &menuVm, selected + 0x68);
             g_AnmManager->StopVmById(*reinterpret_cast<const AnmId *>(id), 6);
             g_SoundManager.PlaySfx(7);
             state = 0x15;
@@ -191,6 +194,7 @@ void PauseResultMenu::TickGameOver()
             }
         }
         break;
+    }
 
     case 0x10:
         break;
@@ -343,19 +347,27 @@ void PauseResultMenu::TickGameOver()
                 g_SoundManager.PlaySfx(7);
                 break;
             }
-            goto OpenResultMenu;
-        }
-        if (g_PauseInputPressed & kCancel) {
+        } else {
+            if ((g_PauseInputPressed & kCancel) == 0)
+                break;
             if (cursor.value >= 0) {
                 if (nameLength != 0) {
                     g_SoundManager.PlaySfx(9);
                     --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                    SetNameChar(replayName, nameLength, ' ');
                 }
                 break;
             }
-            goto OpenResultMenu;
         }
+    OpenResultMenu:
+        menuVm = menuResource->CreateMenuVm(0x6D);
+        AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
+        state = 0xF;
+        cursor.count = 5;
+        cursor.wraps = 1;
+        SelectResultCursor(cursor, 0);
+        g_AnmManager->StopVmById(menuVm, 3);
+        g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
         break;
 
     case 0x15:
@@ -415,20 +427,6 @@ void PauseResultMenu::TickGameOver()
         }
         break;
     }
-    return;
-
-
-OpenResultMenu:
-    menuVm = menuResource->CreateMenuVm(0x6D);
-    AnmHelpers::SetVisibleBitByIdPtr(&menuVm);
-    state = 0xF;
-    cursor.count = 5;
-    cursor.wraps = 1;
-    SelectResultCursor(cursor, 0);
-
-ShowResultOptions:
-    g_AnmManager->StopVmById(menuVm, 3);
-    g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
 }
 
 // The cleared-run result states share the score and replay views with game over.

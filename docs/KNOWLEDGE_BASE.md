@@ -42217,7 +42217,7 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 | --- | --- | --- |
 | `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
 | `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 6 of 815 differ |
-| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,312/3,324 B, 295 of 901 differ |
+| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 215 of 901 differ |
 
 - Writing a name character through an inline helper that takes the name
   object, instead of `replayName.text[i] = c`, gives the original
@@ -42240,6 +42240,9 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 - Score-name entry repeats the growth code in the letter and space branches
   and plays one confirm sound after the whole key chain. With `goto` labels
   for the shared parts, tail merging keeps the wrong copy.
+- Repeat the menu-opening tail in each case instead of sharing it with
+  `goto`. A shared label keeps `&menuVm` in a register across blocks; with
+  copies, tail merging gives the original layout.
 - Releasing a slot through a reference (`ReplayManagerView *&slot =
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.
