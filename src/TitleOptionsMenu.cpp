@@ -80,7 +80,7 @@ int UpdateTitleMode3(TitleFrameView *owner)
             g_AnmManager->SetInterruptAndUpdate(title->options, 3);
             g_AnmManager->StopVmById(title->options, (short)(title->cursor.value + 17));
             UpdateTitleOptionLabels(owner);
-            return 1;
+            break;
         }
         break;
     case 2:
@@ -164,13 +164,13 @@ int UpdateTitleMode3(TitleFrameView *owner)
                 g_Tb1Cfg.field2a = 0;
                 UpdateVolume(title);
                 g_SoundManager.PlaySfx(7);
-                return 1;
+                break;
             case 4:
             leave:
                 g_AnmManager->StopVmById(title->options, 6);
                 g_SoundManager.PlaySfx(9);
                 Manager(title)->SetSubStateAndResetTimer(4);
-                return 1;
+                break;
             }
         }
         break;
@@ -185,11 +185,11 @@ int UpdateTitleMode3(TitleFrameView *owner)
             case 2:
                 Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 4);
                 title->cursor.Push();
-                return 1;
+                break;
             case 4:
                 Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 1);
                 title->cursor.Pop();
-                return 1;
+                break;
             }
         }
         break;

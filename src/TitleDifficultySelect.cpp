@@ -111,14 +111,14 @@ int UpdateTitleMode5(TitleFrameView *owner)
             Manager(title)->SetSubStateAndResetTimer(4);
             g_SoundManager.PlaySfx(9);
             CloseVm(title->choice);
-            return 1;
+            break;
         }
         if (g_Ib1InputStates[0].pressed & 0x80201)
         {
             g_AnmManager->StopVmById(title->choice, 6);
             Manager(title)->SetSubStateAndResetTimer(3);
             g_SoundManager.PlaySfx(7);
-            return 1;
+            break;
         }
         break;
     case 3:

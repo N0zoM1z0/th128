@@ -43431,7 +43431,6 @@ linkages = [
 ]
 
 [units.title-difficulty-select]
-frontier = true # Complete 756B owner; 29 normalized differences: EDI not shrink-wrapped past the switch bound and two same-object id stores sink past the next load
 artifact_kind = "linked-pe"
 source = "src/TitleDifficultySelect.cpp"
 inputs = ["src/InputBatch1.hpp", "src/ReplayInitBatch.hpp"]
@@ -43800,7 +43799,6 @@ linkages = [
 ]
 
 [units.title-options-menu]
-frontier = true # 864/864B; ESI/EBX receivers and clamp leaves recovered; cross-jumped tails keep the earlier copy (target keeps the later)
 artifact_kind = "linked-pe"
 source = "src/TitleOptionsMenu.cpp"
 inputs = ["src/InputBatch1.hpp", "src/TitleBatch1.hpp"]
