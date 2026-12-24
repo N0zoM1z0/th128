@@ -746,7 +746,7 @@ linkages = [
 ]
 
 [units.anm-vm-resolve-integer-operand]
-frontier = true # Semantic C++ reconstruction; target uses EAX/ESI/EDI register inputs and x87 return conventions.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-resolve-integer-operand-linked
 artifact_kind = "coff"
 source = "src/AnmVmOperands.cpp"
 inputs = ["src/AnmVm.hpp", "src/Rng.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -759,7 +759,7 @@ size = 211
 relocations = []
 
 [units.anm-vm-resolve-float-operand]
-frontier = true # Semantic C++ reconstruction; target uses EAX/ESI/EDI register inputs and x87 return conventions.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-resolve-float-operand-linked
 artifact_kind = "coff"
 source = "src/AnmVmOperands.cpp"
 inputs = ["src/AnmVm.hpp", "src/Rng.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -772,7 +772,7 @@ size = 588
 relocations = []
 
 [units.anm-vm-resolve-integer-operand-address]
-frontier = true # Semantic C++ reconstruction; target uses EAX/ESI/EDI register inputs and x87 return conventions.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-resolve-integer-operand-address-linked
 artifact_kind = "coff"
 source = "src/AnmVmOperands.cpp"
 inputs = ["src/AnmVm.hpp", "src/Rng.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -785,7 +785,7 @@ size = 104
 relocations = []
 
 [units.anm-vm-resolve-float-operand-address]
-frontier = true # Semantic C++ reconstruction; target uses EAX/ESI/EDI register inputs and x87 return conventions.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-resolve-float-operand-address-linked
 artifact_kind = "coff"
 source = "src/AnmVmOperands.cpp"
 inputs = ["src/AnmVm.hpp", "src/Rng.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -940,7 +940,7 @@ linkages = [
 ]
 
 [units.anm-vm-bind-anm-file]
-frontier = true # The target passes the VM in EAX, file index in ECX, and resource in EDX; same-TU LTCG chooses the private member ABI.
+frontier = true # Superseded, not open work: this address is exact as unit zc8-anm-set-sprite
 artifact_kind = "coff"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -953,7 +953,7 @@ size = 396
 relocations = []
 
 [units.anm-vm-normalize-coordinates]
-frontier = true # Natural C++ reconstruction; target passes input in EAX and output in ECX.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-normalize-coordinates-linked
 artifact_kind = "coff"
 source = "src/AnmVmResource.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/ZunTimer.hpp", "src/ZunMath.hpp"]
@@ -1095,7 +1095,7 @@ size = 32
 linkages = []
 
 [units.anm-vm-effect10-set-polar]
-frontier = true # Normal-COFF diagnostic only; the exact owner is anm-vm-effect10-set-polar-linked.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-effect10-set-polar-linked
 artifact_kind = "coff"
 source = "src/AnmVmEffects.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]
@@ -1108,7 +1108,7 @@ size = 32
 relocations = []
 
 [units.anm-renderer-flush-sprite-batch]
-frontier = true # Flushes the pending sprite triangle-strip batch to the D3D9 device.
+frontier = true # Superseded, not open work: this address is exact as unit anm-manager-flush-sprite-batch
 artifact_kind = "coff"
 source = "src/AnmVmEffects.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]
@@ -1228,7 +1228,7 @@ linkages = [
 ]
 
 [units.anm-vm-set-scale-transition]
-frontier = true # Scale transition setup: copies the current and target XY values, stores duration/mode, and resets timer200.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-set-scale-transition-linked
 artifact_kind = "coff"
 source = "src/AnmVmTransitions.cpp"
 inputs = ["src/AnmVm.hpp", "src/ZunTimer.hpp"]
@@ -1241,7 +1241,7 @@ size = 140
 relocations = []
 
 [units.anm-vm-set-secondary-scale-transition]
-frontier = true # Secondary scale transition setup copies current and target XY values, stores duration/mode, and resets timer23C.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-set-secondary-scale-transition-linked
 artifact_kind = "coff"
 source = "src/AnmVmTransitions.cpp"
 inputs = ["src/AnmVm.hpp", "src/ZunTimer.hpp"]
@@ -1283,7 +1283,7 @@ size = 133
 relocations = []
 
 [units.anm-vm-set-secondary-effect-state]
-frontier = true # Secondary effect transition setup stores the duration, low-byte mode, alpha endpoints, and resets timer2B4.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-set-secondary-effect-state-linked
 artifact_kind = "coff"
 source = "src/AnmVmTransitions.cpp"
 inputs = ["src/AnmVm.hpp", "src/ZunTimer.hpp"]
@@ -3083,7 +3083,7 @@ linkages = [
 
 [units.anm-vm-interpolate-color-vector-linked]
 # Alternate caller diagnostic only. The target contribution is owned by ib1-interp-int3-step.
-frontier = true # Script-local candidate is 719 bytes versus the 721-byte target.
+frontier = true # Superseded, not open work: this address is exact as unit ib1-interp-int3-step
 artifact_kind = "linked-pe"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp"]
@@ -3163,7 +3163,7 @@ size = 1020
 relocations = []
 
 [units.anm-vm-view-corners-mode1]
-frontier = true # Builds the rotated mode-1 view rectangle with inherited parent angle and scale.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-view-corners-mode1-linked
 artifact_kind = "coff"
 source = "src/AnmVmView.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
@@ -3216,7 +3216,7 @@ relocations = [
 ]
 
 [units.anm-vm-effect10-set-polar-update]
-frontier = true # Normal-COFF diagnostic only; the exact owner is anm-vm-effect10-set-polar-update-linked.
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-effect10-set-polar-update-linked
 artifact_kind = "coff"
 source = "src/AnmVmEffects.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmVmGeometry.hpp", "src/Rng.hpp", "src/ZunMath.hpp", "src/ZunTimer.hpp"]
@@ -3341,7 +3341,7 @@ linkages = [
 ]
 
 [units.anm-vm-transition-color-vector]
-frontier = true
+frontier = true # Superseded, not open work: this address is exact as unit ib1-interp-int3-step
 artifact_kind = "coff"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp"]
@@ -3354,7 +3354,7 @@ size = 721
 relocations = []
 
 [units.anm-vm-transition-easing]
-frontier = true
+frontier = true # Superseded, not open work: this address is exact as unit anm-vm-transition-easing-linked
 artifact_kind = "coff"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp"]
@@ -3592,7 +3592,7 @@ linkages = [
 
 
 [units.anm-vm-resolve-anm-vm-id]
-frontier = true # Duplicate source implementation; canonical owner is in AnmHelpers.cpp.
+frontier = true # Superseded, not open work: this address is exact as unit anm-helpers-resolve-vm-id-ptr
 artifact_kind = "linked-pe"
 source = "src/AnmVmScript.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmResource.hpp", "src/AnmManager.hpp", "src/AngleMath.hpp", "src/ZunTimer.hpp", "src/AnmVmGeometry.hpp", "src/AnmVmView.hpp"]
@@ -5832,7 +5832,7 @@ linkages = [
 ]
 
 [units.anm-manager-draw-vm-group]
-frontier = true
+frontier = true # Superseded, not open work: this address is exact as unit anm-mgr-draw-vm-group
 artifact_kind = "linked-pe"
 source = "src/AnmManager.cpp"
 inputs = ["src/AnmManager.hpp", "src/AnmResource.hpp", "src/AnmVm.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]
@@ -8102,7 +8102,7 @@ linkages = [
 ]
 
 [units.help-shutdown]
-frontier = true
+frontier = true # Superseded, not open work: this address is exact as unit lwb-help-inf-shutdown
 artifact_kind = "linked-pe"
 source = "src/HelpInf.cpp"
 support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmLoading.cpp", "src/AnmFinalization.cpp", "src/AnmTextureLoading.cpp", "src/MenuCursor.cpp", "src/SoundManager.cpp", "src/AnmHelpers.cpp", "probes/help-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
@@ -9831,7 +9831,7 @@ linkages = [
 ]
 
 [units.card-shutdown]
-frontier = true
+frontier = true # Superseded, not open work: this address is exact as unit lwa-card-inf-shutdown
 artifact_kind = "linked-pe"
 source = "src/CardInf.cpp"
 support_sources = ["src/SupervisorPresent.cpp", "src/SupervisorFrame.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/supervisor-frame-context.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/AnmHelpers.cpp", "probes/card-inf-context.cpp", "src/AsciiInf.cpp"]
