@@ -51,6 +51,15 @@ __forceinline void SetStep(RouteSelectTitle *title, int step)
     reinterpret_cast<TaTitleMgrExact *>(title)->SetSubStateAndResetTimer(step);
 }
 
+__forceinline void SetCursorValue(MenuCursor &cursor, int count, int v)
+{
+    cursor.count = count;
+    if (cursor.count != 0)
+        cursor.value = (v >= cursor.count) ? cursor.count - 1 : (v < 0 ? 0 : v);
+    else
+        cursor.value = v;
+}
+
 __forceinline void ShowChoice(RouteSelectTitle *title)
 {
     g_AnmManager->SetInterruptAndUpdate(title->choice, 3);
@@ -71,14 +80,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
             AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
             title->header = header;
         }
-        const int selected = g_TitleLastRoute / 2;
-        title->cursor.count = 4;
-        if (title->cursor.count == 0)
-            title->cursor.value = selected;
-        else if (selected >= title->cursor.count)
-            title->cursor.value = title->cursor.count - 1;
-        else
-            title->cursor.value = selected < 0 ? 0 : selected;
+        SetCursorValue(title->cursor, 4, g_TitleLastRoute / 2);
 
         g_AnmManager->StopVmById(title->choice, 1);
         title->choice.id = 0;
@@ -128,14 +130,14 @@ int UpdateTitleMode8(TitleFrameView *owner)
             g_SoundManager.PlaySfx(9);
             g_AnmManager->StopVmById(title->choice, 1);
             title->choice.id = 0;
-            return 1;
+            break;
         }
         if (g_Ib1InputStates[0].pressed & 0x80201)
         {
             if (!TaScoreMgrExact::AreAll6Cleared() && title->cursor.value == 3)
             {
                 g_SoundManager.PlaySfx(17);
-                return 1;
+                break;
             }
             EnsurePauseVm(480.0f, 392.0f);
             Ow10CreateScreenEffect(5, 32, 0, 0, 0, 69);
@@ -143,7 +145,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
             Ow8BgmFadeOut(1.0f);
             SetStep(title, 3);
             g_SoundManager.PlaySfx(7);
-            return 1;
+            break;
         }
         break;
     case 3:
@@ -174,7 +176,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
             g_Sp4B4D18 = stage;
             g_GtCurStageInfo = &g_GtStageTable[stage];
             g_Sp4D33C0 = 7;
-            return 1;
+            break;
         }
         break;
     case 4:

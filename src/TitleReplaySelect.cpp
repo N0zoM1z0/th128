@@ -116,7 +116,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
         if (title->timer.current > 6)
         {
             SetStep(title, 2);
-            return 1;
+            break;
         }
         break;
     case 2:
@@ -142,7 +142,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
             SetStep(title, 5);
             g_SoundManager.PlaySfx(9);
             title->replayFlags |= 4U;
-            return 1;
+            break;
         }
         if ((g_Ib1InputStates[0].pressed & 0x80201) && title->slots[title->page.value * 25 + row.value] != NULL)
         {
@@ -202,7 +202,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
                 title->row.count = 1;
             row.Move(-1);
             row.Move(1);
-            return 1;
+            break;
         }
         break;
     }
@@ -224,14 +224,14 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
                 row.disabledCount = 0;
                 SetStep(title, 2);
                 g_SoundManager.PlaySfx(9);
-                return 1;
+                break;
             }
             if (g_Ib1InputStates[0].pressed & 0x80201)
             {
                 title->selectedStage = row.value;
                 SetStep(title, 3);
                 title->replayFlags |= 4U;
-                return 1;
+                break;
             }
         }
         break;
@@ -265,7 +265,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
             g_RibGameState.rank = header->rank;
             g_TitleStartupRoute = 2;
             g_TitleReplayIndex = title->selectedSlot;
-            return 1;
+            break;
         }
         break;
     case 5:

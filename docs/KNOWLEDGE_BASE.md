@@ -42085,3 +42085,24 @@ candidate keeps two more copies) and one `fstp` scheduled ahead of the
 case 44 capacity check. Comparing by positional instruction index overstates
 this badly; an instruction-sequence alignment with branch and stack offsets
 normalized matched 1791 of 1840.
+
+## `break` to one common return places a title page's EDI save (2026-12-24)
+
+JP TH128 v1.00a / VC10 RTM `/GL`, the `UpdateTitleMode*` page functions.
+When every path inside `switch (title->step)` ends with `break` and the
+function returns once after the switch, the compiler saves EDI only after
+the range check, as the original does. Early `return 1` statements inside
+the cases push EDI in the prologue instead. This made
+`title-options-menu` (864 B) and `title-difficulty-select` (756 B) exact and
+also helps `title-replay-select` and `title-route-select`.
+
+Two more facts from the same pass:
+
+- `Ow10CreateScreenEffect` keeps all five values on the stack and takes the
+  draw priority in EDI only when the link has callers passing variables.
+  Constant-only callers let LTCG drop the three zero arguments.
+  `title-replay-select` links `probes/screen-effect-factory-context.cpp` for
+  this; `title-route-select` still lacks that convention.
+- Route select sets the cursor with a clamp helper that takes the count.
+  The target still compares that count with zero, which no tried source
+  shape keeps from folding.
