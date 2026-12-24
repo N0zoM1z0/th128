@@ -945,7 +945,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x004278D0,0x004278E4,reviewed,high,help-update-vm-interrupt-2-boundary,Complete 21B owner; no remaining caller
 0x004278F0,0x00427904,reviewed,high,help-update-vm-interrupt-3-boundary,Complete 21B owner; no remaining caller
 0x00427910,0x00427950,reviewed,high,IlHelpMgr_ctor-boundary,Exact VC10 LTCG match via ItemLaserHelpersProbe
-0x00427960,0x004279B9,reviewed,high,help-load-resources-worker-boundary,"Complete 90-byte owner 0x00427960..0x004279B9; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
+0x00427960,0x004279B9,reviewed,high,help-load-resources-worker-boundary,"Complete 90-byte owner 0x00427960..0x004279B9; target entry/interior references, all reachable control flow and adjacent bytes reviewed."
 0x004279C0,0x00427A03,reviewed,high,help-load-page-worker-boundary,"Complete 68-byte owner 0x004279C0..0x00427A03; target entry/interior references, all reachable control flow and adjacent bytes reviewed through direct local Ghidra."
 0x00427A10,0x00427B1A,reviewed,high,help-initialize-boundary,"Complete 267-byte owner 0x00427A10..0x00427B1A; target entry/interior references, reachable control flow and adjacent bytes reviewed through direct hash-attested local Ghidra; no tables or external interior entries."
 0x00427B20,0x00427BFD,reviewed,high,lwb-help-inf-shutdown-boundary,0x00427B20..0x00427BFD
