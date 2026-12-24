@@ -28,7 +28,7 @@ inline ViewVector GetViewParentTranslation(const AnmVm *parent)
 
 inline void TranslateViewCorner(ZunVec3 &corner, const ZunVec3 &offset)
 {
-    corner.x = offset.x + corner.x;
+    corner.x = (offset.x + corner.x);
     corner.y = offset.y + corner.y;
     corner.z = offset.z + corner.z;
 }
@@ -45,7 +45,7 @@ void __stdcall BuildAnmVmViewCornersMode0(
     ZunVec3 *tr = reinterpret_cast<ZunVec3 *>(topRight);
     ZunVec3 *bl = reinterpret_cast<ZunVec3 *>(bottomLeft);
     ZunVec3 *br = reinterpret_cast<ZunVec3 *>(bottomRight);
-    float w = vm->uvScrollX * vm->scaleX * vm->scale2X;
+    float w = (vm->uvScrollX * vm->scaleX) * vm->scale2X;
     float h = vm->uvScrollY * vm->scaleY * vm->scale2Y;
     if (vm->parentVm != 0 && (vm->stateFlags & 0x100U) == 0)
     {
