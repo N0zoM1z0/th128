@@ -110,7 +110,6 @@ candidate/target bytes.
 | `gui-dialog-execute-script` | 6204/6204 | 72 / 72 (1729) | Separate the `0x11` global font-flag lanes from local speaker/effect picks; keep the portrait factory ABI and ranked `IDIV`. |
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
-| `pause-menu-tick` | 3572/3572 | 2 / 2 (1009) | Only the two inlined `strcpy` stores: the original has `[eax+edx]`, the candidate `[edx+eax]`. |
 | `pause-result-game-over` | 3324/3324 | 3 / 2 (901) | One `strcpy` store (`[eax+edx]` in the target; its source id is 0x431 and must be below 0x400), and `g_Ow9InputMode` stored before `state` in the continue path. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |

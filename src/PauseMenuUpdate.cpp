@@ -36,6 +36,44 @@ __forceinline void ClampCursor(MenuCursor &cursor, int selection) {
         cursor.value = selection;
 }
 
+__forceinline void ReadNameDirections(MenuCursor &cursor) {
+    cursor.previous = cursor.value;
+    if (PauseDirectionPressed(0x10)) {
+        cursor.Move(-13);
+    }
+    if (PauseDirectionPressed(0x20)) {
+        cursor.Move(13);
+    }
+    if (PauseDirectionPressed(0x40)) {
+        const int selected = cursor.value;
+        if (selected % 13 != 0)
+            cursor.Move(-1);
+        else
+            cursor.Move(12);
+    }
+    if (PauseDirectionPressed(0x80)) {
+        const int selected = cursor.value;
+        if (selected % 13 != 12)
+            cursor.Move(1);
+        else
+            cursor.Move(-12);
+    }
+    if (cursor.previous != cursor.value) {
+        g_SoundManager.PlaySfx(10);
+    }
+}
+
+__forceinline bool ReadMenuDirections(MenuCursor &cursor) {
+    cursor.previous = cursor.value;
+    if (PauseDirectionPressed(0x10)) {
+        cursor.Move(-1);
+    }
+    if (PauseDirectionPressed(0x20)) {
+        cursor.Move(1);
+    }
+    return cursor.previous != cursor.value;
+}
+
 __forceinline void SetNameChar(ReplayPlayerName &name, int index, char c) {
     name.text[index] = c;
 }
@@ -92,19 +130,9 @@ void PauseMenuUpdate::Tick() {
         break;
 
     case 3:
-        {
-            MenuCursor &choice = cursor;
-            choice.previous = choice.value;
-            if (PauseDirectionPressed(0x10)) {
-                choice.Move(-1);
-            }
-            if (PauseDirectionPressed(0x20)) {
-                choice.Move(1);
-            }
-            if (choice.previous != choice.value) {
-                g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
-                g_SoundManager.PlaySfx(10);
-            }
+        if (ReadMenuDirections(cursor)) {
+            g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
+            g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kPauseConfirm) {
             g_SoundManager.PlaySfx(7);
@@ -168,19 +196,9 @@ void PauseMenuUpdate::Tick() {
                 if (stateTimer.current == 30) {
                     g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 15));
                 }
-                {
-                    MenuCursor &choice = cursor;
-                    choice.previous = choice.value;
-                    if (PauseDirectionPressed(0x10)) {
-                        choice.Move(-1);
-                    }
-                    if (PauseDirectionPressed(0x20)) {
-                        choice.Move(1);
-                    }
-                    if (choice.previous != choice.value) {
-                        g_AnmManager->StopVmById(menuVm, (short)(choice.value + 15));
-                        g_SoundManager.PlaySfx(10);
-                    }
+                if (ReadMenuDirections(cursor)) {
+                    g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 15));
+                    g_SoundManager.PlaySfx(10);
                 }
                 if (g_PauseInputPressed & kPauseConfirm) {
                     switch (cursor.value) {
@@ -225,18 +243,8 @@ void PauseMenuUpdate::Tick() {
 
     case 9:
         if (stateTimer.current >= 10) {
-            {
-            MenuCursor &choice = cursor;
-            choice.previous = choice.value;
-            if (PauseDirectionPressed(0x10)) {
-                choice.Move(-1);
-            }
-            if (PauseDirectionPressed(0x20)) {
-                choice.Move(1);
-            }
-            if (choice.previous != choice.value) {
+            if (ReadMenuDirections(cursor)) {
                 g_SoundManager.PlaySfx(10);
-            }
             }
             if (g_PauseInputPressed & kPauseConfirm) {
                 state = 10;
@@ -283,30 +291,7 @@ void PauseMenuUpdate::Tick() {
 
     case 10:
         if (stateTimer.current >= 10) {
-            nameCursor.previous = nameCursor.value;
-            if (PauseDirectionPressed(0x10)) {
-                nameCursor.Move(-13);
-            }
-            if (PauseDirectionPressed(0x20)) {
-                nameCursor.Move(13);
-            }
-            if (PauseDirectionPressed(0x40)) {
-                const int selected = nameCursor.value;
-                if (selected % 13 != 0)
-                    nameCursor.Move(-1);
-                else
-                    nameCursor.Move(12);
-            }
-            if (PauseDirectionPressed(0x80)) {
-                const int selected = nameCursor.value;
-                if (selected % 13 != 12)
-                    nameCursor.Move(1);
-                else
-                    nameCursor.Move(-12);
-            }
-            if (nameCursor.previous != nameCursor.value) {
-                g_SoundManager.PlaySfx(10);
-            }
+            ReadNameDirections(nameCursor);
             if (g_PauseInputPressed & kPauseConfirm) {
                 int sel = nameCursor.value;
                 if (sel < 0x58) {

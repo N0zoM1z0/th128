@@ -42265,11 +42265,12 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.
 
-What is left in `Tick` is two inlined `strcpy` stores (`[eax+edx]` in the
-original). The two pointers are adjacent named symbols, so the order depends
-on numbering in the whole function: with the same plain `strcpy`, the
-game-over candidate already produces both orders. Copy loops written by hand,
-wrappers and argument order did not change it.
+`PauseMenuUpdate::Tick` is exact (3,572 B). Its last two `strcpy` stores were
+fixed by two inline readers: `bool ReadMenuDirections(MenuCursor &)`, which
+moves the cursor and returns `previous != value`, and `ReadNameDirections` for
+the letter grid. The returned comparison matters, because the original reads
+`previous` through the reference. Hand-written copy loops, wrappers and
+argument order had no effect; the store order is only a symptom of numbering.
 
 `replay-save-file`'s second loop was not changed by eighteen spellings of the
 two `memcpy` loops. Only a local for the input byte count restores the

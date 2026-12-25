@@ -29649,7 +29649,6 @@ linkages = [
 ]
 
 [units.pause-menu-tick]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseMenuUpdate.cpp"
 inputs = ["src/PauseMenuUpdate.hpp"]
