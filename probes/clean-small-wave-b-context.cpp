@@ -124,8 +124,8 @@ extern "C" int __stdcall CleanSmallWaveBProbe(int a, int b) {
     g_CsbSink += (int)CsbCreateItemMgr2();
 
     int rem = a;
-    g_CsbSink += (int)CsbReadTextLine((char *)(int)a, buf, &rem);
-    g_CsbSink += (int)CsbReadTextLine((char *)(int)b, buf + 4, &rem);
+    g_CsbSink += (int)CsbReadTextLine(buf, (char *)(int)a, &rem);
+    g_CsbSink += (int)CsbReadTextLine(buf + 4, (char *)(int)b, &rem);
 
     CsbGuiSubObj *gs = (CsbGuiSubObj *)(int)k;
     g_CsbSink += (int)gs->Destroy();

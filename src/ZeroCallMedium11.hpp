@@ -168,7 +168,7 @@ extern Zc11AnmMgr *g_Zc11AnmMgr;
 
 int Zc11PopcountIceBitmap(const Zc11IceField *field);
 int __stdcall Zc11CheckDebugKey(Zc11DebugBuf *buf, const char *key, int v1, int v2);
-void __stdcall Zc11InitBulletTimer(Zc11BulletObj *obj, const Zc11Float3 *v1, const Zc11Float3 *v2, int paramE8, unsigned char paramEC);
+void __stdcall Zc11InitBulletTimer(Zc11BulletObj *obj, int paramE8, unsigned char paramEC, const Zc11Float3 *v1, const Zc11Float3 *v2);
 bool Zc11BlitToSurface(Zc11ImgBuf *img, Zc11Surface *surf);
 bool Zc11CopyFromSurface(Zc11ImgBuf *img, Zc11Surface *surf);
 int __stdcall Zc11FindSoundByName(const char *path, Zc11SoundTable *tbl);

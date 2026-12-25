@@ -35,7 +35,7 @@ extern "C" int __stdcall ZeroCallMedium11Probe(
         sum += Zc11CheckDebugKey(dbg, key, p1, p2);
     }
     if (mode & 16) {
-        Zc11InitBulletTimer(bul, pos, pos2, p1, (unsigned char)p2);
+        Zc11InitBulletTimer(bul, p1, (unsigned char)p2, pos, pos2);
     }
     if (mode & 32) {
         sum += Zc11BlitToSurface(img, surf);

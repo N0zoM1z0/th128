@@ -97,7 +97,6 @@ candidate has one instruction more or less.
 | `scene-layer-draw` | 741/744 | 28 / 5 (200) | |
 | `ecl-run-call-sub` | 678/677 | 29 / 14 (203) | |
 | `score-save` | 841/839 | 32 / 7 (265) | |
-| `title-route-select` | 1116/1116 | 39 / 24 (328) | The count-is-zero test of the cursor clamp must not fold; `choice.id = 0` store order; the hidden child script comes from the slot register; `Ow10CreateScreenEffect` still has the wrong private convention. |
 
 ## Larger frontiers
 
@@ -110,11 +109,9 @@ candidate/target bytes.
 | `gui-dialog-execute-script` | 6204/6204 | 72 / 72 (1729) | Separate the `0x11` global font-flag lanes from local speaker/effect picks; keep the portrait factory ABI and ranked `IDIV`. |
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
-| `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2808/2896 | 551 / - (725) | |
 | `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
-| `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |
 | `app-win-main` | 2380/2444 | 223 / - (655) | |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
 | `replay-save-file` | 2033/2033 | 60 / 42 (580) | Plain `thiscall` is restored. The second stage loop must reload the raw pointer at its head, not its latch. |
@@ -128,7 +125,6 @@ Gaps recorded before 2026-12-24 and not re-examined:
 | Unit | Next useful gap |
 | --- | --- |
 | `gui-calc` | Restore both fallback manager reads without breaking the clock pairs or the `+0xC75` teardown. |
-| `scene-script-execute` | Shared transition resets and the local `0xA0` frame. Preserve the camera world-VM guard and the rebased shake arm. |
 | `item-manager-calc` | Separate score calls and recover signed division without moving the VM/age tail or the `0x5C` frame. |
 | `ending-script-run` | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
 
@@ -161,7 +157,6 @@ tables above. `config/functions.csv` notes give their gaps.
 | `0x004123A0` | [SmallForwarders.cpp](../src/SmallForwarders.cpp) | 121/121 B; one store pair order. |
 | `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159 B. |
 | `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 B. |
-| `0x0044D560`, `0x0044DF00` | [TitleNameEntry.cpp](../src/TitleNameEntry.cpp), [TitleReplaySave.cpp](../src/TitleReplaySave.cpp) | 1580/1604 B and 1416/1480 B. Both compile `% 13` to `idiv`; the original uses the multiply sequence, which suggests another optimization context for that TU. |
 
 ## Laser functions
 

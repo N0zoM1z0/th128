@@ -21,6 +21,25 @@ namespace th128 {
 struct TitleFrameView;
 void CreateTitleMenuVm(TitleFrameView *owner, int script);   // 0x00444DE0
 
+struct NameEntryScore
+{
+    char unknown00[6];
+    char name[0x1A];                             // +0x06
+};
+struct NameEntryRoute
+{
+    unsigned char unknown000[0x10];
+    NameEntryScore entries[5][10];               // +0x10
+    unsigned char unknown650[0x66C - 0x650];
+};
+struct NameEntryScoreFile
+{
+    unsigned char unknown000[8];
+    NameEntryRoute routes[8];                    // +0x0008
+    unsigned char unknown3368[0x3374 - 0x3368];
+    char lastName[12];                           // +0x3374
+};
+
 namespace {
 // Name-entry view of the TitleInf owner, used at 0x0044D560.
 struct NameEntryTitle
@@ -42,25 +61,6 @@ struct NameEntryTitle
 typedef char NameEntryNameOffset[(offsetof(NameEntryTitle, name) == 0x592C) ? 1 : -1];
 typedef char NameEntryLetterOffset[(offsetof(NameEntryTitle, letters) == 0x5944) ? 1 : -1];
 
-struct NameEntryScore
-{
-    char unknown00[6];
-    char name[0x1A];                             // +0x06
-};
-struct NameEntryRoute
-{
-    unsigned char unknown000[0x10];
-    NameEntryScore entries[5][10];               // +0x10
-    unsigned char unknown650[0x66C - 0x650];
-};
-struct NameEntryScoreFile
-{
-    unsigned char unknown000[8];
-    NameEntryRoute routes[8];                    // +0x0008
-    unsigned char unknown3368[0x3374 - 0x3368];
-    char lastName[12];                           // +0x3374
-};
-
 __forceinline void SetStep(NameEntryTitle *title, int step)
 {
     reinterpret_cast<TaTitleMgrExact *>(title)->SetSubStateAndResetTimer(step);
@@ -77,22 +77,46 @@ __forceinline EffCursorMini &CursorClamp(MenuCursor &cursor)
     return reinterpret_cast<EffCursorMini &>(cursor);
 }
 
-__forceinline void SetCursor(MenuCursor &cursor, int index)
+__forceinline void ClampCursor(MenuCursor &cursor, int selection)
 {
-    if (!cursor.count)
-        cursor.value = index;
-    else if (index >= cursor.count)
-        cursor.value = cursor.count - 1;
-    else if (index < 0)
-        cursor.value = 0;
+    if (cursor.count != 0)
+        cursor.value = (selection >= cursor.count) ? cursor.count - 1 : (selection < 0 ? 0 : selection);
     else
-        cursor.value = index;
+        cursor.value = selection;
 }
 
-__forceinline bool Held(unsigned int button)
+__forceinline bool Held(unsigned char button)
 {
-    return (g_Ib1InputStates[0].pressed & button) != 0 ||
-        (g_Ib1InputStates[0].repeated & button) != 0;
+    return (reinterpret_cast<const unsigned char &>(g_Ib1InputStates[0].pressed) & button) ||
+        (reinterpret_cast<const unsigned char &>(g_Ib1InputStates[0].repeated) & button);
+}
+
+// The letter grid is 13 columns wide and wraps inside each row.
+__forceinline void ReadNameDirections(MenuCursor &cursor)
+{
+    cursor.previous = cursor.value;
+    if (Held(0x10))
+        cursor.Move(-13);
+    if (Held(0x20))
+        cursor.Move(13);
+    if (Held(0x40))
+    {
+        const int selected = cursor.value;
+        if (selected % 13 != 0)
+            cursor.Move(-1);
+        else
+            cursor.Move(12);
+    }
+    if (Held(0x80))
+    {
+        const int selected = cursor.value;
+        if (selected % 13 != 12)
+            cursor.Move(1);
+        else
+            cursor.Move(-12);
+    }
+    if (cursor.previous != cursor.value)
+        g_SoundManager.PlaySfx(10);
 }
 
 __forceinline void Stop(AnmId &id)
@@ -143,8 +167,8 @@ int UpdateTitleMode14(TitleFrameView *owner)
             g_AnmManager->SetInterruptAndUpdate(frame, 3);
         }
         {
-            const int place = Zc9InsertScoreEntry(reinterpret_cast<Zc9ScoreTable *>(
-                &g_NameEntryScoreFile->routes[g_RibGameState.route]));
+            void *table = &g_NameEntryScoreFile->routes[g_RibGameState.route];
+            const int place = Zc9InsertScoreEntry(static_cast<Zc9ScoreTable *>(table));
             g_TitleStageInfo = g_TitleStageInfoRecord;
             g_RibGameState.stageNum = 0;
             *reinterpret_cast<int *>(g_RibGameState.pad58) = 0;
@@ -153,7 +177,7 @@ int UpdateTitleMode14(TitleFrameView *owner)
                 SetUpdateTimerCurrent(&title->timer, 0);
                 title->cursor.wraps = 1;
                 CursorClamp(title->cursor).ClampSet(place);
-                SetCursor(title->letters, 0);
+                ClampCursor(title->letters, 0);
                 title->letters.wraps = 1;
                 title->letters.count = 91;
                 strcpy(title->name, g_NameEntryScoreFile->lastName);
@@ -167,7 +191,7 @@ int UpdateTitleMode14(TitleFrameView *owner)
             }
             else
             {
-                SetCursor(title->cursor, -1);
+                ClampCursor(title->cursor, -1);
                 title->nameDone = 1;
             }
         }
@@ -178,25 +202,7 @@ int UpdateTitleMode14(TitleFrameView *owner)
     case 2:
         if (title->nameDone == 0)
         {
-            title->letters.previous = title->letters.value;
-            if (Held(0x10))
-                title->letters.Move(-13);
-            if (Held(0x20))
-                title->letters.Move(13);
-            if (Held(0x40)) {
-                if (title->letters.value % 13 == 0)
-                    title->letters.Move(12);
-                else
-                    title->letters.Move(-1);
-            }
-            if (Held(0x80)) {
-                if (title->letters.value % 13 == 12)
-                    title->letters.Move(-12);
-                else
-                    title->letters.Move(1);
-            }
-            if (title->letters.previous != title->letters.value)
-                g_SoundManager.PlaySfx(10);
+            ReadNameDirections(title->letters);
         }
         if (g_Ib1InputStates[0].pressed & 0x80201)
         {

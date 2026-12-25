@@ -146,7 +146,7 @@ CsbItemMgr2 *CsbCreateItemMgr2() {
 }
 
 // 9. 0x0044F390 (94B)
-char *__stdcall CsbReadTextLine(char *src, char *dst, int *remaining) {
+char *__stdcall CsbReadTextLine(char *dst, char *src, int *remaining) {
     char *p = src;
     while (*p != '\n' && *p != '\r') {
         if (*remaining == 0) {

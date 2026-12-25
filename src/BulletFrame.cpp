@@ -158,8 +158,7 @@ int BulletFrameOwner::Update() {
                     const BulletMovement movement = ScaleBulletVector(
                         ScaleBulletVector(velocity, g_TimeScale), 10.0);
                     Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),
-                        &g_Zc11CamPos,
-                        reinterpret_cast<const Zc11Float3 *>(&movement), 30, 6);
+                        30, 6, &g_Zc11CamPos, reinterpret_cast<const Zc11Float3 *>(&movement));
                 }
             } else if (collision == 2 && !(flags & 4U)) {
                 RegisterPlayerGraze(reinterpret_cast<const CoreFloat3 *>(&position));
@@ -179,8 +178,7 @@ int BulletFrameOwner::Update() {
                 const BulletMovement movement = ScaleBulletVector(
                     ScaleBulletVector(velocity, g_TimeScale), 10.0);
                 Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),
-                    &g_Zc11CamPos,
-                    reinterpret_cast<const Zc11Float3 *>(&movement), 30, 6);
+                    30, 6, &g_Zc11CamPos, reinterpret_cast<const Zc11Float3 *>(&movement));
             }
         }
         // State five joins the dying half-step after age three.

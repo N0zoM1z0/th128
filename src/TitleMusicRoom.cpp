@@ -71,8 +71,8 @@ __forceinline void SetTrackLabelInterrupt(AnmVm *vm, short interrupt)
 __forceinline void SlideTrackLabel(AnmVm *vm, const ZunVec3 &position)
 {
     Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(vm),
-        reinterpret_cast<const Zc11Float3 *>(&vm->secondaryPosition),
-        reinterpret_cast<const Zc11Float3 *>(&position), 4, 0);
+        4, 0, reinterpret_cast<const Zc11Float3 *>(&vm->secondaryPosition),
+        reinterpret_cast<const Zc11Float3 *>(&position));
 }
 
 __forceinline void SelectTrack(MenuCursor &cursor, int index)
@@ -82,6 +82,20 @@ __forceinline void SelectTrack(MenuCursor &cursor, int index)
         cursor.value = (index >= limit) ? limit - 1 : index;
     else
         cursor.value = index;
+}
+
+__forceinline AnmId CreateLabelVm(AnmResource *resource, int script)
+{
+    const AnmId label = resource->CreateVmByScript(script, NULL, 23, 0);
+    return label;
+}
+
+__forceinline AnmVm *ResolveLabelVm(AnmId &label)
+{
+    AnmVm *vm = g_AnmManager->GetVmById(label);
+    if (vm == NULL)
+        label.id = 0;
+    return vm;
 }
 
 __forceinline void ResetMusicRoomTimer(ZunTimer &timer)
@@ -147,57 +161,45 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             char *line = title->musicText;
             if (line == NULL)
                 goto close;
-            if (remaining > 0)
+            while (remaining > 0)
             {
-                char (*comment)[66] = title->comments;
-                char (*name)[66] = title->names;
-                char (*filename)[64] = title->filenames;
-                do
+                if (*line == '#')
+                    line = const_cast<char *>(TaSkipLine(line, &remaining));
+                else if (*line == '@')
                 {
-                    if (*line == '#' || *line != '@')
-                        line = const_cast<char *>(TaSkipLine(line, &remaining));
-                    else
-                    {
-                        line = CsbReadTextLine(line + 1, *filename, &remaining);
-                        line = CsbReadTextLine(line, *name, &remaining);
-                        for (int i = 0; i < 8; ++i, ++comment)
-                            line = CsbReadTextLine(line, *comment, &remaining);
-                        ++count;
-                        ++filename;
-                        ++name;
-                    }
-                } while (remaining > 0);
+                    line = CsbReadTextLine(title->filenames[count], line + 1, &remaining);
+                    line = CsbReadTextLine(title->names[count], line, &remaining);
+                    for (int i = 0; i < 8; ++i)
+                        line = CsbReadTextLine(title->comments[count * 8 + i], line, &remaining);
+                    ++count;
+                }
+                else
+                    line = const_cast<char *>(TaSkipLine(line, &remaining));
             }
             title->cursor.count = count;
             SelectTrack(*cursor, 0);
             title->firstVisible = 0;
             title->trackCount = count;
             for (int i = 0; i < 8; ++i)
-                title->commentLabels[i] = g_MusicRoomCommentAnm->CreateVmByScript(41 + i, NULL, 23, 0);
+                title->commentLabels[i] = CreateLabelVm(g_MusicRoomCommentAnm, 41 + i);
             title->nextComment = 0;
             title->currentTrack = 0;
             title->confirmUnheard = 0;
         }
         if (title->timer.current < 10)
         {
-            const int tick = title->timer.current;
             position.x = 64.0f;
-            position.y = (float)(96.0 - title->firstVisible * 20.0 + (tick * 40 - 40));
+            position.y = 96.0f - title->firstVisible * 20.0f + (title->timer.current * 40 - 40);
             position.z = 0.0f;
-            int i = 2 * tick - 2;
-            AnmId *label = &title->trackLabels[i];
-            char (*name)[66] = &title->names[i];
-            for (; i < title->timer.current * 2; ++i, ++label, ++name)
+            for (int i = title->timer.current * 2 - 2; i < title->timer.current * 2; ++i)
             {
                 if (i >= title->trackCount)
                     break;
                 const AnmId created = title->menuAnm->CreateVmByScript(154 + i, NULL, 23, 0);
-                *label = created;
-                AnmVm *vm = g_AnmManager->GetVmById(created);
-                if (vm == NULL)
-                    label->id = 0;
+                title->trackLabels[i] = created;
+                AnmVm *vm = ResolveLabelVm(title->trackLabels[i]);
                 if (g_Ow8ScoreFile->bgmHeard[i])
-                    Text(vm)->DrawTextAt(0xFFFFFF, 0, 0, 0, 0, *name);
+                    Text(vm)->DrawTextAt(0xFFFFFF, 0, 0, 0, 0, title->names[i]);
                 else
                     Text(vm)->DrawTextAt(0xFFFFFF, 0, 0, 0, 0,
                         "No.%2d " "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48", i + 1);
@@ -211,7 +213,7 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
                 if (i == title->cursor.value)
                     position.x = (float)(position.x + 4.0);
                 position.y = (float)(position.y + 20.0);
-                SetTrackLabelInterrupt(vm, (short)(2 + (i != title->cursor.value)));
+                SetTrackLabelInterrupt(vm, i == title->cursor.value ? 2 : 3);
             }
         }
         if (title->timer.current < 10)
@@ -244,34 +246,25 @@ int __stdcall UpdateTitleMusicRoom(void *owner)
             position.x = 64.0f;
             position.y = (float)(96.0 - title->firstVisible * 20.0);
             position.z = 0.0f;
-            int i = 0;
-            if (i < title->trackCount)
+            for (int i = 0; i < title->trackCount; ++i)
             {
-                AnmId *label = title->trackLabels;
-                do
-                {
-                    AnmVm *vm = g_AnmManager->GetVmById(*label);
-                    if (vm == NULL)
-                        label->id = 0;
-                    if (i >= title->firstVisible && i < title->firstVisible + 10)
-                        vm->flags |= 2U;
-                    else
-                        vm->flags &= ~2U;
-                    if (i == cursor->value)
-                        position.x = (float)(position.x - 4.0);
-                    float distance = vm->secondaryPosition.y - position.y;
-                    distance = (float)fabs(static_cast<double>(distance));
-                    if (distance < 40.0f)
-                        SlideTrackLabel(vm, position);
-                    else
-                        vm->secondaryPosition = position;
-                    if (i == cursor->value)
-                        position.x = (float)(position.x + 4.0);
-                    position.y = (float)(position.y + 20.0);
-                    SetTrackLabelInterrupt(vm, i == cursor->value ? 2 : 3);
-                    ++i;
-                    ++label;
-                } while (i < title->trackCount);
+                AnmVm *vm = ResolveLabelVm(title->trackLabels[i]);
+                if (i >= title->firstVisible && i < title->firstVisible + 10)
+                    vm->flags |= 2U;
+                else
+                    vm->flags &= ~2U;
+                if (i == cursor->value)
+                    position.x = (float)(position.x - 4.0);
+                float distance = vm->secondaryPosition.y - position.y;
+                distance = (float)fabs(static_cast<double>(distance));
+                if (distance < 40.0f)
+                    SlideTrackLabel(vm, position);
+                else
+                    vm->secondaryPosition = position;
+                if (i == cursor->value)
+                    position.x = (float)(position.x + 4.0);
+                position.y = (float)(position.y + 20.0);
+                SetTrackLabelInterrupt(vm, i == cursor->value ? 2 : 3);
             }
             if (title->nextComment >= 8)
                 title->confirmUnheard = 0;

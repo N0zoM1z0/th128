@@ -99,6 +99,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00404AC0,th128::SceneSecondaryDrawCallback,10,exact,100.00,scene-secondary-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 10B primary-TU PDB contribution and its reviewed REL32 call field replayed; zero byte differences.
 0x00405130,th128::SceneFlashOwner::LoadStd,299,exact,100.00,cbf-load-std,"Cold pinned VC10 RTM /GL comparison; complete 299B primary-TU PDB contribution and all eleven fields, using real FileSystem/ANM APIs; zero differences. Existing exact owner migrated without duplicate credit."
 0x00405260,Stage::UpdateBgObjects,154,exact,100.00,cwa-stage-update-bg,linked-pe-exact
+0x004055F0,th128::ExecuteSceneScript,3056,exact,100.00,scene-script-execute,canonical build-match-unit and compare-linked-function 2026-12-25: 0 differences
 0x004061E0,BgScript::JumpToLabel,118,exact,100.00,cwa-bg-jump-to-label,linked-pe-exact
 0x00406260,StageBgStateMini::SetVecPair,65,exact,100.00,stage-bg-set-vec-pair,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004062B0,StageBgStateMini::SetFlag2910,11,exact,100.00,stage-bg-set-flag-2910,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -1325,6 +1326,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004496F0,CblSwapKey,199,exact,100.00,cbl-swap-key,compare-linked-function.py --unit cbl-swap-key
 0x004497C0,th128::UpdateTitleKeyLabels,1308,exact,100.00,title-key-labels,"Cold pinned VC10 RTM /GL with the real option and key menu callers; complete 1308-byte primary PDB contribution, all 18 linked fields, zero differences."
 0x00449CE0,th128::UpdateTitleMode5,756,exact,100.00,title-difficulty-select,"Cold VC10 RTM /GL linked-PE comparison; complete 756B primary contribution, owned jump table and all linked fields replayed with zero differences."
+0x00449FE0,th128::UpdateTitleMode8,1116,exact,100.00,title-route-select,"Cold VC10 RTM /GL linked-PE comparison of the complete 1116-byte owner including its jump tables; every relocation bound, zero differences."
 0x0044A440,th128::RefreshTitleRouteDisplay,3951,exact,100.00,title-refresh-route-display,"Cold pinned VC10 RTM /GL through both real UpdateTitleMode8 call sites; complete 3951-byte primary PDB contribution, all 29 linked fields, zero differences."
 0x0044B3B0,TaRet1_44B3B0,6,exact,100.00,TaRet1_44B3B0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3C0,TaRet1_44B3C0,6,exact,100.00,TaRet1_44B3C0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
@@ -1332,8 +1334,11 @@ address,name,size,status,match_percent,unit,evidence
 0x0044B3E0,th128::DrawTitleMode11,654,exact,100.00,replay-title-list-scan,linked-pe cold replay exact match (654B)
 0x0044B670,th128::TitleMode11Draw,8,exact,100.00,chain-adapter-title-mode11-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
 0x0044C3F0,th128::UpdateTitleMode10,2812,exact,100.00,title-card-history,"Canonical linked VC10 comparison: 2812 bytes and all relocations, zero differences (2026-12-24)."
+0x0044D560,th128::UpdateTitleMode14,1604,exact,100.00,title-name-entry,"Cold VC10 RTM /GL linked-PE comparison of the complete 1604-byte owner including its jump tables; every relocation bound, zero differences."
+0x0044DF00,th128::UpdateTitleMode15,1480,exact,100.00,title-replay-save,"Cold VC10 RTM /GL linked-PE comparison of the complete 1480-byte owner including its jump tables; every relocation bound, zero differences."
 0x0044E4D0,th128::AsDrawReplayMenu,950,exact,100.00,as-draw-replay-menu,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0044E890,th128::UpdateTitleMode16,264,exact,100.00,title-help-page,Cold VC10 RTM /GL linked-PE comparison in the real title registration context; complete 264B primary contribution and all 11 fields replayed with zero differences
+0x0044E9A0,th128::UpdateTitleMusicRoom,2480,exact,100.00,title-music-room-update,Exact VC10 LTCG match of the full 2480-byte extent including the dispatch table; all relocations agree
 0x0044F350,TaSkipLine,59,exact,100.00,TaSkipLine,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F390,CsbReadTextLine,94,exact,100.00,csb_read_text_line,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0044F3F0,TaObj04::GetField04,4,exact,100.00,TaObj04_GetField04,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

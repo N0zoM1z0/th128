@@ -18068,41 +18068,40 @@ Secondary draw/callback remain diagnostically 865B/10B with zero normalized
 differences; no maintained executable input changed, so no cold replay was
 needed for these private rejected variants.
 
-### The STD interpreter now links the real scene and effect callers
+### The STD interpreter is exact (2026-12-25)
 
-JP v1.00a / VC10 RTM `/GL`, `scene-script-execute`: the maintained
-`src/SceneScript.cpp` covers the complete `0x004055F0` command loop,
-interpolation and shake owner. Calc is its only direct caller
-(`0x00403B25`); scene reset initializes the command pointer at `+0x4C`.
-The cold link is **2,868/3,056 B**. It keeps all **60 external linked
-fields by identity** and both physical tables (**19/7** entries), with no
-positioned fields. The strict oracle rejects the extent; no exact credit.
+JP v1.00a / VC10 RTM `/GL`, `scene-script-execute`: `ExecuteSceneScript`
+(`0x004055F0`, 3,056 B, both jump tables) matches byte for byte. Calc is its
+only direct caller (`0x00403B25`); scene reset initializes the command
+pointer at `+0x4C`. What closed it, from 393 differing instructions:
 
-Rooting the actual 16-column effect allocation alongside the two
-17-column script allocations restores the constructor's EAX column
-argument, ESI receiver and one stack row argument. Without the effect
-caller the compiler specializes the columns to 17 and drops EAX. The
-first script branch still obtains 17 with `LEA` rather than the target's
-`MOV`. Joining the timer resets for the two pairs of interpolation
-commands recovers the six time-scale references without duplicating a
-reset. `StageFogStep` is real in this link; `PackRgba` stays an unresolved
-link anchor here because bringing in `StageInterp.cpp` alongside it
-collides with the existing inline fog operators. Its separate exact
-context is unchanged.
+- **Every field is reached through the scene pointer.** Local references to
+  the camera or the script block (`SceneCamera &camera = scene->camera`)
+  moved loads and forwarded stores that the original reloads.
+- **No shared reset labels.** Each case spells its whole timer reset; the
+  compiler merges the tails. A `goto` to a shared reset gives another layout.
+- **The loop condition reads the frame through an inline accessor**
+  (`time <= TimerFrame(timer)`). That puts the timer load first and gives
+  `cmp [ecx], eax`; a plain field gives the opposite order.
+- **`cosf(angle)` / `sinf(angle)` are written out twice.** The compiler shares
+  the call. The second use of `angle` is what causes the spill after
+  `NormalizeAngle`; a named `wave` moves that spill.
+- **The transition vectors are `memcpy`s**, with `mode = 8` before the last
+  one. Struct assignment picks the same registers but schedules the loads
+  later. The same shape is exact in `EnemyExtension.cpp`.
+- **The interpolation result is a class object scoped to each `if`**, so it
+  shares the stack slot of a case-11 vector. A `float[3]` is a `/GS` buffer
+  and gets a slot of its own.
+- **The background distortion is one object at `+0x3818`** (mesh, two radii,
+  phase, mode). Through its pointer `minimumRadius > 0` survives and is
+  compared before `mode` is stored; plain scene fields fold the test, and
+  separate references keep the wrong order.
+- **`and esp, -8`** needs the function's address to be visible outside the
+  Calc call; the probe stores it.
 
-Modes 5/6/7 each reproduce the full 23 B angle calculation after two
-literal rebases except for the scene register (ESI rather than EBX).
-The frame is still unaligned `0xE0` versus aligned `0xA0`. The real
-`NormalizeAngle` body lets C2 fold away the `minimumRadius > 0` reload
-before the mesh allocations. With the angle body hidden in a diagnostic
-link the ordered x87 check reappears; the maintained context keeps the
-real provider. The existing rectangle candidate retains all bytes and
-linked fields in this context. Calc and the effect factory retain their
-extent but not byte parity; their standalone recipes were not changed.
-[Cold census](../.analysis/scene-g36/final-census.log) ·
-[Angle slices](../.analysis/scene-g36/final-wave.log) ·
-[Provider controls](../.analysis/scene-g36/provider-census.log) ·
-[Peer comparison](../.analysis/scene-g36/final-peers.log).
+The link still needs the 16-column effect allocation next to the two
+17-column script allocations: without it the mesh constructor loses its `EAX`
+column argument.
 
 ### Item calc owns the pickup switch and both embedded ANM updates
 
@@ -42291,3 +42290,117 @@ argument order had no effect; the store order is only a symptom of numbering.
 two `memcpy` loops. Only a local for the input byte count restores the
 original loop entry, but then the count is not recomputed after the copy, as
 the original does.
+
+## Music Room: parameter order, linked aliasing and stack slots (2026-12-25)
+
+`UpdateTitleMusicRoom` (`0x0044E9A0`, 2,480 B) is exact. What closed it, in
+the order the differences went away:
+
+- **Parameter order shows in the caller.** LTCG picks the registers, but the
+  arguments are still evaluated right to left. `line + 1` is computed before
+  the buffer is loaded, so the text reader is `(dst, src, remaining)`, like
+  `strcpy`. The start position is loaded between the two pushes, so the
+  interpolation starter `0x0040D1A0` is `(vm, frames, mode, start, end)`. Its
+  body stores the fields in that order too.
+- **Arrays indexed by the counter** (`filenames[count]`, `trackLabels[i]`)
+  share the zero and form their pointers after the loop guard. Hand-written
+  walking pointers do neither.
+- **A caller-saved register off by one everywhere** means one extra or
+  missing temporary earlier on. EAX, ECX and EDX are handed out in rotation,
+  so look at the first difference only.
+- **One address-taken global in the link changes scheduling.** The `memcpy`
+  from `&g_AnmManager` in `GuiDialogExecute.cpp` made every pointer store a
+  possible alias of the manager pointer, and the label store stayed ahead of
+  the manager load. The original does not have that alias here. The file was
+  linked only to vary the arguments of shared callees; an opaque caller in
+  `probes/title-music-room-context.cpp` does that without the alias.
+- The same rule in the other direction: `0x004D33C0` (next scene) belongs to
+  `g_Supervisor` (+0x560). Storing through the object restores the store
+  order in `UpdateTitleMode11`.
+
+**How VC10 assigns stack slots** (read from c2 and confirmed by tracing). Memory-resident
+locals are listed by size, then roughly by memory reference count, highest
+first; each new reference moves a symbol forward one place at most. A symbol
+joins the *last* existing slot group it does not overlap, otherwise it opens a
+new one. In frames up to 0x80 bytes the groups are laid out in creation order.
+Declaration order had no effect on the two locals swapped here. The count is
+taken before identical tails are merged, so
+a branch written twice in the source still counts twice: writing the
+`TaSkipLine` call in both the `#` branch and the final `else` swapped the
+slots of `remaining` and `cursor` to the original's.
+
+## The other title pages reuse the Music Room idioms (2026-12-25)
+
+VC10 RTM `/GL`, normal title link context. All three functions are exact.
+
+- **Name pages** (`UpdateTitleMode14` `0x0044D560`, `UpdateTitleMode15`
+  `0x0044DF00`). The earlier note that `% 13` compiles to `idiv` came from an
+  ad-hoc build. In a proper unit it is the multiply sequence. The grid reader
+  of `PauseMenuUpdate::Tick` fits unchanged.
+  - `ClampSet` takes its receiver in `EDX` only when
+    `EffectBitmapHelpers.cpp` is in the link. Without it the call is a plain
+    `thiscall`.
+  - The replay manager is released through a local:
+    `current = g_ReplayManager; if (current != 0) delete current;`. A direct
+    `delete g_ReplayManager`, or the local without the test, tests `EAX`
+    before copying it to `ESI`.
+  - The score table goes through a `void *table` local before the insert call,
+    as in the exact `ScoreNameEntry::BeginEntry`. The direct argument uses
+    `EDX` instead of `EAX`.
+- **Route page** (`UpdateTitleMode8`, `0x00449FE0`).
+  - The VM IDs are `anmIds[script]`, not separate fields: 113, 130, 210 and
+    214 give the known offsets.
+  - The count test survives when the count is written through `title->cursor`
+    and read back through a cursor reference, as in the Music Room.
+  - Only the choice VM (130) is released through a helper taking `AnmId &`.
+    Its reads and writes then keep their order against the neighbouring IDs.
+    Using the helper for the other two breaks their order.
+  - The hidden child is chosen by two complete calls, one per branch. A
+    selected script number becomes `neg`/`sbb`.
+- A type in an anonymous namespace puts a per-build hash into the names of
+  globals declared with it, and the canonical comparison cannot resolve them.
+  Declare the types of shared globals outside it.
+
+## Player update: complete callees, and an unsolved timer decrement (2026-12-25)
+
+`UpdatePlayerState` (`0x0043B680`, 2896 B), VC10 RTM `/GL /Ob1`. Differing
+instructions went from 551 to 222 of 725; 686 now align. Still a frontier.
+
+- **Link the real callees and enter through the real callback.** Taking the
+  address of `UpdatePlayerState` itself is not needed:
+  `PlayerUpdateCallback` (`0x0043C260`) is its only caller. `CancelAll`,
+  `CancelInCircle`, `Emit`, `StopSfx` and the two player subsystems have other
+  callers in the game and need an opaque one in the probe.
+- **Vector helpers return a class with a constructor.** Returning a plain
+  12-byte struct adds a `/GS` cookie.
+- **The volume loop walks a pointer next to the counter**
+  (`for (i = 0; i < 2000; ++i, ++cursor)`). Indexing `volumes[i]` keeps one
+  induction pointer instead of the original's two.
+- **`StopSfx` is called in state 4 but inlined in the tail**, next to an
+  inlined timer reset. The tail is therefore a separate inline helper.
+  `SoundManager.cpp` needs `/Ob1` in this link to stay a call.
+- `and esp,-8` is still wrong. The caller aligns its own frame, so
+  `MoveFromInput`, `AnmVm::Update` and `StepPosition` drop their alignment.
+  The original has it the other way round.
+
+**Unsolved: the multiply by 1.0 in timer decrements.** The original computes
+`currentF -= (float)(*gameSpeed * 1.0)` and keeps the multiply. VC10 folds it
+in every spelling tried. This is one shared inline helper at seven sites:
+two each in `player-update-state`, `card-effect-manager-update` and
+`laser-curve-update`, one in `laser-line-frame`. The constant also stays in an
+x87 register across the player loop, which follows once it has enough uses.
+
+A 14-second non-LTCG compile of the helper in a loop reproduces everything
+except the multiply, so test ideas there first. What it showed:
+
+- Folded: float, double, integer, bool, unsigned and `const &` amounts;
+  hoisted locals; reassigned parameters; wrapper classes; unions and
+  `memcpy`; read-only statics; division by 1.0; cross-module inlining.
+- `const float &scaled = *gameSpeed * amount;` gives the original's store and
+  reload of the product, still without the multiply.
+- An amount of -1 keeps a multiply, but by -1 and followed by `fadd`, or with
+  an extra `fchs`.
+- `fabsf(amount)` keeps it with the operands reversed.
+- `#pragma fenv_access(on)` keeps it but is ruled out: it also changes the
+  range test to `fcomp st; test ah,5; jp`, where the original has
+  `fcomp [ecx]; test ah,0x41; jne`.

@@ -66,6 +66,12 @@ typedef char SceneTransitionsLayout[
 typedef char SceneFogLayout[
     offsetof(SceneCamera, unknown0FC) == 0xFC && sizeof(StageFog) == 0x1C ? 1 : -1];
 
+inline int TimerFrame(const ZunTimer &timer) { return timer.current; }
+
+inline SceneScriptStateView &State(SceneFlashOwner *scene) {
+    return *reinterpret_cast<SceneScriptStateView *>(scene);
+}
+
 inline StageFog &CameraFog(SceneCamera &camera) {
     return *reinterpret_cast<StageFog *>(camera.unknown0FC);
 }
@@ -75,6 +81,30 @@ inline void StartSceneTimer(ZunTimer &timer) {
     timer.currentF = 0.0f;
     timer.current = 0;
     timer.previous = -1;
+}
+
+inline void SetSceneTimer(ZunTimer &timer, int value) {
+    timer.Initialize();
+    timer.current = value;
+    timer.previous = value - 1;
+    timer.currentF = (float)value;
+}
+
+inline void StartTransitionTimer(ZunTimer &timer) {
+    if (!timer.initialized) {
+        timer.current = 0;
+        timer.previous = -999999;
+        timer.currentF = 0.0f;
+        timer.gameSpeed = &g_TimeScale;
+        timer.initialized = 1;
+    }
+    timer.current = 0;
+    timer.currentF = 0.0f;
+    timer.previous = -1;
+}
+
+inline Zc2Vec3 Difference(const Zc2Vec3 &a, const Zc2Vec3 &b) {
+    return Zc2Vec3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
 inline void PublishCameraVector(const SceneCommand &command, Zc2Vec3 &destination) {
@@ -88,238 +118,255 @@ inline Zc2Vec3 SampleCommandVector(const SceneCommand &command, int offset) {
                    command.Operand<float>(offset + 8));
 }
 
-inline void SeedLinearTransition(AnmVmVectorTransition &transition, const SceneCommand &command,
-                                 const Zc2Vec3 &start) {
-    const Zc2Vec3 end = SampleCommandVector(command, 8);
-    transition.duration = command.Operand<int>();
-    transition.mode = command.Operand<int>(4);
-    memcpy(transition.values, &start, sizeof(start));
-    memcpy(transition.values + 3, &end, sizeof(end));
+// The background distortion is one object at +0x3818 of the scene.
+struct SceneDistortion {
+    StageBgMini *mesh;
+    float minimumRadius, currentRadius;
+    unsigned int unknown00C;
+    ScenePhase phase;
+    int mode;
+};
+
+typedef char SceneDistortionLayout[
+    offsetof(SceneDistortion, minimumRadius) + offsetof(SceneFlashOwner, background) ==
+        offsetof(SceneFlashOwner, minimumRadius) &&
+    offsetof(SceneDistortion, mode) + offsetof(SceneFlashOwner, background) ==
+        offsetof(SceneFlashOwner, distortionMode) ? 1 : -1];
+
+inline void SetPhase(ScenePhase *phase, float angle) {
+    phase->x = angle;
+    phase->y = angle;
 }
 }
 
 __declspec(noinline) int __stdcall ExecuteSceneScript(SceneFlashOwner *scene) {
-    SceneScriptStateView &script = *reinterpret_cast<SceneScriptStateView *>(scene);
-    SceneCamera &camera = scene->camera;
-
-    {
-        while (script.current->time <= script.timer.current) {
-            const SceneCommand &command = *script.current;
-            switch (command.opcode) {
-            case 0:
-                goto ApplyTransitions;
-            case 1: {
-                const int time = command.Operand<int>(4);
-                script.timer.Initialize();
-                script.timer.current = time;
-                script.timer.previous = time - 1;
-                script.timer.currentF = (float)time;
-                script.current = reinterpret_cast<SceneCommand *>(scene->stageCommands + script.current->Operand<int>());
-                continue;
-            }
-            case 2:
-                camera.extraOffset = camera.pos;
-                PublishCameraVector(command, camera.pos);
-                camera.extraOffset = Zc2Vec3(camera.pos.x - camera.extraOffset.x,
-                                             camera.pos.y - camera.extraOffset.y,
-                                             camera.pos.z - camera.extraOffset.z);
-                break;
-            case 3:
-                SeedLinearTransition(script.transition.position, command, camera.pos);
-            ResetPositionTimer:
-                StartSceneTimer(script.transition.position.timer);
-                break;
-            case 4:
-                PublishCameraVector(command, camera.at);
-                break;
-            case 5:
-                SeedLinearTransition(script.transition.at, command, camera.at);
-            ResetAtTimer:
-                StartSceneTimer(script.transition.at.timer);
-                break;
-            case 6:
-                PublishCameraVector(command, camera.up);
-                break;
-            case 18:
-                SeedLinearTransition(script.transition.up, command, camera.up);
-                StartSceneTimer(script.transition.up.timer);
-                break;
-            case 7:
-                camera.fovOrFar = command.Operand<float>();
-                break;
-            case 8: {
-                memcpy(&CameraFog(camera).cr, &command.Operand<DWORD>(), sizeof(DWORD));
-                CameraFog(camera).r = (float)CameraFog(camera).cr;
-                CameraFog(camera).g = (float)CameraFog(camera).cg;
-                CameraFog(camera).b = (float)CameraFog(camera).cb;
-                CameraFog(camera).a = (float)CameraFog(camera).ca;
-                CameraFog(camera).f0 = command.Operand<float>(4);
-                CameraFog(camera).f1 = command.Operand<float>(8);
-                break;
-            }
-            case 9: {
-                StageFog end;
-                end.f0 = command.Operand<float>(12);
-                end.f1 = command.Operand<float>(16);
-                end.r = (float)command.Operand<unsigned char>(8);
-                end.g = (float)command.Operand<unsigned char>(9);
-                end.b = (float)command.Operand<unsigned char>(10);
-                end.a = (float)command.Operand<unsigned char>(11);
-                end.PackRgba();
-                script.transition.fog.duration = command.Operand<int>();
-                const int mode = command.Operand<int>(4);
-                script.transition.fog.start = CameraFog(camera);
-                script.transition.fog.mode = mode;
-                script.transition.fog.end = end;
-                StartSceneTimer(script.transition.fog.timer);
-                break;
-            }
-            case 10: {
-                const Zc2Vec3 first = SampleCommandVector(command, 8);
-                const Zc2Vec3 end = SampleCommandVector(command, 20);
-                const Zc2Vec3 last = SampleCommandVector(command, 32);
-                script.transition.position.duration = command.Operand<int>();
-                memcpy(script.transition.position.values, &camera.pos, sizeof(camera.pos));
-                memcpy(script.transition.position.values + 6, &first, sizeof(first));
-                memcpy(script.transition.position.values + 3, &end, sizeof(end));
-                memcpy(script.transition.position.values + 9, &last, sizeof(last));
-                script.transition.position.mode = 8;
-                goto ResetPositionTimer;
-            }
-            case 11: {
-                const Zc2Vec3 first = SampleCommandVector(command, 8);
-                const Zc2Vec3 end = SampleCommandVector(command, 20);
-                const Zc2Vec3 last = SampleCommandVector(command, 32);
-                script.transition.at.duration = command.Operand<int>();
-                memcpy(script.transition.at.values, &camera.at, sizeof(camera.at));
-                memcpy(script.transition.at.values + 6, &first, sizeof(first));
-                memcpy(script.transition.at.values + 3, &end, sizeof(end));
-                memcpy(script.transition.at.values + 9, &last, sizeof(last));
-                script.transition.at.mode = 8;
-                goto ResetAtTimer;
-            }
-            case 12:
-                script.motion.shakeMode = command.Operand<unsigned char>();
-                if (script.motion.shakeMode == 0) {
-                    camera.offset.x = 0.0f;
-                    camera.offset.y = 0.0f;
-                    camera.offset.z = 0.0f;
-                }
-                StartSceneTimer(script.motion.shakeTimer);
-                break;
-            case 13:
-                g_LfcClearColor = command.Operand<DWORD>();
-                break;
-            case 14: {
-                const int scriptIndex = command.Operand<int>(4);
-                if (scriptIndex >= 0) {
-                    AnmVm &vm = scene->worldVms[command.Operand<int>()].vm;
-                    AnmResource *resource = scene->stageResource;
-                    vm.ResetForReuse();
-                    // Two consecutive font dimensions at +0x4D0.
-                    vm.unknown4CC[4] = 16;
-                    vm.unknown4CC[5] = 16;
-                    resource->BindVmScript(&vm, scriptIndex);
-                } else {
-                    scene->worldVms[command.Operand<int>()].vm.flags &= ~1u;
-                }
-                break;
-            }
-            case 17: {
-                StageBgMini *oldMesh = scene->background;
-                if (oldMesh != NULL) {
-                    oldMesh->Cleanup();
-                    delete oldMesh;
-                }
-                float &minimumRadius = scene->minimumRadius;
-                minimumRadius = 112.0f;
-                scene->background = NULL;
-                scene->currentRadius = 192.0f;
-                scene->unknown3824 = -1;
-                const float angle = NormalizeAngle(0.0f);
-                scene->phase.x = angle;
-                scene->phase.y = angle;
-                int &mode = scene->distortionMode;
-                mode = script.current->Operand<int>();
-                if (minimumRadius > 0.0f) {
-                    if (mode == 1)
-                        scene->background = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 7));
-                    else
-                        scene->background = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 17));
-                }
-                break;
-            }
-            }
-            script.current = script.current->Next();
+    while (State(scene).current->time <= TimerFrame(State(scene).timer)) {
+        const SceneCommand &command = *State(scene).current;
+        switch (command.opcode) {
+        case 0:
+            goto ApplyTransitions;
+        case 1: {
+            const int time = command.Operand<int>(4);
+            SetSceneTimer(State(scene).timer, time);
+            State(scene).current = reinterpret_cast<SceneCommand *>(State(scene).current->Operand<int>() + scene->stageCommands);
+            continue;
         }
+        case 2:
+            scene->camera.extraOffset = scene->camera.pos;
+            scene->camera.pos.x = command.Operand<float>();
+            scene->camera.pos.y = command.Operand<float>(4);
+            scene->camera.pos.z = command.Operand<float>(8);
+            scene->camera.extraOffset = Difference(scene->camera.pos, scene->camera.extraOffset);
+            break;
+        case 3: {
+            const Zc2Vec3 end = SampleCommandVector(command, 8);
+            State(scene).transition.position.duration = command.Operand<int>();
+            State(scene).transition.position.mode = command.Operand<int>(4);
+            memcpy(State(scene).transition.position.values, &scene->camera.pos, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.position.values + 3, &end, sizeof(Zc2Vec3));
+            StartTransitionTimer(State(scene).transition.position.timer);
+            break;
+        }
+        case 4:
+            PublishCameraVector(command, scene->camera.at);
+            break;
+        case 5: {
+            const Zc2Vec3 end = SampleCommandVector(command, 8);
+            State(scene).transition.at.duration = command.Operand<int>();
+            State(scene).transition.at.mode = command.Operand<int>(4);
+            memcpy(State(scene).transition.at.values, &scene->camera.at, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.at.values + 3, &end, sizeof(Zc2Vec3));
+            StartTransitionTimer(State(scene).transition.at.timer);
+            break;
+        }
+        case 6:
+            PublishCameraVector(command, scene->camera.up);
+            break;
+        case 18: {
+            const Zc2Vec3 end = SampleCommandVector(command, 8);
+            State(scene).transition.up.duration = command.Operand<int>();
+            State(scene).transition.up.mode = command.Operand<int>(4);
+            memcpy(State(scene).transition.up.values, &scene->camera.up, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.up.values + 3, &end, sizeof(Zc2Vec3));
+            StartTransitionTimer(State(scene).transition.up.timer);
+            break;
+        }
+        case 7:
+            scene->camera.fovOrFar = command.Operand<float>();
+            break;
+        case 8: {
+            memcpy(&CameraFog(scene->camera).cr, &command.Operand<DWORD>(), sizeof(DWORD));
+            CameraFog(scene->camera).r = (float)CameraFog(scene->camera).cr;
+            CameraFog(scene->camera).g = (float)CameraFog(scene->camera).cg;
+            CameraFog(scene->camera).b = (float)CameraFog(scene->camera).cb;
+            CameraFog(scene->camera).a = (float)CameraFog(scene->camera).ca;
+            CameraFog(scene->camera).f0 = command.Operand<float>(4);
+            CameraFog(scene->camera).f1 = command.Operand<float>(8);
+            break;
+        }
+        case 9: {
+            StageFog end;
+            end.f0 = command.Operand<float>(12);
+            end.f1 = command.Operand<float>(16);
+            end.r = (float)command.Operand<unsigned char>(8);
+            end.g = (float)command.Operand<unsigned char>(9);
+            end.b = (float)command.Operand<unsigned char>(10);
+            end.a = (float)command.Operand<unsigned char>(11);
+            end.PackRgba();
+            State(scene).transition.fog.duration = command.Operand<int>();
+            State(scene).transition.fog.mode = command.Operand<int>(4);
+            State(scene).transition.fog.start = CameraFog(scene->camera);
+            State(scene).transition.fog.end = end;
+            StartSceneTimer(State(scene).transition.fog.timer);
+            break;
+        }
+        case 10: {
+            const Zc2Vec3 first = SampleCommandVector(command, 8);
+            const Zc2Vec3 end = SampleCommandVector(command, 20);
+            const Zc2Vec3 last = SampleCommandVector(command, 32);
+            State(scene).transition.position.duration = command.Operand<int>();
+            memcpy(State(scene).transition.position.values, &scene->camera.pos, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.position.values + 6, &first, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.position.values + 3, &end, sizeof(Zc2Vec3));
+            State(scene).transition.position.mode = 8;
+            memcpy(State(scene).transition.position.values + 9, &last, sizeof(Zc2Vec3));
+            StartTransitionTimer(State(scene).transition.position.timer);
+            break;
+        }
+        case 11: {
+            const Zc2Vec3 first = SampleCommandVector(command, 8);
+            const Zc2Vec3 end = SampleCommandVector(command, 20);
+            const Zc2Vec3 last = SampleCommandVector(command, 32);
+            State(scene).transition.at.duration = command.Operand<int>();
+            memcpy(State(scene).transition.at.values, &scene->camera.at, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.at.values + 6, &first, sizeof(Zc2Vec3));
+            memcpy(State(scene).transition.at.values + 3, &end, sizeof(Zc2Vec3));
+            State(scene).transition.at.mode = 8;
+            memcpy(State(scene).transition.at.values + 9, &last, sizeof(Zc2Vec3));
+            StartTransitionTimer(State(scene).transition.at.timer);
+            break;
+        }
+        case 12:
+            State(scene).motion.shakeMode = command.Operand<unsigned char>();
+            if (State(scene).motion.shakeMode == 0) {
+                scene->camera.offset.x = 0.0f;
+                scene->camera.offset.y = 0.0f;
+                scene->camera.offset.z = 0.0f;
+            }
+            StartSceneTimer(State(scene).motion.shakeTimer);
+            break;
+        case 13:
+            g_LfcClearColor = command.Operand<DWORD>();
+            break;
+        case 14: {
+            const int scriptIndex = command.Operand<int>(4);
+            if (scriptIndex >= 0) {
+                AnmVm &vm = scene->worldVms[command.Operand<int>()].vm;
+                AnmResource *resource = scene->stageResource;
+                vm.ResetForReuse();
+                // Two consecutive font dimensions at +0x4D0.
+                vm.unknown4CC[4] = 16;
+                vm.unknown4CC[5] = 16;
+                resource->BindVmScript(&vm, scriptIndex);
+            } else {
+                AnmVm *vm = &scene->worldVms[command.Operand<int>()].vm;
+                vm->flags &= ~1u;
+            }
+            break;
+        }
+        case 17: {
+            StageBgMini *oldMesh = scene->background;
+            if (oldMesh != NULL) {
+                oldMesh->Cleanup();
+                delete oldMesh;
+            }
+            SceneDistortion *const distortion = reinterpret_cast<SceneDistortion *>(&scene->background);
+            distortion->minimumRadius = 112.0f;
+            distortion->mesh = NULL;
+            distortion->currentRadius = 192.0f;
+            distortion->unknown00C = -1;
+            SetPhase(&distortion->phase, NormalizeAngle(0.0f));
+            distortion->mode = State(scene).current->Operand<int>();
+            if (distortion->minimumRadius > 0.0f) {
+                if (distortion->mode == 1)
+                    distortion->mesh = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 7));
+                else
+                    distortion->mesh = reinterpret_cast<StageBgMini *>(new SceneScriptMesh(17, 17));
+            }
+            break;
+        }
+        }
+        State(scene).current = State(scene).current->Next();
     }
-    script.timer.Increment();
+    State(scene).timer.Increment();
 
 ApplyTransitions:
-    float result[3];
-    if (script.transition.at.duration != 0)
-        camera.at = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&script.transition.at, result));
-    if (script.transition.position.duration != 0)
-        camera.pos = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&script.transition.position, result));
-    if (script.transition.fog.duration != 0)
-        CameraFog(camera) = script.transition.fog.Step();
-    if (script.transition.up.duration != 0)
-        camera.up = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&script.transition.up, result));
+    if (State(scene).transition.at.duration != 0) {
+        Zc2Vec3 result;
+        scene->camera.at = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&State(scene).transition.at, &result.x));
+    }
+    if (State(scene).transition.position.duration != 0) {
+        Zc2Vec3 result;
+        scene->camera.pos = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&State(scene).transition.position, &result.x));
+    }
+    if (State(scene).transition.fog.duration != 0)
+        CameraFog(scene->camera) = State(scene).transition.fog.Step();
+    if (State(scene).transition.up.duration != 0) {
+        Zc2Vec3 result;
+        scene->camera.up = *reinterpret_cast<Zc2Vec3 *>(InterpolateVector(&State(scene).transition.up, &result.x));
+    }
 
     const double pi = 3.14159265358979323846f;
-    if (script.motion.shakeMode == 0)
+    if (State(scene).motion.shakeMode == 0)
         return 0;
-    switch (script.motion.shakeMode) {
+    switch (State(scene).motion.shakeMode) {
     case 1: {
-        float angle = (float)(script.motion.shakeTimer.currentF * pi * 2.0 / 512.0);
+        float angle = (float)(State(scene).motion.shakeTimer.currentF * pi * 2.0 / 512.0);
         angle = NormalizeAngle(angle);
-        const float wave = cosf(angle);
-        camera.offset.x = (float)(-50.0 * (wave - 1.0));
-        camera.up.x = (float)((wave - 1.0) * -0.1f);
+        scene->camera.offset.x = (float)(-50.0 * (cosf(angle) - 1.0));
+        scene->camera.up.x = (float)((cosf(angle) - 1.0) * -0.1f);
         goto AdvanceShortShake;
     }
     case 2: {
-        float angle = (float)(script.motion.shakeTimer.currentF * pi * 2.0 / 2048.0);
+        float angle = (float)(State(scene).motion.shakeTimer.currentF * pi * 2.0 / 2048.0);
         angle = NormalizeAngle(angle);
-        const float wave = sinf(angle);
-        camera.offset.x = (float)(wave * 50.0);
-        camera.offset.z = (float)(sinf(NormalizeAngle(angle + angle)) * 50.0);
-        camera.up.x = (float)(-wave * (double)0.05f);
-        script.motion.shakeTimer.Increment();
-        if (script.motion.shakeTimer.current >= 2048)
-            SetUpdateTimerCurrent(&script.motion.shakeTimer, 0);
+        scene->camera.offset.x = (float)(sinf(angle) * 50.0);
+        scene->camera.offset.z = (float)(sinf(NormalizeAngle(angle + angle)) * 50.0);
+        scene->camera.up.x = (float)(-sinf(angle) * (double)0.05f);
+        State(scene).motion.shakeTimer.Increment();
+        if (State(scene).motion.shakeTimer.current >= 2048)
+            SetUpdateTimerCurrent(&State(scene).motion.shakeTimer, 0);
         break;
     }
     case 5: {
-        const float angle = (float)(script.motion.shakeTimer.currentF * pi * 2.0 / 2048.0 - pi);
-        camera.offset.x = (float)(sinf(angle) * 20.0);
-        script.motion.shakeTimer.Increment();
-        if (script.motion.shakeTimer.current >= 2048)
-            SetUpdateTimerCurrent(&script.motion.shakeTimer, 0);
+        const float angle = (float)(State(scene).motion.shakeTimer.currentF * pi * 2.0 / 2048.0 - pi);
+        scene->camera.offset.x = (float)(sinf(angle) * 20.0);
+        State(scene).motion.shakeTimer.Increment();
+        if (State(scene).motion.shakeTimer.current >= 2048)
+            SetUpdateTimerCurrent(&State(scene).motion.shakeTimer, 0);
         break;
     }
     case 6: {
-        const float angle = (float)(script.motion.shakeTimer.currentF * pi * 2.0 / 512.0 - pi);
-        camera.offset.x = (float)(sinf(angle) * -15.0);
-        script.motion.shakeTimer.Increment();
-        if (script.motion.shakeTimer.current >= 1024)
-            SetUpdateTimerCurrent(&script.motion.shakeTimer, 0);
+        const float angle = (float)(State(scene).motion.shakeTimer.currentF * pi * 2.0 / 512.0 - pi);
+        scene->camera.offset.x = (float)(sinf(angle) * -15.0);
+        State(scene).motion.shakeTimer.Increment();
+        if (State(scene).motion.shakeTimer.current >= 1024)
+            SetUpdateTimerCurrent(&State(scene).motion.shakeTimer, 0);
         break;
     }
     case 7: {
-        const float angle = (float)(script.motion.shakeTimer.currentF * pi * 2.0 / 512.0 - pi);
-        const float wave = sinf(angle);
-        camera.offset.x = (float)(-15.0 * wave);
-        camera.up.x = (float)(-wave * (double)0.01f);
+        const float angle = (float)(State(scene).motion.shakeTimer.currentF * pi * 2.0 / 512.0 - pi);
+        scene->camera.offset.x = (float)(-15.0 * sinf(angle));
+        scene->camera.up.x = (float)(-sinf(angle) * (double)0.01f);
         goto AdvanceShortShake;
     }
     }
     return 0;
 
 AdvanceShortShake:
-    script.motion.shakeTimer.Increment();
-    if (script.motion.shakeTimer.current >= 512)
-        SetUpdateTimerCurrent(&script.motion.shakeTimer, 0);
+    State(scene).motion.shakeTimer.Increment();
+    if (State(scene).motion.shakeTimer.current >= 512)
+        SetUpdateTimerCurrent(&State(scene).motion.shakeTimer, 0);
     return 0;
 }
 }

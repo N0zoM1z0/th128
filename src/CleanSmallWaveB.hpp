@@ -126,6 +126,6 @@ const char *CsbReadShiftJisLine(const char *src, char *dst, int maxLen);
 void CsbUnlinkEnemy(CsbEnemy *enemy);
 void __stdcall CsbAddFreezeGauge(int delta);
 CsbItemMgr2 *CsbCreateItemMgr2();
-char *__stdcall CsbReadTextLine(char *src, char *dst, int *remaining);
+char *__stdcall CsbReadTextLine(char *dst, char *src, int *remaining);
 
 } // namespace th128

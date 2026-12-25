@@ -88,7 +88,7 @@ int __stdcall Zc11CheckDebugKey(Zc11DebugBuf *buf, const char *key, int v1, int 
     return -1;
 }
 
-void __stdcall Zc11InitBulletTimer(Zc11BulletObj *obj, const Zc11Float3 *v1, const Zc11Float3 *v2, int paramE8, unsigned char paramEC) {
+void __stdcall Zc11InitBulletTimer(Zc11BulletObj *obj, int paramE8, unsigned char paramEC, const Zc11Float3 *v1, const Zc11Float3 *v2) {
     obj->fE8 = paramE8;
     obj->fBC = g_Zc11CamPos;
     obj->fC8 = g_Zc11CamPos;

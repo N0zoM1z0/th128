@@ -9,10 +9,17 @@
 #include "PauseVmCreation.hpp"
 #include "ReplayInitBatch.hpp"
 #include "SoundManager.hpp"
+#include "Supervisor.hpp"
 #include "SupervisorPauseHelpers.hpp"
 #include "TitleArchiveHelpers.hpp"
 #include "TitleChildVm.hpp"
 #include "ZunTimer.hpp"
+
+struct SupervisorSceneView
+{
+    unsigned char unknown000[0x560];
+    int nextScene; // +0x560 (0x004D33C0)
+};
 
 namespace th128 {
 struct TitleFrameView;
@@ -29,41 +36,37 @@ struct RouteSelectTitle
     MenuCursor cursor;
     unsigned char unknown100[0x1B4];
     ZunTimer timer;
-    unsigned char unknown2C8[0x1C4];
-    AnmId routeFrame;
-    unsigned char unknown490[0x40];
-    AnmId choice;
-    unsigned char unknown4D4[0x13C];
-    AnmId routeDisplay;
-    unsigned char unknown614[0x0C];
-    AnmId header;
+    AnmId anmIds[0xE0];                          // +0x2C8, indexed by script
 };
 
 static_assert(offsetof(RouteSelectTitle, cursor) == 0x28, "route cursor offset");
 static_assert(offsetof(RouteSelectTitle, timer) == 0x2B4, "route timer offset");
-static_assert(offsetof(RouteSelectTitle, routeFrame) == 0x48C, "route-frame VM offset");
-static_assert(offsetof(RouteSelectTitle, choice) == 0x4D0, "route-choice VM offset");
-static_assert(offsetof(RouteSelectTitle, routeDisplay) == 0x610, "route display VM offset");
-static_assert(offsetof(RouteSelectTitle, header) == 0x620, "header VM offset");
+static_assert(offsetof(RouteSelectTitle, anmIds) == 0x2C8, "route VM IDs");
 
 __forceinline void SetStep(RouteSelectTitle *title, int step)
 {
     reinterpret_cast<TaTitleMgrExact *>(title)->SetSubStateAndResetTimer(step);
 }
 
-__forceinline void SetCursorValue(MenuCursor &cursor, int count, int v)
+__forceinline void SelectRow(MenuCursor &cursor, int v)
 {
-    cursor.count = count;
-    if (cursor.count != 0)
-        cursor.value = (v >= cursor.count) ? cursor.count - 1 : (v < 0 ? 0 : v);
+    const int limit = cursor.count;
+    if (limit != 0)
+        cursor.value = (v >= limit) ? limit - 1 : (v < 0 ? 0 : v);
     else
         cursor.value = v;
 }
 
+__forceinline void ReleaseVm(AnmId &id)
+{
+    g_AnmManager->StopVmById(id, 1);
+    id.id = 0;
+}
+
 __forceinline void ShowChoice(RouteSelectTitle *title)
 {
-    g_AnmManager->SetInterruptAndUpdate(title->choice, 3);
-    g_AnmManager->StopVmById(title->choice, static_cast<short>(title->cursor.value + 7));
+    g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x82], 3);
+    g_AnmManager->StopVmById(title->anmIds[0x82], static_cast<short>(title->cursor.value + 7));
 }
 }
 
@@ -71,33 +74,34 @@ int UpdateTitleMode8(TitleFrameView *owner)
 {
     RouteSelectTitle *title = reinterpret_cast<RouteSelectTitle *>(owner);
     TitleMenuChildVms *childVms = reinterpret_cast<TitleMenuChildVms *>(owner);
+    MenuCursor *cursor;
     switch (title->step)
     {
     case 0:
     {
-        if (title->header.id == 0)
+        if (title->anmIds[0xD6].id == 0)
         {
             AnmId header = g_AsciiStartup->resource->CreateVmByScript(24, NULL, 23, 0);
-            title->header = header;
+            title->anmIds[0xD6] = header;
         }
-        SetCursorValue(title->cursor, 4, g_TitleLastRoute / 2);
+        cursor = &title->cursor;
+        title->cursor.count = 4;
+        SelectRow(*cursor, g_TitleLastRoute / 2);
 
-        g_AnmManager->StopVmById(title->choice, 1);
-        title->choice.id = 0;
+        ReleaseVm(title->anmIds[0x82]);
         AnmId choice = title->menuAnm->CreateVmByScript(130, NULL, 23, 0);
-        title->choice = choice;
+        title->anmIds[0x82] = choice;
         ShowChoice(title);
         AnmId routeFrame = title->menuAnm->CreateVmByScript(113, NULL, 23, 0);
-        title->routeFrame = routeFrame;
+        title->anmIds[0x71] = routeFrame;
         AnmId display = title->menuAnm->CreateVmByScript(210, NULL, 23, 0);
-        title->routeDisplay = display;
+        title->anmIds[0xD2] = display;
         SetStep(title, 1);
         RefreshTitleRouteDisplay(childVms);
-        const int choiceScript = 130;
-        int hiddenScript = choiceScript - 3;
-        if (TaScoreMgrExact::AreAll6Cleared())
-            hiddenScript = choiceScript - 2;
-        childVms->ClearChildVisible(choiceScript, hiddenScript);
+        if (!TaScoreMgrExact::AreAll6Cleared())
+            childVms->ClearChildVisible(130, 127);
+        else
+            childVms->ClearChildVisible(130, 128);
     }
     // Starting the page uses the same wait as an already displayed page.
     case 1:
@@ -107,7 +111,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
     case 2:
         if (g_RibGameState.rank < 4)
         {
-            MenuCursor *cursor = &title->cursor;
+            cursor = &title->cursor;
             cursor->previous = cursor->value;
             if ((g_Ib1InputStates[0].pressed & 0x10) || (g_Ib1InputStates[0].repeated & 0x10))
                 cursor->Move(-1);
@@ -128,8 +132,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
         {
             SetStep(title, 4);
             g_SoundManager.PlaySfx(9);
-            g_AnmManager->StopVmById(title->choice, 1);
-            title->choice.id = 0;
+            ReleaseVm(title->anmIds[0x82]);
             break;
         }
         if (g_Ib1InputStates[0].pressed & 0x80201)
@@ -141,7 +144,7 @@ int UpdateTitleMode8(TitleFrameView *owner)
             }
             EnsurePauseVm(480.0f, 392.0f);
             Ow10CreateScreenEffect(5, 32, 0, 0, 0, 69);
-            g_AnmManager->StopVmById(title->choice, 6);
+            g_AnmManager->StopVmById(title->anmIds[0x82], 6);
             Ow8BgmFadeOut(1.0f);
             SetStep(title, 3);
             g_SoundManager.PlaySfx(7);
@@ -151,12 +154,11 @@ int UpdateTitleMode8(TitleFrameView *owner)
     case 3:
         if (title->timer.current == 14)
         {
-            g_AnmManager->StopVmById(title->routeFrame, 1);
-            title->routeFrame.id = 0;
-            g_AnmManager->StopVmById(title->routeDisplay, 1);
-            title->routeDisplay.id = 0;
-            g_AnmManager->StopVmById(title->choice, 1);
-            title->choice.id = 0;
+            g_AnmManager->StopVmById(title->anmIds[0x71], 1);
+            title->anmIds[0x71].id = 0;
+            g_AnmManager->StopVmById(title->anmIds[0xD2], 1);
+            title->anmIds[0xD2].id = 0;
+            ReleaseVm(title->anmIds[0x82]);
             g_TitleLastRoute = g_RibGameState.route = title->cursor.value * 2;
             title->cursor.Push();
         }
@@ -172,20 +174,20 @@ int UpdateTitleMode8(TitleFrameView *owner)
             case 6: stage = 16; break;
             default: stage = 0; break;
             }
+            g_GtCurStageInfo = &g_GtStageTable[stage];
             g_RibGameState.stageNum = stage;
             g_Sp4B4D18 = stage;
-            g_GtCurStageInfo = &g_GtStageTable[stage];
-            g_Sp4D33C0 = 7;
+            reinterpret_cast<SupervisorSceneView &>(g_Supervisor).nextScene = 7;
             break;
         }
         break;
     case 4:
         if (title->timer.current >= 6)
         {
-            g_AnmManager->StopVmById(title->routeFrame, 1);
-            title->routeFrame.id = 0;
-            g_AnmManager->StopVmById(title->routeDisplay, 1);
-            title->routeDisplay.id = 0;
+            g_AnmManager->StopVmById(title->anmIds[0x71], 1);
+            title->anmIds[0x71].id = 0;
+            g_AnmManager->StopVmById(title->anmIds[0xD2], 1);
+            title->anmIds[0xD2].id = 0;
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 5);
             g_TitleLastRoute = g_RibGameState.route = title->cursor.value * 2;
             title->cursor.Pop();

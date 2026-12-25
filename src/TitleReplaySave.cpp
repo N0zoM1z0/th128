@@ -7,6 +7,7 @@
 #include "OpusWave01.hpp"
 #include "OpusWave08.hpp"
 #include "OpusWave02.hpp"
+#include "OpusWave03.hpp"
 #include "ReplayFile.hpp"
 #include "ReplayInitBatch.hpp"
 #include "ReplayManagerLifetime.hpp"
@@ -15,6 +16,7 @@
 #include "UpdateTimer.hpp"
 #include "ZunTimer.hpp"
 
+#include <new>
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -34,7 +36,7 @@ struct ReplaySaveTitle
     unsigned char unknown100[0x1B4];
     ZunTimer timer;
     AnmId anmIds[0x1599];                        // +0x2C8, indexed by script
-    char name[12];                               // +0x592C
+    ReplayPlayerName name;                       // +0x592C
     int nameLength;                              // +0x5938
     int unknown593C;
     int unknown5940;
@@ -45,12 +47,6 @@ struct ReplaySaveTitle
     ReplayManagerView *replays[100];             // +0x5A34
 };
 typedef char ReplaySaveSlotOffset[(offsetof(ReplaySaveTitle, replays) == 0x5A34) ? 1 : -1];
-
-struct ReplaySaveScoreFile
-{
-    unsigned char unknown000[0x3374];
-    char lastName[12];                           // +0x3374
-};
 
 __forceinline void SetStep(ReplaySaveTitle *title, int step)
 {
@@ -63,40 +59,51 @@ __forceinline void CreateMenuVm(ReplaySaveTitle *title, int script)
     title->anmIds[script] = id;
 }
 
-__forceinline void SetCursor(MenuCursor &cursor, int index)
+__forceinline void ClampCursor(MenuCursor &cursor, int selection)
 {
-    if (!cursor.count)
-        cursor.value = index;
-    else if (index >= cursor.count)
-        cursor.value = cursor.count - 1;
-    else if (index < 0)
-        cursor.value = 0;
+    if (cursor.count != 0)
+        cursor.value = (selection >= cursor.count) ? cursor.count - 1 : (selection < 0 ? 0 : selection);
     else
-        cursor.value = index;
+        cursor.value = selection;
 }
 
-__forceinline bool Held(unsigned int button)
+__forceinline bool Held(unsigned char button)
 {
-    return (g_Ib1InputStates[0].pressed & button) != 0 ||
-        (g_Ib1InputStates[0].repeated & button) != 0;
+    return (reinterpret_cast<const unsigned char &>(g_Ib1InputStates[0].pressed) & button) ||
+        (reinterpret_cast<const unsigned char &>(g_Ib1InputStates[0].repeated) & button);
 }
 
-__forceinline void AddLetter(ReplaySaveTitle *title, char letter)
+// The letter grid is 13 columns wide and wraps inside each row.
+__forceinline void ReadNameDirections(MenuCursor &cursor)
 {
-    if (title->nameLength < 8)
+    cursor.previous = cursor.value;
+    if (Held(0x10))
+        cursor.Move(-13);
+    if (Held(0x20))
+        cursor.Move(13);
+    if (Held(0x40))
     {
-        title->name[title->nameLength] = letter;
-        ++title->nameLength;
-        if (title->nameLength >= 8)
-            reinterpret_cast<EffCursorMini &>(title->letters).ClampSet(90);
+        const int selected = cursor.value;
+        if (selected % 13 != 0)
+            cursor.Move(-1);
+        else
+            cursor.Move(12);
     }
-    else
-        title->name[title->nameLength - 1] = letter;
+    if (Held(0x80))
+    {
+        const int selected = cursor.value;
+        if (selected % 13 != 12)
+            cursor.Move(1);
+        else
+            cursor.Move(-12);
+    }
+    if (cursor.previous != cursor.value)
+        g_SoundManager.PlaySfx(10);
 }
 }
 
-extern ReplaySaveScoreFile *g_ReplaySaveScoreFile;    // 0x004B8A88
 extern const char g_TitleNameLetters[];              // 0x004A3590
+extern ReplayManagerView *g_ReplayManager;           // 0x004B8A84
 
 // 0x0044DF00: title mode 15, saving the finished game's replay.
 int UpdateTitleMode15(TitleFrameView *owner)
@@ -108,7 +115,7 @@ int UpdateTitleMode15(TitleFrameView *owner)
     case 0:
         title->cursor.count = 25;
         title->cursor.wraps = 1;
-        SetCursor(title->cursor, 0);
+        ClampCursor(title->cursor, 0);
         Ow2StampReplayStage(1);
         for (int slot = 1; slot <= 25; ++slot)
         {
@@ -143,16 +150,16 @@ int UpdateTitleMode15(TitleFrameView *owner)
         else if (g_Ib1InputStates[0].pressed & 0x80201)
         {
             title->selectedSlot = title->cursor.value;
-            SetCursor(title->letters, 0);
+            ClampCursor(title->letters, 0);
             title->letters.count = 91;
             title->letters.wraps = 1;
             Ow2StampReplayStage(1);
-            strcpy(title->name, g_ReplaySaveScoreFile->lastName);
+            strcpy(title->name.text, g_Ow3ScoreFile->defaultName);
             title->nameLength = 0;
-            if (strcmp(title->name, "        ") != 0)
+            if (strcmp(title->name.text, "        ") != 0)
                 title->letters.Move(-1);
             int length = 8;
-            while (length > 0 && title->name[length - 1] == ' ')
+            while (length > 0 && title->name.text[length - 1] == ' ')
                 --length;
             title->nameLength = length;
             g_SoundManager.PlaySfx(7);
@@ -160,47 +167,50 @@ int UpdateTitleMode15(TitleFrameView *owner)
         }
         break;
     case 3:
-        title->letters.previous = title->letters.value;
-        if (Held(0x10))
-            title->letters.Move(-13);
-        if (Held(0x20))
-            title->letters.Move(13);
-        if (Held(0x40)) {
-            if (title->letters.value % 13 == 0)
-                title->letters.Move(12);
-            else
-                title->letters.Move(-1);
-        }
-        if (Held(0x80)) {
-            if (title->letters.value % 13 == 12)
-                title->letters.Move(-12);
-            else
-                title->letters.Move(1);
-        }
-        if (title->letters.previous != title->letters.value)
-            g_SoundManager.PlaySfx(10);
+        ReadNameDirections(title->letters);
         if (g_Ib1InputStates[0].pressed & 0x80201)
         {
             const int letter = title->letters.value;
             if (letter < 88)
-                AddLetter(title, g_TitleNameLetters[letter]);
+            {
+                if (title->nameLength < 8)
+                {
+                    title->name.text[title->nameLength] = g_TitleNameLetters[letter];
+                    ++title->nameLength;
+                    if (title->nameLength >= 8)
+                        reinterpret_cast<EffCursorMini &>(title->letters).ClampSet(90);
+                }
+                else
+                    title->name.text[title->nameLength - 1] = g_TitleNameLetters[letter];
+            }
             else if (letter == 88)
-                AddLetter(title, ' ');
+            {
+                if (title->nameLength < 8)
+                {
+                    title->name.text[title->nameLength] = ' ';
+                    ++title->nameLength;
+                    if (title->nameLength >= 8)
+                        reinterpret_cast<EffCursorMini &>(title->letters).ClampSet(90);
+                }
+                else
+                    title->name.text[title->nameLength - 1] = ' ';
+            }
             else if (letter == 89)
             {
                 if (title->nameLength == 0)
                     break;
                 --title->nameLength;
-                title->name[title->nameLength] = ' ';
+                title->name.text[title->nameLength] = ' ';
             }
             else if (letter == 90)
             {
                 g_SoundManager.PlaySfx(18);
                 sprintf(path, "th128_%.2d.rpy", title->cursor.value + 1);
                 ReleaseReplayManager(title->replays[title->cursor.value]);
-                reinterpret_cast<const ReplayPlayerName *>(title->name)->SaveReplay(path, 0);
-                title->replays[title->cursor.value] = LoadReplaySlot(path);
-                strcpy(g_ReplaySaveScoreFile->lastName, title->name);
+                title->name.SaveReplay(path, 0);
+                const int slot = title->cursor.value;
+                title->replays[slot] = LoadReplaySlot(path);
+                strcpy(g_Ow3ScoreFile->defaultName, title->name.text);
                 SetStep(title, 2);
             }
             g_SoundManager.PlaySfx(7);
@@ -213,7 +223,7 @@ int UpdateTitleMode15(TitleFrameView *owner)
             {
                 g_SoundManager.PlaySfx(9);
                 --title->nameLength;
-                title->name[title->nameLength] = ' ';
+                title->name.text[title->nameLength] = ' ';
             }
         }
         break;
@@ -224,15 +234,16 @@ int UpdateTitleMode15(TitleFrameView *owner)
             title->anmIds[0x70].id = 0;
             Ow1SetMode(reinterpret_cast<Ow1ModeOwner *>(title), 1);
             title->cursor.Pop();
-            ReplayManagerView *const current =
-                reinterpret_cast<ReplayManagerView *>(g_RibReplayMgr);
+            ReplayManagerView *const current = g_ReplayManager;
             if (current != 0)
                 delete current;
             Ow8PlayBgmFile(0, "bgm/th128_07.wav");
             Ow8BgmPlayHeard(0, 0);
             for (int slot = 0; slot < 25; ++slot)
-                if (title->replays[slot] != 0)
-                    delete title->replays[slot];
+            {
+                ReplayManagerView *const replay = title->replays[slot];
+                delete replay;
+            }
             memset(title->replays, 0, sizeof(title->replays));
         }
         break;
