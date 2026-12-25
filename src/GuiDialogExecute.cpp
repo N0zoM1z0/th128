@@ -103,12 +103,8 @@ inline AnmTextVmView *TextVm(AnmVm *vm) {
     return reinterpret_cast<AnmTextVmView *>(vm);
 }
 
-inline const COLORREF *TextPalette(const GuiDialogObject &dialog) {
-    return reinterpret_cast<const COLORREF *>(&dialog.field190);
-}
-
 inline COLORREF TextColor(GuiDialogObject &dialog) {
-    return TextPalette(dialog)[dialog.field18C];
+    return dialog.textColor[dialog.field18C];
 }
 
 inline int TextFont(GuiDialogObject &dialog) { return 4 + ((dialog.flags >> 1) & 1); }
@@ -135,15 +131,14 @@ __forceinline void MoveTextLine(GuiDialogObject &dialog, int line) {
 }
 
 __forceinline void DrawPlainDialogueText(GuiDialogObject &dialog, AnmId &id, int spacing, const char *text) {
-    const unsigned int styleFlags = dialog.flags;
     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&id))
-        ->DrawTextAt(TextColor(dialog), 0, 4 + ((styleFlags >> 1) & 1u), 0, spacing, text);
+        ->DrawTextAt(dialog.textColor[dialog.field18C], 0, 4 + ((dialog.flags >> 1) & 1), 0, spacing, text);
 }
 
-__forceinline void DrawFormattedDialogue(AnmId *customId, int customX, int customSpacing,
-    const char *custom, const COLORREF *colors, int speaker) {
+__forceinline void DrawFormattedDialogue(GuiDialogObject &dialog, AnmId *customId, int customX, int customSpacing,
+    const char *custom) {
     reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(customId))
-        ->DrawTextAt(colors[speaker], 0, 6, customX, customSpacing, custom);
+        ->DrawTextAt(dialog.textColor[dialog.field18C], 0, 6, customX, customSpacing, custom);
 }
 
 inline void ResetTextSequence(GuiDialogObject &dialog) {
@@ -161,14 +156,14 @@ __forceinline bool RouteEnding(int stage) {
     return stage == 3 || stage == 5 || stage == 8 || stage == 10 || stage == 13 || stage == 15;
 }
 
+struct RouteClearScore {
+    unsigned char unknown000[0x660];
+    int clears[1][0x19B]; // +0x660, one 0x66C-byte row per route
+};
+
 __forceinline void AddRouteClear() {
-    // The counters are at +0x660 in the file, with a 0x66C-byte route stride.
-    unsigned char *const file = reinterpret_cast<unsigned char *>(g_Ow3ScoreFile);
-    const int route = g_RibGameState.route;
-    const int rank = g_RibGameState.rank;
-    const int *const readCounts = reinterpret_cast<const int *>(file + 0x660);
-    if (readCounts[route * 0x19B + rank] < 99999)
-        ++reinterpret_cast<int *>(file + 0x660)[route * 0x19B + rank];
+    if (reinterpret_cast<RouteClearScore *>(g_Ow3ScoreFile)->clears[g_RibGameState.route][g_RibGameState.rank] < 99999)
+        ++reinterpret_cast<RouteClearScore *>(g_Ow3ScoreFile)->clears[g_RibGameState.route][g_RibGameState.rank];
 }
 
 inline void SetShownStage(int stage) {
@@ -343,7 +338,6 @@ int GuiDialogScriptState::ExecuteScript() {
             dialog.position1A0.x = cmd.Operand<float>(1);
             break;
         case 0x11: {
-            AnmId *customId;
             GuiDialogVmState &effect = reinterpret_cast<GuiDialogVmState &>(dialog);
             if (dialog.field184 == 0) {
                 if (dialog.field188 == 0) {
@@ -355,12 +349,7 @@ int GuiDialogScriptState::ExecuteScript() {
                     DrawPlainDialogueText(dialog, dialog.vmIds[5], 0, " ");
                     DrawPlainDialogueText(dialog, dialog.vmIds[6], 0, " ");
                     DrawPlainDialogueText(dialog, dialog.vmIds[7], 1, " ");
-                    const COLORREF *const colors = reinterpret_cast<const COLORREF *>(&dialog.field190);
-                    unsigned int styleFlags;
-                    memcpy(&styleFlags, &dialog.flags, sizeof(styleFlags));
-                    const int font = 4 + ((styleFlags >> 1) & 1u);
-                    reinterpret_cast<AnmTextVmView *>(AnmHelpers::ResolveVmIdPtr(&dialog.vmIds[8]))
-                        ->DrawTextAt(colors[dialog.field18C], 0, font, 0, 1, " ");
+                    DrawPlainDialogueText(dialog, dialog.vmIds[8], 1, " ");
                     dialog.field188 = 1;
                     g_AnmManager->StopVmById(dialog.vmIds[5], 3);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 3);
@@ -373,9 +362,9 @@ int GuiDialogScriptState::ExecuteScript() {
                     const char *spacing = strchr(text + 1, ',') + 1;
                     const int customSpacing = atoi(spacing);
                     const char *custom = strchr(spacing, ',') + 1;
-                    customId = &dialog.vmIds[7];
-                    DrawFormattedDialogue(customId, customX, customSpacing, custom,
-                        TextPalette(dialog), dialog.field18C);
+                    DrawFormattedDialogue(dialog, &dialog.vmIds[7], customX, customSpacing, custom);
+                    SetVmPositionByHandle(&dialog.vmIds[7], TextAnchor(dialog));
+                    g_AnmManager->StopVmById(dialog.vmIds[7], 2);
                 } else {
                     const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
@@ -385,7 +374,6 @@ int GuiDialogScriptState::ExecuteScript() {
                     MoveTextLine(dialog, 5);
                     g_AnmManager->StopVmById(dialog.vmIds[5], 2);
                     ++dialog.field184;
-                    break;
                 }
             } else {
                 const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
@@ -394,12 +382,11 @@ int GuiDialogScriptState::ExecuteScript() {
                     const char *spacing = strchr(text + 1, ',') + 1;
                     const int customSpacing = atoi(spacing);
                     const char *custom = strchr(spacing, ',') + 1;
-                    customId = &dialog.vmIds[8];
-                    DrawFormattedDialogue(customId, customX, customSpacing, custom,
-                        TextPalette(dialog), dialog.field18C);
+                    DrawFormattedDialogue(dialog, &dialog.vmIds[8], customX, customSpacing, custom);
+                    SetVmPositionByHandle(&dialog.vmIds[8], TextAnchor(dialog));
+                    g_AnmManager->StopVmById(dialog.vmIds[8], 2);
                 } else {
-                    const unsigned int &alignedWidth = (strlen(text) * 10) & ~15u;
-                    const float width = (float)alignedWidth - 16.0f;
+                    const float width = (float)((strlen(text) * 10) & ~15u) - 16.0f;
                     const float extent = width > dialog.position1A0.z ? width : dialog.position1A0.z;
                     dialog.position1A0.z = extent;
                     effect.SetEffectValue(extent, EffectIndex(dialog));
@@ -407,11 +394,8 @@ int GuiDialogScriptState::ExecuteScript() {
                     MoveTextLine(dialog, 6);
                     g_AnmManager->StopVmById(dialog.vmIds[6], 2);
                     ResetTextSequence(dialog);
-                    break;
                 }
             }
-            SetVmPositionByHandle(customId, TextAnchor(dialog));
-            g_AnmManager->StopVmById(*customId, 2);
             break;
         }
         case 0x12:
@@ -596,12 +580,10 @@ int GuiDialogScriptState::ExecuteScript() {
                 const int *enabled = g_DialogBaseExpressions[stage];
                 for (int i = 0; i < 3; ++i, ++enabled) {
                     if (*enabled >= 0) {
-                        const int script = g_DialogAltExpressionsA[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Operand<int>();
-                        const int portrait = dialog.unknown1AC;
-                        const int childScript = g_DialogAltChildrenA[i];
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + portrait], childScript)), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC], g_DialogAltChildrenA[i])),
+                            reinterpret_cast<const int *>(dialog.script)[1] + g_DialogAltExpressionsA[i]);
                     }
                 }
                 break;
@@ -610,12 +592,10 @@ int GuiDialogScriptState::ExecuteScript() {
                 const int *enabled = g_DialogBaseExpressions[stage];
                 for (int i = 0; i < 3; ++i, ++enabled) {
                     if (*enabled >= 0) {
-                        const int script = g_DialogAltExpressionsB[i] + reinterpret_cast<const DialogInstruction *>(dialog.script)->Operand<int>();
-                        const int portrait = dialog.unknown1AC;
-                        const int childScript = g_DialogAltChildrenB[i];
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + portrait], childScript)), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC], g_DialogAltChildrenB[i])),
+                            reinterpret_cast<const int *>(dialog.script)[1] + g_DialogAltExpressionsB[i]);
                     }
                 }
                 break;
@@ -685,9 +665,7 @@ int GuiDialogScriptState::ExecuteScript() {
                     }
                 } else {
                     g_FrameEffectMode.SetMode558(12);
-                    int branch;
-                    memcpy(&branch, &dialog.cursor.value, sizeof(branch));
-                    ZcaAdvanceStage(branch);
+                    ZcaAdvanceStage(dialog.cursor.value);
                 }
                 break;
             }

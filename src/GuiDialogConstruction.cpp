@@ -56,9 +56,9 @@ GuiDialogObject::GuiDialogObject(const unsigned char *newScript) {
     const GuiDialogPosition lastPosition(8.0f, 0.0f, 0.0f);
     memcpy(&position170, &lastPosition, 2 * sizeof(float));
     field188 = 0;
-    field190 = 0;
-    field194 = 0;
-    field198 = 0;
+    textColor[0] = 0;
+    textColor[1] = 0;
+    textColor[2] = 0;
     field18C = 0;
     memcpy(&position170.z, &lastPosition.z, sizeof(float));
 

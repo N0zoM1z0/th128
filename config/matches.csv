@@ -737,6 +737,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00422D80,th128::GuiOverlayCallback,10,exact,100.00,gui-overlay-callback,"Cold pinned VC10 RTM linked-PE comparison with real overlay, text queue and ANM callees; complete 10B primary PDB contribution and its REL32 call field replayed with zero differences. All nine affected existing exact consumers passed. Evidence: .analysis/gui-overlay-replayed-gui-overlay-callback.json and .analysis/gui-overlay-affected-replay.log."
 0x00422D90,th128::GuiDialogObject::GuiDialogObject,888,exact,100.00,gui-dialog-construct,Cold VC10 RTM /GL replays the entire 888-byte primary PDB contribution and all 30 linked fields with zero differences.
 0x004231C0,th128::GuiDialogScriptState::Tick,33,exact,100.00,gui-dialog-tick,Cold pinned VC10 RTM linked-PE comparison; complete 33B primary PDB contribution and both REL32 fields replayed with zero differences. Evidence: .analysis/gui-dialog-tick-canonical.result.json.
+0x004231F0,th128::GuiDialogScriptState::ExecuteScript,6204,exact,100.00,gui-dialog-execute-script,"compare-linked-function.py --unit gui-dialog-execute-script: complete 6204 B, zero differences."
 0x00424A30,Util::DecryptString,41,exact,100.00,tw1-decrypt-string,linked-pe-exact
 0x00424FB0,th128::AwardGuiStageBonus,206,exact,100.00,gui-stage-bonus,compare-linked-function.py --unit gui-stage-bonus
 0x00425080,Gui::EndBonus,126,exact,100.00,ow6-gui-end-bonus,linked-pe cold replay exact match (126B)
@@ -1211,6 +1212,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x004414E0,ReplayManager::DrawSlowRate,190,exact,100.00,ow5-replay-draw-slow-rate,linked-pe cold replay exact match (190B)
 0x004415A0,th128::Ow2StampReplayStage,126,exact,100.00,ow2-stamp-replay-stage,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00441620,th128::ReplayPlayerName::SaveReplay,2033,exact,100.00,replay-save-file,"compare-linked-function.py --unit replay-save-file: complete 2033 B, zero differences."
 0x00441E20,RibReplayMgr::LoadReplay,494,exact,100.00,rib-replay-load,Cold pinned VC10 RTM /GL canonical replay; complete 494B primary PDB contribution and all 7 DIR32/18 REL32 fields; zero differences. Whole 10B path format checked. Real same-entry file API binding preserves RET 12 and stack frame naturally. Six existing provider bodies retain complete zero-difference diagnostics.
 0x00442010,RibCalc0,7,exact,100.00,replay-record-frame-callback,Two cold VC10 RTM /GL linked-PE comparisons in the actual replay initializer/recorder/provider graph cover all seven PDB-owned bytes and the one REL32 field with zero differences.
 0x00442020,th128::Ow4ReplayManager::OnTick,10,exact,100.00,ow4-replay-on-tick,Cold VC10 RTM /GL linked-PE comparison in the PlaybackFrame context; complete 10B member adapter and its REL32 replayed with zero differences; PlaybackFrame stays exact

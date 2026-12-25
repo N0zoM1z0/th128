@@ -161,30 +161,30 @@ int ReplayPlayerName::SaveReplay(const char *filename, int finishStage) const
 
     unsigned char *raw = static_cast<unsigned char *>(malloc(totalSize));
     *reinterpret_cast<ReplaySaveHeader *>(raw) = *replay->header;
-    int offset = sizeof(ReplaySaveHeader);
+    totalSize = sizeof(ReplaySaveHeader);
     for (int i = 0; i < 17; ++i) {
         if (replay->stages[i] == NULL)
             continue;
-        *reinterpret_cast<RibStageHeader *>(raw + offset) = *replay->stages[i];
-        offset += sizeof(RibStageHeader);
+        *reinterpret_cast<RibStageHeader *>(raw + totalSize) = *replay->stages[i];
+        totalSize += sizeof(RibStageHeader);
         for (PrReplayChunkNode *node = replay->stageChunks[i].next; node; node = node->next) {
             PrReplayChunk *chunk = static_cast<PrReplayChunk *>(node->owner);
-            memcpy(raw + offset, chunk->inputs, ChunkInputBytes(chunk));
-            offset += ChunkInputBytes(chunk);
+            memcpy(raw + totalSize, chunk->inputs, ChunkInputBytes(chunk));
+            totalSize += ChunkInputBytes(chunk);
         }
         for (PrReplayChunkNode *node = replay->stageChunks[i].next; node; node = node->next) {
             PrReplayChunk *chunk = static_cast<PrReplayChunk *>(node->owner);
-            memcpy(raw + offset, chunk->fpsBytes151C, ChunkFpsBytes(chunk));
-            offset += ChunkFpsBytes(chunk);
+            memcpy(raw + totalSize, chunk->fpsBytes151C, ChunkFpsBytes(chunk));
+            totalSize += ChunkFpsBytes(chunk);
         }
     }
 
     unsigned int packedSize;
-    unsigned char *packed = CompressScoreData(raw, offset, &packedSize);
+    unsigned char *packed = CompressScoreData(raw, totalSize, &packedSize);
     free(raw);
     EncryptScoreBlocks(packed, packedSize, 0x7D, 0x36, 0x80, packedSize);
     EncryptScoreBlocks(packed, packedSize, 0x5E, 0xE7, 0x800, packedSize);
-    replay->fileHeader->origSize = offset;
+    replay->fileHeader->origSize = totalSize;
     replay->fileHeader->compSize = packedSize;
     replay->fileHeader->userdataOffset = replay->fileHeader->compSize + sizeof(RibFileHeader);
 

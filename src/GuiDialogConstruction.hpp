@@ -37,9 +37,7 @@ struct GuiDialogObject {
     int field184;
     int field188;
     int field18C;
-    int field190;
-    int field194;
-    int field198;
+    unsigned int textColor[3];
     float field19C;
     GuiDialogPosition position1A0;
     unsigned int unknown1AC;
