@@ -16,45 +16,40 @@ namespace th128 {
 static inline void SubtractPlayerTimer(ZunTimer &timer, float amount)
 {
     timer.previous = timer.current;
-    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f)
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
         timer.currentF -= amount;
-    else {
-        float scaled = *timer.gameSpeed * amount;
+    } else {
+        const float scaled = *timer.gameSpeed * amount;
         timer.currentF -= scaled;
     }
     timer.current = (int)timer.currentF;
 }
 static inline void AdvancePlayerTimer(ZunTimer &timer)
 {
-    int current = timer.current;
-    float *speed = timer.gameSpeed;
-    timer.previous = current;
-    if (*speed > (double)0.99f && *speed < 1.01f) {
-        float value = timer.currentF;
-        ++current;
-        value += 1.0f;
-        timer.current = current;
-        timer.currentF = value;
+    timer.previous = timer.current;
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
+        ++timer.current;
+        timer.currentF = timer.currentF + 1.0f;
     } else {
-        float value = *speed + timer.currentF;
-        timer.currentF = value;
-        timer.current = (int)value;
+        const float time = timer.currentF + *timer.gameSpeed;
+        timer.currentF = time;
+        timer.current = (int)time;
     }
 }
-static inline ZunVec3 PlayerSubtract(const ZunVec3 &a, const ZunVec3 &b)
+struct PlayerVector : ZunVec3 {
+    PlayerVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+static inline PlayerVector PlayerSubtract(const ZunVec3 &a, const ZunVec3 &b)
 {
-    ZunVec3 result = {a.x - b.x, a.y - b.y, a.z - b.z};
-    return result;
+    return PlayerVector(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-static inline ZunVec3 PlayerAdd(const ZunVec3 &a, const ZunVec3 &b)
+static inline PlayerVector PlayerAdd(const ZunVec3 &a, const ZunVec3 &b)
 {
-    ZunVec3 result = {a.x + b.x, a.y + b.y, a.z + b.z};
-    return result;
+    return PlayerVector(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-static inline ZunVec3 PlayerScale(const ZunVec3 &a, double scale)
+static inline PlayerVector PlayerScale(const ZunVec3 &a, double scale)
 {
-    ZunVec3 result = {(float)(a.x * scale), (float)(a.y * scale), (float)(a.z * scale)};
-    return result;
+    return PlayerVector((float)(a.x * scale), (float)(a.y * scale), (float)(a.z * scale));
 }
 static inline void StopPlayerQueuedSound(int id)
 {
@@ -102,13 +97,13 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         reinterpret_cast<SpPlayer *>(player)->ResetAllOptFlags();
         player->horizontalState = 0;
         player->verticalState = 0;
-        if (player->stateTimer.current < 30) {
+        if (player->stateTimer.current >= 30) {
+            CancelPlayerBullets();
+            LmLaserMgr::CancelAll(0, 1);
+        } else {
             float radius = (float)(player->stateTimer.current * 512.0 / 30.0 + 64.0);
             LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&player->respawnPosition), radius, 0, 1);
             LmLaserMgr::CancelInCircle(reinterpret_cast<const LmVec3 *>(&player->respawnPosition), (float)(radius * 0.25), 0, 0);
-        } else {
-            CancelPlayerBullets();
-            LmLaserMgr::CancelAll(0, 1);
         }
         if (player->stateTimer.current < 60) break;
         player->state = 1;
@@ -150,7 +145,7 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
             }
             if (g_BombState != 0 && g_BombState->active == 0 &&
                 g_PlayerUpdateGame.fB0 >= 10000 && (g_PlayerUpdateButtons & 2u) != 0) {
-                SetUpdateTimerCurrent(&player->cooldown, 60);
+                SetUpdateTimerCurrent(&player->stateTimer, 60);
                 ActivateBombState();
                 GtDecrementBomb();
                 AdjustPlayerBombGauge(-10000);
@@ -161,8 +156,8 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
     case 2:
         if (player->stateTimer.current >= 30) {
             if (g_PlayerUpdateGame.fA4 < 0) {
-                if (g_PlayerUpdateReplay->mode == 1) BeginReplayFailure();
-                else BeginGameFailure();
+                if (g_PlayerUpdateReplay->mode != 1) BeginGameFailure();
+                else BeginReplayFailure();
             } else {
                 player->state = 0;
                 g_TimeScale = 1.0f;
@@ -179,16 +174,15 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         }
         break;
     case 3:
-        switch (player->stateTimer.current) {
-        case 4: break;
-        case 15: LmLaserMgr::CancelAll(1, 0); break;
-        }
+        if (player->stateTimer.current == 4) break;
+        if (player->stateTimer.current == 15) LmLaserMgr::CancelAll(1, 0);
         break;
     }
 
     player->speed = 1.0f;
-    for (int i = 0; i < 2000; ++i) {
-        PlayerUpdateVolume &volume = player->volumes[i];
+    PlayerUpdateVolume *cursor = player->volumes;
+    for (int i = 0; i < 2000; ++i, ++cursor) {
+        PlayerUpdateVolume &volume = *cursor;
         if ((volume.flags & 1u) == 0) continue;
         CoreMotionState &motion = volume.motion;
         if ((motion.flags & 1u) == 0) {

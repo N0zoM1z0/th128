@@ -48,7 +48,9 @@ def main():
         return
     bad = []
     for members in groups.values():
-        run('scripts/build-match-unit.py', members[0])
+        build = run('scripts/build-match-unit.py', members[0])
+        if build.returncode:
+            sys.exit(f'build of {members[0]} failed: {(build.stderr or build.stdout).strip()[-600:]}')
         for name in members:
             result = run('scripts/compare-linked-function.py' if units[name].get('artifact_kind') == 'linked-pe'
                          else 'scripts/compare-coff-function.py', name)

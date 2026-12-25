@@ -110,8 +110,8 @@ candidate/target bytes.
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
-| `player-update-state` | 2808/2896 | 551 / - (725) | |
-| `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
+| `player-update-state` | 2960/2896 | 222 / 39 (725) | The original keeps `*gameSpeed * 1.0` unfolded in two timer decrements; every natural spelling so far folds it. |
+| `item-manager-calc` | 2820/2824 | 121 / 45 (722) | Something must fall into the pickup `switch` exit so that the two score arms stay separate; see "When VC10 merges two equal block ends" in the knowledge base. |
 | `app-win-main` | 2380/2444 | 223 / - (655) | |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
 | `replay-save-file` | 2033/2033 | 60 / 42 (580) | Plain `thiscall` is restored. The second stage loop must reload the raw pointer at its head, not its latch. |
@@ -125,7 +125,6 @@ Gaps recorded before 2026-12-24 and not re-examined:
 | Unit | Next useful gap |
 | --- | --- |
 | `gui-calc` | Restore both fallback manager reads without breaking the clock pairs or the `+0xC75` teardown. |
-| `item-manager-calc` | Separate score calls and recover signed division without moving the VM/age tail or the `0x5C` frame. |
 | `ending-script-run` | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
 
 Before editing a unit, protect its exact neighbours: its `support_sources` in

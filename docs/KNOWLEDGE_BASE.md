@@ -42029,12 +42029,12 @@ The two spellings:
 
 ### Spellings found on `item-manager-calc` (2026-12-23)
 
-The unit (`0x00428610`, 2,824 B) is still open at 2,816 B and 168 differing
-instructions, down from 246. What moved it, all reusable:
+The unit (`0x00428610`, 2,824 B) is still open: 2,820 B and 121 differing
+instructions on 2026-12-25, down from 246. What moved it, all reusable:
 
-- `value % 10` keeps `idiv` when the divisor reaches a forced inline helper by
-  `const int &`. A literal, a by-value parameter or a template gives the
-  multiply-and-shift form.
+- `global / 100 % 10` written in the expression itself gives the original
+  `idiv`. Going through a local `value` gives the multiply-and-shift form. The
+  earlier `const int &unit` helper is not needed.
 - `const float y = player->y;` used by both a compare and an `(int)` cast gives
   the `fld; fstp [esp+x]; fld` copy and fixes the stack slot order. Reading
   the member twice takes its address with `lea` instead.
@@ -42043,11 +42043,32 @@ instructions, down from 246. What moved it, all reusable:
 - A block that two states share sits inside the later state's `if`, with the
   earlier state jumping into it.
 
-Open: the x87 operand order of three of the four `position += step` sites (the
-target always loads the step first; which component flips changes with
-unrelated source edits), an `ESI` copy of `&velocity` that the original does
-not keep, the preload order of the pickup rectangle test, and the position of
-the block that follows the pickup `switch`.
+Open: the x87 operand order of the four `position += step` sites (the target
+always loads the step first; which component flips changes with unrelated
+source edits), one `EDI` reload order in the state 5 arm, and the merged score
+arms described next.
+
+### When VC10 merges two equal block ends (2026-12-25)
+
+Read from `c2.dll` 16.00.30319.01 and checked with a trace of the
+`item-manager-calc` link. Several routines share this job:
+
+| Routine | Merges when |
+| --- | --- |
+| `FgDoCommonTailMerge` | Two jumps to one label have a common suffix of more than 20 bytes, or the instruction before the suffix is itself a jump. The first pair in the label's reference list wins, not the longest suffix. |
+| `FgTryTailMerge` | A jump and the block falling into its label share an instruction. One instruction moves per call, with no size limit. |
+| `FgDoCommonHeadMerge` | Called when the first routine finds nothing. **No size limit**, but only if nothing falls into the label: the instruction before it must be an unconditional jump. |
+
+The third one merges the two `ShowNumericPopup`/`AddScore` arms of the pickup
+`switch` (12 bytes). In the candidate, the block that reloads `EDI` for the
+switch exit sits behind the `jmp` of case 9, so nothing falls into it. The
+original keeps both copies, so there something did fall into that label.
+
+A diagnostic build with case 8 last confirms it: the arms stay separate and
+the size is 2,824, but the target emits case 8 first, so that order is not the
+original source. Without effect: `default: break;`, no `break` in case 9, and
+the arms as `if`/`else` or with an early `break`. Worse: the exit block, the
+rank clamp or the score case as an inline function, and other case orders.
 
 ### `pause-menu-tick` waits on `SaveReplay`'s convention (2026-12-23)
 

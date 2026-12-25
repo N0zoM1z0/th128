@@ -98,10 +98,6 @@ inline ItemPickupPlayer *PickupPlayer() {
     return reinterpret_cast<ItemPickupPlayer *>(g_PlayerStageReset);
 }
 
-__forceinline int Remainder(int value, const int &unit) {
-    return value % unit;
-}
-
 inline void AdjustPickupRank(int delta) {
     g_Il4B4D30 += delta;
     if (g_Il4B4D30 > 1024)
@@ -192,9 +188,12 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             item.position += step;
             if (item.homingSpeed < 12.0f)
                 item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
-            if (PickupPlayer()->state == 4)
-                goto ReleaseHoming;
-            goto ReloadPlayer;
+            if (PickupPlayer()->state == 4) {
+                item.state = 1;
+                item.velocity.x = 0.0f;
+                item.velocity.y = 0.0f;
+            }
+            memcpy(&player, &g_PlayerStageReset, sizeof(player));
         } else if (state == 4) {
             {
                 const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
@@ -206,21 +205,20 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
             }
             if (PickupPlayer()->state == 4) {
-            ReleaseHoming:
                 item.state = 1;
                 item.velocity.x = 0.0f;
                 item.velocity.y = 0.0f;
             }
-        ReloadPlayer:
             memcpy(&player, &g_PlayerStageReset, sizeof(player));
         }
 
         if (player->state != 2) {
             const ZunVec3 extent = {0.0f, 0.0f, 0.0f};
-            const ItemPickupBounds point = {
-                {item.position.x - extent.x, item.position.y - extent.y, item.position.z - extent.z},
-                {item.position.x + extent.x, item.position.y + extent.y, item.position.z + extent.z}
-            };
+            const ZunVec3 low = {item.position.x - extent.x, item.position.y - extent.y, item.position.z - extent.z};
+            const ZunVec3 high = {item.position.x + extent.x, item.position.y + extent.y, item.position.z + extent.z};
+            ItemPickupBounds point;
+            point.minimum = low;
+            point.maximum = high;
             // The x87 branches reject separation, not unordered coordinates.
             if (!(player->collect.minimum.x > point.maximum.x ||
                 player->collect.minimum.y > point.maximum.y ||
@@ -262,20 +260,16 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 case 2:
                 case 4: {
                     const float playerY = player->y;
+                    int score;
                     if (!(playerY <= 128.0f) && item.state != 3) {
-                        const int value = g_Il4B4CDC / 100;
-                        const int remainder = Remainder(value, 10);
-                        const int falloff = (remainder - value) * 3 / 4;
-                        const int correction = falloff * ((int)playerY - 128) / 450;
-                        const int scaled = (value - remainder) * 3 / 4;
-                        int score = (correction + scaled) / 10 * 10;
+                        score = ((g_Il4B4CDC / 100 % 10 - g_Il4B4CDC / 100) * 3 / 4 * ((int)playerY - 128) / 450 +
+                            (g_Il4B4CDC / 100 - g_Il4B4CDC / 100 % 10) * 3 / 4) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, -1);
                         CardInfActions::AddScore(score);
                     } else {
-                        const int value = g_Il4B4CDC / 100;
-                        int score = (value - Remainder(value, 10)) / 10 * 10;
+                        score = (g_Il4B4CDC / 100 - g_Il4B4CDC / 100 % 10) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, 0xFFFFFF00u);
@@ -315,8 +309,8 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         player->unfocused.minimum.y > point.maximum.y ||
                         player->unfocused.maximum.x < point.minimum.x ||
                         player->unfocused.maximum.y < point.minimum.y)) {
-                    item.state = 4;
                     item.homingSpeed = (float)(player->homing->speed / 3.0);
+                    item.state = 4;
                 }
             }
         }
