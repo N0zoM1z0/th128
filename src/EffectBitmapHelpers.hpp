@@ -148,11 +148,16 @@ struct EffInputStateMini
     int TestTriggerOrRepeat(unsigned int mask);
 };
 
-struct EffCursorMini
+// Menu cursor. The template form is inferred, the identifiers are ours: callers
+// of ClampSet do not know which registers it keeps, so its body was visible as a
+// header COMDAT, yet calls with a constant argument stay out of line under /Ob1,
+// so it was not an inline member. The accessors without any caller are kept too.
+template <class T>
+struct EffCursor
 {
-    int value;                                  // +0x00
-    int previous;                               // +0x04
-    int count;                                  // +0x08
+    T value;                                    // +0x00
+    T previous;                                 // +0x04
+    T count;                                    // +0x08
     unsigned char pad0C[0x8C - 0x0C];
     int field8C;                                // +0x8C
     unsigned char pad90[0xD0 - 0x90];
@@ -160,12 +165,45 @@ struct EffCursorMini
     int fieldD4;                                // +0xD4
 
     void SavePrevious();
-    int ClampSet(int v);
+    T ClampSet(T v);
     void SetFieldD0(int v);
-    void SetCount(int c);
-    int GetValue();
+    void SetCount(T c);
+    T GetValue();
     void ResetMenu();
 };
+
+template <class T>
+void EffCursor<T>::SavePrevious() { previous = value; }
+
+template <class T>
+T EffCursor<T>::ClampSet(T v)
+{
+    T limit = count;
+    if (limit != 0) {
+        if (v >= limit) return value = --limit;
+        return value = (v < 0 ? 0 : v);
+    }
+    return value = v;
+}
+
+template <class T>
+void EffCursor<T>::SetFieldD0(int v) { fieldD0 = v; }
+template <class T>
+void EffCursor<T>::SetCount(T c) { count = c; }
+template <class T>
+T EffCursor<T>::GetValue() { return value; }
+
+template <class T>
+void EffCursor<T>::ResetMenu()
+{
+    field8C = 0;
+    value = 0;
+    fieldD4 = 0;
+    fieldD0 = 1;
+    count = 999;
+}
+
+typedef EffCursor<int> EffCursorMini;
 
 struct EffMotion34
 {

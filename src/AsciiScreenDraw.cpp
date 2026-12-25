@@ -127,45 +127,42 @@ int __stdcall AsDrawHighScoreMenu(AsScoreMenu *menu) {
         pos.z = 0.0f;
         const int difficulty = g_AsDifficulty;
         g_AsciiInf->alternateMode = 1;
-        int alpha = 255;
-        for (int i = 0; alpha > 0x5F; ++i) {
+        for (int i = 0; i < 10; ++i) {
+            int alpha = 255 - i * 16;
             if (menu->isViewingOnly != 0) {
                 g_AsciiInf->color.value = ((alpha << 8 | alpha) << 8) | 0xff0000ffu;
             } else {
                 g_AsciiInf->color.value = (menu->cursor == i) ? 0xffffffffu : 0xff404040u;
             }
-            const AsScoreEntry *e = &g_AsScoreData->routes[g_AsRoute].entries[difficulty][i];
-            if (e->timestamp != 0) {
-                struct tm *t = _localtime64(&e->timestamp);
-                e = &g_AsScoreData->routes[g_AsRoute].entries[difficulty][i];
+            if (g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->timestamp != 0) {
+                struct tm *t = g_AsScoreData->routes[g_AsRoute].EntryTime(difficulty, i);
                 g_AsciiInf->CreateTextF(
                     &pos,
                     "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
                     i + 1,
-                    e->name,
-                    e->score,
-                    e->cont,
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->name,
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->score,
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->cont,
                     t->tm_year + 1900,
                     t->tm_mon + 1,
                     t->tm_mday,
                     t->tm_hour,
                     t->tm_min,
-                    g_AsStageNames[e->stage],
-                    (double)e->slowRate
+                    g_AsStageNames[g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->stage],
+                    (double)g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->slowRate
                 );
             } else {
                 g_AsciiInf->CreateTextF(
                     &pos,
                     "%2d  %s  %9ld%d  ----/--/-- --:--  Stage -     ---%%",
                     i + 1,
-                    e->name,
-                    e->score,
-                    e->cont,
-                    (double)e->slowRate
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->name,
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->score,
+                    g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->cont,
+                    (double)g_AsScoreData->routes[g_AsRoute].Entry(difficulty, i)->slowRate
                 );
             }
             pos.y = (float)(pos.y + 18.0);
-            alpha -= 16;
         }
         if (menu->isViewingOnly == 0) {
             pos.x = 84.0f;
@@ -216,51 +213,44 @@ int __stdcall AsDrawPlayerDataMenu(AsScoreMenu *menu) {
         int diff = (menu->cursor == 6) ? 4 : menu->diffCursor;
         g_AsciiInf->alternateMode = 1;
         if (menu->hideScores == 0) {
-            unsigned int shade = 255;
             for (int i = 0; i < 10; ++i) {
-                g_AsciiInf->color.value = ((shade << 8 | shade) << 8) | 0xff0000ffu;
-                const AsScoreEntry *e = &g_AsScoreData->routes[menu->cursor].entries[diff][i];
-                if (e->timestamp != 0) {
-                    struct tm *t = _localtime64(&e->timestamp);
-                    e = &g_AsScoreData->routes[menu->cursor].entries[diff][i];
+                int alpha = 255 - i * 16;
+                g_AsciiInf->color.value = ((alpha << 8 | alpha) << 8) | 0xff0000ffu;
+                if (g_AsScoreData->routes[menu->cursor].Entry(diff, i)->timestamp != 0) {
+                    struct tm *t = g_AsScoreData->routes[menu->cursor].EntryTime(diff, i);
                     g_AsciiInf->CreateTextF(
                         &pos,
                         "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
                         i + 1,
-                        e->name,
-                        e->score,
-                        e->cont,
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->name,
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->score,
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->cont,
                         t->tm_year + 1900,
                         t->tm_mon + 1,
                         t->tm_mday,
                         t->tm_hour,
                         t->tm_min,
-                        g_AsStageNames[e->stage],
-                        (double)e->slowRate
+                        g_AsStageNames[g_AsScoreData->routes[menu->cursor].Entry(diff, i)->stage],
+                        (double)g_AsScoreData->routes[menu->cursor].Entry(diff, i)->slowRate
                     );
                 } else {
                     g_AsciiInf->CreateTextF(
                         &pos,
                         "%2d  %s  %9ld%d  ----/--/-- --:--  Stage ----  ---%%",
                         i + 1,
-                        e->name,
-                        e->score,
-                        e->cont,
-                        (double)e->slowRate
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->name,
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->score,
+                        g_AsScoreData->routes[menu->cursor].Entry(diff, i)->cont,
+                        (double)g_AsScoreData->routes[menu->cursor].Entry(diff, i)->slowRate
                     );
                 }
                 pos.y = (float)(pos.y + 18.0);
-                shade -= 16;
             }
         }
         g_AsciiInf->color.value = 0xffffffffu;
         pos.x = 328.0f;
         pos.y = 378.0f;
-        int totalClear = 0;
-        for (int r = 0; r < 7; ++r) {
-            totalClear += g_AsScoreData->routes[r].clearCount;
-        }
-        g_AsciiInf->CreateTextF(&pos, "    %5d", totalClear);
+        g_AsciiInf->CreateTextF(&pos, "    %5d", g_AsScoreData->routes[0].clearCount + g_AsScoreData->routes[1].clearCount + g_AsScoreData->routes[2].clearCount + g_AsScoreData->routes[3].clearCount + g_AsScoreData->routes[4].clearCount + g_AsScoreData->routes[5].clearCount + g_AsScoreData->routes[6].clearCount);
         pos.y = 396.0f;
         const unsigned __int64 time = g_AsScoreData->totalPlayTime;
         const unsigned __int64 minutes = time / 60;

@@ -1292,7 +1292,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444CB0,TaNoOp444CB0,1,exact,100.00,TaNoOp444CB0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444CC0,TaRouteStageToIndex,73,exact,100.00,TaRouteStageToIndex,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444D10,TaGetTitleSize,6,exact,100.00,TaGetTitleSize,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
-0x00444D20,ModeOwner::SetMode,91,exact,100.00,ow1-set-mode,linked-pe cold replay exact match (91B)
+0x00444D20,ModeOwner::SetMode,91,exact,100.00,ow1-set-mode,"compare-linked-function.py --unit ow1-set-mode: complete 91 B, zero differences."
 0x00444D80,TaTitleMgrExact::SetSubStateAndResetTimer,82,exact,100.00,TaTitleMgrExact_SetSubStateAndResetTimer,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00444E10,TitleMenu::StopAndClearVm,32,exact,100.00,ow14-stop-clear-title-vm,linked-pe cold replay exact match (32B)
 0x00444E30,th128::UpdateTitleVmWithInterrupt2,21,exact,100.00,title-update-vm-interrupt-2,Cold pinned VC10 RTM /GL replay; complete 21-byte primary-TU PDB contribution and VM update call field with zero differences.
@@ -1317,7 +1317,9 @@ address,name,size,status,match_percent,unit,evidence
 0x004456C0,th128::TitleInf::Create,106,exact,100.00,title-create,linked-pe cold replay exact match (106B)
 0x00445730,TaTitleMgrExact::DestroyGlobal,28,exact,100.00,TaTitleMgrExact_DestroyGlobal,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x00445750,TaTitleMgrExact::DestroySelf,18,exact,100.00,TaTitleMgrExact_DestroySelf,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
+0x00445C10,th128::TitleDrawState::Draw,108,exact,100.00,title-draw-dispatch,"compare-linked-function.py --unit title-draw-dispatch: complete 108 B, zero differences."
 0x00445C80,CbeCb445c80,10,exact,100.00,title-frame-callback,"Cold pinned VC10 RTM /GL through the real title registrar and frame body; complete 10B primary PDB contribution, one REL32, zero differences."
+0x00445C90,CbeCb445c90,112,exact,100.00,title-draw-callback,"compare-linked-function.py --unit title-draw-callback: complete 112 B, zero differences."
 0x00446950,th128::UpdateTitleMode3,864,exact,100.00,title-options-menu,"Cold VC10 RTM /GL linked-PE comparison; complete 864B primary contribution, owned jump tables and all linked fields replayed with zero differences."
 0x00446CB0,th128::UpdateTitleOptionLabels,3816,exact,100.00,title-option-labels,"Cold pinned VC10 RTM /GL with the real option and key menu callers; complete 3816-byte primary PDB contribution, all 50 linked fields, zero differences."
 0x00447BA0,Tb1UpdateOptionsVolume,3712,exact,100.00,tb1-update-options-volume,linked-pe VC10 /GL exact 3712B
@@ -1333,8 +1335,12 @@ address,name,size,status,match_percent,unit,evidence
 0x0044B3D0,TaRet1_44B3D0,6,exact,100.00,TaRet1_44B3D0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044B3E0,th128::DrawTitleMode11,654,exact,100.00,replay-title-list-scan,linked-pe cold replay exact match (654B)
 0x0044B670,th128::TitleMode11Draw,8,exact,100.00,chain-adapter-title-mode11-draw,Cold VC10 RTM /GL linked-PE comparison; complete 8B primary contribution and all fields replayed with zero differences
+0x0044B680,th128::UpdateTitleMode11,1840,exact,100.00,title-replay-select,"compare-linked-function.py --unit title-replay-select: complete 1840 B, zero differences."
+0x0044BDB0,th128::TitleReplayDetail::Draw,1600,exact,100.00,title-replay-detail-draw,"compare-linked-function.py --unit title-replay-detail-draw: complete 1600 B, zero differences."
 0x0044C3F0,th128::UpdateTitleMode10,2812,exact,100.00,title-card-history,"Canonical linked VC10 comparison: 2812 bytes and all relocations, zero differences (2026-12-24)."
+0x0044D250,th128::AsDrawPlayerDataMenu,772,exact,100.00,as-draw-player-data-menu,"compare-linked-function.py --unit as-draw-player-data-menu: complete 772 B, zero differences."
 0x0044D560,th128::UpdateTitleMode14,1604,exact,100.00,title-name-entry,"Cold VC10 RTM /GL linked-PE comparison of the complete 1604-byte owner including its jump tables; every relocation bound, zero differences."
+0x0044DBB0,th128::AsDrawHighScoreMenu,844,exact,100.00,as-draw-high-score-menu,"compare-linked-function.py --unit as-draw-high-score-menu: complete 844 B, zero differences."
 0x0044DF00,th128::UpdateTitleMode15,1480,exact,100.00,title-replay-save,"Cold VC10 RTM /GL linked-PE comparison of the complete 1480-byte owner including its jump tables; every relocation bound, zero differences."
 0x0044E4D0,th128::AsDrawReplayMenu,950,exact,100.00,as-draw-replay-menu,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x0044E890,th128::UpdateTitleMode16,264,exact,100.00,title-help-page,Cold VC10 RTM /GL linked-PE comparison in the real title registration context; complete 264B primary contribution and all 11 fields replayed with zero differences
@@ -1344,7 +1350,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044F3F0,TaObj04::GetField04,4,exact,100.00,TaObj04_GetField04,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F400,TaObj04::IsPos0,8,exact,100.00,TaObj04_IsPos0,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F420,TaObjD4::ZeroD4,11,exact,100.00,TaObjD4_ZeroD4,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
-0x0044F430,CblScoreTable::GetStageValue,156,exact,100.00,cbl-score-table-get-stage-value,compare-linked-function.py --unit cbl-score-table-get-stage-value
+0x0044F430,CblScoreTable::GetStageValue,156,exact,100.00,cbl-score-table-get-stage-value,"compare-linked-function.py --unit cbl-score-table-get-stage-value: complete 156 B, zero differences."
 0x0044F4D0,TaRouteStageToIndexSwitch,104,exact,100.00,TaRouteStageToIndexSwitch,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe
 0x0044F540,Bgm::SetVolume,17,exact,100.00,ow8-bgm-set-volume,linked-pe cold replay exact match (17B)
 0x0044F560,TaClearFlag4B4D50Bit4,8,exact,100.00,TaClearFlag4B4D50Bit4,Cold-replayed VC10 LTCG match via TitleArchiveHelpersProbe

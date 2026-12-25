@@ -11,30 +11,25 @@ struct TitleDrawState {
 };
 static_assert(offsetof(TitleDrawState, mode) == 0x1C, "title draw mode");
 
-// Both original draw entries contain their own copies of this dispatch.
-__forceinline int DrawTitlePage(TitleDrawState *title) {
-    switch (title->mode) {
+int TitleDrawState::Draw() {
+    switch (mode) {
     case 11:
-        reinterpret_cast<TitleReplayDetail *>(title)->Draw();
+        reinterpret_cast<TitleReplayDetail *>(this)->Draw();
         break;
     case 10:
-        AsDrawPlayerDataMenu(reinterpret_cast<AsScoreMenu *>(title));
+        AsDrawPlayerDataMenu(reinterpret_cast<AsScoreMenu *>(this));
         break;
     case 14:
-        AsDrawHighScoreMenu(reinterpret_cast<AsScoreMenu *>(title));
+        AsDrawHighScoreMenu(reinterpret_cast<AsScoreMenu *>(this));
         break;
     case 15:
-        AsDrawReplayMenu(reinterpret_cast<AsReplayMenu *>(title));
+        AsDrawReplayMenu(reinterpret_cast<AsReplayMenu *>(this));
         break;
     }
     return 1;
 }
-
-int TitleDrawState::Draw() {
-    return DrawTitlePage(this);
-}
 }
 
 int __fastcall CbeCb445c90(void *arg) {
-    return th128::DrawTitlePage(static_cast<th128::TitleDrawState *>(arg));
+    return static_cast<th128::TitleDrawState *>(arg)->Draw();
 }

@@ -89,27 +89,32 @@ void TaNoOp444CB0() {}
 
 int TaRouteStageToIndex(int route, int stage)
 {
+    int index;
     if (route == 0)
     {
-        return stage + 1;
+        index = stage + 1;
     }
-    if (route == 1)
+    else if (route == 1)
     {
-        return stage == 0 ? 1 : stage + 3;
+        index = stage == 0 ? 1 : stage + 3;
     }
-    if (route == 2)
+    else if (route == 2)
     {
-        return stage + 6;
+        index = stage + 6;
     }
-    if (route == 3)
+    else if (route == 3)
     {
-        return stage == 0 ? 6 : stage + 8;
+        index = stage == 0 ? 6 : stage + 8;
     }
-    if (route == 4)
+    else if (route == 4)
     {
-        return stage + 11;
+        index = stage + 11;
     }
-    return stage == 0 ? 11 : stage + 13;
+    else
+    {
+        index = stage == 0 ? 11 : stage + 13;
+    }
+    return index;
 }
 
 int TaGetTitleSize() { return 0x5BEC; }

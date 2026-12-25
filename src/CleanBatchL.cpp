@@ -182,25 +182,5 @@ void __stdcall CblDecodeFreezePercent(int* outWhole, int* outFrac) {
     *outFrac = ((v2 % 100) + 67) % 100;
 }
 
-RibStageHeader *CblScoreTable::GetStageValue(int mode, int idx) {
-    switch (mode) {
-    case 0:
-        return arr16c[idx].header;
-    case 1:
-        return (idx == 0) ? arr16c[0].header : arr16c[idx + 2].header;
-    case 2:
-        return arr220[idx].header;
-    case 3:
-        return (idx == 0) ? arr220[0].header : arr220[idx + 2].header;
-    case 4:
-        return arr2d4[idx].header;
-    case 5:
-        return (idx == 0) ? arr2d4[0].header : arr2d4[idx + 2].header;
-    case 6:
-        return field388;
-    default:
-        return field148;
-    }
-}
 
 } // namespace th128

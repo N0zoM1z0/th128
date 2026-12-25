@@ -1,5 +1,7 @@
 #pragma once
 
+#include <time.h>
+
 #include <stddef.h>
 
 #include "AsciiInf.hpp"
@@ -70,6 +72,8 @@ struct AsRouteScore {
     int clearCount;              // +0x650
     unsigned int unknown654;
     int playCounts[5];           // +0x658..+0x66B
+    AsScoreEntry *Entry(int difficulty, int rank) { return &entries[difficulty][rank]; }
+    struct tm *EntryTime(int difficulty, int rank) { return _localtime64(&entries[difficulty][rank].timestamp); }
 };
 
 struct AsScoreData {

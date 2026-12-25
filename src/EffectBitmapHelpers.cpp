@@ -282,30 +282,7 @@ int EffInputStateMini::TestTriggerOrRepeat(unsigned int mask)
     return 0;
 }
 
-void EffCursorMini::SavePrevious() { previous = value; }
-
-int EffCursorMini::ClampSet(int v)
-{
-    int limit = count;
-    if (limit != 0) {
-        if (v >= limit) return value = --limit;
-        return value = (v < 0 ? 0 : v);
-    }
-    return value = v;
-}
-
-void EffCursorMini::SetFieldD0(int v) { fieldD0 = v; }
-void EffCursorMini::SetCount(int c) { count = c; }
-int EffCursorMini::GetValue() { return value; }
-
-void EffCursorMini::ResetMenu()
-{
-    field8C = 0;
-    value = 0;
-    fieldD4 = 0;
-    fieldD0 = 1;
-    count = 999;
-}
+template struct EffCursor<int>;
 
 void EffZero20Init(EffZero20 *self)
 {

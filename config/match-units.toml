@@ -14845,7 +14845,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::SavePrevious"]
-symbol = "?SavePrevious@EffCursorMini@@QAEXXZ"
+symbol = "?SavePrevious@?$EffCursor@H@@QAEXXZ"
 target_address = 0x00411CD0
 size = 6
 linkages = []
@@ -14858,7 +14858,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::ClampSet"]
-symbol = "?ClampSet@EffCursorMini@@QAEHH@Z"
+symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z"
 target_address = 0x00411CE0
 size = 33
 linkages = []
@@ -14871,7 +14871,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::SetFieldD0"]
-symbol = "?SetFieldD0@EffCursorMini@@QAEXH@Z"
+symbol = "?SetFieldD0@?$EffCursor@H@@QAEXH@Z"
 target_address = 0x00411D10
 size = 7
 linkages = []
@@ -14884,7 +14884,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::SetCount"]
-symbol = "?SetCount@EffCursorMini@@QAEXH@Z"
+symbol = "?SetCount@?$EffCursor@H@@QAEXH@Z"
 target_address = 0x00411D40
 size = 4
 linkages = []
@@ -14897,7 +14897,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::GetValue"]
-symbol = "?GetValue@EffCursorMini@@QAEHXZ"
+symbol = "?GetValue@?$EffCursor@H@@QAEHXZ"
 target_address = 0x00411D50
 size = 3
 linkages = []
@@ -14923,7 +14923,7 @@ output_dir = "build/match-linked/EffectBitmapHelpers"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "EffectBitmapHelpersProbe@116"
 functions = ["EffCursorMini::ResetMenu"]
-symbol = "?ResetMenu@EffCursorMini@@QAEXXZ"
+symbol = "?ResetMenu@?$EffCursor@H@@QAEXXZ"
 target_address = 0x00411D70
 size = 34
 linkages = []
@@ -23403,14 +23403,14 @@ linkages = [
 ]
 
 [units.title-replay-detail-draw]
-frontier = true # Full draw shape and two owned switch tables mapped; frame realignment differs.
 artifact_kind = "linked-pe"
 source = "src/TitleReplayDetail.cpp"
 inputs = ["src/TitleReplayDetail.hpp", "src/AsciiScreenDraw.hpp", "src/AsciiInf.hpp", "src/CleanBatchL.hpp", "src/OpusWave05.hpp", "src/PlayerReplayHelpers.hpp", "src/ReplayInitBatch.hpp", "src/TitleArchiveHelpers.hpp", "src/ZunTimer.hpp"]
-support_sources = ["probes/title-replay-detail-context.cpp", "src/AsciiInf.cpp", "src/CleanBatchL.cpp", "src/TitleArchiveHelpers.cpp", "src/ZunTimer.cpp"]
+support_sources = ["src/AsciiScreenDraw.cpp", "src/TitleDraw.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchL.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
+support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleReplayDetail"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "TitleReplayDetailProbe@4"
+entry = "TitleDifficultyProbe@20"
 functions = ["th128::TitleReplayDetail::Draw"]
 symbol = "?Draw@TitleReplayDetail@th128@@QAEHXZ"
 target_address = 0x0044BDB0
@@ -23498,7 +23498,6 @@ linkages = [
 ]
 
 [units.as-draw-player-data-menu]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiScreenDraw.cpp"
 support_sources = ["src/TitleDraw.cpp", "src/TitleReplayDetail.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
@@ -23549,7 +23548,6 @@ linkages = [
 ]
 
 [units.as-draw-high-score-menu]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiScreenDraw.cpp"
 support_sources = ["src/TitleDraw.cpp", "src/TitleReplayDetail.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
@@ -23605,13 +23603,12 @@ linkages = [
 ]
 
 [units.title-draw-dispatch]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleDraw.cpp"
 support_sources = ["src/AsciiScreenDraw.cpp", "src/TitleReplayDetail.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
 support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleDrawDispatch"
-profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
 entry = "TitleDifficultyProbe@20"
 functions = ["th128::TitleDrawState::Draw"]
 symbol = "?Draw@TitleDrawState@th128@@QAEHXZ"
@@ -23632,13 +23629,12 @@ linkages = [
 ]
 
 [units.title-draw-callback]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleDraw.cpp"
 support_sources = ["src/AsciiScreenDraw.cpp", "src/TitleReplayDetail.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
 support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/TitleDrawDispatch"
-profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
 entry = "TitleDifficultyProbe@20"
 functions = ["CbeCb445c90"]
 symbol = "?CbeCb445c90@@YIHPAX@Z"
@@ -25949,12 +25945,13 @@ linkages = [
 
 [units.cbl-score-table-get-stage-value]
 artifact_kind = "linked-pe"
-source = "src/CleanBatchL.cpp"
-inputs = ["src/CleanBatchL.hpp"]
-support_sources = ["probes/clean-batch-l-context.cpp"]
-output_dir = "build/match-linked/CleanBatchL"
-profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
-entry = "CleanBatchLProbe@8"
+source = "src/TitleReplayDetail.cpp"
+inputs = ["src/TitleReplayDetail.hpp", "src/AsciiScreenDraw.hpp", "src/AsciiInf.hpp", "src/CleanBatchL.hpp", "src/OpusWave05.hpp", "src/PlayerReplayHelpers.hpp", "src/ReplayInitBatch.hpp", "src/TitleArchiveHelpers.hpp", "src/ZunTimer.hpp"]
+support_sources = ["src/AsciiScreenDraw.cpp", "src/TitleDraw.cpp", "src/AsciiInf.cpp", "src/ZunTimer.cpp", "src/CleanBatchL.cpp", "src/CleanBatchE.cpp", "src/TitleFrame.cpp", "src/TitleCardHistory.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/MenuCursor.cpp", "probes/title-difficulty-context.cpp", "src/CardIceHelpers.cpp", "src/TitleArchiveHelpers.cpp"]
+support_profiles = { "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/TitleReplayDetail"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "TitleDifficultyProbe@20"
 functions = ["CblScoreTable::GetStageValue"]
 symbol = "?GetStageValue@CblScoreTable@th128@@QAEPAURibStageHeader@@HH@Z"
 target_address = 0x0044F430
@@ -29148,12 +29145,13 @@ linkages = []
 
 [units.ow1-set-mode]
 artifact_kind = "linked-pe"
-source = "src/OpusWave01.cpp"
+source = "src/TitleHelpPage.cpp"
 inputs = ["src/OpusWave01.hpp"]
-support_sources = ["probes/opus-wave01-context.cpp"]
-output_dir = "build/match-linked/OpusWave01"
+support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp"]
+support_profiles = { "src/ZeroCallMedium11.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/TitleHelpPage"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "OpusWave01Probe@12"
+entry = "TitleDifficultyProbe@20"
 functions = ["ModeOwner::SetMode"]
 symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z"
 target_address = 0x00444D20
@@ -29772,7 +29770,7 @@ linkages = [
   { offset = 0x999, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 0x99f, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x004db004 },
   { offset = 0x9c5, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x004a3590 },
-  { offset = 0x9eb, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411ce0 },
+  { offset = 0x9eb, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x00411ce0 },
   { offset = 0x9f5, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 0x9fb, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x004db004 },
   { offset = 0xa0f, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
@@ -30036,7 +30034,7 @@ linkages = [
   { offset = 0x671, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x677, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x69c, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
-  { offset = 0x6c1, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x411ce0 },
+  { offset = 0x6c1, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x411ce0 },
   { offset = 0x6cb, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x6d1, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x6e5, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
@@ -30070,7 +30068,7 @@ linkages = [
   { offset = 0x93c, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x941, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x97a, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
-  { offset = 0x99d, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x411ce0 },
+  { offset = 0x99d, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x411ce0 },
   { offset = 0x9a8, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
   { offset = 0xa0e, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x4b4cc0, addend = 0x4c },
   { offset = 0xa17, type = "DIR32", symbol = "?g_Ow3ScoreFile@th128@@3PAUOw3ScoreFile@1@A", target = 0x4b8a88 },
@@ -30227,7 +30225,7 @@ linkages = [
   { offset = 0x631, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x637, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x65d, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
-  { offset = 0x683, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x411ce0 },
+  { offset = 0x683, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x411ce0 },
   { offset = 0x68d, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x693, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x6a7, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
@@ -30261,7 +30259,7 @@ linkages = [
   { offset = 0x905, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x458410 },
   { offset = 0x90a, type = "DIR32", symbol = "?g_PauseInputPressed@th128@@3IA", target = 0x4db004 },
   { offset = 0x944, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
-  { offset = 0x968, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x411ce0 },
+  { offset = 0x968, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x411ce0 },
   { offset = 0x973, type = "DIR32", symbol = "?g_PauseNameChars@th128@@3QBDB", target = 0x4a3590 },
   { offset = 0x9d9, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x4b4cc0, addend = 0x4c },
   { offset = 0x9e2, type = "DIR32", symbol = "?g_Ow3ScoreFile@th128@@3PAUOw3ScoreFile@1@A", target = 0x4b8a88 },
@@ -43741,7 +43739,7 @@ linkages = [
   { offset = 0x9AF, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
   { offset = 0x9B6, type = "REL32", symbol = "?Push@MenuCursor@@QAEXXZ", target = 0x0046A900 },
   { offset = 0x9BC, type = "DIR32", symbol = "?g_TitleDifficulty@th128@@3HA", target = 0x004B1A10 },
-  { offset = 0x9C5, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411CE0 },
+  { offset = 0x9C5, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x00411CE0 },
   { offset = 0x9CD, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
   { offset = 0x9E8, type = "REL32", symbol = "?SetInterruptAndUpdate@AnmManager@@QAEXUAnmId@@F@Z", target = 0x004674F0 },
   { offset = 0x9F2, type = "REL32", symbol = "?Ow1SetMode@th128@@YGXPAUOw1ModeOwner@1@H@Z", target = 0x00444D20 },
@@ -46450,7 +46448,6 @@ linkages = [
 ]
 
 [units.title-replay-select]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleReplaySelect.cpp"
 support_sources = ["src/ReplayManagerLifetime.cpp", "probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleMusicRoom.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/TitleChildVm.cpp", "src/OpusWave06.cpp", "src/ZeroCallMedium8.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp", "src/TitleMainMenu.cpp", "probes/screen-effect-factory-context.cpp"]
@@ -48164,7 +48161,7 @@ linkages = [
   { offset = 883, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 889, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
   { offset = 927, type = "DIR32", symbol = "?g_TitleNameLetters@th128@@3QBDB", target = 0x004A3590 },
-  { offset = 969, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411CE0 },
+  { offset = 969, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x00411CE0 },
   { offset = 980, type = "DIR32", symbol = "?g_TitleNameLetters@th128@@3QBDB", target = 0x004A3590 },
   { offset = 1077, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 1090, type = "DIR32", symbol = "??_C@_0P@HOALCEEH@th128_?$CF?42d?4rpy?$AA@", target = 0x004A3728 },
@@ -48240,7 +48237,7 @@ linkages = [
   { offset = 411, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 84 },
   { offset = 417, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 88 },
   { offset = 437, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
-  { offset = 458, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411CE0 },
+  { offset = 458, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x00411CE0 },
   { offset = 499, type = "DIR32", symbol = "?g_NameEntryScoreFile@th128@@3PAUNameEntryScoreFile@1@A", target = 0x004B8A88 },
   { offset = 546, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x004A35EC },
   { offset = 596, type = "REL32", symbol = "?Move@MenuCursor@@QAEHH@Z", target = 0x0046A970 },
@@ -48260,7 +48257,7 @@ linkages = [
   { offset = 959, type = "REL32", symbol = "?PlaySfx@SoundManager@@QAEXH@Z", target = 0x00458410 },
   { offset = 965, type = "DIR32", symbol = "?g_Ib1InputStates@th128@@3PAUIb1InputState@1@A", target = 0x004DAFF8, addend = 12 },
   { offset = 1022, type = "DIR32", symbol = "?g_TitleNameLetters@th128@@3QBDB", target = 0x004A3590 },
-  { offset = 1058, type = "REL32", symbol = "?ClampSet@EffCursorMini@@QAEHH@Z", target = 0x00411CE0 },
+  { offset = 1058, type = "REL32", symbol = "?ClampSet@?$EffCursor@H@@QAEHH@Z", target = 0x00411CE0 },
   { offset = 1069, type = "DIR32", symbol = "?g_TitleNameLetters@th128@@3QBDB", target = 0x004A3590 },
   { offset = 1164, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 76 },
   { offset = 1173, type = "DIR32", symbol = "?g_NameEntryScoreFile@th128@@3PAUNameEntryScoreFile@1@A", target = 0x004B8A88 },

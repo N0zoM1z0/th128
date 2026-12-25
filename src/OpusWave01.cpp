@@ -39,12 +39,5 @@ void Ow1CopyStripPairs(Ow1Strip *strip) {
     }
 }
 
-void __stdcall Ow1SetMode(Ow1ModeOwner *owner, int mode) {
-    int old = owner->mode;
-    owner->mode = mode;
-    owner->prevMode = old;
-    owner->modeStep = 0;
-    owner->modeTimer.Reset(0);
-}
 
 } // namespace th128

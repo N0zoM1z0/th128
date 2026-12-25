@@ -76,6 +76,12 @@ struct Ow1ModeOwner {
     unsigned char pad028[0x2B4 - 0x28];
     Ow1Timer modeTimer; // +0x2B4
 };
-void __stdcall Ow1SetMode(Ow1ModeOwner *owner, int mode);
+inline void __stdcall Ow1SetMode(Ow1ModeOwner *owner, int mode) {
+    int old = owner->mode;
+    owner->mode = mode;
+    owner->prevMode = old;
+    owner->modeStep = 0;
+    owner->modeTimer.Reset(0);
+}
 
 } // namespace th128

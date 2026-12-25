@@ -57,36 +57,30 @@ int TitleReplayDetail::Draw()
         ZunVec3 pos;
         g_AsciiInf->alternateMode = 1;
         pos.x = 58.0f;
-        const int first = page * 25;
         pos.y = 80.0f;
         pos.z = 0.0f;
-        int i = first;
-        if (i < (page + 1) * 25) {
-            TitleReplayDetailSlot **slot = slots + i;
-            do {
-                g_AsciiInf->color.value = (cursor == i % 25) ? 0xffffff00u : 0xff808080u;
-                if (*slot != 0) {
-                    TitleReplayDetailHeader *hdr = (*slot)->header;
-                    struct tm *t = _localtime64(&hdr->timestamp);
-                    if (page == 0) {
-                        g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[0], i + 1, hdr->name,
-                            t->tm_year % 100, t->tm_mon + 1, t->tm_mday, t->tm_hour, t->tm_min,
-                            hdr->score, hdr->lastDigit, g_AsRouteNames[hdr->difficultyNameIndex],
-                            g_AsDiffNames[hdr->routeNameIndex], (double)hdr->slowRate);
-                    } else {
-                        *reinterpret_cast<unsigned int *>(g_PrTagBuf) = (*slot)->tag;
-                        g_PrTagBuf[4] = '\0';
-                        g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[2], g_PrTagBuf, hdr->name,
-                            t->tm_year % 100, t->tm_mon + 1, t->tm_mday, t->tm_hour, t->tm_min,
-                            hdr->score, hdr->lastDigit, g_AsRouteNames[hdr->difficultyNameIndex],
-                            g_AsDiffNames[hdr->routeNameIndex], (double)hdr->slowRate);
-                    }
+        for (int i = page * 25; i < (page + 1) * 25; ++i) {
+            g_AsciiInf->color.value = (cursor == i % 25) ? 0xffffff00u : 0xff808080u;
+            if (slots[i] != 0) {
+                TitleReplayDetailHeader *hdr = slots[i]->header;
+                struct tm *t = _localtime64(&hdr->timestamp);
+                if (page == 0) {
+                    g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[0], i + 1, hdr->name,
+                        t->tm_year % 100, t->tm_mon + 1, t->tm_mday, t->tm_hour, t->tm_min,
+                        hdr->score, hdr->lastDigit, g_AsRouteNames[hdr->difficultyNameIndex],
+                        g_AsDiffNames[hdr->routeNameIndex], (double)hdr->slowRate);
                 } else {
-                    g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[page != 0 ? 3 : 1], i + 1);
+                    *reinterpret_cast<unsigned int *>(g_PrTagBuf) = slots[i]->tag;
+                    g_PrTagBuf[4] = '\0';
+                    g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[2], g_PrTagBuf, hdr->name,
+                        t->tm_year % 100, t->tm_mon + 1, t->tm_mday, t->tm_hour, t->tm_min,
+                        hdr->score, hdr->lastDigit, g_AsRouteNames[hdr->difficultyNameIndex],
+                        g_AsDiffNames[hdr->routeNameIndex], (double)hdr->slowRate);
                 }
-                pos.y = (float)(pos.y + 15.0);
-                ++slot;
-            } while (++i < (page + 1) * 25);
+            } else {
+                g_AsciiInf->CreateTextF(&pos, g_TitleReplayDetailFormats[page != 0 ? 3 : 1], i + 1);
+            }
+            pos.y = (float)(pos.y + 15.0);
         }
         g_AsciiInf->color.value = 0xffffffffu;
         g_AsciiInf->alternateMode = 0;

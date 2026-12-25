@@ -8,11 +8,10 @@
 #include "SoundManager.hpp"
 #include "TitleArchiveHelpers.hpp"
 #include "TitleChildVm.hpp"
+#include "UpdateTimer.hpp"
 #include "ZunTimer.hpp"
 
 #include <stddef.h>
-
-void __stdcall SetUpdateTimerCurrent(ZunTimer *timer, int value);
 
 namespace th128 {
 struct TitleFrameView;
@@ -54,6 +53,14 @@ __forceinline void ResetMainMenuStep(MainMenuTitle *title, int step)
     title->timer.currentF = 0.0f;
     title->timer.current = 0;
     title->timer.previous = -1;
+}
+
+__forceinline AnmVm *GetVmOrClear(AnmId &id)
+{
+    AnmVm *vm = g_AnmManager->GetVmById(id);
+    if (vm == 0)
+        id.id = 0;
+    return vm;
 }
 
 // These paths expand the same world/UI lookup as AnmManager::GetVmById.
@@ -174,9 +181,8 @@ int UpdateTitleMode1(TitleFrameView *owner)
             const AnmId rows = title->menuAnm->CreateVmByScript(0, NULL, 23, 0);
             title->anmIds[0] = rows;
             AnmId &backgroundSlot = title->background;
-            if (g_AnmManager->GetVmById(backgroundSlot) == NULL)
+            if (GetVmOrClear(backgroundSlot) == NULL)
             {
-                backgroundSlot.id = 0;
                 const AnmId background = title->backgroundAnm->CreateVmByScript(0, NULL, 23, 0);
                 backgroundSlot = background;
             }

@@ -42425,3 +42425,78 @@ except the multiply, so test ideas there first. What it showed:
 - `#pragma fenv_access(on)` keeps it but is ruled out: it also changes the
   range test to `fcomp st; test ah,5; jp`, where the original has
   `fcomp [ecx]; test ah,0x41; jne`.
+
+## A callee defined in a header has no known register set (2026-12-25)
+
+VC10 RTM `/GL`. If the original reloads or spills a value around a call although
+the callee visibly preserves the register, **define the callee as an inline
+function in its header**. This closed `TitleReplaySelect` (1840 B) outright and
+was the main step in `TitleReplayDetail::Draw` (1600 B).
+
+- C2 compiles callees first and records the registers each one uses.
+  `LoAddCallScratchRegs` (C2 RVA `0x7A330`) reads that record only when the
+  callee's symbol has flag `0x4000` at `+0x37`. In these links an ordinary
+  external definition gets the record. An inline member, an `inline` function
+  and a template instantiation do not, so the caller assumes that `EAX`, `ECX`
+  and `EDX` are all lost.
+- The body is the same either way, so the callee's own exact comparison cannot
+  tell the two apart. Only its callers can.
+- What the caller knows about memory is separate. A header function that writes
+  nothing still lets values be reused across the call: the original keeps
+  `route` in `EDI` across `GetStageValue`, but spills the slot pointer that was
+  in `ECX`.
+- Another sign is one function that is both called and inlined within the same
+  caller. `GetStageValue` is called in the three-stage loop and inlined, switch
+  table included, in the extra-route arm.
+- Proven so far: `CblScoreTable::GetStageValue` (`0x0044F430`) and `Ow1SetMode`
+  (`0x00444D20`).
+
+This probably explains older notes that call the missing register knowledge
+unresolved, such as the setter reloads in the enemy dispatcher.
+
+#### The menu cursor is a class template (2026-12-25)
+
+`EffCursorMini::ClampSet` (0x00411CE0, 33 B) has nine call sites and shows both
+signs at once. Its callers do not know which registers it keeps, so the body was
+in a header. It is also called with the constant 90 in the name entry and pause
+pages under `/Ob1`. An in-class body is expanded there. The trace of
+`InlCallGraphDecision` (C2 RVA 0x133EA0) explains it: size 32, minus 14 for the
+arguments, minus 35 because `v < 0` folds for a constant, gives -17. The call
+only stays at 14 or more (with the `/O2` constants 9 + 5).
+
+| Form of `ClampSet` | Own body | Constant-argument calls |
+| --- | --- | --- |
+| Defined in the .cpp | exact | kept, but callers use its register mask; `title-main-menu` has 28 differences |
+| In-class body | exact | expanded; pause pages, name entry and replay save grow |
+| In-class, parameter really reassigned | 26-30 B, wrong | kept in the pause pages, expanded in name entry |
+| In-class with `noinline` | exact | kept; diagnosis only, not adopted |
+| Member of a class template, defined outside the class | exact | kept |
+
+The last form needs no annotation: the member is a COMDAT without a recorded
+register set, and it is not marked inline, so `/Ob1` never considers it. An
+explicit instantiation also fits the neighbours 0x00411CD0 and
+0x00411D10..0x00411D70, which are in the image without any caller. The template
+is an inference from code generation; its name and parameter are ours.
+
+## Title pages: caller alignment and small spellings
+
+`TitleDrawState::Draw` (`0x00445C10`), `CbeCb445c90` (`0x00445C90`) and the three
+pages they call:
+
+- **Frame alignment is decided along the call graph.** A page with doubles in a
+  loop aligns itself (`and esp,-64`) unless every caller is already aligned.
+  `Draw()` must hold the `switch` itself, with the callback as
+  `return title->Draw();`. A shared `__forceinline` helper left an extra node
+  with no alignment, and all the pages then aligned themselves. Compile the
+  dispatcher without `/Ob1` so that the callback inlines `Draw()`.
+- **Return through one result variable.** `TaRouteStageToIndex` as
+  `index = ...; return index;` compiles to the same standalone body as separate
+  returns, but only this form inlines with the original's block order.
+- **`struct tm *EntryTime(difficulty, rank)` on the route scores** gives the
+  original's two-step address for `_localtime64`.
+- **`int alpha = 255 - i * 16;` inside the loop**, not a running `alpha -= 16`.
+  The compiler makes the running value itself and also replaces the loop test.
+- **The seven clear counts are added in one expression**, not in a loop. The
+  unrolled loop puts the sum in `EAX` instead of `EDX`.
+- Loop-top padding is dropped when it would need too many bytes, so a missing
+  alignment `nop` can be the result of an earlier size difference.
