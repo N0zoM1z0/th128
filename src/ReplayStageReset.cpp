@@ -3,12 +3,18 @@
 #include "CleanBatchB.hpp"
 #include "PlayerReplayHelpers.hpp"
 #include "OpusWave02.hpp"
+#include "Supervisor.hpp"
 
 namespace th128 {
 namespace {
 struct ReplayPlayerFocusView {
     unsigned char pad0[0x43a88];
     int focused43a88;
+};
+// 0x004D33CC lies inside the supervisor object at 0x004D2E60.
+struct SupervisorReplayFlag {
+    unsigned char unknown000[0x56C];
+    int value;                                  // +0x56C
 };
 }
 
@@ -25,7 +31,7 @@ void PrepareFrameReplay() {
         RibStageHeader *stage = mgr->stageHeaders[g_RibGameState.stageNum];
         reinterpret_cast<PrReplayList *>(mgr)->FreeStageChunks(g_RibGameState.stageNum);
         mgr->curBlockNode = reinterpret_cast<CbbReplayMgr *>(mgr)->AllocStageBlock(g_RibGameState.stageNum);
-        if (g_RibFlag4d33cc == 0) {
+        if (reinterpret_cast<SupervisorReplayFlag &>(g_Supervisor).value == 0) {
             stage->score = g_RibGameState.score;
             stage->field10 = (short)reinterpret_cast<Ow2Gauge *>(&g_RibGameState)->GetRank();
             stage->field14 = g_RibGameState.field1c;

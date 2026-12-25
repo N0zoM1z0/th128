@@ -41979,17 +41979,6 @@ in the link, which keeps the zero in `EDX`. The four left are the two
 `angle2` first. No spelling tried moved them. The recipe now includes
 `BulletPolarVelocity.cpp`.
 
-### `gui-dialog-execute-script` residue is register rotation (2026-12-23)
-
-With the current source the owner is 6,204 B, the target size, and 72 of
-1,729 instructions differ, all but one pair by which of `EAX`, `ECX` and
-`EDX` holds a temporary. Writing the blank-line `y` expression literally in
-each argument (`4 + ((dialog.flags >> 1) & 1)`) turns the flags into a local
-pick but lands one step of the rotation short, and moves other lanes one
-step past. Named variables, inline helpers, volatile reads, colour-first
-forms and profile changes had no effect. The `0x11` effect provider is still
-253/254 B: the target reserves `0x10` bytes and saves `EBX` at entry.
-
 ### A whole-program diagnostic link (2026-12-23)
 
 `scripts/wip/whole.py` links every source into one image. In it 1,321 of
@@ -42500,3 +42489,109 @@ pages they call:
   unrolled loop puts the sum in `EAX` instead of `EDX`.
 - Loop-top padding is dropped when it would need too many bytes, so a missing
   alignment `nop` can be the result of an earlier size difference.
+
+## Register pushes at entry mean an aligned caller and an eight-byte local (2026-12-25)
+
+JP v1.00a, VC10 RTM `/GL /Oy-`, 2026-12-25. Symptom: the target pushes its
+saved registers at entry and finishes its stores before the pops, while the
+candidate sinks the pushes past the first test or moves stores between the
+pops. The target shows no `and esp,-8`.
+
+Cause: C2 marks such a function as *entered aligned* (node bit `0x200000`).
+The function then has an alignment requirement, `MdmCanShrinkWrap` refuses
+it, and no realignment is emitted because the caller already did it.
+`CgNewDoubleAlignDecision` sets the bit when both conditions hold:
+
+- **Every** caller in the link is itself aligned or entered aligned. One
+  probe that calls the function directly is enough to lose the mark, so link
+  the real caller and make its callback or `WinMain` the entry.
+- The function's score is at least 1. `CgDoubleAlignCollectInfo` counts uses
+  of eight-byte locals (a named `double`, or a whole copy of a two-int
+  struct through a local), weighted by loop depth. Each callee adds its
+  score times the call count; a function without such a local subtracts 1.
+  Memory operands, literals and unnamed `double` expressions count nothing.
+
+So a named `double` inside a small helper can change the prologue of its
+caller while the helper's own code stays the same:
+
+| Function | Source form that carries the score | Real context |
+| --- | --- | --- |
+| `PrepareFrameReplay` 0x00442090 | `const double scale = 0.0078125` in the position conversion inlined into `SetFixedPos` | `RunGameThreadFrame` through its callback |
+| `ApplyCollisionHit` 0x0043D0C0 | inline screen conversion that names both sums as `double` | unchanged |
+| `RunAdaptiveFrame`, `RunTimedFrame`, `RunVsyncFrame` | already present in the callees | `WinMain` |
+
+`ApplyCollisionHit` also needs the conversion to take the position by
+reference: only then does `state = 4` stay before the coordinate loads.
+A by-value position getter in `PrepareFrameReplay` gives the mark as well but
+swaps one load and store; a local copy in `SetFixedPos` breaks that leaf.
+
+The frame functions compare as `nextTickTime < currentTime`; the reversed
+spelling swaps the x87 operands. `Set2DView` keeps its object in EDI only if
+a caller passes a viewport that is not the shared global, which
+`AsciiSupervisorMini::SetViewport2D` does.
+
+`popup-show` has a similar look but another cause: forcing the mark in C2
+does not repair it. `/EHsc` has no effect on any of these functions.
+
+## Supervisor fields are members, not separate globals (2026-12-25)
+
+JP v1.00a, VC10 RTM `/GL`. Addresses inside the supervisor object
+(0x004D2E60 up to about 0x004D3990) must be modelled as fields of
+`g_Supervisor`. The object's address escapes, so VC10 keeps stores to it in
+order with stores through pointers. A standalone global has no such
+constraint and its store or load moves. Reading the selected camera
+(+0x554, +0x558) as fields repaired `scene-layer-draw` (0x00405300, 744 B,
+now without differences), and the replay flag (+0x56C) repaired two
+instructions of `PrepareFrameReplay`. Many open drafts still declare such
+fields as separate globals; convert them before trying other source forms.
+
+Two smaller source rules came from the same batch:
+
+- Test a flag bit directly in both conditions. Caching it in a local lets
+  VC10 thread the second jump and adds frame bytes (`scene-layer-draw`).
+- `pause-menu-frame-dispatch` needs `timer.currentF += 1.0f` with
+  `timer.current = current + 1`, and `timer.currentF += *speed` with
+  `timer.current = (int)timer.currentF`, for the target x87 operand order.
+
+### Counting the EAX/ECX/EDX rotation solves "wrong temporary register" (2026-12-25)
+
+`gui-dialog-execute-script` (`0x004231F0`, 6,204 B) is exact. For a long time
+72 of its 1,729 instructions differed only in which of `EAX`, `ECX` and `EDX`
+held a temporary. The method below found every cause in one session and should
+be the first thing to try on such a residue.
+
+C2 colours *global* candidates first. The remaining block-local temporaries
+are then given registers by `RegAssign` in a fixed cycle, `EAX → ECX → EDX`,
+skipping registers that are busy. So the visible registers of the target are a
+count of local temporaries, and a phase error means one temporary too many or
+too few just before the first difference.
+
+1. Write the target's registers from the first difference on as numbers
+   (1 `EAX`, 2 `ECX`, 3 `EDX`) and mark where the cycle jumps.
+2. Print the candidate's local picks by source line:
+   `.analysis/tools/pk.sh ROOT UNIT NAME FROM TO`. A register visible in the
+   listing but missing from the picks was coloured globally.
+3. Find the assignment of "local" and "global" to each value for which the
+   target sequence is a plain cycle. That tells you which values must be local.
+
+What decides local or global in the source:
+
+| Source form | Allocation |
+| --- | --- |
+| Expression written directly in the call argument or index | local, takes a pick |
+| `inline` function returning the value | often global |
+| Named local, `const` or not, or a parameter of a `__forceinline` helper | often global |
+| `memcpy` into a named local | global |
+
+Fixed here this way: the text colour and font (`textColor[side]` and
+`4 + ((flags >> 1) & 1)` directly in `DrawTextAt`), the expression script and
+portrait in opcode `0x0E`, both score reads in `AddRouteClear`, and the
+cursor value passed to `ZcaAdvanceStage`. Changing unrelated values also
+moved a shared zero register in opcode `0x1E` to its original place.
+
+The count also shows structure. The two `|` arms of opcode `0x11` each contain
+a complete copy of the draw, position and stop calls. The compiler merged the
+tails after register allocation, and it could do so only because the cycle
+gives both copies the same registers. Writing one shared tail by hand was
+wrong by one pick. The kept copy is the later one if the arms leave the `if`
+chain normally; a `break` inside the first arm keeps the earlier one.

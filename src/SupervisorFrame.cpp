@@ -33,7 +33,7 @@ int __stdcall RunAdaptiveFrame(SupervisorFrame *frame)
 {
     if ((g_WindowFlags & 0x10) != 0)
     {
-        while (frame->currentTime > frame->nextTickTime)
+        while (frame->nextTickTime < frame->currentTime)
             frame->nextTickTime += 1.0 / 60.0;
     }
     g_AnmManager->FlushSpriteBatch();
@@ -78,9 +78,9 @@ int __stdcall RunTimedFrame(SupervisorFrame *frame)
     frame->previousTime = frame->currentTime;
     if ((frame->nextTickTime - frame->currentTime) * 1000.0 >= 1.5)
         Sleep(1);
-    if (!(frame->currentTime > frame->nextTickTime))
+    if (!(frame->nextTickTime < frame->currentTime))
         return 0;
-    while (frame->currentTime > frame->nextTickTime)
+    while (frame->nextTickTime < frame->currentTime)
         frame->nextTickTime += 1.0 / 60.0;
 
     g_AnmManager->FlushSpriteBatch();

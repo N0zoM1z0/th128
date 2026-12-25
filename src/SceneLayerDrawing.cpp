@@ -12,9 +12,13 @@ __declspec(dllimport) th128::SceneVector *WINAPI D3DXVec3ProjectArray(
 }
 
 namespace th128 {
-extern SceneRenderCamera *g_SceneCurrentCamera;
-extern int g_SceneCurrentCameraIndex;
 
+// The camera selection lies inside the supervisor object at 0x004D2E60.
+struct SceneCameraSelection {
+    unsigned char unknown000[0x554];
+    SceneRenderCamera *camera;                  // +0x554 (0x004D33B4)
+    int index;                                  // +0x558 (0x004D33B8)
+};
 struct SceneDrawCounters {
     int drawnObjects, culledObjects, drawnParts;
 };
@@ -25,6 +29,9 @@ struct SceneAnmDrawState {
 
 inline SceneDrawCounters &DrawCounters(SceneFlashOwner *scene) {
     return *reinterpret_cast<SceneDrawCounters *>(scene->unknown37EC);
+}
+inline SceneCameraSelection &CameraSelection() {
+    return reinterpret_cast<SceneCameraSelection &>(g_Supervisor);
 }
 inline AnmFogState &LayerGraphics() {
     return *reinterpret_cast<AnmFogState *>(reinterpret_cast<unsigned char *>(&g_Supervisor) + 8);
@@ -91,10 +98,10 @@ int __fastcall CullSceneObject(const SceneObject *object, const SceneVector *ins
 int __stdcall DrawSceneLayer(SceneFlashOwner *scene, int layer) {
     SceneInstance *instance = reinterpret_cast<SceneInstance *>(scene->stageInstances);
     BOOL zWriteEnabled = TRUE;
-    g_SceneCurrentCamera = reinterpret_cast<SceneRenderCamera *>(&g_SceneCamera);
-    g_SceneCurrentCamera->Apply3DView();
-    LayerGraphics().device->SetViewport(&g_SceneCurrentCamera->viewport);
-    g_SceneCurrentCameraIndex = 2;
+    CameraSelection().camera = reinterpret_cast<SceneRenderCamera *>(&g_SceneCamera);
+    CameraSelection().camera->Apply3DView();
+    LayerGraphics().device->SetViewport(&CameraSelection().camera->viewport);
+    CameraSelection().index = 2;
     reinterpret_cast<SceneAnmDrawState *>(g_AnmManager)->sceneMode = 1;
     for (; instance->objectIndex >= 0; ++instance) {
         SceneObject *object = reinterpret_cast<SceneObject *>(scene->stageObjects[instance->objectIndex]);
@@ -141,12 +148,11 @@ int __stdcall DrawSceneLayer(SceneFlashOwner *scene, int layer) {
                 LayerGraphics().enabled = 0;
                 LayerGraphics().device->SetRenderState(D3DRS_FOGENABLE, FALSE);
             }
-            unsigned int noDepthWrite = (vm->flags >> 12) & 1u;
-            if (noDepthWrite != 0 && zWriteEnabled) {
+            if (((vm->flags >> 12) & 1u) != 0 && zWriteEnabled) {
                 g_AnmManager->FlushSpriteBatch();
                 LayerGraphics().device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
                 zWriteEnabled = FALSE;
-            } else if (noDepthWrite == 0 && !zWriteEnabled) {
+            } else if (((vm->flags >> 12) & 1u) == 0 && !zWriteEnabled) {
                 g_AnmManager->FlushSpriteBatch();
                 LayerGraphics().device->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
                 zWriteEnabled = TRUE;

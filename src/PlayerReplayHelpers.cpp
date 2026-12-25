@@ -205,8 +205,9 @@ void PrBulletHit::AddField18(float v) { field18 += v; }
 
 static void ConvertReplayPositionXY(PrVec3 *out, const PrIVec2 *fixed)
 {
-    out->x = (float)(fixed->x * 0.0078125);
-    out->y = (float)(fixed->y * 0.0078125);
+    const double scale = 0.0078125;
+    out->x = (float)(fixed->x * scale);
+    out->y = (float)(fixed->y * scale);
 }
 
 void PrPlayerExact::SetFixedPos(const PrIVec2 *p)

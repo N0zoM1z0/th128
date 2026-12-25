@@ -99,6 +99,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00404AC0,th128::SceneSecondaryDrawCallback,10,exact,100.00,scene-secondary-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 10B primary-TU PDB contribution and its reviewed REL32 call field replayed; zero byte differences.
 0x00405130,th128::SceneFlashOwner::LoadStd,299,exact,100.00,cbf-load-std,"Cold pinned VC10 RTM /GL comparison; complete 299B primary-TU PDB contribution and all eleven fields, using real FileSystem/ANM APIs; zero differences. Existing exact owner migrated without duplicate credit."
 0x00405260,Stage::UpdateBgObjects,154,exact,100.00,cwa-stage-update-bg,linked-pe-exact
+0x00405300,th128::DrawSceneLayer,744,exact,100.00,scene-layer-draw,"compare-linked-function.py --unit scene-layer-draw: complete 744 B, zero differences."
 0x004055F0,th128::ExecuteSceneScript,3056,exact,100.00,scene-script-execute,canonical build-match-unit and compare-linked-function 2026-12-25: 0 differences
 0x004061E0,BgScript::JumpToLabel,118,exact,100.00,cwa-bg-jump-to-label,linked-pe-exact
 0x00406260,StageBgStateMini::SetVecPair,65,exact,100.00,stage-bg-set-vec-pair,exact VC10 /GL linked-PE match via replay-exact-units.py
@@ -1081,6 +1082,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004365D0,LwbPauseOrReplay::~LwbPauseOrReplay,214,exact,100.00,lwb-pause-replay-dtor,compare-linked-function.py --unit lwb-pause-replay-dtor
 0x00436700,th128::DeletePauseOrReplay,19,exact,100.00,lwb-delete-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00436720,th128::DestroyPauseOrReplay,29,exact,100.00,lwb-destroy-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00436740,th128::PauseMenuFrame::DispatchFrame,329,exact,100.00,pause-menu-frame-dispatch,"compare-linked-function.py --unit pause-menu-frame-dispatch: complete 329 B, zero differences."
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00436EA0,th128::Ow19PairCalc,7,exact,100.00,pause-menu-frame-callback,Cold VC10 RTM /GL replay of the complete 7-byte calc adapter and its REL32 to the real pause frame dispatcher.
 0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
@@ -1140,6 +1142,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043C3A0,Player::AngleFromPoint,108,exact,100.00,ow7-angle-point-to-player,linked-pe cold replay exact match (108B)
 0x0043C410,th128::EnemyFramePlayer::CollideRectangle,350,exact,100.00,enemy-collision-rectangle,Cold VC10 RTM /GL /Ob1 complete 350B PDB owner; all five fields replay with zero byte differences; both literal payloads checked. .analysis/enemy-rectangle-replay-enemy-collision-rectangle.json; .analysis/enemy-rectangle-canonical-literals.json
 0x0043CDD0,th128::PlayerUpdateState::HandleDeath,737,exact,100.00,player-handle-death,"Cold VC10 RTM /GL 737B primary contribution, all 18 address fields and binary32 literal validated, zero differences. .analysis/player-update-g262/death-exact.json"
+0x0043D0C0,th128::EnemyFramePlayer::ApplyCollisionHit,691,exact,100.00,enemy-collision-apply-hit,"compare-linked-function.py --unit enemy-collision-apply-hit: complete 691 B, zero differences."
 0x0043D380,th128::PlayerStageResetState::RebuildOptions,2168,exact,100.00,player-options-rebuild,Cold VC10 RTM /GL primary PDB contribution and all 68 fields including both switch tables; both binary64 128.0 uses verified; zero differences.
 0x0043DC00,th128::UpdateWrappedPlayerOption,8,exact,100.00,player-option-dispatch-wrapped,Cold VC10 RTM /GL complete owner and one linked REL32 field; zero differences.
 0x0043DC10,th128::PlayerOptionOrbitState::UpdateWrappedOrbit,252,exact,100.00,player-option-update-wrapped-orbit,Exact VC10 /GL linked-PE match via compare-linked-function.py.
@@ -1213,6 +1216,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00442020,th128::Ow4ReplayManager::OnTick,10,exact,100.00,ow4-replay-on-tick,Cold VC10 RTM /GL linked-PE comparison in the PlaybackFrame context; complete 10B member adapter and its REL32 replayed with zero differences; PlaybackFrame stays exact
 0x00442030,PrReplayMgr::GetFastForwardStepB,59,exact,100.00,PrReplayMgr_GetFastForwardStepB,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442070,RibDraw,26,exact,100.00,replay-draw-slow-rate-callback,"Two cold VC10 RTM /GL linked-PE comparisons in the real replay initializer and DrawSlowRate graph; 26 PDB-owned bytes, two resolved fields, zero differences."
+0x00442090,th128::PrepareFrameReplay,384,exact,100.00,frame-prepare-replay,"compare-linked-function.py --unit frame-prepare-replay: complete 384 B, zero differences."
 0x00442210,th128::Zc3ReplayStageInit,326,exact,100.00,zc3-replay-stage-init,Exact VC10 /GL linked-PE match via compare-linked-function.py.
 0x00442360,PrReplayMgr::GetTagStr,25,exact,100.00,PrReplayMgr_GetTagStr,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x00442380,PrStageEntry24::ResetZero,19,exact,100.00,PrStageEntry24_ResetZero,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
@@ -1504,8 +1508,11 @@ address,name,size,status,match_percent,unit,evidence
 0x004545D0,WswSupervisor::InitSystemPathsAndDwm,410,exact,100.00,wsw_init_system_paths_and_dwm,Cold pinned VC10 /GL linked-PE replay; complete primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x00454770,CsdRestoreSystemSettings,63,exact,100.00,clean-small-wave-d-restore-system-settings,linked-pe cold replay exact match (63B)
 0x004547B0,th128::RunPostPresentUpdates,31,exact,100.00,small-post-present-updates,linked-pe cold replay exact match (31B)
+0x004547D0,RunAdaptiveFrame,360,exact,100.00,supervisor-frame-adaptive,"compare-linked-function.py --unit supervisor-frame-adaptive: complete 360 B, zero differences."
 0x00454940,SupervisorFrame::PresentAdaptive,653,exact,100.00,supervisor-present-adaptive,Cold pinned VC10 RTM /GL complete 653-byte primary-TU contribution and all 39 linked fields replayed with zero differences.
+0x00454BD0,RunTimedFrame,443,exact,100.00,supervisor-frame-timed,"compare-linked-function.py --unit supervisor-frame-timed: complete 443 B, zero differences."
 0x00454D90,SupervisorFrame::PresentImmediate,190,exact,100.00,supervisor-present-immediate,"Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 190-byte primary-TU PDB contribution and all 21 absolute/relative fields reproduce with zero differences. The real frame, screenshot, surface/texture recovery, state and canonical timer bodies are linked; no fabricated callee or owner-profile change."
+0x00454E50,RunVsyncFrame,288,exact,100.00,supervisor-frame-vsync,"compare-linked-function.py --unit supervisor-frame-vsync: complete 288 B, zero differences."
 0x00454F70,SupervisorFrame::PresentWithSleep,314,exact,100.00,supervisor-present-with-sleep,"Cold pinned VC10 RTM /GL /Ob1 /Oy- linked-PE replay; complete 314-byte primary-TU PDB contribution and all 30 absolute/relative fields reproduce with zero differences. The real frame, screenshot, surface/texture recovery, state and canonical timer bodies are linked; no fabricated callee or owner-profile change."
 0x00455160,GetElapsedSeconds,266,exact,100.00,supervisor-get-elapsed-seconds,Cold pinned VC10 /GL linked-PE replay; complete 266-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x004552F0,InitializeDirect3D,46,exact,100.00,supervisor-direct3d-initialize,Cold pinned VC10 RTM /GL replay; complete 46-byte primary-TU PDB contribution and five linked fields with zero differences.

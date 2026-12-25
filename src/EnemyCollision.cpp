@@ -167,14 +167,20 @@ static inline AnmVm *FindHitAnimation(AnmId id) {
     return NULL;
 }
 
+static inline void ToHitScreen(ZunVec3 &out, const ZunVec3 &in) {
+    const double x = (double)in.x + 128.0 + 192.0;
+    const double y = (double)in.y + 16.0;
+    out.x = (float)x;
+    out.y = (float)y;
+    out.z = in.z;
+}
+
 void EnemyFramePlayer::ApplyCollisionHit() {
     EnemyFramePlayer *player = this;
     CardEffectResourceView *effects = g_CardEffectResources;
     player->state = 4;
     ZunVec3 position;
-    position.x = (float)((double)player->position.x + 128.0 + 192.0);
-    position.y = (float)((double)player->position.y + 16.0);
-    position.z = player->position.z;
+    ToHitScreen(position, player->position);
     const AnmId initial = effects->resource->CreateVmByScript(83, NULL, 0, 0);
     AnmVm *effect = g_AnmManager->GetVmById(initial);
     if (effect != NULL) effect->position = position;

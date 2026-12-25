@@ -91,9 +91,7 @@ candidate has one instruction more or less.
 | `app-sound-load-wave` | 746/746 | 14 / 14 (256) | |
 | `enemy-item-create` | 830/834 | 17 / 6 (217) | Frame and final colour/return registers. |
 | `anm-vm-transition-vector2` | 607/607 | 21 / 14 (233) | |
-| `enemy-collision-apply-hit` | 691/691 | 24 / 12 (178) | A prologue push is placed early. |
 | `title-main-menu` | 2816/2816 | 2 / 1 (864) | One pair: the original computes `lea eax,[edi+0x2b4]` before `push 0x3c` at the `SetUpdateTimerCurrent` call. References, wrappers and timer helpers do not move it. |
-| `scene-layer-draw` | 741/744 | 28 / 5 (200) | |
 | `ecl-run-call-sub` | 678/677 | 29 / 14 (203) | |
 | `score-save` | 841/839 | 32 / 7 (265) | |
 
@@ -111,7 +109,7 @@ candidate/target bytes.
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2960/2896 | 222 / 39 (725) | The original keeps `*gameSpeed * 1.0` unfolded in two timer decrements; every natural spelling so far folds it. |
 | `item-manager-calc` | 2820/2824 | 121 / 45 (722) | Something must fall into the pickup `switch` exit so that the two score arms stay separate; see "When VC10 merges two equal block ends" in the knowledge base. |
-| `app-win-main` | 2380/2444 | 223 / - (655) | |
+| `app-win-main` | 2444/2444 | 43 unaligned (655) | Draft in progress: window fields as members of `g_GameWindow`, `new` results published from a local. Left: which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
 | `replay-save-file` | 2033/2033 | 60 / 42 (580) | Plain `thiscall` is restored. The second stage loop must reload the raw pointer at its head, not its latch. |
 | `title-card-history-rows` | 835/851 | 122 / 60 (253) | The original keeps the record array base in `EBX` and spills the record pointer (see the knowledge base). |

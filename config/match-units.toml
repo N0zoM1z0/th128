@@ -8824,15 +8824,14 @@ linkages = [
 ]
 
 [units.supervisor-frame-adaptive]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SupervisorFrame.cpp"
-support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/supervisor-frame-context.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp"]
+support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp", "src/AppMain.cpp", "src/AppDevice.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/GameWindow.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/AsciiViewport2D.cpp"]
 normal_support_sources = ["src/DebugLog.cpp"]
-support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_profiles = { "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/AppDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/GameWindow.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/SupervisorFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SupervisorFrameProbe@12"
+entry = "WinMain@16"
 functions = ["RunAdaptiveFrame"]
 symbol = "?RunAdaptiveFrame@@YGHPAUSupervisorFrame@@@Z"
 target_address = 0x004547D0
@@ -8871,15 +8870,14 @@ linkages = [
 ]
 
 [units.supervisor-frame-timed]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SupervisorFrame.cpp"
-support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/supervisor-frame-context.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp"]
+support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp", "src/AppMain.cpp", "src/AppDevice.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/GameWindow.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/AsciiViewport2D.cpp"]
 normal_support_sources = ["src/DebugLog.cpp"]
-support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_profiles = { "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/AppDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/GameWindow.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/SupervisorFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SupervisorFrameProbe@12"
+entry = "WinMain@16"
 functions = ["RunTimedFrame"]
 symbol = "?RunTimedFrame@@YGHPAUSupervisorFrame@@@Z"
 target_address = 0x00454BD0
@@ -8921,15 +8919,14 @@ linkages = [
 ]
 
 [units.supervisor-frame-vsync]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SupervisorFrame.cpp"
-support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/supervisor-frame-context.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp"]
+support_sources = ["src/SupervisorPresent.cpp", "src/AnmViewport.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/SupervisorTime.cpp", "probes/anm-core-context.cpp", "src/SupervisorRenderState.cpp", "src/SupervisorSurfaces.cpp", "probes/anm-vm-update-context.cpp", "src/AnmVmOperands.cpp", "src/AnmVmResource.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/Rng.cpp", "probes/supervisor-surfaces-context.cpp", "src/SupervisorDevice.cpp", "probes/supervisor-present-context.cpp", "src/SupervisorScreenshot.cpp", "src/SupervisorSurfaceCopies.cpp", "src/FileSystem.cpp", "src/DebugLog.cpp", "src/PostPresentUpdates.cpp", "src/CardInf.cpp", "src/AnmHelpers.cpp", "src/AsciiInf.cpp", "src/AppMain.cpp", "src/AppDevice.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/GameWindow.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/AsciiViewport2D.cpp"]
 normal_support_sources = ["src/DebugLog.cpp"]
-support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_profiles = { "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/AppDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/GameWindow.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/SupervisorFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SupervisorFrameProbe@12"
+entry = "WinMain@16"
 functions = ["RunVsyncFrame"]
 symbol = "?RunVsyncFrame@@YGHPAUSupervisorFrame@@@Z"
 target_address = 0x00454E50
@@ -29843,7 +29840,6 @@ linkages = [
 ]
 
 [units.pause-menu-frame-dispatch]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseMenuFrame.cpp"
 support_sources = ["src/PauseResultMenu.cpp", "src/PauseMenuUpdate.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/ReplayManagerLifetime.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp", "src/SupervisorPauseHelpers.cpp", "src/ScoreNameEntry.cpp", "src/OpusWave08.cpp", "src/OpusWave21.cpp", "src/MenuAnmResource.cpp", "src/OneCallBatch1.cpp", "probes/pause-menu-frame-context.cpp", "src/OpusWave19.cpp", "src/GameThreadHelpers.cpp", "src/LowFpuWaveB.cpp"]
@@ -34597,7 +34593,6 @@ linkages = [
 ]
 
 [units.scene-layer-draw]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneLayerDrawing.cpp"
 inputs = ["src/SceneLayerDrawing.hpp"]
@@ -34611,12 +34606,12 @@ target_address = 0x00405300
 size = 744
 linkages = [
   { offset = 19, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
-  { offset = 33, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 33, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1364 },
   { offset = 38, type = "REL32", symbol = "?Apply3DView@SceneRenderCamera@th128@@QAEXXZ", target = 0x004351F0 },
-  { offset = 44, type = "DIR32", symbol = "?g_SceneCurrentCamera@th128@@3PAUSceneRenderCamera@1@A", target = 0x004D33B4 },
+  { offset = 44, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1364 },
   { offset = 49, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 73, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 79, type = "DIR32", symbol = "?g_SceneCurrentCameraIndex@th128@@3HA", target = 0x004D33B8 },
+  { offset = 79, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1368 },
   { offset = 141, type = "DIR32", symbol = "?g_SceneCamera@th128@@3USceneCamera@1@A", target = 0x004D329C },
   { offset = 181, type = "REL32", symbol = "?CullSceneObject@th128@@YIHPBUSceneObject@1@PBUSceneVector@1@MPBUSceneRenderCamera@1@@Z", target = 0x00404AF0 },
   { offset = 417, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 2456 },
@@ -36593,7 +36588,6 @@ linkages = [
 "probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-collision-apply-hit]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyCollision.cpp"
 inputs = ["src/EnemyFrame.hpp"]
@@ -37541,15 +37535,15 @@ linkages = [
 ]
 
 [units.frame-prepare-replay]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayStageReset.cpp"
 inputs = ["src/GameThreadFrame.hpp"]
-support_sources = ["probes/replay-stage-reset-context.cpp", "src/PlayerReplayHelpers.cpp", "src/CleanBatchB.cpp", "src/OpusWave02.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_sources = ["src/GameThreadFrame.cpp", "probes/game-thread-frame-context.cpp", "src/ZunTimer.cpp", "src/ThreadInf.cpp", "src/SupervisorTime.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemySpawn.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/Chain.cpp", "src/EffectBitmapHelpers.cpp", "src/PlayerStageReset.cpp", "src/AnmHelpers.cpp", "src/PlayerOptions.cpp", "src/AnmResource.cpp", "src/OpusWave02.cpp", "src/AngleMath.cpp", "src/SceneOwnerLifecycle.cpp", "src/AsciiInfCore.cpp", "src/GuiCalc.cpp", "src/PlayerReplayHelpers.cpp", "src/CleanBatchB.cpp"]
 output_dir = "build/match-linked/ReplayStageReset"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Oy-"]
-support_profiles = { "src/PlayerReplayHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/OpusWave02.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
-entry = "ReplayStageResetProbe@32"
+support_profiles = { "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SceneOwnerLifecycle.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/AsciiInfCore.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+entry = "GameThreadFrameProbe@40"
 functions = ["th128::PrepareFrameReplay"]
 symbol = "?PrepareFrameReplay@th128@@YAXXZ"
 target_address = 0x00442090
@@ -37560,7 +37554,7 @@ linkages = [
   { offset = 79, type = "REL32", symbol = "?FreeStageChunks@PrReplayList@@QAEXH@Z", target = 0x00442740 },
   { offset = 85, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 84 },
   { offset = 90, type = "REL32", symbol = "?AllocStageBlock@CbbReplayMgr@@QAEPAUCbbListNode@@H@Z", target = 0x00442630 },
-  { offset = 102, type = "DIR32", symbol = "?g_RibFlag4d33cc@@3IA", target = 0x004D33CC },
+  { offset = 102, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 1388 },
   { offset = 110, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 4 },
   { offset = 118, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0 },
   { offset = 123, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x004271C0 },

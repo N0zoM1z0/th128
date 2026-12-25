@@ -22,13 +22,11 @@ __forceinline void AdvanceMenuTimer(ZunTimer &timer)
     float *const speed = timer.gameSpeed;
     timer.previous = current;
     if (*speed > static_cast<double>(0.99f) && *speed < 1.01f) {
-        float next = timer.currentF + 1.0f;
+        timer.currentF += 1.0f;
         timer.current = current + 1;
-        timer.currentF = next;
     } else {
-        const float next = *speed + timer.currentF;
-        timer.currentF = next;
-        timer.current = static_cast<int>(next);
+        timer.currentF += *speed;
+        timer.current = static_cast<int>(timer.currentF);
     }
 }
 
