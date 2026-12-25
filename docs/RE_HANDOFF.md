@@ -90,7 +90,7 @@ candidate has one instruction more or less.
 | `anm-vm-view-corners-mode23-linked` | 1020/1020 | 10 / 10 (275) | Same. |
 | `app-sound-load-wave` | 746/746 | 14 / 14 (256) | |
 | `enemy-item-create` | 830/834 | 17 / 6 (217) | Frame and final colour/return registers. |
-| `title-replay-select` | 1836/1840 | 19 / 7 (492) | Store of `0xd` to `0x004D33C0` belongs before the `+0x5A2C` load; `~ReplayManagerView` takes its argument in `EAX`; case 5 reloads `title` into `ESI`. |
+| `title-replay-select` | 1836/1840 | 15 / 4 (492) | Only the end of case 5 is left: the original reloads `title` into `ESI` after `StopVmById` and copies it to `EAX` for `Ow1SetMode`; the candidate keeps it in `EAX`, which the mode setter preserves. |
 | `anm-vm-transition-vector2` | 607/607 | 21 / 14 (233) | |
 | `enemy-collision-apply-hit` | 691/691 | 24 / 12 (178) | A prologue push is placed early. |
 | `title-main-menu` | 2820/2816 | 28 / 19 (864) | The original hoists `lea esi,[edi+0x28]` above the case 4 switch and orders one `push`/`lea` pair differently. Many variants had no effect. |

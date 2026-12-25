@@ -12,11 +12,13 @@
 #include "ReplayInitBatch.hpp"
 #include "ReplayManagerLifetime.hpp"
 #include "SoundManager.hpp"
+#include "Supervisor.hpp"
 #include "SupervisorPauseHelpers.hpp"
 #include "ThreadInf.hpp"
 #include "TitleArchiveHelpers.hpp"
 #include "ZunTimer.hpp"
 
+#include <new>
 #include <stddef.h>
 #include <string.h>
 
@@ -26,6 +28,12 @@ void CreateTitleMenuVm(TitleFrameView *owner, int script);
 extern char g_TitleReplayPath[]; // 0x004B8958
 extern int g_TitleStartupRoute;  // 0x004D2E30
 extern int g_TitleReplayIndex;   // 0x004D2E34
+
+struct SupervisorSceneView
+{
+    unsigned char unknown000[0x560];
+    int nextScene; // +0x560 (0x004D33C0)
+};
 
 struct TitleReplaySelectState
 {
@@ -250,7 +258,7 @@ int __stdcall UpdateTitleMode11(TitleFrameView *owner)
             g_RibGameState.stageNum = stage;
             g_Sp4B4D18 = stage;
             Ow8BgmFadeOut(6.0f);
-            g_Sp4D33C0 = 13;
+            reinterpret_cast<SupervisorSceneView &>(g_Supervisor).nextScene = 13;
 
             // ReplayManagerView's cached filename starts at +0x3B4.
             const char *src = reinterpret_cast<const char *>(title->slots[title->selectedSlot]) + 0x3B4;
