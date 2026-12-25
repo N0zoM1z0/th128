@@ -33,11 +33,7 @@ namespace {
 const unsigned int kConfirm = 0x80201;
 const unsigned int kCancel = 0x102;
 
-__forceinline bool Direction(unsigned char mask)
-{
-    return (reinterpret_cast<const unsigned char &>(g_PauseInputPressed) & mask) ||
-           (reinterpret_cast<const unsigned char &>(g_PauseInputRepeat) & mask);
-}
+#define Direction(mask) ((g_PauseInputPressed & (mask)) || (g_PauseInputRepeat & (mask)))
 
 __forceinline void Select(MenuCursor &cursor, int selection)
 {
@@ -57,8 +53,9 @@ __forceinline void SelectResultCursor(MenuCursor &cursor, int selection)
         cursor.value = selection;
 }
 
-__forceinline void ReadNameDirections(MenuCursor &cursor)
+__forceinline void ReadNameDirections(PauseResultMenu *menu)
 {
+    MenuCursor &cursor = menu->nameCursor;
     cursor.previous = cursor.value;
     if (Direction(0x10)) cursor.Move(-13);
     if (Direction(0x20)) cursor.Move(13);
@@ -158,15 +155,15 @@ void PauseResultMenu::TickGameOver()
             state = 0x15;
             SetUpdateTimerCurrent(&stateTimer, 0);
             SpGuiMgr::SyncScore();
-            switch (cursor.value) {
+            switch (choice.value) {
             case 2: {
                 state = 0x11;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
-                cursor.Push();
+                choice.Push();
                 cursor.count = 25;
                 cursor.wraps = 1;
-                SelectResultCursor(cursor, 0);
+                SelectResultCursor(choice, 0);
                 int i = 1;
                 ReplayManagerView **slot = replaySlots;
                 for (; i <= 25; ++i, ++slot) {
@@ -188,9 +185,9 @@ void PauseResultMenu::TickGameOver()
         }
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
-            if (cursor.value != 1) {
-                SelectResultCursor(cursor, 1);
-                g_AnmManager->StopVmById(menuVm, (short)(cursor.value + 7));
+            if (choice.value != 1) {
+                SelectResultCursor(choice, 1);
+                g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
             }
         }
         break;
@@ -253,7 +250,7 @@ void PauseResultMenu::TickGameOver()
     case 0x12:
         if (stateTimer.current < 10)
             break;
-        ReadNameDirections(nameCursor);
+        ReadNameDirections(this);
         if (g_PauseInputPressed & kConfirm) {
             const int key = nameCursor.value;
             if (key < 0x58) {
@@ -314,7 +311,7 @@ void PauseResultMenu::TickGameOver()
         if (stateTimer.current < 10)
             break;
         if (!score.rejected)
-            ReadNameDirections(nameCursor);
+            ReadNameDirections(this);
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
@@ -485,7 +482,7 @@ void PauseResultMenu::TickStageClear()
             state = 0x1C;
             SetUpdateTimerCurrent(&stateTimer, 0);
             SpGuiMgr::SyncScore();
-            switch (cursor.value) {
+            switch (choice.value) {
             case 0:
             case 2:
                 state = 0x1C;
@@ -496,10 +493,10 @@ void PauseResultMenu::TickStageClear()
                 state = 0x19;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 AnmHelpers::ClearVisibleBitByIdPtr(&menuVm);
-                cursor.Push();
+                choice.Push();
                 cursor.count = 25;
                 cursor.wraps = 1;
-                SelectResultCursor(cursor, 0);
+                SelectResultCursor(choice, 0);
                 int i = 1;
                 ReplayManagerView **slot = replaySlots;
                 for (; i <= 25; ++i, ++slot) {
@@ -512,8 +509,8 @@ void PauseResultMenu::TickStageClear()
         }
         if (g_PauseInputPressed & kCancel) {
             g_SoundManager.PlaySfx(9);
-            if (cursor.value != 0) {
-                SelectResultCursor(cursor, 0);
+            if (choice.value != 0) {
+                SelectResultCursor(choice, 0);
                 goto RefreshStageClearSelection;
             }
         }
@@ -574,7 +571,7 @@ void PauseResultMenu::TickStageClear()
     case 0x1A:
         if (stateTimer.current < 10)
             break;
-        ReadNameDirections(nameCursor);
+        ReadNameDirections(this);
         if (g_PauseInputPressed & kConfirm) {
             const int key = nameCursor.value;
             if (key < 0x58) {
@@ -635,7 +632,7 @@ void PauseResultMenu::TickStageClear()
         if (stateTimer.current < 10)
             break;
         if (!score.rejected)
-            ReadNameDirections(nameCursor);
+            ReadNameDirections(this);
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;

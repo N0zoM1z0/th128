@@ -111,9 +111,9 @@ candidate/target bytes.
 | `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-menu-tick` | 3572/3572 | 2 / 2 (1009) | Only the two inlined `strcpy` stores: the original has `[eax+edx]`, the candidate `[edx+eax]`. |
-| `pause-result-game-over` | 3324/3324 | 16 / 15 (901) | Fourteen `[base+index]` operand orders and one store scheduled late in the continue path. |
+| `pause-result-game-over` | 3324/3324 | 3 / 2 (901) | One `strcpy` store (`[eax+edx]` in the target; its source id is 0x431 and must be below 0x400), and `g_Ow9InputMode` stored before `state` in the continue path. |
 | `scene-script-execute` | 2916/3056 | 393 / - (694) | See below. |
-| `pause-result-stage-clear` | 2976/2976 | 6 / 6 (815) | The replay list counter belongs in `EBX` (the other two menus use `ESI`), and the first and third inlined `strcpy` stores want `[edx+eax]`. |
+| `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2808/2896 | 551 / - (725) | |
 | `item-manager-calc` | 2816/2824 | 168 / - (722) | See below. |
 | `title-music-room-update` | 2488/2480 | 175 / 47 (667) | Untried: reuse one zero/loop variable for the cursor, `firstVisible` and the comment loop; index `trackLabels[i]`/`names[i]` so the pointers are formed after the loop guard. |

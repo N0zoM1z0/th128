@@ -42216,8 +42216,8 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 | Unit | Before | After |
 | --- | --- | --- |
 | `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
-| `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 6 of 815 differ |
-| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 16 of 901 differ |
+| `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 4 of 815 differ |
+| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 3 of 901 differ |
 
 - Writing a name character through an inline helper that takes the name
   object, instead of `replayName.text[i] = c`, gives the original
@@ -42248,6 +42248,19 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
   into `ESI` for the whole function, 170 differing instructions at once.
 - The continue path repeats `Ow9PauseMenu::Resume` with direct member and
   global accesses; locals for the time scale and the GUI pointer change it.
+- Which operand comes first in `[base+index]` follows from id arithmetic, so
+  measure ids instead of guessing. Ids wrap every 1,024 in the sort key.
+  In these menus the name stores compare the `/GS` copy of `this` with the
+  optimizer's index temporary; an inlined `strcpy` compares its source pointer
+  (numbered in the function's direct body) with the `dst - src` temporary
+  (numbered after all inlined bodies). A statement inlined through a helper
+  therefore moves the second kind but not the first.
+- What each part costs here: one expanded cursor clamp about 0x1F optimizer
+  ids, one name-grid direction read about 0x46. Using a named reference
+  (`MenuCursor &choice`) for every access in the case, except `count` and
+  `wraps`, saves the repeated address expressions. With the direction test as
+  a macro and the name-grid reader taking the menu, all string and name
+  stores of `TickStageClear` match.
 - Releasing a slot through a reference (`ReplayManagerView *&slot =
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.
