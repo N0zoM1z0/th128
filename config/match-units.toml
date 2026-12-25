@@ -29942,7 +29942,6 @@ linkages = [
 ]
 
 [units.pause-result-game-over]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseResultMenu.cpp"
 support_sources = ["src/ReplayManagerLifetime.cpp", "src/PauseMenuUpdate.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp", "probes/pause-result-menu-context.cpp", "src/SupervisorPauseHelpers.cpp", "src/ScoreNameEntry.cpp", "src/OpusWave08.cpp", "src/OpusWave21.cpp", "src/MenuAnmResource.cpp", "src/OneCallBatch1.cpp", "src/PauseMenuFrame.cpp", "src/AnmVmScript.cpp", "src/TitleMainMenu.cpp", "probes/pause-result-title-clamp-context.cpp"]
@@ -30100,7 +30099,7 @@ linkages = [
   { offset = 0xbdf, type = "DIR32", symbol = "?g_Ow9Gui@th128@@3PAUOw9Gui@1@A", target = 0x4b8950 },
   { offset = 0xbe5, type = "DIR32", symbol = "?g_Ow9TimeScale@th128@@3MA", target = 0x4b6f58 },
   { offset = 0xbf6, type = "REL32", symbol = "?Oc1ShowGuiAnms@@YAXPAUOc1GuiPanel@@@Z", target = 0x4255b0 },
-  { offset = 0xc06, type = "DIR32", symbol = "?g_Ow9InputMode@th128@@3HA", target = 0x4d59e8 },
+  { offset = 0xc06, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004d3970, addend = 8312 },
   { offset = 0xc15, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x4728fd },
   { offset = 0xc23, type = "DIR32", symbol = "?g_FrameEffectMode@th128@@3UEffMode558@@A", target = 0x4d2e68 },
   { offset = 0xc28, type = "REL32", symbol = "?SetMode558@EffMode558@@QAEXH@Z", target = 0x411c70 },

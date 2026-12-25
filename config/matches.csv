@@ -1089,6 +1089,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00438170,th128::BeginDialogueResultScreen,338,exact,100.00,gui-dialog-result-screen,Cold pinned VC10 RTM /GL replay matches the complete 338-byte primary contribution and all 25 fields with zero differences.
 0x004382D0,PauseMenu::LeaveTo15,129,exact,100.00,ow21-pause-leave-15,linked-pe cold replay exact match (129B)
 0x00438360,th128::ScoreNameEntry::BeginEntry,380,exact,100.00,score-name-entry-begin,Cold VC10 RTM /GL linked-PE comparison with the real MenuCursor; complete 380B primary contribution and all 16 fields replayed with zero differences
+0x004384E0,th128::PauseResultMenu::TickGameOver,3324,exact,100.00,pause-result-game-over,"Cold VC10 RTM /GL linked-PE comparison of the complete 3324-byte owner including its jump tables; every relocation bound, zero differences."
 0x004391E0,PauseMenu::LeaveTo1C,129,exact,100.00,ow21-pause-leave-1c,linked-pe cold replay exact match (129B)
 0x00439E10,th128::MenuCursorOperators::operator!=,17,exact,100.00,menu-cursor-operator-not-equal,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.
 0x00439E30,th128::MenuCursorOperators::operator<,17,exact,100.00,menu-cursor-operator-less,Cold VC10 RTM /GL complete owner with zero linked fields and zero differences.

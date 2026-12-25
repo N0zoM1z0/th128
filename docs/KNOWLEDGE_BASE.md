@@ -42217,7 +42217,7 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 | --- | --- | --- |
 | `pause-menu-tick` (`0x00437230`) | 3,576/3,572 B, 131 differ | 3,572/3,572 B, 2 of 1,009 differ |
 | `pause-result-stage-clear` (`0x00439270`) | 2,976/2,976 B, 173 differ | 2,976/2,976 B, 4 of 815 differ |
-| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | 3,324/3,324 B, 3 of 901 differ |
+| `pause-result-game-over` (`0x004384E0`) | 3,284/3,324 B, 324 differ | exact |
 
 - Writing a name character through an inline helper that takes the name
   object, instead of `replayName.text[i] = c`, gives the original
@@ -42255,6 +42255,21 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
   (numbered in the function's direct body) with the `dst - src` temporary
   (numbered after all inlined bodies). A statement inlined through a helper
   therefore moves the second kind but not the first.
+- `PauseResultMenu::TickGameOver` is exact (3,324 B). It needed the same two
+  inline readers as `Tick`, an erase helper for the name, and the window
+  object below.
+- **The window object is one global of 0x20AC bytes at `0x004D3970`**
+  (`src/GameWindowState.hpp`). The exact `LsResetBuf20AC` clears exactly that
+  range, `LsBuf20AC::GetCurSlot` indexes its table at +0x207C with +0x2078,
+  and the members up to `0x004D5A18` are initialized together in
+  `CreateGameWindow`. Many files still declare members of it as separate
+  globals (`g_Ow9InputMode`, `g_WindowFlags`, `g_TimeOrigin`, ...).
+- That changes scheduling. LTCG proves a separate `extern int` cannot alias a
+  member store and moves the two stores past each other. For a member of an
+  object whose address escapes it keeps the source order. If a candidate
+  only reorders a global store against a `this->` store, check whether the
+  global belongs to a larger object. The struct alone is not enough; some
+  linked function must pass the object's address, as `0x004545D0` does.
 - What each part costs here: one expanded cursor clamp about 0x1F optimizer
   ids, one name-grid direction read about 0x46. Using a named reference
   (`MenuCursor &choice`) for every access in the case, except `count` and

@@ -2,6 +2,7 @@
 
 #include "AnmHelpers.hpp"
 #include "EffectBitmapHelpers.hpp"
+#include "GameWindowState.hpp"
 #include "HelpInf.hpp"
 #include "MenuAnmResource.hpp"
 #include "OpusWave02.hpp"
@@ -53,9 +54,16 @@ __forceinline void SelectResultCursor(MenuCursor &cursor, int selection)
         cursor.value = selection;
 }
 
-__forceinline void ReadNameDirections(PauseResultMenu *menu)
+__forceinline bool ReadMenuDirections(MenuCursor &cursor)
 {
-    MenuCursor &cursor = menu->nameCursor;
+    cursor.previous = cursor.value;
+    if (Direction(0x10)) cursor.Move(-1);
+    if (Direction(0x20)) cursor.Move(1);
+    return cursor.previous != cursor.value;
+}
+
+__forceinline void ReadNameDirections(MenuCursor &cursor)
+{
     cursor.previous = cursor.value;
     if (Direction(0x10)) cursor.Move(-13);
     if (Direction(0x20)) cursor.Move(13);
@@ -80,6 +88,12 @@ __forceinline void ReadNameDirections(PauseResultMenu *menu)
 __forceinline void SetNameChar(ReplayPlayerName &name, int index, char c)
 {
     name.text[index] = c;
+}
+
+__forceinline void EraseNameChar(PauseResultMenu *menu)
+{
+    --menu->nameLength;
+    SetNameChar(menu->replayName, menu->nameLength, ' ');
 }
 
 __forceinline void DisableItem(MenuCursor &cursor, int item)
@@ -139,10 +153,7 @@ void PauseResultMenu::TickGameOver()
 
     case 0xF: {
         MenuCursor &choice = cursor;
-        choice.previous = choice.value;
-        if (Direction(0x10)) choice.Move(-1);
-        if (Direction(0x20)) choice.Move(1);
-        if (choice.previous != choice.value) {
+        if (ReadMenuDirections(choice)) {
             g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
             g_SoundManager.PlaySfx(10);
         }
@@ -201,10 +212,7 @@ void PauseResultMenu::TickGameOver()
             break;
         {
             MenuCursor &choice = cursor;
-            choice.previous = choice.value;
-            if (Direction(0x10)) choice.Move(-1);
-            if (Direction(0x20)) choice.Move(1);
-            if (choice.previous != choice.value)
+            if (ReadMenuDirections(choice))
                 g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
@@ -250,7 +258,7 @@ void PauseResultMenu::TickGameOver()
     case 0x12:
         if (stateTimer.current < 10)
             break;
-        ReadNameDirections(this);
+        ReadNameDirections(nameCursor);
         if (g_PauseInputPressed & kConfirm) {
             const int key = nameCursor.value;
             if (key < 0x58) {
@@ -275,8 +283,7 @@ void PauseResultMenu::TickGameOver()
                     g_SoundManager.PlaySfx(7);
             } else if (key == 0x59) {
                 if (nameLength != 0) {
-                    --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                     g_SoundManager.PlaySfx(9);
                 }
                 break;
@@ -301,8 +308,7 @@ void PauseResultMenu::TickGameOver()
                 state = 0x11;
                 SetUpdateTimerCurrent(&stateTimer, 0);
             } else {
-                --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                EraseNameChar(this);
             }
         }
         break;
@@ -311,7 +317,7 @@ void PauseResultMenu::TickGameOver()
         if (stateTimer.current < 10)
             break;
         if (!score.rejected)
-            ReadNameDirections(this);
+            ReadNameDirections(nameCursor);
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
@@ -336,8 +342,7 @@ void PauseResultMenu::TickGameOver()
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
-                    --nameLength;
-                    SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                 } else if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
                     entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
@@ -354,8 +359,7 @@ void PauseResultMenu::TickGameOver()
             if (cursor.value >= 0) {
                 if (nameLength != 0) {
                     g_SoundManager.PlaySfx(9);
-                    --nameLength;
-                    SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                 }
                 break;
             }
@@ -396,7 +400,7 @@ void PauseResultMenu::TickGameOver()
                 g_Ow9TimeScale = savedTimeScale;
                 if (g_Ow9Gui->panel != 0)
                     Oc1ShowGuiAnms(g_Ow9Gui->panel);
-                g_Ow9InputMode = savedInputMode;
+                g_GameWindow.inputMode = savedInputMode;
                 state = 0;
                 break;
             }
@@ -466,10 +470,7 @@ void PauseResultMenu::TickStageClear()
 
     case 0x18: {
         MenuCursor &choice = cursor;
-        choice.previous = choice.value;
-        if (Direction(0x10)) choice.Move(-1);
-        if (Direction(0x20)) choice.Move(1);
-        if (choice.previous != choice.value) {
+        if (ReadMenuDirections(choice)) {
             g_AnmManager->StopVmById(menuVm, (short)(choice.value + 7));
             g_SoundManager.PlaySfx(10);
         }
@@ -522,10 +523,7 @@ void PauseResultMenu::TickStageClear()
             break;
         {
             MenuCursor &choice = cursor;
-            choice.previous = choice.value;
-            if (Direction(0x10)) choice.Move(-1);
-            if (Direction(0x20)) choice.Move(1);
-            if (choice.previous != choice.value)
+            if (ReadMenuDirections(choice))
                 g_SoundManager.PlaySfx(10);
         }
         if (g_PauseInputPressed & kConfirm) {
@@ -571,7 +569,7 @@ void PauseResultMenu::TickStageClear()
     case 0x1A:
         if (stateTimer.current < 10)
             break;
-        ReadNameDirections(this);
+        ReadNameDirections(nameCursor);
         if (g_PauseInputPressed & kConfirm) {
             const int key = nameCursor.value;
             if (key < 0x58) {
@@ -596,8 +594,7 @@ void PauseResultMenu::TickStageClear()
                     g_SoundManager.PlaySfx(7);
             } else if (key == 0x59) {
                 if (nameLength != 0) {
-                    --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                     g_SoundManager.PlaySfx(9);
                 }
                 break;
@@ -622,8 +619,7 @@ void PauseResultMenu::TickStageClear()
                 state = 0x19;
                 SetUpdateTimerCurrent(&stateTimer, 0);
             } else {
-                --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                EraseNameChar(this);
             }
         }
         break;
@@ -632,7 +628,7 @@ void PauseResultMenu::TickStageClear()
         if (stateTimer.current < 10)
             break;
         if (!score.rejected)
-            ReadNameDirections(this);
+            ReadNameDirections(nameCursor);
         if (g_PauseInputPressed & kConfirm) {
             if (!score.rejected) {
                 const int key = nameCursor.value;
@@ -657,8 +653,7 @@ void PauseResultMenu::TickStageClear()
                 } else if (key == 0x59) {
                     if (nameLength == 0)
                         break;
-                    --nameLength;
-                    SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                 } else if (key == 0x5A) {
                     char *entry = reinterpret_cast<char *>(g_Ow3ScoreFile->rankTables[g_RibGameState.route]);
                     entry += 0x16 + (g_RibGameState.rank * 10 + cursor.value) * 0x20;
@@ -675,8 +670,7 @@ void PauseResultMenu::TickStageClear()
             if (cursor.value >= 0) {
                 if (nameLength != 0) {
                     g_SoundManager.PlaySfx(9);
-                    --nameLength;
-                SetNameChar(replayName, nameLength, ' ');
+                    EraseNameChar(this);
                 }
                 break;
             }
