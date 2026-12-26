@@ -42883,3 +42883,14 @@ closing `jmp`, which is the sign to look for.
   original's store order. Component-wise code stores `x` too early.
 - The step branch adds the whole velocity first and then rounds. Rounding each
   component as it is added keeps the sum in a temporary.
+
+## Glyph drawing: `AsciiInfCore::DrawEntry` (2026-12-26)
+
+2,296 B, VC10 RTM, `/GL`, exact.
+
+- The corner build and sprite submit pair is one inlined function (`DrawGlyph`)
+  used for the shadow and the glyph. Written out twice in the loop, the calls
+  weigh 10 each and the frame gets `and esp,-8`.
+- `pos.y += scaleY * lineHeight` and `spacing *= scaleX` (one variable, reused
+  as the glyph advance) fix the last three operand orders. Each spelling only
+  moves the symbol ids; `step = (float)(scaleX * (double)spacing)` also matches.

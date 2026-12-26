@@ -59,6 +59,13 @@ typedef char GlyphFontOffset[(offsetof(GlyphTextView, fontId) == 0x12C) ? 1 : -1
 typedef char GlyphOwnerArchive[(offsetof(GlyphOwnerView, anm) == 0x1C894) ? 1 : -1];
 }
 
+// Both the glyph and its shadow go through the same view-space sprite path.
+static __forceinline void DrawGlyph(AnmVm *vm)
+{
+    BuildAnmVmViewCornersMode0(vm, &g_AnmSpriteVertices[0].x, &g_AnmSpriteVertices[1].x, &g_AnmSpriteVertices[2].x, &g_AnmSpriteVertices[3].x);
+    AnmDrawLeaf::SubmitSprite(g_AnmManager, vm, 1);
+}
+
 void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
     GlyphOwnerView *self = reinterpret_cast<GlyphOwnerView *>(this);
     GlyphTextView *str = reinterpret_cast<GlyphTextView *>(entry);
@@ -161,18 +168,18 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
         break;
     }
 
-    float step = str->scaleX * spacing;
+    spacing *= str->scaleX;
     unsigned char *p = (unsigned char *)str->text;
     self->vm.pos = pos;
 
     for (; *p != 0; ++p) {
         if (*p == '\n') {
-            self->vm.pos.y = (float)(self->vm.pos.y + str->scaleY * (double)lineHeight);
+            self->vm.pos.y += str->scaleY * lineHeight;
             self->vm.pos.x = str->pos.x;
             continue;
         }
         if (*p == ' ') {
-            self->vm.pos.x += step;
+            self->vm.pos.x += spacing;
             continue;
         }
 
@@ -185,7 +192,7 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
             break;
         case 2:
         case 3:
-            step = (float)(str->scaleX * 7.0);
+            spacing = (float)(str->scaleX * 7.0);
             if (*p == '/') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0xED]));
             } else if (*p == ':') {
@@ -200,19 +207,19 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x133]));
             } else if (*p == '.') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0xF2]));
-                step = (float)(str->scaleX * 4.0);
+                spacing = (float)(str->scaleX * 4.0);
             } else {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[*p + 0xB3]));
             }
             break;
         case 4:
         case 5:
-            step = (float)(str->scaleX * 14.0);
+            spacing = (float)(str->scaleX * 14.0);
             self->vm.pos.y = pos.y;
             if (*p == ',') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0xFD]));
                 self->vm.pos.y = (float)(pos.y + 3.0);
-                step = (float)(str->scaleX * 6.0);
+                spacing = (float)(str->scaleX * 6.0);
             } else if (*p == '.') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0xFE]));
             } else if (*p == '%') {
@@ -227,10 +234,10 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
             break;
         case 6:
         case 7:
-            step = (float)(str->scaleX * 9.0);
+            spacing = (float)(str->scaleX * 9.0);
             if (*p == '.') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x10C]));
-                step = (float)(str->scaleX * 4.0);
+                spacing = (float)(str->scaleX * 4.0);
             } else if (*p == '%') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x10D]));
             } else if (*p == '*') {
@@ -249,34 +256,34 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
             break;
         case 8:
         case 9:
-            step = (float)(str->scaleX * 8.0);
+            spacing = (float)(str->scaleX * 8.0);
             if (*p == 'E') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x11D]));
-                step = (float)(str->scaleX * 14.0);
+                spacing = (float)(str->scaleX * 14.0);
             } else if (*p == 'A') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x11E]));
-                step = (float)(str->scaleX * 14.0);
+                spacing = (float)(str->scaleX * 14.0);
             } else if (*p == '/') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x11F]));
-                step = (float)(str->scaleX * 6.0);
+                spacing = (float)(str->scaleX * 6.0);
             } else if (*p == '-') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x120]));
             } else if (*p == ':') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x121]));
-                step = (float)(str->scaleX * 6.0);
+                spacing = (float)(str->scaleX * 6.0);
             } else if (*p == '.') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x122]));
-                step = (float)(str->scaleX * 6.0);
+                spacing = (float)(str->scaleX * 6.0);
             } else {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[*p + 0xE3]));
             }
             break;
         case 10:
         case 11:
-            step = (float)(str->scaleX * 20.0);
+            spacing = (float)(str->scaleX * 20.0);
             if (*p == '.') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x12D]));
-                step = (float)(str->scaleX * 8.0);
+                spacing = (float)(str->scaleX * 8.0);
             } else if (*p == '%') {
                 reinterpret_cast<AsciiAnmVmMini *>(&self->vm)->BindSprite(reinterpret_cast<AsciiSpriteMini *>(&self->anm->sprites[0x12E]));
             } else {
@@ -292,15 +299,13 @@ void AsciiInfCore::DrawEntry(AsciiPopupEntry *entry) {
             ((unsigned char *)&self->vm.color)[3] = (unsigned char)(str->color >> 25);
             self->vm.pos.x = (float)(self->vm.pos.x + 2.0);
             self->vm.pos.y = (float)(self->vm.pos.y + 2.0);
-            BuildAnmVmViewCornersMode0(reinterpret_cast<const AnmVm *>(&self->vm), &g_AnmSpriteVertices[0].x, &g_AnmSpriteVertices[1].x, &g_AnmSpriteVertices[2].x, &g_AnmSpriteVertices[3].x);
-            AnmDrawLeaf::SubmitSprite(g_AnmManager, reinterpret_cast<AnmVm *>(&self->vm), 1);
+            DrawGlyph(reinterpret_cast<AnmVm *>(&self->vm));
             self->vm.pos.x = (float)(self->vm.pos.x - 2.0);
             self->vm.pos.y = (float)(self->vm.pos.y - 2.0);
         }
 
         self->vm.color = str->color;
-        BuildAnmVmViewCornersMode0(reinterpret_cast<const AnmVm *>(&self->vm), &g_AnmSpriteVertices[0].x, &g_AnmSpriteVertices[1].x, &g_AnmSpriteVertices[2].x, &g_AnmSpriteVertices[3].x);
-        AnmDrawLeaf::SubmitSprite(g_AnmManager, reinterpret_cast<AnmVm *>(&self->vm), 1);
-        self->vm.pos.x += step;
+        DrawGlyph(reinterpret_cast<AnmVm *>(&self->vm));
+        self->vm.pos.x += spacing;
     }
 }

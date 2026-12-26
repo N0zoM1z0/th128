@@ -37671,7 +37671,6 @@ linkages = [
 ]
 
 [units.ascii-draw-entry]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AsciiEntryDrawing.cpp"
 support_sources = ["probes/ascii-inf-core-context.cpp", "src/AsciiInfCore.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "src/AsciiInfHelpers.cpp", "src/AnmVmView.cpp", "src/AnmDraw.cpp"]
