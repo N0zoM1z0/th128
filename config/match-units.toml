@@ -34636,14 +34636,13 @@ linkages = [
 ]
 
 [units.scene-object-cull]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneLayerDrawing.cpp"
 inputs = ["src/SceneLayerDrawing.hpp"]
-support_sources = ["probes/scene-layer-drawing-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp"]
-output_dir = "build/match-linked/SceneLayerDrawing"
+support_sources = ["probes/scene-object-cull-context.cpp", "src/SceneSecondaryDraw.cpp", "src/AnmManager.cpp", "src/ZunTimer.cpp", "src/AnmDraw.cpp"]
+output_dir = "build/match-linked/SceneObjectCull"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SceneLayerDrawingProbe@28"
+entry = "SceneObjectCullProbe@28"
 functions = ["th128::CullSceneObject"]
 symbol = "?CullSceneObject@th128@@YIHPBUSceneObject@1@PBUSceneVector@1@MPBUSceneRenderCamera@1@@Z"
 target_address = 0x00404AF0

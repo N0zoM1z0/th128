@@ -98,6 +98,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00404AA0,th128::SceneCalcCallback,5,exact,100.00,scene-owner-calc-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Calc body is not credited.
 0x00404AB0,th128::SceneDrawCallback,5,exact,100.00,scene-owner-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Draw body is not credited.
 0x00404AC0,th128::SceneSecondaryDrawCallback,10,exact,100.00,scene-secondary-draw-callback,Cold pinned VC10 RTM /GL comparison; complete 10B primary-TU PDB contribution and its reviewed REL32 call field replayed; zero byte differences.
+0x00404AF0,th128::CullSceneObject,1592,exact,100.00,scene-object-cull,"compare-linked-function.py --unit scene-object-cull: complete 1592 B, zero differences."
 0x00405130,th128::SceneFlashOwner::LoadStd,299,exact,100.00,cbf-load-std,"Cold pinned VC10 RTM /GL comparison; complete 299B primary-TU PDB contribution and all eleven fields, using real FileSystem/ANM APIs; zero differences. Existing exact owner migrated without duplicate credit."
 0x00405260,Stage::UpdateBgObjects,154,exact,100.00,cwa-stage-update-bg,linked-pe-exact
 0x00405300,th128::DrawSceneLayer,744,exact,100.00,scene-layer-draw,"compare-linked-function.py --unit scene-layer-draw: complete 744 B, zero differences."

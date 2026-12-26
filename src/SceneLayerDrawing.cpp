@@ -37,42 +37,78 @@ inline AnmFogState &LayerGraphics() {
     return *reinterpret_cast<AnmFogState *>(reinterpret_cast<unsigned char *>(&g_Supervisor) + 8);
 }
 
-inline SceneVector operator+(const SceneVector &a, const SceneVector &b) {
-    SceneVector result = { a.x + b.x, a.y + b.y, a.z + b.z };
-    return result;
+struct SceneVectorValue : SceneVector {
+    SceneVectorValue(float px, float py, float pz) {
+        x = px;
+        y = py;
+        z = pz;
+    }
+};
+inline SceneVectorValue operator+(const SceneVector &a, const SceneVector &b) {
+    return SceneVectorValue(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-inline SceneVector operator-(const SceneVector &a, const SceneVector &b) {
-    SceneVector result = { a.x - b.x, a.y - b.y, a.z - b.z };
-    return result;
+inline SceneVectorValue operator-(const SceneVector &a, const SceneVector &b) {
+    return SceneVectorValue(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
 int __fastcall CullSceneObject(const SceneObject *object, const SceneVector *instancePosition, float distanceSquared,
     const SceneRenderCamera *camera) {
     SceneVector worldPosition = *instancePosition + object->position;
     SceneVector cameraPosition = camera->offset + camera->pos;
-    SceneVector difference = worldPosition - cameraPosition;
-    float distance = difference.x * difference.x + difference.y * difference.y + difference.z * difference.z;
+    SceneVector corners[16];
+    corners[0] = worldPosition - cameraPosition;
+    float distance = corners[0].x * corners[0].x + corners[0].y * corners[0].y + corners[0].z * corners[0].z;
     if (distance > distanceSquared)
         return 1;
-    SceneVector half = { (float)(object->size.x * 0.5), (float)(object->size.y * 0.5), (float)(object->size.z * 0.5) };
-    SceneVector corners[16] = {
-        { object->position.x + half.x, object->position.y + half.y, object->position.z + half.z },
-        { object->position.x + half.x, object->position.y + half.y, object->position.z - half.z },
-        { object->position.x + half.x, object->position.y - half.y, object->position.z + half.z },
-        { object->position.x + half.x, object->position.y - half.y, object->position.z - half.z },
-        { object->position.x - half.x, object->position.y + half.y, object->position.z + half.z },
-        { object->position.x - half.x, object->position.y + half.y, object->position.z - half.z },
-        { object->position.x - half.x, object->position.y - half.y, object->position.z + half.z },
-        { object->position.x - half.x, object->position.y - half.y, object->position.z - half.z },
-        { object->position.x, object->position.y - half.y, object->position.z - half.z },
-        { object->position.x, object->position.y + half.y, object->position.z - half.z },
-        { object->position.x, object->position.y - half.y, object->position.z + half.z },
-        { object->position.x, object->position.y + half.y, object->position.z + half.z },
-        { object->position.x, object->position.y - half.y, object->position.z },
-        { object->position.x, object->position.y + half.y, object->position.z },
-        { object->position.x, object->position.y - half.y, (float)(object->position.z - half.z * 0.5) },
-        { object->position.x, object->position.y + half.y, (float)(half.z * 0.5 + object->position.z) }
-    };
+    SceneVector half = { object->size.x * 0.5f, object->size.y * 0.5f, object->size.z * 0.5f };
+    corners[0].x = (float)(object->position.x + half.x);
+    corners[0].y = (float)(object->position.y + half.y);
+    corners[0].z = (float)(object->position.z + half.z);
+    corners[1].x = (float)(object->position.x + half.x);
+    corners[1].y = (float)(object->position.y + half.y);
+    corners[1].z = object->position.z - half.z;
+    corners[2].x = (float)(object->position.x + half.x);
+    corners[2].y = object->position.y - half.y;
+    corners[2].z = (float)(object->position.z + half.z);
+    corners[3].x = (float)(object->position.x + half.x);
+    corners[3].y = object->position.y - half.y;
+    corners[3].z = object->position.z - half.z;
+    corners[4].x = object->position.x - half.x;
+    corners[4].y = (float)(object->position.y + half.y);
+    corners[4].z = (float)(object->position.z + half.z);
+    corners[5].x = object->position.x - half.x;
+    corners[5].y = (float)(object->position.y + half.y);
+    corners[5].z = object->position.z - half.z;
+    corners[6].x = object->position.x - half.x;
+    corners[6].y = object->position.y - half.y;
+    corners[6].z = (float)(object->position.z + half.z);
+    corners[7].x = object->position.x - half.x;
+    corners[7].y = object->position.y - half.y;
+    corners[7].z = object->position.z - half.z;
+    corners[8].x = object->position.x;
+    corners[8].y = object->position.y - half.y;
+    corners[8].z = object->position.z - half.z;
+    corners[9].x = object->position.x;
+    corners[9].y = (float)(object->position.y + half.y);
+    corners[9].z = object->position.z - half.z;
+    corners[10].x = object->position.x;
+    corners[10].y = object->position.y - half.y;
+    corners[10].z = (float)(object->position.z + half.z);
+    corners[11].x = object->position.x;
+    corners[11].y = (float)(object->position.y + half.y);
+    corners[11].z = (float)(object->position.z + half.z);
+    corners[12].x = object->position.x;
+    corners[12].y = object->position.y - half.y;
+    corners[12].z = object->position.z;
+    corners[13].x = object->position.x;
+    corners[13].y = (float)(object->position.y + half.y);
+    corners[13].z = object->position.z;
+    corners[14].x = object->position.x;
+    corners[14].y = object->position.y - half.y;
+    corners[14].z = (float)(object->position.z - half.z * 0.5f);
+    corners[15].x = object->position.x;
+    corners[15].y = (float)(object->position.y + half.y);
+    corners[15].z = (float)(half.z * 0.5f + object->position.z);
     D3DMATRIX world;
     world._12 = world._13 = world._14 = world._21 = world._23 = world._24 =
         world._31 = world._32 = world._34 = world._41 = world._42 = world._43 = 0.0f;
@@ -85,12 +121,12 @@ int __fastcall CullSceneObject(const SceneObject *object, const SceneVector *ins
     for (int i = 0; i < 16; ++i) {
         if (projected[i].z >= 0.0f && projected[i].z <= 1.0f) {
             if (projected[i].x < minX) minX = projected[i].x;
-            if (maxX < projected[i].x) maxX = projected[i].x;
+            if (projected[i].x > maxX) maxX = projected[i].x;
             if (projected[i].y < minY) minY = projected[i].y;
-            if (maxY < projected[i].y) maxY = projected[i].y;
+            if (projected[i].y > maxY) maxY = projected[i].y;
         }
     }
-    if (maxX >= 128.0f && minX <= 512.0f && maxY >= 16.0f && minY <= 464.0)
+    if (maxX >= 128.0f && minX <= 512.0f && maxY >= 16.0f && minY <= 464.0f)
         return 0;
     return 1;
 }

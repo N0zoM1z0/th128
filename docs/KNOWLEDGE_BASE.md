@@ -42926,3 +42926,43 @@ Open:
 - `hitbox * scale` loads the factor first; the target loads `hitbox.x` first.
 - `StepExFlag20000` (`0x0040B7D0`) takes `this` in `EAX`. The candidate has a
   security cookie because `InterpolateVector` has no source in this link.
+
+## `CullSceneObject` is exact: caller shape and a predicted id shift (2026-12-26)
+
+`scene-object-cull` (`0x00404AF0`, 1,592 B, 444 instructions), VC10 RTM, `/GL`.
+Four causes, each independent:
+
+- **Frame alignment comes from the callers.** The function has 16 `double`
+  uses of its own, yet the target does not align. Its one caller,
+  `DrawSceneLayer`, calls it from a loop, so VC10 aligns the caller and marks
+  this function as aligned on entry. The old probe also called it once outside
+  a loop; that single edge made it align itself. The probe now calls it from a
+  loop.
+- **The camera stays a parameter** although the only caller passes a fixed
+  address. Without a second call with another camera VC10 replaces it by the
+  constant.
+- The distance test writes `corners[0]` and reuses it (integer copies at
+  `0x00404B5F`). `operator+` and `operator-` return through a constructor.
+  With an aggregate return the frame is 16 bytes too large.
+- **Two adds, solved by arithmetic on value ids.** In `position.y + half.y` and
+  `position.z + half.z` the target loads `half` first, which needs an address
+  id divisible by 4 for both. They were 1166 and 1173. A `(float)` cast on each
+  corner sum adds one id per component (step 8 instead of 7), and `0.5f`
+  instead of `0.5` in `half` removes one per component (-3). That gives 1164
+  and 1172, and the build was byte-exact at once.
+
+So a wrong order in consecutive components can be solved without a search:
+print the ids with `valueids.gdb.py`, compute the step and the offset that make
+them all 0 modulo 4, then choose casts that add or remove that many. An explicit
+`(float)` on a sum adds one id even when both operands are `float`.
+
+## Stack slots and link context (2026-12-26)
+
+- C2 colours stack slots by size (smallest first), then by reference count. A
+  variable whose address escapes conflicts with all others and gets its own
+  slot (`StkColorCmp`).
+- An unresolved function in a probe link is assumed to clobber `ECX` and `EDX`
+  and to take `this` in `ECX`. Its callers can also get a security cookie. Link
+  the real source.
+- `cgtrace.py` traces the objects of the last `align.py` build. Run `align.py`
+  for the unit first.
