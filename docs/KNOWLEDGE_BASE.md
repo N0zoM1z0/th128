@@ -42395,7 +42395,7 @@ VC10 RTM `/GL`, normal title link context. All three functions are exact.
   globals declared with it, and the canonical comparison cannot resolve them.
   Declare the types of shared globals outside it.
 
-## Player update: complete callees, and an unsolved timer decrement (2026-12-25)
+## Player update: complete callees, and the timer decrement (2026-12-25)
 
 `UpdatePlayerState` (`0x0043B680`, 2896 B), VC10 RTM `/GL /Ob1`. Differing
 instructions went from 551 to 222 of 725; 686 now align. Still a frontier.
@@ -42417,27 +42417,48 @@ instructions went from 551 to 222 of 725; 686 now align. Still a frontier.
   `MoveFromInput`, `AnmVm::Update` and `StepPosition` drop their alignment.
   The original has it the other way round.
 
-**Unsolved: the multiply by 1.0 in timer decrements.** The original computes
-`currentF -= (float)(*gameSpeed * 1.0)` and keeps the multiply. VC10 folds it
-in every spelling tried. This is one shared inline helper at seven sites:
-two each in `player-update-state`, `card-effect-manager-update` and
-`laser-curve-update`, one in `laser-line-frame`. The constant also stays in an
-x87 register across the player loop, which follows once it has enough uses.
+The multiply by 1.0 in its timer decrements is solved; see "A kept multiply by
+1.0 is an added -1.0" below.
 
-A 14-second non-LTCG compile of the helper in a loop reproduces everything
-except the multiply, so test ideas there first. What it showed:
+### A kept multiply by 1.0 is an added -1.0 (2026-12-26)
 
-- Folded: float, double, integer, bool, unsigned and `const &` amounts;
-  hoisted locals; reassigned parameters; wrapper classes; unions and
-  `memcpy`; read-only statics; division by 1.0; cross-module inlining.
-- `const float &scaled = *gameSpeed * amount;` gives the original's store and
-  reload of the product, still without the multiply.
-- An amount of -1 keeps a multiply, but by -1 and followed by `fadd`, or with
-  an extra `fchs`.
-- `fabsf(amount)` keeps it with the operands reversed.
-- `#pragma fenv_access(on)` keeps it but is ruled out: it also changes the
-  range test to `fcomp st; test ah,5; jp`, where the original has
-  `fcomp [ecx]; test ah,0x41; jne`.
+VC10 RTM, `/GL` and plain objects. If the original computes
+`fld x; fld [speed]; fmul 1.0; fstp tmp; fsub tmp`, the source **adds a negative
+amount**: `currentF += speed * amount` with `amount = -1.0f`. The product must
+come from an inline function that takes `const float &`:
+
+```cpp
+inline float ScaleFrames(const float &speed, const float &frames)
+{
+    return speed * frames;
+}
+...
+timer.currentF += ScaleFrames(*speed, frames);   // frames is -1.0f
+```
+
+Why it works, read from c2.dll:
+
+- `OptPeeps` (RVA `0xC9A50`) removes `x * 1.0` every time a tree is optimised,
+  so no spelling with a positive 1.0 can keep the multiply.
+- `OptFinalPeeps` (`0xB6500`) runs last. For an addition with a negative
+  constant in one operand it calls `OptTryNeg` (`0xAED00`), which negates the
+  constant in place and turns the addition into a subtraction. `x * -1.0`
+  becomes `x * 1.0`, and nothing removes it afterwards.
+- `OptTryNeg` goes through conversions, multiplies and divides, but only inside
+  one tree. A plain `float s = speed * amount;` puts the rounded product in its
+  own temporary, so the multiply stays `* -1.0` with an `fadd`. The returned
+  value of the inline function stays in the tree.
+
+The target has this sequence at seven sites: two each in `player-update-state`,
+`card-effect-manager-update` and `laser-curve-update`, one in `laser-line-frame`.
+It is confirmed by compilation in all of them except `laser-curve-update`, which
+is not rewritten yet. The helper is
+`previous = current; speed = gameSpeed; if (in range) currentF += frames; else
+currentF += ScaleFrames(*speed, frames); current = (int)currentF;`.
+
+To test an idea quickly, compile a plain source with `scripts/compile-probe.sh`
+(seconds). `.analysis/tools/cltrace.py` with `tree.gdb.py` prints the
+expression tree at every step.
 
 ## A callee defined in a header has no known register set (2026-12-25)
 
