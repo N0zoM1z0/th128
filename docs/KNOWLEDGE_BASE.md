@@ -42230,6 +42230,32 @@ cursors, `memcpy`, unions, one-pass loops and inline word helpers. The open
 question is one natural `Push` that keeps the named index out of line and
 the third row's order inside `Run`.
 
+#### What the operand orders of `Run` say about the source (2026-12-26)
+
+With the typed `Push` the 39 differences are all stack accesses
+(`[ebx+reg+8]` or `[reg+ebx+8]`) and six jumps that follow from them. The order
+is fully explained by two keys, the higher one first:
+
+- the inlined copy of `this`: symbol id `* 0x20`, low 16 bits;
+- the loaded `sp`: value id `* 0x40`, low 16 bits.
+
+This predicts all 122 checked accesses of the candidate. Run backwards on the
+target it says:
+
+- For the value read in `Pop` the spacing of the ids is already right. Only
+  the total is off: the first numbering pass must start 172 to 195 ids lower.
+  The pass starts after the last symbol, so the original has about 180 fewer
+  symbols (parameters and locals of inlined calls) in the whole function.
+- For the tag read no single shift works. Those ids come from the second pass,
+  and the target needs about 4 fewer per `Pop`.
+
+So the original helpers have fewer locals or parameters per call, not more.
+Best spellings so far, all 7,453 B with 1,840 of 1,840 aligned: `src`, `word`,
+`dst` in `Push` (39 differ); only `dst` in `Push` and a `word` local in `Pop`
+(37 differ). Both still break one operand order of the standalone `Push`, so
+neither is committed. Scripts: `.analysis/ecl-ids/` (`grid2.py` scores
+spellings by operand order, `fitall.sh` traces and solves the shift).
+
 ### Loads through a member address: the value id modulo 4 (2026-12-26)
 
 This is the usual cause of a lone wrong `fld`/`fadd` or `fld`/`fmul` pair where
