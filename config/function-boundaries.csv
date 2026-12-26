@@ -811,7 +811,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00420FD0,0x00421061,reviewed,high,gui-create-boundary,"Complete contiguous 146B owner, two reviewed callers, no interior references and following padding."
 0x00421070,0x00421081,reviewed,high,gd-gui-destroy-self-boundary,Verified exact VC10 /GL linked-pe extent
 0x00421090,0x004210AB,reviewed,high,gd-gui-destroy-global-boundary,Verified exact VC10 /GL linked-pe extent
-0x004210B0,0x004225ED,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004210B0..0x004225ED (5438 bytes) ends with ret; then padding-then-start 0x004225F0; 10 filler hole(s)
+0x004210B0,0x004225ED,reviewed,high,gui-calc-boundary,start padding; refs callx1; descent body 0x004210B0..0x004225ED (5438 bytes) ends with ret; then padding-then-start 0x004225F0; 10 filler hole(s)
 0x004225F0,0x00422679,reviewed,high,gui-draw-boundary,"Complete contiguous 138B owner, one callback caller, no interior references, six-byte loop alignment and following padding retained."
 0x00422680,0x00422D55,reviewed,high,gui-overlay-draw-boundary,"Complete contiguous 1750B owner through the final RET; following padding; one callback caller, no external interior references; 86 target fields."
 0x00422D60,0x00422D66,reviewed,high,gd-gui-calc-hook-boundary,Verified exact VC10 /GL linked-pe extent

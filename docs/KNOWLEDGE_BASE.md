@@ -42595,3 +42595,33 @@ tails after register allocation, and it could do so only because the cycle
 gives both copies the same registers. Writing one shared tail by hand was
 wrong by one pick. The kept copy is the later one if the arms leave the `if`
 chain normally; a `break` inside the first arm keeps the earlier one.
+
+## A global whose address is taken anywhere is reloaded everywhere (2026-12-26)
+
+JP TH128 v1.00a / VC10 RTM `/GL`, found on `gui-calc` (`0x004210B0`,
+5,438 B, now exact) and checked on `gui-dialog-execute-script` (6,204 B).
+
+If any object in the link takes the address of a global, for example with
+`memcpy(&manager, &g_AnmManager, sizeof(manager))`, C2 assumes that every
+store through a pointer may change that global. The effect reaches functions
+in other objects of the same link:
+
+| Address taken in the link | Code for a loop that reads the global |
+| --- | --- |
+| Yes | The global is loaded once per iteration into a register. |
+| No | The load is hoisted out of the loop. The hoisted value has a low priority, usually gets no register, and every use then reads memory again: `mov eax, [g]; mov eax, [eax+W]`, twice in one loop. |
+
+One such snapshot in `GuiDialogExecute.cpp` cost `gui-calc` 331 instructions.
+Those `memcpy` snapshots were an old way to force a reload, so remove them
+from every support source before studying registers in a frontier unit. Read
+the global directly instead of keeping a hand-made copy.
+
+Two more rules from the same function:
+
+- `FLD a; FADD b` order depends on when the front end creates the field
+  symbols. Fields written through a pointer inside an inline helper
+  (`FieldToScreen(ZunVec3 *out, const ZunVec3 *in)`) can load in the other
+  order than fields assigned directly. One axis can flip on its own.
+- Equal arms are merged after register allocation. Write the call in both
+  arms instead of a flag that is tested later: the extra local register pick
+  shifts the EAX/ECX/EDX rotation, and only then do the tails merge.

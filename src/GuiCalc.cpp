@@ -19,6 +19,8 @@ using namespace th128;
 
 extern "C" const double kTwoPi;
 
+AnmManager *g_AnmManager;
+
 namespace {
 struct HealthMarker {
     float fraction;
@@ -97,10 +99,8 @@ __forceinline void AdvanceEmbeddedTimer(ZunTimer &timer) {
         timer.current = timer.previous + 1;
         timer.currentF = (float)(timer.currentF + 1.0);
     } else {
-        const double currentSpeed = *speed;
-        float next = (float)(currentSpeed + timer.currentF);
-        timer.currentF = next;
-        timer.current = (int)next;
+        timer.currentF += *timer.gameSpeed;
+        timer.current = (int)timer.currentF;
     }
 }
 
@@ -118,24 +118,19 @@ __forceinline AnmVm *FindVm(AnmManager *manager, AnmId id) {
     return NULL;
 }
 
-__forceinline AnmVm *FindListVm(AnmVmListNode *node, AnmId id) {
-    for (; node != NULL; node = node->next) {
-        AnmVm *vm = node->vm;
-        if (vm->id == id.id)
-            return vm;
-    }
-    return NULL;
-}
-
-__forceinline AnmVm *FindCurrentVm(AnmId id) {
-    if (id.id == 0)
-        return NULL;
-    AnmVm *vm = FindListVm(g_AnmManager->worldVms, id);
-    return vm != NULL ? vm : FindListVm(g_AnmManager->uiVms, id);
-}
-
 __forceinline AnmVm *ResolveVm(AnmManager *manager, AnmId &id) {
-    AnmVm *vm = FindVm(manager, id);
+    AnmVm *vm;
+    if (id.id == 0)
+        vm = NULL;
+    else
+        vm = FindVm(manager, id);
+    if (vm == NULL)
+        id.id = 0;
+    return vm;
+}
+
+inline AnmVm *ResolveCapture(AnmId &id) {
+    AnmVm *vm = g_AnmManager->GetVmById(id);
     if (vm == NULL)
         id.id = 0;
     return vm;
@@ -173,18 +168,23 @@ __forceinline void InterruptTree(AnmManager *manager, AnmId id, short value) {
     }
 }
 
-__forceinline void ReleaseCurrentVm(AnmId &id) {
-    AnmVm *vm = NULL;
-    if (id.id != 0) {
-        vm = FindListVm(g_AnmManager->worldVms, id);
-        if (vm == NULL) {
-            // The UI fallback has its own list-head sample after the world walk.
-            AnmVmListNode *head;
-            memcpy(&head, &g_AnmManager->uiVms, sizeof(head));
-            vm = FindListVm(head, id);
-        }
+// Same lookup without a manager argument: the ring release walks read the global.
+__forceinline AnmVm *FindCurrentVm(AnmId id) {
+    if (id.id == 0)
+        return NULL;
+    for (AnmVmListNode *node = g_AnmManager->worldVms; node != NULL; node = node->next) {
+        if (node->vm->id == id.id)
+            return node->vm;
     }
-    MarkVmForRelease(vm);
+    for (AnmVmListNode *node = g_AnmManager->uiVms; node != NULL; node = node->next) {
+        if (node->vm->id == id.id)
+            return node->vm;
+    }
+    return NULL;
+}
+
+__forceinline void ReleaseCurrentVm(AnmId &id) {
+    MarkVmForRelease(FindCurrentVm(id));
     id.id = 0;
 }
 
@@ -197,10 +197,27 @@ __forceinline void ReleaseRing(GuiCalcState &gui, int slot) {
 }
 
 __forceinline void MoveIndicator(GuiCalcState &gui, short frame, unsigned int state) {
-    if (gui.bossIndicatorVm.stopCallback != NULL)
-        gui.bossIndicatorVm.stopCallback(&gui.bossIndicatorVm, frame);
-    gui.bossIndicatorVm.currentFrame = frame;
+    InterruptVm(gui.bossIndicatorVm, frame);
     gui.flags = (gui.flags & ~6u) | state;
+}
+
+inline void FieldToScreen(ZunVec3 *out, const ZunVec3 *in) {
+    out->x = (float)(in->x + 128.0 + 192.0);
+    out->y = (float)(in->y + 16.0);
+    out->z = in->z;
+}
+
+struct Float2 {
+    float x;
+    float y;
+};
+
+__forceinline void RotateInto(Float2 *out, const Float2 *in, float angle) {
+    float sine = sinf(angle);
+    float cosine = cosf(angle);
+    out->y = (float)(cosine * in->y + sine * in->x);
+    const float x = (float)(cosine * in->x - in->y * sine);
+    out->x = x;
 }
 
 const double kPi = (double)3.1415927f;
@@ -248,10 +265,8 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 g_EndNextScene = (g_EndSupFlags & 0x2000u) ? 2 : 16;
         }
     }
-    if (gui.showCapture && g_AnmManager->GetVmById(gui.captureVm) == NULL) {
-        gui.captureVm.id = 0;
+    if (gui.showCapture && ResolveCapture(gui.captureVm) == NULL)
         gui.showCapture = 0;
-    }
     for (int i = 0; i < 8; ++i)
         gui.worldVms[i].Update();
     for (int i = 0; i < 8; ++i)
@@ -287,22 +302,14 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                     continue;
                 }
                 if (enemy->health.current >= 100000 || (enemy->flags & 0x11u) || enemy->timerCurrent > 0 || gui.dialog != NULL) {
-                    if (gui.rings[i].initialized) {
-                        AnmId *part = gui.rings[i].ids;
-                        int remaining = sizeof(gui.rings[i].ids) / sizeof(gui.rings[i].ids[0]);
-                        for (; remaining != 0; --remaining, ++part) {
-                            ReleaseCurrentVm(*part);
-                        }
-                        gui.rings[i].initialized = 0;
-                    }
+                    ReleaseRing(gui, i);
                     continue;
                 }
 
-                // Keep the live health pair separate from the eligibility check above.
                 const EnemyHealth &health = enemy->health;
-                gui.rings[i].health = health.current;
-                float &target = gui.rings[i].target;
-                target = (float)gui.rings[i].health / (float)health.maximum;
+                const int current = health.current;
+                gui.rings[i].health = current;
+                gui.rings[i].target = (float)current / (float)health.maximum;
                 if (gui.rings[i].shown < gui.rings[i].target)
                     gui.rings[i].shown = (float)(gui.rings[i].shown + (double)0.025f);
                 if (gui.rings[i].shown > gui.rings[i].target)
@@ -327,33 +334,21 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
 
                 // A failed lookup clears its ID, but does not skip the
                 // position update. This pass expects the ring parts to live.
-                AnmId &fillHandle = gui.rings[i].ids[0];
-                AnmVm *fill;
-                if (fillHandle.id == 0)
-                    fill = NULL;
-                else
-                    fill = FindCurrentVm(fillHandle);
-                if (fill == NULL)
-                    fillHandle.id = 0;
+                AnmVm *fill = ResolveVm(g_AnmManager, gui.rings[i].ids[0]);
                 fill->unknown024 = (float)(-gui.rings[i].shown * kTwoPi);
                 fill->flags |= 4u;
                 ZunVec3 center;
-                center.x = (float)(enemy->position.x + 128.0 + 192.0);
-                center.y = (float)(enemy->position.y + 16.0);
-                center.z = enemy->position.z;
+                FieldToScreen(&center, &enemy->position);
                 fill->position = center;
-                AnmId &innerHandle = gui.rings[i].ids[1];
-                AnmVm *inner;
-                if (innerHandle.id == 0)
-                    inner = NULL;
-                else
-                    inner = FindVm(g_AnmManager, innerHandle);
-                if (inner == NULL)
-                    innerHandle.id = 0;
+                AnmVm *inner = ResolveVm(g_AnmManager, gui.rings[i].ids[1]);
                 inner->position = center;
-                AnmVm *outer = ResolveVm(g_AnmManager, gui.rings[i].ids[2]);
-                // The marker walk keeps its manager sample until the visible arm refreshes it.
-                AnmManager *markerManager = g_AnmManager;
+                AnmVm *outer;
+                if (gui.rings[i].ids[2].id == 0)
+                    outer = NULL;
+                else
+                    outer = FindVm(g_AnmManager, gui.rings[i].ids[2]);
+                if (outer == NULL)
+                    gui.rings[i].ids[2].id = 0;
                 outer->position = center;
 
                 HealthRing &ring = gui.rings[i];
@@ -361,31 +356,18 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 ZunVec3 offset;
                 offset.z = 0.0f;
                 for (int j = 0; j < 4; ++j) {
-                    AnmId &id = ring.ids[j + 3];
-                    AnmVm *marker;
-                    if (id.id == 0)
-                        marker = NULL;
-                    else
-                        marker = FindVm(markerManager, id);
-                    if (marker == NULL)
-                        id.id = 0;
-                    const HealthMarker &point = ring.markers[j];
-                    if (point.fraction == 0.0f || point.fraction >= ring.shown) {
+                    AnmVm *marker = ResolveVm(g_AnmManager, gui.rings[i].ids[j + 3]);
+                    const HealthMarker &point = gui.rings[i].markers[j];
+                    if (point.fraction == 0.0f || point.fraction >= gui.rings[i].shown) {
                         marker->flags &= ~2u;
                     } else {
                         marker->flags |= 2u;
-                        const unsigned int flags = marker->flags;
                         float angle = NormalizeAngle((float)(-kPi - point.fraction * kTwoPi));
-                        marker->flags = flags | 4u;
                         marker->unknown02C = angle;
-                        float sine = sinf(angle);
-                        float cosine = cosf(angle);
-                        markerManager = g_AnmManager;
-                        offset.y = (float)(cosine * 56.0 + sine * 0.0);
-                        const float x = (float)(cosine * 0.0 - 56.0 * sine);
-                        offset.x = x + center.x;
-                        offset.y += center.y;
-                        offset.z = center.z + offset.z;
+                        marker->flags |= 4u;
+                        const Float2 radius = {0.0f, 56.0f};
+                        RotateInto(reinterpret_cast<Float2 *>(&offset), &radius, angle);
+                        offset += center;
                         marker->position = offset;
                     }
                 }
@@ -445,7 +427,6 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
     if (manager != NULL) {
         GuiCalcEnemy *enemy = Boss(manager, 0);
         if (enemy != NULL && (~(enemy->flags >> 5) & 1u) && (~enemy->flags & 1u)) {
-            bool reset = false;
             if (g_CardInf->flags & 1u) {
                 unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 2000)
@@ -455,7 +436,7 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 else if (state == 2 && enemy->displayHealth < 400)
                     MoveIndicator(gui, 9, 6);
                 else if (state == 3 && enemy->displayHealth > 400)
-                    reset = true;
+                    MoveIndicator(gui, 10, 0);
             } else {
                 unsigned int state = (gui.flags >> 1) & 3u;
                 if (state == 0 && enemy->displayHealth < 700)
@@ -465,11 +446,8 @@ int __stdcall GdGuiCalc(GdGuiObj *object) {
                 else if (state == 2 && enemy->displayHealth < 200)
                     MoveIndicator(gui, 9, 6);
                 else if (state == 3 && enemy->displayHealth > 200)
-                    reset = true;
+                    MoveIndicator(gui, 10, 0);
             }
-            // The two threshold tables share the return to state zero.
-            if (reset)
-                MoveIndicator(gui, 10, 0);
             gui.bossIndicatorVm.Update();
             gui.bossIndicatorVm.position.x = (float)(enemy->position.x + 32.0 + 192.0);
             gui.bossIndicatorVm.position.y = 480.0f;

@@ -65,13 +65,6 @@ typedef char DialogInstructionSize[sizeof(DialogInstruction) == 4 ? 1 : -1];
 
 const unsigned int kAdvanceButtons = 0x80201;
 
-// Take the manager-slot snapshot for the current record.
-inline AnmManager *ReadDialogManager() {
-    AnmManager *manager;
-    memcpy(&manager, &g_AnmManager, sizeof(manager));
-    return manager;
-}
-
 inline AnmVm *Resolve(AnmManager *manager, AnmId &id) {
     AnmVm *vm = manager->GetVmById(id);
     if (vm == NULL)
@@ -320,14 +313,14 @@ int GuiDialogScriptState::ExecuteScript() {
             dialog.flags |= 2;
             break;
         case 0x0F: {
-            AnmVm *vm = Resolve(ReadDialogManager(), dialog.vmIds[5]);
+            AnmVm *vm = Resolve(g_AnmManager, dialog.vmIds[5]);
             const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
             TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
             g_AnmManager->StopVmById(dialog.vmIds[5], 2);
             break;
         }
         case 0x10: {
-            AnmVm *vm = Resolve(ReadDialogManager(), dialog.vmIds[6]);
+            AnmVm *vm = Resolve(g_AnmManager, dialog.vmIds[6]);
             const char *text = Tw1DecryptString(reinterpret_cast<const DialogInstruction *>(dialog.script)->Text());
             TextVm(vm)->DrawTextAt(TextColor(dialog), 0, TextFont(dialog), 0, 0, text);
             g_AnmManager->StopVmById(dialog.vmIds[6], 2);
@@ -446,11 +439,10 @@ int GuiDialogScriptState::ExecuteScript() {
             }
             break;
         case 0x19: {
-            AnmManager *manager = ReadDialogManager();
-            SetLineHeight(dialog, manager, dialog.vmIds[5]);
-            SetLineHeight(dialog, manager, dialog.vmIds[6]);
-            SetLineHeight(dialog, manager, dialog.vmIds[7]);
-            SetLineHeight(dialog, manager, dialog.vmIds[8]);
+            SetLineHeight(dialog, g_AnmManager, dialog.vmIds[5]);
+            SetLineHeight(dialog, g_AnmManager, dialog.vmIds[6]);
+            SetLineHeight(dialog, g_AnmManager, dialog.vmIds[7]);
+            SetLineHeight(dialog, g_AnmManager, dialog.vmIds[8]);
             break;
         }
         case 0x17:
@@ -557,23 +549,14 @@ int GuiDialogScriptState::ExecuteScript() {
             const int stage = g_RibGameState.stageNum;
             switch (dialog.unknown1AC) {
             case 0: {
-                // The two mode-0 tables share a byte cursor within the stage row.
-                int byteOffset = stage * sizeof(*g_DialogBaseExpressions);
-                int left = 3;
-                const unsigned char *expressions = reinterpret_cast<const unsigned char *>(g_DialogBaseExpressions);
-                const unsigned char *children = reinterpret_cast<const unsigned char *>(g_DialogBaseExpressionChildren);
-                do {
-                    const int expression = *reinterpret_cast<const int *>(expressions + byteOffset);
-                    // A set sign bit disables this slot, but it still counts toward the three slots.
-                    if ((static_cast<unsigned int>(expression) & 0x80000000u) == 0) {
-                        const int script = reinterpret_cast<const DialogInstruction *>(dialog.script)->Int() + expression;
+                for (int i = 0; i < 3; ++i) {
+                    if (g_DialogBaseExpressions[stage][i] >= 0) {
                         AnmId child;
                         AnmHelpers::BindVmScriptByIdPtr(reinterpret_cast<AnmId *>(
-                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC],
-                                *reinterpret_cast<const int *>(children + byteOffset))), script);
+                            AnmHelpers::FindChildIdByIdPtr(&child.id, &dialog.vmIds[1 + dialog.unknown1AC], g_DialogBaseExpressionChildren[stage][i])),
+                            reinterpret_cast<const int *>(dialog.script)[1] + g_DialogBaseExpressions[stage][i]);
                     }
-                    byteOffset += sizeof(int);
-                } while (--left);
+                }
                 break;
             }
             case 1: {
@@ -709,15 +692,14 @@ int GuiDialogScriptState::ExecuteScript() {
         dialog.script = following;
     }
 
-    ZunTimer &clock = dialog.timer018;
-    clock.previous = clock.current;
-    if (*clock.gameSpeed > (double)0.99f && *clock.gameSpeed < 1.01f) {
-        ++clock.current;
-        clock.currentF = (float)(clock.currentF + 1.0);
+    dialog.timer018.previous = dialog.timer018.current;
+    if (*dialog.timer018.gameSpeed > (double)0.99f && *dialog.timer018.gameSpeed < 1.01f) {
+        ++dialog.timer018.current;
+        dialog.timer018.currentF = (float)(dialog.timer018.currentF + 1.0);
     } else {
-        float current = *clock.gameSpeed + clock.currentF;
-        clock.currentF = current;
-        clock.current = (int)current;
+        float current = *dialog.timer018.gameSpeed + dialog.timer018.currentF;
+        dialog.timer018.currentF = current;
+        dialog.timer018.current = (int)current;
     }
     return 0;
 }

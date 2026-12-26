@@ -103,7 +103,6 @@ candidate/target bytes.
 | Unit | Bytes (cand/target) | Differ / unaligned (of) | Next useful gap |
 | --- | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | 273 / 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
-| `gui-calc` | 5412/5438 | 551 / - (1524) | See below. |
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2960/2896 | 222 / 39 (725) | The original keeps `*gameSpeed * 1.0` unfolded in two timer decrements; every natural spelling so far folds it. |
@@ -119,7 +118,6 @@ Gaps recorded before 2026-12-24 and not re-examined:
 
 | Unit | Next useful gap |
 | --- | --- |
-| `gui-calc` | Restore both fallback manager reads without breaking the clock pairs or the `+0xC75` teardown. |
 | `ending-script-run` | Wait-5 manager lane and wait-6 +1 B; preserve `IDIV` and the two live line-ID samples. |
 
 Before editing a unit, protect its exact neighbours: its `support_sources` in
