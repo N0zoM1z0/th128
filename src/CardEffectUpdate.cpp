@@ -501,21 +501,23 @@ scanLasers:
         manager->flags &= ~8U;
     }
 
+    const PlayerUpdateState *player;
     AnmVm *rankUpVm = ResolveFreezeVm(&manager->rankUpVm);
     if (rankUpVm != 0) {
         // The target resolves the ID again before publishing the new position.
         rankUpVm = FindFreezeVm(manager->rankUpVm);
         if (rankUpVm != 0) {
-            const ZunVec3 &playerPos = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position;
-            rankUpVm->position.x = (float)(playerPos.x + 128.0 + 192.0);
-            rankUpVm->position.y = (float)(playerPos.y + 16.0);
-            rankUpVm->position.z = playerPos.z;
+            player = reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
+            rankUpVm->position.x = (float)(player->position.x + 128.0 + 192.0);
+            rankUpVm->position.y = (float)(player->position.y + 16.0);
+            rankUpVm->position.z = player->position.z;
+            goto placed;
         }
     } else {
         manager->rankUpVm.id = 0;
     }
-
-    const PlayerUpdateState *const player = reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
+    player = reinterpret_cast<const PlayerUpdateState *>(g_CardPlayerMini);
+placed:
     if ((manager->flags & 1U) != 0) {
         ZunTimer &timer = manager->hudTimer;
         if (timer.current >= 120)

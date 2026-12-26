@@ -42796,3 +42796,25 @@ mattered, in the order it was found:
 - `anmFileEntry->spriteWidth` is read by the caller, before the inlined scale
   setter; the setter takes the finished ratio.
 - The slow timer is `curF += 1.0f` and `curF += *scale; cur = (int)curF;`.
+
+## A pointer that is loaded early is one variable assigned per path (2026-12-26)
+
+`CardEffectCalcView::Update` (`0x0040EAA0`), VC10 RTM, `/GL`. The original
+loads the player global into `EDX` where the "not found" paths join, while the
+"found" path loads it itself and jumps past that load. Reading the global at
+each use, or into a `const` local after the join, let C2 sink the load to the
+two later uses in two registers. One plain local that every path assigns gives
+the original code:
+
+```cpp
+const PlayerUpdateState *player;
+if (vm != 0) {
+    vm = FindFreezeVm(id);
+    if (vm != 0) { player = g_Player; /* use it */ goto placed; }
+} else { id.id = 0; }
+player = g_Player;
+placed:
+```
+
+Keep the "found" branch first. With the test inverted the registers stay right
+but the blocks change places.
