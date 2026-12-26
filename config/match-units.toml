@@ -39331,7 +39331,6 @@ linkages = [
 ]
 
 [units.core-motion-step-position]
-frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
 support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]
@@ -39360,7 +39359,6 @@ linkages = [
 ]
 
 [units.core-motion-apply-position]
-frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
 support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]
@@ -39389,7 +39387,6 @@ linkages = [
 ]
 
 [units.core-motion-quantize-position]
-frontier = true # Complete target owner; aligned frame and private context unresolved
 artifact_kind = "linked-pe"
 source = "src/CoreMathHelpers.cpp"
 support_sources = ["probes/core-motion-position-context.cpp", "src/CoreMotionPolar.cpp"]

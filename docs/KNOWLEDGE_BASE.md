@@ -42244,15 +42244,18 @@ target it says:
 
 - For the value read in `Pop` the spacing of the ids is already right. Only
   the total is off: the first numbering pass must start 172 to 195 ids lower.
-  The pass starts after the last symbol, so the original has about 180 fewer
-  symbols (parameters and locals of inlined calls) in the whole function.
-- For the tag read no single shift works. Those ids come from the second pass,
-  and the target needs about 4 fewer per `Pop`.
+  The copies of `this` may not move by more than -1 to +166, so the missing
+  symbols are not in `Push` or `Pop`. They come after the stack cases.
+- For the tag read no shift and no change of spacing works, not even with the
+  32-ids-per-page allocation simulated (`sim2.py`). Those ids come from the
+  second pass; the four reads of the integer multiply and divide cases seem to
+  be numbered in another order.
 
-So the original helpers have fewer locals or parameters per call, not more.
+Helpers without locals were tried and are worse (at most 1,791 aligned).
 Best spellings so far, all 7,453 B with 1,840 of 1,840 aligned: `src`, `word`,
 `dst` in `Push` (39 differ); only `dst` in `Push` and a `word` local in `Pop`
-(37 differ). Both still break one operand order of the standalone `Push`, so
+(37 differ); a plain `memcpy(&data[sp], val, 4)` in `Push` (37 differ).
+All of them still break one operand order of the standalone `Push`, so
 neither is committed. Scripts: `.analysis/ecl-ids/` (`grid2.py` scores
 spellings by operand order, `fitall.sh` traces and solves the shift).
 
@@ -42801,6 +42804,15 @@ with callers and contexts.
   scale)` gave it `double` locals of its own; the parameter is a `float`. And
   `StepPosition` was called directly inside the volume loop (weight 5); it
   belongs to an inlined motion step. The size became 2,896/2,896 B.
+- Third case, both directions at once: `CoreMotionState::StepPosition` and
+  `ApplyPosition` (`0x0046AE80`, `0x0046B010`) align themselves in the game
+  because their callers make one call each. A probe that called both functions
+  was itself aligned, so they trusted it and lost their `and esp,-64`. Give a
+  probe one caller function per call.
+- `UpdatePlayerSharedSystem` (`0x0043F760`) and `EclRunVm::RunAllContexts`
+  (`0x0046FE20`) call an aligned function inside a loop but do not align
+  themselves. In both the call sits in a small inlined function (the motion
+  step, the view-corner `switch`, a one-line `Run` wrapper).
 - `.analysis/tools/aligngraph.gdb.py` prints the graph with weights and flags,
   and `shrink.gdb.py` prints the per-function flags.
 
@@ -42851,3 +42863,23 @@ The cause was the structure around it. The search along the laser is an inlined
 function that returns the hit area (`FindAreaAlongLaser`), and the branch runs
 after it, not inside the loop. In the target the branch lies behind the loop's
 closing `jmp`, which is the sign to look for.
+
+## Motion position update: vector size read from the frame (2026-12-26)
+
+`CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
+(`0x0046AE80`, `0x0046B010`, `0x0046C180`), VC10 RTM, `/GL`. All exact.
+
+- The offset is a three-float vector although only `x` and `y` are computed.
+  Its slot is 12 bytes in the target frame, and `z` is the `0.0f` that shows up
+  as `fadd qword ptr [0.0]`.
+- Declare it as `struct MotionOffset : CoreFloat2 { float z; };` and call
+  `offset.FromPolar(...)`. A `CoreFloat3` passed through
+  `reinterpret_cast<CoreFloat2 &>` was exact in the unit's own link but broke
+  five exact callers: where `FromPolar` cannot be analysed, the cast makes the
+  vector a GS buffer, the added cookie code takes `EAX`, and callers must pass
+  `this` in `ECX`. After changing a shared function, compare a few callers from
+  different links before the full replay.
+- `pos = vel + offset` with an operator that returns a new vector gives the
+  original's store order. Component-wise code stores `x` too early.
+- The step branch adds the whole velocity first and then rounds. Rounding each
+  component as it is added keeps the sum in a temporary.

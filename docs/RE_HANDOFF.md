@@ -107,6 +107,7 @@ candidate/target bytes.
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2896/2896 | - / 11 (725) | Frame and all but two x87 orders are right. The original calls `SoundManager::StopSfx` without a receiver register at the first two sites and has it inlined at the last two; with the module at its exact profile (no `/Ob1`) the candidate inlines all four. Then `mov eax,1` at the first `return 1`. |
 | `laser-curve-initialize` | 1565/1570 | - / 42 (416) | `and esp,-8` is right now. Left: the interval copy keeps its source in `ECX`, argument pops after two calls, and store order in the first-interval branch. |
+| `player-shared-system` | 1164/1164 | 4 / 2 (373) | Two scheduled instructions where a shot without a VM is retired: the original reads the manager, stores the state, then reads the secondary id. |
 | `enemy-collision-box` | 644/644 | 5 / 1 (211) | One `fxch`: the original loads `delta.y` before the cosine. `enemy-collision-centered-box` and `LaserSweepOverlap` share the code. |
 | `item-manager-calc` | 2820/2824 | 119 / 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends" in the knowledge base. |
 | `app-win-main` | 2444/2444 | 43 unaligned (655) | Draft in progress: window fields as members of `g_GameWindow`, `new` results published from a local. Left: which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. |
@@ -115,6 +116,11 @@ candidate/target bytes.
 
 `-`: positional count from a diagnostic run earlier on 2026-12-24, not
 re-aligned.
+
+`scripts/repo-python .analysis/tools/frontier_scan.py OUT.tsv`, run from a work
+copy, builds every open unit once and lists size and aligned counts (201 open
+units, 127,595 bytes on 2026-12-26). 29 of them differ in frame alignment; see
+"When VC10 aligns a frame" in the knowledge base.
 
 Gaps recorded before 2026-12-24 and not re-examined:
 

@@ -1,5 +1,6 @@
 #include "CoreMathHelpers.hpp"
 
+#include "ZunMath.hpp"
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
@@ -159,19 +160,33 @@ void CoreMotionState::UpdateVelocity()
     }
 }
 
+static __forceinline void QuantizePoint(CoreFloat3 &point)
+{
+    point.x = floorf(point.x * 100.0f) / 100.0f;
+    point.y = floorf(point.y * 100.0f) / 100.0f;
+}
+// The polar helper fills x and y; z is added by the callers below.
+struct MotionOffset : CoreFloat2 {
+    float z;
+};
+struct MotionVector : CoreFloat3 {
+    MotionVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+static inline MotionVector operator+(const CoreFloat3 &left, const MotionOffset &right)
+{
+    return MotionVector(left.x + right.x, left.y + right.y, left.z + right.z);
+}
 void CoreMotionState::StepPosition()
 {
     if ((flags & 1) == 0)
     {
-        pos.x += vel.x;
-        pos.y += vel.y;
-        pos.z += vel.z;
-        pos.x = (float)((float)floor((double)(float)(pos.x * 100.0)) / 100.0);
-        pos.y = (float)((float)floor((double)(float)(pos.y * 100.0)) / 100.0);
+        const ZunVec3 &velocity = reinterpret_cast<const ZunVec3 &>(vel);
+        reinterpret_cast<ZunVec3 &>(pos) += velocity;
+        QuantizePoint(pos);
         return;
     }
 
-    CoreFloat2 offset;
+    MotionOffset offset;
     if ((flags & 2) == 0)
     {
         offset.FromPolar(angle, radius);
@@ -188,11 +203,8 @@ void CoreMotionState::StepPosition()
         offset.x = local.x * c - local.y * s;
     }
 
-    CoreFloat3 next;
-    next.x = vel.x + offset.x;
-    next.y = vel.y + offset.y;
-    next.z = (float)(vel.z + 0.0);
-    pos = next;
+    offset.z = 0.0f;
+    pos = vel + offset;
     QuantizePosition();
 }
 
@@ -200,12 +212,11 @@ void CoreMotionState::ApplyPosition()
 {
     if ((flags & 1) == 0)
     {
-        pos.x = (float)((float)floor((double)(float)(pos.x * 100.0)) / 100.0);
-        pos.y = (float)((float)floor((double)(float)(pos.y * 100.0)) / 100.0);
+        QuantizePoint(pos);
         return;
     }
 
-    CoreFloat2 offset;
+    MotionOffset offset;
     if ((flags & 2) == 0)
     {
         offset.FromPolar(angle, radius);
@@ -222,11 +233,8 @@ void CoreMotionState::ApplyPosition()
         offset.x = local.x * c - local.y * s;
     }
 
-    CoreFloat3 next;
-    next.x = vel.x + offset.x;
-    next.y = vel.y + offset.y;
-    next.z = (float)(vel.z + 0.0);
-    pos = next;
+    offset.z = 0.0f;
+    pos = vel + offset;
     QuantizePosition();
 }
 

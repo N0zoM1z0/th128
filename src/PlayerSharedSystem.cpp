@@ -54,6 +54,29 @@ inline void RetireShotWithMissingVm(PlayerShotSlot &shot) {
 }
 }
 
+static __forceinline void AdvanceShotMotion(CoreMotionState &motion)
+{
+    AdvanceShotVelocity(motion);
+    motion.StepPosition();
+}
+
+// Normal shot scripts supply one of the four supported view modes.
+static __forceinline void BuildShotCorners(AnmVm *vm, ZunVec3 *corners)
+{
+    switch ((vm->flags >> 24) & 0x1Fu) {
+    case 0:
+        BuildAnmVmViewCornersMode0(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+        break;
+    case 1:
+        BuildAnmVmViewCornersMode1(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+        break;
+    case 2:
+    case 3:
+        BuildAnmVmViewCornersMode23(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
+        break;
+    }
+}
+
 int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
     PlayerShotSlot *shot = reinterpret_cast<PlayerShotSlot *>(player->unknownFA8);
     for (int i = 0; i < 256; ++i, ++shot) {
@@ -66,9 +89,8 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
                 reinterpret_cast<ShotUpdateShot *>(shot));
         }
 
-        AdvanceShotVelocity(shot->motion);
+        AdvanceShotMotion(shot->motion);
         CoreMotionState &motion = shot->motion;
-        motion.StepPosition();
 
         AnmVm *vm = FindShotVm(shot->primaryVm);
         if (vm == 0) {
@@ -76,20 +98,8 @@ int __stdcall UpdatePlayerSharedSystem(PlayerUpdateState *player) {
             continue;
         }
         if (shot->definition->kind != 2) {
-            // Normal shot scripts supply one of the four supported view modes.
             ZunVec3 corners[4];
-            switch ((vm->flags >> 24) & 0x1Fu) {
-            case 0:
-                BuildAnmVmViewCornersMode0(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
-                break;
-            case 1:
-                BuildAnmVmViewCornersMode1(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
-                break;
-            case 2:
-            case 3:
-                BuildAnmVmViewCornersMode23(vm, &corners[0].x, &corners[1].x, &corners[2].x, &corners[3].x);
-                break;
-            }
+            BuildShotCorners(vm, corners);
             if (shot->age.current >= 10 &&
                 (corners[0].x <= 128.0f || corners[0].x >= 512.0f || corners[0].y <= 16.0f || corners[0].y >= 464.0) &&
                 (corners[1].x <= 128.0f || corners[1].x >= 512.0f || corners[1].y <= 16.0f || corners[1].y >= 464.0) &&
