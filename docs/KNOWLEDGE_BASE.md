@@ -42894,3 +42894,35 @@ closing `jmp`, which is the sign to look for.
 - `pos.y += scaleY * lineHeight` and `spacing *= scaleX` (one variable, reused
   as the glyph advance) fix the last three operand orders. Each spelling only
   moves the symbol ids; `step = (float)(scaleX * (double)spacing)` also matches.
+
+## Bullet frame update: from 346 to 471 of 493 instructions (2026-12-26)
+
+`BulletFrameOwner::Update` (`0x00408640`, 1,804 B), VC10 RTM, `/GL`. Not exact.
+What the target shows, in the order it helped:
+
+- Vector scaling takes a `float` factor everywhere. A `double` overload gives
+  the function its own `double` locals and a wrong frame.
+- The scale easing calls `0x0040CCF0` with the transition in `EDI`
+  (`EclRunInterpScalar` in `EclRunMath.cpp`).
+- The collision choice tests flag `0x40` (scaled) before `0x10` (circle).
+- Each removal path writes the reset and `return -1`; VC10 merges them into the
+  first one.
+- States one and five create the effect through an inlined function that takes
+  the resource pointer as an argument and looks up the returned id. State two
+  calls `Create` directly. The order of the pushed arguments shows this.
+- The link needs the real step functions and one caller per shared helper with
+  a different argument (`probes/bullet-update-context.cpp`). Otherwise VC10
+  removes constant parameters of `SetInterrupt` and `Zc11InitBulletTimer`.
+  Adding `BulletCommands.cpp` moves `this` from `EBX` to `EAX`.
+
+Open:
+
+- State one keeps `&position` in `EDI`; the candidate also uses that live range
+  for the `Create` argument, cannot colour it and folds it.
+- The two effect ids have their own slots (`[ebp-0x10]`, `[ebp-0x14]`) and the
+  drift vector shares `[ebp-0xc]`. The candidate has it the other way round, so
+  the ids count as escaped in the original. Named ids, a pointer variable, a
+  by-value wrapper and a reference inside `ResolveVmIdPtr` do not do it.
+- `hitbox * scale` loads the factor first; the target loads `hitbox.x` first.
+- `StepExFlag20000` (`0x0040B7D0`) takes `this` in `EAX`. The candidate has a
+  security cookie because `InterpolateVector` has no source in this link.

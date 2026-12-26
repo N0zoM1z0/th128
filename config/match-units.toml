@@ -36725,10 +36725,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletFrame.cpp"
 inputs = ["src/BulletFrame.hpp", "src/PlayerGraze.hpp"]
-support_sources = ["src/BulletFrameBounce.cpp", "src/OpusWave07.cpp", "src/BulletFrameEx.cpp", "src/AngleMath.cpp", "src/PlayerGraze.cpp", "probes/bullet-frame-context.cpp", "probes/player-graze-context.cpp", "src/OpusWave18.cpp", "src/MotionPopupHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/CardIceHelpers.cpp", "src/BulletHelpers.cpp", "src/OpusWave09.cpp", "src/EnemyCollision.cpp", "src/EnemyItem.cpp", "src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/enemy-collision-context.cpp"]
+support_sources = ["src/BulletFrameBounce.cpp", "src/OpusWave07.cpp", "src/BulletFrameEx.cpp", "src/AngleMath.cpp", "src/PlayerGraze.cpp", "probes/bullet-update-context.cpp", "src/BulletPoolFrame.cpp", "src/BulletTurnSteps.cpp", "src/BulletDelayStep.cpp", "src/BulletReturnStep.cpp", "src/BulletPolarVelocity.cpp", "probes/player-graze-context.cpp", "src/OpusWave18.cpp", "src/MotionPopupHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/CardIceHelpers.cpp", "src/BulletHelpers.cpp", "src/OpusWave09.cpp", "src/EnemyCollision.cpp", "src/EnemyItem.cpp", "src/EnemyDeath.cpp", "src/EnemyFrame.cpp", "src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/EnemyFrameDamage.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "probes/enemy-death-context.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/enemy-collision-context.cpp"]
 output_dir = "build/match-linked/BulletFrame"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "BulletFrameProbe@4"
+entry = "BulletUpdateProbe@24"
 functions = ["th128::BulletFrameOwner::Update"]
 symbol = "?Update@BulletFrameOwner@th128@@QAEHXZ"
 target_address = 0x00408640
@@ -36739,7 +36739,7 @@ linkages = [
   { offset = 65, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
   { offset = 104, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
   { offset = 122, type = "REL32", symbol = "?ResetTimersAndClearFlag0@BulletItemMini@@QAEXXZ", target = 0x00407FB0 },
-  { offset = 154, type = "REL32", symbol = "?AdvanceBulletScale@th128@@YAMPAUAnmVmScalarTransition@@@Z", target = 0x0040CCF0 },
+  { offset = 154, type = "REL32", symbol = "?EclRunInterpScalar@th128@@YAMPAUEclRunInterp@1@@Z", target = 0x0040CCF0 },
   { offset = 227, type = "DIR32", local = true, target = 0x00408D38 },
   { offset = 245, type = "DIR32", symbol = "?g_TimeScale@@3MA", target = 0x004B6F58 },
   { offset = 283, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
