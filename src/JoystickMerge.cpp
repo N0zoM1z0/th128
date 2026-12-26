@@ -26,14 +26,11 @@ unsigned int __fastcall MergeJoystickInput(unsigned int buttons) {
             buttons |= (info.dwButtons & (1u << g_InputStates[0].padButtons[3])) ? 8 : 0;
         if (g_InputStates[0].padButtons[2] >= 0)
             buttons |= (info.dwButtons & (1u << g_InputStates[0].padButtons[2])) ? 0x200 : 0;
-        const unsigned int bandX = (g_JoyCaps.wXmax - g_JoyCaps.wXmin) >> 2;
-        const unsigned int midX = (g_JoyCaps.wXmin + g_JoyCaps.wXmax) >> 1;
-        buttons |= (info.dwXpos > midX + bandX ? 0x80 : 0) |
-                   (info.dwXpos < midX - bandX ? 0x40 : 0);
-        const unsigned int bandY = (g_JoyCaps.wYmax - g_JoyCaps.wYmin) >> 2;
-        const unsigned int midY = (g_JoyCaps.wYmin + g_JoyCaps.wYmax) >> 1;
-        buttons |= (info.dwYpos > midY + bandY ? 0x20 : 0) |
-                   (info.dwYpos < midY - bandY ? 0x10 : 0);
+        unsigned int band;
+        band = (g_JoyCaps.wXmax - g_JoyCaps.wXmin) >> 2;
+        buttons |= (info.dwXpos > ((g_JoyCaps.wXmin + g_JoyCaps.wXmax) >> 1) + band ? 0x80 : 0) | (info.dwXpos < ((g_JoyCaps.wXmin + g_JoyCaps.wXmax) >> 1) - band ? 0x40 : 0);
+        band = (g_JoyCaps.wYmax - g_JoyCaps.wYmin) >> 2;
+        buttons |= (info.dwYpos > ((g_JoyCaps.wYmin + g_JoyCaps.wYmax) >> 1) + band ? 0x20 : 0) | (info.dwYpos < ((g_JoyCaps.wYmin + g_JoyCaps.wYmax) >> 1) - band ? 0x10 : 0);
         return buttons;
     }
 

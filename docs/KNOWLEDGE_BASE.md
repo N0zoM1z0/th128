@@ -42987,3 +42987,28 @@ Computed from `valueids.gdb.py` and the target bytes; none is solved yet.
   assignment puts them two apart. Splitting the chain or reordering it does not
   help. Not applied to `src/`, because many exact units link `AnmVmView.cpp`.
 - `anm-vm-view-corners-mode0-linked` has the same translation block.
+
+## `MergeJoystickInput`: 266 of 268, one logger call left (2026-12-26)
+
+`joystick-merge-input` (`0x004689E0`, 812 B), VC10 RTM, `/GL`. Not exact.
+
+- **A probe that calls a function twice takes over its frame alignment.** The
+  function has 8-byte references of its own and aligns itself in the target.
+  Its three callers call it once each. The old probe called it twice, which
+  made VC10 align the probe and leave the function unaligned. One call fixes it.
+- Only `band` is a variable, reused for both axes. The centre is written out in
+  both comparisons: `position > ((min + max) >> 1) + band`. Two variables per
+  axis let VC10 merge the X and Y tests into one expression, and a reused centre
+  swaps `EAX` and `ECX`.
+- **Open: the logger at `0x0046C320`.** The target keeps the call and both
+  arguments, but keeps the `Acquire` result in `EAX` across it. A normal COFF
+  logger loses `EAX`; an empty LTCG logger is deleted as a call without effect.
+  With an LTCG logger that has any effect and is declared `(...)`, all 268
+  instructions and 812 bytes agree, but its body is then not the original's
+  single `ret`, so this is a diagnosis and not evidence.
+- C2 deletes the call in `TupQueryCallSideEffect` (RVA `0x10F640`). It stays when
+  the callee's call-graph record has bit 0 of `+0xB8` clear (no valid effect
+  summary), a non-empty list at `+0x40`, or symbol flag `0x20000` at `+0x50`.
+  The first case with a valid register record is what the target looks like.
+  Tried without success: nested empty calls, a local object, `va_start`, writing
+  the parameter, address taken, `noinline`, `optimize("g", off)` (adds a frame).

@@ -84,6 +84,7 @@ candidate has one instruction more or less.
 | `ending-script-state-constructor` | 714/714 | 2 / 1 (226) | Set aside. |
 | `stage-fog-step` | 735/735 | 2 / 2 (254) | One x87 pair in `vel1 = vel1 + end` loads in the other order. |
 | `text-texture-draw` | 696/696 | 4 / 0 (263) | Instructions align; stack slot order around the `/GS` buffer. |
+| `joystick-merge-input` | 815/812 | 9 / 3 (268) | Only the empty logger call: `EAX` must survive it. |
 | `bullet-shoot-single` | 2196/2196 | 4 / 4 (578) | Set aside. |
 | `popup-show` | 1072/1072 | 6 / 3 (328) | |
 | `anm-vm-view-corners-mode0-linked` | 1209/1209 | 8 / 8 (302) | x87 operand order. |
