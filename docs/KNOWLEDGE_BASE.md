@@ -42048,16 +42048,40 @@ Read from `c2.dll` 16.00.30319.01 and checked with a trace of the
 | `FgTryTailMerge` | A jump and the block falling into its label share an instruction. One instruction moves per call, with no size limit. |
 | `FgDoCommonHeadMerge` | Called when the first routine finds nothing. **No size limit**, but only if nothing falls into the label: the instruction before it must be an unconditional jump. |
 
-The third one merges the two `ShowNumericPopup`/`AddScore` arms of the pickup
-`switch` (12 bytes). In the candidate, the block that reloads `EDI` for the
-switch exit sits behind the `jmp` of case 9, so nothing falls into it. The
-original keeps both copies, so there something did fall into that label.
+A suffix counts as equal only when every instruction matches, including the
+branch labels. Two labels match when they are the same or directly adjacent.
+`jmp L` instructions are paired only within the reference list of one label.
 
-A diagnostic build with case 8 last confirms it: the arms stay separate and
-the size is 2,824, but the target emits case 8 first, so that order is not the
-original source. Without effect: `default: break;`, no `break` in case 9, and
-the arms as `if`/`else` or with an early `break`. Worse: the exit block, the
-rank clamp or the score case as an inline function, and other case orders.
+After the last merge pass, `FgCodeMotion` (RVA `0x118F90`) moves code. For each
+`jmp L` that is followed by a label, where `L` lies further down and the
+instruction before `L` cannot fall through, it moves everything from `L` to the
+next `jmp` or `ret` behind that jump and deletes the jump. This is why a shared
+switch exit often sits after the first `case` that jumps to it.
+
+`item-manager-calc` (2,820/2,824 B) is left with one layout problem that
+follows from these rules. The candidate merges the two score arms of the
+pickup `switch` in front of the exit block, so the exit block then moves to the
+first score arm. The original keeps both arms and has the exit block in case 8.
+
+- A diagnostic build whose second score arm calls another function with the
+  same body gives the target's size and layout. So the source is right except
+  for whatever stops that one merge. The original is linked without identical
+  code folding (36 groups of equal bodies exist), so two real functions are not
+  the answer.
+- Case 8 with its own copy of the exit code and `continue` also gives 2,824 B
+  and 700 of 722 instructions, but it adds two local register picks and shifts
+  the rotation in case 3. A single copy has the right rotation.
+- Without effect: `default: break;`, other clamp shapes, inline helpers for the
+  arms or the whole `switch`, `goto` to the exit code, and the loop spelling.
+- The run state at `0x004B4CC0` must be read as members of one object. That
+  fixes the second read of the small power cost and the `EDI` reload order.
+
+The four `position += step` sites still load the operands in the other x87
+order.
+
+`.analysis/tools/order.gdb.py` prints a function's block order at each late
+pass and `merge.gdb.py` prints every merge attempt; both run under
+`cgtrace.py`.
 
 ### `pause-menu-tick` waits on `SaveReplay`'s convention (2026-12-23)
 

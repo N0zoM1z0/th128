@@ -106,7 +106,7 @@ candidate/target bytes.
 | `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2960/2896 | 222 / 39 (725) | The original keeps `*gameSpeed * 1.0` unfolded in two timer decrements; every natural spelling so far folds it. |
-| `item-manager-calc` | 2820/2824 | 121 / 45 (722) | Something must fall into the pickup `switch` exit so that the two score arms stay separate; see "When VC10 merges two equal block ends" in the knowledge base. |
+| `item-manager-calc` | 2820/2824 | 119 / 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends" in the knowledge base. |
 | `app-win-main` | 2444/2444 | 43 unaligned (655) | Draft in progress: window fields as members of `g_GameWindow`, `new` results published from a local. Left: which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |
 | `title-card-history-rows` | 835/851 | 122 / 60 (253) | The original keeps the record array base in `EBX` and spills the record pointer (see the knowledge base). |

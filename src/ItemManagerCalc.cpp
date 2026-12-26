@@ -94,22 +94,36 @@ static_assert(offsetof(ItemCalcPool, activeCount) == 0x1CAB14 &&
 static_assert(offsetof(ItemPickupPlayer, focused) == 0x4394C &&
     offsetof(ItemPickupPlayer, unfocused) == 0x43964, "player pickup rectangles");
 
+// Partial view of the run state rooted at 0x004B4CC0.
+struct ItemRunState {
+    unsigned char unknown00[0x1C];
+    int power;          // +0x1C (0x004B4CDC)
+    unsigned char unknown20[0x70 - 0x20];
+    int rank;           // +0x70 (0x004B4D30)
+    int smallPowerCost; // +0x74 (0x004B4D34)
+    int largePowerCost; // +0x78 (0x004B4D38)
+};
+
+__forceinline ItemRunState &RunState() {
+    return reinterpret_cast<ItemRunState &>(g_PlayerOptionGauge);
+}
+
 inline ItemPickupPlayer *PickupPlayer() {
     return reinterpret_cast<ItemPickupPlayer *>(g_PlayerStageReset);
 }
 
-inline void AdjustPickupRank(int delta) {
-    g_Il4B4D30 += delta;
-    if (g_Il4B4D30 > 1024)
-        g_Il4B4D30 = 1024;
-    else if (g_Il4B4D30 < -1024)
-        g_Il4B4D30 = -1024;
+__forceinline void AdjustPickupRank(int delta) {
+    ItemRunState &state = RunState();
+    state.rank += delta;
+    if (state.rank > 1024)
+        state.rank = 1024;
+    else if (state.rank < -1024)
+        state.rank = -1024;
 }
 }
 
 __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
     ItemCalcPool *pool = reinterpret_cast<ItemCalcPool *>(manager);
-    ItemPickupPlayer *player = PickupPlayer();
     ItemCalcEntry *slot = pool->entries;
     pool->specialCount = 0;
     pool->activeCount = 0;
@@ -127,21 +141,20 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.animation.unknown4CC[4] = 16;
                 item.animation.unknown4CC[5] = 16;
                 resource->BindVmScript(&item.animation, script);
-                player = PickupPlayer();
             }
             continue;
         }
         if (state == 1) {
-            if (player->state != 2 && player->state != 4) {
-                if (item.age.current < 40 && !(player->y < 128.0f))
+            if (PickupPlayer()->state != 2 && PickupPlayer()->state != 4) {
+                if (item.age.current < 40 && !(PickupPlayer()->y < 128.0f))
                     goto CheckCollectionGate;
-                if (player->y < 128.0f)
+                if (PickupPlayer()->y < 128.0f)
                     goto StartHoming;
             }
         CheckCollectionGate:
             if (reinterpret_cast<ItemPickupGui *>(g_DropGui)->autoCollect != 0) {
             StartHoming:
-                item.homingSpeed = player->homing->speed;
+                item.homingSpeed = PickupPlayer()->homing->speed;
                 item.state = 3;
                 goto ContinueHoming;
             }
@@ -163,20 +176,13 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             item.position += step;
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
             if (item.velocity.y >= 0.0f) {
-                item.homingSpeed = player->homing->speed;
+                item.homingSpeed = PickupPlayer()->homing->speed;
                 item.state = 3;
                 goto ContinueHoming;
             }
             if (item.position.y > 472.0) {
                 item.state = 0;
-                int rank;
-                memcpy(&rank, &g_Il4B4D30, sizeof(rank));
-                rank -= 4;
-                g_Il4B4D30 = rank;
-                if (g_Il4B4D30 > 1024)
-                    g_Il4B4D30 = 1024;
-                else if (g_Il4B4D30 < -1024)
-                    g_Il4B4D30 = -1024;
+                AdjustPickupRank(-4);
                 continue;
             }
         } else if (state == 3) {
@@ -193,7 +199,6 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.velocity.x = 0.0f;
                 item.velocity.y = 0.0f;
             }
-            memcpy(&player, &g_PlayerStageReset, sizeof(player));
         } else if (state == 4) {
             {
                 const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
@@ -209,10 +214,9 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.velocity.x = 0.0f;
                 item.velocity.y = 0.0f;
             }
-            memcpy(&player, &g_PlayerStageReset, sizeof(player));
         }
 
-        if (player->state != 2) {
+        if (PickupPlayer()->state != 2) {
             const ZunVec3 extent = {0.0f, 0.0f, 0.0f};
             const ZunVec3 low = {item.position.x - extent.x, item.position.y - extent.y, item.position.z - extent.z};
             const ZunVec3 high = {item.position.x + extent.x, item.position.y + extent.y, item.position.z + extent.z};
@@ -220,22 +224,20 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             point.minimum = low;
             point.maximum = high;
             // The x87 branches reject separation, not unordered coordinates.
-            if (!(player->collect.minimum.x > point.maximum.x ||
-                player->collect.minimum.y > point.maximum.y ||
-                player->collect.maximum.x < point.minimum.x ||
-                player->collect.maximum.y < point.minimum.y)) {
+            if (!(PickupPlayer()->collect.minimum.x > point.maximum.x ||
+                PickupPlayer()->collect.minimum.y > point.maximum.y ||
+                PickupPlayer()->collect.maximum.x < point.minimum.x ||
+                PickupPlayer()->collect.maximum.y < point.minimum.y)) {
                 const int kind = item.kind;
                 switch (kind) {
                 case 8:
-                    if (g_PlayerOptionGauge.GetRank() >= g_Il4B4D34) {
+                    if (g_PlayerOptionGauge.GetRank() >= RunState().smallPowerCost) {
                         IlAddPowerClamped(100.0f);
                         ShowNumericPopup(&item.position, 100, 0xFF40FF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                     }
-                    int neededGraze;
-                    memcpy(&neededGraze, &g_Il4B4D34, sizeof(neededGraze));
-                    if (GtAddGrazeOrPoints(neededGraze)) {
-                        reinterpret_cast<PlayerStageResetState *>(player)->RebuildOptions();
+                    if (GtAddGrazeOrPoints(RunState().smallPowerCost)) {
+                        reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();
                         ShowNumericPopup(&item.position, -1, 0xFFFFFF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                         AdjustPickupRank(12);
@@ -245,13 +247,13 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     reinterpret_cast<Iw1Item *>(&item)->CollectPoint();
                     break;
                 case 3:
-                    if (g_PlayerOptionGauge.GetRank() >= g_Il4B4D34) {
+                    if (g_PlayerOptionGauge.GetRank() >= RunState().smallPowerCost) {
                         IlAddPowerClamped(200.0f);
                         ShowNumericPopup(&item.position, 200, 0xFF40FF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                     }
-                    if (GtAddGrazeOrPoints(g_Il4B4D38)) {
-                        reinterpret_cast<PlayerStageResetState *>(player)->RebuildOptions();
+                    if (GtAddGrazeOrPoints(RunState().largePowerCost)) {
+                        reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                         ShowNumericPopup(&item.position, -1, 0xFFFFFF40u);
                         AdjustPickupRank(24);
@@ -259,17 +261,17 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     break;
                 case 2:
                 case 4: {
-                    const float playerY = player->y;
+                    const float playerY = PickupPlayer()->y;
                     int score;
                     if (!(playerY <= 128.0f) && item.state != 3) {
-                        score = ((g_Il4B4CDC / 100 % 10 - g_Il4B4CDC / 100) * 3 / 4 * ((int)playerY - 128) / 450 +
-                            (g_Il4B4CDC / 100 - g_Il4B4CDC / 100 % 10) * 3 / 4) / 10 * 10;
+                        score = ((RunState().power / 100 % 10 - RunState().power / 100) * 3 / 4 * ((int)playerY - 128) / 450 +
+                            (RunState().power / 100 - RunState().power / 100 % 10) * 3 / 4) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, -1);
                         CardInfActions::AddScore(score);
                     } else {
-                        score = (g_Il4B4CDC / 100 - g_Il4B4CDC / 100 % 10) / 10 * 10;
+                        score = (RunState().power / 100 - RunState().power / 100 % 10) / 10 * 10;
                         if (score <= 0) score = 10;
                         if (kind == 4) score *= 4;
                         ShowNumericPopup(&item.position, score, 0xFFFFFF00u);
@@ -297,30 +299,27 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.state = 0;
                 g_SoundManager.PlaySfxWithPan(0x26, item.position.x);
                 g_AnmManager->StopVmById(item.markerVm, 1);
-                player = PickupPlayer();
                 continue;
             }
             if (item.state != 4 && item.state != 3) {
-                if ((g_GdInput210 & 8) != 0 && !(player->focused.minimum.x > point.maximum.x ||
-                        player->focused.minimum.y > point.maximum.y ||
-                        player->focused.maximum.x < point.minimum.x ||
-                        player->focused.maximum.y < point.minimum.y) ||
-                    (g_GdInput210 & 8) == 0 && !(player->unfocused.minimum.x > point.maximum.x ||
-                        player->unfocused.minimum.y > point.maximum.y ||
-                        player->unfocused.maximum.x < point.minimum.x ||
-                        player->unfocused.maximum.y < point.minimum.y)) {
-                    item.homingSpeed = (float)(player->homing->speed / 3.0);
+                if ((g_GdInput210 & 8) != 0 && !(PickupPlayer()->focused.minimum.x > point.maximum.x ||
+                        PickupPlayer()->focused.minimum.y > point.maximum.y ||
+                        PickupPlayer()->focused.maximum.x < point.minimum.x ||
+                        PickupPlayer()->focused.maximum.y < point.minimum.y) ||
+                    (g_GdInput210 & 8) == 0 && !(PickupPlayer()->unfocused.minimum.x > point.maximum.x ||
+                        PickupPlayer()->unfocused.minimum.y > point.maximum.y ||
+                        PickupPlayer()->unfocused.maximum.x < point.minimum.x ||
+                        PickupPlayer()->unfocused.maximum.y < point.minimum.y)) {
+                    item.homingSpeed = (float)(PickupPlayer()->homing->speed / 3.0);
                     item.state = 4;
                 }
             }
         }
         if ((item.animation.flags & 1u) != 0) {
             item.animation.Update();
-            player = PickupPlayer();
         }
         if ((item.shadow.flags & 1u) != 0) {
             item.shadow.Update();
-            player = PickupPlayer();
         }
         const AnmId marker = item.markerVm;
         if (marker.id != 0) {
