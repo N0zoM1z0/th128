@@ -42966,3 +42966,24 @@ them all 0 modulo 4, then choose casts that add or remove that many. An explicit
   the real source.
 - `cgtrace.py` traces the objects of the last `align.py` build. Run `align.py`
   for the unit first.
+
+## Id conditions for three x87 order frontiers (2026-12-26)
+
+Computed from `valueids.gdb.py` and the target bytes; none is solved yet.
+
+- **`stage-fog-step`**: one add, `vel1 + end` in mode 17. The second numbering
+  always starts at 704, so only the expressions before the first use of `end`
+  (the timer block) count. The target needs `end` = 3 and `vel1` = 2 modulo 4;
+  they are 732 (0) and 779 (3), one id too many. Reading the value back from
+  `timer.current` adds one, a `const int &` value adds two but changes code, a
+  local reference to the timer removes two but moves the compare to `[esi+4]`.
+  The text of the exact `TransitionStep<T>::Step`, other return forms and
+  references to `vel1` do not reach it. Equal keys give the target order.
+- **`anm-vm-view-corners-mode23-linked`**: indexing the `float *` parameters as
+  the exact mode 1 does (`topLeft[0]`, no `ZunVec3 *` locals) lowers it from 10
+  to 8 differences and fixes four of the five old sites. Left: parent sums of
+  corners two and four, and `y`/`z` of corner four. The addresses of corner
+  three `y` and corner four `y` must both be 0 or 1 modulo 4, but the chained
+  assignment puts them two apart. Splitting the chain or reordering it does not
+  help. Not applied to `src/`, because many exact units link `AnmVmView.cpp`.
+- `anm-vm-view-corners-mode0-linked` has the same translation block.
