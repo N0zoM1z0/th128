@@ -109,17 +109,19 @@ inline void ResetFreezeTimer(ZunTimer &timer)
     timer.previous = -1;
 }
 
-inline void AgeFreezeTimer(ZunTimer &timer, float frames)
+inline float ScaleFrames(const float &speed, const float &frames)
+{
+    return speed * frames;
+}
+
+inline void AdvanceFreezeTimer(ZunTimer &timer, float frames)
 {
     timer.previous = timer.current;
     float *speed = timer.gameSpeed;
     if (*speed > (double)0.99f && *speed < 1.01f) {
-        timer.currentF -= frames;
+        timer.currentF += frames;
     } else {
-        const float scaled = (float)((double)*speed * (double)frames);
-        float step;
-        memcpy(&step, &scaled, sizeof(step));
-        timer.currentF -= step;
+        timer.currentF += ScaleFrames(*speed, frames);
     }
     timer.current = (int)timer.currentF;
 }
@@ -137,15 +139,46 @@ inline void CheckFreezeEnd()
     }
 }
 
+inline void InsertFreezeNodeAfter(AnmVmListNode *tail, AnmVmListNode *node)
+{
+    if (tail->next != 0) {
+        node->next = tail->next;
+        tail->next->previous = node;
+    }
+    tail->next = node;
+    node->previous = tail;
+}
+
+inline AnmId RegisterFreezeVm(AnmVm *vm)
+{
+    AnmManager *manager = g_AnmManager;
+    AnmVmListNode *node = &vm->managerNode;
+    node->vm = vm;
+    node->next = 0;
+    node->previous = 0;
+    if (manager->worldVms == 0)
+        manager->worldVms = node;
+    else
+        InsertFreezeNodeAfter(manager->worldVmsTail, node);
+    manager->worldVmsTail = node;
+    unsigned int &next = manager->nextVmId;
+    ++next;
+    const AnmId issued = {g_AnmManager->nextVmId};
+    if (issued.id == 0)
+        ++manager->nextVmId;
+    vm->id = manager->nextVmId;
+    AnmId result = {manager->nextVmId};
+    return result;
+}
+
 inline AnmVm *FindFreezeVm(AnmId id)
 {
     if (id.id != 0) {
-        AnmManager *manager = g_AnmManager;
-        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+        for (AnmVmListNode *node = g_AnmManager->worldVms; node != 0; node = node->next) {
             if (node->vm->id == id.id)
                 return node->vm;
         }
-        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+        for (AnmVmListNode *node = g_AnmManager->uiVms; node != 0; node = node->next) {
             if (node->vm->id == id.id)
                 return node->vm;
         }
@@ -190,11 +223,8 @@ int CardEffectCalcView::Update()
     }
 
     {
-        FreezeBullet *cursor = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
-        FreezeBullet *nextSlot;
-        for (int remaining = 2000; remaining != 0; cursor = nextSlot, --remaining) {
-            FreezeBullet *const bullet = cursor;
-            nextSlot = bullet + 1;
+        FreezeBullet *bullet = reinterpret_cast<FreezeBullet *>(g_CardBulletMgr->pool);
+        for (int i = 0; i < 2000; ++i, ++bullet) {
             if ((bullet->flags & 1U) == 0)
                 continue;
             const unsigned int force = (manager->flags >> 2) & 1;
@@ -204,8 +234,7 @@ int CardEffectCalcView::Update()
                     continue;
             }
 
-            const ZunVec3 *point = &bullet->position;
-            x = (int)((point->x + 192.0) / 48.0);
+            x = (int)((bullet->position.x + 192.0) / 48.0);
             y = (int)(bullet->position.y / (double)44.8f);
             if ((unsigned int)x > 7 || (unsigned int)y > 9)
                 continue;
@@ -213,42 +242,37 @@ int CardEffectCalcView::Update()
                 continue;
 
             const float freezeRadius = bullet->freezeRadius;
-            FreezeTrackedArea *area = manager->Create(point, freezeRadius, 200, 0);
+            FreezeTrackedArea *area = manager->Create(&bullet->position, freezeRadius, 200, 0);
             area->primaryVm.id = bullet->animation.CloneFreezeBulletVm().id;
             reinterpret_cast<BulletItemMini *>(bullet)->ResetTimersAndClearFlag0();
             g_SoundManager.PlaySfxWithPan(69, area->position.x);
             CheckFreezeEnd();
 
-            const CoreFloat3 *areaPos = reinterpret_cast<const CoreFloat3 *>(&area->position);
             if (bullet->freezeRadius <= 10.1f) {
-                mask->AddMask(point, g_FreezeCircle10, 21, 1);
-                area->secondaryVm = manager->worldResource->Create(23, 1, areaPos);
+                mask->AddMask(&bullet->position, g_FreezeCircle10, 21, 1);
+                EnemyWorldAnimationResource &resource = *manager->worldResource;
+                area->secondaryVm = resource.Create(23, 1, reinterpret_cast<const CoreFloat3 *>(&area->position));
                 area->counter = 1;
             } else if (bullet->freezeRadius <= 12.1f) {
-                mask->AddMask(point, g_FreezeCircle12, 25, 1);
-                unsigned int &destination = area->secondaryVm.id;
-                const unsigned int secondary = manager->worldResource->Create(23, 1, areaPos).id;
-                area->counter = 2;
-                destination = secondary;
-            } else if (bullet->freezeRadius <= 16.1f) {
-                mask->AddMask(point, g_FreezeCircle16, 33, 1);
-                unsigned int &destination = area->secondaryVm.id;
-                const unsigned int secondary = manager->worldResource->Create(23, 1, areaPos).id;
-                area->counter = 3;
-                destination = secondary;
-            } else if (bullet->freezeRadius <= 24.1f) {
-                mask->AddMask(point, g_FreezeCircle24, 49, 2);
+                mask->AddMask(&bullet->position, g_FreezeCircle12, 25, 1);
                 EnemyWorldAnimationResource &resource = *manager->worldResource;
-                unsigned int &destination = area->secondaryVm.id;
-                const unsigned int secondary = resource.Create(23, 0, areaPos).id;
+                area->secondaryVm = resource.Create(23, 1, reinterpret_cast<const CoreFloat3 *>(&area->position));
+                area->counter = 2;
+            } else if (bullet->freezeRadius <= 16.1f) {
+                mask->AddMask(&bullet->position, g_FreezeCircle16, 33, 1);
+                EnemyWorldAnimationResource &resource = *manager->worldResource;
+                area->secondaryVm = resource.Create(23, 1, reinterpret_cast<const CoreFloat3 *>(&area->position));
+                area->counter = 3;
+            } else if (bullet->freezeRadius <= 24.1f) {
+                mask->AddMask(&bullet->position, g_FreezeCircle24, 49, 2);
+                EnemyWorldAnimationResource &resource = *manager->worldResource;
+                area->secondaryVm = resource.Create(23, 0, reinterpret_cast<const CoreFloat3 *>(&area->position));
                 area->counter = 4;
-                destination = secondary;
             } else {
-                mask->AddMask(point, g_FreezeCircle32, 65, 2);
-                unsigned int &destination = area->secondaryVm.id;
-                const unsigned int secondary = manager->worldResource->Create(23, 0, areaPos).id;
+                mask->AddMask(&bullet->position, g_FreezeCircle32, 65, 2);
+                EnemyWorldAnimationResource &resource = *manager->worldResource;
+                area->secondaryVm = resource.Create(23, 0, reinterpret_cast<const CoreFloat3 *>(&area->position));
                 area->counter = 5;
-                destination = secondary;
             }
         }
     }
@@ -357,22 +381,20 @@ scanLasers:
         currentLasers->cur = cursor;
     }
 
-    const float frameStep = 1.0f;
     int survivingAreas = 0;
-    BombTrackedCell *cell = reinterpret_cast<BombTrackedGrid *>(manager)->cells;
-    for (int columns = 8; columns != 0; --columns) {
-        for (int rows = 10; rows != 0; --rows, ++cell) {
-            for (BombTrackedNode *node = cell->head; node != 0;) {
+    BombTrackedGrid *const grid = reinterpret_cast<BombTrackedGrid *>(manager);
+    for (int column = 0; column < 8; ++column) {
+        for (int row = 0; row < 10; ++row) {
+            for (BombTrackedNode *node = grid->cells[column * 10 + row].head; node != 0;) {
                 FreezeTrackedArea *area = static_cast<FreezeTrackedArea *>(node);
                 BombTrackedNode *const next = node->next;
-                AgeFreezeTimer(area->timer, frameStep);
+                AdvanceFreezeTimer(area->timer, -1.0f);
                 if (area->phaseTimer.current > 0)
-                    AgeFreezeTimer(area->phaseTimer, frameStep);
+                    AdvanceFreezeTimer(area->phaseTimer, -1.0f);
                 if (area->timer.current <= 0) {
                     if (area->kind == 0) {
-                        EnemyWorldAnimationResource *bulletResource =
-                            reinterpret_cast<EnemyWorldAnimationResource *>(g_BulletManagerMini->anm);
-                        bulletResource->Create(23, 375, reinterpret_cast<const CoreFloat3 *>(&area->position));
+                        reinterpret_cast<EnemyWorldAnimationResource *>(g_BulletManagerMini->anm)
+                            ->Create(23, 375, reinterpret_cast<const CoreFloat3 *>(&area->position));
                         reinterpret_cast<EnemyDropPosition *>(&area->position)->CreateItem(9, 0.0f, 0.0f);
                     }
                     area->Clear();
@@ -427,28 +449,7 @@ scanLasers:
             badge->position = origin;
             badgeResource->BindVmScript(badge, badgeScript);
 
-            AnmManager *anm = g_AnmManager;
-            AnmVmListNode *node = &badge->managerNode;
-            node->vm = badge;
-            node->next = 0;
-            node->previous = 0;
-            if (anm->worldVms == 0) {
-                anm->worldVms = node;
-            } else {
-                AnmVmListNode *tail = anm->worldVmsTail;
-                if (tail->next != 0) {
-                    node->next = tail->next;
-                    tail->next->previous = node;
-                }
-                tail->next = node;
-                node->previous = tail;
-            }
-            anm->worldVmsTail = node;
-            ++anm->nextVmId;
-            if (anm->nextVmId == 0)
-                ++g_AnmManager->nextVmId;
-            badge->id = anm->nextVmId;
-            const AnmId badgeId = {anm->nextVmId};
+            const AnmId badgeId = RegisterFreezeVm(badge);
             g_Supervisor.LeaveCriticalSection(9);
             *slot = badgeId;
         }
@@ -537,7 +538,7 @@ scanLasers:
         float *speed = timer.gameSpeed;
         if (*speed > (double)0.99f && *speed < 1.01f) {
             ++timer.current;
-            timer.currentF += frameStep;
+            timer.currentF += 1.0f;
             ++manager->fadeTimer;
             return 1;
         }

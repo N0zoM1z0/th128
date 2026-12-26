@@ -950,6 +950,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0042ED90,th128::LaserInfiniteTouch::Touches,278,exact,100.00,laser-infinite-touch,linked-pe cold replay exact match (278B)
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x0042FD80,th128::Ow20CurveInterval::Sample,1051,exact,100.00,laser-curve-sample,"compare-linked-function.py --unit laser-curve-sample: complete 1051 B, zero differences."
+0x004301A0,th128::Ow20CurveInterval::SampleFromPrevious,842,exact,100.00,laser-curve-sample-from-previous,"compare-linked-function.py --unit laser-curve-sample-from-previous: complete 842 B, zero differences."
+0x004304F0,th128::Ow20CurveInterval::SampleAt,118,exact,100.00,laser-curve-sample-select,"compare-linked-function.py --unit laser-curve-sample-select: complete 118 B, zero differences."
 0x00431090,th128::LaserCurveBurst::BurstStep,378,exact,100.00,laser-curve-burst-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00431210,th128::LaserCurveMotion::AngularStep,140,exact,100.00,laser-curve-angular-step,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004312A0,LaserB::MoveStep,231,exact,100.00,ow18-laser-move-step-b,Cold VC10 /GL full owner and exhaustive field replay; independently corrected widened-float epsilon payload

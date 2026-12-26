@@ -13,14 +13,18 @@
 #include "AngleMath.hpp"
 
 namespace th128 {
-static inline void SubtractPlayerTimer(ZunTimer &timer, float amount)
+static inline float ScaleFrames(const float &speed, const float &frames)
+{
+    return speed * frames;
+}
+static inline void AddPlayerTimer(ZunTimer &timer, float frames)
 {
     timer.previous = timer.current;
-    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
-        timer.currentF -= amount;
+    float *speed = timer.gameSpeed;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
+        timer.currentF += frames;
     } else {
-        const float scaled = *timer.gameSpeed * amount;
-        timer.currentF -= scaled;
+        timer.currentF += ScaleFrames(*speed, frames);
     }
     timer.current = (int)timer.currentF;
 }
@@ -195,11 +199,11 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         motion.StepPosition();
         volume.radius += volume.radiusStep;
         volume.secondaryRadius += volume.secondaryStep;
-        SubtractPlayerTimer(volume.timer, 1.0f);
+        AddPlayerTimer(volume.timer, -1.0f);
         if (volume.timer.current <= 0) volume.flags &= ~1u;
     }
     if (player->protection.current > 0) {
-        SubtractPlayerTimer(player->protection, 1.0f);
+        AddPlayerTimer(player->protection, -1.0f);
         if (player->stateTimer.current != player->stateTimer.previous && player->stateTimer.current % 3 == 0) {
             player->vms[0].secondaryColor = 0xFF0000FFu;
             player->vms[0].flags = (player->vms[0].flags & ~0x20000u) | 0x10000u;

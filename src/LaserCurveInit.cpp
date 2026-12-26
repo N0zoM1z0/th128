@@ -5,6 +5,7 @@
 #include "BulletLaunchViews.hpp"
 #include "GuiLaserWave.hpp"
 #include "ItemLaserHelpers.hpp"
+#include "Laser.hpp"
 #include "SoundManager.hpp"
 #include "UpdateTimer.hpp"
 #include <math.h>
@@ -54,6 +55,34 @@ inline void StopEmbeddedAnimation(AnmVm *vm)
     vm->currentFrame = 2;
     vm->Update();
     vm->flags = (vm->flags & ~0xC0U) | 0x20U;
+}
+
+struct CurveVector : ZunVec3 {
+    CurveVector() {}
+    CurveVector(const ZunVec3 &other) { x = other.x; y = other.y; z = other.z; }
+    CurveVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+
+inline CurveVector operator*(const ZunVec3 &vector, float scale)
+{
+    return CurveVector(vector.x * scale, vector.y * scale, vector.z * scale);
+}
+
+inline CurveVector operator*(float scale, const ZunVec3 &vector)
+{
+    return vector * scale;
+}
+
+inline CurveVector operator+(const ZunVec3 &vector, const ZunVec3 &right)
+{
+    CurveVector result(vector.x + right.x, vector.y + right.y, vector.z + right.z);
+    return result;
+}
+
+inline CurveVector operator-(const ZunVec3 &vector, const ZunVec3 &right)
+{
+    CurveVector result(vector.x - right.x, vector.y - right.y, vector.z - right.z);
+    return result;
 }
 
 inline void ScalePosition(ZunVec3 &point, float value)
@@ -309,9 +338,36 @@ int Ow20LaserTwoVm::Slot05()
 // 0x0042FD80: sample an interval independently of its neighboring samples.
 void Ow20CurveInterval::Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAngle, float time) const
 {
-    const float elapsed = time - start;
+    time -= start;
     switch (motion)
     {
+    case 0:
+        *out = origin + direction * time * speed;
+        *sampleSpeed = speed;
+        *sampleAngle = angle;
+        break;
+    case 1:
+        if (accelerationAngle < -990.0)
+        {
+            *out = origin + direction * (speed * 2.0f + time * acceleration) * (time + 1.0f) * 0.5f;
+            *sampleSpeed = time * acceleration + speed;
+            *sampleAngle = angle;
+        }
+        else
+        {
+            ZunVec3 point = origin;
+            ZunVec3 velocity, change;
+            velocity.z = 0.0f;
+            change.z = 0.0f;
+            velocity.SetPolarXY(angle, speed);
+            change.SetPolarXY(accelerationAngle, acceleration);
+            velocity += change;
+            point += velocity * time;
+            *out = point;
+            *sampleSpeed = sqrtf(velocity.x * velocity.x + velocity.y * velocity.y);
+            *sampleAngle = atan2f(velocity.y, velocity.x);
+        }
+        break;
     case 2:
     {
         ZunVec3 point = origin;
@@ -319,66 +375,19 @@ void Ow20CurveInterval::Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAn
         velocity.z = 0.0f;
         float heading = angle;
         float currentSpeed = speed;
-        const int whole = (int)elapsed;
-        for (int i = 0; i < whole; ++i)
+        const int frames = (int)time;
+        for (int i = 0; i < frames; ++i)
         {
             velocity.SetPolarXY(heading, currentSpeed);
-            heading = NormalizeAngle(heading + accelerationAngle);
+            heading = NormalizeAngle((float)((double)heading + accelerationAngle));
             currentSpeed += acceleration;
             point += velocity;
         }
         velocity.SetPolarXY(heading, currentSpeed);
-        const double elapsedWide = elapsed;
-        const float integral = (float)floor(elapsedWide);
-        const float fraction = (float)(elapsedWide - integral);
-        ScalePosition(velocity, fraction);
-        point += velocity;
+        point += (time - floorf(time)) * velocity;
         *out = point;
         *sampleSpeed = currentSpeed;
         *sampleAngle = heading;
-        break;
-    }
-    case 1:
-    {
-        if (accelerationAngle < -990.0)
-        {
-            const float twiceMeanSpeed = speed + speed + elapsed * acceleration;
-            ZunVec3 offset = direction;
-            ScalePosition(offset, twiceMeanSpeed);
-            ScalePosition(offset, (float)(elapsed + 1.0));
-            ScalePosition(offset, 0.5f);
-            offset += origin;
-            *out = offset;
-            *sampleSpeed = speed + elapsed * acceleration;
-            *sampleAngle = angle;
-        }
-        else
-        {
-            const ZunVec3 initial = origin;
-            ZunVec3 velocity, change;
-            velocity.z = change.z = 0.0f;
-            velocity.SetPolarXY(angle, speed);
-            change.SetPolarXY(accelerationAngle, acceleration);
-            velocity += change;
-            ZunVec3 offset = velocity;
-            ScalePosition(offset, elapsed);
-            offset += initial;
-            *out = offset;
-            const float magnitudeSquared = velocity.x * velocity.x + velocity.y * velocity.y;
-            *sampleSpeed = sqrtf(magnitudeSquared);
-            *sampleAngle = atan2f(velocity.y, velocity.x);
-        }
-        break;
-    }
-    case 0:
-    {
-        ZunVec3 offset = direction;
-        ScalePosition(offset, elapsed);
-        ScalePosition(offset, speed);
-        offset += origin;
-        *out = offset;
-        *sampleSpeed = speed;
-        *sampleAngle = angle;
         break;
     }
     }
@@ -391,67 +400,41 @@ void Ow20CurveInterval::SampleFromPrevious(const ZunVec3 *previous, ZunVec3 *out
 {
     switch (motion)
     {
-    case 2:
-    {
-        ZunVec3 velocity;
-        velocity.z = 0.0f;
-        velocity.SetPolarXY(previousAngle, previousSpeed);
-        const double timeWide = time;
-        const float integral = (float)floor(timeWide);
-        const float fraction = (float)(timeWide - integral);
-        ZunVec3 offset = velocity;
-        ScalePosition(offset, fraction);
-        ZunVec3 point = *previous;
-        SubtractPosition(point, offset);
-        *out = point;
-        *sampleSpeed = previousSpeed - acceleration;
-        *sampleAngle = NormalizeAngle(previousAngle - accelerationAngle);
-        velocity.SetPolarXY(*sampleAngle, *sampleSpeed);
-        const float remainder = (float)(1.0 - time + integral);
-        ScalePosition(velocity, remainder);
-        point = *out;
-        SubtractPosition(point, velocity);
-        *out = point;
+    case 0:
+        *out = *previous - direction * speed;
+        *sampleSpeed = speed;
+        *sampleAngle = angle;
         break;
-    }
     case 1:
-    {
         if (accelerationAngle < -990.0)
         {
-            const float step = previousSpeed - acceleration;
-            ZunVec3 offset = direction;
-            ScalePosition(offset, step);
-            ZunVec3 point = *previous;
-            SubtractPosition(point, offset);
-            *out = point;
+            *out = *previous - direction * (previousSpeed - acceleration);
             *sampleSpeed = speed - acceleration;
             *sampleAngle = previousAngle;
         }
         else
         {
             ZunVec3 velocity, change;
-            velocity.z = change.z = 0.0f;
+            velocity.z = 0.0f;
+            change.z = 0.0f;
             velocity.SetPolarXY(previousAngle, -previousSpeed);
             change.SetPolarXY(accelerationAngle, -acceleration);
             velocity += change;
-            ZunVec3 point = *previous;
-            point += velocity;
-            *out = point;
-            const float magnitudeSquared = velocity.x * velocity.x + velocity.y * velocity.y;
-            *sampleSpeed = sqrtf(magnitudeSquared);
+            *out = *previous + velocity;
+            *sampleSpeed = sqrtf(velocity.x * velocity.x + velocity.y * velocity.y);
             *sampleAngle = atan2f(velocity.y, velocity.x);
         }
         break;
-    }
-    case 0:
+    case 2:
     {
-        ZunVec3 offset = direction;
-        ScalePosition(offset, speed);
-        ZunVec3 point = *previous;
-        SubtractPosition(point, offset);
-        *out = point;
-        *sampleSpeed = speed;
-        *sampleAngle = angle;
+        ZunVec3 velocity;
+        velocity.z = 0.0f;
+        velocity.SetPolarXY(previousAngle, previousSpeed);
+        *out = *previous - velocity * (time - floorf(time));
+        *sampleSpeed = previousSpeed - acceleration;
+        *sampleAngle = NormalizeAngle((float)((double)previousAngle - accelerationAngle));
+        velocity.SetPolarXY(*sampleAngle, *sampleSpeed);
+        *out = *out - velocity * (1.0f - time + floorf(time));
         break;
     }
     }
@@ -477,54 +460,59 @@ inline const CurveFrameSlots *FrameSlots(const Ow20LaserTwoVm *laser)
     return *reinterpret_cast<const CurveFrameSlots *const *>(laser);
 }
 
-inline void CountDown(LfbTimer &timer)
+inline float ScaleFrames(const float &speed, const float &frames)
+{
+    return speed * frames;
+}
+
+inline void AddFrames(LfbTimer &timer, float frames)
 {
     timer.prev = timer.cur;
-    const float speed = *timer.scale;
-    if (speed > 0.99 && speed < 1.01f)
-    {
-        timer.curF = (float)(timer.curF - 1.0);
-    }
+    float *speed = timer.scale;
+    if (*speed > (double)0.99f && *speed < 1.01f)
+        timer.curF += frames;
     else
-    {
-        const float delta = (float)(speed * 1.0);
-        timer.curF -= delta;
-    }
+        timer.curF += ScaleFrames(*speed, frames);
     timer.cur = (int)timer.curF;
 }
 
 inline void CountUp(LfbTimer &timer)
 {
     timer.prev = timer.cur;
-    const float speed = *timer.scale;
-    if (speed > 0.99 && speed < 1.01f)
+    float *speed = timer.scale;
+    if (*speed > (double)0.99f && *speed < 1.01f)
     {
         ++timer.cur;
-        timer.curF = (float)(timer.curF + 1.0);
+        timer.curF += 1.0f;
     }
     else
     {
-        const float current = speed + timer.curF;
+        const float current = *speed + timer.curF;
         timer.curF = current;
         timer.cur = (int)current;
     }
 }
+
+inline bool IsOutsidePlayfield(const ZunVec3 &point, float halfWidth, float halfHeight)
+{
+    return point.x + halfWidth <= -192.0 || point.x - halfWidth >= 192.0 ||
+        point.y + halfHeight <= 0.0 || point.y - halfHeight >= 448.0;
+}
 }
 
 // 0x004304F0: pick the interval that owns time, then select the sampler.
-void SampleCurveAt(const Ow20CurveInterval *interval, float *speed, float *angle,
-    ZunVec3 *point, const ZunVec3 *previous, float previousSpeed, float previousAngle,
-    float time, int havePrevious)
+void Ow20CurveInterval::SampleAt(ZunVec3 *point, float *speed, float *angle, const ZunVec3 *previous, float previousSpeed, float previousAngle, float time, int havePrevious) const
 {
-    for (; interval != 0; interval = interval->next)
+    for (const Ow20CurveInterval *interval = this; interval != 0; interval = interval->next)
     {
-        if (!(interval->start <= time && time < interval->end))
-            continue;
-        if (havePrevious == 0)
-            interval->Sample(point, speed, angle, time);
-        else
-            interval->SampleFromPrevious(previous, point, speed, angle, previousSpeed, previousAngle, time);
-        break;
+        if (interval->start <= time && time < interval->end)
+        {
+            if (havePrevious == 0)
+                interval->Sample(point, speed, angle, time);
+            else
+                interval->SampleFromPrevious(previous, point, speed, angle, previousSpeed, previousAngle, time);
+            break;
+        }
     }
 }
 
@@ -532,123 +520,106 @@ void SampleCurveAt(const Ow20CurveInterval *interval, float *speed, float *angle
 int Ow20LaserTwoVm::Slot04()
 {
     unsigned int &active = *reinterpret_cast<unsigned int *>(pad598);
+    LaserDataInf &dispatch = reinterpret_cast<LaserDataInf &>(*this);
     int rescan;
     do
     {
-        Slot01();
+        dispatch.Slot01();
         if (active == 0)
             break;
         rescan = 0;
-        if (active & 1U) rescan = FrameSlots(this)->stepOne(this);
-        if (active & 4U) rescan += FrameSlots(this)->stepFour(this);
-        if (active & 8U) rescan += FrameSlots(this)->stepEight(this);
+        if (active & 1U) rescan += dispatch.Slot13();
+        if (active & 4U) rescan += dispatch.Slot14();
+        if (active & 8U) rescan += dispatch.Slot15();
         if (active & 0x10U)
         {
-            const int mode = *reinterpret_cast<const int *>(subs[4].unknown28 + 4);
-            FlagStep step;
-            switch (mode)
+            switch (*reinterpret_cast<const int *>(subs[4].unknown28 + 4))
             {
-            case 0: step = FrameSlots(this)->stepTen[0]; break;
-            case 1: step = FrameSlots(this)->stepTen[1]; break;
-            case 2: step = FrameSlots(this)->stepTen[2]; break;
-            default: goto afterTurn;
+            case 0: rescan += dispatch.Slot16(); break;
+            case 1: rescan += dispatch.Slot17(); break;
+            case 2: rescan += dispatch.Slot18(); break;
             }
-            rescan += step(this);
         }
-afterTurn:
-        if (active & 0x40U) rescan += FrameSlots(this)->stepForty(this);
-        if (active & 0x1000U) rescan += FrameSlots(this)->stepThousand(this);
-        if (active & 0x100U) rescan += FrameSlots(this)->stepHundred(this);
+        if (active & 0x40U) rescan += dispatch.Slot19();
+        if (active & 0x1000U) rescan += dispatch.Slot20();
+        if (active & 0x100U) rescan += dispatch.Slot23();
         if (active & 0x80000000U)
         {
-            LfbTimer &delay = subs[5].timer;
-            if (delay.cur <= 0)
+            if (subs[5].timer.cur <= 0)
             {
                 active ^= 0x80000000U;
                 ++rescan;
             }
             else
-            {
-                CountDown(delay);
-            }
+                AddFrames(subs[5].timer, -1.0f);
         }
         if (f5b4 != 0)
             --f5b4;
     } while (rescan != 0);
 
+    Ow20CurveSample *curve = samples;
     int havePrevious = 0;
-    // The standalone sampler ignores the previous sample. Start with a valid
-    // pointer rather than loading before the buffer on the first iteration.
-    const Ow20CurveSample *previous = samples;
-    Ow20CurveSample *current = samples;
-    for (int i = 0; i < state.curveParameter; ++i, ++current)
+    int i;
+    for (i = 0; i < state.curveParameter; ++i)
     {
-        Ow20CurveSample &sample = *current;
-        // Test the elapsed time before narrowing the sampler argument.
-        const double sampleTime = (double)timer3c.curF - i;
-        if (sampleTime >= 0.0f)
+        Ow20CurveSample *sample = &curve[i];
+        if (timer3c.curF - i >= 0.0f)
         {
-            SampleCurveAt(&intervals, &sample.speed, &sample.angle, &sample.position,
-                &previous->position, previous->speed, previous->angle, (float)sampleTime, havePrevious);
+            // The standalone sampler ignores the previous sample.
+            intervals.SampleAt(&sample->position, &sample->speed, &sample->angle, &sample[-1].position, sample[-1].speed, sample[-1].angle, timer3c.curF - i, havePrevious);
             havePrevious = 1;
         }
         else
         {
-            memcpy(&sample.position, &state.start, sizeof(sample.position));
-            memcpy(&sample.velocity, &scriptMotionDefaults, sizeof(sample.velocity));
-            sample.angle = state.angle;
-            sample.speed = state.speed;
+            sample->position = reinterpret_cast<const ZunVec3 &>(state.start);
+            sample->velocity = reinterpret_cast<const ZunVec3 &>(scriptMotionDefaults);
+            sample->angle = state.angle;
+            sample->speed = state.speed;
         }
-        previous = &sample;
     }
 
+    ZunVec3 center;
+    float distance;
+    int grazed;
+    Ow20CurveSample *sample = samples;
     if (timer5a0.cur <= 0 && !(active & 0x100U))
     {
-        int i;
-        for (i = 0; i < state.curveParameter; ++i)
+        for (i = 0; i < state.curveParameter; ++i, ++sample)
         {
-            ZunVec3 center;
-            center.z = 0.0f;
             center.SetPolarXY(subs[0].angle, subs[0].length);
             center += subs[0].position;
-            const ZunVec3 &p = samples[i].position;
-            const float width = subs[0].width;
-            if (p.x + width <= -192.0 || p.x - width >= 192.0 ||
-                p.y + width <= 0.0 || p.y - width >= 448.0)
-                continue;
-            break;
+            if (!IsOutsidePlayfield(sample->position, subs[0].width, subs[0].width))
+                goto visible;
         }
-        if (i >= state.curveParameter)
-            return 1;
+        return 1;
     }
     else
     {
-        CountDown(timer5a0);
+        AddFrames(timer5a0, -1.0f);
     }
 
-    float lengthSoFar = 0.0f;
-    int grazed = 0;
-    for (int i = 0; i < state.curveParameter - 1; ++i)
+visible:
+    distance = 0.0f;
+    sample = samples;
+    grazed = 0;
+    for (i = 0; i < state.curveParameter - 1; ++i, ++sample)
     {
-        const Ow20CurveSample &sample = samples[i];
-        ZunVec3 center;
-        center.z = 0.0f;
-        center.SetPolarXY(sample.angle, (float)(sample.speed * 0.5));
-        center += sample.position;
-        lengthSoFar += sample.speed;
-        if (!(lengthSoFar >= 16.0f))
-            continue;
-        const CoreFloat3 p = { center.x, center.y, center.z };
-        const float halfWidth = (float)(subs[0].width * 0.5);
-        const int result = g_EnemyFramePlayer->CollideBox(&p, sample.angle, halfWidth, sample.speed);
-        if (result == 1)
+        center.SetPolarXY(sample->angle, (float)(sample->speed * 0.5));
+        center += sample->position;
+        distance += sample->speed;
+        if (distance >= 16.0f)
         {
-            const ZunVec3 extent = { 32.0f, 32.0f, 0.0f };
-            FrameSlots(this)->cancelBox(this, &g_EnemyFramePlayer->position, &extent, 0.0f, 0, 1);
-        }
-        else if (result == 2 && !grazed && timer28.cur % 3 == 0)
-        {
-            grazed = 1;
+            const int result = g_EnemyFramePlayer->CollideBox(reinterpret_cast<const CoreFloat3 *>(&center),
+                sample->angle, (float)(subs[0].width * 0.5), sample->speed);
+            if (result == 1)
+            {
+                const ZunVec3 extent = {32.0f, 32.0f, 0.0f};
+                FrameSlots(this)->cancelBox(this, &g_EnemyFramePlayer->position, &extent, 0.0f, 0, 1);
+            }
+            else if (result == 2 && !grazed && timer28.cur % 3 == 0)
+            {
+                grazed = 1;
+            }
         }
     }
     vm1.Update();

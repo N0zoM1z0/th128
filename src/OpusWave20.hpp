@@ -61,6 +61,7 @@ struct Ow20CurveInterval {
     float angle, speed, acceleration, accelerationAngle;
 
     void Sample(ZunVec3 *out, float *sampleSpeed, float *sampleAngle, float time) const;
+    void SampleAt(ZunVec3 *point, float *speed, float *angle, const ZunVec3 *previous, float previousSpeed, float previousAngle, float time, int havePrevious) const;
     void SampleFromPrevious(const ZunVec3 *previous, ZunVec3 *out, float *sampleSpeed,
         float *sampleAngle, float previousSpeed, float previousAngle, float time) const;
 };

@@ -103,9 +103,12 @@ candidate/target bytes.
 | Unit | Bytes (cand/target) | Differ / unaligned (of) | Next useful gap |
 | --- | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | 273 / 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
-| `card-effect-manager-update` | 4540/4540 | 288 / 117 (1221) | The original compares ANM list nodes against a zeroed `EDX`; a few store orders in the laser arm. |
+| `card-effect-manager-update` | 4552/4540 | 194 / 42 (1221) | In the laser arm the original keeps zero in `EDX` through the pulse VM lookup; one shared load of `g_CardPlayerMini` after the rank-up lookup; the last timer's x87 order. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
-| `player-update-state` | 2960/2896 | 222 / 39 (725) | The original keeps `*gameSpeed * 1.0` unfolded in two timer decrements; every natural spelling so far folds it. |
+| `player-update-state` | 2976/2896 | 206 / 20 (725) | Drop `and esp,-8` (look for a callee whose alignment moves up); three `+=` operand orders. |
+| `laser-curve-update` | 1411/1411 | 64 / 9 (437) | Sizes with the pending `CollideBox` rewrite, 1458 B without it. Left: three `+=` operand orders and the argument order of the `cancelBox` call. |
+| `enemy-collision-box` | 644/644 | 5 / 1 (211) | Pending rewrite with vector operators, one `fxch` left: the original loads `delta.y` before the cosine. `enemy-collision-centered-box` and `LaserSweepOverlap` share the code. |
+| `laser-line-frame` | 1325/1330 | 72 / 34 (404) | Test the delay timer through the member as in `laser-curve-update`; `fadd` orders; `cancelBox` argument order. |
 | `item-manager-calc` | 2820/2824 | 119 / 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends" in the knowledge base. |
 | `app-win-main` | 2444/2444 | 43 unaligned (655) | Draft in progress: window fields as members of `g_GameWindow`, `new` results published from a local. Left: which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |

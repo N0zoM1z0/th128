@@ -42230,6 +42230,33 @@ cursors, `memcpy`, unions, one-pass loops and inline word helpers. The open
 question is one natural `Push` that keeps the named index out of line and
 the third row's order inside `Run`.
 
+### Loads through a member address: the value id modulo 4 (2026-12-26)
+
+This is the usual cause of a lone wrong `fld`/`fadd` or `fld`/`fmul` pair where
+one operand is `[this+N]`. Read from C2 while it compiled
+`Ow20CurveInterval::Sample` (`0x0042FD80`).
+
+- `HshBuildTable` (`0xC211F`, `0xC2961`) numbers every expression in program
+  order: an address `this+N`, the store of that address, its load, each
+  conversion, each add. After that pass a member load goes through the address
+  temporary, and its sort key is `(id * 0x4000) & 0xFFFF`.
+- So only `id % 4` counts. With 0 the member sorts after a local (`fld local;
+  fadd [this+N]`); with 1 to 3 it sorts before most locals.
+- Everything evaluated earlier in the function shifts the id by one per
+  expression. Reordering statements or copying through a local usually changes
+  nothing, because assignments are forwarded before the numbering. An extra
+  conversion does change it: `(float)((double)heading + accelerationAngle)`
+  moved a later `+= acceleration` to the target order and made the function
+  exact.
+- `.analysis/tools/valueids.gdb.py` prints each id with its opcode and source
+  line, and `keys.gdb.py` prints the operand keys. Count how many ids are
+  missing between the last correct site and the wrong one, then look for an
+  expression that adds that many.
+
+For two locals the key follows the symbol id instead. The form of an inlined
+vector operator (named result or `return V(...)`) and which side the scale is
+on (`v * s` or `s * v`) change those ids.
+
 ## `SaveReplay` needs its inline helpers (2026-12-24)
 
 `replay-save-file` (`0x00441620`) went from 2,038 B with 287 differing
@@ -42670,3 +42697,30 @@ Two more rules from the same function:
 - Equal arms are merged after register allocation. Write the call in both
   arms instead of a flag that is tested later: the extra local register pick
   shifts the EAX/ECX/EDX rotation, and only then do the tails merge.
+
+## Curve laser: vector operators, parameter order and callee effects (2026-12-26)
+
+VC10 RTM, `/GL`, `src/LaserCurveInit.cpp`.
+
+- **Vector operators return new objects.** The two samplers use
+  `operator+`, `-` and `*` that return a vector by value from a three-float
+  constructor. In-place helpers gave 296 of 318 and 218 of 261 matched
+  instructions; the operators gave 313 and 258 at once.
+- **Parameter order picks the registers.** `SampleAt` (`0x004304F0`) receives
+  `this`, `angle` and `speed` in `ECX`, `EDX` and `EBX`. Register parameters
+  leave no trace in the stack layout, so their declared position is free. Only
+  `(point, speed, angle, previous, ...)`, the order that `Sample` uses, gives
+  `EBX`; other orders pass `speed` in `EAX`.
+- **Test through the member, step through a reference.** In the delay timer,
+  `if (subs[5].timer.cur <= 0) ... else AddFrames(subs[5].timer, -1.0f);` keeps
+  the original's `cmp [cur],0` followed by a reload. Binding
+  `LfbTimer &delay = subs[5].timer;` first makes both reads share a register.
+- **Take the element inside the loop.** `Ow20CurveSample *sample = &curve[i];`
+  in the loop body gives the original's induction pointer. A second loop
+  variable `++sample` starts it at a different field.
+- **`CollideBox` (`0x0043C660`) decides its callers' frames.** With the current
+  source, the compiler moves its `and esp,-8` into the curve update. Written
+  with the same vector operators it aligns itself, the update becomes
+  1411/1411 B (428 of 437 matched), and `CollideBox` is 644/644 B with one
+  `fxch` left. That rewrite is not in the tree yet: it also moves one
+  `push edi` in `SampleAt`, which is exact with the current source.

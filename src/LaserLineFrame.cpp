@@ -12,6 +12,20 @@
 #include <math.h>
 
 namespace th128 {
+static inline float ScaleFrames(const float &speed, const float &frames)
+{
+    return speed * frames;
+}
+static inline void AdvanceDelayTimer(LfbTimer &timer, float frames)
+{
+    timer.prev = timer.cur;
+    float *speed = timer.scale;
+    if (*speed > (double)0.99f && *speed < 1.01f)
+        timer.curF += frames;
+    else
+        timer.curF += ScaleFrames(*speed, frames);
+    timer.cur = (int)timer.curF;
+}
 namespace {
 inline EnemyLaserLinePacket &LinePacket(Ow20LaserState &state)
 {
@@ -79,15 +93,7 @@ int Ow20LaserThreeVm::Slot04()
             }
             else
             {
-                delay.prev = delay.cur;
-                if (*delay.scale > (double)0.99f && *delay.scale < 1.01f)
-                    delay.curF = (float)(delay.curF - 1.0);
-                else
-                {
-                    const float delta = (float)(*delay.scale * 1.0);
-                    delay.curF -= delta;
-                }
-                delay.cur = (int)delay.curF;
+                AdvanceDelayTimer(delay, -1.0f);
             }
         }
         if (f5b4 != 0)

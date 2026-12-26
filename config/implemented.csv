@@ -1993,6 +1993,7 @@ th128::Ow10ShakeBCalc
 th128::Ow19PairCalc
 th128::Ow19PairDraw
 th128::Ow20CurveInterval::Sample
+th128::Ow20CurveInterval::SampleAt
 th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserInfinite::Slot03
 th128::Ow20LaserThreeVm::CancelInBox
@@ -2082,7 +2083,6 @@ th128::SaSfxLoadThread
 th128::SaShutdownSoundThreads
 th128::SaStartSfxThread
 th128::SaStreamObj::`scalar deleting destructor'
-th128::SampleCurveAt
 th128::SaveMotherScores
 th128::ScaleAnmRgb
 th128::SceneCalcCallback
