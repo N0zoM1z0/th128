@@ -8,6 +8,29 @@
 // and hit reaction 691B.
 // Physical views and class ownership remain provisional.
 namespace th128 {
+struct HitVector : ZunVec3 {
+    HitVector() {}
+    HitVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+inline HitVector operator*(const ZunVec3 &vector, float scale)
+{
+    return HitVector(vector.x * scale, vector.y * scale, vector.z * scale);
+}
+inline HitVector operator+(const ZunVec3 &left, const ZunVec3 &right)
+{
+    return HitVector(left.x + right.x, left.y + right.y, left.z + right.z);
+}
+inline HitVector operator-(const ZunVec3 &left, const ZunVec3 &right)
+{
+    return HitVector(left.x - right.x, left.y - right.y, left.z - right.z);
+}
+inline void RotatePoint(ZunVec3 *out, const ZunVec3 *in, float angle)
+{
+    const float sine = sinf(angle);
+    const float cosine = cosf(angle);
+    out->y = in->x * sine + in->y * cosine;
+    out->x = in->x * cosine - in->y * sine;
+}
 struct CollisionShape { unsigned char unknown00[4]; float radius; };
 
 // Axis-aligned enemy rectangle; the graze fallback replaces its bounds with
@@ -61,33 +84,18 @@ int EnemyFramePlayer::CollideCircle(const CoreFloat3 *position, float radius) {
 }
 int EnemyFramePlayer::CollideBox(const CoreFloat3 *position, float angle, float width, float length) {
     EnemyFramePlayer *player = this;
-    const float dx = player->position.x - position->x;
-    const float dy = player->position.y - position->y;
-    const float negativeAngle = -angle;
-    const float sine = (float)sin((double)negativeAngle);
-    const float cosine = (float)cos((double)negativeAngle);
-    const float rotatedY = (float)((double)cosine * dy + (double)dx * sine);
-    const float rotatedX = (float)((double)cosine * dx - (double)sine * dy);
-    const float outerX = (float)((double)player->extentX * 16.0);
-    const float outerY = (float)((double)player->extentY * 16.0);
-    const float minX = (float)((double)rotatedX - outerX);
-    const float minY = (float)((double)rotatedY - outerY);
-    const float maxX = (float)((double)rotatedX + outerX);
-    const float maxY = (float)((double)rotatedY + outerY);
-    if (minX > length) return 0;
-    const double halfWidth = (double)width * 0.5;
-    if (minY > halfWidth) return 0;
-    if (maxX < 0.0f) return 0;
-    const double negativeHalfWidth = -halfWidth;
-    if (maxY < negativeHalfWidth) return 0;
-    const float innerMinX = rotatedX - player->extentX;
-    const float innerMinY = rotatedY - player->extentY;
-    const float innerMaxX = rotatedX + player->extentX;
-    const float innerMaxY = rotatedY + player->extentY;
-    if (innerMinX > length) return 2;
-    if (innerMinY > halfWidth) return 2;
-    if (innerMaxX < 0.0f) return 2;
-    if (innerMaxY < negativeHalfWidth) return 2;
+    const ZunVec3 &half = reinterpret_cast<const ZunVec3 &>(player->extentX);
+    ZunVec3 delta;
+    delta.x = player->position.x - position->x;
+    delta.y = player->position.y - position->y;
+    ZunVec3 center;
+    RotatePoint(&center, &delta, -angle);
+    ZunVec3 minimum = center - half * 16.0f;
+    ZunVec3 maximum = center + half * 16.0f;
+    if (minimum.x > length || minimum.y > width * 0.5 || maximum.x < 0.0f || maximum.y < -width * 0.5) return 0;
+    minimum = center - half;
+    maximum = center + half;
+    if (minimum.x > length || minimum.y > width * 0.5 || maximum.x < 0.0f || maximum.y < -width * 0.5) return 2;
     if (g_EnemyFrameGui != NULL && g_EnemyFrameGui->active != 0) return 0;
     if (player->state == 2) return 0;
     if (player->state == 4) return 0;

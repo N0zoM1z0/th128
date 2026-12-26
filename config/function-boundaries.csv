@@ -1076,7 +1076,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042F100,0x0042F721,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042F100..0x0042F721 (1570 bytes) ends with ret; then padding-then-start 0x0042F730
 0x0042F730,0x0042F788,reviewed,high,LmCopyCurveNode-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,0x0042F7EF,reviewed,high,LmLaserCurve_Cleanup-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
-0x0042F7F0,0x0042FD72,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x0042F7F0..0x0042FD72 (1411 bytes) ends with ret; then padding-then-start 0x0042FD80
+0x0042F7F0,0x0042FD72,reviewed,high,laser-curve-update-boundary,start after-terminator; refs datax1; descent body 0x0042F7F0..0x0042FD72 (1411 bytes) ends with ret; then padding-then-start 0x0042FD80
 0x0042FD80,0x0043019A,reviewed,high,laser-curve-sample-boundary,start padding; refs callx6; descent body 0x0042FD80..0x0043019A (1051 bytes) ends with ret; then padding-then-start 0x004301A0
 0x004301A0,0x004304E9,reviewed,high,laser-curve-sample-from-previous-boundary,start padding; refs callx2; descent body 0x004301A0..0x004304E9 (842 bytes) ends with ret; then padding-then-start 0x004304F0
 0x004304F0,0x00430565,reviewed,high,laser-curve-sample-select-boundary,start padding; refs callx1; descent body 0x004304F0..0x00430565 (118 bytes) ends with ret; then padding-then-start 0x00430570

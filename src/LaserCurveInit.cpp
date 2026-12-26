@@ -48,12 +48,17 @@ int __fastcall ResolveCurveAnmFile(AnmVm *vm, int)
     return reinterpret_cast<const Ow20LaserTwoVm *>(vm->unknown4E4)->vmColor5BC + 0x234;
 }
 
-inline void StopEmbeddedAnimation(AnmVm *vm)
+// The initializer calls AnmVm::Update itself, twice. That is what makes the
+// compiler align its frame, and through it SampleAt's.
+inline void NotifyAnimationStop(AnmVm *vm)
 {
     if (vm->stopCallback != 0)
         vm->stopCallback(vm, 2);
     vm->currentFrame = 2;
-    vm->Update();
+}
+
+inline void MarkAnimationStopped(AnmVm *vm)
+{
     vm->flags = (vm->flags & ~0xC0U) | 0x20U;
 }
 
@@ -126,7 +131,9 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     vm0.anmFileResolver = ResolveCurveAnmFile;
     vm0.unknown4E4 = reinterpret_cast<unsigned int>(this);
     BindPreparedBulletAnimation(LaserAnimationResource(), vmType5B8 + 0x11F, &vm0);
-    StopEmbeddedAnimation(&vm0);
+    NotifyAnimationStop(&vm0);
+    vm0.Update();
+    MarkAnimationStopped(&vm0);
     const int color = state.color;
     vm0.flags = (vm0.flags & 0xE18FFFFFU) | 0x01800000U;
     AnmResource *resource = LaserAnimationResource();
@@ -135,7 +142,9 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     endpoint.unknown4CC[4] = 0x10;
     endpoint.unknown4CC[5] = 0x10;
     resource->BindVmScript(&endpoint, color + 0x38);
-    StopEmbeddedAnimation(&vm1);
+    NotifyAnimationStop(&vm1);
+    vm1.Update();
+    MarkAnimationStopped(&vm1);
     const int count = state.curveParameter;
     vm1.flags = (vm1.flags & 0xE1FFFFFFU) | 0x01000000U;
     vertices = malloc(count * 56);
@@ -221,24 +230,8 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)
     {
-        Ow20CurveSample &out = samples[i];
-        float *const speed = &out.speed;
-        const float previousSpeed = (&out)[-1].speed;
-        const float previousAngle = (&out)[-1].angle;
-        const float t = timer3c.curF - i;
-        for (const Ow20CurveInterval *interval = &intervals; interval != 0; interval = interval->next)
-        {
-            if (!(interval->start <= t && t < interval->end))
-                continue;
-            if (i == 0)
-                interval->Sample(&out.position, speed, &out.angle, t);
-            else
-            {
-                interval->SampleFromPrevious(&samples[i - 1].position, &out.position, speed,
-                    &out.angle, previousSpeed, previousAngle, t);
-            }
-            break;
-        }
+        intervals.SampleAt(&samples[i].position, &samples[i].speed, &samples[i].angle,
+            &samples[i - 1].position, samples[i - 1].speed, samples[i - 1].angle, timer3c.curF - i, i);
     }
     timer5a0.SetInt(30);
     if (state.sound >= 0)
@@ -460,6 +453,19 @@ inline const CurveFrameSlots *FrameSlots(const Ow20LaserTwoVm *laser)
     return *reinterpret_cast<const CurveFrameSlots *const *>(laser);
 }
 
+// Slot 8 of the laser vtable with its real argument types.
+struct CurveCancelSlots {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle, int, int skipProtected);
+};
+
 inline float ScaleFrames(const float &speed, const float &frames)
 {
     return speed * frames;
@@ -487,9 +493,8 @@ inline void CountUp(LfbTimer &timer)
     }
     else
     {
-        const float current = *speed + timer.curF;
-        timer.curF = current;
-        timer.cur = (int)current;
+        timer.curF += *speed;
+        timer.cur = (int)timer.curF;
     }
 }
 
@@ -501,7 +506,7 @@ inline bool IsOutsidePlayfield(const ZunVec3 &point, float halfWidth, float half
 }
 
 // 0x004304F0: pick the interval that owns time, then select the sampler.
-void Ow20CurveInterval::SampleAt(ZunVec3 *point, float *speed, float *angle, const ZunVec3 *previous, float previousSpeed, float previousAngle, float time, int havePrevious) const
+inline void Ow20CurveInterval::SampleAt(ZunVec3 *point, float *speed, float *angle, const ZunVec3 *previous, float previousSpeed, float previousAngle, float time, int havePrevious) const
 {
     for (const Ow20CurveInterval *interval = this; interval != 0; interval = interval->next)
     {
@@ -562,19 +567,18 @@ int Ow20LaserTwoVm::Slot04()
     int i;
     for (i = 0; i < state.curveParameter; ++i)
     {
-        Ow20CurveSample *sample = &curve[i];
         if (timer3c.curF - i >= 0.0f)
         {
             // The standalone sampler ignores the previous sample.
-            intervals.SampleAt(&sample->position, &sample->speed, &sample->angle, &sample[-1].position, sample[-1].speed, sample[-1].angle, timer3c.curF - i, havePrevious);
+            intervals.SampleAt(&curve[i].position, &curve[i].speed, &curve[i].angle, &curve[i - 1].position, curve[i - 1].speed, curve[i - 1].angle, timer3c.curF - i, havePrevious);
             havePrevious = 1;
         }
         else
         {
-            sample->position = reinterpret_cast<const ZunVec3 &>(state.start);
-            sample->velocity = reinterpret_cast<const ZunVec3 &>(scriptMotionDefaults);
-            sample->angle = state.angle;
-            sample->speed = state.speed;
+            curve[i].position = reinterpret_cast<const ZunVec3 &>(state.start);
+            curve[i].velocity = reinterpret_cast<const ZunVec3 &>(scriptMotionDefaults);
+            curve[i].angle = state.angle;
+            curve[i].speed = state.speed;
         }
     }
 
@@ -604,7 +608,8 @@ visible:
     grazed = 0;
     for (i = 0; i < state.curveParameter - 1; ++i, ++sample)
     {
-        center.SetPolarXY(sample->angle, (float)(sample->speed * 0.5));
+        const float half = (float)(sample->speed * 0.5);
+        center.SetPolarXY(sample->angle, half);
         center += sample->position;
         distance += sample->speed;
         if (distance >= 16.0f)
@@ -614,7 +619,7 @@ visible:
             if (result == 1)
             {
                 const ZunVec3 extent = {32.0f, 32.0f, 0.0f};
-                FrameSlots(this)->cancelBox(this, &g_EnemyFramePlayer->position, &extent, 0.0f, 0, 1);
+                reinterpret_cast<CurveCancelSlots *>(this)->CancelInBox(&g_EnemyFramePlayer->position, &extent, 0.0f, 0, 1);
             }
             else if (result == 2 && !grazed && timer28.cur % 3 == 0)
             {

@@ -106,8 +106,8 @@ candidate/target bytes.
 | `card-effect-manager-update` | 4552/4540 | 194 / 42 (1221) | In the laser arm the original keeps zero in `EDX` through the pulse VM lookup; one shared load of `g_CardPlayerMini` after the rank-up lookup; the last timer's x87 order. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2976/2896 | 206 / 20 (725) | Drop `and esp,-8` (look for a callee whose alignment moves up); three `+=` operand orders. |
-| `laser-curve-update` | 1411/1411 | 64 / 9 (437) | Sizes with the pending `CollideBox` rewrite, 1458 B without it. Left: three `+=` operand orders and the argument order of the `cancelBox` call. |
-| `enemy-collision-box` | 644/644 | 5 / 1 (211) | Pending rewrite with vector operators, one `fxch` left: the original loads `delta.y` before the cosine. `enemy-collision-centered-box` and `LaserSweepOverlap` share the code. |
+| `laser-curve-initialize` | 1565/1570 | - / 42 (416) | `and esp,-8` is right now. Left: the interval copy keeps its source in `ECX`, argument pops after two calls, and store order in the first-interval branch. |
+| `enemy-collision-box` | 644/644 | 5 / 1 (211) | One `fxch`: the original loads `delta.y` before the cosine. `enemy-collision-centered-box` and `LaserSweepOverlap` share the code. |
 | `item-manager-calc` | 2820/2824 | 119 / 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends" in the knowledge base. |
 | `app-win-main` | 2444/2444 | 43 unaligned (655) | Draft in progress: window fields as members of `g_GameWindow`, `new` results published from a local. Left: which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. |
 | `ascii-draw-entry` | 2356/2296 | 181 / - (541) | |

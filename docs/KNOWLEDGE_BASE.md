@@ -42727,12 +42727,51 @@ VC10 RTM, `/GL`, `src/LaserCurveInit.cpp`.
 - **Take the element inside the loop.** `Ow20CurveSample *sample = &curve[i];`
   in the loop body gives the original's induction pointer. A second loop
   variable `++sample` starts it at a different field.
-- **`CollideBox` (`0x0043C660`) decides its callers' frames.** With the current
-  source, the compiler moves its `and esp,-8` into the curve update. Written
-  with the same vector operators it aligns itself, the update becomes
-  1411/1411 B (428 of 437 matched), and `CollideBox` is 644/644 B with one
-  `fxch` left. That rewrite is not in the tree yet: it also moves one
-  `push edi` in `SampleAt`, which is exact with the current source.
+- **`CollideBox` (`0x0043C660`) decides its callers' frames.** See the next two
+  sections. With its vector form and the rules below, the frame update
+  (`Ow20LaserTwoVm::Slot04`, `0x0042F7F0`, 1,411 B) is exact.
+- The `+=` operand orders of the update came from three small facts: plain
+  `curve[i]` indexing in the sampling loop, `curF += *speed` in the count-up
+  timer, and one extra local (`const float half`) before the last loop's call.
+
+## A callee's use of a pointer decides the caller's stack layout (2026-12-26)
+
+VC10 RTM, `/GL` with `/GS`, read from c2.dll and confirmed on
+`Ow20LaserTwoVm::Slot04`.
+
+- Stack slots are sorted by GS class first and by `1000 * references / size`
+  second (`StkColorCmp`, `0x3F0B0`). A 12-byte vector whose address goes to
+  another function counts as a buffer and is placed next to the cookie.
+- `GSOpt` removes that class when every use is provably in bounds. For a direct
+  call it looks at how the callee uses that parameter
+  (`GSOptCheckCallUseIsSafe`, `0x148160`).
+- Reading the parameter directly (`position->x`) is safe. Binding it first
+  (`const ZunVec3 &from = reinterpret_cast<const ZunVec3 &>(*position);`)
+  counts as an escape. That one line in `CollideBox` moved `center` from
+  `[ebp-0x28]` to `[ebp-0x10]` in its caller, with no change in `CollideBox`.
+- So if only the slots of a caller differ, look at the callees that take the
+  address. `.analysis/tools/slots.gdb.py` lists every stack element with its
+  size, references and class flag (`0x4000000`).
+
+## When VC10 aligns a frame, and why a register save moves (2026-12-26)
+
+Same compiler; `CgNewDoubleAlignDecision` (`0x36510`). This replaces guessing
+with callers and contexts.
+
+- The decision uses the call graph **before inlining**, with calls in loops
+  weighted by 5. A function aligns itself when it directly calls functions that
+  own `double` locals at least twice (and those calls are not rare compared
+  with its other calls). `AnmVm::Update` is such a function.
+- An inlined helper in between hides the call: it is the helper's edge. The
+  curve initializer (`0x0042F100`) must call `Update` itself, twice.
+- If any caller is aligned, a callee that touches floats is marked as called
+  with an aligned stack. It emits no `and esp`, but the mark also switches off
+  delayed register saves (`MdmCanShrinkWrap`, `0x479B0`). `SampleAt` keeps
+  `push edi` at its entry only because the initializer is aligned.
+- The initializer contains `SampleAt` inlined (its last argument is the loop
+  index), so `SampleAt` is an `inline` function that the update still calls.
+- `.analysis/tools/aligngraph.gdb.py` prints the graph with weights and flags,
+  and `shrink.gdb.py` prints the per-function flags.
 
 ## Line laser frame update: from 365 to all 404 instructions (2026-12-26)
 
