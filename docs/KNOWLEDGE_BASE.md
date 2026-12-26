@@ -42248,6 +42248,15 @@ one operand is `[this+N]`. Read from C2 while it compiled
   conversion does change it: `(float)((double)heading + accelerationAngle)`
   moved a later `+= acceleration` to the target order and made the function
   exact.
+- C2 numbers the function twice. Addresses first seen in the first pass keep
+  that id. Address temporaries created for an inlined `operator+=` (the later
+  components of `position += step`) get ids after the last one of the first
+  pass, so the size of the **whole** function decides them, including code
+  that follows. In `Ow20LaserThreeVm::Slot04` (`0x0042BB10`) two spellings in
+  the final timer block fixed two adds 300 instructions earlier.
+- Two block-scoped vectors that share a stack slot are different symbols and
+  can have different keys. One site that loads `x` in the other order than its
+  neighbours points to a separate local, not to one variable reused.
 - `.analysis/tools/valueids.gdb.py` prints each id with its opcode and source
   line, and `keys.gdb.py` prints the operand keys. Count how many ids are
   missing between the last correct site and the wrong one, then look for an
@@ -42724,3 +42733,22 @@ VC10 RTM, `/GL`, `src/LaserCurveInit.cpp`.
   1411/1411 B (428 of 437 matched), and `CollideBox` is 644/644 B with one
   `fxch` left. That rewrite is not in the tree yet: it also moves one
   `push edi` in `SampleAt`, which is exact with the current source.
+
+## Line laser frame update: from 365 to all 404 instructions (2026-12-26)
+
+`Ow20LaserThreeVm::Slot04` (`0x0042BB10`, 1,330 B), VC10 RTM, `/GL`. What
+mattered, in the order it was found:
+
+- The delay timer is tested through the member and stepped through a reference
+  (see the curve laser section).
+- No `z = 0` in the growth branch. The original's `fldz` before the branch
+  serves the `shooterZ > 0.0f` test on the other side; the taken side drops it.
+- `length + travel > shooterZ` and `shooterZ < length + travel` differ in the
+  flag mask (`test ah,5` or `0x41`), so the target gives the written order.
+- Every field is read through the member (`subs[0].length`). A local
+  `LfbLaserSub &motion` changes which address temporaries exist.
+- The three vectors (movement step, segment end, collision sample) are separate
+  locals in their own blocks. They share one stack slot.
+- `anmFileEntry->spriteWidth` is read by the caller, before the inlined scale
+  setter; the setter takes the finished ratio.
+- The slow timer is `curF += 1.0f` and `curF += *scale; cur = (int)curF;`.

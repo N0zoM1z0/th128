@@ -27,6 +27,15 @@ static inline void AdvanceDelayTimer(LfbTimer &timer, float frames)
     timer.cur = (int)timer.curF;
 }
 namespace {
+struct LineVector : ZunVec3 {
+    LineVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+
+inline LineVector operator*(const ZunVec3 &vector, float scale)
+{
+    return LineVector(vector.x * scale, vector.y * scale, vector.z * scale);
+}
+
 inline EnemyLaserLinePacket &LinePacket(Ow20LaserState &state)
 {
     return reinterpret_cast<EnemyLaserLinePacket &>(state);
@@ -43,9 +52,8 @@ inline void ResolveCancelEffectPtr(AnmId &effect)
     AnmHelpers::ResolveVmIdPtr(&effect);
 }
 
-inline void SetLineScale(float &component, unsigned int &flags, const float &value, const float &divisor)
+inline void SetLineScale(float &component, unsigned int &flags, double ratio)
 {
-    const double ratio = (double)value / divisor;
     flags |= 8;
     component = (float)ratio;
 }
@@ -85,57 +93,50 @@ int Ow20LaserThreeVm::Slot04()
         if (active & 0x1000U) rescan += dispatch.Slot20();
         if (active & 0x80000000U)
         {
-            LfbTimer &delay = subs[5].timer;
-            if (delay.cur <= 0)
+            if (subs[5].timer.cur <= 0)
             {
                 active ^= 0x80000000U;
                 ++rescan;
             }
             else
             {
-                AdvanceDelayTimer(delay, -1.0f);
+                AdvanceDelayTimer(subs[5].timer, -1.0f);
             }
         }
         if (f5b4 != 0)
             --f5b4;
     } while (rescan != 0);
 
-    LfbLaserSub &motion = subs[0];
-    EnemyLaserLinePacket &shot = reinterpret_cast<EnemyLaserLinePacket &>(state);
-    float &travel = *reinterpret_cast<float *>(motion.unknown28);
     // Bounds and collision only observe XY. SetPolarXY leaves Z alone.
-    ZunVec3 point;
-    if (motion.length < shot.shooterY)
+    if (subs[0].length < LinePacket(state).shooterY)
     {
-        point.z = 0.0f;
-        const float nextLength = motion.length + motion.speed * g_LfbTimeScale;
-        motion.length = nextLength;
-        if (shot.shooterY < nextLength)
-            motion.length = shot.shooterY;
+        subs[0].length += subs[0].speed * g_LfbTimeScale;
+        if (subs[0].length > LinePacket(state).shooterY)
+            subs[0].length = LinePacket(state).shooterY;
     }
     else
     {
-        travel += motion.speed * g_LfbTimeScale;
-        point.x = motion.velocity.x * g_LfbTimeScale;
-        point.y = motion.velocity.y * g_LfbTimeScale;
-        point.z = motion.velocity.z * g_LfbTimeScale;
-        motion.position += point;
-        if (shot.shooterZ > 0.0f && shot.shooterZ < (double)motion.length + travel)
+        *reinterpret_cast<float *>(subs[0].unknown28) += subs[0].speed * g_LfbTimeScale;
+        ZunVec3 point;
+        point.x = subs[0].velocity.x * g_LfbTimeScale;
+        point.y = subs[0].velocity.y * g_LfbTimeScale;
+        point.z = subs[0].velocity.z * g_LfbTimeScale;
+        subs[0].position += point;
+        if (LinePacket(state).shooterZ > 0.0f && subs[0].length + *reinterpret_cast<float *>(subs[0].unknown28) > LinePacket(state).shooterZ)
         {
-            const float remaining = shot.shooterZ - travel;
-            motion.length = remaining;
-            shot.shooterY = remaining;
-            if (remaining <= 0.0f)
+            LinePacket(state).shooterY = subs[0].length = LinePacket(state).shooterZ - *reinterpret_cast<float *>(subs[0].unknown28);
+            if (subs[0].length <= 0.0f)
                 return 1;
         }
     }
 
     if (timer5a0.cur <= 0)
     {
-        point.SetPolarXY(motion.angle, motion.length);
-        point += motion.position;
-        if (PlayfieldPoint(motion.position).IsOutsidePlayfield(motion.width, motion.width) &&
-            PlayfieldPoint(point).IsOutsidePlayfield(motion.width, motion.width))
+        ZunVec3 point;
+        point.SetPolarXY(subs[0].angle, subs[0].length);
+        point += subs[0].position;
+        if (PlayfieldPoint(subs[0].position).IsOutsidePlayfield(subs[0].width, subs[0].width) &&
+            PlayfieldPoint(point).IsOutsidePlayfield(subs[0].width, subs[0].width))
             return 1;
     }
     else
@@ -143,15 +144,16 @@ int Ow20LaserThreeVm::Slot04()
         reinterpret_cast<ZunTimer &>(timer5a0).Add(-1.0f);
     }
 
-    if (motion.length > 16.0f && motion.width > 3.0f)
+    if (subs[0].length > 16.0f && subs[0].width > 3.0f)
     {
-        point.SetPolarXY(motion.angle, (float)(motion.length / 10.0));
-        point += motion.position;
-        const float hitWidth = (float)(motion.width < 32.0f
-            ? motion.width * 0.5 : motion.width - (16.0 + motion.width) * 0.5);
-        const float hitLength = (float)((motion.length * 4.0) / 5.0);
+        ZunVec3 point;
+        point.SetPolarXY(subs[0].angle, (float)(subs[0].length / 10.0));
+        point += subs[0].position;
+        const float hitWidth = (float)(subs[0].width < 32.0f
+            ? subs[0].width * 0.5 : subs[0].width - (16.0 + subs[0].width) * 0.5);
+        const float hitLength = (float)((subs[0].length * 4.0) / 5.0);
         const int collision = g_EnemyFramePlayer->CollideBox(
-            reinterpret_cast<const CoreFloat3 *>(&point), motion.angle, hitWidth, hitLength);
+            reinterpret_cast<const CoreFloat3 *>(&point), subs[0].angle, hitWidth, hitLength);
         if (collision == 1)
         {
             const ZunVec3 extent = {32.0f, 32.0f, 0.0f};
@@ -166,10 +168,10 @@ int Ow20LaserThreeVm::Slot04()
     }
 
     AnmVm &main = reinterpret_cast<AnmVm &>(vm0);
-    SetLineScale(main.scaleX, main.flags, motion.width, main.anmFileEntry->spriteWidth);
-    SetLineScale(main.scaleY, main.flags, motion.length, main.anmFileEntry->spriteHeight);
+    SetLineScale(main.scaleX, main.flags, (double)subs[0].width / reinterpret_cast<AnmVm &>(vm0).anmFileEntry->spriteWidth);
+    SetLineScale(main.scaleY, main.flags, (double)subs[0].length / reinterpret_cast<AnmVm &>(vm0).anmFileEntry->spriteHeight);
     main.Update();
-    if (travel == 0.0f)
+    if (*reinterpret_cast<float *>(subs[0].unknown28) == 0.0f)
         reinterpret_cast<AnmVm &>(vm1).Update();
     reinterpret_cast<AnmVm &>(vm2).Update();
 
@@ -177,13 +179,12 @@ int Ow20LaserThreeVm::Slot04()
     if (*timer3c.scale > (double)0.99f && *timer3c.scale < 1.01f)
     {
         ++timer3c.cur;
-        timer3c.curF = (float)(timer3c.curF + 1.0);
+        timer3c.curF += 1.0f;
     }
     else
     {
-        const float current = *timer3c.scale + timer3c.curF;
-        timer3c.curF = current;
-        timer3c.cur = (int)current;
+        timer3c.curF += *timer3c.scale;
+        timer3c.cur = (int)timer3c.curF;
     }
     return 0;
 }
