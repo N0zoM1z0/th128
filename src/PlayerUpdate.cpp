@@ -31,14 +31,26 @@ static inline void AddPlayerTimer(ZunTimer &timer, float frames)
 static inline void AdvancePlayerTimer(ZunTimer &timer)
 {
     timer.previous = timer.current;
-    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f) {
+    float *speed = timer.gameSpeed;
+    if (*speed > (double)0.99f && *speed < 1.01f) {
         ++timer.current;
-        timer.currentF = timer.currentF + 1.0f;
+        timer.currentF += 1.0f;
     } else {
-        const float time = timer.currentF + *timer.gameSpeed;
+        const float time = *speed + timer.currentF;
         timer.currentF = time;
         timer.current = (int)time;
     }
+}
+static __forceinline void AdvanceMotion(CoreMotionState &motion)
+{
+    if ((motion.flags & 1u) == 0) {
+        reinterpret_cast<CoreFloat2 *>(&motion.vel)->FromPolar(motion.angle, motion.speed * g_TimeScale);
+        motion.vel.z = 0.0f;
+    } else {
+        motion.radius += motion.radiusVel * g_TimeScale;
+        motion.angle = NormalizeAngle(NormalizeAngle(motion.speed * g_TimeScale + motion.angle));
+    }
+    motion.StepPosition();
 }
 struct PlayerVector : ZunVec3 {
     PlayerVector(float px, float py, float pz) { x = px; y = py; z = pz; }
@@ -51,9 +63,9 @@ static inline PlayerVector PlayerAdd(const ZunVec3 &a, const ZunVec3 &b)
 {
     return PlayerVector(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-static inline PlayerVector PlayerScale(const ZunVec3 &a, double scale)
+static inline PlayerVector PlayerScale(const ZunVec3 &a, float scale)
 {
-    return PlayerVector((float)(a.x * scale), (float)(a.y * scale), (float)(a.z * scale));
+    return PlayerVector(a.x * scale, a.y * scale, a.z * scale);
 }
 static inline void StopPlayerQueuedSound(int id)
 {
@@ -188,15 +200,7 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
     for (int i = 0; i < 2000; ++i, ++cursor) {
         PlayerUpdateVolume &volume = *cursor;
         if ((volume.flags & 1u) == 0) continue;
-        CoreMotionState &motion = volume.motion;
-        if ((motion.flags & 1u) == 0) {
-            reinterpret_cast<CoreFloat2 *>(&motion.vel)->FromPolar(motion.angle, motion.speed * g_TimeScale);
-            motion.vel.z = 0.0f;
-        } else {
-            motion.radius += motion.radiusVel * g_TimeScale;
-            motion.angle = NormalizeAngle(NormalizeAngle(motion.speed * g_TimeScale + motion.angle));
-        }
-        motion.StepPosition();
+        AdvanceMotion(volume.motion);
         volume.radius += volume.radiusStep;
         volume.secondaryRadius += volume.secondaryStep;
         AddPlayerTimer(volume.timer, -1.0f);
@@ -215,14 +219,15 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         player->vms[0].flags = (player->vms[0].flags & ~0x20000u) | 0x10000u;
     } else player->vms[0].flags &= ~0x30000u;
     player->vms[0].Update();
-    if (player->vms[1].resource != 0)
-        Zc8AnmSetSprite(reinterpret_cast<Zc8AnmVm *>(&player->vms[1]),
-            reinterpret_cast<Zc8AnmLoaded *>(player->vms[1].resource), player->vms[0].anmFileIndex + 79);
+    AnmVm &overlay = player->vms[1];
+    if (overlay.resource != 0)
+        Zc8AnmSetSprite(reinterpret_cast<Zc8AnmVm *>(&overlay),
+            reinterpret_cast<Zc8AnmLoaded *>(overlay.resource), player->vms[0].anmFileIndex + 79);
 
     player->primaryMin = PlayerSubtract(player->position, player->primaryExtent);
     player->primaryMax = PlayerAdd(player->position, player->primaryExtent);
-    player->halfSecondaryMin = PlayerSubtract(player->position, PlayerScale(player->secondaryExtent, 0.5));
-    player->halfSecondaryMax = PlayerAdd(player->position, PlayerScale(player->secondaryExtent, 0.5));
+    player->halfSecondaryMin = PlayerSubtract(player->position, PlayerScale(player->secondaryExtent, 0.5f));
+    player->halfSecondaryMax = PlayerAdd(player->position, PlayerScale(player->secondaryExtent, 0.5f));
     player->tertiaryMin = PlayerSubtract(player->position, player->tertiaryExtent);
     player->tertiaryMax = PlayerAdd(player->position, player->tertiaryExtent);
     player->secondaryMin = PlayerSubtract(player->position, player->secondaryExtent);
@@ -230,13 +235,14 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
     AdvancePlayerTimer(player->stateTimer);
     AdvancePlayerTimer(player->aliveTimer);
 
+    PlayerUpdateStage *const stage = g_PlayerUpdateStage;
     if (g_PlayerUpdateGui->dialog == 0) {
-        if (g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running != 0 && player->stateTimer.current % 60 == 0) {
+        if (stage != 0 && stage->running != 0 && player->stateTimer.current % 60 == 0) {
             ++g_PlayerUpdateGame.f70;
             if (g_PlayerUpdateGame.f70 > 1024) g_PlayerUpdateGame.f70 = 1024;
             else if (g_PlayerUpdateGame.f70 < -1024) g_PlayerUpdateGame.f70 = -1024;
         }
-        if (g_PlayerUpdateGui->dialog == 0 && g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running != 0 &&
+        if (g_PlayerUpdateGui->dialog == 0 && stage != 0 && stage->running != 0 &&
             (g_PlayerUpdateGui->flags & 8u) == 0) {
             UpdatePlayerActiveSystem(player);
             UpdatePlayerSharedSystem(player);

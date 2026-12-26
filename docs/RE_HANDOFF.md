@@ -105,7 +105,7 @@ candidate/target bytes.
 | `ecl-run-main` | 7453/7453 | 273 / 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
 | `card-effect-manager-update` | 4552/4540 | 194 / 42 (1221) | In the laser arm the original keeps zero in `EDX` through the pulse VM lookup; one shared load of `g_CardPlayerMini` after the rank-up lookup; the last timer's x87 order. |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
-| `player-update-state` | 2976/2896 | 206 / 20 (725) | Drop `and esp,-8` (look for a callee whose alignment moves up); three `+=` operand orders. |
+| `player-update-state` | 2896/2896 | - / 11 (725) | Frame and all but two x87 orders are right. The original calls `SoundManager::StopSfx` without a receiver register at the first two sites and has it inlined at the last two; with the module at its exact profile (no `/Ob1`) the candidate inlines all four. Then `mov eax,1` at the first `return 1`. |
 | `laser-curve-initialize` | 1565/1570 | - / 42 (416) | `and esp,-8` is right now. Left: the interval copy keeps its source in `ECX`, argument pops after two calls, and store order in the first-interval branch. |
 | `enemy-collision-box` | 644/644 | 5 / 1 (211) | One `fxch`: the original loads `delta.y` before the cosine. `enemy-collision-centered-box` and `LaserSweepOverlap` share the code. |
 | `item-manager-calc` | 2820/2824 | 119 / 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends" in the knowledge base. |

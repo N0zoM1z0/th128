@@ -42770,6 +42770,11 @@ with callers and contexts.
   `push edi` at its entry only because the initializer is aligned.
 - The initializer contains `SampleAt` inlined (its last argument is the loop
   index), so `SampleAt` is an `inline` function that the update still calls.
+- Second case: `UpdatePlayerState` (`0x0043B680`). It had `and esp,-8` for two
+  reasons, both visible in the graph. An inlined `PlayerScale(..., double
+  scale)` gave it `double` locals of its own; the parameter is a `float`. And
+  `StepPosition` was called directly inside the volume loop (weight 5); it
+  belongs to an inlined motion step. The size became 2,896/2,896 B.
 - `.analysis/tools/aligngraph.gdb.py` prints the graph with weights and flags,
   and `shrink.gdb.py` prints the per-function flags.
 
