@@ -210,6 +210,43 @@ __forceinline bool BulletOverlapsFreezeArea(FreezeTrackedAreaManager *manager,
 
 } // namespace
 
+__forceinline FreezeTrackedArea *FindAreaAlongLaser(FreezeTrackedAreaManager *manager, const FreezeLaser *laser,
+    FreezeSweepPoint &sample)
+{
+    int x, y;
+    FreezeSweepPoint delta;
+    sample.SetPolar(laser->angle, laser->length);
+    sample.z = 0.0f;
+    sample.x += laser->position.x;
+    sample.y += laser->position.y;
+    float distance = 0.0f;
+    delta.SetPolar(laser->angle, 32.0f);
+    delta.z = 0.0f;
+
+    if (0.0 < laser->length) do {
+        x = (int)((sample.x + 192.0) / 48.0);
+        y = (int)(sample.y / (double)44.8f);
+        if ((unsigned int)x > 7 || y < 0 || y >= 10)
+            return 0;
+
+        FreezeTrackedArea *area;
+        if ((area = FindFreezeCellOverlap(manager, x, y, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x - 1, y - 1, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x, y - 1, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x + 1, y - 1, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x - 1, y, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x + 1, y, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x - 1, y + 1, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x, y + 1, &sample, 12.0f)) != 0 ||
+            (area = FindFreezeCellOverlap(manager, x + 1, y + 1, &sample, 12.0f)) != 0) {
+            return area;
+        }
+        sample += delta;
+        distance += 32.0f;
+    } while (distance < laser->length);
+    return 0;
+}
+
 int CardEffectCalcView::Update()
 {
     FreezeUpdateView *manager = reinterpret_cast<FreezeUpdateView *>(this);
@@ -285,93 +322,67 @@ scanLasers:
     while (cursor != 0) {
         FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(cursor);
         if (laser->freezeExclusion == 0) {
-            FreezeSweepPoint sample, delta;
-            sample.SetPolar(laser->angle, laser->length);
-            sample.z = 0.0f;
-            sample.x += laser->position.x;
-            sample.y += laser->position.y;
-            float distance = 0.0f;
-            delta.SetPolar(laser->angle, 32.0f);
-            delta.z = 0.0f;
-
-            if (0.0 < laser->length) do {
-                x = (int)((sample.x + 192.0) / 48.0);
-                y = (int)(sample.y / (double)44.8f);
-                if ((unsigned int)x > 7 || y < 0 || y >= 10)
-                    break;
-
-                FreezeTrackedArea *area;
-                if ((area = FindFreezeCellOverlap(manager, x, y, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x - 1, y - 1, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x, y - 1, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x + 1, y - 1, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x - 1, y, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x + 1, y, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x - 1, y + 1, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x, y + 1, &sample, 12.0f)) != 0 ||
-                    (area = FindFreezeCellOverlap(manager, x + 1, y + 1, &sample, 12.0f)) != 0) {
-                    g_SoundManager.PlaySfxWithPan(28, sample.x);
-                    if (area->kind == 0) {
-                        ResetFreezeTimer(area->timer);
-                        switch (area->counter) {
-                        case 1: mask->ClearMask(&area->position, g_FreezeCircle10, 21, 1); break;
-                        case 2: mask->ClearMask(&area->position, g_FreezeCircle12, 25, 1); break;
-                        case 3: mask->ClearMask(&area->position, g_FreezeCircle16, 33, 1); break;
-                        case 4: mask->ClearMask(&area->position, g_FreezeCircle24, 49, 2); break;
-                        case 5: mask->ClearMask(&area->position, g_FreezeCircle32, 65, 2); break;
-                        }
-                        const ZunVec3 &playerPos = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position;
-                        const double dy = (double)playerPos.y - area->position.y;
-                        const double dx = (double)playerPos.x - area->position.x;
-                        const float distanceSquared = (float)(dx * dx + dy * dy);
-                        if (distanceSquared >= 1024.0f) {
-                            EnemyShooter shooter;
-                            memset(&shooter, 0, sizeof(shooter));
-                            shooter.field374 = -1;
-                            shooter.type = 0;
-                            shooter.color = 12;
-                            memcpy(&shooter.position, &area->position, sizeof(shooter.position));
-                            const float signedRandom = Ow16RandSigned();
-                            shooter.ways = 1;
-                            shooter.layers = 1;
-                            shooter.commands[0].operand[0] = 1;
-                            shooter.commands[0].type = 2;
-                            shooter.commands[1].asyncFlag = 0;
-                            shooter.commands[1].operand[0] = 60;
-                            shooter.commands[1].type = 4;
-                            shooter.angle1 = (float)(signedRandom * (double)3.1415927f);
-                            shooter.speed1 = 2.0f;
-                            shooter.commands[1].r = -1.0f / 60.0f;
-                            shooter.commands[1].s = -999.0f;
-                            ShootEnemyVolley(&shooter);
-                        }
-                    } else {
-                        if (pulses[0].timer.current < 40)
-                            break;
-                        ResetFreezeTimer(area->timer);
-                        AnmVm *vm = FindFreezeVm(pulses[0].vmId);
-                        if (vm != 0) {
-                            if (vm->stopCallback != 0)
-                                vm->stopCallback(vm, 1);
-                            vm->currentFrame = 1;
-                            if (vm->childNode.previous == 0) {
-                                for (AnmVmListNode *node = vm->childNode.next; node != 0; node = node->next) {
-                                    AnmVm *child = node->vm;
-                                    if (child->stopCallback != 0)
-                                        child->stopCallback(child, 1);
-                                    child->currentFrame = 1;
-                                }
+            FreezeSweepPoint sample;
+            FreezeTrackedArea *const area = FindAreaAlongLaser(manager, laser, sample);
+            if (area != 0) {
+                g_SoundManager.PlaySfxWithPan(28, sample.x);
+                if (area->kind == 0) {
+                    ResetFreezeTimer(area->timer);
+                    switch (area->counter) {
+                    case 1: mask->ClearMask(&area->position, g_FreezeCircle10, 21, 1); break;
+                    case 2: mask->ClearMask(&area->position, g_FreezeCircle12, 25, 1); break;
+                    case 3: mask->ClearMask(&area->position, g_FreezeCircle16, 33, 1); break;
+                    case 4: mask->ClearMask(&area->position, g_FreezeCircle24, 49, 2); break;
+                    case 5: mask->ClearMask(&area->position, g_FreezeCircle32, 65, 2); break;
+                    }
+                    const ZunVec3 &playerPos = reinterpret_cast<PlayerUpdateState *>(g_CardPlayerMini)->position;
+                    const double dy = (double)playerPos.y - area->position.y;
+                    const double dx = (double)playerPos.x - area->position.x;
+                    const float distanceSquared = (float)(dx * dx + dy * dy);
+                    if (distanceSquared >= 1024.0f) {
+                        EnemyShooter shooter;
+                        memset(&shooter, 0, sizeof(shooter));
+                        shooter.field374 = -1;
+                        shooter.type = 0;
+                        shooter.color = 12;
+                        memcpy(&shooter.position, &area->position, sizeof(shooter.position));
+                        const float signedRandom = Ow16RandSigned();
+                        shooter.ways = 1;
+                        shooter.layers = 1;
+                        shooter.commands[0].operand[0] = 1;
+                        shooter.commands[0].type = 2;
+                        shooter.commands[1].asyncFlag = 0;
+                        shooter.commands[1].operand[0] = 60;
+                        shooter.commands[1].type = 4;
+                        shooter.angle1 = (float)(signedRandom * (double)3.1415927f);
+                        shooter.speed1 = 2.0f;
+                        shooter.commands[1].r = -1.0f / 60.0f;
+                        shooter.commands[1].s = -999.0f;
+                        ShootEnemyVolley(&shooter);
+                    }
+                } else {
+                    if (pulses[0].timer.current < 40)
+                        goto nextLaser;
+                    ResetFreezeTimer(area->timer);
+                    AnmVm *vm = FindFreezeVm(pulses[0].vmId);
+                    if (vm != 0) {
+                        if (vm->stopCallback != 0)
+                            vm->stopCallback(vm, 1);
+                        vm->currentFrame = 1;
+                        if (vm->childNode.previous == 0) {
+                            for (AnmVmListNode *node = vm->childNode.next; node != 0; node = node->next) {
+                                AnmVm *child = node->vm;
+                                if (child->stopCallback != 0)
+                                    child->stopCallback(child, 1);
+                                child->currentFrame = 1;
                             }
                         }
                     }
-                    area->Clear();
-                    break;
                 }
-
-                sample += delta;
-                distance += 32.0f;
-            } while (distance < laser->length);
+                area->Clear();
+            }
         }
+    nextLaser:
         // The handlers can change the published list cursor.
         CardLaserMgrMini *currentLasers = g_CardLaserMgr;
         CardLaserNode *current = currentLasers->cur;

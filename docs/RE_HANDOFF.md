@@ -103,7 +103,7 @@ candidate/target bytes.
 | Unit | Bytes (cand/target) | Differ / unaligned (of) | Next useful gap |
 | --- | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | 273 / 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
-| `card-effect-manager-update` | 4548/4540 | 184 / 34 (1221) | 13 places left. In the laser arm the original keeps zero in `EDX` through the pulse VM lookup and does not pad the sampling loop. A plain `while (distance < laser->length)` fixes the zero but hoists the length out of the loop, which the original does not do. Then one block order in the rank-up lookup. |
+| `card-effect-manager-update` | 4548/4540 | - / 14 (1221) | Three places left: the laser sampling loop is padded and tests `y < 0` with `jl` instead of `js`; one block order in the rank-up lookup (the original keeps the "found" path behind the later `flags \|= 8` arm). |
 | `pause-result-stage-clear` | 2976/2976 | 4 / 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2896/2896 | - / 11 (725) | Frame and all but two x87 orders are right. The original calls `SoundManager::StopSfx` without a receiver register at the first two sites and has it inlined at the last two; with the module at its exact profile (no `/Ob1`) the candidate inlines all four. Then `mov eax,1` at the first `return 1`. |
 | `laser-curve-initialize` | 1565/1570 | - / 42 (416) | `and esp,-8` is right now. Left: the interval copy keeps its source in `ECX`, argument pops after two calls, and store order in the first-interval branch. |

@@ -42818,3 +42818,10 @@ placed:
 
 Keep the "found" branch first. With the test inverted the registers stay right
 but the blocks change places.
+
+The laser arm of the same function had about ten wrong registers: zero sat in
+`ECX` instead of `EDX` through a long branch. No spelling of that branch helped.
+The cause was the structure around it. The search along the laser is an inlined
+function that returns the hit area (`FindAreaAlongLaser`), and the branch runs
+after it, not inside the loop. In the target the branch lies behind the loop's
+closing `jmp`, which is the sign to look for.
