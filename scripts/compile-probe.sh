@@ -46,15 +46,24 @@ fi
 
 mkdir -p "$(dirname -- "$output_path")"
 wine_env=(env WINEARCH=win32 WINEPREFIX="$wine_prefix" WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml=)
-source_win=$("${wine_env[@]}" winepath -w "$(realpath "$source_path")" | tr -d '\r')
-output_win=$("${wine_env[@]}" winepath -w "$(realpath -m "$output_path")" | tr -d '\r')
+# A prefix that maps Z: to the root needs no winepath process per path.
+z_is_root=$([[ $(realpath "$wine_prefix/dosdevices/z:" 2>/dev/null) == / ]] && echo 1 || echo 0)
+windows_path() {
+  if [[ $z_is_root == 1 && $1 != "$(realpath "$wine_prefix")"/* ]]; then
+    printf 'Z:%s' "${1//\//\\}"
+  else
+    "${wine_env[@]}" winepath -w "$1" | tr -d '\r'
+  fi
+}
+source_win=$(windows_path "$(realpath "$source_path")")
+output_win=$(windows_path "$(realpath -m "$output_path")")
 pdb_path="${output_path%.*}.pdb"
-pdb_win=$("${wine_env[@]}" winepath -w "$(realpath -m "$pdb_path")" | tr -d '\r')
-vc_bin_win=$("${wine_env[@]}" winepath -w "$msvc_root/VC/bin" | tr -d '\r')
-vc_include=$("${wine_env[@]}" winepath -w "$msvc_root/VC/include" | tr -d '\r')
-sdk_include=$("${wine_env[@]}" winepath -w "$msvc_root/Microsoft SDKs/Windows/v7.0A/Include" | tr -d '\r')
-vc_lib=$("${wine_env[@]}" winepath -w "$msvc_root/VC/lib" | tr -d '\r')
-sdk_lib=$("${wine_env[@]}" winepath -w "$msvc_root/Microsoft SDKs/Windows/v7.0A/Lib" | tr -d '\r')
+pdb_win=$(windows_path "$(realpath -m "$pdb_path")")
+vc_bin_win=$(windows_path "$(realpath "$msvc_root/VC/bin")")
+vc_include=$(windows_path "$(realpath "$msvc_root/VC/include")")
+sdk_include=$(windows_path "$(realpath "$msvc_root/Microsoft SDKs/Windows/v7.0A/Include")")
+vc_lib=$(windows_path "$(realpath "$msvc_root/VC/lib")")
+sdk_lib=$(windows_path "$(realpath "$msvc_root/Microsoft SDKs/Windows/v7.0A/Lib")")
 
 WINEPATH="$vc_bin_win${WINEPATH:+;$WINEPATH}" \
 INCLUDE="$vc_include;$sdk_include" \

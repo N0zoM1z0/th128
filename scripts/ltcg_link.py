@@ -88,6 +88,10 @@ def tool_environment() -> tuple[Path, dict[str, str]]:
 
 
 def windows_path(path: Path, environment: dict[str, str]) -> str:
+    # A prefix that maps Z: to the root needs no winepath process per path.
+    drives = Path(environment["WINEPREFIX"]) / "dosdevices"
+    if os.path.realpath(drives / "z:") == "/" and not path.resolve().is_relative_to(drives.parent):
+        return "Z:" + str(path.resolve()).replace("/", "\\")
     converted = run(["winepath", "-w", str(path.resolve())], environment=environment)
     if converted.returncode != 0:
         raise ValueError(f"winepath failed for {path}: {converted.stdout.strip()}")
