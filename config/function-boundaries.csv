@@ -1058,7 +1058,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042C050,0x0042C16C,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C050..0x0042C16C (285 bytes) ends with ret; then padding-then-start 0x0042C170
 0x0042C170,0x0042C172,reviewed,high,LmRet0_42C170-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042C180,0x0042C86C,reviewed,high,laser-line-cancel-box-boundary,"Complete 1773-byte span, including the alignment filler; incoming line vtable slot 8 at 0x004A2C3C, no external interior entry and no owned dispatch table."
-0x0042C870,0x0042CD86,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042C870..0x0042CD86 (1303 bytes) ends with ret; then padding-then-start 0x0042CD90
+0x0042C870,0x0042CD86,reviewed,high,laser-line-count-in-box-boundary,start padding; refs datax1; descent body 0x0042C870..0x0042CD86 (1303 bytes) ends with ret; then padding-then-start 0x0042CD90
 0x0042CD90,0x0042D308,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042CD90..0x0042D308 (1401 bytes) ends with jmp; then padding-then-start 0x0042D310
 0x0042D310,0x0042D427,reviewed,high,laser-line-erase-boundary,target-exact
 0x0042D430,0x0042D545,reviewed,high,laser-line-touch-boundary,target-exact
@@ -1067,7 +1067,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0042DAD0,0x0042DB88,reviewed,high,laser-infinite-draw-boundary,Complete 185B owner; address taken only by the LaserInfiniteInf vtable
 0x0042DB90,0x0042DB92,reviewed,high,LmRet0_42DB90-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x0042DBA0,0x0042E1FF,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042DBA0..0x0042E1FF (1632 bytes) ends with jmp; then adjacent-start 0x0042E200; 4 filler hole(s)
-0x0042E200,0x0042E66E,reviewed,high,bdesc-exact,start after-terminator; refs datax1; descent body 0x0042E200..0x0042E66E (1135 bytes) ends with ret; then padding-then-start 0x0042E670; 1 filler hole(s)
+0x0042E200,0x0042E66E,reviewed,high,laser-infinite-count-in-box-boundary,start after-terminator; refs datax1; descent body 0x0042E200..0x0042E66E (1135 bytes) ends with ret; then padding-then-start 0x0042E670; 1 filler hole(s)
 0x0042E670,0x0042EBF5,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042E670..0x0042EBF5 (1414 bytes) ends with jmp; then padding-then-start 0x0042EC00
 0x0042EC00,0x0042ED81,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x0042EC00..0x0042ED81 (386 bytes) ends with ret; then padding-then-start 0x0042ED90
 0x0042ED90,0x0042EEA5,reviewed,high,laser-infinite-touch-boundary,target-exact

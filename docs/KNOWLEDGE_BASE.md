@@ -43126,8 +43126,8 @@ projected-fog sprites. Units link in `AnmDrawFamily` and `AnmDrawLeafFamily`.
 
 ## Float compares, ranges and the stack slot order (2026-12-27)
 
-VC10 RTM, `/GL`. Found while aligning the laser counters (`0x00431800`,
-`0x0042D230`, `0x0042E200`), which are still frontiers.
+VC10 RTM, `/GL`. Found while closing the laser counters `0x0042C870` and
+`0x0042E200`; the curve counter `0x00431800` is still a frontier.
 
 - `x >= C` emits `fld C; fcomp x; test ah,0x41; jp`. `C <= x` emits
   `fld x; fcomp C; test ah,1; jne`. A constant written on the left is swapped.
@@ -43145,3 +43145,22 @@ VC10 RTM, `/GL`. Found while aligning the laser counters (`0x00431800`,
   `1000 * references / size` change places when an unrelated scalar is added or
   removed. The input comes ordered by size, references and symbol. The slot
   order therefore also gives the number and the use counts of the scalars.
+  Among equal elements, the one whose last reference comes first leads
+  (`0x4F710`). Two locals that share a slot are added up but keep the later
+  place. This separates "one reused vector" from "two vectors in one slot".
+- **In-place rotation.** `boxPoint = delta;` followed by a rotation of
+  `boxPoint` keeps the rotated `x` in its own scalar slot and `y` in
+  `boxPoint.y`. With separate input and output C2 forwards `x` to its use, and
+  no other spelling keeps it.
+- **Order of local float operands.** The larger symbol id is loaded first, and
+  ids follow the first reference, not the declaration. A vector that is cleared
+  before it is assigned therefore changes the operand order in a later loop.
+- **An undefined or never written global in the probe changes code.** With
+  `g_FreezeEnemyMgr` defined but never assigned, all three counters were 11 to
+  18 bytes short: C2 treats its value as fixed. Assign in the probe every
+  global that the original assigns elsewhere.
+
+Open point for `0x00431800` (63 of 226 differ): the original keeps
+`g_FreezeEnemyMgr` in `EBX` and reloads `g_AnmManager` at each list walk; ours
+does the opposite. One more use of `g_FreezeEnemyMgr` in the loop flips it. About
+700 other spellings do not.
