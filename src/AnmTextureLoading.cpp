@@ -71,9 +71,9 @@ inline int __stdcall NormalizeTextureFormat(int format)
     {
         D3DFORMAT value = g_AnmTextureFormats[format];
         if (value == D3DFMT_A8R8G8B8 || value == D3DFMT_UNKNOWN)
-            return 5;
-        if (value == D3DFMT_R8G8B8)
-            return 3;
+            format = 5;
+        else if (value == D3DFMT_R8G8B8)
+            format = 3;
     }
     return format;
 }
@@ -137,23 +137,16 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     surface->GetDesc(&desc);
     D3DLOCKED_RECT locked;
     surface->LockRect(&locked, 0, 0);
-    struct NeighborColorSum
-    {
-        unsigned int sums[3];
-        unsigned int count;
-    };
-    unsigned int x, y;
-    unsigned int packedY;
     switch (desc.Format)
     {
     case D3DFMT_UNKNOWN:
     case D3DFMT_A8R8G8B8:
     {
-        for (y = 0; y < desc.Height; ++y)
+        for (unsigned int y = 0; y < desc.Height; ++y)
         {
             TextureColor8888 *pixel = reinterpret_cast<TextureColor8888 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++pixel, ++x)
+            for (unsigned int x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -186,11 +179,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A1R5G5B5:
     {
-        for (y = 0; y < desc.Height; ++y)
+        for (unsigned int y = 0; y < desc.Height; ++y)
         {
             TextureColor1555 *pixel = reinterpret_cast<TextureColor1555 *>(
                 static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
-            for (x = 0; x < desc.Width; ++pixel, ++x)
+            for (unsigned int x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -225,11 +218,11 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A4R4G4B4:
     {
-        for (packedY = 0; packedY < desc.Height; ++packedY)
+        for (unsigned int y = 0; y < desc.Height; ++y)
         {
             TextureColor4444 *pixel = reinterpret_cast<TextureColor4444 *>(
-                static_cast<unsigned char *>(locked.pBits) + packedY * locked.Pitch);
-            for (x = 0; x < desc.Width; ++pixel, ++x)
+                static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
+            for (unsigned int x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
@@ -242,10 +235,10 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
                     if (x < desc.Width - 1)
                         AnmHelpers::AccumulateTextureColor4444(sums,
                             reinterpret_cast<const unsigned short *>(pixel + 1), &count);
-                    if (packedY > 0)
+                    if (y > 0)
                         AnmHelpers::AccumulateTextureColor4444(sums,
                             reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &count);
-                    if (packedY < desc.Height - 1)
+                    if (y < desc.Height - 1)
                         AnmHelpers::AccumulateTextureColor4444(sums,
                             reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &count);
                     if (count > 1)
@@ -264,36 +257,36 @@ void __stdcall AnmHelpers::FillTransparentTextureColors(AnmTextureEntry *entry)
     }
     case D3DFMT_A8R3G3B2:
     {
-        for (packedY = 0; packedY < desc.Height; ++packedY)
+        for (unsigned int y = 0; y < desc.Height; ++y)
         {
             TextureColor8332 *pixel = reinterpret_cast<TextureColor8332 *>(
-                static_cast<unsigned char *>(locked.pBits) + packedY * locked.Pitch);
-            for (x = 0; x < desc.Width; ++pixel, ++x)
+                static_cast<unsigned char *>(locked.pBits) + y * locked.Pitch);
+            for (unsigned int x = 0; x < desc.Width; ++pixel, ++x)
             {
                 if (pixel->alpha == 0)
                 {
-                    NeighborColorSum channels;
-                    channels.sums[0] = channels.sums[1] = channels.sums[2] = 0;
-                    channels.count = 0;
+                    unsigned int sums[3];
+                    sums[0] = sums[1] = sums[2] = 0;
+                    unsigned int count = 0;
                     if (x > 0)
-                        AnmHelpers::AccumulateTextureColor8332(channels.sums, pixel - 1, &channels.count);
+                        AnmHelpers::AccumulateTextureColor8332(sums, pixel - 1, &count);
                     if (x < desc.Width - 1)
-                        AnmHelpers::AccumulateTextureColor8332(channels.sums, pixel + 1, &channels.count);
-                    if (packedY > 0)
-                        AnmHelpers::AccumulateTextureColor8332(channels.sums,
-                            pixel - locked.Pitch / 2, &channels.count);
-                    if (packedY < desc.Height - 1)
-                        AnmHelpers::AccumulateTextureColor8332(channels.sums,
-                            pixel + locked.Pitch / 2, &channels.count);
-                    if (channels.count > 1)
+                        AnmHelpers::AccumulateTextureColor8332(sums, pixel + 1, &count);
+                    if (y > 0)
+                        AnmHelpers::AccumulateTextureColor8332(sums,
+                            pixel - locked.Pitch / 2, &count);
+                    if (y < desc.Height - 1)
+                        AnmHelpers::AccumulateTextureColor8332(sums,
+                            pixel + locked.Pitch / 2, &count);
+                    if (count > 1)
                     {
-                        channels.sums[0] /= channels.count;
-                        channels.sums[1] /= channels.count;
-                        channels.sums[2] /= channels.count;
+                        sums[0] /= count;
+                        sums[1] /= count;
+                        sums[2] /= count;
                     }
-                    pixel->red = static_cast<unsigned char>(channels.sums[0]);
-                    pixel->green = static_cast<unsigned char>(channels.sums[1]);
-                    pixel->blue = static_cast<unsigned char>(channels.sums[2]);
+                    pixel->red = static_cast<unsigned char>(sums[0]);
+                    pixel->green = static_cast<unsigned char>(sums[1]);
+                    pixel->blue = static_cast<unsigned char>(sums[2]);
                 }
             }
         }
@@ -331,20 +324,40 @@ int AnmTextureEntry::LoadTextureFile(int format, const char *filename, unsigned 
     return 0;
 }
 
-int AnmTextureEntry::UploadTextureImage(const void *data, unsigned int size)
+int AnmTextureEntry::UploadTextureImage(
+    const void *data, unsigned int size, int format, int isEmbedded)
 {
-    int format = 1;
-    if ((g_Supervisor.textureFormatFlags & 1) != 0)
-        format = 5;
-
+    int actualFormat = AnmHelpers::NormalizeTextureFormat(format);
     flags &= ~1U;
     rawDataSize = size;
     IDirect3DSurface9 *surface = 0;
     reinterpret_cast<IDirect3DTexture9 *>(texture)->GetSurfaceLevel(0, &surface);
-    D3DXLoadSurfaceFromFileInMemory(surface, 0, 0, data, size, 0, 1, 0, 0);
+    RECT sourceRect;
+    RECT destinationRect;
+    if (isEmbedded == 0)
+    {
+        D3DXLoadSurfaceFromFileInMemory(surface, 0, 0, data, size, 0, 1, 0, 0);
+    }
+    else
+    {
+        const AnmArchiveEntry *entry = static_cast<const AnmArchiveEntry *>(data);
+        const AnmEmbeddedTexture *pixels = reinterpret_cast<const AnmEmbeddedTexture *>(
+            static_cast<const unsigned char *>(data) + entry->textureOffset);
+        sourceRect.left = 0;
+        sourceRect.top = 0;
+        sourceRect.right = pixels->width;
+        sourceRect.bottom = pixels->height;
+        destinationRect.left = 0;
+        destinationRect.top = 0;
+        destinationRect.right = pixels->width;
+        destinationRect.bottom = pixels->height;
+        D3DXLoadSurfaceFromMemory(surface, 0, &destinationRect, pixels + 1,
+            g_AnmTextureFormats[pixels->format], pixels->width * g_AnmTextureBytesPerPixel[pixels->format],
+            0, &sourceRect, 1, 0);
+    }
     surface->Release();
     AnmHelpers::FillTransparentTextureColors(this);
-    bytesPerPixel = g_AnmTextureBytesPerPixel[format];
+    bytesPerPixel = g_AnmTextureBytesPerPixel[actualFormat];
     return 0;
 }
 
@@ -356,11 +369,10 @@ int AnmTextureEntry::UploadTextureRegion(
     rawDataSize = size;
     IDirect3DSurface9 *surface = 0;
     reinterpret_cast<IDirect3DTexture9 *>(texture)->GetSurfaceLevel(0, &surface);
-    RECT sourceRect;
-    RECT destinationRect;
     if (isEmbedded == 0)
     {
         D3DSURFACE_DESC desc;
+        RECT destinationRect;
         surface->GetDesc(&desc);
         destinationRect.left = 0;
         destinationRect.top = destinationY;
@@ -371,6 +383,8 @@ int AnmTextureEntry::UploadTextureRegion(
     }
     else
     {
+        RECT sourceRect;
+        RECT destinationRect;
         const AnmArchiveEntry *entry = static_cast<const AnmArchiveEntry *>(data);
         const AnmEmbeddedTexture *pixels = reinterpret_cast<const AnmEmbeddedTexture *>(
             static_cast<const unsigned char *>(data) + entry->textureOffset);
@@ -416,12 +430,12 @@ int AnmTextureEntry::CreateRenderTarget()
 
 int AnmTextureEntry::LoadExternalTexture(int format, unsigned int width, unsigned int height, int offsetX, int offsetY)
 {
-    int actualFormat = AnmHelpers::NormalizeTextureFormat(format);
+    format = AnmHelpers::NormalizeTextureFormat(format);
 
     flags &= ~1U;
     IDirect3DTexture9 *sourceTexture;
     if (D3DXCreateTextureFromFileInMemoryEx(g_Supervisor.d3dDevice,
-        rawData, rawDataSize, 0, 0, 0, 0, g_AnmTextureFormats[actualFormat],
+        rawData, rawDataSize, 0, 0, 0, 0, g_AnmTextureFormats[format],
         D3DPOOL_MANAGED, 1, 0xFFFFFFFFU, 0, 0, 0, &sourceTexture) != D3D_OK)
     {
         return -1;
@@ -439,21 +453,17 @@ int AnmTextureEntry::LoadExternalTexture(int format, unsigned int width, unsigne
     else
     {
         D3DXCreateTexture(g_Supervisor.d3dDevice, width, height, 0, 0,
-            g_AnmTextureFormats[actualFormat], D3DPOOL_MANAGED,
+            g_AnmTextureFormats[format], D3DPOOL_MANAGED,
             reinterpret_cast<IDirect3DTexture9 **>(&texture));
         IDirect3DSurface9 *destinationSurface;
         reinterpret_cast<IDirect3DTexture9 *>(texture)->GetSurfaceLevel(0, &destinationSurface);
 
         int copyWidth = width;
-        if (copyWidth + offsetX > static_cast<int>(desc.Width))
-        {
-            copyWidth = static_cast<int>(desc.Width) - offsetX;
-        }
         int copyHeight = height;
-        if (copyHeight + offsetY > static_cast<int>(desc.Height))
-        {
-            copyHeight = static_cast<int>(desc.Height) - offsetY;
-        }
+        if (static_cast<int>(width) + offsetX > static_cast<int>(desc.Width))
+            copyWidth = desc.Width - offsetX;
+        if (static_cast<int>(height) + offsetY > static_cast<int>(desc.Height))
+            copyHeight = desc.Height - offsetY;
         RECT sourceRect;
         sourceRect.left = offsetX;
         sourceRect.top = offsetY;
@@ -462,7 +472,7 @@ int AnmTextureEntry::LoadExternalTexture(int format, unsigned int width, unsigne
         if (D3DXLoadSurfaceFromSurface(destinationSurface, 0, 0,
             sourceSurface, 0, &sourceRect, 1, 0) != D3D_OK)
         {
-            ChainDebugLog("D3DXLoadSurfaceFromSurface error\n", g_AnmTextureFormats[actualFormat]);
+            ChainDebugLog("D3DXLoadSurfaceFromSurface error\n", g_AnmTextureFormats[format]);
         }
         ReleaseTextureObject(sourceSurface);
         ReleaseTextureObject(destinationSurface);
@@ -470,8 +480,8 @@ int AnmTextureEntry::LoadExternalTexture(int format, unsigned int width, unsigne
     }
 
     AnmHelpers::FillTransparentTextureColors(this);
-    bytesPerPixel = g_AnmTextureBytesPerPixel[actualFormat];
-    return g_AnmTextureBytesPerPixel[actualFormat] * width * height;
+    bytesPerPixel = g_AnmTextureBytesPerPixel[format];
+    return g_AnmTextureBytesPerPixel[format] * width * height;
 }
 
 int AnmTextureEntry::LoadEmbeddedTexture(const AnmEmbeddedTexture *data, int format, unsigned int width, unsigned int height)

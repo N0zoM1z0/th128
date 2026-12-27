@@ -8,6 +8,8 @@
 #include "GameErrorContext.hpp"
 #include "Input.hpp"
 #include "UpdateTimer.hpp"
+#include "CleanSmallWaveA.hpp"
+#include "SoundAnmHelpers.hpp"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,12 +19,91 @@ HelpInf *g_HelpInf = 0;
 
 namespace
 {
-    inline void ResetHelpTimer(ZunTimer &timer)
+    inline void SelectHelpVm(HelpInf *help, int slot)
+    {
+        g_AnmManager->SetInterruptAndUpdate(help->vmIds[slot], 2);
+    }
+
+    inline void DeselectHelpVm(HelpInf *help, int slot)
+    {
+        g_AnmManager->SetInterruptAndUpdate(help->vmIds[slot], 3);
+    }
+
+    inline void StopHelpVm(HelpInf *help, int slot)
+    {
+        g_AnmManager->StopVmById(help->vmIds[slot], 1);
+    }
+
+    inline void CreateHelpVm(HelpInf *help, int slot, const ZunVec3 *position)
+    {
+        help->vmIds[slot] = help->resource->CreateUiVm(position, slot);
+    }
+
+    // Clamp the selection to the entry count.
+    __forceinline int SetHelpCursor(MenuCursor &cursor, int value)
+    {
+        int limit = cursor.count;
+        if (limit != 0)
+        {
+            int selected;
+            if (value >= limit)
+                selected = limit - 1;
+            else if (value < 0)
+                selected = 0;
+            else
+                selected = value;
+            cursor.value = selected;
+        }
+        else
+            cursor.value = value;
+        return cursor.value;
+    }
+
+    inline void SaveHelpCursor(MenuCursor &cursor)
+    {
+        cursor.previous = cursor.value;
+    }
+
+    inline bool HelpCursorMoved(MenuCursor &cursor)
+    {
+        return cursor.previous != cursor.value;
+    }
+
+    // Pressed this frame or auto-repeated.
+    inline int HelpKeyRepeats(unsigned int mask)
+    {
+        return (g_InputStates[0].triggerMask & mask) != 0 ||
+            (g_InputStates[0].repeatMask & mask) != 0;
+    }
+
+    __forceinline void ResetHelpTimer(ZunTimer &timer)
     {
         timer.Initialize();
         timer.currentF = 0.0f;
         timer.current = 0;
         timer.previous = -1;
+    }
+
+    __forceinline void TickHelpTimer(HelpInf *help)
+    {
+        help->timer.previous = help->timer.current;
+        if (*help->timer.gameSpeed > (double)0.99f && *help->timer.gameSpeed < 1.01f)
+        {
+            ++help->timer.current;
+            help->timer.currentF = (float)((double)help->timer.currentF + 1.0);
+        }
+        else
+        {
+            help->timer.currentF = *help->timer.gameSpeed + help->timer.currentF;
+            help->timer.current = (int)help->timer.currentF;
+        }
+    }
+
+    // The worker entries take no argument; the thread starter wants the
+    // _beginthreadex signature.
+    __forceinline void StartHelpWorker(HelpWorkerEntry worker)
+    {
+        th128::CsaStartLoaderThread(reinterpret_cast<unsigned (__stdcall *)(void *)>(worker));
     }
 }
 
@@ -67,7 +148,7 @@ int __stdcall HelpInf::Initialize(HelpInf *help)
     g_Chain->RegisterDraw(element, 64);
     help->drawElement = element;
 
-    QueueHelpWorker(LoadResourcesWorker);
+    StartHelpWorker(LoadResourcesWorker);
     ResetHelpTimer(help->timer);
     help->state = 0;
     return 0;
@@ -165,39 +246,36 @@ int __stdcall HelpInf::Update(HelpInf *help)
         {
         case 0:
             help->cursor.count = 9;
-            if (help->cursor.count == 0)
-                help->cursor.value = 0;
-            else if (help->cursor.count < 1)
-                help->cursor.value = help->cursor.count - 1;
-            else
-                help->cursor.value = 0;
+            SetHelpCursor(help->cursor, 0);
             help->cursor.wraps = 1;
             for (int i = 0; i < 9; ++i)
             {
-                help->vmIds[i] = help->resource->CreateUiVm(&position, i);
-                g_AnmManager->SetInterruptAndUpdate(help->vmIds[i],
-                    static_cast<short>(help->cursor.value == i ? 2 : 3));
+                CreateHelpVm(help, i, &position);
+                if (help->cursor.value == i)
+                    SelectHelpVm(help, i);
+                else
+                    DeselectHelpVm(help, i);
             }
-            AnmHelpers::ClearD3DTexture(reinterpret_cast<AnmD3DTextureSurfaceView **>(
+            th128::SaClearD3DTexture(reinterpret_cast<th128::SaD3DTexture **>(
                 &help->resource->textures[1].texture));
             help->pageState = 1;
             // The newly created directory uses the same input gate this tick.
         case 1:
             if (help->timer.current < 20)
                 break;
-            help->cursor.previous = help->cursor.value;
-            if ((g_InputStates[0].triggerMask & 0x10) != 0 ||
-                (g_InputStates[0].repeatMask & 0x10) != 0)
+            SaveHelpCursor(help->cursor);
+            if (HelpKeyRepeats(0x10))
                 help->cursor.Move(-1);
-            if ((g_InputStates[0].triggerMask & 0x20) != 0 ||
-                (g_InputStates[0].repeatMask & 0x20) != 0)
+            if (HelpKeyRepeats(0x20))
                 help->cursor.Move(1);
-            if (help->cursor.previous != help->cursor.value)
+            if (HelpCursorMoved(help->cursor))
             {
                 g_SoundManager.PlaySfx(10);
                 for (int i = 0; i < 9; ++i)
-                    g_AnmManager->SetInterruptAndUpdate(help->vmIds[i],
-                        static_cast<short>(help->cursor.value == i ? 2 : 3));
+                    if (help->cursor.value == i)
+                        SelectHelpVm(help, i);
+                    else
+                        DeselectHelpVm(help, i);
             }
             if ((g_InputStates[0].triggerMask & 0x80201) != 0)
                 goto BeginPageLoad;
@@ -205,14 +283,14 @@ int __stdcall HelpInf::Update(HelpInf *help)
             {
                 g_SoundManager.PlaySfx(9);
                 for (int i = 0; i < 9; ++i)
-                    g_AnmManager->StopVmById(help->vmIds[i], 1);
+                    StopHelpVm(help, i);
                 help->state = 2;
                 help->pageState = 0;
                 ResetHelpTimer(help->timer);
             }
             break;
         case 3:
-            help->resource->textures[1].UploadTextureImage(help->pageData, help->pageSize);
+            help->resource->textures[1].UploadTextureImage(help->pageData, help->pageSize, 1, 0);
             if (help->pageData != 0)
             {
                 free(help->pageData);
@@ -232,14 +310,14 @@ int __stdcall HelpInf::Update(HelpInf *help)
             {
                 g_SoundManager.PlaySfx(10);
                 help->cursor.Move(1);
-                g_AnmManager->StopVmById(help->vmIds[9], 1);
+                StopHelpVm(help, 9);
                 goto BeginPageLoad;
             }
             if ((g_InputStates[0].triggerMask & 0x10) != 0 && help->cursor.value > 0)
             {
                 g_SoundManager.PlaySfx(10);
                 help->cursor.Move(-1);
-                g_AnmManager->StopVmById(help->vmIds[9], 1);
+                StopHelpVm(help, 9);
                 goto BeginPageLoad;
             }
             if ((g_InputStates[0].triggerMask & 0x80303) != 0)
@@ -247,12 +325,14 @@ int __stdcall HelpInf::Update(HelpInf *help)
                 g_SoundManager.PlaySfx(9);
                 help->pageState = 1;
                 SetUpdateTimerCurrent(&help->timer, 0);
-                g_AnmManager->StopVmById(help->vmIds[9], 1);
+                StopHelpVm(help, 9);
                 for (int i = 0; i < 9; ++i)
                 {
-                    help->vmIds[i] = help->resource->CreateUiVm(&position, i);
-                    g_AnmManager->SetInterruptAndUpdate(help->vmIds[i],
-                        static_cast<short>(help->cursor.value == i ? 2 : 3));
+                    CreateHelpVm(help, i, &position);
+                    if (help->cursor.value == i)
+                        SelectHelpVm(help, i);
+                    else
+                        DeselectHelpVm(help, i);
                 }
             }
             break;
@@ -270,28 +350,12 @@ BeginPageLoad:
     help->pageState = 2;
     ResetHelpTimer(help->timer);
     sprintf(help->pageFilename, "help_%.2d.png", help->cursor.value);
-    QueueHelpWorker(HelpInf::LoadPageWorker);
+    StartHelpWorker(HelpInf::LoadPageWorker);
     for (int i = 0; i < 9; ++i)
-        g_AnmManager->StopVmById(help->vmIds[i], 1);
+        StopHelpVm(help, i);
 
 AdvanceTimer:
-    int nextCurrent = help->timer.current;
-    float *const speed = help->timer.gameSpeed;
-    help->timer.previous = nextCurrent;
-    if (*speed > 0.99 && *speed < 1.01f)
-    {
-        float nextCurrentF = help->timer.currentF;
-        ++nextCurrent;
-        nextCurrentF += 1.0f;
-        help->timer.current = nextCurrent;
-        help->timer.currentF = nextCurrentF;
-    }
-    else
-    {
-        const float nextCurrentF = *speed + help->timer.currentF;
-        help->timer.currentF = nextCurrentF;
-        help->timer.current = static_cast<int>(nextCurrentF);
-    }
+    TickHelpTimer(help);
     return 1;
 }
 

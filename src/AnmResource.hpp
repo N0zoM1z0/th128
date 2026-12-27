@@ -82,7 +82,7 @@ struct AnmTextureEntry
 
     void Release();
     int LoadTextureFile(int format, const char *filename, unsigned int colorKey);
-    int UploadTextureImage(const void *data, unsigned int size);
+    int UploadTextureImage(const void *data, unsigned int size, int format, int isEmbedded);
     int UploadTextureRegion(const void *data, unsigned int size, int format, int destinationY, int isEmbedded);
     int LoadExternalTexture(int format, unsigned int width, unsigned int height, int offsetX, int offsetY);
     int LoadEmbeddedTexture(const AnmEmbeddedTexture *data, int format, unsigned int width, unsigned int height);

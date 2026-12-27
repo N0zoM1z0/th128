@@ -43012,3 +43012,35 @@ Computed from `valueids.gdb.py` and the target bytes; none is solved yet.
   The first case with a valid register record is what the target looks like.
   Tried without success: nested empty calls, a local object, `va_start`, writing
   the parameter, address taken, `noinline`, `optimize("g", off)` (adds a frame).
+
+## Leftover stack protection and alignment point to a deleted branch (2026-12-27)
+
+VC10 RTM, `/GL`. `UploadTextureImage` (`0x00464DE0`, 156 B) has a security
+cookie, a shadow copy of `data` and `and esp,-8`, but no buffer and no
+`double`. The explanation closed seven functions.
+
+- Its only caller always passes `format = 1` and `isEmbedded = 0`. LTCG
+  removes such constant parameters, folds `NormalizeTextureFormat(1)` and
+  deletes the embedded-pixels branch with its two `RECT` locals. The cookie,
+  the parameter copy and the frame alignment were decided earlier and stay.
+- So a cookie or alignment without a visible reason suggests a parameter that
+  is constant at every call site. Look at sibling functions for the branch
+  (`UploadTextureRegion` has the same one, alive).
+- Because this one caller is aligned, `FillTransparentTextureColors`
+  (`0x004645F0`, 1,774 B) stops aligning itself: 1,914 -> 1,774 B. With each
+  loop declaring its own `x`, `y`, `sums` and `count`, all slots agree.
+- `format = 5; else if (...) format = 3; return format;` in the inlined
+  `NormalizeTextureFormat` gives the original's branches. Early returns give
+  bit arithmetic. The caller must assign back to its own `format` parameter in
+  `LoadExternalTexture` and `LoadTextureFile`.
+- `UploadTextureRegion`: `desc` and `sourceRect` share a slot, so each branch
+  owns its rectangles.
+- `HelpInf::Update` (`0x00427CD0`, 1,184 B): the thread starter takes its
+  argument in `EDI`, which explains why `help` is read again from the stack.
+  Link the real callee (`CleanSmallWaveA.cpp`) instead of declaring a stub. A
+  helper between the loop and `SetInterruptAndUpdate` keeps the frame
+  unaligned. The last `fld`/`fadd` pair needed ids 0 and 3 modulo 4; a small
+  "pressed or repeated" helper for the two key tests moves them there.
+- `LoadEmbeddedTexture` (`0x004651D0`) still differs in the position of one
+  `or eax,-1` before `pop esi`. Release spelling, one shared failure exit, a
+  result variable, nesting and `RECT` initializers do not change it.

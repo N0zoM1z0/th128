@@ -424,14 +424,6 @@ Current focused frontiers:
 - `LoadEmbeddedTexture` (`0x004651D0`): full 296-byte extent and 13 fields
   replay, with 16 raw differences in the failure epilogue and final product.
   Dimension signedness, release expansion and an accumulator did not close it.
-- `LoadTextureFile` (`0x00464CE0`): complete 245-byte owner and all 14 fields
-  compare, but eight filename/format register bytes differ. Parameter-order
-  and in-place-format controls did not change those differences.
-- `UploadTextureImage` (`0x00464DE0`): 116 vs 156 bytes; target eight-byte
-  stack alignment, GS setup and size-register context remain open. Its real
-  caller at `0x00427F09` supplies `textures[1]` and frees the input afterward.
-- `UploadTextureRegion` (`0x00464E80`): 329 vs 330 bytes, with ten fields;
-  format/data promotion, frame and `RET 8` vs target `RET 12` differ.
 - `LoadAnm` (`0x004653F0`): the real 515-byte first-stage loader now has
   source and a linked frontier unit. The candidate is 511 bytes; the
   target retains a loop-top null test instead of the candidate's rotated

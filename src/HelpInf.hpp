@@ -54,7 +54,5 @@ inline HelpInf::HelpInf()
     g_HelpInf = this;
 }
 
-// Reviewed launcher at 0x00434CB0. The target CRT calls these plain-RET,
-// zero-argument bodies directly; the C++ callback type bridge remains open.
+// Zero-argument worker bodies, started through CsaStartLoaderThread.
 typedef void(__cdecl *HelpWorkerEntry)();
-int __stdcall QueueHelpWorker(HelpWorkerEntry worker);
