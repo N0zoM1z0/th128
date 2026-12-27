@@ -7581,13 +7581,12 @@ size = 145
 linkages = []
 
 [units.anm-resource-finalize-next-entry]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmFinalization.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmLoading.cpp", "src/AnmTextureLoading.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmFinalization"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "probes/anm-finalize-context.cpp", "src/AnmLoading.cpp", "src/AnmTextureLoading.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/AnmFinalize"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmFinalizeProbe@0"
 functions = ["AnmResource::FinalizeNextEntry"]
 symbol = "?FinalizeNextEntry@AnmResource@@QAEPAU1@XZ"
 target_address = 0x00465770
@@ -7618,15 +7617,14 @@ linkages = [
 ]
 
 [units.anm-finalize-explicit-entry]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmFinalization.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmLoading.cpp", "src/AnmTextureLoading.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmFinalization"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "probes/anm-finalize-explicit-context.cpp", "src/AnmLoading.cpp", "src/AnmTextureLoading.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/AnmFinalizeExplicit"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmFinalizeExplicitProbe@0"
 functions = ["FinalizeExplicitAnmEntry"]
-symbol = "?FinalizeExplicitAnmEntry@@YIHHPAUAnmResource@@HHPBUAnmArchiveEntry@@@Z"
+symbol = "?FinalizeExplicitAnmEntry@@YGHPAUAnmResource@@HHHPBUAnmArchiveEntry@@@Z"
 target_address = 0x00465B60
 size = 746
 linkages = [
@@ -7739,13 +7737,12 @@ linkages = [
 ]
 
 [units.anm-texture-load-embedded]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmTextureLoading.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmLoading.cpp", "src/AnmFinalization.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/SoundManager.cpp", "src/AnmHelpers.cpp", "probes/help-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmTextureLoading"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "probes/anm-finalize-context.cpp", "src/AnmLoading.cpp", "src/AnmFinalization.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
+output_dir = "build/match-linked/AnmTextureEmbedded"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmFinalizeProbe@0"
 functions = ["AnmTextureEntry::LoadEmbeddedTexture"]
 symbol = "?LoadEmbeddedTexture@AnmTextureEntry@@QAEHPBUAnmEmbeddedTexture@@HII@Z"
 target_address = 0x004651D0

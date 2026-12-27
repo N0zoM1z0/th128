@@ -43041,6 +43041,34 @@ cookie, a shadow copy of `data` and `and esp,-8`, but no buffer and no
   helper between the loop and `SetInterruptAndUpdate` keeps the frame
   unaligned. The last `fld`/`fadd` pair needed ids 0 and 3 modulo 4; a small
   "pressed or repeated" helper for the two key tests moves them there.
-- `LoadEmbeddedTexture` (`0x004651D0`) still differs in the position of one
-  `or eax,-1` before `pop esi`. Release spelling, one shared failure exit, a
-  result variable, nesting and `RECT` initializers do not change it.
+- `LoadEmbeddedTexture` (`0x004651D0`) kept one misplaced `or eax,-1` until its
+  probe reached it; see the next section.
+
+## A function the probe entry cannot reach is compiled differently (2026-12-27)
+
+VC10 RTM, `/GL`. Closed `FinalizeNextEntry` (`0x00465770`, 1,000 B),
+`FinalizeExplicitAnmEntry` (`0x00465B60`, 746 B) and `LoadEmbeddedTexture`
+(`0x004651D0`, 296 B).
+
+- **C2's call graph holds only functions reachable from the link entry.** A body
+  that is merely linked in is compiled without the frame alignment analysis: no
+  `and esp,-8`, cookie at `[ebp-4]` instead of `[ebp-8]`, and small scheduling
+  differences. Give the unit a probe whose entry reaches the function through
+  its real callers, each called once (`probes/anm-finalize-context.cpp`).
+  `LoadEmbeddedTexture` went from 110/111 to exact with no source change.
+- What requests alignment is more than `double`: `CgDoubleAlignCollectInfo` (RVA
+  `0x48160`) also counts `size / 8` for each address use of a local struct whose
+  size is a multiple of 8, weighted by loops, and compares a third of the sum.
+  `RECT`, `D3DSURFACE_DESC` and `AnmFileEntry` all count.
+- `FinalizeExplicitAnmEntry` has no caller in the target. Its slots are aligned
+  but it has no `and esp`, the form of a function whose caller aligns itself; a
+  probe that calls it in a loop gives this. The entry moves then fix the
+  parameter order: `(resource, textureIndex, spriteIndex, scriptBase, entry)`,
+  `__stdcall`. LTCG picks the registers, so ECX/EDX do not mean `__fastcall`.
+- **Equal stack weights are ordered by an unstable sort.** `QSortColors` (RVA
+  `0x3F130`) takes the middle element as pivot and sorts by GS class and
+  `1000 * refs / size`. Locals with the same weight therefore land in an order
+  that depends on the whole table. In `FinalizeNextEntry` two counters were
+  swapped and no declaration order helped. Simulating the sort showed that the
+  original table has one loop counter with the summed references: both loops
+  share one `int i`.
